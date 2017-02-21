@@ -11,9 +11,9 @@
 
 The instructions provided below specify the steps to build Apache Logstash v5.2.0 on the IBM z Systems for following distributions:
 
-•	RHEL (6.8, 7.1, 7.2, 7.3)
-•	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-•	Ubuntu (16.04, 16.10)
+* RHEL (6.8, 7.1, 7.2, 7.3)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -130,4 +130,4 @@ _**General Notes:**_
 
 ## References:
 
-* [logstash](https://www.elastic.co/products/logstash)
+[logstash](https://www.elastic.co/products/logstash)
