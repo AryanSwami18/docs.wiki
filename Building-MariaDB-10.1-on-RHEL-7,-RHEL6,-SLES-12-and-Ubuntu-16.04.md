@@ -3,10 +3,14 @@
 Below versions of MariaDB are available in respective distributions at the time of this recipe creation:
 
 *    RHEL   7.1/7.2   has `5.5.47`
-*    SLES   12/12-SP1 has `10.0.26-9.2`
+*    RHEL   7.3       has  `5.5.52`
+*    SLES   12/12-SP1 has `10.0.28-17.2`
 *    Ubuntu 16.04     has `10.0.25`
 
-The instructions provided below specify the steps to build MariaDB v10.1.19 on IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build MariaDB v10.1.21 on IBM z Systems for 
+* RHEL (6.8,7.1,7.2,7.3)
+* SLES (12,12 SP1,12 SP2) 
+* Ubuntu (16.04,16.10)
 
 _**General Notes:**_ 	 
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,17 +20,17 @@ _**General Notes:**_
 
 ### Section 1: Install following dependencies
 
-*   RHEL 6.8/7.1/7.2/7.3
+*   RHEL (6.8,7.1,7.2,7.3)
     ```
         sudo yum install -y git wget cmake gcc gcc-c++ make ncurses-devel bison tar boost-devel check-devel openssl-devel perl-CPAN 'perl(Test::More)'
     ```
 
-*   SLES 12/12-SP1/12-SP2
+*   SLES (12,12 SP1,12 SP2)
     ```
         sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel openssl-devel bison scons
     ```
 
-*   Ubuntu 16.04/16.10
+*   Ubuntu (16.04,16.10)
 
       _**Note:** Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned
       package on Ubuntu is missing._ 
@@ -49,13 +53,13 @@ _**General Notes:**_
 1. Get MariaDB source
 	```
         cd /<source_root>/
-        wget https://github.com/MariaDB/server/archive/mariadb-10.1.19.tar.gz
-		tar xzf mariadb-10.1.19.tar.gz
-		cd server-mariadb-10.1.19
+        wget https://github.com/MariaDB/server/archive/mariadb-10.1.21.tar.gz
+		tar xzf mariadb-10.1.21.tar.gz
+		cd server-mariadb-10.1.21
     ```
 	
 2. Build and install the source
- *  RHEL 6.8/7.1/7.2/7.3 & SLES 12/12-SP1/12-SP2
+ *  RHEL (6.8,7.1,7.2,7.3) & SLES (12,12 SP1,12 SP2)
     ```
     BUILD/autorun.sh 
     ./configure 
@@ -63,7 +67,7 @@ _**General Notes:**_
     sudo make install 
     ```
 
- *  Ubuntu 16.04/16.10
+ *  Ubuntu (16.04,16.10)
     ```
     BUILD/autorun.sh 
     ./configure --WITH_SAFEMALLOC=ON --with-debug
@@ -109,14 +113,14 @@ _**General Notes:**_
 ### Section 3: Building the Galera wsrep provider
  The Galera wsrep ("write set replication") provider is a library that extends a number of database products (including MariaDB) with replication capabilities. We have patched it so that it can be built on Linux on z Systems. It will need to be installed before MariaDB clustering can be enabled.
  
-1. Building Galera requires SCons. Download the SCons RPM and install it:(Only for **RHEL 6.8/7.1/7.2/7.3**)
+1. Building Galera requires SCons. Download the SCons RPM and install it:(Only for **RHEL (6.8,7.1,7.2,7.3)**)
 
     ```
         cd /<source_root>/
         wget http://downloads.sourceforge.net/project/scons/scons/2.3.4/scons-2.3.4-1.noarch.rpm
         sudo rpm -i scons-2.3.4-1.noarch.rpm
     ``` 
-2. Install the following dependencies required for galera:(Only for **Ubuntu 16.04/16.10**)
+2. Install the following dependencies required for galera:(Only for **Ubuntu (16.04,16.10**))
  *   Install makeinfo
 
     ```
@@ -154,7 +158,7 @@ _**General Notes:**_
     ```
     
 4. Patch the Galera code so that it will build on z. Edit the file SConstruct, and replace the  `if... elif... else`  block on lines 90 to lines 108 with following:
- *  For RHEL 7.1/7.2/7.3, SLES 12/12-SP1/12-SP2 & Ubuntu 16.04/16.10
+ *  For RHEL (7.1,7.2,7.3), SLES (12,12 SP1,12 SP2) & Ubuntu (16.04,16.10)
      ```
         compile_arch = ' -march=z196 -mtune=zEC12'
         link_arch    = ''
@@ -168,7 +172,7 @@ _**General Notes:**_
         x86 = 0
      ```
 
-     Then edit chromium/build_config.h, and add following text after line 127:(For RHEL 6.8/7.1/7.2/7.3, SLES 12/12-SP1/12-SP2 & Ubuntu 16.04/16.10)
+     Then edit chromium/build_config.h, and add following text after line 127:(For RHEL (6.8,7.1,7.2,7.3), SLES (12,12 SP1,12 SP2) & Ubuntu (16.04,16.10))
     
      ```
         #elif defined(__s390__)
