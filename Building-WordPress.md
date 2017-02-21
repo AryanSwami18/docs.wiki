@@ -12,11 +12,16 @@ Below versions of WordPress are available in respective distributions at the tim
 * Ubuntu 16.04 has `4.4.2`
 * Ubuntu 16.10 has `4.6.1`
 
-The instructions provided below specify the steps to build WordPress version 4.7 on IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build WordPress version 4.7.2 on IBM z Systems for following distributions:
+
+* RHEL (6.8, 7.1, 7.2, 7.3)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+
 
 ##Step 1: Building and Installing WordPress
 ####1.1) Install dependencies
@@ -25,28 +30,28 @@ _**General Notes:**_
   sudo yum install httpd php php-mysql git mysql mysql-server 
   ```
 
-* RHEL 7.1/7.2/7.3
+* RHEL (7.1, 7.2, 7.3)
   ```sh
   sudo yum install httpd php php-mysql git mariadb mariadb-server 
   ```
 
-* SLES 11-SP4
+* SLES 11 SP4
   ```sh
   sudo zypper install apache2 apache2-devel tar wget git-core gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git
   ```
 
-* SLES 12/12-SP1/12-SP2
+* SLES (12, 12-SP1, 12-SP2)
   ```sh
   sudo zypper install apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
   ```
 
-* Ubuntu 16.04/16.10
+* Ubuntu (16.04, 16.10)
   ```sh
   sudo apt-get update
   sudo apt-get install git apache2 mysql-server php php-mysql libapache2-mod-php
   ```
   
-####1.2) Build and Install PHP (for SLES 11-SP4 and SLES 12/12-SP1/12-SP2)
+####1.2) Build and Install PHP for SLES ( 11 SP4, 12, 12 SP1, 12 SP2)
 ```sh
 cd /<source_root>/
 wget http://www.php.net/distributions/php-5.6.8.tar.gz 
@@ -58,7 +63,7 @@ sudo make install
 
 ####1.3) Make changes in the configuration file 
 _(You should be root to do the below changes.)_
-* RHEL 6.8 and RHEL 7.1/7.2/7.3
+* RHEL (6.8, 7.1, 7.2, 7.3)
   * `/etc/httpd/conf/httpd.conf`
     ```diff
     @@ -116,7 +116,7 @@
@@ -89,7 +94,7 @@ _(You should be root to do the below changes.)_
     +</Directory>
     ```
 
-* SLES 11-SP4 and SLES 12/12-SP1/12-SP2
+* SLES (11 SP4, 12, 12 SP1, 12-SP2)
 
   * `/etc/apache2/default-server.conf` 
     ```diff
@@ -111,7 +116,7 @@ _(You should be root to do the below changes.)_
     ```
 
   * `/etc/apache2/httpd.conf`
-    * SLES 11-SP4 and SLES 12
+    * SLES (11 SP4, SLES 12)
       ```diff
       @@ -204,7 +204,6 @@
        # The file below is generated from /etc/sysconfig/apache2,
@@ -132,7 +137,7 @@ _(You should be root to do the below changes.)_
       +LoadModule php5_module /usr/lib64/apache2/libphp5.so
       ```
 
-    * SLES 12-SP1/12-SP2
+    * SLES (12-SP1, 12-SP2)
       ```diff
       @@ -226,3 +226,8 @@
        #       putting its name into APACHE_CONF_INCLUDE_FILES in
@@ -145,7 +150,7 @@ _(You should be root to do the below changes.)_
       +LoadModule php5_module /usr/lib64/apache2/libphp5.so
       ```
 
-* Ubuntu 16.04/16.10
+* Ubuntu (16.04, 16.10)
   * `/etc/apache2/apache2.conf`
     ```diff
     @@ -219,3 +219,8 @@
@@ -175,11 +180,11 @@ _(You should be root to do the below changes.)_
 ####1.4) Download and install WordPress
 * Download WordPress source code
   ```sh
-  cd /var/www/html   #RHEL 6.8, RHEL 7.1/7.2/7.3 and Ubuntu 16.04/16.10
-  cd /srv/www/htdocs #SLES 11-SP4 and SLES 12/12-SP1/12-SP2
+  cd /var/www/html   #RHEL (6.8, 7.1, 7.2, 7.3)  and Ubuntu ( 16.04, 16.10)
+  cd /srv/www/htdocs #SLES (11 SP4, 12, 12 SP1, 12-SP2)
   sudo git clone https://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 4.7
+  sudo git checkout 4.7.2
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
@@ -212,48 +217,40 @@ _(You should be root to do the below changes.)_
    define('DB_CHARSET', 'utf8');
   ```
 
-####1.5) Initialize MySQL server
-* RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4 and SLES 12/12-SP1/12-SP2
-  ```sh
-  sudo /usr/bin/mysql_install_db --user=mysql
-  ```
 
-* Ubuntu 16.04/16.10
-  ```sh
-  sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
-  ```
+####1.5) Prerequisites to start WordPress
 
-####1.6) Create database and grant privileges to 'Wordpress' user
-* Modify `/usr/bin/mysqld_safe` **(for SLES 12-SP1/12-SP2)**
-  ```diff
-  @@ -698,7 +698,7 @@
+*  Start httpd server 
 
-   if test -z "$pid_file"
-   then
-  -  pid_file="`hostname`.pid"
-  +  pid_file="`echo $HOSTNAME`.pid"
-   fi
-   # MariaDB wants pid file without datadir
-   append_arg_to_args "--pid-file=$pid_file"
+ * RHEL (6.8, 7.1, 7.2, 7.3 ) and SLES (12 SP1, 12-SP2)
 
-  ```
+    ```shell    
+     sudo /usr/sbin/httpd -D BACKGROUND  
+    ```
+ * SLES (11 SP4, 12) 
 
+    ```shell   
+     sudo /usr/sbin/httpd2 -D BACKGROUND 
+    ```
+
+ * Ubuntu 16.04/16.10
+
+   ```shell
+    sudo service apache2 start          
+   ```
+* Start MySQL service  
+
+   _**Note:**_ For reference, click [here](http://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) 
+ 
 * Create database and grant privileges to 'Wordpress' user
+
+   _**Note:**_ First two commands will prompt for password. Press `Enter` if the password for root user is not set. 
   ```sh
-  sudo mkdir -p  /var/log/mysql #(For SLES 11-SP4, SLES 12/12-SP1/12-SP2)
-  sudo /usr/bin/mysqld_safe --user=mysql & 
   sudo /usr/bin/mysql  -h <DB_HOST> -uroot -p -e "create database WORDPRESS" && sudo /usr/bin/mysql -h <DB_HOST> -uroot -p -e "create user 'Wordpress'@'localhost' identified by 'password'" 
   sudo /usr/bin/mysql  -h <DB_HOST> -uroot -p -e "grant all privileges on WORDPRESS.* to 'Wordpress'@'localhost' identified by 'password' with GRANT OPTION"
   ```
 
-####1.7) Start httpd server
- ```sh
- sudo /usr/sbin/httpd -D BACKGROUND   #(For RHEL 6.8, RHEL 7.1/7.2/7.3 and SLES 12-SP1/12-SP2)
- sudo /usr/sbin/httpd2 -D BACKGROUND  #(For SLES 11-SP4 , SLES 12)
- sudo service apache2 start           #(For Ubuntu 16.04/16.10)
- ```
-
-_**Note:** After starting Apache httpd Server, direct your Web browser to the WordPress Admin Console at `http://<HOST_IP>:<PORT>`._
+_**Note:** After starting Apache httpd Server and MySQL Service, direct your Web browser to the WordPress Admin Console at `http://<HOST_IP>:<PORT>`._
 
 ## References
 https://wordpress.org/
