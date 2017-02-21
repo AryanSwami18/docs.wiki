@@ -1,9 +1,9 @@
 <!---PACKAGE:Scala--->
-<!---DISTRO:SLES 12.x:2.12--->
-<!---DISTRO:SLES 11.x:2.12--->
-<!---DISTRO:RHEL 7.x:2.12--->
-<!---DISTRO:RHEL 6.x:2.12--->
-<!---DISTRO:Ubuntu 16.x:Distro, 2.12--->
+<!---DISTRO:SLES 12.x:2.11--->
+<!---DISTRO:SLES 11.x:2.11--->
+<!---DISTRO:RHEL 7.x:2.11--->
+<!---DISTRO:RHEL 6.x:2.11--->
+<!---DISTRO:Ubuntu 16.x:Distro, 2.11--->
 
 # Building Scala
 
@@ -48,15 +48,18 @@ iii) _A directory `/<source_root>/` will be referred to in these instructions.  
 	On RHEL (7.1, 7.2, 7.3)
       
        * With IBM JDK
+	   
+	   Install IBM Java 8
+	 Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link
 	
 		```shell    
-		sudo yum install wget java-1.8.0-ibm-devel
+		sudo yum install wget 
 		```
 		
 	* With Open JDK
 	
 		```shell    
-		sudo yum install wget java-1_8_0-openjdk-devel
+		sudo yum install wget java-1.8.0-openjdk-devel.s390x
 		
 		```
 
@@ -74,9 +77,12 @@ iii) _A directory `/<source_root>/` will be referred to in these instructions.  
 
 	On SLES (12 SP1, 12 SP2)
        * With IBM JDK
+	   
+	   Install IBM Java 8
+	 Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link
 	
 		```shell    
-		sudo zypper install wget  java-1_8_0-ibm-devel
+		sudo zypper install wget  
 
 		```
 		
@@ -113,7 +119,7 @@ iii) _A directory `/<source_root>/` will be referred to in these instructions.  
 
 1. Download and install Scala using the following commands
 	
-	On RHEL ( 6.8 7.1, 7.2, 7.3) & SLES (11 SP4, 12, 12 SP1 12 SP2)
+	On RHEL (6.8, 7.1, 7.2, 7.3) & SLES (11 SP4, 12, 12 SP1 12 SP2)
 	```shell
 	wget http://www.scala-lang.org/files/archive/scala-2.12.1.rpm
 	sudo rpm -ivh scala-2.12.1.rpm
