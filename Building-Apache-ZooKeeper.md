@@ -34,7 +34,8 @@ The instructions provided below specify the steps to build Apache ZooKeeper v3.4
 * For Ubuntu 16.04/16.10:
    
         sudo apt-get update
-        sudo apt-get install -y ant dh-autoreconf
+        sudo apt-get install -y ant dh-autoreconf wget make git openjdk-8-jdk libcppunit-dev libcppunit-doc libtool patch
+
 
 * Install the following additional dependencies for RHEL6.8 and SLES 11-SP4/12/12-SP1/12-SP2 (Upgrade the version of automake and autoconf)
 
