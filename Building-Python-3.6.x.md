@@ -1,4 +1,4 @@
-#Building Python 3.6.0
+#Building Python 3.6.x
 
 Below versions of Python are available in respective distributions at the time of this recipe creation:
 *    SLES 12, 12 SP1 and 12 SP2 have `3.4.5`
@@ -13,7 +13,7 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-## Step 1: Building and installing Python 3.x
+## Step 1: Building and installing Python 3.6.x
 ####1.1) Install dependencies
 
 * RHEL (6.8)
