@@ -184,7 +184,6 @@ LLVM 3.9 or above is needed for building Swift and its components.
 
         git clone https://github.com/apple/swift.git
         cd swift
-        git checkout tags/swift-3.0.1-RELEASE
         ./utils/update-checkout --clone --tag swift-3.0.1-RELEASE
         
 3. Build the code (`$MYDESTDIR` can be any blank directory where the installable package is assembled, for example `$HOME/swift/install`):
