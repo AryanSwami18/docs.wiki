@@ -23,17 +23,17 @@ _**General Notes:**_
 
   * RHEL (7.1, 7.2, 7.3)
     ```sh
-    yum install wget tar gcc cmake gcc-c++ make lua-devel.s390x kernel-devel
+    yum install wget tar gcc cmake gcc-c++ make lua-devel.s390x kernel-devel patch
     ```
 
   * SLES (12, 12 SP1, 12 SP2)
     ```sh
-    zypper install wget tar gcc cmake make gcc-c++ lua51 lua51-devel kernel-default-devel
+    zypper install wget tar gcc cmake make gcc-c++ lua51 lua51-devel kernel-default-devel patch
     ```
 
   * Ubuntu (16.04, 16.10)
     ```sh
-    apt-get install wget tar gcc cmake g++ lua5.1 lua5.1-dev linux-headers
+    apt-get install wget tar gcc cmake g++ lua5.1 lua5.1-dev linux-headers patch
     ```
 
 _**Note:** For linux headers, multiple versions might be present, user can select latest version to install._
