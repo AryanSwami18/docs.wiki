@@ -33,7 +33,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 3. Ubuntu (16.04, 16.10)
   
     	sudo apt-get update
-        sudo apt-get install tar wget unzip curl maven openjdk-8-jdk openjdk-8-jre  git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant ant-junit.noarch 
+        sudo apt-get install tar wget unzip curl maven openjdk-8-jdk openjdk-8-jre git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant
 
 #### Get Gradle 2.13
 
