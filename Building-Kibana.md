@@ -1,7 +1,5 @@
 <!---PACKAGE:Kibana--->
-<!---DISTRO:RHEL 6.x:5.x--->
 <!---DISTRO:RHEL 7.x:5.x--->
-<!---DISTRO:SLES 11.x:5.x--->
 <!---DISTRO:SLES 12.x:5.x--->
 <!---DISTRO:Ubuntu 16.x:5.x--->
 
@@ -14,7 +12,7 @@ The instructions provided below specify the steps to build Kibana (5.2.0) on Lin
 
 ### Dependencies:
    - IBM SDK for Node.js 
-   - Elasticsearch (5.2 or later)
+   - [Elasticsearch](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) (5.2 or later)
    - Java 
 
 
@@ -113,3 +111,5 @@ The instructions provided below specify the steps to build Kibana (5.2.0) on Lin
     Open your browser and go to http://yourhost.com:5601 to make sure Kibana works.
 
 
+# References
+  * [Kibana](https://www.elastic.co/downloads/kibana)
