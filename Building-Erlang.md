@@ -11,7 +11,10 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *    Ubuntu 16.04/16.10 have `18.3`
 
-The instructions provided below specify the steps to build Erlang version 19.2 on Linux on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build Erlang version 19.2 on IBM z Systems for following distributions:
+*	RHEL (6.8, 7.1, 7.2, 7.3)
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2)
+*	Ubuntu (16.04, 16.10)
 
 
 _**General Notes:**_ 	 
@@ -23,27 +26,71 @@ _**General Notes:**_
                   
 ####1.1) Install the build dependencies
   
-  * RHEL 6.8 and RHEL 7.1/7.2/7.3
+  * RHEL 6.8
   ```
   sudo yum install java-1.7.1-ibm java-1.7.1-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel
   ```
+  
+  * RHEL (7.1,7.2,7.3)
+	
+    * With IBM JDK  
+      ```
+      sudo yum install java-1.7.1-ibm java-1.7.1-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel
+      ```
+	
+    * With OpenJDK 
+      ```
+      sudo yum install java-1.8.0-openjdk-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel
+      ```
 
-  * SLES 11-SP4
+  * SLES 11 SP4
   ```
   sudo zypper install java-1_7_0-ibm java-1_7_0-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
   ```
-
-  * SLES 12/12-SP1/12-SP2
-  ```
-  sudo zypper install java-1_7_1-ibm java-1_7_1-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
-  ```
   
-  * Ubuntu 16.04/16.10
-  ```
-  sudo apt-get update
-  sudo apt-get install wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk
-  ``` 
-	  
+  * SLES 12
+    
+    * With IBM JDK
+      ```bash
+      sudo zypper install java-1_7_1-ibm java-1_7_1-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
+      ```
+	
+    * With OpenJDK 
+      ```bash
+      sudo zypper install -y java-1_7_0-openjdk java-1_7_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
+      ```
+
+  * SLES (12 SP1,12 SP2)
+    
+    * With IBM JDK
+      ```bash
+      sudo zypper install java-1_7_1-ibm java-1_7_1-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
+      ```
+	
+    * With OpenJDK 
+      ```bash
+      sudo zypper install java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
+      ```
+
+  * Ubuntu (16.04, 16.10)
+    
+    * With IBM JDK
+	
+      ```bash
+      sudo apt-get update
+      sudo apt-get install wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev
+      ```
+		
+      Install IBM Java 8
+	
+      Download IBM Java 8 SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per the given link.
+
+    * With OpenJDK
+      ```bash
+      sudo apt-get update
+      sudo apt-get install wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk
+      ```
+  	  
 ####1.2) Move to a working directory with write permission to build Erlang
  
   ```
@@ -144,7 +191,7 @@ _**Note:**_ *Based on your timezone, Smoke tests could fail 2 test cases in `tim
   ts:run().
   ```
 
-  _**Note:**_ *ts:install(). installs the framework, and then ts:run(). runs all the test suites.*
+  _**Note:**_ *ts:install(). installs the framework, and then ts:run(). runs all the test suites. A "low_entropy" exception has been observed in crypto module tests when using latest version of OpenSSL in SLES 12 SP2. Try downgrading the OpenSSL version if such exception occurs.*
 
 ##References:
 https://www.erlang.org/
