@@ -30,7 +30,7 @@ _**General Notes:**_
 	
     SLES 12/12-SP1/12-SP2
     ```shell
-    sudo zypper install git subversion make gcc-c++ tar wget python-xml
+    sudo zypper install git subversion make gcc-c++ tar wget python-xml python-pyOpenSSL which
     ```
 
     Ubuntu 16.04/16.10
