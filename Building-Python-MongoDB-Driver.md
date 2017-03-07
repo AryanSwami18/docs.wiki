@@ -1,6 +1,9 @@
 # Building Python MongoDB Driver
 
-The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.4.0 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.4.0 on IBM z Systems for following distributions:
+* RHEL (6.8, 7.1, 7.2, 7.3)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10)
 
 _**General Notes:**_ 	
 
@@ -11,25 +14,33 @@ _**General Notes:**_
 ##Step 1: Building and Installing PyMongo
 ####1.1) Install dependencies
 
-   * RHEL 6.8/7.1/7.2/7.3
+   * RHEL 6.8
+
    ```shell
-   sudo yum install git openssl openssl-devel pyOpenSSL
+   sudo yum install git openssl openssl-devel pyOpenSSL python-devel python-setuptools python-setuptools-devel python-virtualenv
    ``` 
 
-   * SLES 11-SP4
+   * RHEL (7.1, 7.2, 7.3)
+
+   ```shell
+   sudo yum install git openssl openssl-devel pyOpenSSL  python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel python-devel
+
+   ``` 
+   * SLES 11 SP4
+
    ```shell
    sudo zypper install git python-xml python-openssl openssl-devel openssl
    ```
-   * SLES 12/12-SP1/12-SP2
+   * SLES (12, 12 SP1, 12 SP2)
+
    ```shell
-   sudo zypper install git python-xml
+   sudo zypper install git python-xml python-devel python-cffi openssl-devel libffi-devel
    ```
    
-   * Ubuntu 16.04/16.10
+   * Ubuntu (16.04, 16.10)
    ```shell
    sudo apt-get update
-   sudo apt-get install git openssl libssh-dev python python-openssl python-setuptools
-   sudo easy_install pip  
+   sudo apt-get install git openssl libssh-dev python python-openssl python-setuptools  
    ```
    
 ####1.2) Create a working directory with write permission to use as an installation workspace
@@ -47,13 +58,43 @@ _**General Notes:**_
    git checkout 3.4.0
    ```
 
-####1.4) Configure and install
+####1.4) Install pip 
+
+  *  RHEL 6.8
+	
+			curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
+			sudo /usr/local/bin/python2.7 /tmp/ez_setup.py   
+			sudo /usr/local/bin/easy_install pip  
+			sudo rm -f /usr/bin/pip
+			sudo ln -s /usr/local/bin/pip /usr/bin/pip		
+
+  *  RHEL (7.1, 7.2, 7.3)  and Ubuntu (16.04, 16.10)
+		
+			sudo easy_install pip
+
+  *  SLES 11 SP4
+		
+			curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
+			sudo /usr/local/bin/python2.7 /tmp/ez_setup.py
+			sudo /usr/local/bin/easy_install pip==1.2.1
+			sudo rm -f /usr/bin/pip
+			sudo ln -s /usr/local/bin/pip /usr/bin/pip	
+		
+  * SLES (12, 12 SP1, 12 SP2)
+       
+			cd /<source_root>/
+			rm -f ez_setup.py*
+			wget https://bootstrap.pypa.io/ez_setup.py && sudo python ez_setup.py	   
+			sudo easy_install pip==1.2.1
+	
+
+####1.5) Configure and install
 
    ```shell
    sudo python setup.py install
    ```
    
-####1.5) Execute test cases 
+####1.6) Execute test cases 
 
    Access to MongoDB Server is required to execute test cases.
  
@@ -79,13 +120,13 @@ _**General Notes:**_
   
    #### Install dependencies as follows
    
-   * RHEL 6.8/7.1/7.2/7.3
+   * RHEL (6.8, 7.1, 7.2, 7.3)
    
    ```shell
    sudo yum install tar xz wget zlib-devel
    ``` 
    
-   * SLES 11-SP4/12/12-SP1/12-SP2
+   * SLES (11 SP4, 12, 12 SP1, 12 SP2)
    
    ```shell
    sudo zypper install tar xz wget zlib-devel
@@ -107,7 +148,7 @@ _**General Notes:**_
    ```
 Re-run test cases as mentined above.
    
-####1.6) Verify installation 
+####1.7) Verify installation 
 
    ```shell
 	python
