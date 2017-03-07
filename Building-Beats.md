@@ -5,7 +5,10 @@
 
 # Building Beats
 
-Beats 5.0.0 can be built and tested on Linux on z Systems for RHEL 7.1/7.2 , SLES 12/12-SP1 and Ubuntu 16.04 by following these instructions.
+Beats 5.2.1 can be built and tested on IBM z Systems for following distributions:
+* RHEL (7.1, 7.2, 7.3 )
+* SLES (12, 12 SP1, 12 SP2) 
+* Ubuntu (16.04, 16.10 )
 
 _**General Notes:**_  
 
@@ -16,29 +19,29 @@ _**General Notes:**_
 
 ### Prerequisites 
  
-* Go 1.7.1 (RHEL 7.1/7.2 , SLES 12/12-SP1 and Ubuntu 16.04)
+* Go 1.7.1 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10))
 
        -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
 
-* Docker >=1.10.0 (RHEL 7.1/7.2 , SLES 12/12-SP1 ) 
+* Docker >=1.10.0 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) ) 
        
        -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
 
-* Python >=2.7.9 (RHEL 7.1/7.2 , SLES 12/12-SP1)
+* Python >=2.7.13 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2))
  
       -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
 
-* Docker-Compose >= 1.7.0  (RHEL 7.1/7.2 , SLES 12/12-SP1 and Ubuntu 16.04)
+* Docker-Compose >= 1.7.0  (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10))
 
       -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Docker-Compose).
  
 
 ### Step 1 : Install the Dependencies 
 
-* RHEL 7.1/7.2 
+* RHEL (7.1, 7.2, 7.3)
 
     ```
-    sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
+    sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools openssl openssl-devel pyOpenSSL
     ```
    * Install virtualenv for Python
    ``` 
@@ -46,10 +49,10 @@ _**General Notes:**_
    sudo pip install virtualenv 
    ````  
   
-* SLES 12/12-SP1
+* SLES (12, 12 SP1, 12 SP2)
 
     ```
-    sudo zypper install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
+    sudo zypper install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools git python-xml python-devel python-cffi openssl-devel libffi-devel
     ```
    * Install virtualenv for Python
    ``` 
@@ -57,11 +60,11 @@ _**General Notes:**_
    sudo pip install virtualenv 
    ````    
 
-* Ubuntu 16.04 
+* Ubuntu (16.04, 16.10)
 
     ```
     sudo apt-get update
-    sudo apt-get install -y git make wget tar gcc docker python python-setuptools libcap-dev libpcap0.8-dev
+    sudo apt-get install -y git make wget tar gcc docker python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python python-openssl 
     ```
    * Install virtualenv for Python
    ``` 
@@ -76,11 +79,50 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v5.0.0
+    git checkout v5.2.1
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
-Currently there are 4 Beats: filebeat, packetbeat, metricbeat and libbeat.
+Currently there are 5 Beats: filebeat, packetbeat, metricbeat, libbeat and heartbeat.
+
+##### Step 3.1 : Do following changes to compile heartbeat
+
+* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/gen.go`
+
+    ```diff
+    @@ -58,7 +58,7 @@ func genzsys() error {
+    switch {
+    case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
+           b = bytes.Replace(b, []byte("package ipv4\n"), []byte("// +build "+runtime.GOOS+"\n\npackage ipv4\n"), 1)
+    -   case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH         == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le"):
+    +   case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le" || runtime.GOARCH == "s390x"):
+                b = bytes.Replace(b, []byte("package ipv4\n"), []byte("//     +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv4\n"), 1)
+            }
+            b, err = format.Source(b)
+    ```
+	
+* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
+	
+	```diff
+	@@ -58,7 +58,7 @@ func genzsys() error {
+	switch {
+    case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
+           b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+"\n\npackage ipv6\n"), 1)
+	-  case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le"):
+	+  case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le" || runtime.GOARCH == "s390x"):
+                b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv6\n"), 1)
+        }
+        b, err = format.Source(b)
+	```
+
+* Create a file having structure definition for sysICMPFilter  using below commands
+
+    ```
+    sudo cp $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/zsys_linux_amd64.go $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/zsys_linux_s390x.go 
+    sudo cp $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/zsys_linux_amd64.go $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/zsys_linux_s390x.go 
+
+    ```
+
 To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
   ```
@@ -89,7 +131,7 @@ To compile, test and generate configuration files for a particular Beat use the 
     make unit-tests
     make system-tests
     make integration-tests
-    make update (only for filebeat, packetbeat, metricbeat)
+    make update (only for filebeat, packetbeat, metricbeat, heartbeat)
   ```
   _**Note:**_ libbeat is used as a base for developing customized Beats. Hence, ```make update``` cannot be executed for this beat.
 
@@ -117,4 +159,4 @@ For example, for Packetbeat:
   _**Note:**_ Above command cannot be used for libbeat.
   
 ###Reference:
-https://github.com/elastic/beats/blob/v5.0.0/CONTRIBUTING.md
+https://github.com/elastic/beats/blob/v5.2.1/CONTRIBUTING.md
