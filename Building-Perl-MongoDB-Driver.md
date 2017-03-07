@@ -1,54 +1,47 @@
 ### Building Perl MongoDB Driver
 
-The instructions provided below specify the steps to build Perl MongoDB Driver v1.6.0 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build Perl MongoDB Driver version 1.6.1 on IBM z Systems for following distributions:
 
+* RHEL (6.8, 7.1, 7.2, 7.3)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10)
 
-More information on Perl MongoDB Driver can be found on http://docs.mongodb.org/ecosystem/drivers/perl/ and the source code can be obtained from the Perl code repository, CPAN, at http://search.cpan.org/dist/MongoDB/.
-
-_**General Notes:**_
-
-* _This recipe provides the required Perl MongoDB Driver Linux on z Systems pre-requisites, a MongoDB Test script and directs the user to install a Perl module using tools from the Perl code repository CPAN.
-The guidelines to install the Perl module given here should work in most circumstances, but as details of a CPAN download are environment specific, the reader is referred to a documentation on the CPAN site (etc.) for further details._
-
-* _While implementing the steps given below please use a standard permission user unless otherwise specified._
-
-* _This recipe specifies that CPAN commands should be run as `sudo` to ensure sufficient privileges to install Perl modules. 
-Depending on the environment employed, it may be possible to run the CPAN commands as a standard user._
-
+_**General Notes:**_   
+* _When following the steps below please use a standard permission user unless otherwise specified ._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _At the time of writing recipe, Perl MongoDB version was 1.6.1._
 
-## Building Perl MongoDB Driver
 
-### Obtain pre-built dependencies
+##Step 1 : Building and Installing Perl MongoDB Driver
 
-1. Install the dependencies
+####1.1) Install the dependencies
 
-   RHEL 6.8/7.1/7.2/7.3
+   * RHEL (6.8, 7.1, 7.2, 7.3)
    ```shell
    sudo yum install -y make gcc tar zip perl perl-YAML cpan
    ```
 
-   SLES 11-SP4/12/12-SP1/12-SP2 (Note : On SLES CPAN is bundled with Perl)
+   * SLES (11 SP4, 12, 12-SP1, 12-SP2)
+  
+   (_Note : On SLES CPAN is bundled with Perl_)
    ```shell
    sudo zypper install -y make gcc tar zip perl perl-YAML
    ```
 
-   Ubuntu 16.04/16.10
+   * Ubuntu (16.04, 16.10)
    ```shell
    sudo apt-get install make gcc tar zip perl-modules-5.22 libyaml-perl libtest-yaml-perl
    ```
 
 
-### Dependency Build - Install latest CPAN (Optional)
+####1.2) Dependency Build - Install latest CPAN (version 2.16)
 
-Recommended - Update CPAN (Currently upgrade to  version 2.14) and also two modules to help the Build/Make process.
-
-   1. Check the version of CPAN that is installed.
+   * Check the version of CPAN that is installed.
       ```shell
       perl -MCPAN -le 'print "CPAN Version -> $CPAN::VERSION"'
       ```
 
-   2. Install the latest CPAN version - (The -fi flags force install to over-ride some failures).
+   * Install the latest CPAN version - (The -fi flags force install to over-ride some failures).
       ```shell
       sudo cpan -fi Bundle::CPAN
       ```
@@ -59,39 +52,38 @@ Recommended - Update CPAN (Currently upgrade to  version 2.14) and also two modu
      * _**Note:** Once the CPAN configuration is complete the installation of `Bundle::CPAN` will begin .  Depending on the software already installed, some Perl modules will likely need to be installed or updated. 
 	  CPAN will ask to follow sub-dependencies automatically, store data on the system permanently, and will report any test failures (etc.). A working system will generally be obtained by accepting the default answers offered but keeping a note of the errors reported is recommended as they might be useful in later testing._
 
-   3. Confirm the version of CPAN  has been updated correctly.
+   * Confirm the version of CPAN  has been updated correctly.
       ```shell
       perl -MCPAN -le 'print "CPAN Version -> $CPAN::VERSION"'
       ```
 
-   4. These two modules are bundled with the Perl install - It makes sense bring them up to the latest versions.
+   * These two modules are bundled with the Perl install - It makes sense bring them up to the latest versions.
       ```shell
       sudo cpan Config::AutoConf
       sudo cpan -fi Path::Tiny
 	```
 	_**Note:** At the time of writing `Path::Tiny` failed a test on RHEL7.1 - The '-fi' options help force an install._
 
-### Product Build - Perl MongoDB Driver
-   1. Install dependent modules 
+####1.3) Product Build - Perl MongoDB Driver
+   * Install dependent modules 
    
-    SLES 12/12-SP1/12-SP2
+    SLES (12, 12-SP1, 12-SP2)
       ```shell
 	  sudo cpan -fi Moo Moo::Role Authen::SCRAM::Client BSON::Decimal128 BSON::Types 
       ```
-	RHEL 7.1/7.2/7.3, SLES 11-SP4 and Ubuntu 16.04/16.10
+     RHEL (7.1, 7.2, 7.3)  SLES 11-SP4 and Ubuntu (16.04, 16.10)
 	  ```shell
 	  sudo cpan -fi BSON::Decimal128 BSON::Types   
 	  ```
-   2. Use CPAN to install MongoDB, (Respond to dialog questions as they occur by accepting the default)
+   * Install PerlMongoDB drivers (Respond to dialog questions as they occur by accepting the default)
    
-      RHEL 7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10
+      RHEL (7.1, 7.2, 7.3) SLES (11-SP4, 12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
 	  ```shell
       sudo cpan MongoDB
       ```
 	  
-	  RHEL 6.8        
-	  
-	Install PerlMongoDB drivers
+      RHEL 6.8        	  
+	
 	  ```
 	  sudo cpan -fi MongoDB      
 	  ```
@@ -101,7 +93,7 @@ Recommended - Update CPAN (Currently upgrade to  version 2.14) and also two modu
 
      * _**Note:** On completion more than 100 Perl modules may have been loaded into the CPAN build directory and installed on the system._
 
-### Post Installation  Testing
+## Step 2: Testing (Optional )
 
    This testing is based on information on https://metacpan.org/pod/distribution/MongoDB/lib/MongoDB/Tutorial.pod and demonstrates a MongoDB connection to a remote host.  A script (shown below) connects to the host and port (must be set to suit the target environment), and uses a database 'tutorial' and collection 'users' (which can also be edited). Information on MongoDB Installation is available at http://docs.mongodb.org/manual/installation/ .
 
@@ -113,32 +105,32 @@ Recommended - Update CPAN (Currently upgrade to  version 2.14) and also two modu
 
    To perform the MongoDB tests proceed as follows:-
 
-   1. Create a `/<source_root>/` directory (mentioned in a General Note above), and `cd` into it .
+   * Create a `/<source_root>/` directory (mentioned in a General Note above), and `cd` into it .
       ```shell
       mkdir /<source_root>/
       cd  /<source_root>/
       ```
 
-   2. Cut and paste the script (below) into a text file named `/<source_root>/test_MongoDB.pl`
+   * Cut and paste the script (below) into a text file named `/<source_root>/test_MongoDB.pl`
 
-   3. Modify the Perl variables $DBhost, $DBport, $DBname, and $DBcolletion to connect with the target MongoDB database, then save the file.
+   * Modify the Perl variables $DBhost, $DBport, $DBname, and $DBcolletion to connect with the target MongoDB database, then save the file.
 
-   4. Ensure execute permissions are set on the file so it can be run.
+   * Ensure execute permissions are set on the file so it can be run.
       ```shell
       chmod 755 /<source_root>/test_MongoDB.pl
       ```
 
-   5. Check the changes made to the Perl script are valid (Response should be `.../test_MongoDB.pl syntax OK`).
+   * Check the changes made to the Perl script are valid (Response should be `.../test_MongoDB.pl syntax OK`).
       ```shell
       perl -wc /<source_root>/test_MongoDB.pl
       ```
 
-   6. Run the script, and compare the results with those shown below.
+   * Run the script, and compare the results with those shown below.
       ```shell
       perl /<source_root>/test_MongoDB.pl
       ```
 
-   7. **OPTIONAL** Make any desired changes to the script and then remove the ` /<source_root>/` directory to tidy up.
+   * **OPTIONAL** Make any desired changes to the script and then remove the ` /<source_root>/` directory to tidy up.
       ```shell
       rm -rf  /<source_root>/
       ```
