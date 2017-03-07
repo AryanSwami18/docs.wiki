@@ -12,14 +12,17 @@ Below versions of Protobuf are available in respective distributions at the time
 *    Ubuntu 16.04 has `2.6.1`
 *    Ubuntu 16.10 has `3.0.0`
 
-The instructions provided below specify the steps to build Google Protobuf v3.1.0 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10. 
+The instructions provided below specify the steps to build Google Protobuf v3.2.0 on IBM z Systems for
+* RHEL (6.8, 7.1, 7.2, 7.3)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2) 
+* Ubuntu (16.04, 16.10) 
 
 _**General notes:**_ 
 
 * When following the steps below please use a standard permission user unless otherwise specified.  
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
-##Step 1: Building Protobuf 3.1.0
+##Step 1: Building Protobuf 3.2.0
 
 ####1.1) Install the build time dependencies
 
@@ -29,26 +32,26 @@ _**General notes:**_
     sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel bison flex  binutils-devel
     ```
 
-  * RHEL 7.1/7.2/7.3
+  * RHEL (7.1, 7.2, 7.3)
   ```shell
   sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel 
   ```
 
-  * SLES 11-SP4/12/12-SP1/12-SP2 
+  * SLES (11 SP4, 12, 12 SP1, 12 SP2) 
   ```shell
   sudo zypper install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
   ```
 
-  * Ubuntu 16.04/16.10
+  * Ubuntu (16.04, 16.10)
   ```shell
   sudo apt-get install tar wget autoconf libtool automake g++ make git bzip2 curl unzip zlib1g-dev
   ```
 
 You may already have these packages installed - just install any missing.
 
-####1.2) For RHEL 6.8 and SLES 11-SP4 you will need to build Gcc 4.8+ directly
+####1.2)For RHEL 6.8 and SLES 11 SP4 you will need to build Gcc 4.8+ directly
 
-  _**Note:** The gcc version available on the RHEL 6.8 and SLES 11-SP4 package repositories is too low level. It needs to be at least at version 4.8, so build and install gcc yourself by following these steps._
+  _**Note:** The gcc version available on the RHEL 6.8 and SLES 11 SP4 package repositories is too low level. It needs to be at least at version 4.8, so build and install gcc yourself by following these steps._
 	  
 * Download and extract gcc
 		
@@ -93,7 +96,7 @@ You may already have these packages installed - just install any missing.
   cd /<source_root>/
   git clone https://github.com/google/protobuf.git
   cd protobuf
-  git checkout v3.1.0
+  git checkout v3.2.0
   ```
 
 ####1.4) Generate and then run the configuration
@@ -118,7 +121,7 @@ You may already have these packages installed - just install any missing.
   export LD_LIBRARY_PATH=/usr/local/lib
   protoc --version
   ```
-  _**Note:** Protobuf should report version `libproto 3.1.0`_
+  _**Note:** Protobuf should report version `libproto 3.2.0`_
 
 ## References:
   https://developers.google.com/protocol-buffers/  
