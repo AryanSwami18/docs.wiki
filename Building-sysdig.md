@@ -1,7 +1,7 @@
 <!---PACKAGE:sysdig--->
-<!---DISTRO:SLES 12.x:0.14.0--->
-<!---DISTRO:RHEL 7.x:0.14.0--->
-<!---DISTRO:Ubuntu 16.x:0.14.0--->
+<!---DISTRO:SLES 12.x:0.15.0--->
+<!---DISTRO:RHEL 7.x:0.15.0--->
+<!---DISTRO:Ubuntu 16.x:0.15.0--->
 
 # Building sysdig
 
@@ -9,7 +9,7 @@ Below versions of sysdig are available in respective distributions at the time o
 * Ubuntu 16.04 has `0.8.0`
 * Ubuntu 16.10 has `0.9.0`
 
-The instructions provided below specify the steps to build sysdig version 0.14.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build sysdig version 0.15.0 on IBM z Systems for following distributions:
 *    RHEL (7.1, 7.2, 7.3)
 *    SLES (12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10)
@@ -40,20 +40,20 @@ _**Note:** For linux headers, multiple versions might be present, user can selec
 
 ####1.2) Download source code
   ```sh
-  cd  /<source_root>/
-  wget https://github.com/draios/sysdig/archive/0.14.0.tar.gz
-  tar -xvzf 0.14.0.tar.gz
-  cd sysdig-0.14.0
+  cd /<source_root>/
+  wget https://github.com/draios/sysdig/archive/0.15.0.tar.gz
+  tar -xvzf 0.15.0.tar.gz
+  cd sysdig-0.15.0
   mkdir build
   ```
 
 ####1.3) Configure sysdig
   ```sh
-  cd  /<source_root>/sysdig-0.14.0/build
+  cd /<source_root>/sysdig-0.15.0/build
   cmake -DUSE_BUNDLED_LUAJIT=OFF ..
   ```
 
-####1.4) Change file `/<source_root>/sysdig-0.14.0/build/driver/Makefile.dkms` to update the Kernel directory.
+####1.4) Change file `/<source_root>/sysdig-0.15.0/build/driver/Makefile.dkms` to update the Kernel directory.
 ```diff	
 @@ -2,7 +2,7 @@
  obj-m += sysdig-probe.o
@@ -82,14 +82,14 @@ _**Note:**_
 
 ####1.5) Build and Install sysdig
   ```sh
-  cd  /<source_root>/sysdig-0.14.0/build/
+  cd /<source_root>/sysdig-0.15.0/build/
   make
   make install
   ```
 
 ####1.6) Insert sysdig driver module
   ```sh
-  cd  /<source_root>/sysdig-0.14.0/build/driver/
+  cd /<source_root>/sysdig-0.15.0/build/driver/
   insmod sysdig-probe.ko
   ```
 
