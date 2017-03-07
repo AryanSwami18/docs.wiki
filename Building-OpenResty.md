@@ -106,6 +106,33 @@ _Note: For options prompted please select the default option._
  Type the following commands to build and install:
  
    ```
+ * SLES 12
+ 
+  ```diff
+  
+  @@ -1807,8 +1807,8 @@ clean:
+  platform: linux (linux)
+  cp -rp bundle/ build
+  cd build
+- export LIBPQ_LIB='/usr/lib64'
+- export LIBPQ_INC='/usr/include'
++ export LIBPQ_LIB='/usr/lib/postgresql93/lib64'
++ export LIBPQ_INC='/usr/include/pgsql'
+  cd lua-5.1.5
+  gmake linux
+  gmake install INSTALL_TOP=$OPENRESTY_BUILD_DIR/lua-root//usr/local/openresty/lua/
+  @@ -1836,7 +1836,7 @@ sh ./configure --prefix=/usr/local/openresty/nginx \
+       --add-module=../redis-nginx-module-0.3.7 \
+       --add-module=../rds-json-nginx-module-0.14 \
+       --add-module=../rds-csv-nginx-module-0.07 \
+-      --with-ld-opt='-Wl,-rpath,/usr/lib64' \
++      --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql93/lib64' \
+       --with-http_ssl_module
+  cd ../..
+  Type the following commands to build and install:
+
+ ```
+
 
  * SLES (12, 12 SP1, 12 SP2)
  
