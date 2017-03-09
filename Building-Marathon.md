@@ -50,7 +50,7 @@ Note: [Reference for sbt installation](http://www.scala-sbt.org/0.13/tutorial/Se
 
 * Install Apache Mesos
 
-    Apache Mesos installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
+    Apache Mesos installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos-0.28.x).
 
 ## Step 2: Build Marathon
 
