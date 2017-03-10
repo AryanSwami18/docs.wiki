@@ -21,7 +21,7 @@ sudo apt-get install -y build-essential protobuf-compiler python \
                      libjemalloc-dev wget m4 libssl-dev git
 ```
    
-### Step 2: Clone and build RethinkDB
+### Step 2: Clone and build RethinkDB (next is latest)
 ```
 cd \<source root\>
 git clone https://github.com/linux-on-ibm-z/rethinkdb.git --branch next-s390x
