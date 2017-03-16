@@ -157,7 +157,7 @@ After performing all the above steps, kubectl (binary will be found at `/<source
 
 ## Step 4: Building kube-dns (Optional)
 
-Build instructions for kube-dns can be found [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-kube-dns)
+Build instructions for kube-dns can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-kube-dns)
 
 ##References:
 http://kubernetes.io/
