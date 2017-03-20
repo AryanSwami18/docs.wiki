@@ -13,9 +13,9 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._  
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._  
 
-##Step 1: Building and installing Apache Kafka
+## Step 1: Building and installing Apache Kafka
 
-####1.1) Install dependencies
+#### 1.1) Install dependencies
 
   * RHEL 6.8
     ```bash
