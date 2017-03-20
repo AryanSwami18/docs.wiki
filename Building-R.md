@@ -1,9 +1,9 @@
 <!---PACKAGE:R--->
-<!---DISTRO:SLES 12:3.3.2--->
-<!---DISTRO:SLES 11:3.3.2--->
-<!---DISTRO:RHEL 7.1:3.3.2--->
-<!---DISTRO:RHEL 6.6:3.3.2--->
-<!---DISTRO:Ubuntu 16.x:3.3.2--->
+<!---DISTRO:SLES 12:3.3.3--->
+<!---DISTRO:SLES 11:3.3.3--->
+<!---DISTRO:RHEL 7.1:3.3.3--->
+<!---DISTRO:RHEL 6.6:3.3.3--->
+<!---DISTRO:Ubuntu 16.x:3.3.3--->
 
 # Building R
 
@@ -12,21 +12,24 @@ Below versions of R are available in respective distributions at the time of thi
 * Ubuntu 16.04 has `3.2.3`
 * Ubuntu 16.10 has `3.3.1`
 
-The instructions provided below specify the steps to build R 3.3.2 on IBM z Systems for RHEL 6.8 RHEL 7.1/7.2/7.3, SLES 11-SP4, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10:
+The instructions provided below specify the steps to build R version 3.3.3 on IBM z Systems for following distributions:
+*	RHEL (6.8, 7.1, 7.2, 7.3)
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2)
+*	Ubuntu (16.04, 16.10)
 
 _**General Notes:**_
-* _When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps low please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-##Step 1: Building and Installing R
-####1.1) Install dependencies
+## Step 1: Building and Installing R
+#### 1.1) Install dependencies
 
   * RHEL 6.8
     ```bash
     sudo yum install wget tar make rpm-build.s390x help2man  git ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo gcc-fortran libXt-devel  perl-Text-Unidecode.noarch java-1.8.0-ibm.s390x
     ```
 
-  * RHEL 7.1/7.2/7.3
+  * RHEL (7.1, 7.2, 7.3)  
     * With IBM JDK
       ```bash
       sudo yum install wget tar make rpm-build.s390x help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel  texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros texinfo gcc-gfortran libXt-devel perl-Text-Unidecode.noarch bzip2-devel pcre-devel java-1.7.1-ibm-devel.s390x  java-atk-wrapper.s390x javapackages-tools.noarch
@@ -37,7 +40,7 @@ _**General Notes:**_
       sudo yum install wget tar make rpm-build.s390x help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo gcc-gfortran libXt-devel java-1.7.0-openjdk-devel.s390x perl-Text-Unidecode.noarch bzip2-devel pcre-devel
       ```
 
-  * SLES 11-SP4
+  * SLES 11 SP4
     ```bash
     sudo zypper install wget tar help2man ncurses-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource java-1_7_0-ibm git php53-posix man-pages-posix glibc-locale
     sudo zypper install -y gcc45-fortran
@@ -47,7 +50,7 @@ _**General Notes:**_
     
     ```
 
-  * SLES 12/12-SP1/12-SP2
+  * SLES (12, 12 SP1, 12 SP2)  
     * With IBM JDK
       ```bash
       sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-1_7_1-ibm-devel
@@ -58,7 +61,7 @@ _**General Notes:**_
       sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-1.7.0-openjdk-devel.s390x
       ```
 
-  * Ubuntu 16.04/16.10
+  * Ubuntu (16.04, 16.10)  
     * With IBM JDK
       ```bash
       sudo apt-get update
@@ -75,7 +78,7 @@ _**General Notes:**_
       sudo apt-get install wget tar gcc g++ ratfor gfortran-4.7 gfortran-4.8 libx11-dev make r-base openjdk-8-jdk libcurl4-openssl-dev
       ```
 
-####1.2) Set environmental variables
+#### 1.2) Set environmental variables
 
   * Set `JAVA_HOME`
     * RHEL
@@ -84,7 +87,7 @@ _**General Notes:**_
       ```
 	  
     * SLES
-      ```
+      ```bash
       export JAVA_HOME=/usr/lib64/jvm/java
       ```
 
@@ -100,7 +103,7 @@ _**General Notes:**_
         export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
         ```
 
-  * Set other variables (for RHEL 6.8 and SLES 11-SP4)
+  * Set other variables (for RHEL 6.8 and SLES 11 SP4)
     ```bash
     export PATH=$HOME/packages/bin:$PATH
     export LD_LIBRARY_PATH=$HOME/packages/lib:$LD_LIBRARY_PATH
@@ -108,7 +111,7 @@ _**General Notes:**_
     export LDFLAGS="-L$HOME/packages/lib"
     ```
 
-####1.3) Install other dependencies (for RHEL 6.8 and SLES 11-SP4)
+#### 1.3) Install other dependencies (for RHEL 6.8 and SLES 11 SP4)
 
   * Build and install zlib
     ```bash
@@ -183,26 +186,26 @@ _**General Notes:**_
     sudo ldconfig
     ```
 
-####1.4) Download R source code
+#### 1.4) Download R source code
 
   ```bash
   cd /<source_root>/
-  wget https://cran.r-project.org/src/base/R-3/R-3.3.2.tar.gz
-  tar zxvf R-3.3.2.tar.gz
+  wget https://cran.r-project.org/src/base/R-3/R-3.3.3.tar.gz
+  tar zxvf R-3.3.3.tar.gz
   ```
 
-####1.5) Build and Install R
+#### 1.5) Build and Install R
 
   ```bash
-  cd /<source_root>/R-3.3.2
+  cd /<source_root>/R-3.3.3
   ./configure --with-x=no
   make
   sudo make install
   ```
 
-##Step 2: Testing(Optional)
+## Step 2: Testing(Optional)
 
-####2.1) Execute test cases
+#### 2.1) Execute test cases
 
   * For RHEL/SLES
     ```bash
@@ -217,11 +220,11 @@ _**General Notes:**_
     make check
     ```
 
-####2.2) Check for version of R-package installed
+#### 2.2) Check for version of R-package installed
 
   ```bash
   echo "sessionInfo()" | R --save
   ```
 
-##References
+## References
 https://www.r-project.org/
