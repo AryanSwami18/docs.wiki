@@ -5,7 +5,7 @@
 <!---DISTRO:RHEL 6.6:2.4--->
 <!---DISTRO:Ubuntu 16.x:2.4--->
 
-#Building Apache HTTP Server
+# Building Apache HTTP Server
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of this recipe creation:
 *    RHEL 6.8 has `2.2.15`
@@ -21,8 +21,8 @@ _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
-##Step 1: Building Apache HTTP Server
-####1.1) Install dependencies
+## Step 1: Building Apache HTTP Server
+#### 1.1) Install dependencies
 * RHEL 6.8 and RHEL 7.1/7.2/7.3
   ```sh
   sudo yum install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
@@ -44,7 +44,7 @@ _**General Notes:**_
   sudo apt-get install git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
   ```
   
-####1.2) Build Openssl 1.0.2 (SLES 11-SP4 Only)
+#### 1.2) Build Openssl 1.0.2 (SLES 11-SP4 Only)
 ```sh
 cd /<source_root>/
 wget ftp https://www.openssl.org/source/old/1.0.2/openssl-1.0.2i.tar.gz
@@ -56,7 +56,7 @@ sudo make install
 export PATH=/usr/local/ssl/bin:$PATH
 ```
 
-####1.3) Build Libtool (RHEL 6.8 andSLES 11-SP4 Only)
+#### 1.3) Build Libtool (RHEL 6.8 andSLES 11-SP4 Only)
 ```sh
 cd /<source_root>/
 wget http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz
@@ -69,7 +69,7 @@ sudo make install
 
 _**Note:** RHEL 6.8 and SLES 11-SP4 has an older version of libtool available. Apache HTTP Server needs a later version of libtool._
 
-####1.4) Extract Apache HTTP source code (and supporting packages)
+#### 1.4) Extract Apache HTTP source code (and supporting packages)
 ```sh
 cd /<source_root>/
 git clone https://github.com/apache/httpd.git 
@@ -79,7 +79,7 @@ cd /<source_root>/srclib
 git clone https://github.com/apache/apr.git
 ```
 
-####1.5) Build Apache Portable Runtime
+#### 1.5) Build Apache Portable Runtime
 ```sh
 cd /<source_root>/httpd/apr
 ./buildconf 
@@ -101,7 +101,7 @@ _**Note:** The apache2-utils binaries are created in `/<source_root>/httpd/suppo
 * check_forensic
 * httxt2dbm
 
-####1.6) Build and Install Apache HTTP Server
+#### 1.6) Build and Install Apache HTTP Server
 ```sh
 cd /<source_root>/httpd
 ./buildconf
@@ -112,15 +112,15 @@ sudo make install
 
 _**Note:** Skipping the `--prefix` results in Apache httpd being installed in the default location._
 
-##Step 2: Verification(Optional)
+## Step 2: Verification(Optional)
 
 _**Note:** All the following commands may require `sudo` depending on the `<build-location>` specified._
 
-####2.1) Update your configuration as necessary
+#### 2.1) Update your configuration as necessary
 
 To update configuration you may modify `<build-location>/conf/httpd.conf` file.
 
-####2.2) Verify the configuration and start the server
+#### 2.2) Verify the configuration and start the server
 ```sh
 <build-location>/bin/apachectl configtest
 <build-location>/bin/apachectl -k start
@@ -128,12 +128,12 @@ To update configuration you may modify `<build-location>/conf/httpd.conf` file.
 
 _**Note:** If `<build-location>` is the prefix you specified, ensure that in <build-location>/conf/httpd.conf file, values for `User` and `Group` fields are same as that of `<build-location>`. Else, it will display forbidden(403) error in the browser._  
     
-####2.3) Stop the webserver
+#### 2.3) Stop the webserver
 ```sh
 <build-location>/bin/apachectl -k stop
 ```
 
 _**Note:** `<build-location>` is the prefix you specified, if you didn't specify a prefix it should be installed to `/usr/local/apache2`._
 
-##References:
+## References:
 http://httpd.apache.org/
