@@ -34,9 +34,9 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-##Step 1: Building and Installing Ansible
+## Step 1: Building and Installing Ansible
 
-####1.1) Install dependencies  
+#### 1.1) Install dependencies  
 
 * RHEL (7.1, 7.2, 7.3)
   
@@ -47,14 +47,14 @@ _**General Notes:**_
         sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml
 
 		
-####1.2) Install Docker 1.10.0
+#### 1.2) Install Docker 1.10.0
 See instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.html)
 	
 * SLES (12 SP1, 12 SP2)
 		
 		sudo zypper install -y docker
 		
-####1.3) In order to install certain Python modules for Ansible later on, *pip* is required:
+#### 1.3) In order to install certain Python modules for Ansible later on, *pip* is required:
    
 * RHEL (7.1, 7.2, 7.3)
 	
@@ -70,20 +70,20 @@ See instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.
 		sudo python setup.py install
 		
 		
-####1.4) Clone the latest stable Ansible 2.2.1.0 GitHub source tree:
+#### 1.4) Clone the latest stable Ansible 2.2.1.0 GitHub source tree:
 
         cd /<source_root>/
         git clone https://github.com/ansible/ansible.git
         cd /<source_root>/ansible
         git checkout v2.2.1.0-1
 
-####1.5) Setup the environment and get Ansible modules:
+#### 1.5) Setup the environment and get Ansible modules:
 
         source ./hacking/env-setup
         git submodule update --init --recursive
         source ./hacking/env-setup -q
 
-####1.6) Ansible uses the following Python modules which need to be installed:
+#### 1.6) Ansible uses the following Python modules which need to be installed:
 
 * RHEL (7.1, 7.2, 7.3)
   
@@ -96,23 +96,24 @@ See instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.
 		tar zxf pyasn1-0.1.9.tar.gz
 		cd pyasn1-0.1.9/
 		sudo python setup.py install
-		cd /<source_root>/ansible    
+		cd /<source_root>/ansible
+		sudo python -m pip install -U pip (For SLES 12)
 		sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto boto3 botocore
     
-##Step 2: Installation
+## Step 2: Installation
 
-####2.1) Run this command
+#### 2.1) Run this command
 
         sudo make install
 
-##Step 3: Testing (Optional)
+## Step 3: Testing (Optional)
 
-####3.1) Install test pre-requisites
+#### 3.1) Install test pre-requisites
 
         cd /<source_root>/ansible
         sudo pip install -r ./lib/ansible/test-requirements.txt
     
-####3.2) Now run the following command in ansible/ main directory
+#### 3.2) Now run the following command in ansible/ main directory
 
         make tests 
 
