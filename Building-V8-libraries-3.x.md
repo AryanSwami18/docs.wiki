@@ -22,7 +22,7 @@ _**General Notes:**_
 
     For SLES 12/12-SP1
     ```shell
-    sudo zypper install git subversion make gcc-c++ tar wget python-xml
+    sudo zypper install git subversion make gcc-c++ tar wget python-xml python-pyOpenSSL
     ```
     
     For SLES 11
@@ -243,7 +243,7 @@ _**General Notes:**_
 
 6. Build V8 Library
     ```shell
-
+    export cc=gcc (only for Ubuntu 16.10)
     make s390x -j4
     ```
 7. Build V8 shared library
