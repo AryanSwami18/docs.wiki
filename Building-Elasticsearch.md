@@ -1,7 +1,7 @@
 <!---PACKAGE:Elasticsearch--->
-<!---DISTRO:SLES 12.x:2.4--->
-<!---DISTRO:RHEL 7.x:2.4--->
-<!---DISTRO:Ubuntu 16.x:2.4--->
+<!---DISTRO:SLES 12.x:5.2.x--->
+<!---DISTRO:RHEL 7.x:5.2.x--->
+<!---DISTRO:Ubuntu 16.x:5.2.x--->
 
 # Building Elasticsearch
 
@@ -9,7 +9,7 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 *    Ubuntu 16.04 has `1.7.3`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 5.2 on Linux on the IBM z Systems for 
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 5.2.1 on Linux on the IBM z Systems for 
 * RHEL (7.1,7.2,7.3)
 * SLES (12 SP1,12 SP2) 
 * Ubuntu (16.04 ,16.10)
@@ -28,7 +28,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
         
 2. SLES (12 SP1,12 SP2 )
   
-    	sudo zypper install java-1_8_0-openjdk java-1_8_0-openjdk-devel tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch 
+    	sudo zypper install java-1_8_0-openjdk java-1_8_0-openjdk-devel tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make
 
 3. Ubuntu (16.04, 16.10)
   
@@ -63,10 +63,10 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 1. Download Elasticsearch
 
 	```
-	cd /<source_root>/
+    cd /<source_root>/
     git clone https://github.com/elastic/elasticsearch
-	cd elasticsearch
-    git checkout v5.2.0
+    cd elasticsearch
+    git checkout v5.2.1
 	```
 	
 #### Build the package
@@ -83,7 +83,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 	cd /<source_root>/
 	git clone https://github.com/java-native-access/jna.git
 	cd jna
-        git checkout 4.3.0
+    git checkout 4.3.0
 	ant
 	```
 	
