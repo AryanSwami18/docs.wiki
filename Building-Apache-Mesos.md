@@ -17,14 +17,14 @@ _**General Notes:**_
 
 
 ## Step 1: Building and Installing Apache Mesos
-#####1.1) Install dependencies
+##### 1.1) Install dependencies
 * RHEL (7.1, 7.2, 7.3) 
 
     ```
      sudo yum install -y make git tar wget java-1.8.0-openjdk-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2
     ```
   
-    #####Set environment variables
+    ##### Set environment variables
     ```
     export JAVA_HOME=/usr/lib/jvm/java-1.8.0
     export PATH=/usr/lib/jvm/java-1.8.0/bin:$PATH
@@ -49,7 +49,7 @@ _**General Notes:**_
     ##### Set environment variables
     ```
     export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x/
-    export PATH=export PATH=/usr/lib/jvm/java-1.8.0-openjdk-s390x/bin:$PATH
+    export PATH=/usr/lib/jvm/java-1.8.0-openjdk-s390x/bin:$PATH
     ```
 
 *  Install Maven using the following steps (on RHEL and SLES only)
@@ -60,10 +60,10 @@ _**General Notes:**_
     tar zxvf apache-maven-3.3.9-bin.tar.gz
     export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH
     ```
-*  Hadoop and Docker are prerequisites for Apache Mesos test cases. 
-   Hadoop can be installed from this [link](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Hadoop-2.7.1).
+*  Docker is a prerequisite for Apache Mesos test cases. Instructions for installing Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). 
+   
 
-#####1.2) Download source code and apply patch as given below
+##### 1.2) Download source code and apply patch as given below
 ```
     cd /<source_root>/
     git clone https://github.com/linux-on-ibm-z/mesos
@@ -72,7 +72,7 @@ _**General Notes:**_
     wget https://reviews.apache.org/r/51053/diff/raw/ -O patch
     git apply patch
 ```      
-#####1.3) Apply patches (only on Ubuntu 16.10)
+##### 1.3) Apply patches (only on Ubuntu 16.10)
 ```
     wget https://reviews.apache.org/r/51324/diff/raw/ -O patch1
     git apply patch1
@@ -80,7 +80,7 @@ _**General Notes:**_
     git apply patch2
 ```
 
-#####1.4) Build and Install Apache Mesos
+##### 1.4) Build and Install Apache Mesos
 ```
     cd /<source_root>/mesos
     ./bootstrap
@@ -96,7 +96,7 @@ _**General Notes:**_
 _**NOTE:**_
 _Test cases need to be executed as root user._
 
-#####2.1)  Steps to prepare images required for Apache Mesos test cases
+##### 2.1)  Steps to prepare images required for Apache Mesos test cases
 
 Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-expect, mesosphere/inky, mesosphere/test-executor and tnachen/test-executor. Dockerfiles for each of these images is given below 
 
@@ -123,28 +123,29 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     ENTRYPOINT ["echo"]
     ```
 * Dockerfile for both the images **mesosphere/test-executor** and **tnachen/test-executor** 
+
     ```
-FROM s390x/debian
-RUN apt-get update
-RUN apt-get install -y wget tar git make libnss-myhostname
-WORKDIR /root
-RUN wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz
-RUN tar -xzf go1.7.1.linux-s390x.tar.gz
-ENV PATH $PATH:/root/go/bin
-ENV GOROOT /root/go
-ENV GOPATH /root
-ENV CC gcc
-RUN mkdir -p src/github.com/mesos/mesos-go
-WORKDIR /root/src
-RUN git clone https://github.com/tnachen/go-mesos.git github.com/mesos/mesos-go
-WORKDIR /root/src/github.com/mesos/mesos-go/examples/
-RUN go get github.com/tools/godep
-ENV PATH $PATH:/root/bin
-RUN godep restore && go install ./...
-RUN sed -i 's/RACE := -race//g' Makefile
-RUN sed -i 's/$(RACE)//g' Makefile
-RUN make
-RUN cp /root/src/github.com/mesos/mesos-go/examples/_output/executor /bin/test-executor
+    FROM s390x/debian
+    RUN apt-get update
+    RUN apt-get install -y wget tar git make libnss-myhostname
+    WORKDIR /root
+    RUN wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz
+    RUN tar -xzf go1.7.1.linux-s390x.tar.gz
+    ENV PATH $PATH:/root/go/bin
+    ENV GOROOT /root/go
+    ENV GOPATH /root
+    ENV CC gcc
+    RUN mkdir -p src/github.com/mesos/mesos-go
+    WORKDIR /root/src
+    RUN git clone https://github.com/tnachen/go-mesos.git github.com/mesos/mesos-go
+    WORKDIR /root/src/github.com/mesos/mesos-go/examples/
+    RUN go get github.com/tools/godep
+    ENV PATH $PATH:/root/bin
+    RUN godep restore && go install ./...
+    RUN sed -i 's/RACE := -race//g' Makefile
+    RUN sed -i 's/$(RACE)//g' Makefile
+    RUN make
+    RUN cp /root/src/github.com/mesos/mesos-go/examples/_output/executor /bin/test-executor
     ```
 
 * Command to create image from Dockerfile is
@@ -152,7 +153,7 @@ RUN cp /root/src/github.com/mesos/mesos-go/examples/_output/executor /bin/test-e
     docker build -t <name_of_image> .
     ```
 
-#####2.2) Modify docker_registry flag
+##### 2.2) Modify docker_registry flag
 In file ```/<source_root>/mesos/src/slave/flags.cpp```, docker_registry flag is by default set to local path ```/opt/docker/images```, where images are expected to be saved using docker save as given below. This flag can either be modified to any other local path or docker registry server URL as follows
 ```diff
 @@ -136,7 +136,7 @@ mesos::internal::slave::Flags::Flags()
@@ -175,7 +176,7 @@ docker save alpine >> /opt/docker/images/alpine.tar
 mkdir -p /opt/docker/images/mesosphere
 docker save mesosphere/inky >> /opt/docker/images/mesosphere/inky.tar
 ``` 
-#####2.3) Modify ```/<source_root>/mesos/src/tests/containerizer/rootfs.hpp``` file 
+##### 2.3) Modify ```/<source_root>/mesos/src/tests/containerizer/rootfs.hpp``` file 
 * RHEL (7.1, 7.2, 7.3) 
 
     ```diff
@@ -215,21 +216,21 @@ docker save mesosphere/inky >> /opt/docker/images/mesosphere/inky.tar
 * Ubuntu (16.04, 16.10)
 
     ```diff
-@@ -107,8 +107,8 @@ public:
-       "/bin/sh",
-       "/bin/sleep",
-       "/usr/bin/sh",
--      "/lib/x86_64-linux-gnu",
--      "/lib64/ld-linux-x86-64.so.2",
-+      "/lib",
-+      "/lib64/",
-       "/lib64/libc.so.6",
-       "/lib64/libdl.so.2",
-       "/lib64/libtinfo.so.5",
+    @@ -107,8 +107,8 @@ public:
+           "/bin/sh",
+           "/bin/sleep",
+           "/usr/bin/sh",
+    -      "/lib/x86_64-linux-gnu",
+    -      "/lib64/ld-linux-x86-64.so.2",
+    +      "/lib",
+    +      "/lib64/",
+           "/lib64/libc.so.6",
+           "/lib64/libdl.so.2",
+           "/lib64/libtinfo.so.5",
 
     ```
 
-#####2.4) Modify ```/<source_root>/mesos/src/tests/health_check_tests.cpp``` file (Only for RHEL 7.1, 7.2). This docker_registry flag should have same value as that used in section 2.2
+##### 2.4) Modify ```/<source_root>/mesos/src/tests/health_check_tests.cpp``` file (Only for RHEL 7.1, 7.2). This docker_registry flag should have same value as that used in section 2.2
 
 ```diff
 @@ -313,7 +313,7 @@ TEST_F(HealthCheckTest, ROOT_HealthyTaskWithContainerImage)
@@ -242,7 +243,7 @@ docker save mesosphere/inky >> /opt/docker/images/mesosphere/inky.tar
 
 ```
 
-#####2.5) Run test cases
+##### 2.5) Run test cases
 ```
 cd /<source_root>/mesos/build
 make check -k
@@ -281,20 +282,20 @@ _8. There are chances that ```CgroupsAnyHierarchyMemoryPressureTest.ROOT_Increas
 https://issues.apache.org/jira/browse/MESOS-3160_
 
 ## Step 3: Run Apache Mesos
-#####3.1) Start master
+##### 3.1) Start master
 ```
 cd /<source_root>/mesos/build
 sudo ./bin/mesos-master.sh --ip=<ip_address> --work_dir=/var/lib/mesos
 ```
 _**NOTE:**  Ensure work directory exists and has required permissions_
 
-#####3.2) Start slave
+##### 3.2) Start slave
 ```
 cd /<source_root>/mesos/build
 sudo ./bin/mesos-agent.sh --master=<ip_address>:5050 --work_dir=/var/lib/mesos
 ```
 
-#####3.3) Web UI
+##### 3.3) Web UI
 
 Open "http://\<ip_address\>:5050" in your browser.
 
