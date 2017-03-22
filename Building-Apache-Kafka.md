@@ -7,150 +7,149 @@
 
 # Building Apache Kafka
 
-The instructions provided below specify the steps to build Apache Kafka 0.10.1.0 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build Apache Kafka 0.10.2.0 on the IBM z Systems for following distributions:
 
-_**General Notes:**_ 	
-* _When following the steps below please use a standard permission user unless otherwise specified._  
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._  
+*	RHEL (6.8, 7.1, 7.2, 7.3)  
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
+*	Ubuntu (16.04, 16.10) 
+
+
+_**General Notes:**_  
+* _When following the steps below please use a standard permission user unless otherwise specified._
+
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+
 
 ## Step 1: Building and installing Apache Kafka
 
 #### 1.1) Install dependencies
 
   * RHEL 6.8
-    ```bash
-    sudo yum install git wget unzip java-1.7.1-ibm-devel
-    ```
-	
-  * RHEL 7.1/7.2/7.3
-	
-    * With IBM JDK  
-      ```bash
-      sudo yum install git wget unzip java-1.8.0-ibm-devel
-      ```
-	
-    * With OpenJDK 
-      ```bash
-      sudo yum install git wget unzip java-1.8.0-openjdk-devel
-      ```
+    With IBM SDK:
+		
+	sudo yum install -y git wget unzip  ibm-java-s390x-sdk.s390x
+
     
-  * SLES 11-SP4
-    ```bash
-    sudo zypper install git wget unzip java-1_7_0-ibm-devel java-1_7_0-ibm
-    ```
+	
+  * RHEL (7.1, 7.2, 7.3)
+	
+     With IBM JDK:  
+      
+        sudo yum install git wget unzip java-1.8.0-ibm-devel.s390x java-1.8.0-ibm.s390x
+      
+	
+     With OpenJDK 
+      
+        sudo yum install git wget unzip java-1.8.0-openjdk-
+      
+    
+  * SLES 11 SP4
+    
+        sudo zypper install git wget unzip java-1_7_1-ibm-devel java-1_7_1-ibm
+   
      
   * SLES 12
     
-    * With IBM JDK
-      ```bash
-      sudo zypper install git wget unzip java-1_7_1-ibm-devel
-      ```
+     With IBM JDK
+      
+        sudo zypper install git wget unzip java-1_7_1-ibm-devel
+     
 	
-    * With OpenJDK 
-      ```bash
-      sudo zypper install git wget unzip java-1_7_0-openjdk-devel
-      ```
+     With OpenJDK 
+      
+        sudo zypper install git wget unzip java-1_7_0-openjdk-devel
+      
     
-  * SLES 12-SP1/12-SP2
+  * SLES (12 SP1, 12 SP2)
     
-    * With IBM JDK
-      ```bash
-      sudo zypper install git wget unzip java-1_8_0-ibm-devel
-      ```
+     With IBM JDK
+      
+        sudo zypper install git wget unzip java-1_8_0-ibm-devel
+     
 	
-    * With OpenJDK 
-      ```bash
-      sudo zypper install git wget unzip java-1_8_0-openjdk-devel
-      ```
+     With OpenJDK 
+      
+         sudo zypper install git wget unzip java-1_8_0-openjdk-devel
+      
 
-  * Ubuntu 16.04/16.10
+  * Ubuntu (16.04, 16.10)
     
-    * With IBM JDK
+     With IBM JDK
 	
-      ```bash
-      sudo apt-get update
-      sudo apt-get install git wget unzip
-      ```
+      
+        sudo apt-get update
+        sudo apt-get -y install git wget unzip
+      
 		
       Install IBM Java 8
 	
       Download IBM Java 8 SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per the given link.
 
-    * With OpenJDK
-      ```bash
-      sudo apt-get update
-      sudo apt-get install git wget unzip openjdk-8-jdk
-      ```
+     With OpenJDK
+      
+        sudo apt-get update
+        sudo apt-get -y install git wget unzip openjdk-8-jdk
+     
+     **Note**: if there is no IBM java 8 in the repositories of the above distributions, download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+#### 1.2) Install Gradle
 
-####1.2) Install Gradle
+  
+    cd /<source_root>/
+    wget https://services.gradle.org/distributions/gradle-3.1-bin.zip
+    unzip gradle-3.1-bin.zip
+  
 
-  ```bash
-  cd /<source_root>/
-  wget https://services.gradle.org/distributions/gradle-3.1-bin.zip
-  unzip gradle-3.1-bin.zip
-  ```
+#### 1.3) Download the source code
 
-####1.3) Download the source code
+  
+    git clone https://github.com/apache/kafka
+    cd kafka
+    git checkout 0.10.2.0
+  
+#### 1.4) Update build parameters
 
-  ```bash
-  git clone https://github.com/apache/kafka
-  cd kafka
-  git checkout 0.10.1.0
-  ```
    
-####1.4) Set environment variables
+   Update file `./build.gradle`
 
-* Update `PATH` variable
-    ```bash
-    export PATH=$PATH:/<source_root>/gradle-3.1/bin
-    ```
-
-* Set the `JAVA_HOME`variable
-        
-  * RHEL
-    ```bash
-    export JAVA_HOME=/usr/lib/jvm/java
-    ```        
- 
-  * SLES
-    ```bash
-    export JAVA_HOME=/usr/lib64/jvm/java
-    ``` 
-
-  * Ubuntu
     
-	* With IBM JDK
-      ```bash
-      export JAVA_HOME=/<user_install_dir>/ibm/java
-      ```
-      _**Note:** Where `/<user_install_dir>/` is the location where IBM SKD is installed. Ideally the location is `/opt`._
-	 
-    * With OpenJDK
-      ```bash
-      export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
-      ```        
+    @@ -261,7 +261,7 @@ subprojects {
+
+      configure(scalaCompileOptions.forkOptions) {
+        memoryMaximumSize = '1g'
+      -      jvmArgs = ['-Xss2m'] + maxPermSizeArgs
+      +      jvmArgs = ['-Xss256m'] + maxPermSizeArgs
+       }
+    }
+   
+   
+#### 1.5) Set environment variables
+
+
+    export PATH=$PATH:/<source_root>/gradle-3.1/bin
+    export JAVA_HOME=<path to java>
+    export PATH=$JAVA_HOME/bin:$PATH
   
     
-####1.5) Setup Gradle and build the jar files
+#### 1.6) Setup Gradle and build the jar files
 
-  ```bash
-  gradle
-  gradle jar
-  ```
+  
+    gradle
+  	gradle jar
+ 
 
-##Step 2: Testing (Optional)
+## Step 2: Testing (Optional)
 
-  ```bash
-  gradle test
-  ```
+  
+    gradle test
+  
 
-_**Note:** Occasionally tests will fail, but re-running will normally resolve them._
+_**Note:** some test cases may fail, but they are not the IBM z Systems specific._
 
-##Step 3: Use the example scripts to run a single server (Optional)
+## Step 3: Use the example scripts to run a single server (Optional)
 
 Apache Kafka provides a quick-start guide, this has a simple example that is replicated below (with a small patch), head to [kafka.apache.org](https://kafka.apache.org/quickstart) for the guide.
 
-####3.1) Update the following files
+#### 3.1) Update the following files
 	
 * With IBM JDK
      
@@ -168,7 +167,7 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
      # If Cygwin is detected, classpath is converted to Windows format.
      ```
       
-  * Update `/<source_root>/kafka/zookeeper-server-start.sh` (**Only** for Ubuntu)
+  * Update `/<source_root>/kafka/bin/zookeeper-server-start.sh` (**Only** for Ubuntu)
 		
     ```diff
     @@ -29,7 +29,7 @@ if [ "x$KAFKA_HEAP_OPTS" = "x" ]; then
@@ -212,7 +211,7 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
   
 	```
 
-####3.2) Now launch the two single node servers
+#### 3.2) Now launch the two single node servers
 				
   ```bash
   bin/zookeeper-server-start.sh -daemon config/zookeeper.properties
@@ -221,7 +220,7 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
 		
 _**Note:** Both servers should start in the background, check the logs in `/<source_root>/kafka/logs/` for more information._
 		
-####3.3) Now create and list a simple test topic and messages file
+#### 3.3) Now create and list a simple test topic and messages file
 
   ```bash
   bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partition 1 --topic test
@@ -235,7 +234,7 @@ _**Note:** Both servers should start in the background, check the logs in `/<sou
   bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test < /tmp/msg.log
   ```
 
-####3.4) Run the consumer and check the results
+#### 3.4) Run the consumer and check the results
 
   And finally run a consumer to pull these messages back off the node
 
