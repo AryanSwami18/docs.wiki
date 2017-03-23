@@ -2,9 +2,13 @@
 
 Below versions of Zabbix agent are available in respective distributions at the time of this recipe creation:
 
-*    Ubuntu 16.04/16.10 have `2.4.7`
+*    Ubuntu (16.04, 16.10) has `2.4.7`
 
-The instructions provided below specify the steps to build Zabbix agent version 3.2.1 on the IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build Zabbix agent version 3.2.4 on IBM z Systems for following distributions:
+*    RHEL (6.8, 7.1, 7.2, 7.3)
+*    SLES (11 SP4, 12, 12 SP1, 12 SP2)
+*    Ubuntu (16.04, 16.10)
+ 
 
 _**General Notes:**_ 	 
 
@@ -13,67 +17,83 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 
-##Step 1: Install dependencies  
+## Step 1: Install dependencies  
 
 
-* RHEL 6.8, RHEL 7.1/7.2/7.3 
- ```shell
- sudo yum install tar wget make gcc     
- ``` 
+* RHEL (6.8, 7.1, 7.2, 7.3) 
+  ```shell
+  sudo yum install tar wget make gcc     
+  ``` 
 
-* SLES 11-SP4 and SLES 12/12-SP1/12-SP2
- ```shell   
- sudo zypper install tar wget make gcc    
- ```    
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
  
-* Ubuntu 16.04/16.10      
- ```shell
- sudo apt-get install tar wget make gcc
- ```  
+  ```shell   
+  sudo zypper install tar wget make gcc    
+  ```    
+ 
+* Ubuntu (16.04, 16.10)      
 
-##Step 2: Download and install Zabbix agent  
+  ```shell
+  sudo apt-get install tar wget make gcc
+  ```  
 
- ```shell
- cd /<source_root>/
- wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.1/zabbix-3.2.1.tar.gz/download
- tar -xvf download (for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10)
- tar -xvf zabbix-3.2.1.tar.gz (for SLES 11-SP4)
- cd /<source_root>/zabbix-3.2.1
- ./configure --enable-agent
- make
- sudo make install
- ```
+## Step 2: Download and install Zabbix agent  
+
+ * Download Zabbix agent
+
+    ```shell
+     cd /<source_root>/
+     wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.4/zabbix-3.2.4.tar.gz/download
+    ```
+
+    * RHEL (6.8, 7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
+
+      ```shell
+        tar -xvf download 
+      ```
+
+    * SLES 11 SP4
+
+      ```shell   
+        tar -xvf zabbix-3.2.4.tar.gz 
+      ```
+
+ * Install Zabbix agent
+
+    ```shell
+     cd /<source_root>/zabbix-3.2.4
+     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
+     make
+     sudo make install
+    ```
 
 
 
-##Step 3: Post installation steps	
+
+## Step 3: Post installation steps	
 
 * Create a 'zabbix' user required to start Zabbix agent daemon
- ```shell
- sudo /usr/sbin/groupadd zabbix
- sudo /usr/sbin/useradd -g zabbix zabbix
- ```
+ 
+    ```shell
+     sudo /usr/sbin/groupadd zabbix
+     sudo /usr/sbin/useradd -g zabbix zabbix
+    ```
 
 * Edit Zabbix agent configuration file `/usr/local/etc/zabbix_agentd.conf`
 
  * Enter Zabbix server IP address and Hostname in configuration file  
 
 * Start Zabbix agent  
- ```shell
- export PATH=$PATH:/usr/local/sbin/
- zabbix_agentd            
- ```	
-_**Note:**_  If you get an error " cannot open "/tmp/zabbix_agentd.log" ", change file permissions of Zabbix agent log file and start Zabbix agent again
-
-   ```shell
-   sudo chmod 766 /tmp/zabbix_agentd.log
-   ```
+    ```shell
+     export PATH=$PATH:/usr/local/sbin/
+    ```	
+_**Note:**_  If you get an error " cannot open "/tmp/zabbix_agentd.log" ", change file permissions of Zabbix agent log file using the command `sudo chmod 766 /tmp/zabbix_agentd.log` and start Zabbix agent again.
 
 * Verify the installed Zabbix agent version with the following command:
 
- ```shell
- zabbix_get -s <host_ip> -k "agent.version"
- ```
+    ```shell
+     zabbix_get -s <host_ip> -k "agent.version"
+    ```
    
 #### Reference:
 https://www.zabbix.com/documentation/3.2/manual/installation/ 
