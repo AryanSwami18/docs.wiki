@@ -12,20 +12,26 @@ _**General Notes:**_
 * _At the time of writing recipe, Perl MongoDB version was 1.6.1._
 
 
-##Step 1 : Building and Installing Perl MongoDB Driver
+## Step 1 : Building and Installing Perl MongoDB Driver
 
-####1.1) Install the dependencies
+#### 1.1) Install the dependencies
 
    * RHEL (6.8, 7.1, 7.2, 7.3)
    ```shell
    sudo yum install -y make gcc tar zip perl perl-YAML cpan
    ```
 
-   * SLES (11 SP4, 12, 12-SP1, 12-SP2)
+   * SLES (12, 12 SP1, 12 SP2)
   
    (_Note : On SLES CPAN is bundled with Perl_)
    ```shell
    sudo zypper install -y make gcc tar zip perl perl-YAML
+   ```
+   * SLES 11 SP4
+  
+   (_Note : On SLES CPAN is bundled with Perl_)
+   ```shell
+   sudo zypper install -y make gcc tar zip perl-YAML awk wget 
    ```
 
    * Ubuntu (16.04, 16.10)
@@ -33,8 +39,20 @@ _**General Notes:**_
    sudo apt-get install make gcc tar zip perl-modules-5.22 libyaml-perl libtest-yaml-perl
    ```
 
+#### 1.2) Install perl (SLES 11 SP4)
 
-####1.2) Dependency Build - Install latest CPAN (version 2.16)
+	cd /<source_root>
+    wget http://www.cpan.org/src/5.0/perl-5.24.1.tar.gz
+    tar -xvzf perl-5.24.1.tar.gz
+    cd /<source_root>/perl-5.24.1
+    ./Configure -des -Dprefix=$HOME/localperl
+    make && sudo make install
+    cd /usr/bin/
+    sudo rm -rf perl
+    sudo ln -s <source_root>/localperl/bin/perl5.24.1 perl
+	cd /<source_root>
+
+#### 1.3) Dependency Build - Install latest CPAN (version 2.16)
 
    * Check the version of CPAN that is installed.
       ```shell
@@ -61,23 +79,24 @@ _**General Notes:**_
       ```shell
       sudo cpan Config::AutoConf
       sudo cpan -fi Path::Tiny
-	```
-	_**Note:** At the time of writing `Path::Tiny` failed a test on RHEL7.1 - The '-fi' options help force an install._
+     ```
+	    * _**Note:** At the time of writing `Path::Tiny` failed a test on RHEL7.1 - The '-fi' options help force an install._
 
-####1.3) Product Build - Perl MongoDB Driver
+#### 1.4) Product Build - Perl MongoDB Driver
+
    * Install dependent modules 
    
-    SLES (12, 12-SP1, 12-SP2)
-      ```shell
-	  sudo cpan -fi Moo Moo::Role Authen::SCRAM::Client BSON::Decimal128 BSON::Types 
-      ```
+		SLES (12, 12 SP1, 12 SP2)
+		```shell
+		sudo cpan -fi Moo Moo::Role Authen::SCRAM::Client BSON::Decimal128 BSON::Types 
+		```
      RHEL (7.1, 7.2, 7.3)  SLES 11-SP4 and Ubuntu (16.04, 16.10)
 	  ```shell
 	  sudo cpan -fi BSON::Decimal128 BSON::Types   
 	  ```
    * Install PerlMongoDB drivers (Respond to dialog questions as they occur by accepting the default)
    
-      RHEL (7.1, 7.2, 7.3) SLES (11-SP4, 12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
+      RHEL (7.1, 7.2, 7.3) SLES (11 SP4, 12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
 	  ```shell
       sudo cpan MongoDB
       ```
