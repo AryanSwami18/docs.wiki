@@ -1,9 +1,9 @@
 <!---PACKAGE:OpenShift Origin--->
-<!---DISTRO:RHEL 7.x:1.3.2--->
+<!---DISTRO:RHEL 7.x:1.4.1--->
 
 # Building OpenShift Origin
 
-[OpenShift Origin V3](https://github.com/openshift/origin) is a distribution of Kubernetes optimized for continuous application development and multi-tenant deployment. The instructions provided below specify the steps to build OpenShift Origin 1.3.2 on IBM z Systems for following distributions:    
+[OpenShift Origin V3](https://github.com/openshift/origin) is a distribution of Kubernetes optimized for continuous application development and multi-tenant deployment. The instructions provided below specify the steps to build OpenShift Origin 1.4.1 on IBM z Systems for following distributions:    
 *	RHEL (7.1, 7.2, 7.3)
 
 ### _**General Notes:**_  
@@ -29,7 +29,7 @@ See instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-
 ### Step 4: Build OpenShift Origin by following steps 1 through 5
 See instructions [here](https://github.com/openshift/origin/blob/master/CONTRIBUTING.adoc#develop-locally-on-your-host) to develop locally on your host
 
-####In summary:
+#### In summary:
 ```
      export GOPATH=/<source_root>/go
      export PATH=$PATH:$GOPATH/bin
@@ -38,7 +38,7 @@ See instructions [here](https://github.com/openshift/origin/blob/master/CONTRIBU
      cd $GOPATH/src/github.com/openshift
      git clone https://github.com/openshift/origin.git  
      cd origin  
-     git checkout tags/v1.3.2 -b v1.3.2 
+     git checkout tags/v1.4.1 -b v1.4.1 
 
      cd $GOPATH/src/github.com/openshift/origin/vendor/golang.org/x/ # Replace sys package
      mv sys sys.bk
@@ -62,121 +62,105 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
     * `Makefile`, add s390x support:  
 
         ```diff
-        @@ -181,7 +181,7 @@ clean:
-         # Example:
-         #   make release
-         release: clean
-        -	OS_ONLY_BUILD_PLATFORMS="linux/amd64" hack/build-release.sh
-        +	OS_ONLY_BUILD_PLATFORMS="linux/s390x" hack/build-release.sh
-         	hack/build-images.sh
-         	hack/extract-release.sh
-         .PHONY: release
+		@@ -191,7 +191,7 @@ clean:		
+		# Example:
+		#   make release
+		release: clean
+		-	OS_ONLY_BUILD_PLATFORMS="linux/amd64" hack/build-release.sh
+		+	OS_ONLY_BUILD_PLATFORMS="linux/s390x" hack/build-release.sh
+			hack/build-images.sh
+			hack/extract-release.sh
+		.PHONY: release
+		@@ -250,7 +250,7 @@ install-travis:
+		# Example:
+		#   make build-rpms
+		build-rpms:
+		-	BUILD_TESTS=$(BUILD_TESTS) OS_ONLY_BUILD_PLATFORMS='linux/amd64' hack/build-rpm-release.sh
+		+	BUILD_TESTS=$(BUILD_TESTS) OS_ONLY_BUILD_PLATFORMS='linux/s390x' hack/build-rpm-release.sh
+		.PHONY: build-rpms
         ```
 
     * `hack/build-images.sh`, add s390x support:  
 
         ```diff
-        @@ -12,7 +12,7 @@ source "${OS_ROOT}/contrib/node/install-sdn.sh"
+		@@ -12,7 +12,7 @@ source "${OS_ROOT}/contrib/node/install-sdn.sh"
  
-         if [[ "${OS_RELEASE:-}" == "n" ]]; then
-           # Use local binaries
-        -  imagedir="${OS_OUTPUT_BINPATH}/linux/amd64"
-        +  imagedir="${OS_OUTPUT_BINPATH}/linux/s390x"
-           # identical to build-cross.sh
-           os::build::os_version_vars
-           OS_RELEASE_COMMIT="${OS_GIT_SHORT_VERSION}"
-        @@ -31,7 +31,7 @@ else
-           fi
-         
-           # Extract the release achives to a staging area.
-        -  os::build::detect_local_release_tars "linux-64bit"
-        +  os::build::detect_local_release_tars "linux-s390x"
+		if [[ "${OS_RELEASE:-}" == "n" ]]; then
+		# Use local binaries
+		-  imagedir="${OS_OUTPUT_BINPATH}/linux/amd64"
+		+  imagedir="${OS_OUTPUT_BINPATH}/linux/s390x"
+		# identical to build-cross.sh
+		os::build::os_version_vars
+		OS_RELEASE_COMMIT="${OS_GIT_VERSION//+/-}"
+		@@ -31,7 +31,7 @@ else
+		fi
  
-           echo "Building images from release tars for commit ${OS_RELEASE_COMMIT}:"
-           echo " primary: $(basename ${OS_PRIMARY_RELEASE_TAR})"
+		# Extract the release achives to a staging area.
+		-  os::build::detect_local_release_tars "linux-64bit"
+		+  os::build::detect_local_release_tars "linux-s390x"
+ 
+		echo "Building images from release tars for commit ${OS_RELEASE_COMMIT}:"
+		echo " primary: $(basename ${OS_PRIMARY_RELEASE_TAR})"
         ```
 
     * `hack/common.sh`, change some variables and add s390x support:
         ```diff
-        @@ -15,7 +15,7 @@ readonly OS_OUTPUT_PKGDIR="${OS_OUTPUT}/pkgdir"
-         readonly OS_GO_PACKAGE=github.com/openshift/origin
+		@@ -42,7 +42,7 @@ readonly OS_SCRATCH_IMAGE_COMPILE_TARGETS=(
+		readonly OS_IMAGE_COMPILE_BINARIES=("${OS_SCRATCH_IMAGE_COMPILE_TARGETS[@]##*/}" "${OS_IMAGE_COMPILE_TARGETS[@]##*/}")
  
-         readonly OS_IMAGE_COMPILE_PLATFORMS=(
-        -  linux/amd64
-        +  linux/s390x
-         )
-         readonly OS_IMAGE_COMPILE_TARGETS=(
-           images/pod
-        @@ -34,6 +34,7 @@ readonly OS_CROSS_COMPILE_PLATFORMS=(
-           darwin/amd64
-           windows/amd64
-           linux/386
-        +  linux/s390x
-         )
-         readonly OS_CROSS_COMPILE_TARGETS=(
-           cmd/openshift
-        @@ -442,15 +449,19 @@ function os::build::place_bins() {
-                 elif [[ $platform == "linux/386" ]]; then
-                   platform="linux/32bit" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_tar "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
-                 elif [[ $platform == "linux/amd64" ]]; then
-        -          platform="linux/64bit" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_tar "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
-        -          platform="linux/64bit" OS_RELEASE_ARCHIVE="openshift-origin-server" os::build::archive_tar "${OS_BINARY_RELEASE_SERVER_LINUX[@]}"
-        +	  platform="linux/amd64" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_tar "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
-        +	elif [[ $platform == "linux/s390x" ]]; then 
-        +	 platform="linux/s390x" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_tar         "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
-        +	 platform="linux/s390x" OS_RELEASE_ARCHIVE="openshift-origin-server" os::build::archive_tar         "${OS_BINARY_RELEASE_SERVER_LINUX[@]}"
-                 else
-                   echo "++ ERROR: No release type defined for $platform"
-                 fi
-               else
-        -        if [[ $platform == "linux/amd64" ]]; then
-        -          platform="linux/64bit" os::build::archive_tar "./*"
-        +        if [[ $platform == "linux/s390x" ]]; then
-        +          platform="linux/s390x" os::build::archive_tar "./*"
-                 else
-                   echo "++ ERROR: No release type defined for $platform"
-                 fi
-               fi
-        ```
-
-    * `images/router/haproxy/reload-haproxy`, switch to `/usr/local/sbin/haproxy` for the customized haproxy installation.
-        ```diff
-        @@ -81,7 +81,7 @@ if [ -n "$old_pids" ]; then
-             fi
-           fi
- 
-        -  /usr/sbin/haproxy -f $config_file -p $pid_file -sf $old_pids
-        +  /usr/local/sbin/haproxy -f $config_file -p $pid_file -sf $old_pids
-           reload_status=$?
- 
-           if [[ "$installed_iptables" == 1 ]]; then
-        @@ -108,7 +108,7 @@ if [ -n "$old_pids" ]; then
-             fi
-           fi
-         else
-        -  /usr/sbin/haproxy -f $config_file -p $pid_file
-        +  /usr/local/sbin/haproxy -f $config_file -p $pid_file -sf $old_pids 
-           reload_status=$?
-         fi
+		OS_CROSS_COMPILE_PLATFORMS=(
+		-  linux/amd64
+		+  linux/s390x
+		darwin/amd64
+		windows/amd64
+		linux/386
+		@@ -144,6 +144,8 @@ function os::build::host_platform_friendly() {
+			echo "linux-32bit"
+		elif [[ $platform == "linux/amd64" ]]; then
+			echo "linux-64bit"
+		+  elif [[ $platform == "linux/s390x" ]]; then
+		+    echo "linux-s390x"
+		else
+			echo "$(go env GOHOSTOS)-$(go env GOHOSTARCH)"
+		fi
+		@@ -465,6 +467,9 @@ function os::build::place_bins() {
+				elif [[ $platform == "linux/amd64" ]]; then
+				platform="linux/64bit" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_tar "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
+				platform="linux/64bit" OS_RELEASE_ARCHIVE="openshift-origin-server" os::build::archive_tar "${OS_BINARY_RELEASE_SERVER_LINUX[@]}"
+		+        elif [[ $platform == "linux/s390x" ]]; then
+		+          platform="linux/s390x" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_tar "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
+		+          platform="linux/s390x" OS_RELEASE_ARCHIVE="openshift-origin-server" os::build::archive_tar "${OS_BINARY_RELEASE_SERVER_LINUX[@]}"
+				elif [[ $platform == "linux/ppc64le" ]]; then
+				platform="linux/ppc64le" OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive_tar "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
+				platform="linux/ppc64le" OS_RELEASE_ARCHIVE="openshift-origin-server" os::build::archive_tar "${OS_BINARY_RELEASE_SERVER_LINUX[@]}"
+		@@ -476,6 +481,8 @@ function os::build::place_bins() {
+				platform="linux/64bit" os::build::archive_tar "./*"
+				elif [[ $platform == "linux/ppc64le" ]]; then
+				platform="linux/ppc64le" os::build::archive_tar "./*"
+		+        elif [[ $platform == "linux/s390x" ]]; then
+		+          platform="linux/s390x" os::build::archive_tar "./*"
+				else
+				echo "++ ERROR: No release type defined for $platform"
+				fi
         ```
 
     * `images/router/haproxy/conf/haproxy-config.template`:
 
         ```diff
-        @@ -69,9 +69,11 @@ defaults
-         {{ end }}
+		@@ -76,9 +76,11 @@ defaults
+		{{end}}
  
-         {{ if (gt .StatsPort 0) }}
-        -listen stats :{{.StatsPort}}
-        +listen stats
-        +   bind :{{.StatsPort}}
-         {{ else }}
-        -listen stats :1936
-        +listen stats
-        +    bind :1936
-         {{ end }}
-             mode http
-             # Health check monitoring uri.
+		{{ if (gt .StatsPort 0) }}
+		-listen stats :{{.StatsPort}}
+		+listen stats
+		+   bind :{{.StatsPort}}
+		{{ else }}
+		-listen stats :1936
+		+listen stats
+		+   bind :1936
+		{{ end }}
+			mode http
+			# Health check monitoring uri.
         ```
 
   - The docker files need to be changed: 
@@ -184,133 +168,130 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
     * `images/base/Dockerfile`, all images should be based on our rhel7 base, so package installation should follow the rhel flavor, e.g., `yum install`:  
 
         ```diff
-        @@ -4,14 +4,20 @@
-         #
-         # The standard name for this image is openshift/origin-base
-         #
-        -FROM centos:centos7
-        +FROM <RHEL-base-image>
+		@@ -4,10 +4,11 @@
+		#
+		# The standard name for this image is openshift/origin-base
+		#
+		-FROM centos:centos7
+		+FROM <RHEL-base-image>
  
-        -RUN INSTALL_PKGS="which git tar wget hostname sysvinit-tools util-linux bsdtar epel-release \
-        -      socat ethtool device-mapper iptables tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
-
-        +RUN INSTALL_PKGS="which git tar wget hostname sysvinit-tools util-linux bsdtar \
-        +     socat ethtool tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
-              yum install -y $INSTALL_PKGS && \
-              rpm -V $INSTALL_PKGS && \
-              yum clean all && \
-              mkdir -p /var/lib/origin
+		-RUN INSTALL_PKGS="which git tar wget hostname sysvinit-tools util-linux bsdtar epel-release \
+		-      socat ethtool device-mapper iptables tree findutils nmap-ncat e2fsprogs xfsprogs lsof" && \
+		+RUN INSTALL_PKGS="which git tar wget hostname sysvinit-tools util-linux bsdtar \
+		+      socat ethtool tree findutils iptables device-mapper-persistent-data nmap-ncat e2fsprogs xfsprogs lsof" && \
+		+    yum remove -y findutils && \
+			yum install -y $INSTALL_PKGS && \
+			rpm -V $INSTALL_PKGS && \
+			yum clean all && \
         ```
 	_**Note:** `<RHEL-base-image>`- RHEL base image for required distribution i.e RHEL (7.1, 7.2, 7.3)._
 	
     * `images/builder/docker/custom-docker-builder/Dockerfile`, add scripts for docker installation on s390x:
 
         ```diff
-        @@ -16,10 +16,16 @@
-        #
-        FROM openshift/origin-base
-
-        -RUN INSTALL_PKGS="gettext automake make docker" && \
-        +RUN INSTALL_PKGS="gettext automake make" && \
-              yum install -y $INSTALL_PKGS && \
-              rpm -V $INSTALL_PKGS && \
-              yum clean all
-        
-        +# Install docker
-        +RUN mkdir /docker && cd /docker && \
-        +    wget ftp://ftp.unicamp.br/pub/linuxpatch/s390x/redhat/rhel7.1/docker/docker-1.12.1-rhel7.1-20161012.tar.gz && \
-        +    tar -xvzf docker-1.12.1-rhel7.1-20161012.tar.gz && cp docker-1.12.1-rhel7.1-20161012/docker /usr/bin
-
-        LABEL io.k8s.display-name="OpenShift Origin Custom Builder Example" \
-       io.k8s.description="This is an example of a custom builder for use with OpenShift Origin."
-
+		@@ -16,11 +16,16 @@
+		#
+		FROM openshift/origin-base
+ 
+		-RUN INSTALL_PKGS="gettext automake make docker" && \
+		+RUN INSTALL_PKGS="gettext automake make" && \
+			yum install -y $INSTALL_PKGS && \
+			rpm -V $INSTALL_PKGS && \
+			yum clean all
+ 
+		+# Install docker
+		+RUN mkdir /docker && cd /docker && \
+		+    wget ftp://ftp.unicamp.br/pub/linuxpatch/s390x/redhat/rhel7.1/docker/docker-1.12.1-rhel7.1-20161012.tar.gz && \
+		+    tar -xvzf docker-1.12.1-rhel7.1-20161012.tar.gz && cp docker-1.12.1-rhel7.1-20161012/docker /usr/bin
+		+
+		LABEL io.k8s.display-name="OpenShift Origin Custom Builder Example" \
+			io.k8s.description="This is an example of a custom builder for use with OpenShift Origin."
+		ENV HOME=/root
         ```
 	    _**Note:** Download Docker binaries with version 1.10.0 or higher for required RHEL distributions from [here](ftp://ftp.unicamp.br/pub/linuxpatch/s390x/redhat/). For RHEL 7.3,either of the Docker binaries i.e RHEL 7.1 or RHEL 7.2 may be used due to backward compatibility._
 		
     * `images/ipfailover/keepalived/Dockerfile`, add build steps to install keepalive on s390x.
         ```diff  
-        @@ -5,10 +5,17 @@
-         #
-         FROM openshift/origin
+		@@ -5,10 +5,17 @@
+		#
+		FROM openshift/origin
  
-        -RUN INSTALL_PKGS="kmod keepalived iproute psmisc nmap-ncat net-tools" && \
-        +RUN INSTALL_PKGS="kmod iproute psmisc nmap-ncat net-tools wget tar git gcc openssl-devel make" && \
-             yum install -y $INSTALL_PKGS && \
-             rpm -V $INSTALL_PKGS && \
-             yum clean all
-        +
-        +# Build and install keepalived
-        +RUN git clone https://github.com/acassen/keepalived.git && \
-        +    cd keepalived && \
-        +    git checkout v1.2.13 && \
-        +    ./configure && make && make install
-        +
-         COPY . /var/lib/ipfailover/keepalived/
-         
-         LABEL io.k8s.display-name="OpenShift Origin IP Failover" \
+		-RUN INSTALL_PKGS="kmod keepalived iproute psmisc nmap-ncat net-tools" && \
+		+RUN INSTALL_PKGS="kmod iproute psmisc nmap-ncat net-tools wget tar git gcc openssl-devel make" && \
+			yum install -y $INSTALL_PKGS && \
+			rpm -V $INSTALL_PKGS && \
+			yum clean all
+		+
+		+# Build and install keepalived
+		+RUN git clone https://github.com/acassen/keepalived.git && \
+		+    cd keepalived && \
+		+    git checkout v1.2.13 && \
+		+    ./configure && make && make install
+		+
+		COPY . /var/lib/ipfailover/keepalived/
+ 
+		LABEL io.k8s.display-name="OpenShift Origin IP Failover" \
         ```
 
     * `images/node/Dockerfile`, add scripts for openvswitch installation on s390x.
         ```diff
-        @@ -16,16 +16,23 @@ COPY lib/systemd/system/docker.service.d/docker-sdn-ovs.conf /usr/lib/systemd/sy
-        COPY scripts/* /usr/local/bin/
+		@@ -17,16 +17,21 @@ COPY conf/openshift-sdn-ovs.conf /usr/lib/systemd/system/origin-node.service.d/
+		COPY scripts/* /usr/local/bin/
  
-        RUN curl -L -o /etc/yum.repos.d/origin-next-epel-7.repo https://copr.fedoraproject.org/coprs/maxamillion/origin-next/repo/epel-7/maxamillion-origin-next-epel-7.repo && \
-        -    INSTALL_PKGS="libmnl libnetfilter_conntrack openvswitch \
-        -      libnfnetlink iptables iproute bridge-utils procps-ng ethtool socat openssl \
-        +    INSTALL_PKGS="wget tar make gcc openssl python perl libmnl libnetfilter_conntrack \
-        +      libnfnetlink iptables iproute bridge-utils procps-ng ethtool socat openssl \
-               binutils xz kmod-libs kmod sysvinit-tools device-mapper-libs dbus \
-        -      ceph-common iscsi-initiator-utils" && \
-        +      iscsi-initiator-utils" && \
-              yum install -y $INSTALL_PKGS && \
-              rpm -V $INSTALL_PKGS && \
-              yum clean all && \
-              mkdir -p /usr/lib/systemd/system/origin-node.service.d /usr/lib/systemd/system/docker.service.d && \
-              chmod +x /usr/local/bin/* /usr/bin/openshift-*
+		RUN curl -L -o /etc/yum.repos.d/origin-next-epel-7.repo https://copr.fedoraproject.org/coprs/maxamillion/origin-next/repo/epel-7/maxamillion-origin-next-epel-7.repo && \
+		-    INSTALL_PKGS="libmnl libnetfilter_conntrack openvswitch \
+		+    INSTALL_PKGS="wget tar make gcc openssl python perl libmnl libnetfilter_conntrack \
+			libnfnetlink iptables iproute bridge-utils procps-ng ethtool socat openssl \
+			binutils xz kmod-libs kmod sysvinit-tools device-mapper-libs dbus \
+		-      ceph-common iscsi-initiator-utils" && \
+		+      iscsi-initiator-utils" && \
+			yum install -y $INSTALL_PKGS && \
+			rpm -V $INSTALL_PKGS && \
+			yum clean all && \
+			mkdir -p /usr/lib/systemd/system/origin-node.service.d /usr/lib/systemd/system/docker.service.d && \
+			chmod +x /usr/local/bin/* /usr/bin/openshift-* /opt/cni/bin/*
  
-        +RUN mkdir openvswitch && cd ./openvswitch
-        +RUN wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz
-        +RUN tar -xvf openvswitch-2.4.0.tar.gz
-        +RUN cd openvswitch-2.4.0/ && ./configure && make && make install
-        +
-        LABEL io.k8s.display-name="OpenShift Origin Node" \
-        io.k8s.description="This is a component of OpenShift Origin and contains the software for individual nodes when using SDN."
-       VOLUME /etc/origin/node
+		+RUN mkdir openvswitch && cd ./openvswitch
+		+RUN wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz
+		+RUN tar -xvf openvswitch-2.4.0.tar.gz
+		+RUN cd openvswitch-2.4.0/ && ./configure && make && make install
+		+
+		LABEL io.k8s.display-name="OpenShift Origin Node" \
+			io.k8s.description="This is a component of OpenShift Origin and contains the software for individual nodes when using SDN."
+		VOLUME /etc/origin/node
         ```
 
     * `images/openvswitch/Dockerfile`, add scripts for openvswitch installation on s390x.
         ```diff
-        @@ -7,15 +7,30 @@ FROM openshift/origin-base
+		@@ -7,15 +7,23 @@ FROM openshift/origin-base
  
-        COPY scripts/* /usr/local/bin/
+		COPY scripts/* /usr/local/bin/
  
-        -RUN curl -L -o /etc/yum.repos.d/origin-next-epel-7.repo https://copr.fedoraproject.org/coprs/maxamillion/origin-next/repo/epel-7/maxamillion-origin-next-epel-7.repo && \
-        -    INSTALL_PKGS="openvswitch" && \
-        -    yum install -y $INSTALL_PKGS && \
-        -    rpm -V $INSTALL_PKGS && \
-        -    yum clean all && \
-        +
-        +RUN yum install -y wget tar make gcc openssl python perl && yum clean all 
-        +
-        +# Install openvswitch from the source
-        +RUN mkdir openvswitch && cd ./openvswitch && \
-        +    wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz && \
-        +    tar -xvf openvswitch-2.4.0.tar.gz && \
-        +    cd openvswitch-2.4.0/ && ./configure && make && make install
-        +
-        +RUN    yum clean all && \
-             chmod +x /usr/local/bin/*
+		-RUN curl -L -o /etc/yum.repos.d/origin-next-epel-7.repo https://copr.fedoraproject.org/coprs/maxamillion/origin-next/repo/epel-7/maxamillion-origin-next-epel-7.repo && \
+		-    INSTALL_PKGS="openvswitch" && \
+		-    yum install -y $INSTALL_PKGS && \
+		-    rpm -V $INSTALL_PKGS && \
+		-    yum clean all && \
+		+RUN yum install -y wget tar make gcc openssl python perl && yum clean all 
+		+
+		+# Install openvswitch from the source
+		+RUN mkdir openvswitch && cd ./openvswitch && \
+		+    wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz && \
+		+    tar -xvf openvswitch-2.4.0.tar.gz && \
+		+    cd openvswitch-2.4.0/ && ./configure && make && make install
+		+
+		+RUN    yum clean all && \
+			chmod +x /usr/local/bin/*
  
-        LABEL io.k8s.display-name="OpenShift Origin OpenVSwitch Daemon" \
-       io.k8s.description="This is a component of OpenShift Origin and runs an OpenVSwitch daemon process."
-        VOLUME /etc/openswitch
-        ENV HOME /root
-        +
-        +ADD  scripts/* /usr/local/bin/
-        +RUN chmod +x /usr/local/bin/*
-        +
-        ENTRYPOINT ["/usr/local/bin/ovs-run.sh"]
+		LABEL io.k8s.display-name="OpenShift Origin OpenVSwitch Daemon" \
+			io.k8s.description="This is a component of OpenShift Origin and runs an OpenVSwitch daemon process."
+		VOLUME /etc/openswitch
+		ENV HOME /root
+		+
+		+ADD  scripts/* /usr/local/bin/
+		+RUN chmod +x /usr/local/bin/*
+		+
+		ENTRYPOINT ["/usr/local/bin/ovs-run.sh"]
         ```
 
     * `images/release/Dockerfile`, add scripts for go installation on s390x. 
@@ -318,81 +299,88 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
         __Note:__ We copy the compiled go directory to the image directly. 
 
         ```diff
-        @@ -19,8 +19,13 @@ RUN mkdir $TMPDIR && \
-             yum install -y $INSTALL_PKGS && \
-             rpm -V $INSTALL_PKGS && \
-             yum clean all && \
-        -    curl https://storage.googleapis.com/golang/go$VERSION.linux-amd64.tar.gz | tar -C /usr/local -xzf - && \
-        -    go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
-        +    wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz && \
-        +    chmod ugo+r go1.7.1.linux-s390x.tar.gz && \
-        +    tar -C /usr/local -xzf go1.7.1.linux-s390x.tar.gz && \
-        +    cd /usr/bin && \
-        +    ln gcc s390x-linux-gnu-gcc
-        +
-        +    RUN go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
-             touch /os-build-image
+		@@ -15,14 +15,29 @@ ENV VERSION=1.6 \
+		ENV PATH=$PATH:$GOROOT/bin:$GOPATH/bin
  
-         # Allows building Origin sources mounted using volume
+		RUN mkdir $TMPDIR && \
+		-    INSTALL_PKGS="make gcc zip mercurial krb5-devel bsdtar bc rsync bind-utils file jq" && \
+		+    INSTALL_PKGS="make gcc zip mercurial krb5-devel bsdtar bc rsync bind-utils file wget automake tar wget gzip" && \
+			yum install -y $INSTALL_PKGS && \
+			rpm -V $INSTALL_PKGS && \
+			yum clean all && \
+		-    curl https://storage.googleapis.com/golang/go$VERSION.linux-amd64.tar.gz | tar -C /usr/local -xzf - && \
+		-    go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
+		+    wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz && \
+		+    chmod ugo+r go1.7.1.linux-s390x.tar.gz && \
+		+    tar -C /usr/local -xzf go1.7.1.linux-s390x.tar.gz && \
+		+    cd /usr/bin && \
+		+    ln gcc s390x-linux-gnu-gcc
+		+
+		+    RUN go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
+			touch /os-build-image
+ 
+		+#Install JQ
+		+RUN wget https://github.com/stedolan/jq/releases/download/jq-1.5/jq-1.5.tar.gz && \
+		+    tar xvfz jq-1.5.tar.gz && \
+		+    cd jq-1.5 && \
+		+    ./configure && \
+		+    make && \
+		+    make install && \
+		+    cd ../ && \
+		+    rm -rf jq-1.5*
+		+
+		# Allows building Origin sources mounted using volume
+		COPY openshift-origin-build.sh /usr/bin/openshift-origin-build.sh
         ```
 
     * `images/router/haproxy-base/Dockerfile`, add scripts for haproxy installation on s390x.
         ```diff
-        @@ -11,10 +11,29 @@ FROM openshift/origin-base
-         #       this is temporary and should be removed when the container is switch to an empty-dir
-         #       with gid support.
-         #
-        -RUN INSTALL_PKGS="haproxy iptables lsof" && \
-        +RUN INSTALL_PKGS="git  java-1.8.0-openjdk gcc-c++ tar  openssl  \
-        +       openssl-devel pcre pcre-devel make iptables lsof" && \
-             yum install -y $INSTALL_PKGS && \
-        -    rpm -V $INSTALL_PKGS && \
-        -    mkdir -p /var/lib/containers/router/{certs,cacerts} && \
-        +    rpm -V $INSTALL_PKGS
-        +
-        +# Build and install Node.js
-        +RUN wget http://www.haproxy.org/download/1.6/src/haproxy-1.6.9.tar.gz && tar xzvf haproxy-1.6.9.tar.gz && \
-        +    cd haproxy-1.6.9 && make TARGET=linux26 USE_OPENSSL=1 && make install
-
-        +RUN mkdir -p /var/lib/containers/router/{certs,cacerts} && \
-             mkdir -p /var/lib/haproxy/{conf,run,bin,log} && \
-             touch /var/lib/haproxy                        /conf/{{os_http_be,os_edge_http_be,os_tcp_be,os_sni_passthrough,os_reencrypt,os_edge_http_expose,os_edge_http_redirect}.map,haproxy.config} && \
-             chmod -R 777 /var && \
+		@@ -11,10 +11,15 @@ FROM openshift/origin-base
+		#       this is temporary and should be removed when the container is switch to an empty-dir
+		#       with gid support.
+		#
+		-RUN INSTALL_PKGS="haproxy iptables lsof" && \
+		+RUN INSTALL_PKGS="git  java-1.8.0-openjdk gcc-c++ tar openssl openssl-devel pcre pcre-devel make iptables lsof " && \
+			yum install -y $INSTALL_PKGS && \
+		-    rpm -V $INSTALL_PKGS && \
+		-    mkdir -p /var/lib/containers/router/{certs,cacerts} && \
+		+    rpm -V $INSTALL_PKGS
+		+
+		+# Build and install HAProxy
+		+RUN wget http://www.haproxy.org/download/1.6/src/haproxy-1.6.9.tar.gz && tar xzvf haproxy-1.6.9.tar.gz && \
+		+    cd haproxy-1.6.9 && make TARGET=linux26 USE_OPENSSL=1 && make install && cp /usr/local/sbin/haproxy /usr/sbin/
+		+
+		+RUN mkdir -p /var/lib/containers/router/{certs,cacerts} && \
+			mkdir -p /var/lib/haproxy/{conf,run,bin,log} && \
+			touch /var/lib/haproxy/conf/{{os_http_be,os_edge_http_be,os_tcp_be,os_sni_passthrough,os_reencrypt,os_edge_http_expose,os_edge_http_redirect}.map,haproxy.config} && \
+			chmod -R 777 /var && \
         ```
 
     * `images/router/haproxy/Dockerfile`.
         ```diff
-        @@ -10,15 +10,31 @@ FROM openshift/origin
-         #       this is temporary and should be removed when the container is switch to an empty-dir
-         #       with gid support.
-         #
-        -RUN INSTALL_PKGS="haproxy" && \
-        +RUN INSTALL_PKGS="git java-1.8.0-openjdk gcc-c++ tar openssl openssl-devel pcre \
-        +   pcre-devel make" && \
-            yum install -y $INSTALL_PKGS && \
-            rpm -V $INSTALL_PKGS && \
-        -    yum clean all && \
-        +    yum clean all
-        -    mkdir -p /var/lib/haproxy/router/{certs,cacerts} && \
-        -    mkdir -p /var/lib/haproxy/{conf,run,bin,log} && \
-
-        +# Build and install Node.js
-        +RUN wget http://www.haproxy.org/download/1.6/src/haproxy-1.6.9.tar.gz && tar xzvf haproxy-1.6.9.tar.gz && \
-        +cd haproxy-1.6.9 && make TARGET=linux26 USE_OPENSSL=1 && make install
-        
-        +RUN  mkdir -p /var/lib/haproxy/router/{certs,cacerts} && \
-        +     mkdir -p /var/lib/haproxy/{conf,run,bin,log} && \
-              touch /var/lib/haproxy        /conf/{{os_http_be,os_edge_http_be,os_tcp_be,os_sni_passthrough,os_reencrypt,os_edge_http_expose,os_edge_http_redirect}.map,haproxy.config} && \
-             chmod -R 777 /var && \
-        -    setcap 'cap_net_bind_service=ep' /usr/sbin/haproxy
-        +    setcap 'cap_net_bind_service=ep' /usr/local/sbin/haproxy
- 
-         COPY . /var/lib/haproxy/
+		@@ -10,11 +10,16 @@ FROM openshift/origin
+		#       this is temporary and should be removed when the container is switch to an empty-dir
+		#       with gid support.
+		#
+		-RUN INSTALL_PKGS="haproxy" && \
+		+RUN INSTALL_PKGS="git java-1.8.0-openjdk gcc-c++ tar openssl openssl-devel pcre pcre-devel make" && \
+			yum install -y $INSTALL_PKGS && \
+			rpm -V $INSTALL_PKGS && \
+		-    yum clean all && \
+		-    mkdir -p /var/lib/haproxy/router/{certs,cacerts} && \
+		+    yum clean all
+		+
+		+# Build and install Node.js
+		+RUN wget http://www.haproxy.org/download/1.6/src/haproxy-1.6.9.tar.gz && tar xzvf haproxy-1.6.9.tar.gz && \
+		+cd haproxy-1.6.9 && make TARGET=linux26 USE_OPENSSL=1 && make install && cp /usr/local/sbin/haproxy /usr/sbin/
+		+
+		+RUN  mkdir -p /var/lib/haproxy/router/{certs,cacerts} && \
+			mkdir -p /var/lib/haproxy/{conf,run,bin,log} && \
+			touch /var/lib/haproxy/conf/{{os_http_be,os_edge_http_be,os_tcp_be,os_sni_passthrough,os_reencrypt,os_edge_http_expose,os_edge_http_redirect,cert_config,os_wildcard_domain}.map,haproxy.config} && \
+			chmod -R 777 /var && \
         ```
 
 3. Build base images 
- 
-    _**Note:** If you want to build your own release, you have to git commit all changes back to your git server so that no dirty version remains._    
 	
     ```
     cd $GOPATH/src/github.com/openshift/origin/
@@ -400,6 +388,8 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
     ```
 
 4. Build release 
+
+    _**Note:** If you want to build your own release, you must git commit all changes back to your git server so that no dirty version remains._    
    
    Build below Dockerfile explicitly with tag `openshift/origin-release:golang-1.6` for s390x before running `make release` command.
 
@@ -454,10 +444,10 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
       cd /<source_root>/
       git clone https://github.com/openshift/origin-metrics.git
       cd /<source_root>/origin-metrics
-      git checkout v1.3.2
+      git checkout v1.4.1
     ```
 
-  - Create [wildfly](https://hub.docker.com/r/jboss/wildfly/) images required by origin-metrics. You will also need to build dependent Docker images for wildfly. Dockerfile of hawkular-metrics uses this docker image as base image and should look like as follow:
+  - Create [wildfly](https://hub.docker.com/r/jboss/wildfly/) images required by origin-metrics. You will also need to build dependent Docker images for wildfly. Dockerfile of hawkular-metrics uses this docker image as base image and should look like as follows:
 
     ```diff
     @@ -20,7 +20,7 @@
@@ -530,53 +520,6 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
     fi
     ```
 
-  * Add support for s390x in `kubelet_test.go` to fix _nodes_ related test case failures. For this, modify `$GOPATH/src/github.com/openshift/origin/vendor/k8s.io/kubernetes/pkg/kubelet/kubelet_test.go` as follows:  
-
-
-    ```diff
-    @@ -32,6 +32,7 @@ import (
-            "testing"
-            "time"
-
-    +       goruntime "runtime"
-            cadvisorapi "github.com/google/cadvisor/info/v1"
-            cadvisorapiv2 "github.com/google/cadvisor/info/v2"
-            "github.com/stretchr/testify/assert"
-    @@ -2801,8 +2802,8 @@ func TestUpdateNewNodeStatus(t *testing.T) {
-                                    BootID:                  "1b3",
-                                    KernelVersion:           "3.16.0-0.bpo.4-amd64",
-                                    OSImage:                 "Debian GNU/Linux 7 (wheezy)",
-    -                               OperatingSystem:         "linux",
-    -                               Architecture:            "amd64",
-    +                               OperatingSystem:         goruntime.GOOS,
-    +                               Architecture:            goruntime.GOARCH,
-                                    ContainerRuntimeVersion: "test://1.5.0",
-                                    KubeletVersion:          version.Get().String(),
-                                    KubeProxyVersion:        version.Get().String(),
-    @@ -3049,7 +3050,7 @@ func TestUpdateExistingNodeStatus(t *testing.T) {
-                                    KernelVersion:           "3.16.0-0.bpo.4-amd64",
-                                    OSImage:                 "Debian GNU/Linux 7 (wheezy)",
-    -                               OperatingSystem:         "linux",
-    -                               Architecture:            "amd64",
-    +                               OperatingSystem:         goruntime.GOOS,
-    +                               Architecture:            goruntime.GOARCH,
-                                    ContainerRuntimeVersion: "test://1.5.0",
-                                    KubeletVersion:          version.Get().String(),
-                                    KubeProxyVersion:        version.Get().String(),
-    @@ -3332,8 +3333,8 @@ func TestUpdateNodeStatusWithRuntimeStateError(t *testing.T) {
-                                    BootID:                  "1b3",
-                                    KernelVersion:           "3.16.0-0.bpo.4-amd64",
-                                    OSImage:                 "Debian GNU/Linux 7 (wheezy)",
-    -                               OperatingSystem:         "linux",
-    -                               Architecture:            "amd64",
-    +                               OperatingSystem:         goruntime.GOOS,
-    +                               Architecture:            goruntime.GOARCH,
-                                    ContainerRuntimeVersion: "test://1.5.0",
-                                    KubeletVersion:          version.Get().String(),
-                                    KubeProxyVersion:        version.Get().String(),
-
-    ```
-
   * Run all tests  
 
       ```
@@ -585,11 +528,14 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
       ```
 
 _**Notes:**_         
-  _1. PERMISSIVE_GO=y argument is used to bypass a check for Go 1.6._     
+  _1. PERMISSIVE_GO=y argument is used to bypass a check for Go 1.6.
   _2. Ensure that you commit all changes back to your git server so that no dirty version remains that may cause error in the `make test` command._     
   _3. There is one failing test case regarding HTTPProbeChecker, etc. which we can skip for this version. This is believed to be fixed in the newer version of OpenShift._     
   _4. If in case you require to rerun `make test` command, run `make update` first to update to clean up cache._     
-  _5. If in case while running `oc cluster up` command, it starts pulling `openshift/origin:v1.3.2`, tag already created `openshift/origin:latest` image with `openshift/origin:v1.3.2`._     
+  _5. If in case while running `oc cluster up` command, it starts pulling `openshift/origin:v1.4.1`, tag already created `openshift/origin:latest` image with `openshift/origin:v1.4.1`._   
+  _6. When running tests you may need to run `hack/update-generated-docs.sh` in case generated man pages are out of date._  
+  _7. When running tests you may need to update `test/cmd/basicresources.sh` to ensure correct git tag is included._  
+  _8. When running tests you may need to install [Protobuf](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf) and [JQ](https://stedolan.github.io/jq/download/) if not present._  
    
 ## Reference
 https://github.com/openshift/origin
