@@ -23,9 +23,9 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-##Step 1: Building and installing Doxygen
+## Step 1: Building and installing Doxygen
 
-####1.1) Install dependencies
+#### 1.1) Install dependencies
 
   * RHEL 6.8
     ```sh
@@ -53,13 +53,13 @@ _**General Notes:**_
     sudo apt-get install -y git cmake python flex bison qt-sdk texlive libc6 libclang1-3.* libgcc1 libstdc++6 doxygen-doc doxygen-gui doxygen-latex graphviz libxml2-utils
     ```
 
-####1.2) Create a working directory to use as a Doxygen installation workspace  
+#### 1.2) Create a working directory to use as a Doxygen installation workspace  
   ```sh
   mkdir /<source_root>/
   cd /<source_root>/
   ```
 
-####1.3) Build CMAKE (Only for RHEL/SLES)
+#### 1.3) Build CMAKE (Only for RHEL/SLES)
   ```sh
   wget http://www.cmake.org/files/v2.8/cmake-2.8.12.1.tar.gz
   gzip -d cmake-2.8.12.1.tar.gz
@@ -71,7 +71,7 @@ _**General Notes:**_
   export PATH=/<source_root>/cmake-2.8.12.1/bin:$PATH
   ```
  
-####1.4) Use CPAN to install Perl modules (Only for RHEL 7, SLES 11, SLES 12)
+#### 1.4) Use CPAN to install Perl modules (Only for RHEL 7, SLES 11, SLES 12)
   ```sh	
   sudo cpan Test::More
   sudo cpan File::Path
@@ -80,7 +80,7 @@ _**General Notes:**_
   * _If CPAN has not previously been setup it asks setup/configuration questions before the requested Perl module is installed. The answers can be site specific, but as a guideline, it is generally OK to accept the defaults or suggestions offered._
   * _If Perl fails to build, it may be because 'echo port 7 ' is commented out in the services file. Please check in the /etc/services file, that the following lines exist and are active (e.g. Not preceded by a # symbol to comment them out)._
 
-####1.5) Install dependencies(latex) for make docs command: (for RHEL/SLES)
+#### 1.5) Install dependencies(latex) for make docs command: (for RHEL/SLES)
   ```sh
   wget http://mirrors.ctan.org/macros/latex/contrib/multirow/multirow.dtx
   wget http://mirrors.ctan.org/macros/latex/contrib/multirow/multirow.ins
@@ -129,7 +129,7 @@ _**General Notes:**_
   sudo mktexlsr
   ```
 
-####1.6) Check-out Doxygen from github, it will be placed in a sub-directory `doxygen`
+#### 1.6) Check-out Doxygen from github, it will be placed in a sub-directory `doxygen`
   ```sh
   cd /<source_root>/
   git clone https://github.com/doxygen/doxygen.git
@@ -137,7 +137,7 @@ _**General Notes:**_
   git checkout Release_1_8_13
   ```
 
-####1.7) Apply changes to the following file (**Only** for Ubuntu)
+#### 1.7) Apply changes to the following file (**Only** for Ubuntu)
  * `/<source_root>/doxygen/doc/translator.py`
    ```diff
     --- a/doc/translator.py
@@ -162,14 +162,14 @@ _**General Notes:**_
              sys.exit(1)
    ```
 
-####1.8) Create a build directory where the output should be stored
+#### 1.8) Create a build directory where the output should be stored
   ```sh
   cd /<source_root>/doxygen
   mkdir build
   cd build
   ```
 
-####1.9) Build Doxygen using cmake
+#### 1.9) Build Doxygen using cmake
   ```sh
   cd /<source_root>/doxygen/build
   cmake -G "Unix Makefiles" -Dbuild_doc=ON -Dbuild_wizard=YES ..
@@ -178,7 +178,7 @@ _**General Notes:**_
   sudo make install 
   ```
 	
-##Step 2: Run the functional test suite (Optional)
+## Step 2: Run the functional test suite (Optional)
   ```sh
   cd /<source_root>/doxygen/build
   make tests
