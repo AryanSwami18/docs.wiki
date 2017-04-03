@@ -164,12 +164,12 @@ _**General Notes:**_
         sudo cp -v out/s390x.release/obj.target/tools/gyp/lib*.a /usr/local/lib64/
         ```
     
-    * For Ubuntu
-    ```
+        * For Ubuntu
+        ```
 	sudo cp -v out/s390x.release/lib.target/lib*.so /usr/local/lib/ 
 	sudo chmod -f 755 /usr/local/lib/libv8.so
 	sudo cp -v out/s390x.release/obj.target/tools/gyp/lib*.a /usr/local/lib/
-    ```
+        ```
     
   * To install ICU, follow the steps given below:
   
