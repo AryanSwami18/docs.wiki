@@ -10,11 +10,11 @@ The instructions provided below specify the steps to build Docker Swarm 1.2.6 on
 *    Ubuntu (16.04, 16.10)
 
 _**General Notes:**_  
-_i) When following the steps below please use a standard permission user unless otherwise specified._  
-_ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-_iii) Docker version 1.12 has inbuilt swarm and it can be installed from repository on SLES (12 SP1, 12 SP2)._   
+* _When following the steps below please use a standard permission user unless otherwise specified._  
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _Docker version 1.12 has inbuilt swarm and it can be installed from repository on SLES (12 SP1, 12 SP2)._   
 
-##Step 1: Install dependencies 
+## Step 1: Install dependencies 
 
 * RHEL (7.1, 7.2, 7.3)
 
@@ -32,7 +32,7 @@ _iii) Docker version 1.12 has inbuilt swarm and it can be installed from reposit
     sudo apt-get install git golang tar wget
    ```
 
-* ####Other dependencies  
+* #### Other dependencies  
 
   * go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe) 
   
@@ -43,7 +43,7 @@ _iii) Docker version 1.12 has inbuilt swarm and it can be installed from reposit
        ```shell
        git --version
        ```   
-     _**Note:**_ Git version 1.8.5 or greater is compatible with Go version 1.7.5. Check installed git version and if above command gives git version lesser than 1.8.5, then follow below steps, else jump to Section 2, i.e. **'Set GOPATH environment variable'.**  
+         _**Note:**_ Git version 1.8.5 or greater is compatible with Go version 1.7.5. Check installed git version and if above command gives git version lesser than 1.8.5, then follow below steps, else jump to Section 2, i.e. **'Set GOPATH environment variable'.**  
 
     2. Install build dependencies for git.
     
@@ -82,25 +82,25 @@ _iii) Docker version 1.12 has inbuilt swarm and it can be installed from reposit
 
 1.  Get dependent tools
 
-   ```shell 
-    cd /<source_root>/
-    go get github.com/tools/godep
-   ```
+     ```shell 
+      cd /<source_root>/
+      go get github.com/tools/godep
+     ```
 2.  Download the source from github
 
-   ```shell
-    mkdir -p /<source_root>/src/github.com/docker
-    cd /<source_root>/src/github.com/docker
-    git clone https://github.com/docker/swarm.git
-    cd swarm 
-    git checkout v1.2.6
-   ```
+     ```shell
+      mkdir -p /<source_root>/src/github.com/docker
+      cd /<source_root>/src/github.com/docker
+      git clone https://github.com/docker/swarm.git
+      cd swarm 
+      git checkout v1.2.6
+     ```
 
 3.  Install Docker Swarm
 
-   ```shell
-    go install github.com/docker/swarm/
-   ```
+     ```shell
+      go install github.com/docker/swarm/
+     ```
 
 ## Section 4: Starting the swarm manager and registering nodes
  
@@ -109,7 +109,7 @@ _iii) Docker version 1.12 has inbuilt swarm and it can be installed from reposit
      ```shell
      docker -H tcp://0.0.0.0:2375 -d  
      ```
-  _**Note:**_ Docker option `-d` is removed from docker 1.10 onwards. If you get the error `Flag provided but not defined: -d`,  refer [this] (https://github.com/docker/docker/issues/20081).
+      _**Note:**_ Docker option `-d` is removed from docker 1.10 onwards. If you get the error `Flag provided but not defined: -d`,  refer [this] (https://github.com/docker/docker/issues/20081).
  2. Create a static file 'mycluster' in `<source_root>` on the swarm manager, containing the IP address and docker port of the nodes. Keep the file contents in the following format:
 
          node-ip1:port
@@ -118,9 +118,9 @@ _iii) Docker version 1.12 has inbuilt swarm and it can be installed from reposit
         
   
  3. Start the swarm manager
-     ```shell
-     swarm manage --host=0.0.0.0:2375  file://<source_root>/mycluster
-     ```	
+      ```shell
+       swarm manage --host=0.0.0.0:2375  file://<source_root>/mycluster
+      ```	
     You should see log messages like:
       ```
     Listening for HTTP                        addr=0.0.0.0:2375 proto=tcp
