@@ -22,8 +22,8 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-##Step 1: Building and Installing HAProxy
-####1.1) Install the build dependencies
+## Step 1: Building and Installing HAProxy
+#### 1.1) Install the build dependencies
 * RHEL (6.8, 7.1, 7.2, 7.3)
   ```bash
   sudo yum install wget tar make gcc
@@ -40,7 +40,7 @@ _**General Notes:**_
   sudo apt-get install wget tar make gcc
   ```
   
-####1.2) Download and unpack the required HAProxy source package
+#### 1.2) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
 wget http://www.haproxy.org/download/1.7/src/haproxy-1.7.2.tar.gz
@@ -48,7 +48,7 @@ tar xzvf haproxy-1.7.2.tar.gz
 cd haproxy-1.7.2
 ```
 
-####1.3) Build and install HAProxy 
+#### 1.3) Build and install HAProxy 
 ```bash
 make TARGET=linux26
 sudo make install
@@ -60,7 +60,7 @@ _**Note:** HAProxy will be installed in `/usr/local/sbin`. Depending upon user p
 
 _Adapted from [Servers for Hackers](https://serversforhackers.com/load-balancing-with-haproxy)_
 
-####2.1) Prepare a simple set of servers serving the same webpage
+#### 2.1) Prepare a simple set of servers serving the same webpage
 
 For example, this simple `node.js` script will serve a small text page, including the serving address and port, on the machine's ports 9000-9002:
 ```js
@@ -86,7 +86,7 @@ _**Note:** To install Node.js, click [here](http://developer.ibm.com/node/sdk/),
 
 _**Note:** Node.js requires GCC 4.8 or newer. RHEL 6.8 ship older versions of GCC, so it is necessary to build and install a newer GCC. Refer the "Building and Installing GCC" part of the [GCCGO](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo) recipe._
 
-####2.2) Create a file `haproxy.config` to serve as the configuration file for the test in the  `/<source_root>/` directory
+#### 2.2) Create a file `haproxy.config` to serve as the configuration file for the test in the  `/<source_root>/` directory
 
 This is a simple round-robin configuration using three servers:
 
@@ -122,7 +122,7 @@ listen admin
 
 _**Note:** This assumes that the node.js script from step 2.1 is being run on the same machine, serving three almost-identical webpages on ports 9000-9002. If this is not the case, replace the declarations for s1-s3 accordingly._
 
-####2.3) Run HAProxy with the provided configuration
+#### 2.3) Run HAProxy with the provided configuration
 
 ```    
 cd /<source_root>/
@@ -131,10 +131,10 @@ haproxy -f haproxy.config
 
 _**Note:** This will normally need to be done as root, or HAProxy will not have authority to access one or more ports, such as 80 and 8080._
 
-####2.4) Navigate a web browser to the address of the server running HAProxy 
+#### 2.4) Navigate a web browser to the address of the server running HAProxy 
 
 The browser displays the webpage from the list of the servers in `haproxy.config`. If the browser is refreshed, it should cycle through the provided servers in a round-robin fashion. If the node.js script from step 2.1 was used, the serving port number should change visibly with these refreshes.
 
-##References:
+## References:
 * [HAProxy.org](http://www.haproxy.org/)
 * [Servers for Hackers - Load Balancing with HAProxy](https://serversforhackers.com/load-balancing-with-haproxy)
