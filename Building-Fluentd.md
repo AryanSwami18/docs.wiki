@@ -18,8 +18,8 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-##Step 1: Building and Installing Fluentd
-####1.1) Install dependencies 
+## Step 1: Building and Installing Fluentd
+#### 1.1) Install dependencies 
 
   * RHEL (6.8, 7.1, 7.2, 7.3) and  SLES (11 SP4, 12, 12 SP1, 12 SP2) build Ruby 2.3.1 from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
   
@@ -31,7 +31,7 @@ _**General Notes:**_
 
   Once the Ruby build is completed and installed continue with the instructions below
 
-####1.2) Setup the gem HOME and PATH environment for a standard user
+#### 1.2) Setup the gem HOME and PATH environment for a standard user
 
   ```shell
   export GEM_HOME=/home/<USER>/.gem/ruby
@@ -39,7 +39,7 @@ _**General Notes:**_
   ```  
   Where `<USER>` is the standard user you are logged in as
 	
-####1.3) Build and install the latest stable fluentd gem and dependencies
+#### 1.3) Build and install the latest stable fluentd gem and dependencies
 
   Fluentd is a gem based product, so the rubygem install process will automatically build the necessary native parts
 	
@@ -49,7 +49,7 @@ _**General Notes:**_
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
 ## Step 2: Testing (Optional)
-####2.1) Quick test of the fluentd installation
+#### 2.1) Quick test of the fluentd installation
 
 This test is to setup/install a config directory, then start a fluent process which is put into the background. Finally a message is piped to `fluent-cat`
 
@@ -70,5 +70,5 @@ This test is to setup/install a config directory, then start a fluent process wh
 
  _**Note:** Typing `fluentd -help` gives an outline of `fluentd` commands available. If it throws error 'fluentd command not found', set `fluentd` binary path to PATH environment variable._
 
-##References:
+## References:
 https://github.com/fluent/fluentd
