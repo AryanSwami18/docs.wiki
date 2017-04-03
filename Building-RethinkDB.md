@@ -5,7 +5,7 @@
 
 # Building RethinkDB
 
-[RethinkDB](https://www.rethinkdb.com/) is the open-source, scalable database that makes building realtime apps dramatically easier. The development version of RethinkDB has been built and tested on Linux on z Systems.  The following instructions can be used for RHEL 7.3, SLES 12 SP2 and Ubuntu 16.04.
+[RethinkDB](https://www.rethinkdb.com/) is the open-source, scalable database that makes building realtime apps dramatically easier. The development version(pre 2.4) of RethinkDB has been built and tested on Linux on z Systems.  The following instructions can be used for RHEL 7.3, SLES 12 SP2 and Ubuntu 16.04.
 
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -40,7 +40,7 @@ sudo apt-get install -y build-essential protobuf-compiler python \
                      libjemalloc-dev wget m4 libssl-dev git
 ```
   
-### Step 2: Clone and build RethinkDB (next is latest)
+### Step 2: Clone and build RethinkDB
 ```
 cd \<source root\>
 git clone https://github.com/linux-on-ibm-z/rethinkdb.git --branch next-s390x
