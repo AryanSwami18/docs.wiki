@@ -18,9 +18,9 @@ _**General Notes:**_
 	 
 * _A directory `/<source_root>/` will be referred to in these instructions. This is a temporary writable directory anywhere you'd like to place it._
 
-##Step 1: Building and Installing Apache Solr
+## Step 1: Building and Installing Apache Solr
 
-####1.1) Install dependencies  
+#### 1.1) Install dependencies  
 
 * RHEL (6.8)
 	
@@ -85,7 +85,7 @@ _**General Notes:**_
 		```
 
 
-####1.2) Download and Install ant 1.9.6
+#### 1.2) Download and Install ant 1.9.6
 * RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
 ```bash
    wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.6-bin.tar.gz
@@ -95,14 +95,14 @@ _**General Notes:**_
 	
 _**Note:** ant version available in yum and zypper is very low version. It needs to be atleast at version 1.9.6._  
 
-####1.3) Download Apache Solr 6.4.1 source code
+#### 1.3) Download Apache Solr 6.4.1 source code
 ```bash
 	cd /<source_root>/
 	wget http://archive.apache.org/dist/lucene/solr/6.4.1/solr-6.4.1-src.tgz
 	tar zxvf solr-6.4.1-src.tgz
 ```
   
-####1.4) Set JAVA_HOME
+#### 1.4) Set JAVA_HOME
 
 * RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2) 
 
@@ -118,7 +118,7 @@ _**Note:** ant version available in yum and zypper is very low version. It needs
 	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
 	```
   
-####1.5) Configure and make
+#### 1.5) Configure and make
   
   ```shell
   cd /<source_root>/solr-6.4.1/solr
@@ -126,9 +126,9 @@ _**Note:** ant version available in yum and zypper is very low version. It needs
   ant server
   ```
 
-##Step 2: Verification 
+## Step 2: Verification 
 
-####2.1) Start Solr and create a core
+#### 2.1) Start Solr and create a core
   
   ```shell
   cd /<source_root>/solr-6.4.1/solr/bin
@@ -137,7 +137,7 @@ _**Note:** ant version available in yum and zypper is very low version. It needs
   ./solr create -c samp
   ```
 
-####2.2) Expected Output 
+#### 2.2) Expected Output 
 	The solr start command will start the solr server on port 8983. `./solr create -c` samp command would create the samp as
   
   ```
@@ -150,6 +150,6 @@ _**Note:** ant version available in yum and zypper is very low version. It needs
 
 * After starting Solr, direct your Web browser to the Solr Admin Console at: `http://HOST_IP:8983/solr/` 
 
-###References:
+### References:
 
 http://lucene.apache.org/solr - Details of Apache Solr can be found here.
