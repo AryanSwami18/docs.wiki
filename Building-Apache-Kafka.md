@@ -25,9 +25,10 @@ _**General Notes:**_
 #### 1.1) Install dependencies
 
   * RHEL 6.8
+
     With IBM SDK:
 		
-	sudo yum install -y git wget unzip  ibm-java-s390x-sdk.s390x
+        sudo yum install -y git wget unzip  ibm-java-s390x-sdk.s390x
 
     
 	
