@@ -1,6 +1,6 @@
 # Building C++ MongoDB Driver
 
-The instructions provided below specify the steps to build C++ MongoDB Driver legacy-1.1.2 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2, SLES 11-SP3/12/12-SP1 and Ubuntu 16.04
+The instructions provided below specify the steps to build C++ MongoDB Driver legacy-1.1.2 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2, SLES 11 SP3/12/12 SP1 and Ubuntu 16.04
 
 
 _**General Notes:**_ 	 
@@ -10,40 +10,40 @@ _**General Notes:**_
 
 1. **Install build dependencies**
 
-  For **RHEL 7.1/7.2**
-  ```shell
-  sudo yum install automake boost-devel libtool gcc-c++ git make wget
-  ```
-   For **RHEL 6.7**
-  ```shell
-  sudo yum install automake boost-devel libtool gcc-c++ git make tar wget which
-  ```
-  For **SLES 12/12 SP1**
-  ```shell
-  sudo zypper install automake boost-devel libtool gcc-c++ git make scons
-  ```
-  For **SLES 11 SP3**
-  ```shell
-  Known not to work on SLES 11
-  ```
+    For RHEL 7.1/7.2
+    ```shell
+    sudo yum install automake boost-devel libtool gcc-c++ git make wget
+    ```
+    For RHEL 6.7
+    ```shell
+    sudo yum install automake boost-devel libtool gcc-c++ git make tar wget which
+    ```
+    For SLES 12/12 SP1
+    ```shell
+    sudo zypper install automake boost-devel libtool gcc-c++ git make scons
+    ```
+    For SLES 11 SP3
+    ```shell
+    Known not to work on SLES 11
+    ```
   
-  For **Ubuntu 16.04**
-  ```shell
-  sudo apt-get update
-  sudo apt-get install gcc libtool wget tar make scons git g++ libboost-all-dev 
-  ```
-  _**Note:**_
-  Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing.
-  ```
-  deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse
-  deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
-  deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-  deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse              
-  deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-  deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
-  ```
+    For Ubuntu 16.04
+    ```shell
+    sudo apt-get update
+    sudo apt-get install gcc libtool wget tar make scons git g++ libboost-all-dev 
+    ```
+    _**Note:**_
+    Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing.
+    ```
+    deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse
+    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
+    deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
+    deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse              
+    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
+    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
+    ```
 
-  You may already have these packages installed - just install any that are missing.
+    You may already have these packages installed - just install any that are missing.
 
 2. **Install SCons**
 
