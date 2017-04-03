@@ -140,30 +140,29 @@ _**General Notes:**_
     
   *   To install V8 libraries, follow the steps given below:
    
-    ```bash
-	repo_url="https://github.com/ibmruntimes/v8z.git"
-    repo_branch="4.5-s390"
-    git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git depot_tools
-    export PATH=`pwd`/depot_tools:"$PATH"
-    gclient config --spec "solutions = [{ \
-    'name': 'v8', \
-    'url': '$repo_url@$repo_branch' \
-    }]"
-    gclient sync
-    cd v8
-    make -j4 s390x GYPFLAGS="-Dv8_use_external_startup_data=0" library=shared i18nsupport=off
-    make -j4 s390x GYPFLAGS="-Dv8_use_external_startup_data=0 -Dcomponent=shared_library"  i18nsupport=off
-	sudo cp -vR include/* /usr/include/
-	sudo chmod 644 /usr/include/libplatform/libplatform.h
-	sudo chmod 644 /usr/include/v8*h
-	```
-    
-    * For RHEL/SLES
-    ```
-	sudo cp -v out/s390x.release/lib.target/lib*.so /usr/local/lib64/ 
-	sudo chmod -f 755 /usr/local/lib64/libv8.so
-	sudo cp -v out/s390x.release/obj.target/tools/gyp/lib*.a /usr/local/lib64/
-    ```
+        ```bash
+        repo_url="https://github.com/ibmruntimes/v8z.git"
+        repo_branch="4.5-s390"
+        git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git depot_tools
+        export PATH=`pwd`/depot_tools:"$PATH"
+        gclient config --spec "solutions = [{ \
+        'name': 'v8', \
+        'url': '$repo_url@$repo_branch' \
+        }]"
+        gclient sync
+        cd v8
+        make -j4 s390x GYPFLAGS="-Dv8_use_external_startup_data=0" library=shared i18nsupport=off
+        make -j4 s390x GYPFLAGS="-Dv8_use_external_startup_data=0 -Dcomponent=shared_library"  i18nsupport=off
+        sudo cp -vR include/* /usr/include/
+        sudo chmod 644 /usr/include/libplatform/libplatform.h
+        sudo chmod 644 /usr/include/v8*h
+        ```
+        * For RHEL/SLES
+        ```
+        sudo cp -v out/s390x.release/lib.target/lib*.so /usr/local/lib64/ 
+        sudo chmod -f 755 /usr/local/lib64/libv8.so
+        sudo cp -v out/s390x.release/obj.target/tools/gyp/lib*.a /usr/local/lib64/
+        ```
     
     * For Ubuntu
     ```
@@ -211,24 +210,24 @@ _**General Notes:**_
     *  Edit the file `include/flatbuffers/flatbuffers.h`
 
     ```diff
-@@ -69,6 +69,7 @@
+    @@ -69,6 +69,7 @@
 
- // The wire format uses a little endian encoding (since that's efficient for
- // the common platforms).
-+#define FLATBUFFERS_LITTLEENDIAN 0
- #if !defined(FLATBUFFERS_LITTLEENDIAN)
-   #if defined(__GNUC__) || defined(__clang__)
-     #ifdef __BIG_ENDIAN__
+    // The wire format uses a little endian encoding (since that's efficient for 
+    // the common platforms).
+    +#define FLATBUFFERS_LITTLEENDIAN 0
+     #if !defined(FLATBUFFERS_LITTLEENDIAN)
+       #if defined(__GNUC__) || defined(__clang__)
+         #ifdef __BIG_ENDIAN__
      ```
     
    *  Install Flatbuffers 
 
-    ```bash
+  ```bash
     cmake -G "Unix Makefiles"
     make
     export PATH=$PATH:`pwd` 
     sudo make install
-    ```
+  ```
 
 		
 #### Step 2 : Download the Repo tool
