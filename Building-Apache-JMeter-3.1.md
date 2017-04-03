@@ -16,7 +16,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-## Step 1: Building and Installing ApacheJMeter
+## Step 1: Building and Installing Apache JMeter
 
 #### 1.1) Install dependencies
 
