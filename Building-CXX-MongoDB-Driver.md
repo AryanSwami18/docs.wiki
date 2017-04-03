@@ -1,12 +1,12 @@
-#Building C++ MongoDB Driver
+# Building C++ MongoDB Driver
 
 The instructions provided below specify the steps to build C++ MongoDB Driver legacy-1.1.2 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2, SLES 11-SP3/12/12-SP1 and Ubuntu 16.04
 
 
 _**General Notes:**_ 	 
-i) _When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) _A directory  `/<source_root>/`  will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _A directory  `/<source_root>/`  will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 1. **Install build dependencies**
 
@@ -18,11 +18,11 @@ ii) _A directory  `/<source_root>/`  will be referred to in these instructions, 
   ```shell
   sudo yum install automake boost-devel libtool gcc-c++ git make tar wget which
   ```
-  For **SLES 12/12-SP1**
+  For **SLES 12/12 SP1**
   ```shell
   sudo zypper install automake boost-devel libtool gcc-c++ git make scons
   ```
-  For **SLES 11-SP3**
+  For **SLES 11 SP3**
   ```shell
   Known not to work on SLES 11
   ```
@@ -32,16 +32,16 @@ ii) _A directory  `/<source_root>/`  will be referred to in these instructions, 
   sudo apt-get update
   sudo apt-get install gcc libtool wget tar make scons git g++ libboost-all-dev 
   ```
-_**Note:**_
-Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing.
-    ```
-       deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse
-       deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
-       deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-       deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse              
-       deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-       deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
-    ```
+  _**Note:**_
+  Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing.
+  ```
+  deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse
+  deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
+  deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
+  deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse              
+  deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
+  deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
+  ```
 
   You may already have these packages installed - just install any that are missing.
 
@@ -55,7 +55,7 @@ Add following repos in `/etc/apt/sources.list` file and upgrade the system, if a
 		wget https://sourceforge.net/projects/scons/files/scons/2.5.0/scons-2.5.0-1.noarch.rpm
         sudo rpm -i scons-2.5.0-1.noarch.rpm
 
-#Build and Install the C++ Driver
+# Build and Install the C++ Driver
 
 1. ***Download the Driver***
 
@@ -83,7 +83,7 @@ Add following repos in `/etc/apt/sources.list` file and upgrade the system, if a
 	sudo scons unit --disable-warnings-as-errors   
 	```    
     	
-#Basic validation test
+# Basic validation test
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB C++ Driver is working as expected, and can connect to, modify and query a MongoDB server.
 
