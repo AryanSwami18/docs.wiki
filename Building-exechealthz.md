@@ -1,9 +1,9 @@
-#Building exechealthz
+# Building exechealthz
 
-The instructions provided below specify the steps to build exechealthz version 1.1 on IBM z Systems for RHEL 7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10
+The instructions provided below specify the steps to build exechealthz version 1.1 on IBM z Systems for RHEL 7.2/7.3, SLES 12 SP1/12 SP2 and Ubuntu 16.04/16.10
 
 ### Prerequisites
-  * Go (RHEL 7.2/7.3 & SLES 12-SP1/12-SP2)
+  * Go (RHEL 7.2/7.3 & SLES 12 SP1/12 SP2)
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7)
   
   * Docker (RHEL 7.2/7.3)
@@ -20,7 +20,7 @@ _**General Notes:**_
 
         sudo yum install wget gcc tar git make
 
-* SLES 12-SP1/12-SP2
+* SLES 12 SP1/12 SP2
 
         sudo zypper install wget gcc tar git make docker
 
