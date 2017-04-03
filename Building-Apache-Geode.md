@@ -15,8 +15,8 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-##Step 1: Building and Installing Apache Geode
-####1) Install dependencies  
+## Step 1: Building and Installing Apache Geode
+#### 1) Install dependencies  
 
   * RHEL 6.8
   
@@ -81,7 +81,7 @@ _**General Notes:**_
 			sudo apt-get install -y git openjdk-8-jdk
 			
 
-####2) Set Environment Variables(for Open JDK only)
+#### 2) Set Environment Variables(for Open JDK only)
 
   * RHEL (7.1, 7.2, 7.3)
   ```
@@ -109,7 +109,7 @@ _**General Notes:**_
   export JVM_ARGS="-Xms2048m -Xmx2048m"
   ```
 
-####3) Get the source
+#### 3) Get the source
   ```
   cd /<source_root>/
   git clone https://github.com/apache/incubator-geode.git
@@ -117,7 +117,7 @@ _**General Notes:**_
   git checkout rel/v1.0.0-incubating
   ```
 
-####4) Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (for IBM SDK only)  
+#### 4) Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (for IBM SDK only)  
 ```diff  
 @@ -3,4 +3,4 @@ distributionBase=GRADLE_USER_HOME
 distributionPath=wrapper/dists
@@ -127,7 +127,7 @@ zipStorePath=wrapper/dists
 +distributionUrl=https\://services.gradle.org/distributions/gradle-3.1-bin.zip
 ```
 
-####5) Build Apache Geode source without test cases  
+#### 5) Build Apache Geode source without test cases  
   ```
   cd /<source_root>/incubator-geode/
   ./gradlew build installDist -x test
@@ -145,7 +145,7 @@ org.gradle.jvmargs = -Xmx2048m
 
 ```
 	
-##Step 6: Run test cases(Optional)  
+## Step 6: Run test cases(Optional)  
   ```
   cd /<source_root>/incubator-geode/
   ./gradlew test
