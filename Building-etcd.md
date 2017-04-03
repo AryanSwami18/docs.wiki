@@ -93,14 +93,14 @@ _**General Notes:**_
     ```
     This will bring up `etcd` listening on port 2379 for client communication and on port 2380 for server-to-server communication.
  
-  Next, let's set a single key, and then retrieve it:
+    Next, let's set a single key, and then retrieve it:
 
     ```shell
     curl -L http://127.0.0.1:2379/v2/keys/mykey -XPUT -d value="this is awesome"
     curl -L http://127.0.0.1:2379/v2/keys/mykey
     ```
 
-  You have successfully started an etcd and written a key to the store.
+    You have successfully started an etcd and written a key to the store.
  
 ### References:
 https://coreos.com/etcd/
