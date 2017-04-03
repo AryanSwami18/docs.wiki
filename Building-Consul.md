@@ -23,29 +23,29 @@ _**General Notes:**_
 
    * RHEL (6.8, 7.1, 7.2, 7.3)
    
-    ```
+```
     sudo yum install gcc git make tar unzip vim wget zip
-    ```
+```
    
    * SLES (12, 12-SP1, 12-SP2)
    
-    ```
+```
     sudo zypper install gcc git make tar unzip vim wget zip
-    ```
+```
    
    * SLES 11-SP4
    
-    ```
+```
     sudo zypper install gcc48-c++ git make tar unzip vim wget zip && \
     sudo ln -sf /usr/bin/gcc-4.8 /usr/bin/gcc
-    ```
+```
    
    * Ubuntu (16.04, 16.10)
    
-    ```
+```
     sudo apt-get update && \
     sudo apt-get install gcc git make tar unzip vim wget zip
-    ```
+```
    
 #### 2) Install GO 1.7+ locally and Set GOPATH Environment Variables
    
