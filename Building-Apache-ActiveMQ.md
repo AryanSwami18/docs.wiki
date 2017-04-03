@@ -12,10 +12,10 @@ The below versions are available in respective Distributions at the time of this
 
 [Apache ActiveMQ](http://activemq.apache.org/) is an open source message broker written in Java together with a full Java Message Service (JMS) client. The stable release of ActiveMQ 5.14.3 has been built and tested on Linux on z Systems. The following instructions can be used for RHEL 7.1/7.2/7.3, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
 
-###Prerequisites: ###
+### Prerequisites: ###
 *    Maven v3.0.0 or above -- Instructions for building Maven can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
 
-    _**Note:**_ Maven location is required to build AcitveMQ, please make sure `mvn` is in PATH.
+_**Note:**_ Maven location is required to build AcitveMQ, please make sure `mvn` is in PATH.
 
 ### **_General Notes:_**
 
@@ -23,9 +23,9 @@ The below versions are available in respective Distributions at the time of this
 
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-##Step 1: Building and Installing Apache ActiveMQ
+## Step 1: Building and Installing Apache ActiveMQ
 
-####1.1) Install the Dependencies
+#### 1.1) Install the Dependencies
 
 * RHEL 7.1/7.2/7.3
 
@@ -46,7 +46,7 @@ The below versions are available in respective Distributions at the time of this
   sudo apt-get install maven git openjdk-8-jdk
   ```
 
-####1.2) Set JAVA_HOME
+#### 1.2) Set JAVA_HOME
 
 * RHEL 7.1/7.2/7.3
 
@@ -63,7 +63,7 @@ The below versions are available in respective Distributions at the time of this
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
   
-####1.3) Set environment variables and working directory
+#### 1.3) Set environment variables and working directory
   ```
   cd /<source_root>/
   export WORK_DIR=`pwd`
@@ -71,7 +71,7 @@ The below versions are available in respective Distributions at the time of this
   export PATH=$JAVA_HOME/bin:$PATH
   ```
   
-####1.4) Build and install Apache ActiveMQ 5.14.3
+#### 1.4) Build and install Apache ActiveMQ 5.14.3
 
   ```
   cd /<source_root>/
@@ -80,7 +80,7 @@ The below versions are available in respective Distributions at the time of this
   mvn clean install -Dmaven.test.skip=true
   ```
 
-####1.5) Retrieve Apache ActiveMQ from repository
+#### 1.5) Retrieve Apache ActiveMQ from repository
   Maven install from Step 3 created a tar file in a local repository which is set to ~/.m2 by default.
   ```
   cd /<source_root>/
@@ -89,13 +89,13 @@ The below versions are available in respective Distributions at the time of this
   The binary activemq will be available at `/<source_root>/apache-activemq-5.14.3/bin`
 ## Step 2: Testing
 
-####2.1) Smoke Test (Optional)
+#### 2.1) Smoke Test (Optional)
 ```
 cd /<source_root>/activemq
 mvn -Dactivemq.tests=smoke test
 ```
 
-####2.2) Verify Apache ActiveMQ is starting correctly
+#### 2.2) Verify Apache ActiveMQ is starting correctly
 * Start ApacheMQ
     ```
     cd /<source_root>/apache-activemq-5.14.3/bin
@@ -120,5 +120,5 @@ mvn -Dactivemq.tests=smoke test
     ./activemq stop
     ```
 
-##References:
+## References:
 http://activemq.apache.org/
