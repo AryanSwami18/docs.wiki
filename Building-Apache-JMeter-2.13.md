@@ -76,11 +76,11 @@ export JAVA_HOME=/usr/lib64/jvm/java
       ```
 
 3. Make the below changes in bin/testfiles/Bug52310.xml to make it identical to bin/Bug52310.xml
-	  ```
-	  sed -i "s/style.css/new-style.css/" /<source_root>/v2_13/bin/testfiles/Bug52310.xml
-	  sed -i "s/asf-logo.png/asf-logo.svg/" /<source_root>/v2_13/bin/testfiles/Bug52310.xml
-          sed -i "s/logo.jpg/logo.svg/" /<source_root>/v2_13/bin/testfiles/Bug52310.xml
-          sed -i "/twitter.png/d" /<source_root>/v2_13/bin/testfiles/Bug52310.xml
+	```
+        sed -i "s/style.css/new-style.css/" /<source_root>/v2_13/bin/testfiles/Bug52310.xml
+        sed -i "s/asf-logo.png/asf-logo.svg/" /<source_root>/v2_13/bin/testfiles/Bug52310.xml
+        sed -i "s/logo.jpg/logo.svg/" /<source_root>/v2_13/bin/testfiles/Bug52310.xml
+        sed -i "/twitter.png/d" /<source_root>/v2_13/bin/testfiles/Bug52310.xml
 	  ```
 	  
 4. Run the functional test-suite
