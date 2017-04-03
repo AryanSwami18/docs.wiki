@@ -21,23 +21,23 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-##Step 1: Building and Installing Go 
-####1.1) Install dependencies  
+## Step 1: Building and Installing Go 
+#### 1.1) Install dependencies  
 
    * RHEL (6.8, 7.1, 7.2, 7.3)  
 
-		sudo yum install tar wget gcc
+        sudo yum install tar wget gcc
 
    * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)  
 
-		sudo zypper install tar wget gcc
+        sudo zypper install tar wget gcc
    
    * Ubuntu (16.04, 16.10) 
 
-		sudo apt-get update
-		sudo apt-get install wget tar
+        sudo apt-get update
+        sudo apt-get install wget tar
 
-####1.2) To install Go 1.7.5 for everyone's use on a system
+#### 1.2) To install Go 1.7.5 for everyone's use on a system
 
 In a directory of your choice:
    ```
@@ -87,7 +87,7 @@ export CC=gcc
    ```
 
 ## Step 2: Testing (Optional)
-####2.1)  Command `go version` should output
+#### 2.1)  Command `go version` should output
 
     go version go1.7.5 linux/s390x
 
