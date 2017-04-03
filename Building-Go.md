@@ -26,17 +26,20 @@ _**General Notes:**_
 
    * RHEL (6.8, 7.1, 7.2, 7.3)  
 
+      ```  
         sudo yum install tar wget gcc
-
+      ```
    * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)  
 
+      ```
         sudo zypper install tar wget gcc
-   
+      ```
    * Ubuntu (16.04, 16.10) 
 
+      ```
         sudo apt-get update
         sudo apt-get install wget tar
-
+      ```
 #### 1.2) To install Go 1.7.5 for everyone's use on a system
 
 In a directory of your choice:
