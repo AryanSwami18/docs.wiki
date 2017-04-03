@@ -15,9 +15,9 @@ _**General Notes:**_
   * HBase needs Hadoop jar while building. To build HBase with IBM SDK, Hadoop (2.5.1) should be built first with IBM SDK. If not compiled then while starting the HBase shell, it will throw an error message saying `Unable to find JAAS classes:com.ibm.security.auth.LinuxPrincipal`.
 
 
-##Step 1: Building and Installing HBase
+## Step 1: Building and Installing HBase
 
-####1.1) Install dependencies
+#### 1.1) Install dependencies
 
 * RHEL 6.8 
   * With IBM SDK
@@ -70,14 +70,14 @@ _**General Notes:**_
     sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
     ```
 
-####1.2) Download and install maven (for SLES and RHEL 6.8)
+#### 1.2) Download and install maven (for SLES and RHEL 6.8)
   ```bash
   cd /<source_root>/
   wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
   tar zxf apache-maven-3.3.9-bin.tar.gz
   ```
 
-####1.3) Set environment variable
+#### 1.3) Set environment variable
 
   ```bash
   export JAVA_HOME=<path to java>
@@ -87,7 +87,7 @@ _**General Notes:**_
   export ANT_HOME=/usr/share/ant/ #(for SLES11 SP4 and RHEL 6.8)
   ```
 
-####1.4) Get the HBase source
+#### 1.4) Get the HBase source
 
   ```bash
   cd /<source_root>/
@@ -96,13 +96,13 @@ _**General Notes:**_
   git checkout rel/1.2.4
   ```
 
-####1.5) Build HBase
+#### 1.5) Build HBase
 
   ```bash
   mvn package -DskipTests
   ```
 
-####1.6) Run test cases(Optional)  
+#### 1.6) Run test cases(Optional)  
 
   ```bash
   mvn test -fn
@@ -114,15 +114,15 @@ _**General Notes:**_
     * org.apache.hadoop.hbase.filter.TestFuzzyRowFilter: This test fails with OpenJDK 8 because function `java.nio.Bits.unaligned()` doesn't return true on s390x. This issue is been tracked [here](http://mail.openjdk.java.net/pipermail/jdk8u-dev/2017-February/006396.html).  
 
     * org.apache.hadoop.hbase.procedure2.store.TestProcedureStoreTracker: This test fails with OpenJDK 8 due to time out. Increasing `surefire.timeout` value in pom.xml to around 9000, resolves this test case.
-       ```diff
---- a/pom.xml
-+++ b/pom.xml
-@@ -1254,7 +1254,7 @@
-       <test.output.tofile>true</test.output.tofile>
--  <surefire.timeout>900</surefire.timeout>
-+  <surefire.timeout>9000</surefire.timeout>
-       <test.exclude.pattern></test.exclude.pattern>
-       ```
+        ```diff
+        --- a/pom.xml
+        +++ b/pom.xml
+        @@ -1254,7 +1254,7 @@
+               <test.output.tofile>true</test.output.tofile>
+        -  <surefire.timeout>900</surefire.timeout>
+        +  <surefire.timeout>9000</surefire.timeout>
+               <test.exclude.pattern></test.exclude.pattern>
+        ```
 
   * Tests which are failing with OpenJDK 8 and IBM SDK intermittently 
 
@@ -145,9 +145,9 @@ _**General Notes:**_
     * org.apache.hadoop.hbase.rest.TestDeleteRow
     * org.apache.hadoop.hbase.rest.TestGetAndPutResource
 
-##Step 2: Start HBase shell
+## Step 2: Start HBase shell
 
-####2.1) Get `jffi` source code 
+#### 2.1) Get `jffi` source code 
 
 _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language interface)_
 
@@ -159,9 +159,9 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
   cd jffi-1.0.0/
   ```
 
-####2.2) Edit following files
+#### 2.2) Edit following files
 * `/<source_root>/jffi-1.0.0/jni/GNUmakefile`
-  ```diff
+```diff
 --- a/jni/GNUmakefile
 +++ b/jni/GNUmakefile
 @@ -68,7 +68,7 @@ WERROR = -Werror
@@ -182,11 +182,11 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
    CFLAGS += -pthread
  endif
 
-  ```
+```
 
 * `/<source_root>/jffi-1.0.0/libtest/GNUmakefile` 
 
-  ```diff
+```diff
 --- a/libtest/GNUmakefile
 +++ b/libtest/GNUmakefile
 @@ -45,9 +45,9 @@ TEST_OBJS := $(patsubst $(SRC_DIR)/%.c, $(TEST_BUILD_DIR)/%.o, $(TEST_SRCS))
@@ -202,20 +202,20 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
 
  IFLAGS = -I"$(BUILD_DIR)"
 
-  ```
+```
 
 * `/<source_root>/jffi-1.0.0/custom-build.xml` (for SLES11 SP4 and RHEL 6.8)
 
-  ```diff
+```diff
 --- a/custom-build.xml
 +++ b/custom-build.xml
     <target name="-generate-version" depends="init,-init-vars,-generate-version-source">
 -       <javac target="1.5" destdir="${build.classes.dir}" srcdir="${build.dir}/java"/>
 +       <javac target="1.8" destdir="${build.classes.dir}" srcdir="${build.dir}/java"/>
     </target>
-  ```
+```
 
-####2.3) Build with ant 
+#### 2.3) Build with ant 
 
   ```bash
   ant
@@ -223,7 +223,7 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
 
   _**Note:** There are some test case failures. The library file is created in `/<source_root>/jffi-1.0.0/build/jni/libjffi-1.0.so`_ 
 
-####2.4) Add `libjffi-1.0.so` to `jruby-complete-1.6.8.jar` for s390x 
+#### 2.4) Add `libjffi-1.0.so` to `jruby-complete-1.6.8.jar` for s390x 
 
   ```bash
   mkdir /<source_root>/jar_tmp
@@ -236,7 +236,7 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
   mv jruby-complete-1.6.8.jar ~/.m2/repository/org/jruby/jruby-complete/1.6.8/jruby-complete-1.6.8.jar
   ```
 
-####2.5) Start HBase shell
+#### 2.5) Start HBase shell
    
   ```bash
   cd /<source_root>/hbase
@@ -244,6 +244,6 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
   bin/hbase shell
   ```
 
-##References:
+## References:
 https://hbase.apache.org/   
 https://github.com/apache/hbase
