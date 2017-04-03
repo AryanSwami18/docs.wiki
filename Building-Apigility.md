@@ -16,8 +16,8 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-##Step 1: Building and Installing Apigility
-####1.1) Install dependencies
+## Step 1: Building and Installing Apigility
+#### 1.1) Install dependencies
 
 * For RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2
 
@@ -51,7 +51,7 @@ _**General Notes:**_
       sudo apt-get install git apache2 curl openssl make wget tar gcc libssl-dev libxml2 libxml2-dev libxml-parser-perl pkg-config
 	  ```
 
-####1.2) Install PHP
+#### 1.2) Install PHP
   
   * Download PHP
     ```
@@ -88,7 +88,7 @@ _**General Notes:**_
     export PATH=/usr/local/php/bin:$PATH
     ```
 
-####1.3) Get the source for Apigility
+#### 1.3) Get the source for Apigility
   ```
   cd /<source_root>/
   git clone https://github.com/zfcampus/zf-apigility-skeleton.git 
@@ -96,19 +96,19 @@ _**General Notes:**_
   git checkout 1.4.1
   ```
 
-####1.4) Install composer
+#### 1.4) Install composer
   ```
   curl -s https://getcomposer.org/installer | php --
   ./composer.phar -n update
   ./composer.phar -n install
   ```
 
-####1.5) Put the `skeleton/app` in development mode
+#### 1.5) Put the `skeleton/app` in development mode
   ```
   ./vendor/bin/zf-development-mode enable
   ```
 
-##Step 2: Start the Apigility application
+## Step 2: Start the Apigility application
   ```
   export IP=$(hostname -i)
   cd  /<source_root>/zf-apigility-skeleton
