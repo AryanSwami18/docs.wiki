@@ -137,4 +137,3 @@ The browser displays the webpage from the list of the servers in `haproxy.config
 
 ## References:
 * [HAProxy.org](http://www.haproxy.org/)
-* [Servers for Hackers - Load Balancing with HAProxy](https://serversforhackers.com/load-balancing-with-haproxy)
