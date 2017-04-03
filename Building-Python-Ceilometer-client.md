@@ -146,14 +146,14 @@ For all Platforms
 #### 1.8) Install and verify
         
    * RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) & Ubuntu (16.04, 16.10)
-	```
+```
 	sudo python setup.py install
-        ```
+```
 		
    * RHEL 6.8 and SLES 11 SP4 
-	```
+```
         sudo /usr/local/bin/python2.7 setup.py install
-        ```
+```
 
 Verify using the below command	
 	
