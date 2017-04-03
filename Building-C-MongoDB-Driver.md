@@ -7,17 +7,17 @@ The instructions provided below specify the steps to build C MongoDB Driver vers
 
 _**General Notes:**_ 	
 
-i) When following the steps below please use a standard permission user unless otherwise specified.
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) Where the instructions refer to 'vi' you may, of course, use an editor of your choice
+* _Where the instructions refer to 'vi' you may, of course, use an editor of your choice._
 
-iii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it.
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-iv) Version 1.6.x refers to the current stable version of 1.6 branch releases. At the time of writing recipe, it was 1.6.0.
+* _Version 1.6.x refers to the current stable version of 1.6 branch releases. At the time of writing recipe, it was 1.6.0._
 
-##Step 1: Building and Installing MongoDB C Driver
+## Step 1: Building and Installing MongoDB C Driver
 
-####1.1) Install build dependencies
+#### 1.1) Install build dependencies
   
   * RHEL 6.8
   ```
@@ -48,7 +48,7 @@ iv) Version 1.6.x refers to the current stable version of 1.6 branch releases. A
   You may already have these packages installed - just install any that are missing.
   
   
-####1.2) Download and configure the C Driver
+#### 1.2) Download and configure the C Driver
    
   ```
     cd /<source_root>/
@@ -68,7 +68,7 @@ iv) Version 1.6.x refers to the current stable version of 1.6 branch releases. A
     
 The example code section given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected, and can connect to, modify and query a MongoDB server.
 
-####2.1) Prerequisites
+#### 2.1) Prerequisites
 
   The MongoDB Driver obviously needs access to a running MongoDB server, either on your local server or a remote system. The following commands are an example of how to start up a MongoDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
 
@@ -83,7 +83,7 @@ The example code section given below is used to perform a basic test to ensure t
   ```
   The example code below will need to be modified to use your remote server hostname or IP address instead of "localhost", if you are attempting to connect to your own (remote) server.
     
-####2.2) The Test Code
+#### 2.2) The Test Code
     
   Create a file named test.c with the content shown below.  This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
 	
@@ -168,7 +168,7 @@ The example code section given below is used to perform a basic test to ensure t
   }
   ```
 	
-####2.3) Execute 
+#### 2.3) Execute 
     
   Compile and run the test program by:
 
