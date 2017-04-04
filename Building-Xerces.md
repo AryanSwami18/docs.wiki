@@ -11,7 +11,7 @@ Below version of Xerces is available in respective distributions at the time of 
 
 *    Ubuntu 16.04 has `3.1.3`
 
-The instructions provided below specify the steps to build Xerces-C 3.1.4 on Linux on the IBM z Systems for RHEL 6.6/7.1/7.2, SLES 11.3/12/12-SP1 and Ubuntu 16.04. More information on Xerces-C is available at https://xerces.apache.org/xerces-c/ and the source code can be downloaded from https://github.com/apache/xerces-c.
+The instructions provided below specify the steps to build Xerces-C 3.1.4 on Linux on the IBM z Systems for RHEL 6.6/7.1/7.2, SLES 11.3/12/12 SP1 and Ubuntu 16.04. More information on Xerces-C is available at https://xerces.apache.org/xerces-c/ and the source code can be downloaded from https://github.com/apache/xerces-c.
 
 _**General Notes:**_ 	
 
@@ -43,7 +43,7 @@ _**General Notes:**_
     sudo zypper install gcc-c++ make git-core tar wget m4
     ```
 	
-	For SLES 12/12-SP1
+	For SLES 12/12 SP1
 	
     ```shell
     sudo zypper install libtool automake gcc-c++ make git-core
@@ -217,4 +217,4 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
 	
 ### References:
 
-https://xerces.apache.org/xerces-c/ - Details of Xerces-C can be found here.
+https://xerces.apache.org/xerces-c/
