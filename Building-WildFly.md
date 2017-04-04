@@ -41,21 +41,21 @@ sudo apt-get install -y git wget tar maven openjdk-8-jdk
 		
 3. Set the environment variables 
 
-		export PATH=$PATH:<source_dir>/wildfly/build/target/wildfly-10.0.0.Final/bin
-		export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=1024m"
-		export JBOSS_HOME=<source_dir>/wildfly/build/target/wildfly-10.0.0.Final/
+        export PATH=$PATH:<source_dir>/wildfly/build/target/wildfly-10.0.0.Final/bin
+        export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=1024m"
+        export JBOSS_HOME=<source_dir>/wildfly/build/target/wildfly-10.0.0.Final/
 		
-        RHEL 7.1/7.2:
-        ```
-        export PATH=$PATH:<source_dir>/apache-maven-3.3.3/bin
-        export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
-        export PATH=$PATH:$JAVA_HOME/bin
-        ```
-        Ubuntu 16.04:
-        ```  
-        export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x/jre
-        export PATH=$PATH:$JAVA_HOME/bin
-        ```
+    RHEL 7.1/7.2:
+    ```
+     export PATH=$PATH:<source_dir>/apache-maven-3.3.3/bin
+     export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
+     export PATH=$PATH:$JAVA_HOME/bin
+    ```
+    Ubuntu 16.04:
+    ```  
+     export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x/jre
+     export PATH=$PATH:$JAVA_HOME/bin
+    ```
 
 4. Build the WildFly 10 source
         
