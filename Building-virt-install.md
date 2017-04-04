@@ -72,6 +72,6 @@ MacVTap is a new device driver meant to simplify virtualized bridged networking.
 
 Assume the MacVTap is set up on interface guest81, you can configure virt-install to install a VM using MacVTap driver as follows:
 
-    ```
-    $ sudo virt-install --name vm_name --ram 1024 --disk path=/absolute path/vm_name.qcow2,size=8 --vcpus 1 --os-type linux --os-variant generic --network type=direct,source=guest81,source_mode=bridge --graphics none --location /absolute_path/os_img.iso
-    ```
+```
+$ sudo virt-install --name vm_name --ram 1024 --disk path=/absolute path/vm_name.qcow2,size=8 --vcpus 1 --os-type linux --os-variant generic --network type=direct,source=guest81,source_mode=bridge --graphics none --location /absolute_path/os_img.iso
+```
