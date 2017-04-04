@@ -41,7 +41,7 @@ _**General Notes:**_
 ```
 ### 3. Configure and build htop-2.0.2
 ```
-	cd /<source_root>/htop-2.0.2
+    cd /<source_root>/htop-2.0.2
     ./configure
     make
 ```
