@@ -8,9 +8,9 @@ The instructions provided below specify the steps to build WildFly 10 on Linux o
 
 _**General Notes:**_
 
-i) _When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) _A directory `/<source_root>/` will be referred to in these instructions. This is a temporary writable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions. This is a temporary writable directory anywhere you'd like to place it._
 
 ### Section 1: Install the following dependencies
 	
@@ -45,17 +45,17 @@ sudo apt-get install -y git wget tar maven openjdk-8-jdk
 		export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=1024m"
 		export JBOSS_HOME=<source_dir>/wildfly/build/target/wildfly-10.0.0.Final/
 		
-  RHEL 7.1/7.2:
-  ```
-		export PATH=$PATH:<source_dir>/apache-maven-3.3.3/bin
-		export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
-		export PATH=$PATH:$JAVA_HOME/bin
-  ```
-  Ubuntu 16.04:
-  ```  
-		export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x/jre
-		export PATH=$PATH:$JAVA_HOME/bin
-  ```
+        RHEL 7.1/7.2:
+        ```
+        export PATH=$PATH:<source_dir>/apache-maven-3.3.3/bin
+        export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
+        export PATH=$PATH:$JAVA_HOME/bin
+        ```
+        Ubuntu 16.04:
+        ```  
+        export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x/jre
+        export PATH=$PATH:$JAVA_HOME/bin
+        ```
 
 4. Build the WildFly 10 source
         
