@@ -14,9 +14,9 @@ RHEL 7.1/7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10.
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-##Step 1: Building and Installing TensorFlow v0.10.0
+## Step 1: Building and Installing TensorFlow v0.10.0
  
-####1.1) Install the dependencies
+#### 1.1) Install the dependencies
 
   * RHEL 7.1/7.2/7.3
   ```shell
@@ -41,7 +41,7 @@ sudo pip install wheel
 
   ```
 
-####1.2)  Install maven ( For RHEL and SLES only)   
+#### 1.2)  Install maven ( For RHEL and SLES only)   
 
 * Download maven binary
   
@@ -52,7 +52,7 @@ sudo pip install wheel
   export PATH=$PATH:/<source_root>/apache-maven-3.3.9/bin/
   ```  
 
-####1.3)  Build Protobuf
+#### 1.3)  Build Protobuf
 
 * Download source code of Protobuf
 
@@ -133,7 +133,7 @@ sudo pip install wheel
 
   _**Note:** If Protobuf configure fails with `error: C compiler cannot create executable`, run configure without LDFLAGS settings._  
   
-####1.4)  Build Protobuf Java Lite
+#### 1.4)  Build Protobuf Java Lite
 
 * Download source code of Protobuf Java Lite
 
@@ -211,7 +211,7 @@ sudo pip install wheel
 
    _**Note:** If Protobuf configure fails with `error: C compiler cannot create executable`, run configure without LDFLAGS settings._  
    
-####1.5)  Build gRPC Java
+#### 1.5)  Build gRPC Java
 
 * Download gRPC Java
 		
@@ -232,7 +232,7 @@ sudo pip install wheel
 
  _**Note:** While building gRPC Java, if build fails with an error `grpc-compiler:linkJava_pluginExecutable/usr/bin/ld:cannot find -lstdc++ `, install `libstdc++`_  
 
-####1.6)  Build Bazel
+#### 1.6)  Build Bazel
 
 * Download Bazel 
   ```shell
@@ -263,7 +263,7 @@ sudo pip install wheel
   + run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
   ```  
 
-####1.7)  Build GCC 5.4.0 ( For RHEL and SLES only)    
+#### 1.7)  Build GCC 5.4.0 ( For RHEL and SLES only)    
    _TensorFlow requires GCC 5.4.0 and above._  
 
 * Download and extract gcc
@@ -309,7 +309,7 @@ sudo pip install wheel
  _**Note:** If you changed the directory in `configure`, ensure it matches above._  
 
 
-####1.8)  Build TensorFlow
+#### 1.8)  Build TensorFlow
 
 * Download TensorFlow
   ```shell
@@ -389,14 +389,14 @@ sudo pip install wheel
 `bazel build -c opt --local_resources 2048,.5,1.0  //tensorflow/tools/pip_package:build_pip_package`  
 
 
-####1.9)  Build TensorFlow wheel and Install TensorFlow
+#### 1.9)  Build TensorFlow wheel and Install TensorFlow
 
   ```shell
    bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_wheel
    sudo pip install /tmp/tensorflow_wheel/tensorflow-0.10.0-py2-none-any.whl
   ```  
 
-##Step 2: Verify TensorFlow (Optional)
+## Step 2: Verify TensorFlow (Optional)
 * Run TensorFlow from command Line 
 
   ```shell
@@ -414,7 +414,7 @@ sudo pip install wheel
 
   ```  
 
-##Step 3: Execute Test Suite (Optional)  
+## Step 3: Execute Test Suite (Optional)  
 
 * Run complete testsuite  
 
@@ -503,7 +503,7 @@ sudo pip install wheel
 
    
 
-##Step 4: Clean up (Optional)  
+## Step 4: Clean up (Optional)  
 
     ```shell
     sudo rm /<source_root>/gcc-5.4.0.tar.gz
