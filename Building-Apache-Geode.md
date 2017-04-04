@@ -145,7 +145,7 @@ org.gradle.jvmargs = -Xmx2048m
 
 ```
 	
-## Step 6: Run test cases(Optional)  
+## Step 2: Run test cases(Optional)  
   ```
   cd /<source_root>/incubator-geode/
   ./gradlew test
