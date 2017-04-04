@@ -5,7 +5,7 @@
 <!---DISTRO:RHEL 6.x:3.1--->
 <!---DISTRO:Ubuntu 16.x:Distro, 3.1--->
 
-#Building Xerces-C 3.1.4
+# Building Xerces-C 3.1.4
 
 Below version of Xerces is available in respective distributions at the time of this recipe creation:
 
@@ -131,7 +131,7 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
 
   2. Configure and make
 
-    ```shell
+     ```shell
      ./configure
      make
      ```
@@ -215,6 +215,6 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
 	dom  framework  internal  parsers  sax  sax2  util  validators  xinclude
 	
 	
-###References:
+### References:
 
 https://xerces.apache.org/xerces-c/ - Details of Xerces-C can be found here.
