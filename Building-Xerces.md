@@ -15,9 +15,9 @@ The instructions provided below specify the steps to build Xerces-C 3.1.4 on Lin
 
 _**General Notes:**_ 	
 
-_i) When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 	 
-_ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ## Building Xerces-C
 
