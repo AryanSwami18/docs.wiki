@@ -21,67 +21,55 @@ _**General Notes:**_
 
 ### Step 1: Install the Dependencies
 
-   * RHEL 6.8
+* RHEL 6.8
 		
-	With IBM SDK:
-		
+    With IBM SDK:
 			
-	     sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
-			  
+        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
 				     	
-   * RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3)
 		
-	With IBM SDK:
-		
-			
-		 sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
-			
-	With Open JDK:
-		
-			
-		 sudo yum install -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
+    With IBM SDK:
 
-	
-   * SLES (11 SP4, SP 12)
-		
-	With IBM SDK:
-		
-		     
-         sudo zypper install -y git wget 
+        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
 			
+    With Open JDK:
 		
-	
+        sudo yum install -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
+
+* SLES (11 SP4, SP 12)
+		
+    With IBM SDK:
+		
+        sudo zypper install -y git wget 
+			
     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
    			
-   * SLES (12 SP1, 12 SP2)
+* SLES (12 SP1, 12 SP2)
 		
-	With IBM SDK:
+    With IBM SDK:
 		
+        sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel
 			
-	     sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel
-			
-	With Open JDK:
-		
-			
+    With Open JDK:
 		 
-         sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel      
+        sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel      
 		
-   * Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10)
 	
-	With IBM SDK:   
+    With IBM SDK:   
 
-	
-		sudo apt-get update
-		sudo apt-get install -y git wget
+        sudo apt-get update
+        sudo apt-get install -y git wget
 			
-      *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
+    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
     	
-	With Open JDK:
+    With Open JDK:
 	
-		sudo apt-get update
-		sudo apt-get install -y git openjdk-8-jdk
+        sudo apt-get update
+        sudo apt-get install -y git openjdk-8-jdk
 			
 ### Step 2: Set Environment Variables
 
@@ -97,10 +85,10 @@ _**General Notes:**_
   * Get the source
 
      ```bash
-	cd /<source_root>/
-	git clone git://github.com/hibernate/hibernate-orm.git
-    cd hibernate-orm
-    git checkout 5.2.5
+        cd /<source_root>/
+        git clone git://github.com/hibernate/hibernate-orm.git
+        cd hibernate-orm
+        git checkout 5.2.5
     ```
 	
   * Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (For IBM SDK only)
