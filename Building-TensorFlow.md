@@ -6,7 +6,7 @@
 # Building TensorFlow
 
 The instructions provided below specify the steps to build TensorFlow version 0.10.0 on IBM z Systems for 
-RHEL 7.1/7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10.  
+RHEL 7.1/7.2/7.3, SLES 12 SP1/12 SP2 and Ubuntu 16.04/16.10.  
 
 
 ### _**General Notes:**_  
@@ -25,7 +25,7 @@ sudo easy_install pip
 sudo pip install wheel mock
   ```
 
-  * SLES 12-SP1/12-SP2
+  * SLES 12 SP1/12 SP2
   ```shell
    sudo zypper install -y wget tar make flex zip unzip git vim gcc gcc-c++ binutils-devel bzip2 glibc-devel glibc* makeinfo zlib-devel curl which java-1_8_0-openjdk-devel automake autoconf libtool zlib  pkg-config python-setuptools python-devel swig libcurl-devel python-numpy-devel 
 sudo easy_install pip
@@ -284,16 +284,16 @@ sudo pip install wheel
   ```
 
  * RHEL 7.1/7.2/7.3
- ```shell
- ../gcc-5.4.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib
-  ```
+  ```shell
+  ../gcc-5.4.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib
+   ```
 
  * SLES 12-SP1/12-SP2
- ```shell
-../gcc-5.4.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap
-  ```
+  ```shell
+ ../gcc-5.4.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap
+   ```
  
- _**Note:** You can change the `-prefix="/opt/gcc"` directory to be a different installation location if you prefer, however please note the path entry will change later._
+  _**Note:** You can change the `-prefix="/opt/gcc"` directory to be a different installation location if you prefer, however please note the path entry will change later._
 
 * Build and install gcc
 
@@ -336,7 +336,7 @@ sudo pip install wheel
   bazel build -c opt //tensorflow/tools/pip_package:build_pip_package
    ```  
 
- _**Note:** While building TensorFlow, if build fails with below errors, apply respective fixes:_  
+  _**Note:** While building TensorFlow, if build fails with below errors, apply respective fixes:_  
 
  * Error: `version GLIBCXX_3.4.20 not found`, run below commands:  
     ```shell
@@ -505,10 +505,11 @@ sudo pip install wheel
 
 ## Step 4: Clean up (Optional)  
 
-    ```shell
+  ```shell
     sudo rm /<source_root>/gcc-5.4.0.tar.gz
     sudo rm /<source_root>/apache-maven-3.3.9-bin.tar.gz
-    ```  
+  ```  
+  
 
 ## References:
    https://www.tensorflow.org/  
