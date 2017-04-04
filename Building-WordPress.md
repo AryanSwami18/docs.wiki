@@ -23,8 +23,8 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 
-##Step 1: Building and Installing WordPress
-####1.1) Install dependencies
+## Step 1: Building and Installing WordPress
+#### 1.1) Install dependencies
 * RHEL 6.8
   ```sh
   sudo yum install httpd php php-mysql git mysql mysql-server 
@@ -51,7 +51,7 @@ _**General Notes:**_
   sudo apt-get install git apache2 mysql-server php php-mysql libapache2-mod-php
   ```
   
-####1.2) Build and Install PHP for SLES ( 11 SP4, 12, 12 SP1, 12 SP2)
+#### 1.2) Build and Install PHP for SLES ( 11 SP4, 12, 12 SP1, 12 SP2)
 ```sh
 cd /<source_root>/
 wget http://www.php.net/distributions/php-5.6.8.tar.gz 
@@ -61,7 +61,7 @@ make
 sudo make install
 ```
 
-####1.3) Make changes in the configuration file 
+#### 1.3) Make changes in the configuration file 
 _(You should be root to do the below changes.)_
 * RHEL (6.8, 7.1, 7.2, 7.3)
   * `/etc/httpd/conf/httpd.conf`
@@ -177,7 +177,7 @@ _(You should be root to do the below changes.)_
             # error, crit, alert, emerg.
     ```
 
-####1.4) Download and install WordPress
+#### 1.4) Download and install WordPress
 * Download WordPress source code
   ```sh
   cd /var/www/html   #RHEL (6.8, 7.1, 7.2, 7.3)  and Ubuntu ( 16.04, 16.10)
@@ -218,7 +218,7 @@ _(You should be root to do the below changes.)_
   ```
 
 
-####1.5) Prerequisites to start WordPress
+#### 1.5) Prerequisites to start WordPress
 
 *  Start httpd server 
 
