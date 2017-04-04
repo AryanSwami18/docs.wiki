@@ -22,64 +22,61 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-##Step 1 : Building and Installing NGINX
+## Step 1 : Building and Installing NGINX
 
-####1.1)  Install dependencies
+#### 1.1)  Install dependencies
 
- * RHEL 6.8
+* RHEL 6.8
 
- ```source-shell
+    ```source-shell
     sudo yum -y install pcre-devel wget tar xz gcc make zlib-devel
- ```
- * RHEL (7.1, 7.2, 7.3)
+    ```
+* RHEL (7.1, 7.2, 7.3)
 
-  ```source-shell
+    ```source-shell
     sudo yum -y install pcre-devel wget tar gcc make zlib-devel
-  ```
+    ```
 
- * SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
-  ```source-shell
+    ```source-shell
     sudo zypper install -y pcre-devel wget tar gcc make zlib-devel
-  ```
+    ```
 	
- * Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10)
 
-  ```source-shell
-	sudo apt-get update
+    ```source-shell
+    sudo apt-get update
     sudo apt-get install -y  wget tar gcc make libpcre3-dev openssl libssl-dev
-   ``` 
-    
+    ``` 
 
-####1.2)  Download and unpack the NGINX 1.11.10 source package
+#### 1.2)  Download and unpack the NGINX 1.11.10 source package
 
-   ```source-shell
-    mkdir /<source_root>/
-    cd /<source_root>/
-    wget http://nginx.org/download/nginx-1.11.10.tar.gz
-    tar xvf nginx-1.11.10.tar.gz
-    cd nginx-1.11.10
-   ```
+```source-shell
+mkdir /<source_root>/
+cd /<source_root>/
+wget http://nginx.org/download/nginx-1.11.10.tar.gz
+tar xvf nginx-1.11.10.tar.gz
+cd nginx-1.11.10
+```
 
-####1.3)  Build and install NGINX
+#### 1.3)  Build and install NGINX
 
-   ```source-shell
-    ./configure
-    make
-    sudo make install
-   ```
+```source-shell
+./configure
+make
+sudo make install
+```
 _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
-
-
 
 ## Step 2: Testing 
 ### Simple Proxy Test
 
-####2.1)  Prepare a test webpage `index.html` to serve in `/tmp/` folder.
+#### 2.1)  Prepare a test webpage `index.html` to serve in `/tmp/` folder.
 
    For example, this simple HTML document provides a bare minimum of text:
 
-   ```text-html-basic
+```text-html-basic
     <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
     <html>
     <head>
@@ -90,13 +87,13 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
      <p>This is a very simple HTML file.</p>
     </body>
     </html>
-   ```
+```
 
-####2.2)  Create a file `nginx.conf` with following contents in `/tmp/` folder.
+#### 2.2)  Create a file `nginx.conf` with following contents in `/tmp/` folder.
 
    This is a simple test of NGINX's proxy functionality, with NGINX serving as a proxy between an HTTP user and the webpage:
 
-   ```source-shell
+```source-shell
     worker_processes     3;
     error_log            logs/error.log;
     pid                  logs/nginx.pid;
@@ -134,15 +131,15 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
      }
     }
     }
-   ```
+```
 
    This assumes that the webpage from step 1 is stored in `/tmp/index.html`. If this is not the case, modify the definitions for `root` and `index` accordingly.
 
-####2.3)  Run NGINX with the provided configuration.
+#### 2.3)  Run NGINX with the provided configuration.
 
-   ```source-shell
+```source-shell
     /usr/local/nginx/sbin/nginx -c /tmp/nginx.conf
-   ```
+```
 
    Note that this will normally need to be done as root, or NGINX will not have authority to access one or more ports, such as 80 and 8080.
 
