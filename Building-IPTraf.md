@@ -1,4 +1,4 @@
-#Building IPTraf
+# Building IPTraf
 
 Below version of IPTraf is available in respective distributions at the time of this recipe creation:
 
