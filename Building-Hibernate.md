@@ -1,13 +1,6 @@
-<!---PACKAGE:Hibernate--->
-<!---DISTRO:SLES 12.x:5.2.5--->
-<!---DISTRO:SLES 11.x:5.2.5--->
-<!---DISTRO:RHEL 7.x:5.2.5--->
-<!---DISTRO:RHEL 6.x:5.2.5--->
-<!---DISTRO:Ubuntu 16.x:Distro, 5.2.5--->
-
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate 5.2.5 on the IBM z Systems for the following distributions:
+The instructions provided below specify the steps to build Hibernate 5.2.8 on the IBM z Systems for the following distributions:
 
 * RHEL (6.8, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -25,43 +18,50 @@ _**General Notes:**_
 		
     With IBM SDK:
 			
-        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
+        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel boost-devel.s390x boost-devel.s390 boost.s390x boost.s390
 				     	
 * RHEL (7.1, 7.2, 7.3)
 		
     With IBM SDK:
 
-        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel
+        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel boost-locale.s390x glibc-common
 			
     With Open JDK:
 		
-        sudo yum install -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
+        sudo yum install -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x boost-locale.s390x glibc-common
 
-* SLES (11 SP4, SP 12)
+* SLES 11 SP4
 		
     With IBM SDK:
 		
-        sudo zypper install -y git wget 
+        sudo zypper install -y git wget boost-devel gcc-locale glibc-locale libicu-devel
 			
     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
+* SLES 12
+		
+    With IBM SDK:
+		
+        sudo zypper install -y git wget libicu-devel libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale
+			
+    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link
    			
 * SLES (12 SP1, 12 SP2)
 		
     With IBM SDK:
 		
-        sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel
+        sudo zypper install -y git java-1_8_0-ibm java-1_8_0-ibm-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale
 			
     With Open JDK:
 		 
-        sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel      
+        sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale    
 		
 * Ubuntu (16.04, 16.10)
 	
     With IBM SDK:   
 
         sudo apt-get update
-        sudo apt-get install -y git wget
+        sudo apt-get install -y git wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev locales
 			
     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
@@ -69,15 +69,16 @@ _**General Notes:**_
     With Open JDK:
 	
         sudo apt-get update
-        sudo apt-get install -y git openjdk-8-jdk
+        sudo apt-get install -y git openjdk-8-jdk wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev locales
 			
 ### Step 2: Set Environment Variables
 
   ```bash
      export JAVA_HOME=<path to java>
-     export PATH=$JAVA_HOME:$PATH 
-     export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
+     export PATH=$JAVA_HOME/bin:$PATH 
+     export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8 (for RHEL, SLES)
      export _JAVA_OPTIONS=-Xmx10g
+     export LANG=en_US.UTF-8
   ```
   
 
@@ -88,17 +89,7 @@ _**General Notes:**_
         cd /<source_root>/
         git clone git://github.com/hibernate/hibernate-orm.git
         cd hibernate-orm
-        git checkout 5.2.5
-    ```
-	
-  * Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (For IBM SDK only)
-    ```diff
-    @@ -3,4 +3,4 @@ distributionBase=GRADLE_USER_HOME
-    distributionPath=wrapper/dists
-    zipStoreBase=GRADLE_USER_HOME
-    zipStorePath=wrapper/dists
-    -distributionUrl=https\://services.gradle.org/distributions/gradle-3.0-milestone-1-bin.zip
-    +distributionUrl=https\://services.gradle.org/distributions/gradle-3.1-bin.zip
+        git checkout 5.2.8
     ```
 
   * Build Hibernate  
@@ -109,18 +100,38 @@ _**General Notes:**_
 	
 ### Step 4: Run Testcases (Optional)
    
-   * With IBM SDK
    ```bash
      ./gradlew test -Dtests.haltonfailure=false --continue
    ```  
+
+_**Note:** If  `hibernate-core:test` module  fails due to memory issues, edit the `build.gradle` file as below_
+
+```diff
++++ b/build.gradle
+@@ -229,10 +229,10 @@ subprojects { subProject ->
+                task.jvmArgs += [
+                                '-XX:+HeapDumpOnOutOfMemoryError',
+                                "-XX:HeapDumpPath=${project.file( "${project.buildDir}/OOM-dump.hprof" ).absolutePath}",
+-                               '-XX:MetaspaceSize=512M'
++                               '-XX:MetaspaceSize=1024M'
+                ]
+
+-               task.maxHeapSize = '2G'
++               task.maxHeapSize = '10G'
+
+                task.systemProperties['hibernate.test.validatefailureexpected'] = true
+                task.systemProperties += System.properties.findAll { it.key.startsWith( "hibernate.") }
+```
 	
-   * With Open JDK
-   ```bash
-    ./gradlew test 
-   ```
-	
-_**Note:** With IBM SDK, there are test case failures  which are also observed on Intel x86 VM. These failures can be ignored.
-2 tests from CriteriaLockingTest and 1 test from LockNoneWarmingTest fail with IBM SDK._
+
+
+_**Note:** Following faliures are observed in hibernate-core module when built with IBM SDK:_
+  * testSetLockModeDifferentFromNONELogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue and testSetLockModeNONEDoNotLogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue from CriteriaLockingTest module
+  * testQuerySetLockModeNONEDoNotLogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue from LockNoneWarmingTest module
+  * 43 test cases due to `mokito` exceptions.
   
+The above failures are also observed on Intel x86 and can be ignored.
+
+
 ### References  
-https://github.com/hibernate/hibernate-orm/tree/5.2.5
+https://github.com/hibernate/hibernate-orm/tree/5.2.8
