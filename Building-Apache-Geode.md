@@ -1,11 +1,6 @@
-<!---PACKAGE:Apache Geode--->
-<!---DISTRO:SLES 12:1.0.0--->
-<!---DISTRO:RHEL 7.1:1.0.0--->
-<!---DISTRO:Ubuntu 16.x:1.0.0--->
-
 ### Building Apache Geode
 
-The instructions provided below specify the steps to build Apache Geode 1.0.0 on the IBM z Systems for following distributions:  
+The instructions provided below specify the steps to build Apache Geode 1.1.0 on the IBM z Systems for following distributions:  
 *	RHEL (6.8, 7.1, 7.2, 7.3)  
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
 *	Ubuntu (16.04, 16.10)  
@@ -15,7 +10,6 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and Installing Apache Geode
 #### 1) Install dependencies  
 
   * RHEL 6.8
@@ -32,7 +26,7 @@ _**General Notes:**_
 			
     With Open JDK:
 		
-			sudo yum install -y git which java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x	
+			sudo yum install -y git which java-1.8.0-openjdk java-1.8.0-openjdk-devel
   
   * SLES 11 SP4
   
@@ -86,15 +80,17 @@ _**General Notes:**_
   * RHEL (7.1, 7.2, 7.3)
   ```
   export JAVA_HOME=/usr/lib/jvm/java
+  export PATH=$JAVA_HOME/bin:$PATH
   export LANG="en_US.UTF-8"
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
   export _JAVA_OPTIONS=-Xmx2048m
   export JVM_ARGS="-Xms2048m -Xmx2048m"
   ```  
     
-  * SLES (12 SP1, SLES 12 SP2)
+  * SLES (12 SP1, 12 SP2)
   ```
   export JAVA_HOME=/usr/lib64/jvm/java
+  export PATH=$JAVA_HOME/bin:$PATH
   export LANG="en_US.UTF-8"
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
   export _JAVA_OPTIONS=-Xmx2048m
@@ -103,6 +99,8 @@ _**General Notes:**_
 
   * Ubuntu (16.04, 16.10)
   ```
+  export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
+  export PATH=$JAVA_HOME/bin:$PATH
   export LANG="en_US.UTF-8"
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
   export _JAVA_OPTIONS=-Xmx2048m
@@ -114,10 +112,11 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/apache/incubator-geode.git
   cd /<source_root>/incubator-geode/
-  git checkout rel/v1.0.0-incubating
+  git checkout rel/v1.1.0
   ```
 
-#### 4) Change gradle/wrapper/gradle-wrapper.properties to include gradle 3.1 binary (for IBM SDK only)  
+#### 4) Edit the following files (For IBM SDK only)
+*	Change `/<source_root>/incubator-geode/gradle/wrapper/gradle-wrapper.properties` to include gradle 3.1 binary
 ```diff  
 @@ -3,4 +3,4 @@ distributionBase=GRADLE_USER_HOME
 distributionPath=wrapper/dists
@@ -125,6 +124,18 @@ zipStoreBase=GRADLE_USER_HOME
 zipStorePath=wrapper/dists
 -distributionUrl=https\://services.gradle.org/distributions/gradle-2.14.1-bin.zip
 +distributionUrl=https\://services.gradle.org/distributions/gradle-3.1-bin.zip
+```
+
+*	Remove this import statement from `/<source_root>/incubator-geode/geode-core/src/test/java/org/apache/geode/internal/net/SSLSocketIntegrationTest.java`
+```diff
+@@ -20,7 +20,6 @@
+ import static org.assertj.core.api.Assertions.*;
+
+ import com.jayway.awaitility.Awaitility;
+-import com.sun.tools.hat.internal.model.StackTrace;
+
+ import java.io.File;
+ import java.io.IOException;
 ```
 
 #### 5) Build Apache Geode source without test cases  
@@ -145,7 +156,7 @@ org.gradle.jvmargs = -Xmx2048m
 
 ```
 	
-## Step 2: Run test cases(Optional)  
+#### 6) Run test cases(Optional)  
   ```
   cd /<source_root>/incubator-geode/
   ./gradlew test
@@ -154,7 +165,7 @@ org.gradle.jvmargs = -Xmx2048m
 _**Notes:**_
   * _With IBM SDK, there are few test case failures which are also observed on Intel x86 VM when built using IBM SDK. These failures can be ignored._  
   * _With Open JDK, there are few test case failures related to `CompressedOOPsObjectSize` flag which can be ignored as the basic functionality is not impacted._  
-  * _Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.0.0-incubating/README.md) to know more about how to start a locator and server. In case of "gfsh: command not found" error, set below path to PATH variable:_ 
+  * _Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.1.0/README.md) to know more about how to start a locator and server. In case of "gfsh: command not found" error, set below path to PATH variable:_ 
 
   ```
   export PATH=$PATH:/<source_root>/incubator-geode/geode-assembly/build/install/apache-geode/bin
