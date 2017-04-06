@@ -1,8 +1,3 @@
-<!---PACKAGE:OpenResty--->
-<!---DISTRO:SLES 12.x:1.11.2.2--->
-<!---DISTRO:RHEL 7.x:1.11.2.2--->
-<!---DISTRO:Ubuntu 16.x:1.11.2.2--->
-
 # Building OpenResty 
 
 The instructions provided below specify the steps to build OpenResty 1.11.2.2 on IBM z Systems for following distibutions:
