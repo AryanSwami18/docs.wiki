@@ -18,7 +18,7 @@ Swift 3.0.1 has been built and tested on Linux on z Systems.  This is a Beta rel
                      libicu-devel libuuid-devel libxml2-devel ncurses-devel \
                      python-devel swig xz-devel wget tar make \
                      rpm-build rpmdevtools libedit-devel glibc-devel \
-                     autoconf libtool automake
+                     autoconf libtool automake which openssl-devel
 
     wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz
     tar xzf cmake-3.5.2.tar.gz
@@ -63,14 +63,14 @@ Swift 3.0.1 has been built and tested on Linux on z Systems.  This is a Beta rel
                         libedit-devel libexpat-devel libicu-devel \
                         libuuid-devel libxml2-devel ncurses-devel \
                         pkg-config python-devel sqlite3-devel swig xz-devel \
-                        wget tar make
+                        wget tar make which python-xml autoconf libtool
 
-    wget http://download.opensuse.org/repositories/devel:/tools:/building/SLE_12_SP1/s390x/cmake-3.7.2-280.1.s390x.rpm   
+    wget http://download.opensuse.org/repositories/devel:/tools:/building/SLE_12_SP1/s390x/cmake-3.7.2-281.1.s390x.rpm   
     wget http://download.opensuse.org/repositories/devel:/tools:/building/SLE_12_SP1/s390x/ninja-1.7.2-38.1.s390x.rpm
     wget http://download.opensuse.org/repositories/devel:/libraries:/c_c%2B%2B/SLE_12_SP2/s390x/libbsd-devel-0.8.3-8.8.s390x.rpm
     wget http://download.opensuse.org/repositories/devel:/libraries:/c_c%2B%2B/SLE_12_SP2/s390x/libbsd0-0.8.3-8.8.s390x.rpm
 
-    sudo rpm -i cmake-3.7.2-280.1.s390x.rpm \
+    sudo rpm -i cmake-3.7.2-281.1.s390x.rpm \
                 libbsd0-0.8.3-8.8.s390x.rpm \
                 libbsd-devel-0.8.3-8.8.s390x.rpm \
                 ninja-1.7.2-38.1.s390x.rpm
@@ -314,7 +314,44 @@ And for the complete validation test suite
 
 It is possible to add the -t or -T option to the build Swift command to build and test at the same run.
 
-Currently, validation test pass rate is at 99.8% and there are 13 test failures.
+
+Currently, unit test pass rate is at 99.6% (8 test failures) and validation test pass rate is at 99.8% (14 test failures).
+
+*Unit test status:*
+
+```
+Failing Tests (8):
+    Swift(linux-s390x) :: 1_stdlib/Runtime.swift.gyb
+    Swift(linux-s390x) :: 1_stdlib/StringAPI.swift
+    Swift(linux-s390x) :: 1_stdlib/VarArgs.swift
+    Swift(linux-s390x) :: IRGen/condfail.sil
+    Swift(linux-s390x) :: IRGen/objc_simd.sil
+    Swift(linux-s390x) :: Interpreter/enum_resilience.swift
+    Swift(linux-s390x) :: Interpreter/enum_runtime_alignment.swift
+    Swift(linux-s390x) :: stdlib/UnsafeRawBufferPointer.swift
+```
+
+*Validation test status:*
+```
+Failing Tests (15):
+    Swift(linux-s390x) :: 1_stdlib/Runtime.swift.gyb
+    Swift(linux-s390x) :: 1_stdlib/StringAPI.swift
+    Swift(linux-s390x) :: 1_stdlib/VarArgs.swift
+    Swift(linux-s390x) :: Evolution/test_enum_change_size.swift
+    Swift(linux-s390x) :: IRGen/condfail.sil
+    Swift(linux-s390x) :: IRGen/objc_simd.sil
+    Swift(linux-s390x) :: Interpreter/enum_resilience.swift
+    Swift(linux-s390x) :: Interpreter/enum_runtime_alignment.swift
+    Swift(linux-s390x) :: Python/swift_build_support.swift
+    Swift(linux-s390x) :: stdlib/CollectionType.swift.gyb
+    Swift(linux-s390x) :: stdlib/Range.swift.gyb
+    Swift(linux-s390x) :: stdlib/RangeReplaceable.swift.gyb
+    Swift(linux-s390x) :: stdlib/SequenceType.swift.gyb
+    Swift(linux-s390x) :: stdlib/String.swift
+    Swift(linux-s390x) :: stdlib/UnsafeRawBufferPointer.swift
+
+```
+Test *Python/swift_build_support.swift* has been fixed by https://github.com/apple/swift/pull/4902, which will be available in next release.
 
 ### Swift LinuxONE Sandbox
 
