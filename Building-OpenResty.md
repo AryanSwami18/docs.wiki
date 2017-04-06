@@ -1,3 +1,8 @@
+<!---PACKAGE:OpenResty--->
+<!---DISTRO:SLES 12.x:1.11.2.2--->
+<!---DISTRO:RHEL 7.x:1.11.2.2--->
+<!---DISTRO:Ubuntu 16.x:1.11.2.2--->
+
 # Building OpenResty 
 
 The instructions provided below specify the steps to build OpenResty 1.11.2.2 on IBM z Systems for following distibutions:
@@ -46,10 +51,12 @@ _**General Notes:**_
 		```
 	
    
-   * RHEL (7.1, 7.2, 7.3)
-   
+  * RHEL (7.1, 7.2, 7.3)
 
+   
+	```
 	sudo yum install -y git tar wget make gcc gcc-c++ unix2dos hg cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel 
+	```
 
 
   * SLES 11 SP4
@@ -95,19 +102,22 @@ _**General Notes:**_
 		```
 	
 
-   * SLES (12, 12 SP1, 12 SP2)
-   
+  * SLES (12, 12 SP1, 12 SP2)
 
+   
+	```
 	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
+	```
 
     
-   * Ubuntu (16.04, 16.10)
-   
+  * Ubuntu (16.04, 16.10)
 
-    sudo apt-get update
+   
+	```
+	sudo apt-get update
 	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev
     sudo ln -s make /usr/bin/gmake
-
+	```
 	
 _**Note:** Set `/sbin` to your PATH environment variable if not already set._
 	
