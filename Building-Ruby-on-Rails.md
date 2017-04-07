@@ -1,10 +1,3 @@
-<!---PACKAGE:Rails--->
-<!---DISTRO:RHEL 6.x:5.x--->
-<!---DISTRO:RHEL 7.x:5.x--->
-<!---DISTRO:SLES 11.x:5.x--->
-<!---DISTRO:SLES 12.x:5.x--->
-<!---DISTRO:Ubuntu 16.x:Distro, 5.x--->
-
 # Building Ruby on Rails
 
 Below versions of Ruby on Rails are available in respective distributions at the time of this recipe creation:
@@ -18,12 +11,12 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._     
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-##Step 1: Build Ruby
-####1.1) Build Ruby 1.9.3+ 
+## Step 1: Build Ruby
+#### 1.1) Build Ruby 1.9.3+ 
  * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL6.8, RHEL 7.1/7.2/7.3, SLES11-SP4 and SLES 12/12-SP1/12-SP2)
 
 _**Note:** The available yum / zypper version of Ruby is too low level for the distros._
-####1.2) Correct the gem environment for a standard user
+#### 1.2) Correct the gem environment for a standard user
 
   * RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4 and SLES 12/12-SP1/12-SP2
 		
@@ -32,8 +25,8 @@ _**Note:** The available yum / zypper version of Ruby is too low level for the d
 		
 _**Note:** Where `<USER>` is the standard user you are installing under._
 
-##Step 2: Installing Ruby on Rails
-####2.1) Add build dependencies
+## Step 2: Installing Ruby on Rails
+#### 2.1) Add build dependencies
     
    * RHEL 6.8 and RHEL 7.1/7.2/7.3
 
@@ -48,7 +41,7 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
           sudo apt-get install -y ruby ruby-dev patch make gcc zlib1g-dev
  
 
-####2.2) Install Ruby on Rails via gem
+#### 2.2) Install Ruby on Rails via gem
 
    * RHEL 6.8 and RHEL 7.1/7.2/7.3, SLES 11-SP4 and SLES 12/12-SP1/12-SP2
       
@@ -58,11 +51,11 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
            
           sudo gem install rails -v 5.0.1
     
-####2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
+#### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
     
    * (Output)
       
           5.0.1
      
-##References:	 
+## References:	 
 * http://rubyonrails.org/
