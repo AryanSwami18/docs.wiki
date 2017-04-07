@@ -243,7 +243,7 @@
     ```
 
     Make changes to `./Makefile`
-    ```
+    ```diff
     @@ -8,7 +8,7 @@ else
             GOOS=linux
      endif
@@ -1023,6 +1023,7 @@
   ```
 
 17. quay.io/deis/workflow-manager:v2.4.2
+
   Note that you should have built `quay.io/goswagger/swagger:0.5.0` first as the previous step.
   ```
   git clone https://github.com/deis/workflow-manager.git
@@ -1125,14 +1126,14 @@
   ```
   
   Build `minio`
-    ```
-    mkdir -p $GOPATH/src/github.com/minio
-    cd $GOPATH/src/github.com/mini
-    git clone https://github.com/minio/minio.git
-    cd minio
-    ```
+  ```
+  mkdir -p $GOPATH/src/github.com/minio
+  cd $GOPATH/src/github.com/mini
+  git clone https://github.com/minio/minio.git
+  cd minio
+  ```
     
-    * Make changes to `./Makefile`
+  * Make changes to `./Makefile`
     ```diff
     @@ -20,11 +20,15 @@ else
      ifeq ($(CPU), amd64)
@@ -1161,7 +1162,7 @@
             @echo "Running $@:"
     ```
     
-    * Make changes to `./buildscripts/checkdeps.sh`
+  * Make changes to `./buildscripts/checkdeps.sh`
     ```diff
     @@ -84,13 +84,13 @@ check_minimum_version() {
     
@@ -1181,7 +1182,7 @@
      }
     ```
     
-    * Make changes to `./vendor/github.com/minio/sha256-simd/cpuid.go`
+  * Make changes to `./vendor/github.com/minio/sha256-simd/cpuid.go`
     ```diff
     @@ -23,33 +23,19 @@ var armSha = haveArmSha()
     
@@ -1223,7 +1224,7 @@
      }
     ```
     
-    * Make changes to `./vendor/github.com/minio/sha256-simd/sha256.go`
+  * Make changes to `./vendor/github.com/minio/sha256-simd/sha256.go`
     ```diff
     @@ -70,13 +70,9 @@ func block(dig *digest, p []byte) {
             }
@@ -1241,7 +1242,7 @@
             }
     ```
     
-    * Then
+  * Then
     ```
     make install
     ```
@@ -1505,33 +1506,53 @@ deis create my-deis-tomcat --no-remote
 deis pull localhost:5000/tomcat:latest -a my-deis-tomcat
 ```
 
-If your application is deployed successfully you can access it from your browser, for example, ```http://my-deis-tomcat.<your node IP>.nip.io/```
+If your application is deployed successfully you can access it from your browser, for example, `http://my-deis-tomcat.<your node IP>.nip.io/`.
 
 ### Deploy your Dockerfile application in Deis Workflow
 
-Generate key if not already present: ```ssh-keygen -t rsa```
+Generate key if not already present: 
+```
+ssh-keygen -t rsa
+```
 
-Add key to Deis: ```deis keys:add```
+Add key to Deis: 
+```
+deis keys:add
+```
 
-Clone your repository containing Dockerfile, for example, ```git clone https://github.com/deis/helloworld.git```
+Clone your repository containing Dockerfile, for example, 
+```
+git clone https://github.com/deis/helloworld.git
+cd helloworld
+```
 
-```cd helloworld```
+Create you application: 
+```
+deis create
+```
 
-Create you application: ```deis create```
+Push your application to Deis: 
+```
+git push deis master
+```
 
-Push your application to Deis: ```git push deis master```
-
-If application is deployed successfully you can access it from your browser, for example, ```http://truthy-earrings.<your node IP>.nip.io/```
+If application is deployed successfully you can access it from your browser, for example, `http://truthy-earrings.<your node IP>.nip.io/`.
 	
 ### Deploy your Buildpack application in Deis Workflow
 
-__Note__ Make sure you have built [s390x compatible buildpacks](https://github.com/rishigits/MyFirstRepository/wiki/Deis_Buildpacks/) before attempting to deploy buildpack related applications
+__Note__ Make sure you have built [s390x compatible buildpacks](https://github.com/linux-on-ibm-z/docs/wiki/Building-Deis-Buildpacks) before attempting to deploy buildpack related applications
 
-Generate key if not already present: ```ssh-keygen -t rsa```
+Generate key if not already present: 
+```
+ssh-keygen -t rsa
+```
 
-Add key to Deis: ```deis keys:add```
+Add key to Deis: 
+```
+deis keys:add
+```
 
-Clone your repository containing Nodejs application: https://github.com/<your user name>/test-node.git
+Clone your repository containing Nodejs application:, for example,  `https://github.com/<your user name>/test-node.git` 
 ```
 cd test-node
 deis create test-node
@@ -1539,7 +1560,7 @@ deis config:set BUILDPACK_URL=https://github.com/<your user name>/nodejs-buildpa
 git push deis master
 ```
 
-If application is deployed successfully you can access it from your browser, for example, ```http://test-node.<your node IP>.nip.io/```
+If application is deployed successfully you can access it from your browser, for example, `http://test-node.<your node IP>.nip.io/`.
 
 
 ## Reference
