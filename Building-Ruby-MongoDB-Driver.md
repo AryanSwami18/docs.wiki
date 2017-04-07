@@ -6,28 +6,31 @@ The instructions provided below specify the steps to build [MongoDB Ruby Driver]
 
 
 _**General Notes:**_ 	
-_i) When following the steps below please use a standard permission user unless otherwise specified._  
-_ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_  
-_iii) For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required_
+* _When following the steps below please use a standard permission user unless otherwise specified._  
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_  
+* _For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required_
 
 
 1. Install the build dependencies 
 
- *    RHEL (6.8, 7.1, 7.2)
-    ```shell
-    sudo yum install ruby ruby-devel make gcc gcc-c++
-    ```
+    * RHEL (6.8, 7.1, 7.2)
+    
+      ```
+      sudo yum install ruby ruby-devel make gcc gcc-c++
+      ```
 
- *    SLES (12, 12 SP1, 12 SP2, 11 SP4) 
-    ```shell
-    sudo zypper install ruby ruby-devel make gcc gcc-c++
-    ```
+    * SLES (12, 12 SP1, 12 SP2, 11 SP4) 
 
- *    Ubuntu (16.04, 16.10) 
-    ```shell
-    sudo apt-get update
-    sudo apt-get install ruby ruby-dev make gcc g++
-    ```
+      ```
+      sudo zypper install ruby ruby-devel make gcc gcc-c++
+      ```
+
+    * Ubuntu (16.04, 16.10) 
+
+      ```
+      sudo apt-get update
+      sudo apt-get install ruby ruby-dev make gcc g++
+      ```
   You may already have some of these packages installed - just install any that are missing.
 
 2. Build Ruby from source (**only for Mongo 2.x and RHEL 6.8 / SLES 11 SP4**)
