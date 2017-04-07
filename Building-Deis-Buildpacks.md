@@ -17,84 +17,84 @@ tar czf openjdk-1.8.0.tar.gz ./*
 ```
 
 * Building [Heroku Java Buildpack](https://github.com/heroku/heroku-buildpack-java)
- * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
+  * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
   ```
-JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
+  JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
   ```
- * Commit the changes back to your repository
+  * Commit the changes back to your repository
  
 * Building [Heroku Gradle Buildpack](https://github.com/heroku/heroku-buildpack-gradle)
- * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
+  * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
   ```
-JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
+  JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
   ```
- * Commit the changes back to your repository
+  * Commit the changes back to your repository
 
 * Building [Heroku Grails Buildpack](https://github.com/heroku/heroku-buildpack-grails)
- * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
+  * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
   ```
-JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
+  JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
   ```
- * Commit the changes back to your repository
+  * Commit the changes back to your repository
 
 * Building [Heroku Play Buildpack](https://github.com/heroku/heroku-buildpack-play)
- * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
+  * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
   ```
-JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
+  JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
   ```
- * Commit the changes back to your repository
+  * Commit the changes back to your repository
 
 * Building [Heroku Closure Buildpack](https://github.com/heroku/heroku-buildpack-clojure)
- * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
+  * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
   ```
-JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
+  JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
   ```
- * Commit the changes back to your repository
+  * Commit the changes back to your repository
 
 * Building [Heroku Scala Buildpack](https://github.com/heroku/heroku-buildpack-scala)
- * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
+  * Fork the repository and specify JDK_URL_1_8 in ```bin/compile``` to your hosted JDK
   ```
-JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
+  JDK_URL_1_8="http://<your HTTP server>/openjdk-1.8.0.tar.gz
   ```
- * Commit the changes back to your repository
+  * Commit the changes back to your repository
 
 * Building [Heroku Multi Buildpack](https://github.com/heroku/heroku-buildpack-multi)
- * No changes are required for this buildpack
+  * No changes are required for this buildpack
 
-[Linux on Z systems Cloud Foundry buildpack recipes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry-Buildpacks) can be utilized to build Nodejs, Ruby, Python, PHP and Go buildpacks. Some specific changes for Deis compatible buildpack are noted below which must be followed in addition to what the recipes demand. These changes are noted below:
+Linux on Z systems Cloud Foundry buildpack recipes can be utilized to build Nodejs, Ruby, Python, PHP and Go buildpacks. Some specific changes for Deis compatible buildpack are noted below which must be followed in addition to what the recipes demand. These changes are noted below:
 
 * [Building Cloud Foundry Ruby Buildpack](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry-Ruby-Buildpack)
- * Follow the instruction and also comment this line in ```bin/compile``` script prior to building the buildpack
+  * Follow the recipe and also comment this line in ```bin/compile``` script prior to building the buildpack
   ```
-#$BP_DIR/compile-extensions/bin/check_stack_support
+  #$BP_DIR/compile-extensions/bin/check_stack_support
   ```
 
 * [Building Cloud Foundry Go Buildpack](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry-Go-Buildpack)
- * Follow the instruction and also comment this line in ```bin/compile``` script prior to building the buildpack
+  * Follow the recipe and also comment this line in ```bin/compile``` script prior to building the buildpack
   ```
-#$BUILDPACK_PATH/compile-extensions/bin/check_stack_support
+  #$BUILDPACK_PATH/compile-extensions/bin/check_stack_support
   ```
 
 * [Building Cloud Foundry Node.js Buildpack](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry-Node.js-Buildpack)
- * Follow the instruction and comment this line in ```bin/compile``` script
+  * Follow the recipe and comment this line in ```bin/compile``` script
   ```
-#exit(44) unless system("#{compile_extensions_dir}/bin/check_stack_support")
+  #exit(44) unless system("#{compile_extensions_dir}/bin/check_stack_support")
   ```
   
 * [Building Cloud Foundry Python Buildpack](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry-Python-Buildpack)
- * Follow the instruction and comment this line in ```bin/compile``` script
+  * Follow the recipe and comment this line in ```bin/compile``` script
   ```
-#$ROOT_DIR/compile-extensions/bin/check_stack_support
+  #$ROOT_DIR/compile-extensions/bin/check_stack_support
   ```
   
 * [Building Cloud Foundry PHP Buildpack](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry-PHP-Buildpack)
- * Follow the instruction and comment this line in ```bin/compile``` script
+  * Follow the recipe and comment this line in ```bin/compile``` script
   ```
-#$BP/compile-extensions/bin/check_stack_support
+  #$BP/compile-extensions/bin/check_stack_support
   ```
- * Modify this line in ```extensions/composer/extension.py``` script
+  * Modify this line in ```extensions/composer/extension.py``` script
   ```
-cmd =['/tmp/build/php/bin/php -d extension=/tmp/build/php/lib/php/extensions/no-debug-non-zts-20151012/phar.so -d extension=/tmp/build/php/lib/php/extensions/no-debug-non-zts-20151012/json.so /tmp/build/php/bin/composer.phar']
+  cmd =['/tmp/build/php/bin/php -d extension=/tmp/build/php/lib/php/extensions/no-debug-non-zts-20151012/phar.so -d extension=/tmp/build/php/lib/php/extensions/no-debug-non-zts-20151012/json.so /tmp/build/php/bin/composer.phar']
   ``` 
 
 # Test your buildpack
@@ -105,4 +105,4 @@ cd example-clojure-ring
 deis create test-clojure
 deis config:set BUILDPACK_URL=https://github.com/<your_github_userid>/heroku-buildpack-clojure.git -a test-clojure
 git push deis master
-```  
+```
