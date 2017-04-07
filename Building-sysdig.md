@@ -18,8 +18,8 @@ _**General Notes:**_
 * _When following the steps below please use a root user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-##Step 1: Building and Installing sysdig
-####1.1) Install dependencies
+## Step 1: Building and Installing sysdig
+#### 1.1) Install dependencies
 
   * RHEL (7.1, 7.2, 7.3)
     ```sh
@@ -38,7 +38,7 @@ _**General Notes:**_
 
 _**Note:** For linux headers, multiple versions might be present, user can select latest version to install._
 
-####1.2) Download source code
+#### 1.2) Download source code
   ```sh
   cd /<source_root>/
   wget https://github.com/draios/sysdig/archive/0.15.0.tar.gz
@@ -47,13 +47,13 @@ _**Note:** For linux headers, multiple versions might be present, user can selec
   mkdir build
   ```
 
-####1.3) Configure sysdig
+#### 1.3) Configure sysdig
   ```sh
   cd /<source_root>/sysdig-0.15.0/build
   cmake -DUSE_BUNDLED_LUAJIT=OFF ..
   ```
 
-####1.4) Change file `/<source_root>/sysdig-0.15.0/build/driver/Makefile.dkms` to update the Kernel directory.
+#### 1.4) Change file `/<source_root>/sysdig-0.15.0/build/driver/Makefile.dkms` to update the Kernel directory.
 ```diff	
 @@ -2,7 +2,7 @@
  obj-m += sysdig-probe.o
@@ -80,14 +80,14 @@ _**Note:**_
     ln -s /usr/src/<kernel_directory> /lib/modules/<kernel_directory>/build
     ```
 
-####1.5) Build and Install sysdig
+#### 1.5) Build and Install sysdig
   ```sh
   cd /<source_root>/sysdig-0.15.0/build/
   make
   make install
   ```
 
-####1.6) Insert sysdig driver module
+#### 1.6) Insert sysdig driver module
   ```sh
   cd /<source_root>/sysdig-0.15.0/build/driver/
   insmod sysdig-probe.ko
