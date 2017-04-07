@@ -1,10 +1,3 @@
-<!---PACKAGE:Salt--->
-<!---DISTRO:RHEL 6.6:2016.11.1--->
-<!---DISTRO:RHEL 7.1:2016.11.1--->
-<!---DISTRO:SLES 11:2016.11.1--->
-<!---DISTRO:SLES 12:2016.11.1--->
-<!---DISTRO:Ubuntu 16.x:2016.11.1--->
-
 # Building SaltStack
 
 Below versions of SaltStack(Salt) are available in respective distributions at the time of this recipe creation:  
@@ -77,38 +70,38 @@ _**General notes:**_
   
    * Edit config file `master` as shown below 
 
-    ```diff
-    -	    #user: root
-    +	    user: root
-    -	    #root_dir: /
-    +	    root_dir: /<src_root>/
+     ```diff
+     -	    #user: root
+     +	    user: root
+     -	    #root_dir: /
+     +	    root_dir: /<src_root>/
 
-    ```
-    _**Note**:  Change the publish_port and ret_port values if required_  
+     ```
+     _**Note**:  Change the publish_port and ret_port values if required_  
 
    * Edit config file `minion` as shown below  
 
-    ```diff
-    -	    #master: salt
-    +	    master: localhost
-    -	    #user: root
-    +	    user: root
-    -	    #root_dir: /
-    +	    root_dir: /<src_root>/
+     ```diff
+     -	    #master: salt
+     +	    master: localhost
+     -	    #user: root
+     +	    user: root
+     -	    #root_dir: /
+     +	    root_dir: /<src_root>/
 
-    ```
+     ```
 _**Note**: If the ret_port value in the master config file is changed then, set the same value to master_port value in the minion config file_
 
    * Start the master and minion, accept the minion's key, and verify your local Salt installation is working 
 
-	```
-    cd /<source_root>/
-    sudo salt-master -c ./etc/salt -d 
-    sudo salt-minion -c ./etc/salt -d 
-    sudo salt-key -c ./etc/salt -L 
-    sudo salt-key -c ./etc/salt -A 
-    sudo salt -c ./etc/salt '*' test.ping  
-	```
+     ```
+     cd /<source_root>/
+     sudo salt-master -c ./etc/salt -d 
+     sudo salt-minion -c ./etc/salt -d 
+     sudo salt-key -c ./etc/salt -L 
+     sudo salt-key -c ./etc/salt -A 
+     sudo salt -c ./etc/salt '*' test.ping  
+     ```
 
 ### Step 4: Unit and integration tests (optional)
 
