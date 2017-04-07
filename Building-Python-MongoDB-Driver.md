@@ -11,8 +11,8 @@ _**General Notes:**_
 	 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-##Step 1: Building and Installing PyMongo
-####1.1) Install dependencies
+## Step 1: Building and Installing PyMongo
+#### 1.1) Install dependencies
 
    * RHEL 6.8
 
@@ -43,14 +43,14 @@ _**General Notes:**_
    sudo apt-get install git openssl libssh-dev python python-openssl python-setuptools  
    ```
    
-####1.2) Create a working directory with write permission to use as an installation workspace
+#### 1.2) Create a working directory with write permission to use as an installation workspace
 
    ```shell
    mkdir /<source_root>/
    cd /<source_root>/
    ```
 
-####1.3) Download source code
+#### 1.3) Download source code
 
    ```shell
    git clone git://github.com/mongodb/mongo-python-driver.git pymongo
@@ -58,7 +58,7 @@ _**General Notes:**_
    git checkout 3.4.0
    ```
 
-####1.4) Install pip 
+#### 1.4) Install pip 
 
   *  RHEL 6.8
 	
@@ -88,13 +88,13 @@ _**General Notes:**_
 			sudo easy_install pip==1.2.1
 	
 
-####1.5) Configure and install
+#### 1.5) Configure and install
 
    ```shell
    sudo python setup.py install
    ```
    
-####1.6) Execute test cases 
+#### 1.6) Execute test cases 
 
    Access to MongoDB Server is required to execute test cases.
  
@@ -148,7 +148,7 @@ _**General Notes:**_
    ```
 Re-run test cases as mentined above.
    
-####1.7) Verify installation 
+#### 1.7) Verify installation 
 
    ```shell
 	python
@@ -172,7 +172,7 @@ Re-run test cases as mentined above.
     
 The example code section given below is used to perform a basic test to ensure that the Python MongoDB Driver is working as expected, and can connect to, modify and query a MongoDB server.
 
-####2.1) Prerequisites
+#### 2.1) Prerequisites
 
   Python MongoDB Driver needs access to a running MongoDB server, either on your local server or a remote system. The following commands are an example of how to start up a MongoDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
 
@@ -189,7 +189,7 @@ The example code section given below is used to perform a basic test to ensure t
     
   The example code below will need to be modified to use your remote server hostname or IP address instead of "localhost", if you are attempting to connect to your own (remote) server.
     
-####2.2) The Test Code
+#### 2.2) The Test Code
     
   Create a file named test.py with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
 	
@@ -229,7 +229,7 @@ The example code section given below is used to perform a basic test to ensure t
 
   ```								
 
-####2.3) Run Test Script 
+#### 2.3) Run Test Script 
    
   ```shell
   python test.py
@@ -248,5 +248,5 @@ The example code section given below is used to perform a basic test to ensure t
   {u'_id': ObjectId('560eb1ff051ba90001d927a3'), u'line': 2}
   ```
 
-##References:
+## References:
 * [Python MongoDB installation ](http://api.mongodb.com/python/current/installation.html)
