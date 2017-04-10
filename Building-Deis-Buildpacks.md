@@ -3,9 +3,9 @@
 
 # Building Deis Buildpacks
 
-Deis Workflow supports use of Heroku [buildpacks](https://deis.com/docs/workflow/applications/using-buildpacks/). However Heroku buildpacks use x86 packaged binaries which need to be rebuilt on Linux on Z systems.
+Deis Workflow supports use of Heroku [buildpacks](https://deis.com/docs/workflow/applications/using-buildpacks/). However Heroku buildpacks use x86 packaged binaries which need to be rebuilt on Linux on z Systems.
 
-For Java, Gradle, Grails, Play, Closure, Scala and Multi buildpacks ensure you have s390x openjdk-1.8.0.tar.gz hosted on an accessible HTTP server
+**Note:** For Java, Gradle, Grails, Play, Closure, Scala and Multi buildpacks ensure you have s390x openjdk-1.8.0.tar.gz hosted on an accessible HTTP server
 
 To build and package OpenJDK
 ```
@@ -61,7 +61,7 @@ tar czf openjdk-1.8.0.tar.gz ./*
 * Building [Heroku Multi Buildpack](https://github.com/heroku/heroku-buildpack-multi)
   * No changes are required for this buildpack
 
-Linux on Z systems Cloud Foundry buildpack recipes can be utilized to build Nodejs, Ruby, Python, PHP and Go buildpacks. Some specific changes for Deis compatible buildpack are noted below which must be followed in addition to what the recipes demand. These changes are noted below:
+Linux on z Systems Cloud Foundry buildpack recipes can be utilized to build Nodejs, Ruby, Python, PHP and Go buildpacks. Some specific changes for Deis compatible buildpack are noted below which must be followed in addition to what the recipes demand. These changes are noted below:
 
 * [Building Cloud Foundry Ruby Buildpack](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry-Ruby-Buildpack)
   * Follow the recipe and also comment this line in ```bin/compile``` script prior to building the buildpack
