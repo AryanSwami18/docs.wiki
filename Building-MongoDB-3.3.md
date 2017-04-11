@@ -1,4 +1,4 @@
-#Building MongoDB
+# Building MongoDB
 
 The instructions provided below specify the steps to build MongoDB version 3.3.12 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
 
@@ -9,8 +9,8 @@ _**General Notes:**_
 
 * Building MongoDB requires a lot of disk space. Before attempting the build, ensure that you have 30GB of free space. You will also need root access to perform some of the steps below, e.g. installing libraries into system locations.
 
-##Step 1: Building and Installing 
-####1.1) Install the dependencies
+# Step 1: Building and Installing 
+1.1) Install the dependencies
 * RHEL 6.8
   ```
   sudo yum install wget tar make flex gcc gcc-c++ binutils-devel bzip2 glibc-devel git subversion glibc-devel binutils-devel unzip zip texinfo openssl-devel
@@ -38,7 +38,7 @@ _**General Notes:**_
   sudo ln -sf /usr/bin/gcc-5 /usr/bin/gcc
   ```  
  
-####1.2) Install GCC 5.3
+1.2) Install GCC 5.3
 * MongoDB 3.3.12 requires GCC 5.3
 
   ```
@@ -54,7 +54,7 @@ _**General Notes:**_
   sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
   ```
 
-####1.3) Install Scons
+1.3) Install Scons
 * RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2
 
    Building MongoDB requires SCons-2.3.5.1. Download from [SCons project page](http://superb-sea2.dl.sourceforge.net/project/scons/scons/2.3.5/scons-2.3.5-1.noarch.rpm) and install it like this:
@@ -69,21 +69,21 @@ _**General Notes:**_
   sudo apt-get install scons
   ```
   
-####1.4) Clone MongoDB 3.3.12
+1.4) Clone MongoDB 3.3.12
   ```
   cd /<source_root>/
   git clone https://github.com/mongodb/mongo
   cd mongo
   git checkout r3.3.12
   ```
-####1.5) Build MongoDB
+1.5) Build MongoDB
   ```
   cd /<source_root>/mongo
   scons --opt --allocator=system all --use-s390x-crc32=off
   ```
-##Step 2: Build MongoDB tools
+# Step 2: Build MongoDB tools
 
-####2.1) Clone Mongo-tools
+2.1) Clone Mongo-tools
 Since version 3.0, tools such as mongodump, mongoexport, mongoimport and mongorestore have been rewritten in Go and moved to a different GitHub repository. 
 
 * Clone the source code and check out release r3.3.11
@@ -95,18 +95,18 @@ Since version 3.0, tools such as mongodump, mongoexport, mongoimport and mongore
   git checkout r3.3.11
   ```
 
-####2.2) Install Go
+2.2) Install Go
  * Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe  
  * For Ubuntu, use `sudo apt-get install golang` to install the package from the repository.
 
 
-####2.3) Run the script to build MongoDB tools:
+2.3) Run the script to build MongoDB tools:
   ```
   cd /<source_root>/mongo-tools
   ./build.sh
   ```
 
-##Step 3: Testing (Optional)
+# Step 3: Testing (Optional)
 
 To run self-verifying tests, two Python modules [PyMongo](http://api.mongodb.org/python/current/) and [PyYAML](http://pyyaml.org/wiki/PyYAML) must be installed.
 
@@ -116,7 +116,7 @@ To run self-verifying tests, two Python modules [PyMongo](http://api.mongodb.org
 
    If both modules are installed already, nothing will be printed to the console. Otherwise, the console will print an error message, such as "No module named yaml" or "No module named pymongo".
 
-####3.1) Install PyMongo
+3.1) Install PyMongo
 
 * RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2
 
@@ -134,7 +134,7 @@ To run self-verifying tests, two Python modules [PyMongo](http://api.mongodb.org
   sudo python -m pip install pymongo
   ```  
 
-####3.2) Install PyYAML
+3.2) Install PyYAML
 
 * RHEL 6.8/7.1/7.2/7.3
 
@@ -155,13 +155,13 @@ To run self-verifying tests, two Python modules [PyMongo](http://api.mongodb.org
   sudo python -m pip install pyyaml
   ```  
   
-###3.3) Additional dependencies required for testcases 
+3.3) Additional dependencies required for testcases 
 * Ubuntu 16.10
   ```
   sudo apt-get install -y binutils binutils-dev glibc-source build-essential bzip2 texinfo
   ```
 _**Note:** The above dependencies are required for running tests after MongoDB is build on Ubuntu 16.10 only.The dependencies change the GCC version to 6.2.0._  
-####3.2) There are 3 main categories of tests:
+3.4) There are 3 main categories of tests:
 
 * JavaScript integration tests:
   ```
@@ -183,7 +183,7 @@ _**Note:** The above dependencies are required for running tests after MongoDB i
   ```
    More details about testing can be found at [MongoDB Manual](https://docs.mongodb.org/manual/contributors/tutorial/test-the-mongodb-server/).
 
-##Step 4: Installation
+# Step 4: Installation
 
 * The binaries will be output in the `mongo/` and `mongo-tools/bin/` directories. To install them properly, execute these commands.
 
