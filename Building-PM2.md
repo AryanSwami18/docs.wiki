@@ -1,10 +1,3 @@
-<!---PACKAGE:PM2--->
-<!---DISTRO:SLES 11.X:2.4.0--->
-<!---DISTRO:SLES 12.X:2.4.0--->
-<!---DISTRO:RHEL 6.X:2.4.0--->
-<!---DISTRO:RHEL 7.X:2.4.0--->
-<!---DISTRO:Ubuntu 16.X:2.4.0--->
-
 # Building PM2
 
 The instructions provided below specify the steps to build PM2 version 2.4.0 on IBM z Systems for following distributions:
@@ -16,8 +9,8 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _At the time of creating this recipe latest version was `2.4.0`, you can also use `npm install pm2 -g` to install latest version of PM2._
 
-##Step 1: Installing PM2
-####1.1) Install Node.js
+## Step 1: Installing PM2
+#### 1.1) Install Node.js
 
 * RHEL (6.8, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
@@ -42,7 +35,7 @@ _**General Notes:**_
  sudo ln -s `which nodejs` /usr/local/bin/node
  ```
 
-####1.2) Install PM2
+#### 1.2) Install PM2
 
 * RHEL (6.8, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
   ```bash
@@ -54,9 +47,9 @@ _**General Notes:**_
   sudo npm install pm2@2.4.0 -g
   ```
 
-##Step 2: Verification(Optional)
+## Step 2: Verification(Optional)
 
-####2.1) Create a file `app.js`
+#### 2.1) Create a file `app.js`
 
   ```js
   var http = require('http');
@@ -68,7 +61,7 @@ _**General Notes:**_
   console.log("Server running at http://127.0.0.1:8080/");
   ```           
 
-####2.2) Run the application 
+#### 2.2) Run the application 
 
   ```bash     
   pm2 start app.js
@@ -76,7 +69,7 @@ _**General Notes:**_
 
   _**Note:** The application server will be started and serving at `http://127.0.0.1:8080/`._
     
-####2.3) Monitor the application
+#### 2.3) Monitor the application
 
   ```bash
   pm2 monit
