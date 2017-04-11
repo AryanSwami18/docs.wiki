@@ -1,10 +1,3 @@
-<!---PACKAGE:Ansible--->
-<!---DISTRO:RHEL 6.6:2.2.x--->
-<!---DISTRO:RHEL 7.1:2.2.x--->
-<!---DISTRO:SLES 11:2.2.x--->
-<!---DISTRO:SLES 12:2.2.x--->
-<!---DISTRO:Ubuntu 16.x:2.2.x--->
-
 ## Building Ansible
 
 Below versions of Ansible are available in respective distributions at the time of this recipe creation:
@@ -12,7 +5,7 @@ Below versions of Ansible are available in respective distributions at the time 
 *    Ubuntu (16.04, 16.10) has ` 2.2.1.0-1`
 
 
-Latest Ubuntu builds are available [in a PPA here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).
+Latest Ubuntu builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).
 
 _**Note:**_ Following the step `sudo apt-add-repository ppa:ansible/ansible`, make below changes in file`/etc/apt/sources.list.d/ansible-ubuntu-ansible-yakkety.list`.    
             Replace    			
