@@ -1,11 +1,11 @@
-The instructions provided below specify the steps to build [MongoDB](http://mongodb.org/) 3.0.4 on Linux on the IBM z Systems for RHEL 7.1/7.2, SLES 12/12-SP1 and Ubuntu 16.04.
+The instructions provided below specify the steps to build [MongoDB](http://mongodb.org/) 3.0.4 on Linux on the IBM z Systems for RHEL 7.1/7.2, SLES 12/12 SP1 and Ubuntu 16.04.
 
 ## Building MongoDB
 
  _**General Notes:**_  
-_* When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-_* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 1. Building MongoDB requires a lot of disk space. Before attempting the build, ensure that you have 30GB of free space in the file system. You will also need root access to perform some of the steps below, e.g. installing libraries into system locations.
 
@@ -15,7 +15,7 @@ _* A directory `/<source_root>/` will be referred to in these instructions, this
 
         sudo rpm -i scons-2.3.4-1.noarch.rpm
 
-   When building on SLES 12/12-SP1, SCons is included in the SLES 12 SDK, and can be installed from the DVD or online repository like this:
+   When building on SLES 12/12 SP1, SCons is included in the SLES 12 SDK, and can be installed from the DVD or online repository like this:
 
         sudo zypper install scons
   
@@ -61,28 +61,28 @@ _* A directory `/<source_root>/` will be referred to in these instructions, this
         cd mongo-tools
         git checkout r3.0.4
 
-2. Install go according to the instructions in [Building go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).( For RHEL 7.1/7.2 and SLES 12/12-SP1 )
+2. Install go according to the instructions in [Building go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).( For RHEL 7.1/7.2 and SLES 12/12 SP1 )
 
 	For Ubuntu 16.04:
 	
 		sudo apt-get install gccgo golang
 
-3. Make sure the gccgo executables are in your search path:( For RHEL 7.1/7.2 and SLES 12/12-SP1 )
+3. Make sure the gccgo executables are in your search path:( For RHEL 7.1/7.2 and SLES 12/12 SP1 )
 
         export PATH=/opt/gccgo/bin:$PATH
         export LD_LIBRARY_PATH=/opt/gccgo/lib64:$LD_LIBRARY_PATH
 
-4. Edit the script `/mongo-tools/build.sh` build command on line 22:( For RHEL 7.1/7.2 and SLES 12/12-SP1 )
+4. Edit the script `/mongo-tools/build.sh` build command on line 22:( For RHEL 7.1/7.2 and SLES 12/12 SP1 )
 
     <pre>
-go build -o "bin/$i" -ldflags "-X github.com/mongodb/mongo-tools/common/options.Gitspec `git rev-parse HEAD`" -tags "$tags" "$i/main/$i.go"
-</pre>
+    go build -o "bin/$i" -ldflags "-X github.com/mongodb/mongo-tools/common/options.Gitspec `git rev-parse HEAD`" -tags "$tags" "$i/main/$i.go"
+    </pre>
     
 	Change the above line to:
 	
 	<pre>
-go build -o "bin/$i" -ldflags "-X github.com/mongodb/mongo-tools/common/options.Gitspec=`git rev-parse HEAD`" -tags "$tags" "$i/main/$i.go"
-</pre>
+    go build -o "bin/$i" -ldflags "-X github.com/mongodb/mongo-tools/common/options.Gitspec=`git rev-parse HEAD`" -tags "$tags" "$i/main/$i.go"
+    </pre>
 
 	
 5. Run the script to build MongoDB tools:
