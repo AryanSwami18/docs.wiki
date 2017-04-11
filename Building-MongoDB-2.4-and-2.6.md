@@ -108,14 +108,16 @@ General purpose smoke tests are available from [MongoDB Tests](http://www.mongod
   ./run_smoke_tests.sh &
   ```
 
-    The above script will write a log of each test into smoke_logs/jstests/core/ which will indicate whether the test succeeded. It assumes that you are using the default db directory /data/db which it clears between tests and it will log the start time for each test in smoke_logs/smoke_list.log.
+  The above script will write a log of each test into smoke_logs/jstests/core/ which will indicate whether the test succeeded. It assumes that you are using the default db directory /data/db which it clears between tests and it will log the start time for each test in smoke_logs/smoke_list.log.
 
-    **For MongoDB 2.4.9** the general purpose smoke tests are found directly under mongo/jstests. To run an individual test:
+**For MongoDB 2.4.9** the general purpose smoke tests are found directly under mongo/jstests. To run an individual test:
 
-        cd mongo
-        python buildscripts/smoke.py --mode=files jstests/all.js
+  ```
+  cd mongo
+  python buildscripts/smoke.py --mode=files jstests/all.js
+  ```
 
-    To run all tests it's suggested that you create and run a shell script such as was done for MongoDB 2.6.6 above. For 2.4.9, the same script may be used except that the 'find' line above will need to be replaced with the following:
+To run all tests it's suggested that you create and run a shell script such as was done for MongoDB 2.6.6 above. For 2.4.9, the same script may be used except that the 'find' line above will need to be replaced with the following:
     
   ```bash
   echo 'find jstests -maxdepth 1 -name "*.js" | grep -v "jstests/_" | sort | \' >> run_smoke_tests.sh
