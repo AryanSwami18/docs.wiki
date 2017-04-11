@@ -1,7 +1,7 @@
 # Building kube-dnsmasq 
 
 
-The instructions provided below specify the steps to build kube-dnsmasq 1.3 on IBM z Systems for RHEL 7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10
+The instructions provided below specify the steps to build kube-dnsmasq 1.3 on IBM z Systems for RHEL 7.2/7.3, SLES 12 SP1/12 SP2 and Ubuntu 16.04/16.10
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -151,7 +151,7 @@ _**General Notes:**_
 
 ### Step 6: Test the kube-dnsmasq image (Optional)
 
-####Run kube-dnsmasq in docker container
+#### Run kube-dnsmasq in docker container
 
 *   Create a container of kube-dnsmasq image in daemon mode using command
 
@@ -165,7 +165,7 @@ _**General Notes:**_
         dnsmasq: using nameserver 9.12.16.2#53
         dnsmasq: read /etc/hosts - 7 addresses
 
-####Run kube-dnsmasq in Kubernetes pod
+#### Run kube-dnsmasq in Kubernetes pod
 
 
 * Build Kubernetes using steps mentioned [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-Kubernetes) till step 4
