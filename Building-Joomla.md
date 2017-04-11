@@ -1,10 +1,3 @@
-<!---PACKAGE:Joomla--->
-<!---DISTRO:SLES 12:3.6.x--->
-<!---DISTRO:SLES 11:3.6.x--->
-<!---DISTRO:RHEL 7.1:3.6.x--->
-<!---DISTRO:RHEL 6.6:3.6.x--->
-<!---DISTRO:Ubuntu 16.x:3.6.x--->
-
 # Building Joomla
 
 The instructions provided below specify the steps to build Joomla version 3.6.5 on IBM z Systems for following distributions:
@@ -17,8 +10,8 @@ _**General Notes:**_
 * _When following the steps below, please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions.  This is a temporary writeable directory anywhere you'd like to place it._
 
-##Step 1: Installing pre-requisites
-####1.1) Install dependencies
+## Step 1: Installing pre-requisites
+#### 1.1) Install dependencies
 * RHEL (6.8)
   ```
   sudo yum install httpd mysql mysql-server wget libjpeg-devel libpng-devel unzip tar gcc gcc-c++ make cmake httpd-devel libxml2 libxml2-devel
@@ -45,7 +38,7 @@ _**General Notes:**_
   sudo apt-get install mysql-server wget apache2 php7.0 php7.0-mysql php7.0-mcrypt libapache2-mod-php7.0 libapache2-mod-perl2  php7.0-cli php7.0-common php7.0-curl php7.0-dev unzip curl
   ```
 
-####1.2) Build and Install libmcrypt (For RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
+#### 1.2) Build and Install libmcrypt (For RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
 ```bash
 cd /<source_root>/
 wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz
@@ -56,7 +49,7 @@ make
 sudo make install
 ```
 
-####1.3) Build and Install PHP (For RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
+#### 1.3) Build and Install PHP (For RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
 
 * Download PHP source code
   ```bash
@@ -93,7 +86,7 @@ sudo make install
   sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar #(RHEL 7.1, 7.2, 7.3)
   ```
 
-####1.4) Make Changes in the configuration files
+#### 1.4) Make Changes in the configuration files
 
 _(You should be root to do the below changes.)_
 
@@ -184,9 +177,9 @@ _(You should be root to do the below changes.)_
     +LoadModule php5_module /usr/lib64/apache2/libphp5.so
     ```
 
-##Step 2: Building and Installing Joomla
+## Step 2: Building and Installing Joomla
 
-####2.1) Download and install Joomla
+#### 2.1) Download and install Joomla
 
 * RHEL (6.8, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
   ```bash
@@ -208,12 +201,12 @@ _(You should be root to do the below changes.)_
   sudo chmod a+w /srv/www/htdocs/Joomla/
   ```
 
-####2.2) Rename configuration.php-dist as configuration.php 
+#### 2.2) Rename configuration.php-dist as configuration.php 
 ```bash
 sudo mv installation/configuration.php-dist installation/configuration.php 
 ```
 
-####2.3) Start Apache HTTP Server and MySQL Sever
+#### 2.3) Start Apache HTTP Server and MySQL Sever
 
 * Initialize MySQL server 
   ```bash
@@ -242,7 +235,7 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   sudo /usr/sbin/apachectl -k start    #(For Ubuntu (16.04, 16.10))
   ```
 
-####2.4) Access the Joomla 3.6.5
+#### 2.4) Access the Joomla 3.6.5
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/installation/index.php        #(for RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
@@ -251,14 +244,14 @@ Access the Joomla install file using a browser
 
 _**Note:** If you get an error like "Forbidden You don't have permission to access / on this server" you may need to update the permissions of the parent directory where you installed Apache HTTP Server, for example `sudo chmod o+x <user parent directory>`_
 
-##Step 3: Post installation Setup and Testing (Optional)
-####3.1) To Manage the site content visit the index file at 
+## Step 3: Post installation Setup and Testing (Optional)
+#### 3.1) To Manage the site content visit the index file at 
 ```bash
 http://<host-ip>:<port>/index.php         #(for RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
 http://<host-ip>:<port>/Joomla/index.php  #(for Ubuntu (16.04, 16.10))
 ```
 
-####3.2) Clean up  
+#### 3.2) Clean up  
 
 Remove the ` /<source_root>/` directory to tidy up  
 
@@ -267,6 +260,6 @@ sudo rm -rf /<source_root>/
 sudo rm /<http_build_location>/Joomla_3.6.5-Stable-Full_Package.zip
 ```
  
-##References:  
+## References:  
 http://php.net/manual/en/install.unix.apache2.php    
 https://docs.joomla.org/J3.x:Installing_Joomla#cite_note-PHPFileHandler-3
