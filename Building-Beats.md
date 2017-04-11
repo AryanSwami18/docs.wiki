@@ -1,8 +1,3 @@
-<!---PACKAGE:Beats--->
-<!---DISTRO:SLES 12.x:5.x--->
-<!---DISTRO:RHEL 7.x:5.x--->
-<!---DISTRO:Ubuntu 16.x:5.x--->
-
 # Building Beats
 
 Beats 5.2.1 can be built and tested on IBM z Systems for following distributions:
@@ -21,19 +16,19 @@ _**General Notes:**_
  
 * Go 1.7.1 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10))
 
-       -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
+       Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
 
 * Docker >=1.10.0 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) ) 
        
-       -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
+       Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
 
 * Python >=2.7.13 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2))
  
-      -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
+      Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
 
 * Docker-Compose >= 1.7.0  (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10))
 
-      -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Docker-Compose).
+      Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Docker-Compose).
  
 
 ### Step 1 : Install the Dependencies 
@@ -158,5 +153,5 @@ For example, for Packetbeat:
   ```
   _**Note:**_ Above command cannot be used for libbeat.
   
-###Reference:
+### Reference:
 https://github.com/elastic/beats/blob/v5.2.1/CONTRIBUTING.md
