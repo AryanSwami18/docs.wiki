@@ -1,4 +1,4 @@
-#Building Python 2.7.x
+# Building Python 2.7.x
 
 Below versions of Python are available in respective distributions at the time of this recipe creation:
 *    RHEL 6.8 has `2.6.6`
@@ -17,7 +17,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ## Step 1: Building and installing Python 2.x
-####1.1) Install dependencies
+#### 1.1) Install dependencies
 
 * RHEL (6.8)
   ```bash
@@ -45,14 +45,14 @@ _**General Notes:**_
   sudo apt-get install gcc g++ make libncurses5-dev libreadline6-dev libssl-dev libgdbm-dev libc6-dev libsqlite3-dev libbz2-dev xz-utils patch wget tar curl patch bzip2
   ```
 
-####1.2) Download source code
+#### 1.2) Download source code
 ```bash
 cd /<source_root>/
 wget https://www.python.org/ftp/python/2.7.13/Python-2.7.13.tar.xz
 tar -xvf Python-2.7.13.tar.xz
 ```
 
-####1.3) Configure the build
+#### 1.3) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
 cd /<source_root>/Python-2.7.13
@@ -64,20 +64,20 @@ cd /<source_root>/Python-2.7.13
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
-####1.4) Build the source
+#### 1.4) Build the source
 ```bash
 cd /<source_root>/Python-2.7.13
 make
 ```
 
-####1.5) Install the binaries
+#### 1.5) Install the binaries
 ```bash
 cd /<source_root>/Python-2.7.13
 sudo make install
 ```
 
-##Step 2: Testing (Optional)
-####2.1) Run the functional verification test suites
+## Step 2: Testing (Optional)
+#### 2.1) Run the functional verification test suites
 ```bash
 cd /<source_root>/Python-2.7.13
 make test
@@ -90,7 +90,7 @@ _**Note:** In order to disable SSLv3 in OpenSSL without breaking ABI, Ubuntu (16
   curl http://bugs.python.org/file41150/fix-sslv3-test.diff | patch -p1
   ```
 
-####2.2) Make verbose test suite
+#### 2.2) Make verbose test suite
 ```bash
 cd /<source_root>/Python-2.7.13
 ./python Lib/test/regrtest.py -v test_<suite_name>
@@ -101,5 +101,5 @@ cd /<source_root>/Python-2.7.13
 ./python Lib/test/regrtest.py -v test_posix
 ```
 
-##References:
+## References:
 [Release notes for Python 2.7.13](https://www.python.org/downloads/release/python-2713/).
