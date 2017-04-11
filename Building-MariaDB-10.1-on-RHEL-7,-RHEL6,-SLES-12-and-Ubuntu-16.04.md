@@ -51,12 +51,12 @@ _**General Notes:**_
 
 ### Section 2: Build and Install
 1. Get MariaDB source
-	```
-        cd /<source_root>/
-        wget https://github.com/MariaDB/server/archive/mariadb-10.1.21.tar.gz
-		tar xzf mariadb-10.1.21.tar.gz
-		cd server-mariadb-10.1.21
-    ```
+   ```
+    cd /<source_root>/
+    wget https://github.com/MariaDB/server/archive/mariadb-10.1.21.tar.gz
+	tar xzf mariadb-10.1.21.tar.gz
+	cd server-mariadb-10.1.21
+   ```
 	
 2. Build and install the source
  *  RHEL (6.8,7.1,7.2,7.3) & SLES (12,12 SP1,12 SP2)
@@ -123,7 +123,7 @@ _**General Notes:**_
 2. Install the following dependencies required for galera:(Only for **Ubuntu (16.04,16.10**))
  *   Install makeinfo
 
-    ```
+     ```
         cd /<source_root>/
         wget http://ftp.gnu.org/gnu/texinfo/texinfo-5.0.tar.gz
         tar -xvf texinfo-5.0.tar.gz
@@ -131,11 +131,11 @@ _**General Notes:**_
         ./configure --prefix=/usr
         make
         sudo make install
-    ``` 
+      ``` 
 
  *   Install check dependency
 
-    ```
+     ```
         cd /<source_root>/
         sudo apt-get install libsubunit-dev libsubunit0 pkg-config 
         git clone https://github.com/libcheck/check
@@ -146,7 +146,7 @@ _**General Notes:**_
         ./configure
         make
         sudo make install
-    ``` 
+     ``` 
 
 3. Clone the Galera source code from the official GitHub repository, then check out the 25.3.10 branch:
 
@@ -234,6 +234,6 @@ _**General Notes:**_
 * [Galera documentation](http://galeracluster.com/documentation-webpages/dbconfiguration.html)
 
 
-##References:
+## References:
 https://mariadb.com
 
