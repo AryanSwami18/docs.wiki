@@ -1,23 +1,16 @@
-<!---PACKAGE:Apache Maven--->
-<!---DISTRO:SLES 12.x:3.x--->
-<!---DISTRO:SLES 11.x:3.x--->
-<!---DISTRO:RHEL 7.x:3.x--->
-<!---DISTRO:RHEL 6.x:3.x--->
-<!---DISTRO:Ubuntu 16.x:3.x--->
-
 # Building Maven
 
 Below versions of Maven are available in respective distributions at the time of this recipe creation:
 
 *    Ubuntu 16.04 has `3.3.9`
 
-The instructions provided below specify the steps to build Maven version 3.3.9 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2, SLES 11-SP3/12/12-SP1.
+The instructions provided below specify the steps to build Maven version 3.3.9 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2, SLES 11 SP3/12/12 SP1.
 
 _**General Notes:**_
 
-i) When following the steps below please use a standard permission user unless otherwise specified.
+* _When following the steps below please use a standard permission user unless otherwise specified._
 	 
-ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Obtain pre-built dependencies
 
@@ -25,113 +18,113 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
 
     For RHEL 7.1/7.2
 
-  ```shell
-  sudo yum install ant java-1.7.1-ibm-devel tar wget
-  ```
+    ```shell
+    sudo yum install ant java-1.7.1-ibm-devel tar wget
+    ```
 	
     For RHEL 6.7
 
-  ```shell
-  sudo yum install java-1.7.1-ibm-devel tar wget
-  ```
+    ```shell
+    sudo yum install java-1.7.1-ibm-devel tar wget
+    ```
 	
     For SLES 12/12-SP1
 
-  ```shell
-  sudo zypper install ant java-1_7_1-ibm-devel tar wget
-  ```
+    ```shell
+    sudo zypper install ant java-1_7_1-ibm-devel tar wget
+    ```
 	
     For SLES 11-SP3
 
-  ```shell
-  sudo zypper install java-1_7_0-ibm-devel tar wget
-  ```
+    ```shell
+    sudo zypper install java-1_7_0-ibm-devel tar wget
+    ```
 
-  Note: Ant is not listed for SLES 11-SP3 or RHEL 6.7 as they provide an older version of Ant than is required to build Maven. Hence for SLES 11-SP3 and RHEL 6.7, Ant is installed in a subsequent step below.
+    Note: Ant is not listed for SLES 11-SP3 or RHEL 6.7 as they provide an older version of Ant than is required to build Maven. Hence for SLES 11-SP3 and RHEL 6.7, Ant is installed in a subsequent step below.
   
-1. Create a temporary installation directory 
+2. Create a temporary installation directory 
 
-  ```shell
-  mkdir /<source_root>
-  cd /<source_root>/
-  export WORK_DIR=`pwd`
-  ```
+    ```shell
+    mkdir /<source_root>
+    cd /<source_root>/
+    export WORK_DIR=`pwd`
+    ```
 
-1. For **SLES 11-SP3 and RHEL 6.7** install appropriate version of Ant 
+3. For **SLES 11-SP3 and RHEL 6.7** install appropriate version of Ant 
 
-  ```shell
-  cd $WORK_DIR
-  wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz
-  tar -zxvf apache-ant-1.9.4-bin.tar.gz
-  export PATH=$WORK_DIR/apache-ant-1.9.4/bin:$PATH
-  ```
+    ```shell
+    cd $WORK_DIR
+    wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz
+    tar -zxvf apache-ant-1.9.4-bin.tar.gz
+    export PATH=$WORK_DIR/apache-ant-1.9.4/bin:$PATH
+    ```
 	
 ### Product Build - Maven
 
 1. Set environment variables and working directory
 
-  For **RHEL 7.1/7.2 and RHEL 6.7**
+    For **RHEL 7.1/7.2 and RHEL 6.7**
   
-  ```shell
-  export JAVA_HOME=/usr/lib/jvm/java
-  ```
+    ```shell
+    export JAVA_HOME=/usr/lib/jvm/java
+    ```
   
-  For **SLES 12/12-SP1 and SLES 11-SP3**
+    For **SLES 12/12-SP1 and SLES 11-SP3**
   
-  ```shell
-  export JAVA_HOME=/usr/lib64/jvm/java
-  ```
+    ```shell
+    export JAVA_HOME=/usr/lib64/jvm/java
+    ```
   
-  For **RHEL 7.1/7.2, RHEL 6.7, SLES 12/12-SP1 and SLES 11-SP3**
+    For **RHEL 7.1/7.2, RHEL 6.7, SLES 12/12-SP1 and SLES 11-SP3**
   
-  ```shell
-  export M2_HOME=$WORK_DIR/maven
-  export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
-  ```
+    ```shell
+    export M2_HOME=$WORK_DIR/maven
+    export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
+    ```
 	
-1. Download the required Maven source code
+2. Download the required Maven source code
 
-  ```shell
-  cd $WORK_DIR
-  wget http://apache.cs.utah.edu/maven/maven-3/3.3.9/source/apache-maven-3.3.9-src.tar.gz 
-  tar -zxvf apache-maven-3.3.9-src.tar.gz
-  ```
+    ```shell
+    cd $WORK_DIR
+    wget http://apache.cs.utah.edu/maven/maven-3/3.3.9/source/apache-maven-3.3.9-src.tar.gz 
+    tar -zxvf apache-maven-3.3.9-src.tar.gz
+    ```
 	
-1. Build Maven (using Ant)
+3. Build Maven (using Ant)
 
     ```shell
     cd $WORK_DIR/apache-maven-3.3.9
     ant
     ```
-  On completion of a successful build, a "BUILD SUCCESSFUL" message is output by Ant.
+    On completion of a successful build, a "BUILD SUCCESSFUL" message is output by Ant.
   
-  Tests are run as part of the build and should all pass. Test reports can be found under:    
+    Tests are run as part of the build and should all pass. Test reports can be found under:    
     `$WORK_DIR/apache-maven-3.3.9/maven-compat/target/surefire-reports`
 
 
-1. Verify the build
+4. Verify the build
 
-  The following commands should display the version of Maven that has been built and output usage information.
+    The following commands should display the version of Maven that has been built and output usage information.
 
-  ```shell
-  mvn --version
-  mvn --help
-  ```
+    ```shell
+    mvn --version
+    mvn --help
+    ```
 
-1. Install Maven
+5. Install Maven
 
-  The above build creates a Maven installation at $M2_HOME i.e. `$WORK_DIR/maven`. This may then be moved to an alternative location as desired.
+    The above build creates a Maven installation at $M2_HOME i.e. `$WORK_DIR/maven`. This may then be moved to an alternative location as desired.
   
-  If the installation is moved then M2_HOME and PATH variables will need to be updated accordingly.
+    If the installation is moved then M2_HOME and PATH variables will need to be updated accordingly.
 
-  The installation may be verified by running the same commands that were used to verify the build (in the previous step).
+    The installation may be verified by running the same commands that were used to verify the build (in the previous step).
 	
 
-1. _[Optional]_ Clean up
+6. _[Optional]_ Clean up
 
-  Once you have a copy of the Maven installation outside $WORK_DIR then $WORK_DIR may be deleted.
+    Once you have a copy of the Maven installation outside $WORK_DIR then $WORK_DIR may be deleted.
   
-####Known Issues:
+#### Known Issues:
 * Based on speed of your processor build time may vary. By default *timeout* is set to "600000"ms in build.xml. Due to this you may face timeout issue. You can solve it by editing timeout to required value.
 
 * If you get an OutofMemoryError during bootstrap, try setting environment variable ANT_OPTS to provide more memory, e.g.
@@ -141,7 +134,7 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
   ```
 
 
-###References:
+### References:
 
 http://maven.apache.org/ - The Maven website
 
