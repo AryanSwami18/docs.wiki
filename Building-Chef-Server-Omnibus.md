@@ -1,11 +1,4 @@
-<!---PACKAGE:Chef Server--->
-<!---DISTRO:RHEL 6.6:12.7--->
-<!---DISTRO:RHEL 7.1:12.7--->
-<!---DISTRO:SLES 11:12.7--->
-<!---DISTRO:SLES 12:12.7--->
-<!---DISTRO:Ubuntu 16.x:12.7--->
-
-The instructions provided below specify the steps to build Chef Server Omnibus 12.7.0 on Linux on the IBM z Systems for RHEL 6/7.1/7.2, SLES 11/12/12-SP1 and Ubuntu 16.04.
+The instructions provided below specify the steps to build Chef Server Omnibus 12.7.0 on Linux on the IBM z Systems for RHEL 6/7.1/7.2, SLES 11/12/12 SP1 and Ubuntu 16.04.
 
 _**General Notes:**_ 	
 * _When following the steps below please use a super user / root. This isn't best practice (but the build process is much more stable as a super user) however this RPM could be built on a VM / Container so that root isn't exposed._  
@@ -45,7 +38,7 @@ _**General Notes:**_
   a. Only for **RHEL6** : **git >= 1.8.5**  
       _Git version 1.8.5 or later is required to build this version of Chef-Server. Update git version >= 1.8.5 by  building it from source._
 
-    * _[Optional]_ Check the version of any existing git executable.
+   * _[Optional]_ Check the version of any existing git executable.
         ```
            which git
            $(which git) --version
@@ -278,10 +271,10 @@ _**General Notes:**_
 
  10.1. Update omnibus.rb
     
-    ```shell
+  ```shell
     cd $SRCRT/chef-server/omnibus/
     vi omnibus.rb
-    ```
+  ```
     Turn off s3 caching (we need to build a number of items differently from the s3 cached version), and optionally turn off git caching (it is recommended to keep git caching on).
     
     From
