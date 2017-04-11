@@ -58,7 +58,7 @@ _**General Notes:**_
 	./configure
   ```
 
-####1.3) Build and install the Driver
+#### 1.3) Build and install the Driver
 
   ```
   make && sudo make install
