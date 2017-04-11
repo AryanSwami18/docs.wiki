@@ -1,10 +1,3 @@
-<!---PACKAGE:Puppet--->
-<!---DISTRO:SLES 12:4.8.x--->
-<!---DISTRO:SLES 11:4.8.x--->
-<!---DISTRO:RHEL 7.1:4.8.x--->
-<!---DISTRO:RHEL 6.6:4.8.x--->
-<!---DISTRO:Ubuntu 16.x:4.8.x--->
-
 # Building Puppet
 
 Below versions of Puppet are available in respective distributions at the time of this recipe creation:
@@ -31,7 +24,6 @@ _**General Notes:**_
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common
 	```
 	
-  * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
   * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
     ````
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale
@@ -118,7 +110,7 @@ The output gives the directory. If such directory does not exist, create one.
           autosign = true
 ````
 
-#### 1.10) The Puppet master runs on TCP port 8140. This port needs to be open on your masterÃ¢â‚¬â„¢s firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the master. To do this, you need to have an appropriate firewall rule on your master, such as the following rule for the Netfilter firewall
+#### 1.10) The Puppet master runs on TCP port 8140. This port needs to be open on your master firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the master. To do this, you need to have an appropriate firewall rule on your master, such as the following rule for the Netfilter firewall
 ````
     sudo iptables -A INPUT -p tcp -m state --state NEW --dport 8140 -j ACCEPT 
 ````
