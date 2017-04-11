@@ -5,9 +5,13 @@
 
 # Building Apache Flume
 
-The instructions describe how to build the [Apache Flume](https://flume.apache.org/) version 1.7 on IBM z Systems for RHEL 7.1/7.2/7.3, SLES12-SP1/SP2 or Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build Apache Flume 1.7 on the IBM z Systems for following distributions:
+* RHEL (7.1, 7.2, 7.3)
+* SLES (12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10)
 
-_**GENERAL NOTE:** When following the steps below please use a standard permission user unless otherwise specified. 90MB of local disk space is required._
+_**General Note:**_
+* _When following the steps below please use a standard permission user unless otherwise specified. 90MB of local disk space is required._
 
 Building Apache Flume for Linux on z Systems is a two-stage process
 
@@ -18,107 +22,122 @@ For more generic information on how the Flume Data flow works take a look at thi
 
 ## Obtaining Build Dependencies
 
-Dependencies include IBM JDK, Open JDK, Maven and Google Protocol Buffer. This guide has been tested on SLES 12-SP1/SP2 and RHEL 7.x and Ubuntu 16.04/16.10.
+Dependencies include IBM JDK, Open JDK, Maven and Google Protocol Buffer. This guide has been tested on SLES (12 SP1, 12 SP2) and RHEL 7.x and Ubuntu (16.04, 16.10).
 
-1. Install Dependencies
+#### 1. Install Dependencies
 
-  For RHEL 7.1/7.2/7.3
-    ```
-	sudo yum install java-1_8_0-ibm java-1.8.0-ibm-devel tar wget ant tar git telnet
-    ```
-  For SLES 12-SP1/SP2
-    ```
-	sudo zypper install java-1_8_0-ibm  java-1_8_0-ibm-devel ant tar wget git telnet
-    ```
-  For Ubuntu 16.04/16.10
-	```
-	sudo apt-get update
-	sudo apt-get install openjdk-8-jdk maven protobuf-compiler ant tar wget git telnet
-	```
-2. Create a temporary working directory
+* RHEL (7.1, 7.2, 7.3)
+  ```bash
+  sudo yum install java-1_8_0-ibm java-1.8.0-ibm-devel tar wget ant tar git telnet
+  ```
 
-	```
-	mkdir /<source_root>
-	cd /<source_root>/
-	export WORK_DIR=`pwd`
-	```
-3. Path Configuration
+* SLES (12 SP1, 12 SP2)
+  ```bash
+  sudo zypper install java-1_8_0-ibm  java-1_8_0-ibm-devel ant tar wget git telnet
+  ```
 
-  For SLES12-SP1/SP2
-	```
-	export JAVA_HOME=/usr/lib64/jvm/java
-	export M2_HOME=<source_root>/apache-maven-3.2.5/maven
-	export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
-	```
-  For RHEL7.1/7.2/7.3
-	```
-	export JAVA_HOME=/etc/alternatives/java_sdk_1.8.0_ibm
-	export M2_HOME=<source_root>/apache-maven-3.2.5/maven
-	export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
-	```
-  For Ubuntu 16.04/16.10
-	```
-	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
-	export M2_HOME=/usr/share/maven
-	export PATH=$PATH:$JAVA_HOME:$JAVA_HOME/bin:$M2_HOME/bin
-	```
+* Ubuntu (16.04, 16.10)
+  ```bash
+  sudo apt-get update
+  sudo apt-get install openjdk-8-jdk maven protobuf-compiler ant tar wget git telnet
+  ```
 
-4. Build Maven (Only for RHEL7.1/7.2/7.3 and SLES12-SP1/SP2)
-    ```
-	wget http://apache.cs.utah.edu/maven/maven-3/3.2.5/source/apache-maven-3.2.5-src.tar.gz 
-	tar -zxvf apache-maven-3.2.5-src.tar.gz 
-	cd apache-maven-3.2.5
-	ant
-	```
+#### 2. Create a temporary working directory
 
+```bash
+mkdir /<source_root>
+cd /<source_root>/
+export WORK_DIR=`pwd`
+```
 
-5. Build ProtoBuf(Only for RHEL7.1/7.2/7.3 and SLES12-SP1/SP2), by following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf).
+#### 3. Path Configuration
+
+* SLES (12 SP1, 12 SP2)
+  ```bash
+  export JAVA_HOME=/usr/lib64/jvm/java
+  export M2_HOME=<source_root>/apache-maven-3.2.5/maven
+  export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
+  ```
+
+* RHEL (7.1, 7.2, 7.3)
+  ```bash
+  export JAVA_HOME=/etc/alternatives/java_sdk_1.8.0_ibm
+  export M2_HOME=<source_root>/apache-maven-3.2.5/maven
+  export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
+  ```
+
+* Ubuntu (16.04, 16.10)
+  ```bash
+  export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
+  export M2_HOME=/usr/share/maven
+  export PATH=$PATH:$JAVA_HOME:$JAVA_HOME/bin:$M2_HOME/bin
+  ```
+
+#### 4. Build Maven (Only for RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2))
+
+```bash
+wget http://apache.cs.utah.edu/maven/maven-3/3.2.5/source/apache-maven-3.2.5-src.tar.gz 
+tar -zxvf apache-maven-3.2.5-src.tar.gz 
+cd apache-maven-3.2.5
+ant
+```
+
+#### 5. Build ProtoBuf (Only for RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2)), by following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf).
 
 ## Building Flume
 
-1. Checkout the Source
+#### 1. Checkout the Source
 
-    ```
-   git clone https://github.com/apache/flume.git flume
-   cd flume
-   git checkout flume-1.7
-    ```
+```bash
+git clone https://github.com/apache/flume.git flume
+cd flume
+git checkout flume-1.7
+```
 
-2. Configure the Maven option setting
+#### 2. Configure the Maven option setting
+
 Apache Flume build requires more memory than the default configuration.
 
-    ```
-   export MAVEN_OPTS="-Xms1024m -Xmx1024m -XX:MaxPermSize=1024m"
-    ```
+```bash
+export MAVEN_OPTS="-Xms1024m -Xmx1024m -XX:MaxPermSize=1024m"
+```
 
-3. Edit the pom.xml file to change the version of snappy-java in pom.xml from 1.1.0 to 1.1.2
+#### 3. Edit the pom.xml file to change the version of snappy-java in pom.xml from 1.1.0 to 1.1.2
 
-       ``` 
-       <dependency>
-         <groupId>org.xerial.snappy</groupId>
-         <artifactId>snappy-java</artifactId>
-         <version>1.1.2</version>
-       </dependency>
-       ```
-4. Increase the maximum number of files that are allowed to be opened on the system to 4096 by using  "ulimit -n 4096".
+```xml
+<dependency>
+    <groupId>org.xerial.snappy</groupId>
+    <artifactId>snappy-java</artifactId>
+    <version>1.1.2</version>
+</dependency>
+```
 
-5. Build the code
+#### 4. Increase the maximum number of files that are allowed to be opened on the system to 4096 by using  "ulimit -n 4096".
+
+#### 5. Build the code
+
+* Build the code and run the tests (note: use mvn install, not mvn package, since we deploy Jenkins SNAPSHOT jars daily, and Flume is a multi-module project)
+  ```bash
+  mvn install -Drat.numUnapprovedLicenses=100
   ```
-# Build the code and run the tests (note: use mvn install, not mvn package, since we deploy Jenkins SNAPSHOT jars daily, and Flume is a multi-module project)
-   mvn install -Drat.numUnapprovedLicenses=100
-# or build the code without running the tests
-   mvn install -DskipTests  -Drat.numUnapprovedLicenses=100
+
+* Build the code without running the tests
+  ```bash
+  mvn install -DskipTests  -Drat.numUnapprovedLicenses=100
   ```
 
 ## Verify the build
 
-1. Create example.conf to set up a single node data streaming server
-  ```
-   cd /<source_root>/flume/flume-ng-dist/target/apache-flume-1.7.0-bin/apache-flume-1.7.0-bin
-   vi example.conf
-  ```
-  Input the following content to example.conf
-  ```
+#### 1. Create example.conf to set up a single node data streaming server
+
+```bash
+cd /<source_root>/flume/flume-ng-dist/target/apache-flume-1.7.0-bin/apache-flume-1.7.0-bin
+vi example.conf
+```
+
+Input the following content to example.conf
+
+```conf
   # Name the components on this agent
    a1.sources = r1
    a1.sinks = k1
@@ -140,21 +159,24 @@ Apache Flume build requires more memory than the default configuration.
   # Bind the source and sink to the channel
    a1.sources.r1.channels = c1
    a1.sinks.k1.channel = c1
-  ```
-2. Run Flume NG
-  ```
-   bin/flume-ng agent --conf conf --conf-file example.conf --name a1 -Dflume.root.logger=INFO,console
-  ```
+```
 
-3. Verify
-   Open another session and input the following command:
-  ```
-   telnet 127.0.0.1 44444
-  ```
-   It will start an interactive window. Typing "Hello World" in the interactive window will stream the message in the server console.
+#### 2. Run Flume NG
+
+```bash
+bin/flume-ng agent --conf conf --conf-file example.conf --name a1 -Dflume.root.logger=INFO,console
+```
+
+#### 3. Verify
+
+Open another session and input the following command:
+```bash
+telnet 127.0.0.1 44444
+```
+
+It will start an interactive window. Typing "Hello World" in the interactive window will stream the message in the server console.
 
 ## Reference
 Flume User Guide: https://flume.apache.org/FlumeUserGuide.html
 
 Apache in Confluence Community: https://cwiki.apache.org/confluence/display/FLUME/Getting+Started
- 
