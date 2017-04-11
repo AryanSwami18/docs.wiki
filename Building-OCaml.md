@@ -1,10 +1,3 @@
-<!---PACKAGE:OCaml--->
-<!---DISTRO:SLES 12:4.03--->
-<!---DISTRO:SLES 11:4.03--->
-<!---DISTRO:RHEL 7.1:4.03--->
-<!---DISTRO:RHEL 6.6:4.03--->
-<!---DISTRO:Ubuntu 16.x:4.03--->
-
 ### Building OCaml
 
 Below version of OCaml is available in respective distributions at the time of this recipe creation:
@@ -14,9 +7,9 @@ Below version of OCaml is available in respective distributions at the time of t
 [OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.03.0 on Linux on the IBM z Systems for RHEL 6/7, SLES 11/12 and Ubuntu 16.04.  
 
 _**General Notes:**_  
-i) _When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 
 ## Pre-requisites
