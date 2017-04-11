@@ -1,24 +1,17 @@
-<!---PACKAGE:RabbitMQ--->
-<!---DISTRO:SLES 12.x:3.6.6--->
-<!---DISTRO:SLES 11.x:3.6.6--->
-<!---DISTRO:RHEL 7.x:3.6.6--->
-<!---DISTRO:RHEL 6.x:3.6.6--->
-<!---DISTRO:Ubuntu 16.x:Distro,3.6.6--->
-
 # Building RabbitMQ
 
 Below version of RabbitMQ is available in respective distributions:
 
 * Ubuntu 16.04 and 16.10 have `3.5.7`
 
-The instructions provided below specify the steps to build RabbitMQ version 3.6.6 on IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.  
+The instructions provided below specify the steps to build RabbitMQ version 3.6.6 on IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11 SP4, SLES 12/12 SP1/12 SP2 and Ubuntu 16.04/16.10.  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-##Step 1: Building and installing RabbitMQ
-####1.1) Install dependencies
+## Step 1: Building and installing RabbitMQ
+#### 1.1) Install dependencies
 
 * Install Erlang (for RHEL and SLES distributions only)
 	
@@ -30,12 +23,12 @@ _**General Notes:**_
   sudo yum install c gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit java-1.7.1-ibm java-1.7.1-ibm-devel xz xz-devel git wget tar make
   ```
 
-* SLES 11-SP4
+* SLES 11 SP4
   ```sh
   sudo zypper install zip unzip libxslt xmlto patch subversion procps ant ant-junit java-1_7_0-ibm java-1_7_0-ibm-devel python-devel python-xml  git-core xz
   ```
 
-* SLES 12/12-SP1/12-SP2
+* SLES 12/12 SP1/12 SP2
   ```sh
   sudo zypper install zip unzip libxslt xmlto patch subversion procps ant ant-junit java-1_7_1-ibm java-1_7_1-ibm-devel git-core
   ```
@@ -58,7 +51,7 @@ _**General Notes:**_
   sudo cp /usr/local/bin/sed /usr/bin/sed
   ```
 
-####1.2) Set environment variables (for RHEL and SLES distributions only)
+#### 1.2) Set environment variables (for RHEL and SLES distributions only)
 * Set `JAVA_HOME`
   ```sh
   export JAVA_HOME=/usr/lib/jvm/java #only for RHEL distributions
@@ -77,7 +70,7 @@ _**General Notes:**_
 
 _**Note:** `ERL_TOP` is defined when installing Erlang._
 
-####1.3) Download the source and build RabbitMQ Server
+#### 1.3) Download the source and build RabbitMQ Server
   ```sh
   cd /<source_root>/
   wget https://www.rabbitmq.com/releases/rabbitmq-server/v3.6.6/rabbitmq-server-3.6.6.tar.xz 
@@ -87,18 +80,18 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   sudo make install
   ```
   
-##Step 2: Testing(Optional)
+## Step 2: Testing(Optional)
 
-####2.1) Test the RabbitMQ server
+#### 2.1) Test the RabbitMQ server
   ```sh
   cd /<source_root>/rabbitmq-server-3.6.6
   sudo make tests
   ```
   _**Note:** Instructions to run full server tests, integration tests and unit tests can be found [here](https://github.com/rabbitmq/rabbitmq-public-umbrella/tree/rabbitmq_v3_6_6#running-tests)._
 
-##Step 3: Start RabbitMQ server(Optional)
+## Step 3: Start RabbitMQ server(Optional)
 
-####3.1) Build and install Elixir
+#### 3.1) Build and install Elixir
   ```sh
   cd /<source_root>/
   git clone https://github.com/elixir-lang/elixir
@@ -108,7 +101,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   sudo make install
   ```
 
-####3.2) Running RabbitMQ from source(Optional)
+#### 3.2) Running RabbitMQ from source(Optional)
   ```sh
   cd /<source_root>/rabbitmq-server-3.6.6
   sudo make run-broker 
@@ -116,7 +109,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
   _**Note:** RabbitMQ management UI is available at `http://localhost:15672`._
 
-####3.3) Running RabbitMQ from script(Optional)
+#### 3.3) Running RabbitMQ from script(Optional)
   * Create directory for RabbitMQ
     ```sh
     sudo mkdir /etc/rabbitmq
