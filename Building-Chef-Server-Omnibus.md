@@ -17,7 +17,7 @@ _**General Notes:**_
     ```shell
     yum install git gcc gcc-c++ bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel ncurses-devel make wget tar patch bzip2 java-1.7.1-ibm-devel which libxml2-devel curl rpm-build
     ```
-    On SLES 12/12-SP1 systems
+    On SLES 12/12 SP1 systems
     ```shell
     zypper install git make gcc tar gcc-c++ patch readline-devel bzip2 java-1_7_1-ibm-devel which wget libxml2-devel curl timezone rpm-build libopenssl-devel bison flex libyaml-devel libffi48-devel zlib-devel ncurses-devel
     ```
@@ -271,98 +271,98 @@ _**General Notes:**_
 
  10.1. Update omnibus.rb
     
-  ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     vi omnibus.rb
-  ```
-    Turn off s3 caching (we need to build a number of items differently from the s3 cached version), and optionally turn off git caching (it is recommended to keep git caching on).
+   ```
+   Turn off s3 caching (we need to build a number of items differently from the s3 cached version), and optionally turn off git caching (it is recommended to keep git caching on).
     
-    From
-    ```ruby
+   From
+   ```ruby
     use_s3_caching true
-    ```
-    to
-    ```ruby
+   ```
+   to
+   ```ruby
     use_s3_caching false
-    ```
+   ```
 
-    _**Note:** set `false` for `use_s3_caching`._
+   _**Note:** set `false` for `use_s3_caching`._
 
  10.2. Update chef-server.rb
 
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     vi config/projects/chef-server.rb
-    ```
-    Here we need to add lua bundle and also update the version of Ruby bundled - the `2.1.4` version of Ruby has some SSL issues:
+   ```
+   Here we need to add lua bundle and also update the version of Ruby bundled - the `2.1.4` version of Ruby has some SSL issues:
     
-	From
-	```ruby
+   From
+   ```ruby
 	override :erlang, version: "17.5"
-	override :ruby, version: "2.1.4"
-	```
-	to
-	```ruby
+    override :ruby, version: "2.1.4"
+   ```
+   to
+   ```ruby
 	override :erlang, version: "17.5"
 	override :lua, version: "5.1.5"
 	override :ruby, version: "2.2.2"
-	```
-    _**Note:**  add `lua` version `5.1.5`, also change the `:ruby` version to be `2.2.2`_
+   ```
+   _**Note:**  add `lua` version `5.1.5`, also change the `:ruby` version to be `2.2.2`_
  
  10.3. Update openresty.rb
 
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/openresty.rb config/software/.
     vi config/software/openresty.rb
-    ```
-    Copy the default `openresty.rb` file in order to be able to make the changes otherwise the build process will download a fresh copy. Two changes are required to be done in the file as mentioned below.
+   ```
+   Copy the default `openresty.rb` file in order to be able to make the changes otherwise the build process will download a fresh copy. Two changes are required to be done in the file as mentioned below.
     
-	From
-	```ruby
+   From
+   ```ruby
 	# Options inspired by the OpenResty Cookbook
 	"--with-md5-asm",
 	"--with-sha1-asm",
 	"--with-pcre-jit",
 	"--without-http_ssi_module",
-	```
-	to
-	```ruby
+   ```
+   to
+   ```ruby
     # Options inspired by the OpenResty Cookbook
     #'--with-md5-asm',
     #'--with-sha1-asm',
     #'--with-pcre-jit'
     '--without-http_ssi_module'
-    ```
-	and from
-	```ruby
+   ```
+   and from
+   ```ruby
 	# Currently LuaJIT doesn't support POWER correctly so use Lua51 there instead
 	if ppc64? || ppc64le? || s390x?
 		configure << "--with-lua51=#{install_dir}/embedded/lib"
 	else
 		configure << "--with-luajit"
 	end
-	```
-	to
-    ```ruby
+   ```
+   to
+   ```ruby
 	# Currently LuaJIT doesn't support POWER correctly so use Lua51 there instead
 	if ppc64? || ppc64le? || s390x?
 	configure << "--with-lua51=#{install_dir}/embedded/lib"
 	else
 		configure << "--with-lua51"
 	end
-	```
+   ```
 		
  10.4. Update opscode-solr4.rb
 
-	```shell
+   ```shell
 	cd $SRCRT/chef-server/omnibus/
     vi config/software/opscode-solr4.rb
-	```
-	changes are required to be done in the file as mentioned below.
+   ```
+   changes are required to be done in the file as mentioned below.
 		
-	From
-	```ruby
+   From
+   ```ruby
 	if ppc64? || ppc64le?
 		dependency "ibm-jre"
     elsif intel? && _64_bit?
@@ -370,25 +370,25 @@ _**General Notes:**_
     else
 	    raise "A JRE is required by opscode-solr4, but none are known for this platform"
 	end
-	```
-	to
-	```ruby
+   ```
+   to
+   ```ruby
 	    dependency "server-jre"
-	```
+   ```
 
  10.5. Update server-jre.rb
    
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/server-jre.rb config/software/.
-    ```
-    On RHEL/SLES With IBM JDK :
-    ```shell
-    rpm -qa | grep java | xargs rpm -ql | grep "\/java$" | grep jre | sed "s#jre/bin/java##"
-    vi config/software/server-jre.rb
-    ```
-    The `rpm -qa...` command will produce a path that points to the base of the installed IBM JDK, this path will be needed in the editing of the `server-jre.rb` file
-    ```ruby
+   ```
+   On RHEL/SLES With IBM JDK :
+   ```shell
+   rpm -qa | grep java | xargs rpm -ql | grep "\/java$" | grep jre | sed "s#jre/bin/java##"
+   vi config/software/server-jre.rb
+   ```
+   The `rpm -qa...` command will produce a path that points to the base of the installed IBM JDK, this path will be needed in the editing of the `server-jre.rb` file
+   ```ruby
     name "server-jre"
     default_version "1.7.<x>"
     raise "Server-jre can only be installed on x86_64 systems." unless _64_bit?
@@ -407,18 +407,18 @@ _**General Notes:**_
         mkdir "#{install_dir}/embedded/jre"
         sync  "#{project_dir}/", "#{install_dir}/embedded/jre"
     end
-    ```
+   ```
 _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platform) and `<path_above>` is the path returned by the `rpm -qa...` command run earlier._
 
-     On Ubuntu 16.04:
+   On Ubuntu 16.04:
    
-     ```shell
+   ```shell
         vi config/software/server-jre.rb
-     ```
+   ```
  
-     Update openjdk path:
+   Update openjdk path:
     
-    ```ruby
+   ```ruby
         name "server-jre"
         default_version "1.8.0"
         raise "Server-jre can only be installed on x86_64 systems." unless _64_bit?
@@ -437,44 +437,44 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
             mkdir "#{install_dir}/embedded/jre"
             sync  "#{project_dir}/", "#{install_dir}/embedded/jre"
         end
-    ```
+   ```
  
  10.6. Update sqitch.rb
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/sqitch.rb config/software/.
     vi config/software/sqitch.rb
-    ```
-    Sqitch has updated a few times since the s3 caching version was stored and the original version is no longer available for download, so update the version and `md5` checksum
+   ```
+   Sqitch has updated a few times since the s3 caching version was stored and the original version is no longer available for download, so update the version and `md5` checksum
         
-	From
-	```ruby
+   From
+   ```ruby
 	name "sqitch"
 	default_version "0.973"
-	```
-	to
-	```ruby
+   ```
+   to
+   ```ruby
     name "sqitch"
     default_version "0.999"
-    ```
-	and from
-	```ruby
+   ```
+   and from
+   ```ruby
 	source url: "https://github.com/theory/#{name}/releases/download/v#{version}/app-sqitch-#{version}.tar.gz"
-	```
-    to
-	```ruby
+   ```
+   to
+   ```ruby
     source url: "http://www.cpan.org/authors/id/D/DW/DWHEELER/App-Sqitch-#{version}.tar.gz",
         md5: "b3a9cac1254e0e90e4cc09fc84a66c93"
-    ```
+   ```
  10.7. Create nodejs.rb from an empty file
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     vi config/software/nodejs.rb
-    ```
-    Nodejs doesn't support Linux on z Systems, however there is a fork of `nodejs` that does, adding the below as the content of the empty file edited above downloads that version of `nodejs`
-    ```ruby
+   ```
+   Nodejs doesn't support Linux on z Systems, however there is a fork of `nodejs` that does, adding the below as the content of the empty file edited above downloads that version of `nodejs`
+   ```ruby
     name "nodejs"   
     
     default_version "0.10.36"
@@ -494,17 +494,17 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
         make "-j #{workers}", env: env
         make "install", env: env
     end
-    ```
+   ```
  10.8. Update openresty-lpeg.rb
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     vi config/software/openresty-lpeg.rb
-    ```
-    As we turned off `--with-luajit` earlier we need to alter the `openresty` include path, so update the make command to be the same as below
+   ```
+   As we turned off `--with-luajit` earlier we need to alter the `openresty` include path, so update the make command to be the same as below
     
-	From
-	```ruby
+   From
+   ```ruby
 	env = with_standard_compiler_flags(with_embedded_path)
 
 	if ppc64? || ppc64le?
@@ -513,46 +513,46 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
 		make "LUADIR=#{install_dir}/embedded/luajit/include/luajit-2.1", env: env
 	end
 	command "install -p -m 0755 lpeg.so #{install_dir}/embedded/lualib", env: env
-	```
-	to
-	```ruby
+   ```
+   to
+   ```ruby
     build do
         env = with_standard_compiler_flags(with_embedded_path)
           
         make "LUADIR=#{install_dir}/embedded/lua/include/", env: env
         command "install -p -m 0755 lpeg.so #{install_dir}/embedded/lualib", env: env
     end
-    ```
+   ```
  10.9. Update ohai.rb
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/ohai.rb config/software/.
     vi config/software/ohai.rb
-    ```
-    There is an issue with the available gems, the simplest solution is to convert the install to work within bundler - which guarantees that the relevant gems are in the correct location, so also update the file to match the below:
+   ```
+   There is an issue with the available gems, the simplest solution is to convert the install to work within bundler - which guarantees that the relevant gems are in the correct location, so also update the file to match the below:
       
    From 
-	```ruby
+   ```ruby
 	gem "build ohai.gemspec", env: env
 	gem "install ohai*.gem" \
 	" --no-ri --no-rdoc", env: env
-	```
-	to
-	```ruby
+   ```
+   to
+   ```ruby
     gem "build ohai.gemspec", env: env
     bundle "exec gem install ohai*.gem --no-ri --no-rdoc", env: env
-    ```
-    _**Note:** All we have done is perform the `gem install` inside of the `bundle exec`, this means that all the gems installed a few lines earlier with `bundle "install..` are available_
+   ```
+   _**Note:** All we have done is perform the `gem install` inside of the `bundle exec`, this means that all the gems installed a few lines earlier with `bundle "install..` are available_
  
  10.10. Update opscode-chef-mover.rb
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     vi config/software/opscode-chef-mover.rb
-    ```
-    HiPE or High Performance Erlang as a requirement is a native compiler for Erlang, but isn't supported on Linux on z Systems yet. Removing the hipe requirement still works so we remove it from the `rebar.config`
-    ```ruby
+   ```
+   HiPE or High Performance Erlang as a requirement is a native compiler for Erlang, but isn't supported on Linux on z Systems yet. Removing the hipe requirement still works so we remove it from the `rebar.config`
+   ```ruby
 		
 		  env['USE_SYSTEM_GECODE'] = "1"
 		  env['REL_VERSION'] = "#{project.build_version}"
@@ -564,64 +564,64 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
 		  make "omnibus", env: env
 
 		  sync "#{project_dir}/_build/#{profile_name}/rel/mover/", "#{install_dir}/embedded/service/opscode-chef-mover/"
-    ```
-    _**Note:** We don't directly edit the `rebar.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above the make statement_
+   ```
+   _**Note:** We don't directly edit the `rebar.config` file as it is updated each time the build is run, but simply remove the `hipe` dependency at build time with the two additional `command` lines above the make statement_
  
  10.11. Update opscode-solr4.rb (Only for IBM Java)
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     vi files/private-chef-cookbooks/private-chef/recipes/opscode-solr4.rb
-    ```
-    Apache Solr relies on a non-standard option `-Xloggc` which doesn't exist on IBM's JDK, however there is an equivalent `-Xverbosegclog` so we replace it as below:
+   ```
+   Apache Solr relies on a non-standard option `-Xloggc` which doesn't exist on IBM's JDK, however there is an equivalent `-Xverbosegclog` so we replace it as below:
      
-	From 
-	```ruby
+   From 
+   ```ruby
 	if node['kernel']['machine'] == "x86_64"
 		node.default['private_chef']['opscode-solr4']['command'] << " -Xloggc:#{File.join(solr_log_dir, "gclog.log")}"
 	end
-	```
-	to
-	```ruby
+   ```
+   to
+   ```ruby
     if node['kernel']['machine'] == "x86_64"
 		node.default['private_chef']['opscode-solr4']['command'] << " -Xverbosegclog:#{File.join(solr_log_dir, "gclog.log")}"
 	end
-    ```
-    _**Note:** All we have done is replaced `-Xloggc` with `-Xverbosegclog`_
+   ```
+   _**Note:** All we have done is replaced `-Xloggc` with `-Xverbosegclog`_
 
  10.12. Update ncurses.rb (RHEL/SLES **only**)
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/ncurses.rb config/software/.
     vi config/software/ncurses.rb
-    ```
-    The default version specifies some patch files to be installed, which are not available, nor really needed for this build, so comment out the code which includes them:
+   ```
+   The default version specifies some patch files to be installed, which are not available, nor really needed for this build, so comment out the code which includes them:
 
-	From
-	```ruby
+   From
+   ```ruby
 	if version == "5.9"
 		# Patch to add support for GCC 5, doesn't break previous versions
 		patch source: "ncurses-5.9-gcc-5.patch", plevel: 1, env: env
 	end
-	```
-	to
-	```ruby
+   ```
+   to
+   ```ruby
     #  if version == "5.9"
     #    # Patch to add support for GCC 5, doesn't break previous versions
     #    patch source: "ncurses-5.9-gcc-5.patch", plevel: 1
     #  end
-    ```
-    _**Note:** Comment out the whole if statement for version == "5.9"_
+   ```
+   _**Note:** Comment out the whole if statement for version == "5.9"_
         
  10.13. Update health_check.rb
     
-    ```shell
+   ```shell
     vi $SRCRT/omnibus/lib/omnibus/health_check.rb
-    ```
+   ```
 		
-    Within the `health_check.rb` file update the `WHITELIST_LIBS` array adding the following at the end:
-    ```ruby
+   Within the `health_check.rb` file update the `WHITELIST_LIBS` array adding the following at the end:
+   ```ruby
     WHITELIST_LIBS = [
       .........
       /libmawt\.so/,
@@ -643,11 +643,11 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
       /libhistory\.so/,
       /libtinfo\.so/
     ].freeze
-    ```
-    _**Note:** Don't include the `......`, it is just to indicate the end of the existing `WHITELIST_LIBS` array without making this document too large_
+   ```
+   _**Note:** Don't include the `......`, it is just to indicate the end of the existing `WHITELIST_LIBS` array without making this document too large_
         
-    If you were unable to work on a clean system you may have additional items that the healthcheck will show up - ideally this build would take place on a clean VM or a docker container so that no problems occur but if you see errors similar to:
-    ```shell
+   If you were unable to work on a clean system you may have additional items that the healthcheck will show up - ideally this build would take place on a clean VM or a docker container so that no problems occur but if you see errors similar to:
+   ```shell
             [HealthCheck] E | The following libraries have unsafe or unmet dependencies:
     --> /opt/opscode/embedded/lib/python2.7/lib-dynload/_sqlite3.so
     --> /opt/opscode/embedded/lib/python2.7/lib-dynload/_tkinter.so
@@ -660,185 +660,185 @@ _**Note:** Where `<x>` is the version of java (1.7.1 or 1.7.0 depending on platf
     --> /usr/lib64/libXss.so.1 (0x000003fffcd88000)
     --> /lib64/libz.so.1 (0x000003fffcb61000)
     --> /usr/lib64/libpng16.so.16 (0x000003fffcb20000)
-    ```
-    Then you have additional libraries that have been incorporated into the build (most likely as part of the Ruby build that supports chef-server). At this point you have two choices, first you can ensure those libraries aren't present and start the build process again or secondly you can add the libraries to the whitelist.
+   ```
+   Then you have additional libraries that have been incorporated into the build (most likely as part of the Ruby build that supports chef-server). At this point you have two choices, first you can ensure those libraries aren't present and start the build process again or secondly you can add the libraries to the whitelist.
         
-    **WARNING: Adding libraries to the whitelist may cause problems when using the produced RPM - if this occurs either add the libraries to the machine before installing the RPM or rebuild the RPM without those libraries present**
+   **WARNING: Adding libraries to the whitelist may cause problems when using the produced RPM - if this occurs either add the libraries to the machine before installing the RPM or rebuild the RPM without those libraries present**
         
-    To add the libraries to the whitelist (and please ensure you've read the warning above) look for the output from the build process that looks like:
-    ```shell
+   To add the libraries to the whitelist (and please ensure you've read the warning above) look for the output from the build process that looks like:
+   ```shell
     --> /opt/opscode/embedded/lib/python2.7/lib-dynload/_tkinter.so
     DEPENDS ON: libXss.so.1
         COUNT: 1
         PROVIDED BY: /usr/lib64/libXss.so.1 (0x000003fffcd88000)
         FAILED BECAUSE: Unsafe dependency
-    ```
-    For each unique entry you need to add a line to the whitelist that matches the library that is missing, in the above example the line would be `/libXss\.so/,`, it must have a `/` at the beginning and end of the text and any `.` must be escaped `\.` - essentially it is a regex that matches against the line `libXss.so.1` in order to continue the build.
+   ```
+   For each unique entry you need to add a line to the whitelist that matches the library that is missing, in the above example the line would be `/libXss\.so/,`, it must have a `/` at the beginning and end of the text and any `.` must be escaped `\.` - essentially it is a regex that matches against the line `libXss.so.1` in order to continue the build.
  
  10.14. Remove VERISIGN certificates
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/cacerts.rb config/software/.
     vi config/software/cacerts.rb
-    ```
-    Here all we need to comment out (add the `#`) all the lines at the end of the file from the below onwards
-    ```ruby
+   ```
+   Here all we need to comment out (add the `#`) all the lines at the end of the file from the below onwards
+   ```ruby
     #VERISIGN_CERTS = <<-EOH
     #
     #Verisign Class 3 Public Primary Certification Authority
     #=======================================================
     #-----BEGIN CERTIFICATE-----
-    ```
-    _**Note:** These VERISIGN certificates are only added back in to access S3 cached items, which we can't use anyway (they were removed from the certificate package for security reasons)_
+   ```
+   _**Note:** These VERISIGN certificates are only added back in to access S3 cached items, which we can't use anyway (they were removed from the certificate package for security reasons)_
     
  10.15. Update chef.rb 
     
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/chef.rb config/software/.
-    ```
-    Only copy the file to the required folder, No modifications needed.
+   ```
+   Only copy the file to the required folder, No modifications needed.
 
  10.16. Update libffi.rb (SLES 64bit **only**)
 
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/libffi.rb config/software/.
     mkdir -p config/patches/libffi
     cp ../../omnibus-software/config/patches/libffi/libffi-3.2.1-disable-multi-os-directory.patch config/patches/libffi
-    ```
+   ```
 
-    There is no need to modify the contents of the libffi.rb file, this is to update the gem version used by the build process. It is necessary to create a folder and copy across a patch used by this file.
+   There is no need to modify the contents of the libffi.rb file, this is to update the gem version used by the build process. It is necessary to create a folder and copy across a patch used by this file.
  
  10.17. Update liblzma.rb
 
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/liblzma.rb config/software/.
-    ```
-    There is no need to modify the contents of the liblzma.rb file, this is to update the gem version used by the build process.
+   ```
+   There is no need to modify the contents of the liblzma.rb file, this is to update the gem version used by the build process.
  
  10.18. Update oc_erchef rebar dependencies
 
-    A recent change to the erlang rebar dependencies has left them in an inconsistent state, and try to specify packages which are not available. Fix this by stepping back to earlier versions and specifying exact tags instead of master branch. There are three files to modify:
+   A recent change to the erlang rebar dependencies has left them in an inconsistent state, and try to specify packages which are not available. Fix this by stepping back to earlier versions and specifying exact tags instead of master branch. There are three files to modify:
 
-    ```shell
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     vi ../src/oc_erchef/apps/depsolver/rebar.config
-	```
-	Update the erlware_commons to be a tag, not master branch:
+   ```
+   Update the erlware_commons to be a tag, not master branch:
 
-    From
-	```
+   From
+   ```
 	{deps, [{erlware_commons, "",
 		{git, "https://github.com/erlware/erlware_commons.git", {branch, "master"}}}]}.
-	```
-	to
-    ```
+   ```
+   to
+   ```
     {deps, [{erlware_commons, "",
 		{git, "https://github.com/erlware/erlware_commons.git", {tag, "v0.16.1"}}}]}.
-    ```
-    _**Note:** We have changed both `branch` to `tag` and `master` to `v0.16.1`_
-    ```shell
+   ```
+   _**Note:** We have changed both `branch` to `tag` and `master` to `v0.16.1`_
+   ```shell
     vi ../src/oc_erchef/rebar.config
-    ```
-    Update erlware_commons to be a tag, not master branch, and also add an explicit dependency for cf tag:
+   ```
+   Update erlware_commons to be a tag, not master branch, and also add an explicit dependency for cf tag:
 
-    From
-	```
+   From
+   ```
 	{erlware_commons, "",
      {git, "https://github.com/erlware/erlware_commons", {branch, "master"}}},
-	```
-	to
-	```
+   ```
+   to
+   ```
     {erlware_commons, "",
      {git, "https://github.com/erlware/erlware_commons", {tag, "v0.16.1"}}},
     {cf, ".*",
      {git, "https://github.com/project-fifo/cf", {tag, "0.1.2"}}},
-    ```
-    _**Note:** Again we changed `branch` to be `tag` and `master` to be `v0.16.1` and also added the `{cf,...` lines_
-    ```shell
+   ```
+   _**Note:** Again we changed `branch` to be `tag` and `master` to be `v0.16.1` and also added the `{cf,...` lines_
+   ```shell
     vi ../src/oc_erchef/rebar.lock
-    ```
-    ```
+   ```
+   ```
 	
 		 {<<"cf">>,
 		  {git,"https://github.com/project-fifo/cf",
 				{ref,"16dcc2b2a0817b006df4fb90f6f0fbe973f90a51"}},
 		  0},
  
-    ```
-    _**Note:** Add the `cf` 4 lines just after bcrypt._
+   ```
+   _**Note:** Add the `cf` 4 lines just after bcrypt._
 
  10.19. Update openssl.rb (SLES 11 **only**)
     
-    SLES 11 has openssl 0.9.8 available by default and recent changes (relating to security standards) have caused www.openssl.org to modify their ssl handling, this means that openssl 0.9.8 cannot easily be used to connect to openssl.org, we fix this by using the `http` url rather than the `https` - this isn't a problem for the build process as we have previously supplied the MD5 hash to prevent corruption / security issues when downloading.
-    ```shell
+   SLES 11 has openssl 0.9.8 available by default and recent changes (relating to security standards) have caused www.openssl.org to modify their ssl handling, this means that openssl 0.9.8 cannot easily be used to connect to openssl.org, we fix this by using the `http` url rather than the `https` - this isn't a problem for the build process as we have previously supplied the MD5 hash to prevent corruption / security issues when downloading.
+   ```shell
     cd $SRCRT/chef-server/omnibus/
     cp ../../omnibus-software/config/software/openssl.rb config/software/.
     vi config/software/openssl.rb
-    ```
-    Now change the URL so that it uses `http`:
+   ```
+   Now change the URL so that it uses `http`:
 
-    From
-    ```ruby
+   From
+   ```ruby
 	source url: "https://www.openssl.org/source/openssl-#{version}.tar.gz", extract: :lax_tar
-	```
-    to
-	```ruby
+   ```
+   to
+   ```ruby
 	source url: "http://www.openssl.org/source/openssl-#{version}.tar.gz" 
-	```
+   ```
 
-    _**Note:** We do not change the `source md5:` entry for version `1.0.1p` so that we know the version we've downloaded is the version we were expecting_
+   _**Note:** We do not change the `source md5:` entry for version `1.0.1p` so that we know the version we've downloaded is the version we were expecting_
 
  10.20. Add chef_objects to the applications in oc_chef_authz.app.src
         
-    To avoid chef_object from being undefined we need to compile oc_chef_authz before chef_objects by doing the following:
-    ```
+   To avoid chef_object from being undefined we need to compile oc_chef_authz before chef_objects by doing the following:
+   ```
 	cd $SRCRT/chef-server/
 	vi src/oc_erchef/apps/oc_chef_authz/src/oc_chef_authz.app.src
-	```
+   ```
 		
-	Add chef_objects to the applications as mentioned below:
-	```
+   Add chef_objects to the applications as mentioned below:
+   ```
 	{applications, [kernel,
 			  stdlib,
 			  stats_hero,
 			  chef_objects,
 			  sqerl]},
 	{mod, {oc_chef_authz_app, []}}
-    ```
+   ```
        
  10.21. On Ubuntu 16.04 with gcc version 5.x:
     Building chef server on Ubuntu with gcc version 5.x requires an option '-fwrapv' to be added for few modules. 
 
-     a. Update opscode-chef-mover.rb 
-     ```shell
+   10.21.1) Update opscode-chef-mover.rb 
+   ```shell
      cd $SRCRT/chef-server/omnibus/
      vi config/software/opscode-chef-mover.rb
-     ```
+   ```
  
-     ```ruby
+   ```ruby
       build do
       env = with_standard_compiler_flags(with_embedded_path)
       env['CPPFLAGS'] << " -fwrapv "
       command "cat rebar.config | grep -v hipe > rebar.config.mod", env: env
-     ```
+   ```
 
-     b.oc_erchef.rb 
+   10.21.2) oc_erchef.rb 
       
-     ```shell
+   ```shell
      cd $SRCRT/chef-server/omnibus/
      vi config/software/oc_erchef.rb
-     ```
+   ```
       
-     ```ruby
+   ```ruby
       build do
       env = with_standard_compiler_flags(with_embedded_path)
       env['CPPFLAGS'] << " -fwrapv "
       env['USE_SYSTEM_GECODE'] = "1"
-     ```
+   ```
 
 
 11 . Install or stub fakeroot and build Chef Server Omnibus
