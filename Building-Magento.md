@@ -1,18 +1,11 @@
-<!---PACKAGE:Magento--->
-<!---DISTRO:SLES 12:2.0--->
-<!---DISTRO:SLES 11:2.0--->
-<!---DISTRO:RHEL 7.1:2.0--->
-<!---DISTRO:RHEL 6.6:2.0--->
-<!---DISTRO:Ubuntu 16.x:2.0--->
-
 ## Building Magento
 The following build instructions have been tested with Magento 2.0.x on RHEL 7.1 & 6.6, SLES 12 & 11 and Ubuntu 16.04 on IBM Linux on z Systems.
 
 _**General Notes:**_  
-_i) The solution has been built utilising MySQL as the database layer without any storage or cache storage extensions._  
-_ii) When following the steps below please use a standard permission user unless otherwise specified._  
-_iii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._  
-_iv) For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required._  
+* _The solution has been built utilising MySQL as the database layer without any storage or cache storage extensions._  
+* _When following the steps below please use a standard permission user unless otherwise specified._  
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._  
+* _For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required._  
 
 ## Building / Installing Magento CE
 1. Install build dependencies
@@ -39,7 +32,7 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
      Please refer to the [MySQL server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL) and
      install the MySQL Server into the default location.
 
-     _ **Note:** Magento requires that the MySQL environment be configured and initialized, which can be achieved by
+     _**Note:** Magento requires that the MySQL environment be configured and initialized, which can be achieved by
      following steps **1, 2 and 3** in the optional post install setup and testing section of the recipe._
 
      Additional information can be found on the MySQL website and community pages below if required.
@@ -96,8 +89,7 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
 
    * RHEL 7.1/6.6 and SLES 12/11:
 
-     Please refer to the [Apache HTTP Server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-
-     Server) and install the Apache HTTP Server into the default location.
+     Please refer to the [Apache HTTP Server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-Server) and install the Apache HTTP Server into the default location.
 	 
      Whilst Magento can utilise the Apache HTTP as installed from the recipe above, additional information on 
      configuration can be found on the Apache website and community pages below if required.
@@ -112,19 +104,19 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
 
    * Ubuntu 16.04:
  
-     Install apache server
-     ```shell
-	sudo apt-get install apache2
-     ```
+      Install apache server
+      ```shell
+      sudo apt-get install apache2
+      ```
 
-     Modify apache2.conf file to add domain name 
+      Modify apache2.conf file to add domain name 
 
-     Add "ServerName localhost" to `/etc/apache2/apache2.conf` at EOF. 
+      Add "ServerName localhost" to `/etc/apache2/apache2.conf` at EOF. 
  
-     Enable Apache 2.4 rewrite module  
-     ```shell
-        sudo a2enmod rewrite
-     ```
+      Enable Apache 2.4 rewrite module  
+      ```shell
+      sudo a2enmod rewrite
+      ```
 
      Add following lines in Apache 2.4 server's default site configuration file `/etc/apache2/sites-available/000-
      default.conf`,use sudo to open the mentioned file.
@@ -205,78 +197,80 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
             sudo make install
         ```
 
-     **Update the configuration**:
+**Update the configuration**:
 
-       Provide a php configuration:
-       ```shell
-          sudo cp php.ini-production /usr/local/lib/php.ini
-       ``` 
+ Provide a php configuration:
 
-       Update Apache configuration to support php:
-       ```shell
-          sudo vi /usr/local/apache2/conf/httpd.conf
-       ``` 
+ ``` 
+ sudo cp php.ini-production /usr/local/lib/php.ini
+ ``` 
 
-       Update the config file to have the below section:
-       ```shell
+Update Apache configuration to support php:
+```shell
+sudo vi /usr/local/apache2/conf/httpd.conf
+``` 
 
-          #
-          # DirectoryIndex: sets the file that Apache will serve if a directory
-          # is requested.
-          #
+Update the config file to have the below section:
+```shell
 
-          <IfModule dir_module>
-              DirectoryIndex index.php
-          </IfModule>
+ #
+ # DirectoryIndex: sets the file that Apache will serve if a directory
+ # is requested.
+ #
 
-       ```
+  <IfModule dir_module>
+   DirectoryIndex index.php
+  </IfModule>
 
-       _**Note:** Change `index.html` to `index.php`_
+```
 
-       Update the config file to have the below section:
-       ```shell
-        #
-        # DocumentRoot: The directory out of which you will serve your
-        # documents. By default, all requests are taken from this directory, but
-        # symbolic links and aliases may be used to point to other locations.
-        #
+_**Note:** Change `index.html` to `index.php`_
 
-        Define DOCROOT "/usr/local/apache2/htdocs"
-        DocumentRoot "${DOCROOT}"
+Update the config file to have the below section:
+       
+```shell
+ #
+ # DocumentRoot: The directory out of which you will serve your
+ # documents. By default, all requests are taken from this directory, but
+ # symbolic links and aliases may be used to point to other locations.
+ #
 
-        <Directory "${DOCROOT}"> 
-           Options Indexes FollowSymLinks 
-           AllowOverride All 
-           Require all granted 
-         </Directory>
-       ```
+ Define DOCROOT "/usr/local/apache2/htdocs"
+ DocumentRoot "${DOCROOT}"
+
+ <Directory "${DOCROOT}"> 
+ Options Indexes FollowSymLinks 
+ AllowOverride All 
+ Require all granted 
+ </Directory>
+```
 
 
-       _**Note:** Change `AllowOverride None` to `AllowOverride All`. This will enable the apache server rewrites._
+_**Note:** Change `AllowOverride None` to `AllowOverride All`. This will enable the apache server rewrites._
 
-       Update the config file to have the below line change:
+Update the config file to have the below line change:
    
-       ```shell
-         LoadModule rewrite_module modules/mod_rewrite.so 
-       ```  
+```shell
+LoadModule rewrite_module modules/mod_rewrite.so 
+```  
 
-       _**Note:** Uncomment above line will load module for apache server rewrites._
+_**Note:** Uncomment above line will load module for apache server rewrites._
 
-       Also append the following to the end of the config file:  
+Also append the following to the end of the config file:  
 
-       ```shell
-          <FilesMatch \.php$>
-          SetHandler application/x-httpd-php    
-          </FilesMatch>
-       ```
+```shell
+  <FilesMatch \.php$>
+  SetHandler application/x-httpd-php    
+  </FilesMatch>
+```
   
-       _**Note:** This section tells apache how to handle `.php` files, like `index.php` above_
+_**Note:** This section tells apache how to handle `.php` files, like `index.php` above_
    
-       Finally restart the Apache HTTP server to make the configuration take effect: 
+Finally restart the Apache HTTP server to make the configuration take effect: 
 
-       ```shell
-          sudo /usr/local/apache2/bin/apachectl -k restart
-       ```
+```shell
+ sudo /usr/local/apache2/bin/apachectl -k restart
+```
 
    * Ubuntu 16.04:
 
@@ -347,7 +341,7 @@ _iv) For convenience `vi` has been used in the instructions below when editing f
      }
     
    ```
-    _**Note:** We changed `$length = iconv_strlen($value);` to `$length = strlen($value);`_
+_**Note:** We changed `$length = iconv_strlen($value);` to `$length = strlen($value);`_
 
 7. **Optionally** Clean up
 
