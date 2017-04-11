@@ -1,10 +1,3 @@
-<!---PACKAGE:Protobuf--->
-<!---DISTRO:SLES 12.x:3.x--->
-<!---DISTRO:SLES 11.x:3.x--->
-<!---DISTRO:RHEL 7.x:3.x--->
-<!---DISTRO:RHEL 6.x:3.x--->
-<!---DISTRO:Ubuntu 16.x:3.x--->
-
 # Building Protobuf
 
 Below versions of Protobuf are available in respective distributions at the time of this recipe creation:
@@ -22,9 +15,9 @@ _**General notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.  
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
-##Step 1: Building Protobuf 3.2.0
+## Step 1: Building Protobuf 3.2.0
 
-####1.1) Install the build time dependencies
+#### 1.1) Install the build time dependencies
 
 
   * RHEL 6.8
@@ -49,7 +42,7 @@ _**General notes:**_
 
 You may already have these packages installed - just install any missing.
 
-####1.2)For RHEL 6.8 and SLES 11 SP4 you will need to build Gcc 4.8+ directly
+#### 1.2) For RHEL 6.8 and SLES 11 SP4 you will need to build Gcc 4.8+ directly
 
   _**Note:** The gcc version available on the RHEL 6.8 and SLES 11 SP4 package repositories is too low level. It needs to be at least at version 4.8, so build and install gcc yourself by following these steps._
 	  
@@ -90,7 +83,7 @@ You may already have these packages installed - just install any missing.
   ```
  _**Note:** If you changed the directory in `configure`, ensure it matches above._
 
-####1.3) Clone the protobuf repository and checkout the correct version
+#### 1.3) Clone the protobuf repository and checkout the correct version
 
   ```shell
   cd /<source_root>/
@@ -99,14 +92,14 @@ You may already have these packages installed - just install any missing.
   git checkout v3.2.0
   ```
 
-####1.4) Generate and then run the configuration
+#### 1.4) Generate and then run the configuration
 
   ```shell
   ./autogen.sh
   ./configure
   ```
   
-####1.5) Build and test
+#### 1.5) Build and test
 
   ```shell
   make
@@ -114,7 +107,7 @@ You may already have these packages installed - just install any missing.
   ```
  _**Note:** There are 7 tests/suites.  All 7 should pass_
 
-####1.6) Install Protobuf and verify the installation
+#### 1.6) Install Protobuf and verify the installation
 
   ```shell
   sudo make install
