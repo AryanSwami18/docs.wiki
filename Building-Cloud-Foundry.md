@@ -1,14 +1,11 @@
-<!---PACKAGE:Cloud Foundry--->
-<!---DISTRO:UBUNTU 16.04:2--->
-
 # Building Cloud Foundry V2
 
 [Cloud Foundry V2](https://github.com/cloudfoundry/cf-release) is an open platform as a service (PaaS) that provides a choice of clouds, developer frameworks, and application services. Cloud Foundry makes it faster and easier to build, test, deploy, and scale applications. Cloud Foundry v237 has been built and tested on Linux on z Systems using [cf_nise_installer](https://github.com/yudai/cf_nise_installer).  This is a single node install best suited for Proof of concept purposes.  Production install using BOSH on OpenStack will be prioritized when Cloud Foundry moves to using Ubuntu 16.04 Xenial stemcells.  The following instructions can be used for Ubuntu 16.04.
 
 ### _**General Note:**_
-i) _When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ## Building Prerequisites
 #### Building warden root filesystems
@@ -31,114 +28,112 @@ cd /<source_root>/stacks
 
 
     *  `/<source_root>/stacks/Makefile`, add s390x support.
-        ```diff
-   	
-	@@ -6,6 +6,9 @@	ifeq ("$(arch)","ppc64le")
-        docker_image := "ppc64le/ubuntu:trusty"
-        docker_file := cflinuxfs2/Dockerfile.$(arch)
-        $(shell cp cflinuxfs2/Dockerfile $(docker_file))
-        $(shell sed -i 's/FROM ubuntu:trusty/FROM ppc64le\/ubuntu:trusty/g' $(docker_file))
-        + else ifeq ("$(arch)","s390x")
-        +        docker_image := "s390x/ubuntu:16.04"
-        +         docker_file := cflinuxfs2/Dockerfile.$(arch)
-        else  
-      ```
+    ```diff
+    @@ -6,6 +6,9 @@	ifeq ("$(arch)","ppc64le")
+    docker_image := "ppc64le/ubuntu:trusty"
+    docker_file := cflinuxfs2/Dockerfile.$(arch)
+    $(shell cp cflinuxfs2/Dockerfile $(docker_file))
+    $(shell sed -i 's/FROM ubuntu:trusty/FROM ppc64le\/ubuntu:trusty/g' $(docker_file))
+    + else ifeq ("$(arch)","s390x")
+    +        docker_image := "s390x/ubuntu:16.04"
+    +         docker_file := cflinuxfs2/Dockerfile.$(arch)
+    else  
+    ```
 
-2 . install-packages.sh
+2. install-packages.sh
  
 
     *  `/<source_root>/stacks/cflinuxfs2/build/install-packages.sh`, add s390x support.
-         ```diff
-             
-@@ -11,6 +11,9 @@  function install_mysql_so_files() {
+    ```diff
+    @@ -11,6 +11,9 @@  function install_mysql_so_files() {
     mysqlpath="/usr/lib/x86_64-linux-gnu"
     if [ "`uname -m`" == "ppc64le" ]; then
         mysqlpath="/usr/lib/powerpc64le-linux-gnu"
     fi
-+    if [ "`uname -m`" == "s390x" ]; then
-+       mysqlpath="/usr/lib/s390x-linux-gnu"
-+    fi
+    +    if [ "`uname -m`" == "s390x" ]; then
+    +       mysqlpath="/usr/lib/s390x-linux-gnu"
+    +    fi
     apt_get install libmysqlclient-dev
     tmp=`mktemp -d`
     mv $mysqlpath/libmysqlclient* $tmp
     apt_get remove libmysqlclient-dev libmysqlclient18
     mv $tmp/* $mysqlpath/
 
-@@ -57,7 +60,7 @@ libclass-accessor-perl
- libcups2
- libcurl3
- libcurl3-dev
--libcwidget3
-+libcwidget3v5
- libdatrie1
- libdirectfb-1.2-9
- libdjvulibre-dev
-@@ -66,7 +69,7 @@ libdjvulibre21
- libdrm-intel1
- libdrm-nouveau2
- libdrm-radeon1
--libept1.4.12
-+libept1.5.0
- libfuse-dev
- libfuse2
- libgd2-noxpm-dev
-@@ -77,17 +80,15 @@ libgtk-3-0
- libgtk-3-common
- libicu-dev
- libilmbase-dev
--libilmbase6
-+libilmbase12
- libio-string-perl
- liblapack-dev
- libmagickcore-dev
- libmagickwand-dev
--libmariadbclient-dev
- libncurses5-dev
- libnl-3-200
- libopenblas-dev
- libopenexr-dev
--libopenexr6
- libpango1.0-0
- libparse-debianchangelog-perl
- libpcre3-dev
-@@ -95,7 +96,7 @@ libpixman-1-0
- libpq-dev
- libreadline6-dev
- libsasl2-modules
--libsigc++-2.0-0c2a
-+libsigc++-2.0-0v5
- libsqlite-dev
- libsqlite3-dev
- libssl-dev
-@@ -103,8 +104,7 @@ libsub-name-perl
- libsysfs2
- libthai-data
- libthai0
--libts-0.0-0
--libxapian22
-+libxapian22v5
- libxcb-render-util0
- libxcb-render0
- libxcomposite1
-@@ -142,7 +142,6 @@ tasksel
- tasksel-data
- tcpdump
- traceroute
--tsconf
- ttf-dejavu-core
- unzip
- uuid-dev
-@@ -152,6 +151,9 @@ zip
- if [ "`uname -m`" == "ppc64le" ]; then
- packages=$(sed '/\b\(libopenblas-dev\|libdrm-intel1\|dmidecode\)\b/d' <<< "${packages}")
- ubuntu_url="http://ports.ubuntu.com/ubuntu-ports"
-+elif [ "`uname -m`" == "s390x" ]; then
-+packages=$(sed '/\b\(libopenblas-dev\|libdrm-intel1\|dmidecode\)\b/d' <<< "${packages}")
-+ubuntu_url="http://ports.ubuntu.com/ubuntu-ports"
- else
- ubuntu_url="http://archive.ubuntu.com/ubuntu"
- fi
- ```
+    @@ -57,7 +60,7 @@ libclass-accessor-perl
+    libcups2
+    libcurl3
+    libcurl3-dev
+    -libcwidget3
+    +libcwidget3v5
+    libdatrie1
+    libdirectfb-1.2-9
+    libdjvulibre-dev
+    @@ -66,7 +69,7 @@ libdjvulibre21
+    libdrm-intel1
+    libdrm-nouveau2
+    libdrm-radeon1
+    -libept1.4.12
+    +libept1.5.0
+    libfuse-dev
+    libfuse2
+    libgd2-noxpm-dev
+    @@ -77,17 +80,15 @@ libgtk-3-0
+    libgtk-3-common
+    libicu-dev
+    libilmbase-dev
+    -libilmbase6
+    +libilmbase12
+    libio-string-perl
+    liblapack-dev
+    libmagickcore-dev
+    libmagickwand-dev
+    -libmariadbclient-dev
+    libncurses5-dev
+    libnl-3-200
+    libopenblas-dev
+    libopenexr-dev
+    -libopenexr6
+    libpango1.0-0
+    libparse-debianchangelog-perl
+    libpcre3-dev
+    @@ -95,7 +96,7 @@ libpixman-1-0
+    libpq-dev
+    libreadline6-dev
+    libsasl2-modules
+    -libsigc++-2.0-0c2a
+    +libsigc++-2.0-0v5
+    libsqlite-dev
+    libsqlite3-dev
+    libssl-dev
+    @@ -103,8 +104,7 @@ libsub-name-perl
+    libsysfs2
+    libthai-data
+    libthai0
+    -libts-0.0-0
+    -libxapian22
+    +libxapian22v5
+    libxcb-render-util0
+    libxcb-render0
+    libxcomposite1
+    @@ -142,7 +142,6 @@ tasksel
+    tasksel-data
+    tcpdump
+    traceroute
+    -tsconf
+    ttf-dejavu-core
+    unzip
+    uuid-dev
+    @@ -152,6 +151,9 @@ zip
+    if [ "`uname -m`" == "ppc64le" ]; then
+    packages=$(sed '/\b\(libopenblas-dev\|libdrm-intel1\|dmidecode\)\b/d' <<< "${packages}")
+    ubuntu_url="http://ports.ubuntu.com/ubuntu-ports"
+    +elif [ "`uname -m`" == "s390x" ]; then
+    +packages=$(sed '/\b\(libopenblas-dev\|libdrm-intel1\|dmidecode\)\b/d' <<< "${packages}")
+    +ubuntu_url="http://ports.ubuntu.com/ubuntu-ports"
+    else
+    ubuntu_url="http://archive.ubuntu.com/ubuntu"
+    fi
+    ```
 
 ##### Step 4 : Create a new file  ` /<source_root>/stacks/cflinuxfs2/Dockerfile.s390x ` with the below contents
 ```
@@ -315,60 +310,60 @@ When all components are installed, additional changes are required in the follow
 	 cp -r /usr/lib/jvm/java-8-openjdk-s390x/* /var/vcap/packages/uaa/jdk/
 	 ```
   2. **DEA and Warden**
-     - Modify and comment out "memsw" related sections of Ruby filesrb files in dea_next and warden package
-	```
-/var/vcap/data/packages/dea_next/f637d1bfd4c973fe31478c1fb35069c2c1cccc50/vendor/cache/warden-b72b8c5a532d/warden/spec/container/linux_spec.rb
-/var/vcap/data/packages/dea_next/f637d1bfd4c973fe31478c1fb35069c2c1cccc50/vendor/cache/warden-b72b8c5a532d/warden/lib/warden/container/features/mem_limit.rb
-/var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/lib/warden/container/features/mem_limit.rb
-	```
-	 - Modify /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/root/linux/setup.sh as follows
-	```
-#mount -t cgroup -o $subsystem none $cgroup_path/$subsystem
-mount -B /sys/fs/cgroup/$subsystem $cgroup_path/$subsystem
-	```
+  - Modify and comment out "memsw" related sections of Ruby filesrb files in dea_next and warden package
+  ```
+  /var/vcap/data/packages/dea_next/f637d1bfd4c973fe31478c1fb35069c2c1cccc50/vendor/cache/warden-b72b8c5a532d/warden/spec/container/linux_spec.rb
+  /var/vcap/data/packages/dea_next/f637d1bfd4c973fe31478c1fb35069c2c1cccc50/vendor/cache/warden-b72b8c5a532d/warden/lib/warden/container/features/mem_limit.rb
+  /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/lib/warden/container/features/mem_limit.rb
+  ```
+  - Modify /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/root/linux/setup.sh as follows
+  ```
+  #mount -t cgroup -o $subsystem none $cgroup_path/$subsystem
+  mount -B /sys/fs/cgroup/$subsystem $cgroup_path/$subsystem
+  ```
   3. Replace **rootfs_cflinuxfs2** package contents with ```cflinuxfs2.tar.gz``` file created in the _Building Prerequisites_ step
-    ```
+  ```
 cp /<rootfs build directory>/cflinuxfs2.tar.gz /var/vcap/packages/rootfs_cflinuxfs2/ (where cflinuxfs2.tar.gz is the rooftfs built earlier)
 mkdir /var/vcap/packages/rootfs_cflinuxfs2/rootfs
 tar xvfz /var/vcap/packages/rootfs_cflinuxfs2/cflinuxfs2.tar.gz -C /var/vcap/packages/rootfs_cflinuxfs2/rootfs
-	```
+  ```
 	
   4. Modify **Warden** code as follows and recompile it
-       ```
-cd /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/src/wsh/
-vi /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/src/wsh/wshd.c
-//rv = mount_umount_pivoted_root("/mnt");
-make clean
-make
-cp wshd /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/root/linux/skeleton/bin/
-cp wsh /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/root/linux/skeleton/bin/
-       ```
+  ```
+  cd /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/src/wsh/
+  vi /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/src/wsh/wshd.c
+  //rv = mount_umount_pivoted_root("/mnt");
+  make clean
+  make
+  cp wshd /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/root/linux/skeleton/bin/
+  cp wsh /var/vcap/data/packages/warden/45feaaafb1ed6e77fd1ddd067b2577b8d13c03c7/warden/root/linux/skeleton/bin/
+  ```
 
   5. Modify _hm9000_api_server_ctl_ code as follows
-    ```
-vi /var/vcap/jobs/hm9000/bin/hm9000_api_server_ctl
-#hm9000.service.cf.internal
-host consul.service.cf.internal
-    ```
+  ```
+  vi /var/vcap/jobs/hm9000/bin/hm9000_api_server_ctl
+  #hm9000.service.cf.internal
+  host consul.service.cf.internal
+  ```
 	   
-  6. Rebuild [consul](https://github.com/linux-on-ibm-z/docs/wiki/Building-Consul) as per recipe and consul-template as follows
+  6. Rebuild [consul](https://github.com/linux-on-ibm-z/docs/wiki/Building-Consul) as per recipe and consul-template as follows 
     - Building consul-template is similar to building consul except that you are checking out consul-template project
     - ```git clone https://github.com/hashicorp/consul-template.git```
 	- Once generated, copy consul and consul-template binaries to ```/var/vcap/packages/consul/bin/```
 	
-  9. Reboot your system
+  7. Reboot your system
 	```
 reboot
 	```	
 	
-  7. Once system comes back online **Start Cloud Foundry** as follows
+  8. Once system comes back online **Start Cloud Foundry** as follows
 	```
 mount --make-rprivate /
 cd /<source_root>/cf_nise_installer
 ./scripts/start.sh
 	```
 	
-  8. Upgrade default Buildpacks with Buildpacks generated in prerequisite step - for example
+  9. Upgrade default Buildpacks with Buildpacks generated in prerequisite step - for example
 	```
 cf update-buildpack nodejs_buildpack -p /<source_root>/buildpacks/nodejs_buildpack-cached-v1.5.18.zip
 	```	
