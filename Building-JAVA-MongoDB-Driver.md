@@ -1,4 +1,4 @@
-#Building MongoDB Java Driver
+# Building MongoDB Java Driver
 
 The instructions provided below specify the steps to build MongoDB Java Driver version 3.4.2 on IBM z Systems for following distributions:
 * RHEL (6.8, 7.1, 7.2, 7.3)
@@ -9,8 +9,8 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-##Step 1: Building and installing MongoDB Java Driver
-####1.1) Install dependencies
+## Step 1: Building and installing MongoDB Java Driver
+#### 1.1) Install dependencies
 * RHEL 6.8
   ```bash
   sudo yum install git
@@ -63,7 +63,7 @@ _**Note:** You may required to install `wget` and `tar` to download and install 
 
 _**Note:** At the time of creation of this recipe IBM SDK version `8.0.3.22` was used._
 
-####1.2) Download the source tree and checkout the required version
+#### 1.2) Download the source tree and checkout the required version
 ```bash
 cd /<source_root>/
 git clone https://github.com/mongodb/mongo-java-driver.git
@@ -71,7 +71,7 @@ cd /<source_root>/mongo-java-driver
 git checkout r3.4.2
 ```
 
-####1.3) Set environment variables
+#### 1.3) Set environment variables
 * With IBM SDK
   ```bash
   export JAVA_HOME=/opt/ibm/java
@@ -85,7 +85,7 @@ git checkout r3.4.2
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x #for Ubuntu (16.04, 16.10)
   ```
 
-####1.4) Start the build process
+#### 1.4) Start the build process
 ```bash
 ./gradlew assemble
 ```
@@ -104,7 +104,7 @@ _**Note:** If build fails with the `error - Argument for -header contains JavaSc
          options.docEncoding 'UTF-8'
 ```
 
-####1.5) Run test cases (Optional)
+#### 1.5) Run test cases (Optional)
 ```bash
 ./gradlew check 
 ```
@@ -115,11 +115,11 @@ _**Note**: The test suite requires mongod to be running with [enableTestCommands
 
 _**Note:** If MongoDB server is running on remote machine, pass a connection string/argument -Dorg.mongodb.test.uri=mongodb://example.com:27017/ while running test cases._  
 
-##Step 2: Basic validation test
+## Step 2: Basic validation test
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB Java Driver is working as expected, and can connect to, modify and query a MongoDB server.
 
-####2.1) Prerequisites
+#### 2.1) Prerequisites
 
 The MongoDB Driver needs access to a running MongoDB server, either on your local server or a remote system. The following commands are an example of how to start up a MongoDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
 
@@ -135,7 +135,7 @@ MongoDB shell version: 3.0.4 connecting to: localhost:27017/test >
 
 _**Note:** The example code below will need to be modified to use your remote server hostname or IP address instead of "localhost", if you are attempting to connect to your own (remote) server._
 
-####2.2) Create the test code file
+#### 2.2) Create the test code file
     
 _Create a file named `test.java` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them._
 	
@@ -189,7 +189,7 @@ public class test {
 }
 ```
 
-####2.3) Compile and run the test program
+#### 2.3) Compile and run the test program
 
 ```bash
 javac -cp /<source_root>/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.4.2.jar test.java
