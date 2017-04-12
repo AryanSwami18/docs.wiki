@@ -9,3 +9,4 @@ The detailed instructions for each language are listed as follows:
 * [[Building Cloud Foundry Staticfile Buildpack]]
 * [[Building Cloud Foundry Python Buildpack]]
 * [[Building Cloud Foundry Java Buildpack]]
+* [[Building Cloud Foundry PHP Buildpack]]
