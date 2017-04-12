@@ -5,19 +5,21 @@ i) _When following the steps below please use a standard permission user unless 
 
 ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-This is an instruction to build Cloud Foundry PHP Buildpack.
+This is an instruction to build Cloud Foundry PHP Buildpack on Ubuntu 16.04.
 
 ### Step 1 : Get the source code
 ```
 cd /<source_root>
 git clone https://github.com/cloudfoundry/php-buildpack.git
+cd php-buildpack
+git checkout v4.3.24
 ```
 
 ### Step 2 : Build necessary dependencies
 
-#### 1. [Build warden root filesystems](https://github.com/rishigits/MyFirstRepository/wiki#building-warden-root-filesystems)
+#### 1. [Build warden root filesystems](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry#building-warden-root-filesystems)
 
-#### 2. [Prepare Cloud Foundry Binary-Builder](https://github.com/rishigits/MyFirstRepository/wiki/Building-Cloud-Foundry-Ruby-Buildpack#2-preparing-cloud-foundry-binary-builder)
+#### 2. [Prepare Cloud Foundry Binary-Builder](https://github.com/linux-on-ibm-z/docs/wiki/Building-Cloud-Foundry-Ruby-Buildpack#2-prepare-cloud-foundry-binary-builder)
 
 #### 3. NGINX
 
