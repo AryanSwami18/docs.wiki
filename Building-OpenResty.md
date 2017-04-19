@@ -1,8 +1,3 @@
-<!---PACKAGE:OpenResty--->
-<!---DISTRO:SLES 12.x:1.11.2.2--->
-<!---DISTRO:RHEL 7.x:1.11.2.2--->
-<!---DISTRO:Ubuntu 16.x:1.11.2.2--->
-
 # Building OpenResty 
 
 The instructions provided below specify the steps to build OpenResty 1.11.2.2 on IBM z Systems for following distibutions:
@@ -27,14 +22,14 @@ _**General Notes:**_
 
    
 	```
-	sudo yum install -y git tar wget make gcc gcc-c++ unix2dos hg cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel
+	sudo yum install -y git tar wget make gcc gcc-c++ unix2dos hg postgresql-devel patch pcre-devel readline-devel openssl openssl-devel 
 	```
 
 	* Build GCC 4.8.2:  
 
 		```bash
 		cd /<source_root>/
-		sudo yum install -y flex binutils-devel bzip2
+		sudo yum install -y binutils-devel bzip2
 		wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
 		tar xvf gcc-4.8.2.tar.bz2
 		cd gcc-4.8.2
@@ -50,7 +45,19 @@ _**General Notes:**_
 		sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
 		```
 	
-   
+	* Install Perl 5.24.1
+ 		```bash
+		cd /<source_root>
+		wget http://www.cpan.org/src/5.0/perl-5.24.1.tar.gz
+		tar xvf perl-5.24.1.tar.gz
+		cd perl-5.24.1
+		./Configure -des -Dprefix=/usr/local/perl -Dnoextensions=ODBM_File
+		make
+		sudo make install
+		export PATH=/usr/local/perl/bin/:$PATH
+		perl -v
+		```
+		
   * RHEL (7.1, 7.2, 7.3)
 
    
@@ -76,13 +83,13 @@ _**General Notes:**_
 		sudo make install
 		```  
  
-	* Install Perl 5.10.1
+	* Install Perl 5.24.1
  		```bash
 		cd /<source_root>
-		wget http://www.cpan.org/src/5.0/perl-5.10.1.tar.gz
-		tar xvf perl-5.10.1.tar.gz
-		cd perl-5.10.1
-		./Configure -des -Dprefix=/usr/local/perl
+		wget http://www.cpan.org/src/5.0/perl-5.24.1.tar.gz
+		tar xvf perl-5.24.1.tar.gz
+		cd perl-5.24.1
+		./Configure -des -Dprefix=/usr/local/perl -Dnoextensions=ODBM_File
 		make
 		sudo make install
 		export PATH=/usr/local/perl/bin/:$PATH
@@ -154,8 +161,10 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
 _**Notes:**_  
 
   _1. For options prompted please select the default option._	
+  
+  _2. In RHEL 6.8 or SLES 11 SP4, if you get the error `sudo: cpan: command not found` , use the absolute path for cpan._
 
-  _2. If you get the warning `perl: warning: Setting locale failed.` , set LANG environtment variable._
+  _3. If you get the warning `perl: warning: Setting locale failed.` , set LANG environment variable._
 	  
 
 	  export LANG=C
@@ -192,15 +201,6 @@ _**Notes:**_
  * SLES 11 SP4
  
   ```diff
-  
-@@ -1916,7 +1918,7 @@
-
-   --- err
-   --with-pg_config is not allowed when --with-libpq is already specified.
--  --- exit: 255
-+  --- exit: 9
-
-
 
 @@ -1936,8 +1938,8 @@
  platform: linux (linux)
