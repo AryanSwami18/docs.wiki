@@ -1,26 +1,20 @@
-<!---PACKAGE:Apache Tomcat--->
-<!---DISTRO:SLES 12:8.5.11--->
-<!---DISTRO:SLES 11:8.5.11--->
-<!---DISTRO:RHEL 7.1:8.5.11--->
-<!---DISTRO:RHEL 6.6:8.5.11--->
-<!---DISTRO:Ubuntu 16.x:8.5.11--->
-
 # Building Apache Tomcat
 
-Below versions of Apache Tomcat are available in respective distributions at the time of this recipe creation:
+Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL   6.8 has `6.0.24`
+*    RHEL   6.9 has `6.0.24`
 *    RHEL   7.1 has `7.0.54`
 *    RHEL   (7.2 and 7.3) have `7.0.69`
+*    SLES   11 SP4 has `6.0.45`
 *    SLES   12 has `7.0.68`
 *    SLES   12 SP1 has `8.032`
 *    SLES   12 SP2 has `8.036`
 *    Ubuntu 16.04 has `8.0.32`
 *    Ubuntu 16.10 has `8.0.37`
 
-The instructions provided below specify the steps to build Apache Tomcat v8.5.11 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Apache Tomcat v8.5.13 on IBM z Systems for following distributions:
 
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
@@ -33,7 +27,7 @@ _**General Notes:**_
 #### 1.1) Install the Dependencies
 
 
- *	RHEL 6.8
+ *	RHEL 6.9
 	```
 		sudo yum install -y wget git tar java-1.8.0-ibm-devel make gcc
 	```
@@ -53,7 +47,7 @@ _**General Notes:**_
 
  *	SLES 11 SP4  
 	```
-		sudo zypper install -y wget tar git-core make gcc
+		sudo zypper install -y wget tar git make gcc
 	```
 
 	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
@@ -63,14 +57,14 @@ _**General Notes:**_
 	With IBM SDK:
 
 	```
-		sudo zypper install -y wget git-core tar make gcc
+		sudo zypper install -y wget git tar make gcc
 	```
 
 	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
 
 	With OpenJDK:  
 	```
-		sudo zypper install -y wget git-core tar java-1_7_0-openjdk-devel make gcc
+		sudo zypper install -y wget git tar java-1_7_0-openjdk-devel make gcc
 	```
 
  *	SLES (12 SP1, 12 SP2)
@@ -78,12 +72,12 @@ _**General Notes:**_
 	With IBM SDK:
 
 	```
-		sudo zypper install -y wget git-core tar java-1_8_0-ibm-devel make gcc
+		sudo zypper install -y wget git tar java-1_8_0-ibm-devel make gcc
 	```
 
 	With OpenJDK:  
 	```
-		sudo zypper install -y wget git-core tar java-1_8_0-openjdk-devel make gcc
+		sudo zypper install -y wget git tar java-1_8_0-openjdk-devel make gcc
 	```
 
  *  Ubuntu (16.04, 16.10)
@@ -102,21 +96,18 @@ _**General Notes:**_
 
 						
 
-* Install OpenSSL version 1.0.2j using following steps
+* Install OpenSSL version 1.0.2k using following steps
 
              cd /<source_root>/
              git clone https://github.com/openssl/openssl.git
              cd openssl
-             git checkout OpenSSL_1_0_2j
+             git checkout OpenSSL_1_0_2k
 			 
              ./config --prefix=/usr --openssldir=/usr/local/openssl shared
              make
              sudo make install
 
-* Install Ant using following steps (For RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2) only.)
-
-    Download a binary distribution of Ant from:
-		http://ant.apache.org/bindownload.cgi
+* Install Ant using following steps (For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2) only.)
 			
 			cd /<source_root>/
 			wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.6-bin.tar.gz 
@@ -128,7 +119,7 @@ _**General Notes:**_
 			export JAVA_HOME=<path to Java installation directory>
 			export PATH=$JAVA_HOME/bin:$PATH
 					
-* Set ANT_HOME and PATH (For RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2) only.)
+* Set ANT_HOME and PATH (For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2) only.)
 
 			export ANT_HOME=/<source_root>/apache-ant-1.9.6
 			export PATH=$PATH:$ANT_HOME/bin
@@ -139,7 +130,7 @@ _**General Notes:**_
 			cd /<source_root>/
 			git clone https://github.com/apache/tomcat85.git
 			cd /<source_root>/tomcat85
-			git checkout TOMCAT_8_5_11
+			git checkout TOMCAT_8_5_13
 		
 * Create build properties file
 
@@ -154,16 +145,16 @@ _**General Notes:**_
 **Note:** `ant` command will download dependencies, when executed the first time. Ensure that you have write permissions to the folder where the dependencies are saved.
 
 
-* Run Tests (Optional)
+## Step 2: Run Tests (Optional)
 
-			ant test
+	ant test
 
 
 **Note:** When using IBM Java we may face this error while trying to run tests
 
-			The certificate issued by CN=DST Root CA X3, O=Digital Signature Trust Co. is not trusted
+	The certificate issued by CN=DST Root CA X3, O=Digital Signature Trust Co. is not trusted
 
-* To remedy that, we need to add the certificate of 'Digital Signature Trust Co.' to the keystore. Create a file named cert1.crt with the following contents. Make sure that there are no spaces at the beginning of any line.
+* To remedy that, we need to add the certificate of 'Digital Signature Trust Co.' to the keystore. Create a file named cert1.crt with the following contents. Make sure that there are no spaces at the beginning or end of any line.
 
    ```
    -----BEGIN CERTIFICATE-----
@@ -199,9 +190,9 @@ _**General Notes:**_
 
 		yes | sudo $JAVA_HOME/bin/keytool -import -alias DigiSign -keystore $JAVA_HOME/jre/lib/security/cacerts -file cert1.crt -keypass <keypass> -storepass <storepass>
 
-Unless it has been changed earlier, the default keypass and storepass is 'changeit'.
+   Unless it has been changed earlier, the default keypass and storepass is 'changeit'.
 
-**Note:** There are a few test case failures which are also seen on x86. These can be ignored.
+   **Note:** With IBM Java, there are a few test case failures which are also seen on x86. These can be ignored.
 
 * Set CATALINA_HOME and PATH
 
