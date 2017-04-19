@@ -1,20 +1,13 @@
-<!---PACKAGE:WordPress--->
-<!---DISTRO:SLES 12:4.7--->
-<!---DISTRO:SLES 11:4.7--->
-<!---DISTRO:RHEL 7.1:4.7--->
-<!---DISTRO:RHEL 6.6:4.7--->
-<!---DISTRO:Ubuntu 16.x:4.7--->
-
 # Building WordPress
 
-Below versions of WordPress are available in respective distributions at the time of this recipe creation:
+Below versions of WordPress are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `4.4.2`
 * Ubuntu 16.10 has `4.6.1`
 
-The instructions provided below specify the steps to build WordPress version 4.7.2 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build WordPress version 4.7.3 on IBM z Systems for following distributions:
 
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
@@ -25,7 +18,7 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing WordPress
 #### 1.1) Install dependencies
-* RHEL 6.8
+* RHEL 6.9
   ```sh
   sudo yum install httpd php php-mysql git mysql mysql-server 
   ```
@@ -63,7 +56,7 @@ sudo make install
 
 #### 1.3) Make changes in the configuration file 
 _(You should be root to do the below changes.)_
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
   * `/etc/httpd/conf/httpd.conf`
     ```diff
     @@ -116,7 +116,7 @@
@@ -180,11 +173,11 @@ _(You should be root to do the below changes.)_
 #### 1.4) Download and install WordPress
 * Download WordPress source code
   ```sh
-  cd /var/www/html   #RHEL (6.8, 7.1, 7.2, 7.3)  and Ubuntu ( 16.04, 16.10)
+  cd /var/www/html   #RHEL (6.9, 7.1, 7.2, 7.3)  and Ubuntu ( 16.04, 16.10)
   cd /srv/www/htdocs #SLES (11 SP4, 12, 12 SP1, 12-SP2)
   sudo git clone https://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 4.7.2
+  sudo git checkout 4.7.3
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
@@ -222,18 +215,18 @@ _(You should be root to do the below changes.)_
 
 *  Start httpd server 
 
- * RHEL (6.8, 7.1, 7.2, 7.3 ) and SLES (12 SP1, 12-SP2)
+   * RHEL (6.9, 7.1, 7.2, 7.3 ) and SLES (12 SP1, 12-SP2)
 
     ```shell    
      sudo /usr/sbin/httpd -D BACKGROUND  
     ```
- * SLES (11 SP4, 12) 
+   * SLES (11 SP4, 12) 
 
     ```shell   
      sudo /usr/sbin/httpd2 -D BACKGROUND 
     ```
 
- * Ubuntu 16.04/16.10
+   * Ubuntu 16.04/16.10
 
    ```shell
     sudo service apache2 start          
