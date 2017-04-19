@@ -1,14 +1,14 @@
 # Building Python 2.7.x
 
 Below versions of Python are available in respective distributions at the time of this recipe creation:
-*    RHEL 6.8 has `2.6.6`
+*    RHEL (6.8, 6.9) have `2.6.6`
 *    RHEL 7.1, 7.2 and 7.3 have `2.7.5`
 *    SLES 11 SP4 has `2.6.9`
 *    SLES 12, 12 SP1 and 12 SP2 have `2.7.9`
 *    Ubuntu 16.04 and 16.10 have `2.7.11`
 
 The instructions provided below specify the steps to build Python version 2.7.13 on IBM z Systems for following distributions:
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.8, 6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
@@ -16,10 +16,10 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-## Step 1: Building and installing Python 2.x
+## Step 1: Building and installing Python 2.7.x
 #### 1.1) Install dependencies
 
-* RHEL (6.8)
+* RHEL (6.8, 6.9)
   ```bash
   sudo yum install gcc gcc-c++ make ncurses patch xz xz-devel wget tar
   ```
@@ -29,9 +29,9 @@ _**General Notes:**_
   sudo yum install gcc gcc-c++ make ncurses patch wget tar
   ```
 
-* SLES (11 SP4)
+* SLES 11 SP4
   ```bash
-  sudo zypper install gcc gcc-c++ make ncurses patch zlib zlib-devel wget tar xz awk
+  sudo zypper install gcc gcc-c++ make ncurses patch zlib zlib-devel wget tar xz awk netcfg
   ```
 
 * SLES (12, 12 SP1, 12 SP2)
