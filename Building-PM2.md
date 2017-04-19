@@ -1,18 +1,18 @@
 # Building PM2
 
-The instructions provided below specify the steps to build PM2 version 2.4.0 on IBM z Systems for following distributions:
-* RHEL (6.8, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build PM2 version 2.4.3 on IBM z Systems for following distributions:
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _At the time of creating this recipe latest version was `2.4.0`, you can also use `npm install pm2 -g` to install latest version of PM2._
+* _At the time of creating this recipe latest version was `2.4.3`, you can also use `npm install pm2 -g` to install latest version of PM2._
 
 ## Step 1: Installing PM2
 #### 1.1) Install Node.js
 
-* RHEL (6.8, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* RHEL (6.9, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
   Download the IBM Node.js SDK for Linux on System z 64-bit binary from [here](https://developer.ibm.com/node/sdk/) and use the command below to install Node.js
   ```bash
@@ -21,7 +21,7 @@ _**General Notes:**_
   ```
   _**Note:**_
   * _Node.js requires [Java IBM SDK](http://www.ibm.com/developerworks/java/jdk/linux/download.html) to be installed._
-  * _Node.js requires GCC 4.8 or newer. RHEL 6.8 and SLES 11 SP4 ship older versions of GCC, so it is necessary to build and install a newer GCC. Refer the "Building and Installing GCC" part of the [GCCGO](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo) recipe._
+  * _Node.js requires GCC 4.8 or newer. RHEL 6.9 and SLES 11 SP4 ship older versions of GCC, so it is necessary to build and install a newer GCC. Refer the "Building and Installing GCC" part of the [GCCGO](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo) recipe._
 
   Follow screen instruction to install `Node.js` to a folder (for example, `IBM_NODE_HOME`) and set PATH
   ```bash
@@ -37,14 +37,14 @@ _**General Notes:**_
 
 #### 1.2) Install PM2
 
-* RHEL (6.8, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* RHEL (6.9, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
   ```bash
-  npm install pm2@2.4.0 -g
+  npm install pm2@2.4.3 -g
   ```
 
 * Ubuntu (16.04, 16.10)
   ```bash
-  sudo npm install pm2@2.4.0 -g
+  sudo npm install pm2@2.4.3 -g
   ```
 
 ## Step 2: Verification(Optional)
@@ -77,3 +77,4 @@ _**General Notes:**_
       
 ### References:
  http://pm2.keymetrics.io/
+
