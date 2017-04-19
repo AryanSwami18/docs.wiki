@@ -1,7 +1,7 @@
-# Building V8 5.7
+# Building V8 5.8
 
-The instructions provided below specify the steps to build V8 JavaScript engine version 5.7 on IBM z Systems for following distributions:
-*	RHEL (6.8, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build V8 JavaScript engine version 5.8 on IBM z Systems for following distributions:
+*	RHEL (6.9, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *	Ubuntu (16.04, 16.10)
 
@@ -18,7 +18,7 @@ _**General Notes:**_
 
 #### 1.1) Issue the following commands to install pre-built dependencies
 
-  * RHEL (6.8, 7.1, 7.2, 7.3)
+  * RHEL (6.9, 7.1, 7.2, 7.3)
     ```shell
     sudo yum install git subversion make gcc-c++ tar wget which bzip2
     ```
@@ -48,7 +48,7 @@ _**General Notes:**_
   mkdir /<source_root>
   ```
 
-#### 1.3)  Clone depot_tools from the Chromium project, as it contains a number of tools needed to build V8 5.7
+#### 1.3)  Clone depot_tools from the Chromium project, as it contains a number of tools needed to build V8 5.8
 
   ```shell
   cd /<source_root>/
@@ -84,11 +84,11 @@ _**General Notes:**_
     openssl version
     ```
 
-#### 1.5) Install Python 2.7.12 **(For RHEL 6.8, RHEL 7.1 and SLES 11 SP4 only)** 
+#### 1.5) Install Python 2.7.12 **(For RHEL 6.9, RHEL 7.1 and SLES 11 SP4 only)** 
 
 * Issue the following commands to obtain pre-built dependencies
 
-    * RHEL (6.8, 7.1)
+    * RHEL (6.9, 7.1)
     ```shell
     sudo yum install ncurses-devel patch zlib-devel bzip2-devel xz openssl-devel
     ```
@@ -156,7 +156,7 @@ _**General Notes:**_
     python --version
     ```
 
-#### 1.6) Install git 2.2.1 **(For RHEL 6.8 and 7.1 only)**     
+#### 1.6) Install git 2.2.1 **(For RHEL 6.9 and 7.1 only)**     
 depot-tools requires a later version of git than that which is available through yum install. This can be achieved by  building a suitable version of git from source, as follows:
 
   * Issue the following command to obtain additional pre-built dependencies
@@ -190,9 +190,9 @@ depot-tools requires a later version of git than that which is available through
     git --version
     ```
 
-#### 1.7) Build Gcc 4.8.2 directly **(For RHEL 6.8 and SLES 11 SP4)**
+#### 1.7) Build Gcc 4.8.2 directly **(For RHEL 6.9 and SLES 11 SP4)**
 
-_**Note:** The gcc version available on the RHEL 6.8 and SLES 11 SP4 package repositories is a lower version. It needs to be at least at version 4.8.2, so build and install gcc yourself by following these steps._
+_**Note:** The gcc version available on the RHEL 6.9 and SLES 11 SP4 package repositories is a lower version. It needs to be at least at version 4.8.2, so build and install gcc yourself by following these steps._
 	  
   * Download and extract gcc
 		
@@ -238,8 +238,7 @@ _**Note:** The gcc version available on the RHEL 6.8 and SLES 11 SP4 package rep
   ```shell
   cd /<source_root>/
   fetch v8
-	cd v8/
-	git pull origin
+  cd v8/
   ```
 	
 _**Note:** (For SLES 11 SP4 Only) If you get the below error while running 'fetch v8'. Ignore it and continue with the recipe if a folder 'v8' already exists._
@@ -250,7 +249,7 @@ _**Note:** (For SLES 11 SP4 Only) If you get the below error while running 'fetc
 #### 2.2) Select the version to be built
 
   ```shell
-  git checkout 5.7.492
+  git checkout 5.8.301
   ```
  
 #### 2.3) Download cacert file **(For SLES11 SP4 only)**  
@@ -301,7 +300,7 @@ _**Note:**_ If the above step ends prompts you to run 'python gypfiles/gyp_v8', 
   *  /usr/include/libplatform/libplatform.h
   *  /usr/include/v8*h
 
-#### 2.9) Install the V8 libraries into /usr/local/lib64/ (or /usr/lib64/ if you prefer) for RHEL (6.8, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+#### 2.9) Install the V8 libraries into /usr/local/lib64/ (or /usr/lib64/ if you prefer) for RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
   ```shell
   cd /<source_root>/v8
