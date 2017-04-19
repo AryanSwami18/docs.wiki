@@ -1,6 +1,6 @@
 # Building RabbitMQ
 
-Below version of RabbitMQ is available in respective distributions:
+Below version of RabbitMQ is available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 and 16.10 have `3.5.7`
 
