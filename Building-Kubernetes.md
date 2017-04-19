@@ -1,6 +1,6 @@
 # Building Kubernetes
 
-The instructions provided below specify the steps to build Kubernetes version v1.5.5 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Kubernetes version v1.5.6 on IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
@@ -11,7 +11,7 @@ _**General Notes:**_
 
 ### Prerequisites:
 * Go (Refer [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe)  
-* Docker (Refer instructions mentioned [here](https://www.ibm.com/developerworks/linux/linux390/docker.html))
+* Docker (For RHEL only)(Refer instructions mentioned [here](https://www.ibm.com/developerworks/linux/linux390/docker.html))
 
 ## Step 1: Building Kubernetes
 #### 1.1) Install following dependencies
@@ -43,7 +43,7 @@ export PATH=$PATH:$GOPATH/bin:$GOPATH/_output/local/go/bin
 cd /<source_root>/
 git clone https://github.com/kubernetes/kubernetes.git
 cd /<source_root>/kubernetes
-git checkout v1.5.5
+git checkout v1.5.6
 cd /<source_root>/kubernetes/vendor/golang.org/x
 mv sys sys.bak
 git clone https://github.com/linux-on-ibm-z/sys.git
@@ -63,10 +63,10 @@ touch _output/bin/deepcopy-gen
 touch _output/bin/conversion-gen
 touch _output/bin/defaulter-gen
 touch _output/bin/openapi-gen
-chmod u=x _output/bin/deepcopy-gen
-chmod u=x _output/bin/conversion-gen
-chmod u=x _output/bin/defaulter-gen
-chmod u=x _output/bin/openapi-gen
+chmod u=rwx _output/bin/deepcopy-gen
+chmod u=rwx _output/bin/conversion-gen
+chmod u=rwx _output/bin/defaulter-gen
+chmod u=rwx _output/bin/openapi-gen
 ```
 
 ## Step 2: Run test suites (Optional)
@@ -76,7 +76,7 @@ make test
 ```
 
 **Note:**
-* `k8s.io/kubernetes/plugin/pkg/scheduler/algorithm/priorities` test is failing intermittently. The test is failing due to timeout.
+* `k8s.io/kubernetes/plugin/pkg/scheduler/algorithm/priorities` test may fail on low-memory systems due to timeout.
 
 
 ## Step 3: Running Kubernetes on a single host machine
@@ -100,11 +100,12 @@ export ENABLE_CLUSTER_DNS=true
   cd /<source_root>/kubernetes
   mkdir -p _output/local/bin/linux/s390x/
   cp _output/local/go/bin/hyperkube _output/local/bin/linux/s390x/
+  cp _output/local/go/bin/kubectl _output/local/bin/linux/s390x/
   cd /<source_root>/kubernetes/hack
   ./local-up-cluster.sh 
   ```
 
-After running the above script, there will be some commands that you will have to run in another terminal to use the newly setup Kubernets cluster. These commands will be displayed after running the script.
+After running the above script, there will be some commands that you will have to run in another terminal from the folder `/<source_root>/kubernetes` to use the newly setup Kubernetes cluster. These commands will be displayed after running the script.
 
 ## Step 4: Deploy kube-dns and dnsmasq add-on (Optional)
 _**Note:** This recipe uses s390x docker images available for kube-dns and dnsmasq viz. `gcr.io/google_containers/k8s-dns-kube-dns-s390x:1.14.1` and `gcr.io/google_containers/k8s-dns-dnsmasq-s390x:1.14.1`_
