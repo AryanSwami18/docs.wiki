@@ -1,147 +1,76 @@
-# Building WildFly
+### Building WildFly 10.0.0.Final
 
-The instructions provided below specify the steps to build WildFly version 10.1 on IBM z Systems for following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3)  
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
-*	Ubuntu (16.04, 16.10)  
+The instructions provided below specify the steps to build WildFly 10 on Linux on the IBM z Systems for RHEL 7.1/7.2 or Ubuntu 16.04. More information on WildFly is available at https://wildfly.org and the source code can be downloaded from https://github.com/wildfly/wildfly.git
 
-_**General Notes:**_  
+_**General Notes:**_
+
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and installing WildFly
-#### 1.1) Install dependencies  
+* _A directory `/<source_root>/` will be referred to in these instructions. This is a temporary writable directory anywhere you'd like to place it._
 
-* RHEL 6.9
-  ```bash
-  sudo yum install git wget tar java-1.8.0-ibm-devel.s390x java-1.8.0-ibm.s390x
-  ```
-
-* RHEL (7.1, 7.2, 7.3)
-  
-  * With IBM SDK
-    ```bash
-    sudo yum install git wget tar java-1.8.0-ibm-devel.s390x java-1.8.0-ibm.s390x
-    ```
-
-  * With OpenJDK
-    ```bash
-    sudo yum install git wget tar java-1.8.0-openjdk-devel
-    ```
-  
-* SLES 11 SP4
-  ```bash
-  sudo zypper install git wget tar 
-  ```
-
-  Download IBM Java 8 SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+### Section 1: Install the following dependencies
 	
-  _**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
-	
-* SLES 12
-  ```bash
-  sudo zypper install git wget tar
-  ```
-
-  Download IBM Java 8 SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
-
-  _**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
-  
-* SLES (12 SP1, 12 SP2)
-  
-  * With IBM SDK
-    ```bash
-    sudo zypper install git wget tar java-1_8_0-ibm java-1_8_0-ibm-devel 
-    ```
-
-  * With OpenJDK
-    ```bash
-    sudo zypper install git wget tar java-1_8_0-openjdk java-1_8_0-openjdk-devel
-    ```
-
-* Ubuntu (16.04, 16.10)
- 
-  * With IBM SDK
-    ```bash
-    sudo apt-get update
-    sudo apt-get install git wget tar
-    ```
-
-    Download IBM Java 8 SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
-
-    _**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
-
-  * With OpenJDK
-    ```bash
-    sudo apt-get update
-    sudo apt-get install git wget tar maven openjdk-8-jdk 
-	```
-	
-#### 1.2) Install Maven 
-```bash
-cd /<source_root>/
-wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
-tar -xvzf apache-maven-3.3.9-bin.tar.gz
+RHEL 7.1/7.2:
+```
+sudo yum install -y git wget tar java-1.8.0-openjdk-devel
 ```
 
-#### 1.3) Clone the source from Git
-```bash
-cd /<source_root>/
-git clone https://github.com/wildfly/wildfly.git
-cd wildfly
-git checkout 10.1.0.Final
+Ubuntu 16.04:
+```
+sudo apt-get install -y git wget tar maven openjdk-8-jdk 
 ```
 
-#### 1.4) Set Environment Variables 
-```bash
-export M2_HOME=<path to apache maven>                      
-export JAVA_HOME=<path to java>
-export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=1024m"  	   # with IBM SDK
-export MAVEN_OPTS="-Xmx1024m"                              # with OpenJDK
-export JBOSS_HOME=/<source_dir>/wildfly/build/target/wildfly-10.1.0.Final/
-export PATH=$M2_HOME/bin:$JAVA_HOME/bin:$JBOSS_HOME/bin:$PATH                             
-```
 
-#### 1.5) Edit file `/<source_root>/wildfly/pom.xml` (for IBM SDK only)
-   
-```diff
-@@ -2260,6 +2260,10 @@
-                         <groupId>org.springframework</groupId>
-                         <artifactId>spring-core</artifactId>
-                     </exclusion>
-+                   <exclusion>
-+                        <groupId>xalan</groupId>
-+                        <artifactId>xalan</artifactId>
-+                   </exclusion>
-                 </exclusions>
-             </dependency>
-```	
+### Section 2: Build and Install WildFly 10
+1. Clone the source from Git 
 
-#### 1.6) Build the WildFly source
-```bash
-cd /<source_dir>/wildfly
-mvn install	
-```
+		cd <source_dir>
+		git clone https://github.com/wildfly/wildfly.git
+		cd wildfly
+		git checkout 10.0.0.Final
+		cd <source_dir>
+        
+2. Download apache-maven 3.3.3 (for RHEL 7.1/7.2 only)
 
-_**Note:** To skip the test case execution use `mvn install -DskipTests`.  Alternatively use `mvn test` for basic smoke tests, to run all the tests use `mvn install -DallTests`._
+		wget https://archive.apache.org/dist/maven/maven-3/3.3.3/binaries/apache-maven-3.3.3-bin.tar.gz
+		tar -xvzf apache-maven-3.3.3-bin.tar.gz
+		
+3. Set the environment variables 
 
-_**Note:** Test `org.jboss.as.test.smoke.messaging.client.jms.JmsClientTestCase` fails with OpenJDK, which is expected to get resolved in the later versions._
+        export PATH=$PATH:<source_dir>/wildfly/build/target/wildfly-10.0.0.Final/bin
+        export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=1024m"
+        export JBOSS_HOME=<source_dir>/wildfly/build/target/wildfly-10.0.0.Final/
+		
+    RHEL 7.1/7.2:
+    ```
+     export PATH=$PATH:<source_dir>/apache-maven-3.3.3/bin
+     export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk
+     export PATH=$PATH:$JAVA_HOME/bin
+    ```
+    Ubuntu 16.04:
+    ```  
+     export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x/jre
+     export PATH=$PATH:$JAVA_HOME/bin
+    ```
 
-## Step 2: Run the server (Optional)
-
-Since WildFly server cannot be directly accessed with the default configuration, the local host binding needs to be changed from `127.0.0.1` to `0.0.0.0` using the commands below:
+4. Build the WildFly 10 source
+        
+		mvn install	
 	
-* Standalone Mode
-  ```bash
-  sh ./dist/target/wildfly-10.1.0.Final/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
-  ```
+5. Run the server 
+	
+	Since WildFly server cannot be directly accessed with the default configuration, the local host binding needs to be changed from
+	127.0.0.1 to 0.0.0.0 using the commands below
+	
+	``` 
+	Standalone Mode
+	sudo sh ./dist/target/wildfly-10.0.0.Final/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+			
+	Domain Mode
+	sudo sh ./dist/target/wildfly-10.0.0.Final/bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+	```		
+	
+After starting WildFly, direct your Web browser to the WildFly Console at: ```http://<HOST_IP>:8080```
 
-* Domain Mode
-  ```bash
-  sh ./dist/target/wildfly-10.1.0.Final/bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
-  ```
-
-After starting WildFly, direct your Web browser to the WildFly Console at: `http://<HOST_IP>:8080`
-
-## References:
+### References:
 https://wildfly.org
