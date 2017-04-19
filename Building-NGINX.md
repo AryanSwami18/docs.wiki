@@ -1,19 +1,13 @@
-<!---PACKAGE:NGINX--->
-<!---DISTRO:RHEL 6.x:1.11--->
-<!---DISTRO:RHEL 7.x:1.11--->
-<!---DISTRO:SLES 11.x:1.11--->
-<!---DISTRO:SLES 12.x:1.11--->
-<!---DISTRO:Ubuntu 16.x:1.11--->
-
 # Building NGINX
 
-Below versions of NGINX are available in respective distributions at the time of this recipe creation:
+Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `1.10.0`
+*    Ubuntu 16.10 has `1.10.1`
 
-The instructions provided below specify the steps to build NGINX version 1.11.10 on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build NGINX version 1.10.3 on the IBM z Systems for following distributions:
 
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
@@ -25,22 +19,16 @@ _**General Notes:**_
 ## Step 1 : Building and Installing NGINX
 
 #### 1.1)  Install dependencies
-
-* RHEL 6.8
-
-    ```source-shell
-    sudo yum -y install pcre-devel wget tar xz gcc make zlib-devel
-    ```
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
 
     ```source-shell
-    sudo yum -y install pcre-devel wget tar gcc make zlib-devel
+    sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel
     ```
 
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
     ```source-shell
-    sudo zypper install -y pcre-devel wget tar gcc make zlib-devel
+    sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel
     ```
 	
 * Ubuntu (16.04, 16.10)
@@ -50,14 +38,14 @@ _**General Notes:**_
     sudo apt-get install -y  wget tar gcc make libpcre3-dev openssl libssl-dev
     ``` 
 
-#### 1.2)  Download and unpack the NGINX 1.11.10 source package
+#### 1.2)  Download and unpack the NGINX 1.10.3 source package
 
 ```source-shell
 mkdir /<source_root>/
 cd /<source_root>/
-wget http://nginx.org/download/nginx-1.11.10.tar.gz
-tar xvf nginx-1.11.10.tar.gz
-cd nginx-1.11.10
+wget http://nginx.org/download/nginx-1.10.3.tar.gz
+tar xvf nginx-1.10.3.tar.gz
+cd nginx-1.10.3
 ```
 
 #### 1.3)  Build and install NGINX
@@ -148,4 +136,4 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
 
 ## [<span class="octicon octicon-link"></span>](#references)References:
 
-*   [NGINX Community](http://wiki.nginx.org/Main)
+*   [NGINX Community](https://www.nginx.com/resources/wiki/)
