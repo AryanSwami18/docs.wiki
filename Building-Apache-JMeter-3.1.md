@@ -1,10 +1,5 @@
-<!---PACKAGE:Apache JMeter--->
-<!---DISTRO:SLES 12:3.1--->
-<!---DISTRO:RHEL 7.1:3.1--->
-<!---DISTRO:Ubuntu 16.x:3.1--->
-
 # Building Apache JMeter
-Below versions of Apache JMeter are available in respective distributions at the time of this recipe creation:
+Below versions of Apache JMeter are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.11`
 *    Ubuntu 16.10 has `2.13`
