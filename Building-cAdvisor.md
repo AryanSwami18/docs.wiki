@@ -12,7 +12,7 @@ The instructions provided below specify the steps to build cAdvisor version 0.25
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
-* _It is recommended to use  cadvisor >= 0.23.9  on Kernel version >= 4.4 or Kernel version >= 3.10.0-366 for RHEL 7, as thin_ls can corrupt thin pools with lower Kernel versions._
+* _It is recommended to use cadvisor >= 0.23.9 on Kernel version >= 4.4 for SLES & Ubuntu, Kernel version >= 3.10.0-366 for RHEL. Click [here](https://github.com/google/cadvisor/issues/1409  for details._
 
 ### Prerequisites:
 * go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe)  _For Ubuntu, use apt-get to install golang package from the repository._
