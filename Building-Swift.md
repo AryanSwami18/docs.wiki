@@ -189,6 +189,7 @@ LLVM 3.9 or above is needed for building Swift and its components.
         git clone https://github.com/apple/swift.git
         cd swift
         ./utils/update-checkout --clone --tag swift-3.0.1-RELEASE
+        rm ./utils/swift_build_support/__init__.pyc
         cd ../swift-corelibs-libdispatch
         git submodule init
         git submodule update --recursive
