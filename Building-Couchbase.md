@@ -1,9 +1,3 @@
-<!---PACKAGE:Couchbase--->
-<!---DISTRO:SLES 12.x:4.5.0--->
-<!---DISTRO:RHEL 7.x:4.5.0--->
-<!---DISTRO:RHEL 6.x:4.5.0--->
-<!---DISTRO:Ubuntu 16.x:4.5.0--->
-
 # Building Couchbase
 
 The instructions provided below specify the steps to build Couchbase version 4.5.0 on IBM z Systems for following distributions:
@@ -26,7 +20,7 @@ _**General Notes:**_
 
 *	RHEL (7.1 ,7.2, 7.3)
      
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake subversion autoconf libbz2-devel bzip2-devel
+		sudo yum install wget which tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake subversion autoconf libbz2-devel bzip2-devel
 
 
     
@@ -205,6 +199,7 @@ _**General Notes:**_
     ```bash
     git clone https://github.com/google/flatbuffers
     cd flatbuffers
+    git checkout v1.5.0
     ```
     *  Edit the file `include/flatbuffers/flatbuffers.h`
 
