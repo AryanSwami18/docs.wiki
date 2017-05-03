@@ -1,12 +1,7 @@
-<!---PACKAGE:Kibana--->
-<!---DISTRO:RHEL 7.x:5.2.x--->
-<!---DISTRO:SLES 12.x:5.2.x--->
-<!---DISTRO:Ubuntu 16.x:5.2.x--->
-
 [Kibana](https://www.elastic.co/downloads/kibana) is an open source([Apache Licensed](https://github.com/elastic/kibana/blob/master/LICENSE.md)) analytics and visualization platform designed to work with Elasticsearch. It can easily perform advanced data analysis and visualize the data in a variety of charts, tables, and maps by searching, viewing, and interacting with data stored in Elasticsearch indices.
 
-The instructions provided below specify the steps to build Kibana (5.2.1) on Linux on the IBM z Systems for 
-* RHEL (6.8, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Kibana (5.3.0) on Linux on the IBM z Systems for 
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10)
 
@@ -18,7 +13,7 @@ _**General Notes:**_
 
 ### Dependencies:
    - IBM SDK for Node.js 
-   - Elasticsearch (5.2.1 or later). Refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) for Elasticsearch
+   - Elasticsearch (5.3.0 or later). Refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) for Elasticsearch
    - Java 
 
 
@@ -26,7 +21,7 @@ _**General Notes:**_
 
 1. Use the following commands to obtain dependencies
 
-   For RHEL 6.8
+   For RHEL 6.9
 
 	```shell
 	sudo yum install -y wget tar java-1.8.0-ibm-devel  make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which java-1.8.0-openjdk-devel.s390x automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy make
@@ -99,7 +94,7 @@ _**General Notes:**_
 		sudo apt-get install -y wget tar 
 		```	 
 	 
-2. Build GCC 6.1.0 ( For RHEL 6.8 only)
+2. Build GCC 6.1.0 ( For RHEL 6.9 only)
 
 		$ cd /<source_root>/
 		$ wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.1.0/gcc-6.1.0.tar.gz
@@ -129,12 +124,12 @@ _**General Notes:**_
 
 5. Get Kibana release package and extract
 
-        $ wget https://artifacts.elastic.co/downloads/kibana/kibana-5.2.1-linux-x86_64.tar.gz
-        $ tar xvf kibana-5.2.1-linux-x86_64.tar.gz
+        $ wget https://artifacts.elastic.co/downloads/kibana/kibana-5.3.0-linux-x86_64.tar.gz
+        $ tar xvf kibana-5.3.0-linux-x86_64.tar.gz
   
 6. Replace `Node.js` in the package with the installed IBM SDK for Node.js.
 
-        $ cd kibana-5.2.1-linux-x86_64
+        $ cd kibana-5.3.0-linux-x86_64
         $ mv node node_old         # rename the node
         $ ln -s <IBM_NODE_HOME>/ibm/node  node
 
