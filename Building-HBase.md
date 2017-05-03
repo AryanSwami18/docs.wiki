@@ -1,8 +1,8 @@
 # Building HBase
 
-The instructions provided below specify the steps to build HBase version 1.2.4 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build HBase version 1.2.5 on IBM z Systems for following distributions:
 
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
@@ -19,7 +19,7 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies
 
-* RHEL 6.8 
+* RHEL 6.9 
   * With IBM SDK
 
     ```bash
@@ -70,7 +70,7 @@ _**General Notes:**_
     sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
     ```
 
-#### 1.2) Download and install maven (for SLES and RHEL 6.8)
+#### 1.2) Download and install maven (for SLES and RHEL 6.9)
   ```bash
   cd /<source_root>/
   wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -82,9 +82,9 @@ _**General Notes:**_
   ```bash
   export JAVA_HOME=<path to java>
   export PATH=$JAVA_HOME/bin:$PATH 
-  export PATH=$JAVA_HOME/bin:/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 6.8)
+  export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 6.9)
   export HADOOP_USER_NAME="hadoop" #(Only with IBM SDK)
-  export ANT_HOME=/usr/share/ant/ #(for SLES11 SP4 and RHEL 6.8)
+  export ANT_HOME=/usr/share/ant/ #(for SLES11 SP4 and RHEL 6.9)
   ```
 
 #### 1.4) Get the HBase source
@@ -93,7 +93,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/apache/hbase.git
   cd hbase
-  git checkout rel/1.2.4
+  git checkout rel/1.2.5
   ```
 
 #### 1.5) Build HBase
@@ -123,6 +123,12 @@ _**General Notes:**_
         +  <surefire.timeout>9000</surefire.timeout>
                <test.exclude.pattern></test.exclude.pattern>
         ```
+		
+  * Tests which fails with the error `SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError" ` can be resolved by increasing the stack size using
+  
+       ` ulimit -s 9999999 `
+   
+  * The test `org.apache.hadoop.hbase.rest.client.TestXmlParsing` fails with IBM SDK and can be ignored.
 
   * Tests which are failing with OpenJDK 8 and IBM SDK intermittently 
 
