@@ -1,8 +1,8 @@
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate 5.2.8 on the IBM z Systems for the following distributions:
+The instructions provided below specify the steps to build Hibernate 5.2.9 on the IBM z Systems for the following distributions:
 
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
@@ -14,11 +14,11 @@ _**General Notes:**_
 
 ### Step 1: Install the Dependencies
 
-* RHEL 6.8
+* RHEL 6.9
 		
     With IBM SDK:
 			
-        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel boost-devel.s390x boost-devel.s390 boost.s390x boost.s390
+        sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel boost-devel.s390x boost.s390x 
 				     	
 * RHEL (7.1, 7.2, 7.3)
 		
@@ -89,7 +89,7 @@ _**General Notes:**_
         cd /<source_root>/
         git clone git://github.com/hibernate/hibernate-orm.git
         cd hibernate-orm
-        git checkout 5.2.8
+        git checkout 5.2.9
     ```
 
   * Build Hibernate  
@@ -128,10 +128,11 @@ _**Note:** If  `hibernate-core:test` module  fails due to memory issues, edit th
 _**Note:** Following faliures are observed in hibernate-core module when built with IBM SDK:_
   * testSetLockModeDifferentFromNONELogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue and testSetLockModeNONEDoNotLogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue from CriteriaLockingTest module
   * testQuerySetLockModeNONEDoNotLogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue from LockNoneWarmingTest module
+  * testMessageException from PostgreSQL81DialectTestCase module
   * 43 test cases due to `mokito` exceptions.
   
 The above failures are also observed on Intel x86 and can be ignored.
 
 
 ### References  
-https://github.com/hibernate/hibernate-orm/tree/5.2.8
+https://github.com/hibernate/hibernate-orm/tree/5.2.9
