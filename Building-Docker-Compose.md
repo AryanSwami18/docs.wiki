@@ -1,15 +1,10 @@
-<!---PACKAGE:Docker Compose--->
-<!---DISTRO:RHEL 7.x:1.11--->
-<!---DISTRO:SLES 12.x:1.11--->
-<!---DISTRO:Ubuntu 16.x:Distro, 1.11--->
-
 # Building Docker Compose  
-Below versions of Docker Compose are available in respective distributions at the time of this recipe creation:   
-*	RHEL (7.1, 7.2, 7.3) have 1.11.2  
-*	SLES (12, 12 SP1, 12 SP2) have 1.11.2  
-*	Ubuntu (16.04, 16.10) have 1.11.2  
+Below versions of Docker Compose are available in respective distributions at the time of creation of these build instructions:   
 
-The instructions provided below specify the steps to build Docker Compose version  1.11.2 on IBM z Systems for following distributions:
+*    Ubuntu 16.04 has `1.5.2`
+*    Ubuntu 16.10 has `1.5.2`
+
+The instructions provided below specify the steps to build Docker Compose version  1.12.0 on IBM z Systems for following distributions:
 *   RHEL (7.1, 7.2, 7.3) 
 *   SLES (12, 12 SP1, 12 SP2) 
 *   Ubuntu (16.04, 16.10)  
@@ -53,7 +48,7 @@ sudo pip install backports.ssl_match_hostname --upgrade
 ```
 #### 1.4) Install docker-compose	
 ```
-sudo pip install docker-compose==1.11.2
+sudo pip install docker-compose==1.12.0
 ```
 		
 #### 1.5) To verify the Docker Compose installation
