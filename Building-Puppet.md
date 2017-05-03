@@ -1,13 +1,14 @@
 # Building Puppet
 
-Below versions of Puppet are available in respective distributions at the time of this recipe creation:
+Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
 * SLES 11-SP4 has  `2.7.26`
 * Ubuntu 16.04 has `3.8.5`
+* Ubuntu 16.10 has `4.5.2`
  
 
-The instructions provided below specify the steps to build Puppet 4.8.2 on IBM z Systems for
-* RHEL (6.8, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Puppet 4.9.4 on IBM z Systems for
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
@@ -19,19 +20,19 @@ _**General Notes:**_
 ## Step 1: Puppet Master Installation
 
 #### 1.1) Install following dependencies  
-  * RHEL (6.8, 7.1, 7.2, 7.3)
+  * RHEL (6.9, 7.1, 7.2, 7.3)
 	```
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common
 	```
 	
   * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
     ````
-    sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale
+    sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale cron net-tools
 	````
 	
   * Ubuntu (16.04, 16.10)
     ````
-    sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev  libc6-dev cron
+    sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron
 	````
 
 #### 1.2) Download and install Ruby
@@ -61,11 +62,11 @@ _**General Notes:**_
 #### 1.5) Install Puppet
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 4.8.2
+    sudo /usr/local/bin/gem install puppet -v 4.9.4
 ````
 
 #### 1.6) Locate the  $confdir  by command  
-**Note:** *Please make sure the directory `/usr/local/lib` has sufficient read and execute permissions to run the above command.Incase it doesn't,run`sudo chown 755 /usr/local/lib` to give the necessary permissions* 
+**_Note:_** *Please make sure the directory `/usr/local/lib` has sufficient read and execute permissions to run the above command.Incase it doesn't,run`sudo chmod 755 /usr/local/lib` to give the necessary permissions* 
 ````
     confdir=`puppet master --configprint confdir`
     echo $confdir
@@ -91,12 +92,12 @@ The output gives the directory. If such directory does not exist, create one.
     sudo useradd -d /home/puppet -m -s /bin/bash puppet
     sudo /usr/local/bin/puppet resource group puppet ensure=present
 ````
-```Note```: Set a user specified password for puppet user .Running **sudo passwd puppet** will prompt for new password
+**_Note:_** Set a user specified password for puppet user .Running **sudo passwd puppet** will prompt for new password
     
 
 
 #### 1.9) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com)    
-**Note:** *Hostname can found by running the command `hostname -f`* 
+**_Note:_** *Hostname can found by running the command `hostname -f`* 
 ````
     [main]
           logdir = $confdir/var/log/puppetlabs
@@ -118,14 +119,14 @@ The output gives the directory. If such directory does not exist, create one.
 ## Step2: Puppet Agent Installation
 #### 2.1) Install following dependencies
   
-  * RHEL (6.8, 7.1, 7.2, 7.3) 
+  * RHEL (6.9, 7.1, 7.2, 7.3) 
     ````
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common
 	````
 	
   * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
     ````
-    sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale
+    sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale cron net-tools
 	````
 	
   * Ubuntu (16.04, 16.10)  
@@ -160,11 +161,11 @@ The output gives the directory. If such directory does not exist, create one.
 #### 2.5) Install Puppet
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 4.8.2
+    sudo /usr/local/bin/gem install puppet -v 4.9.4
 ````
 
 #### 2.6) Locate the  $confdir  by command    
-**Note:** *Please make sure the directory `/usr/local/lib` has sufficent read and execute permissions to run the above command.Incase it doesn't,run `sudo chown 755 /usr/local/lib` to give the necessary permissions* 
+**_Note:_** *Please make sure the directory `/usr/local/lib` has sufficent read and execute permissions to run the above command.Incase it doesn't,run `sudo chmod 755 /usr/local/lib` to give the necessary permissions* 
 ````
     confdir=`puppet agent --configprint confdir`
     echo $confdir
@@ -183,7 +184,7 @@ The output gives the directory. If such directory does not exist, create one.
 ````
 
 #### 2.8) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com and hostname of the agent machine is agent.myhost.com)    
-**Note:** *Hostname can found by running the command `hostname -f`* 
+**_Note:_** *Hostname can found by running the command `hostname -f`* 
 ````
     [main]
           logdir =  $confdir/var/log/puppetlabs
@@ -216,7 +217,7 @@ The --verbose option outputs verbose logging and the --no-daemonize option keeps
 ````
     puppet agent --test 
 ````
-Note: The following errors might be seen after execution of the above step
+**_Note:_** The following errors might be seen after execution of the above step
 
     Info: Retrieving pluginfacts
     Error: /File[/opt/puppetlabs/puppet/cache/facts.d]: Could not evaluate: Could not retrieve information from environment production source(s) puppet:///pluginfacts
@@ -236,8 +237,9 @@ For testing, run the tests from the source code on Master machine.
 ````
     su puppet
     cd /home/puppet
-    git clone --branch 4.8.2 git://github.com/puppetlabs/puppet
+    git clone git://github.com/puppetlabs/puppet
     cd puppet
+    git checkout 4.9.4
     bundle install --path .bundle/gems/
 ````
 
@@ -245,7 +247,7 @@ For testing, run the tests from the source code on Master machine.
 ````
     cd /home/puppet/puppet
 ````  
-Change the below line at number 59 in ```spec/unit/indirector/file_bucket_file/file_spec.rb
+Change the below line at number 59 in ```spec/unit/indirector/file_bucket_file/file_spec.rb```
 ````
     end.to raise_error(Puppet::FileBucket::BucketError, /Got passed new contents/)
 ````
@@ -261,7 +263,7 @@ Few testcases need to be executed as root user and others as puppet user.
   
 _* Unit testcases, except ssl, face, indirector, network related testcases, should be executed as root user._  
 _* The integration testcases for provider and type should be executed as root user._  
-_* ```Note```: Run the  below commands as root user.You can switch to root user by running **exit**, if you are currently switched to puppet user._  
+_* **_Note:_** Run the  below commands as root user.You can switch to root user by running **exit**, if you are currently switched to puppet user._  
 
 * Create a shell script   
     For example,` rootuser_tests.sh `
@@ -299,13 +301,14 @@ _* ```Note```: Run the  below commands as root user.You can switch to root user 
  
     * Ubuntu (16.04, 16.10)
     ```
-        locale-gen "en_US.UTF-8"
-		./rootuser_tests.sh
+    locale-gen "en_US.UTF-8"
+	export LC_ALL="en_US.UTF8"
+	./rootuser_tests.sh
     ```
-    * RHEL (6.8, 7.1, 7.2, 7.3, SLES 11 SP4, SLES 12, 12 SP1, 12 SP2)
+    * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
     ```
-        export LC_ALL="en_US.UTF8"
-		./rootuser_tests.sh
+    export LC_ALL="en_US.UTF8"
+	./rootuser_tests.sh
     ```
 
 ###### 4.3.2) Execute testcases as puppet user  
