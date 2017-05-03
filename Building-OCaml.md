@@ -1,12 +1,22 @@
-### Building OCaml
+## Building OCaml
 
-Below version of OCaml is available in respective distributions at the time of this recipe creation:
+Below versions of OCaml are available in respective distributions at the time of this recipe creation:
 
-*    Ubuntu 16.04 has `4.02.3`
+*    RHEL (7.1, 7.2, 7.3) has `4.01.0`
+*    SLES 11 SP4 has `3.10.2`
+*    SLES (12, 12 SP1)  has `4.02.3`
+*    SLES 12 SP2  has `4.03.0`
+*    Ubuntu (16.04, 16.10) has `4.02.3`
 
-[OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.03.0 on Linux on the IBM z Systems for RHEL 6/7, SLES 11/12 and Ubuntu 16.04.  
+[OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.04.1 on IBM z Systems for following distributions:
+*    RHEL (6.9, 7.1, 7.2, 7.3)
+*    SLES (11 SP4, 12, 12 SP1, 12 SP2)
+*    Ubuntu (16.04, 16.10)
+
+
 
 _**General Notes:**_  
+
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
@@ -16,24 +26,27 @@ _**General Notes:**_
 
 1. Ensure that GCC and GNU make are installed and up to date:
 
-   (RHEL 6/7)
+   * RHEL (6.9, 7.1, 7.2, 7.3)
 
+    ```shell
         sudo yum install gcc make git
+    ```
+   * SLES (11 SP4, 12, 12 SP1, 12 SP2)
+ 
+    ```shell
+        sudo zypper install gcc make git awk
+    ```		
+   * Ubuntu (16.04, 16.10)
 
-   (SLES 11/12)
-
-        sudo zypper install gcc make git
-		
-	(UBUNTU 16.04)
-		
-		sudo apt-get update
-		sudo apt-get install gcc make git
-
+    ```shell
+        sudo apt-get update
+        sudo apt-get install gcc make git
+    ```
 2. Download the OCaml source and navigate into the top-level directory:
 
         git clone https://github.com/ocaml/ocaml.git
         cd ocaml
-		git checkout 4.03.0
+		git checkout 4.04.1
 
 ## Building and Installation
 
