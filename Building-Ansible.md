@@ -62,7 +62,7 @@ _**General Notes:**_
         cd /<source_root>/
         git clone https://github.com/ansible/ansible.git
         cd /<source_root>/ansible
-        git checkout v2.2.2.0
+        git checkout v2.2.2.0-1
 
 #### 1.4) Setup the environment and get Ansible modules:
 
