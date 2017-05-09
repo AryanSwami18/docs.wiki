@@ -18,7 +18,7 @@ _**General Notes:**_
 
     * GCC 6.0.0
       
-	  Instructions for building GCC can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo?cm_mc_uid=60971096199214062909410&cm_mc_sid_50200000=1438603503)
+	  Instructions for building GCC can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo)
 
   * SLES 11 SP4  
 
