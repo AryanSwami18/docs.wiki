@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Fluentd 0.12.32 on IBM z Systems for following distributions:
 
-*	RHEL (6.9, 7.1, 7.2, 7.3)
+*	RHEL (6.8, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *	Ubuntu (16.04, 16.10)
 
@@ -14,31 +14,7 @@ _**General Notes:**_
 ## Step 1: Building and Installing Fluentd
 #### 1.1) Install dependencies 
 
-  * RHEL 6.9  
-
-    * GCC 6.0.0
-      
-	  Instructions for building GCC can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo)
-
-  * SLES 11 SP4  
-
-	  ```
-	  sudo zypper install -y bison flex libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel make wget tar bzip2 subversion wget tar make flex subversion gcc gcc48-c++ binutils-2.23.1-0.23.15.s390x bzip2 awk
-
-	  sudo ln -sf /usr/bin/gcc-4.8 /usr/bin/gcc
-
-	  cd </source_root>
-	  wget http://cache.ruby-lang.org/pub/ruby/ruby-2.4.1.tar.gz
-	  tar zxf ruby-2.4.1.tar.gz
-	  cd ruby-2.4.1
-	  ./configure
-	  make
-	  sudo -E make install
-	  ruby -v
-	  gem env
-	  ```
-
-  * RHEL (6.9, 7.1, 7.2, 7.3) and  SLES (12, 12 SP1, 12 SP2) build Ruby 2.x from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
+  * RHEL (6.8, 7.1, 7.2, 7.3) and  SLES (11 SP4, 12, 12 SP1, 12 SP2) build Ruby 2.3.1 from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
   
   * Ubuntu (16.04, 16.10) 
   
