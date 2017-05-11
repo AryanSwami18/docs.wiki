@@ -9,7 +9,7 @@ Calico implements a Docker network plugin that can be used to provide routing an
 
 ### 1. Build Calico basic components
 
-Instructions for building the basic Calico components, which includes `calicoctl` and `calico/node` can be found [here](https://)
+Instructions for building the basic Calico components, which includes `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico)
 
 ### 2. Run Calico with docker
 After building `calictoctl` and `calico/node`, it is ready to run `Calico with docker`. Please refer the details to [Getting Started with Calico](http://docs.projectcalico.org/v2.1/getting-started/docker/), which contains follows:
