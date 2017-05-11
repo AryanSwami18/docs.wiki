@@ -1,15 +1,13 @@
 
 # Building Calico
 
+The instructions specify the steps to build `Calico` version v1.1.1 on Linux on IBM z Systems for following distributions:
 
-The instructions specify the steps to build [Calicoctl](https://github.com/projectcalico/calicoctl) version v1.1.1 on Linux on IBM z Systems for following distributions:
-
-
-*    RHEL 7.2    
+*    RHEL 7.2   
 *    Ubuntu 16.04
 
 
-_**General Notes:**_    
+_**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
@@ -33,7 +31,7 @@ _**General Notes:**_
    sudo apt-get update
    sudo apt-get install git curl tar gcc wget make
 ```
-  
+ 
 ### 2. Build dependent 3rd party software
 
 ##### 2.1 Build `runit`
@@ -85,7 +83,7 @@ Build a docker image and then use it to build `glibc`
 ```shell
    docker build -t glibc-builder .
    docker run --rm -e STDOUT=1 glibc-builder 2.24 /usr/glibc-compat > glibc-bin-2.24.tar.gz
-```  
+``` 
 
 
 
@@ -204,7 +202,7 @@ Build the executable file   `calicoctl`
 
 ```shell
    make  dist/calicoctl
-   mkdir -p /<source_root>/calico/src/github.com/projectcalico/calicoctl/calico_node/filesystem/bin/  
+   mkdir -p /<source_root>/calico/src/github.com/projectcalico/calicoctl/calico_node/filesystem/bin/ 
 ```
 ##### 3.3 Build `bird`
 
@@ -251,7 +249,7 @@ Run `build.sh` to build 3 executable files (in `dist/`)
    git checkout  v1.1.0
 ```
 Modify `Dockerfile` to change `FROM alpine` to `FROM tmh1999/alpine-s390x` and build
- 
+
 ```shell
    make calico/libnetwork-plugin
    cp dist/libnetwork-plugin /<source_root>/calico/src/github.com/projectcalico/calicoctl/calico_node/filesystem/bin/
@@ -266,7 +264,7 @@ Modify `Dockerfile` to change `FROM alpine` to `FROM tmh1999/alpine-s390x` and b
    git checkout 2.1.1
 ```
 Modify `Makefile` to use `calico/go-build:latest`
- 
+
 ```diff
 @@ -80,7 +80,7 @@ help:
 
@@ -298,7 +296,7 @@ ENV PROTOBUF_TAG master
 +ENV GOROOT=/usr/lib/go
 +ENV GOPATH=/usr/local
 
-```  
+``` 
 Build docker images `calico/protoc`
 
 ```shell
@@ -328,7 +326,7 @@ Modify `Dockerfile` to change to `FROM tmh1999/alpine-s390x` and  build
 -FROM alpine:3.4
 +FROM tmh1999/alpine-s390x
 
-```  
+``` 
 
 ```shell
    make build-containerized
