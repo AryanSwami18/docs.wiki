@@ -1,0 +1,22 @@
+# Integrating Calico with Docker
+
+Calico implements a Docker network plugin that can be used to provide routing and advanced network policy for Docker containers.
+
+
+* Ubuntu 16.04
+* RHEL 7.2
+
+
+### 1. Build Calico basic components
+
+Instructions for building the basic Calico components, which includes `calicoctl` and `calico/node` can be found [here](https://)
+
+### 2. Run Calico with docker
+After building `calictoctl` and `calico/node`, it is ready to run `Calico with docker`. Please refer the details to [Getting Started with Calico](http://docs.projectcalico.org/v2.1/getting-started/docker/), which contains follows:
+
+- [Start Calico with docker](http://docs.projectcalico.org/master/getting-started/docker/installation/manual)
+- [Security using Calico Profiles](http://docs.projectcalico.org/master/getting-started/docker/tutorials/security-using-calico-profiles)
+- [Security using Calico Profiles and Policy](http://docs.projectcalico.org/master/getting-started/docker/tutorials/security-using-calico-profiles-and-policy)
+-  [Security using Docker Labels and Calico Policy](http://docs.projectcalico.org/master/getting-started/docker/tutorials/security-using-docker-labels-and-calico-policy)
+
+All these have been tested on Linux on IBM z Systems for the above distributions.
