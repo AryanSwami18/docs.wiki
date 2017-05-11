@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Fluentd 0.12.32 on IBM z Systems for following distributions:
 
-*	RHEL (6.8, 7.1, 7.2, 7.3)
+*	RHEL (6.9, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *	Ubuntu (16.04, 16.10)
 
@@ -14,7 +14,7 @@ _**General Notes:**_
 ## Step 1: Building and Installing Fluentd
 #### 1.1) Install dependencies 
 
-  * RHEL (6.8, 7.1, 7.2, 7.3) and  SLES (11 SP4, 12, 12 SP1, 12 SP2) build Ruby 2.3.1 from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
+  * RHEL (6.9, 7.1, 7.2, 7.3) and  SLES (11 SP4, 12, 12 SP1, 12 SP2) build Ruby 2.4.1 from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
   
   * Ubuntu (16.04, 16.10) 
   
