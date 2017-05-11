@@ -4,7 +4,7 @@ Calico enables networking and network policy in Kubernetes clusters across the c
 
 * Ubuntu 16.04
 
-_**General Notes:**_  
+_**General Notes:**_ 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
@@ -15,7 +15,7 @@ _**General Notes:**_
 
 ### 1. Build Calico basic components
 
-Instructions for building the basic Calico components, which includes `calicoctl` and `calico/node` can be found [here](https://)
+Instructions for building the basic Calico components, which includes `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico)
 
 ### 2. Build Kubernetes Support
 #### 2.1. Install Calico CNI plugins
@@ -116,7 +116,7 @@ Once you have all necessary components built on z systems, you can
 ```
 sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run
 ```
-This assumes you already have `calicoctl` built from the [basic calico building instruction](https://) and its location is in your `PATH` environment variable.
+This assumes you already have `calicoctl` built from the [basic calico building instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico) and its location is in your `PATH` environment variable.
 
 3. Install the calico policy controller following [here](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/installation/integration#installing-the-calico-network-policy-controller)
 
