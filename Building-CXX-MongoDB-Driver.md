@@ -1,202 +1,144 @@
-# Building C++ MongoDB Driver
+# Building CXX MongoDB Driver
 
-The instructions provided below specify the steps to build C++ MongoDB Driver legacy-1.1.2 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2, SLES 11 SP3/12/12 SP1 and Ubuntu 16.04
+The instructions provided below specify the steps to build CXX MongoDB Driver r3.1.1 on IBM z Systems for following distributions:
 
+* RHEL (7.1, 7.2, 7.3)
+* SLES (12, 12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10)
 
-_**General Notes:**_ 	 
+_**General Notes:**_ 
+ 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory  `/<source_root>/`  will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-1. **Install build dependencies**
+### Step 1: Build and Installing CXX MongoDB Driver r3.1.1
 
-    For RHEL 7.1/7.2
-    ```shell
-    sudo yum install automake boost-devel libtool gcc-c++ git make wget
-    ```
-    For RHEL 6.7
-    ```shell
-    sudo yum install automake boost-devel libtool gcc-c++ git make tar wget which
-    ```
-    For SLES 12/12 SP1
-    ```shell
-    sudo zypper install automake boost-devel libtool gcc-c++ git make scons
-    ```
-    For SLES 11 SP3
-    ```shell
-    Known not to work on SLES 11
-    ```
+#### 1.1) Install dependencies	
+
+* RHEL (7.1, 7.2, 7.3)
+	```shell
+	sudo yum install -y openssl-devel cyrus-sasl-devel pkgconfig wget curl tar git automake boost-devel libtool gcc-c++ git make which autoconf libtool
+	```
   
-    For Ubuntu 16.04
-    ```shell
-    sudo apt-get update
-    sudo apt-get install gcc libtool wget tar make scons git g++ libboost-all-dev 
-    ```
-    _**Note:**_
-    Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned package on Ubuntu is missing.
-    ```
-    deb http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse
-    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial main restricted universe multiverse  
-    deb http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-    deb http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse              
-    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-security main restricted universe multiverse  
-    deb-src http://ports.ubuntu.com/ubuntu-ports/ xenial-updates main restricted universe multiverse
-    ```
-
-    You may already have these packages installed - just install any that are missing.
-
-2. **Install SCons**
-
-	The C++ build system uses SCons. On Suse, this is available via normal package install. On Redhat, download and install package manually:
-
-   On RHEL6.7 and RHEL7.1/7.2, download scons-2.5.0-1.noarch.rpm from [SCons 2.5.0 Downloads](https://sourceforge.net/projects/scons/files/scons/2.5.0) and install it like this:
-
-        cd /<source_root>/
-		wget https://sourceforge.net/projects/scons/files/scons/2.5.0/scons-2.5.0-1.noarch.rpm
-        sudo rpm -i scons-2.5.0-1.noarch.rpm
-
-# Build and Install the C++ Driver
-
-1. ***Download the Driver***
-
-    Clone the C++ driver source code:
-
-    ```shell
-    cd /<source_root>/
-    git clone https://github.com/mongodb/mongo-cxx-driver
-    cd /<source_root>/mongo-cxx-driver
-    git checkout legacy-1.1.2
-    ```
-    
-2. ***Build and Install***
-    
-    Use SCons to build and install it:
-
-    ```shell
-    sudo scons --prefix=/usr/local install --disable-warnings-as-errors  
-
-    ```    
-3. ***Build and run the unit tests with scons:***
-	
+* SLES (12, 12 SP1, 12 SP2)
 	```shell
-	sudo scons build-unit --disable-warnings-as-errors
-	sudo scons unit --disable-warnings-as-errors   
-	```    
+	sudo zypper install automake boost-devel libtool gcc-c++ git make openssl-devel cyrus-sasl-devel pkgconfig wget which curl git
+	```
+  
+* Ubuntu (16.04, 16.10)
+	```shell
+	sudo apt-get update
+	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-3.6 git libtool wget tar  dh-autoreconf pkg-config curl
+	```
+
+#### 1.2) Build and Install cmake 3.7.1 
+
+```shell
+     wget https://cmake.org/files/v3.7/cmake-3.7.1.tar.gz
+     tar xzf cmake-3.7.1.tar.gz && cd cmake-3.7.1
+     ./bootstrap --prefix=/usr
+     gmake && sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/ (For RHEL 7 and SLES 12 )
+     make && sudo make install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/ (For Ubuntu 16.04 & 16.10)
+     cmake --version
+```
+
+#### 1.3) Build and Install C Driver
+
+```shell
+     cd /<source_root>/
+     git clone https://github.com/mongodb/mongo-c-driver.git
+     cd mongo-c-driver
+     git checkout r1.5
+     ./autogen.sh
+     ./configure --prefix=/usr --libdir=/usr/lib64 (For RHEL 7 and SLES 12)
+     ./configure (For Ubuntu 16.04 & 16.10)
+     make && sudo make install	
+```
+    
+#### 1.4) Build and Install CXX MongoDB driver
+	
+```shell
+     cd /<source_root>
+     curl -OL https://github.com/mongodb/mongo-cxx-driver/archive/r3.1.1.tar.gz
+     tar -xzf r3.1.1.tar.gz
+     cd mongo-cxx-driver-r3.1.1/build
+     cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..  
+```
+
+_**Note:** If you are using the default MNMLSTC polyfill and are installing to a directory requiring root permissions, you should install the polyfill with `sudo` before running `make` so you don’t have to run all of make with sudo:_  
+	
+```shell
+	sudo make EP_mnmlstc_core
+```
+
+Once MNMLSTC is installed, or if you are using a different polyfill, build and install the driver:  
+
+```shell
+	make && sudo make install
+```    
     	
-# Basic validation test
+### Step 2: Basic validation test
+The example code section given below is used to perform a basic test to ensure that the CXX MongoDB Driver is working as expected, and can connect to, modify and query a MongoDB server. 
 
-The example code section given below is used to perform a basic test to ensure that the MongoDB C++ Driver is working as expected, and can connect to, modify and query a MongoDB server.
+#### 2.1) Prerequisites
 
-1. ***Prerequisites***
+The MongoDB Driver obviously needs access to a running MongoDB server, either on your local server or a remote system.
+Download MongoDB binaries for [here](https://repo.mongodb.com/apt/ubuntu/dists/xenial/mongodb-enterprise/3.5/multiverse/binary-s390x), install them and run MongoDB server.
 
-    The MongoDB Driver obviously needs access to a running MongoDB server, either on your local server or a remote system. The following commands are an example of how to start up a MongodDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
+#### 2.2) Test code  
 
-    ```shell
-    mongod > /tmp/mongodb.log &
-    mongo --host localhost 
-    ```
-    Which would typically give a command prompt such as:
-    
-    ```shell
-    MongoDB shell version: 2.4.10 connecting to: localhost:27017/test > 
-    ```
-    The example code below will need to be modified to use your remote server hostname or IP address instead of "localhost", if you are attempting to connect to your own (remote) server.
+Save the following source file with the filename test.cpp underneath any directory:
 
-2. ***The Test Code***
-    
-    Use `vi` to create test.cxx with the content shown below.  This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
+```
+     #include <iostream>
+     #include <bsoncxx/builder/stream/document.hpp>
+     #include <bsoncxx/json.hpp>
+     #include <mongocxx/client.hpp>
+     #include <mongocxx/instance.hpp>
+
+     int main(int, char**) {
+		mongocxx::instance inst{};
+		mongocxx::client conn{mongocxx::uri{}};
+
+		bsoncxx::builder::stream::document document{};
+
+		auto collection = conn["testdb"]["testcollection"];
+		document << "hello" << "world";
+
+		collection.insert_one(document.view());
+		auto cursor = collection.find({});
+
+		for (auto&& doc : cursor) {
+			std::cout << bsoncxx::to_json(doc) << std::endl;
+		}
+     }
+```
+
+#### 2.3) Compile and execute the test
+Compile the test program with following command:
 	
-	_**Remember**_, if you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
-    
-    ```shell
-    #include <cstdlib>
-    #include <iostream>
-    #include "mongo/client/dbclient.h" // for the driver
-    #include "mongo/bson/bson.h" // for BSON datatypes
+```
+     export LD_LIBRARY_PATH=/usr/local/lib/
+     export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+     c++ --std=c++11 test.cpp -o test $(pkg-config --cflags --libs libmongocxx)
+```
+_**Note:**_	
+The default location of pkg-config is `/usr/local`. If installed to different path then set the PKG_CONFIG_PATH environment variable accordingly:
+```
+     export PKG_CONFIG_PATH="$MY_INSTALL_PREFIX/lib/pkgconfig"
+```
 
-    using mongo::BSONObj;
-    using mongo::BSONObjBuilder;
-    using mongo::DBClientCursor;
+Execute the test program with following command:
 
-    const char *server("localhost");
-    const char *db_collection("ibm_test_db.mongodb_cpp_test");
+```
+    ./test
+```
+Executing the script should produce output similar to this:
 
-    int main() {
-        mongo::DBClientConnection db;
+```
+    { "_id" : { "$oid" : "58f885a951e6e39b297d7ab2" }, "hello" : "world" }
+```
 
-        mongo::client::initialize();
-        try {
-            db.connect(server);
-            std::cout << "connected ok" << std::endl;
-        } catch( const mongo::DBException &e ) {
-            std::cout << "caught connect error: " << e.what() <<     std::endl;
-        }
-
-        mongo::OID oid = mongo::OID::gen();
-        BSONObjBuilder b;
-        b.append("_id", oid);
-        b.append("company", "IBM");
-        b.append("project", "MongoDB Driver");
-        b.append("language", "C++");
-        b.append("version", "legacy");
-        BSONObj p = b.obj();
-
-
-        db.dropCollection(db_collection, NULL);
-
-        try {
-            db.insert(db_collection, p);
-            std::cout << "inserted ok" << std::endl;
-        } catch( const mongo::DBException &e ) {
-            std::cout << "caught insert error: " << e.what() << std::endl;
-        }
-
-        for ( int i = 0; i < 3 ; i++) {
-            mongo::OID oid = mongo::OID::gen();
-            BSONObjBuilder b;
-            b.append("_id", oid);
-            b.append("line", i);
-            BSONObj p = b.obj();
-            db.insert(db_collection, p);
-        }
-
-        try {
-            std::auto_ptr<DBClientCursor> cursor = db.query  (db_collection, BSONObj() );
-            std::cout << "find ok" << std::endl;
-            while (cursor->more()) {
-                std::cout << cursor->next().toString() << std::endl;
-            }
-        } catch( const mongo::DBException &e ) {
-            std::cout << "caught find error: " << e.what() << std::endl;
-        }
- 
-        return EXIT_SUCCESS;
-    }
-    ```
-    
-3. ***Compile*** 
-
-    Compile and run the test program by:
-    
-    ```shell
-      g++ test.cxx -o test -pthread -lmongoclient -lboost_thread -lboost_system -lboost_regex
-      ./test
-    ```
-    
-    Executing the script should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
-    
-    ```shell
-    { _id: ObjectId('55f839498d772db54d86f38c'), company: "IBM", project: "MongoDB Driver", driver: "C++", version: "legacy" }
-    { _id: ObjectId('55f8394a8d772db54d86f38d'), row: 0 }
-    { _id: ObjectId('55f8394a8d772db54d86f38e'), row: 1 }
-    { _id: ObjectId('55f8394a8d772db54d86f38f'), row: 2 }
-    ```
-	
-	_**Note:** If you get the error `/usr/bin/ld: cannot find -lboost_thread`, then create a symbolic link named libboost_thread to  libboost_thread-mt_
-		
-	```shell
-    sudo ln -s /usr/lib64/libboost_thread-mt.so /usr/lib64/libboost_thread.so
-    ```
-	
-# References
+## References
 https://github.com/mongodb/mongo-cxx-driver
