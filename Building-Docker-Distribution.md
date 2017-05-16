@@ -1,10 +1,5 @@
-<!---PACKAGE:Docker Distribution--->
-<!---DISTRO:SLES 12:2.6--->
-<!---DISTRO:RHEL 7.1:2.6--->
-<!---DISTRO:Ubuntu 16.x:2.6--->
-
 # Building Docker Distribution
-Below versions of Docker Distribution are available in respective distributions at the time of this recipe creation:
+Below versions of Docker Distribution are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.3.0`
 *    Ubuntu 16.10 has `2.4.1`
@@ -88,8 +83,6 @@ The filesystem location at which docker registry stores the images is by default
 *	Use the below command to start docker registry
 
 			/<source_root>/bin/registry serve $DISTRIBUTION_DIR/cmd/registry/config.yml
-
-
 
 ##### References:
 https://github.com/docker/distribution
