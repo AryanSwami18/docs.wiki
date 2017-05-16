@@ -1,18 +1,11 @@
-<!---PACKAGE:Erlang--->
-<!---DISTRO:RHEL 6.6:19.x--->
-<!---DISTRO:RHEL 7.1:19.x--->
-<!---DISTRO:SLES 11:19.x--->
-<!---DISTRO:SLES 12:19.x--->
-<!---DISTRO:Ubuntu 16.x:Distro,19.x--->
-
 # Building Erlang
 
-Below versions of Erlang are available in respective distributions at the time of this recipe creation:
+Below versions of Erlang are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04/16.10 have `18.3`
 
-The instructions provided below specify the steps to build Erlang version 19.2 on IBM z Systems for following distributions:
-*	RHEL (6.8, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Erlang version 19.3 on IBM z Systems for following distributions:
+*	RHEL (6.9, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *	Ubuntu (16.04, 16.10)
 
@@ -26,7 +19,7 @@ _**General Notes:**_
                   
 #### 1.1) Install the build dependencies
   
-  * RHEL 6.8
+  * RHEL 6.9
   ```
   sudo yum install java-1.7.1-ibm java-1.7.1-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel
   ```
@@ -98,51 +91,40 @@ _**General Notes:**_
   ```
 #### 1.3) Download the Erlang/OTP source code from Erlang's official website
   ```
-  wget http://www.erlang.org/download/otp_src_19.2.tar.gz
+  wget http://www.erlang.org/download/otp_src_19.3.tar.gz
   ```
 
-  _**Note:**_ *otp_src_19.2 was available at the time of writing, paths and filenames can vary, dependent on release.*
+  _**Note:**_ *otp_src_19.3 was available at the time of writing, paths and filenames can vary, dependent on release.*
 
 #### 1.4) Untar the source code and step down into a new working directory
    ```
-  tar zxf otp_src_19.2.tar.gz
-  cd otp_src_19.2
+  tar zxf otp_src_19.3.tar.gz
+  cd otp_src_19.3
   export ERL_TOP=$(pwd)
    ```
  _**Note:**_ *The export variable ERL_TOP must be set exactly as shown to allow the tests to function correctly.*
 
-#### 1.5) Modify the file `/<source_root>/otp_src_19.2/lib/os_mon/src/memsup.erl` as below
-  ```diff
-@@ -700,6 +700,7 @@
-        "x86_64"  -> 64;
-        "sparc64" -> 64;
-        "amd64"   -> 64;
-+       "s390x"   -> 64;
-        "ppc64"   -> 64;
-        _         -> 32
-     end.
-  ```
-#### 1.6) Configure and make Erlang
+#### 1.5) Configure and make Erlang
 
   ```
   ./configure --prefix=/usr
   make
   ```
-#### 1.7) To verify the build, start the Erlang shell
+#### 1.6) To verify the build, start the Erlang shell
   ```
   $ERL_TOP/bin/erl
   ```
 You should see a shell as shown below:
 
- 	 > Erlang/OTP 19 [erts-8.2] [source] [64-bit] [smp:4:4] [async-threads:10] [kernel-poll:false]
+ 	 > Erlang/OTP 19 [erts-8.3] [source] [64-bit] [smp:4:4] [async-threads:10] [kernel-poll:false]
 
- 	 >Eshell V8.2  (abort with ^G)
+ 	 >Eshell V8.3  (abort with ^G)
  	
 _**Note:**_ *To exit from the shell type \<ctrl\>-G, and then, once User switch command is displayed type q then return.*
 
-#### 1.8) Install Erlang
+#### 1.7) Install Erlang
   ```
-  cd /<source_root>/otp_src_19.2 
+  cd /<source_root>/otp_src_19.3 
   sudo make install
   ```
 
@@ -152,12 +134,12 @@ _**Note:**_ *To exit from the shell type \<ctrl\>-G, and then, once User switch 
 
 #### 2.1) Run the smoke tests
   ```
-  cd /<source_root>/otp_src_19.2 
+  cd /<source_root>/otp_src_19.3 
   make release_tests
   cd release/tests/test_server
   $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
   ```
-_**Note:**_ *Based on your timezone, Smoke tests could fail 2 test cases in `time_SUITE` test suite. The test suite checks the output of `date +%Z`, and if it starts with "SAST", the test assumes that the time zone is UTC+2 all year; otherwise it assumes UTC+1 in the winter and UTC+2 in the summer (northern hemisphere). They can be fixed by editing File `time_SUITE.erl` at location `/<source_root>/otp_src_19.2/erts/emulator/test`.*
+_**Note:**_ *Based on your timezone, Smoke tests could fail 2 test cases in `time_SUITE` test suite. The test suite checks the output of `date +%Z`, and if it starts with "SAST", the test assumes that the time zone is UTC+2 all year; otherwise it assumes UTC+1 in the winter and UTC+2 in the summer (northern hemisphere). They can be fixed by editing File `time_SUITE.erl` at location `/<source_root>/otp_src_19.3/erts/emulator/test`.*
 
   For example: For timezone in EST following are the changes to be done in the file.
   
@@ -178,7 +160,7 @@ _**Note:**_ *Based on your timezone, Smoke tests could fail 2 test cases in `tim
 #### 2.2) OPTIONAL - Run the full functional verification test suites. This will take a long time (approximately 12 hours)
  
   ```
-  cd /<source_root>/otp_src_19.2 
+  cd /<source_root>/otp_src_19.3 
   make release_tests
   cd release/tests/test_server
   $ERL_TOP/bin/erl
