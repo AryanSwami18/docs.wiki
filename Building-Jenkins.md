@@ -1,7 +1,7 @@
 # Building Jenkins
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
-* Ubuntu (16.04, 16.10) have `2.46.1`
+* Ubuntu (16.04, 16.10) have `2.46.2`
 
 **_Note:_** For Ubuntu (16.04, 16.10) following are the steps to install Jenkins from repository:  
  ```
@@ -10,7 +10,7 @@ Below versions of Jenkins are available in respective distributions at the time 
   sudo apt-get update && sudo apt-get install -y jenkins 
 ```
 
-The instructions provided below specify the steps to build Jenkins version 2.46.1 on IBM z Systems for
+The instructions provided below specify the steps to build Jenkins version 2.46.2 on IBM z Systems for
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
@@ -121,7 +121,7 @@ _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 	cd /<source_root>/
 	git clone https://github.com/jenkinsci/jenkins.git
 	cd /<source_root>/jenkins
-	git checkout jenkins-2.46.1
+	git checkout jenkins-2.46.2
 	
 #### 2.2) Build the gulp and node modules
 	
