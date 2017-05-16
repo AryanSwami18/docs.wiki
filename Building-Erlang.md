@@ -94,8 +94,6 @@ _**General Notes:**_
   wget http://www.erlang.org/download/otp_src_19.3.tar.gz
   ```
 
-  _**Note:**_ *otp_src_19.3 was available at the time of writing, paths and filenames can vary, dependent on release.*
-
 #### 1.4) Untar the source code and step down into a new working directory
    ```
   tar zxf otp_src_19.3.tar.gz
