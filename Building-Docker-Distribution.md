@@ -4,7 +4,7 @@ Below versions of Docker Distribution are available in respective distributions 
 *    Ubuntu 16.04 has `2.3.0`
 *    Ubuntu 16.10 has `2.4.1`
 
-The instructions provided below specify the steps to build Docker Distribution version v2.6.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Docker Distribution version v2.6.1 on IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
@@ -12,7 +12,7 @@ The instructions provided below specify the steps to build Docker Distribution v
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Step 1: Building and Installing Docker Distribution
 
@@ -36,16 +36,16 @@ _**General Notes:**_
             sudo apt-get install -y git make golang
        ```   
 
-*	For RHEL (7.1, 7.2, 7.3) and  SLES(12, 12 SP1, 12 SP2): To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe.
+*	For RHEL (7.1, 7.2, 7.3) and  SLES(12, 12 SP1, 12 SP2): To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe.
 
-#### 1.2) Get the source (checkout v2.6.0 release)
+#### 1.2) Get the source (checkout v2.6.1 release)
 *	Create a distribution directory and clone the source code there.
 			
 			mkdir -p /<source_root>/src/github.com/docker
 			cd /<source_root>/src/github.com/docker
 			git clone https://github.com/docker/distribution.git
 			cd /<source_root>/src/github.com/docker/distribution
-			git checkout v2.6.0
+			git checkout v2.6.1
             
 #### 1.3) Set environment variable
 *	Set DISTRIBUTION_DIR environment variable. 
