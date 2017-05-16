@@ -1,6 +1,6 @@
 # Building Kubernetes
 
-The instructions provided below specify the steps to build Kubernetes version v1.5.6 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Kubernetes version v1.5.7 on IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
@@ -43,7 +43,7 @@ export PATH=$PATH:$GOPATH/bin:$GOPATH/_output/local/go/bin
 cd /<source_root>/
 git clone https://github.com/kubernetes/kubernetes.git
 cd /<source_root>/kubernetes
-git checkout v1.5.6
+git checkout v1.5.7
 cd /<source_root>/kubernetes/vendor/golang.org/x
 mv sys sys.bak
 git clone https://github.com/linux-on-ibm-z/sys.git
