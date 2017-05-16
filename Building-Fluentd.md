@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 0.12.32 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Fluentd 0.12.35 on IBM z Systems for following distributions:
 
 *	RHEL (6.9, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -37,7 +37,7 @@ _**General Notes:**_
   Fluentd is a gem based product, so the rubygem install process will automatically build the necessary native parts
 	
   ```shell
-  gem install fluentd -v 0.12.32
+  gem install fluentd -v 0.12.35
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
