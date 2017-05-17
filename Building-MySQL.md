@@ -1,6 +1,6 @@
 ## Building MySQL
 
-Below versions of MySQL are available in respective distributions at the time of this recipe creation:
+Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *    Ubuntu 16.04 has `5.7.12-0ubuntu1`
 *    Ubuntu 16.10 has `5.7.17-0ubuntu0.16.10.1`
@@ -16,9 +16,9 @@ More information on MySQL is available at https://www.mysql.com and the source c
 
 _**General Notes:**_
 
-i) _When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ## Building MySQL
 
