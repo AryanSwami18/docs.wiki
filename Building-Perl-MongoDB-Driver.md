@@ -1,22 +1,22 @@
 ### Building Perl MongoDB Driver
 
-The instructions provided below specify the steps to build Perl MongoDB Driver version 1.6.1 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Perl MongoDB Driver version 1.8.0 on IBM z Systems for following distributions:
 
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified ._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-* _At the time of writing recipe, Perl MongoDB version was 1.6.1._
+* _At the time of writing recipe, Perl MongoDB version was 1.8.0._
 
 
 ## Step 1 : Building and Installing Perl MongoDB Driver
 
 #### 1.1) Install the dependencies
 
-   * RHEL (6.8, 7.1, 7.2, 7.3)
+   * RHEL (6.9, 7.1, 7.2, 7.3)
    ```shell
    sudo yum install -y make gcc tar zip perl perl-YAML cpan
    ```
@@ -31,7 +31,7 @@ _**General Notes:**_
   
    (_Note : On SLES CPAN is bundled with Perl_)
    ```shell
-   sudo zypper install -y make gcc tar zip perl-YAML awk wget 
+   sudo zypper install -y make gcc tar zip perl-YAML awk wget libopenssl-devel
    ```
 
    * Ubuntu (16.04, 16.10)
@@ -49,8 +49,14 @@ _**General Notes:**_
     make && sudo make install
     cd /usr/bin/
     sudo rm -rf perl
-    sudo ln -s <source_root>/localperl/bin/perl5.24.1 perl
+    sudo ln -s $HOME/localperl/bin/perl5.24.1 perl
 	cd /<source_root>
+	
+    
+   _**Note:**_ If you get the warning `perl: warning: Setting locale failed.` , set LANG environment variable.
+   ``` 
+       export LANG=C
+   ```
 
 #### 1.3) Dependency Build - Install latest CPAN (version 2.16)
 
@@ -80,7 +86,7 @@ _**General Notes:**_
       sudo cpan Config::AutoConf
       sudo cpan -fi Path::Tiny
      ```
-	    * _**Note:** At the time of writing `Path::Tiny` failed a test on RHEL7.1 - The '-fi' options help force an install._
+    * _**Note:** At the time of writing `Path::Tiny` failed a test on RHEL7.1 - The '-fi' options help force an install._
 
 #### 1.4) Product Build - Perl MongoDB Driver
 
@@ -101,7 +107,7 @@ _**General Notes:**_
       sudo cpan MongoDB
       ```
 	  
-      RHEL 6.8        	  
+      RHEL 6.9      	  
 	
 	  ```
 	  sudo cpan -fi MongoDB      
@@ -109,7 +115,6 @@ _**General Notes:**_
      * _**Note:** The CPAN dialog for the MongoDB module install follows the pattern described above for `Bundle::CPAN`. In the first instance to accept the default answers offered, taking note of any failures._
 
      * _**Note:** The CPAN repository is subjected to continual updates which leads to occasional intermittent build, and test failures, possibly leading to a dependent module not being installed. Where a module has not been installed, it will first become apparent at run time, or in the testing (below) should a script attempt to access missing code. In such circumstances you can, try to reload the failed module with `sudo cpan <moduleName>`, or find the CPAN build directory (default=`/root/.cpan/build/`) to install it 'by hand', or try to install an older/later module version, or consult the documentation or 'the web' for further advice._
-
      * _**Note:** On completion more than 100 Perl modules may have been loaded into the CPAN build directory and installed on the system._
 
 ## Step 2: Testing (Optional )
@@ -584,3 +589,4 @@ http://docs.mongodb.org/manual/installation - Installation manual for MongoDB da
 http://docs.mongodb.org/ecosystem/drivers/perl - Source  For information about the Perl MongoDB Driver.
 
 https://metacpan.org/pod/distribution/MongoDB/lib/MongoDB/Tutorial.pod - Tutorial for Perl MongoDB Driver.
+
