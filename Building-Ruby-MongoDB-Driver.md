@@ -1,6 +1,6 @@
 The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.4.1 on IBM z Systems for following distributions:
 
-*    RHEL (6.8, 7.1, 7.2, 7.3)
+*    RHEL (6.9, 7.1, 7.2, 7.3)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10)
 
@@ -13,7 +13,7 @@ _**General Notes:**_
 
 1. Install the build dependencies 
 
-    * RHEL (6.8, 7.1, 7.2)
+    * RHEL (6.9, 7.1, 7.2)
     
       ```
       sudo yum install ruby ruby-devel make gcc gcc-c++
@@ -33,9 +33,9 @@ _**General Notes:**_
       ```
   You may already have some of these packages installed - just install any that are missing.
 
-2. Build Ruby from source (**only for Mongo 2.x and RHEL 6.8 / SLES 11 SP4**)
+2. Build Ruby from source (**only for Mongo 2.x and RHEL 6.9 / SLES 11 SP4**)
 
-    Ruby MongoDB Driver 2.x requires Ruby version >= 1.9.3 and the RPM packages available for RHEL 6.8 and SLES 11 SP3 are too low level. Instructions for building Ruby 2.4.0 are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+    Ruby MongoDB Driver 2.x requires Ruby version >= 1.9.3 and the RPM packages available for RHEL 6.9 and SLES 11 SP3 are too low level. Instructions for building Ruby 2.4.0 are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 3. Correct the gem environment for a standard user (skip if on RHEL 7.1/7.2)
 
     ```shell
