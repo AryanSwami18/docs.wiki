@@ -2,10 +2,10 @@
 
 Below versions of Zabbix agent are available in respective distributions at the time of this recipe creation:
 
-*    Ubuntu (16.04, 16.10) has `2.4.7`
+*    Ubuntu (16.04, 16.10) has `1:3.0.4+dfsg-1`
 
-The instructions provided below specify the steps to build Zabbix agent version 3.2.4 on IBM z Systems for following distributions:
-*    RHEL (6.8, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Zabbix agent version 3.2.5 on IBM z Systems for following distributions:
+*    RHEL (6.9, 7.1, 7.2, 7.3)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10)
  
@@ -14,13 +14,13 @@ _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
 ## Step 1: Install dependencies  
 
 
-* RHEL (6.8, 7.1, 7.2, 7.3) 
+* RHEL (6.9, 7.1, 7.2, 7.3) 
   ```shell
   sudo yum install tar wget make gcc     
   ``` 
@@ -43,10 +43,10 @@ _**General Notes:**_
 
     ```shell
      cd /<source_root>/
-     wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.4/zabbix-3.2.4.tar.gz/download
+     wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.5/zabbix-3.2.5.tar.gz/download
     ```
 
-    * RHEL (6.8, 7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
+    * RHEL (6.9, 7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
 
       ```shell
         tar -xvf download 
@@ -55,19 +55,17 @@ _**General Notes:**_
     * SLES 11 SP4
 
       ```shell   
-        tar -xvf zabbix-3.2.4.tar.gz 
+        tar -xvf zabbix-3.2.5.tar.gz 
       ```
 
  * Install Zabbix agent
 
     ```shell
-     cd /<source_root>/zabbix-3.2.4
-     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
+     cd /<source_root>/zabbix-3.2.5
+     ./configure --enable-agent
      make
      sudo make install
     ```
-
-
 
 
 ## Step 3: Post installation steps	
