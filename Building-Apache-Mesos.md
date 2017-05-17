@@ -1,12 +1,7 @@
-<!---PACKAGE:Apache Mesos--->
-<!---DISTRO:SLES 12.x:1.0.1--->
-<!---DISTRO:RHEL 7.x:1.0.1--->
-<!---DISTRO:Ubuntu 16.x:1.0.1--->
-
 # Building Apache Mesos
-The instructions provided below specify the steps to build Apache Mesos version 1.0.1 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Apache Mesos version 1.2.0 on IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3) 
-* SLES (12 SP1, 12 SP2)
+* SLES (12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10) 
 
 
@@ -20,20 +15,51 @@ _**General Notes:**_
 ##### 1.1) Install dependencies
 * RHEL (7.1, 7.2, 7.3) 
 
+    With IBM SDK:
+    
+      sudo yum install -y make git tar wget java-1.8.0-ibm-devel.s390x gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2   
+
+    ##### Set environment variables
     ```
-     sudo yum install -y make git tar wget java-1.8.0-openjdk-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2
+    export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm
+    export PATH=/usr/lib/jvm/java-1.8.0-ibm/bin:$PATH
     ```
+
+    With Open JDK:
+   
+      sudo yum install -y make git tar wget java-1.8.0-openjdk-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2
+    
   
     ##### Set environment variables
     ```
     export JAVA_HOME=/usr/lib/jvm/java-1.8.0
     export PATH=/usr/lib/jvm/java-1.8.0/bin:$PATH
     ```
-* SLES (12 SP1, 12 SP2) 
 
+* SLES 12
+
+    With IBM SDK:
+
+        sudo zypper install -y wget tar gcc gcc-c++ git patch libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel python-xml libclang autoconf automake libtool bzip2   
+
+    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
+
+* SLES (12 SP1, 12 SP2)
+
+    With IBM SDK:
+
+        sudo zypper install -y wget tar gcc gcc-c++ git patch java-1_8_0-ibm java-1_8_0-ibm-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
+
+    ##### Set environment variables
     ```
-    sudo zypper install -y wget tar gcc gcc-c++ git patch java-1_8_0-openjdk-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
+    export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm
+    export PATH=/usr/lib64/jvm/java-1.8.0-ibm/bin:$PATH
     ```
+
+    With Open JDK:
+    
+        sudo zypper install -y wget tar gcc gcc-c++ git patch java-1_8_0-openjdk-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
+    
     ##### Set environment variables
     ```
     export JAVA_HOME=/usr/lib64/jvm/java-1.8.0
@@ -41,10 +67,18 @@ _**General Notes:**_
     ```
 * Ubuntu (16.04, 16.10)
 
-    ```
-    sudo apt-get update
-    sudo apt-get install -y tar wget git build-essential python-dev openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
-    ```
+    With IBM SDK:
+
+        sudo apt-get update
+        sudo apt-get install -y tar wget git build-essential python-dev  libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
+
+    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
+
+    With Open JDK:
+
+        sudo apt-get update
+        sudo apt-get install -y tar wget git build-essential python-dev openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
+    
 
     ##### Set environment variables
     ```
@@ -62,23 +96,47 @@ _**General Notes:**_
     ```
 *  Docker is a prerequisite for Apache Mesos test cases. Instructions for installing Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). 
    
+*   Set environment variables only for IBM SDK:
+    ```
+    export JVM_DIR=$JAVA_HOME/jre/lib/s390x/default
+    export JAVA_TEST_LDFLAGS="-L$JVM_DIR -R$JVM_DIR -Wl,-ljvm -ldl"
+    export JAVA_JVM_LIBRARY=$JAVA_HOME/jre/lib/s390x/default/libjvm.so
+    ```  
 
 ##### 1.2) Download source code and apply patch as given below
 ```
     cd /<source_root>/
-    git clone https://github.com/linux-on-ibm-z/mesos
+    git clone https://github.com/apache/mesos
     cd mesos/
-    git checkout 1.0.1-s390x
+    git checkout 1.2.0
     wget https://reviews.apache.org/r/51053/diff/raw/ -O patch
     git apply patch
 ```      
-##### 1.3) Apply patches (only on Ubuntu 16.10)
-```
-    wget https://reviews.apache.org/r/51324/diff/raw/ -O patch1
-    git apply patch1
-    wget https://reviews.apache.org/r/51325/diff/raw/ -O patch2
-    git apply patch2
-```
+##### 1.3) Modify the following files as given below
+
+* Modify `/<source_root>/mesos/src/linux/ldcache.cpp` as given below
+    ```diff
+    @@ -117,7 +117,7 @@ struct HeaderNew
+    struct EntryNew
+    {
+    -  int16_t flags;        // Flags bits determine arch and library type.
+    +  int32_t flags;        // Flags bits determine arch and library type.
+       uint32_t key;         // String table index.
+    ```
+
+* Modify `/<source_root>/mesos/src/slave/cmake/FindCurl.cmake`
+    ```diff
+    @@ -51,7 +51,10 @@ find_path(CURL_INCLUDE_DIR curl.h ${POSSIBLE_CURL_INCLUDE_DIRS})
+     set(POSSIBLE_CURL_LIB_DIRS
+       ${POSSIBLE_CURL_LIB_DIRS}
+       /usr/lib
+    -  /usr/lib/x86_64-linux-gnu
+    +  /usr/lib64,
+    +  /lib,
+    +  /lib64/,
+       /usr/local/lib
+       )
+    ```
 
 ##### 1.4) Build and Install Apache Mesos
 ```
@@ -92,13 +150,24 @@ _**General Notes:**_
     sudo make install
 ```
 
+_**NOTE:** In case of Java out of Memory issue while building, do the following modification to file `/<source_root>/mesos/src/java/mesos.pom.in` and run make command again._
+```diff
+@@ -131,6 +131,7 @@
+       <plugin>
+         <artifactId>maven-javadoc-plugin</artifactId>
+         <configuration>
++          <maxmemory>512m</maxmemory>
+           <sourcepath>@abs_top_srcdir@/src/java/src:@abs_top_builddir@/src/java/generated</sourcepath>
+           <subpackages>org.apache.mesos</subpackages>
+```
+
 ## Step 2: Testing (Optional)
 _**NOTE:**_
 _Test cases need to be executed as root user._
 
 ##### 2.1)  Steps to prepare images required for Apache Mesos test cases
 
-Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-expect, mesosphere/inky, mesosphere/test-executor and tnachen/test-executor. Dockerfiles for each of these images is given below 
+Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-expect, mesosphere/inky, mesosphere/test-executor, tnachen/test-executor and haosdent/https-server, zhq527725/whiteout. Dockerfiles for each of these images is given below 
 
 * Dockerfile for image **alpine**
     ```
@@ -106,7 +175,7 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
 
     RUN mkdir /sbin
     RUN ln -s /bin/ifconfig /sbin/ifconfig
-
+    RUN cp /proc/sys/kernel/osrelease /etc/alpine-release
     ```
 * Dockerfile for image **mesosphere/alpine-expect**
     ```
@@ -148,102 +217,189 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     RUN cp /root/src/github.com/mesos/mesos-go/examples/_output/executor /bin/test-executor
     ```
 
+* Dockerfile for image **zhq527725/whiteout**
+    ```
+    from s390x/busybox
+    RUN mkdir -p /dir1/dir2 && touch /dir1/file1 && touch /dir1/dir2/file2
+    RUN rm -rf /dir1/file1 && rm -rf /dir1/dir2 && mkdir /dir1/dir2 && touch /dir1/dir2/file3
+    ```
+* Steps for building **haosdent/https-server** image
+
+  Download files as given below
+
+    ```
+    git clone https://github.com/haosdent/https-server
+    cd https-server
+    ```
+
+  Replace the contents of Dockerfile with the following
+
+    ```
+    FROM s390x/debian
+    RUN apt-get update
+    RUN apt-get install -y wget tar xz-utils gcc make patch tcl-tls libssl-dev
+    RUN wget https://www.python.org/ftp/python/2.7.13/Python-2.7.13.tar.xz
+    RUN tar -xvf Python-2.7.13.tar.xz
+    WORKDIR /Python-2.7.13
+    RUN ./configure --prefix=/usr/ --exec-prefix=/usr/
+    RUN make
+    RUN make install
+    WORKDIR /tmp
+    ADD https_server.py ./
+    ADD server.pem ./
+    ```
+
 * Command to create image from Dockerfile is
     ```
     docker build -t <name_of_image> .
     ```
 
-##### 2.2) Modify docker_registry flag
-In file ```/<source_root>/mesos/src/slave/flags.cpp```, docker_registry flag is by default set to local path ```/opt/docker/images```, where images are expected to be saved using docker save as given below. This flag can either be modified to any other local path or docker registry server URL as follows
-```diff
-@@ -136,7 +136,7 @@ mesos::internal::slave::Flags::Flags()
-       "registry server url (i.e: `https://registry.docker.io`), or a local\n"
-       "path (i.e: `/tmp/docker/images`) in which Docker image archives\n"
-       "(result of `docker save`) are stored.",
--      "/opt/docker/images");
-+      "<docker_registry_url/any_local_path>");
-
-``` 
- Steps to save images to ```/opt/docker/images```
-```
-mkdir -p /opt/docker/images
-docker pull s390x/debian
-mkdir -p /opt/docker/images/s390x
-docker save s390x/debian >> /opt/docker/images/s390x/debian.tar
-# Save alpine image created in previous step
-docker save alpine >> /opt/docker/images/alpine.tar
-# Save the mesosphere/inky image created in previous step
-mkdir -p /opt/docker/images/mesosphere
-docker save mesosphere/inky >> /opt/docker/images/mesosphere/inky.tar
-``` 
-##### 2.3) Modify ```/<source_root>/mesos/src/tests/containerizer/rootfs.hpp``` file 
-* RHEL (7.1, 7.2, 7.3) 
-
-    ```diff
-    @@ -107,8 +107,11 @@ public:
-           "/bin/sh",
-           "/bin/sleep",
-           "/usr/bin/sh",
-    -      "/lib/x86_64-linux-gnu",
-    -      "/lib64/ld-linux-x86-64.so.2",
-    +      "/usr/lib",
-    +      "/usr/lib64",
-    +      "/lib",
-    +      "/lib64",
-    +      "/lib64/ld64.so.1",
-           "/lib64/libc.so.6",
-           "/lib64/libdl.so.2",
-           "/lib64/libtinfo.so.5",
-    ```
-* SLES (12 SP1, 12 SP2) 
-
-    ```diff
-    @@ -107,8 +107,10 @@ public:
-           "/bin/sh",
-           "/bin/sleep",
-           "/usr/bin/sh",
-    -      "/lib/x86_64-linux-gnu",
-    -      "/lib64/ld-linux-x86-64.so.2",
-    +      "/usr/lib64/libpcre.so.1",
-    +      "/lib",
-    +      "/lib64",
-    +      "/lib64/ld64.so.1",
-           "/lib64/libc.so.6",
-           "/lib64/libdl.so.2",
-           "/lib64/libtinfo.so.5",
+* Steps to save images to `/opt/docker/images`
+    ``` 
+    mkdir -p /opt/docker/images
+    docker pull s390x/debian
+    mkdir -p /opt/docker/images/s390x
+    docker save s390x/debian >> /opt/docker/images/s390x/debian.tar
+    # Save alpine image created in previous step
+    docker save alpine >> /opt/docker/images/alpine.tar
+    # Save the mesosphere/inky image created in previous step
+    mkdir -p /opt/docker/images/mesosphere
+    docker save mesosphere/inky >> /opt/docker/images/mesosphere/inky.tar
+    mkdir -p /opt/docker/images/haosdent/
+    docker save haosdent/https-server >> /opt/docker/images/haosdent/https-server.tar
+    mkdir -p /opt/docker/images/zhq527725/
+    docker save zhq527725/whiteout  >> /opt/docker/images/zhq527725/whiteout.tar
+    docker pull s390x/hello-world
+    docker tag s390x/hello-world hello-world
+    docker save hello-world >> /opt/docker/images/hello-world.tar 
     ```
 
-* Ubuntu (16.04, 16.10)
+##### 2.2) Modify the following files as given below
 
+* Modify `/<source_root>/mesos/src/slave/flags.cpp`
     ```diff
-    @@ -107,8 +107,8 @@ public:
-           "/bin/sh",
-           "/bin/sleep",
-           "/usr/bin/sh",
-    -      "/lib/x86_64-linux-gnu",
-    -      "/lib64/ld-linux-x86-64.so.2",
-    +      "/lib",
-    +      "/lib64/",
-           "/lib64/libc.so.6",
-           "/lib64/libdl.so.2",
-           "/lib64/libtinfo.so.5",
+    @@ -154,7 +154,7 @@ mesos::internal::slave::Flags::Flags()
+           "registry server url (i.e: `https://registry.docker.io`), or a local\n"
+           "path (i.e: `/tmp/docker/images`) in which Docker image archives\n"
+           "(result of `docker save`) are stored.",
+    -      "https://registry-1.docker.io");
+    +      "/opt/docker/images");
+
+       add(&Flags::docker_store_dir,
+           "docker_store_dir",
+    ```
+* Modify `/<source_root>/mesos/src/tests/containerizer/docker_volume_isolator_tests.cpp`
+    ```diff
+    @@ -881,7 +881,7 @@ TEST_F(DockerVolumeIsolatorTest,
+
+       Image image;
+       image.set_type(Image::DOCKER);
+    -  image.mutable_docker()->set_name("alpine");
+    +  image.mutable_docker()->set_name("s390x/debian");
+
+       ContainerInfo containerInfo;
+       containerInfo.set_type(ContainerInfo::MESOS);
+    @@ -1021,7 +1021,7 @@ TEST_F(DockerVolumeIsolatorTest,
+
+       Image image;
+       image.set_type(Image::DOCKER);
+    -  image.mutable_docker()->set_name("alpine");
+    +  image.mutable_docker()->set_name("s390x/debian");
+
+       ContainerInfo containerInfo;
+       containerInfo.set_type(ContainerInfo::MESOS);
+
+    ```
+* Modify `/<source_root>/mesos/src/tests/containerizer/provisioner_docker_tests.cpp`
+    ```diff
+    @@ -496,7 +496,7 @@ TEST_F(ProvisionerDockerPullerTest, ROOT_INTERNET_CURL_SimpleCommand)
+
+       Image image;
+       image.set_type(Image::DOCKER);
+    -  image.mutable_docker()->set_name("library/alpine");
+    +  image.mutable_docker()->set_name("s390x/debian");
+
+       ContainerInfo* container = task.mutable_container();
+       container->set_type(ContainerInfo::MESOS);
+    @@ -839,7 +839,7 @@ TEST_F(ProvisionerDockerPullerTest, ROOT_INTERNET_CURL_ImageDigest)
+
+       Image image;
+       image.set_type(Image::DOCKER);
+    -  image.mutable_docker()->set_name("library/alpine@" + digest);
+    +  image.mutable_docker()->set_name("s390x/debian");
+
+       ContainerInfo* container = task.mutable_container();
+       container->set_type(ContainerInfo::MESOS);
+
+    ```
+* Modify `/<source_root>/mesos/src/tests/containerizer/runtime_isolator_tests.cpp`
+    ```diff
+    @@ -399,7 +399,7 @@ TEST_F(DockerRuntimeIsolatorTest, ROOT_INTERNET_CURL_NestedSimpleCommand)
+           v1::createCommandInfo("/bin/ls", {"ls", "-al", "/"}));
+
+       taskInfo.mutable_container()->CopyFrom(
+    -      v1::createContainerInfo("library/alpine"));
+    +      v1::createContainerInfo("s390x/debian"));
+
+       Future<Event::Update> updateRunning;
+       EXPECT_CALL(*scheduler, update(_, _))
+
+    ```
+* Modify `/<source_root>/mesos/src/tests/health_check_tests.cpp`
+    ```diff
+    @@ -1497,7 +1497,7 @@ TEST_F(HealthCheckTest, ROOT_INTERNET_CURL_HealthyTaskViaHTTPWithContainerImage)
+
+       // Use Netcat to launch a HTTP server.
+       const string command = strings::format(
+    -      "nc -lk -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+    +      "nc -ll -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+           testPort).get();
+
+       TaskInfo task = createTask(offers.get()[0], command);
+    @@ -1674,7 +1674,7 @@ TEST_F(HealthCheckTest, ROOT_INTERNET_CURL_HealthyTaskViaTCPWithContainerImage)
+
+       // Use Netcat to launch a HTTP server.
+       const string command = strings::format(
+    -      "nc -lk -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+    +      "nc -ll -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+           testPort).get();
+
+       TaskInfo task = createTask(offers.get()[0], command);
+    @@ -1770,7 +1770,7 @@ TEST_F(HealthCheckTest, ROOT_DOCKER_DockerHealthyTaskViaHTTP)
+
+       // Use Netcat to launch a HTTP server.
+       const string command = strings::format(
+    -      "nc -lk -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+    +      "nc -ll -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+           testPort).get();
+
+       TaskInfo task = createTask(offers.get()[0], command);
+    @@ -2029,7 +2029,7 @@ TEST_F(HealthCheckTest, ROOT_DOCKER_DockerHealthyTaskViaTCP)
+
+       // Use Netcat to launch a HTTP server.
+       const string command = strings::format(
+    -      "nc -lk -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+    +      "nc -ll -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+           testPort).get();
+
+       TaskInfo task = createTask(offers.get()[0], command);
+
+    ```
+* Modify `/<source_root>/mesos/src/tests/containerizer/docker_containerizer_tests.cpp`
+    ```diff
+    @@ -3977,7 +3977,7 @@ TEST_F(DockerContainerizerTest, ROOT_DOCKER_NoTransitionFromKillingToRunning)
+       // Launch a HTTP server until SIGTERM is received, then sleep for
+       // 15 seconds to let the health check fail.
+       const string command = strings::format(
+    -      "trap \"sleep 15\" SIGTERM && nc -lk -p %u -e echo",
+    +      "trap \"sleep 15\" SIGTERM && nc -ll -p %u -e echo",
+           testPort).get();
+
+       TaskInfo task = createTask(offers->front(), command);
 
     ```
 
-##### 2.4) Modify ```/<source_root>/mesos/src/tests/health_check_tests.cpp``` file (Only for RHEL 7.1, 7.2). This docker_registry flag should have same value as that used in section 2.2
-
-```diff
-@@ -313,7 +313,7 @@ TEST_F(HealthCheckTest, ROOT_HealthyTaskWithContainerImage)
-   slave::Flags flags = CreateSlaveFlags();
-   flags.isolation = "docker/runtime,filesystem/linux";
-   flags.image_providers = "docker";
--  flags.docker_registry = directory;
-+  flags.docker_registry = "/opt/docker/images";
-   flags.docker_store_dir = path::join(os::getcwd(), "store");
-
-```
-
-##### 2.5) Run test cases
+##### 2.3) Run test cases
 ```
 cd /<source_root>/mesos/build
 make check -k
@@ -258,7 +414,7 @@ cd /<source_root>/mesos/build
 ./bin/mesos-tests.sh --gtest_filter=<test_case>
 ```
 
-_2. If the docker containers on your machine takes longer time to release the resources after exiting, then are chances of following 2 test case failures: ```DockerContainerizerTest.ROOT_DOCKER_NC_PortMapping, DockerTest.ROOT_DOCKER_CheckPortResource```_
+_2. If the docker containers on your machine takes longer time to release the resources after exiting, there are chances of following 2 test case failures: ```DockerContainerizerTest.ROOT_DOCKER_NC_PortMapping, DockerTest.ROOT_DOCKER_CheckPortResource```_
 
 _3. In case of the following test case failures: ```CgroupsAnyHierarchyWithCpuMemoryTest.ROOT_CGROUPS_Listen, CgroupsAnyHierarchyMemoryPressureTest.ROOT_IncreaseRSS``` execute ```swapoff -a``` command on your machine._
 
@@ -280,6 +436,9 @@ _7.```ContainerizerTest.ROOT_CGROUPS_BalloonFramework``` test case fails if 5432
 
 _8. There are chances that ```CgroupsAnyHierarchyMemoryPressureTest.ROOT_IncreaseRSS``` test case might fail.
 https://issues.apache.org/jira/browse/MESOS-3160_
+
+_9. There are chances that ```FaultToleranceTest.FrameworkReregister``` test case might fail. Use patch from
+https://issues.apache.org/jira/browse/MESOS-7029_
 
 ## Step 3: Run Apache Mesos
 ##### 3.1) Start master
