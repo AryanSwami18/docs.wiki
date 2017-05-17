@@ -5,7 +5,7 @@ Below versions of NGINX are available in respective distributions at the time of
 *    Ubuntu 16.04 has `1.10.0`
 *    Ubuntu 16.10 has `1.10.1`
 
-The instructions provided below specify the steps to build NGINX version 1.10.3 on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build NGINX version 1.12.0 on the IBM z Systems for following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -38,14 +38,14 @@ _**General Notes:**_
     sudo apt-get install -y  wget tar gcc make libpcre3-dev openssl libssl-dev
     ``` 
 
-#### 1.2)  Download and unpack the NGINX 1.10.3 source package
+#### 1.2)  Download and unpack the NGINX 1.12.0 source package
 
 ```source-shell
 mkdir /<source_root>/
 cd /<source_root>/
-wget http://nginx.org/download/nginx-1.10.3.tar.gz
-tar xvf nginx-1.10.3.tar.gz
-cd nginx-1.10.3
+wget http://nginx.org/download/nginx-1.12.0.tar.gz
+tar xvf nginx-1.12.0.tar.gz
+cd nginx-1.12.0
 ```
 
 #### 1.3)  Build and install NGINX
