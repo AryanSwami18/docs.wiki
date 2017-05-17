@@ -1,6 +1,6 @@
 ## Building Zabbix agent
 
-Below versions of Zabbix agent are available in respective distributions at the time of this recipe creation:
+Below versions of Zabbix agent are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu (16.04, 16.10) has `1:3.0.4+dfsg-1`
 
