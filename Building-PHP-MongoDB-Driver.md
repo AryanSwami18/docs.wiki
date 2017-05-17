@@ -1,8 +1,8 @@
 ## Building the PHP Driver for MongoDB
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.2.5 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.2.9 on IBM z Systems for following distributions:
 
-* RHEL (6.8, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
 
@@ -15,7 +15,7 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies  
 
-• RHEL 6.8
+• RHEL 6.9
 
 ```bash        
     sudo yum install -y gcc make openssl-devel  tar wget git  autoconf libxml2 libxml2-devel 
@@ -47,7 +47,7 @@ _**General Notes:**_
 ```
 
 
-#### 1.2) Build and Install PHP (RHEL 6.8 and SLES 11 SP4)
+#### 1.2) Build and Install PHP (RHEL 6.9 and SLES 11 SP4)
 ```bash
 wget http://www.php.net/distributions/php-5.6.8.tar.gz
 tar xvzf php-5.6.8.tar.gz
@@ -65,14 +65,14 @@ export PATH=/usr/local/php/bin:$PATH
 ```bash
 git clone https://github.com/mongodb/mongo-php-driver.git
 cd mongo-php-driver/
-git checkout 1.2.5
+git checkout 1.2.9
 sudo pecl install mongodb
 ```
 
 
 #### 1.4) Enable PHP extension
 
-• RHEL 6.8 and SLES 11 SP4
+• RHEL 6.9 and SLES 11 SP4
 
 ```bash
        
