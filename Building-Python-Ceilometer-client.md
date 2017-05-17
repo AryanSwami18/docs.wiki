@@ -67,7 +67,7 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
 		
         curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
         sudo /usr/local/bin/python2.7 /tmp/ez_setup.py
-        sudo /usr/local/bin/easy_install pip==1.2.1
+        sudo /usr/local/bin/easy_install pip==9.0.1
         sudo rm -f /usr/bin/pip
         sudo ln -s /usr/local/bin/pip /usr/bin/pip	
 		
