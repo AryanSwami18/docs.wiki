@@ -1,4 +1,4 @@
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.4.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.4.1 on IBM z Systems for following distributions:
 
 *    RHEL (6.8, 7.1, 7.2, 7.3)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -46,10 +46,10 @@ _**General Notes:**_
     _**Note:** Run `gem env` to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly._
 4. Install the mongo gem (and dependent bson gem)
 
-	For the 2.4.0 version install mongo gem as given below:
+	For the 2.4.1 version install mongo gem as given below:
 	
     ```shell
-     gem install mongo -v 2.4.0
+     gem install mongo -v 2.4.1
     ```
     _**Note:**_ If the `-v` flag is omitted entirely the latest version will be installed
 
@@ -78,7 +78,7 @@ The example code section given below is used to perform a basic test to ensure t
 	
 	_**Remember**_, if you are connecting to a remote server then you need to substitute the **`localhost`** with the hostname or IP address of the MongoDB server.
    
-   **Mongo Ruby Driver 2.4.0**  
+   **Mongo Ruby Driver 2.4.1**  
    
    ```shell
     require 'mongo'
@@ -95,7 +95,7 @@ The example code section given below is used to perform a basic test to ensure t
 
     db[:collection].drop
 
-    result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.4.0'})
+    result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.4.1'})
 
     3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -111,7 +111,7 @@ The example code section given below is used to perform a basic test to ensure t
     ```
     Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
     ```shell
-    {"_id"=>BSON::ObjectId('000002aafe4122006d000002'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.4.0"}
+    {"_id"=>BSON::ObjectId('000002aafe4122006d000002'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.4.1"}
     {"_id"=>1, "line"=>1}
     {"_id"=>2, "line"=>2}
     {"_id"=>3, "line"=>3}
