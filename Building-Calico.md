@@ -1,7 +1,7 @@
 
 # Building Calico
 
-The instructions specify the steps to build `Calico` version v1.1.1 on Linux on IBM z Systems for following distributions:
+The instructions specify the steps to build `Calico` version v2.1.3 on Linux on IBM z Systems for following distributions:
 
 *    RHEL 7.2   
 *    Ubuntu 16.04
