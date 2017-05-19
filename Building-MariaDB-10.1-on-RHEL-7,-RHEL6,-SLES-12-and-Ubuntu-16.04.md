@@ -165,7 +165,7 @@ _**General Notes:**_
     x86 = 0
     ```
 
- *  For RHEL6.8
+ *  For RHEL 6.9
     ```
     compile_arch = ' -march=z196 '
     link_arch    = ''
