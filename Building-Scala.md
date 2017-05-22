@@ -64,16 +64,12 @@ _**General Notes:**_
 
 * On Ubuntu (16.04, 16.10)
 
-     ```shell  
+     * With Open JDK 
+	 
+	 ```shell  
       sudo apt-get update
-      sudo apt-get install wget
+      sudo apt-get install wget openjdk-8-jdk
      ```  
-     * With IBM JDK  
-      Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-     * With Open JDK  
-      `sudo apt-get install -y openjdk-8-jdk`  
-
-
 
 #### 1.2) Download and Install Scala  
 
