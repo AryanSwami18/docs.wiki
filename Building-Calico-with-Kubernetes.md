@@ -4,7 +4,7 @@ Calico enables networking and network policy in Kubernetes clusters across the c
 
 * Ubuntu 16.04
 
-_**General Notes:**_ 
+_**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
@@ -28,7 +28,7 @@ Build CNI plugins binaries `calico` and `calico-ipam`
 cd /<source_root>/calico/src/github.com/projectcalico/
 git clone https://github.com/projectcalico/cni-plugin.git
 cd cni-plugin
-git checkout v1.6.2
+git checkout v1.8.3
 make dist/calico dist/calico-ipam
 cp dist/* /opt/cni/bin
 ```
@@ -39,7 +39,7 @@ cd /<source_root>/calico/src/github.com/projectcalico/
 git clone https://github.com/containernetworking/cni.git
 cd cni
 git checkout v0.5.2
-./build.sh
+CGO_ENABLED=0 GOARCH=s390x ./build.sh -a --ldflags '-extldflags \"-static\"'
 cp bin/loopback /opt/cni/bin
 ```
 
@@ -49,7 +49,7 @@ Build `calico/kube-policy-controller` image
 cd /<source_root>/calico/src/github.com/projectcalico/
 git clone https://github.com/projectcalico/k8s-policy.git
 cd k8s-policy
-git checkout v0.5.4
+git checkout v0.6.0
 ```
 
 Make changes to `Dockerfile`
@@ -104,7 +104,7 @@ pip install simplejson
 Then build the image,
 ```
 make docker-image
-docker tag calico/kube-policy-controller quay.io/calico/kube-policy-controller:v0.5.4
+docker tag calico/kube-policy-controller quay.io/calico/kube-policy-controller:v0.6.0
 ```
 
 ### 3. Install Calico in Kubernetes environment
