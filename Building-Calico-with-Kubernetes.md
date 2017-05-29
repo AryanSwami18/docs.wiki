@@ -11,7 +11,7 @@ _**General Notes:**_
 
 ### Prerequisites
 
-  * Kubernetes  -- An existing Kubernetes cluster running Kubernetes >= v1.1. To use NetworkPolicy, Kubernetes >= v1.3.0 is required. Binaries available at [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG.md?cm_mc_uid=85338820276014919356206&cm_mc_sid_50200000=1493036648&cm_mc_sid_52640000=1493036648)
+  * Kubernetes  -- An existing Kubernetes cluster running Kubernetes v1.5.
 
 ### 1. Build Calico basic components
 
@@ -126,3 +126,5 @@ The demos of the simple usage of calico with Kubernetes can be found at
 * [Simple policy demo](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/tutorials/simple-policy)
 * [Star policy demo](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/tutorials/stars-policy/)
 * [Advanced policy demo](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/tutorials/advanced-policy)
+
+So far the Simple policy demo has been verified on s390x with Kubernetes v1.5. Kubernetes v1.6 is not suggested due to an open issue at https://github.com/projectcalico/k8s-policy/issues/97. Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.
