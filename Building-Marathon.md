@@ -1,5 +1,5 @@
 # Building Marathon
-The instructions provided below specify the steps to build  [Marathon](https://github.com/mesosphere/marathon)version 1.4.3  on the IBM z Systems for following distributions:  
+The instructions provided below specify the steps to build  [Marathon](https://github.com/mesosphere/marathon) version 1.4.3  on the IBM z Systems for following distributions:  
 *	RHEL (7.1, 7.2, 7.3)  
 *	SLES (12, 12 SP1, 12 SP2)  
 *	Ubuntu (16.04, 16.10)  
