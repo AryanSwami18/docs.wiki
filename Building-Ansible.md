@@ -2,7 +2,7 @@
 
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu (16.04, 16.10) has ` 2.2.2.0`
+*    Ubuntu (16.04, 16.10) has ` 2.3.0.0`
 
 
 Latest Ubuntu builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).
@@ -16,9 +16,9 @@ _**Note:**_ Following the step `sudo apt-add-repository ppa:ansible/ansible`, ma
 			```
 			deb http://ppa.launchpad.net/ansible/ansible/ubuntu xenial main
 			```    
-			Above change is required for Ansible ppa repository to use xenial as there is no release avaialble for yakkety yet.
+			Above change is required for Ansible ppa repository to use xenial as there is no release available for yakkety yet.
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.2.2.0 on Linux on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.3.0.0 on Linux on the IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
 
@@ -33,11 +33,11 @@ _**General Notes:**_
 
 * RHEL (7.1, 7.2, 7.3)
   
-        sudo yum install -y git wget tar svn bzip2 unzip gcc python-devel make which autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl
+        sudo yum install -y git wget tar svn bzip2 unzip gcc python-devel make which autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel python-memcached systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch systemd-python.s390x patch
 
 * SLES (12, 12 SP1, 12 SP2)
 
-        sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml docker
+        sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml docker patch ncurses ncurses-devel
 
 *  For RHEL (7.1, 7.2, 7.3): To install Docker see instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.html)
 		
@@ -57,12 +57,12 @@ _**General Notes:**_
 		sudo python setup.py install
 		
 		
-#### 1.3) Clone the latest stable Ansible 2.2.2.0 GitHub source tree:
+#### 1.3) Clone the latest stable Ansible 2.3.0.0 GitHub source tree:
 
         cd /<source_root>/
         git clone https://github.com/ansible/ansible.git
         cd /<source_root>/ansible
-        git checkout v2.2.2.0-1
+        git checkout v2.3.0.0-1
 
 #### 1.4) Setup the environment and get Ansible modules:
 
@@ -74,7 +74,7 @@ _**General Notes:**_
 
 * RHEL (7.1, 7.2, 7.3)
   
-        sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto boto3 botocore
+        sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis
 
 * On SLES (12, 12 SP1, 12 SP2)
 
@@ -85,7 +85,8 @@ _**General Notes:**_
 		sudo python setup.py install
 		cd /<source_root>/ansible
 		sudo python -m pip install -U pip (For SLES 12)
-		sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pycrypto boto3 botocore
+		sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs pycrypto boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached
+
     
 ## Step 2: Installation
 
@@ -95,12 +96,19 @@ _**General Notes:**_
 
 ## Step 3: Testing (Optional)
 
-#### 3.1) Install test pre-requisites
-
-        cd /<source_root>/ansible
-        sudo pip install -r ./lib/ansible/test-requirements.txt
-    
-#### 3.2) Now run the following command in ansible/ main directory
-        
-        mkdir -p /$HOME/.ssh
+#### 3.1) Run the following command in ansible/ main directory
+                
         make tests 
+
+**Note: Following failures are observed on SLES (12 SP1, 12 SP2)**
+
+* test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_role_dirs 
+* test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_travis_yml 
+* test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_role_dirs 
+* test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_travis_yml
+
+The above failures are also observed on Intel x86 and can be ignored.
+
+
+## References
+https://github.com/ansible/ansible
