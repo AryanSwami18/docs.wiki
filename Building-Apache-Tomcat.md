@@ -12,7 +12,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 *    Ubuntu 16.04 has `8.0.32`
 *    Ubuntu 16.10 has `8.0.37`
 
-The instructions provided below specify the steps to build Apache Tomcat v8.5.13 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Apache Tomcat v8.5.15 on IBM z Systems for following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -130,7 +130,7 @@ _**General Notes:**_
 			cd /<source_root>/
 			git clone https://github.com/apache/tomcat85.git
 			cd /<source_root>/tomcat85
-			git checkout TOMCAT_8_5_13
+			git checkout TOMCAT_8_5_15
 		
 * Create build properties file
 
