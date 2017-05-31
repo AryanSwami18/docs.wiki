@@ -3,8 +3,12 @@
 Below versions of Maven are available in respective distributions at the time of this recipe creation:
 
 *    Ubuntu 16.04 has `3.3.9`
+*    Ubuntu 16.10 has `3.3.9`
 
-The instructions provided below specify the steps to build Maven version 3.3.9 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2, SLES 11 SP3/12/12 SP1.
+The instructions provided below specify the steps to build Maven version 3.5.0 on Linux on the IBM z Systems for following distributions:
+*	RHEL (6.9, 7.1, 7.2, 7.3)
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2)
+*	Ubuntu (16.04, 16.10)
 
 _**General Notes:**_
 
@@ -16,33 +20,30 @@ _**General Notes:**_
 
 1. Use the following commands to obtain dependencies
 
-    For RHEL 7.1/7.2
-
-    ```shell
-    sudo yum install ant java-1.7.1-ibm-devel tar wget
-    ```
-	
-    For RHEL 6.7
+    * RHEL (6.9, 7.1, 7.2, 7.3)     
 
     ```shell
     sudo yum install java-1.7.1-ibm-devel tar wget
     ```
 	
-    For SLES 12/12-SP1
-
+    * SLES (11 SP4, 12, 12 SP1, 12 SP2)       
+    
     ```shell
-    sudo zypper install ant java-1_7_1-ibm-devel tar wget
+    sudo zypper install java-1_7_1-ibm-devel tar wget
     ```
-	
-    For SLES 11-SP3
-
+    
+    * Ubuntu (16.04, 16.10)     
+        
     ```shell
-    sudo zypper install java-1_7_0-ibm-devel tar wget
+    sudo apt-get update
+    sudo apt-get install tar wget maven
     ```
 
-    Note: Ant is not listed for SLES 11-SP3 or RHEL 6.7 as they provide an older version of Ant than is required to build Maven. Hence for SLES 11-SP3 and RHEL 6.7, Ant is installed in a subsequent step below.
+2. Install IBM Java 8 **( For Ubuntu 16.04/16.10 Only )**
+
+    Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
   
-2. Create a temporary installation directory 
+3. Create a temporary installation directory 
 
     ```shell
     mkdir /<source_root>
@@ -50,72 +51,76 @@ _**General Notes:**_
     export WORK_DIR=`pwd`
     ```
 
-3. For **SLES 11-SP3 and RHEL 6.7** install appropriate version of Ant 
-
+4. Maven 3.0.5 or later is required to build Maven 3.5.0.**(For RHEL and SLES Only)**
+    
     ```shell
-    cd $WORK_DIR
-    wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz
-    tar -zxvf apache-ant-1.9.4-bin.tar.gz
-    export PATH=$WORK_DIR/apache-ant-1.9.4/bin:$PATH
+    cd /<source_root>/
+	wget http://www.eu.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+	tar -xvzf apache-maven-3.3.9-bin.tar.gz
+	export PATH=$PATH:/<source_root>/apache-maven-3.3.9/bin/
     ```
 	
 ### Product Build - Maven
 
 1. Set environment variables and working directory
 
-    For **RHEL 7.1/7.2 and RHEL 6.7**
+    * RHEL (6.9, 7.1, 7.2, 7.3)
   
     ```shell
     export JAVA_HOME=/usr/lib/jvm/java
     ```
   
-    For **SLES 12/12-SP1 and SLES 11-SP3**
+    * SLES (11 SP4, 12, 12 SP1, 12 SP2)
   
     ```shell
     export JAVA_HOME=/usr/lib64/jvm/java
     ```
-  
-    For **RHEL 7.1/7.2, RHEL 6.7, SLES 12/12-SP1 and SLES 11-SP3**
+    
+    * Ubuntu (16.04, 16.10)
+    
+    ```shell
+    export JAVA_HOME=<path-to-java-installation-directory>    
+    ```     
   
     ```shell
-    export M2_HOME=$WORK_DIR/maven
-    export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
+    export M3_HOME=$WORK_DIR/maven
+    export PATH=$M3_HOME/bin:$JAVA_HOME/bin:$PATH
     ```
 	
 2. Download the required Maven source code
 
     ```shell
     cd $WORK_DIR
-    wget http://apache.cs.utah.edu/maven/maven-3/3.3.9/source/apache-maven-3.3.9-src.tar.gz 
-    tar -zxvf apache-maven-3.3.9-src.tar.gz
+    wget http://apache.cs.utah.edu/maven/maven-3/3.5.0/source/apache-maven-3.5.0-src.tar.gz
+    tar -zxvf apache-maven-3.5.0-src.tar.gz
     ```
 	
-3. Build Maven (using Ant)
+3. Build Maven (Using existing maven)
 
     ```shell
-    cd $WORK_DIR/apache-maven-3.3.9
-    ant
+    cd $WORK_DIR/apache-maven-3.5.0
+    mvn -DdistributionTargetDir="$M3_HOME" clean install
     ```
-    On completion of a successful build, a "BUILD SUCCESSFUL" message is output by Ant.
+    On completion of a successful build, a "BUILD SUCCESS" message is shown.
   
     Tests are run as part of the build and should all pass. Test reports can be found under:    
-    `$WORK_DIR/apache-maven-3.3.9/maven-compat/target/surefire-reports`
+    `$WORK_DIR/apache-maven-3.5.0/<module>/target/surefire-reports`
 
 
 4. Verify the build
 
     The following commands should display the version of Maven that has been built and output usage information.
 
-    ```shell
+    ```shell    
     mvn --version
     mvn --help
     ```
 
 5. Install Maven
 
-    The above build creates a Maven installation at $M2_HOME i.e. `$WORK_DIR/maven`. This may then be moved to an alternative location as desired.
+    The above build creates a Maven installation at $M3_HOME i.e. `$WORK_DIR/maven`. This may then be moved to an alternative location as desired.
   
-    If the installation is moved then M2_HOME and PATH variables will need to be updated accordingly.
+    If the installation is moved then M3_HOME and PATH variables will need to be updated accordingly.
 
     The installation may be verified by running the same commands that were used to verify the build (in the previous step).
 	
@@ -124,14 +129,6 @@ _**General Notes:**_
 
     Once you have a copy of the Maven installation outside $WORK_DIR then $WORK_DIR may be deleted.
   
-#### Known Issues:
-* Based on speed of your processor build time may vary. By default *timeout* is set to "600000"ms in build.xml. Due to this you may face timeout issue. You can solve it by editing timeout to required value.
-
-* If you get an OutofMemoryError during bootstrap, try setting environment variable ANT_OPTS to provide more memory, e.g.
-
-  ```shell
-  export ANT_OPTS="-Xmx1024m -Xms1024m"
-  ```
 
 
 ### References:
