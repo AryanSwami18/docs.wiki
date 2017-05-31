@@ -1,7 +1,7 @@
 ### Building Apache Geode
 
-The instructions provided below specify the steps to build Apache Geode 1.1.0 on the IBM z Systems for following distributions:  
-*	RHEL (6.8, 7.1, 7.2, 7.3)  
+The instructions provided below specify the steps to build Apache Geode 1.1.1 on the IBM z Systems for following distributions:  
+*	RHEL (6.9, 7.1, 7.2, 7.3)  
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
 *	Ubuntu (16.04, 16.10)  
 
@@ -12,7 +12,7 @@ _**General Notes:**_
 
 #### 1) Install dependencies  
 
-  * RHEL 6.8
+  * RHEL 6.9
   
 	With IBM SDK:
 		
@@ -112,7 +112,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/apache/incubator-geode.git
   cd /<source_root>/incubator-geode/
-  git checkout rel/v1.1.0
+  git checkout rel/v1.1.1
   ```
 
 #### 4) Edit the following files (For IBM SDK only)
@@ -165,7 +165,7 @@ org.gradle.jvmargs = -Xmx2048m
 _**Notes:**_
   * _With IBM SDK, there are few test case failures which are also observed on Intel x86 VM when built using IBM SDK. These failures can be ignored._  
   * _With Open JDK, there are few test case failures related to `CompressedOOPsObjectSize` flag which can be ignored as the basic functionality is not impacted._  
-  * _Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.1.0/README.md) to know more about how to start a locator and server. In case of "gfsh: command not found" error, set below path to PATH variable:_ 
+  * _Click [here](https://github.com/apache/incubator-geode/blob/rel/v1.1.1/README.md) to know more about how to start a locator and server. In case of "gfsh: command not found" error, set below path to PATH variable:_ 
 
   ```
   export PATH=$PATH:/<source_root>/incubator-geode/geode-assembly/build/install/apache-geode/bin
