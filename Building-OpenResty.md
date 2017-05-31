@@ -1,7 +1,7 @@
 # Building OpenResty 
 
-The instructions provided below specify the steps to build OpenResty 1.11.2.2 on IBM z Systems for following distibutions:
-* RHEL (6.8, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build OpenResty 1.11.2.3 on IBM z Systems for following distibutions:
+* RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10) 
 
@@ -18,7 +18,7 @@ _**General Notes:**_
 ### Step 1: Install the dependencies
 
 
-  * RHEL 6.8
+  * RHEL 6.9
 
    
 	```
@@ -133,28 +133,57 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
   cd /<source_root>
   git clone https://github.com/openresty/openresty.git
   cd openresty
-  git checkout v1.11.2.2
+  git checkout v1.11.2.3
   ```
+  
+### Step 3: Comment out the below lines in file `/<source_root>/openresty/util/configure` 
+    
+   ```bash
 
-### Step 3: Build and install OpenResty 
+   # {
+            # check -msse4.2
+   #        my ($out, $cfile) = tempfile("resty-config-XXXXXX",
+   #                                      SUFFIX => '.c', TMPDIR => 1,
+   #                                      UNLINK => 1);
+
+   #        print $out "int main(void) { return 0; }";
+   #        close $out;
+
+   #        my $ofile = tmpnam();
+   #        my $comp = ($cc || 'cc');
+
+   #        if (system("$comp -o $ofile -msse4.2 -c $cfile") == 0 && -s $ofile) {
+   #            print "INFO: found -msse4.2 in $comp.\n";
+   #            $luajit_xcflags .= " -msse4.2";
+   #            unlink $ofile;
+
+   #        } else {
+   #            print "WARNING: -msse4.2 not supported in $comp.\n";
+   #        }
+   #    }
+
+   ```
+   _**Note:** -msse4.2 compilation option is not supported on s390x._
+   
+### Step 4: Build and install OpenResty 
   ```bash
   cd /<source_root>/openresty    
   make	
-  rm -rf /<source_root>/openresty/openresty-1.11.2.2/bundle/LuaJIT-2.1-20161104/
-  cp -r /<source_root>/LuaJIT /<source_root>/openresty/openresty-1.11.2.2/bundle/LuaJIT-2.1-20161104/
-  cd /<source_root>/openresty/openresty-1.11.2.2
+  rm -rf /<source_root>/openresty/openresty-1.11.2.3/bundle/LuaJIT-2.1-20170405/
+  cp -r /<source_root>/LuaJIT /<source_root>/openresty/openresty-1.11.2.3/bundle/LuaJIT-2.1-20170405/
+  cd /<source_root>/openresty/openresty-1.11.2.3
   ./configure --without-http_redis2_module --with-http_iconv_module --with-http_postgres_module  -j2 
   make -j2 
   sudo make install
   ```
     
-### Step 4: Configure Nginx module
+### Step 5: Configure Nginx module
   ```bash
-  cd /<source_root>/openresty/openresty-1.11.2.2/build/nginx-1.11.2
+  cd /<source_root>/openresty/openresty-1.11.2.3/build/nginx-1.11.2
   ./configure && make && sudo make install
   ```
 
-### Step 5: Install cpan modules
+### Step 6: Install cpan modules
   ```bash
   sudo cpan Cwd IPC::Run3 Test::Base Test::LongString
   ```
@@ -162,7 +191,7 @@ _**Notes:**_
 
   _1. For options prompted please select the default option._	
   
-  _2. In RHEL 6.8 or SLES 11 SP4, if you get the error `sudo: cpan: command not found` , use the absolute path for cpan._
+  _2. In RHEL 6.9 or SLES 11 SP4, if you get the error `sudo: cpan: command not found` , use the absolute path for cpan._
 
   _3. If you get the warning `perl: warning: Setting locale failed.` , set LANG environment variable._
 	  
@@ -171,12 +200,12 @@ _**Notes:**_
 
 
 
-### Step 6: Edit file `/<source_root>/openresty/t/sanity.t`
+### Step 7: Edit file `/<source_root>/openresty/t/sanity.t`
 
  * Ubuntu (16.04, 16.10)
 
   ```diff
-@@ -1936,8 +1936,8 @@
+@@ -1638,8 +1638,8 @@ clean:
  platform: linux (linux)
  cp -rp bundle/ build
  cd build
@@ -184,15 +213,15 @@ _**Notes:**_
 -export LIBPQ_INC='/usr/include'
 +export LIBPQ_LIB='/usr/lib/s390x-linux-gnu'
 +export LIBPQ_INC='/usr/include/postgresql'
- cd lua-5.1.5
- gmake linux
- gmake install INSTALL_TOP=$OPENRESTY_BUILD_DIR/lua-root//usr/local/openresty/lua/
-@@ -1965,7 +1965,7 @@
+ cd LuaJIT-2.1-20170405
+ INFO: found -msse4.2 in cc.
+ gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
+@@ -1668,7 +1668,7 @@ sh ./configure --prefix=/usr/local/openresty/nginx \
    --add-module=../redis-nginx-module-0.3.7 \
    --add-module=../rds-json-nginx-module-0.14 \
    --add-module=../rds-csv-nginx-module-0.07 \
--  --with-ld-opt='-Wl,-rpath,/usr/lib64' \
-+  --with-ld-opt='-Wl,-rpath,/usr/lib/s390x-linux-gnu' \
+-  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
++  --with-ld-opt='-Wl,-rpath,/usr/lib/s390x-linux-gnu:/usr/local/openresty/luajit/lib' \
    --with-http_ssl_module
  cd ../..
  Type the following commands to build and install:
@@ -202,7 +231,7 @@ _**Notes:**_
  
   ```diff
 
-@@ -1936,8 +1938,8 @@
+@@ -1638,8 +1638,8 @@ clean:
  platform: linux (linux)
  cp -rp bundle/ build
  cd build
@@ -210,15 +239,15 @@ _**Notes:**_
 -export LIBPQ_INC='/usr/include'
 +export LIBPQ_LIB='/usr/local/pgsql/lib'
 +export LIBPQ_INC='/usr/local/pgsql/include'
- cd lua-5.1.5
- gmake linux
- gmake install INSTALL_TOP=$OPENRESTY_BUILD_DIR/lua-root//usr/local/openresty/lua/
-@@ -1965,7 +1967,7 @@
+ cd LuaJIT-2.1-20170405
+ INFO: found -msse4.2 in cc.
+ gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
+@@ -1668,7 +1668,7 @@ sh ./configure --prefix=/usr/local/openresty/nginx \
    --add-module=../redis-nginx-module-0.3.7 \
    --add-module=../rds-json-nginx-module-0.14 \
    --add-module=../rds-csv-nginx-module-0.07 \
--  --with-ld-opt='-Wl,-rpath,/usr/lib64' \
-+  --with-ld-opt='-Wl,-rpath,/usr/local/pgsql/lib' \
+-  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
++  --with-ld-opt='-Wl,-rpath,/usr/local/pgsql/lib:/usr/local/openresty/luajit/lib' \
    --with-http_ssl_module
  cd ../..
  Type the following commands to build and install:
@@ -229,7 +258,7 @@ _**Notes:**_
  
   ```diff
   
-@@ -1936,8 +1936,8 @@
+@@ -1638,8 +1638,8 @@ clean:
  platform: linux (linux)
  cp -rp bundle/ build
  cd build
@@ -237,15 +266,15 @@ _**Notes:**_
 -export LIBPQ_INC='/usr/include'
 +export LIBPQ_LIB='/usr/lib/postgresql93/lib64'
 +export LIBPQ_INC='/usr/include/pgsql'
- cd lua-5.1.5
- gmake linux
- gmake install INSTALL_TOP=$OPENRESTY_BUILD_DIR/lua-root//usr/local/openresty/lua/
-@@ -1965,7 +1965,7 @@
+ cd LuaJIT-2.1-20170405
+ INFO: found -msse4.2 in cc.
+ gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
+@@ -1668,7 +1668,7 @@ sh ./configure --prefix=/usr/local/openresty/nginx \
    --add-module=../redis-nginx-module-0.3.7 \
    --add-module=../rds-json-nginx-module-0.14 \
    --add-module=../rds-csv-nginx-module-0.07 \
--  --with-ld-opt='-Wl,-rpath,/usr/lib64' \
-+  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql93/lib64' \
+-  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
++  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql93/lib64:/usr/local/openresty/luajit/lib' \
    --with-http_ssl_module
  cd ../..
  Type the following commands to build and install:
@@ -257,7 +286,7 @@ _**Notes:**_
  
   ```diff
   
-  @@ -1936,8 +1936,8 @@
+@@ -1638,8 +1638,8 @@ clean:
  platform: linux (linux)
  cp -rp bundle/ build
  cd build
@@ -265,19 +294,27 @@ _**Notes:**_
 -export LIBPQ_INC='/usr/include'
 +export LIBPQ_LIB='/usr/lib/postgresql94/lib64'
 +export LIBPQ_INC='/usr/include/pgsql'
- cd lua-5.1.5
- gmake linux
- gmake install INSTALL_TOP=$OPENRESTY_BUILD_DIR/lua-root//usr/local/openresty/lua/
-@@ -1965,7 +1965,7 @@
+ cd LuaJIT-2.1-20170405
+ INFO: found -msse4.2 in cc.
+ gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
+@@ -1668,7 +1668,7 @@ sh ./configure --prefix=/usr/local/openresty/nginx \
    --add-module=../redis-nginx-module-0.3.7 \
    --add-module=../rds-json-nginx-module-0.14 \
    --add-module=../rds-csv-nginx-module-0.07 \
--  --with-ld-opt='-Wl,-rpath,/usr/lib64' \
-+  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql94/lib64' \
+-  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
++  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql94/lib64:/usr/local/openresty/luajit/lib' \
    --with-http_ssl_module
  cd ../..
  Type the following commands to build and install:
 
+ ```
+ * All Distributions
+ ```bash
+ sed -i "/INFO: found -msse4.2 in cc./d" /<source_root>/openresty/t/sanity.t
+ sed -i "/WARNING: -msse4.2/d" /<source_root>/openresty/t/sanity.t
+ sed -i "s/ XCFLAGS='-msse4.2'//g" /<source_root>/openresty/t/sanity.t
+ sed -i "/configure line 641/d" /<source_root>/openresty/t/sanity.t
+ sed -i "s/ -msse4.2//g" /<source_root>/openresty/t/sanity.t
  ```
 
 ### Step 7: Run test cases (Optional)
