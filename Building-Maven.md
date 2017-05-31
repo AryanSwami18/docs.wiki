@@ -133,6 +133,6 @@ _**General Notes:**_
 
 ### References:
 
-http://maven.apache.org/ - The Maven website
+http://maven.apache.org/
 
-http://maven.apache.org/guides/development/guide-building-maven.html - Further information on building ANTLR using Maven
+http://maven.apache.org/guides/development/guide-building-maven.html
