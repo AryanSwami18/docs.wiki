@@ -1,19 +1,12 @@
-<!---PACKAGE:XMLSec--->
-<!---DISTRO:SLES 12.x:1.2.x--->
-<!---DISTRO:SLES 11.x:1.2.x--->
-<!---DISTRO:RHEL 7.x:1.2.x--->
-<!---DISTRO:RHEL 6.x:1.2.x--->
-<!---DISTRO:Ubuntu 16.x:Distro, 1.2.x--->
-
 # Building XMLSec
 
 Below versions of XMLSec are available in respective distributions:
 
-*    RHEL 6.8           has `1.2.20`
+*    RHEL 6.9           has `1.2.20`
 *    RHEL 7.1/7.2/7.3   has `1.2.20`
 *    Ubuntu 16.04/16.10 has `1.2.20`
 
-The instructions provided below specify the steps to build XMLSec 1.2.23 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build XMLSec 1.2.24 on IBM z Systems for RHEL 6.9/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
 
 _**General Notes:**_ 
 
@@ -27,82 +20,93 @@ _**General Notes:**_
 
 1. Use the following commands to obtain dependencies
 
-  RHEL 6.8
-  
-  ```shell
-  sudo yum install tar git make libtool libxslt-devel libtool-ltdl-devel
-  ```
+    RHEL 6.9  
+    ```shell
+    sudo yum install tar wget git make libtool libtool-ltdl-devel python-devel libgcrypt-devel
+    ```
 
-  RHEL 7.1/7.2/7.3
+    RHEL 7.1/7.2/7.3  
+    ```shell
+    sudo yum install git make libtool libxslt-devel libtool-ltdl-devel
+    ```
+    
+    SLES 11-SP4 
+    ```shell
+    sudo zypper install tar pkg-config autoconf automake git-core gcc make libtool libxslt-devel awk
+    ```
   
-  ```shell
-  sudo yum install git make libtool libxslt-devel libtool-ltdl-devel
-  ```
-  SLES 11-SP4
-  
-  ```shell
-  sudo zypper install tar pkg-config autoconf automake git-core gcc make libtool libxslt-devel awk
-  ```
-  
-  SLES 12/12-SP1/12-SP2
-  
-  ```shell
-  sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel
-  ```
+    SLES 12/12-SP1/12-SP2
+    ```shell
+    sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel
+    ```
 
-  Ubuntu 16.04/16.10
-  
-  ```shell
-  sudo apt-get update
-  sudo apt-get install git make libtool libtool-bin libxslt1-dev autoconf libxmlsec1-dev
-  ```
+    Ubuntu 16.04/16.10
+    ```shell
+    sudo apt-get update
+    sudo apt-get install git make libtool libtool-bin libxslt1-dev autoconf libxmlsec1-dev
+    ```
 
+2. Higher versions of libraries 'libxml2' and 'libxslt' are required. Hence, build them from source **(For RHEL 6.9 Only)** 
+
+    ```shell
+    cd /<source_root>/
+    wget http://xmlsoft.org/sources/libxml2-2.9.4.tar.gz
+    tar xzvf libxml2-2.9.4.tar.gz
+    cd libxml2-2.9.4
+    ./configure && make && sudo make install
+  
+    cd /<source_root>/
+    wget http://xmlsoft.org/sources/libxslt-1.1.29.tar.gz
+    tar zxvf libxslt-1.1.29.tar.gz
+    cd libxslt-1.1.29
+    ./configure && make && sudo make install
+    ```
+    
 ### Product Build - XMLSec
 
-1. Create a working directory with write permission to use as an installation workspace (Referred to as `/<source_root>/` from this point on)
+1. Download XMLSec source code
 
-  ```shell
-	mkdir /source_root/
-	cd /source_root/
-  ```
-
-2. Download XMLSec source code
-
-  ```shell
-    cd /<source_root>/
-    git clone https://github.com/lsh123/xmlsec.git
-    cd xmlsec
-    git checkout xmlsec-1_2_23
-  ```
+    ```shell
+        cd /<source_root>/
+        git clone https://github.com/lsh123/xmlsec.git
+        cd xmlsec
+        git checkout xmlsec-1_2_24
+    ```
   
-3. Generate and then run the configuration
+2. Generate and then run the configuration
 
-  ```shell
-    ./autogen.sh
-  ```
+    RHEL 6.9:
   
-4. Build and (_optionally_) test
-
-  ```shell
-    make
-  ```
-
-5. Install XMLSec and verify the installation
-
-  ```shell
-    sudo make install
-    make check
-  ```
+        ./autogen.sh --with-libxml=/usr/local/lib/ --with-libxslt=/usr/local/lib/
   
-  _**Note:**_ If the following error is shown, set the environment variable "LD_LIBRARY_PATH" to path of XMLSec binaries e.g. `export LD_LIBRARY_PATH=/usr/local/lib`
+    RHEL 7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10:
+  
+        ./autogen.sh
 
-  ```shell
-    xmlsec1: error while loading shared libraries: libxmlsec1.so.1: cannot open shared object file: No such file or directory
-  ```
-  or
-  ```shell
-    xmlsec1: symbol lookup error: xmlsec1: undefined symbol: xmlSecGetDefaultCrypto
-  ```
+  
+3. Build and (_optionally_) test
+
+    ```shell
+        make
+        make check
+    ```
+
+4. Install XMLSec and verify the installation
+
+    ```shell
+        sudo make install
+        xmlsec1 --version
+    ```
+  
+    _**Note:**_ If the following error is shown, set the environment variable "LD_LIBRARY_PATH" to path of XMLSec binaries e.g. `export LD_LIBRARY_PATH=/usr/local/lib`
+
+    ```shell
+        xmlsec1: error while loading shared libraries: libxmlsec1.so.1: cannot open shared object file: No such file or directory
+    ```
+    or
+    ```shell
+        xmlsec1: symbol lookup error: xmlsec1: undefined symbol: xmlSecGetDefaultCrypto
+    ```
   
 # References  
   https://github.com/GNOME/xmlsec
