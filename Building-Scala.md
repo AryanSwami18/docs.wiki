@@ -5,9 +5,9 @@ Below versions of Scala are available in respective distributions at the time of
 *    Ubuntu 16.04 has `2.11.6`
 *    Ubuntu 16.10 has `2.11.8`
 
-The instructions provided below specify the steps to build Scala version 2.12.1 on the IBM z Systems for
-* RHEL (6.8,7.1,7.2,7.3)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2) 
+The instructions provided below specify the steps to build Scala version 2.12.2 on the IBM z Systems for
+* RHEL (7.1, 7.2, 7.3)
+* SLES (12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10) 
 
 _**General Notes:**_ 	
@@ -24,62 +24,35 @@ _**General Notes:**_
 
 #### 1.1) Install the dependencies
 
-  * RHEL 6.8  
-
-     ```shell  
-     sudo yum install wget  
-     ```  
-     * With IBM JDK  
-      Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-
 
   * RHEL (7.1, 7.2, 7.3) 
 
      ```shell  
-     sudo yum install wget  
-     ```  
-     * With IBM JDK  
-      Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-     * With Open JDK  
-      `sudo yum install java-1.8.0-openjdk-devel.s390x`
+     sudo yum install -y wget java-1.8.0-openjdk-devel.s390x
+	 ```
   
-
-  * On SLES (11 SP4, 12) 
-
-     ```shell  
-     sudo zypper install wget  
-     ```  
-     * With IBM JDK  
-      Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-    
-* On SLES (12 SP1, 12 SP2) 
+  * SLES (12 SP1, 12 SP2) 
 
      ```shell  
-     sudo zypper install wget  
+     sudo zypper install -y wget java-1_8_0-openjdk-devel	 
      ```  
-     * With IBM JDK  
-      Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-     * With Open JDK  
-      `sudo zypper install -y java-1_8_0-openjdk-devel`  
-
-* On Ubuntu (16.04, 16.10)
-
-     * With Open JDK 
 	 
-	 ```shell  
+  * Ubuntu (16.04, 16.10)
+
+     ```shell  
       sudo apt-get update
-      sudo apt-get install wget openjdk-8-jdk
+      sudo apt-get install -y wget openjdk-8-jdk
      ```  
 
 #### 1.2) Download and Install Scala  
 
-* On RHEL (6.8, 7.1, 7.2, 7.3) & SLES (11 SP4, 12, 12 SP1 12 SP2)
+* On RHEL (7.1, 7.2, 7.3) & SLES (12 SP1 12 SP2)
 
      ```shell  
       mkdir /<source_root>/
       cd /<source_root>/
-      wget http://www.scala-lang.org/files/archive/scala-2.12.1.rpm
-      sudo rpm -ivh scala-2.12.1.rpm
+      wget http://www.scala-lang.org/files/archive/scala-2.12.2.rpm
+      sudo rpm -ivh scala-2.12.2.rpm
      ```  
 
 * On Ubuntu (16.04, 16.10)
@@ -87,8 +60,8 @@ _**General Notes:**_
     ```shell  
      mkdir /<source_root>/
      cd /<source_root>/
-     wget http://www.scala-lang.org/files/archive/scala-2.12.1.deb
-     sudo dpkg -i scala-2.12.1.deb
+     wget http://www.scala-lang.org/files/archive/scala-2.12.2.deb
+     sudo dpkg -i scala-2.12.2.deb
     ```  
 
   Check scala version by using the following command
@@ -97,7 +70,7 @@ _**General Notes:**_
 	```
 	The output of scala should be
 	```shell
-	Scala code runner version 2.12.1 -- Copyright 2002-2016, LAMP/EPFL
+	Scala code runner version 2.12.2 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
 	```
 	Check scala compiler version by using following command
 	```shell
@@ -105,7 +78,7 @@ _**General Notes:**_
 	```
 	The output of scala compiler version should be 
 	```shell
-	Scala compiler version 2.12.1 -- Copyright 2002-2016, LAMP/EPFL
+	Scala compiler version 2.12.2 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
 	```  
 
 ## Step 2: [Optional] Testing Scala Sample Program
