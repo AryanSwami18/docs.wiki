@@ -1,7 +1,7 @@
 # Building etcd
 
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version v3.1.5 on Linux on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version v3.1.7 on Linux on the IBM z Systems for following distributions:
 
 
 *	RHEL (7.1, 7.2, 7.3)  
@@ -33,9 +33,9 @@ _**General Notes:**_
     sudo apt-get install git curl wget tar gcc
     ```
 
-2. Install Go 1.7 - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
+2. Install Go 1.8 - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
   
-3. Get etcd v3.1.5 source code from github
+3. Get etcd v3.1.7 source code from github
 
     ```shell
     cd /<source_root>/
@@ -43,12 +43,14 @@ _**General Notes:**_
     cd /<source_root>/src/github.com/coreos
     git clone https://github.com/coreos/etcd
     cd etcd
-    git checkout v3.1.5
+    git checkout v3.1.7
     ```
-3. Set GOPATH
+3. Set GOPATH and ETCD_DATA_DIR
    
     ```shell
 	export GOPATH=/<source_root>/
+	mkdir -p /<source_root>/etcd_temp
+	export ETCD_DATA_DIR=/<source_root>/etcd_temp
 	```
     
 4. Check go version
