@@ -32,10 +32,10 @@ _**General Notes:**_
    
 * SLES 11 SP4
    ```
-     sudo zypper install autoconf automake bzip2 cmake cyrus-sasl-devel flex freetype2-devel gawk gcc gcc-c++ gdbm-devel git gmp-devel groff libbz2-devel libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel make pkg-config pcre-devel readline-devel tar unixODBC-devel vim wget xorg-x11-libXpm-devel xz zlib-devel
+     sudo zypper install autoconf automake bzip2 cyrus-sasl-devel flex freetype2-devel gawk gcc gcc-c++ gdbm-devel git gmp-devel groff libbz2-devel libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel make pkg-config pcre-devel readline-devel tar unixODBC-devel vim wget xorg-x11-libXpm-devel xz zlib-devel network-autoconfig sysconfig
     ```
    
-* SLES (SLES 12, 12 SP1, 12 SP2)
+* SLES (12, 12 SP1, 12 SP2)
    ```
      sudo zypper install autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config postgresql94-devel readline-devel unixODBC-devel vim wget
     ```
@@ -69,6 +69,17 @@ _**General Notes:**_
 		./configure --prefix=/usr/local && make
 		sudo make install
    		```
+		
+	* CMake 3.7.2 
+   		
+   		```
+   		cd /<source_root>
+		wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
+		tar xzf cmake-3.7.2.tar.gz
+		cd cmake-3.7.2
+		./configure --prefix=/usr/local
+		make && sudo make install
+		```	
    	
    	* Openssl-fips 2.0.13
    		
@@ -105,13 +116,14 @@ _**General Notes:**_
 		sudo make install
    		```
    	
-   	* Curl 7.37.1
+   	* Curl 7.52.1
    		
    		```
    		cd /<source_root> 
-		wget https://curl.haxx.se/download/curl-7.37.1.tar.gz
-		tar zxf curl-7.37.1.tar.gz
-		cd curl-7.37.1
+		git clone https://github.com/curl/curl.git
+		cd curl
+		git checkout curl-7_52_1
+		./buildconf 
 		./configure --prefix=/usr/local --with-ssl
 		make && sudo make install
    		```
@@ -288,7 +300,12 @@ git checkout tags/php-7.1.2
    	* SLES 11 SP4
    	
    		```
-   		sudo zypper install libmcrypt-devel
+		cd /<source_root>
+   		wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz
+   		tar -xzvf libmcrypt-2.5.8.tar.gz
+   		cd libmcrypt-2.5.8
+   		./configure
+   		make && sudo make install
    		```
    	
    	* SLES (12, 12-SP1, 12-SP2)
