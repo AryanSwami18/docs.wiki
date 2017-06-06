@@ -2,7 +2,7 @@
 
 Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on z Systems for following distribution:
 
-*    RHEL (7.1, 7.2, 7.3)  
+*    RHEL (7.1, 7.2, 7.3) 
 *    Ubuntu (16.04, 16.10)
 *    SLES 12 SP2
 
@@ -113,7 +113,7 @@ docker tag calico/kube-policy-controller quay.io/calico/kube-policy-controller:v
 ### 3. Install Calico in Kubernetes environment
 Once you have all necessary components built on z systems, you can
 
-1. Configure and run your Kubernetes following [here](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/installation/integration#configuring-kubernetes)
+1. Configure and run your Kubernetes following [here](http://docs.projectcalico.org/v2.2/getting-started/kubernetes/installation/integration#configuring-kubernetes)
 
 2. Run `calico/node` by
 ```
@@ -121,13 +121,13 @@ sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run
 ```
 This assumes you already have `calicoctl` built from the [basic calico building instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico) and its location is in your `PATH` environment variable.
 
-3. Install the calico policy controller following [here](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/installation/integration#installing-the-calico-network-policy-controller)
+3. Install the calico policy controller following [here](http://docs.projectcalico.org/v2.2/getting-started/kubernetes/installation/integration#installing-the-calico-network-policy-controller)
 
 ### 4. Usage samples
 The demos of the simple usage of calico with Kubernetes can be found at
 
-* [Simple policy demo](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/tutorials/simple-policy)
-* [Star policy demo](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/tutorials/stars-policy/)
-* [Advanced policy demo](http://docs.projectcalico.org/v2.1/getting-started/kubernetes/tutorials/advanced-policy)
+* [Simple policy demo](http://docs.projectcalico.org/v2.2/getting-started/kubernetes/tutorials/simple-policy)
+* [Star policy demo](http://docs.projectcalico.org/v2.2/getting-started/kubernetes/tutorials/stars-policy/)
+* [Advanced policy demo](http://docs.projectcalico.org/v2.2/getting-started/kubernetes/tutorials/advanced-policy)
 
 So far the Simple policy demo has been verified on s390x with Kubernetes v1.5. Kubernetes v1.6 is not suggested due to an open issue at https://github.com/projectcalico/k8s-policy/issues/97. Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.
