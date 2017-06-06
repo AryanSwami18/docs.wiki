@@ -3,8 +3,8 @@
 Calico implements a Docker network plugin that can be used to provide routing and advanced network policy for Docker containers.
 
 
-* Ubuntu 16.04
-* RHEL 7.2
+*    RHEL (7.1, 7.2, 7.3)  
+*    Ubuntu (16.04, 16.10)
 
 
 ### 1. Build Calico basic components
