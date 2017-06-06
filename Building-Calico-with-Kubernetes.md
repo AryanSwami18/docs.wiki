@@ -2,7 +2,9 @@
 
 Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on z Systems for following distribution:
 
-* Ubuntu 16.04
+*    RHEL (7.1, 7.2, 7.3)  
+*    Ubuntu (16.04, 16.10)
+*    SLES 12 SP2
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,6 +31,7 @@ cd /<source_root>/calico/src/github.com/projectcalico/
 git clone https://github.com/projectcalico/cni-plugin.git
 cd cni-plugin
 git checkout v1.8.3
+glide install -strip-vendor
 make dist/calico dist/calico-ipam
 cp dist/* /opt/cni/bin
 ```
