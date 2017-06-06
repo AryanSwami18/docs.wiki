@@ -2,11 +2,12 @@
 
 The instructions specify the steps to build `Calico` version [v2.2.1](http://docs.projectcalico.org/v2.2/releases/) on Linux on IBM z Systems for following distributions:
 
-*    RHEL 7.2 
-*    Ubuntu 16.04
+*    RHEL (7.1, 7.2, 7.3)  
+*    Ubuntu (16.04, 16.10)
+*    SLES 12 SP2
 
 
-_**General Notes:**_ 
+_**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
@@ -19,13 +20,16 @@ _**General Notes:**_
 ### Building Calico
 ### 1. Install the system dependencies
 
-   * For RHEL 7.2
+   * RHEL (7.1, 7.2, 7.3)
 ```shell
    sudo yum install curl git wget tar gcc glibc-static.s390x make
 ```
+  * SLES 12 SP2
+```shell
+   sudo zypper install curl git wget tar gcc glibc-static.s390x make
+```
 
-
-   * For Ubuntu 16.04
+   * Ubuntu (16.04, 16.10)
 ```shell
    sudo apt-get update
    sudo apt-get install git curl tar gcc wget make
@@ -429,7 +433,7 @@ Modify `calico_node/filesystem/etc/service/available/confd/run`
 +    exec confd -confdir=/etc/calico/confd -interval=5 -watch  --log-level=debug \
             $ETCD_ENDPOINTS_CONFD -client-key=${ETCD_KEY_FILE} \
             -client-cert=${ETCD_CERT_FILE} -client-ca-keys=${ETCD_CA_CERT_FILE}
- fi
+fi
 
 ```
 
@@ -468,7 +472,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 #### 4. 1 [Calico with Docker](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Docker)
 #### 4. 2 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-
+#### 4. 3 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
 
 
 
