@@ -190,46 +190,60 @@ depot-tools requires a later version of git than that which is available through
     git --version
     ```
 
-#### 1.7) Build Gcc 4.8.2 directly **(For RHEL 6.9 and SLES 11 SP4)**
+#### 1.7) Install GCC >= 4.8.2 **(For RHEL 6.9 and SLES 11 SP4)**
 
 _**Note:** The gcc version available on the RHEL 6.9 and SLES 11 SP4 package repositories is a lower version. It needs to be at least at version 4.8.2, so build and install gcc yourself by following these steps._
-	  
-  * Download and extract gcc
+  
+  * RHEL 6.9	  
+    * Download and extract gcc
 		
-    ```shell
-    cd /<source_root>/
-    wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-    bunzip2 gcc-4.8.2.tar.bz2
-    tar xvf gcc-4.8.2.tar
-    cd gcc-4.8.2/
-    ```
-  * Automatically download all missing prerequisites
+      ```shell
+      cd /<source_root>/
+      wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
+      bunzip2 gcc-4.8.2.tar.bz2
+      tar xvf gcc-4.8.2.tar
+      cd gcc-4.8.2/
+      ```
+  
+    * Automatically download all missing prerequisites
 
-    ```shell
-    ./contrib/download_prerequisites
-    ```
-  * Create a build directory and configure gcc to build
+      ```shell
+      ./contrib/download_prerequisites
+       ```
+    
+    * Create a build directory and configure gcc to build
 
-    ```shell
-    cd /<source_root>/
-    mkdir gccbuild
-    cd gccbuild/
-    ../gcc-4.8.2/configure --prefix=$HOME/install/gcc-4.8.2 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
-    ```
-   _**Note:** You can change the `--prefix=$HOME/install/gcc-4.8.2` directory to be a different installation location if you prefer, however please note the path entry will need changing later_
+      ```shell
+      cd /<source_root>/
+      mkdir gccbuild
+      cd gccbuild/
+      ../gcc-4.8.2/configure --prefix=$HOME/install/gcc-4.8.2 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
+      ```
+      _**Note:** You can change the `--prefix=$HOME/install/gcc-4.8.2` directory to be a different installation location if you prefer, however please note the path entry will need changing later_
 
-  * Build and install gcc
+    * Build and install gcc
 
-    ```shell
-    make
-    sudo make install
-    ```
-  * Update the path to match the new gcc version
+      ```shell
+      make
+      sudo make install
+      ```
+   
+    * Update the path to match the new gcc version
 
-    ```shell
-    export PATH=$HOME/install/gcc-4.8.2/bin:$PATH
+      ```shell
+      export PATH=$HOME/install/gcc-4.8.2/bin:$PATH
+      ```
+      _**Note:** If you changed the directory in `configure`, ensure it matches above._
+	
+  * SLES 11 SP4
+
     ```
-    _**Note:** If you changed the directory in `configure`, ensure it matches above._
+    sudo zypper install -y gcc5 gcc5-c++
+    sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+    sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
+    sudo ln -s /usr/bin/g++-5 /usr/bin/g++
+    sudo ln -s /usr/bin/gcc /usr/bin/cc
+    ```
 	
 ## Step 2: Building and Installing V8
 
