@@ -2,9 +2,9 @@
 Calico is able to secure the network interfaces of the host itself with  the security policy  model.
 
 
-* RHEL 7.2
-* SLES 12 SP2
-* Ubuntu 16.04
+*    RHEL (7.1, 7.2, 7.3) 
+*    Ubuntu (16.04, 16.10)
+*    SLES 12 SP2
 
 
 ### 1. Build Calico basic components
@@ -13,7 +13,7 @@ Instructions for building the basic Calico components, which include `calicoctl`
 
 ### 2. Install the dependencies
 
-   * For RHEL 7.2
+   * For RHEL (7.1, 7.2, 7.3) 
 ```shell
    sudo yum install ipset iptables
 ```
@@ -22,7 +22,7 @@ Instructions for building the basic Calico components, which include `calicoctl`
    sudo zypper install ipset iptables
 ```
 
-   * For Ubuntu 16.04
+   * For Ubuntu (16.04, 16.10)
 ```shell
    sudo apt-get update
    sudo apt-get install ipset iptables
