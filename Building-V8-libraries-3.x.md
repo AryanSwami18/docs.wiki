@@ -27,7 +27,7 @@ _**General Notes:**_
     
     For SLES 11
     ```shell
-    sudo zypper install git subversion make gcc47-c++ tar wget
+    sudo zypper install git subversion make gcc47-c++ tar wget xz perl-libwww-perl curl
     sudo ln -s /usr/bin/gcc-4.7 /usr/bin/gcc
     sudo ln -s /usr/bin/g++-4.7 /usr/bin/g++
     sudo ln -s /usr/bin/gcc /usr/bin/cc
@@ -222,9 +222,9 @@ _**General Notes:**_
 3. Download cacert file **(For SLES11 V8 3.28 only)**  
 
     ```shell
-    wget http://curl.haxx.se/ca/cacert.pem --no-check-certificate
-    cp cacert.pem cacert.txt
-    export SSL_CERT_FILE=/<src_root>/v8z/cacert.txt
+    wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+    perl mk-ca-bundle.pl -k
+    export SSL_CERT_FILE=/<src_root>/v8/ca-bundle.crt
     ```
 
 4. Fetch source code for dependent libraries
