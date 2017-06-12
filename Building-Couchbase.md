@@ -16,7 +16,7 @@ _**General Notes:**_
 
 *	RHEL 6.9 
  
-		sudo yum install autoconf automake bzip2-devel check-devel cmake curl expat-devel flex gcc gcc-c++ gettext-devel git java-1.7.1-ibm java-1.7.1-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel openssl-devel patch perl-devel pkgconfig openssl ruby-devel snappy-devel sqlite-devel subversion tar unixODBC unixODBC-devel vim wget xz xz-devel zlib-devel
+		sudo yum install autoconf automake bzip2-devel check-devel cmake curl expat-devel gcc gcc-c++ gettext-devel git java-1.7.1-ibm java-1.7.1-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel openssl-devel patch perl-devel pkgconfig openssl ruby-devel snappy-devel sqlite-devel subversion tar unixODBC unixODBC-devel vim wget xz xz-devel zlib-devel
 
 
 *	RHEL (7.1 ,7.2, 7.3)
@@ -26,7 +26,7 @@ _**General Notes:**_
 
 *	SLES 11 SP4
 
-		sudo zypper install autoconf automake bzip2 check-devel compat curl flex gawk gcc gcc-c++ gcc-z9 gcc48-c++ git java-1_7_1-ibm-devel libaio-devel libbz2-devel libcurl-devel libevent-devel libglib-2_0-0 libopenssl-devel libtool lksctp-tools-devel make m4 ncurses-devel openssl patch pkg-config python-devel python-xml sqlite3-devel subversion tar unixODBC unixODBC-devel vim wget xz xz-devel zip zlib-devel
+		sudo zypper install autoconf automake bzip2 check-devel compat curl flex gawk gcc gcc-c++ gcc-z9 gcc48-c++ git java-1_7_1-ibm-devel libaio-devel libbz2-devel libcurl-devel libevent-devel libglib-2_0-0 libopenssl-devel libtool lksctp-tools-devel make m4 ncurses-devel openssl patch pkg-config python-devel python-xml sqlite3-devel subversion tar unixODBC unixODBC-devel vim wget xz zip zlib-devel
 		export CC=/usr/bin/gcc-4.8
 		export CXX=/usr/bin/g++-4.8
 
@@ -66,8 +66,6 @@ _**General Notes:**_
 		mkdir build && cd build/
 		../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/usr/local
 		make && sudo make install
-		sudo ln -sv ../usr/local/bin/cpp /lib
-		sudo ln -sv gcc /usr/local/bin/cc
 		export CC=/usr/local/bin/s390x-ibm-linux-gnu-gcc
 		export CXX=/usr/local/bin/s390x-ibm-linux-gnu-g++
 		export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/local/lib/:$LD_LIBRARY_PATH
@@ -83,7 +81,11 @@ _**General Notes:**_
 		./configure --prefix=/usr/local && make && sudo make install
 		git --version
 		```
-     
+    * **flex** - RHEL 6.9 only
+        
+		```
+        sudo yum install -y flex
+        ```		
 	* **libevent**(2.0.22)
 		
 		```bash
