@@ -478,7 +478,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 #### 4. 1 [Calico with Docker](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Docker)
 #### 4. 2 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-#### 4. 3 [Calico with Host Protection](https://https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
+#### 4. 3 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
 
 
 
