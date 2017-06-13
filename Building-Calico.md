@@ -2,9 +2,9 @@
 
 The instructions specify the steps to build `Calico` version [v2.2.1](http://docs.projectcalico.org/v2.2/releases/) on Linux on IBM z Systems for following distributions:
 
-*    RHEL (7.1, 7.2, 7.3)  
+*    RHEL (7.1, 7.2, 7.3)
 *    Ubuntu (16.04, 16.10)
-*    SLES 12 SP2
+*    SLES (12, 12 SP1, 12 SP2)
 
 
 _**General Notes:**_
@@ -24,7 +24,7 @@ _**General Notes:**_
 ```shell
    sudo yum install curl git wget tar gcc glibc-static.s390x make
 ```
-  * SLES 12 SP2
+  * SLES (12, 12 SP1, 12 SP2)
 ```shell
    sudo zypper install curl git wget tar gcc glibc-static.s390x make
 ```
@@ -251,9 +251,15 @@ Run `build.sh` to build 3 executable files (in `dist/`)
    cd /<source_root>
    git clone https://github.com/kelseyhightower/confd.git calico/src/github.com/kelseyhightower/confd
    cd calico/src/github.com/kelseyhightower/confd
-   export GOROOT=<go_instll_dir>
-   export PATH=$GOROOT/bin:$PATH
    export GOPATH=/<source_root>/calico
+```
+On SLES or RHEL  link `s390x-linux-gnu-gcc` with `gcc` if it is not done in installing GO.
+
+```shell
+   sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+```
+Then build  
+```shell
    go build -ldflags "-v -linkmode=external '-extldflags=-v -static'"
    cp confd /<source_root>/calico/src/github.com/projectcalico/calicoctl/calico_node/filesystem/bin/
 ```
@@ -472,7 +478,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 #### 4. 1 [Calico with Docker](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Docker)
 #### 4. 2 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-#### 4. 3 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
+#### 4. 3 [Calico with Host Protection](https://)
 
 
 
