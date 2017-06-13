@@ -2,9 +2,9 @@
 
 Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on z Systems for following distribution:
 
-*    RHEL (7.1, 7.2, 7.3) 
+*    RHEL (7.1, 7.2, 7.3)
 *    Ubuntu (16.04, 16.10)
-*    SLES 12 SP2
+*    SLES (12, 12 SP1, 12 SP2)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -130,4 +130,4 @@ The demos of the simple usage of calico with Kubernetes can be found at
 * [Star policy demo](http://docs.projectcalico.org/v2.2/getting-started/kubernetes/tutorials/stars-policy/)
 * [Advanced policy demo](http://docs.projectcalico.org/v2.2/getting-started/kubernetes/tutorials/advanced-policy)
 
-So far the Simple policy demo has been verified on s390x with Kubernetes v1.5. Kubernetes v1.6 is not suggested due to an open issue at https://github.com/projectcalico/k8s-policy/issues/97. Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.
+Simple policy demo has been verified on s390x with Kubernetes v1.5. Kubernetes v1.6 is not suggested due to an open issue at https://github.com/projectcalico/k8s-policy/issues/97. Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet could be applicable for x86 only, using them on Linux on z will lead to errors.
