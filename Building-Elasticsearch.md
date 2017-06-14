@@ -5,7 +5,7 @@ Below versions of Elasticsearch are available in respective distributions at the
 * Ubuntu 16.04 has `1.7.3`
 * Ubuntu 16.10 has `1.7.5`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 5.3.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 5.4.0 on IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10)
@@ -33,12 +33,12 @@ _**General Notes**_
   sudo apt-get install tar wget unzip curl maven openjdk-8-jdk openjdk-8-jre git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant
   ```
 
-#### 1.2) Download Gradle 2.13 and add to the path
+#### 1.2) Download Gradle 3.3 and add to the path
 ```bash
 cd /<source_root>/
-wget https://services.gradle.org/distributions/gradle-2.13-bin.zip
-unzip gradle-2.13-bin.zip
-export PATH=$PATH:<source_root>/gradle-2.13/bin
+wget https://services.gradle.org/distributions/gradle-3.3-bin.zip
+unzip gradle-3.3-bin.zip
+export PATH=$PATH:$WORK_DIR/gradle-3.3/bin
 ```
 
 #### 1.3) Set the environment variable 
@@ -57,7 +57,7 @@ export _JAVA_OPTIONS="-Xmx10g"
 cd /<source_root>/
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v5.3.0
+git checkout v5.4.0
 ```
 	
 #### 1.5) Build the package
@@ -72,15 +72,15 @@ gradle assemble
 cd /<source_root>/
 git clone https://github.com/java-native-access/jna.git
 cd jna
-git checkout 4.3.0
+git checkout 4.4.0
 ant
 ```
 	
 #### 2.2) Replace the jar files
 ```bash
-cd $HOME/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/4.2.2/5012450aee579c3118ff09461d5ce210e0cdc2a9 
-mv jna-4.2.2.jar jna-4.2.2.jar.old
-cp /<source_root>/jna/build/jna.jar jna-4.2.2.jar 
+cd $HOME/.gradle/caches/modules-2/files-2.1/org.elasticsearch/jna/4.4.0/6edc9b4514969d768039acf43f04210b15658cd7
+mv jna-4.4.0.jar jna-4.4.0.jar.old
+cp /<source_root>/jna/build/jna.jar jna-4.4.0.jar
 ```
 	
 #### 2.3) Run Network test cases
