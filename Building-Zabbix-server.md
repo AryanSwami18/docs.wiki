@@ -2,9 +2,10 @@
 
 Below versions of Zabbix server are available in respective distributions at the time of this recipe creation:
 
-*    Ubuntu (16.04, 16.10) has `1:3.0.4+dfsg-1`
+*    Ubuntu 16.04 has `1:2.4.7+dfsg-2`
+*    Ubuntu 16.10 has `1:3.0.4+dfsg-1`
 
-The instructions provided below specify the steps to build Zabbix server version 3.2.5 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 3.2.6 on IBM z Systems for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10)
@@ -222,7 +223,7 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.5/zabbix-3.2.5.tar.gz/download
+      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.6/zabbix-3.2.6.tar.gz/download
    ```
 
     * RHEL (6.9, 7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
@@ -234,13 +235,13 @@ _**General Notes:**_
     * SLES 11 SP4
 
       ```shell   
-       tar -xvf zabbix-3.2.5.tar.gz 
+       tar -xvf zabbix-3.2.6.tar.gz 
       ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.2.5
+    cd /<source_root>/zabbix-3.2.6
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -258,7 +259,7 @@ _**General Notes:**_
     * RHEL (6.9, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
        
         ```shell
-        cd /<source_root>/zabbix-3.2.5/frontends/php/
+        cd /<source_root>/zabbix-3.2.6/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -268,7 +269,7 @@ _**General Notes:**_
     * SLES (11 SP4, 12, 12 SP1, 12 SP2)
        
         ```shell
-        cd /<source_root>/zabbix-3.2.5/frontends/php/
+        cd /<source_root>/zabbix-3.2.6/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -311,7 +312,7 @@ _**General Notes:**_
       
  * RHEL (6.9, 7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
    ```shell
-    cd /<source_root>/zabbix-3.2.5/database/mysql
+    cd /<source_root>/zabbix-3.2.6/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -319,7 +320,7 @@ _**General Notes:**_
 
  * SLES 11 SP4
    ```shell 
-    cd /<source_root>/zabbix-3.2.5/database/mysql
+    cd /<source_root>/zabbix-3.2.6/database/mysql
     sudo chmod -R 766 /var/lib/mysql
     sudo mysql -uzabbix zabbix < schema.sql
     sudo mysql -uzabbix zabbix < images.sql
