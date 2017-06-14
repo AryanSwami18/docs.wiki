@@ -5,7 +5,7 @@ Below versions of Keystone are available in respective distributions at the time
   * Ubuntu 16.04 has `9.0.0`
   * Ubuntu 16.10 has `10.0.0`
 
-The instructions provided below specify the steps to build Keystone stable/Ocata version 11.0.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Keystone stable/Ocata version 11.0.2 on IBM z Systems for following distributions:
 *	RHEL (7.1, 7.2, 7.3)
 *	SLES (12, 12 SP1, 12 SP2)
 *	Ubuntu (16.04, 16.10)
@@ -20,7 +20,7 @@ _**General notes:**_
 * RHEL (7.1, 7.2, 7.3)  
 
 	```
-	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd memcached python-memcached mod_wsgi mariadb mariadb-server postgresql-devel
+	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mod_wsgi mariadb mariadb-server postgresql-devel
     sudo easy_install pip
 	sudo pip install mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0
 	```
@@ -58,7 +58,7 @@ _**General notes:**_
   ```
   sudo mkdir -p  /var/log/mysql 
   sudo mkdir /var/run/mysqld      #(For Ubuntu only)
-  sudo chown -R mysql:adm /var/run/mysqld  #(For Ubuntu only)
+  sudo chown -R mysql:mysql /var/run/mysqld  #(For Ubuntu only)
   ```
 * Start MariaDB service  
   ```
@@ -94,7 +94,7 @@ Follow below instruction to create Keystone database and grant required privileg
     cd /<source_root>/
 	git clone https://github.com/openstack/keystone.git
     cd keystone/
-    git checkout 11.0.0
+    git checkout 11.0.2
     sudo pip install -r requirements.txt
     sudo pip install -r test-requirements.txt 
     sudo python setup.py install
@@ -491,9 +491,9 @@ _**Note**_:
 	export OS_IDENTITY_API_VERSION=3 
 	```
 	
-Run any Keystone command and check if it succeeds. For example 
+	Run any Keystone command and check if it succeeds. For example 
 	```
-	openstack service list
+	openstack service list   
 	openstack token issue
 	```
 ### References:
