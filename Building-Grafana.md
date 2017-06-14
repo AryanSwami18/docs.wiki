@@ -6,7 +6,7 @@
 * _When following the steps below please use a super permission user unless otherwise specified_
 * _A directory \<source root\> will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-## Building and Installing Grafana v4.1.2
+## Building and Installing Grafana v4.3.0
 
 ### Step 1: Install the dependencies
 * Ubuntu 16.04
