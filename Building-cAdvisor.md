@@ -12,11 +12,7 @@ The instructions provided below specify the steps to build cAdvisor version 0.25
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
-* _It is recommended to use cadvisor >= 0.23.9 on Kernel version >= 4.4 for SLES & Ubuntu, Kernel version >= 3.10.0-366 for RHEL. Click [here](https://github.com/google/cadvisor/issues/1409)  for details._
-
-### Prerequisites:
-* go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe)  _For Ubuntu, use apt-get to install golang package from the repository._
-* git
+* _It is recommended to use cadvisor >= 0.23.9 on Kernel version >= 4.4 for SLES & Ubuntu, Kernel version >= 3.10.0-366 for RHEL in order to avoid inconsistent fs usage data from device thin pool.  Click [here](https://github.com/google/cadvisor/issues/1409) for details._
 
 
 ### Building and Installing cAdvisor
@@ -25,14 +21,17 @@ _**General Notes:**_
 
   * RHEL (7.1, 7.2, 7.3) 
     ```
-    sudo yum install -y git libseccomp-devel device-mapper-persistent-data
+    sudo yum install -y git libseccomp-devel
     ```
 
   *	SLES (12, 12 SP1, 12 SP2)
     ```
     sudo zypper install -y git libseccomp-devel
     ```
-
+ 
+  * For RHEL and SLES: To install Go see instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)  
+    
+    
   * Ubuntu (16.04, 16.10)
     ```
     sudo apt-get update
@@ -108,24 +107,17 @@ _**General Notes:**_
     ```
 
 10. (Optional) Run unit tests  
-  * Modify all `.go` files inside $GOPATH/src/github.com/google/cadvisor/vendor/github.com/Microsoft/go-winio to add following check for skipping Windows Operating system related test cases:
 
-    ```diff
-    +// +build windows
-    +
-    package winio
-    ```
-
-    _**Note:** These test cases failures were also observed on x86 platform._
-  * Run test cases
     ```
     cd $GOPATH/src/github.com/google/cadvisor 
-    godep go test ./... -test.short
+    go test -short `go list ./... | grep -v Microsoft`
 
     ```
 
-   _**Note:**_ 
-    Ignore `TestTopology` failure as it is known issue on system Z.
+    _**Notes:**_  
+     * Microsoft related tests will be skipped.  
+     * Ignore `TestTopology` failure as it is known issue on system Z.    
+     
 
 
 11. Run cAdvisor
