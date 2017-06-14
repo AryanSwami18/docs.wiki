@@ -1,6 +1,6 @@
-# Building Grafana v4.1.2
+# Building Grafana v4.3.0
 
-[Grafana](https://www.rethinkdb.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. The instructions provided below specify the steps to build Grafana v4.1.2 on IBM z Systems for Ubuntu 16.04, RHEL 7.3 and SLES 12 SP2:
+[Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. The instructions provided below specify the steps to build Grafana v4.3.0 on IBM z Systems for Ubuntu 16.04, RHEL 7.3 and SLES 12 SP2:
 
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
@@ -12,19 +12,19 @@
 * Ubuntu 16.04
   ```
   apt-get update
-  apt-get install wget python openjdk-8-jdk
+  apt-get install python openjdk-8-jdk build-essential gcc tar wget git 
   ```
 
 * RHEL 7.3
   ```
   yum update
-  yum install java-1.8.0-openjdk
+  yum install java-1.8.0-openjdk make gcc tar wget git
   ```
 
 * SLES 12 SP2
   ```
   zypper update
-  zypper install java-1_8_0-openjdk git
+  zypper install java-1_8_0-openjdk make gcc wget tar git 
   ```
 
 #### Install Nodejs v4+
@@ -35,7 +35,7 @@ chmod +x ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
 export PATH=$PATH:/root/ibm/node/bin
 ```
 
-#### Install Go 1.7.4
+#### Install Go 
 Follow the recipe in https://github.com/linux-on-ibm-z/docs/wiki/Building-Go to install Golang, remember to set your `GOPATH`
 
 ### Step 2: Build Grafana backend
@@ -44,7 +44,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v4.1.2
+git checkout v4.3.0
 ```
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
