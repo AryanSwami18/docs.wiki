@@ -1,7 +1,11 @@
 # Building etcd
 
+Below versions of etcd are available in respective distributions at the time of creation of these build instructions:
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version v3.1.7 on Linux on the IBM z Systems for following distributions:
+*    Ubuntu 16.04 has `2.2.5`
+*    Ubuntu 16.10 has `2.2.5`
+
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version v3.1.8 on Linux on the IBM z Systems for following distributions:
 
 
 *	RHEL (7.1, 7.2, 7.3)  
@@ -35,7 +39,7 @@ _**General Notes:**_
 
 2. Install Go 1.8 - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
   
-3. Get etcd v3.1.7 source code from github
+3. Get etcd v3.1.8 source code from github
 
     ```shell
     cd /<source_root>/
@@ -43,7 +47,7 @@ _**General Notes:**_
     cd /<source_root>/src/github.com/coreos
     git clone https://github.com/coreos/etcd
     cd etcd
-    git checkout v3.1.7
+    git checkout v3.1.8
     ```
 3. Set GOPATH and ETCD_DATA_DIR
    
@@ -91,7 +95,7 @@ _**General Notes:**_
     curl -L http://127.0.0.1:2379/v2/keys/mykey
     ```
 
-    You have successfully started an etcd and written a key to the store.
+    You have successfully started etcd and written a key to the store.
  
 ### References:
 https://coreos.com/etcd/
