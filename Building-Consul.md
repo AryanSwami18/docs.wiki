@@ -251,9 +251,6 @@ sudo $GOPATH/bin/consul agent -config-dir=/<path-to-agent.json-file>/agent.json 
 http://<consul-agent-host-ip>:<http-port>/ui/ 
 ```
 
-_**Note:**_ Click [here](http://www.mammatustech.com/consul-service-discovery-and-health-for-microservices-architecture-tutorial) to read more about how to register a new service.
-
-
 ### References:
 
   [How to write go code](https://golang.org/doc/code.html)  
