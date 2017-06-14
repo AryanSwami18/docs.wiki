@@ -4,7 +4,7 @@ Below versions of Sysdig are available in respective distributions at the time o
 * Ubuntu 16.04 has `0.8.0`
 * Ubuntu 16.10 has `0.9.0`
 
-The instructions provided below specify the steps to build Sysdig version 0.15.1 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Sysdig version 0.16.0 on IBM z Systems for following distributions:
 *    RHEL (7.1, 7.2, 7.3)
 *    SLES (12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10)
@@ -36,19 +36,19 @@ _**Note:** For linux headers, multiple versions might be present, user can selec
 ### 2) Download source code
 ```sh
 cd /<source_root>/
-wget https://github.com/draios/sysdig/archive/0.15.1.tar.gz
-tar -xvzf 0.15.1.tar.gz
-cd sysdig-0.15.1
+wget https://github.com/draios/sysdig/archive/0.16.0.tar.gz
+tar -xvzf 0.16.0.tar.gz
+cd sysdig-0.16.0
 mkdir build
 ```
 
 ### 3) Configure Sysdig
 ```sh
-cd /<source_root>/sysdig-0.15.1/build
+cd /<source_root>/sysdig-0.16.0/build
 cmake -DUSE_BUNDLED_LUAJIT=OFF ..
 ```
 
-### 4) Change file `/<source_root>/sysdig-0.15.1/build/driver/Makefile.dkms` to update the Kernel directory.
+### 4) Change file `/<source_root>/sysdig-0.16.0/build/driver/Makefile.dkms` to update the Kernel directory.
 ```diff	
 @@ -2,7 +2,7 @@
  obj-m += sysdig-probe.o
@@ -63,6 +63,7 @@ cmake -DUSE_BUNDLED_LUAJIT=OFF ..
 
 _**Note:**_
 * _Here `3.10.0-514.2.2.el7.s390x` is obtained by `uname -r`, this may vary according to the kernel available on your system._
+* _Make sure that the  installed kernel-devel and the kernel used to build sysdig are of same version._
 * _`kernel_directory` is the one available in `/lib/modules/`. In case no `kernel_directory` is present in `/lib/modules` then create directory in `/lib/modules/` using `mkdir <dirname>`, dirname name should match with one which is present in `/usr/src` or `/usr/src/kernels` (RHEL7.1/7.2/7.3). Once kernel directory is created in `/lib/modules/` perform the below softlink:_
 
   * RHEL (7.1, 7.2, 7.3)
@@ -77,14 +78,14 @@ _**Note:**_
 
 ### 5) Build and Install Sysdig
 ```sh
-cd /<source_root>/sysdig-0.15.1/build/
+cd /<source_root>/sysdig-0.16.0/build/
 make
 make install
 ```
 
 ### 6) Insert Sysdig driver module
 ```sh
-cd /<source_root>/sysdig-0.15.1/build/driver/
+cd /<source_root>/sysdig-0.16.0/build/driver/
 insmod sysdig-probe.ko
 ```
 
