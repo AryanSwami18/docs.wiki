@@ -41,7 +41,7 @@ _**General Notes:**_
 
 2. Install IBM Java 8 **( For Ubuntu 16.04/16.10 Only )**
 
-    Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
   
 3. Create a temporary installation directory 
 
@@ -84,7 +84,7 @@ _**General Notes:**_
   
     ```shell
     export M3_HOME=$WORK_DIR/maven
-    export PATH=$M3_HOME/bin:$JAVA_HOME/bin:$PATH
+    export PATH=$JAVA_HOME/bin:$PATH
     ```
 	
 2. Download the required Maven source code
@@ -106,8 +106,13 @@ _**General Notes:**_
     Tests are run as part of the build and should all pass. Test reports can be found under:    
     `$WORK_DIR/apache-maven-3.5.0/<module>/target/surefire-reports`
 
+4. Set PATH to newly installed maven
 
-4. Verify the build
+    ```shell
+    export PATH=$M3_HOME/bin:$PATH
+    ```
+
+5. Verify the build
 
     The following commands should display the version of Maven that has been built and output usage information.
 
@@ -116,7 +121,7 @@ _**General Notes:**_
     mvn --help
     ```
 
-5. Install Maven
+6. Install Maven
 
     The above build creates a Maven installation at $M3_HOME i.e. `$WORK_DIR/maven`. This may then be moved to an alternative location as desired.
   
@@ -125,7 +130,7 @@ _**General Notes:**_
     The installation may be verified by running the same commands that were used to verify the build (in the previous step).
 	
 
-6. _[Optional]_ Clean up
+7. _[Optional]_ Clean up
 
     Once you have a copy of the Maven installation outside $WORK_DIR then $WORK_DIR may be deleted.
   
