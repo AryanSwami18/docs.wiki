@@ -63,7 +63,7 @@ _**General Notes:**_
 
       Install IBM Java 8
 
-      Download IBM Java 8 SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per the given link.
+      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
 
     * With OpenJDK
       ```bash
@@ -171,11 +171,11 @@ _**General Notes:**_
   * Build and install curl
     ```bash
     cd /<source_root>/
-    wget --no-check-certificate https://curl.haxx.se/download/curl-7.47.1.tar.gz
-    tar xzvf curl-7.47.1.tar.gz
-    cd curl-7.47.1
+    wget http://curl.askapache.com/download/curl-7.54.0.tar.gz
+    tar xzvf curl-7.54.0.tar.gz
+    cd curl-7.54.0
     LDFLAGS=-R/usr/local/ssl/lib ./configure --with-ssl && make && sudo make install
-    export LD_LIBRARY_PATH=/<source_root>/curl-7.47.1/lib/.libs:$LD_LIBRARY_PATH
+    export LD_LIBRARY_PATH=/<source_root>/curl-7.54.0/lib/.libs:$LD_LIBRARY_PATH
     sudo ldconfig
     ```
     _**Note:** Sometimes you might encounter SSL certificate issue while downloading curl tar file. You can use alternate file from the [mirror server](https://curl.haxx.se/latest.cgi?curl=tar.gz&all=yes)._
