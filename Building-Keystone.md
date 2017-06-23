@@ -27,7 +27,7 @@ _**General notes:**_
 * SLES (12, 12 SP1, 12 SP2)  
 
 	```
-	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb postgresql-devel   
+	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb postgresql-devel make   
     sudo easy_install pip    
     sudo pip install mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0
 	```
