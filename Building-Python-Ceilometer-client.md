@@ -29,7 +29,7 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
  
 *  For RHEL (7.1, 7.2, 7.3)
 
-		sudo yum install -y git python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel python-devel openssl-devel libffi python-cffi findutils gcc  libffi
+		sudo yum install -y make git python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel python-devel openssl-devel libffi python-cffi findutils gcc  libffi
 		          
 *  For SLES (11 SP4, 12, 12 SP1, 12 SP2)
  
