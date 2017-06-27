@@ -1,10 +1,3 @@
-<!---PACKAGE:Apache Kafka--->
-<!---DISTRO:SLES 12.x:0.10.1--->
-<!---DISTRO:SLES 11.x:0.10.1--->
-<!---DISTRO:RHEL 7.x:0.10.1--->
-<!---DISTRO:RHEL 6.x:0.10.1--->
-<!---DISTRO:Ubuntu 16.x:0.10.1--->
-
 # Building Apache Kafka
 
 The instructions provided below specify the steps to build Apache Kafka 0.10.2.0 on the IBM z Systems for following distributions:
@@ -84,14 +77,14 @@ _**General Notes:**_
 		
       Install IBM Java 8
 	
-      Download IBM Java 8 SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per the given link.
+      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
 
      With OpenJDK
       
         sudo apt-get update
         sudo apt-get -y install git wget unzip openjdk-8-jdk
      
-     **Note**: if there is no IBM java 8 in the repositories of the above distributions, download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+     **Note**: if there is no IBM java 8 in the repositories of the above distributions, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 #### 1.2) Install Gradle
 
   
