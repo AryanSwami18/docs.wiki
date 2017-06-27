@@ -1,10 +1,3 @@
-<!---PACKAGE:Alfresco--->
-<!---DISTRO:SLES 12.x:5.2--->
-<!---DISTRO:SLES 11.x:5.2--->
-<!---DISTRO:RHEL 7.x:5.2--->
-<!---DISTRO:RHEL 6.x:5.2--->
-<!---DISTRO:Ubuntu 16.x:5.2--->
-
 ### Building Alfresco
 
 The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 5.2  on the IBM z Systems for following distributions:  
@@ -42,7 +35,7 @@ _**General Notes:**_
 			
 			sudo zypper install -y wget tar subversion
 			
-	*  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
 	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
 	
@@ -52,7 +45,7 @@ _**General Notes:**_
 			
 			sudo zypper install -y wget tar subversion
 			
-	*  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
 	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
   
@@ -73,7 +66,7 @@ _**General Notes:**_
 			sudo apt-get update
 			sudo apt-get install -y wget tar subversion
 	
-	*  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
 	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
 
@@ -84,7 +77,7 @@ _**General Notes:**_
 			
 
 
-      **Note**: if there is no IBM java 8 in the repositories of the above distros, download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+      **Note**: if there is no IBM java 8 in the repositories of the above distros, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
    
 #### 2)  Install Maven
@@ -101,8 +94,8 @@ _**General Notes:**_
 
 		File is shown as:
         ......
-	29 import java.util.Set;
- 	30
+	    29 import java.util.Set;
+ 	    30
         31 //import com.sun.org.apache.xpath.internal.operations.Bool;
      	32 import org.alfresco.solr.tracker.ModelTracker;
         ......
