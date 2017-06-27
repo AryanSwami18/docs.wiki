@@ -50,7 +50,7 @@ _**General Notes:**_
 		sudo zypper install -y wget tar git make gcc
 	```
 
-	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
  *	SLES 12  
 
@@ -60,7 +60,7 @@ _**General Notes:**_
 		sudo zypper install -y wget git tar make gcc
 	```
 
-	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
 	With OpenJDK:  
 	```
@@ -87,7 +87,7 @@ _**General Notes:**_
 			sudo apt-get update
 			sudo apt-get install -y tar git make gcc ant wget
 			
-	* Install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
+	* Install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
 
 	With OpenJDK:
 
