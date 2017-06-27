@@ -1,15 +1,15 @@
-# Building Grafana v4.3.0
+# Building Grafana v4.3.2
 
-[Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. The instructions provided below specify the steps to build Grafana v4.3.0 on IBM z Systems for Ubuntu 16.04, RHEL 7.3 and SLES 12 SP2:
+[Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. The instructions provided below specify the steps to build Grafana v4.3.2 on IBM z Systems for Ubuntu 16.04/17.04, RHEL 7.3 and SLES 12 SP2:
 
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
 * _A directory \<source root\> will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-## Building and Installing Grafana v4.3.0
+## Building and Installing Grafana v4.3.2
 
 ### Step 1: Install the dependencies
-* Ubuntu 16.04
+* Ubuntu 16.04, 17.04
   ```
   apt-get update
   apt-get install python openjdk-8-jdk build-essential gcc tar wget git 
@@ -44,7 +44,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v4.3.0
+git checkout v4.3.2
 ```
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
@@ -105,7 +105,7 @@ export PATH=$PATH:/opt/dist/bin
 
 Install `grunt`
 ```
-cd $GOPATH/src/github/grafana/grafana
+cd $GOPATH/src/github.com/grafana/grafana
 npm install grunt
 ```
 
