@@ -1,6 +1,6 @@
 # Building Beats
 
-Beats 5.2.1 can be built and tested on IBM z Systems for following distributions:
+Beats 5.4.1 can be built and tested on IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3 )
 * SLES (12, 12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10 )
@@ -13,72 +13,111 @@ _**General Notes:**_
 
 
 ### Prerequisites 
- 
-* Go 1.7.1 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10))
-
-   Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
-
-* Docker >=1.10.0 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) ) 
-       
-   Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
-
-* Python >=2.7.13 (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2))
- 
-   Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
-
-* Docker-Compose >= 1.7.0  (RHEL (7.1, 7.2, 7.3) , SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10))
-
-  Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Docker-Compose).
- 
 
 ### Step 1 : Install the Dependencies 
 
 * RHEL (7.1, 7.2, 7.3)
 
     ```
-    sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools openssl openssl-devel pyOpenSSL
+    sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel
     ```
-   * Install virtualenv for Python
+	
+	* Python 2.7.13 
+ 
+   Python >=2.7.9 is required for running tests. But upgrading Python on RHEL breaks system tools like yum. So we will install Python 2.7.13 from source in `/usr/local` and switch back to old python after running tests. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
+   
+   After installing Python in /usr/local, set the newly installed Python as default.
+   
+    ```
+	export PATH=/usr/local/bin:$PATH
+	sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/local/bin/python 10
+	sudo /usr/sbin/update-alternatives --display python
+	python -V
+    ```
+	
+    * Install pip
+
    ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
-   ````  
-  
+	wget https://bootstrap.pypa.io/get-pip.py
+	sudo python get-pip.py
+	rm get-pip.py
+   ```` 	
+   
 * SLES (12, 12 SP1, 12 SP2)
 
     ```
-    sudo zypper install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools git python-xml python-devel python-cffi openssl-devel libffi-devel
-    ```
-   * Install virtualenv for Python
-   ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
-   ````    
+    sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl 
+    ```  
 
 * Ubuntu (16.04, 16.10)
 
     ```
     sudo apt-get update
-    sudo apt-get install -y git make wget tar gcc docker python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python python-openssl 
+    sudo apt-get install -y git make wget tar gcc python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python-openssl acl
     ```
-   * Install virtualenv for Python
+
+* Install required Python modules (RHEL, SLES and Ubuntu)
+
    ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
+   sudo python -m easy_install pip
+   sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
+   ```` 
+  
+* Go 1.7.4 (RHEL, SLES and Ubuntu)
+
+
+   ``` 
+   cd /<source_root>/
+   wget https://storage.googleapis.com/golang/go1.7.4.linux-s390x.tar.gz
+   tar xvf go1.7.4.linux-s390x.tar.gz
+   export GOROOT=`pwd`/go
+   export PATH=$GOROOT/bin:$PATH
+   sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+   rm go1.7.4.linux-s390x.tar.gz
+   go version
    ```` 
 
-### Step 2 : Build and Install Beats 
+### Step 2.1 : Set default permissions
+
   ```
-    export GOPATH=$HOME
+    export GOPATH=/<source_root>/
+  ```
+  
+  The default permissions of files in the `GOPATH` directory should not have write access for `group` or `others`. Check default permissions using the below commands
+  
+  ```
+    cd $GOPATH
+	touch test && ls -la test && rm test
+  ```
+  
+  If `group` or `others` have write access to this test file, then we have to change the default permissions using ACL. 
+  ```
+    setfacl -dm u::rwx,g::r,o::r $GOPATH
+	cd $GOPATH
+	touch test && ls -la test && rm test
+  ```
+
+  If you get an error like `setfacl: Operation not supported`. ACL might be disabled on your filesystem. To enable ACL refer the below links:
+
+  https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html (RHEL)
+
+  https://help.ubuntu.com/community/FilePermissionsACLs (Ubuntu)
+
+  https://www.suse.com/documentation/sles10/stor_admin/data/devmntopt.html (SLES)
+  
+  Please note that ACL cannot be enabled or modified from NFS client.
+  
+### Step 2.2 : Build and Install Beats 
+  ```
     mkdir -p $GOPATH/src/github.com/elastic
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v5.2.1
+    git checkout v5.4.1
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
-Currently there are 5 Beats: filebeat, packetbeat, metricbeat, libbeat and heartbeat.
+Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat and heartbeat.
 
 ##### Step 3.1 : Do following changes to compile heartbeat
 
@@ -98,7 +137,7 @@ Currently there are 5 Beats: filebeat, packetbeat, metricbeat, libbeat and heart
 	
 * Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
 	
-	```diff
+    ```diff
 	@@ -58,7 +58,7 @@ func genzsys() error {
 	switch {
     case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
@@ -108,37 +147,95 @@ Currently there are 5 Beats: filebeat, packetbeat, metricbeat, libbeat and heart
                 b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv6\n"), 1)
         }
         b, err = format.Source(b)
-	```
-
+  ```
+	
 * Create a file having structure definition for sysICMPFilter  using below commands
 
-    ```
+  ```
     sudo cp $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/zsys_linux_amd64.go $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/zsys_linux_s390x.go 
     sudo cp $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/zsys_linux_amd64.go $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/zsys_linux_s390x.go 
 
-    ```
+  ```
+	
+##### Step 3.2 : Do following changes to fix socket test of metricbeat
 
-To compile, test and generate configuration files for a particular Beat use the commands as shown below.
+* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
+  
+    ```diff
+   @@ -12,6 +12,7 @@
+			"os"
+			"syscall"
+			"unsafe"
+	        +       "runtime"
+
+			"github.com/pkg/errors"
+	 )
+	@@ -194,11 +195,19 @@
+	 func serialize(msg syscall.NetlinkMessage) []byte {
+			msg.Header.Len = uint32(syscall.SizeofNlMsghdr + len(msg.Data))
+			b := make([]byte, msg.Header.Len)
+	-       binary.LittleEndian.PutUint32(b[0:4], msg.Header.Len)
+	-       binary.LittleEndian.PutUint16(b[4:6], msg.Header.Type)
+	-       binary.LittleEndian.PutUint16(b[6:8], msg.Header.Flags)
+	-       binary.LittleEndian.PutUint32(b[8:12], msg.Header.Seq)
+	-       binary.LittleEndian.PutUint32(b[12:16], msg.Header.Pid)
+	+        if ( runtime.GOARCH == "s390x" ) {
+	+                binary.BigEndian.PutUint32(b[0:4], msg.Header.Len)
+	+                binary.BigEndian.PutUint16(b[4:6], msg.Header.Type)
+	+                binary.BigEndian.PutUint16(b[6:8], msg.Header.Flags)
+	+                binary.BigEndian.PutUint32(b[8:12], msg.Header.Seq)
+	+                binary.BigEndian.PutUint32(b[12:16], msg.Header.Pid)
+	+        } else {
+	+                binary.LittleEndian.PutUint32(b[0:4], msg.Header.Len)
+	+                binary.LittleEndian.PutUint16(b[4:6], msg.Header.Type)
+	+                binary.LittleEndian.PutUint16(b[6:8], msg.Header.Flags)
+	+                binary.LittleEndian.PutUint32(b[8:12], msg.Header.Seq)
+	+                binary.LittleEndian.PutUint32(b[12:16], msg.Header.Pid)
+	+        }
+			copy(b[16:], msg.Data)
+			return b
+	 }
+	@@ -315,7 +324,12 @@
+	 func ParseInetDiagMsg(b []byte) (*InetDiagMsg, error) {
+			r := bytes.NewReader(b)
+			inetDiagMsg := &InetDiagMsg{}
+	-       err := binary.Read(r, binary.LittleEndian, inetDiagMsg)
+	+        var err error
+	+        if ( runtime.GOARCH == "s390x" ) {
+	+                err = binary.Read(r, binary.BigEndian, inetDiagMsg)
+	+        } else {
+	+                err = binary.Read(r, binary.LittleEndian, inetDiagMsg)
+	+        }
+			if err != nil {
+					return nil, errors.Wrap(err, "failed to unmarshal inet_diag_msg")
+			}
+   ```
+
+##### Step 3.3 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
   ```
-    cd $GOPATH/src/github.com/elastic/beats/<beat_name>
-    make
-    make unit-tests
-    make system-tests
-    make integration-tests
-    make update (only for filebeat, packetbeat, metricbeat, heartbeat)
+  cd $GOPATH/src/github.com/elastic/beats/<beat_name>
+  make
+  make update 
+  make test
   ```
-  _**Note:**_ libbeat is used as a base for developing customized Beats. Hence, ```make update``` cannot be executed for this beat.
-
 For example, for Packetbeat:
    ```
    cd $GOPATH/src/github.com/elastic/beats/packetbeat
    make
-   make unit-tests
-   make system-tests
-   make integration-tests
-   make update
+   make update 
+   make test
    ```
+   
+_**Note:**_ `make test` executes only unit-test and system-test. We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
+
+##### Step 3.4 : Revert back to system python and check if yum is working (RHEL (7.1,7.2,7.3))
+
+ ```
+sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
+sudo /usr/sbin/update-alternatives --display python
+yum info python
+```
 
 ### Step 4 : To start individual Beats
 To run a Beat use the command as shown below. 
@@ -151,7 +248,29 @@ For example, for Packetbeat:
   cd $GOPATH/src/github.com/elastic/beats/packetbeat
   sudo ./packetbeat -e -c packetbeat.yml -d "publish"
   ```
-  _**Note:**_ Above command cannot be used for libbeat.
+
+_**Note:**_ Above command cannot be used for libbeat.
+	
+  
+  If you get an error like `CRIT Exiting: error loading config file: config file ("<beat_name>.yml") must be owned by the beat user (uid=0) or root`, either change the owner of the yml file to root user 
+
+  ```
+   sudo chown root <beat_name>.yml
+   sudo ./<beat_name> -e -c <beat_name>.yml -d "publish"
+  ```
+	
+  or disable strict permission and ownership check from commandline
+  
+  ```
+   sudo ./<beat_name> -strict.perms=false -e -c <beat_name>.yml -d "publish"
+  ```
+ 
   
 ### Reference:
 https://github.com/elastic/beats/blob/v5.2.1/CONTRIBUTING.md
+
+https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html
+
+https://help.ubuntu.com/community/FilePermissionsACLs
+
+https://www.suse.com/documentation/sles10/stor_admin/data/devmntopt.html
