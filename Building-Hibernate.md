@@ -1,10 +1,10 @@
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate 5.2.9 on the IBM z Systems for the following distributions:
+The instructions provided below specify the steps to build Hibernate 5.2.10 on the IBM z Systems for the following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 
 _**General Notes:**_  
@@ -36,7 +36,7 @@ _**General Notes:**_
 		
         sudo zypper install -y git wget boost-devel gcc-locale glibc-locale libicu-devel
 			
-    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
+    *  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
 
 * SLES 12
 		
@@ -44,7 +44,7 @@ _**General Notes:**_
 		
         sudo zypper install -y git wget libicu-devel libboost_locale1_54_0 perl-Encode-Locale gcc-locale glibc-locale
 			
-    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link
+    *  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
    			
 * SLES (12 SP1, 12 SP2)
 		
@@ -56,14 +56,14 @@ _**General Notes:**_
 		 
         sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale    
 		
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 	
     With IBM SDK:   
 
         sudo apt-get update
         sudo apt-get install -y git wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev locales
 			
-    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
+    *  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
 
     	
     With Open JDK:
@@ -89,7 +89,7 @@ _**General Notes:**_
         cd /<source_root>/
         git clone git://github.com/hibernate/hibernate-orm.git
         cd hibernate-orm
-        git checkout 5.2.9
+        git checkout 5.2.10
     ```
 
   * Build Hibernate  
@@ -135,4 +135,4 @@ The above failures are also observed on Intel x86 and can be ignored.
 
 
 ### References  
-https://github.com/hibernate/hibernate-orm/tree/5.2.9
+https://github.com/hibernate/hibernate-orm/tree/5.2.10
