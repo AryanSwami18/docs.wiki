@@ -42,7 +42,7 @@ _**General Notes:**_
 
         sudo zypper install -y wget tar gcc gcc-c++ git patch libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel python-xml libclang autoconf automake libtool bzip2   
 
-    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
+    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
 
 * SLES (12 SP1, 12 SP2)
 
@@ -72,7 +72,7 @@ _**General Notes:**_
         sudo apt-get update
         sudo apt-get install -y tar wget git build-essential python-dev  libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
 
-    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
+    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
 
     With Open JDK:
 
