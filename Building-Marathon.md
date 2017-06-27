@@ -30,7 +30,7 @@ _**General Notes:**_
     
 		sudo zypper install -y git wget tar patch which
 
-    Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
 
 * SLES (12 SP1, 12 SP2)
@@ -52,7 +52,7 @@ _**General Notes:**_
     	sudo apt-get install -y git tar wget patch
   
 
-    Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
     With Open JDK:
 
