@@ -1,16 +1,16 @@
 # Building Jenkins
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
-* Ubuntu (16.04, 16.10) have `2.46.2`
+* Ubuntu (16.04, 16.10, 17.04) have `2.46.3`
 
-**_Note:_** For Ubuntu (16.04, 16.10) following are the steps to install Jenkins from repository:  
+**_Note:_** For Ubuntu (16.04, 16.10, 17.04) following are the steps to install Jenkins from repository:  
  ```
   sudo wget -q -O - https://pkg.jenkins.io/debian/jenkins-ci.org.key | apt-key add -
   sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
   sudo apt-get update && sudo apt-get install -y jenkins 
 ```
 
-The instructions provided below specify the steps to build Jenkins version 2.46.2 on IBM z Systems for
+The instructions provided below specify the steps to build Jenkins version 2.46.3 on IBM z Systems for
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
@@ -36,29 +36,29 @@ _**General Notes:**_
 		sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel tar wget
 		```
 		
-	* With Open SDK 8
+	* With Open JDK 8
 		```
 		sudo yum install -y git java-1.8.0-openjdk-devel tar wget
 		```
 *	SLES 11 SP4
 	
 	* With IBM SDK 7
-		```
-		sudo zypper update 
-		sudo zypper install -y java-1_7_1-ibm java-1_7_1-ibm-devel tar wget git-core awk 
+		``` 
+		sudo zypper install -y java-1_7_1-ibm java-1_7_1-ibm-devel tar wget git-core awk dejavu gcc5 gcc5-c++
+		sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
+		sudo ln -s /usr/bin/g++-5 /usr/bin/g++
+		sudo ln -s /usr/bin/gcc /usr/bin/cc
 		```
 *	SLES 12
 	
 	* With IBM SDK 7
-		```
-		sudo zypper update 
-		sudo zypper install -y java-1_7_1-ibm java-1_7_1-ibm-devel tar wget git-core awk
+		``` 
+		sudo zypper install -y java-1_7_1-ibm java-1_7_1-ibm-devel tar wget git-core awk dejavu-fonts
 
 		```	
-	* With Open SDK 7
+	* With Open JDK 7
 		```
-		sudo zypper update 
-		sudo zypper install -y java-1_7_0-openjdk java-1_7_0-openjdk-devel  tar wget git-core awk 
+		sudo zypper install -y java-1_7_0-openjdk java-1_7_0-openjdk-devel  tar wget git-core awk dejavu-fonts
 
 		```
 	
@@ -67,15 +67,13 @@ _**General Notes:**_
 	* With IBM SDK 8
 	
 		```
-		sudo zypper update
-		sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel tar wget git-core awk wget tar
+		sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel tar wget git-core awk wget tar dejavu-fonts
 		```
 		
-	* WIth Open SDK 8
+	* WIth Open JDK 8
 	
 		```
-		sudo zypper update
-		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget git-core awk wget tar
+		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget git-core awk wget tar dejavu-fonts 
 		```
 		
 #### 1.2) Set JAVA_HOME
@@ -95,24 +93,27 @@ _**General Notes:**_
 	export MAVEN_OPTS="-Xms1024m -Xmx1024m" 
 	export _JAVA_OPTIONS="-Xmx1024m"
 	```
+
 #### 1.4) Install nodejs and npm
 
-*	RHEL (7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2)
+*	RHEL 6.9
+
+	Node.js requires GCC 4.8 or newer. RHEL 6.9 ships older version of GCC, so it is necessary to build and install a newer GCC. Refer the "Building and Installing GCC" part of the  [GCCGO](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo) recipe and then install Node.js .
+
+
+*   RHEL (6.9, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
+ 
  
 	Download the IBM Node.js SDK for Linux on System z 64-bit binary from [here](https://developer.ibm.com/node/sdk/#v4) and use the command below to install Node.js
 	
-		chmod +x ibm-4.4.7.0-node-v4.4.7-linux-s390x.bin
-		./ibm-4.4.7.0-node-v4.4.7-linux-s390x.bin
+		chmod +x ibm-4.8.3.0-node-v4.8.3-linux-s390x.bin
+		./ibm-4.8.3.0-node-v4.8.3-linux-s390x.bin
 	
 	Follow screen instruction to install `Node.js` to a folder (for example, `IBM_NODE_HOME`) and set PATH
 	
 		export PATH=$PATH:<IBM_NODE_HOME>/ibm/node/bin
 
 _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
-
-*	RHEL 6.9, SLES 11 SP4
-
-	Nodejs requires GCC 4.8 or newer. RHEL 6.9 and SLES 11 SP4 ship older versions of GCC, so it is necessary to build and install a newer GCC. Refer the "Building and Installing GCC" part of the  [GCCGO](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo) recipe and then install Nodejs .
 
   
 ## Step  2: Build Jenkins
@@ -121,7 +122,7 @@ _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 	cd /<source_root>/
 	git clone https://github.com/jenkinsci/jenkins.git
 	cd /<source_root>/jenkins
-	git checkout jenkins-2.46.2
+	git checkout jenkins-2.46.3
 	
 #### 2.2) Build the gulp and node modules
 	
@@ -192,3 +193,4 @@ Build the source
 		   
 ### References:
 https://github.com/jenkinsci/jenkins.git
+
