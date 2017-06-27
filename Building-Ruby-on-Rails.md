@@ -3,13 +3,12 @@
 Below versions of Ruby on Rails are available in respective distributions at the time of creation of these build instructions:
 
   * Ubuntu 16.04 has `4.2.6`
-  * Ubuntu 16.10 has `4.2.7`
-  * SLES 11 SP4 has `2.3.14`
+  * Ubuntu 16.10 & 17.04 have `4.2.7`
 
-The instructions provided below specify the steps to build Rails version 5.0.2 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Rails version 5.1.1 on IBM z Systems for following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)  
+* Ubuntu (16.04, 16.10, 17.04)  
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -40,26 +39,26 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 
           sudo zypper install -y patch make gcc
         
-   * Ubuntu (16.04, 16.10)
+   * Ubuntu (16.04, 16.10, 17.04)
  
           sudo apt-get install -y ruby ruby-dev patch make gcc zlib1g-dev
  
 
 #### 2.2) Install Ruby on Rails via gem
 
-   * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12-SP2)
+   * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
       
-          gem install rails -v 5.0.2
+          gem install rails -v 5.1.1
           
-   * Ubuntu (16.04, 16.10)
+   * Ubuntu (16.04, 16.10, 17.04)
            
-          sudo gem install rails -v 5.0.2
+          sudo gem install rails -v 5.1.1
     
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
     
    * (Output)
       
-          5.0.2
+          5.1.1
      
 ## References:	 
 * http://rubyonrails.org/
