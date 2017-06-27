@@ -1,9 +1,9 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.7.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Joomla version 3.7.2 on IBM z Systems for following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 
 _**General Notes:**_
@@ -24,15 +24,15 @@ _**General Notes:**_
 
 * SLES (11 SP4)
   ```
-  sudo zypper install apache2 apache2-devel tar wget gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip
+  sudo zypper install apache2 apache2-devel tar wget gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip net-tools
   ```
 
 * SLES (12, 12 SP1, 12 SP2)
   ```
-  sudo zypper install apache2 apache2-devel tar wget mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip
+  sudo zypper install apache2 apache2-devel tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools
   ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
   ```
   sudo apt-get update
   sudo apt-get install mysql-server wget apache2 php7.0 php7.0-mysql php7.0-mcrypt libapache2-mod-php7.0 libapache2-mod-perl2  php7.0-cli php7.0-common php7.0-curl php7.0-dev unzip curl
@@ -177,7 +177,7 @@ _(You should be root to do the below changes.)_
     +LoadModule php5_module /usr/lib64/apache2/libphp5.so
     ```
 	
-* Ubuntu 16.04/16.10
+* Ubuntu 16.04/16.10/17.04
   * `/etc/apache2/apache2.conf`
     ```diff
     @@ -219,3 +219,8 @@
@@ -208,7 +208,7 @@ _(You should be root to do the below changes.)_
 
 #### 2.1) Download and install Joomla
 
-* RHEL (6.9, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
+* RHEL (6.9, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10, 17.04)
   ```bash
   cd /var/www/html
   sudo mkdir Joomla
@@ -223,8 +223,8 @@ _(You should be root to do the below changes.)_
   cd /srv/www/htdocs
   sudo mkdir Joomla
   cd Joomla
-  sudo wget -O Joomla_3.7.0-Stable-Full_Package.zip  https://github.com/joomla/joomla-cms/releases/download/3.7.0/Joomla_3.7.0-Stable-Full_Package.zip
-  sudo unzip Joomla_3.7.0-Stable-Full_Package.zip
+  sudo wget -O Joomla_3.7.2-Stable-Full_Package.zip  https://github.com/joomla/joomla-cms/releases/download/3.7.2/Joomla_3.7.2-Stable-Full_Package.zip
+  sudo unzip Joomla_3.7.2-Stable-Full_Package.zip
   sudo chmod a+w /srv/www/htdocs/Joomla/
   ```
 
@@ -238,14 +238,14 @@ sudo mv installation/configuration.php-dist installation/configuration.php
 * Initialize MySQL server 
   ```bash
   sudo /usr/bin/mysql_install_db --user=mysql                                    #(For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
-  sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data  #(For Ubuntu (16.04, 16.10))
+  sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data  #(For Ubuntu (16.04, 16.10, 17.04))
   ```
 
 * Start MySQL server
   ```bash
   sudo mkdir -p /var/log/mysql              #(For SLES (11 SP4, 12))
   sudo /usr/bin/mysqld_safe --user=mysql &  #(For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
-  sudo service mysql start                  #(For Ubuntu (16.04, 16.10))
+  sudo service mysql start                  #(For Ubuntu (16.04, 16.10, 17.04))
   ```
 
 * Grant privileges
@@ -259,10 +259,10 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   ```bash
   sudo /usr/sbin/httpd -D BACKGROUND   #(For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2))
   sudo /usr/sbin/httpd2 -D BACKGROUND  #(For SLES (11 SP4, 12))
-  sudo /usr/sbin/apachectl -k start    #(For Ubuntu (16.04, 16.10))
+  sudo /usr/sbin/apachectl -k start    #(For Ubuntu (16.04, 16.10, 17.04))
   ```
 
-#### 2.4) Access the Joomla 3.6.5
+#### 2.4) Access the Joomla 3.7.2
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/installation/index.php        
@@ -282,7 +282,7 @@ Remove the ` /<source_root>/` directory to tidy up
 
 ```shell
 sudo rm -rf /<source_root>/
-sudo rm /<http_build_location>/Joomla_3.7.0-Stable-Full_Package.zip
+sudo rm /<http_build_location>/Joomla_3.7.2-Stable-Full_Package.zip
 ```
  
 ## References:  
