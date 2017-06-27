@@ -1,9 +1,9 @@
-# Building V8 5.8
+# Building V8 5.9
 
-The instructions provided below specify the steps to build V8 JavaScript engine version 5.8 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build V8 JavaScript engine version 5.9 on IBM z Systems for following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10)
+*	Ubuntu (16.04, 16.10, 17.04)
 
 More information on the V8 JavaScript engine is available at [the V8 website](https://developers.google.com/v8/intro)
 
@@ -36,7 +36,7 @@ _**General Notes:**_
     sudo zypper install git subversion make gcc-c++ tar wget python-xml python-pyOpenSSL which
     ```
 
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
     ```shell
     sudo apt-get update
     sudo apt-get install git subversion make tar wget gcc g++ python
@@ -48,7 +48,7 @@ _**General Notes:**_
   mkdir /<source_root>
   ```
 
-#### 1.3)  Clone depot_tools from the Chromium project, as it contains a number of tools needed to build V8 5.8
+#### 1.3)  Clone depot_tools from the Chromium project, as it contains a number of tools needed to build V8 5.9
 
   ```shell
   cd /<source_root>/
@@ -148,6 +148,12 @@ _**General Notes:**_
     sudo make install
     ```
 
+* Export PATH 
+
+    ```shell
+	export PATH=/usr/local/bin:$PATH
+	```
+	
 * **(Optional)** Verify the Python installation
 
 	The below command should display the version of Python that has been built, i.e. "Python 2.7.12"
@@ -232,6 +238,7 @@ _**Note:** The gcc version available on the RHEL 6.9 and SLES 11 SP4 package rep
 
       ```shell
       export PATH=$HOME/install/gcc-4.8.2/bin:$PATH
+	  export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH
       ```
       _**Note:** If you changed the directory in `configure`, ensure it matches above._
 	
@@ -263,7 +270,7 @@ _**Note:** (For SLES 11 SP4 Only) If you get the below error while running 'fetc
 #### 2.2) Select the version to be built
 
   ```shell
-  git checkout 5.8.301
+  git checkout 5.9.223
   ```
  
 #### 2.3) Download cacert file **(For SLES11 SP4 only)**  
@@ -281,7 +288,15 @@ _**Note:** (For SLES 11 SP4 Only) If you get the below error while running 'fetc
   ```
 _**Note:**_ If the above step ends prompts you to run 'python gypfiles/gyp_v8', please go ahead and execute the same.
 
-#### 2.5) Edit make.py file and replace crsT flags with crs using below sed command **(For SLES 11 SP4 only)** 
+
+#### 2.5) Edit `src/s390/codegen-s390.cc` file and add a missing argument using below sed command  
+
+  ```shell
+  sed -i 's|RelocInfo::RequiresRelocation(desc))|RelocInfo::RequiresRelocation(isolate, desc))|' src/s390/codegen-s390.cc
+
+  ```
+
+#### 2.6) Edit make.py file and replace crsT flags with crs using below sed command **(For SLES 11 SP4 only)** 
 
   ```shell
   sed -i "s/crsT/crs/g" /<src_root>/v8/tools/gyp/pylib/gyp/generator/make.py
@@ -289,12 +304,12 @@ _**Note:**_ If the above step ends prompts you to run 'python gypfiles/gyp_v8', 
 
   This is needed in order to prevent the `ar` command from failing when creating libraries during the build process.
 
-#### 2.6) Build V8 Library
+#### 2.7) Build V8 Library
 
   ```shell
   make s390x -j4 werror=no
   ```
-#### 2.7) Build V8 shared library
+#### 2.8) Build V8 shared library
 
   ```shell
   make s390x -j4 library=shared werror=no
@@ -302,7 +317,7 @@ _**Note:**_ If the above step ends prompts you to run 'python gypfiles/gyp_v8', 
 
  The 64-bit shared library will be output as `v8/out/s390x.release/lib.target/libv8.so`.
 
-#### 2.8) V8 header files will be required to build products invoking the V8 APIs. Issue the following commands to install the header files
+#### 2.9) V8 header files will be required to build products invoking the V8 APIs. Issue the following commands to install the header files
 
   ```shell
   cd /<source_root>/v8
@@ -314,7 +329,7 @@ _**Note:**_ If the above step ends prompts you to run 'python gypfiles/gyp_v8', 
   *  /usr/include/libplatform/libplatform.h
   *  /usr/include/v8*h
 
-#### 2.9) Install the V8 libraries into /usr/local/lib64/ (or /usr/lib64/ if you prefer) for RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+#### 2.10) Install the V8 libraries into /usr/local/lib64/ (or /usr/lib64/ if you prefer) for RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
   ```shell
   cd /<source_root>/v8
@@ -330,7 +345,7 @@ _**Note:**_ If the above step ends prompts you to run 'python gypfiles/gyp_v8', 
   sudo chmod -f 644 /usr/local/lib64/libv8*.a /usr/local/lib64/libicu*.a
   ```
 
-#### 2.10) Install the V8 libraries into `/usr/local/lib/` for Ubuntu (16.04, 16.10)
+#### 2.11) Install the V8 libraries into `/usr/local/lib/` for Ubuntu (16.04, 16.10, 17.04)
 
   ```shell
   cd /<source_root>/v8
@@ -346,21 +361,20 @@ _**Note:**_ If the above step ends prompts you to run 'python gypfiles/gyp_v8', 
   sudo chmod -f 644 /usr/local/lib/libv8*.a
   ```
 
-#### 2.11) List shared libraries
+#### 2.12) List shared libraries
     
   ```shell
   sudo /sbin/ldconfig -v
   ```
 
-#### 2.10) Check that the sample shell can be invoked and that it displays the expected V8 version. To exit from the shell, enter `quit()`
+#### 2.13) Check that the sample shell can be invoked and that it displays the expected V8 version. To exit from the shell, enter `quit()`
 
   ```shell
   /<source_root>/v8/out/s390x.release/v8_shell
   ```
 
-#### 2.11)**(Optional)** Once you have installed the V8 libraries and header files outside `/<source_root>/` then `/<source_root>/` may be deleted
+#### 2.14)**(Optional)** Once you have installed the V8 libraries and header files outside `/<source_root>/` then `/<source_root>/` may be deleted
 
 ## References
 
 - [Official website for the V8 JavaScript engine](https://developers.google.com/v8/intro)
-- [More information on building the V8 JavaScript engine](https://code.google.com/p/v8/)
