@@ -258,14 +258,14 @@ On SLES or RHEL  link `s390x-linux-gnu-gcc` with `gcc` if it is not done in inst
 ```shell
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 ```
-Then build  
+Then build
 ```shell
    go build -ldflags "-v -linkmode=external '-extldflags=-v -static'"
    cp confd /<source_root>/calico/src/github.com/projectcalico/calicoctl/calico_node/filesystem/bin/
 ```
 
 
-##### 3.4 Build `libnetwork-plugin`
+##### 3.5 Build `libnetwork-plugin`
 ```shell
    cd /<source_root>/calico/src/github.com/projectcalico
    git clone https://github.com/projectcalico/libnetwork-plugin
@@ -280,7 +280,7 @@ Modify `Dockerfile` to change `FROM alpine` to `FROM tmh1999/alpine-s390x` and b
 ```
 
 
-##### 3.5 Build `felix`
+##### 3.6 Build `felix`
 ```shell
    cd /<source_root>/calico/src/github.com/projectcalico
    git clone https://github.com/projectcalico/felix
@@ -336,7 +336,7 @@ Come back to `felix` component and build
 ```
 
 
-##### 3.6 Build `calico-bgp-daemon`
+##### 3.7 Build `calico-bgp-daemon`
 
 ```shell
    cd /<source_root>/calico/src/github.com/projectcalico
@@ -359,7 +359,7 @@ Modify `Dockerfile` and  build
 ```
 
 
-##### 3.7 Build image `calico/node`
+##### 3.8 Build image `calico/node`
 
 ```shell
    cd  /<source_root>/calico/src/github.com/projectcalico/calicoctl
@@ -449,7 +449,7 @@ Build `calico/node`
    make calico/node
 ```
 
-##### 3.8 Start `calico/node`
+##### 3.9 Start `calico/node`
 
 1. First start `etcd` that is required by running `calico/node`
 
@@ -479,7 +479,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
 #### 4. 1 [Calico with Docker](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Docker)
 #### 4. 2 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
 #### 4. 3 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
-
+#### 4. 4 [Calico with Mesos](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Mesos)
 
 
 ### References:
