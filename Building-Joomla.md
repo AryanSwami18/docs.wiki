@@ -212,9 +212,9 @@ _(You should be root to do the below changes.)_
   ```bash
   cd /var/www/html
   sudo mkdir Joomla
-  cd Joomla
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.7.0/Joomla_3.7.0-Stable-Full_Package.zip
-  sudo unzip Joomla_3.7.0-Stable-Full_Package.zip
+  cd Joomla  
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.7.2/Joomla_3.7.2-Stable-Full_Package.zip
+  sudo unzip Joomla_3.7.2-Stable-Full_Package.zip  
   sudo chmod a+w /var/www/html/Joomla/
   ```
 
