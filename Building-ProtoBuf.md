@@ -1,6 +1,6 @@
 # Building Protobuf
 
-Below versions of Protobuf are available in respective distributions at the time of this recipe creation:
+Below versions of Protobuf are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.6.1`
 *    Ubuntu 16.10 has `3.0.0`
@@ -15,7 +15,7 @@ _**General notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.  
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
-## Step 1: Building Protobuf 3.2.0
+## Step 1: Building Protobuf 3.3.0
 
 #### 1.1) Install the build time dependencies
 
