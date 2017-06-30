@@ -159,14 +159,14 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 	
 ##### Step 3.2 : Do following changes to fix socket test of metricbeat
 
-* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
+* Edit file  `$GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/gosigar/sys/linux/inetdiag.go`
   
     ```diff
-   @@ -12,6 +12,7 @@
+    @@ -12,6 +12,7 @@
 			"os"
 			"syscall"
 			"unsafe"
-	        +       "runtime"
+  +              "runtime"
 
 			"github.com/pkg/errors"
 	 )
@@ -195,6 +195,8 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 			copy(b[16:], msg.Data)
 			return b
 	 }
+
+     
 	@@ -315,7 +324,12 @@
 	 func ParseInetDiagMsg(b []byte) (*InetDiagMsg, error) {
 			r := bytes.NewReader(b)
@@ -209,7 +211,7 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 			if err != nil {
 					return nil, errors.Wrap(err, "failed to unmarshal inet_diag_msg")
 			}
-   ```
+     ```
 
 ##### Step 3.3 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
