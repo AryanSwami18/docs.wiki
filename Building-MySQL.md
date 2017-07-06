@@ -2,15 +2,15 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*    Ubuntu 16.04 has `5.7.12-0ubuntu1`
-*    Ubuntu 16.10 has `5.7.17-0ubuntu0.16.10.1`
+*    Ubuntu 16.04 has `5.7.18-0ubuntu0.16.04.1`
+*    Ubuntu 16.10 has `5.7.18-0ubuntu0.16.10.1`
+*    Ubuntu 17.04 has `5.7.18-0ubuntu0.17.04.1`
 *    SLES 11 SP4 has `5.5.55-0.38.1`
 *    RHEL 6.9 has `5.1.73`
 
 The instructions provided below specify the steps to build MySQL version 5.7.18 on Linux on the IBM z Systems for following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10)
 
 More information on MySQL is available at https://www.mysql.com and the source code can be downloaded from https://github.com/mysql/mysql-server.git.
 
@@ -46,12 +46,6 @@ _**General Notes:**_
 
 	```shell
 	sudo zypper install git gcc gcc-c++ make cmake bison ncurses-devel wget tar
-	```
-*	For Ubuntu 16.04/16.10
-
-	```shell
-	sudo apt-get update
-	sudo apt-get install git make cmake gcc g++ libncurses5-dev bison
 	```
 
 ### Dependency Build - GCC 4.8.2 and cmake 3.3.0  
@@ -164,13 +158,6 @@ _**General Notes:**_
       gmake
       ```
 	
-      For Ubuntu 16.04/16.10
-
-      ```shell
-      cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
-      make
-      ```
-	
       For SLES 11 SP4
       ```shell
       wget http://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz
@@ -198,12 +185,6 @@ _**General Notes:**_
       gmake test
       ```
 	
-      For Ubuntu 16.04/16.10
-	
-      ```shell
-      make test
-      ```
-	
    5. Install MySQL into the standard location
 
       For RHEL 7.1/7.2/7.3 , SLES 11 SP4 & SLES 12/12 SP1/12 SP2
@@ -216,12 +197,6 @@ _**General Notes:**_
 	
       ```shell
       sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/
-      ```
-	
-      For Ubuntu 16.04/16.10
-	
-      ```shell
-      sudo make install
       ```
 
 ### _[Optional]_ Post installation Setup and Testing
