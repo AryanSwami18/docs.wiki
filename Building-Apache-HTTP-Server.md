@@ -1,6 +1,6 @@
 # Building Apache HTTP Server
 
-Below versions of Apache HTTP Server are available in respective distributions at the time of this recipe creation:
+Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL 6.9 has `2.2.15`
 *    RHEL (7.1, 7.2, 7.3) have `2.4.6`
 *    SLES 11 SP4 has `2.2.12`
