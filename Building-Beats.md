@@ -1,9 +1,9 @@
 # Building Beats
 
-Beats 5.4.1 can be built and tested on IBM z Systems for following distributions:
+Beats 5.4.3 can be built and tested on IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3 )
 * SLES (12, 12 SP1, 12 SP2) 
-* Ubuntu (16.04, 16.10 )
+* Ubuntu (16.04, 16.10, 17.04 )
 
 _**General Notes:**_  
 
@@ -49,7 +49,7 @@ _**General Notes:**_
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl 
     ```  
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
     ```
     sudo apt-get update
@@ -113,7 +113,7 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v5.4.1
+    git checkout v5.4.3
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
