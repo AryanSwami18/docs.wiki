@@ -6,7 +6,7 @@ Below versions of etcd are available in respective distributions at the time of 
 *    Ubuntu 16.10 has `2.2.5`
 *    Ubuntu 17.04 has `3.1.0-1`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version v3.2.1 on Linux on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.2.1 on Linux on the IBM z Systems for following distributions:
 
 
 *	RHEL (7.1, 7.2, 7.3)  
