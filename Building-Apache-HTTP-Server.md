@@ -1,50 +1,53 @@
-<!---PACKAGE:Apache HTTP--->
-<!---DISTRO:SLES 12:2.4--->
-<!---DISTRO:SLES 11:2.4--->
-<!---DISTRO:RHEL 7.1:2.4--->
-<!---DISTRO:RHEL 6.6:2.4--->
-<!---DISTRO:Ubuntu 16.x:2.4--->
-
 # Building Apache HTTP Server
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of this recipe creation:
-*    RHEL 6.8 has `2.2.15`
-*    RHEL 7.1/7.2/7.3 have `2.4.6`
-*    SLES 11-SP4 has `2.2.12`
+*    RHEL 6.9 has `2.2.15`
+*    RHEL (7.1, 7.2, 7.3) have `2.4.6`
+*    SLES 11 SP4 has `2.2.12`
 *    SLES 12 has `2.4.10`
-*    SLES 12-SP1 and 12-SP2 has `2.4.16`
-*    Ubuntu 16.04 has `2.4.18`
+*    SLES 12 SP1 has `2.4.16`
+*    SLES 12 SP2 has `2.4.23`
+*    Ubuntu (16.04, 16.10) have `2.4.18`
+*    Ubuntu 17.04 has `2.4.25`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.25 on IBM z Systems for RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 11-SP4, SLES 12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.  
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.26 on IBM z Systems for following distributions:
+*	RHEL (6.9, 7.1, 7.2, 7.3)  
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
+*	Ubuntu (16.04, 16.10, 17.04)  
 
 _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
-* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
+* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
 
 ## Step 1: Building Apache HTTP Server
 #### 1.1) Install dependencies
-* RHEL 6.8 and RHEL 7.1/7.2/7.3
+* RHEL 6.9 
+  ```sh
+  sudo yum install git openssl openssl-devel gcc autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
+  ```
+
+* RHEL (7.1, 7.2, 7.3)
   ```sh
   sudo yum install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
 
-* SLES 11-SP4
+* SLES 11 SP4
   ```sh
-  sudo zypper install git gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk
+  sudo zypper install git gcc autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk
   ```
 
-* SLES 12/12-SP1/12-SP2
+* SLES (12, 12 SP1, 12 SP2)
   ```sh
   sudo zypper install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar
   ```
 
-* Ubuntu 16.04/16.10
+* Ubuntu (16.04, 16.10, 17.04)
   ```sh
   sudo apt-get update
   sudo apt-get install git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
   ```
   
-#### 1.2) Build Openssl 1.0.2 (SLES 11-SP4 Only)
+#### 1.2) Build Openssl 1.0.2 (SLES 11 SP4 Only)
 ```sh
 cd /<source_root>/
 wget ftp https://www.openssl.org/source/old/1.0.2/openssl-1.0.2i.tar.gz
@@ -56,7 +59,7 @@ sudo make install
 export PATH=/usr/local/ssl/bin:$PATH
 ```
 
-#### 1.3) Build Libtool (RHEL 6.8 andSLES 11-SP4 Only)
+#### 1.3) Build Libtool (RHEL 6.9 and SLES 11 SP4 Only)
 ```sh
 cd /<source_root>/
 wget http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz
@@ -67,21 +70,21 @@ make
 sudo make install
 ```
 
-_**Note:** RHEL 6.8 and SLES 11-SP4 has an older version of libtool available. Apache HTTP Server needs a later version of libtool._
+_**Note:** RHEL 6.9 and SLES 11 SP4 has an older version of libtool available. Apache HTTP Server needs a later version of libtool._
 
 #### 1.4) Extract Apache HTTP source code (and supporting packages)
 ```sh
 cd /<source_root>/
 git clone https://github.com/apache/httpd.git 
 cd /<source_root>/httpd
-git checkout 2.4.25
-cd /<source_root>/srclib
+git checkout 2.4.26
+cd /<source_root>/httpd/srclib
 git clone https://github.com/apache/apr.git
 ```
 
 #### 1.5) Build Apache Portable Runtime
 ```sh
-cd /<source_root>/httpd/apr
+cd /<source_root>/httpd/srclib/apr
 ./buildconf 
 ./configure
 make
@@ -100,6 +103,8 @@ _**Note:** The apache2-utils binaries are created in `/<source_root>/httpd/suppo
 * split-logfile
 * check_forensic
 * httxt2dbm
+* fcgistarter
+* htcacheclean
 
 #### 1.6) Build and Install Apache HTTP Server
 ```sh
