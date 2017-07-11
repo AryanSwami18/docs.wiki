@@ -2,16 +2,17 @@
 
 Below versions of Python Ceilometer Client are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 16.04 has `2.4.0`
-*    Ubuntu 16.10 has `2.6.1-0`
-*    SLES (12, 12 SP1, 12 SP2) have `1.0.10-1.7`
+*    Ubuntu 16.04 has `2.4.0`  
+*    Ubuntu 16.10 has `2.6.1-0`  
+*    Ubuntu 17.04 has `2.8.0-0`  
+*    SLES (12, 12 SP1, 12 SP2) have `1.0.10-1.7`  
 
-The instructions provided below specify the steps to build Python Ceilometer Client version 2.8.1 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Python Ceilometer Client version 2.9.0 on IBM z Systems for following distributions:
 
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 **General Notes:**
 
@@ -35,7 +36,7 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
  
         sudo zypper install -y git-core wget gcc python-devel zlib-devel xz openssl-devel curl tar findutils ncurses-devel libbz2-devel libffi-devel awk   
 
-*  For Ubuntu (16.04, 16.10)
+*  For Ubuntu (16.04, 16.10, 17.04)
                 
         sudo apt-get update
         sudo apt-get install git python-dev findutils gcc python-setuptools python-dev build-essential libssl-dev libffi-dev
@@ -57,7 +58,7 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
         sudo rm -f /usr/bin/pip
         sudo ln -s /usr/local/bin/pip /usr/bin/pip		
 
-*  RHEL (7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
+*  RHEL (7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10, 17.04)
 		
         sudo easy_install pip
 
@@ -72,7 +73,7 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 
 1.3.2) Use pip to install other dependencies 
 	  
-* RHEL 6.9, RHEL (7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
+* RHEL 6.9, RHEL (7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10, 17.04)
 		
         sudo pip install pbr virtualenv cryptography 
 			
@@ -91,12 +92,12 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
         tar xvzf netifaces-0.10.4.tar.gz
         cd netifaces-0.10.4 && sudo python setup.py install
 
-#### 1.5) Download the version 2.8.1 of Python Ceilometer client
+#### 1.5) Download the version 2.9.0 of Python Ceilometer client
 
         cd /<source_root>/
         git clone https://github.com/openstack/python-ceilometerclient.git
         cd python-ceilometerclient
-        git checkout 2.8.1
+        git checkout 2.9.0
 
 #### 1.6) Install the requirements
         
@@ -127,7 +128,7 @@ For all Platforms
 
         sudo /usr/local/bin/python2.7 setup.py install
         
-* RHEL (7.1, 7.2, 7.3) & Ubuntu (16.04, 16.10)
+* RHEL (7.1, 7.2, 7.3) & Ubuntu (16.04, 16.10, 17.04)
         
 	
         sudo python setup.py install
