@@ -1,16 +1,16 @@
 # Building Logstash
 [Logstash](https://www.elastic.co/products/logstash) is written in Ruby and it has a build-in Jruby (running on JVM) that needs a native library jffi-1.2.so for s390x platform.
 
-The instructions provided below specify the steps to build Apache Logstash v5.4.0 on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Apache Logstash v5.4.3 on the IBM z Systems for following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
 
-  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
 ## Step 1: Building and installing Logstash  
@@ -63,7 +63,7 @@ _**General Notes:**_
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget unzip make gcc
 	```
 
- *  Ubuntu (16.04, 16.10)
+ *  Ubuntu (16.04, 16.10, 17.04)
 
 	With IBM SDK:
 	```			
@@ -89,15 +89,14 @@ _**General Notes:**_
 ```bash  
     export JAVA_HOME=<path to java>
     export PATH=$JAVA_HOME/bin:$PATH
-    export PATH=$ANT_HOME/bin:$PATH(for RHEL 6.9 and SLES 11 SP4)  
-```  
-
+    export PATH=$ANT_HOME/bin:$PATH  # for RHEL 6.9 and SLES 11 SP4
+``` 
 #### 1.3) Download source code of Logstash
 
 ```bash
     cd /<source_root>/
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-5.4.0.zip
-    unzip -u logstash-5.4.0.zip
+    wget https://artifacts.elastic.co/downloads/logstash/logstash-5.4.3.zip
+    unzip -u logstash-5.4.3.zip
 ```
 
  Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
@@ -111,12 +110,12 @@ _**General Notes:**_
 #### 1.4) Copy libjffi-1.2.so to Logstash folder
 ```bash
     cd /<source_root>/
-    mkdir logstash-5.4.0/vendor/jruby/lib/jni/s390x-Linux
-    cp jffi-master/build/jni/libjffi-1.2.so logstash-5.4.0/vendor/jruby/lib/jni/s390x-Linux/libjffi-1.2.so
+    mkdir logstash-5.4.3/vendor/jruby/lib/jni/s390x-Linux
+    cp jffi-master/build/jni/libjffi-1.2.so logstash-5.4.3/vendor/jruby/lib/jni/s390x-Linux/libjffi-1.2.so
 ```
 ## Step 2: Run Logstash
 ```bash
-cd /<source_root>/logstash-5.4.0
+cd /<source_root>/logstash-5.4.3
 bin/logstash -V
 ```
 
