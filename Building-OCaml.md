@@ -1,19 +1,17 @@
 ## Building OCaml
 
-Below versions of OCaml are available in respective distributions at the time of this recipe creation:
+Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.1, 7.2, 7.3) has `4.01.0`
-*    SLES 11 SP4 has `3.10.2`
+*    SLES 11 SP4 has `4.02.1`
 *    SLES (12, 12 SP1)  has `4.02.3`
 *    SLES 12 SP2  has `4.03.0`
-*    Ubuntu (16.04, 16.10) has `4.02.3`
+*    Ubuntu (16.04, 16.10, 17.04) has `4.02.3`
 
-[OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.04.1 on IBM z Systems for following distributions:
+[OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.04.2 on IBM z Systems for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*    Ubuntu (16.04, 16.10)
-
-
+*    Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_  
 
@@ -36,7 +34,7 @@ _**General Notes:**_
     ```shell
         sudo zypper install gcc make git awk
     ```		
-   * Ubuntu (16.04, 16.10)
+   * Ubuntu (16.04, 16.10, 17.04)
 
     ```shell
         sudo apt-get update
@@ -46,7 +44,7 @@ _**General Notes:**_
 
         git clone https://github.com/ocaml/ocaml.git
         cd ocaml
-		git checkout 4.04.1
+		git checkout 4.04.2
 
 ## Building and Installation
 
