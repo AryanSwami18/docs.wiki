@@ -1,9 +1,9 @@
 ## Building Magento
 
-The instructions provided below specify the steps to build Magento 2.1.5 on on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Magento 2.1.7 on on IBM z Systems for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*    Ubuntu (16.04, 16.10)
+*    Ubuntu (16.04, 16.10, 17.04)
 
 
 _**General Notes:**_  
@@ -27,7 +27,7 @@ _**General Notes:**_
 * SLES 11 SP4
   
     ```shell
-    sudo zypper install -y tar wget curl vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel
+    sudo zypper install -y tar wget curl vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel 
 
     ```
  * SLES (12, 12 SP1, 12 SP2) 
@@ -35,7 +35,7 @@ _**General Notes:**_
     ```shell
     sudo zypper install -y tar wget curl libjpeg8-devel libpng-devel curl-devel cronie openssh libicu-devel pkg-config libxslt-devel gcc-c++ cmake mariadb libmysqld-devel  apache2 apache2-devel  libmcrypt libmcrypt-devel
     ```
- * Ubuntu (16.04, 16.10) 
+ * Ubuntu (16.04, 16.10, 17.04) 
   
     ```shell
     sudo apt-get update 
@@ -83,7 +83,12 @@ _**General Notes:**_
        ```
         * Configuration
 
-           * RHEL and SLES (12 SP1, 12 SP2)
+           * RHEL 6.9
+           ```shell
+           ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl
+
+           ```
+           * RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2)
            ```shell
            ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl
 
@@ -126,7 +131,8 @@ _**General Notes:**_
 
  * RHEL 6.9
 
-     * Edit ` /etc/httpd/conf`
+     * Edit ` /etc/httpd/conf/httpd.conf`
+
        ```diff
        @@ -302,7 +302,7 @@
         #
@@ -137,15 +143,26 @@ _**General Notes:**_
         </Directory>
 
         #
-       @@ -1008,3 +1008,8 @@
+       @@ -336,7 +336,7 @@
+        # It can be "All", "None", or any combination of the keywords:
+        #   Options FileInfo AuthConfig Limit
+        #
+       -    AllowOverride None
+       +    AllowOverride All
+
+        #
+        # Controls who can get stuff from this server.
+       @@ -1008,3 +1008,10 @@
         #    ErrorLog logs/dummy-host.example.com-error_log
         #    CustomLog logs/dummy-host.example.com-access_log common
         #</VirtualHost>
        + ServerName localhost
        + AddType application/x-httpd-php .php
        + <Directory />
-       + DirectoryIndex index.php index.html
+       + DirectoryIndex index.php index.html index.var
        + </Directory>
+       + LoadModule rewrite_module /usr/lib64/httpd/modules/mod_rewrite.so
+       + LoadModule php7_module        /usr/lib64/httpd/modules/libphp7.so
 
        ```
  * RHEL (7.1, 7.2, 7.3)
@@ -178,10 +195,21 @@ _**General Notes:**_
      * Edit `/etc/apache2/httpd.conf`
 
        ```diff
-       @@ -214,3 +214,14 @@
+       @@ -189,7 +189,7 @@
+        # The file below is generated from /etc/sysconfig/apache2,
+        # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
+        # APACHE_CONF_INCLUDE_DIRS
+       -Include /etc/apache2/sysconfig.d/include.conf
+       +#Include /etc/apache2/sysconfig.d/include.conf
+
+
+        ### Virtual server configuration ############################################
+       @@ -213,4 +213,12 @@
+        #       adding it in your own file (/etc/apache2/httpd.conf.local)
         #       putting its name into APACHE_CONF_INCLUDE_FILES in
         #       /etc/sysconfig/apache2 -- this will make system updates
-        #       easier :)
+       -#       easier :)
+       +#       easier :)
        + ServerName localhost
        + AddType application/x-httpd-php .php
        + AddHandler cgi-script .cgi
@@ -189,6 +217,7 @@ _**General Notes:**_
        + DirectoryIndex index.php index.html index.var
        + </Directory>
        + LoadModule php7_module /usr/lib64/apache2/libphp7.so
+       + LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
 
        ```
      * Edit `/etc/apache2/default-server.conf`  
@@ -210,20 +239,76 @@ _**General Notes:**_
                Allow from all
 
        ``` 
- * SLES (12, 12 SP1, 12 SP2)
+     * Enable php, rewrite modules  
+     
+       ```shell
+       sudo a2enmod rewrite
+       sudo a2enmod php
+       ```
+ * SLES 12
 
      * Edit `/etc/apache2/httpd.conf`
 
        ```diff
-       @@ -188,7 +188,7 @@
-        </Files>
+       @@ -204,7 +204,7 @@
+        # The file below is generated from /etc/sysconfig/apache2,
+        # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
+        # APACHE_CONF_INCLUDE_DIRS
+       -Include /etc/apache2/sysconfig.d/include.conf
+       +#Include /etc/apache2/sysconfig.d/include.conf
 
-        # List of resources to look for when the client requests a directory
-       -DirectoryIndex index.html index.html.var
-       +DirectoryIndex index.html index.html.var index.php
 
-        ### 'Main' server configuration #############################################
-        #
+        ### Virtual server configuration ############################################
+       @@ -229,3 +229,18 @@
+        #       putting its name into APACHE_CONF_INCLUDE_FILES in
+        #       /etc/sysconfig/apache2 -- this will make system updates
+        #       easier :)
+       + ServerName localhost
+       + AddType application/x-httpd-php .php
+       + AddHandler cgi-script .cgi
+       + <Directory />
+       + DirectoryIndex index.php index.html index.var
+       + </Directory>
+       + LoadModule php7_module /usr/lib64/apache2/libphp7.so
+       + LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
+       + Define DOCROOT "/srv/www/htdocs"
+       + DocumentRoot "${DOCROOT}"
+       + <Directory "${DOCROOT}">
+       + Options Indexes FollowSymLinks
+       + AllowOverride all
+       + Require all granted
+       + </Directory>
+       ```
+     * Edit `/etc/apache2/default-server.conf`  
+       
+       ```diff
+       @@ -21,11 +21,11 @@
+               # for more information.
+               # NOTE: For directories where RewriteRule is used, FollowSymLinks
+               # or SymLinksIfOwnerMatch needs to be set in Options directive.
+       -       Options None
+       +       Options Indexes FollowSymLinks
+               # AllowOverride controls what directives may be placed in .htaccess files.
+               # It can be "All", "None", or any combination of the keywords:
+               #   Options FileInfo AuthConfig Limit
+       -       AllowOverride None
+       +       AllowOverride All
+               # Controls who can get stuff from this server.
+               <IfModule !mod_access_compat.c>
+                       Require all granted
+
+       ```
+     * Enable php, rewrite modules  
+     
+       ```shell
+       sudo a2enmod rewrite
+       sudo a2enmod php
+       ```
+ * SLES (12 SP1, 12 SP2)
+
+     * Edit `/etc/apache2/httpd.conf`
+
+       ```diff
        @@ -226,3 +226,18 @@
         #       putting its name into APACHE_CONF_INCLUDE_FILES in
         #       /etc/sysconfig/apache2 -- this will make system updates
@@ -235,14 +320,14 @@ _**General Notes:**_
        + DirectoryIndex index.php index.html index.var
        + </Directory>
        + LoadModule php7_module /usr/lib64/apache2/libphp7.so
+       + LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
        + Define DOCROOT "/srv/www/htdocs"
        + DocumentRoot "${DOCROOT}"
-       +
        + <Directory "${DOCROOT}">
-       +  Options Indexes FollowSymLinks
-       +  AllowOverride all
-       +  Require all granted
-       +  </Directory>
+       + Options Indexes FollowSymLinks
+       + AllowOverride all
+       + Require all granted
+       + </Directory>
        ```
      * Edit `/etc/apache2/default-server.conf`  
        
@@ -300,6 +385,36 @@ _**General Notes:**_
        ```
 
 
+ * Ubuntu 17.04
+
+     * Edit `/etc/apache2/apache2.conf`
+
+       ```diff
+       @@ -225,3 +225,4 @@
+        IncludeOptional sites-enabled/*.conf
+
+        # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+       + ServerName localhost
+       ```
+     * Edit `/etc/apache2/sites-available/000-default.conf`  
+       
+       ```diff
+       @@ -29,3 +29,6 @@
+        </VirtualHost>
+
+        # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+       + <Directory "/var/www/html">
+       + AllowOverride  All
+       + </Directory>
+       ```
+     * Enable Apache rewrite module  
+     
+       ```shell
+       sudo a2enmod rewrite
+       ```
+
+
+
 ## Step 3: Create magento database
 
  * Start MySQL service  
@@ -321,9 +436,9 @@ _**General Notes:**_
        running through the installation steps for Magento CE will both test the installation and setup Magento CE on your 
        system.
 
-   * If you get " server error after accessing magento UI ", modify below files.
+   * If you get "server error" after accessing magento UI , modify below files.
 
-     * Edit `/Magento_root_folder/pub/.htacces `
+     * Edit `/Magento_root_folder/pub/.htaccess`
        
        ```diff
        @@ -189,8 +189,7 @@
@@ -348,7 +463,7 @@ _**General Notes:**_
         <IfModule mod_headers.c>
         ```
 
-     * Edit `/Magento_root_folder/.htacces `
+     * Edit `/Magento_root_folder/.htaccess`
        
        ```diff
        @@ -39,76 +39,58 @@
