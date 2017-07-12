@@ -1,7 +1,7 @@
 # Building Jenkins
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
-* Ubuntu (16.04, 16.10, 17.04) have `2.46.3`
+* Ubuntu (16.04, 16.10, 17.04) have `2.60.1`
 
 **_Note:_** For Ubuntu (16.04, 16.10, 17.04) following are the steps to install Jenkins from repository:  
  ```
@@ -10,7 +10,7 @@ Below versions of Jenkins are available in respective distributions at the time 
   sudo apt-get update && sudo apt-get install -y jenkins 
 ```
 
-The instructions provided below specify the steps to build Jenkins version 2.46.3 on IBM z Systems for
+The instructions provided below specify the steps to build Jenkins version 2.60.1 on IBM z Systems for
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
@@ -42,25 +42,25 @@ _**General Notes:**_
 		```
 *	SLES 11 SP4
 	
-	* With IBM SDK 7
+	* With IBM SDK 8
 		``` 
-		sudo zypper install -y java-1_7_1-ibm java-1_7_1-ibm-devel tar wget git-core awk dejavu gcc5 gcc5-c++
+		sudo zypper install -y tar wget git-core awk dejavu gcc5 gcc5-c++
 		sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
 		sudo ln -s /usr/bin/g++-5 /usr/bin/g++
 		sudo ln -s /usr/bin/gcc /usr/bin/cc
 		```
+        
+        * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+
 *	SLES 12
 	
-	* With IBM SDK 7
+	* With IBM SDK 8
 		``` 
-		sudo zypper install -y java-1_7_1-ibm java-1_7_1-ibm-devel tar wget git-core awk dejavu-fonts
+		sudo zypper install -y tar wget git-core awk dejavu-fonts
 
 		```	
-	* With Open JDK 7
-		```
-		sudo zypper install -y java-1_7_0-openjdk java-1_7_0-openjdk-devel  tar wget git-core awk dejavu-fonts
 
-		```
+        * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
 *	SLES (12 SP1, 12 SP2)
 	
@@ -122,7 +122,7 @@ _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 	cd /<source_root>/
 	git clone https://github.com/jenkinsci/jenkins.git
 	cd /<source_root>/jenkins
-	git checkout jenkins-2.46.3
+	git checkout jenkins-2.60.1
 	
 #### 2.2) Build the gulp and node modules
 	
