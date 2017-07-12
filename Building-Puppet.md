@@ -5,12 +5,13 @@ Below versions of Puppet are available in respective distributions at the time o
 * SLES 11-SP4 has  `2.7.26`
 * Ubuntu 16.04 has `3.8.5`
 * Ubuntu 16.10 has `4.5.2`
+* Ubuntu 17.04 has `4.8.2`
  
 
-The instructions provided below specify the steps to build Puppet 4.9.4 on IBM z Systems for
+The instructions provided below specify the steps to build Puppet 5.0.0 on IBM z Systems for
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_  
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -30,9 +31,10 @@ _**General Notes:**_
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale cron net-tools
 	````
 	
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
     ````
-    sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron
+	sudo apt-get update
+    sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales
 	````
 
 #### 1.2) Download and install Ruby
@@ -62,7 +64,7 @@ _**General Notes:**_
 #### 1.5) Install Puppet
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 4.9.4
+    sudo /usr/local/bin/gem install puppet -v 5.0.0
 ````
 
 #### 1.6) Locate the  $confdir  by command  
@@ -129,9 +131,10 @@ The output gives the directory. If such directory does not exist, create one.
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale cron net-tools
 	````
 	
-  * Ubuntu (16.04, 16.10)  
+  * Ubuntu (16.04, 16.10, 17.04)  
     ````
-	sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron
+	sudo apt-get update
+	sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales
 	````
 
 #### 2.2) Download and install Ruby
@@ -161,7 +164,7 @@ The output gives the directory. If such directory does not exist, create one.
 #### 2.5) Install Puppet
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 4.9.4
+    sudo /usr/local/bin/gem install puppet -v 5.0.0
 ````
 
 #### 2.6) Locate the  $confdir  by command    
@@ -239,27 +242,14 @@ For testing, run the tests from the source code on Master machine.
     cd /home/puppet
     git clone git://github.com/puppetlabs/puppet
     cd puppet
-    git checkout 4.9.4
+    git checkout 5.0.0
     bundle install --path .bundle/gems/
 ````
 
-#### 4.2) Edit file_spec.rb to support the testcases in environment  
-````
-    cd /home/puppet/puppet
-````  
-Change the below line at number 59 in ```spec/unit/indirector/file_bucket_file/file_spec.rb```
-````
-    end.to raise_error(Puppet::FileBucket::BucketError, /Got passed new contents/)
-````
-Replace it with  
-````
-    should compile.and_raise_error(Puppet::FileBucket::BucketError, /Got passed new contents/)
-        end
-````  
-#### 4.3) Running the test cases  
+#### 4.2) Running the test cases  
 Few testcases need to be executed as root user and others as puppet user.  
 	
-###### 4.3.1) Execute testcases as root user:  
+###### 4.2.1) Execute testcases as root user:  
   
 _* Unit testcases, except ssl, face, indirector, network related testcases, should be executed as root user._  
 _* The integration testcases for provider and type should be executed as root user._  
@@ -299,7 +289,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 
 * Run the shell script
  
-    * Ubuntu (16.04, 16.10)
+    * Ubuntu (16.04, 16.10, 17.04)
     ```
     locale-gen "en_US.UTF-8"
 	export LC_ALL="en_US.UTF8"
@@ -311,11 +301,11 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 	./rootuser_tests.sh
     ```
 
-###### 4.3.2) Execute testcases as puppet user  
+###### 4.2.2) Execute testcases as puppet user  
 	
 _* ssl, face, indirector, network related  unit testcases should be executed as puppet user._  
 _* The integration testcases except provider and type related testcases should be executed as puppet user._  
-_* data_binding.rb file is not executed as it does not involve any testcases to be invoked directly._  
+_* data_binding_spec.rb file is not executed as it does not involve any testcases to be invoked directly._  
     
 * Create a shell script  
     For example `puppetuser_tests.sh` 
@@ -336,18 +326,22 @@ _* data_binding.rb file is not executed as it does not involve any testcases to 
 	unittest_list2=($unittests2)
 	for i in "${unittest_list2[@]}"
 	do
-		bundle exec rspec "spec/unit/$i"
+		bundle exec rspec --exclude-pattern ./spec/unit/indirector/file_bucket_file/file_spec.rb "spec/unit/$i"
 	done
 		
 	echo "Running Integration testcases as puppet user"
 	declare -a integration2
-	integration2=$(ls spec/integration|egrep -v "data_binding.rb|provider|type")
+	integration2=$(ls spec/integration|egrep -v "data_binding_spec.rb|provider|type")
 	integration_list2=($integration2)
 	for j in "${integration_list2[@]}"
 	do
-	  bundle exec rspec "spec/integration/$j"
+	  bundle exec rspec --exclude-pattern ./spec/integration/ssl/key_spec.rb "spec/integration/$j"
 	done
 ````
+
+_**Notes:**_  
+1. _One of the test cases mentioned in `file_spec.rb` i.e. `Puppet::FileBucketFile::File non-stubbing tests when servicing a save request fails if the contents collide with existing contents` is excluded for now as it is a known issue on IBM Z systems and expected to be resolved in later versions of Puppet._  
+2. _Also `Puppet::SSL::Key with a custom user-specified passfile should export the private key to PEM using the password` in `key_spec.rb` is excluded and can be ignored as it is observed on Intel x86 systems too (only for SLES distributions)._
 
 * Switch user to puppet  
 ````
