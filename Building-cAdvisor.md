@@ -4,10 +4,10 @@ Below versions of cAdvisor are available in respective distributions at the time
 
 *    Ubuntu 16.04 and 16.10 have `0.20.5`
 
-The instructions provided below specify the steps to build cAdvisor version 0.25.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build cAdvisor version 0.26.1 on IBM z Systems for following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -29,10 +29,16 @@ _**General Notes:**_
     sudo zypper install -y git libseccomp-devel
     ```
  
-  * For RHEL and SLES: To install Go see instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)  
+  * Install Go 1.8.3 for RHEL and SLES:
+    ```
+    cd /<source_root>/
+    wget https://storage.googleapis.com/golang/go1.8.3.linux-s390x.tar.gz
+    sudo tar -xzf go1.8.3.linux-s390x.tar.gz
+    export PATH=$PATH:/<source_root>/go/bin
+    export CC=gcc
+    ```    
     
-    
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
     ```
     sudo apt-get update
     sudo apt-get install -y git golang libseccomp-dev
@@ -42,7 +48,7 @@ _**General Notes:**_
  
     ```
     export GOPATH=/<source_root>/ 
-    export PATH=$PATH:$GOPATH/bin:$HOME/go/bin
+    export PATH=$PATH:$GOPATH/bin
     ```
 3. Install godep tool 
     ```
@@ -64,7 +70,7 @@ _**General Notes:**_
     ```
     git clone https://github.com/google/cadvisor.git
     cd cadvisor
-    git checkout v0.25.0
+    git checkout v0.26.1
     ```
 
 7. Change the work directory
