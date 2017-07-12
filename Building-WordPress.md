@@ -4,12 +4,13 @@ Below versions of WordPress are available in respective distributions at the tim
 
 * Ubuntu 16.04 has `4.4.2`
 * Ubuntu 16.10 has `4.6.1`
+* Ubuntu 17.04 has `4.7.3`
 
-The instructions provided below specify the steps to build WordPress version 4.7.5 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build WordPress version 4.8 on IBM z Systems for following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -38,7 +39,7 @@ _**General Notes:**_
   sudo zypper install apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
   ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
   ```sh
   sudo apt-get update
   sudo apt-get install git apache2 mysql-server php php-mysql libapache2-mod-php
@@ -143,7 +144,7 @@ _(You should be root to do the below changes.)_
       +LoadModule php5_module /usr/lib64/apache2/libphp5.so
       ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
   * `/etc/apache2/apache2.conf`
     ```diff
     @@ -219,3 +219,8 @@
@@ -173,11 +174,11 @@ _(You should be root to do the below changes.)_
 #### 1.4) Download and install WordPress
 * Download WordPress source code
   ```sh
-  cd /var/www/html   #RHEL (6.9, 7.1, 7.2, 7.3)  and Ubuntu (16.04, 16.10)
+  cd /var/www/html   #RHEL (6.9, 7.1, 7.2, 7.3)  and Ubuntu (16.04, 16.10, 17.04)
   cd /srv/www/htdocs #SLES (11 SP4, 12, 12 SP1, 12 SP2)
   sudo git clone https://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 4.7.5
+  sudo git checkout 4.8
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
@@ -226,7 +227,7 @@ _(You should be root to do the below changes.)_
      sudo /usr/sbin/httpd2 -D BACKGROUND 
     ```
 
-   * Ubuntu 16.04/16.10
+   * Ubuntu 16.04/16.10/17.04
 
    ```shell
     sudo service apache2 start          
