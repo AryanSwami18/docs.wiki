@@ -160,13 +160,13 @@ _**General Notes:**_
 
 10. **Additional Notes**
 	
-	i) If build fails due to the error "Too many open files" try increasing the limit for number of open files.
+	a) If build fails due to the error "Too many open files" try increasing the limit for number of open files.
 	
 	```
 	ulimit -n 4096
 	```
     
-	ii) Some of the test cases might fail due to time-out. In such a case you will have to increase the timeout and re-run the test case.
+	b) Some of the test cases might fail due to time-out. In such a case you will have to increase the timeout and re-run the test case.
 	 
 	For example
 	 
@@ -176,6 +176,6 @@ _**General Notes:**_
      At Line 3856 change SEMI_LONG_TIMEOUT_MILLIS to LONG_TIMEOUT_MILLIS in file <source_root>/neo4j2.3/community/io/src/test/java/org/neo4j/io/pagecache/PageCacheTest.java
 	 ```
      
-    iii) Some additional test case failures are seen with OpenJDK. 
+    c) Some additional test case failures are seen with OpenJDK. 
 	
 	**NOTE:** *After building Neo4j it will be running on `localhost:7474`.*
