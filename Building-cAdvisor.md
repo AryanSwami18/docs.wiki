@@ -21,12 +21,12 @@ _**General Notes:**_
 
   * RHEL (7.1, 7.2, 7.3) 
     ```
-    sudo yum install -y git libseccomp-devel
+    sudo yum install -y git libseccomp-devel wget tar
     ```
 
   *	SLES (12, 12 SP1, 12 SP2)
     ```
-    sudo zypper install -y git libseccomp-devel
+    sudo zypper install -y git libseccomp-devel wget tar
     ```
  
   * Install Go 1.8.3 for RHEL and SLES:
@@ -35,6 +35,7 @@ _**General Notes:**_
     wget https://storage.googleapis.com/golang/go1.8.3.linux-s390x.tar.gz
     sudo tar -xzf go1.8.3.linux-s390x.tar.gz
     export PATH=$PATH:/<source_root>/go/bin
+	export GOROOT=/<source_root>/go/
     export CC=gcc
     ```    
     
