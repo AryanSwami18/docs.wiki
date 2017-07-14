@@ -28,7 +28,7 @@ _**General Notes:**_
       ```
         sudo zypper install tar wget gcc
       ```
-   * Ubuntu (16.04, 16.10, 17.10) 
+   * Ubuntu (16.04, 16.10, 17.04) 
 
       ```
         sudo apt-get update
