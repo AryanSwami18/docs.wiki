@@ -27,7 +27,6 @@ cd /<source_root>/calico/src/github.com/projectcalico/
 git clone https://github.com/projectcalico/cni-plugin.git
 cd cni-plugin
 git checkout v1.8.3
-glide install -strip-vendor
 make dist/calico dist/calico-ipam
 cp dist/* /opt/cni/bin
 ```
