@@ -100,7 +100,7 @@ _**General Notes:**_
                 
         make tests 
 
-**Note: Following failures are observed on SLES (12 SP1, 12 SP2)**
+**Note: Following failures are observed on RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2)**
 
 * test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_role_dirs 
 * test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_travis_yml 
