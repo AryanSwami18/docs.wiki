@@ -68,7 +68,7 @@ _**General Notes:**_
 
     Install IBM Java 8
 
-    Download IBM Java 8 SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per the given link.
+    Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
 
   * Using OpenJDK
     ```bash
