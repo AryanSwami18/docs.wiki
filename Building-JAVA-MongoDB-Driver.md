@@ -15,14 +15,14 @@ _**General Notes:**_
   ```bash
   sudo yum install git
   ```
-  Download IBM Java SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+  Download IBM Java SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
 * RHEL (7.1, 7.2, 7.3)
   * With IBM SDK
     ```bash
     sudo yum install git
     ```
-	Download IBM Java SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+	Download IBM Java SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
   * With OpenJDK
     ```bash
@@ -33,14 +33,14 @@ _**General Notes:**_
   ```bash
   sudo zypper install git
   ```
-  Download IBM Java SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+  Download IBM Java SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
 * SLES (12 SP1, 12 SP2)
   * With IBM SDK
     ```bash
     sudo zypper install git
     ```
-	Download IBM Java SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+	Download IBM Java SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
   * With OpenJDK
     ```bash
@@ -52,7 +52,7 @@ _**General Notes:**_
     ```bash
     sudo apt-get install git
     ```
-	Download IBM Java SDK binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.
+	Download IBM Java SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
   * With OpenJDK
     ```bash
