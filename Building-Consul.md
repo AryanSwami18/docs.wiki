@@ -1,6 +1,6 @@
 ### Building Consul
 
-The instructions provided below specify the steps to build Consul v0.8.5 on the IBM z Systems for following distributions:  
+The instructions provided below specify the steps to build Consul v0.8.5 on Linux on IBM Z for following distributions:  
 
 *	RHEL (7.1, 7.2, 7.3)  
 *	SLES (12, 12 SP1, 12 SP2)  
