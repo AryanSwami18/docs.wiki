@@ -1,14 +1,14 @@
 # Building HBase
 
-The instructions provided below specify the steps to build HBase version 1.2.5 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build HBase version 1.2.6 on Linux on IBM Z for following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Prerequisites(For IBM SDK only):
 
@@ -42,7 +42,7 @@ _**General Notes:**_
     sudo zypper install git wget tar make gcc ant ant-junit ant-nodeps awk net-tools
     ```
 
-    Download [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/) binary and follow the instructions mentioned in the link.  
+    Download [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/sdk8/) binary and follow the instructions mentioned in the link.  
 
 * SLES (12 SP1, 12 SP2)
   * With IBM SDK
@@ -55,14 +55,14 @@ _**General Notes:**_
     sudo zypper install git wget tar make gcc java-1_8_0-openjdk java-1_8_0-openjdk-devel ant ant-junit ant-nodeps net-tools
     ```
 
-* Ubuntu (16.04, 16.10)	
+* Ubuntu (16.04, 16.10, 17.04)	
   * With IBM SDK   
     ```bash
     sudo apt-get update
     sudo apt-get install -y git wget maven tar make gcc ant
     ```
 
-    Download [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/) binary and follow the instructions mentioned in the link. 
+    Download [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/sdk8/) binary and follow the instructions mentioned in the link. 
 
   * With OpenJDK
     ```bash
@@ -93,7 +93,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/apache/hbase.git
   cd hbase
-  git checkout rel/1.2.5
+  git checkout rel/1.2.6
   ```
 
 #### 1.5) Build HBase
@@ -210,7 +210,7 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
 
 ```
 
-* `/<source_root>/jffi-1.0.0/custom-build.xml` (for SLES11 SP4 and RHEL 6.8)
+* `/<source_root>/jffi-1.0.0/custom-build.xml` (for SLES11 SP4 and RHEL 6.9)
 
 ```diff
 --- a/custom-build.xml
