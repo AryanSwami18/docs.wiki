@@ -249,9 +249,12 @@ Run `build.sh` to build 3 executable files (in `dist/`)
 
 ```shell
    cd /<source_root>
-   git clone https://github.com/kelseyhightower/confd.git calico/src/github.com/kelseyhightower/confd
+   git clone https://github.com/projectcalico/confd calico/src/github.com/kelseyhightower/confd
    cd calico/src/github.com/kelseyhightower/confd
+   git checkout v0.11.2
    export GOPATH=/<source_root>/calico
+   go get github.com/Masterminds/glide
+   export PATH=$PATH:$GOPATH/bin
 ```
 On SLES or RHEL  link `s390x-linux-gnu-gcc` with `gcc` if it is not done in installing GO.
 
@@ -260,6 +263,7 @@ On SLES or RHEL  link `s390x-linux-gnu-gcc` with `gcc` if it is not done in inst
 ```
 Then build
 ```shell
+   glide install -strip-vendor
    go build -ldflags "-v -linkmode=external '-extldflags=-v -static'"
    cp confd /<source_root>/calico/src/github.com/projectcalico/calicoctl/calico_node/filesystem/bin/
 ```
@@ -428,21 +432,6 @@ RUN apk --no-cache add wget ca-certificates libgcc && \
 ```
 
 
-Modify `calico_node/filesystem/etc/service/available/confd/run`
-
-```diff
-@@ -8,7 +8,7 @@ else
-     ETCD_NODE=${ETCD_ENDPOINTS:=${ETCD_SCHEME:=http}://${ETCD_AUTHORITY}}
-     ETCD_ENDPOINTS_CONFD=`echo "-node=$ETCD_NODE" | sed -e 's/,/ -node=/g'`
-
--    exec confd -confdir=/etc/calico/confd -interval=5 -watch -no-discover --log-level=debug \
-+    exec confd -confdir=/etc/calico/confd -interval=5 -watch  --log-level=debug \
-            $ETCD_ENDPOINTS_CONFD -client-key=${ETCD_KEY_FILE} \
-            -client-cert=${ETCD_CERT_FILE} -client-ca-keys=${ETCD_CA_CERT_FILE}
-fi
-
-```
-
 Build `calico/node`
 
 ```shell
@@ -484,3 +473,4 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 ### References:
 https://github.com/projectcalico
+ 
