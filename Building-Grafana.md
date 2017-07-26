@@ -1,42 +1,49 @@
-# Building Grafana v4.3.2
+# Building Grafana v4.4.1
 
-[Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. The instructions provided below specify the steps to build Grafana v4.3.2 on IBM z Systems for Ubuntu 16.04/17.04, RHEL 7.3 and SLES 12 SP2:
-
+[Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. The instructions provided below specify the steps to build Grafana v4.4.1 on Linux on IBM Z for following distributions:
+*    RHEL (7.1, 7.2, 7.3)
+*    SLES (12, 12 SP1, 12 SP2)
+*    Ubuntu (16.04, 16.10, 17.04)
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
 * _A directory \<source root\> will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-## Building and Installing Grafana v4.3.2
+## Building and Installing Grafana v4.4.1
 
 ### Step 1: Install the dependencies
-* Ubuntu 16.04, 17.04
+* Ubuntu (16.04, 16.10, 17.04)
   ```
   apt-get update
-  apt-get install python openjdk-8-jdk build-essential gcc tar wget git 
+  apt-get install python openjdk-8-jdk build-essential gcc tar wget git make
   ```
 
-* RHEL 7.3
+* RHEL (7.1, 7.2, 7.3)
   ```
-  yum update
   yum install java-1.8.0-openjdk make gcc tar wget git
   ```
-
-* SLES 12 SP2
+* SLES 12
+  ```
+  zypper update
+  zypper install java-1_7_0-openjdk make gcc wget tar git 
+  ```
+* SLES (12 SP1, 12 SP2)
   ```
   zypper update
   zypper install java-1_8_0-openjdk make gcc wget tar git 
   ```
 
-#### Install Nodejs v4+
-```
-wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/6.10.0.0/linux/s390x/ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
-chmod +x ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
-./ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
-export PATH=$PATH:/root/ibm/node/bin
-```
+* Install Nodejs v4+
+   ```
+   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/6.10.0.0/linux/s390x/ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
+   chmod +x ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
+   ./ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
+   export PATH=$PATH:/root/ibm/node/bin
+   ```
 
-#### Install Go 
-Follow the recipe in https://github.com/linux-on-ibm-z/docs/wiki/Building-Go to install Golang, remember to set your `GOPATH`
+* Install Go 
+
+  Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang, remember to set your 
+  `GOPATH`
 
 ### Step 2: Build Grafana backend
 ```
@@ -44,7 +51,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v4.3.2
+git checkout v4.4.1
 ```
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
@@ -78,24 +85,24 @@ make build-go
 Then the binary `grafana-server` and `grafana-cli` will be put at `$GOPATH/src/github.com/grafana/grafana/bin`
 
 ### Step 3: Build Grafana frontend assets
-Install `PhantomJS`
+* Install `PhantomJS`
+   
+   	* Ubuntu (16.04, 16.10, 17.04)
+   	  ```
+   	  apt-get install phantomjs
+   	  ```
 
-* Ubuntu
-  ```
-  apt-get install phantomjs
-  ```
+   	* RHEL (7.1, 7.2, 7.3)
+   	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS), but you need to install    	`gperf` from rpm by yourself in RHEL (7.1, 7.2, 7.3)
+   	  ```
+   	  wget ftp://fr2.rpmfind.net/linux/fedora-secondary/releases/23/Everything/s390x/os/Packages/g/gperf-3.0.4-11.fc23.s390x.rpm
+   	  rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
+   	  ```
 
-* RHEL 7.3
-  Follow the recipe in https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS, but you need to install `gperf` from rpm by yourself in RHEL 7.3
-  ```
-  wget ftp://fr2.rpmfind.net/linux/fedora-secondary/releases/23/Everything/s390x/os/Packages/g/gperf-3.0.4-11.fc23.s390x.rpm
-  rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
-  ```
+   	* SLES (12, 12 SP1, 12 SP2)
+   	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS)
 
-* SLES 12 SP2
-  Follow the recipe in https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS
-
-Install `yarn`
+* Install `yarn`
 ```
 cd /opt
 wget https://yarnpkg.com/latest.tar.gz
@@ -103,7 +110,7 @@ tar zvxf latest.tar.gz
 export PATH=$PATH:/opt/dist/bin
 ```
 
-Install `grunt`
+* Install `grunt`
 ```
 cd $GOPATH/src/github.com/grafana/grafana
 npm install grunt
