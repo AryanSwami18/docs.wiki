@@ -28,10 +28,10 @@ Instructions for building the basic Calico components, which include `calicoctl`
    sudo apt-get install ipset iptables
 ```
 ### 3. Run Calico to Secure Host Interfaces
-After building `calictoctl` and `calico-felix`, it is ready to run [Using Calico to Secure Host Interfaces](http://docs.projectcalico.org/v2.2/getting-started/bare-metal/bare-metal), which contains follows:
+After building `calictoctl` and `calico-felix`, it is ready to run [Using Calico to Secure Host Interfaces](http://docs.projectcalico.org/v2.3/getting-started/bare-metal/bare-metal), which contains follows:
 
 - Creating basic connectivity and Calico policy
 - Creating host endpoint objects
 - Creating more security policy
 
-These have been tested on Linux on IBM z Systems for the above distributions.
+These have been tested on Linux on IBM Z for the above distributions.
