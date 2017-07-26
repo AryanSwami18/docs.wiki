@@ -1,6 +1,6 @@
 # Building Kubernetes
 
-The instructions provided below specify the steps to build Kubernetes version v1.5.7 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Kubernetes version v1.5.7 on Linux on IBM Z for the following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10)
@@ -87,7 +87,7 @@ _**Note:** Please use root user to run services._
 ```bash
 export ETCD_UNSUPPORTED_ARCH=s390x
 export KUBE_ENABLE_CLUSTER_DNS=true
-export ENABLE_CLUSTER_DNS=true
+export PATH=$PATH:/<source_root>/kubernetes/_output/local/go/bin
 ```
 
 #### 3.2) Install etcd 
@@ -105,12 +105,18 @@ export ENABLE_CLUSTER_DNS=true
   ./local-up-cluster.sh 
   ```
 
-After running the above script, there will be some commands that you will have to run in another terminal from the folder `/<source_root>/kubernetes` to use the newly setup Kubernetes cluster. These commands will be displayed after running the script.
+After running the above script, there will be some commands that you will have to run in another terminal to use the newly setup Kubernetes cluster. These commands will be displayed after running the script. Use the `kubectl` instead of `cluster/kubectl.sh` and run the commands as shown below:
+```bash
+kubectl config set-cluster local --server=https://<API_HOST>:<API_SECURE_PORT> --certificate-authority=<ROOT_CA_FILE>
+kubectl config set-credentials myself --username=admin --password=admin
+kubectl config set-context local --cluster=local --user=myself
+kubectl config use-context local
+```
 
 ## Step 4: Deploy kube-dns and dnsmasq add-on (Optional)
 _**Note:** This recipe uses s390x docker images available for kube-dns and dnsmasq viz. `gcr.io/google_containers/k8s-dns-kube-dns-s390x:1.14.1` and `gcr.io/google_containers/k8s-dns-dnsmasq-s390x:1.14.1`_
 
-#### 4.1) Create `dns-addon.yml` file at `/<source_root>/kubernetes/_output/local/go/bin/` location
+#### 4.1) Create `dns-addon.yml` file at `/<source_root>/` location
 
 
 ```yml
@@ -218,20 +224,37 @@ spec:
         - containerPort: 53
           name: dns-tcp
           protocol: TCP
+      - name: healthz
+        image: gcr.io/google_containers/exechealthz-s390x:1.2
+        resources:
+          limits:
+            memory: 50Mi
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        args:
+        - --cmd=nslookup kubernetes.default.svc.cluster.local 127.0.0.1 >/dev/null
+        - --url=/healthz-dnsmasq
+        - --cmd=nslookup kubernetes.default.svc.cluster.local 127.0.0.1:10053 >/dev/null
+        - --url=/healthz-kubedns
+        - --port=8080
+        - --quiet
+        ports:
+        - containerPort: 8080
+          protocol: TCP
       dnsPolicy: Default
 ```
 
 #### 4.2) Deploy kube-dns and dnsmasq
 
   ```bash
-  cd /<source_root>/kubernetes/_output/local/go/bin/
-  ./kubectl create -f dns-addon.yml 
+  kubectl create -f /<source_root>/dns-addon.yml 
   ```
 
 #### 4.3) Verify kube-dns and dnsmasq pods are running 
 
   ```bash
-  ./kubectl get pods -o wide -n kube-system
+  kubectl get pods -o wide -n kube-system
   ```
   Output
   ```bash
@@ -239,7 +262,8 @@ spec:
   kube-dns-v20-*       2/2       Running   0          1m       <SOME-IP>   127.0.0.1
   ```
 
-#### 4.4) Create busybox.yaml file at `/<source_root>/kubernetes/_output/local/go/bin/` location
+
+#### 4.4) Create `busybox.yaml` file
 
 ```yaml
 apiVersion: v1
@@ -260,8 +284,8 @@ spec:
 
 #### 4.5) Deploy busybox pod and check its status
   ```bash
-  ./kubectl create -f busybox.yaml
-  ./kubectl get pods 
+  kubectl create -f /<source_root>/busybox.yaml
+  kubectl get pods 
   ```
   Output
   ```bash
@@ -271,7 +295,7 @@ spec:
 
 #### 4.6) Validate that DNS is working
   ```bash
-  ./kubectl exec -ti busybox -- nslookup kubernetes.default
+  kubectl exec -ti busybox -- nslookup kubernetes.default
   ```
   Output
   ```bash
