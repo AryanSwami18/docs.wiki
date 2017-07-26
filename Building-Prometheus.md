@@ -1,8 +1,8 @@
 # Building Prometheus 
-The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 1.6.2  on the IBM z Systems for following distributions:  
+The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 1.7.1  on Linux on IBM Z for following distributions:  
 *	RHEL (6.9, 7.1, 7.2, 7.3)   
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2) 
-*	Ubuntu (16.04, 16.10)  
+*	Ubuntu (16.04, 16.10, 17.04)  
 
 
 _**General Notes:**_   
@@ -25,7 +25,7 @@ _**General Notes:**_
         
         sudo zypper install -y make cmake gcc gcc-c++ wget tar git    
 
-* Ubuntu (16.04, 16.10)   
+* Ubuntu (16.04, 16.10, 17.04)   
 
         sudo apt-get install -y make cmake gcc g++ wget tar git  
    
@@ -38,9 +38,9 @@ _**General Notes:**_
 #### 1.3) Setup Go v1.8       
         
         cd /<source_root>/
-        wget https://storage.googleapis.com/golang/go1.8.1.linux-s390x.tar.gz
-        chmod ugo+r go1.8.1.linux-s390x.tar.gz
-        sudo tar -C /usr/local -xzf go1.8.1.linux-s390x.tar.gz
+        wget https://storage.googleapis.com/golang/go1.8.3.linux-s390x.tar.gz
+        chmod ugo+r go1.8.3.linux-s390x.tar.gz
+        sudo tar -C /usr/local -xzf go1.8.3.linux-s390x.tar.gz
         export PATH=/usr/local/go/bin:$PATH    
 
 * For RHEL and SLES, enter the directory where GCC is installed, usually `/usr/bin` and execute
@@ -49,7 +49,7 @@ _**General Notes:**_
 
 * Check `go version`, it should print : 
 
-        go version go1.8.1 linux/s390x   
+        go version go1.8.3 linux/s390x   
 
 
 ## Step 2: Download, build and configure
@@ -60,7 +60,7 @@ _**General Notes:**_
         cd $GOPATH/src/github.com/prometheus
         git clone https://github.com/prometheus/prometheus.git
         cd prometheus
-        git checkout v1.6.2
+        git checkout v1.7.1
         make build   
 		
 #### 2.2) Run tests (Optional)
@@ -105,4 +105,4 @@ scrape_configs:
 
 ### References
 * https://prometheus.io/docs/introduction/getting_started/
-* https://github.com/prometheus/prometheus/tree/v1.6.2
+* https://github.com/prometheus/prometheus/tree/v1.7.1
