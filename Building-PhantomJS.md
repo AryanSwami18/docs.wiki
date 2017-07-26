@@ -1,10 +1,10 @@
 # Building PhantomJS
 
-Below versions of PhantomJS are available in respective distributions at the time of this recipe creation:
+Below versions of PhantomJS are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu (16.04, 16.10) has `2.1.1`
 
-The instructions provided below specify the steps to build PhantomJS version 2.1.1 on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build PhantomJS version 2.1.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
@@ -49,6 +49,7 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 #### 1.2) Retrieve PhantomJS source code
     
    ```bash
+      cd /<source_root>/     
       git clone git://github.com/ariya/phantomjs.git
       cd phantomjs
       git checkout 2.1.1
@@ -67,7 +68,7 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 #### 2.1) Run built-in test suite
 
    ```bash
-      cd <source_root>/test
+      cd <source_root>/phantomjs/test
       python run-tests.py
    ```
 
