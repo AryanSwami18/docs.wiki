@@ -1,6 +1,6 @@
 # Integrating Calico with Mesos
 
-Calico introduces IP-per-container & fine-grained security policies to Mesos while maintaining speed and scalability and rendering port-forwarding obsolete. The instructions provided you with the steps to integrate Calico with Mesos on Linux on z Systems for following distribution:
+Calico introduces IP-per-container & fine-grained security policies to Mesos while maintaining speed and scalability and rendering port-forwarding obsolete. The instructions provided you with the steps to integrate Calico with Mesos on Linux on IBM Z for following distribution:
 
 *    RHEL (7.1, 7.2, 7.3)
 *    Ubuntu (16.04, 16.10)
@@ -24,7 +24,7 @@ Instructions for building the basic Calico components that include `calicoctl` a
 
 ### 2. Run Calico with Mesos
 
-1. Start `calico/node` by following the [instruction](http://docs.projectcalico.org/v2.2/getting-started/mesos/installation/integration)
+1. Start `calico/node` by following the [instruction](http://docs.projectcalico.org/v2.3/getting-started/mesos/installation/integration)
 
 
 2. Run Mesos and Marathon
@@ -57,7 +57,7 @@ Open "http://\<ip_mesos_master\>:5050"  and  "http://\<ip_marathon\>:8080" in yo
 ### 3. Usage samples
 The sample usage of calico with Mesos on docker container can be found at
 
-* [Launching Tasks(Docker Containerizer)](http://docs.projectcalico.org/v2.2/getting-started/mesos/tutorials/launching-tasks)
-* [Network Policy (Docker Containerizer)](http://docs.projectcalico.org/v2.2/getting-started/mesos/tutorials/policy/docker-containerizer)
+* [Launching Tasks(Docker Containerizer)](http://docs.projectcalico.org/v2.3/getting-started/mesos/tutorials/launching-tasks)
+* [Network Policy (Docker Containerizer)](http://docs.projectcalico.org/v2.3/getting-started/mesos/tutorials/policy/docker-containerizer)
 
-These have been verified on s390x with `Mesos v1.2.0`.  Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet could be applicable for x86 only, using them on Linux on z will lead to errors.
+These have been verified on s390x with `Mesos v1.2.0`.  Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet could be applicable for x86 only, using them on Linux on IBM Z will lead to errors.
