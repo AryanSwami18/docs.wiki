@@ -8,7 +8,7 @@ The instructions provided below specify the steps to build Heapster version 1.4.
 * Ubuntu 16.04, 16.10, 17.04
 
 ### Prerequisites
-  * Go (RHEL 7.1, 7.2, 7.3, SLES 12, 12 SP1, 12 SP2 and Ubuntu 16.04, 16.10, 17.04)
+  * Go
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 _**General Notes:**_  
