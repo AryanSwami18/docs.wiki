@@ -1,6 +1,6 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v2.2.1](http://docs.projectcalico.org/v2.2/releases/) on Linux on IBM z Systems for following distributions:
+The instructions specify the steps to build `Calico` version [v2.3.0](http://docs.projectcalico.org/v2.3/releases/) on Linux on IBM Z  for following distributions:
 
 *    RHEL (7.1, 7.2, 7.3)
 *    Ubuntu (16.04, 16.10)
@@ -186,7 +186,7 @@ Then  build `calico/go-build` image
    cd /<source_root>/calico/src/github.com/projectcalico
    git clone https://github.com/projectcalico/calicoctl
    cd calicoctl
-   git checkout v1.2.1
+   git checkout v1.3.0
 ```
 Modify `Makefile.calicoctl` for s390x
 
@@ -200,7 +200,7 @@ OS := $(shell uname -s | tr A-Z a-z)
 ###############################################################################
 # Subcomponent versions:
 GO_BUILD_VER:=latest
-@@ -75,11 +75,11 @@ binary: $(CALICOCTL_FILES) vendor
+@@ -73,11 +73,11 @@ binary: $(CALICOCTL_FILES) vendor
         GOOS=$(OS) GOARCH=$(ARCH) CGO_ENABLED=0 go build -v $$INSTALL_FLAG -o dist/calicoctl-$(OS)-$(ARCH) $(LDFLAGS) "./calicoctl/calicoctl.go"
 
 dist/calicoctl: $(CALICOCTL_FILES) vendor
@@ -251,10 +251,8 @@ Run `build.sh` to build 3 executable files (in `dist/`)
    cd /<source_root>
    git clone https://github.com/projectcalico/confd calico/src/github.com/kelseyhightower/confd
    cd calico/src/github.com/kelseyhightower/confd
-   git checkout v0.11.2
+   git checkout v0.12.1
    export GOPATH=/<source_root>/calico
-   go get github.com/Masterminds/glide
-   export PATH=$PATH:$GOPATH/bin
 ```
 On SLES or RHEL  link `s390x-linux-gnu-gcc` with `gcc` if it is not done in installing GO.
 
@@ -263,7 +261,6 @@ On SLES or RHEL  link `s390x-linux-gnu-gcc` with `gcc` if it is not done in inst
 ```
 Then build
 ```shell
-   glide install -strip-vendor
    go build -ldflags "-v -linkmode=external '-extldflags=-v -static'"
    cp confd /<source_root>/calico/src/github.com/projectcalico/calicoctl/calico_node/filesystem/bin/
 ```
@@ -289,7 +286,7 @@ Modify `Dockerfile` to change `FROM alpine` to `FROM tmh1999/alpine-s390x` and b
    cd /<source_root>/calico/src/github.com/projectcalico
    git clone https://github.com/projectcalico/felix
    cd felix
-   git checkout 2.2.2
+   git checkout 2.3.0
 ```
 Modify `Makefile` to use `calico/go-build:latest`
 
@@ -311,20 +308,22 @@ Modify `Dockerfile` as follows
 
 ```diff
 @@ -1,4 +1,4 @@
+@@ -1,4 +1,4 @@
 -FROM golang:1.6
 +FROM s390x/ubuntu
 
 MAINTAINER Shaun Crampton <shaun@tigera.io>
 
-@@ -8,6 +8,10 @@ WORKDIR /src
+@@ -8,7 +8,10 @@ WORKDIR /src
 # We want v3.0.0 but the tag for v3.0.0 has broken download links.  Pin to
 # master for now :-(
 ENV PROTOBUF_TAG master
+-
 +RUN apt-get -y  update \
 +     && apt-get -y  install golang git curl
 +ENV GOROOT=/usr/lib/go
 +ENV GOPATH=/usr/local
-
+RUN ./build.sh
 ```
 Build docker images `calico/protoc`
 
@@ -397,22 +396,22 @@ dist/allocate-ipip-addr: $(ALLOCATE_IPIP_FILES) vendor
 and modify docker file `calico_node/Dockerfile`
 
 ```diff
-@@ -11,25 +11,22 @@
+@@ -11,25 +11,23 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
--FROM alpine:3.4
+-FROM alpine:latest
 +FROM tmh1999/alpine-s390x
 MAINTAINER Tom Denham <tom@projectcalico.org>
 
 # Set the minimum Docker API version required for libnetwork.
 ENV DOCKER_API_VERSION 1.21
--
+
 +COPY pkg /pkg/
 +RUN apk update
 # Download and install glibc for use by non-static binaries that require it.
 RUN apk --no-cache add wget ca-certificates libgcc && \
-     wget -q -O /etc/apk/keys/sgerrand.rsa.pub https://raw.githubusercontent.com/sgerrand/alpine-pkg-glibc/master/sgerra
+     wget -q -O /etc/apk/keys/sgerrand.rsa.pub https://raw.githubusercontent.com/sgerrand/alpine-pkg-glibc/master/sgerrand.rsa.pub && \
 -    wget https://github.com/sgerrand/alpine-pkg-glibc/releases/download/2.23-r3/glibc-2.23-r3.apk && \
 -    wget https://github.com/sgerrand/alpine-pkg-glibc/releases/download/2.23-r3/glibc-bin-2.23-r3.apk && \
 -    apk add glibc-2.23-r3.apk glibc-bin-2.23-r3.apk && \
@@ -428,8 +427,10 @@ RUN apk --no-cache add wget ca-certificates libgcc && \
 -
 +RUN  tar xvf pkg/runit.tar.gz  && \
 +     cp command/* /sbin/
-
+# Install remaining runtime deps required for felix from the global repository
 ```
+
+
 
 
 Build `calico/node`
@@ -473,4 +474,3 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 ### References:
 https://github.com/projectcalico
- 
