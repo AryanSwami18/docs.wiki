@@ -1,18 +1,13 @@
-<!---PACKAGE:Snappy-Java--->
-<!---DISTRO:SLES 12:1.1.2--->
-<!---DISTRO:SLES 11:1.1.2--->
-<!---DISTRO:RHEL 7:1.1.2--->
-<!---DISTRO:RHEL 6:1.1.2--->
-
 # Building Snappy-Java
 
 Below versions of Snappy-Java are available in respective distributions at the time of this recipe creation:
 
-*    RHEL 7 & RHEL 6 has `1.1.0`
+*    RHEL (6.9, 7.1, 7.2) have `1.1.0`
 *    SLES 12 has `1.1.1-1.43`
+*    SLES 12 SP1 has `1.1.3-1.2`  
 *    Ubuntu 16.04 has `1.1.2.1-2`
 
-[Snappy-Java](https://github.com/xerial/snappy-java) is a library that provides Java bindings for the popular [snappy](http://google.github.io/snappy/) compression engine from Google. The [latest release in Maven Central](http://search.maven.org/#artifactdetails|org.xerial.snappy|snappy-java|1.1.2.6|bundle) already contains support for Linux on z Systems.
+[Snappy-Java](https://github.com/xerial/snappy-java) is a library that provides Java bindings for the popular [snappy](http://google.github.io/snappy/) compression engine from Google. The [latest release in Maven Central](http://search.maven.org/#artifactdetails|org.xerial.snappy|snappy-java|1.1.2.6|bundle) already contains support for Linux on IBM Z.
 
 If you are running a Java application on Linux on z Systems that already bundles an older version of Snappy-Java, you can simply replace it with [the Snappy-Java 1.1.2.6 JAR file](http://search.maven.org/remotecontent?filepath=org/xerial/snappy/snappy-java/1.1.2.6/snappy-java-1.1.2.6.jar) from Maven Central. You may need to update the class path of the application, and potentially other meta-data used by the application to locate and load the JAR file.
 
@@ -22,21 +17,25 @@ _When following the steps below please use a standard permission user unless oth
 
 ## Building Snappy-Java from source
 
-The following build instructions are not necessary if you only want to use pre-built Snappy-Java binaries (available from Maven Central; see above). The build instructions have been tested on RHEL 6, RHEL 7, SLES 11 SP3, SLES 12 and Ubuntu 16.04.
+The following build instructions are not necessary if you only want to use pre-built Snappy-Java binaries (available from Maven Central; see above). The build instructions have been tested on following distributions:
+
+ * RHEL (6.9, 7.1, 7.2)
+ * SLES (11 SP4, 12, 12 SP2) 
+ * Ubuntu 16.04
 
 1. Install the prerequisites:
 
-    RHEL 6/RHEL 7:
+    RHEL (6.9, 7.1, 7.2):
     ```
     sudo yum install automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static java-1.7.1-ibm java-1.7.1-ibm-devel git wget tar make patch
     ```
 
-    SLES 11 (SP3):
+    SLES 11 SP4:
     ```
     sudo zypper install automake  autoconf libtool pkg-config gcc-c++ java-1_7_0-ibm java-1_7_0-ibm-devel-1.7.0_sr9.10-9.1.s390x git-core wget tar make patch
     ```
 
-    SLES 12:
+    SLES (12, 12 SP1):
     ```
     sudo zypper install automake autoconf libtool pkg-config gcc-c++ java-1_7_1-ibm java-1_7_1-ibm-devel git-core wget tar make patch
     ```
@@ -61,8 +60,9 @@ The following build instructions are not necessary if you only want to use pre-b
     RHEL/SLES:
     ```
     export JAVA_HOME=/etc/alternatives/java_sdk_ibm
-    ```    
-_**Note:**_ /etc/alternatives/java_sdk_ibm should be a symbolic link that points to the location where the IBM Java SDK is installed.
+    ```   
+ 
+    _**Note:** /etc/alternatives/java_sdk_ibm should be a symbolic link that points to the location where the IBM Java SDK is installed._
 
     Ubuntu 16.04:
     ```
@@ -71,7 +71,7 @@ _**Note:**_ /etc/alternatives/java_sdk_ibm should be a symbolic link that points
 
 4. Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
     ```
-    make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=master GIT_REPO_URL=https://github.com/google/snappy.git 
+    make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=1.1.4 GIT_REPO_URL=https://github.com/google/snappy.git 
 
     ``` 
 
@@ -90,7 +90,7 @@ This command will also run some unit tests to ensure that the JAR file works.
         libc.so.6 => /lib64/libc.so.6 (0x000003fffce7b000)
         /lib/ld64.so.1 (0x000002aa000b5000)
         ```
-    * In case of RHEL6 and SLES11 another two libraries will be linked  
+    * In case of RHEL 6.9 and SLES 11 SP4 another two libraries will be linked  
 
         ```
         libstdc++.so.6 => /usr/lib64/libstdc++.so.6 (0x000003fffd4e6000)
