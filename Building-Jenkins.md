@@ -3,16 +3,10 @@
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
 * Ubuntu (16.04, 16.10, 17.04) have `2.60.1`
 
-**_Note:_** For Ubuntu (16.04, 16.10, 17.04) following are the steps to install Jenkins from repository:  
- ```
-  sudo wget -q -O - https://pkg.jenkins.io/debian/jenkins-ci.org.key | apt-key add -
-  sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
-  sudo apt-get update && sudo apt-get install -y jenkins 
-```
-
-The instructions provided below specify the steps to build Jenkins version 2.60.1 on IBM z Systems for
+The instructions provided below specify the steps to build/install Jenkins version 2.60.1 on Linux on IBM Z for
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,25 +20,25 @@ _**General Notes:**_
 	
 	* With IBM SDK 8
 		```
-		sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel tar wget 
+		sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel tar wget make automake autoconf libtool autogen libXt-devel libX11-devel
 		```
 	
 *	RHEL (7.1, 7.2, 7.3)
 	
 	* With IBM SDK 8
 		```
-		sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel tar wget
+		sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel tar wget make automake autoconf libtool autogen libXt-devel libX11-devel ant
 		```
 		
 	* With Open JDK 8
 		```
-		sudo yum install -y git java-1.8.0-openjdk-devel tar wget
+		sudo yum install -y git java-1.8.0-openjdk-devel tar wget make automake autoconf libtool autogen libXt-devel libX11-devel ant
 		```
 *	SLES 11 SP4
 	
 	* With IBM SDK 8
 		``` 
-		sudo zypper install -y tar wget git-core awk dejavu gcc5 gcc5-c++
+		sudo zypper install -y tar wget git-core awk dejavu gcc5 gcc5-c++ make automake autoconf libtool autogen libXt-devel libX11-devel ant
 		sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
 		sudo ln -s /usr/bin/g++-5 /usr/bin/g++
 		sudo ln -s /usr/bin/gcc /usr/bin/cc
@@ -56,7 +50,7 @@ _**General Notes:**_
 	
 	* With IBM SDK 8
 		``` 
-		sudo zypper install -y tar wget git-core awk dejavu-fonts
+		sudo zypper install -y tar wget git-core awk dejavu-fonts make automake autoconf libtool autogen libXt-devel libX11-devel ant
 
 		```	
 
@@ -67,14 +61,23 @@ _**General Notes:**_
 	* With IBM SDK 8
 	
 		```
-		sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel tar wget git-core awk wget tar dejavu-fonts
+		sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel tar wget git-core awk wget tar dejavu-fonts make automake autoconf libtool autogen libXt-devel libX11-devel ant
 		```
 		
 	* WIth Open JDK 8
 	
 		```
-		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget git-core awk wget tar dejavu-fonts 
+		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget git-core awk wget tar dejavu-fonts make automake autoconf libtool autogen libXt-devel libX11-devel ant
 		```
+
+*	Ubuntu (16.04, 16.10, 17.04)
+	
+	```
+	sudo wget -q -O - https://pkg.jenkins.io/debian/jenkins-ci.org.key | apt-key add -
+	sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+    sudo apt-get update && sudo  apt-get install -y make autoconf ant openjdk-8-jdk git libtool autogen
+	```
+
 		
 #### 1.2) Set JAVA_HOME
 
@@ -115,16 +118,34 @@ _**General Notes:**_
 
 _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 
-  
-## Step  2: Build Jenkins
-#### 2.1) Get the source code
+#### 1.5) Build JNA
+
+	cd /<source_root>/
+	git clone https://github.com/java-native-access/jna.git
+	cd jna
+	git checkout 4.2.1
+    ant native       #Java should be installed and JAVA_HOME should be set properly
+    ant jar          #to execute these steps
+	
+## Step  2: Build/Install Jenkins
+#### 2.1) Install Jenkins (For Ubuntu)
+	
+Install Jenkins and update JNA library built for s390x.	
+
+	sudo apt-get install -y jenkins 
+	sudo rm -rf /var/cache/jenkins/war/WEB-INF/lib/jna-4.2.1.jar
+	sudo cp /<source_root>/jna/build/jna.jar /var/cache/jenkins/war/WEB-INF/lib/jna-4.2.1.jar
+	
+#### 2.2) Build Jenkins (For RHEL and SLES)
+
+##### 2.2.1) Get the source code
 		
 	cd /<source_root>/
 	git clone https://github.com/jenkinsci/jenkins.git
 	cd /<source_root>/jenkins
 	git checkout jenkins-2.60.1
 	
-#### 2.2) Build the gulp and node modules
+##### 2.2.2) Build the gulp and node modules
 	
 	cd /<source_root>/jenkins/war
 	npm install -g gulp gulp-cli
@@ -133,7 +154,7 @@ _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 	npm install jenkins-js-builder
 	gulp bundle
 	
-#### 2.3) Build the source code using mvn command  
+##### 2.2.3) Build the source code using mvn command  
    
    Comment out the nodejs plugin download and installation section in `/<source_root>/jenkins/war/pom.xml` file as follows for jenkins war to build successfully. Nodejs has already been installed in the step above
 							
@@ -174,14 +195,27 @@ _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 
 ```
 	
-Build the source
+Build the source and update the war file with the JNA built for s390x.
 
-		cd /<source_root>/jenkins
-		mvn clean install -pl war -am -DskipTests 
+	cd /<source_root>/jenkins
+	mvn clean install -pl war -am -DskipTests 
+	
+	cd /<source_root>/jenkins/war/target
+	mkdir -p temp
+	sudo cp jenkins.war temp/
+	cd temp && sudo mkdir -p WEB-INF/lib
+	cd WEB-INF/lib && sudo cp /<source_root>/jna/build/jna.jar .
+	sudo mv jna.jar jna-4.2.1.jar 
+	cd ../..
+	jar -uf jenkins.war WEB-INF/lib/jna-4.2.1.jar
+	sudo cp jenkins.war /<source_root>/jenkins/war/target/
+	cd /<source_root>/jenkins/war/target
+	sudo rm -rf temp
+		
 	
 **_Note:_** _If the build fails due to timeout, run the command with `-Dfindbugs.timeout=<milliseconds>` parameter.The default value of findbugs plugin is 10 minutes(600,000ms)._
 	
-#### 2.4) To execute test cases (Optional)
+##### 2.2.4) To execute test cases (Optional)
 
 	mvn clean install -pl war -am
 	
@@ -190,6 +224,7 @@ Build the source
 2. Test failures due to `java.lang.OutOfMemoryError` can be resolved by increasing java heap space.
 3. Increase `ulimit` value and run test suit if you observe " hudson.util.io.RewindableRotatingFileOutputStreamTest ", "hudson.model.LoadStatisticsTest" tests in error.
 4. After building jenkins, a ``jenkins.war`` will be created in jenkins/war/target folder.
+
 		   
 ### References:
 https://github.com/jenkinsci/jenkins.git
