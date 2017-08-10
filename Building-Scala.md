@@ -4,11 +4,12 @@ Below versions of Scala are available in respective distributions at the time of
 
 *    Ubuntu 16.04 has `2.11.6`
 *    Ubuntu 16.10 has `2.11.8`
+*    Ubuntu 17.04 has `2.11.8`
 
-The instructions provided below specify the steps to build Scala version 2.12.2 on the IBM z Systems for
+The instructions provided below specify the steps to build Scala version 2.12.3 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12 SP1, 12 SP2) 
-* Ubuntu (16.04, 16.10) 
+* Ubuntu (16.04, 16.10, 17.04) 
 
 _**General Notes:**_ 	
 
@@ -37,7 +38,7 @@ _**General Notes:**_
      sudo zypper install -y wget java-1_8_0-openjdk-devel	 
      ```  
 	 
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
 
      ```shell  
       sudo apt-get update
@@ -51,17 +52,17 @@ _**General Notes:**_
      ```shell  
       mkdir /<source_root>/
       cd /<source_root>/
-      wget http://www.scala-lang.org/files/archive/scala-2.12.2.rpm
-      sudo rpm -ivh scala-2.12.2.rpm
+      wget http://www.scala-lang.org/files/archive/scala-2.12.3.rpm
+      sudo rpm -ivh scala-2.12.3.rpm
      ```  
 
-* On Ubuntu (16.04, 16.10)
+* On Ubuntu (16.04, 16.10, 17.04)
   
     ```shell  
      mkdir /<source_root>/
      cd /<source_root>/
-     wget http://www.scala-lang.org/files/archive/scala-2.12.2.deb
-     sudo dpkg -i scala-2.12.2.deb
+     wget http://www.scala-lang.org/files/archive/scala-2.12.3.deb
+     sudo dpkg -i scala-2.12.3.deb
     ```  
 
   Check scala version by using the following command
@@ -70,7 +71,7 @@ _**General Notes:**_
 	```
 	The output of scala should be
 	```shell
-	Scala code runner version 2.12.2 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
+	Scala code runner version 2.12.3 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
 	```
 	Check scala compiler version by using following command
 	```shell
@@ -78,7 +79,7 @@ _**General Notes:**_
 	```
 	The output of scala compiler version should be 
 	```shell
-	Scala compiler version 2.12.2 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
+	Scala compiler version 2.12.3 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
 	```  
 
 ## Step 2: [Optional] Testing Scala Sample Program
