@@ -1,10 +1,10 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 0.12.36 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Fluentd 0.12.39 on Linux on IBM Z for the following distributions:
 
 *	RHEL (6.9, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10)
+*	Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,15 +16,15 @@ _**General Notes:**_
 
   * RHEL (6.9, 7.1, 7.2, 7.3) and  SLES (11 SP4, 12, 12 SP1, 12 SP2) build Ruby 2.4.1 from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
   
-  * Ubuntu (16.04, 16.10) 
+  * Ubuntu (16.04, 16.10, 17.04) 
   
-	```
-	sudo apt-get install -y ruby ruby-dev gcc make
+	```shell
+	sudo apt-get install ruby ruby-dev gcc make
 	```
 
   Once the Ruby build is completed and installed continue with the instructions below
 
-#### 1.2) Setup the gem HOME and PATH environment for a standard user
+#### 1.2) Setup the GEM_HOME and PATH environment for a standard user
 
   ```shell
   export GEM_HOME=/home/<USER>/.gem/ruby
@@ -37,7 +37,7 @@ _**General Notes:**_
   Fluentd is a gem based product, so the rubygem install process will automatically build the necessary native parts
 	
   ```shell
-  gem install fluentd -v 0.12.36
+  gem install fluentd -v 0.12.39
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
