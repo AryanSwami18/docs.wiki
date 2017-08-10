@@ -10,7 +10,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    Ubuntu (16.04, 16.10) have `2.4.18`
 *    Ubuntu 17.04 has `2.4.25`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.26 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.27 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3)  
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
 *	Ubuntu (16.04, 16.10, 17.04)  
@@ -77,7 +77,7 @@ _**Note:** RHEL 6.9 and SLES 11 SP4 has an older version of libtool available. A
 cd /<source_root>/
 git clone https://github.com/apache/httpd.git 
 cd /<source_root>/httpd
-git checkout 2.4.26
+git checkout 2.4.27
 cd /<source_root>/httpd/srclib
 git clone https://github.com/apache/apr.git
 ```
