@@ -1,9 +1,9 @@
 # Building OpenResty 
 
-The instructions provided below specify the steps to build OpenResty 1.11.2.3 on IBM z Systems for following distibutions:
+The instructions provided below specify the steps to build OpenResty 1.11.2.4 on Linux on IBM Z for following distibutions:
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2) 
-* Ubuntu (16.04, 16.10) 
+* Ubuntu (16.04, 16.10, 17.04) 
 
 ### Prerequisites:
   * LuaJIT 
@@ -40,7 +40,7 @@ _**General Notes:**_
 		make all
 		sudo make install
 		export PATH=/opt/gcc/bin:$PATH
-		export LD_LIBRARY_PATH='/opt/gcc/$LIB'
+		export LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib:$LD_LIBRARY_PATH
 		sudo mv /usr/bin/gcc /usr/bin/gcc.bkup
 		sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
 		```
@@ -117,12 +117,12 @@ _**General Notes:**_
 	```
 
     
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
 
    
 	```
 	sudo apt-get update
-	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev
+	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev openssl libssl-dev perl
     sudo ln -s make /usr/bin/gmake
 	```
 	
@@ -133,7 +133,7 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
   cd /<source_root>
   git clone https://github.com/openresty/openresty.git
   cd openresty
-  git checkout v1.11.2.3
+  git checkout v1.11.2.4
   ```
   
 ### Step 3: Comment out the below lines in file `/<source_root>/openresty/util/configure` 
@@ -169,9 +169,9 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
   ```bash
   cd /<source_root>/openresty    
   make	
-  rm -rf /<source_root>/openresty/openresty-1.11.2.3/bundle/LuaJIT-2.1-20170405/
-  cp -r /<source_root>/LuaJIT /<source_root>/openresty/openresty-1.11.2.3/bundle/LuaJIT-2.1-20170405/
-  cd /<source_root>/openresty/openresty-1.11.2.3
+  rm -rf /<source_root>/openresty/openresty-1.11.2.4/bundle/LuaJIT-2.1-20170405/
+  cp -r /<source_root>/LuaJIT /<source_root>/openresty/openresty-1.11.2.4/bundle/LuaJIT-2.1-20170405/
+  cd /<source_root>/openresty/openresty-1.11.2.4
   ./configure --without-http_redis2_module --with-http_iconv_module --with-http_postgres_module  -j2 
   make -j2 
   sudo make install
@@ -179,7 +179,7 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
     
 ### Step 5: Configure Nginx module
   ```bash
-  cd /<source_root>/openresty/openresty-1.11.2.3/build/nginx-1.11.2
+  cd /<source_root>/openresty/openresty-1.11.2.4/build/nginx-1.11.2
   ./configure && make && sudo make install
   ```
 
@@ -202,7 +202,7 @@ _**Notes:**_
 
 ### Step 7: Edit file `/<source_root>/openresty/t/sanity.t`
 
- * Ubuntu (16.04, 16.10)
+ * Ubuntu (16.04, 16.10, 17.04)
 
   ```diff
 @@ -1638,8 +1638,8 @@ clean:
@@ -317,8 +317,9 @@ _**Notes:**_
  sed -i "s/ -msse4.2//g" /<source_root>/openresty/t/sanity.t
  ```
 
-### Step 7: Run test cases (Optional)
+### Step 8: Run test cases (Optional)
   ```bash
+  export PERL5LIB=/<source_root>/openresty         # For Ubuntu 17.04 only
   cd /<source_root>/openresty
   make test
   ```
