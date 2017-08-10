@@ -1,13 +1,9 @@
-<!---PACKAGE:Docker Swarm--->
-<!---DISTRO:SLES 12.x:1.2.6--->
-<!---DISTRO:RHEL 7.x:1.2.6--->
-<!---DISTRO:Ubuntu 16.x:1.2.6--->
 
 # Building Docker Swarm
-The instructions provided below specify the steps to build Docker Swarm 1.2.6 on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Docker Swarm 1.2.8 on Linux on IBM Z for the following distributions:
 *    RHEL (7.1, 7.2, 7.3)
-*    SLES 12
-*    Ubuntu (16.04, 16.10)
+*    SLES (12, 12 SP1, 12 SP2)
+*    Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._  
@@ -21,12 +17,12 @@ _**General Notes:**_
    ```shell
     sudo yum install git tar wget
    ```
-* SLES 12
+* SLES (12, 12 SP1, 12 SP2)
    ```shell
     sudo zypper install git tar wget
    ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
    ```shell
     sudo apt-get update
     sudo apt-get install git golang tar wget
@@ -34,7 +30,7 @@ _**General Notes:**_
 
 * #### Other dependencies  
 
-  * go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe) 
+  * go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe) 
   
   * git
 
@@ -43,7 +39,7 @@ _**General Notes:**_
        ```shell
        git --version
        ```   
-         _**Note:**_ Git version 1.8.5 or greater is compatible with Go version 1.7.5. Check installed git version and if above command gives git version lesser than 1.8.5, then follow below steps, else jump to Section 2, i.e. **'Set GOPATH environment variable'.**  
+         _**Note:**_ Git version 1.8.5 or greater is compatible with Go version 1.8.3. Check installed git version and if above command gives git version lesser than 1.8.5, then follow below steps, else jump to Section 2, i.e. **'Set GOPATH environment variable'.**  
 
     2. Install build dependencies for git.
     
@@ -93,7 +89,7 @@ _**General Notes:**_
       cd /<source_root>/src/github.com/docker
       git clone https://github.com/docker/swarm.git
       cd swarm 
-      git checkout v1.2.6
+      git checkout v1.2.8
      ```
 
 3.  Install Docker Swarm
