@@ -1,14 +1,15 @@
 # Building Keystone
 
-Below versions of Keystone are available in respective distributions at the time of this recipe creation:  
+Below versions of Keystone are available in respective distributions at the time of creationof these build instructions:  
 
-  * Ubuntu 16.04 has `9.0.0`
-  * Ubuntu 16.10 has `10.0.0`
+  * Ubuntu 16.04 has `9.3.0`
+  * Ubuntu 16.10 has `10.0.1`
+  * Ubuntu 17.04 has `11.0.2`
 
-The instructions provided below specify the steps to build Keystone stable/Ocata version 11.0.2 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Keystone stable/Ocata version 11.0.3 on Linux on IBM Z for following distributions:
 *	RHEL (7.1, 7.2, 7.3)
 *	SLES (12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10)
+*	Ubuntu (16.04, 16.10, 17.04)
 
 _**General notes:**_ 
 
@@ -31,7 +32,7 @@ _**General notes:**_
     sudo easy_install pip    
     sudo pip install mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0
 	```
-* Ubuntu (16.04, 16.10)  
+* Ubuntu (16.04, 16.10, 17.04)  
 
 	```
 	sudo apt-get update 
@@ -49,12 +50,12 @@ _**General notes:**_
       sudo /usr/bin/mysql_install_db --user=mysql
       ```
 
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
       ```
       sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
       ```
 
-* Configure Log folder SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
+* Configure Log folder SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10, 17.04)
   ```
   sudo mkdir -p  /var/log/mysql 
   sudo mkdir /var/run/mysqld      #(For Ubuntu only)
@@ -94,7 +95,7 @@ Follow below instruction to create Keystone database and grant required privileg
     cd /<source_root>/
 	git clone https://github.com/openstack/keystone.git
     cd keystone/
-    git checkout 11.0.2
+    git checkout 11.0.3
     sudo pip install -r requirements.txt
     sudo pip install -r test-requirements.txt 
     sudo python setup.py install
@@ -183,7 +184,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 		Include /etc/apache2/sysconfig.d/include.conf
 
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
 
     * Add below content at end of **/etc/apache2/apache2.conf** file:
     
@@ -357,7 +358,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	</Location>
 	```
 
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
 
 	```
 	cd /etc/apache2/
@@ -449,7 +450,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled 
 	```
 
-  * SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
+  * SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10, 17.04)
 
 	```
 	sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
@@ -467,7 +468,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	```
 	sudo /usr/sbin/httpd2 
 	```	
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 16.10, 17.04)
 
 	```
 	sudo service apache2 start 
