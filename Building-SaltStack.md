@@ -5,7 +5,7 @@ Below versions of SaltStack(Salt) are available in respective distributions at t
 * Ubuntu 16.10 has `2016.3.1`
 * Ubuntu 17.04 has `2016.11.2`
 
-The instructions provided below specify the steps to build SaltStack v2016.11.5 on Linux on z Systems for the following distributions:
+The instructions provided below specify the steps to build SaltStack v2017.7.0 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10, 17.04)
@@ -13,7 +13,7 @@ The instructions provided below specify the steps to build SaltStack v2016.11.5 
 _**General notes:**_ 
 
 * _When following the steps below please use a standard permission user unless otherwise specified._  
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Step 1: Install the dependencies
 
@@ -52,10 +52,9 @@ _**General notes:**_
 cd /<source_root>/
 git clone https://github.com/saltstack/salt
 cd salt        
-git checkout v2016.11.5
+git checkout v2017.7.0
 cd /<source_root>/
 sudo pip install -e ./salt  
-USE_SETUPTOOLS=1 sudo easy_install salt
 ```  
 
 ### Step 3: Configure SaltStack to run self-contained version 
