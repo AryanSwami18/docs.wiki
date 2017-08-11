@@ -26,9 +26,9 @@ _**General Notes:**_
 
         sudo zypper install -y git make wget gcc tar
 
-* Ubuntu 16.04, 16.10, 17.04
+* Ubuntu 16.04, 16.10, 17.04    
 
-		sudo apt-get install -y golang git make tar wget
+		sudo apt-get install -y git make tar wget
 
 #### Step 2: Build and install Heapster
 
