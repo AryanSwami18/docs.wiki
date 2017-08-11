@@ -20,7 +20,7 @@ _When following the steps below please use a standard permission user unless oth
 The following build instructions are not necessary if you only want to use pre-built Snappy-Java binaries (available from Maven Central; see above). The build instructions have been tested on following distributions:
 
  * RHEL (6.9, 7.1, 7.2)
- * SLES (11 SP4, 12, 12 SP2) 
+ * SLES (11 SP4, 12, 12 SP1) 
  * Ubuntu 16.04
 
 1. Install the prerequisites:
