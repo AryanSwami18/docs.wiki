@@ -73,7 +73,7 @@ _**General Notes:**_
 *	Ubuntu (16.04, 16.10, 17.04)
 	
 	```
-    sudo apt-get update && sudo  apt-get install -y wget texinfo make autoconf ant openjdk-8-jdk git libtool autogen
+    sudo apt-get update && sudo  apt-get install -y wget texinfo make autoconf ant openjdk-8-jdk git libtool autogen zip
 	sudo wget -q -O - https://pkg.jenkins.io/debian/jenkins-ci.org.key | apt-key add -
 	sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
 	```
@@ -158,8 +158,12 @@ Contents of the MANIFEST.MF should look like below after deletion of the JAR sig
 
 Update the MANIFEST.MF in the jenkins.war
 	
-	jar -uvfm jenkins.war META-INF/MANIFEST.MF
+	jar -uvf jenkins.jar META-INF/MANIFEST.MF  
+	jar -uvfm jenkins.jar META-INF/MANIFEST.MF
+	zip -d jenkins.war META-INF/JENKINS.SF
+	zip -d jenkins.war META-INF/JENKINS.RSA
 	cp jenkins.war /usr/share/jenkins/jenkins.war
+	
 	service jenkins start	
 	
 	
@@ -255,3 +259,4 @@ Build the source and update the war file with the JNA built for s390x.
 		   
 ### References:
 https://github.com/jenkinsci/jenkins.git
+
