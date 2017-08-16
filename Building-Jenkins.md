@@ -73,9 +73,9 @@ _**General Notes:**_
 *	Ubuntu (16.04, 16.10, 17.04)
 	
 	```
+    sudo apt-get update && sudo  apt-get install -y wget texinfo make autoconf ant openjdk-8-jdk git libtool autogen
 	sudo wget -q -O - https://pkg.jenkins.io/debian/jenkins-ci.org.key | apt-key add -
 	sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
-    sudo apt-get update && sudo  apt-get install -y make autoconf ant openjdk-8-jdk git libtool autogen
 	```
 
 		
@@ -130,11 +130,38 @@ _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 ## Step  2: Build/Install Jenkins
 #### 2.1) Install Jenkins (For Ubuntu)
 	
-Install Jenkins and update JNA library built for s390x.	
+Install Jenkins and update JNA library built for s390x.	Also update the Manifest file to prevent Signature Exception arising due to 
+modification of JNA jar in the war file.
 
 	sudo apt-get install -y jenkins 
-	sudo rm -rf /var/cache/jenkins/war/WEB-INF/lib/jna-4.2.1.jar
-	sudo cp /<source_root>/jna/build/jna.jar /var/cache/jenkins/war/WEB-INF/lib/jna-4.2.1.jar
+	service jenkins stop
+	rm -rf /var/cache/jenkins/war
+	cp /usr/share/jenkins/jenkins.war /tmp/
+	cd /tmp
+	jar -xvf jenkins.war WEB-INF/lib/jna-4.2.1.jar
+	cp /<source_root>/jna/build/jna.jar WEB-INF/lib/jna-4.2.1.jar
+	jar -uvf jenkins.war WEB-INF/lib/jna-4.2.1.jar
+	jar -xvf jenkins.war META-INF/MANIFEST.MF
+
+Modify the META-INF/MANIFEST.MF and remove all the lines after the Main class. 
+Contents of the MANIFEST.MF should look like below after deletion of the JAR signature data
+
+	Manifest-Version: 1.0
+	Hudson-Version: 1.395
+	Implementation-Version: 2.60.2
+	Archiver-Version: Plexus Archiver
+	Built-By: kohsuke
+	Jenkins-Version: 2.60.2
+	Created-By: Apache Maven 3.3.9
+	Build-Jdk: 1.8.0
+	Main-Class: Main
+
+Update the MANIFEST.MF in the jenkins.war
+	
+	jar -uvfm jenkins.war META-INF/MANIFEST.MF
+	cp jenkins.war /usr/share/jenkins/jenkins.war
+	service jenkins start	
+	
 	
 #### 2.2) Build Jenkins (For RHEL and SLES)
 
@@ -228,4 +255,3 @@ Build the source and update the war file with the JNA built for s390x.
 		   
 ### References:
 https://github.com/jenkinsci/jenkins.git
-
