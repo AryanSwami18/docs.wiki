@@ -21,36 +21,20 @@ The following prerequisites must be met to install Miniconda for the various dis
 * Ubuntu (16.04)
 
   To enable the source packages, run the following command to add the location of the source packages including the URL, the distribution name, and the component name to the `/etc/apt/sources.list` file.
- 
+
   ```shell
   sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
   ```
- 
+
   To update the package index and install the build dependencies, run following `apt` commands:
- 
+
   ```shell
   sudo apt update
   sudo apt install curl wget vim python-pip
   sudo apt build-dep python3.5
   ```
- 
+
   **Note:** Currently, the `apt build-dep` command does not support Python 3.6. However, the dependency requirements are the same for Python 3.6 and Python 3.5.
-
-*   RHEL (7.1, 7.2, 7.3)
-   
-    To install the dependencies, run the following command:
- 
-    ```shell
-    sudo yum install bzip2-devel sqlite-devel xz-devel tk-devel gdbm-devel readline-devel openssl-devel
-    ```
-
-*   SLES (12 SP1)
-   
-    To install the dependencies, run the following command:
-
-    ```shell
-    sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel
-    ```
 
 ### 1.2 Setting locale
 
@@ -88,7 +72,7 @@ Complete the following steps to download the Miniconda installation script:
 Complete the following steps to install Miniconda:
 
 | Step                                 | Reference topic                                |
-|:------------------------------------ |:-------------------------------------|  
+|:------------------------------------ |:-------------------------------------| 
 | Build Python 3.6                     | [Building Python 3.6](#31-building-python-36)                 |
 | Modify the installation shell script | [Modifying the installation shell script](#32-modifying-the-installation-shell-script)|
 | Start the installation process       | [Installing Miniconda and modifying files](#33-installing-miniconda-and-modifying-files)|
@@ -116,8 +100,8 @@ The following code snippet shows the modifications that you must make to the `Mi
 ```diff
 @@ -56,12 +56,12 @@ Installs Miniconda3 4.3.21
      esac
- done
- 
+done
+
 -# verify the size of the installer
 -wc -c "$THIS_PATH" | grep  35074768 >/dev/null
 -if (( $? )); then
@@ -130,32 +114,32 @@ The following code snippet shows the modifications that you must make to the `Mi
 +#     echo "ERROR: size of $THIS_FILE should be  35074768 bytes" >&2
 +#     exit 1
 +# fi
- 
- if [[ $BATCH == 0 ]] # interactive mode
- then
+
+if [[ $BATCH == 0 ]] # interactive mode
+then
 @@ -322,7 +322,7 @@ extract_dist pip-9.0.1-py36_1
- extract_dist wheel-0.29.0-py36_0
- 
- mkdir $PREFIX/envs
+extract_dist wheel-0.29.0-py36_0
+
+mkdir $PREFIX/envs
 -
 +cp /<source_root>/Python-3.6.1/python $PREFIX/pkgs/python-3.6.1-2/bin/python; cp $PREFIX/pkgs/python-3.6.1-2/lib/python3.6/_sysconfigdata_m_linux_x86_64-linux-gnu.py $PREFIX/pkgs/python-3.6.1-2/lib/python3.6/_sysconfigdata_m_linux_s390x-linux-gnu.py; vim $PREFIX/pkgs/python-3.6.1-2/info/files
- PYTHON="$PREFIX/pkgs/python-3.6.1-2/bin/python"
- $PYTHON -E -V
- if (( $? )); then
+PYTHON="$PREFIX/pkgs/python-3.6.1-2/bin/python"
+$PYTHON -E -V
+if (( $? )); then
 @@ -331,11 +331,11 @@ cannot execute native linux-64 binary, output from 'uname -a' is:" >&2
      uname -a
      exit 1
- fi
+fi
 -
 +vim $PREFIX/pkgs/.install.py
- echo "creating default environment..."
- export FORCE
- $PYTHON -E -s "$PREFIX/pkgs/.install.py" --root-prefix=$PREFIX || exit 1
+echo "creating default environment..."
+export FORCE
+$PYTHON -E -s "$PREFIX/pkgs/.install.py" --root-prefix=$PREFIX || exit 1
 -
 +rm -r $PREFIX/lib/python3.6/lib-dynload; cp -r /<source_root>/Python-3.6.1/build/lib.linux-s390x-3.6/ $PREFIX/lib/python3.6/lib-dynload
- PYTHONB="$PREFIX/bin/python"
- $PYTHONB -E -s "$PREFIX/pkgs/.cio-config.py" "$THIS_PATH"
- echo "installation finished."
+PYTHONB="$PREFIX/bin/python"
+$PYTHONB -E -s "$PREFIX/pkgs/.cio-config.py" "$THIS_PATH"
+echo "installation finished."
 ```
 
 ### 3.3 Installing Miniconda and modifying files
@@ -163,7 +147,7 @@ The following code snippet shows the modifications that you must make to the `Mi
 Complete the following steps to start the Miniconda installation and modify the files:
 
 1. Run the following command to start the installation:
-   
+  
    ```shell
    bash Miniconda3-4.3.21-Linux-s390x.sh
    ```
@@ -171,20 +155,20 @@ Complete the following steps to start the Miniconda installation and modify the 
 2. Accept the license terms.
 
 3. Specify your path, e.g., /<source_root>/miniconda3, where you want to install Miniconda. Or you can press "Enter" directly to accept the default location, i.e., $HOME/miniconda3
-   
+  
    ```shell
    Miniconda3 will now be installed into this location:
    /<source_root>/miniconda3
-   
+  
      - Press ENTER to confirm the location
      - Press CTRL-C to abort the installation
      - Or specify a different location below
-   
+  
    [/<source_root>/miniconda3] >>>
    ```
 
 4. The Vim editor opens to display the contents of the `files` file that is located at `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files`. Make the following changes to the `files` file:
-   
+  
    ```diff
    @@ -136,7 +136,7 @@ lib/python3.6/__pycache__/_pydecimal.cpython-36.pyc
    lib/python3.6/__pycache__/_pyio.cpython-36.pyc
@@ -209,7 +193,7 @@ Complete the following steps to start the Miniconda installation and modify the 
 5. Run the `:wq` command to save and close the Vim editor.
 
 6. Another Vim interface opens and displays the content of the `/<source_root>/miniconda3/pkgs/.install.py` file. Make the following changes to the `.install.py` file:
-   
+  
    ```diff
    @@ -577,7 +577,10 @@ def link_idists():
           prefix = prefix_env(env_name)
@@ -220,7 +204,7 @@ Complete the following steps to start the Miniconda installation and modify the 
    +                link(prefix, dist, linktype)
    +            except:
    +                pass
-   
+  
           for dist in duplicates_to_remove(linked(prefix), dists):
           meta_path = join(prefix, 'conda-meta', dist + '.json')
    ```
@@ -228,20 +212,20 @@ Complete the following steps to start the Miniconda installation and modify the 
 7. Save the changes, and run the `:wq` command to close the Vim editor.
 
 8. Enter `yes` to change `$PATH`:
-   
+  
    ```shell
    Do you wish the installer to prepend the Miniconda3 install location
-   to PATH in your ~/.bashrc? [yes|no]
+   to PATH in your ˜/.bashrc? [yes|no]
    [no] >>>
    ```
 
 9. Run the following command to apply the changes:
    ```shell
-   source ~/.bashrc
+   source ˜/.bashrc
    ```
 
 10. Run the following commands to verify that the Miniconda binary files are added to PATH:
-   
+  
     ```shell
     $ echo $PATH
     /<source_root>/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
@@ -259,13 +243,13 @@ Complete the following steps to start the Miniconda installation and modify the 
 Complete the following steps to replace the binary files:
 
 1. Install `virtualenv` and build the packages named `ruamel.yaml` and `pycosat` separately inside a new virtual environment named `temp_env` that is created by `virtualenv`.
-   
+  
    ```
    $ sudo pip install virtualenv
    $ cd /<source_root>/
    $ virtualenv temp_env -p /<source_root>/miniconda3/bin/python
    $ source temp_env/bin/activate
-   
+  
    (temp_env) $ pip install ruamel.yaml
    (temp_env) $ pip install pycosat
    (temp_env) $ deactivate
@@ -293,13 +277,13 @@ To configure Miniconda, run the following command to add the local repository as
 
 Complete the following steps to run and test the Miniconda installation:
 
-1. To verify that Miniconda is installed, run the following commands to view its help page and version number:  
-   
+1. To verify that Miniconda is installed, run the following commands to view its help page and version number: 
+  
    ```shell
    conda -h
    conda -V
    ```
-   
+  
 2. Run the following commands to test managing the Miniconda environments:
 
    ```shell
@@ -309,8 +293,8 @@ Complete the following steps to run and test the Miniconda installation:
    source deactivate
    conda remove --name <env> --all
    ```
-   
-   **Note:** You cannot install packages at this point as some basic packages, such as `python` and `openssl` must be first built on Linux on IBM Z. For more information about building the mandatory packages, see [Building Mandatory Packages Instruction](2.-Building-Mandatory-Packages).
+  
+   **Note:** You cannot install packages at this point as some basic packages, such as `python` and `openssl` must be first built on Linux on IBM Z. For more information about building the mandatory packages, see [Building Mandatory Packages Instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----Building-Mandatory-Packages).
 
 ### Reference
 https://docs.continuum.io/
