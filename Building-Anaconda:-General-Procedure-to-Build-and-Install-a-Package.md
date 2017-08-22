@@ -1,6 +1,6 @@
 # General Procedure to Build and Install a Package
 
-Use the procedures provided in this page to build an Anaconda package. You must complete these procedures on each package that you want to build. The instructions to build the package are based on the Ubuntu (16.04, 16.10) distribution.
+Use the procedures provided in this page to build an Anaconda package. You must complete these procedures on each package that you want to build. The instructions to build the package are based on the Ubuntu (16.04) distribution.
 
 _**Notes:**_
 
@@ -16,7 +16,7 @@ _**Notes:**_
 
 Some packages can be installed with `conda install` directly without being rebuilt on IBM Z. To see if a specific Anaconda package needs rebuild, check the following package lists:
 
-   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda-Packages-list-(A~G))
+   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-Packages-list-(A~G))
    * Packages start with letters from H to P (Coming soon)
    * Packages start with letters from Q to Z (Coming soon)
 
@@ -41,7 +41,7 @@ Otherwise if the rebuild process is necessary, please continue to step 2, [acqui
 
 To build a package from scratch, the first thing to do is to obtain its building recipe. In this section, we introduce four approaches to obtain a recipe for a package. In the the following package lists, we have summarized the effective approach of getting the recipe for each package. You can follow the instruction in the link and the section below the links to get the recipe of your desired package.
 
-   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda-Packages-list-(A~G))
+   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-Packages-list-(A~G))
    * Packages start with letters from H to P (Coming soon)
    * Packages start with letters from Q to Z (Coming soon)
 
@@ -68,18 +68,18 @@ To create a recipe by using the Anaconda package tarball, complete the following
    The tarball is extracted automatically as an exploded packages in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory.
 
 2. Search for the `info` folder in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory.
-   
+  
    Complete any one of the following steps:
-   
+  
    * If a `recipe` directory exists, you can use it as the recipe:
-   
+  
       ```
       ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
       cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
       ```
-   
+  
     * If a tarball `recipe.tar` exists in the `info` folder, you can extract it and use it as the recipe:
-   
+  
       ```
       ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
       tar xvf /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe.tar -C .
@@ -100,16 +100,16 @@ To create a recipe by using the Anaconda package tarball, complete the following
    The tarball is extracted automatically in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory.
 
 2. Search for the `info` folder in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory.
-   
+  
 *  If a `recipe` directory exists, you can use it as the recipe:
-   
+  
    ```
    ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
    cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
    ```
-   
+  
 *  If a tarball `recipe.tar` exists in the `info` folder, you can extract it and use it as the recipe:
-   
+  
    ```
    ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
    tar xvf /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe.tar -C .
@@ -131,7 +131,7 @@ To create a recipe by using the Anaconda package tarball, complete the following
 
 Follow the instructions in the package list bellow to make changes to the recipe of your desired package if needed:
 
-   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda-Packages-list-(A~G))
+   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-Packages-list-(A~G))
    * Packages start with letters from H to P (Coming soon)
    * Packages start with letters from Q to Z (Coming soon)
 
@@ -148,13 +148,13 @@ If you encounter any error during the building process, please first refer to th
 
 Complete the following steps to install the package in a virtual environment:
 1. Run the following command to search for the package in the local repository:
-   
+  
    ```
    conda search -c file://<source_root>/miniconda3/conda-bld --override-channels <package-name>
    ```
 
 2. Run the following command to install the package into a virtual environment:
-   
+  
    ```
    conda install -n <environment-name> <package-name>=<version>
    ```
@@ -169,4 +169,3 @@ Complete the following steps to verify the package in a virtual environment:
    ```
 
 2. Test your use case in that virtual environment.
- 
