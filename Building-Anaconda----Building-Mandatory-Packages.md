@@ -1510,7 +1510,7 @@ Complete the following steps to test the Anaconda functionality:
    
    ```
 
-   **Note:** By now we have built all the mandatory packages for Anaconda to run properly. However, some packages still contain x86 binaries and cannot run properly. For each package you want to install, please follow the [general procedure to build and install a package]().
+   **Note:** By now we have built all the mandatory packages for Anaconda to run properly. However, some packages still contain x86 binaries and cannot run properly. For each package you want to install, please follow the [general procedure to build and install a package](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure).
 
 ## References
 https://github.com/conda/conda-build
