@@ -194,7 +194,7 @@ _**Table Legends**_
 ### affine
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -202,7 +202,7 @@ _**Table Legends**_
 ### alabaster
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -217,7 +217,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -234,7 +234,7 @@ _**Table Legends**_
 ### ansi2html
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -242,7 +242,7 @@ _**Table Legends**_
 ### apipkg
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -250,7 +250,7 @@ _**Table Legends**_
 ### appdirs
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -264,7 +264,7 @@ _**Table Legends**_
 ### apptools
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -272,7 +272,7 @@ _**Table Legends**_
 ### apr
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       ```
@@ -304,7 +304,7 @@ _**Table Legends**_
 ### asn1crypto
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -312,7 +312,7 @@ _**Table Legends**_
 ### astroid
    *  **Rebuild needed:** Yes
     *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       ```
@@ -340,7 +340,7 @@ _**Table Legends**_
 ###  astropy
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -400,7 +400,7 @@ _**Table Legends**_
 ### atom
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -408,7 +408,7 @@ _**Table Legends**_
 ### attrs
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -416,7 +416,7 @@ _**Table Legends**_
 ### autoconf
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -424,7 +424,7 @@ _**Table Legends**_
 ### automake
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -433,7 +433,7 @@ _**Table Legends**_
 ###  automat
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -458,7 +458,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -488,7 +488,7 @@ _**Table Legends**_
 ###  azure
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -545,7 +545,7 @@ _**Table Legends**_
 ### babel
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -553,7 +553,7 @@ _**Table Legends**_
 ### backports
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -561,7 +561,7 @@ _**Table Legends**_
 ### backports_abc
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -569,7 +569,7 @@ _**Table Legends**_
 ### backports.shutil_get_terminal_size
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -578,7 +578,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -608,7 +608,7 @@ _**Table Legends**_
 ### bcrypt
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -616,7 +616,7 @@ _**Table Legends**_
 ### beautifulsoup4
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -624,7 +624,7 @@ _**Table Legends**_
 ###  biopython
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -660,7 +660,7 @@ _**Table Legends**_
 ### bitarray
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -668,7 +668,7 @@ _**Table Legends**_
 ###  bkcharts
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -697,7 +697,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
 
@@ -746,7 +746,7 @@ _**Table Legends**_
 ### bleach
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -754,7 +754,7 @@ _**Table Legends**_
 ### blist
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -763,7 +763,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
 
@@ -795,7 +795,7 @@ _**Table Legends**_
 ###  boost
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       
@@ -824,7 +824,7 @@ _**Table Legends**_
 ### boto
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -832,7 +832,7 @@ _**Table Legends**_
 ### boto3
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -840,7 +840,7 @@ _**Table Legends**_
 ### botocore
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -849,7 +849,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
 
@@ -911,7 +911,7 @@ _**Table Legends**_
 ### bottleneck
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -919,7 +919,7 @@ _**Table Legends**_
 ### bsddb
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#12-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#22-anaconda-tarball-recipe)
 
    *  **Fix:**
 
@@ -931,7 +931,7 @@ _**Table Legends**_
 ### bsdiff4
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -939,7 +939,7 @@ _**Table Legends**_
 ### btrees
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -947,7 +947,7 @@ _**Table Legends**_
 ### bz2file
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -955,7 +955,7 @@ _**Table Legends**_
 ### bzip2
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#12-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#22-anaconda-tarball-recipe)
 
    *  **Fix:**
       No need
@@ -963,7 +963,7 @@ _**Table Legends**_
 ### cachecontrol
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -971,7 +971,7 @@ _**Table Legends**_
 ### cached-property
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -980,7 +980,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
  
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
   
@@ -1026,7 +1026,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
  
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
    
    *  **Fix:**
 
@@ -1097,7 +1097,7 @@ _**Table Legends**_
 ### cdecimal
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1105,7 +1105,7 @@ _**Table Legends**_
 ### certifi
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1113,7 +1113,7 @@ _**Table Legends**_
 ###  cffi
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -1125,7 +1125,7 @@ _**Table Legends**_
 ### chalmers
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1133,7 +1133,7 @@ _**Table Legends**_
 ### chameleon
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1141,7 +1141,7 @@ _**Table Legends**_
 ### chardet
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1149,7 +1149,7 @@ _**Table Legends**_
 ### cheetah
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1158,7 +1158,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
    *  Python 2.7
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
       *  **Fix:**
 
@@ -1214,7 +1214,7 @@ _**Table Legends**_
 ### cherrypy
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1222,7 +1222,7 @@ _**Table Legends**_
 ### chest
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1230,7 +1230,7 @@ _**Table Legends**_
 ### chrpath
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -1238,7 +1238,7 @@ _**Table Legends**_
 ### click
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1246,7 +1246,7 @@ _**Table Legends**_
 ### click-plugins
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1254,7 +1254,7 @@ _**Table Legends**_
 ### cligj
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1262,7 +1262,7 @@ _**Table Legends**_
 ### cloudpickle
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1270,7 +1270,7 @@ _**Table Legends**_
 ### clyent
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1279,7 +1279,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#12-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#22-anaconda-tarball-recipe)
 
    *  **Fix:**
  
@@ -1301,7 +1301,7 @@ _**Table Legends**_
 ### colander
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1309,7 +1309,7 @@ _**Table Legends**_
 ### colorama
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1317,7 +1317,7 @@ _**Table Legends**_
 ### colorcet
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1340,7 +1340,7 @@ _**Table Legends**_
 ### configargparse
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1348,7 +1348,7 @@ _**Table Legends**_
 ### configobj
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1356,7 +1356,7 @@ _**Table Legends**_
 ### configparser
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1364,7 +1364,7 @@ _**Table Legends**_
 ### constantly
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1372,7 +1372,7 @@ _**Table Legends**_
 ### constructor
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1380,7 +1380,7 @@ _**Table Legends**_
 ### contextlib2
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1388,7 +1388,7 @@ _**Table Legends**_
 ### cookies
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1396,7 +1396,7 @@ _**Table Legends**_
 ### cornice
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1404,7 +1404,7 @@ _**Table Legends**_
 ### coverage
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1413,7 +1413,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -1436,7 +1436,7 @@ _**Table Legends**_
 ### cssselect
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1444,7 +1444,7 @@ _**Table Legends**_
 ### csvkit
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1453,7 +1453,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -1486,7 +1486,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#12-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#22-anaconda-tarball-recipe)
 
    *  **Fix:**
 
@@ -1540,7 +1540,7 @@ _**Table Legends**_
 ### cvxcanon
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1549,7 +1549,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -1575,7 +1575,7 @@ _**Table Legends**_
 ### cycler
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1584,7 +1584,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
    
@@ -1605,7 +1605,7 @@ _**Table Legends**_
 ### cython
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1613,7 +1613,7 @@ _**Table Legends**_
 ### cytoolz
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1622,7 +1622,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
    
@@ -1647,7 +1647,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#12-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#22-anaconda-tarball-recipe)
 
    *  **Fix:**
       ```
@@ -1692,7 +1692,7 @@ _**Table Legends**_
 ### datashape
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1700,7 +1700,7 @@ _**Table Legends**_
 ### datrie
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#12-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#22-anaconda-tarball-recipe)
 
    *  **Fix:**
       No need
@@ -1708,7 +1708,7 @@ _**Table Legends**_
 ### db
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#12-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#22-anaconda-tarball-recipe)
 
    *  **Fix:**
 
@@ -1721,7 +1721,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
  
@@ -1743,7 +1743,7 @@ _**Table Legends**_
 ### dbus
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1751,7 +1751,7 @@ _**Table Legends**_
 ### decorator
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1759,7 +1759,7 @@ _**Table Legends**_
 ### dill
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1769,7 +1769,7 @@ _**Table Legends**_
 
    *  Python 2.7
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
       *  **Fix:**
          ```
@@ -1796,7 +1796,7 @@ _**Table Legends**_
 
    *  Python 3.5, 3.6
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
       *  **Fix:**
          No need
@@ -1804,7 +1804,7 @@ _**Table Legends**_
 ###  django
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe) using the name "Django" with the uppercase "D".
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe) using the name "Django" with the uppercase "D".
 
    *  **Fix:**
  
@@ -1896,7 +1896,7 @@ _**Table Legends**_
 ### dnspython
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1904,7 +1904,7 @@ _**Table Legends**_
 ### docopt
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1912,7 +1912,7 @@ _**Table Legends**_
 ### docutils
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1920,7 +1920,7 @@ _**Table Legends**_
 ### ecdsa
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1928,7 +1928,7 @@ _**Table Legends**_
 ### ecos
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1936,7 +1936,7 @@ _**Table Legends**_
 ###  entrypoints
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#12-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#22-anaconda-tarball-recipe)
 
    *  **Fix:**
 
@@ -1977,7 +1977,7 @@ _**Table Legends**_
 ### enum34
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1985,7 +1985,7 @@ _**Table Legends**_
 ### envisage
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1993,7 +1993,7 @@ _**Table Legends**_
 ### ephem
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2006,7 +2006,7 @@ _**Table Legends**_
 ### et_xmlfile
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2016,7 +2016,7 @@ _**Table Legends**_
 
    *  Python 2.7
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
       *  **Fix:**
          ```
@@ -2035,7 +2035,7 @@ _**Table Legends**_
 
    *  Python 3.5, 3.6
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
       *  **Fix:**
          No need
@@ -2043,7 +2043,7 @@ _**Table Legends**_
 ### expat
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2051,7 +2051,7 @@ _**Table Legends**_
 ### expressions
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2059,7 +2059,7 @@ _**Table Legends**_
 ### fabric
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
 
@@ -2081,7 +2081,7 @@ _**Table Legends**_
 ### fastcache
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2089,7 +2089,7 @@ _**Table Legends**_
 ### feedparser
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2097,7 +2097,7 @@ _**Table Legends**_
 ### filelock
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2105,7 +2105,7 @@ _**Table Legends**_
 ###  fiona
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:** 
 
@@ -2118,14 +2118,14 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
    *  Python 2.7
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
       *  **Fix:**
          No need
 
    *  Python 3.5, 3.6
       *  **Recipe source:**
-         [Conda-forge tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#13-conda-forge-tarball-recipe)
+         [Conda-forge tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#23-conda-forge-tarball-recipe)
 
       *  **Fix:**
          No need
@@ -2133,7 +2133,7 @@ _**Table Legends**_
 ### flask
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2141,7 +2141,7 @@ _**Table Legends**_
 ### flask-cors
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2149,7 +2149,7 @@ _**Table Legends**_
 ### flask-login
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2157,7 +2157,7 @@ _**Table Legends**_
 ### flask-wtf
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2165,7 +2165,7 @@ _**Table Legends**_
 ### fontconfig
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2173,7 +2173,7 @@ _**Table Legends**_
 ###  freeglut
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-forge recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#13-conda-forge-tarball-recipe)
+      [Conda-forge recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#23-conda-forge-tarball-recipe)
 
    *  **Fix:**
 
@@ -2186,7 +2186,7 @@ _**Table Legends**_
 ### freetype
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2195,7 +2195,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
    
@@ -2234,7 +2234,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
    *  Python 2.7
       *  **Recipe source:**
-         [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+         [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
    
       *  **Fix:**
          ftfy after 4.4 is no longer written for Python 2.
@@ -2252,7 +2252,7 @@ _**Table Legends**_
 
    *  Python 3.5, 3.6
       *  **Recipe source:**
-         [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+         [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
    
       *  **Fix:**
          No need
@@ -2355,7 +2355,7 @@ _**Table Legends**_
 ### funcsigs
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2364,7 +2364,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
    
    *  **Fix:**
  
@@ -2386,7 +2386,7 @@ _**Table Legends**_
 ### future
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2394,7 +2394,7 @@ _**Table Legends**_
 ### futures
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2402,7 +2402,7 @@ _**Table Legends**_
 ###  gdal
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
  
@@ -2414,7 +2414,7 @@ _**Table Legends**_
 ### gdata
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2422,7 +2422,7 @@ _**Table Legends**_
 ### gdbm
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2430,7 +2430,7 @@ _**Table Legends**_
 ### gensim
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2438,7 +2438,7 @@ _**Table Legends**_
 ### genson
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2446,7 +2446,7 @@ _**Table Legends**_
 ### geos
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2489,7 +2489,7 @@ _**Table Legends**_
 ### gevent
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2497,7 +2497,7 @@ _**Table Legends**_
 ### gevent-websocket
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2506,7 +2506,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
    
@@ -2529,7 +2529,7 @@ _**Table Legends**_
 ### gitdb2
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2537,7 +2537,7 @@ _**Table Legends**_
 ### gitpython
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       ```
@@ -2570,7 +2570,7 @@ _**Table Legends**_
 ### glib
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2579,13 +2579,13 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
    *  Python 2.7
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
       *  **Fix:**
          No need
    *  Python 3.5, 3.6
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe) and use 2.7 as Python verison
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe) and use 2.7 as Python verison
 
       *  **Fix:**
          ```
@@ -2605,7 +2605,7 @@ _**Table Legends**_
 ### grako
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2613,7 +2613,7 @@ _**Table Legends**_
 ###  graphite-web
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
 
@@ -2691,7 +2691,7 @@ _**Table Legends**_
 ### graphviz
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2699,7 +2699,7 @@ _**Table Legends**_
 ### greenlet
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2707,7 +2707,7 @@ _**Table Legends**_
 ### grin
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2715,7 +2715,7 @@ _**Table Legends**_
 ### gst-plugins-base
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2723,7 +2723,7 @@ _**Table Legends**_
 ### gstreamer
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-recipes recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2731,7 +2731,7 @@ _**Table Legends**_
 ### gunicorn
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda----General-Procedure#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       ```
@@ -2756,4 +2756,5 @@ _**Table Legends**_
            # Put any additional test requirements here.  For example
            # - nose
       ```
+
 
