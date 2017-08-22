@@ -16,9 +16,9 @@ _**Notes:**_
 
 Some packages can be installed with `conda install` directly without being rebuilt on IBM Z. To see if a specific Anaconda package needs rebuild, check the following package lists:
 
-   * [Packages start with letters from A to G](4.-Packages-list-(A~G))
-   * [Packages start with letters from H to P](4.-Packages-list-(H~P))
-   * [Packages start with letters from Q to Z](4.-Packages-list-(Q~Z))
+   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda-Packages-list-(A~G))
+   * Packages start with letters from H to P (Coming soon)
+   * Packages start with letters from Q to Z (Coming soon)
 
 If an Anaconda package does not need a rebuild, you can install it into any virtual environment directly using the following commands.
 
@@ -41,9 +41,9 @@ Otherwise if the rebuild process is necessary, please continue to step 2, [acqui
 
 To build a package from scratch, the first thing to do is to obtain its building recipe. In this section, we introduce four approaches to obtain a recipe for a package. In the the following package lists, we have summarized the effective approach of getting the recipe for each package. You can follow the instruction in the link and the section below the links to get the recipe of your desired package.
 
-   * [Packages start with letters from A to G](4.-Packages-list-(A~G))
-   * [Packages start with letters from H to P](4.-Packages-list-(H~P))
-   * [Packages start with letters from Q to Z](4.-Packages-list-(Q~Z))
+   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda-Packages-list-(A~G))
+   * Packages start with letters from H to P (Coming soon)
+   * Packages start with letters from Q to Z (Coming soon)
 
 ### 2.1 conda skeleton pypi recipe
 
@@ -131,9 +131,9 @@ To create a recipe by using the Anaconda package tarball, complete the following
 
 Follow the instructions in the package list bellow to make changes to the recipe of your desired package if needed:
 
-   * [Packages start with letters from A to G](4.-Packages-list-(A~G))
-   * [Packages start with letters from H to P](4.-Packages-list-(H~P))
-   * [Packages start with letters from Q to Z](4.-Packages-list-(Q~Z))
+   * [Packages start with letters from A to G](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda-Packages-list-(A~G))
+   * Packages start with letters from H to P (Coming soon)
+   * Packages start with letters from Q to Z (Coming soon)
 
 ## 4. Building the package from the recipe
 
