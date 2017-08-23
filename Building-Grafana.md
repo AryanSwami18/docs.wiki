@@ -42,8 +42,9 @@
 
 * Install Go 
 
-  Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang, remember to set your 
-  `GOPATH`
+  Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. Ensure that step 1.2 is followed to install Go for everyone's use. 
+  
+  Do remember to set your `GOPATH`.
 
 ### Step 2: Build Grafana backend
 ```
@@ -90,17 +91,21 @@ Then the binary `grafana-server` and `grafana-cli` will be put at `$GOPATH/src/g
    	* Ubuntu (16.04, 16.10, 17.04)
    	  ```
    	  apt-get install phantomjs
+	  export QT_QPA_PLATFORM=offscreen
    	  ```
 
    	* RHEL (7.1, 7.2, 7.3)
-   	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS), but you need to install    	`gperf` from rpm by yourself in RHEL (7.1, 7.2, 7.3)
+   	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
+	  
+	  Install  `gperf` from rpm as follows
+
    	  ```
    	  wget ftp://fr2.rpmfind.net/linux/fedora-secondary/releases/23/Everything/s390x/os/Packages/g/gperf-3.0.4-11.fc23.s390x.rpm
    	  rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
    	  ```
 
    	* SLES (12, 12 SP1, 12 SP2)
-   	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS)
+   	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable
 
 * Install `yarn`
 ```
