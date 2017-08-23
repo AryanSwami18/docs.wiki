@@ -36,22 +36,6 @@ The following prerequisites must be met to install Miniconda for the various dis
  
   **Note:** Currently, the `apt build-dep` command does not support Python 3.6. However, the dependency requirements are the same for Python 3.6 and Python 3.5.
 
-*   RHEL (7.1, 7.2, 7.3)
-   
-    To install the dependencies, run the following command:
- 
-    ```shell
-    sudo yum install bzip2-devel sqlite-devel xz-devel tk-devel gdbm-devel readline-devel openssl-devel
-    ```
-
-*   SLES (12 SP1)
-   
-    To install the dependencies, run the following command:
-
-    ```shell
-    sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel
-    ```
-
 ### 1.2 Setting locale
 
    Run the following commands to set the locale to `en_US.UTF-8`
