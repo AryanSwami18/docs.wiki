@@ -30,7 +30,7 @@ The following prerequisites must be met to install Miniconda for the various dis
  
   ```shell
   sudo apt update
-  sudo apt install curl wget vim python-pip
+  sudo apt install curl wget vim python-pip git
   sudo apt build-dep python3.5
   ```
  
@@ -40,13 +40,13 @@ The following prerequisites must be met to install Miniconda for the various dis
 
    Run the following commands to set the locale to `en_US.UTF-8`
    ```
-   locale-gen en_US.UTF-8
-   localedef -i en_US -f UTF-8 en_US.UTF-8
+   sudo locale-gen en_US.UTF-8
+   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
    export LANGUAGE=en_US.UTF-8
    export LANG=en_US.UTF-8
    export LC_ALL=en_US.UTF-8
-   locale-gen en_US.UTF-8
-   dpkg-reconfigure locales
+   sudo locale-gen en_US.UTF-8
+   sudo dpkg-reconfigure locales
    ```
 
    The `dpkg-reconfigure locales` command will open a dialog under Debian for selecting the desired locale. This dialog will not appear under Ubuntu. The [Configure Locales in Ubuntu](https://www.thomas-krenn.com/en/wiki/Configure_Locales_in_Ubuntu) article shows how to find the information regarding Ubuntu.
