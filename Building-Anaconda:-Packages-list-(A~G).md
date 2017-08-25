@@ -7,6 +7,8 @@ Here are all the verified Python packages listed in alphabetical order from A to
 _**General Notes**_
 * Complete the build procedures by using a user role with standard permissions, unless otherwise specified.
 
+* All the fixes are verified using their latest working version recipes acquired at porting time. 
+
 _**Table Legends**_
 * **"yes"** _means the package can be installed directly without being built from recipes. Or it can be built and installed using a recipe and doesn't require additional changes._
 * **"N/A"** _means the package is not applicable. If "N/A" is in the version column, it means the whole package is not applicable for Linux on IBM Z; otherwise it means the package is not applicable for the that specific Python version._
@@ -112,7 +114,7 @@ _**Table Legends**_
 | cssselect | 1.0.1 | [yes](#cssselect) | [yes](#cssselect) | [yes](#cssselect) |
 | csvkit | 1.0.2 | [yes](#csvkit) | [yes](#csvkit) | [yes](#csvkit) |
 | cubes | 1.1 | [change required](#cubes) | [change required](#cubes) | [change required](#cubes)  |
-| curl | 7.52.1 | [change required](#curl) | [change required](#curl) | [change required](#curl)  |
+| curl | 7.52.1 | [yes](#curl) | [yes](#curl) | [yes](#curl)  |
 | cvxcanon | 0.1.1 | [yes](#cvxcanon) | [yes](#cvxcanon) | [yes](#cvxcanon) |
 | cvxopt | 1.1.9 | [change required](#cvxopt) | [change required](#cvxopt) | [change required](#cvxopt)  |
 | cycler | 0.10.0 | [yes](#cycler) | [yes](#cycler) | [yes](#cycler) |
@@ -179,6 +181,7 @@ _**Table Legends**_
 | gitdb2 | 2.0.2 | [yes](#gitdb2) | [yes](#gitdb2) | [yes](#gitdb2) |
 | gitpython | 2.1.5 | [change required](#gitpython) | [change required](#gitpython) | [change required](#gitpython) |
 | glib | 2.50.2 | [yes](#glib) | [yes](#glib) | [yes](#glib) |
+| glueviz | skipped | - | - | - |
 | googlecl | 0.9.12 | [yes](#googlecl) | [yes](#googlecl) | [yes](#googlecl) |
 | grako | 3.10.1 | [yes](#grako) | [yes](#grako) | [yes](#grako) |
 | graphite-web | 1.0.2 | [change required](#graphite-web) | [change required](#graphite-web) | [change required](#graphite-web)  |
@@ -1489,53 +1492,7 @@ _**Table Legends**_
       [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
 
    *  **Fix:**
-
-      ```
-      vim <curl-recipe>/meta.yaml
-      ```
-      ```diff
-      @@ -18,16 +18,16 @@ build:
-           string: '0'
-       requirements:
-           build:
-      -        - libssh2 1.8.0 0
-      -        - pkg-config 0.28 1
-      -        - zlib 1.2.8 3
-      -        - openssl 1.0.2l 0
-      -        - krb5 1.13.2 0
-      +        - libssh2
-      +        - pkg-config
-      +        - zlib
-      +        - openssl
-      +        - krb5
-           run:
-      -        - openssl 1.0.2*
-      -        - zlib 1.2.*
-      -        - krb5 1.13.*
-      -        - libssh2 1.8.*
-      +        - openssl
-      +        - zlib
-      +        - krb5
-      +        - libssh2
-       test:
-           commands:
-               - curl --help
-      ```
-      ```
-      vim <curl-recipe>/build.sh
-      ```
-      ```diff
-      @@ -14,7 +14,7 @@ fi
-           --disable-ldap \
-           --prefix=${PREFIX} \
-           --with-ca-bundle=${PREFIX}/ssl/cacert.pem \
-      -    --with-ssl=${PREFIX} \
-      +    --with-ssl=${PREFIX}/bin/openssl \
-           --with-zlib=${PREFIX} \
-           --with-gssapi=${PREFIX} \
-           --with-libssh2=${PREFIX}
-      ```
-
+      No need
 
 ### cvxcanon
    *  **Rebuild needed:** Yes
@@ -2198,7 +2155,7 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
-   
+
       ```
       vim <freeimage-recipe>/meta.yaml
       ```
@@ -2208,7 +2165,7 @@ _**Table Legends**_
        source:
            fn: FreeImage3170.zip
       -    url: http://optimate.dl.sourceforge.net/project/freeimage/Source%20Distribution/{{ version }}/FreeImage{{ version.replace(".", "") }}.zip
-      +    url: http://gigenet.dl.sourceforge.net/project/freeimage/Source%20Distribution/{{ version }}/FreeImage{{ version.replace(".", "") }}.zip
+      +    url: https://sourceforge.net/projects/freeimage/files/latest/Freeiamge3170.zip
            md5: 459e15f0ec75d6efa3c7bd63277ead86
       
            patches:
@@ -2756,6 +2713,3 @@ _**Table Legends**_
            # Put any additional test requirements here.  For example
            # - nose
       ```
-
-
-
