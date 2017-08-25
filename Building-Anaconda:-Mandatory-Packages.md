@@ -67,23 +67,6 @@ Complete the following steps to install the conda-build package:
    conda build -h
    conda build -V
    ```
-5. Edit the `link.py` file to remove the temporary work around:
-   
-   ```
-   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda/core/link.py
-   ```
-   
-   ```diff
-   @@ -513,7 +513,7 @@ def run_script(prefix, dist, action='post-link', env_prefix=None):
-                    ==> script messages <==
-                    %s
-                    """) % (action, dist, path, m or "<None>")
-   -            # raise LinkError(message)
-   +            raise LinkError(message)
-                else:
-                log.warn("%s script failed for package %s\n"
-                      "consider notifying the package maintainer", action, dist)
-   ```
 
 ## 2. Building and installing the OpenSSL package
 
@@ -1313,9 +1296,10 @@ Complete the following steps to build and install the pip package and its depend
                                 for k, v in os.environ.items():
    ```
 
-3. Run the following command to build the pip package:
+3. Run the following commands to build the pip package:
    
    ```
+   conda skeleton pypi pip --python-version 2.7
    conda build pip --python 2.7 --no-test
    ```
 
@@ -1421,11 +1405,10 @@ To test the Anaconda functionalities, all the management functions must be avail
 
 Complete the following steps to test the Anaconda functionality:
 
-1. Run the following command to verify the version number of the conda that is installed:
+1. Run the following command to verify the version number of the conda that is installed. Conda should update itself during the operations above, and thus the latest conda version should appear.
    
    ```
    $ conda --version
-   conda 4.3.22
    ```
 
 2. Run the following commands to manage Python 3.6 environments and packages:
