@@ -1,6 +1,6 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.7.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Joomla version 3.7.4 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10, 17.04)
@@ -213,8 +213,8 @@ _(You should be root to do the below changes.)_
   cd /var/www/html
   sudo mkdir Joomla
   cd Joomla  
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.7.3/Joomla_3.7.3-Stable-Full_Package.zip
-  sudo unzip Joomla_3.7.3-Stable-Full_Package.zip  
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.7.4/Joomla_3.7.4-Stable-Full_Package.zip
+  sudo unzip Joomla_3.7.4-Stable-Full_Package.zip  
   sudo chmod a+w /var/www/html/Joomla/
   ```
 
@@ -223,8 +223,8 @@ _(You should be root to do the below changes.)_
   cd /srv/www/htdocs
   sudo mkdir Joomla
   cd Joomla
-  sudo wget -O Joomla_3.7.3-Stable-Full_Package.zip  https://github.com/joomla/joomla-cms/releases/download/3.7.3/Joomla_3.7.3-Stable-Full_Package.zip
-  sudo unzip Joomla_3.7.3-Stable-Full_Package.zip
+  sudo wget -O Joomla_3.7.4-Stable-Full_Package.zip  https://github.com/joomla/joomla-cms/releases/download/3.7.4/Joomla_3.7.4-Stable-Full_Package.zip
+  sudo unzip Joomla_3.7.4-Stable-Full_Package.zip
   sudo chmod a+w /srv/www/htdocs/Joomla/
   ```
 
@@ -262,7 +262,7 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   sudo /usr/sbin/apachectl -k start    #(For Ubuntu (16.04, 16.10, 17.04))
   ```
 
-#### 2.4) Access the Joomla 3.7.3
+#### 2.4) Access the Joomla 3.7.4
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/installation/index.php        
@@ -282,7 +282,7 @@ Remove the ` /<source_root>/` directory to tidy up
 
 ```shell
 sudo rm -rf /<source_root>/
-sudo rm /<http_build_location>/Joomla_3.7.3-Stable-Full_Package.zip
+sudo rm /<http_build_location>/Joomla_3.7.4-Stable-Full_Package.zip
 ```
  
 ## References:  
