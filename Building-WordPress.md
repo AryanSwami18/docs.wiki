@@ -6,7 +6,7 @@ Below versions of WordPress are available in respective distributions at the tim
 * Ubuntu 16.10 has `4.6.1`
 * Ubuntu 17.04 has `4.7.3`
 
-The instructions provided below specify the steps to build WordPress version 4.8 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build WordPress version 4.8.1 on Linux on IBM Z for following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -178,7 +178,7 @@ _(You should be root to do the below changes.)_
   cd /srv/www/htdocs #SLES (11 SP4, 12, 12 SP1, 12 SP2)
   sudo git clone https://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 4.8
+  sudo git checkout 4.8.1
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
