@@ -1,8 +1,8 @@
 # Building Apache Mesos
-The instructions provided below specify the steps to build Apache Mesos version 1.2.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Apache Mesos version 1.2.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.1, 7.2, 7.3) 
 * SLES (12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10) 
+* Ubuntu (16.04, 16.10, 17.04) 
 
 
 _**General Notes:**_  
@@ -15,20 +15,20 @@ _**General Notes:**_
 ##### 1.1) Install dependencies
 * RHEL (7.1, 7.2, 7.3) 
 
-    With IBM SDK:
-    
-      sudo yum install -y make git tar wget java-1.8.0-ibm-devel.s390x gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2   
-
-    ##### Set environment variables
+  * With IBM SDK
+    ```bash
+    sudo yum install make git tar wget java-1.8.0-ibm-devel.s390x gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2   
     ```
+    ##### Set environment variables
+    ```bash
     export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm
     export PATH=/usr/lib/jvm/java-1.8.0-ibm/bin:$PATH
     ```
 
-    With Open JDK:
-   
-      sudo yum install -y make git tar wget java-1.8.0-openjdk-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2
-    
+  * With OpenJDK
+    ```bash
+    sudo yum install make git tar wget java-1.8.0-openjdk-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2
+    ```
   
     ##### Set environment variables
     ```
@@ -38,57 +38,57 @@ _**General Notes:**_
 
 * SLES 12
 
-    With IBM SDK:
-
-        sudo zypper install -y wget tar gcc gcc-c++ git patch libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel python-xml libclang autoconf automake libtool bzip2   
-
+  * With IBM SDK
+    ```bash
+    sudo zypper install wget tar gcc gcc-c++ git patch libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel python-xml libclang autoconf automake libtool bzip2   
+    ```
     Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
 
 * SLES (12 SP1, 12 SP2)
 
-    With IBM SDK:
-
-        sudo zypper install -y wget tar gcc gcc-c++ git patch java-1_8_0-ibm java-1_8_0-ibm-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
-
-    ##### Set environment variables
+  * With IBM SDK
+    ```bash
+    sudo zypper install wget tar gcc gcc-c++ git patch java-1_8_0-ibm java-1_8_0-ibm-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
     ```
+    ##### Set environment variables
+    ```bash
     export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm
     export PATH=/usr/lib64/jvm/java-1.8.0-ibm/bin:$PATH
     ```
 
-    With Open JDK:
-    
-        sudo zypper install -y wget tar gcc gcc-c++ git patch java-1_8_0-openjdk-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
-    
-    ##### Set environment variables
+  * With OpenJDK
+    ```bash
+    sudo zypper install wget tar gcc gcc-c++ git patch java-1_8_0-openjdk-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
     ```
+    ##### Set environment variables
+    ```bash
     export JAVA_HOME=/usr/lib64/jvm/java-1.8.0
     export PATH=/usr/lib64/jvm/java-1.8.0/bin:$PATH
     ```
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10. 17.04)
 
-    With IBM SDK:
-
-        sudo apt-get update
-        sudo apt-get install -y tar wget git build-essential python-dev  libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
-
+  * With IBM SDK
+    ```bash
+    sudo apt-get update
+    sudo apt-get install tar wget git build-essential python-dev  libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
+    ```
     Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
 
-    With Open JDK:
-
-        sudo apt-get update
-        sudo apt-get install -y tar wget git build-essential python-dev openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
-    
+  * With OpenJDK
+    ```bash
+    sudo apt-get update
+    sudo apt-get install tar wget git build-essential python-dev openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
+    ```
 
     ##### Set environment variables
-    ```
+    ```bash
     export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x/
     export PATH=/usr/lib/jvm/java-1.8.0-openjdk-s390x/bin:$PATH
     ```
 
 *  Install Maven using the following steps (on RHEL and SLES only)
 
-    ```
+    ```bash
     cd /<source_root>/
     wget http://www-us.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
     tar zxvf apache-maven-3.3.9-bin.tar.gz
@@ -97,20 +97,20 @@ _**General Notes:**_
 *  Docker is a prerequisite for Apache Mesos test cases. Instructions for installing Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). 
    
 *   Set environment variables only for IBM SDK:
-    ```
+    ```bash
     export JVM_DIR=$JAVA_HOME/jre/lib/s390x/default
     export JAVA_TEST_LDFLAGS="-L$JVM_DIR -R$JVM_DIR -Wl,-ljvm -ldl"
     export JAVA_JVM_LIBRARY=$JAVA_HOME/jre/lib/s390x/default/libjvm.so
     ```  
 
 ##### 1.2) Download source code and apply patch as given below
-```
-    cd /<source_root>/
-    git clone https://github.com/apache/mesos
-    cd mesos/
-    git checkout 1.2.0
-    wget https://reviews.apache.org/r/51053/diff/raw/ -O patch
-    git apply patch
+```bash
+cd /<source_root>/
+git clone https://github.com/apache/mesos
+cd mesos/
+git checkout 1.2.0
+wget https://reviews.apache.org/r/51053/diff/raw/ -O patch
+git apply patch
 ```      
 ##### 1.3) Modify the following files as given below
 
@@ -139,15 +139,15 @@ _**General Notes:**_
     ```
 
 ##### 1.4) Build and Install Apache Mesos
-```
-    cd /<source_root>/mesos
-    ./bootstrap
-    mkdir build
-    cd build
-    ../configure
-    make
-    # Install (Optional).
-    sudo make install
+```bash
+cd /<source_root>/mesos
+./bootstrap
+mkdir build
+cd build
+../configure
+make
+# Install (Optional).
+sudo make install
 ```
 
 _**NOTE:** In case of Java out of Memory issue while building, do the following modification to file `/<source_root>/mesos/src/java/mesos.pom.in` and run make command again._
@@ -170,7 +170,7 @@ _Test cases need to be executed as root user._
 Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-expect, mesosphere/inky, mesosphere/test-executor, tnachen/test-executor and haosdent/https-server, zhq527725/whiteout. Dockerfiles for each of these images is given below 
 
 * Dockerfile for image **alpine**
-    ```
+    ```Dockerfile
     FROM s390x/busybox
 
     RUN mkdir /sbin
@@ -178,14 +178,14 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     RUN cp /proc/sys/kernel/osrelease /etc/alpine-release
     ```
 * Dockerfile for image **mesosphere/alpine-expect**
-    ```
+    ```Dockerfile
     FROM s390x/debian
 
     RUN apt-get update
     RUN apt-get install -y expect
     ```
 * Dockerfile for image **mesosphere/inky**
-    ```
+    ```Dockerfile
     FROM s390x/busybox
 
     CMD ["inky"]
@@ -193,7 +193,7 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     ```
 * Dockerfile for both the images **mesosphere/test-executor** and **tnachen/test-executor** 
 
-    ```
+    ```Dockerfile
     FROM s390x/debian
     RUN apt-get update
     RUN apt-get install -y wget tar git make libnss-myhostname
@@ -218,7 +218,7 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     ```
 
 * Dockerfile for image **zhq527725/whiteout**
-    ```
+    ```Dockerfile
     from s390x/busybox
     RUN mkdir -p /dir1/dir2 && touch /dir1/file1 && touch /dir1/dir2/file2
     RUN rm -rf /dir1/file1 && rm -rf /dir1/dir2 && mkdir /dir1/dir2 && touch /dir1/dir2/file3
@@ -227,14 +227,14 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
 
   Download files as given below
 
-    ```
+    ```Dockerfile
     git clone https://github.com/haosdent/https-server
     cd https-server
     ```
 
   Replace the contents of Dockerfile with the following
 
-    ```
+    ```Dockerfile
     FROM s390x/debian
     RUN apt-get update
     RUN apt-get install -y wget tar xz-utils gcc make patch tcl-tls libssl-dev
@@ -250,12 +250,12 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     ```
 
 * Command to create image from Dockerfile is
-    ```
+    ```bash
     docker build -t <name_of_image> .
     ```
 
 * Steps to save images to `/opt/docker/images`
-    ``` 
+    ```bash
     mkdir -p /opt/docker/images
     docker pull s390x/debian
     mkdir -p /opt/docker/images/s390x
@@ -400,7 +400,7 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     ```
 
 ##### 2.3) Run test cases
-```
+```bash
 cd /<source_root>/mesos/build
 make check -k
 ```
@@ -409,7 +409,7 @@ _**NOTE:**_
  
 _1. In case of any test case failures, execute the failed test case individually as given below_
 
-```
+```bash
 cd /<source_root>/mesos/build
 ./bin/mesos-tests.sh --gtest_filter=<test_case>
 ```
@@ -421,7 +421,7 @@ _3. In case of the following test case failures: ```CgroupsAnyHierarchyWithCpuMe
 _4. If many test case failures related to ```LinuxFilesystemIsolatorTest``` occurs, there will be folders with patterns like ```dRmDeG```, ```p2Bc9U```, ```mesos-ALxExf``` accumulated in ```/tmp``` folder. Please delete such folders and execute the failed test cases individually._
 
 _5. If you find test case failure related to slave showing following error message, this could be because of slow response of docker, try to restart docker service and try executing these test case individually._
-```
+```bash
     Value of: (response).get().status
     Actual: "503 Service Unavailable"
     Expected: OK().status
@@ -442,21 +442,21 @@ https://issues.apache.org/jira/browse/MESOS-7029_
 
 ## Step 3: Run Apache Mesos
 ##### 3.1) Start master
-```
+```bash
 cd /<source_root>/mesos/build
 sudo ./bin/mesos-master.sh --ip=<ip_address> --work_dir=/var/lib/mesos
 ```
 _**NOTE:**  Ensure work directory exists and has required permissions_
 
 ##### 3.2) Start slave
-```
+```bash
 cd /<source_root>/mesos/build
 sudo ./bin/mesos-agent.sh --master=<ip_address>:5050 --work_dir=/var/lib/mesos
 ```
 
 ##### 3.3) Web UI
 
-Open "http://\<ip_address\>:5050" in your browser.
+Open `http://\<ip_address\>:5050` in your browser.
 
 ## Reference:
 
