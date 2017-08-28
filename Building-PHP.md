@@ -4,9 +4,11 @@ Below versions of PHP are available in respective distributions at the time of c
 
 *  RHEL 6.8 has `5.3.3-49`
 *  RHEL (7.1, 7.2, 7.3) has `5.4.16-42`
+*  SLES 11 SP4 has `5.3.17-101.1`
 *  Ubuntu (16.04, 16.10) has `v7.0.15`
 
-The instructions provided below specify the steps to build PHP v7.1.2 on the IBM z Systems for following distributions:  
+
+The instructions provided below specify the steps to build PHP v7.1.2 on Linux on IBM Z for the following distributions: 
 
 *	RHEL (6.8, 7.1, 7.2, 7.3)  
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
@@ -150,13 +152,13 @@ _**General Notes:**_
 		make && sudo make install
    		```
    	
-   	* Mysqlclient 5.6.35
+   	* Mysqlclient 5.6.36
    		
    		```
    		cd /<source_root> 
-		wget http://cdn.mysql.com/Downloads/MySQL-5.6/mysql-5.6.35.tar.gz
-		tar zxf mysql-5.6.35.tar.gz
-		cd mysql-5.6.35
+		wget http://ftp.kaist.ac.kr/mysql/Downloads/MySQL-5.6/mysql-5.6.36.tar.gz
+		tar zxf mysql-5.6.36.tar.gz
+		cd mysql-5.6.36
 		cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DINSTALL_INCLUDEDIR=/usr/local/include/mysql -DSYSCONFDIR=/usr/local/etc/mysql -DWITHOUT_SERVER=ON -DWITH_SSL=system
 		make && sudo make install
    		```
