@@ -19,16 +19,27 @@ _**General notes:**_
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
   ```bash
-  sudo yum install git wget tar python-virtualenv.noarch make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel bzip2-devel.s390x
+  sudo yum install git wget tar make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel bzip2-devel.s390x
   sudo easy_install pip
   ```
 
 * SLES 11 SP4
   ```bash
-  sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel awk libbz2-devel xz
+  sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc libffi-devel python-xml gcc-c++ libbz2-devel awk libbz2-devel xz
   sudo easy_install pip
   sudo pip install 'cryptography==1.4'
   ```
+  SLES 11 SP4 has too old version of openssl, so install it from source
+  ```
+        cd /<source_root>/
+        git clone https://github.com/openssl/openssl.git
+        cd openssl
+        git checkout OpenSSL_1_0_2l	 
+        ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+        make
+        sudo make install
+  ```
+ 
 
 * SLES (12, 12 SP1, 12 SP2)
   ```bash
@@ -44,7 +55,7 @@ _**General notes:**_
 
 * Install required packages using pip
   ```bash
-  sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+  sudo pip install paramiko httplib2 passlib nose mock six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
   ```
 
 ### Step 2: Clone the repository and install SaltStack 
@@ -53,8 +64,8 @@ cd /<source_root>/
 git clone https://github.com/saltstack/salt
 cd salt        
 git checkout v2017.7.0
-cd /<source_root>/
-sudo pip install -e ./salt  
+sudo pip install -e .
+sudo python setup.py install (Only for RHEL 6.9) 
 ```  
 
 ### Step 3: Configure SaltStack to run self-contained version 
