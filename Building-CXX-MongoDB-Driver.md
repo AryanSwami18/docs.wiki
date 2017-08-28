@@ -1,10 +1,10 @@
 # Building CXX MongoDB Driver
 
-The instructions provided below specify the steps to build CXX MongoDB Driver r3.1.1 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build CXX MongoDB Driver r3.1.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_ 
  
@@ -12,7 +12,7 @@ _**General Notes:**_
 
 * _A directory  `/<source_root>/`  will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Step 1: Build and Installing CXX MongoDB Driver r3.1.1
+### Step 1: Build and Installing CXX MongoDB Driver r3.1.2
 
 #### 1.1) Install dependencies	
 
@@ -31,8 +31,17 @@ _**General Notes:**_
 	sudo apt-get update
 	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-3.6 git libtool wget tar  dh-autoreconf pkg-config curl
 	```
+	
+* Ubuntu (17.04)
+	```shell
+	sudo apt-get update
+	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-3.6 git libtool wget tar  dh-autoreconf pkg-config curl cmake
+	```
+	
 
 #### 1.2) Build and Install cmake 3.7.1 
+
+* RHEL, SLES and Ubuntu (16.04, 16.10)
 
 ```shell
      wget https://cmake.org/files/v3.7/cmake-3.7.1.tar.gz
@@ -52,7 +61,7 @@ _**General Notes:**_
      git checkout r1.5
      ./autogen.sh
      ./configure --prefix=/usr --libdir=/usr/lib64 (For RHEL 7 and SLES 12)
-     ./configure (For Ubuntu 16.04 & 16.10)
+     ./configure (For Ubuntu)
      make && sudo make install	
 ```
     
@@ -60,9 +69,9 @@ _**General Notes:**_
 	
 ```shell
      cd /<source_root>
-     curl -OL https://github.com/mongodb/mongo-cxx-driver/archive/r3.1.1.tar.gz
-     tar -xzf r3.1.1.tar.gz
-     cd mongo-cxx-driver-r3.1.1/build
+     curl -OL https://github.com/mongodb/mongo-cxx-driver/archive/r3.1.2.tar.gz
+     tar -xzf r3.1.2.tar.gz
+     cd mongo-cxx-driver-r3.1.2/build
      cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..  
 ```
 
