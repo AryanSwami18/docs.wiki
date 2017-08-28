@@ -3,15 +3,14 @@
 Below versions of PostgreSQL are available in respective distributions at the time of this recipe creation:
 
 * RHEL 6.9 has  `8.4.20`
-* RHEL 7.1, 7.2 & 7.3 has `9.2.18`
-* SLES 11-SP4 has `8.3.23`
+* RHEL (7.1, 7.2, 7.3) has `9.2.21`
+* SLES (11-SP4, 12 SP1, 12 SP2)  has `9.4.9`
 * SLES 12 has `9.4.6`
-* SLES 12 SP1 has `9.4.9`
-* SlES 12 SP2 has `9.4.11`
 * Ubuntu 16.04 has  `9.5+173`
 * Ubuntu 16.10 has  `9.5+176`
+* Ubuntu 17.04 has  `9.6.4`
 
-The instructions provided below specify the steps to build PostgreSQL version 9.6.3 on IBM z Systems for
+The instructions provided below specify the steps to build PostgreSQL version 9.6.4 on Linux on IBM Z for
 * RHEL(6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10).
@@ -63,7 +62,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/postgres/postgres.git
   cd postgres/
-  git checkout REL9_6_3
+  git checkout REL9_6_4
   ```
 
   _**Note:** Login as postgres user and download the source in postgres home directory._
