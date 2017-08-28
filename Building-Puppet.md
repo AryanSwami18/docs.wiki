@@ -8,7 +8,7 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 17.04 has `4.8.2`
  
 
-The instructions provided below specify the steps to build Puppet 5.0.0 on IBM z Systems for
+The instructions provided below specify the steps to build Puppet 5.0.1 on Linux on IBM Z for the following distributions
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10, 17.04)
@@ -28,46 +28,103 @@ _**General Notes:**_
 	
   * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
     ````
-    sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale cron net-tools
-	````
+    sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
+     ````
+     * Build Openssl 1.0.2k
+       ```
+       cd /<source_root>/
+       wget https://www.openssl.org/source/old/1.0.2/openssl-1.0.2k.tar.gz
+       tar zxf openssl-1.0.2k.tar.gz
+       cd openssl-1.0.2k
+       ./config --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared zlib-dynamic
+       make
+       sudo make install
+       ```
 	
   * Ubuntu (16.04, 16.10, 17.04)
     ````
-	sudo apt-get update
-    sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales
+    sudo apt-get update
+    sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales ruby ruby-dev
 	````
 
 #### 1.2) Download and install Ruby
-````
+  * RHEL (6.9, 7.1, 7.2, 7.3)
+    ````
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
     tar -xvf ruby-2.2.2.tar.gz
     cd ruby-2.2.2
     ./configure && make && sudo make install
-````
+    ````
+
+ * SLES (11 SP4, 12, 12 SP1, 12 SP2)
+    ````
+    cd /<source_root>/
+    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
+    tar -xvf ruby-2.2.2.tar.gz
+    cd ruby-2.2.2
+    ./configure LDFLAGS='-L/<source_root>/openssl-1.0.2k' --with-openssl-include=/<source_root>/openssl-1.0.2k/include --with-openssl-dir=/usr/
+    make && sudo make install
+    ````
 
 #### 1.3) Download and install RubyGems
-````
+ * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+    ````
     cd /<source_root>/
     wget https://rubygems.org/rubygems/rubygems-2.2.2.tgz
     tar -xvf rubygems-2.2.2.tgz
     cd rubygems-2.2.2
     sudo /usr/local/bin/ruby setup.rb                
-````
+    ````
 
-#### 1.4) Install bundler
-````
+#### 1.4) Download cacert file **(For SLES 11 SP4 only)**  
+
+  ```shell
+  cd /<source_root>/
+  wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+  perl mk-ca-bundle.pl -k
+  export SSL_CERT_FILE=/<src_root>/ca-bundle.crt
+  ```
+
+#### 1.5) Install bundler
+
+ * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+    ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
-````
+    ````
 
-#### 1.5) Install Puppet
+ * SLES 11 SP4
+    ````
+    cd /<source_root>/
+    sudo -E /usr/local/bin/gem install bundler rake-compiler	
+    ````
+ * Ubuntu (16.04, 16.10, 17.04)
+    ````
+    cd /<source_root>/
+    sudo /usr/bin/gem install bundler rake-compiler	
+    ````
+
+#### 1.6) Install Puppet
+* RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.0.0
+    sudo /usr/local/bin/gem install puppet -v 5.0.1
 ````
 
-#### 1.6) Locate the  $confdir  by command  
+* SLES 11 SP4
+````
+    cd /<source_root>/
+    sudo -E /usr/local/bin/gem install puppet -v 5.0.1
+````
+
+* Ubuntu (16.04, 16.10, 17.04)
+````
+    cd /<source_root>/
+    sudo /usr/bin/gem install puppet -v 5.0.1
+````
+
+#### 1.7) Locate the  $confdir  by command  
 **_Note:_** *Please make sure the directory `/usr/local/lib` has sufficient read and execute permissions to run the above command.Incase it doesn't,run`sudo chmod 755 /usr/local/lib` to give the necessary permissions* 
 ````
     confdir=`puppet master --configprint confdir`
@@ -78,7 +135,7 @@ The output gives the directory. If such directory does not exist, create one.
     mkdir -p $confdir
 ````
 
-#### 1.7) Create necessary directories and files in $confdir
+#### 1.8) Create necessary directories and files in $confdir
 ````
     mkdir $confdir/modules
     mkdir $confdir/manifests
@@ -89,7 +146,7 @@ The output gives the directory. If such directory does not exist, create one.
     mkdir -p $confdir/var/log/puppetlabs
 ````
 
-#### 1.8) Create "puppet" user and group
+#### 1.9) Create "puppet" user and group
 ````
     sudo useradd -d /home/puppet -m -s /bin/bash puppet
     sudo /usr/local/bin/puppet resource group puppet ensure=present
@@ -98,7 +155,7 @@ The output gives the directory. If such directory does not exist, create one.
     
 
 
-#### 1.9) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com)    
+#### 1.10) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com)    
 **_Note:_** *Hostname can found by running the command `hostname -f`* 
 ````
     [main]
@@ -113,7 +170,7 @@ The output gives the directory. If such directory does not exist, create one.
           autosign = true
 ````
 
-#### 1.10) The Puppet master runs on TCP port 8140. This port needs to be open on your master firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the master. To do this, you need to have an appropriate firewall rule on your master, such as the following rule for the Netfilter firewall
+#### 1.11) The Puppet master runs on TCP port 8140. This port needs to be open on your master firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the master. To do this, you need to have an appropriate firewall rule on your master, such as the following rule for the Netfilter firewall
 ````
     sudo iptables -A INPUT -p tcp -m state --state NEW --dport 8140 -j ACCEPT 
 ````
@@ -128,23 +185,44 @@ The output gives the directory. If such directory does not exist, create one.
 	
   * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
     ````
-    sudo zypper install -y gcc-c++ readline-devel tar openssl unzip openssl-devel make git wget sqlite-devel glibc-locale cron net-tools
-	````
+    sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
+     ````
+     * Build Openssl 1.0.2k
+       ```
+       cd /<source_root>/
+       wget https://www.openssl.org/source/old/1.0.2/openssl-1.0.2k.tar.gz
+       tar zxf openssl-1.0.2k.tar.gz
+       cd openssl-1.0.2k
+       ./config --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared zlib-dynamic
+       make
+       sudo make install
+       ```
 	
   * Ubuntu (16.04, 16.10, 17.04)  
     ````
 	sudo apt-get update
-	sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales
+	sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales ruby ruby-dev
 	````
 
 #### 2.2) Download and install Ruby
-````
+  * RHEL (6.9, 7.1, 7.2, 7.3)
+    ````
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
     tar -xvf ruby-2.2.2.tar.gz
     cd ruby-2.2.2
     ./configure && make && sudo make install
-````
+    ````
+
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+    ````
+    cd /<source_root>/
+    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
+    tar -xvf ruby-2.2.2.tar.gz
+    cd ruby-2.2.2
+    ./configure LDFLAGS='-L/<source_root>/openssl-1.0.2k' --with-openssl-include=/<source_root>/openssl-1.0.2k/include --with-openssl-dir=/usr/
+    make && sudo make install
+    ````
 
 #### 2.3) Download and install RubyGems
 ````
@@ -154,20 +232,53 @@ The output gives the directory. If such directory does not exist, create one.
      cd rubygems-2.2.2
      sudo /usr/local/bin/ruby  setup.rb
 ````
+#### 2.4) Download cacert file **(For SLES 11 SP4 only)**  
 
-#### 2.4) Install bundler
+  ```shell
+  cd /<source_root>/
+  wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+  perl mk-ca-bundle.pl -k
+  export SSL_CERT_FILE=/<src_root>/ca-bundle.crt
+  ```
+
+#### 2.5) Install bundler
+ * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+    ````
+    cd /<source_root>/
+    sudo /usr/local/bin/gem install bundler rake-compiler	
+    ````
+
+ * SLES 11 SP4
+    ````
+    cd /<source_root>/
+    sudo -E /usr/local/bin/gem install bundler rake-compiler	
+    ````
+ * Ubuntu (16.04, 16.10, 17.04)
+    ````
+    cd /<source_root>/
+    sudo /usr/bin/gem install bundler rake-compiler	
+    ````
+
+#### 2.6) Install Puppet
+* RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install bundler rake-compiler
+    sudo /usr/local/bin/gem install puppet -v 5.0.1
 ````
 
-#### 2.5) Install Puppet
+* SLES 11 SP4
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.0.0
+    sudo -E /usr/local/bin/gem install puppet -v 5.0.1
 ````
 
-#### 2.6) Locate the  $confdir  by command    
+* Ubuntu (16.04, 16.10, 17.04)
+````
+    cd /<source_root>/
+    sudo /usr/bin/gem install puppet -v 5.0.1
+````
+
+#### 2.7) Locate the  $confdir  by command    
 **_Note:_** *Please make sure the directory `/usr/local/lib` has sufficent read and execute permissions to run the above command.Incase it doesn't,run `sudo chmod 755 /usr/local/lib` to give the necessary permissions* 
 ````
     confdir=`puppet agent --configprint confdir`
@@ -178,7 +289,7 @@ The output gives the directory. If such directory does not exist, create one.
     mkdir -p $confdir
 ````
 
-#### 2.7) Create necessary directories and files in  $confdir
+#### 2.8) Create necessary directories and files in  $confdir
 ````
     cd $confdir
     mkdir -p $confdir/opt/puppetlabs/puppet
@@ -186,7 +297,7 @@ The output gives the directory. If such directory does not exist, create one.
     touch puppet.conf
 ````
 
-#### 2.8) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com and hostname of the agent machine is agent.myhost.com)    
+#### 2.9) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com and hostname of the agent machine is agent.myhost.com)    
 **_Note:_** *Hostname can found by running the command `hostname -f`* 
 ````
     [main]
@@ -202,7 +313,7 @@ The output gives the directory. If such directory does not exist, create one.
           pluginsync = false
 ````
 
-#### 2.9) Add an entry in /etc/hosts file with ipaddress and hostname of master node
+#### 2.10) Add an entry in /etc/hosts file with ipaddress and hostname of master node
 ````
      sudo vi /etc/hosts
      <master ipaddress> <master hostname>
@@ -242,7 +353,8 @@ For testing, run the tests from the source code on Master machine.
     cd /home/puppet
     git clone git://github.com/puppetlabs/puppet
     cd puppet
-    git checkout 5.0.0
+    git checkout 5.0.1
+    export SSL_CERT_FILE=/<src_root>/ca-bundle.crt        # (For SLES 11 SP4 only)
     bundle install --path .bundle/gems/
 ````
 
@@ -326,7 +438,7 @@ _* data_binding_spec.rb file is not executed as it does not involve any testcase
 	unittest_list2=($unittests2)
 	for i in "${unittest_list2[@]}"
 	do
-		bundle exec rspec --exclude-pattern ./spec/unit/indirector/file_bucket_file/file_spec.rb "spec/unit/$i"
+		bundle exec rspec "spec/unit/$i"
 	done
 		
 	echo "Running Integration testcases as puppet user"
@@ -335,13 +447,9 @@ _* data_binding_spec.rb file is not executed as it does not involve any testcase
 	integration_list2=($integration2)
 	for j in "${integration_list2[@]}"
 	do
-	  bundle exec rspec --exclude-pattern ./spec/integration/ssl/key_spec.rb "spec/integration/$j"
+	  bundle exec rspec "spec/integration/$j"
 	done
 ````
-
-_**Notes:**_  
-1. _One of the test cases mentioned in `file_spec.rb` i.e. `Puppet::FileBucketFile::File non-stubbing tests when servicing a save request fails if the contents collide with existing contents` is excluded for now as it is a known issue on IBM Z systems and expected to be resolved in later versions of Puppet._  
-2. _Also `Puppet::SSL::Key with a custom user-specified passfile should export the private key to PEM using the password` in `key_spec.rb` is excluded and can be ignored as it is observed on Intel x86 systems too (only for SLES distributions)._
 
 * Switch user to puppet  
 ````
