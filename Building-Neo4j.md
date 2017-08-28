@@ -1,6 +1,6 @@
 # Building Neo4j
 
-The instructions provided below specify the steps to build Neo4j 2.3 on Linux on the IBM z Systems for RHEL 7.2, SLES 12 SP1 and Ubuntu 16.04.
+The instructions provided below specify the steps to build Neo4j 2.3 on Linux on IBM Z for RHEL 7.2, SLES 12 SP1 and Ubuntu 16.04.
 
 _**General Notes:**_      
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -11,7 +11,7 @@ _**General Notes:**_
 
    a) RHEL 7.2
 
-   * With IBM JDK  
+   * With IBM SDK  
      ```
      sudo yum install git gcc-c++ make java-1.8.0-ibm java-1.8.0-ibm-devel graphviz maven rpm git unzip bzip2 wget
 
@@ -24,7 +24,7 @@ _**General Notes:**_
 
    b) SLES 12 SP1
 
-   * With IBM JDK  
+   * With IBM SDK  
 	 ```
 	 sudo zypper install java-1.8.0-ibm java-1.8.0-ibm-devel  git gcc-c++ make graphviz rpm wget tar unzip bzip2
 
@@ -37,7 +37,7 @@ _**General Notes:**_
 		 
    c) Ubuntu 16.04
 	 
-   * With IBM JDK    
+   * With IBM SDK    
 	 
 	 Install IBM Java 8
 	 Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link
@@ -80,12 +80,19 @@ _**General Notes:**_
 5. Set Environment variables
  
  
-	For RHEL 7.2 and SLES 12 SP1 (Using IBM JDK)
+	For RHEL 7.2 (Using IBM SDK)
       ```
      export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
 	 export JAVA_HOME=/etc/alternatives/java_sdk_1.8.0_ibm
 	 export PATH=$JAVA_HOME/bin:$PATH
 	 ```
+	For SLES 12 SP1 (Using IBM SDK)
+	```
+	export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=128m"
+	export JAVA_HOME=/etc/alternatives/java_sdk_ibm
+	export PATH=$JAVA_HOME/bin:$PATH
+	```
+
 	For SLES 12 SP1 (Using OpenJDK)
 	```
 	 export MAVEN_OPTS="-Xmx1024m -XX:MaxPermSize=512m"
@@ -105,7 +112,7 @@ _**General Notes:**_
 
 	```
 
-	For Ubuntu 16.04 (Using IBM JDK)
+	For Ubuntu 16.04 (Using IBM SDK)
 	
 	Set JAVA_HOME to location where IBM Java 8 sdk binary is downloaded
 		
