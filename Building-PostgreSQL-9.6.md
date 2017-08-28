@@ -1,6 +1,6 @@
 # Building PostgreSQL
 
-Below versions of PostgreSQL are available in respective distributions at the time of this recipe creation:
+Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 6.9 has  `8.4.20`
 * RHEL (7.1, 7.2, 7.3) has `9.2.21`
