@@ -1,6 +1,6 @@
 ### Building Consul
 
-The instructions provided below specify the steps to build Consul v0.8.5 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Consul v0.9.0 on Linux on IBM Z for following distributions:  
 
 *	RHEL (7.1, 7.2, 7.3)  
 *	SLES (12, 12 SP1, 12 SP2)  
@@ -20,20 +20,20 @@ _**General Notes:**_
 *	RHEL (7.1, 7.2, 7.3)
 		
 	```
-	sudo yum install -y gcc git make tar unzip vim wget zip
+	sudo yum install -y gcc git make tar unzip vim wget zip curl
 	```
 
 *	SLES (12, 12 SP1, 12 SP2)
    
 	```
-	sudo zypper install -y gcc git make tar unzip vim wget zip
+	sudo zypper install -y gcc git make tar unzip vim wget zip curl 
 	```
 	
 *	Ubuntu (16.04, 16.10, 17.04)
    
 	```
 	sudo apt-get update && \
-	sudo apt-get install -y gcc git make tar unzip vim wget zip
+	sudo apt-get install -y gcc git make tar unzip vim wget zip curl 
 	```
 
 #### 2) Install GO 1.8+ locally and Set GOPATH Environment Variables
@@ -54,7 +54,7 @@ export CC=gcc
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
-cd consul && git checkout tags/v0.8.5
+cd consul && git checkout tags/v0.9.0
 go get github.com/mitchellh/gox
 ```
 
@@ -89,16 +89,7 @@ cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 ./consul
 ```
 
-#### 8) Replace `sys` package
-
-```
-cd $GOPATH/src/github.com/hashicorp/consul/vendor/golang.org/x
-rm -rf sys
-git clone https://github.com/linux-on-ibm-z/sys.git
-```
-_**Note:** `sys` package is now updated inside `~/vendor/golang.org/x/` folder and expected to be available in later versions of Consul._
-
-#### 9) Run test cases (Optional)
+#### 8) Run test cases (Optional)
 
 ```
 cd $GOPATH/src/github.com/hashicorp/consul/
@@ -107,75 +98,73 @@ make test
 
 _**Note:** There are few test case failures which are intermittent and may pass on multiple run._
 
-## Step 2: Running and Accessing Consul web user interface from browser
+## Step 2: Testing 
 
-#### 1) Run Consul Server
+#### 1) Run Consul Agent
 
-_**Note:**_ To start a Consul server, you need to pass few mandatory configuration parameters while starting a server. It can be passed using _server.json_ file. The sample _server.json_ file looks like following :
+* Start the Consul agent in development mode
+```
+cd $GOPATH/src/github.com/hashicorp/consul/s390x/
+nohup ./consul agent -dev &
+```
+
+* Check the members of the Consul cluster
+```
+cd $GOPATH/src/github.com/hashicorp/consul/s390x/
+./consul members
+```
+#### 2) Defining and Querying the service through Consul 
+
+* Define a service named "web" running on port 80. Additionally, we'll give it a tag we can use as an additional way to query the service:
+```
+cd $GOPATH/src/github.com/hashicorp/consul/s390x/
+sudo mkdir /etc/consul.d
+echo '{"service": {"name": "web", "tags": ["web_service"], "port": 80}}' \
+    | sudo tee /etc/consul.d/web.json
+```
+
+* Restart the agent, providng the configuration directory
 
 ```
-{
-    "datacenter": "<your-datacenter-name>",
-    "data_dir": "/opt/consulserver",
-    "log_level": "INFO",
-    "node_name": "<your-server-node-name>",
-    "server": true,
-    "bootstrap": true,
-    "ports" : {
+cd $GOPATH/src/github.com/hashicorp/consul/s390x/
+nohup ./consul agent -dev -config-dir=/etc/consul.d &
+```
 
-      "dns" : -1,
-      "http" : <http-port>,
-      "serf_lan" : <LAN-port>,
-      "serf_wan" : <WAN-port>,
-      "server" : <internal-consul-port>
+* Use HTTP API to query services
+
+```
+curl http://localhost:8500/v1/catalog/service/web
+```
+
+* You will get output similar to this
+
+```
+[
+    {
+        "ID": "4bec0f38-0845-b071-1f50-ba41ebd4fe90",
+        "Node": "096395b9eee8",
+        "Address": "127.0.0.1",
+        "Datacenter": "dc1",
+        "TaggedAddresses": {
+            "lan": "127.0.0.1",
+            "wan": "127.0.0.1"
+        },
+        "NodeMeta": {},
+        "ServiceID": "web",
+        "ServiceName": "web",
+        "ServiceTags": [
+            "rails"
+        ],
+        "ServiceAddress": "",
+        "ServicePort": 80,
+        "ServiceEnableTagOverride": false,
+        "CreateIndex": 5,
+        "ModifyIndex": 5
     }
-}
-```
-_Click [here](https://www.consul.io/docs/agent/options.html) to read more about server configuration parameters_. Append _-bind public IP_ flag to the consul command below if there is no private IP on your machine but loopback exists.
-
-```
-cd $GOPATH/src/github.com/hashicorp/consul/s390x/
-sudo ./consul agent -config-dir=/<path-to-server.json-file>/server.json
+]
 ```
 
-#### 2) Run Consul Agent
-
-_**Note:**_ To start a Consul agent, you need to pass few mandatory configuration parameters while starting an agent. It can be passed using _agent.json_ file. The sample _agent.json_ file looks like following :
-
-```
-{
-    "datacenter": "<your-datacenter-name>",
-    "data_dir": "/opt/consulclient",
-    "log_level": "INFO",
-    "node_name": "<your-client-node-name>",
-    "ui": true,
-    "client_addr": "0.0.0.0",
-    "ports" : {
-
-      "dns" : -1,
-      "http" : <http-port>,
-      "serf_lan" : <LAN-port>,
-      "serf_wan" : <WAN-port>,
-      "server" : <internal-consul-port>
-    },
-    "start_join" : [
-     "<consul-server-ip-address>:<LAN-port-of-consul-server>"
-     ]
-}
-```
-_Click [here](https://www.consul.io/docs/agent/options.html) to read more about agent configuration parameters_. Append _-bind public IP_ flag to the consul command below if there is no private IP on your machine but loopback exists.
-
-```
-cd $GOPATH/src/github.com/hashicorp/consul/s390x/
-sudo ./consul agent -config-dir=/<path-to-agent.json-file>/agent.json -node-id=$(cat /proc/sys/kernel/random/uuid)
-```
-
-#### 3) Access Consul web user interface from browser
-
-```
-http://<consul-agent-host-ip>:<http-port>/ui/ 
-```
-
+**_Note:_** To start a consul cluster please refer to this [link](https://www.consul.io/intro/getting-started/join.html)
 ### References:
 
   [How to write go code](https://golang.org/doc/code.html)  
