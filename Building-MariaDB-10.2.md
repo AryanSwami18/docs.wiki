@@ -9,7 +9,7 @@ Below versions of MariaDB are available in respective distributions at the time 
 *    Ubuntu 17.04         has `10.1.22`
 
 
-The instructions provided below specify the steps to build MariaDB v10.2.7 on IBM z Systems for 
+The instructions provided below specify the steps to build MariaDB v10.2.7 on Linux on IBM Z for the following distributions:
 * RHEL (6.9,7.1,7.2,7.3)
 * SLES (11 SP4,12,12 SP1,12 SP2) 
 * Ubuntu (16.04,16.10,17.04)
