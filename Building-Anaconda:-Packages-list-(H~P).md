@@ -25,7 +25,7 @@ _**Table Legends**_
 | holoviews | 1.7.0 | [change required](#holoviews) | [change required](#holoviews) | [change required](#holoviews) |
 | hs2client | N/A | - | - | - |
 | html5lib | 0.999999999 | [yes](#html5lib) | [yes](#html5lib) | [yes](#html5lib) |
-| httplib2 | 0.10.3 | [yes](httplib2) | [yes](httplib2) | [yes](httplib2) |
+| httplib2 | 0.10.3 | [yes](#httplib2) | [yes](#httplib2) | [yes](#httplib2) |
 | humanize | 0.5.1 | [yes](#humanize) | [yes](#humanize) | [yes](#humanize) |
 | hurry.resource | 0.10 | [yes](#hurry.resource) | [yes](#hurry.resource) | [yes](#hurry.resource) |
 | idna | 2.5 | [yes](#idna) | [yes](#idna) | [yes](#idna) |
@@ -79,7 +79,7 @@ _**Table Legends**_
 | libiconv | 1.15 | [change required](#libiconv) | [change required](#libiconv) | [change required](#libiconv) |
 | libnetcdf | 4.4.1.1 | [change required](#libnetcdf) | [change required](#libnetcdf) | [change required](#libnetcdf) |
 | libpng | 1.6.30 | [change required](#libpng) | [change required](#libpng) | [change required](#libpng) |
-| libpq | 9.5.7 | [change required](#libpq) | [change required](#libpq) | [change required](#libpq)
+| libpq | 9.5.7 | [change required](#libpq) | [change required](#libpq) | [change required](#libpq) |
 | libprotobuf | 3.2.0 | [change required](#libprotobuf) | [change required](#libprotobuf) | [change required](#libprotobuf) |
 | libsodium | 0.4.5 | [yes](#libsodium) | [yes](#libsodium) | [yes](#libsodium) |
 | libtiff | 3.8.0 | [change required](#libtiff) | [change required](#libtiff) | [change required](#libtiff) |
@@ -154,9 +154,9 @@ _**Table Legends**_
 | pandas-datareader | 0.4.0 | [yes](#pandas-datareader) | [yes](#pandas-datareader) | [yes](#pandas-datareader) |
 | pandasql | 0.7.3 | [yes](#pandasql) | [yes](#pandasql) | [yes](#pandasql) |
 | pandocfilters | 1.4.1 | [yes](#pandocfilters) | [yes](#pandocfilters) | [yes](#pandocfilters) |
-| pango | 1.40.3 | [yes](#pange) | [yes](#pange) | [yes](#pange) |
+| pango | 1.40.3 | [yes](#pango) | [yes](#pango) | [yes](#pango) |
 | param | 1.5.1 | [yes](#param) | [yes](#param) | [yes](#param) |
-| paramiko | 2.2.1 | [yes](paramiko) | [yes](paramiko) | [yes](paramiko) |
+| paramiko | 2.2.1 | [yes](#paramiko) | [yes](#paramiko) | [yes](#paramiko) |
 | parsel | 1.2.0 | [change required](#parsel) | [yes](#parsel) | [yes](#parsel) |
 | partd | 0.3.8 | [yes](#partd) | [yes](#partd) | [yes](#partd) |
 | passlib | 1.7.1 | [change required](#passlib) | [change required](#passlib) | [change required](#passlib) |
@@ -241,7 +241,7 @@ _**Table Legends**_
 | pystan | 2.14.0.0 | [change required](#pystan) | [change required](#pystan) | [change required](#pystan) |
 | pytables | 3.4.2 | [change required](#pytables) | [change required](#pytables) | [change required](#pytables) |
 | pytest | 3.1.1 | [change required](#pytest) | [yes](#pytest) | [yes](#pytest) |
-| pytest-cache | 1.0 | [change required](#pytest) | [yes](#pytest-cache) | [yes](#pytest-cache) |
+| pytest-cache | 1.0 | [change required](#pytest-cache) | [yes](#pytest-cache) | [yes](#pytest-cache) |
 | pytest-cov | 2.5.1 | [change required](#pytest-cov) | [yes](#pytest-cov) | [yes](#pytest-cov) |
 | pytest-httpbin | 0.2.3 | [change required](#pytest-httpbin) | [yes](#pytest-httpbin) | [yes](#pytest-httpbin) |
 | pytest-pep8 | 1.0.6 | [change required](#pytest-pep8) | [yes](#pytest-pep8) | [yes](#pytest-pep8) |
@@ -720,7 +720,7 @@ _**Table Legends**_
 ### html5lib
    *  **Rebuild needed:** yes
    *  **Recipe source:**
-      [conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -736,7 +736,7 @@ _**Table Legends**_
 ### humanize
    *  **Rebuild needed:** yes
    *  **Recipe source:**
-      [conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -744,7 +744,7 @@ _**Table Legends**_
 ### hurry.resource
    *  **Rebuild needed:** yes
    *  **Recipe source:**
-      [conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -768,7 +768,7 @@ _**Table Legends**_
 ### iminuit
    *  **Rebuild needed:** yes
    *  **Recipe source:**
-      [conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -776,7 +776,7 @@ _**Table Legends**_
 ### impyla
    *  **Rebuild needed:** yes
    *  **Recipe source:**
-      [conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -1050,7 +1050,7 @@ _**Table Legends**_
 ### jbig
    *  **Rebuild needed:** yes
    *  **Recipe source:**
-      [conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -1058,7 +1058,7 @@ _**Table Legends**_
 ### jdcal
    *  **Rebuild needed:** yes
    *  **Recipe source:**
-      [conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
       No need
@@ -2329,7 +2329,7 @@ _**Table Legends**_
 
       *  **Fix:**
          ```
-         vim mock/meta.yaml
+         vim <mock-recipe>/meta.yaml
          ```
          ```diff
          @@ -30,6 +30,7 @@ requirements:
