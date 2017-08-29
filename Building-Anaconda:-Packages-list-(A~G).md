@@ -123,7 +123,7 @@ _**Table Legends**_
 | cython | 0.25.2 | [yes](#cython) | [yes](#cython) | [yes](#cython) |
 | cytoolz | 0.8.2 | [yes](#cytoolz) | [yes](#cytoolz) | [yes](#cytoolz) |
 | dask | 0.14.3 | [change required](#dask) | [change required](#dask) | [change required](#dask)  |
-| datashader | 0.4.0 | [change recquired](#datashader) | [change recquired](#datashader) | [change recquired](#datashader)  |
+| datashader | 0.4.0 | [change required](#datashader) | [change required](#datashader) | [change required](#datashader)  |
 | datashape | 0.5.2 | [yes](#datashape) | [yes](#datashape) | [yes](#datashape) |
 | datrie | 0.7.1 | [yes](#datrie) | [yes](#datrie) | [yes](#datrie) |
 | db | 0.1.1 | [change required](#db) | N/A | N/A |
@@ -1186,7 +1186,7 @@ _**Table Legends**_
 
    *  Python 3.5, 3.6
       *  **Recipe source:**
-         [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-anaconda-tarball-recipe)
+         [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
 
       *  **Fix:**
          ```
@@ -2132,7 +2132,7 @@ _**Table Legends**_
 ###  freeglut
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda-forge recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#23-conda-forge-tarball-recipe)
+      [Conda-forge tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#23-conda-forge-tarball-recipe)
 
    *  **Fix:**
 
@@ -2221,7 +2221,7 @@ _**Table Legends**_
 
 *  Python 2.7
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
    
       *  **Fix:**
  
@@ -2261,7 +2261,7 @@ _**Table Legends**_
 *  Python 3.5, 3.6
 
       *  **Recipe source:**
-         [Conda skeleton pypi recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#14-conda-skeleton-pypi-recipe)
+         [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
    
       *  **Fix:**
          ```
@@ -2442,7 +2442,7 @@ _**Table Legends**_
 ### get_terminal_size
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Anaconda tarball recipe](3.-General-Procedure-to-Build-and-Install-a-Package-(Ver-2)#11-anaconda-tarball-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
 
    *  **Fix:**
       No need
@@ -2467,7 +2467,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
 
