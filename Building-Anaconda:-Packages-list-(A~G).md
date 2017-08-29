@@ -258,12 +258,6 @@ _**Table Legends**_
    *  **Fix:**
       No need
 
-### appnope
-   *  **Rebuild needed:** Yes
-
-### appscript
-   *  **Rebuild needed:** Yes
-
 ### apptools
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
@@ -343,9 +337,7 @@ _**Table Legends**_
 ###  astropy
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
-
-   *  **Fix:**
+      Conda skeleton pypi recipe with fix as follows:
  
       Disable the installation check of `pypi.py`
       ```
@@ -368,7 +360,13 @@ _**Table Legends**_
       Then create and edit the recipe
       ```
       conda skeleton pypi astropy
-      vim astropy/meta.yaml
+      mv astropy <astropy-recipe>
+      ```
+
+   *  **Fix:**
+
+      ```
+      vim <astropy-recipe>/meta.yaml
       ```
       ```diff
       @@ -29,9 +29,11 @@ source:
@@ -1029,9 +1027,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
  
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
-   
-   *  **Fix:**
+      Conda skeleton pypi recipe with fix as follows:
 
       Disable the installation check of `pypi.py`
       ```
@@ -1054,7 +1050,13 @@ _**Table Legends**_
       Then create and edit the recipe
       ```
       conda skeleton pypi casuarius
-      vim casuarius/meta.yaml
+      mv casuarius <casuarius-recipe>
+      ```
+
+   *  **Fix:**
+
+      ```
+      vim <casuarius-recipe>/meta.yaml
       ```
       ```diff
       @@ -29,13 +29,16 @@ source:
@@ -2412,8 +2414,8 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
 
    *  **Recipe source:**
-      Create new recipe from scratch
-   *  **Fix:**
+      Create new recipe from scratch as follows
+
       ```
       vim meta.yaml
       ```
@@ -2434,6 +2436,8 @@ _**Table Legends**_
       make install
       ```
 
+   *  **Fix:**
+      No need
 
 ### get_terminal_size
    *  **Rebuild needed:** Yes
@@ -2466,14 +2470,11 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
-   
-      ```
-      cp -r conda-recipes/git .
-      ```
+
       Rewrite `build.sh`
       ```
-      echo > git/build.sh
-      vim git/build.sh
+      echo > <git-recipe>/build.sh
+      vim <git-recipe>/build.sh
       ```
       ```sh
       make configure
@@ -2570,9 +2571,7 @@ _**Table Legends**_
 ###  graphite-web
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
-
-   *  **Fix:**
+      Conda skeleton pypi recipe with fix as follows:
 
       Disable the installation check of `pypi.py`
       ```
@@ -2594,8 +2593,14 @@ _**Table Legends**_
       
       Then create and edit the recipe
       ```
-      conda skeleton pypi astropy
-      vim graphite-web/build.sh
+      conda skeleton pypi graphite-web
+      mv graphite-web <graphite-web-recipe>
+      ```
+
+   *  **Fix:**
+
+      ```
+      vim <graphite-web-recipe>/build.sh
       ```
       ```diff
       @@ -1,6 +1,6 @@
