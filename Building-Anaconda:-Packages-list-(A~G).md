@@ -46,7 +46,7 @@ _**Table Legends**_
 | babel | 2.4.0 | [yes](#babel) | [yes](#babel) | [yes](#babel) |
 | backports | 1.0 | [yes](#backports) | [yes](#backports) | [yes](#backports) |
 | backports_abc | 0.5 | [yes](#backports_abc) | [yes](#backports_abc) | [yes](#backports_abc) |
-| backports.shutil_get_terminal_size | 1.0.0 | [yes](#backports.shutil_get_terminal_size) | [yes](#backports.shutil_get_terminal_size) | [yes](#backports.shutil_get_terminal_size) |
+| backports.shutil_get_terminal_size | 1.0.0 | [yes](#backportsshutil_get_terminal_size) | [yes](#backportsshutil_get_terminal_size) | [yes](#backportsshutil_get_terminal_size) |
 | basemap | 1.0.7 | [change required](#basemap) | [change required](#basemap) | [change required](#basemap)  |
 | bcolz | N/A | - | - | - |
 | bcrypt | 3.1.3 | [yes](#bcrypt) | [yes](#bcrypt) | [yes](#bcrypt) |
