@@ -27,7 +27,7 @@ _**Table Legends**_
 | redis | 2.10.5 | [yes](#redis) | [yes](#redis) | [yes](#redis) |
 | redis-py | 2.10.5 | [change required](#redis-py) | [change required](#redis-py) | [change required](#redis-py) |
 | reportlab | 3.4.0 | [yes](#reportlab) | [yes](#reportlab) | [yes](#reportlab) |
-| repoze.lru | 0.6 | [yes](#repoze.lru) | [yes](#repoze.lru) | [yes](#repoze.lru) |
+| repoze.lru | 0.6 | [yes](#repozelru) | [yes](#repozelru) | [yes](#repozelru) |
 | requests | 2.17.3 | [yes](#requests) | [yes](#requests) | [yes](#requests) |
 | requests-file | 1.4.2 | [yes](#requests-file) | [yes](#requests-file) | [yes](#requests-file) |
 | requests-kerberos | 0.11.0 | [change required](#requests-kerberos) | [yes](#requests-kerberos) | [yes](#requests-kerberos) |
@@ -156,10 +156,10 @@ _**Table Legends**_
 | zict | 0.1.2 | [yes](#zict) | [yes](#zict) | [yes](#zict) |
 | zlib | 1.2.11 | [change required](#zlib) | [change required](#zlib) | [change required](#zlib) |
 | zope | 1.0 | [yes](#zope) | [yes](#zope) | [yes](#zope) |
-| zope.component | 4.3.0 | [change required](#zope.component) | [change required](#zope.component) | [change required](#zope.component) |
-| zope.deprecation | 4.2.0 | [yes](#zope.deprecation) | [yes](#zope.deprecation) | [yes](#zope.deprecation) |
-| zope.interface | 4.4.1 | [yes](#zope.interface) | [yes](#zope.interface) | [yes](#zope.interface) |
-| zope.sqlalchemy | 0.7.7 | [change required](#zope.sqlalchemy) | [change required](#zope.sqlalchemy) | [change required](#zope.sqlalchemy) |
+| zope.component | 4.3.0 | [change required](#zopecomponent) | [change required](#zopecomponent) | [change required](#zopecomponent) |
+| zope.deprecation | 4.2.0 | [yes](#zopedeprecation) | [yes](#zopedeprecation) | [yes](#zopedeprecation) |
+| zope.interface | 4.4.1 | [yes](#zopeinterface) | [yes](#zopeinterface) | [yes](#zopeinterface) |
+| zope.sqlalchemy | 0.7.7 | [change required](#zopesqlalchemy) | [change required](#zopesqlalchemy) | [change required](#zopesqlalchemy) |
 
 ##
 
