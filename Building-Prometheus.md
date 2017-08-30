@@ -1,4 +1,10 @@
 # Building Prometheus 
+
+Below versions of Prometheus are available in respective distributions at the time of creation of these build instructions:   
+
+* Ubuntu 16.10 has `1.0.1`
+* Ubuntu 17.04 has `1.5.2`
+
 The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 1.7.1  on Linux on IBM Z for following distributions:  
 *	RHEL (6.9, 7.1, 7.2, 7.3)   
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2) 
