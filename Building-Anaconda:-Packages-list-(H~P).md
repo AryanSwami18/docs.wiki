@@ -27,7 +27,7 @@ _**Table Legends**_
 | html5lib | 0.999999999 | [yes](#html5lib) | [yes](#html5lib) | [yes](#html5lib) |
 | httplib2 | 0.10.3 | [yes](#httplib2) | [yes](#httplib2) | [yes](#httplib2) |
 | humanize | 0.5.1 | [yes](#humanize) | [yes](#humanize) | [yes](#humanize) |
-| hurry.resource | 0.10 | [yes](#hurry.resource) | [yes](#hurry.resource) | [yes](#hurry.resource) |
+| hurry.resource | 0.10 | [yes](#hurryresource) | [yes](#hurryresource) | [yes](#hurryresource) |
 | idna | 2.5 | [yes](#idna) | [yes](#idna) | [yes](#idna) |
 | imagesize | 0.7.1 | [yes](#imagesize) | [yes](#imagesize) | [yes](#imagesize) |
 | iminuit | 1.2 | [yes](#iminuit) | [yes](#iminuit) | [yes](#iminuit) |
@@ -163,7 +163,7 @@ _**Table Legends**_
 | paste | 2.0.3 | [yes](#paste) | [yes](#paste) | [yes](#paste) |
 | pastedeploy | 1.5.2 | [yes](#pastedeploy) | [yes](#pastedeploy) | [yes](#pastedeploy) |
 | patchelf | 0.8 | [yes](#patchelf) | [yes](#patchelf) | [yes](#patchelf) |
-| path.py | 10.3.1 | [change required](#path.py) | [yes](#path.py) | [yes](#path.py) |
+| path.py | 10.3.1 | [change required](#pathpy) | [yes](#pathpy) | [yes](#pathpy) |
 | pathlib2 | 2.2.1 | [change required](#pathlib2) | [yes](#pathlib2) | [yes](#pathlib2) |
 | patsy | 2.0.3 | [yes](#patsy) | [yes](#patsy) | [yes](#patsy) |
 | pbr | 3.0.1 | [change required](#pbr) | [change required](#pbr) | [change required](#pbr) |
