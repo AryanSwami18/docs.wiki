@@ -1,6 +1,13 @@
 # Building Grafana v4.4.1
 
-[Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. The instructions provided below specify the steps to build Grafana v4.4.1 on Linux on IBM Z for following distributions:
+[Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. 
+
+Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:   
+
+* Ubuntu 16.10 has `2.6.0`
+* Ubuntu 17.04 has `2.6.0`
+
+The instructions provided below specify the steps to build Grafana v4.4.1 on Linux on IBM Z for following distributions:
 *    RHEL (7.1, 7.2, 7.3)
 *    SLES (12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10, 17.04)
