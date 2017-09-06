@@ -1,7 +1,7 @@
 
 # Building Heapster
 
-The instructions provided below specify the steps to build Heapster version 1.4.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Heapster version 1.4.1 on Linux on IBM Z for the following distributions:
 
 * RHEL 7.1, 7.2, 7.3
 * SLES 12, 12 SP1, 12 SP2
@@ -14,7 +14,7 @@ The instructions provided below specify the steps to build Heapster version 1.4.
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
 #### Step 1: Install the Dependencies
 
@@ -47,7 +47,7 @@ _**General Notes:**_
         cd /<source_root>/src/k8s.io/
         git clone https://github.com/kubernetes/heapster.git
         cd heapster
-        git checkout tags/v1.4.0
+        git checkout tags/v1.4.1
 
 
 * Build Heapster
