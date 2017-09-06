@@ -1,6 +1,6 @@
 # Building Beats
 
-Beats 5.4.3 can be built and tested on IBM z Systems for following distributions:
+Beats 5.5.2 can be built and tested on Linux on IBM Z for the following distributions:
 * RHEL (7.1, 7.2, 7.3 )
 * SLES (12, 12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10, 17.04 )
@@ -63,19 +63,9 @@ _**General Notes:**_
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
    ```` 
   
-* Go 1.7.4 (RHEL, SLES and Ubuntu)
+* Go 1.8.3 (RHEL, SLES and Ubuntu)
 
-
-   ``` 
-   cd /<source_root>/
-   wget https://storage.googleapis.com/golang/go1.7.4.linux-s390x.tar.gz
-   tar xvf go1.7.4.linux-s390x.tar.gz
-   export GOROOT=`pwd`/go
-   export PATH=$GOROOT/bin:$PATH
-   sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-   rm go1.7.4.linux-s390x.tar.gz
-   go version
-   ```` 
+	Steps to install Go 1.8.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
 
 ### Step 2.1 : Set default permissions
 
@@ -113,7 +103,7 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v5.4.3
+    git checkout v5.5.2
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
@@ -269,7 +259,7 @@ _**Note:**_ Above command cannot be used for libbeat.
  
   
 ### Reference:
-https://github.com/elastic/beats/blob/v5.2.1/CONTRIBUTING.md
+https://github.com/elastic/beats/blob/v5.5.2/CONTRIBUTING.md
 
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html
 
