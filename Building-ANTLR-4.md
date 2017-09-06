@@ -1,92 +1,180 @@
-## Building AntLR 4.5.1
-Below versions of AntLR are available in respective distributions at the time of this recipe creation:
+# Building ANTLR v4
+Below versions of ANTLR v4 are available in respective distributions at the time of creation of these build instructions:
+* Ubuntu 16.04 has `4.5.1`
+* Ubuntu 16.10 and 17.04 have `4.5.3`
 
-  * RHEL6.7 has `2.7.7`  
-  * Ubuntu 16.04 has `4.5.1`
+The instructions provided below specify the steps to build ANTLR v4 version 4.7 on Linux on IBM Z for the following distributions:
+* RHEL (6.9, 7.1, 7.2, 7.3)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* Ubuntu (16.04, 16.10, 17.04)
 
-The instructions provided below specify the steps to build [AntLR](http://www.antlr.org/) version 4.5.1 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2 & SLES 11-SP3/12/12-SP1.
+_**General Notes:**_
+* _When following the steps below please use a standard permission user unless otherwise specified._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-#### _**General Notes:**_
-i) When following the steps below please use a standard permission user unless otherwise specified.
+## Step 1: Obtain dependencies 
+#### 1.1) Install the dependencies
 
-ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
+* RHEL (6.9, 7.1, 7.2, 7.3)
+  ```bash
+  sudo yum install tar python wget git java-1.8.0-ibm-devel ant
+  ```
 
-## Building ANTLR
+* SLES (11 SP4, 12)
+  ```bash
+  sudo zypper install tar python wget git java-1_7_1-ibm-devel ant
+  ```
 
-### Obtain pre-built dependencies 
-Use the following commands to obtain dependencies
- 
- RHEL 7.1/7.2
- 
-` yum install -y wget git java-1.7.1-ibm-devel ant`
+* SLES (12 SP1, 12 SP2)
+  ```bash
+  sudo zypper install tar python wget git java-1_8_0-ibm-devel ant
+  ```
 
- RHEL 6.7
+* Ubuntu (16.04, 16.10, 17.04)
+  ```bash
+  sudo apt-get update
+  sudo apt-get install tar python python3 nodejs golang maven wget git ant patch
+  ```
+
+  Create a symbolic link to `nodejs`
+  ```bash
+  sudo ln -s `which nodejs` /usr/local/bin/node
+  ```
+
+  To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+
+#### 1.2) Build Mono 4.8.0
+* Install dependencies
+  * RHEL 6.9
+    ```bash
+    sudo yum install autoconf automake libtool which gcc-c++ make ncurses patch xz
+    ```
+  * RHEL (6.9, 7.1, 7.2, 7.3)
+    ```bash
+    sudo yum install autoconf automake libtool which gcc-c++ make ncurses patch
+	```
+
+  * SLES 11 SP4
+    ```bash
+    sudo zypper install autoconf automake libtool gcc48-c++ make libncurses5 patch timezone zlib-devel awk xz
+	```
+
+    Create symbolic links to gcc and cpp 4.8
+	```bash
+    sudo ln -sf /usr/bin/gcc-4.8 /usr/bin/gcc
+    sudo ln -sf /usr/bin/gcc-4.8 /usr/bin/cc
+    sudo ln -sf /usr/bin/g++-4.8 /usr/bin/c++
+    sudo ln -sf /usr/bin/g++-4.8 /usr/bin/g++
+    sudo ln -sf /usr/bin/cpp-4.8 /usr/bin/cpp
+    ```
+
+  * SLES (12, 12 SP1, 12 SP2)
+    ```bash
+    sudo zypper install autoconf automake libtool which gcc-c++ make ncurses patch timezone
+	```
 	
-` yum install -y wget git java-1.7.1-ibm-devel`
+  * Ubuntu (16.04, 16.10, 17.04)
+    ```bash
+    sudo apt-get install autoconf automake libtool make libncurses-dev tzdata
+    ```
+    _**Note:** There is issue with the available GCC version on Ubuntu, to build clean mono you need to build GCC 6.3.0 from source._
+  
+    Following are the instructions to build GCC from source
+	
+	* Install dependencies
+	  ```bash
+      sudo apt-get install make flex gcc g++ binutils-dev bzip2 libc6-dev-s390 gcc-multilib g++-multilib libc6-dev libgmp3-dev libmpfr-dev libmpc-dev libz-dev
+      ```
+	* Download and configure source
+	  ```bash
+      git clone https://github.com/gcc-mirror/gcc
+      cd gcc
+      git checkout gcc-6_3_0-release
+      mkdir -p ../gccbuild
+      cd ../gccbuild
+      echo $LIBRARY_PATH
+      ../gcc/configure \
+      --prefix="/opt/gcc" \
+      --enable-shared --with-system-zlib --enable-threads=posix \
+      --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function \
+      --enable-languages="c,c++" --disable-bootstrap
+      ```
+    * Build and install GCC 6.3.0
+      ```bash
+      make all
+      sudo make install
+      export PATH=/opt/gcc/bin:$PATH
+      export LD_LIBRARY_PATH='/opt/gcc/$LIB'
+	  ```
 
- SLES 12/12-SP1
+* Download source and build Mono 4.8.0
+  ```bash
+  cd /<source_root>/
+  git clone https://github.com/mono/mono
+  cd mono
+  git checkout mono-4.8.0.524
+  ./autogen.sh --disable-nls
+  make get-monolite-latest
+  make 
+  sudo make install
+  ```
 
-` zypper install -y wget git-core java-1.7.1-ibm-devel ant`
+#### 1.4) Install Maven 3.3.9 (RHEL and SLES only)
+```bash
+cd /<source_root>/
+wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+tar -xvzf apache-maven-3.3.9-bin.tar.gz
+export PATH=/<source_root>/apache-maven-3.3.9/bin::$PATH
+```
 
- SLES 11-SP3
+#### 1.5) Install Node.js (RHEL and SLES only)
 
-` zypper install -y wget git-core java-1_7_0-ibm-devel `
-	   
-	   
-### Dependency build - Maven 3.3.9
-This recipe uses Maven (version >= 3.3.3) to build ANTLR so it is first necessary to build Maven. Full instructions can be found at [Building-Maven](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
+Download the latest version of Node.js for **Linux on System z** from their [official website](https://nodejs.org/en/download/) and install to your system. Alternatively you can install [IBM SDK for Node.js](https://developer.ibm.com/node/sdk/).
 
-### Product Build - ANTLR 4.5.1
-1. Set Environment Variables
+Node.js requires GCC 4.8 or later on RHEL 6.9. RHEL 6.9 ships older version of GCC, so it is necessary to build and install a newer GCC. Refer the "Building and Installing GCC" part of the [GCCGO](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo) recipe and then install Node.js.
 
-    * Set JAVA_HOME and PATH
+#### 1.6) Build Python 2.7 and 3.5 (RHEL and SLES only)
 
-        * RHEL 7.1/7.2 and RHEL 6.7
-		```
-                export JAVA_HOME=/usr/lib/jvm/java
-                export PATH=$PATH:$JAVA_HOME/bin
-		```		
+Python 2.7 and 3.5 are required. Necessary instructions to build Python 2.7.x and 3.6.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). To intall Python 3.5.3 follow Python 3.6.x recipe and replace the version to `3.5.3`.
 
-        * SLES 12/12-SP1 and SLES 11-SP3
-		```
-                export JAVA_HOME=/usr/lib64/jvm/java
-                export PATH=$PATH:$JAVA_HOME/bin
-		```
+#### 1.7) Install Go (RHEL and SLES only)
 
+Instructions to install Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
-2. Download the ANTLR source code
+## Step 2: Build and install ANTLR v4
+#### 2.1) Set environment variable
+```bash
+export JAVA_HOME=<path_to_java>
+```
 
+#### 2.2) Download ANTLR4 source code
+```bash
+git clone https://github.com/antlr/antlr4.git
+cd antlr4
+git checkout 4.7
+export MAVEN_OPTS="-Xmx1G"
+```
 
-		cd /<source_root>/
-		git clone https://github.com/antlr/antlr4.git
-        cd antlr4
-		git checkout 4.5.1
+#### 2.3) Make the following changes to the source 
+```diff
+--- a/runtime/CSharp/runtime/CSharp/Antlr4.Runtime/Atn/ATNDeserializer.cs
++++ b/runtime/CSharp/runtime/CSharp/Antlr4.Runtime/Atn/ATNDeserializer.cs
+@@ -1092,6 +1092,7 @@ nextTransition_continue: ;
+         protected internal Guid ReadUUID()
+         {
+                        byte[] d = BitConverter.GetBytes (ReadLong ());
++                       if(BitConverter.IsLittleEndian)
+                            Array.Reverse(d);
+                        short c = (short)ReadInt();
+                        short b = (short)ReadInt();
+```
 
-		
-3. Compile and install ANTLR using Maven
+#### 2.4) Build and test ANTLR4
+```bash
+mvn install
+```
 
-         mvn -Dgpg.skip=true -Duser.name="Your Username" -Dbootclasspath.compile=$JAVA_HOME/jre/lib/rt.jar -Djava6.home=$JAVA_HOME/jre install
-		
-4. Set CLASSPATH for ANTLR
-
-        export CLASSPATH=$CLASSPATH:/<source_root>/antlr4/tool/target/antlr4-4.5.1.jar
-
-5. Verify the build
-
-    The following command should display the version of ANTLR that has been built and output usage information.
-
-		java org.antlr.v4.Tool 
-
-#### Known Issues:
-* Based on speed of your processor build time may vary. By default *timeout* is set to "600000"ms in build.xml. Due to this you may face timeout issue. You can solve it by editing timeout to a higher value.
-
-* If you get an OutofMemoryError during bootstrap, try setting an environment variable MAVEN_OPTS to provide more memory, e.g.
-
-        MAVEN_OPTS=-XX:MaxPermSize=128m -Xmx512m
-
-* BootClassPath may vary based on your rt.jar and other required Classes location, export the required classpath. You can export multiple classpaths with ':' separator
+_**Note:** Some tests may fail due to timeout, (e.g. `org.antlr.v4.test.tool.TestPerformance`) in-case increase the timeout in the respective test class and re-run the build._
 
 ### References:
-[ANTLR](http://www.antlr.org)
-[Maven](https://git-wip-us.apache.org/repos/asf/maven.git)
-[ANTLR4-download](https://github.com/antlr/antlr4)
+http://www.antlr.org
