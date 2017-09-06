@@ -1,11 +1,12 @@
 # Building SaltStack
 
-Below versions of SaltStack(Salt) are available in respective distributions at the time of this recipe creation:  
+Below versions of SaltStack(Salt) are available in respective distributions at the time of creation of these build instructions:  
+
 * Ubuntu 16.04 has `2015.8.8`
 * Ubuntu 16.10 has `2016.3.1`
 * Ubuntu 17.04 has `2016.11.2`
 
-The instructions provided below specify the steps to build SaltStack v2017.7.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build SaltStack v2017.7.1 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10, 17.04)
@@ -19,15 +20,13 @@ _**General notes:**_
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
   ```bash
-  sudo yum install git wget tar make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel bzip2-devel.s390x
+  sudo yum install git wget tar make bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel bzip2-devel.s390x
   sudo easy_install pip
   ```
 
 * SLES 11 SP4
   ```bash
   sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc libffi-devel python-xml gcc-c++ libbz2-devel awk libbz2-devel xz
-  sudo easy_install pip
-  sudo pip install 'cryptography==1.4'
   ```
   SLES 11 SP4 has too old version of openssl, so install it from source
   ```
@@ -39,7 +38,10 @@ _**General notes:**_
         make
         sudo make install
   ```
- 
+  ```
+  sudo easy_install pip
+  sudo pip install 'cryptography==1.4'
+  ```
 
 * SLES (12, 12 SP1, 12 SP2)
   ```bash
@@ -55,7 +57,7 @@ _**General notes:**_
 
 * Install required packages using pip
   ```bash
-  sudo pip install paramiko httplib2 passlib nose mock six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+  sudo pip install paramiko httplib2 passlib six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
   ```
 
 ### Step 2: Clone the repository and install SaltStack 
@@ -63,7 +65,7 @@ _**General notes:**_
 cd /<source_root>/
 git clone https://github.com/saltstack/salt
 cd salt        
-git checkout v2017.7.0
+git checkout v2017.7.1
 sudo pip install -e .
 sudo python setup.py install (Only for RHEL 6.9) 
 ```  
