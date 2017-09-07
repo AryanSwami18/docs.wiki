@@ -5,7 +5,7 @@
 <!---DISTRO:RHEL 6.x:2.7, 3.6--->
 <!---DISTRO:Ubuntu 16.x:2.7, 3.6--->
 
-Python versions 3.6.0 and 2.7.13 have been ported to Linux on z Systems, and the following articles explain how to obtain and build the code:
+Python versions 3.6.2 and 2.7.13 have been ported to Linux on z Systems, and the following articles explain how to obtain and build the code:
 
 - [[Building Python 3.6.x]]
 - [[Building Python 2.7.x]]
