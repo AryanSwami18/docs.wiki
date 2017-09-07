@@ -19,12 +19,12 @@ _**General Notes:**_
 
 * RHEL 6.9
   ```bash
-  sudo yum install gcc gcc-c++ make ncurses patch xz xz-devel wget tar
+  sudo yum install gcc gcc-c++ make ncurses patch xz xz-devel wget tar zlib zlib-devel
   ```
 
 * RHEL (7.1, 7.2, 7.3)
   ```bash
-  sudo yum install gcc gcc-c++ make ncurses patch wget tar
+  sudo yum install gcc gcc-c++ make ncurses patch wget tar zlib zlib-devel
   ```
 
 * SLES 11 SP4
@@ -34,7 +34,7 @@ _**General Notes:**_
 
 * SLES (12, 12 SP1, 12 SP2)
   ```bash
-  sudo zypper install gcc gcc-c++ make ncurses patch wget tar
+  sudo zypper install gcc gcc-c++ make ncurses patch wget tar zlib-devel
   ```
 
 * Ubuntu (16.04, 16.10, 17.04)
