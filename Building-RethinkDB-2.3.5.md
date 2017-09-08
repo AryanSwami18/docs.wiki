@@ -11,7 +11,7 @@
 ### Step 1: Install the Dependencies
 
   * RHEL 7.3
-   
+ 
   ```
   yum update -y
   yum groupinstall -y 'Development Tools'
@@ -31,9 +31,9 @@
   ```
   git checkout v2.6.1
   ```
- 
+
   Modify ```./protobuf/autogen.sh``` as follows
- 
+
   ```diff
   @@ -19,8 +19,8 @@ fi
    # directory is set up as an SVN external.
@@ -45,9 +45,9 @@
   +  mv googletest-release-1.5.0 gtest
    fi
 
-   set -ex  
+   set -ex
   ```
- 
+
   * Ubuntu 16.04
 
    ```
@@ -61,7 +61,7 @@
   apk update
   apk add gcc g++ protobuf-dev jemalloc-dev boost-dev libssh2 openssl-dev python curl-dev libexecinfo-dev make wget tar patch curl unzip autoconf automake libtool icu-dev git bsd-compat-headers m4 paxmark  unzip vim
   ```
- 
+
 ### Step 2: Clone and build RethinkDB
 ```
 cd /<source root>/
@@ -76,7 +76,7 @@ cd rethinkdb/
   ```
 
   * Alpine 3.6
- 
+
   Make change to `mk/support/pkg/v8.sh`
   ```diff
   @@ -34,9 +34,10 @@ pkg_install-include () {
@@ -88,7 +88,7 @@ cd rethinkdb/
           make dependencies
   -       make s390x -j4 library=static
   +       make s390x -j4 werror=no snapshot=off library=static
-   
+ 
           #s390x cp -RL "$src_dir/include/." "$install_dir/include"
           cp -RL "$build_dir/include/." "$install_dir/include"
   @@ -97,7 +98,7 @@ pkg_install () {
@@ -99,9 +99,9 @@ cd rethinkdb/
   +    for lib in libv8_{base,libbase,nosnapshot,libplatform}; do
            echo "$install_dir/lib/$lib.a"
        done
-       for lib in libicu{i18n,uc,data}; do  
+       for lib in libicu{i18n,uc,data}; do
   ```
- 
+
   Make changes to `src/arch/runtime/coroutines.hpp`
   ```diff
   @@ -17,7 +17,7 @@
@@ -114,7 +114,7 @@ cd rethinkdb/
    #define CROSS_CORO_BACKTRACES            1
    #endif
   ```
- 
+
   Make changes to `src/unittest/utils_test.cc`
   ```diff
   @@ -68,7 +68,7 @@ TEST(UtilsTest, TimeLocal) {
@@ -126,14 +126,14 @@ cd rethinkdb/
        tzset();
    #endif
   ```
- 
+
   Then
   ```
   ./configure --allow-fetch LDFLAGS=-lexecinfo
   make -j 4
   ```
 
-Note: `make -j 4` will execute up to 4 build tasks in parallel. This number may be increased or decreased as necessary to match the resources available on the machine. Also note that the current porting on Alpine doesn't pass all unit tests due to the implementation of `backtrace` in a third party library [libexecinfo](https://pkgs.alpinelinux.org/package/v3.6/main/s390x/libexecinfo). For the same reason, the following Step 3 and 4 may also not apply.
+Note: `make -j 4` will execute up to 4 build tasks in parallel. This number may be increased or decreased as necessary to match the resources available on the machine. Also note that the current porting on Alpine doesn't pass all unit tests due to the implementation of `backtrace` in a third party library [libexecinfo](https://pkgs.alpinelinux.org/package/v3.6/main/s390x/libexecinfo).
 
 ### Step 3: Install RethinkDB
 ```
@@ -154,7 +154,7 @@ make -j 4 DEBUG=1
 ./test/run unit -j 4
 ```
 
-Note: `./test/run unit -j 4` will execute up to 4 unit tests in parallel. This number may be increased or decreased to match the resources available on the machine.
+Note: `./test/run unit -j 4` will execute up to 4 unit tests in parallel. This number may be increased or decreased to match the resources available on the machine. There are still 10 errors left on Alpine due to the `libexecinfo` issue.
 
 ### Execute Integration Tests
 ```
@@ -162,6 +162,6 @@ cd /<source root>/rethinkdb
 ./test/run -j 4
 ```
 _**Note**: There is a known failure when running test cases of type _FAIL regression.known_failures_1774_. This can be safely ignored._
- 
+
 ## Reference
 https://www.rethinkdb.com/
