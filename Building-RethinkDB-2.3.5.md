@@ -11,7 +11,7 @@
 ### Step 1: Install the Dependencies
 
   * RHEL 7.3
- 
+
   ```
   yum update -y
   yum groupinstall -y 'Development Tools'
@@ -85,10 +85,11 @@ cd rethinkdb/
           export PATH=$(pwd)/depot_tools:$PATH
   +       export CXXFLAGS="-fno-delete-null-pointer-checks"
           #cd v8z
-          make dependencies
+  -       make dependencies
   -       make s390x -j4 library=static
-  +       make s390x -j4 werror=no snapshot=off library=static
- 
+  +      make dependencies || true
+  +      make s390x -j4 werror=no snapshot=off library=static
+
           #s390x cp -RL "$src_dir/include/." "$install_dir/include"
           cp -RL "$build_dir/include/." "$install_dir/include"
   @@ -97,7 +98,7 @@ pkg_install () {
@@ -161,7 +162,7 @@ Note: `./test/run unit -j 4` will execute up to 4 unit tests in parallel. This n
 cd /<source root>/rethinkdb
 ./test/run -j 4
 ```
-_**Note**: There is a known failure when running test cases of type _FAIL regression.known_failures_1774_. This can be safely ignored._
+_**Note**: There is a known failure when running test cases of type _FAIL regression.known_failures_1774_. This can be safely ignored. There is another failure regarding `cpplint.cpplint`, which might be due to the v8 dependency workaround._
 
 ## Reference
 https://www.rethinkdb.com/
