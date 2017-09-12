@@ -1,7 +1,7 @@
 # Building TensorFlow
 
-The instructions provided below specify the steps to build TensorFlow version 0.10.0 on Linux on IBM Z for 
-RHEL 7.1/7.2/7.3, SLES 12 SP1/12 SP2 and Ubuntu 16.04/16.10.  
+The instructions provided below specify the steps to build TensorFlow version 1.2.1 on Linux on IBM Z for 
+Ubuntu 16.04/16.10/17.04.  
 
 
 ### _**General Notes:**_  
@@ -9,268 +9,65 @@ RHEL 7.1/7.2/7.3, SLES 12 SP1/12 SP2 and Ubuntu 16.04/16.10.
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Building and Installing TensorFlow v0.10.0
+## Step 1: Building and Installing TensorFlow v1.2.1
  
 #### 1.1) Install the dependencies
 
-  * RHEL 7.1/7.2/7.3
-  ```shell
-   sudo yum install -y wget tar make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which java-1.8.0-openjdk-devel.s390x automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy
-sudo easy_install pip
-sudo pip install wheel mock
-  ```
+  * Ubuntu 16.04/16.10/17.04
+ ```shell
+  sudo apt-get update  
+  sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-8-jdk python-pip python-virtualenv python-numpy swig python-dev libcurl3-dev python-mock python-scipy bzip2 glibc* python-sklearn   
+  sudo easy_install pip  
+  sudo pip install wheel backports.weakref portpicker  
+ ```
 
-  * SLES 12 SP1/12 SP2
-  ```shell
-   sudo zypper install -y wget tar make flex zip unzip git vim gcc gcc-c++ binutils-devel bzip2 glibc-devel glibc* makeinfo zlib-devel curl which java-1_8_0-openjdk-devel automake autoconf libtool zlib  pkg-config python-setuptools python-devel swig libcurl-devel python-numpy-devel 
-sudo easy_install pip
-sudo pip install wheel mock scipy
-  ```  
-  
-  * Ubuntu 16.04/16.10
-  ```shell
-  sudo apt-get update
-  sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-8-jdk python-pip python-virtualenv python-numpy swig python-dev libcurl3-dev python-mock python-scipy bzip2 glibc* 
-sudo easy_install pip
-sudo pip install wheel
-
-  ```
-
-#### 1.2)  Install maven ( For RHEL and SLES only)   
-
-* Download maven binary
-  
-  ```shell  
-  cd /<source_root>/
-  wget http://www.eu.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
-  tar -xvzf apache-maven-3.3.9-bin.tar.gz
-  export PATH=$PATH:/<source_root>/apache-maven-3.3.9/bin/
-  ```  
-
-#### 1.3)  Build Protobuf
-
-* Download source code of Protobuf
-
-  ```shell
-  cd /<source_root>/    
-  git clone https://github.com/google/protobuf.git
-  cd protobuf
-  git checkout v3.0.0-beta-2
-  ```
-
-* Run autogen  
-
-  ```shell
-  ./autogen.sh
-  ```
-
-   _**Note:** If `./autogen.sh` fails with `cannot find zipfile directory in one of gmock-1.7.0.zip` error, apply below patch in file `autogen.sh`._
-   
-```diff
-@@ -31,10 +31,14 @@ fi
-# directory is set up as an SVN external.
-if test ! -e gmock; then
-  echo "Google Mock not present.  Fetching gmock-1.7.0 from the web..."
--  curl $curlopts -O https://googlemock.googlecode.com/files/gmock-1.7.0.zip
--  unzip -q gmock-1.7.0.zip
--  rm gmock-1.7.0.zip
--  mv gmock-1.7.0 gmock
-+  curl $curlopts -L -O https://github.com/google/googlemock/archive/release-1.7.0.zip
-+  unzip -q release-1.7.0.zip
-+  rm release-1.7.0.zip
-+  mv googlemock-release-1.7.0 gmock
-+  curl $curlopts -L -O https://github.com/google/googletest/archive/release-1.7.0.zip
-+  unzip -q release-1.7.0.zip
-+  rm release-1.7.0.zip
-+  mv googletest-release-1.7.0 gmock/gtest
- fi
-```   
-
-* Configure  
-    
-  ```
-  LDFLAGS="-static" ./configure && \
-  sed -i "s/^LDFLAGS = -static/LDFLAGS = -all-static/g" src/Makefile 
-  ```  
-  _**Note:** If Protobuf configure fails with `error: C compiler cannot create executable`, run `./configure` only._    
-
-
-* Build  
-  
-  Apply below patch in file `src/google/protobuf/stubs/atomicops_internals_generic_gcc.h`
-```diff
-@@ -128,6 +128,23 @@ inline Atomic64 NoBarrier_CompareAndSwap(volatile Atomic64* ptr,
- return old_value;
- }
-
-+inline Atomic64 NoBarrier_AtomicIncrement(volatile Atomic64* ptr,
-+                                          Atomic64 increment) {
-+  return __atomic_add_fetch(ptr, increment, __ATOMIC_RELAXED);
-+}
-+
-+inline void NoBarrier_Store(volatile Atomic64* ptr, Atomic64 value) {
-+  __atomic_store_n(ptr, value, __ATOMIC_RELAXED);
-+}
-+
-+inline Atomic64 NoBarrier_AtomicExchange(volatile Atomic64* ptr,
-+                                         Atomic64 new_value) {
-+  return __atomic_exchange_n(ptr, new_value, __ATOMIC_RELAXED);
-+}
-+
-+inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) {
-+  return __atomic_load_n(ptr, __ATOMIC_RELAXED);
-+}
-#endif // defined(__LP64__)
-
-}  // namespace internal
-```  
-
-  ```  
-  make
-  sudo make install 
-  export LD_LIBRARY_PATH=/usr/local/lib
-  sudo ldconfig
-  cd java
-  mvn package  
-  ```   
-
-   Protobuf executable will be created at location: `/<source_root>/protobuf/src/`  
-   Protobuf-java jar will be created at location: `/<source_root>/bazel/third_party/protobuf/`  
-
- 
-  
-#### 1.4)  Build Protobuf Java Lite
-
-* Download source code of Protobuf Java Lite
-
-  ```shell
-  cd /<source_root>/
-  mkdir protobuf_javalite
-  cd protobuf_javalite
-  git clone https://github.com/google/protobuf
-  cd protobuf
-  git checkout v3.0.0-javalite
-  ```
-
-* Run autogen  
-
-  ```shell
-  ./autogen.sh
-  ```  
-  
-   _**Note:** If `./autogen.sh` fails with `cannot find zipfile directory in one of gmock-1.7.0.zip` error, apply below patch in file `autogen.sh`._
-   
-```diff
-@@ -31,10 +31,14 @@ fi
-# directory is set up as an SVN external.
-if test ! -e gmock; then
-  echo "Google Mock not present.  Fetching gmock-1.7.0 from the web..."
--  curl $curlopts -O https://googlemock.googlecode.com/files/gmock-1.7.0.zip
--  unzip -q gmock-1.7.0.zip
--  rm gmock-1.7.0.zip
--  mv gmock-1.7.0 gmock
-+  curl $curlopts -L -O https://github.com/google/googlemock/archive/release-1.7.0.zip
-+  unzip -q release-1.7.0.zip
-+  rm release-1.7.0.zip
-+  mv googlemock-release-1.7.0 gmock
-+  curl $curlopts -L -O https://github.com/google/googletest/archive/release-1.7.0.zip
-+  unzip -q release-1.7.0.zip
-+  rm release-1.7.0.zip
-+  mv googletest-release-1.7.0 gmock/gtest
- fi
-```   
-
-  
-* Configure 
-
-  ```
-  LDFLAGS="-static" ./configure && \
-  sed -i "s/^LDFLAGS = -static/LDFLAGS = -all-static/g" src/Makefile  
-  ```   
-  _**Note:** If Protobuf configure fails with `error: C compiler cannot create executable`, run `./configure` only._    
-  
-  
-* Build  
-
-  Apply below patch in file `src/google/protobuf/stubs/atomicops_internals_generic_gcc.h`
-```diff
-@@ -128,6 +128,23 @@ inline Atomic64 NoBarrier_CompareAndSwap(volatile Atomic64* ptr,
- return old_value;
- }
-
-+inline Atomic64 NoBarrier_AtomicIncrement(volatile Atomic64* ptr,
-+                                          Atomic64 increment) {
-+  return __atomic_add_fetch(ptr, increment, __ATOMIC_RELAXED);
-+}
-+
-+inline void NoBarrier_Store(volatile Atomic64* ptr, Atomic64 value) {
-+  __atomic_store_n(ptr, value, __ATOMIC_RELAXED);
-+}
-+
-+inline Atomic64 NoBarrier_AtomicExchange(volatile Atomic64* ptr,
-+                                         Atomic64 new_value) {
-+  return __atomic_exchange_n(ptr, new_value, __ATOMIC_RELAXED);
-+}
-+
-+inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) {
-+  return __atomic_load_n(ptr, __ATOMIC_RELAXED);
-+}
-#endif // defined(__LP64__)
-
-}  // namespace internal
-```  
-
-  ```  
-  make
-  sudo cp src/protoc-gen-javalite /usr/local/bin/
-  ``` 
- 
-  Protobuf Java Lite executable will be created at location: `/<source_root>/protobuf_javalite/protobuf/src/`  
-
-
-   
-#### 1.5)  Build gRPC Java
-
-* Download gRPC Java
-		
-  ```shell
-  cd /<source_root>/
-  git clone https://github.com/linux-on-ibm-z/grpc-java
-  cd grpc-java
-  git checkout 0.15.0-s390x
-  ```
-* Build gRPC Java
-
-  ```shell
-  sudo ./gradlew build -Pprotoc=/usr/local/bin/protoc -Pprotoc-gen-javalite=/usr/local/bin/protoc-gen-javalite -x grpc-interop-testing:test -x grpc-netty:test -x grpc-protobuf:test -x grpc-protobuf-nano:test -x grpc-okhttp:test -x grpc-benchmarks:test
-  ```  
-
-  gRPC Java executable will be created at location: `/<source_root>/grpc-java/compiler/build/artifacts/java_plugin/`   
-
-
-  _**Note:** While building gRPC Java, if build fails with an error `grpc-compiler:linkJava_pluginExecutable/usr/bin/ld:cannot find -lstdc++ `, install `libstdc++`_  
-
-#### 1.6)  Build Bazel
+#### 1.2)  Build Bazel
 
 * Download Bazel 
   ```shell
    cd /<source_root>/
-   git clone https://github.com/linux-on-ibm-z/bazel
-   cd bazel
-   git checkout 0.3.2-s390x  
+   mkdir bazel && cd bazel
+   wget https://github.com/bazelbuild/bazel/releases/download/0.4.5/bazel-0.4.5-dist.zip
+   unzip bazel-0.4.5-dist.zip 
+   chmod -R +w .
   ```
 
-* Copy required files to Bazel source code
-		
-  ```shell
-  cp /<source_root>/protobuf/src/protoc /<source_root>/bazel/third_party/protobuf/protoc-linux-s390x_64.exe
-  cp /<source_root>/protobuf/java/target/protobuf-java-3.0.0-beta-2.jar /<source_root>/bazel/third_party/protobuf/protobuf-java-3.0.0-beta-2.jar
-  cp /<source_root>/grpc-java/compiler/build/artifacts/java_plugin/protoc-gen-grpc-java.exe /<source_root>/bazel/third_party/grpc/protoc-gen-grpc-java-0.15.0-linux-s390x_64.exe
-  ```
+* Modify file mentioned below   
+
+  Make changes in file `third_party/protobuf/3.0.0/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h` as per diff:    
+  
+  ```diff      
+  --- third_party/protobuf/3.0.0/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h      
+  +++ third_party/protobuf/3.0.0/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h_new  
+  @@ -128,6 +128,23 @@
+     return old_value;
+   }
+
+  +inline Atomic64 NoBarrier_AtomicIncrement(volatile Atomic64* ptr,
+  + Atomic64 increment) {
+  + return __atomic_add_fetch(ptr, increment, __ATOMIC_RELAXED);
+  +}
+  +
+  +inline void NoBarrier_Store(volatile Atomic64* ptr, Atomic64 value) {
+  + __atomic_store_n(ptr, value, __ATOMIC_RELAXED);
+  +}
+  +
+  +inline Atomic64 NoBarrier_AtomicExchange(volatile Atomic64* ptr,
+  +Atomic64 new_value) {
+  + return __atomic_exchange_n(ptr, new_value, __ATOMIC_RELAXED);
+  +}
+  +
+  +inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) {
+  +return __atomic_load_n(ptr, __ATOMIC_RELAXED);
+  +}
+   #endif // defined(__LP64__)
+   ```   
+
+
 * Build Bazel
 
   ```shell
-  ./compile.sh 
+  bash ./compile.sh
   export PATH=$PATH:/<source_root>/bazel/output/
   ```  
 
@@ -281,141 +78,63 @@ if test ! -e gmock; then
   + run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
   ```  
 
-#### 1.7)  Build GCC 5.4.0 ( For RHEL and SLES only)    
-   _TensorFlow requires GCC 5.4.0 and above._  
+#### 1.3)  Build TensorFlow
 
-* Download and extract gcc
-		
-  ```shell
-  cd /<source_root>/
-  wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-5.4.0/gcc-5.4.0.tar.gz
-  tar -xvzf gcc-5.4.0.tar.gz
-  cd gcc-5.4.0/
-  ./contrib/download_prerequisites
-  ```
-* Create a build directory and configure gcc to build
-
-  ```shell
-  cd /<source_root>/
-  mkdir gccbuild
-  cd gccbuild/  
-  ```
-
- * RHEL 7.1/7.2/7.3
-  ```shell
-  ../gcc-5.4.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib
-   ```
-
- * SLES 12-SP1/12-SP2
-  ```shell
- ../gcc-5.4.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap
-   ```
- 
-  _**Note:** You can change the `-prefix="/opt/gcc"` directory to be a different installation location if you prefer, however please note the path entry will change later._
-
-* Build and install gcc
-
-  ```shell
-  make
-  sudo make install
-  ```
-* Update the path to match the new gcc version
-
-  ```shell
-  export PATH=/opt/gcc/bin:$PATH  
-  ```  
- _**Note:** If you changed the directory in `configure`, ensure it matches above._  
-
-
-#### 1.8)  Build TensorFlow
-
-* Download TensorFlow
+* Download source code
   ```shell
   cd /<source_root>/
   git clone https://github.com/linux-on-ibm-z/tensorflow
   cd tensorflow
-  git checkout v0.10.0-s390x
-  ```
+  git checkout v1.2.1-s390x
+  ```  
 
-* Configure (without GPU support)
+* Configure (without GPU support)  
 
   ```shell
   ./configure
   Please specify the location of python. [Default is /usr/bin/python]:
-  Do you wish to build TensorFlow with Google Cloud Platform support? [y/N] y
-  Google Cloud Platform support will be enabled for TensorFlow
-  Do you wish to build TensorFlow with GPU support? [y/N] N
-  No GPU support will be enabled for TensorFlow
+  Found possible Python library paths:
+    /usr/local/lib/python2.7/dist-packages
+    /usr/lib/python2.7/dist-packages
+  Please input the desired Python library path to use.  Default is [/usr/local/lib/python2.7/dist-packages]
+   Using python library path: /usr/local/lib/python2.7/dist-packages
+  Do you wish to build TensorFlow with MKL support? [y/N] N
+   No MKL support will be enabled for TensorFlow
+  Please specify optimization flags to use during compilation when bazel option "--config=opt" is specified [Default   is -march=native]:
+  Do you wish to use jemalloc as the malloc implementation? [Y/n] Y
+   jemalloc enabled
+  Do you wish to build TensorFlow with Google Cloud Platform support? [y/N] N
+   No Google Cloud Platform support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with Hadoop File System support? [y/N] N
+   No Hadoop File System support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with the XLA just-in-time compiler (experimental)? [y/N] N
+   No XLA JIT support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with VERBS support? [y/N] N
+   No VERBS support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with OpenCL support? [y/N] N
+   No OpenCL support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with CUDA support? [y/N] N
+   No CUDA support will be enabled for TensorFlow
   Configuration finished
   ```  
 
 * Build TensorFlow
   ```shell  
   bazel build -c opt //tensorflow/tools/pip_package:build_pip_package
-   ```  
-
-  _**Note:** While building TensorFlow, if build fails with below errors, apply respective fixes:_  
-
- * Error: `version GLIBCXX_3.4.20 not found`, run below commands:  
-    ```shell
-     sudo sh -c "echo '/opt/gcc/lib64' >> /etc/ld.so.conf.d/gcc.conf"
-     sudo /sbin/ldconfig
-    ```  
-
- * Error: `unknown target CPU` while building BoringSSL module, add s390x support in `/<source_root>/tensorflow/bazel-tensorflow/external/boringssl_git/src/include/openssl/base.h`  
-     ```diff           
-     + #elif defined(__s390x__)  
-     + #define OPENSSL_64_BIT  
-       #else  
-       #error "Unknown target CPU"  
-       #endif  
-      ```
-           
- * If build fails with `undefined reference to google::protobuf::` errors, apply below patch in file `/<source_root>/tensorflow/bazel-tensorflow/external/protobuf/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h`:   
-
-     ```diff      
-     @@ -128,6 +128,24 @@ inline Atomic64 NoBarrier_CompareAndSwap(volatile Atomic64* ptr, 
-      return old_value; 
-    } 
-    +inline Atomic64 NoBarrier_AtomicIncrement(volatile Atomic64* ptr, 
-    + Atomic64 increment) { 
-    + return __atomic_add_fetch(ptr, increment, __ATOMIC_RELAXED); 
-    +} 
-    + 
-    +inline void NoBarrier_Store(volatile Atomic64* ptr, Atomic64 value) { 
-    + __atomic_store_n(ptr, value, __ATOMIC_RELAXED); 
-    +} 
-    + 
-    +inline Atomic64 NoBarrier_AtomicExchange(volatile Atomic64* ptr, 
-    + Atomic64 new_value) { 
-    + return __atomic_exchange_n(ptr, new_value, __ATOMIC_RELAXED); 
-    +} 
-    + 
-    +inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) { 
-    + return __atomic_load_n(ptr, __ATOMIC_RELAXED); 
-    +}  
-    #endif // defined(__LP64__)
-   ```
-
- * Error: `./tensorflow/core/kernels/sparse_matmul_op.h:46:26: error: 'Packet4f' does not name a type `
- `EIGEN_DEVICE_FUNC inline Packet4f pexpand_bf16_l(const Packet4f& from) { `
-
-   Use this [patch]( https://github.com/benoitsteiner/tensorflow/commit/579438b835aafc377bba01ef6c50beca896a56bb) in file `tensorflow/core/kernels/sparse_matmul_op.h` 
-   
-
- * Error: Internal compiler killed/gcc crashed, build using following command to restrict amount of memory used during build:  
-`bazel build -c opt --local_resources 2048,.5,1.0  //tensorflow/tools/pip_package:build_pip_package`  
+   ```    
 
 
-#### 1.9)  Build TensorFlow wheel and Install TensorFlow
+
+#### 1.4)  Build TensorFlow wheel and install TensorFlow
 
   ```shell
+   cd /<source_root>/tensorflow
    bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_wheel
-   sudo pip install /tmp/tensorflow_wheel/tensorflow-0.10.0-py2-none-any.whl
+   sudo pip install /tmp/tensorflow_wheel/tensorflow-1.2.1-cp27-cp27mu-linux_s390x.whl
   ```  
 
-## Step 2: Verify TensorFlow (Optional)
-* Run TensorFlow from command Line 
+## Step 2: Verify TensorFlow (Optional)  
+* Run TensorFlow from command Line   
 
   ```shell
    $ python
@@ -428,16 +147,77 @@ if test ! -e gmock; then
     >>> b = tf.constant(32)
     >>> print(sess.run(a + b))
        42
-    >>>
-
+    >>>  
   ```  
 
 ## Step 3: Execute Test Suite (Optional)  
 
+* Modify `/<source_root>/tensorflow/bazel-tensorflow/external/boringssl/src/include/openssl/base.h` as per below patch:  
+
+  ```diff           
+  --- bazel-tensorflow/external/boringssl/src/include/openssl/base.h     
+  +++ bazel-tensorflow/external/boringssl/src/include/openssl/base.h_new  
+  @@ -94,6 +94,8 @@
+   #elif defined(__pnacl__)
+   #define OPENSSL_32_BIT
+   #define OPENSSL_PNACL
+  +#elif defined(__s390x__)
+  +#define OPENSSL_64_BIT
+   #else
+   #error "Unknown target CPU"
+   #endif
+  ```    
+
+* Modify `/<source_root>/tensorflow/bazel-tensorflow/external/farmhash_archive/src/farmhash.h` as per below patch:  
+
+  ```diff  
+  --- bazel-tensorflow/external/farmhash_archive/src/farmhash.h_new     
+  +++ bazel-tensorflow/external/farmhash_archive/src/farmhash.h   
+  @@ -292,4 +292,37 @@
+  
+  }  // namespace NAMESPACE_FOR_HASH_FUNCTIONS
+
+  +/* gently define FARMHASH_BIG_ENDIAN when detected big-endian machine */
+  +#if defined(__BIG_ENDIAN__)
+  +  #if !defined(FARMHASH_BIG_ENDIAN)
+  +    #define FARMHASH_BIG_ENDIAN
+  +  #endif
+  +#elif defined(__LITTLE_ENDIAN__)
+  +  // nothing for little-endian
+  +#elif defined(__BYTE_ORDER__) && defined(__ORDER_LITTLE_ENDIAN__) && (__BYTE_ORDER == __ORDER_LITTLE_ENDIAN__)
+  +  // nothing for little-endian
+  +#elif defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && (__BYTE_ORDER == __ORDER_BIG_ENDIAN__)
+  +  #if !defined(FARMHASH_BIG_ENDIAN)
+  +    #define FARMHASH_BIG_ENDIAN
+  +  #endif
+  +#elif defined(__linux__) || defined(__CYGWIN__) || defined( __GNUC__ ) || defined( __GNU_LIBRARY__ )
+  +  #include <endian.h> // libc6-dev, GLIBC
+  +  #if BYTE_ORDER == BIG_ENDIAN
+  +    #if !defined(FARMHASH_BIG_ENDIAN)
+  +      #define FARMHASH_BIG_ENDIAN
+  +    #endif
+  +  #endif
+  +#elif defined(__OpenBSD__) || defined(__NetBSD__) || defined(__FreeBSD__) || defined(__DragonFly__) || defined(__s390x__)
+  +  #include <sys/endian.h>
+  +  #if BYTE_ORDER == BIG_ENDIAN
+  +    #if !defined(FARMHASH_BIG_ENDIAN)
+  +      #define FARMHASH_BIG_ENDIAN
+  +    #endif
+  +  #endif
+  +#elif defined(_WIN32)
+  +  // Windows is (currently) little-endian
+  +#else
+  +  #error "Unable to determine endianness!"
+  +#endif /* __BIG_ENDIAN__ */
+  +
+   #endif  // FARM_HASH_H_
+  ```
+
 * Run complete testsuite  
 
   ```shell
-  bazel test  -c opt //tensorflow/...
+  bazel --host_jvm_args="-Xms512m" --host_jvm_args="-Xmx1024m" test --test_timeout 300,450,1200,3600 --build_tests_only -- //tensorflow/... -//tensorflow/compiler/...   
+
   ```
 * Run individual test 
   ```shell
@@ -447,92 +227,33 @@ if test ! -e gmock; then
     ```shell
     bazel test  -c opt //tensorflow/python/kernel_tests:topk_op_test
     ```  
-
-
-    _**Note:** If below tests fail, apply patch in file `bazel-tensorflow/external/farmhash_archive/farmhash-34c13ddfab0e35422f4c3979f360635a8c050260/src/farmhash.h` :_  
-
-   `//tensorflow/contrib/layers:sparse_feature_cross_op_test`  
-   `//tensorflow/contrib/learn:tensorflow_dataframe_test`  
-   `//tensorflow/contrib/linear_optimizer:sdca_ops_test`  
-   `//tensorflow/core:platform_fingerprint_test `    
-   
-     
-  ```diff   
-   }  // namespace NAMESPACE_FOR_HASH_FUNCTIONS
-   
-   +// Detect big-endian architectures and inject FARMHASH_BIG_ENDIAN flag.
-   +#if defined (__mips__)
-   +  #if defined (__MIPSEB__)
-   +    #define FARMHASH_BIG_ENDIAN 
-   +  #elif defined (__MIPSEL__)
-   +  #else
-   +    #error MIPS no endian specified
-   +  #endif
-   +#elif defined (__s390__) || defined (__s390x__)
-   +  #define FARMHASH_BIG_ENDIAN 
-   +#elif defined (__powerpc__) || defined(__powerpc64__)
-   +  #if defined (__LITTLE_ENDIAN__)
-   +  #else
-   +    #define FARMHASH_BIG_ENDIAN 
-   +  #endif
-   +#elif defined (__hppa__)
-   +  #define FARMHASH_BIG_ENDIAN 
-   +#elif defined (__sparc__)
-   +  #define FARMHASH_BIG_ENDIAN 
-   +#elif defined (__alpha__)
-   +  #define FARMHASH_BIG_ENDIAN 
-   +#endif // end detect big-endian archs
-   +
-   #endif  // FARM_HASH_H_
-
-   ```    
-
-   o This [issue](https://github.com/google/farmhash/issues/10) has been already opened with FarmHash community.   
-   
-   _**Note:** Below test from python module is failing as it uses google/highwayhash which generates different hash results on IBM z Systems :_  
-   `//tensorflow/python/kernel_tests:string_to_hash_bucket_op_test`   
  
-    o This [issue](https://github.com/google/highwayhash/issues/35) has been already opened with HighwayHash community. As per the issue, below patch can be applied in file `bazel-tensorflow/external/highwayhash/highwayhash/sip_hash.h` to pass the test. 
+    _**Note:**  Below test is failing in v1.2.1 however it has been removed on master:_  
+   `//tensorflow/python/tools:saved_model_cli_test`  
      
-  ```diff  
-   + #if ARCH_X64
-   + #define HH_LITTLE_ENDIAN 1
-   + #define HH_BIG_ENDIAN 0
-   + #else
-   + #define HH_LITTLE_ENDIAN 0
-   + #define HH_BIG_ENDIAN 1
-   + #endif
+    _**Note:**  Below tests fail on s390x as they import saved data which was generated for Little Endian. Hence these failures can be ignored:_   
+   `//tensorflow/c:c_api_test`  
+   `//tensorflow/cc/saved_model:loader_test`   
+   `//tensorflow/contrib/session_bundle:bundle_shim_py_test`  
+   `//tensorflow/contrib/session_bundle:bundle_shim_test`  
+   `//tensorflow/contrib/session_bundle:session_bundle_py_test`  
+   `//tensorflow/contrib/session_bundle:session_bundle_test`  
+   `//tensorflow/go:test`  
+   `//tensorflow/java:SavedModelBundleTest`    
+   `//tensorflow/python/feature_column:feature_column_test`  
+   `//tensorflow/tools/tfprof/internal:tfprof_show_test`  
+   `//tensorflow/tools/tfprof/internal:tfprof_stats_test`  
+   `//tensorflow/tools/tfprof/internal:tfprof_tensor_test`    
 
+    _**Note:**  Below tests are failing on s390x and investigation is in progress:_   
+   `//tensorflow/contrib/image:image_ops_test`  
+   `//tensorflow/core/kernels:spectrogram_test`  
+   `//tensorflow/core/util/tensor_bundle:tensor_bundle_test`  
+   `//tensorflow/core:lib_io_snappy_snappy_buffers_test`  
+   `//tensorflow/core:lib_io_table_test`  
 
-   INLINE void Update(const char* bytes) {
-      uint64 packet;
-      memcpy(&packet, bytes, sizeof(packet));
-  + #if HH_BIG_ENDIAN
-  + 	packet = __builtin_bswap64(packet);
-  + #endif
-      v3 ^= packet;
-
-   ```  
-
- 
-    _**Note:** Below tests are failing in v0.10.0 however passing on master:_  
-   `//tensorflow/python/kernel_tests:determinant_op_test`  
-   `//tensorflow/contrib/distributions:operator_pd_vdvt_update_test`  
-
-   
-
-## Step 4: Clean up (Optional)  
-
-  ```shell
-    sudo rm /<source_root>/gcc-5.4.0.tar.gz
-    sudo rm /<source_root>/apache-maven-3.3.9-bin.tar.gz
-  ```  
-  
 
 ## References:
    https://www.tensorflow.org/  
    http://bazel.io/  
-   https://github.com/google/protobuf/  
-   https://github.com/tensorflow/tensorflow  
-   https://github.com/grpc/grpc-java  
-   https://github.com/bazelbuild/bazel  
+   https://github.com/tensorflow/tensorflow   
