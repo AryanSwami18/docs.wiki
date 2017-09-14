@@ -117,8 +117,8 @@ Then the binary `grafana-server` and `grafana-cli` will be put at `$GOPATH/src/g
 * Install `yarn`
 ```
 cd /opt
-wget https://yarnpkg.com/latest.tar.gz
-tar zvxf latest.tar.gz
+wget https://github.com/yarnpkg/yarn/releases/download/v0.27.5/yarn-v0.27.5.tar.gz
+tar zvxf yarn-v0.27.5.tar.gz
 export PATH=$PATH:/opt/dist/bin
 ```
 
