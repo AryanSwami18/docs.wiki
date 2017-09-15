@@ -2,7 +2,9 @@
 
 Here are all the verified Python packages listed in alphabetical order from H to P. All the packages are tested on Linux on IBM Z for the following distributions:
 
-*  Ubuntu (16.04)
+*   Ubuntu (16.04)
+*   RHEL (7.3)
+*   SLES (12 SP2)
 
 _**General Notes**_
 * Complete the build procedures by using a user role with standard permissions, unless otherwise specified.
@@ -18,7 +20,7 @@ _**Table Legends**_
 | Package name | Version | Python 2.7 Environment | Python 3.5 Environment | Python 3.6 Environment |
 | :----------: | :-----: | :--------------------: | :--------------------: | :--------------------: |
 | h5py | 2.7.0 | [change required](#h5py) | [change required](#h5py) | [change required](#h5py) |
-| harfbuzz | 0.9.39 | [change required](#harfbuzz) | [change required](#harfbuzz) | [change required](#harfbuzz) |
+| harfbuzz | 0.9.39 | [yes](#harfbuzz) | [yes](#harfbuzz) | [yes](#harfbuzz) |
 | hdf4 | 4.2.12 | [change required](#hdf4) | [change required](#hdf4) | [change required](#hdf4) |
 | hdf5 | 1.8.19 | [change required](#hdf5) | [change required](#hdf5) | [change required](#hdf5) |
 | heapdict | 1.0.0 | [yes](#heapdict) | [yes](#heapdict) | [yes](#heapdict) |
@@ -61,7 +63,7 @@ _**Table Legends**_
 | jupyter_dashboards_bundlers | 0.9.1 | [yes](#jupyter_dashboards_bundlers) | [yes](#jupyter_dashboards_bundlers) | [yes](#jupyter_dashboards_bundlers) |
 | jupyter_declarativewidgets | 0.7.0 | [change required](#jupyter_declarativewidgets) | [change required](#jupyter_declarativewidgets) | [change required](#jupyter_declarativewidgets) |
 | jupyter_kernel_gateway | 2.0.0 | [change required](#jupyter_kernel_gateway) | [change required](#jupyter_kernel_gateway) | [change required](#jupyter_kernel_gateway) |
-| kealib | 1.4.6 | [change required](#kealib) | [change required](#kealib) | [change required](#kealib) |
+| kealib | 1.4.6 | [yes](klib) | [yes](#kealib) | [yes](#kealib) |
 | kerberos-sspi | N/A | - | - | - |
 | keyring | 10.3.2 | [yes](#keyring) | [yes](#keyring) | [yes](#keyring) |
 | kiwisolver | 0.1.3 | [yes](#kiwisolver) | N/A | N/A |
@@ -82,6 +84,7 @@ _**Table Legends**_
 | libpq | 9.5.7 | [change required](#libpq) | [change required](#libpq) | [change required](#libpq) |
 | libprotobuf | 3.2.0 | [change required](#libprotobuf) | [change required](#libprotobuf) | [change required](#libprotobuf) |
 | libsodium | 0.4.5 | [yes](#libsodium) | [yes](#libsodium) | [yes](#libsodium) |
+| libssh2 | 1.8.0 | [change required](#libssh2) | [change required](#libssh2) | [change required](#libssh2) |
 | libtiff | 3.8.0 | [change required](#libtiff) | [change required](#libtiff) | [change required](#libtiff) |
 | libtool | 2.4.2 | [yes](#libtool) | [yes](#libtool) | [yes](#libtool) |
 | libxcb | 1.12 | [yes](#libxcb) | [yes](#libxcb) | [yes](#libxcb) |
@@ -181,6 +184,7 @@ _**Table Legends**_
 | pipdeptree | 0.10.1 | [yes](#pipdeptree) | [yes](#pipdeptree) | [yes](#pipdeptree) |
 | pivottablejs | 0.7.0 | [change required](#pivottablejs) | [change required](#pivottablejs) | [change required](#pivottablejs) |
 | pixman | 0.34.0 | [yes](#pixman) | [yes](#pixman) | [yes](#pixman) |
+| pkg-config | 0.29.1 | [yes](#pkg-config) | [yes](#pkg-config) | [yes](#pkg-config) |
 | pkginfo | 1.4.1 | [change required](#pkginfo) | [change required](#pkginfo) | [change required](#pkginfo) |
 | plac | 0.9.6 | [yes](#plac) | [yes](#plac) | [yes](#plac) |
 | plotly | 2.0.8 | [change required](#plotly) | [change required](#plotly) | [change required](#plotly) |
@@ -266,13 +270,39 @@ _**Table Legends**_
 ### h5py
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-    [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
+      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
-
-      Install the dependency
       ```
-      sudo apt install libhdf5-dev
+      vim <h5py-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -29,12 +29,14 @@ source:
+       requirements:
+         build:
+           - python
+      +    - hdf5
+           - setuptools
+           - numpy >=1.7
+           - six
+  
+         run:
+           - python
+      +    - hdf5
+           - numpy >=1.7
+           - six
+      ```
+      ```
+      vim <h5py-recipe>/build.sh
+      ```
+      ```diff
+      @@ -1,5 +1,6 @@
+       #!/bin/bash
+  
+      +export HDF5_DIR=$PREFIX
+       $PYTHON setup.py install
+  
+       # Add more build steps here, if they are necessary.
       ```
 
 ### harfbuzz
@@ -281,11 +311,7 @@ _**Table Legends**_
       [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
 
    *  **Fix:**
-
-      Install the following dependencies
-      ```
-      sudo apt install gcc g++ libfreetype6-dev libglib2.0-dev libcairo2-dev
-      ```
+      No need
 
 ### hdf4
    *  **Recipe source:**
@@ -718,12 +744,7 @@ _**Table Legends**_
       ```
 
 ### html5lib
-   *  **Rebuild needed:** yes
-   *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
-
-   *  **Fix:**
-      No need
+   *  **Rebuild needed:** No
 
 ### httplib2
    *  **Rebuild needed:** Yes
@@ -829,10 +850,16 @@ _**Table Legends**_
       ```
 
       Then create and edit the recipe
-      ```
-      conda skeleton pypi ipykernel --python-version 2.7
-      mv ipykernel <ipykernel-recipe>
-      ```
+      *  Python 2.7, 3.5
+         ```
+         conda skeleton pypi ipykernel --python-version <x.y>
+         mv ipykernel <ipykernel-recipe>
+         ```
+      *  Python 3.6
+         ```
+         conda skeleton pypi ipykernel
+         mv ipykernel <ipykernel-recipe>
+         ```
 
    *  **Fix:**
 
@@ -1020,17 +1047,27 @@ _**Table Legends**_
    *  **Fix:**
       No need
 
-### javabridg
+### javabridge
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
 
    *  **Fix:**
 
       Install JDK
-      ```
-      sudo apt install openjdk-8-jdk
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install openjdk-8-jdk
+         ```
+      *  RHEL
+         ```
+         sudo yum install java-1.8.0-openjdk java-devel
+         ```
+      *  SLES
+         ```
+         sudo zypper install java-devel
+         ```
+
       Edit patch file
       ```
       vim <javabridge-recipe>/0001-Dynamically-load-libjvm.so-before-importing-_javabri.patch
@@ -1436,11 +1473,7 @@ _**Table Legends**_
       [Conda-forge tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#23-conda-forge-tarball-recipe)
 
    *  **Fix:**
-
-      Install the dependency
-      ```
-      sudo apt install libhdf5-dev
-      ```
+      No need
 
 ### keyring
    *  **Rebuild needed:** Yes
@@ -1464,9 +1497,32 @@ _**Table Legends**_
       Create your own recipe from scratch as follows:
   
       Install the following dependencies
-      ```
-      sudo apt install -y bison byacc
-      ```
+      *  Ubuntu
+          ```
+          sudo apt install -y bison byacc
+          ```
+      *  RHEL
+
+         Download and install yacc
+         ```
+         wget http://invisible-island.net/datafiles/release/byacc.tar.gz
+         tar xvf byacc.tar.gz
+         cd byacc-20170709
+         ./configure
+         make
+         sudo make install
+         ```
+      *  SLES
+
+         Download and install yacc
+         ```
+         wget http://invisible-island.net/datafiles/release/byacc.tar.gz
+         tar xvf byacc.tar.gz
+         cd byacc-20170709
+         ./configure
+         make
+         sudo make install
+         ```
 
       ```
       vim <krb5-recipe>/meta.yaml
@@ -1643,41 +1699,64 @@ _**Table Legends**_
    *  **Fix:**
 
       Install the dependency
-      ```
-      sudo apt install libgfortran3
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install libgfortran3
+         ```
+      *  RHEL
+         ```
+         sudo yum install libgfortran
+         ```
+      *  SLES
+         ```
+         sudo zypper install libgfortran3
+         ```
 
       ```
       vim <libgfortran-recipe>/build.sh
       ```
-      ```diff
-      @@ -4,15 +4,5 @@ LIB=$PREFIX/lib
-       mkdir $LIB
-       cd $LIB
-
-      -if [ $ARCH == '64' ]; then
-      -   cp /usr/local/lib64/libgfortran.so.3.0.0 .
-      -   ln -s libgfortran.so.3.0.0 libgfortran.so.3
-      -elif [ $ARCH == '32' ]; then
-      -   cp /usr/local/lib/libgfortran.so.3.0.0 .
-      -   ln -s libgfortran.so.3.0.0 libgfortran.so.3
-      -fi
-      -
-      -if [ `uname -m` == 'armv7l' ]; then
-      -   cp /usr/lib/arm-linux-gnueabihf/libgfortran.so.3.0.0 .
-      -   ln -s libgfortran.so.3.0.0 libgfortran.so.3
-      -fi
-      +cp /usr/lib/s390x-linux-gnu/libgfortran.so.3.0.0 .
-      +ln -s libgfortran.so.3.0.0 libgfortran.so.3
-      ```
-
-### libhs2client
-   *  **Rebuild needed:** Yes
-   *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
-
-   *  **Fix:**
-      No need
+      *  Ubuntu
+         ```diff
+         @@ -4,15 +4,5 @@ LIB=$PREFIX/lib
+          mkdir $LIB
+          cd $LIB
+   
+         -if [ $ARCH == '64' ]; then
+         -   cp /usr/local/lib64/libgfortran.so.3.0.0 .
+         -   ln -s libgfortran.so.3.0.0 libgfortran.so.3
+         -elif [ $ARCH == '32' ]; then
+         -   cp /usr/local/lib/libgfortran.so.3.0.0 .
+         -   ln -s libgfortran.so.3.0.0 libgfortran.so.3
+         -fi
+         -
+         -if [ `uname -m` == 'armv7l' ]; then
+         -   cp /usr/lib/arm-linux-gnueabihf/libgfortran.so.3.0.0 .
+         -   ln -s libgfortran.so.3.0.0 libgfortran.so.3
+         -fi
+         +cp /usr/lib/s390x-linux-gnu/libgfortran.so.3.0.0 .
+         +ln -s libgfortran.so.3.0.0 libgfortran.so.3
+         ```
+      *  RHEL, SLES
+         ```diff
+         @@ -4,15 +4,5 @@ LIB=$PREFIX/lib
+          mkdir $LIB
+          cd $LIB
+         
+         -if [ $ARCH == '64' ]; then
+         -    cp /usr/local/lib64/libgfortran.so.3.0.0 .
+         -    ln -s libgfortran.so.3.0.0 libgfortran.so.3
+         -elif [ $ARCH == '32' ]; then
+         -    cp /usr/local/lib/libgfortran.so.3.0.0 .
+         -    ln -s libgfortran.so.3.0.0 libgfortran.so.3
+         -fi
+         -
+         -if [ `uname -m` == 'armv7l' ]; then
+         -    cp /usr/lib/arm-linux-gnueabihf/libgfortran.so.3.0.0 .
+         -    ln -s libgfortran.so.3.0.0 libgfortran.so.3
+         -fi
+         +cp /usr/lib64/libgfortran.so.3.0.0 .
+         +ln -s libgfortran.so.3.0.0 libgfortran.so.3
+         ```
 
 ### libiconv
    *  **Rebuild needed:** Yes
@@ -1717,6 +1796,20 @@ _**Table Legends**_
 
    *  **Fix:**
 
+      Install m4
+      *  Ubuntu
+         ```
+         sudo apt install m4
+         ```
+      *  RHEL
+         ```
+         sudo yum install m4
+         ```
+      *  SLES
+         ```
+         sudo zypper install m4
+         ```
+
       ```
       vim <libnetcdf-recipe>/meta.yaml
       ```
@@ -1744,6 +1837,7 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
+
       ```
       vim <libpng-recipe>/meta.yaml
       ```
@@ -1865,6 +1959,55 @@ _**Table Legends**_
    *  **Fix:**
       No need
 
+### libssh2
+   *  **Rebuild needed:** Yes
+   *  **Recipe source:**
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
+
+   *  **Fix:**
+
+      Install cmake
+      *  Ubuntu
+         ```
+         sudo apt install cmake
+         ```
+
+      *  RHEL
+         ```
+         wget https://cmake.org/files/v3.9/cmake-3.9.1.tar.gz
+         tar xvf cmake-3.9.1.tar.gz
+         cd cmake-3.9.1
+         ./configure
+         make
+         sudo make install
+         ```
+      *  SLES
+         ```
+         sudo zypper install cmake
+         ```
+
+      ```
+      vim <libssh2-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -18,14 +18,7 @@ build:
+             string: '0'
+         requirements:
+             build:
+        -        - bzip2 1.0.6 3
+        -        - zlib 1.2.8 3
+        -        - curl 7.52.1 0
+        -        - expat 2.1.0 0
+        -        - xz 5.2.2 1
+        -        - openssl 1.0.2l 0
+        -        - ncurses 5.9 10
+        -        - cmake 3.6.3 0
+        +        - zlib
+             run:
+                 - openssl 1.0.*
+                 - zlib 1.2.*
+      ```
+
 ### libtiff
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
@@ -1960,14 +2103,29 @@ _**Table Legends**_
    *  **Fix:**
 
       Install the dependency
-      ```
-      sudo apt install llvm-4.0*
-      ```
-      Then create a symbolic link `llvm-config`
-      ```
-      cd /usr/bin/
-      ln -s llvm-config-4.0 llvm-config
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install llvm-4.0*
+         ```
+
+         Then create a symbolic link `llvm-config`
+         ```
+         cd /usr/bin/
+         ln -s llvm-config-4.0 llvm-config
+         ```
+      *  RHEL, SLES
+
+         Download and install llvm
+         ```
+         wget http://releases.llvm.org/4.0.1/llvm-4.0.1.src.tar.xz
+         tar xvf llvm-4.0.1.src.tar.xz
+         cd llvm-4.0.1.src
+         mkdir build
+         cd build
+         cmake ..
+         cmake --build .
+         sudo cmake --build . --target install
+         ```
 
       ```
       vim <llvmlite-recipe>/build.sh
@@ -2044,10 +2202,16 @@ _**Table Legends**_
       ```
 
       Then create the recipe
-      ```
-      conda skeleton pypi lshash --python-version 2.7
-      mv lshash <lshash-recipe>
-      ```
+      *  Python 2.7, 3.5
+         ```
+         conda skeleton pypi lshash --python-version <x.y>
+         mv lshash <lshash-recipe>
+         ```
+      *  Python 3.6
+         ```
+         conda skeleton pypi lshash
+         mv lshash <lshash-recipe>
+         ```
 
    *  **Fix:**
 
@@ -2093,10 +2257,18 @@ _**Table Legends**_
       [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
-      Install dependencies
       ```
-      sudo apt install libxml2-dev libxslt-dev python-dev
-      sudo apt build-dep python3-lxml
+      vim <lxml-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -30,6 +30,7 @@ requirements:
+         build:
+           - python
+           - setuptools
+      +    - libxslt
+
+         run:
+           - python
       ```
 
 ### lz4
@@ -2176,16 +2348,26 @@ _**Table Legends**_
 
 ### matplotlib
    *  **Rebuild needed:** Yes
+
    *  **Recipe source:**
       [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
 
       Install dependencies
-      ```
-      sudo apt install libfreetype6-dev
-      sudo cp /usr/include/freetype2/ft2build.h /usr/include/ft2build.h
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install libfreetype6-dev
+         sudo cp /usr/include/freetype2/ft2build.h /usr/include/ft2build.h
+         ```
+      *  RHEL
+         ```
+         sudo yum install libpng-devel
+         ```
+      *  SLES
+         ```
+         sudo yum install libpng-devel freetype2-devel
+         ```
 
 ### mayavi
    *  **Rebuild needed:** Yes
@@ -2246,7 +2428,7 @@ _**Table Legends**_
 
             run:
               - python
-        ```
+         ```
 
    *  Python 3.5, 3.6
       *  **Rebuild needed:** Yes
@@ -2657,9 +2839,29 @@ _**Table Legends**_
       [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
-      ```
-      sudo apt install libhdf5-dev libnetcdf-dev
-      ```
+
+      Install dependencies
+      * Ubuntu
+         ```
+         sudo apt install libhdf5-dev libnetcdf-dev
+         ```
+      * RHEL, SLES
+         ```
+         wget https://support.hdfgroup.org/ftp/HDF5/current18/src/hdf5-1.8.19.tar
+         tar xvf hdf5-1.8.19.tar
+         cd hdf5-1.8.19
+         ./configure --prefix=/usr --enable-linux-lfs --with-zlib=$PREFIX --with-ssl --enable-cxx
+         make
+         sudo make install
+         cd ..
+         wget ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-4.4.1.1.tar.gz
+         tar xvf netcdf-4.4.1.1.tar.gz
+         cd netcdf-4.4.1.1
+         ./configure
+         make
+         sudo make install
+         ```
+
       ```
       vim <netcdf4-recipe>/meta.yaml
       ```
@@ -2812,10 +3014,16 @@ _**Table Legends**_
       ```
 
       Then create and edit the recipe
-      ```
-      conda skeleton pypi numexpr --python-version 2.7
-      mv numexpr <numexpr-recipe>
-      ```
+      *  Python 2.7, 3.5
+         ```
+         conda skeleton pypi numexpr --python-version <x.y>
+         mv numexpr <numexpr-recipe>
+         ```
+      *  Python 3.6
+         ```
+         conda skeleton pypi numexpr
+         mv numexpr <numexpr-recipe>
+         ```
 
    *  **Fix:**
 
@@ -2902,7 +3110,7 @@ _**Table Legends**_
       make install PREFIX=$PREFIX
       ```
       ```
-      vim <openblas-recipe>/
+      vim <openblas-recipe>/meta.yaml
       ```
       ```YAML
       package:
@@ -2910,7 +3118,7 @@ _**Table Legends**_
         version: 0.2.20
       
       source:
-        url: https://github.com/xianyi/OpenBLAS/archive/v0.2.20.tar.gz"
+        url: https://github.com/xianyi/OpenBLAS/archive/v0.2.20.tar.gz
       ```
 
    *  **Fix:**
@@ -3295,9 +3503,18 @@ _**Table Legends**_
 
    *  **Fix:**
 
-      Install dependencies
       ```
-      sudo apt install libjpeg-dev
+      vim <pillow-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -31,6 +31,7 @@ requirements:
+           - python
+           - setuptools
+           - olefile
+      +    - jpeg
+      
+         run:
+           - python
       ```
 
 ### pip
@@ -3350,6 +3567,33 @@ _**Table Legends**_
    *  **Fix:**
       No need
 
+### pkg-config
+   *  **Rebuild needed:** Yes
+   *  **Recipe source:**
+      [Conda-forge tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#23-conda-forge-tarball-recipe)
+
+   *  **Fix:**
+      ```
+      vim <pkg-config-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -15,12 +15,8 @@ build:
+           number: '1'
+           string: '1'
+       requirements:
+      -    build: !!python/object/apply:builtins.getattr
+      -        - !!python/object:conda_build.environ.Environment
+      -            _meta: /feedstock_root/build_artefacts/recipe_root_1481038643281/_b_env_       placehold_placehold_placehold_placehold_placeho
+      -            _packages: {}
+      -            path: /feedstock_root/build_artefacts/recipe_root_1481038643281/_b_env_       placehold_placehold_placehold_placehold_placehol
+      -        - package_specs
+      +    build:
+      +        - zlib
+           run:
+               - zlib 1.2*
+       test:
+      ```
+       
 ### pkginfo
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
@@ -3374,10 +3618,16 @@ _**Table Legends**_
       ```
       
       Then create and edit the recipe
-      ```
-      conda skeleton pypi pkginfo --python-version 2.7
-      mv pkginfo <pkginfo-recipe>
-      ```
+      *  Python 2.7, 3.5
+         ```
+         conda skeleton pypi pkginfo --python-version <x.y>
+         mv pkginfo <pkginfo-recipe>
+         ```
+      *  Python 3.6
+         ```
+         conda skeleton pypi pkginfo
+         mv pkginfo <pkginfo-recipe>
+         ```
       
    *  **Fix:**
 
@@ -3545,7 +3795,7 @@ _**Table Legends**_
    *  **Fix:**
 
       ```
-      vim <postgresql-recipe>/meta.yaml
+      vim <postgresql-recipe>/build.sh
       ```
       ```diff
       @@ -16,7 +16,7 @@ if uname | grep Darwin > /dev/null; then
@@ -3557,6 +3807,50 @@ _**Table Legends**_
             --with-readline      \
             --with-python       \
             --with-openssl      \
+      ```
+
+      ```
+      vim <postgresql-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -1,36 +1,9 @@
+       package:
+         name: postgresql
+      -  version: 9.3.2
+      +  version: 9.6.5
+      
+       source:
+      -  fn: postgresql-9.3.2.tar.bz2
+      -  url: http://ftp.postgresql.org/pub/source/v9.3.2/postgresql-9.3.2.tar.bz2
+      -
+      -build:
+      -  number: 3
+      -
+      -requirements:
+      -  build:
+      -    - python
+      -    - openssl
+      -    - readline
+      -    - libxml2
+      -    - libxslt
+      -    # 10.9 appears to have an issue with libxml2.
+      -    #- libxml2   [not osx]
+      -    #- libxslt   [not osx]
+      -    - zlib
+      -    - system    [linux]
+      -  run:
+      -    - python
+      -    - openssl
+      -    - readline
+      -    - libxml2
+      -    - libxslt
+      -    #- libxml2   [not osx]
+      -    #- libxslt   [not osx]
+      -    - zlib
+      -    - system    [linux]
+      +  url: http://ftp.postgresql.org/pub/source/v9.6.5/postgresql-9.6.5.tar.bz2
+      
+       test:
       ```
 
 ### preshed
@@ -3722,10 +4016,26 @@ _**Table Legends**_
       [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
-
-      Install the dependency
+      
       ```
-      sudo apt install libpq-dev
+      vim <psycopg2-recipe>/meta.yaml
+      ```
+      ```diff
+      +++ b/meta.yaml
+      @@ -28,11 +28,11 @@ source:
+      
+       requirements:
+         build:
+      -    - python
+      +    - postgresql
+           - setuptools
+      
+         run:
+      -    - python
+      +    - postgresql
+      
+       test:
+         # Python imports
       ```
 
 ### ptyprocess
@@ -3780,9 +4090,23 @@ _**Table Legends**_
    *  **Fix:**
 
       Install dependencies
-      ```
-      sudo apt install libportaudio*
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install libportaudio*
+         ```
+      *  RHEL
+         ```
+         wget http://www.portaudio.com/archives/pa_stable_v190600_20161030.tgz
+         tar xvf pa_stable_v190600_20161030.tgz
+         cd portaudio
+         ./configure
+         make
+         sudo make install
+         ```
+      *  SLES
+         ```
+         sudo zypper install portaudio-devel
+         ```
 
 ### pycairo
    *  **Rebuild needed:** Yes
@@ -3878,11 +4202,24 @@ _**Table Legends**_
       [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
-
-      Install dependencies
-      ```
-      sudo apt install libgnutls28-dev
-      ```
+      *  Ubuntu
+         Install dependencies
+         ```
+         sudo apt install libgnutls28-dev
+         ```
+      *  RHEL
+         ```
+         vim <pycurl-recipe>/build.sh
+         ```
+         ```diff
+         @@ -1,5 +1,6 @@
+          #!/bin/bash
+         
+         +export PYCURL_SSL_LIBRARY=nss
+          $PYTHON setup.py install
+         
+          # Add more build steps here, if they are necessary.
+         ```
 
 ### pydispatcher
    *  **Rebuild needed:** Yes
@@ -4164,9 +4501,18 @@ _**Table Legends**_
    *  **Fix:**
 
       Install the dependency
-      ```
-      sudo apt install unixodbc unixodbc-dev
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install unixodbc unixodbc-dev
+         ```
+      *  RHEL
+         ```
+         sudo yum install unixODBC-devel
+         ```
+      *  SLES
+         ```
+         sudo zypper install unixODBC-devel
+         ```
 
 ### pyopengl-accelerate
    *  **Rebuild needed:** Yes
@@ -4379,12 +4725,20 @@ _**Table Legends**_
    *  **Fix:**
 
       Get the reciple of tables.
-      ```
-      conda skeleton pypi --python-version 2.7 tables
-      ```
+      *  Python 2.7, 3.5
+         ```
+         conda skeleton pypi tables --python-version <x.y>
+         mv tables <pytables-recipe>
+         ```
+      *  Python 3.6
+         ```
+         conda skeleton pypi tables
+         mv tables <pytables-recipe>
+         ```
+
       Edit meta.yaml
       ```
-      vim tables/meta.yaml
+      vim <pytables-recipe>/meta.yaml
       ```
       ```diff
       @@ -1,5 +1,5 @@
@@ -4672,36 +5026,32 @@ _**Table Legends**_
    *  **Recipe source:**
       Create your own recipe from scratch as follows:
 
-      Prepare the recipe
       ```
-      mkdir python-gdbm
-      cd python-gdbm
-      apt download python-gdbm=2.7.11-2
       vim <python-gdbm-recipe>/meta.yaml
       ```
       ```YAML
       package:
         name: python-gdbm
-        version: 2.7.11
+        version: 1.1
 
       build:
-        number: 2
-
+        always_include_files:
+          - lib/python2.7/lib-dynload/gdbm.so
       requirements:
         build:
-         - python
+          - python
         run:
-         - python
-
+          - python
       test:
         imports:
-         - gdbm
-      ```
-      ```
-      vim build.sh
-      ```
-      ```sh
-      dpkg-deb -x /<source_root>/python-gdbm/python-gdbm_2.7.11-2_s390x.deb $PREFIX
+          - gdbm
+      about:
+        description: The gdbm module provides an interface to the GNU DBM library. gdbm objects\nbehave like mappings (dictionaries) except that keys and values are\nalways strings.\n
+        dev_url: http://git.gnu.org.ua/cgit/gdbm.git/
+        doc_url: https://docs.python.org/2/library/gdbm.html
+        home: https://docs.python.org/2/library/gdbm.html
+        license: PSF
+        summary: GNU's reinterpretation of dbm
       ```
 
    *  **Fix:**
@@ -4714,10 +5064,6 @@ _**Table Legends**_
 
    *  **Fix:**
 
-      Install the dependency
-      ```
-      sudo apt install graphviz
-      ```
       ```
       vim <python-graphviz-recipe>/meta.yaml
       ```
@@ -4829,34 +5175,39 @@ _**Table Legends**_
 
    *  **Fix:**
 
-      Install dependencies
-      ```
-      sudo apt install libzmq-dev libev-dev
-      ```
-
       ```
       vim <pyzmq-recipe>/meta.yaml
       ```
       ```diff
-      @@ -32,6 +32,8 @@ requirements:
-
-        run:
-          - python
-      +   - cffi
-      +   - gevent
-
+      @@ -29,14 +29,9 @@ source:
+       requirements:
+         build:
+           - python
+      -    - zeromq
+      
+         run:
+           - python
+      -    - zeromq
+      -    - cffi
+      -    - tornado
+      -    - gevent
+      
        test:
-        # Python imports
-      @@ -61,9 +63,9 @@ test:
-        # You can also put a file called run_test.py in the recipe that will be run
-        # at test time.
-
-      -  # requires:
-      +  requires:
-          # Put any additional test requirements here.  For example
-      -   # - nose
-      +   - pytest
-
+         # Python imports
+      @@ -63,12 +58,13 @@ test:
+           # You can put test commands to be run here.  Use this to tes
+           # entry points work.
+      
+      +
+         # You can also put a file called run_test.py in the recipe tha
+         # at test time.
+      
+      -  requires:
+      +  # requires:
+           # Put any additional test requirements here.  For example
+      -    - pytest
+      +    # - nose
+      
        about:
-        home: https://pyzmq.readthedocs.org
+         home: https://pyzmq.readthedocs.org
       ```
