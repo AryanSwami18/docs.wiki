@@ -5,6 +5,8 @@
 This page provides the steps to build Miniconda version 4.3.21 on Linux on IBM Z for the following distribution:
 
 *   Ubuntu (16.04)
+*   RHEL (7.3)
+*   SLES (12 SP2)
 
 _**Notes:**_
 
@@ -20,23 +22,43 @@ The following prerequisites must be met to install Miniconda for the various dis
 
 * Ubuntu (16.04)
 
-  To enable the source packages, run the following command to add the location of the source packages including the URL, the distribution name, and the component name to the `/etc/apt/sources.list` file.
+   To enable the source packages, run the following command to add the location of the source packages including the URL, the distribution name, and the component name to the `/etc/apt/sources.list` file.
  
-  ```shell
-  sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
-  ```
+   ```shell
+   sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
+   ```
  
-  To update the package index and install the build dependencies, run following `apt` commands:
+   To update the package index and install the build dependencies, run following `apt` commands:
  
-  ```shell
-  sudo apt update
-  sudo apt install curl wget vim python-pip git
-  sudo apt build-dep python3.5
-  ```
+   ```shell
+   sudo apt update
+   sudo apt install curl wget vim python-pip git
+   sudo apt build-dep python3.5
+   ```
  
   **Note:** Currently, the `apt build-dep` command does not support Python 3.6. However, the dependency requirements are the same for Python 3.6 and Python 3.5.
 
+* RHEL (7.3)
+
+   To install the dependencies, run the following command:
+
+   ```shell
+   sudo yum update
+   sudo yum install bzip2-devel sqlite-devel xz-devel tk-devel gdbm-devel readline-devel openssl-devel git vim wget gcc make bzip2 patch gcc-c++
+   ```
+
+* SLES (12 SP2)
+
+   To install the dependencies, run the following command:
+
+   ```shell
+   sudo zypper update
+   sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel tar gcc make openssl-devel zlib-devel vim git wget patch gcc-c++ python-devel python3-devel
+   ```
+
 ### 1.2 Setting locale
+
+*  Ubuntu (16.04)
 
    Run the following commands to set the locale to `en_US.UTF-8`
    ```
@@ -52,6 +74,13 @@ The following prerequisites must be met to install Miniconda for the various dis
    The `dpkg-reconfigure locales` command will open a dialog under Debian for selecting the desired locale. This dialog will not appear under Ubuntu. The [Configure Locales in Ubuntu](https://www.thomas-krenn.com/en/wiki/Configure_Locales_in_Ubuntu) article shows how to find the information regarding Ubuntu.
 
    For more information on setting locale, please refer to https://www.thomas-krenn.com/en/wiki/Perl_warning_Setting_locale_failed_in_Debian.
+
+*  RHEL (7.3), SLES (12 SP2)
+
+   ```
+   export LC_ALL=en_US.UTF-8
+   export LANG=en_US.UTF-8
+   ```
 
 ## 2. Downloading the Miniconda installation script
 
@@ -85,7 +114,7 @@ Miniconda 3 depends on Python 3.6. Most operating systems do not have Python 3.6
 
 You must build Python 3.6.1 in the `/<source_root>/` directory. For more information about the steps to build Python 3.6, see [Building Python 3.6.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x). After the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` is created.
 
-**Note:** The `make install` step can be skipped.
+**Note:** The instruction uses version 3.6.2 as an example. However, version 3.6.1 can be built following the same steps. Also, the `make install` step can be skipped.
 
 ### 3.2 Modifying the installation shell script
 
