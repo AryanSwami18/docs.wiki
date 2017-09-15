@@ -1,6 +1,12 @@
 # General Procedure to Build and Install a Package
 
-Use the procedures provided in this page to build an Anaconda package. You must complete these procedures on each package that you want to build. The instructions to build the package are based on the Ubuntu (16.04) distribution.
+Use the procedures provided in this page to build an Anaconda package. You must complete these procedures on each package that you want to build.
+
+This page provides the general steps to build an Anaconda package on IBM Z for the following distribution:
+
+*   Ubuntu (16.04)
+*   RHEL (7.3)
+*   SLES (12 SP2)
 
 _**Notes:**_
 
@@ -47,12 +53,17 @@ To build a package from scratch, the first thing to do is to obtain its building
 
 ### 2.1 conda skeleton pypi recipe
 
-   Run the following command to get the recipe.
-
-   ```
-   conda skeleton pypi <package-name> --python-version <x.y> --version <version>
-   mv <package-name> <package-name-recipe>
-   ```
+   Run the following commands to get the recipe.
+   *  Python 2.7, 3.5
+      ```
+      conda skeleton pypi <package-name> --python-version <x.y> --version <version>
+      mv <package-name> <package-name-recipe>
+      ```
+   *  Python 3.6
+      ```
+      conda skeleton pypi <package-name> --version <version>
+      mv <package-name> <package-name-recipe>
+      ```
 
 ### 2.2 Anaconda tarball recipe
 
