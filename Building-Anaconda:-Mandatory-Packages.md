@@ -18,6 +18,8 @@ You must build the following mandatory packages if you want to install other pac
 This page provides the steps to build mandatory packages on Linux on IBM Z for the following distribution:
 
 *   Ubuntu (16.04)
+*   RHEL (7.3)
+*   SLES (12 SP2)
 
 _**Notes:**_
 
@@ -108,7 +110,6 @@ Complete the following steps to build and install the OpenSSL package:
    ```
    vim build.sh
    ```
-   
    ```sh
    ./config --prefix=$PREFIX
    make
@@ -148,6 +149,11 @@ Complete the following steps to build and install the OpenSSL package:
    OpenSSL 1.0.2l  25 May 2017
    $ openssl
    OpenSSL>
+   ```
+
+8. Install OpenSSL just built
+   ```
+   conda install openssl
    ```
 
 ## 3. Building the readline, sqlite, xz, and zlib packages
@@ -259,6 +265,14 @@ Complete the following steps to build the readline, sqlite, xz, and zlib package
    conda build zlib
    ```
 
+5. Install the packages just built
+   ```
+   conda install readline
+   conda install sqlite
+   conda install xz
+   conda install zlib
+   ```
+
 ## 4. Building the tk package
 
 Complete the following steps to build the tk package:
@@ -307,6 +321,11 @@ Complete the following steps to build the tk package:
    conda build tk
    ```
 
+4. Install tk just built
+   ```
+   conda install tk
+   ```
+
 ## 5. Building the system package
 
 Complete the following steps to build the system package:
@@ -339,6 +358,11 @@ Complete the following steps to build the system package:
    conda build system
    ```
 
+3. Install system just built
+   ```
+   conda install system
+   ```
+
 ## 6. Building and installing the Python 3.6 package
 
 **Note:** Miniconda 3 depends on Python 3.6. Therefore, you must build and reinstall the Python 3.6 package.
@@ -353,7 +377,7 @@ Complete the following steps to create the Python 3.6 recipe:
 
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on Linux on IBM Z. To check the availability of Python versions, see [Building Python](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python).
 
-3. Make a note of the version number, the URL for the tgz tar file, and the MD5 value of the Python 3.6 package. You need this information to update the `meta.yaml` file.  
+3. Make a note of the version number, the URL for the xz tar file, and the MD5 value of the Python 3.6 package. You need this information to update the `meta.yaml` file.  
 
 4. Edit `meta.yaml` file:
 
@@ -373,16 +397,15 @@ Complete the following steps to create the Python 3.6 recipe:
    -  fn: Python-3.5.0b4.tar.xz
    -  url: https://www.python.org/ftp/python/3.5.0/Python-3.5.0b4.tar.xz
    -  md5: 17a44df9ec94cfb00cad7c57256d4208
-   +  fn: Python-3.6.1.tgz
-   +  url: https://www.python.org/ftp/python/3.6.1/Python-3.6.1.tgz
-   +  md5: 2d0fc9f3a5940707590e07f03ecb08b9
-   
+   +  fn: Python-3.6.1.tar.xz
+   +  url: https://www.python.org/ftp/python/3.6.1/Python-3.6.1.tar.xz
+
    build:
      no_link: bin/python
    @@ -37,6 +37,56 @@ test:
         - pydoc -h
         - python3-config --help   [unix]
-   
+
    +  imports:
    +    - platform
    +    - os
@@ -445,7 +468,7 @@ Complete the following steps to create the Python 3.6 recipe:
    ```
    
    ```diff
-   @@ -3,5 +3,5 @@ make -j 8
+   @@ -3,5 +3,6 @@ make -j 8
    make install
    
    cd $PREFIX/bin
@@ -453,6 +476,7 @@ Complete the following steps to create the Python 3.6 recipe:
    -ln -s pydoc3.5 pydoc
    +ln -s python3.6 python
    +ln -s pydoc3.6 pydoc
+   +ln -s python3.6-config python-config
    ```
 
 6. Run the following command to build the Python package:
@@ -533,12 +557,6 @@ Complete the following steps to build and install the packages that are essentia
 | Build the setuptools package               | [Building and installing the setuptools package for Python 3.6](#621-building-and-installing-the-setuptools-package-for-python-36)|
 | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 3.6](#622-building-and-installing-the-pip-package-and-its-dependencies-for-python-36)|
 | Build the NumPy package                    | [Building and installing the NumPy package for Python 3.6](#623-building-and-installing-the-numpy-package-for-python-36) |
-
-3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
-   
-   ```
-   cd ..
-   ```
 
 #### 6.2.1 Building and installing the setuptools package for Python 3.6      
        
@@ -711,6 +729,12 @@ Complete the following steps to build and install the NumPy package:
    conda install numpy
    ```
 
+7. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
+   
+   ```
+   cd ..
+   ```
+
 ## 7. Building and installing the Python 3.5 package
 
 **Note:** Complete the steps provided in this section only if you need Python 3.5 environments and packages. Else, you can skip this section.
@@ -725,7 +749,7 @@ Complete the following steps to create the Python 3.5 recipe:
 
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on Linux on IBM Z.
 
-3. Make a note of the version number, the URL for the tgz tar file, and the MD5 value of the Python 3.5 package. You need this information to update the `meta.yaml` file.
+3. Make a note of the version number, the URL for the xz tar file, and the MD5 value of the Python 3.5 package. You need this information to update the `meta.yaml` file.
 
 4. Create a `meta.yaml` file, and add some tests to it:
    
@@ -745,9 +769,8 @@ Complete the following steps to create the Python 3.5 recipe:
    -  fn: Python-3.5.0b4.tar.xz
    -  url: https://www.python.org/ftp/python/3.5.0/Python-3.5.0b4.tar.xz
    -  md5: 17a44df9ec94cfb00cad7c57256d4208
-   +  fn: Python-3.5.3.tgz
-   +  url: https://www.python.org/ftp/python/3.5.3/Python-3.5.3.tgz
-   +  md5: 6192f0e45f02575590760e68c621a488
+   +  fn: Python-3.5.3.tar.xz
+   +  url: https://www.python.org/ftp/python/3.5.3/Python-3.5.3.tar.xz
    
    build:
       no_link: bin/python
@@ -810,7 +833,22 @@ Complete the following steps to create the Python 3.5 recipe:
       license: PSF
    ```
 
-5. Run the following command to build the Python 3.5 package:
+5. Edit the `build.sh` and add a link for `python-config`:
+   
+   ```
+   vim python-3.5/build.sh
+   ```
+   
+   ```diff
+   @@ -5,3 +5,4 @@ make install
+    cd $PREFIX/bin
+    ln -s python3.5 python
+    ln -s pydoc3.5 pydoc
+   +ln -s python3.5-config python-config
+   ```
+
+
+6. Run the following command to build the Python 3.5 package:
    
    ```
    conda build python-3.5 --python 3.5
@@ -868,12 +906,6 @@ Complete the following steps to build and install the packages that are essentia
 | Build the setuptools package               | [Building and installing the setuptools package for Python 3.5](#721-building-and-installing-the-setuptools-package-for-python-35)|
 | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 3.5](#722--building-and-installing-the-pip-package-and-its-dependencies-for-python-35)|
 | Build the NumPy package                    | [Building and installing the NumPy package for Python 3.5 ](#723-building-and-installing-the-numpy-package-for-python-35)    |
-
-3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
-   
-   ```
-   cd ..
-   ```
 
 #### 7.2.1 Building and installing the setuptools package for Python 3.5
 
@@ -1034,29 +1066,36 @@ Complete the following steps to build and install the NumPy package:
    conda build numpy --python 3.5
    ```
 
+6. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
+   
+   ```
+   cd ..
+   ```
+
 ## 8. Building and installing the Python 2.7 package
      
 **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
 
 Complete the following steps to create the Python 2.7 recipe:
 
-1. Run the following command to install the Ubuntu (16.04) dependencies:
-   
+* Ubuntu only
+
+   Run the following command to install the dependencies:
    ```
    sudo apt build-dep python2.7
    ```
 
-2. Run the following command to copy the Python 2.7 recipe:
+1. Run the following command to copy the Python 2.7 recipe:
    
    ```
    cp -r conda-recipes/python/python-2.7.8 python-2.7
    ```
 
-3. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on Linux on IBM Z.
+2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on Linux on IBM Z.
 
-4. Make a note of the version number, the URL for the tgz tar file, and the MD5 value of the Python 2.7 package. You need these values to update the `meta.yaml` file.
+3. Make a note of the version number, the URL for the tgz tar file, and the MD5 value of the Python 2.7 package. You need these values to update the `meta.yaml` file.
 
-5. Edit the `meta.yaml` file:
+4. Edit the `meta.yaml` file:
    
    **Note:** You must remove the `json-decode.patch` file.
    
@@ -1096,7 +1135,7 @@ Complete the following steps to create the Python 2.7 recipe:
 
    ```
 
-6. Edit the `run_test.py` file to add tests:
+5. Edit the `run_test.py` file to add tests:
    
    ```
    vim python-2.7/run_test.py
@@ -1170,12 +1209,6 @@ Complete the following steps to build and install the packages that are essentia
 | Build the setuptools package               | [Building and installing the setuptools package for Python 2.7](#821-building-and-installing-the-setuptools-package-for-python-27)|
 | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 2.7](#822--building-and-installing-the-pip-package-and-its-dependencies-for-python-27)|
 | Build the NumPy package                    | [Building and installing the NumPy package for Python 2.7](#823-building-and-installing-the-numpy-package-for-python-27)   |
-
-3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
-   
-   ```
-   cd ..
-   ```
 
 #### 8.2.1 Building and installing the setuptools package for Python 2.7
 
@@ -1395,6 +1428,12 @@ Complete the following steps to build and install the NumPy package:
    
    ```
    conda build numpy --python 2.7
+   ```
+
+6. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
+   
+   ```
+   cd ..
    ```
 
 ## 9. Testing Anaconda functionality
