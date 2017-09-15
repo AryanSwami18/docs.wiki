@@ -2,7 +2,9 @@
 
 Here are all the verified Python packages listed in alphabetical order from Q to Z. All the packages are tested on Linux on IBM Z for the following distributions:
 
-*  Ubuntu (16.04)
+*   Ubuntu (16.04)
+*   RHEL (7.3)
+*   SLES (12 SP2)
 
 _**General Notes**_
 * Complete the build procedures by using a user role with standard permissions, unless otherwise specified.
@@ -124,7 +126,7 @@ _**Table Legends**_
 | versioneer | 0.18 | [change required](#versioneer) | [change required](#versioneer) | [change required](#versioneer) |
 | vs2008_runtime | N/A | - | - | - |
 | vs2015_runtime | N/A | - | - | - |
-| vtk | 6.3.0 | [change required](#vtk) | [change required](#vtk) | [change required](#vtk) |
+| vtk | 6.3.0 | [change required](#vtk) | N/A | N/A |
 | w3lib | 1.17.0 | [yes](#w3lib) | [yes](#w3lib) | [yes](#w3lib) |
 | waitress | 1.0.2w | [yes](#waitress) | [yes](#waitress) | [yes](#waitress) |
 | wcwidth | 0.1.7 | [yes](#wcwidth) | [yes](#wcwidth) | [yes](#wcwidth) |
@@ -244,9 +246,29 @@ _**Table Legends**_
       [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
-      Install the dependency
       ```
-      sudo apt install libgdal-dev
+      vim <rasterio-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -30,6 +30,8 @@ build:
+       requirements:
+         build:
+           - python
+      +    - libgdal
+      +    - geos
+           - setuptools
+           - affine
+           - cligj
+      @@ -39,6 +41,9 @@ requirements:
+      
+         run:
+           - python
+      +    - libgdal
+      +    - geos
+      +    - xerces-c
+           - setuptools
+           - affine
+           - cligj
       ```
 
 ### readline
@@ -523,11 +545,16 @@ _**Table Legends**_
       ```
 
       Then create the recipe
-      ```
-      conda skeleton pypi scikit-image --python-version 2.7
-      mv scikit-image <scikit-image-recipe>
-      ```
-
+      *  Python 2.7, 3.5
+         ```
+         conda skeleton pypi scikit-image --python-version <x.y>
+         mv scikit-image <scikit-image-recipe>
+         ```
+      *  Python 3.6
+         ```
+         conda skeleton pypi scikit-image
+         mv scikit-image <scikit-image-recipe>
+         ```
    *  **Fix:**
       ```
       vim <scikit-image>/meta.yaml
@@ -609,10 +636,16 @@ _**Table Legends**_
       ```
 
       Then create and edit the recipe
-      ```
-      conda skeleton pypi scikit-learn --python-version 2.7
-      mv scikit-learn <scikit-learn-recipe>
-      ```
+      *  Python 2.7, 3.5
+         ```
+         conda skeleton pypi scikit-learn --python-version <x.y>
+         mv scikit-learn <scikit-learn-recipe>
+         ```
+      *  Python 3.6
+         ```
+         conda skeleton pypi scikit-learn
+         mv scikit-learn <scikit-learn-recipe>
+         ```
 
    *  **Fix:**
       ```
@@ -682,16 +715,31 @@ _**Table Legends**_
       ```
 
       Then create and edit the recipe
-      ```
-      conda skeleton pypi scipy --python-version 2.7
-      mv scipy <scipy-recipe>/meta.yaml
-      ```
+      *  Python 2.7, 3.5
+         ```
+         conda skeleton pypi scipy --python-version <x.y>
+         mv scipy <scipy-recipe>/meta.yaml
+         ```
+      *  Python 3.6
+         ```
+         conda skeleton pypi scipy
+         mv scipy <scipy-recipe>/meta.yaml
+         ```
 
    *  **Fix:**
       Install the following dependencies
-      ```
-      sudo apt install libblas-dev liblapack-dev
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install libblas-dev liblapack-dev
+         ```
+      *  RHEL
+         ```
+         sudo yum install blas-devel lapack-devel
+         ```
+      *  SLES
+         ```
+         sudo zypper install blas-devel lapack-devel gcc-fortran
+         ```
 
       ```
       vim <scipy-recipe>/meta.yaml
@@ -754,20 +802,20 @@ _**Table Legends**_
       [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
 
    *  **Fix:**
+
+      **Note:** Please see [dbus-python](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-Packages-list-(A~G)#dbus-python) for information on how to build the dbus-python package.
       ```
       vim <secretstorage-recipe>/build.sh
       ```
       ```diff
-      @@ -1,5 +1,9 @@
-       #!/bin/bash
-
-      +apt-get download python-dbus; dpkg-deb -x python-dbus* $PREFIX
-      +
-      +mv $PREFIX/usr/lib/python2.7/dist-packages/dbus/ $PREFIX/lib/python2.7/site-packages
-      +
-       $PYTHON setup.py install
-
-       # Add more build steps here, if they are necessary.
+      @@ -35,6 +35,7 @@ requirements:
+         run:
+           - python
+           - cryptography
+      +    - dbus-python
+      
+       test:
+         # Python imports
       ```
 
 ### semantic_version
@@ -928,44 +976,86 @@ _**Table Legends**_
       No need
 
 ### sip
-   *  **Rebuild needed:** Yes
-   *  **Recipe source:**
-      Create your own recipe from scratch as follows:
+   *  Python 2.7
+      *  **Rebuild needed:** Yes
+      *  **Recipe source:**
+         Create your own recipe from scratch as follows:
 
-      ```
-      vim <sip-recipe>/build.sh
-      ```
-      ```sh
-      $PYTHON configure.py
-      make -j8
-      make install
-      ```
-      ```
-      vim <sip-recipe>/meta.yaml
-      ```
-      ```YAML
-      package:
-        name: sip
-        version: 4.8
+         ```
+         vim <sip-recipe>/build.sh
+         ```
+         ```sh
+         $PYTHON configure.py
+         make
+         make install
+         ```
+         ```
+         vim <sip-recipe>/meta.yaml
+         ```
+         ```YAML
+         package:
+           name: sip
+           version: 4.8
 
-      source:
-        git_url: https://github.com/ifwe/sip
+         source:
+           git_url: https://github.com/ifwe/sip
 
-      requirements:
-        build:
-          - python
-        run:
-          - python
+         requirements:
+           build:
+             - python
+           run:
+             - python
 
-      test:
-        import:
-          - sip
-        commands:
-          - sip -h
-      ```
+         test:
+           import:
+             - sip
+           commands:
+             - sip -h
+         ```
 
-   *  **Fix:**
-      No need
+      *  **Fix:**
+         No need
+
+   *  Python 3.5, 3.6
+      *  **Rebuild needed:** Yes
+      *  **Recipe source:**
+         Create your own recipe from scratch as follows:
+
+         ```
+         vim <sip-recipe>/build.sh
+         ```
+         ```sh
+         2to3 -w -n configure.py
+         $PYTHON configure.py
+         make
+         make install
+         ```
+         ```
+         vim <sip-recipe>/meta.yaml
+         ```
+         ```YAML
+         package:
+           name: sip
+           version: 4.8
+
+         source:
+           git_url: https://github.com/ifwe/sip
+
+         requirements:
+           build:
+             - python
+           run:
+             - python
+
+         test:
+           import:
+             - sip
+           commands:
+             - sip -h
+         ```
+
+      *  **Fix:**
+         No need
 
 ### six
    *  **Rebuild needed:** Yes
@@ -1701,7 +1791,7 @@ _**Table Legends**_
       cd unixodbc
       make -f Makefile.svn
       ./configure --prefix=$PREFIX
-      make -j8
+      make
       make install
       ```
       ```
@@ -1797,9 +1887,18 @@ _**Table Legends**_
    *  **Fix:**
 
       Run the following commands to install requirements
-      ```
-      sudo apt install mesa-utils-extra libgl1-mesa-dev libglapi-mesa mesa-common-dev
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install mesa-utils-extra libgl1-mesa-dev libglapi-mesa mesa-common-dev
+         ```
+      *  SLES
+         ```
+         sudo zypper install libXt-devel
+         ```
+      *  RHEL
+         ```
+         sudo yum install libXt-devel
+         ```
 
       Create new `build.sh`
       ```
@@ -1820,7 +1919,7 @@ _**Table Legends**_
       ```
       Then run the following command to build the package
       ```
-      conda build . --python 2.7
+      conda build . --python <x.y>
       ```
       Then a CMake GUI will pop up, first hit [c] to configure
       ```
@@ -2101,32 +2200,32 @@ _**Table Legends**_
    *  **Recipe source:**
       Create your own recipe from scratch as follows:
 
-      ```     
-      mkdir yaml     
-      vim yaml/meta.yaml     
-      ```     
-      ```YAML     
-      package:     
-        name: yaml     
-        version: 0.1.7     
-           
-        source:     
-        fn: yaml-0.1.7.tar.gz     
-        url: http://pyyaml.org/download/libyaml/yaml-0.1.7.tar.gz     
-           
-        build:     
-        number: 0     
-           
-        about:     
-        home: http://pyyaml.org     
-        ```     
-      ```     
-      vim <yaml-recipe>/build.sh     
-      ```     
-      ```sh     
-      ./configure --prefix=$PREFIX     
-      make     
-      make install.     
+      ```
+      mkdir yaml
+      vim yaml/meta.yaml
+      ```
+      ```YAML
+      package:
+        name: yaml
+        version: 0.1.7
+      
+      source:
+        fn: yaml-0.1.7.tar.gz
+        url: http://pyyaml.org/download/libyaml/yaml-0.1.7.tar.gz
+      
+      build:
+        number: 0
+      
+      about:
+        home: http://pyyaml.org
+        ```
+      ```
+      vim <yaml-recipe>/build.sh
+      ```
+      ```sh
+      ./configure --prefix=$PREFIX
+      make
+      make install
       ```
 
    *  **Fix:**
