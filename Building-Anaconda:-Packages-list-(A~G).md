@@ -3,6 +3,8 @@
 Here are all the verified Python packages listed in alphabetical order from A to G. All the packages are tested on Linux on IBM Z for the following distributions:
 
 *   Ubuntu (16.04)
+*   RHEL (7.3)
+*   SLES (12 SP2)
 
 _**General Notes**_
 * Complete the build procedures by using a user role with standard permissions, unless otherwise specified.
@@ -38,8 +40,8 @@ _**Table Legends**_
 | astropy | 1.3.3 | [change required](#astropy) | [change required](#astropy) | [change required](#astropy)  |
 | atom | 0.3.10 | [yes](#atom) | N/A | N/A |
 | attrs | 17.2.0 | [yes](#attrs) | [yes](#attrs) | [yes](#attrs) |
-| autoconf | 2.69 | [yes](#autoconf) | [yes](#autoconf) | [yes](#autoconf) |
-| automake | 1.15 | [yes](#automake) | [yes](#automake) | [yes](#automake) |  
+| autoconf | 2.69 | [change required](#autoconf) | [change required](#autoconf) | [change required](#autoconf) |
+| automake | 1.15 | [change required](#automake) | [change required](#automake) | [change required](#automake) |  
 | automat | 0.6.0 | [change required](#automat) | [change required](#automat) | [change required](#automat)  |
 | awscli | 1.11.99 | [change required](#awscli) | [change required](#awscli) | [change required](#awscli)  |
 | azure | 2.0.0 | [change required](#azure) | [change required](#azure) | [change required](#azure)  |
@@ -55,7 +57,7 @@ _**Table Legends**_
 | bitarray | 0.8.1 | [yes](#bitarray) | [yes](#bitarray) | [yes](#bitarray) |
 | bkcharts | 0.1 | [change required](#bkcharts) | [change required](#bkcharts) | [change required](#bkcharts)  |
 | blaze | 0.10.1 | [change required](#blaze) | [change required](#blaze) | [change required](#blaze)  |
-| bleach | 2.0.0 | [yes](#bleach) | [yes](#bleach) | [yes](#bleach) |
+| bleach | 1.5.0 | [yes](#bleach) | [yes](#bleach) | [yes](#bleach) |
 | blist | 1.3.6 | [yes](#blist) | [yes](#blist) | [yes](#blist) |
 | bokeh | 0.12.5 | [change required](#bokeh) | [change required](#bokeh) | [change required](#bokeh)  |
 | boost | 0.1 | [change required](#boost) | [change required](#boost) | [change required](#boost)  |
@@ -68,13 +70,13 @@ _**Table Legends**_
 | bsdiff4 | 1.1.4 | [yes](#bsdiff4) | [yes](#bsdiff4) | [yes](#bsdiff4) |
 | btrees | 4.4.1 | [yes](#btrees) | [yes](#btrees) | [yes](#btrees) |
 | bz2file | 0.98 | [yes](#bz2file) | [yes](#bz2file) | [yes](#bz2file) |
-| bzip2 | 1.0.6 | [yes](#bzip2) | [yes](#bzip2) | [yes](#bzip2) |
+| bzip2 | 1.0.6 | [change required](#bzip2) | [change required](#bzip2) | [change required](#bzip2) |
 | cachecontrol | 0.12.3 | [yes](#cachecontrol) | [yes](#cachecontrol) | [yes](#cachecontrol) |
 | cached-property | 1.3.0 | [yes](#cached-property) | [yes](#cached-property) | [yes](#cached-property) |
 | cairo | 1.14.6 | [change required](#cairo) | [change required](#cairo) | [change required](#cairo)  |
 | casuarius | 1.1 | [change required](#casuarius) | [change required](#casuarius) | [change required](#casuarius)  |
 | cdecimal | 2.3 | [yes](#cdecimal) | [yes](#cdecimal) | [yes](#cdecimal) |
-| certifi | 2017.4.17 | [yes](#certifi) | [yes](#certifi) | [yes](#certifi) |
+| certifi | 2016.9.26 | [change required](#certifi) | [change required](#certifi) | [change required](#certifi) |
 | cffi | 1.10.0 | [change required](#cffi) | [change required](#cffi) | [change required](#cffi)  |
 | chainer | N/A | - | - | - |
 | chalmers | 0.7.9 | [yes](#chalmers) | [yes](#chalmers) | [yes](#chalmers) |
@@ -114,7 +116,7 @@ _**Table Legends**_
 | cssselect | 1.0.1 | [yes](#cssselect) | [yes](#cssselect) | [yes](#cssselect) |
 | csvkit | 1.0.2 | [yes](#csvkit) | [yes](#csvkit) | [yes](#csvkit) |
 | cubes | 1.1 | [change required](#cubes) | [change required](#cubes) | [change required](#cubes)  |
-| curl | 7.52.1 | [yes](#curl) | [yes](#curl) | [yes](#curl)  |
+| curl | 7.52.1 | [change required](#curl) | [change required](#curl) | [change required](#curl)  |
 | cvxcanon | 0.1.1 | [yes](#cvxcanon) | [yes](#cvxcanon) | [yes](#cvxcanon) |
 | cvxopt | 1.1.9 | [change required](#cvxopt) | [change required](#cvxopt) | [change required](#cvxopt)  |
 | cycler | 0.10.0 | [yes](#cycler) | [yes](#cycler) | [yes](#cycler) |
@@ -129,6 +131,8 @@ _**Table Legends**_
 | db | 0.1.1 | [change required](#db) | N/A | N/A |
 | dbf | 0.96.8 | [change required](#dbf) | [yes](#dbf) | [yes](#dbf) |
 | dbus | 1.11.2 | [change required](#dbus) | [change required](#dbus) | [change required](#dbus) |
+| dbus-glib | 0.108 | [yes](#dbus-glib) | [yes](#dbus-glib) | [yes](#dbus-glib) |
+| dbus-python | 1.2.0 | [yes](#dbus-python) | [yes](#dbus-python) | [yes](#dbus-python) |
 | decorator | 4.0.11 | [yes](#decorator) | [yes](#decorator) | [yes](#decorator) |
 | dill | 0.2.6 | [yes](#dill) | [yes](#dill) | [yes](#dill) |
 | distributed | 1.16.3 | [change required](#distributed) | [yes](#distributed) | [yes](#distributed) |
@@ -167,7 +171,7 @@ _**Table Legends**_
 | functools32 | 3.2.3_2 | [change required](#functools32) | N/A | N/A |
 | future | 0.16.0 | [yes](#future) | [yes](#future) | [yes](#future) |
 | futures | 3.1.1 | [yes](#futures) | [yes](#futures) | [yes](#futures) |
-| gdal | 2.2.0 | [change required](#gdal) | [change required](#gdal) | [change required](#gdal)  |
+| gdal | 2.2.0 | [yes](#gdal) | [yes](#gdal) | [yes](#gdal)  |
 | gdata | 2.0.18 | [yes](#gdata) | N/A | N/A |
 | gdbm | 1.11 | [yes](#gdbm) | N/A | N/A |
 | gensim | 2.1.0 | [yes](#gensim) | [yes](#gensim) | [yes](#gensim) |
@@ -175,21 +179,22 @@ _**Table Legends**_
 | geos | 0.2.0 | [yes](#geos) | [yes](#geos) | [yes](#geos) |
 | geotiff | 1.4.2 | [change required](#geotiff) | [change required](#geotiff) | [change required](#geotiff)  |
 | get_terminal_size | 1.0.0 | [yes](#get_terminal_size) | [yes](#get_terminal_size) | [yes](#get_terminal_size) |
+| gettext | 0.19.7 | [yes](#gettext) | [yes](#gettext) | [yes](#gettext) |
 | gevent | 1.2.1 | [yes](#gevent) | [yes](#gevent) | [yes](#gevent) |
 | gevent-websocket | 0.10.1 | [yes](#gevent-websocket) | [yes](#gevent-websocket) | [yes](#gevent-websocket) |
 | git | 2.6.4 | [change required](#git) | [change required](#git) | [change required](#git)  |
 | gitdb2 | 2.0.2 | [yes](#gitdb2) | [yes](#gitdb2) | [yes](#gitdb2) |
 | gitpython | 2.1.5 | [change required](#gitpython) | [change required](#gitpython) | [change required](#gitpython) |
-| glib | 2.50.2 | [yes](#glib) | [yes](#glib) | [yes](#glib) |
+| glib | 2.50.2 | [change required](#glib) | [change required](#glib) | [change required](#glib) |
 | glueviz | skipped | - | - | - |
-| googlecl | 0.9.12 | [yes](#googlecl) | [yes](#googlecl) | [yes](#googlecl) |
+| googlecl | 0.9.12 | [yes](#googlecl) | [change required](#googlecl) | [change required](#googlecl) |
 | grako | 3.10.1 | [yes](#grako) | [yes](#grako) | [yes](#grako) |
 | graphite-web | 1.0.2 | [change required](#graphite-web) | [change required](#graphite-web) | [change required](#graphite-web)  |
 | graphviz | 0.7.1 | [yes](#graphviz) | [yes](#graphviz) | [yes](#graphviz) |
 | greenlet | 0.4.12 | [yes](#greenlet) | [yes](#greenlet) | [yes](#greenlet) |
 | grin | 1.2.1 | [yes](#grin) | N/A | N/A |
-| gst-plugins-base | 1.8.0 | [yes](#gst-plugins-base) | [yes](#gst-plugins-base) | [yes](#gst-plugins-base) |
-| gstreamer | 1.8.0 | [yes](#gstreamer) | [yes](#gstreamer) | [yes](#gstreamer) |
+| gst-plugins-base | 1.8.0 | [change required](#gst-plugins-base) | [change required](#gst-plugins-base) | [change required](#gst-plugins-base) |
+| gstreamer | 1.8.0 | [change required](#gstreamer) | [change required](#gstreamer) | [change required](#gstreamer) |
 | gunicorn | 19.7.1 | [change required](#gunicorn) | [change required](#gunicorn) | [change required](#gunicorn) |
 
 ##
@@ -420,7 +425,13 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
-      No need
+      *  Ubuntu, SLES
+
+         No need
+      *  RHEL
+         ```
+         sudo yum install perl-Data-Dumper
+         ```
 
 ### automake
    *  **Rebuild needed:** Yes
@@ -428,8 +439,13 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
-      No need
+      *  Ubuntu, SLES
 
+         No need
+      *  RHEL
+         ```
+         sudo yum install perl-Thread-Queue
+         ```
 
 ###  automat
    *  **Rebuild needed:** Yes
@@ -552,12 +568,7 @@ _**Table Legends**_
       No need
 
 ### backports
-   *  **Rebuild needed:** Yes
-   *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
-
-   *  **Fix:**
-      No need
+   *  **Rebuild needed:** No
 
 ### backports_abc
    *  **Rebuild needed:** Yes
@@ -745,12 +756,7 @@ _**Table Legends**_
 
 
 ### bleach
-   *  **Rebuild needed:** Yes
-   *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
-
-   *  **Fix:**
-      No need
+   *  **Rebuild needed:** No
 
 ### blist
    *  **Rebuild needed:** Yes
@@ -926,7 +932,7 @@ _**Table Legends**_
 
       Copy `meta.yaml.template` as `meta.yaml`.
       ```
-      cp <db-recipe>/meta.yaml.template <db-recipe>/meta.yaml
+      cp <bsddb-recipe>/meta.yaml.template <bsddb-recipe>/meta.yaml
       ```
 
 ### bsdiff4
@@ -959,7 +965,17 @@ _**Table Legends**_
       [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
 
    *  **Fix:**
-      No need
+      ```
+      vim <bzip2-recipe>/build.sh
+      ```
+      ```diff
+      @@ -6,5 +6,3 @@ else
+           make -f Makefile-libbz2_so
+           make install PREFIX=$PREFIX
+       fi
+      -
+      -rm -rf $PREFIX/bin $PREFIX/man
+      ```
 
 ### cachecontrol
    *  **Rebuild needed:** Yes
@@ -981,7 +997,7 @@ _**Table Legends**_
    *  **Rebuild needed:** Yes
  
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recioes-recipe)
 
    *  **Fix:**
   
@@ -1110,10 +1126,43 @@ _**Table Legends**_
 ### certifi
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda-forge tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#23-conda-forge-tarball-recipe)
 
    *  **Fix:**
-      No need
+      
+      Remove `certifi` from being installed
+      ```
+      vim <source-root>/miniconda3/lib/python3.6/site-packages/conda_build/build.py
+      ```
+      ```
+      @@ -676,6 +676,7 @@ def create_env(prefix, specs, config, clear_c
+                               if config.disable_pip:
+                                   actions['LINK'] = [spec for spec in
+                                   actions['LINK'] = [spec for spec in
+      +                        actions['LINK'] = [spec for spec in acti
+                               display_actions(actions, index)
+                               if utils.on_win:
+                                   for k, v in os.environ.items():
+      ```
+      Build the package without testing, i.e., build with a `--no-test` flag
+      ```
+      conda build <certifi-recipe> --python <x.y> --no-test
+      ```
+      Revert changes
+      ```
+      @@ -676,7 +676,6 @@ def create_env(prefix, specs, config, clear_c
+                               if config.disable_pip:
+                                   actions['LINK'] = [spec for spec in
+                                   actions['LINK'] = [spec for spec in
+      -                        actions['LINK'] = [spec for spec in acti
+                               display_actions(actions, index)
+                               if utils.on_win:
+                                   for k, v in os.environ.items():
+      ```
+      Run tests
+      ```
+      conda build <certifi-recipe> --python <x.y> -t
+      ```
 
 ###  cffi
    *  **Rebuild needed:** Yes
@@ -1123,9 +1172,19 @@ _**Table Legends**_
    *  **Fix:**
  
       Install the following dependency
-      ```
-      sudo apt install libffi-dev
-      ```
+
+      *  Ubuntu
+         ```
+         sudo apt install libffi-dev
+         ```
+      *  RHEL
+         ```
+         sudo yum install libffi-devel
+         ```
+      *  SLES
+         ```
+         sudo zypper install libffi-devel
+         ```
 
 ### chalmers
    *  **Rebuild needed:** Yes
@@ -1430,8 +1489,8 @@ _**Table Legends**_
          # at test time.
       
          requires:
-      -    - cryptography-vectors ==1.9
-      +    - cryptography_vectors ==1.9
+      -    - cryptography_vectors ==1.9
+      +    - cryptography-vectors ==1.9
            - hypothesis >=1.11.4
            - iso8601
            - pretend
@@ -1494,7 +1553,25 @@ _**Table Legends**_
       [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
 
    *  **Fix:**
-      No need
+      *  Ubuntu, RHEL
+
+         No need
+
+      *  SLES
+         ```
+         vim <curl-recipe>/build.sh
+         ```
+         ```
+         @@ -14,7 +14,7 @@ fi
+              --disable-ldap \
+              --prefix=${PREFIX} \
+              --with-ca-bundle=${PREFIX}/ssl/cacert
+         -    --with-ssl=${PREFIX} \
+         +    --with-ssl=${PREFIX}/bin/openssl \
+              --with-zlib=${PREFIX} \
+              --with-gssapi=${PREFIX} \
+              --with-libssh2=${PREFIX}
+         ```
 
 ### cvxcanon
    *  **Rebuild needed:** Yes
@@ -1698,11 +1775,94 @@ _**Table Legends**_
        test:
       ```
 
-
 ### dbus
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Anaconda tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#22-anaconda-tarball-recipe)
+
+   *  **Fix:**
+      No need
+
+### dbus-glib
+   *  **Rebuild needed:** Yes
+   *  **Recipe source:**
+      Create new recipe from scratch as follows
+      ```
+      vim <dbus-glib-recipe>/meta.yaml
+      ```
+      ```YAML
+      package:
+        name: dbus-glib
+        version: 0.108
+
+      source:
+        url: https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-0.108.tar.gz
+
+      requirements:
+        build:
+          - dbus
+          - glib
+      ```
+      ```
+      vim <dbus-glib-recipe>/build.sh
+      ```
+      ```sh
+      ./configure --prefix=$PREFIX  \
+                  --sysconfdir=/etc \
+                  --disable-static &&
+      make
+      make install
+      ```
+
+   *  **Fix:**
+      No need
+
+### dbus-python
+   *  **Rebuild needed:** Yes
+   *  **Recipe source:**
+      Create new recipe from scratch as follows
+      ```
+      vim <dbus-glib-recipe>/meta.yaml
+      ```
+      ```YAML
+      package:
+        name: dbus-python
+        version: "1.2.0"
+      
+      source:
+        url: https://dbus.freedesktop.org/releases/dbus-python/dbus-python-1.2.0.tar.gz
+      
+      requirements:
+        build:
+          - python
+          - pkgconfig
+          - setuptools
+          - dbus
+          - glib
+          - dbus-glib
+      
+        run:
+          - python
+      
+      test:
+        # Python imports
+        imports:
+          - dbus
+      
+      about:
+        home: http://www.freedesktop.org/wiki/Software/DBusBindings/#python
+        license: MIT License
+        summary: 'Python bindings for libdbus'
+        license_family: MIT
+      ```
+      ```
+      vim <dbus-glib-recipe>/build.sh
+      ```
+      ```sh
+      ./configure --prefix=$PREFIX
+      make
+      make install
+      ```
 
    *  **Fix:**
       No need
@@ -1958,9 +2118,7 @@ _**Table Legends**_
       No need
 
 ###  essbasepy
-   *  **Rebuild needed:** Yes
-   Use Anaconda package
-
+   *  **Rebuild needed:** No
 
 ### et_xmlfile
    *  **Rebuild needed:** Yes
@@ -2068,9 +2226,26 @@ _**Table Legends**_
 
    *  **Fix:** 
 
-      Install the dependency
       ```
-      sudo apt install libgdal-dev
+      vim <fiona-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -30,6 +30,7 @@ build:
+       requirements:
+         build:
+           - python
+      +    - libgdal
+           - setuptools
+           - cligj
+           - click-plugins
+      @@ -38,6 +39,7 @@ requirements:
+
+         run:
+           - python
+      +    - libgdal
+           - setuptools
+           - cligj
+           - click-plugins
       ```
 
 ### flake8
@@ -2124,10 +2299,39 @@ _**Table Legends**_
 ### fontconfig
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
-      No need
+      ```
+      vim <fontconfig-recipes>/meta.yaml
+      ```
+      ```diff
+      @@ -11,16 +11,16 @@ source:
+
+       requirements:
+         build:
+      -    - freetype 2.5.*
+      -    - libxml2 2.9.*
+      -    - libpng 1.6.*
+      -    - libiconv 1.14.*
+      +    - freetype
+      +    - libxml2
+      +    - libpng
+      +    - libiconv
+           - pkg-config
+         run:
+      -    - freetype 2.5.*
+      -    - libxml2 2.9.*
+      -    - libpng 1.6.*
+      -    - libiconv 1.14.*
+      +    - freetype
+      +    - libxml2
+      +    - libpng
+      +    - libiconv
+
+       test:
+         commands:
+      ```
 
 ###  freeglut
    *  **Rebuild needed:** Yes
@@ -2137,10 +2341,21 @@ _**Table Legends**_
    *  **Fix:**
 
       Install the requirement.
-      ```
-      sudo apt install freeglut3-dev
-      cd /usr/include/X11/extensions && sudo ln -s XI.h XInput.h
-      ```
+      *  Ubuntu
+         ```
+         sudo apt install freeglut3-dev
+         cd /usr/include/X11/extensions && sudo ln -s XI.h XInput.h
+         ```
+      *  RHEL
+         ```
+         sudo yum install freeglut-devel
+         cd /usr/include/X11/extensions && sudo ln -s XI.h XInput.h
+         ```
+      *  SLES
+         ```
+         sudo zypper install freeglut-devel
+         cd /usr/include/X11/extensions && sudo ln -s XI.h XInput.h
+         ```
 
 ### freetype
    *  **Rebuild needed:** Yes
@@ -2364,11 +2579,7 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
- 
-      Need to remove gdal in environment first
-      ```
-      sudo apt remove gdal-bin libgdal*
-      ```
+      No need
 
 ### gdata
    *  **Rebuild needed:** Yes
@@ -2446,6 +2657,15 @@ _**Table Legends**_
 
    *  **Fix:**
       No need
+
+### gettext
+   *  **Rebuild needed:** Yes
+   *  **Recipe source:**
+      [Conda-forge tarball recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#23-conda-forge-tarball-recipe)
+
+   *  **Fix:**
+      No need
+
 
 ### gevent
    *  **Rebuild needed:** Yes
@@ -2531,7 +2751,20 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
-      No need
+      ```
+      vim <glib-recipe>/meta.yaml
+      ```
+      ```diff
+      @@ -22,7 +22,7 @@ requirements:
+           - pkg-config
+           - python
+           - libffi >=3.2.1
+      -    - gettext         [osx]
+      +    - gettext
+           - xz
+           - zlib
+           - pcre >=8.39 1
+      ```
 
 ### googlecl
    *  **Rebuild needed:** Yes
@@ -2653,7 +2886,7 @@ _**Table Legends**_
 ### graphviz
    *  **Rebuild needed:** Yes
    *  **Recipe source:**
-      [Conda skeleton pypi recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#21-conda-skeleton-pypi-recipe)
+      [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
       No need
@@ -2680,7 +2913,33 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
-      No need
+      *  Ubuntu
+
+         No need
+
+      *  RHEL, SLES
+
+         ```
+         vim <gst-plugins-base-recipe>/build.sh
+         ```
+         ```diff
+         @@ -1,15 +1,7 @@
+          #!/bin/bash
+         
+         -# gstreamer expects libffi to be in lib64 for some reason.
+         -mkdir $PREFIX/lib64
+         -cp -r $PREFIX/lib/libffi* $PREFIX/lib64
+         -
+          # The datarootdir option places the docs into a temp folder that
+          # be included in the package (it is about 12MB).
+          ./configure --disable-examples --prefix="$PREFIX" --datarootdir=
+          make
+          make install
+         -
+         -# Remove the created lib64 directory
+         -rm -rf $PREFIX/lib64
+         -
+         ```
 
 ### gstreamer
    *  **Rebuild needed:** Yes
@@ -2688,7 +2947,32 @@ _**Table Legends**_
       [Conda-recipes recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Anaconda:-General-Procedure-to-Build-and-Install-a-Package#24-conda-recipes-recipe)
 
    *  **Fix:**
-      No need
+      *  Ubuntu
+
+         No need
+
+      *  RHEL, SLES
+         ```
+         vim <gstreamer-recipe>/build.sh
+         ```
+         ```diff
+         @@ -1,15 +1,7 @@
+          #!/bin/bash
+         
+         -# gstreamer expects libffi to be in lib64 for some reason.
+         -mkdir $PREFIX/lib64
+         -cp -r $PREFIX/lib/libffi* $PREFIX/lib64
+         -
+          # The datarootdir option places the docs into a temp folder that
+          # be included in the package (it is about 12MB).
+          ./configure --disable-examples --prefix="$PREFIX" --datarootdir=
+          make
+          make install
+         -
+         -# Remove the created lib64 directory
+         -rm -rf $PREFIX/lib64
+         -
+         ```
 
 ### gunicorn
    *  **Rebuild needed:** Yes
