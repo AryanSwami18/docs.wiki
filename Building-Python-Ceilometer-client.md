@@ -7,7 +7,7 @@ Below versions of Python Ceilometer Client are available in respective distribut
 *    Ubuntu 17.04 has `2.8.0-0`  
 *    SLES (12, 12 SP1, 12 SP2) have `1.0.10-1.7`  
 
-The instructions provided below specify the steps to build Python Ceilometer Client version 2.9.0 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Python Ceilometer Client version 2.9.0 on Linux on IBM Z for following distributions:
 
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
@@ -101,7 +101,9 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 
 #### 1.6) Install the requirements
         
-        sudo pip install -r requirements.txt         
+        sudo pip install -r requirements.txt   
+
+_**Note:** Use `sudo pip install --index-url=http://pypi.python.org/simple/ --trusted-host pypi.python.org -r requirements.txt` on SLES 11 SP4 to overcome SSL related issue._		
       
 ## Step 2: Install test requirements and test(Optional) 
 
