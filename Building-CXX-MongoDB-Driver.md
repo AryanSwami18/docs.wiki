@@ -1,8 +1,8 @@
 # Building CXX MongoDB Driver
 
-The instructions provided below specify the steps to build CXX MongoDB Driver r3.1.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build CXX MongoDB Driver r3.1.3 on Linux on IBM Z for following distributions:
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10, 17.04)
 
@@ -12,18 +12,18 @@ _**General Notes:**_
 
 * _A directory  `/<source_root>/`  will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Step 1: Build and Installing CXX MongoDB Driver r3.1.2
+### Step 1: Build and Install CXX MongoDB Driver r3.1.3
 
 #### 1.1) Install dependencies	
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
 	```shell
 	sudo yum install -y openssl-devel cyrus-sasl-devel pkgconfig wget curl tar git automake boost-devel libtool gcc-c++ git make which autoconf libtool
 	```
   
 * SLES (12, 12 SP1, 12 SP2)
 	```shell
-	sudo zypper install automake boost-devel libtool gcc-c++ git make openssl-devel cyrus-sasl-devel pkgconfig wget which curl git
+	sudo zypper install -y automake boost-devel libtool gcc-c++ git make openssl-devel cyrus-sasl-devel pkgconfig wget which curl git
 	```
   
 * Ubuntu (16.04, 16.10)
@@ -60,8 +60,8 @@ _**General Notes:**_
      cd mongo-c-driver
      git checkout r1.5
      ./autogen.sh
-     ./configure --prefix=/usr --libdir=/usr/lib64 (For RHEL 7 and SLES 12)
-     ./configure (For Ubuntu)
+     ./configure --prefix=/usr --libdir=/usr/lib64 (For RHEL 7)
+     ./configure (For Ubuntu and SLES)
      make && sudo make install	
 ```
     
@@ -69,9 +69,9 @@ _**General Notes:**_
 	
 ```shell
      cd /<source_root>
-     curl -OL https://github.com/mongodb/mongo-cxx-driver/archive/r3.1.2.tar.gz
-     tar -xzf r3.1.2.tar.gz
-     cd mongo-cxx-driver-r3.1.2/build
+     curl -OL https://github.com/mongodb/mongo-cxx-driver/archive/r3.1.3.tar.gz
+     tar -xzf r3.1.3.tar.gz
+     cd mongo-cxx-driver-r3.1.3/build
      cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..  
 ```
 
@@ -92,7 +92,7 @@ The example code section given below is used to perform a basic test to ensure t
 
 #### 2.1) Prerequisites
 
-The MongoDB Driver obviously needs access to a running MongoDB server, either on your local server or a remote system.
+The MongoDB Driver needs access to a running MongoDB server, either on your local server or a remote system.
 Download MongoDB binaries for [here](https://repo.mongodb.com/apt/ubuntu/dists/xenial/mongodb-enterprise/3.5/multiverse/binary-s390x), install them and run MongoDB server.
 
 #### 2.2) Test code  
@@ -150,4 +150,4 @@ Executing the script should produce output similar to this:
 ```
 
 ## References
-https://github.com/mongodb/mongo-cxx-driver
+[Installing the mongocxx driver](https://mongodb.github.io/mongo-cxx-driver/mongocxx-v3/installation/)
