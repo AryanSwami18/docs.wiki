@@ -8,8 +8,8 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 17.04 has `4.8.2`
  
 
-The instructions provided below specify the steps to build Puppet 5.0.1 on Linux on IBM Z for the following distributions
-* RHEL (6.9, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Puppet 5.1.0 on Linux on IBM Z for the following distributions
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10, 17.04)
 
@@ -21,9 +21,9 @@ _**General Notes:**_
 ## Step 1: Puppet Master Installation
 
 #### 1.1) Install following dependencies  
-  * RHEL (6.9, 7.1, 7.2, 7.3)
+  * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 	```
-    sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common
+    sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	```
 	
   * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
@@ -48,7 +48,7 @@ _**General Notes:**_
 	````
 
 #### 1.2) Download and install Ruby
-  * RHEL (6.9, 7.1, 7.2, 7.3)
+  * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
     ````
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
@@ -68,7 +68,7 @@ _**General Notes:**_
     ````
 
 #### 1.3) Download and install RubyGems
- * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+ * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
     ````
     cd /<source_root>/
     wget https://rubygems.org/rubygems/rubygems-2.2.2.tgz
@@ -88,7 +88,7 @@ _**General Notes:**_
 
 #### 1.5) Install bundler
 
- * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+ * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
     ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -106,26 +106,26 @@ _**General Notes:**_
     ````
 
 #### 1.6) Install Puppet
-* RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.0.1
+    sudo /usr/local/bin/gem install puppet -v 5.1.0
 ````
 
 * SLES 11 SP4
 ````
     cd /<source_root>/
-    sudo -E /usr/local/bin/gem install puppet -v 5.0.1
+    sudo -E /usr/local/bin/gem install puppet -v 5.1.0
 ````
 
 * Ubuntu (16.04, 16.10, 17.04)
 ````
     cd /<source_root>/
-    sudo /usr/bin/gem install puppet -v 5.0.1
+    sudo /usr/bin/gem install puppet -v 5.1.0
 ````
 
 #### 1.7) Locate the  $confdir  by command  
-**_Note:_** *Please make sure the directory `/usr/local/lib` has sufficient read and execute permissions to run the above command.Incase it doesn't,run`sudo chmod 755 /usr/local/lib` to give the necessary permissions* 
+**_Note:_** *Please make sure the directory `/usr/local/lib` has sufficient read and execute permissions to run the above command. Incase it doesn't, run `sudo chmod 755 /usr/local/lib` to give the necessary permissions. Make sure that `/usr/local/bin` is available in PATH environment variable.* 
 ````
     confdir=`puppet master --configprint confdir`
     echo $confdir
@@ -178,9 +178,9 @@ The output gives the directory. If such directory does not exist, create one.
 ## Step2: Puppet Agent Installation
 #### 2.1) Install following dependencies
   
-  * RHEL (6.9, 7.1, 7.2, 7.3) 
+  * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) 
     ````
-    sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common
+    sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	````
 	
   * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
@@ -205,7 +205,7 @@ The output gives the directory. If such directory does not exist, create one.
 	````
 
 #### 2.2) Download and install Ruby
-  * RHEL (6.9, 7.1, 7.2, 7.3)
+  * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
     ````
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
@@ -225,13 +225,15 @@ The output gives the directory. If such directory does not exist, create one.
     ````
 
 #### 2.3) Download and install RubyGems
-````
-     cd /<source_root>/
-     wget https://rubygems.org/rubygems/rubygems-2.2.2.tgz
-     tar -xvf rubygems-2.2.2.tgz
-     cd rubygems-2.2.2
-     sudo /usr/local/bin/ruby  setup.rb
-````
+ * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+    ````
+    cd /<source_root>/
+    wget https://rubygems.org/rubygems/rubygems-2.2.2.tgz
+    tar -xvf rubygems-2.2.2.tgz
+    cd rubygems-2.2.2
+    sudo /usr/local/bin/ruby setup.rb                
+    ````
+
 #### 2.4) Download cacert file **(For SLES 11 SP4 only)**  
 
   ```shell
@@ -242,7 +244,7 @@ The output gives the directory. If such directory does not exist, create one.
   ```
 
 #### 2.5) Install bundler
- * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+ * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
     ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -260,26 +262,26 @@ The output gives the directory. If such directory does not exist, create one.
     ````
 
 #### 2.6) Install Puppet
-* RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.0.1
+    sudo /usr/local/bin/gem install puppet -v 5.1.0
 ````
 
 * SLES 11 SP4
 ````
     cd /<source_root>/
-    sudo -E /usr/local/bin/gem install puppet -v 5.0.1
+    sudo -E /usr/local/bin/gem install puppet -v 5.1.0
 ````
 
 * Ubuntu (16.04, 16.10, 17.04)
 ````
     cd /<source_root>/
-    sudo /usr/bin/gem install puppet -v 5.0.1
+    sudo /usr/bin/gem install puppet -v 5.1.0
 ````
 
 #### 2.7) Locate the  $confdir  by command    
-**_Note:_** *Please make sure the directory `/usr/local/lib` has sufficent read and execute permissions to run the above command.Incase it doesn't,run `sudo chmod 755 /usr/local/lib` to give the necessary permissions* 
+**_Note:_** *Please make sure the directory `/usr/local/lib` has sufficent read and execute permissions to run the above command. Incase it doesn't, run `sudo chmod 755 /usr/local/lib` to give the necessary permissions. Make sure that `/usr/local/bin` is available in PATH environment variable.* 
 ````
     confdir=`puppet agent --configprint confdir`
     echo $confdir
@@ -353,7 +355,7 @@ For testing, run the tests from the source code on Master machine.
     cd /home/puppet
     git clone git://github.com/puppetlabs/puppet
     cd puppet
-    git checkout 5.0.1
+    git checkout 5.1.0
     export SSL_CERT_FILE=/<src_root>/ca-bundle.crt        # (For SLES 11 SP4 only)
     bundle install --path .bundle/gems/
 ````
@@ -407,7 +409,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 	export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
     ```
-    * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
     ```
     export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
