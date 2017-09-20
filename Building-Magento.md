@@ -1,7 +1,7 @@
 ## Building Magento
 
-The instructions provided below specify the steps to build Magento 2.1.7 on on IBM z Systems for following distributions:
-*    RHEL (6.9, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Magento 2.1.8 on on Linux on IBM Z for following distributions:
+*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10, 17.04)
 
@@ -9,7 +9,7 @@ The instructions provided below specify the steps to build Magento 2.1.7 on on I
 _**General Notes:**_  
 * _The solution has been built utilizing MySQL as the database layer without any storage or cache storage extensions._  
 * _When following the steps below please use a standard permission user unless otherwise specified._  
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._  
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
  
 
 ## Step 1: Install dependencies 
@@ -19,7 +19,7 @@ _**General Notes:**_
     ```shell
     sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel openssl-devel.s390x curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x 
     ```
- * RHEL (7.1, 7.2, 7.3)
+ * RHEL (7.1, 7.2, 7.3, 7.4)
 
     ```shell
     sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x openssl-devel.s390x openssl.s390x openssl-libs.s390 libcurl-devel.s390x
@@ -27,7 +27,7 @@ _**General Notes:**_
 * SLES 11 SP4
   
     ```shell
-    sudo zypper install -y tar wget curl vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel 
+    sudo zypper install -y gcc-c++ tar wget curl vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel 
 
     ```
  * SLES (12, 12 SP1, 12 SP2) 
@@ -39,14 +39,14 @@ _**General Notes:**_
   
     ```shell
     sudo apt-get update 
-    sudo apt-get install -y wget tar composer apache2 mysql-server php7.0-mysql  php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd libapache2-mod-php7.0
+    sudo apt-get install -y wget tar curl composer apache2 mysql-server php7.0-mysql  php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd libapache2-mod-php7.0
 
     ```
 
 
  * ###  Other dependencies  
          
-   * MySQL-5.7.17
+   * MySQL-5.7.19
 
      * RHEL and SLES 11 SP4
 
@@ -62,7 +62,7 @@ _**General Notes:**_
      * RHEL 
        
        ```shell
-       cd /home/test
+       cd /<source_root>/
        wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz
        tar -xzvf libmcrypt-2.5.8.tar.gz
        cd libmcrypt-2.5.8
@@ -71,15 +71,15 @@ _**General Notes:**_
        sudo make install
        export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:$LD_LIBRARY_PATH
        ```
-   * PHP-7.0.12
+   * PHP-7.0.23
 
      * RHEL and SLES 
 
        ```shell
        cd /<source_root>/
-       wget http://www.php.net/distributions/php-7.0.12.tar.gz  
-       tar xvzf php-7.0.12.tar.gz 	
-       cd php-7.0.12
+       wget http://www.php.net/distributions/php-7.0.23.tar.gz  
+       tar xvzf php-7.0.23.tar.gz 	
+       cd php-7.0.23
        ```
         * Configuration
 
@@ -88,7 +88,7 @@ _**General Notes:**_
            ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl
 
            ```
-           * RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2)
+           * RHEL (7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2)
            ```shell
            ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl
 
@@ -109,7 +109,7 @@ _**General Notes:**_
           ```shell
           make   
           sudo make install 
-          sudo cp /home/test/php-7.0.12/php.ini-development /usr/local/php/php.ini 
+          sudo cp /home/test/php-7.0.23/php.ini-development /usr/local/php/php.ini 
           export PATH=$PATH:/usr/local/php/bin/
           php -v
           ```
@@ -165,7 +165,7 @@ _**General Notes:**_
        + LoadModule php7_module        /usr/lib64/httpd/modules/libphp7.so
 
        ```
- * RHEL (7.1, 7.2, 7.3)
+ * RHEL (7.1, 7.2, 7.3, 7.4)
 
      * Edit `/etc/httpd/conf/httpd.conf`
 
