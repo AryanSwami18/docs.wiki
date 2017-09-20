@@ -6,7 +6,7 @@ Below versions of PhantomJS are available in respective distributions at the tim
 
 The instructions provided below specify the steps to build PhantomJS version 2.1.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2)
 
 
@@ -27,7 +27,7 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 ## Step 1: Building and Installing PhantomJS 
 #### 1.1)  Install dependencies
 
-* For RHEL (7.1, 7.2, 7.3)
+* For RHEL (7.1, 7.2, 7.3, 7.4)
  
   ```bash
      sudo yum -y install gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel libXfont.s390x libXfont-devel.s390x xorg-x11-utils.s390x xorg-x11-font-utils.s390x tzdata.noarch tzdata-java.noarch xorg-x11-fonts-Type1.noarch  xorg-x11-font-utils.s390x python-setuptools git wget tar 
