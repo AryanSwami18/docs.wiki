@@ -1,8 +1,13 @@
 ### Building Consul
 
-The instructions provided below specify the steps to build Consul v0.9.0 on Linux on IBM Z for following distributions:  
 
-*	RHEL (7.1, 7.2, 7.3)  
+Below versions of Consul are available in respective distributions at the time of creation of these build instructions:
+
+* Ubuntu 16.10, 17.04 have `0.6.4`
+
+The instructions provided below specify the steps to build Consul v0.9.2 on Linux on IBM Z for following distributions:  
+
+*	RHEL (7.1, 7.2, 7.3, 7.4)  
 *	SLES (12, 12 SP1, 12 SP2)  
 *	Ubuntu (16.04, 16.10, 17.04)
 
@@ -17,7 +22,7 @@ _**General Notes:**_
 
 #### 1) Install dependencies
 
-*	RHEL (7.1, 7.2, 7.3)
+*	RHEL (7.1, 7.2, 7.3, 7.4)
 		
 	```
 	sudo yum install -y gcc git make tar unzip vim wget zip curl
@@ -54,7 +59,7 @@ export CC=gcc
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
-cd consul && git checkout tags/v0.9.0
+cd consul && git checkout tags/v0.9.2
 go get github.com/mitchellh/gox
 ```
 
@@ -89,7 +94,8 @@ cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 ./consul
 ```
 
-#### 8) Run test cases (Optional)
+## Step 2: Testing
+#### 1) Run test cases (Optional)
 
 ```
 cd $GOPATH/src/github.com/hashicorp/consul/
@@ -98,7 +104,7 @@ make test
 
 _**Note:** There are few test case failures which are intermittent and may pass on multiple run._
 
-## Step 2: Testing 
+## Step 3: Verification 
 
 #### 1) Run Consul Agent
 
