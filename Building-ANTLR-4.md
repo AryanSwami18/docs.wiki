@@ -1,10 +1,10 @@
 # Building ANTLR v4
-Below versions of ANTLR v4 are available in respective distributions at the time of creation of these build instructions:
+Below versions of ANTLR (ANother Tool for Language Recognition) v4 are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 has `4.5.1`
 * Ubuntu 16.10 and 17.04 have `4.5.3`
 
 The instructions provided below specify the steps to build ANTLR v4 version 4.7 on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10, 17.04)
 
@@ -15,33 +15,68 @@ _**General Notes:**_
 ## Step 1: Obtain dependencies 
 #### 1.1) Install the dependencies
 
-* RHEL (6.9, 7.1, 7.2, 7.3)
+* RHEL 6.9
   ```bash
   sudo yum install tar python wget git java-1.8.0-ibm-devel ant
   ```
 
-* SLES (11 SP4, 12)
+* RHEL (7.1, 7.2, 7.3, 7.4)
+  * With IBM-SDK
+    ```bash
+    sudo yum install tar python wget git java-1.8.0-ibm-devel ant
+    ```
+
+  * With OpenJDK
+    ```bash
+	sudo yum install tar python wget git java-1.8.0-openjdk-devel ant
+	```
+
+* SLES 11 SP4
   ```bash
   sudo zypper install tar python wget git java-1_7_1-ibm-devel ant
   ```
 
+* SLES 12
+  * With IBM-SDK
+    ```bash
+	sudo zypper install tar python wget git java-1_7_1-ibm-devel ant
+	```
+
+  * With OpenJDK
+    ```bash
+	sudo zypper install tar python wget git java-1_7_0-openjdk-devel ant
+	```
+
 * SLES (12 SP1, 12 SP2)
-  ```bash
-  sudo zypper install tar python wget git java-1_8_0-ibm-devel ant
-  ```
+  * With IBM-SDK
+    ```bash
+    sudo zypper install tar python wget git java-1_8_0-ibm-devel ant
+    ```
+
+  * With OpenJDK
+    ```bash
+    sudo zypper install tar python wget git java-1_8_0-openjdk-devel ant
+    ```
 
 * Ubuntu (16.04, 16.10, 17.04)
-  ```bash
-  sudo apt-get update
-  sudo apt-get install tar python python3 nodejs golang maven wget git ant patch
-  ```
+  * With IBM-SDK
+    ```bash
+    sudo apt-get update
+    sudo apt-get install tar python python3 nodejs golang maven wget git ant patch
+    ```
+
+    To install IBM Java 8, download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+
+  * With OpenJDK
+    ```bash
+    sudo apt-get update
+    sudo apt-get install tar python python3 nodejs golang maven wget git ant patch openjdk-8-jdk
+    ```
 
   Create a symbolic link to `nodejs`
   ```bash
   sudo ln -s `which nodejs` /usr/local/bin/node
   ```
-
-  To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
 #### 1.2) Build Mono 4.8.0
 * Install dependencies
@@ -49,7 +84,7 @@ _**General Notes:**_
     ```bash
     sudo yum install autoconf automake libtool which gcc-c++ make ncurses patch xz
     ```
-  * RHEL (6.9, 7.1, 7.2, 7.3)
+  * RHEL (7.1, 7.2, 7.3, 7.4)
     ```bash
     sudo yum install autoconf automake libtool which gcc-c++ make ncurses patch
 	```
