@@ -3,28 +3,28 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 6.9 has  `8.4.20`
-* RHEL (7.1, 7.2, 7.3) has `9.2.21`
+* RHEL (7.1, 7.2, 7.3, 7.4) has `9.2.21`
 * SLES (11-SP4, 12 SP1, 12 SP2)  has `9.4.9`
 * SLES 12 has `9.4.6`
-* Ubuntu 16.04 has  `9.5+173`
-* Ubuntu 16.10 has  `9.5+176`
+* Ubuntu 16.04 has  `9.5.8`
+* Ubuntu 16.10 has  `9.5.7`
 * Ubuntu 17.04 has  `9.6.4`
 
-The instructions provided below specify the steps to build PostgreSQL version 9.6.4 on Linux on IBM Z for
-* RHEL(6.9, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build PostgreSQL version 9.6.5 on Linux on IBM Z for
+* RHEL(6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10).
+* Ubuntu (16.04, 16.10, 17.04).
 
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
 ## Step 1: Building and installing PostgreSQL
 #### 1.1) Install dependencies
 
-* RHEL (6.9, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
   ```bash
   sudo yum install git wget build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex 
   ```
@@ -39,7 +39,7 @@ _**General Notes:**_
   sudo zypper install git gcc  gcc-c++ make readline-devel  zlib-devel bison flex
   ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 16.10, 17.04)
   ```bash
   sudo apt-get update
   sudo apt-get install bison flex wget build-essential git gcc make zlib1g-dev libreadline6 libreadline6-dev
@@ -62,7 +62,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/postgres/postgres.git
   cd postgres/
-  git checkout REL9_6_4
+  git checkout REL9_6_5
   ```
 
   _**Note:** Login as postgres user and download the source in postgres home directory._
