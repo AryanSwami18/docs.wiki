@@ -1,4 +1,4 @@
-# Building Grafana v4.4.1
+# Building Grafana v4.5.0
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. 
 
@@ -7,47 +7,47 @@ Below versions of Grafana are available in respective distributions at the time 
 * Ubuntu 16.10 has `2.6.0`
 * Ubuntu 17.04 has `2.6.0`
 
-The instructions provided below specify the steps to build Grafana v4.4.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Grafana v4.5.0 on Linux on IBM Z for following distributions:
+*    RHEL (7.1, 7.2, 7.3, 7.4)
 *    SLES (12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10, 17.04)
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
 * _A directory \<source root\> will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-## Building and Installing Grafana v4.4.1
+## Building and Installing Grafana v4.5.0
 
 ### Step 1: Install the dependencies
 * Ubuntu (16.04, 16.10, 17.04)
   ```
   apt-get update
-  apt-get install python openjdk-8-jdk build-essential gcc tar wget git make
+  apt-get install python openjdk-8-jdk build-essential gcc tar wget git make unzip
   ```
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
   ```
-  yum install java-1.8.0-openjdk make gcc tar wget git
+  yum install java-1.8.0-openjdk make gcc tar wget git unzip golang
   ```
+  
 * SLES 12
   ```
-  zypper update
-  zypper install java-1_7_0-openjdk make gcc wget tar git 
+  zypper install java-1_7_0-openjdk make gcc wget tar git unzip
   ```
+  
 * SLES (12 SP1, 12 SP2)
   ```
-  zypper update
-  zypper install java-1_8_0-openjdk make gcc wget tar git 
+  zypper install java-1_8_0-openjdk make gcc wget tar git unzip
   ```
 
 * Install Nodejs v4+
    ```
-   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/6.10.0.0/linux/s390x/ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
-   chmod +x ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
-   ./ibm-6.10.0.0-node-v6.10.0-linux-s390x.bin
+   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/6.11.3.0/linux/s390x/ibm-6.11.3.0-node-v6.11.3-linux-s390x.bin
+   chmod +x ibm-6.11.3.0-node-v6.11.3-linux-s390x.bin
+   ./ibm-6.11.3.0-node-v6.11.3-linux-s390x.bin
    export PATH=$PATH:/root/ibm/node/bin
    ```
 
-* Install Go 
+* Install Go ( Only for Ubuntu and SLES )
 
   Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. Ensure that step 1.2 is followed to install Go for everyone's use. 
   
@@ -59,7 +59,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v4.4.1
+git checkout v4.5.0
 ```
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
@@ -101,7 +101,7 @@ Then the binary `grafana-server` and `grafana-cli` will be put at `$GOPATH/src/g
 	  export QT_QPA_PLATFORM=offscreen
    	  ```
 
-   	* RHEL (7.1, 7.2, 7.3)
+   	* RHEL (7.1, 7.2, 7.3, 7.4)
    	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
 	  
 	  Install  `gperf` from rpm as follows
@@ -117,9 +117,9 @@ Then the binary `grafana-server` and `grafana-cli` will be put at `$GOPATH/src/g
 * Install `yarn`
 ```
 cd /opt
-wget https://github.com/yarnpkg/yarn/releases/download/v0.27.5/yarn-v0.27.5.tar.gz
-tar zvxf yarn-v0.27.5.tar.gz
-export PATH=$PATH:/opt/dist/bin
+wget https://github.com/yarnpkg/yarn/releases/download/v1.0.1/yarn-v1.0.1.tar.gz
+tar zvxf yarn-v1.0.1.tar.gz
+export PATH=$PATH:/opt/yarn-v1.0.1/bin
 ```
 
 * Install `grunt`
