@@ -1,19 +1,16 @@
 # Building C MongoDB Driver
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.6.3 on IBM z Systems for following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build C MongoDB Driver version 1.8.0 on Linux on IBM Z for following distributions:
+*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10)
+*	Ubuntu (16.04, 16.10, 17.04)
 
 _**General Notes:**_ 	
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _Where the instructions refer to 'vi' you may, of course, use an editor of your choice._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
-
-* _Version 1.6.x refers to the current stable version of 1.6 branch releases. At the time of creating these build instructions, it was 1.6.3._
 
 ## Step 1: Building and Installing MongoDB C Driver
 
@@ -21,40 +18,33 @@ _**General Notes:**_
   
   * RHEL 6.9
   ```
-  sudo yum install -y autoconf automake gcc libtool make tar which wget
+  sudo yum install -y autoconf automake gcc-c++ libtool make tar which wget
   ```
   
-  * RHEL (7.1, 7.2, 7.3)
+  * RHEL (7.1, 7.2, 7.3, 7.4)
   ```
-  sudo yum install -y autoconf automake gcc libtool make which wget
+  sudo yum install -y autoconf automake gcc-c++ libtool make which wget
   ```
  
-  * SLES 11 SP4
+  * SLES (11 SP4, 12, 12 SP1, 12 SP2)
   ```
-  sudo zypper install -y autoconf automake gcc libtool make pkg-config tar wget
-  ```
-
-  * SLES (12, 12 SP1, 12 SP2)  
-  ```
-  sudo zypper install -y autoconf automake gcc libtool make wget
+  sudo zypper install -y autoconf automake gcc-c++ libtool make pkg-config tar wget
   ```
     
-  * Ubuntu (16.04, 16.10)  
+  * Ubuntu (16.04, 16.10, 17.04)  
   ```
   sudo apt-get update
-  sudo apt-get install autoconf automake gcc libtool make wget pkg-config
+  sudo apt-get install -y autoconf automake gcc libtool make wget pkg-config
   ```
- 
-  You may already have these packages installed - just install any that are missing.
-  
+   
   
 #### 1.2) Download and configure the C Driver
    
   ```
     cd /<source_root>/
-	wget -O mongo-c-driver-1.6.x.tar.gz  https://github.com/mongodb/mongo-c-driver/releases/download/1.6.x/mongo-c-driver-1.6.x.tar.gz
-	tar xzf mongo-c-driver-1.6.x.tar.gz
-	cd mongo-c-driver-1.6.x
+	wget -O mongo-c-driver-1.8.0.tar.gz  https://github.com/mongodb/mongo-c-driver/releases/download/1.8.0/mongo-c-driver-1.8.0.tar.gz
+	tar xzf mongo-c-driver-1.8.0.tar.gz
+	cd mongo-c-driver-1.8.0
 	./configure
   ```
 
@@ -70,7 +60,7 @@ The example code section given below is used to perform a basic test to ensure t
 
 #### 2.1) Prerequisites
 
-  The MongoDB Driver obviously needs access to a running MongoDB server, either on your local server or a remote system. The following commands are an example of how to start up a MongoDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
+  The MongoDB Driver needs access to a running MongoDB server, either on your local server or a remote system. The following commands are an example of how to start a MongoDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
 
   ```
   mongod > /tmp/mongodb.log &
@@ -130,7 +120,7 @@ The example code section given below is used to perform a basic test to ensure t
       BSON_APPEND_UTF8 (doc, "company", "IBM");
       BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
       BSON_APPEND_UTF8 (doc, "language", "C");
-      BSON_APPEND_UTF8 (doc, "version", "1.6.3-dev");
+      BSON_APPEND_UTF8 (doc, "version", "1.8.0-dev");
 
       if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
           printf ("%s\n", error.message);
@@ -181,7 +171,7 @@ The example code section given below is used to perform a basic test to ensure t
   Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
   ```
-    { "_id" : { "$oid" : "55f84c94646895004533b171" }, "company" : "IBM", "project" : "zLinux", "driver" : "C", "version" : "1.6.3" }
+    { "_id" : { "$oid" : "55f84c94646895004533b171" }, "company" : "IBM", "project" : "zLinux", "driver" : "C", "version" : "1.8.0" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b172" }, "row" : "0" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b173" }, "row" : "1" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b174" }, "row" : "2" }
