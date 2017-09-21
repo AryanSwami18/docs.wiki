@@ -1,6 +1,6 @@
 # Building OpenResty 
 
-The instructions provided below specify the steps to build OpenResty 1.11.2.4 on Linux on IBM Z for following distibutions:
+The instructions provided below specify the steps to build OpenResty 1.11.2.4 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10, 17.04) 
@@ -168,7 +168,10 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
 ### Step 4: Build and install OpenResty 
   ```bash
   cd /<source_root>/openresty    
-  make	
+  make
+  ```
+   _**Note:** If `make` fails with the error `POD document had syntax errors at /usr/bin/pod2text.` , ignore the `ngx_http_api_module` by executing `rm -f /<source_root>/openresty/work/nginx.org/xml/en/docs/http/ngx_http_api_module.xml ` , `rm -f /<source_root>/openresty/work/nginx.org/ngx_http_api_module.pod` and run `make` again. This issue has been fixed in the master branch._
+  ```bash	
   rm -rf /<source_root>/openresty/openresty-1.11.2.4/bundle/LuaJIT-2.1-20170405/
   cp -r /<source_root>/LuaJIT /<source_root>/openresty/openresty-1.11.2.4/bundle/LuaJIT-2.1-20170405/
   cd /<source_root>/openresty/openresty-1.11.2.4
@@ -322,6 +325,12 @@ _**Notes:**_
   export PERL5LIB=/<source_root>/openresty         # For Ubuntu 17.04 only
   cd /<source_root>/openresty
   make test
+  ```
+
+### Step 9: Verify Openresty version 
+  ```bash
+  export PATH=/usr/local/openresty/bin:$PATH
+  resty -V  
   ```
 
 ### References
