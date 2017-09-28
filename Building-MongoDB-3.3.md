@@ -57,10 +57,10 @@ _**General Notes:**_
 1.3) Install Scons
 * RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2
 
-   Building MongoDB requires SCons-2.3.5.1. Download from [SCons project page](http://superb-sea2.dl.sourceforge.net/project/scons/scons/2.3.5/scons-2.3.5-1.noarch.rpm) and install it like this:
+   Building MongoDB requires SCons-2.3.5.1. Download from [SCons project page](https://sourceforge.net/projects/scons/files/scons/2.3.5/scons-2.3.5-1.noarch.rpm) and install it like this:
   ```
   cd /<source_root>/
-  wget http://superb-sea2.dl.sourceforge.net/project/scons/scons/2.3.5/scons-2.3.5-1.noarch.rpm
+  wget https://sourceforge.net/projects/scons/files/scons/2.3.5/scons-2.3.5-1.noarch.rpm
   sudo rpm -i scons-2.3.5-1.noarch.rpm
   ```
   
