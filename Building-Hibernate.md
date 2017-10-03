@@ -1,6 +1,6 @@
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate 5.2.10 on the IBM z Systems for the following distributions:
+The instructions provided below specify the steps to build Hibernate 5.2.10 on the Linux on IBM Z for the following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -108,19 +108,19 @@ _**Note:** If  `hibernate-core:test` module  fails due to memory issues, edit th
 
 ```diff
 +++ b/build.gradle
-@@ -229,10 +229,10 @@ subprojects { subProject ->
-                task.jvmArgs += [
-                                '-XX:+HeapDumpOnOutOfMemoryError',
-                                "-XX:HeapDumpPath=${project.file( "${project.buildDir}/OOM-dump.hprof" ).absolutePath}",
--                               '-XX:MetaspaceSize=512M'
-+                               '-XX:MetaspaceSize=1024M'
-                ]
-
--               task.maxHeapSize = '2G'
-+               task.maxHeapSize = '10G'
-
-                task.systemProperties['hibernate.test.validatefailureexpected'] = true
-                task.systemProperties += System.properties.findAll { it.key.startsWith( "hibernate.") }
+@@ -233,10 +233,10 @@ subprojects { subProject ->
+ 		task.jvmArgs += [
+ 				'-XX:+HeapDumpOnOutOfMemoryError',
+ 				"-XX:HeapDumpPath=${project.file( "${project.buildDir}/OOM-dump.hprof" ).absolutePath}",
+-				'-XX:MetaspaceSize=512M'
++				'-XX:MetaspaceSize=1024M'
+ 		]
+ 
+-		task.maxHeapSize = '2G'
++		task.maxHeapSize = '10G'
+ 
+ 		task.systemProperties['hibernate.test.validatefailureexpected'] = true
+ 		task.systemProperties += System.properties.findAll { it.key.startsWith( "hibernate.") }
 ```
 	
 
@@ -129,7 +129,7 @@ _**Note:** Following faliures are observed in hibernate-core module when built w
   * testSetLockModeDifferentFromNONELogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue and testSetLockModeNONEDoNotLogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue from CriteriaLockingTest module
   * testQuerySetLockModeNONEDoNotLogAWarnMessageWhenTheDialectUseFollowOnLockingIsTrue from LockNoneWarmingTest module
   * testMessageException from PostgreSQL81DialectTestCase module
-  * 43 test cases due to `mokito` exceptions.
+  * 43 test cases due to `mockito` exceptions.
   
 The above failures are also observed on Intel x86 and can be ignored.
 
