@@ -107,7 +107,7 @@ Then the binary `grafana-server` and `grafana-cli` will be put at `$GOPATH/src/g
 	  Install  `gperf` from rpm as follows
 
    	  ```
-   	  wget ftp://fr2.rpmfind.net/linux/fedora-secondary/releases/23/Everything/s390x/os/Packages/g/gperf-3.0.4-11.fc23.s390x.rpm
+   	  wget http://archives.fedoraproject.org/pub/archive/fedora-secondary/releases/23/Everything/s390x/os/Packages/g/gperf-3.0.4-11.fc23.s390x.rpm
    	  rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
    	  ```
 
