@@ -6,8 +6,8 @@ Below versions of Go are available in respective distributions at the time of th
 * Ubuntu 16.10 has `1.7.1`
 * Ubuntu 17.04 has `1.8.1`
 
-The instructions provided below specify the steps to install Go version 1.8.3 on Linux on IBM Z for following distributions:
-*    RHEL 6.9
+The instructions provided below specify the steps to install Go version 1.9 on Linux on IBM Z for following distributions:
+*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *    Ubuntu (16.04, 16.10, 17.04)
  
@@ -19,7 +19,7 @@ _**General Notes:**_
 ## Step 1: Installing Go 
 #### 1.1) Install dependencies  
 
-   * RHEL 6.9 
+   * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 
       ```  
         sudo yum install tar wget gcc
@@ -35,14 +35,14 @@ _**General Notes:**_
         sudo apt-get update
         sudo apt-get install wget tar gcc
       ```
-#### 1.2) To install Go 1.8.3 for everyone's use on a system
+#### 1.2) To install Go 1.9 for everyone's use on a system
 
 In a directory of your choice:
    ```
 cd /<source_root>/
-wget https://storage.googleapis.com/golang/go1.8.3.linux-s390x.tar.gz
-chmod ugo+r go1.8.3.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.8.3.linux-s390x.tar.gz
+wget https://storage.googleapis.com/golang/go1.9.linux-s390x.tar.gz
+chmod ugo+r go1.9.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.9.linux-s390x.tar.gz
    ```
 Add ``/usr/local/go/bin`` to the ``PATH`` environment variable. You can do this system-wide by adding this line to /etc/profile:
 
@@ -58,18 +58,17 @@ sudo ln gcc s390x-linux-gnu-gcc
    ```
 This step is not necessary on Ubuntu as the link is already created.
 
-#### 1.3) To install Go 1.8.3 for your private use
+#### 1.3) To install Go 1.9 for your private use
 
-In a directory of your choice, for example $HOME:
    ```
 cd /<source_root>/
-wget https://storage.googleapis.com/golang/go1.8.3.linux-s390x.tar.gz
-tar -xzf go1.8.3.linux-s390x.tar.gz
+wget https://storage.googleapis.com/golang/go1.9.linux-s390x.tar.gz
+tar -xzf go1.9.linux-s390x.tar.gz
    ```
-Add ``$HOME/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile file:
+Add ``/<source_root>/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile file:
 
    ```
-export PATH=$PATH:$HOME/go/bin
+export PATH=$PATH:/<source_root>/go/bin
    ```
 
 Redirect the ``GOROOT`` environment variable to ``/<source_root>/go`` from ``/usr/local/go`` by doing this:
@@ -87,7 +86,7 @@ export CC=gcc
 ## Step 2: Testing (Optional)
 #### 2.1)  Command `go version` should output
 
-    go version go1.8.3 linux/s390x
+    go version go1.9 linux/s390x
 
 ### References:
 https://golang.org/
