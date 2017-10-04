@@ -1,7 +1,7 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.7.4 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Joomla version 3.7.5 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 16.10, 17.04)
 
@@ -17,7 +17,7 @@ _**General Notes:**_
   sudo yum install httpd mysql mysql-server wget libjpeg-devel libpng-devel unzip tar gcc gcc-c++ make cmake httpd-devel libxml2 libxml2-devel
   ```
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
   ```
   sudo yum install wget httpd httpd-devel.s390x mariadb mariadb-server unzip tar make libxml2 libxml2-devel libpng libpng-devel gcc-c++
   ```
@@ -38,7 +38,7 @@ _**General Notes:**_
   sudo apt-get install mysql-server wget apache2 php7.0 php7.0-mysql php7.0-mcrypt libapache2-mod-php7.0 libapache2-mod-perl2  php7.0-cli php7.0-common php7.0-curl php7.0-dev unzip curl
   ```
 
-#### 1.2) Build and Install libmcrypt (For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
+#### 1.2) Build and Install libmcrypt (For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
 ```bash
 cd /<source_root>/
 wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz
@@ -49,7 +49,7 @@ make
 sudo make install
 ```
 
-#### 1.3) Build and Install PHP (For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
+#### 1.3) Build and Install PHP (For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
 
 * Download PHP source code
   ```bash
@@ -65,7 +65,7 @@ sudo make install
     ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/sbin/apxs
     ```
 
-  * RHEL (7.1, 7.2, 7.3)
+  * RHEL (7.1, 7.2, 7.3, 7.4)
     ```bash
     cd /<source_root>/php-5.6.8
     ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/bin/apxs
@@ -83,14 +83,14 @@ sudo make install
   make  
   sudo make install
   export PATH=/usr/local/php/bin/:$PATH       
-  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar #(RHEL 7.1, 7.2, 7.3)
+  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar #(RHEL 7.1, 7.2, 7.3, 7.4)
   ```
 
 #### 1.4) Make Changes in the configuration files
 
 _(You should be root to do the below changes.)_
 
-* RHEL (6.9, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
   * `/etc/httpd/conf/httpd.conf`
      ```diff
      @@ -117,7 +116,7 @@ 
@@ -208,13 +208,13 @@ _(You should be root to do the below changes.)_
 
 #### 2.1) Download and install Joomla
 
-* RHEL (6.9, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10, 17.04)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 16.10, 17.04)
   ```bash
   cd /var/www/html
   sudo mkdir Joomla
   cd Joomla  
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.7.4/Joomla_3.7.4-Stable-Full_Package.zip
-  sudo unzip Joomla_3.7.4-Stable-Full_Package.zip  
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.7.5/Joomla_3.7.5-Stable-Full_Package.zip
+  sudo unzip Joomla_3.7.5-Stable-Full_Package.zip  
   sudo chmod a+w /var/www/html/Joomla/
   ```
 
@@ -223,8 +223,8 @@ _(You should be root to do the below changes.)_
   cd /srv/www/htdocs
   sudo mkdir Joomla
   cd Joomla
-  sudo wget -O Joomla_3.7.4-Stable-Full_Package.zip  https://github.com/joomla/joomla-cms/releases/download/3.7.4/Joomla_3.7.4-Stable-Full_Package.zip
-  sudo unzip Joomla_3.7.4-Stable-Full_Package.zip
+  sudo wget -O Joomla_3.7.5-Stable-Full_Package.zip https://github.com/joomla/joomla-cms/releases/download/3.7.5/Joomla_3.7.5-Stable-Full_Package.zip
+  sudo unzip Joomla_3.7.5-Stable-Full_Package.zip
   sudo chmod a+w /srv/www/htdocs/Joomla/
   ```
 
@@ -237,14 +237,14 @@ sudo mv installation/configuration.php-dist installation/configuration.php
 
 * Initialize MySQL server 
   ```bash
-  sudo /usr/bin/mysql_install_db --user=mysql                                    #(For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
+  sudo /usr/bin/mysql_install_db --user=mysql                                    #(For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
   sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data  #(For Ubuntu (16.04, 16.10, 17.04))
   ```
 
 * Start MySQL server
   ```bash
   sudo mkdir -p /var/log/mysql              #(For SLES (11 SP4, 12))
-  sudo /usr/bin/mysqld_safe --user=mysql &  #(For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
+  sudo /usr/bin/mysqld_safe --user=mysql &  #(For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2))
   sudo service mysql start                  #(For Ubuntu (16.04, 16.10, 17.04))
   ```
 
@@ -257,12 +257,12 @@ sudo mv installation/configuration.php-dist installation/configuration.php
 
 * Start Apache http server
   ```bash
-  sudo /usr/sbin/httpd -D BACKGROUND   #(For RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2))
+  sudo /usr/sbin/httpd -D BACKGROUND   #(For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2))
   sudo /usr/sbin/httpd2 -D BACKGROUND  #(For SLES (11 SP4, 12))
   sudo /usr/sbin/apachectl -k start    #(For Ubuntu (16.04, 16.10, 17.04))
   ```
 
-#### 2.4) Access the Joomla 3.7.4
+#### 2.4) Access the Joomla 3.7.5
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/installation/index.php        
@@ -282,7 +282,7 @@ Remove the ` /<source_root>/` directory to tidy up
 
 ```shell
 sudo rm -rf /<source_root>/
-sudo rm /<http_build_location>/Joomla_3.7.4-Stable-Full_Package.zip
+sudo rm /<http_build_location>/Joomla_3.7.5-Stable-Full_Package.zip
 ```
  
 ## References:  
