@@ -1,6 +1,6 @@
 # Building V8 5.9
 
-The instructions provided below specify the steps to build V8 JavaScript engine version 5.9 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build V8 JavaScript engine version 5.9 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2)
 *	Ubuntu (16.04, 16.10, 17.04)
@@ -54,6 +54,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
   export PATH=$(pwd)/depot_tools:$PATH
+  export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
   ``` 
 
 #### 1.4) Install OpenSSL 1.0.2 **(For SLES 11 SP4  only)** 
@@ -254,7 +255,15 @@ _**Note:** The gcc version available on the RHEL 6.9 and SLES 11 SP4 package rep
 	
 ## Step 2: Building and Installing V8
 
-#### 2.1) Obtain the V8 source code
+#### 2.1) Download cacert file **(For SLES11 SP4 only)**  
+
+  ```shell
+  wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+  perl mk-ca-bundle.pl -k
+  export SSL_CERT_FILE=/<src_root>/v8/ca-bundle.crt
+  ```
+
+#### 2.2) Obtain the V8 source code
 
   ```shell
   cd /<source_root>/
@@ -267,19 +276,12 @@ _**Note:** (For SLES 11 SP4 Only) If you get the below error while running 'fetc
   ```
   Error: Command 'download_from_google_storage --no_resume --platform=linux* --no_auth --bucket chromium-clang-format -s v8/buildtools/linux64/clang-format.sha1'
   ```
-#### 2.2) Select the version to be built
+#### 2.3) Select the version to be built
 
   ```shell
   git checkout 5.9.223
   ```
  
-#### 2.3) Download cacert file **(For SLES11 SP4 only)**  
-
-  ```shell
-  wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
-  perl mk-ca-bundle.pl -k
-  export SSL_CERT_FILE=/<src_root>/v8/ca-bundle.crt
-  ```
 
 #### 2.4) Fetch source code for dependent libraries
 
