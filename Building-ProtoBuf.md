@@ -2,14 +2,14 @@
 
 Below versions of Protobuf are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.1, 7.2,7.3) has `2.5.0`
+*    RHEL (7.1, 7.2,7.3, 7.4) has `2.5.0`
 *    SLES 12-SP2 has `2.6.1`
 *    Ubuntu 16.04 has `2.6.1`
 *    Ubuntu (16.10, 17.04) has `3.0.0`
 
-The instructions provided below specify the steps to build Google Protobuf v3.4.0 on Linux on IBM Z  for
+The instructions provided below specify the steps to build Google Protobuf v3.4.1 on Linux on IBM Z  for
 
-* RHEL (6.9, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10. 17.04) 
 
@@ -18,7 +18,7 @@ _**General notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.  
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
-## Step 1: Building Protobuf 3.4.0
+## Step 1: Building Protobuf 3.4.1
 
 #### 1.1) Install the build time dependencies
 
@@ -28,7 +28,7 @@ _**General notes:**_
    sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel bison binutils-devel
   ```
 
-  * RHEL (7.1, 7.2, 7.3)
+  * RHEL (7.1, 7.2, 7.3, 7.4)
   ```shell
   sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel 
   ```
@@ -92,7 +92,7 @@ You may already have these packages installed - just install any missing.
   cd /<source_root>/
   git clone https://github.com/google/protobuf.git
   cd protobuf
-  git checkout v3.4.0
+  git checkout v3.4.1
   ```
 
 #### 1.4) Generate and then run the configuration
@@ -117,7 +117,7 @@ You may already have these packages installed - just install any missing.
   export LD_LIBRARY_PATH=/usr/local/lib
   protoc --version
   ```
-  _**Note:** Protobuf should report version `libproto 3.4.0`_
+  _**Note:** Although the tag used is 3.4.1, the Protobuf compiler version is 3.4.0.Hence, it should report version `libproto 3.4.0`_
 
 ## References:
   https://developers.google.com/protocol-buffers/  
