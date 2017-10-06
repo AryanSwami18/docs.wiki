@@ -38,7 +38,7 @@ _**General Notes:**_
 *    SLES 11-SP4 
     
      ```shell
-     sudo zypper install tar pkg-config autoconf automake git-core gcc make libtool libxslt-devel awk
+     sudo zypper install tar pkg-config autoconf automake git-core gcc make libtool libxslt-devel awk wget python-devel 
      ```
 
 *   SLES (12, 12-SP1, 12-SP2)
