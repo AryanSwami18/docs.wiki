@@ -81,9 +81,10 @@ The instructions provided below specify the steps to build Apache ActiveMQ versi
   cd activemq
   mvn clean install -Dmaven.test.skip=true
   ```
+_**Note:** This step creates apache-activemq-5.15.0-bin.tar.gz tar file in a local repository which is set to ~/.m2 by default._
 
 #### 1.6) Retrieve Apache ActiveMQ from repository
-  Maven install from Step 3 created a tar file in a local repository which is set to ~/.m2 by default.
+
   ```
   cd /<source_root>/
   tar -xzf ~/.m2/repository/org/apache/activemq/apache-activemq/5.15.0/apache-activemq-5.15.0-bin.tar.gz
@@ -103,7 +104,7 @@ _**Note:** Few test cases are observed failing due to timeout. Those can be solv
 #### 2.2) Verify Apache ActiveMQ is starting correctly
 * Start ApacheMQ
     ```
-    cd /<source_root>/activemq/apache-activemq-5.15.0/bin
+     cd /<source_root>/apache-activemq-5.15.0/bin
     ./activemq start
     ```
   
