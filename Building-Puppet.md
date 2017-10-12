@@ -4,14 +4,13 @@ Below versions of Puppet are available in respective distributions at the time o
 
 * SLES 11-SP4 has  `2.7.26`
 * Ubuntu 16.04 has `3.8.5`
-* Ubuntu 16.10 has `4.5.2`
 * Ubuntu 17.04 has `4.8.2`
  
 
-The instructions provided below specify the steps to build Puppet 5.1.0 on Linux on IBM Z for the following distributions
+The instructions provided below specify the steps to build Puppet 5.2.0 on Linux on IBM Z for the following distributions
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04)
 
 _**General Notes:**_  
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -41,7 +40,7 @@ _**General Notes:**_
        sudo make install
        ```
 	
-  * Ubuntu (16.04, 16.10, 17.04)
+  * Ubuntu (16.04, 17.04)
     ````
     sudo apt-get update
     sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales ruby ruby-dev
@@ -99,7 +98,7 @@ _**General Notes:**_
     cd /<source_root>/
     sudo -E /usr/local/bin/gem install bundler rake-compiler	
     ````
- * Ubuntu (16.04, 16.10, 17.04)
+ * Ubuntu (16.04, 17.04)
     ````
     cd /<source_root>/
     sudo /usr/bin/gem install bundler rake-compiler	
@@ -109,19 +108,19 @@ _**General Notes:**_
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.1.0
+    sudo /usr/local/bin/gem install puppet -v 5.2.0
 ````
 
 * SLES 11 SP4
 ````
     cd /<source_root>/
-    sudo -E /usr/local/bin/gem install puppet -v 5.1.0
+    sudo -E /usr/local/bin/gem install puppet -v 5.2.0
 ````
 
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04)
 ````
     cd /<source_root>/
-    sudo /usr/bin/gem install puppet -v 5.1.0
+    sudo /usr/bin/gem install puppet -v 5.2.0
 ````
 
 #### 1.7) Locate the  $confdir  by command  
@@ -198,7 +197,7 @@ The output gives the directory. If such directory does not exist, create one.
        sudo make install
        ```
 	
-  * Ubuntu (16.04, 16.10, 17.04)  
+  * Ubuntu (16.04, 17.04)  
     ````
 	sudo apt-get update
 	sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales ruby ruby-dev
@@ -255,7 +254,7 @@ The output gives the directory. If such directory does not exist, create one.
     cd /<source_root>/
     sudo -E /usr/local/bin/gem install bundler rake-compiler	
     ````
- * Ubuntu (16.04, 16.10, 17.04)
+ * Ubuntu (16.04, 17.04)
     ````
     cd /<source_root>/
     sudo /usr/bin/gem install bundler rake-compiler	
@@ -265,19 +264,19 @@ The output gives the directory. If such directory does not exist, create one.
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.1.0
+    sudo /usr/local/bin/gem install puppet -v 5.2.0
 ````
 
 * SLES 11 SP4
 ````
     cd /<source_root>/
-    sudo -E /usr/local/bin/gem install puppet -v 5.1.0
+    sudo -E /usr/local/bin/gem install puppet -v 5.2.0
 ````
 
 * Ubuntu (16.04, 16.10, 17.04)
 ````
     cd /<source_root>/
-    sudo /usr/bin/gem install puppet -v 5.1.0
+    sudo /usr/bin/gem install puppet -v 5.2.0
 ````
 
 #### 2.7) Locate the  $confdir  by command    
@@ -355,7 +354,7 @@ For testing, run the tests from the source code on Master machine.
     cd /home/puppet
     git clone git://github.com/puppetlabs/puppet
     cd puppet
-    git checkout 5.1.0
+    git checkout 5.2.0
     export SSL_CERT_FILE=/<src_root>/ca-bundle.crt        # (For SLES 11 SP4 only)
     bundle install --path .bundle/gems/
 ````
@@ -403,7 +402,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 
 * Run the shell script
  
-    * Ubuntu (16.04, 16.10, 17.04)
+    * Ubuntu (16.04, 17.04)
     ```
     locale-gen "en_US.UTF-8"
 	export LC_ALL="en_US.UTF8"
