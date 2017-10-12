@@ -1,15 +1,14 @@
 ## Building Zabbix server
 
-Below versions of Zabbix server are available in respective distributions at the time of this recipe creation:
+Below versions of Zabbix server are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `1:2.4.7+dfsg-2ubuntu2.1`
-*    Ubuntu 16.10 has `1:3.0.4+dfsg-1`
 *    Ubuntu 17.04 has `1:3.0.7+dfsg-1`
 
-The instructions provided below specify the steps to build Zabbix server version 3.2.7 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Zabbix server version 3.4.2 on Linux on IBM Z for following distributions:
+*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*    Ubuntu (16.04, 16.10, 17.04)
+*    Ubuntu (16.04, 17.04)
  
 _**General Notes:**_                  
 
@@ -22,31 +21,31 @@ _**General Notes:**_
  * RHEL 6.9
 
    ```shell
-    sudo yum install -y tar wget curl vim gcc  pcre pcre-devel make net-snmp  net-snmp-devel httpd-devel mysql mysql-server mysql-devel mysql-libs git httpd libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel
+    sudo yum install -y tar wget curl vim gcc  pcre pcre-devel make net-snmp  net-snmp-devel httpd-devel mysql mysql-server mysql-devel mysql-libs git httpd libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel libevent-devel pcre-devel
    ```
     
- * RHEL (7.1, 7.2, 7.3)
+ * RHEL (7.1, 7.2, 7.3, 7.4)
   
    ```shell
-    sudo yum install -y httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mariadb-devel php-mysql mariadb-libs git httpd php php-mysql libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap
+    sudo yum install -y httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mariadb-devel php-mysql mariadb-libs git httpd php php-mysql libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap libevent-devel pcre-devel
    ```
  * SLES 11 SP4
  
    ```shell
-    sudo zypper install -y tar wget curl vim gcc make net-snmp net-snmp-devel mysql git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmysqlclient-devel
+    sudo zypper install -y tar wget curl vim gcc make net-snmp net-snmp-devel mysql git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmysqlclient-devel libevent-devel pcre-devel
    ```
 
  * SLES (12, 12 SP1, 12 SP2)
 
    ```shell
-    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap
+    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap libevent-devel pcre-devel
    ```
       
- * Ubuntu (16.04, 16.10, 17.04) 
+ * Ubuntu (16.04, 17.04) 
   
    ```shell
     sudo apt-get update 
-    sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.0-xml php7.0-gd php-bcmath php-mbstring php7.0-ldap
+    sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.0-xml php7.0-gd php-bcmath php-mbstring php7.0-ldap libevent-dev libpcre3-dev
    ``` 
 
 
@@ -98,7 +97,7 @@ _**General Notes:**_
        + </Directory>
        ```
 
- * RHEL (7.1, 7.2, 7.3)
+ * RHEL (7.1, 7.2, 7.3, 7.4)
  
      * `/etc/httpd/conf/httpd.conf`  
 
@@ -195,7 +194,7 @@ _**General Notes:**_
        + LoadModule php5_module /usr/lib64/apache2/mod_php5.so
        ```
 
- * Ubuntu (16.04, 16.10, 17.04)
+ * Ubuntu (16.04, 17.04)
 
      * `/etc/apache2/apache2.conf` 
 
@@ -219,14 +218,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.7/zabbix-3.2.7.tar.gz/download -O zabbix-3.2.7.tar.gz
-	  tar -xvf zabbix-3.2.7.tar.gz 
+      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.2/zabbix-3.4.2.tar.gz/download -O zabbix-3.4.2.tar.gz
+	  tar -xvf zabbix-3.4.2.tar.gz 
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.2.7
+    cd /<source_root>/zabbix-3.4.2
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -241,10 +240,10 @@ _**General Notes:**_
 
 *  Installing Zabbix web interface
       
-    * RHEL (6.9, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10, 17.04)
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 17.04)
        
         ```shell
-        cd /<source_root>/zabbix-3.2.7/frontends/php/
+        cd /<source_root>/zabbix-3.4.2/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -254,7 +253,7 @@ _**General Notes:**_
     * SLES (11 SP4, 12, 12 SP1, 12 SP2)
        
         ```shell
-        cd /<source_root>/zabbix-3.2.7/frontends/php/
+        cd /<source_root>/zabbix-3.4.2/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -266,7 +265,7 @@ _**General Notes:**_
 
 *  Start httpd server 
 
-    * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2)
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2)
 
       ```shell    
       sudo /usr/sbin/httpd -D BACKGROUND  
@@ -277,7 +276,7 @@ _**General Notes:**_
       sudo /usr/sbin/httpd2 -D BACKGROUND 
       ```
 
-    * Ubuntu (16.04, 16.10, 17.04)
+    * Ubuntu (16.04, 17.04)
 
       ```shell
       sudo service apache2 start          
@@ -296,7 +295,7 @@ _**General Notes:**_
      ```
       
    ```shell
-    cd /<source_root>/zabbix-3.2.7/database/mysql
+    cd /<source_root>/zabbix-3.4.2/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -304,7 +303,7 @@ _**General Notes:**_
 
 ## Step 5: Change php.ini file
 
- * Ubuntu (16.04, 16.10, 17.04)
+ * Ubuntu (16.04, 17.04)
 
      * `/etc/php/7.0/apache2/php.ini` 
 
@@ -347,7 +346,7 @@ _**General Notes:**_
         ;date.default_latitude = 31.7667
        ```
 
- * RHEL (7.1, 7.2, 7.3)
+ * RHEL (7.1, 7.2, 7.3, 7.4)
 
      * `/etc/php.ini`
 
@@ -493,7 +492,7 @@ _**General Notes:**_
      zabbix_server
     ```
  
-    * RHEL (6.9, 7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2)   
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2)   
    
       ```shell
        sudo httpd -k restart           
@@ -505,7 +504,7 @@ _**General Notes:**_
        sudo httpd2 -k restart        
       ```
 
-    * Ubuntu (16.04, 16.10, 17.04)
+    * Ubuntu (16.04, 17.04)
      
       ```shell
        sudo service apache2 restart  
