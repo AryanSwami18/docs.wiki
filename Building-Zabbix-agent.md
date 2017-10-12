@@ -3,13 +3,12 @@
 Below versions of Zabbix agent are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `1:2.4.7+dfsg-2ubuntu2.1`
-*    Ubuntu 16.10 has `1:3.0.4+dfsg-1`
 *    Ubuntu 17.04 has `1:3.0.7+dfsg-1`
 
-The instructions provided below specify the steps to build Zabbix agent version 3.2.7 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Zabbix agent version 3.4.2 on Linux on IBM Z for following distributions:
+*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*    Ubuntu (16.04, 16.10, 17.04)
+*    Ubuntu (16.04, 17.04)
  
 
 _**General Notes:**_ 	 
@@ -22,22 +21,22 @@ _**General Notes:**_
 ## Step 1: Install dependencies  
 
 
-* RHEL (6.9, 7.1, 7.2, 7.3) 
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) 
   ```shell
-  sudo yum install tar wget make gcc     
+  sudo yum install tar wget make gcc pcre-devel    
   ``` 
 
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
  
   ```shell   
-  sudo zypper install tar wget make gcc awk  
+  sudo zypper install tar wget make gcc awk pcre-devel  
   ```    
  
-* Ubuntu (16.04, 16.10, 17.04)      
+* Ubuntu (16.04, 17.04)      
 
   ```shell
   sudo apt-get update
-  sudo apt-get install tar wget make gcc
+  sudo apt-get install tar wget make gcc libpcre3-dev
   ```  
 
 ## Step 2: Download and install Zabbix agent  
@@ -46,14 +45,14 @@ _**General Notes:**_
 
     ```shell
      cd /<source_root>/
-     wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.7/zabbix-3.2.7.tar.gz/download -O zabbix-3.2.7.tar.gz
-	 tar -xvf zabbix-3.2.7.tar.gz
+     wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.2/zabbix-3.4.2.tar.gz/download -O zabbix-3.4.2.tar.gz
+	 tar -xvf zabbix-3.4.2.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```shell
-     cd /<source_root>/zabbix-3.2.7
+     cd /<source_root>/zabbix-3.4.2
      ./configure --enable-agent
      make
      sudo make install
