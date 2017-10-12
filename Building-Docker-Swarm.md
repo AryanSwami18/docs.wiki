@@ -25,7 +25,7 @@ _**General Notes:**_
 * Ubuntu (16.04, 16.10, 17.04)
    ```shell
     sudo apt-get update
-    sudo apt-get install git golang tar wget
+    sudo apt-get install git tar wget
    ```
 
 * #### Other dependencies  
