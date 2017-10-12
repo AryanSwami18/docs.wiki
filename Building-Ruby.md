@@ -8,12 +8,12 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    SLES 12 has `2.1-1.6`
 *    SLES (12 SP1, 12 SP2) has `2.1.2-12.3`
 *    SLES 11 SP4 has `1.8.7p357`
-*    Ubuntu (16.04, 16.10) has `2.3.1p112`
+*    Ubuntu (16.04) has `2.3.1p112`
 
-The instructions provided below specify the steps to build Ruby version 2.4.1 on IBM z Systems for following distributions:
-*    RHEL (6.9, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Ruby version 2.4.2 on Linux on IBM Z following distributions:
+*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*    Ubuntu (16.04, 16.10)
+*    Ubuntu (16.04, 17.04)
  
 
 
@@ -33,7 +33,7 @@ _**General Notes:**_
   ```
 
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
     
   ```sh
   sudo yum install bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
@@ -49,28 +49,28 @@ _**General Notes:**_
   ```
   sudo zypper install bison flex libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make awk wget tar bzip2 subversion
   ```
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 17.04)
 
   ```
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
   ``` 
 	
-### 2. Download Ruby 2.4.1 source code 
+### 2. Download Ruby 2.4.2 source code 
 
  ```sh
  cd /<source_root>/
- wget http://cache.ruby-lang.org/pub/ruby/ruby-2.4.1.tar.gz
- tar zxf ruby-2.4.1.tar.gz
- cd ruby-2.4.1
+ wget http://cache.ruby-lang.org/pub/ruby/ruby-2.4.2.tar.gz
+ tar zxf ruby-2.4.2.tar.gz
+ cd ruby-2.4.2
  ```
 
-### 3. Configure and build Ruby 2.4.1
+### 3. Configure and build Ruby 2.4.2
  ```sh
  ./configure
  make
  ```
 
-### 4. Install Ruby 2.4.1
+### 4. Install Ruby 2.4.2
  ```sh
  sudo -E make install
  ```
@@ -83,7 +83,7 @@ _**General Notes:**_
    _**Note:** The tests should not report any failures_
 
 
-### 6. Verify Ruby 2.4.1
+### 6. Verify Ruby 2.4.2
  ```
  ruby -v
  gem env
