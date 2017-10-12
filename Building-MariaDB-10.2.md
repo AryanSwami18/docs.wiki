@@ -4,6 +4,7 @@ Below versions of MariaDB are available in respective distributions at the time 
 
 *    RHEL   7.1           has `5.5.47`
 *    RHEL   7.2,7.3       has `5.5.52`
+*    RHEL   7.4           has `5.5.56`
 *    SLES   12            has `10.0.25-20.6.1`
 *    SLES   12 SP1,12 SP2 has `10.0.28-17.2`
 *    Ubuntu 16.04         has `10.0.31`
@@ -11,7 +12,7 @@ Below versions of MariaDB are available in respective distributions at the time 
 
 
 The instructions provided below specify the steps to build MariaDB v10.2.9 on Linux on IBM Z for the following distributions:
-* RHEL (6.9,7.1,7.2,7.3)
+* RHEL (6.9,7.1,7.2,7.3,7.4)
 * SLES (11 SP4,12,12 SP1,12 SP2) 
 * Ubuntu (16.04,17.04)
 
@@ -22,7 +23,7 @@ _**General Notes:**_
 
 ### Section 1: Install following dependencies
 
-*   RHEL (6.9,7.1,7.2,7.3)
+*   RHEL (6.9,7.1,7.2,7.3,7.4)
     ```
     sudo yum install -y git wget cmake gcc gcc-c++ make ncurses-devel bison tar boost-devel check-devel openssl-devel perl-CPAN 'perl(Test::More)'
     ```
@@ -90,7 +91,7 @@ _**General Notes:**_
       wget https://github.com/MariaDB/server/archive/mariadb-10.2.9.tar.gz
       tar xzf mariadb-10.2.9.tar.gz
    ```
-_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.7` to extract the tar.gz file_
+_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.9` to extract the tar.gz file_
 
 **3.2** Get MariaDB Connector/C source into `libmariadb` folder 
    ```
@@ -112,7 +113,7 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.7` to extract th
    ```
 
 **3.4** Build and install
- *  RHEL (6.9,7.1,7.2,7.3) & SLES (11 SP4,12,12 SP1,12 SP2)
+ *  RHEL (6.9,7.1,7.2,7.3,7.4) & SLES (11 SP4,12,12 SP1,12 SP2)
     ```
     cd /<source_root>/server-mariadb-10.2.9
     BUILD/autorun.sh 
@@ -183,7 +184,7 @@ To do so,enter the choice corresponding to `gcc-5` and `g++-5` at prompt
       sudo /usr/sbin/update-alternatives --config g++             (Select option for g++-5)
    ```
 
-**4.2** Building Galera requires SCons. Download the SCons RPM and install it (Only for **RHEL (6.9,7.1,7.2,7.3) and SLES 11 SP4**)
+**4.2** Building Galera requires SCons. Download the SCons RPM and install it (Only for **RHEL (6.9,7.1,7.2,7.3,7.4) and SLES 11 SP4**)
 
    ```
       cd /<source_root>/
