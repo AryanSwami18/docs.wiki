@@ -1,7 +1,7 @@
 # Building PM2
 
 The instructions provided below specify the steps to build PM2 version 2.7.1 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 17.04)
 
@@ -33,7 +33,7 @@ _**General Notes:**_
 
 #### 1.2) Install Node.js
 
-* RHEL (6.9, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4), SLES (11 SP4, 12, 12 SP1, 12 SP2)
 
   Download the IBM Node.js SDK for Linux on System Z 64-bit binary from [here](https://developer.ibm.com/node/sdk/) and use the command below to install Node.js
   ```bash
@@ -57,7 +57,7 @@ Follow screen instruction to install `Node.js` to a folder (for example, `IBM_NO
 
 #### 1.3) Install PM2
 
-* RHEL (6.9, 7.1, 7.2, 7.3), SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4), SLES (11 SP4, 12, 12 SP1, 12 SP2)
   ```bash
   npm install pm2@2.7.1 -g
   ```
