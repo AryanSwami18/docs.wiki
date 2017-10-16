@@ -76,7 +76,7 @@ _**General Notes:**_
 
 * RHEL (7.1, 7.2, 7.3)
    ```shell
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis
+      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis
    ```
 * On SLES (12, 12 SP1, 12 SP2)
 
