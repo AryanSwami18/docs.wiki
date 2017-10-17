@@ -1,7 +1,8 @@
 # Building TensorFlow
 
-The instructions provided below specify the steps to build TensorFlow version 1.2.1 on Linux on IBM Z for 
-Ubuntu 16.04/16.10/17.04.  
+The instructions provided below specify the steps to build TensorFlow version 1.2.1 on Linux on IBM Z for the following distributions:  
+
+* Ubuntu (16.04, 17.04)
 
 
 ### _**General Notes:**_  
@@ -13,7 +14,7 @@ Ubuntu 16.04/16.10/17.04.
  
 #### 1.1) Install the dependencies
 
-  * Ubuntu 16.04/16.10/17.04
+  * Ubuntu (16.04, 17.04)
  ```shell
   sudo apt-get update  
   sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-8-jdk python-pip python-virtualenv python-numpy swig python-dev libcurl3-dev python-mock python-scipy bzip2 glibc* python-sklearn   
@@ -80,6 +81,7 @@ Ubuntu 16.04/16.10/17.04.
 
 #### 1.3)  Build TensorFlow
 
+##### 1.3.1)  Build without vectorization   
 * Download source code
   ```shell
   cd /<source_root>/
@@ -123,9 +125,81 @@ Ubuntu 16.04/16.10/17.04.
   bazel build -c opt //tensorflow/tools/pip_package:build_pip_package
    ```    
 
+##### 1.3.2)  Build with vectorization on z13 and higher (Optional)   
+
+* On Ubuntu 16.04 only, build and install gcc 6.3.0
+  ```shell
+  cd /<source_root>/
+  wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
+  tar -xvzf gcc-6.3.0.tar.gz  
+  cd gcc-6.3.0/  
+  ./contrib/download_prerequisites  
+
+  cd /<source_root>/  
+  mkdir gcc_build  
+  cd gcc_build/  
+  ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
+
+  ```
+  _**Note:** By changing the prefix, you can specify a different installation directory. Make sure to use the same directory in below commands_
+
+  ```
+  make  
+  sudo make install  
+  export PATH=/opt/gcc/bin:$PATH  
+  
+  sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+  export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
+  export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
+  sudo ln -sf /opt/gcc/lib64/libstdc++.so.6 /usr/lib/s390x-linux-gnu/libstdc++.so.6  
+  ```  
 
 
-#### 1.4)  Build TensorFlow wheel and install TensorFlow
+* Download source code
+  ```shell
+  cd /<source_root>/
+  git clone https://github.com/linux-on-ibm-z/tensorflow
+  cd tensorflow
+  git checkout v1.2.1-s390x-opt
+  ```  
+
+* Configure (without GPU support)  
+
+  ```shell
+  ./configure
+  Please specify the location of python. [Default is /usr/bin/python]:
+  Found possible Python library paths:
+    /usr/local/lib/python2.7/dist-packages
+    /usr/lib/python2.7/dist-packages
+  Please input the desired Python library path to use.  Default is [/usr/local/lib/python2.7/dist-packages]
+   Using python library path: /usr/local/lib/python2.7/dist-packages
+  Do you wish to build TensorFlow with MKL support? [y/N] N
+   No MKL support will be enabled for TensorFlow
+  Please specify optimization flags to use during compilation when bazel option "--config=opt" is specified [Default   is -march=native]:
+  Do you wish to use jemalloc as the malloc implementation? [Y/n] Y
+   jemalloc enabled
+  Do you wish to build TensorFlow with Google Cloud Platform support? [y/N] N
+   No Google Cloud Platform support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with Hadoop File System support? [y/N] N
+   No Hadoop File System support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with the XLA just-in-time compiler (experimental)? [y/N] N
+   No XLA JIT support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with VERBS support? [y/N] N
+   No VERBS support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with OpenCL support? [y/N] N
+   No OpenCL support will be enabled for TensorFlow
+  Do you wish to build TensorFlow with CUDA support? [y/N] N
+   No CUDA support will be enabled for TensorFlow
+  Configuration finished
+  ```  
+
+* Build TensorFlow
+  ```shell  
+  bazel build -c opt --config=opt  --copt="-mzvector" //tensorflow/tools/pip_package:build_pip_package
+   ```    
+
+
+#### 1.4)  Build TensorFlow wheel and install TensorFlow  
 
   ```shell
    cd /<source_root>/tensorflow
@@ -137,6 +211,7 @@ Ubuntu 16.04/16.10/17.04.
 * Run TensorFlow from command Line   
 
   ```shell
+   $ cd /<source_root>/
    $ python
     >>> import tensorflow as tf
     >>> hello = tf.constant('Hello, TensorFlow!')
