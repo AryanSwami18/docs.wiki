@@ -39,6 +39,7 @@ _**General Notes:**_
 * SLES (12, 12 SP1, 12 SP2)
    ```shell
     sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml docker patch ncurses ncurses-devel
+
    ```
 *  For RHEL (7.1, 7.2, 7.3): To install Docker see instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.html)
 		
@@ -51,12 +52,12 @@ _**General Notes:**_
    ```	        
 
 * SLES (12, 12 SP1, 12 SP2)
-   ```shell
-    wget https://pypi.python.org/packages/c3/a2/a63244da32afd9ce9a8ca1bd86e71610039adea8b8314046ebe5047527a6/pip-1.2.1.tar.gz
-    tar zxvf pip-1.2.1.tar.gz
-    cd pip-1.2.1
+   ```shell   
+    wget https://pypi.python.org/packages/11/b6/abcb525026a4be042b486df43905d6893fb04f05aac21c32c638e939e447/pip-9.0.1.tar.gz
+    tar zxvf pip-9.0.1.tar.gz
+    cd pip-9.0.1
     sudo python setup.py install
-   ```		
+   ```   
 		
 #### 1.3) Clone the latest stable Ansible 2.3.2.0 GitHub source tree:
 
@@ -88,7 +89,7 @@ _**General Notes:**_
       sudo python setup.py install
       cd /<source_root>/ansible
       sudo python -m pip install -U pip         ### For SLES 12 only
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs pycrypto boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached
+      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached
    ```
     
 ## Step 2: Installation
