@@ -71,7 +71,15 @@ _**General Notes:**_
 
 ### Step 2 : Build and Install Apache Zeppelin
 
-#### 2.1) Edit `<source_root>/zeppelin/zeppelin-web/pom.xml`
+
+#### 2.1) Download source
+  ```
+git clone https://github.com/apache/zeppelin.git
+cd zeppelin/
+git checkout v0.7.1
+  ```
+    
+#### 2.2) Edit `<source_root>/zeppelin/zeppelin-web/pom.xml`
 
 ```diff
 @@ -44,7 +44,7 @@
@@ -85,14 +93,13 @@ _**General Notes:**_
    <build>
 
 ```
-#### 2.2) Download and build Apache Zeppelin
+	
+#### 2.3) Build Apache Zeppelin
   ```
-git clone https://github.com/apache/zeppelin.git
-cd zeppelin/
-git checkout v0.7.1
+cd <source_root>/zeppelin/
 mvn clean package -DskipTests
   ```
-    
+
 ### Step 3 : Testing (Optional)
 
   ```
