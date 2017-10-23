@@ -19,7 +19,7 @@ _**General Notes:**_
 *    RHEL (7.1, 7.2, 7.3, 7.4):
 
 ```
-sudo yum install -y git java-1.8.0-openjdk-devel ant subversion
+sudo yum install -y git java-1.8.0-openjdk-devel ant subversion dejavu-serif-fonts
 ```
 
 *    SLES (12 SP1, 12 SP2):
