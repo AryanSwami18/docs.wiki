@@ -1,13 +1,15 @@
 # Building Python 3.6.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES 12, 12 SP1 and 12 SP2 have `3.4.6`
-* Ubuntu 16.04,16.10 and 17.04 have `3.5.1`
+* SLES (12, 12 SP1, 12 SP2) has`3.4.5`
+* Ubuntu 16.04 has `3.5.1`
+* Ubuntu 17.04 has `3.5.3`
 
-The instructions provided below specify the steps to build Python version 3.6.2 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3)
+
+The instructions provided below specify the steps to build Python version 3.6.3 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -22,14 +24,14 @@ _**General Notes:**_
   sudo yum install gcc gcc-c++ make ncurses patch xz xz-devel wget tar zlib zlib-devel
   ```
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
   ```bash
   sudo yum install gcc gcc-c++ make ncurses patch wget tar zlib zlib-devel
   ```
 
 * SLES 11 SP4
   ```bash
-  sudo zypper install gcc gcc-c++ make ncurses patch zlib zlib-devel wget tar xz awk netcfg
+  sudo zypper install gcc gcc-c++ make ncurses patch zlib-devel wget tar xz awk netcfg
   ```
 
 * SLES (12, 12 SP1, 12 SP2)
@@ -37,60 +39,60 @@ _**General Notes:**_
   sudo zypper install gcc gcc-c++ make ncurses patch wget tar zlib-devel
   ```
 
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04)
   ```bash
   sudo apt-get update
-  sudo apt-get install gcc g++ make libncurses5-dev libreadline6-dev libssl-dev libgdbm-dev libc6-dev libsqlite3-dev libbz2-dev xz-utils patch wget tar curl patch bzip2
+  sudo apt-get install gcc g++ make libncurses5-dev libreadline6-dev libssl-dev libgdbm-dev libc6-dev libsqlite3-dev libbz2-dev xz-utils patch wget tar 
   ```
 
 #### 1.2) Download source code
 ```bash
 cd /<source_root>/
-wget https://www.python.org/ftp/python/3.6.2/Python-3.6.2.tar.xz
-tar -xvf Python-3.6.2.tar.xz
+wget https://www.python.org/ftp/python/3.6.3/Python-3.6.3.tar.xz
+tar -xvf Python-3.6.3.tar.xz
 ```
 
 #### 1.3) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd /<source_root>/Python-3.6.2
+cd /<source_root>/Python-3.6.3
 ./configure --prefix=<build-location> --exec-prefix=<build-location>
 ```
 For instance,
 ```bash
-cd /<source_root>/Python-3.6.2
+cd /<source_root>/Python-3.6.3
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
 #### 1.4) Build the source
 ```bash
-cd /<source_root>/Python-3.6.2
+cd /<source_root>/Python-3.6.3
 make
 ```
 
 #### 1.5) Install the binaries
 ```bash
-cd /<source_root>/Python-3.6.2
+cd /<source_root>/Python-3.6.3
 sudo make install
 ```
 
 ## Step 2: Testing (Optional)
 #### 2.1) Run the functional verification test suites
 ```bash
-cd /<source_root>/Python-3.6.2
+cd /<source_root>/Python-3.6.3
 make test
 ```
 
 #### 2.2) Make verbose test suite
 ```bash
-cd /<source_root>/Python-3.6.2
+cd /<source_root>/Python-3.6.3
 ./python Lib/test/regrtest.py -v test_<suite_name>
 ```
 For instance,
 ```bash
-cd /<source_root>/Python-3.6.2
+cd /<source_root>/Python-3.6.3
 ./python Lib/test/regrtest.py -v test_posix
 ```
 
 ## References:
-[Release notes for Python 3.6.2](https://www.python.org/downloads/release/python-362/)
+[Release notes for Python 3.6.3](https://www.python.org/downloads/release/python-363/)
