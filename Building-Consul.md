@@ -1,18 +1,17 @@
 ### Building Consul
 
 
-Below versions of Consul are available in respective distributions at the time of creation of these build instructions:
+The following version of Consul are available in the respective distribution at the time of creation of these build instructions:
 
-* Ubuntu 16.10, 17.04 have `0.6.4`
+* Ubuntu 17.04 has `0.6.4`
 
-The instructions provided below specify the steps to build Consul v0.9.2 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Consul v0.9.3 on Linux on IBM Z for following distributions:  
 
-*	RHEL (7.1, 7.2, 7.3, 7.4)  
-*	SLES (12, 12 SP1, 12 SP2)  
-*	Ubuntu (16.04, 16.10, 17.04)
+*    RHEL (7.1, 7.2, 7.3, 7.4)
+*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
+*    Ubuntu (16.04, 17.04)
 
-
-_**General Notes:**_ 	 
+_**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
@@ -22,24 +21,24 @@ _**General Notes:**_
 
 #### 1) Install dependencies
 
-*	RHEL (7.1, 7.2, 7.3, 7.4)
-		
-	```
-	sudo yum install -y gcc git make tar unzip vim wget zip curl
-	```
+*    RHEL (7.1, 7.2, 7.3, 7.4)
 
-*	SLES (12, 12 SP1, 12 SP2)
-   
-	```
-	sudo zypper install -y gcc git make tar unzip vim wget zip curl 
-	```
-	
-*	Ubuntu (16.04, 16.10, 17.04)
-   
-	```
-	sudo apt-get update && \
-	sudo apt-get install -y gcc git make tar unzip vim wget zip curl 
-	```
+     ```
+     sudo yum install -y gcc git make tar unzip vim wget zip curl
+     ```
+
+*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
+
+     ```
+     sudo zypper install -y gcc git make tar unzip vim wget zip curl 
+     ```
+    
+*    Ubuntu (16.04, 17.04)
+
+     ```
+     sudo apt-get update && \
+     sudo apt-get install -y gcc git make tar unzip vim wget zip curl 
+     ```
 
 #### 2) Install GO 1.8+ locally and Set GOPATH Environment Variables
    
@@ -59,7 +58,7 @@ export CC=gcc
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
-cd consul && git checkout tags/v0.9.2
+cd consul && git checkout tags/v0.9.3
 go get github.com/mitchellh/gox
 ```
 
@@ -88,7 +87,7 @@ gox -os=linux -arch=s390x -output=s390x/consul
 ```
 
 #### 7) Verify build success
-   
+
 ```
 cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 ./consul
@@ -101,7 +100,6 @@ cd $GOPATH/src/github.com/hashicorp/consul/s390x/
 cd $GOPATH/src/github.com/hashicorp/consul/
 make test
 ```
-
 _**Note:** There are few test case failures which are intermittent and may pass on multiple run._
 
 ## Step 3: Verification 
@@ -144,7 +142,7 @@ curl http://localhost:8500/v1/catalog/service/web
 
 * You will get output similar to this
 
-```
+```JSON
 [
     {
         "ID": "4bec0f38-0845-b071-1f50-ba41ebd4fe90",
