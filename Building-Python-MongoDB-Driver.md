@@ -1,9 +1,9 @@
 # Building Python MongoDB Driver
 
-The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.4.0 on IBM z Systems for following distributions:
-* RHEL (6.8, 7.1, 7.2, 7.3)
+The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.5.1 on Linux on IBM Z for the following distributions:
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 17.04)
 
 _**General Notes:**_ 	
 
@@ -14,13 +14,14 @@ _**General Notes:**_
 ## Step 1: Building and Installing PyMongo
 #### 1.1) Install dependencies
 
-   * RHEL 6.8
+   * RHEL 6.9
 
    ```shell
-   sudo yum install git openssl openssl-devel pyOpenSSL python-devel python-setuptools python-setuptools-devel python-virtualenv
+   sudo yum install -y git python-devel python-setuptools python-setuptools-devel python-virtualenv curl
+
    ``` 
 
-   * RHEL (7.1, 7.2, 7.3)
+   * RHEL (7.1, 7.2, 7.3, 7.4)
 
    ```shell
    sudo yum install git openssl openssl-devel pyOpenSSL  python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel python-devel
@@ -29,72 +30,61 @@ _**General Notes:**_
    * SLES 11 SP4
 
    ```shell
-   sudo zypper install git python-xml python-openssl openssl-devel openssl
+   sudo zypper install git curl  python-xml python-openssl  python-setuptools openssl-devel openssl tar  
    ```
    * SLES (12, 12 SP1, 12 SP2)
 
    ```shell
-   sudo zypper install git python-xml python-devel python-cffi openssl-devel libffi-devel
+   sudo zypper install git wget python-xml python-devel python-cffi openssl-devel libffi-devel
    ```
    
-   * Ubuntu (16.04, 16.10)
+   * Ubuntu (16.04, 17.04)
    ```shell
    sudo apt-get update
    sudo apt-get install git openssl libssh-dev python python-openssl python-setuptools  
    ```
    
-#### 1.2) Create a working directory with write permission to use as an installation workspace
 
-   ```shell
-   mkdir /<source_root>/
-   cd /<source_root>/
+#### 1.2) Install pip 
+
+  *  RHEL 6.9
+   ```shell	
+   curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
+   sudo /usr/bin/python2.6 /tmp/ez_setup.py
+   sudo /usr/bin/easy_install pip		
    ```
 
-#### 1.3) Download source code
-
+  *  RHEL (7.1, 7.2, 7.3, 7.4)  and Ubuntu (16.04, 17.04)	
    ```shell
-   git clone git://github.com/mongodb/mongo-python-driver.git pymongo
-   cd pymongo
-   git checkout 3.4.0
+   sudo easy_install pip
    ```
-
-#### 1.4) Install pip 
-
-  *  RHEL 6.8
-	
-			curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
-			sudo /usr/local/bin/python2.7 /tmp/ez_setup.py   
-			sudo /usr/local/bin/easy_install pip  
-			sudo rm -f /usr/bin/pip
-			sudo ln -s /usr/local/bin/pip /usr/bin/pip		
-
-  *  RHEL (7.1, 7.2, 7.3)  and Ubuntu (16.04, 16.10)
-		
-			sudo easy_install pip
 
   *  SLES 11 SP4
-		
-			curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
-			sudo /usr/local/bin/python2.7 /tmp/ez_setup.py
-			sudo /usr/local/bin/easy_install pip==1.2.1
-			sudo rm -f /usr/bin/pip
-			sudo ln -s /usr/local/bin/pip /usr/bin/pip	
-		
-  * SLES (12, 12 SP1, 12 SP2)
-       
-			cd /<source_root>/
-			rm -f ez_setup.py*
-			wget https://bootstrap.pypa.io/ez_setup.py && sudo python ez_setup.py	   
-			sudo easy_install pip==1.2.1
+   ```shell	
+   curl -O https://pypi.python.org/packages/source/p/pip/pip-1.2.1.tar.gz
+   tar xvfz pip-1.2.1.tar.gz
+   cd pip-1.2.1
+   sudo python setup.py install
+   sudo ln -sfn /usr/local/bin/pip /usr/bin/pip	
+   ```
 	
+  * SLES (12, 12 SP1, 12 SP2)
+   ```shell
+    wget https://bootstrap.pypa.io/ez_setup.py && sudo python ez_setup.py	   
+    sudo easy_install pip==1.2.1
+   ```
 
-#### 1.5) Configure and install
+#### 1.3) Download Pymongo source and Install
 
    ```shell
+   cd /<source_root>/
+   git clone git://github.com/mongodb/mongo-python-driver.git pymongo
+   cd pymongo
+   git checkout 3.5.1
    sudo python setup.py install
    ```
    
-#### 1.6) Execute test cases 
+#### 1.4) Execute test cases 
 
    Access to MongoDB Server is required to execute test cases.
  
@@ -103,70 +93,17 @@ _**General Notes:**_
    sudo python setup.py test
    ```
    
-   * If MongoDB Server is running on remote machine, then create a `test_cases.sh` file with following content:
+   * If MongoDB Server is running on remote machine, then execute the following:
    ```shell
    export DB_IP=<MongoDB_Server_IP>
-   python setup.py test
+   sudo python setup.py test
    ```
-   * Give execute permission to `test_cases.sh` file and execute it as follows:
-   ```shell
-   chmod +x test_cases.sh
-   sudo ./test_cases.sh
-   ```
+   
  
-  **Note: Execute the below steps only in case of test case failures**
+  _**Note:**_
     
-   * If test_bad_encode test case fails with error: "TypeError: encoder expected a mapping type but got: {'a': {...}}", or if  test_get_last_version test case fails with AssertionError then it might be an issue with Python version. Try installing Python 2.7.9 using following steps and re-run the test cases.
-  
-   #### Install dependencies as follows
+   * If test_bad_encode test case fails with error: `"TypeError: encoder expected a mapping type but got: {'a': {...}}"`, or if  `test_get_last_version` test case fails with AssertionError then it might be an issue with Python version. Try installing Python 2.7.9 from [Python recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.9) and re-run the test cases.
    
-   * RHEL (6.8, 7.1, 7.2, 7.3)
-   
-   ```shell
-   sudo yum install tar xz wget zlib-devel
-   ``` 
-   
-   * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-   
-   ```shell
-   sudo zypper install tar xz wget zlib-devel
-   ```
-   
-   * Follow the steps in [Python recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.9) to install Python
-   
-   * If MongoDB Server is running on same machine then set the build location in path variable
-   ```shell
-   export PATH=<python-build-location>/bin:$PATH
-   ```
-   
-   * If MongoDB Server is running on remote machine then  put the "export PATH=<python-build-location>/bin:$PATH" in first line of test_cases.sh file.
-   
-   ```shell
-   export PATH=<python-build-location>/bin:$PATH
-   export DB_IP=<MongoDB_Server_IP>
-   python setup.py test
-   ```
-Re-run test cases as mentined above.
-   
-#### 1.7) Verify installation 
-
-   ```shell
-	python
-   ```
-   You should get something like the following result
-
-   ```shell
-	Python 2.3.4 (#1, Jan  9 2007, 16:40:09)
-	[GCC 3.4.6 20060404 (Red Hat 3.4.6-3)] on linux2
-	Type "help", "copyright", "credits" or "license" for more 	information.
-	>>>
-   ```
-   Now verify that PyMongo has been installed
-
-   ```shell
-	>>> import pymongo
-   ```
-   If you get no errors from this import statement, then PyMongo has been installed successfully.To exit from python prompt either use ctrl + d or type exit(). 
 
 ## Step 2:Basic validation test
     
@@ -216,7 +153,7 @@ The example code section given below is used to perform a basic test to ensure t
   header = {"company": "IBM",
         "project": "MongoDB Driver",
         "language": "python",
-        "version": "3.4.0"};
+        "version": "3.5.1"};
 
   db[collection].insert_one(header);
 
@@ -242,7 +179,7 @@ The example code section given below is used to perform a basic test to ensure t
   u'company': u'IBM',
   u'language': u'python',
   u'project': u'MongoDB Driver',
-  u'version': u'3.4.0'}
+  u'version': u'3.5.1'}
   {u'_id': ObjectId('560eb1ff051ba90001d927a1'), u'line': 0}
   {u'_id': ObjectId('560eb1ff051ba90001d927a2'), u'line': 1}
   {u'_id': ObjectId('560eb1ff051ba90001d927a3'), u'line': 2}
