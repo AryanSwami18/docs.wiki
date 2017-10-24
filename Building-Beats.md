@@ -1,9 +1,10 @@
 # Building Beats
 
-Beats 5.5.2 can be built and tested on Linux on IBM Z for the following distributions:
-* RHEL (7.1, 7.2, 7.3 )
+The instructions provided below specify the steps to build Beats 5.6.2 on Linux on IBM Z for the following distributions:
+
+* RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2) 
-* Ubuntu (16.04, 16.10, 17.04 )
+* Ubuntu (16.04, 17.04)
 
 _**General Notes:**_  
 
@@ -12,14 +13,13 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 
-### Prerequisites 
 
 ### Step 1 : Install the Dependencies 
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
 
     ```
-    sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel
+    sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel golang
     ```
 	
 	* Python 2.7.13 
@@ -49,7 +49,7 @@ _**General Notes:**_
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl 
     ```  
 
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04)
 
     ```
     sudo apt-get update
@@ -63,12 +63,11 @@ _**General Notes:**_
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
    ```` 
   
-* Go 1.8.3 (RHEL, SLES and Ubuntu)
+* Go 1.9 (SLES and Ubuntu)
 
-	Steps to install Go 1.8.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
+	Steps to install Go 1.9 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
 
 ### Step 2.1 : Set default permissions
-
   ```
     export GOPATH=/<source_root>/
   ```
@@ -97,13 +96,13 @@ _**General Notes:**_
   
   Please note that ACL cannot be enabled or modified from NFS client.
   
-### Step 2.2 : Build and Install Beats 
+### Step 2.2 : Download Beats Source 
   ```
     mkdir -p $GOPATH/src/github.com/elastic
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v5.5.2
+    git checkout v5.6.2
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
@@ -221,7 +220,7 @@ For example, for Packetbeat:
    
 _**Note:**_ `make test` executes only unit-test and system-test. We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
 
-##### Step 3.4 : Revert back to system python and check if yum is working (RHEL (7.1,7.2,7.3))
+##### Step 3.4 : Revert to system python and check if yum is working (RHEL (7.1,7.2,7.3,7.4))
 
  ```
 sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
@@ -259,7 +258,7 @@ _**Note:**_ Above command cannot be used for libbeat.
  
   
 ### Reference:
-https://github.com/elastic/beats/blob/v5.5.2/CONTRIBUTING.md
+https://github.com/elastic/beats/blob/v5.6.2/CONTRIBUTING.md
 
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html
 
