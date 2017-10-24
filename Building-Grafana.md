@@ -1,24 +1,23 @@
-# Building Grafana v4.5.0
+# Building Grafana
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. 
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:   
 
-* Ubuntu 16.10 has `2.6.0`
 * Ubuntu 17.04 has `2.6.0`
 
-The instructions provided below specify the steps to build Grafana v4.5.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v4.5.2 on Linux on IBM Z for following distributions:
 *    RHEL (7.1, 7.2, 7.3, 7.4)
 *    SLES (12, 12 SP1, 12 SP2)
-*    Ubuntu (16.04, 16.10, 17.04)
+*    Ubuntu (16.04, 17.04)
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
-* _A directory \<source root\> will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-## Building and Installing Grafana v4.5.0
+## Building and Installing Grafana
 
 ### Step 1: Install the dependencies
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04)
   ```
   apt-get update
   apt-get install python openjdk-8-jdk build-essential gcc tar wget git make unzip
@@ -50,16 +49,15 @@ The instructions provided below specify the steps to build Grafana v4.5.0 on Lin
 * Install Go ( Only for Ubuntu and SLES )
 
   Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. Ensure that step 1.2 is followed to install Go for everyone's use. 
-  
-  Do remember to set your `GOPATH`.
 
 ### Step 2: Build Grafana backend
 ```
+export GOPATH=/<source_root>/
 mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v4.5.0
+git checkout v4.5.2
 ```
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
@@ -95,7 +93,7 @@ Then the binary `grafana-server` and `grafana-cli` will be put at `$GOPATH/src/g
 ### Step 3: Build Grafana frontend assets
 * Install `PhantomJS`
    
-   	* Ubuntu (16.04, 16.10, 17.04)
+   	* Ubuntu (16.04, 17.04)
    	  ```
    	  apt-get install phantomjs
 	  export QT_QPA_PLATFORM=offscreen
