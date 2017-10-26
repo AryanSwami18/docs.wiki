@@ -37,7 +37,7 @@ _**General Notes:**_
     sudo apt-get install git curl wget tar gcc
     ```
 
-2. Install Go 1.8 - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+2. Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
   
 3. Get etcd source code from github
 
