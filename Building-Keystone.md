@@ -1,15 +1,15 @@
 # Building Keystone
 
-Below versions of Keystone are available in respective distributions at the time of creationof these build instructions:  
+Below versions of Keystone are available in respective distributions at the time of creation of these build instructions:  
 
   * Ubuntu 16.04 has `9.3.0`
   * Ubuntu 16.10 has `10.0.1`
-  * Ubuntu 17.04 has `11.0.2`
+  * Ubuntu 17.04 has `11.0.3`
 
 The instructions provided below specify the steps to build Keystone stable/Ocata version 11.0.3 on Linux on IBM Z for following distributions:
 *	RHEL (7.1, 7.2, 7.3)
 *	SLES (12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10, 17.04)
+*	Ubuntu (16.04, 16.10)
 
 _**General notes:**_ 
 
@@ -23,22 +23,22 @@ _**General notes:**_
 	```
 	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mod_wsgi mariadb mariadb-server postgresql-devel
     sudo easy_install pip
-	sudo pip install mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0 pika==0.10.0
+	sudo pip install cryptography==2.0.3 mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0 pika==0.10.0
 	```
 * SLES (12, 12 SP1, 12 SP2)  
 
 	```
 	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb postgresql-devel make   
     sudo easy_install pip    
-    sudo pip install mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0 pika==0.10.0
+    sudo pip install cryptography==2.0.3 mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0 pika==0.10.0
 	```
-* Ubuntu (16.04, 16.10, 17.04)  
+* Ubuntu (16.04, 16.10)  
 
 	```
 	sudo apt-get update 
-	sudo apt-get install -y build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi mysql-server python-pkgconfig  python-psycopg2
+	sudo apt-get install -y libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi mysql-server python-pkgconfig  python-psycopg2
     sudo easy_install pip    
-    sudo pip install mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0 pika==0.10.0
+    sudo pip install cryptography==2.0.3 mod_wsgi python-memcached functools32 python-openstackclient requests==2.10.0 pika==0.10.0
 	```
 
 ### Step 2: Configure and start MariaDB server
@@ -50,12 +50,12 @@ _**General notes:**_
       sudo /usr/bin/mysql_install_db --user=mysql
       ```
 
-  * Ubuntu (16.04, 16.10, 17.04)
+  * Ubuntu (16.04, 16.10)
       ```
       sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
       ```
 
-* Configure Log folder SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10, 17.04)
+* Configure Log folder SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
   ```
   sudo mkdir -p  /var/log/mysql 
   sudo mkdir /var/run/mysqld      #(For Ubuntu only)
@@ -184,7 +184,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 		Include /etc/apache2/sysconfig.d/include.conf
 
-  * Ubuntu (16.04, 16.10, 17.04)
+  * Ubuntu (16.04, 16.10)
 
     * Add below content at end of **/etc/apache2/apache2.conf** file:
     
@@ -358,7 +358,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	</Location>
 	```
 
-  * Ubuntu (16.04, 16.10, 17.04)
+  * Ubuntu (16.04, 16.10)
 
 	```
 	cd /etc/apache2/
@@ -450,7 +450,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled 
 	```
 
-  * SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10, 17.04)
+  * SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
 
 	```
 	sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
@@ -468,7 +468,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	```
 	sudo /usr/sbin/httpd2 
 	```	
-  * Ubuntu (16.04, 16.10, 17.04)
+  * Ubuntu (16.04, 16.10)
 
 	```
 	sudo service apache2 start 
