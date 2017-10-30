@@ -7,13 +7,12 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * SLES (11-SP4, 12 SP1, 12 SP2)  has `9.4.9`
 * SLES 12 has `9.4.6`
 * Ubuntu 16.04 has  `9.5+173`
-* Ubuntu 16.10 has  `9.5+176`
 * Ubuntu 17.04 has  `9.6+179`
 
 The instructions provided below specify the steps to build PostgreSQL version 9.6.5 on Linux on IBM Z for
 * RHEL(6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10).
+* Ubuntu 16.04
 
 
 _**General Notes:**_
@@ -39,7 +38,7 @@ _**General Notes:**_
   sudo zypper install git gcc  gcc-c++ make readline-devel  zlib-devel bison flex
   ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu 16.04
   ```bash
   sudo apt-get update
   sudo apt-get install bison flex wget build-essential git gcc make zlib1g-dev libreadline6 libreadline6-dev
