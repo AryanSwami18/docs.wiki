@@ -152,13 +152,13 @@ _**General Notes:**_
 		make && sudo make install
    		```
    	
-   	* Mysqlclient 5.6.36
+   	* Mysqlclient 5.6.38
    		
    		```
    		cd /<source_root> 
-		wget http://ftp.kaist.ac.kr/mysql/Downloads/MySQL-5.6/mysql-5.6.36.tar.gz
-		tar zxf mysql-5.6.36.tar.gz
-		cd mysql-5.6.36
+		wget http://ftp.kaist.ac.kr/mysql/Downloads/MySQL-5.6/mysql-5.6.38.tar.gz
+		tar zxf mysql-5.6.38.tar.gz
+		cd mysql-5.6.38
 		cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DINSTALL_INCLUDEDIR=/usr/local/include/mysql -DSYSCONFDIR=/usr/local/etc/mysql -DWITHOUT_SERVER=ON -DWITH_SSL=system
 		make && sudo make install
    		```
