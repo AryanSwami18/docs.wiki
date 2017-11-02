@@ -32,7 +32,12 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
 
 		sudo yum install -y make git python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel python-devel openssl-devel libffi python-cffi findutils gcc  libffi
 		          
-*  For SLES (11 SP4, 12, 12 SP1, 12 SP2)
+
+*  For SLES 11 SP4
+ 
+        sudo zypper install -y awk git-core wget gcc zlib-devel xz tar findutils ncurses-devel openssl-devel libbz2-devel libffi-devel make network-autoconfig sysconfig libtool autoconf automake bzip2 cyrus-sasl-devel flex freetype2-devel gcc-c++ gdbm-devel gmp-devel groff libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel pkg-config pcre-devel readline-devel unixODBC-devel vim xorg-x11-libXpm-devel
+
+*  For SLES (12, 12 SP1, 12 SP2)
  
         sudo zypper install -y git-core wget gcc python-devel zlib-devel xz openssl-devel curl tar findutils ncurses-devel libbz2-devel libffi-devel awk   
 
@@ -62,7 +67,44 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 		
         sudo easy_install pip
 
-*  SLES (11 SP4, 12, 12 SP1, 12 SP2)
+		
+* SLES 11 SP4
+			
+    *  Build OpenSSL
+       ```bash	
+		cd /source_root/
+		git clone https://github.com/openssl/openssl.git
+		cd openssl
+		git checkout OpenSSL_1_0_2l	 
+		./config --prefix=/usr --openssldir=/usr/local/openssl shared
+		make
+		sudo make install
+         ```
+    *  Build curl
+       ```bash	
+		cd /source_root/
+		git clone https://github.com/curl/curl.git
+		cd curl
+		git checkout curl-7_52_1
+		./buildconf 
+		./configure --prefix=/usr/local --with-ssl --disable-shared
+		make && sudo make install
+		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+         ```
+    *  Generate ca-bundle.crt for curl
+       ```bash	
+		echo insecure >> $HOME/.curlrc
+		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+		perl mk-ca-bundle.pl -k
+		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
+		rm  $HOME/.curlrc
+         ```
+    *  Install pip
+       ```bash	
+		curl -o /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py
+		sudo /usr/local/bin/python2.7 /tmp/get-pip.py
+         ```
+*  SLES (12, 12 SP1, 12 SP2)
 		
         curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
         sudo /usr/local/bin/python2.7 /tmp/ez_setup.py
@@ -103,7 +145,7 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
         
         sudo pip install -r requirements.txt   
 
-_**Note:** Use `sudo pip install --index-url=http://pypi.python.org/simple/ --trusted-host pypi.python.org -r requirements.txt` on SLES 11 SP4 to overcome SSL related issue._		
+_**Note:** Use `sudo pip install --trusted-host pypi.python.org -r requirements.txt` on SLES 11 SP4 to overcome SSL related issue._		
       
 ## Step 2: Install test requirements and test(Optional) 
 
