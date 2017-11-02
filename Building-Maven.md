@@ -91,7 +91,7 @@ _**General Notes:**_
 
     ```shell
     cd $WORK_DIR
-    wget http://apache.cs.utah.edu/maven/maven-3/3.5.0/source/apache-maven-3.5.0-src.tar.gz
+    wget https://archive.apache.org/dist/maven/maven-3/3.5.0/source/apache-maven-3.5.0-src.tar.gz
     tar -zxvf apache-maven-3.5.0-src.tar.gz
     ```
 	
