@@ -78,7 +78,7 @@ make -j 4 DEBUG=1
 ./test/run unit -j 4
 ```
 
-Note: `./test/run unit -j 4` will execute up to 4 unit tests in parallel. This number may be increased or decreased to match the resources available on the machine. There are errors left on Alpine due to the `libexecinfo` issue.
+_**Note**: `./test/run unit -j 4` will execute up to 4 unit tests in parallel. This number may be increased or decreased to match the resources available on the machine. There are errors left on Alpine due to the `libexecinfo` issue._
 
 ### Execute Integration Tests
 ```
