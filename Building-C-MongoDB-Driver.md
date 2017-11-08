@@ -1,9 +1,9 @@
 # Building C MongoDB Driver
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.8.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build C MongoDB Driver version 1.8.1 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10, 17.04)
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+*	Ubuntu (16.04, 17.04)
 
 _**General Notes:**_ 	
 
@@ -26,12 +26,12 @@ _**General Notes:**_
   sudo yum install -y autoconf automake gcc-c++ libtool make which wget
   ```
  
-  * SLES (11 SP4, 12, 12 SP1, 12 SP2)
+  * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
   ```
   sudo zypper install -y autoconf automake gcc-c++ libtool make pkg-config tar wget
   ```
     
-  * Ubuntu (16.04, 16.10, 17.04)  
+  * Ubuntu (16.04, 17.04)  
   ```
   sudo apt-get update
   sudo apt-get install -y autoconf automake gcc libtool make wget pkg-config
@@ -42,9 +42,9 @@ _**General Notes:**_
    
   ```
     cd /<source_root>/
-	wget -O mongo-c-driver-1.8.0.tar.gz  https://github.com/mongodb/mongo-c-driver/releases/download/1.8.0/mongo-c-driver-1.8.0.tar.gz
-	tar xzf mongo-c-driver-1.8.0.tar.gz
-	cd mongo-c-driver-1.8.0
+	wget -O mongo-c-driver-1.8.1.tar.gz  https://github.com/mongodb/mongo-c-driver/releases/download/1.8.1/mongo-c-driver-1.8.1.tar.gz
+	tar xzf mongo-c-driver-1.8.1.tar.gz
+	cd mongo-c-driver-1.8.1
 	./configure
   ```
 
@@ -120,7 +120,7 @@ The example code section given below is used to perform a basic test to ensure t
       BSON_APPEND_UTF8 (doc, "company", "IBM");
       BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
       BSON_APPEND_UTF8 (doc, "language", "C");
-      BSON_APPEND_UTF8 (doc, "version", "1.8.0-dev");
+      BSON_APPEND_UTF8 (doc, "version", "1.8.1-dev");
 
       if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
           printf ("%s\n", error.message);
@@ -171,7 +171,7 @@ The example code section given below is used to perform a basic test to ensure t
   Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
   ```
-    { "_id" : { "$oid" : "55f84c94646895004533b171" }, "company" : "IBM", "project" : "zLinux", "driver" : "C", "version" : "1.8.0" }
+    { "_id" : { "$oid" : "55f84c94646895004533b171" }, "company" : "IBM", "project" : "zLinux", "driver" : "C", "version" : "1.8.1" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b172" }, "row" : "0" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b173" }, "row" : "1" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b174" }, "row" : "2" }
