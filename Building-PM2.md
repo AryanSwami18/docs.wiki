@@ -1,56 +1,100 @@
-########## Dockerfile for PM2 version 2.7.2 #########
-#
-# This Dockerfile builds a basic installation of PM2.
-#
-# PM2 is a production process manager for Node.js applications with a built-in load balancer.
-# It allows you to keep applications alive forever, to reload them without downtime and to facilitate common system admin tasks.
-#
-# To build this image, from the directory containing this Dockerfile
-# (assuming that the file is named Dockerfile):
-# docker build -t <image_name> .
-#
-# To simply run the resultant image, and provide a bash shell:
-# docker run --name <container-name> -it <image_name> /bin/bash
-#
-# Start PM2 using below command
-# docker run <container_name> -it -p <host_port>:<port> -v /<host>:/root/data <image-name> start /data/<filename.js>
-# e.g. docker run --name <container_name> -d -p 8080:8080 -v /root:/root/data <image-name> pm2 start --no-daemon /root/data/app.js
-#	
-#
-# Official website: http://pm2.keymetrics.io/
-#
-###################################################################################
+# Building PM2
 
-# Base Image
-FROM s390x/ubuntu:16.04
+The instructions provided below specify the steps to build PM2 version 2.7.2 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.04)
 
-# The author
-MAINTAINER  LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+_**General Notes:**_  
+* _When following the steps below please use a standard permission user unless otherwise specified._
+* _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _At the time of creation of these installation steps, latest version was `2.7.2`, you can also use `npm install pm2 -g` to install latest version of PM2._
 
-ENV JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
-ENV PATH=$JAVA_HOME/bin:/usr/local/bin:$PATH
+## Step 1: Installing PM2
+#### 1.1) Build GCC 4.8.2 (RHEL 6.9 only)
+     
+```bash
+   cd /<source_root>/
+   sudo yum install -y wget tar make gcc gcc-c++ binutils-devel bzip2
+   wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
+   bunzip2 gcc-4.8.2.tar.bz2
+   tar xvf gcc-4.8.2.tar
+   cd gcc-4.8.2/   
+   ./contrib/download_prerequisites
+   cd /<source_root>/
+   mkdir gccbuild
+   cd gccbuild/
+   ../gcc-4.8.2/configure --prefix=$HOME/install/gcc-4.8.2 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
+   make
+   sudo make install
+   export PATH=$HOME/install/gcc-4.8.2/bin:$PATH
+   export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH   
+```
 
-# Install dependencies
-RUN  apt-get update  \
-  && apt-get -y install curl \
-         nodejs \
-         npm  \
-         openjdk-8-jdk \
-  && ln -s "$(which nodejs)" /usr/local/bin/node \
-  && npm install pm2@2.7.2 -g \
-  && apt-get remove -y \
-     curl \
-         openjdk-8-jdk \
+#### 1.2) Install Node.js
 
-# Clean up the unwanted packages and clear the source directory
-  && apt-get autoremove -y \
-  && apt autoremove -y \
-  && apt-get clean \
-  && rm -rf /var/lib/apt/lists/*
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4), SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 
-VOLUME /data
-EXPOSE 8080
+  Download the IBM Node.js SDK for Linux on System Z 64-bit binary from [here](https://developer.ibm.com/node/sdk/) and use the command below to install Node.js
+  ```bash
+  chmod +x ibm-6.11.4.0-node-v6.11.4-linux-s390x.bin
+  ./ibm-6.11.4.0-node-v6.11.4-linux-s390x.bin
+  ```
+  _**Note:**_
+  * _Node.js requires [Java IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/) to be installed._
+  
+Follow screen instruction to install `Node.js` to a folder (for example, `IBM_NODE_HOME`) and set PATH
+  ```bash
+  export PATH=$PATH:<IBM_NODE_HOME>/ibm/node/bin
+  ```
 
-CMD pm2
+* Ubuntu (16.04, 17.04)
+ 
+ ```bash
+ sudo apt-get install nodejs npm
+ sudo ln -s `which nodejs` /usr/local/bin/node
+ ```
 
-# End of Dockerfile
+#### 1.3) Install PM2
+
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4), SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+  ```bash
+  npm install pm2@2.7.2 -g
+  ```
+
+* Ubuntu (16.04, 17.04)
+  ```bash
+  sudo npm install pm2@2.7.2 -g
+  ```
+
+## Step 2: Verification(Optional)
+
+#### 2.1) Create a file `app.js`
+
+  ```js
+  var http = require('http');
+  var server = http.createServer(function (request, response) {
+  response.writeHead(200, {"Content-Type": "text/plain"});
+  response.end("Welcome to pm2\n");
+  });
+  server.listen(8080);
+  console.log("Server running at http://127.0.0.1:8080/");
+  ```           
+
+#### 2.2) Run the application 
+
+  ```bash     
+  pm2 start app.js
+  ```
+
+  _**Note:** The application server will be started and serving at `http://127.0.0.1:8080/`._
+    
+#### 2.3) Monitor the application
+
+  ```bash
+  pm2 monit
+  ```
+      
+### References:
+ http://pm2.keymetrics.io/
+
