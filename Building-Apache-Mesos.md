@@ -1,8 +1,8 @@
 # Building Apache Mesos
-The instructions provided below specify the steps to build Apache Mesos version 1.2.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.1, 7.2, 7.3) 
-* SLES (12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04) 
+The instructions provided below specify the steps to build Apache Mesos version 1.3.1 on Linux on IBM Z for the following distributions:
+* RHEL (7.1, 7.2, 7.3, 7.4) 
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.04) 
 
 
 _**General Notes:**_  
@@ -13,7 +13,7 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing Apache Mesos
 ##### 1.1) Install dependencies
-* RHEL (7.1, 7.2, 7.3) 
+* RHEL (7.1, 7.2, 7.3, 7.4) 
 
   * With IBM SDK
     ```bash
@@ -44,7 +44,7 @@ _**General Notes:**_
     ```
     Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
 
-* SLES (12 SP1, 12 SP2)
+* SLES (12 SP1, 12 SP2, 12 SP3)
 
   * With IBM SDK
     ```bash
@@ -65,7 +65,7 @@ _**General Notes:**_
     export JAVA_HOME=/usr/lib64/jvm/java-1.8.0
     export PATH=/usr/lib64/jvm/java-1.8.0/bin:$PATH
     ```
-* Ubuntu (16.04, 16.10. 17.04)
+* Ubuntu (16.04, 17.04)
 
   * With IBM SDK
     ```bash
@@ -108,37 +108,10 @@ _**General Notes:**_
 cd /<source_root>/
 git clone https://github.com/apache/mesos
 cd mesos/
-git checkout 1.2.0
-wget https://reviews.apache.org/r/51053/diff/raw/ -O patch
-git apply patch
+git checkout 1.3.1
 ```      
-##### 1.3) Modify the following files as given below
 
-* Modify `/<source_root>/mesos/src/linux/ldcache.cpp` as given below
-    ```diff
-    @@ -117,7 +117,7 @@ struct HeaderNew
-    struct EntryNew
-    {
-    -  int16_t flags;        // Flags bits determine arch and library type.
-    +  int32_t flags;        // Flags bits determine arch and library type.
-       uint32_t key;         // String table index.
-    ```
-
-* Modify `/<source_root>/mesos/src/slave/cmake/FindCurl.cmake`
-    ```diff
-    @@ -51,7 +51,10 @@ find_path(CURL_INCLUDE_DIR curl.h ${POSSIBLE_CURL_INCLUDE_DIRS})
-     set(POSSIBLE_CURL_LIB_DIRS
-       ${POSSIBLE_CURL_LIB_DIRS}
-       /usr/lib
-    -  /usr/lib/x86_64-linux-gnu
-    +  /usr/lib64,
-    +  /lib,
-    +  /lib64/,
-       /usr/local/lib
-       )
-    ```
-
-##### 1.4) Build and Install Apache Mesos
+##### 1.3) Build and Install Apache Mesos
 ```bash
 cd /<source_root>/mesos
 ./bootstrap
@@ -167,16 +140,8 @@ _Test cases need to be executed as root user._
 
 ##### 2.1)  Steps to prepare images required for Apache Mesos test cases
 
-Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-expect, mesosphere/inky, mesosphere/test-executor, tnachen/test-executor and haosdent/https-server, zhq527725/whiteout. Dockerfiles for each of these images is given below 
+Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-expect, mesosphere/inky, mesosphere/test-executor, tnachen/test-executor and haosdent/https-server, zhq527725/whiteout. Dockerfiles for each of these images is given below. Make sure all the images are present on your VM before you start testing.
 
-* Dockerfile for image **alpine**
-    ```Dockerfile
-    FROM s390x/busybox
-
-    RUN mkdir /sbin
-    RUN ln -s /bin/ifconfig /sbin/ifconfig
-    RUN cp /proc/sys/kernel/osrelease /etc/alpine-release
-    ```
 * Dockerfile for image **mesosphere/alpine-expect**
     ```Dockerfile
     FROM s390x/debian
@@ -258,9 +223,11 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     ```bash
     mkdir -p /opt/docker/images
     docker pull s390x/debian
-    mkdir -p /opt/docker/images/s390x
-    docker save s390x/debian >> /opt/docker/images/s390x/debian.tar
-    # Save alpine image created in previous step
+	docker tag s390x/debian debian
+    mkdir -p /opt/docker/images/
+    docker save s390x/debian >> /opt/docker/images/debian.tar
+    docker pull s390x/alpine
+	docker tag s390x/alpine alpine
     docker save alpine >> /opt/docker/images/alpine.tar
     # Save the mesosphere/inky image created in previous step
     mkdir -p /opt/docker/images/mesosphere
@@ -288,28 +255,6 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
        add(&Flags::docker_store_dir,
            "docker_store_dir",
     ```
-* Modify `/<source_root>/mesos/src/tests/containerizer/docker_volume_isolator_tests.cpp`
-    ```diff
-    @@ -881,7 +881,7 @@ TEST_F(DockerVolumeIsolatorTest,
-
-       Image image;
-       image.set_type(Image::DOCKER);
-    -  image.mutable_docker()->set_name("alpine");
-    +  image.mutable_docker()->set_name("s390x/debian");
-
-       ContainerInfo containerInfo;
-       containerInfo.set_type(ContainerInfo::MESOS);
-    @@ -1021,7 +1021,7 @@ TEST_F(DockerVolumeIsolatorTest,
-
-       Image image;
-       image.set_type(Image::DOCKER);
-    -  image.mutable_docker()->set_name("alpine");
-    +  image.mutable_docker()->set_name("s390x/debian");
-
-       ContainerInfo containerInfo;
-       containerInfo.set_type(ContainerInfo::MESOS);
-
-    ```
 * Modify `/<source_root>/mesos/src/tests/containerizer/provisioner_docker_tests.cpp`
     ```diff
     @@ -496,7 +496,7 @@ TEST_F(ProvisionerDockerPullerTest, ROOT_INTERNET_CURL_SimpleCommand)
@@ -317,7 +262,7 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
        Image image;
        image.set_type(Image::DOCKER);
     -  image.mutable_docker()->set_name("library/alpine");
-    +  image.mutable_docker()->set_name("s390x/debian");
+    +  image.mutable_docker()->set_name("debian");
 
        ContainerInfo* container = task.mutable_container();
        container->set_type(ContainerInfo::MESOS);
@@ -326,7 +271,7 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
        Image image;
        image.set_type(Image::DOCKER);
     -  image.mutable_docker()->set_name("library/alpine@" + digest);
-    +  image.mutable_docker()->set_name("s390x/debian");
+    +  image.mutable_docker()->set_name("debian");
 
        ContainerInfo* container = task.mutable_container();
        container->set_type(ContainerInfo::MESOS);
@@ -339,7 +284,7 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
 
        taskInfo.mutable_container()->CopyFrom(
     -      v1::createContainerInfo("library/alpine"));
-    +      v1::createContainerInfo("s390x/debian"));
+    +      v1::createContainerInfo("debian"));
 
        Future<Event::Update> updateRunning;
        EXPECT_CALL(*scheduler, update(_, _))
