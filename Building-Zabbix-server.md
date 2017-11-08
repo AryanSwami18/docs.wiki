@@ -5,9 +5,9 @@ Below versions of Zabbix server are available in respective distributions at the
 *    Ubuntu 16.04 has `1:2.4.7+dfsg-2ubuntu2.1`
 *    Ubuntu 17.04 has `1:3.0.7+dfsg-1`
 
-The instructions provided below specify the steps to build Zabbix server version 3.4.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 3.4.3 on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*    SLES (11 SP4, 12, 12 SP1, 12 SP2)
+*    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.04)
  
 _**General Notes:**_                  
@@ -35,7 +35,7 @@ _**General Notes:**_
     sudo zypper install -y tar wget curl vim gcc make net-snmp net-snmp-devel mysql git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmysqlclient-devel libevent-devel pcre-devel
    ```
 
- * SLES (12, 12 SP1, 12 SP2)
+ * SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
    ```shell
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap libevent-devel pcre-devel
@@ -177,7 +177,7 @@ _**General Notes:**_
        sudo a2enmod php
        ```
 
- * SLES (12 SP1, 12 SP2)
+ * SLES (12 SP1, 12 SP2, 12 SP3)
    
      * `/etc/apache2/httpd.conf` 
      
@@ -218,14 +218,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.2/zabbix-3.4.2.tar.gz/download -O zabbix-3.4.2.tar.gz
-	  tar -xvf zabbix-3.4.2.tar.gz 
+      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.3/zabbix-3.4.3.tar.gz/download -O zabbix-3.4.3.tar.gz
+	  tar -xvf zabbix-3.4.3.tar.gz 
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.4.2
+    cd /<source_root>/zabbix-3.4.3
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -243,17 +243,17 @@ _**General Notes:**_
     * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 17.04)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.2/frontends/php/
+        cd /<source_root>/zabbix-3.4.3/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
         sudo chown -R zabbix:zabbix conf 
         ```
                 
-    * SLES (11 SP4, 12, 12 SP1, 12 SP2)
+    * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.2/frontends/php/
+        cd /<source_root>/zabbix-3.4.3/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -265,7 +265,7 @@ _**General Notes:**_
 
 *  Start httpd server 
 
-    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2)
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2, 12 SP3)
 
       ```shell    
       sudo /usr/sbin/httpd -D BACKGROUND  
@@ -295,7 +295,7 @@ _**General Notes:**_
      ```
       
    ```shell
-    cd /<source_root>/zabbix-3.4.2/database/mysql
+    cd /<source_root>/zabbix-3.4.3/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -389,7 +389,7 @@ _**General Notes:**_
         ;date.default_latitude = 31.7667
        ```
 
- * SLES (12, 12 SP1, 12 SP2)
+ * SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
      * `/etc/php5/apache2/php.ini`   
      
@@ -492,7 +492,7 @@ _**General Notes:**_
      zabbix_server
     ```
  
-    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2)   
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2, 12 SP3)   
    
       ```shell
        sudo httpd -k restart           
