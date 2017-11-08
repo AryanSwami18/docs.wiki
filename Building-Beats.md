@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build Beats 5.6.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Beats 5.6.3 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12, 12 SP1, 12 SP2) 
+* SLES (12, 12 SP1, 12 SP2, 12 SP3) 
 * Ubuntu (16.04, 17.04)
 
 _**General Notes:**_  
@@ -43,7 +43,7 @@ _**General Notes:**_
 	rm get-pip.py
    ```` 	
    
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
     ```
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl 
@@ -102,7 +102,7 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v5.6.2
+    git checkout v5.6.3
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
@@ -258,7 +258,7 @@ _**Note:**_ Above command cannot be used for libbeat.
  
   
 ### Reference:
-https://github.com/elastic/beats/blob/v5.6.2/CONTRIBUTING.md
+https://github.com/elastic/beats/blob/v5.6.3/CONTRIBUTING.md
 
 https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html
 
