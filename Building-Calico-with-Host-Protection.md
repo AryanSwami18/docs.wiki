@@ -2,8 +2,8 @@
 Calico is able to secure the network interfaces of the host itself with  the security policy  model.
 
 
-*    RHEL (7.1, 7.2, 7.3)
-*    Ubuntu (16.04, 16.10)
+*    RHEL (7.1, 7.2, 7.3, 7.4)
+*    Ubuntu (16.04, 17.04)
 *    SLES (12, 12 SP1, 12 SP2)
 
 
@@ -13,7 +13,7 @@ Instructions for building the basic Calico components, which include `calicoctl`
 
 ### 2. Install the dependencies
 
-   * For RHEL (7.1, 7.2, 7.3)
+   * For RHEL (7.1, 7.2, 7.3, 7.4)
 ```shell
    sudo yum install ipset iptables
 ```
@@ -22,13 +22,13 @@ Instructions for building the basic Calico components, which include `calicoctl`
    sudo zypper install ipset iptables
 ```
 
-   * For Ubuntu (16.04, 16.10)
+   * For Ubuntu (16.04, 17.04)
 ```shell
    sudo apt-get update
    sudo apt-get install ipset iptables
 ```
 ### 3. Run Calico to Secure Host Interfaces
-After building `calictoctl` and `calico-felix`, it is ready to run [Using Calico to Secure Host Interfaces](http://docs.projectcalico.org/v2.3/getting-started/bare-metal/bare-metal), which contains follows:
+After building `calictoctl` and `calico-felix`, it is ready to run [Using Calico to Secure Host Interfaces](http://docs.projectcalico.org/v2.5/getting-started/bare-metal/bare-metal), which contains follows:
 
 - Creating basic connectivity and Calico policy
 - Creating host endpoint objects
