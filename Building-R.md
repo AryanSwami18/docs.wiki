@@ -3,96 +3,150 @@
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `3.2.3`
-* Ubuntu 16.10 has `3.3.1`
 * Ubuntu 17.04 has `3.3.2`
 
-The instructions provided below specify the steps to build R version 3.4.1 on Linux on IBM Z for following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3)
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10, 17.04)
+The instructions provided below specify the steps to build R version 3.4.2 on Linux on IBM Z for following distributions:
+*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+*	Ubuntu (16.04, 17.04)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Building and Installing R
+
 #### 1.1) Install dependencies
 
   * RHEL 6.9
-    ```bash
-    sudo yum install wget tar make rpm-build.s390x help2man git ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel xdg-utils pango-devel tcl-devel tk-devel texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch java-1.8.0-ibm.s390x
 
-    ```
+    * With IBM JDK: 
 
-  * RHEL (7.1, 7.2, 7.3)  
-    * With IBM JDK
-      ```bash
+        ```shell
+        sudo yum install wget tar make rpm-build.s390x help2man git ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel xdg-utils pango-devel tcl-devel tk-devel texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch java-1.8.0-ibm
+        ```
+
+    * With AdoptOpenJDK 9: 
+
+        ```shell  
+        sudo yum install wget tar make rpm-build help2man git ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel  xdg-utils pango-devel tcl-devel tk-devel  texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch 
+        ```
+      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+
+
+  * RHEL (7.1, 7.2, 7.3, 7.4)  
+
+    * With IBM JDK:
+
+      ```shell
       sudo yum install wget tar make rpm-build.s390x help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel  texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros texinfo gcc-gfortran libXt-devel perl-Text-Unidecode.noarch bzip2-devel pcre-devel java-1.8.0-ibm-devel java-atk-wrapper.s390x javapackages-tools.noarch
       ```
 
-    * With OpenJDK
-      ```bash
+    * With OpenJDK:
+
+      ```shell
       sudo yum install wget tar make rpm-build.s390x help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo gcc-gfortran libXt-devel java-1.8.0-openjdk-devel perl-Text-Unidecode.noarch bzip2-devel pcre-devel
       ```
 
+    * With AdoptOpenJDK 9: 
+
+        ```shell  
+        sudo yum install wget tar make rpm-build help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel
+        ```
+      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+
   * SLES 11 SP4
-    * With IBM JDK
-      ```bash
+
+    * With IBM JDK:
+
+      ```shell
       sudo zypper install wget tar help2man ncurses-devel zlib-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource git php53-posix man-pages-posix glibc-locale
       sudo zypper install gcc45-fortran
       sudo ln -fs /usr/bin/gfortran-4.5 /usr/bin/gfortran
       sudo mkdir -p $HOME/packages/lib
       sudo cp /usr/lib64/gcc/s390x-suse-linux/4.5/libgfortran* $HOME/packages/lib/ 
       ````
-      Install IBM Java 8
+      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
 
-      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
+    * With AdoptOpenJDK 9: 
 
+      ```shell
+      sudo zypper install wget tar help2man ncurses-devel zlib-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource git php53-posix man-pages-posix glibc-locale
+      sudo zypper install gcc45-fortran
+      sudo ln -fs /usr/bin/gfortran-4.5 /usr/bin/gfortran
+      sudo mkdir -p $HOME/packages/lib
+      sudo cp /usr/lib64/gcc/s390x-suse-linux/4.5/libgfortran* $HOME/packages/lib/ 
+      ````
+      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
 
  * SLES 12 
-    * With IBM JDK
-      ```bash
+
+    * With IBM JDK:
+
+      ```shell
       sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo 
       ```
-      Install IBM Java 8
-
-      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
+      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
 
 
-  * SLES (12 SP1, 12 SP2)  
-    * With IBM JDK
-      ```bash
+    * With AdoptOpenJDK 9: 
+
+        ```shell  
+        sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo  
+        ```
+      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+
+  * SLES (12 SP1, 12 SP2, 12 SP3)  
+
+    * With IBM JDK:
+
+      ```shell
       sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-1_8_0-ibm-devel
       ```
 
-    * With OpenJDK
-      ```bash
+    * With OpenJDK:
+
+      ```shell
       sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-1_8_0-openjdk-devel
       ```
 
-  * Ubuntu (16.04, 16.10, 17.04)  
-    * With IBM JDK
-      ```bash
+    * With AdoptOpenJDK 9: 
+
+      ```shell  
+      sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo  
+      ```
+      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+
+  * Ubuntu (16.04, 17.04)  
+
+    * With IBM JDK:
+
+      ```shell
       sudo apt-get update
       sudo apt-get install wget tar gcc g++ ratfor gfortran-4.7 gfortran-4.8 libx11-dev make r-base libcurl4-openssl-dev locales
       ```
+      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
 
-      Install IBM Java 8
+    * With OpenJDK:
 
-      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
-
-    * With OpenJDK
-      ```bash
+      ```shell
       sudo apt-get update
       sudo apt-get install wget tar gcc g++ ratfor gfortran-4.7 gfortran-4.8 libx11-dev make r-base openjdk-8-jdk libcurl4-openssl-dev locales
       ```
+    * With AdoptOpenJDK 9: 
 
-#### 1.2) Set environmental variables
+        ```shell  
+        sudo apt-get update
+        sudo apt-get install wget tar gcc g++ ratfor gfortran-4.8 libx11-dev make r-base libcurl4-openssl-dev locales
+        ```
+      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
 
-  * Set `JAVA_HOME`
-    ```bash
-    export JAVA_HOME=<path to java>
-    ```
+#### 1.2) Set Environment Variables
+      
+   ```shell  
+   export JAVA_HOME=<path to java>
+   export PATH=$JAVA_HOME/bin:$PATH
+   ``` 
 
   * Set other variables (for RHEL 6.9 and SLES 11 SP4)
     ```bash
@@ -101,7 +155,7 @@ _**General Notes:**_
     export CFLAGS="-I$HOME/packages/include"
     export LDFLAGS="-L$HOME/packages/lib"
     ```
-    _**Note:** Make sure `/usr/local/bin` is available in `PATH` environment variable._
+    _**Note:** Make sure `/usr/local/bin` and `/sbin` are available in `PATH` environment variable._
 
 #### 1.3) Install other dependencies (for RHEL 6.9 and SLES 11 SP4)
 
@@ -170,14 +224,14 @@ _**General Notes:**_
 
   ```bash
   cd /<source_root>/
-  wget https://cran.r-project.org/src/base/R-3/R-3.4.1.tar.gz
-  tar zxvf R-3.4.1.tar.gz
+  wget https://cran.r-project.org/src/base/R-3/R-3.4.2.tar.gz
+  tar zxvf R-3.4.2.tar.gz
   ```
 
 #### 1.5) Build and Install R
 
   ```bash
-  cd /<source_root>/R-3.4.1
+  cd /<source_root>/R-3.4.2
   ./configure --with-x=no
   make
   sudo make install
@@ -187,7 +241,7 @@ _**General Notes:**_
 
 #### 2.1) Execute test cases
 
-  * For RHEL (7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+  * For RHEL (7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2, 12 SP3)
     ```bash
     export LANG="en_US.UTF-8"
     make check
@@ -200,7 +254,7 @@ _**General Notes:**_
 	make check
 	```
 	
-  * For Ubuntu (16.04, 16.10, 17.04)
+  * For Ubuntu (16.04, 17.04)
     ```bash
     sudo locale-gen "en_US.UTF-8"
     sudo locale-gen "en_GB.UTF-8"
