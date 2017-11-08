@@ -7,12 +7,13 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    SLES 12 has `2.4.10`
 *    SLES 12 SP1 has `2.4.16`
 *    SLES 12 SP2 has `2.4.23`
+*    SLES 12 SP3 has `2.4.23`
 *    Ubuntu 16.04 has `2.4.18`
 *    Ubuntu 17.04 has `2.4.25`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.28 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.29 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)  
 *	Ubuntu (16.04, 17.04)  
 
 _**General Notes:**_
@@ -36,7 +37,7 @@ _**General Notes:**_
   sudo zypper install git gcc autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk
   ```
 
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
   ```sh
   sudo zypper install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar
   ```
@@ -50,9 +51,9 @@ _**General Notes:**_
 #### 1.2) Build Openssl 1.0.2 (SLES 11 SP4 Only)
 ```sh
 cd /<source_root>/
-wget ftp https://www.openssl.org/source/old/1.0.2/openssl-1.0.2i.tar.gz
-tar zxf openssl-1.0.2i.tar.gz
-cd openssl-1.0.2i
+wget ftp https://www.openssl.org/source/old/1.0.2/openssl-1.0.2l.tar.gz
+tar zxf openssl-1.0.2l.tar.gz
+cd openssl-1.0.2l
 ./config --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared zlib-dynamic
 make
 sudo make install		
@@ -77,7 +78,7 @@ _**Note:** RHEL 6.9 and SLES 11 SP4 has an older version of libtool available. A
 cd /<source_root>/
 git clone https://github.com/apache/httpd.git 
 cd /<source_root>/httpd
-git checkout 2.4.28
+git checkout 2.4.29
 cd /<source_root>/httpd/srclib
 git clone https://github.com/apache/apr.git
 ```
