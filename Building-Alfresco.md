@@ -35,9 +35,8 @@ _**General Notes:**_
 			
 		sudo zypper install -y wget tar subversion
 			
-	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+	*  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 	
-	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
 	
   * SLES 12
   
@@ -45,9 +44,8 @@ _**General Notes:**_
 			
 		sudo zypper install -y wget tar subversion
 			
-	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+	*  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 	
-	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
   
   * SLES (12 SP1, 12 SP2, 12 SP3)
   
@@ -66,18 +64,14 @@ _**General Notes:**_
 		sudo apt-get update
 		sudo apt-get install -y wget tar subversion
 	
-	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+	*  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
 	
-	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
 
 	With Open JDK:
 		
 		sudo apt-get update
 		sudo apt-get install -y wget tar subversion openjdk-8-jdk
 			
-
-
-      **Note**: if there is no IBM java 8 in the repositories of the above distros, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
    
 #### 2)  Install Maven
