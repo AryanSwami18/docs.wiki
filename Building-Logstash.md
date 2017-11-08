@@ -1,11 +1,10 @@
 # Building Logstash
-[Logstash](https://www.elastic.co/products/logstash) is written in Ruby and it has a build-in Jruby (running on JVM) that needs a native library jffi-1.2.so for s390x platform.
 
-The instructions provided below specify the steps to build Apache Logstash v5.5.2 on the IBM z Systems for following distributions:
+The instructions provided below specify the steps to build Apache Logstash v5.6.1 on Linux on IBM Z for following distributions:
 
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.04)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,12 +26,12 @@ _**General Notes:**_
 	With IBM SDK:
 
 	```
-	sudo yum install -y java-1.8.0-ibm-devel.s390x ant wget unzip make gcc unzip
+	sudo yum install -y java-1.8.0-ibm-devel.s390x ant wget unzip make gcc unzip tar
 	```  
 
 	With OpenJDK:  
 	```
-	sudo yum install -y java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant wget unzip make gcc
+	sudo yum install -y java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant wget unzip make gcc tar
 	```
 
  *	SLES 11 SP4  
@@ -40,36 +39,36 @@ _**General Notes:**_
 	sudo zypper install -y wget tar gcc make unzip
 	```
 
-	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
  *	SLES 12  
 	```
-	sudo zypper install -y ant wget unzip make gcc unzip
+	sudo zypper install -y ant wget unzip make gcc unzip tar
 	```
 
-	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
- *	SLES (12 SP1, 12 SP2)
+ *	SLES (12 SP1, 12 SP2, 12 SP3)
 
 	With IBM SDK:
 
 	```
 	sudo zypper install -y --type pattern Basis-Devel
-	sudo zypper install -y java-1_8_0-ibm-devel ant wget unzip make gcc
+	sudo zypper install -y java-1_8_0-ibm-devel ant wget unzip make gcc tar
 	```
 
 	With OpenJDK:  
 	```
-	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget unzip make gcc
+	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget unzip make gcc tar
 	```
 
- *  Ubuntu (16.04, 16.10, 17.04)
+ *  Ubuntu (16.04, 17.04)
 
 	With IBM SDK:
 	```			
 	sudo apt-get install -y ant make wget unzip tar gcc 
 	```			
-	* Install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
+	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
 	With OpenJDK:
 	```		
@@ -95,8 +94,8 @@ _**General Notes:**_
 
 ```bash
     cd /<source_root>/
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-5.5.2.zip
-    unzip -u logstash-5.5.2.zip
+    wget https://artifacts.elastic.co/downloads/logstash/logstash-5.6.1.zip
+    unzip -u logstash-5.6.1.zip
 ```
 
  Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
@@ -110,12 +109,12 @@ _**General Notes:**_
 #### 1.4) Copy libjffi-1.2.so to Logstash folder
 ```bash
     cd /<source_root>/
-    mkdir logstash-5.5.2/vendor/jruby/lib/jni/s390x-Linux
-    cp jffi-master/build/jni/libjffi-1.2.so logstash-5.5.2/vendor/jruby/lib/jni/s390x-Linux/libjffi-1.2.so
+    mkdir logstash-5.6.1/vendor/jruby/lib/jni/s390x-Linux
+    cp jffi-master/build/jni/libjffi-1.2.so logstash-5.6.1/vendor/jruby/lib/jni/s390x-Linux/libjffi-1.2.so
 ```
 ## Step 2: Run Logstash
 ```bash
-cd /<source_root>/logstash-5.5.2
+cd /<source_root>/logstash-5.6.1
 bin/logstash -V
 ```
 
