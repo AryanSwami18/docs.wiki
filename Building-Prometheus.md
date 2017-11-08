@@ -2,13 +2,12 @@
 
 Below versions of Prometheus are available in respective distributions at the time of creation of these build instructions:   
 
-* Ubuntu 16.10 has `1.0.1`
 * Ubuntu 17.04 has `1.5.2`
 
-The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 1.7.1  on Linux on IBM Z for following distributions:  
-*	RHEL (6.9, 7.1, 7.2, 7.3)   
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2) 
-*	Ubuntu (16.04, 16.10, 17.04)  
+The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 1.8.0 on Linux on IBM Z for the following distributions:
+*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)   
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
+*	Ubuntu (16.04, 17.04)  
 
 
 _**General Notes:**_   
@@ -17,21 +16,21 @@ _**General Notes:**_
 
 ## Step 1: Install dependencies
 
-#### 1.1) Install packages
-* RHEL (6.9, 7.1, 7.2, 7.3)   
+#### 1.1) Install dependencies 
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)   
 
-        sudo yum install -y make cmake gcc wget tar git  
+        sudo yum install -y make cmake gcc wget tar git 
 
 * SLES 11 SP4
         
         sudo zypper install -y make cmake gcc48 gcc48-c++ wget tar git  
         sudo ln -sf /usr/bin/gcc-4.8 /usr/bin/gcc       
         
-* SLES (12, 12 SP1, 12 SP2)   
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)   
         
         sudo zypper install -y make cmake gcc gcc-c++ wget tar git    
 
-* Ubuntu (16.04, 16.10, 17.04)   
+* Ubuntu (16.04, 17.04)   
 
         sudo apt-get install -y make cmake gcc g++ wget tar git  
    
@@ -41,34 +40,31 @@ _**General Notes:**_
         export PATH=$PATH:$GOPATH/bin:$HOME/go/bin
     
 
-#### 1.3) Setup Go v1.8       
+#### 1.3) Other dependencies  
+* Go
+   
+   * RHEL (7.1, 7.2, 7.3 ,7.4)
+      ```shell
+        sudo yum install -y golang
+      ```
+   * RHEL 6.9, SLES, Ubuntu
+
+      * Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
+     
         
-        cd /<source_root>/
-        wget https://storage.googleapis.com/golang/go1.8.3.linux-s390x.tar.gz
-        chmod ugo+r go1.8.3.linux-s390x.tar.gz
-        sudo tar -C /usr/local -xzf go1.8.3.linux-s390x.tar.gz
-        export PATH=/usr/local/go/bin:$PATH    
-
-* For RHEL and SLES, enter the directory where GCC is installed, usually `/usr/bin` and execute
-  
-        sudo ln gcc s390x-linux-gnu-gcc   
-
-* Check `go version`, it should print : 
-
-        go version go1.8.3 linux/s390x   
-
 
 ## Step 2: Download, build and configure
 
 #### 2.1) Download Prometheus code and build
 
-        mkdir -p $GOPATH/src/github.com/prometheus
-        cd $GOPATH/src/github.com/prometheus
-        git clone https://github.com/prometheus/prometheus.git
-        cd prometheus
-        git checkout v1.7.1
-        make build   
-		
+   ```shell
+      mkdir -p $GOPATH/src/github.com/prometheus
+      cd $GOPATH/src/github.com/prometheus
+      git clone https://github.com/prometheus/prometheus.git
+      cd prometheus
+      git checkout v1.8.0
+      make build   
+   ```	
 #### 2.2) Run tests (Optional)
 
         make test    
@@ -111,4 +107,4 @@ scrape_configs:
 
 ### References
 * https://prometheus.io/docs/introduction/getting_started/
-* https://github.com/prometheus/prometheus/tree/v1.7.1
+* https://github.com/prometheus/prometheus/tree/v1.8.0
