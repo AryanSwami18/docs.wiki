@@ -1,9 +1,9 @@
 ### Building Alfresco
 
-The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 5.2  on the IBM z Systems for following distributions:  
-*	RHEL (6.8, 7.1, 7.2, 7.3)  
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
-*	Ubuntu (16.04, 16.10)  
+The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 5.2  on Linux on IBM Z for following distributions:  
+*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 17.04)  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -13,27 +13,27 @@ _**General Notes:**_
 ## Step 1: Building and Installing Alfresco
 #### 1) Install dependencies  
 
-  * RHEL 6.8
+  * RHEL 6.9
   
 	With IBM SDK:
 		
-			sudo yum install -y wget tar subversion  java-1.8.0-ibm.s390x  java-1.8.0-ibm-devel.s390x
+		sudo yum install -y wget tar subversion  java-1.8.0-ibm.s390x  java-1.8.0-ibm-devel.s390x
 
-  * RHEL (7.1, 7.2, 7.3)
+  * RHEL (7.1, 7.2, 7.3, 7.4)
   
     With IBM SDK:
 		
-			sudo yum install -y wget tar subversion java-1.8.0-ibm-devel.s390x java-1.8.0-ibm.s390x
+		sudo yum install -y wget tar subversion java-1.8.0-ibm-devel.s390x java-1.8.0-ibm.s390x
 			
     With Open JDK:
 		
-			sudo yum install -y wget tar subversion java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x java-1.8.0-openjdk-headless.s390x	
+		sudo yum install -y wget tar subversion java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x java-1.8.0-openjdk-headless.s390x	
   
   * SLES 11 SP4
   
 	With IBM SDK:
 			
-			sudo zypper install -y wget tar subversion
+		sudo zypper install -y wget tar subversion
 			
 	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
@@ -43,28 +43,28 @@ _**General Notes:**_
   
 	With IBM SDK:
 			
-			sudo zypper install -y wget tar subversion
+		sudo zypper install -y wget tar subversion
 			
 	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
 	_**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
   
-  * SLES (12 SP1, 12 SP2)
+  * SLES (12 SP1, 12 SP2, 12 SP3)
   
 	With IBM SDK:
 			
-			sudo zypper install -y wget tar subversion java-1_8_0-ibm java-1_8_0-ibm-devel
+		sudo zypper install -y wget tar subversion java-1_8_0-ibm java-1_8_0-ibm-devel
 			
 	With Open JDK:
 		
-			sudo zypper install -y wget tar subversion java-1_8_0-openjdk java-1_8_0-openjdk-devel java-1_8_0-openjdk-headless
+		sudo zypper install -y wget tar subversion java-1_8_0-openjdk java-1_8_0-openjdk-devel java-1_8_0-openjdk-headless
 		
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 17.04)
   
 	With IBM SDK:
 			
-			sudo apt-get update
-			sudo apt-get install -y wget tar subversion
+		sudo apt-get update
+		sudo apt-get install -y wget tar subversion
 	
 	*  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
@@ -72,8 +72,8 @@ _**General Notes:**_
 
 	With Open JDK:
 		
-			sudo apt-get update
-			sudo apt-get install -y wget tar subversion openjdk-8-jdk
+		sudo apt-get update
+		sudo apt-get install -y wget tar subversion openjdk-8-jdk
 			
 
 
@@ -88,9 +88,9 @@ _**General Notes:**_
 #### 3) Get Alfresco Source code
     
 	cd  /<source_root>/
-	svn co https://svn.alfresco.com/repos/alfresco-open-mirror/alfresco/COMMUNITYTAGS/5.2.f/
+	svn co https://svn.alfresco.com/repos/alfresco-open-mirror/alfresco/COMMUNITYTAGS/5.2.g/
 	
-#### 4)  Remove or comment on the line 31 of the file:	./5.2.f/root/projects/solr4/source/java/org/alfresco/solr/AlfrescoSolrCloseHook.java
+#### 4)  Remove or comment on the line 31 of the file:	./5.2.g/root/projects/solr4/source/java/org/alfresco/solr/AlfrescoSolrCloseHook.java
 
 		File is shown as:
         ......
@@ -110,29 +110,29 @@ _**General Notes:**_
 
 #### 6) Build and Install Alfresco (Skipping Test cases)
 		
-	cd /<source_root>/5.2.f/root/
+	cd /<source_root>/5.2.g/root/
 	mvn clean install -DskipTests -fn		
         
    On successful build following wars will be created on the below mentioned paths
 
- *  `/<source_root>/5.2.f/root/projects/web-client/target/alfresco.war`
- *  `/<source_root>/5.2.f/root/projects/server-root/target/ROOT.war`
- *  `/<source_root>/5.2.f/root/projects/solr4/target/solr4.war`
- *  `/<source_root>/5.2.f/root/projects/solr/source/solr/instance/apache-solr-1.4.1.war`
- *  `/<source_root>/5.2.f/root/projects/solr/target/solr.war`
+ *  `/<source_root>/5.2.g/root/projects/web-client/target/alfresco.war`
+ *  `/<source_root>/5.2.g/root/projects/server-root/target/ROOT.war`
+ *  `/<source_root>/5.2.g/root/projects/solr4/target/solr4.war`
+ *  `/<source_root>/5.2.g/root/projects/solr/source/solr/instance/apache-solr-1.4.1.war`
+ *  `/<source_root>/5.2.g/root/projects/solr/target/solr.war`
 		
 	
 
 ## Step 2 Testing ( Optional )
 
-		cd /<source_root>/5.2.f/root/
-		mvn clean install -fn
+	cd /<source_root>/5.2.g/root/
+	mvn clean install -fn
 		
 It was observed that some test cases failed when executed from top of the source tree.
 All these test cases passed when executed individually.
 	
 Note:
-If you are using IBM JDK following test case failures will be seen. These are not related to IBM z Systems.
+If you are using IBM JDK following test case failures will be seen. These are not related to IBM Z Systems.
 	
  * EncryptorTest
  * KeyStoreKeyProviderTest
