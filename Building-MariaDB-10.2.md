@@ -2,18 +2,17 @@
 
 Below versions of MariaDB are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL   7.1           has `5.5.47`
-*    RHEL   7.2,7.3       has `5.5.52`
-*    RHEL   7.4           has `5.5.56`
+*    RHEL   7.1,7.2,7.3,7.4           has `5.5.56`
 *    SLES   12            has `10.0.25-20.6.1`
 *    SLES   12 SP1,12 SP2 has `10.0.28-17.2`
+*    SLES   12 SP3        has `10.0.31-29.3.1`
 *    Ubuntu 16.04         has `10.0.31`
 *    Ubuntu 17.04         has `10.1.25`
 
 
-The instructions provided below specify the steps to build MariaDB v10.2.9 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v10.2.10 on Linux on IBM Z for the following distributions:
 * RHEL (6.9,7.1,7.2,7.3,7.4)
-* SLES (11 SP4,12,12 SP1,12 SP2) 
+* SLES (11 SP4,12,12 SP1,12 SP2,12 SP3) 
 * Ubuntu (16.04,17.04)
 
 _**General Notes:**_ 	 
@@ -37,7 +36,7 @@ _**General Notes:**_
     sudo /usr/sbin/update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.3 50
     sudo /usr/sbin/update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 20
     ```
-*   SLES (12,12 SP1,12 SP2)
+*   SLES (12,12 SP1,12 SP2,12 SP3)
     ```
     sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel openssl-devel bison scons glibc-locale
     ```
@@ -88,10 +87,10 @@ _**General Notes:**_
 **3.1** Get MariaDB source
    ```
       cd /<source_root>/
-      wget https://github.com/MariaDB/server/archive/mariadb-10.2.9.tar.gz
-      tar xzf mariadb-10.2.9.tar.gz
+      wget https://github.com/MariaDB/server/archive/mariadb-10.2.10.tar.gz
+      tar xzf mariadb-10.2.10.tar.gz
    ```
-_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.9` to extract the tar.gz file_
+_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.10` to extract the tar.gz file_
 
 **3.2** Get MariaDB Connector/C source into `libmariadb` folder 
    ```
@@ -99,10 +98,10 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.9` to extract th
       git clone https://github.com/MariaDB/mariadb-connector-c.git
       cd mariadb-connector-c
       git checkout v3.0.2
-      cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.9/libmariadb/
+      cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.10/libmariadb/
    ```
 
-**3.3** Edit the file /<source_root>/server-mariadb-10.2.9/libmariadb/include/mariadb_com.h as shown below
+**3.3** Edit the file /<source_root>/server-mariadb-10.2.10/libmariadb/include/mariadb_com.h as shown below
    ```diff
    231d230
    < #define SERVER_SESSION_STATE_CHANGED      (1UL << 14)
@@ -113,9 +112,9 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.9` to extract th
    ```
 
 **3.4** Build and install
- *  RHEL (6.9,7.1,7.2,7.3,7.4) & SLES (11 SP4,12,12 SP1,12 SP2)
+ *  RHEL (6.9,7.1,7.2,7.3,7.4) & SLES (11 SP4,12,12 SP1,12 SP2,12 SP3)
     ```
-    cd /<source_root>/server-mariadb-10.2.9
+    cd /<source_root>/server-mariadb-10.2.10
     BUILD/autorun.sh 
     ./configure 
     make 
@@ -124,7 +123,7 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.9` to extract th
 
  *  Ubuntu (16.04,17.04)
     ```
-    cd /<source_root>/server-mariadb-10.2.9
+    cd /<source_root>/server-mariadb-10.2.10
     BUILD/autorun.sh 
     ./configure --WITH_SAFEMALLOC=ON --with-debug
     make 
@@ -165,7 +164,7 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.9` to extract th
    
 **3.11** Execute MariaDB test cases(Optional)
    ```
-      cd /<source_root>/server-mariadb-10.2.9
+      cd /<source_root>/server-mariadb-10.2.10
       make test
    ```
 _**Note:** All 83 test cases should pass successfully._
