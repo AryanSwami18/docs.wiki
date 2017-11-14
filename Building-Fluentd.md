@@ -1,10 +1,10 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 0.12.39 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 0.12.40 on Linux on IBM Z for the following distributions:
 
-*	RHEL (6.9, 7.1, 7.2, 7.3)
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10, 17.04)
+*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+*	Ubuntu (16.04, 17.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -14,9 +14,9 @@ _**General Notes:**_
 ## Step 1: Building and Installing Fluentd
 #### 1.1) Install dependencies 
 
-  * RHEL (6.9, 7.1, 7.2, 7.3) and  SLES (11 SP4, 12, 12 SP1, 12 SP2) build Ruby 2.4.1 from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
+  * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and  SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
   
-  * Ubuntu (16.04, 16.10, 17.04) 
+  * Ubuntu (16.04, 17.04) 
   
 	```shell
 	sudo apt-get install ruby ruby-dev gcc make
@@ -37,7 +37,7 @@ _**General Notes:**_
   Fluentd is a gem based product, so the rubygem install process will automatically build the necessary native parts
 	
   ```shell
-  gem install fluentd -v 0.12.39
+  gem install fluentd -v 0.12.40
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
@@ -53,11 +53,12 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2017-03-01 14:03:36 +0000 [info]: listening fluent socket on 0.0.0.0:24224
+  2017-11-06 13:21:26 +0000 [info]: listening fluent socket on 0.0.0.0:24224  
+  2017-11-06 13:22:25 +0000 debug.test: {"json":"message"}  
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
-  "connect failed: Connection refused - connect(2) for "127.0.0.1" port 24224"
+  "connect failed: Connection refused - connect(2) for "127.0.0.1" port 24224"  
   ```
   
 
