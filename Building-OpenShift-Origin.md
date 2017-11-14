@@ -1,6 +1,6 @@
 # Building OpenShift Origin
 
-[OpenShift Origin](https://github.com/openshift/origin) is a distribution of Kubernetes optimized for continuous application development and multi-tenant deployment. The instructions provided below specify the steps to build OpenShift Origin 3.6.0 on Linux on IBM Z for following distributions:    
+[OpenShift Origin](https://github.com/openshift/origin) is a distribution of Kubernetes optimized for continuous application development and multi-tenant deployment. The instructions provided below specify the steps to build OpenShift Origin 3.6.1 on Linux on IBM Z for following distributions:    
 *	RHEL (7.3, 7.4)
 
 ### _**General Notes:**_  
@@ -34,7 +34,7 @@ See instructions [here](https://github.com/openshift/origin/blob/master/CONTRIBU
      cd $GOPATH/src/github.com/openshift
      git clone https://github.com/openshift/origin.git  
      cd origin  
-     git checkout tags/v3.6.0 -b v3.6.0
+     git checkout tags/v3.6.1 -b v3.6.1
      make clean build
 ```
 
@@ -261,12 +261,12 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		COPY system-container/system-container-wrapper.sh /usr/local/bin/
 		COPY system-container/manifest.json system-container/config.json.template system-container/service.template system-container/tmpfiles.template /exports/
 		
-		-RUN INSTALL_PKGS="libmnl libnetfilter_conntrack conntrack-tools openvswitch \
-		+RUN INSTALL_PKGS="wget tar make gcc python perl libmnl libnetfilter_conntrack \
+		-RUN INSTALL_PKGS="origin-sdn-ovs libmnl libnetfilter_conntrack conntrack-tools openvswitch \
+		+RUN INSTALL_PKGS="origin-sdn-ovs libmnl libnetfilter_conntrack conntrack-tools \
 			libnfnetlink iptables iproute bridge-utils procps-ng ethtool socat openssl \
 			binutils xz kmod-libs kmod sysvinit-tools device-mapper-libs dbus \
 			iscsi-initiator-utils bind-utils" && \
-		@@ -23,6 +23,9 @@ RUN INSTALL_PKGS="libmnl libnetfilter_conntrack conntrack-tools openvswitch \
+		@@ -23,6 +23,9 @@ RUN INSTALL_PKGS="origin-sdn-ovs libmnl libnetfilter_conntrack conntrack-tools o
 			yum clean all && \
 			mkdir -p /usr/lib/systemd/system/origin-node.service.d /usr/lib/systemd/system/docker.service.d
 		
@@ -275,7 +275,7 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		+
 		LABEL io.k8s.display-name="OpenShift Origin Node" \
 			io.k8s.description="This is a component of OpenShift Origin and contains the software for individual nodes when using SDN." \
-			io.openshift.tags="openshift,node"		
+			io.openshift.tags="openshift,node"
 		```
 		
 	* `images/openvswitch/Dockerfile`, add s390x support:  
@@ -584,11 +584,12 @@ _**Notes:**_
   _1. PERMISSIVE_GO=y argument is used to bypass a check for Go 1.6._  
   _2. Ensure that you commit all changes back to your git server so that no dirty version remains that may cause error in the `make test` command._     
   _3. If in case you require to rerun `make test` command, run `make update` first to update to clean up cache._     
-  _4. If in case while running `oc cluster up` command, it starts pulling `openshift/origin:v3.6.0`, tag already created `openshift/origin:latest` image with `openshift/origin:v3.6.0`._   
+  _4. If in case while running `oc cluster up` command, it starts pulling `openshift/origin:v3.6.1`, tag already created `openshift/origin:latest` image with `openshift/origin:v3.6.1`._   
   _5. When running tests you may need to run `hack/update-generated-docs.sh` in case generated man pages are out of date._  
   _6. When running tests you may need to update `test/cmd/basicresources.sh` to ensure correct git tag is included._  
   _7. When running tests you may need to install [Protobuf](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf) and [JQ](https://stedolan.github.io/jq/download/) if not present._  
-  _8. There is a known [issue](https://github.com/openshift/origin/issues/7706) with TestImageStreamImport and TestImageStreamImportDockerHub test cases._    
+  _8. `hack/test-end-to-end-docker.sh` might fail if you do not have docker.service defined._  
+  _9. A failure to connect may happen during CLEANUP stage of test cases which can be ignored as it does not appear to effect the completion of tests._  
    
 ## Reference
 https://github.com/openshift/origin
