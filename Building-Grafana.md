@@ -6,9 +6,9 @@ Below versions of Grafana are available in respective distributions at the time 
 
 * Ubuntu 17.04 has `2.6.0`
 
-The instructions provided below specify the steps to build Grafana v4.5.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v4.6.1 on Linux on IBM Z for following distributions:
 *    RHEL (7.1, 7.2, 7.3, 7.4)
-*    SLES (12, 12 SP1, 12 SP2)
+*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.04)
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
@@ -33,7 +33,7 @@ The instructions provided below specify the steps to build Grafana v4.5.2 on Lin
   zypper install java-1_7_0-openjdk make gcc wget tar git unzip
   ```
   
-* SLES (12 SP1, 12 SP2)
+* SLES (12 SP1, 12 SP2, 12 SP3)
   ```
   zypper install java-1_8_0-openjdk make gcc wget tar git unzip
   ```
@@ -57,7 +57,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v4.5.2
+git checkout v4.6.1
 ```
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
@@ -109,7 +109,7 @@ Then the binary `grafana-server` and `grafana-cli` will be put at `$GOPATH/src/g
    	  rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
    	  ```
 
-   	* SLES (12, 12 SP1, 12 SP2)
+   	* SLES (12, 12 SP1, 12 SP2, 12 SP3)
    	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable
 
 * Install `yarn`
