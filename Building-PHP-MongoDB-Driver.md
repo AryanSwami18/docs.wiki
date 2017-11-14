@@ -1,10 +1,10 @@
 ## Building the PHP Driver for MongoDB
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.2.9 on IBM z Systems for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.3.2 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.1, 7.2, 7.3)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified ._
@@ -15,39 +15,33 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies  
 
-• RHEL 6.9
-
-```bash        
-    sudo yum install -y gcc make openssl-devel  tar wget git  autoconf libxml2 libxml2-devel 
-```
-
-• RHEL (7.1, 7.1, 7.3)  
+* RHEL (6.9, 7.1, 7.1, 7.3, 7.4)  
 
 ```bash
-    sudo yum install -y  gcc make openssl-devel php-devel php-pear tar wget git
+    sudo yum install -y  gcc make openssl-devel wget tar autoconf libxml2 libxml2-devel 
 ```
 
-• SLES 11 SP4
+* SLES 11 SP4
 
 ```bash
-     sudo zypper install -y gcc make tar wget git libxml2 libxml2-devel awk autoconf  pkg-config openssl-devel
+     sudo zypper install -y gcc make tar wget libxml2 libxml2-devel awk autoconf  pkg-config openssl-devel
 ```
 
-• SLES (12, 12 SP1, 12 SP2) 
+* SLES (12, 12 SP1, 12 SP2, 12 SP3) 
 
 ```bash
-    sudo zypper install -y  gcc make openssl-devel php5-devel php5-pear php5-json tar wget git
+    sudo zypper install -y  gcc make openssl-devel php5-devel php5-pear php5-json tar wget 
 ```
 
-• Ubuntu (16.04, 16.10) 
+* Ubuntu (16.04, 17.04) 
 
 ```bash
     sudo apt-get update -y
-    sudo apt-get install -y gcc make tar wget git autoconf pkg-config openssl php7.0 php7.0-json php7.0-dev 
+    sudo apt-get install -y gcc make tar  autoconf pkg-config openssl php7.0 php7.0-json php7.0-dev 
 ```
 
 
-#### 1.2) Build and Install PHP (RHEL 6.9 and SLES 11 SP4)
+#### 1.2) Build and Install PHP (RHEL and SLES 11 SP4)
 ```bash
 wget http://www.php.net/distributions/php-5.6.8.tar.gz
 tar xvzf php-5.6.8.tar.gz
@@ -60,19 +54,16 @@ export PATH=/usr/local/php/bin:$PATH
 
 ```
 
-#### 1.3) Download source code and Install PHP driver for MongoDB
+#### 1.3) Install PHP driver for MongoDB
 
 ```bash
-git clone https://github.com/mongodb/mongo-php-driver.git
-cd mongo-php-driver/
-git checkout 1.2.9
-sudo pecl install mongodb
+sudo env PATH=$PATH pecl install mongodb-1.3.2
 ```
 
 
 #### 1.4) Enable PHP extension
 
-• RHEL 6.9 and SLES 11 SP4
+* RHEL and SLES 11 SP4
 
 ```bash
        
@@ -80,15 +71,7 @@ sudo pecl install mongodb
 
 ```
 
-• RHEL (7.1, 7.1, 7.3)  
-
-```bash
-
-     echo -e "\n; PHP driver for MongoDB\nextension=mongodb.so" | sudo tee -a /etc/php.ini
-		   
-```
-
-• SLES (12, 12 SP1, 12 SP2) 
+* SLES (12, 12 SP1, 12 SP2, 12 SP3) 
 
 ```bash
        
@@ -96,7 +79,7 @@ sudo pecl install mongodb
       echo -e "\n; PHP driver for MongoDB\nextension=mongodb.so" | sudo tee -a /etc/php5/cli/php.ini
 ```
 
-• Ubuntu (16.04, 16.10) 
+* Ubuntu (16.04, 17.04) 
 
 ```bash
 
@@ -111,7 +94,7 @@ The example code section given below is used to perform a basic test to ensure t
 
 #### 2.1) Prerequisites
 
-The MongoDB Driver obviously needs access to a running MongoDB server, either on your local server or a remote system. The following commands are an example of how to start up a MongodDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
+The MongoDB Driver needs access to a running MongoDB server, either on your local server or a remote system. The following commands are an example of how to start up a MongodDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
 
 ```bash
 
@@ -122,7 +105,7 @@ The MongoDB Driver obviously needs access to a running MongoDB server, either on
 
 #### 2.2) The test code
 
-Create a file named 'test.php' in /<source_root> with the content shown below.
+Create a file named 'test.php' in `/<source_root>/` with the content shown below.
 
 ```bash
 
@@ -186,7 +169,7 @@ Create a file named 'test.php' in /<source_root> with the content shown below.
 ```
 
 
-#### 2.3)  Execute
+#### 2.3)  Execute script
 
 Execute the test script by :
 ```
