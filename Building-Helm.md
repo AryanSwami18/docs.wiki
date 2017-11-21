@@ -1,7 +1,7 @@
 
 # Building Helm
 
-The instructions provided below specify the steps to build Helm version 2.6.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Helm version 2.7.2 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
@@ -60,7 +60,7 @@ _**General Notes:**_
         cd $GOPATH/src/k8s.io
         git clone https://github.com/kubernetes/helm.git
         cd helm
-        git checkout v2.6.1
+        git checkout v2.7.2
 
 
 * Build Helm
