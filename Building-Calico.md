@@ -40,7 +40,8 @@ _**General Notes:**_
 ##### 2.1 Build `glibc`
 
 ```shell
-   cd GOPATH=/<source_root>/
+   cd  /<source_root>/
+   export GOPATH=`pwd`
    git clone https://github.com/sgerrand/docker-glibc-builder $GOPATH/src/github.com/projectcalico/docker-glibc-builder
    cd $GOPATH/src/github.com/projectcalico/docker-glibc-builder
 ```
