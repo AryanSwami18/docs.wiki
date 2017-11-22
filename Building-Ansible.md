@@ -2,25 +2,14 @@
 
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu (16.04, 16.10, 17.04) has ` 2.3.2.0`
+*    Ubuntu (16.04, 17.04) has ` 2.4.0.0`
 
 
-Latest Ubuntu builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).
+Latest Ubuntu builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
-_**Note:**_ Following the step `sudo apt-add-repository ppa:ansible/ansible`, make below changes on Ubuntu 16.10 in the file`/etc/apt/sources.list.d/ansible-ubuntu-ansible-yakkety.list`.    
-            Replace    			
-			 ```
-			 deb http://ppa.launchpad.net/ansible/ansible/ubuntu yakkety main
-			 ```     			 
-		    with           			
-			```
-			deb http://ppa.launchpad.net/ansible/ansible/ubuntu xenial main
-			```    
-			Above change is required for Ansible ppa repository to use xenial as there is old version of Ansible available in yakkety.
-
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.3.2.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.1, 7.2, 7.3)
-* SLES (12, 12 SP1, 12 SP2)
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.4.0.0 on Linux on IBM Z for the following distributions:
+* RHEL (7.1, 7.2, 7.3, 7.4)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -31,27 +20,27 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies  
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
 
    ```shell
     sudo yum install -y git wget tar svn bzip2 unzip gcc python-devel make which autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel python-memcached systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch systemd-python.s390x patch
    ```
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
    ```shell
     sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml docker patch ncurses ncurses-devel
 
    ```
-*  For RHEL (7.1, 7.2, 7.3): To install Docker see instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.html)
+*  For RHEL (7.1, 7.2, 7.3, 7.4): To install Docker see instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.html)
 		
 #### 1.2) In order to install certain Python modules for Ansible later on, *pip* is required:
    
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
    ```shell	
     wget https://bootstrap.pypa.io/get-pip.py
     sudo python get-pip.py 
    ```	        
 
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
    ```shell   
     wget https://pypi.python.org/packages/11/b6/abcb525026a4be042b486df43905d6893fb04f05aac21c32c638e939e447/pip-9.0.1.tar.gz
     tar zxvf pip-9.0.1.tar.gz
@@ -59,13 +48,13 @@ _**General Notes:**_
     sudo python setup.py install
    ```   
 		
-#### 1.3) Clone the latest stable Ansible 2.3.2.0 GitHub source tree:
+#### 1.3) Clone the latest stable Ansible 2.4.0.0 GitHub source tree:
 
  ```shell
        cd /<source_root>/
        git clone https://github.com/ansible/ansible.git
        cd /<source_root>/ansible
-       git checkout v2.3.2.0-1
+       git checkout v2.4.0.0-1
  ```
 #### 1.4) Setup the environment and get Ansible modules:
  ```shell
@@ -75,11 +64,11 @@ _**General Notes:**_
  ```
 #### 1.5) Ansible uses the following Python modules which need to be installed:
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
    ```shell
       sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis
    ```
-* On SLES (12, 12 SP1, 12 SP2)
+* On SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
    ```shell
       cd /<source_root>/
@@ -106,11 +95,9 @@ _**General Notes:**_
  ```shell                
        make tests 
  ```
-**Note: Following failures are observed on RHEL (7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)**
+**Note: Following failures are observed on RHEL and SLES **
 
-* test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_role_dirs 
 * test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_travis_yml 
-* test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_role_dirs 
 * test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_travis_yml
 
 The above failures are also observed on Intel x86 and can be ignored.
