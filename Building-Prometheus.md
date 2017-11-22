@@ -4,7 +4,7 @@ Below versions of Prometheus are available in respective distributions at the ti
 
 * Ubuntu 17.04 has `1.5.2`
 
-The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 1.8.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.0.0 on Linux on IBM Z for the following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)   
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
 *	Ubuntu (16.04, 17.04)  
@@ -62,12 +62,18 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/prometheus
       git clone https://github.com/prometheus/prometheus.git
       cd prometheus
-      git checkout v1.8.0
+      git checkout v2.0.0
       make build   
    ```	
 #### 2.2) Run tests (Optional)
 
-        make test    
+        make test  
+		
+_**Note:** Some of the test cases may fail with error like `grpc:addrConn.resetTransport failed to create client transport` for rhel distro. We can resolve this error by enabling ipv6 support with following commands._
+	
+```shell
+	sysctl -w net.ipv6.conf.all.disable_ipv6=0 && sysctl -p
+```
 
 #### 2.3) Configure and run Prometheus  
     
@@ -97,7 +103,7 @@ scrape_configs:
 
 * Start Prometheus:
 
-        ./prometheus -config.file=prometheus.yml
+        ./prometheus --config.file=prometheus.yml
 
 
 #### 2.4) Access Prometheus on browser
@@ -107,4 +113,4 @@ scrape_configs:
 
 ### References
 * https://prometheus.io/docs/introduction/getting_started/
-* https://github.com/prometheus/prometheus/tree/v1.8.0
+* https://github.com/prometheus/prometheus/tree/v2.0.0
