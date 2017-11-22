@@ -1,11 +1,11 @@
-## Building Zabbix server
+# Building Zabbix server
 
 Below versions of Zabbix server are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `1:2.4.7+dfsg-2ubuntu2.1`
 *    Ubuntu 17.04 has `1:3.0.7+dfsg-1`
 
-The instructions provided below specify the steps to build Zabbix server version 3.4.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 3.4.4 on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.04)
@@ -85,91 +85,89 @@ _**General Notes:**_
 
      * `/etc/httpd/conf/httpd.conf`
 
-       ```diff
-       @@ -1008,3 +1008,8 @@
-        #    ErrorLog logs/dummy-host.example.com-error_log
-        #    CustomLog logs/dummy-host.example.com-access_log common
-        #</VirtualHost>
-       + ServerName localhost
-       + AddType application/x-httpd-php .php
-       + <Directory />
-       + DirectoryIndex index.php
-       + </Directory>
-       ```
+         ```diff
+		@@ -1008,3 +1008,8 @@
+		#    ErrorLog logs/dummy-host.example.com-error_log
+		#    CustomLog logs/dummy-host.example.com-access_log common
+		#</VirtualHost>
+		+ServerName localhost
+		+AddType application/x-httpd-php .php
+		+<Directory />
+		+DirectoryIndex index.php 
+		+</Directory>
+         ```
 
  * RHEL (7.1, 7.2, 7.3, 7.4)
  
      * `/etc/httpd/conf/httpd.conf`  
 
         ```diff
-        @@ -351,3 +351,8 @@
-        #
-        # Load config files in the "/etc/httpd/conf.d" directory, if any.
-        IncludeOptional conf.d/*.conf
-       +
-       + ServerName localhost
-       + <Directory />
-       + DirectoryIndex index.php
-       + </Directory>       
+		@@ -351,3 +351,7 @@
+		 #
+		 # Load config files in the "/etc/httpd/conf.d" directory, if any.
+		 IncludeOptional conf.d/*.conf
+		+ServerName localhost
+		+<Directory />
+		+DirectoryIndex index.php 
+		+</Directory>       
        ```
 
  * SLES 11 SP4
 
      * `/etc/apache2/httpd.conf` 
   
-       ```diff
-       @@ -189,7 +189,7 @@
-        # The file below is generated from /etc/sysconfig/apache2,
-        # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
-        # APACHE_CONF_INCLUDE_DIRS
-       -Include /etc/apache2/sysconfig.d/include.conf
-       +
-
-
-        ### Virtual server configuration ############################################
-       @@ -214,3 +214,8 @@
-        #       putting its name into APACHE_CONF_INCLUDE_FILES in
-        #       /etc/sysconfig/apache2 -- this will make system updates
-        #       easier :)
-       + AddType application/x-httpd-php .php
-       + <Directory />
-       + DirectoryIndex index.php index.html
-       + </Directory>
-       + LoadModule php5_module /usr/lib64/apache2/libphp5.so
-       ```
+         ```diff
+		@@ -189,7 +189,6 @@
+		 # The file below is generated from /etc/sysconfig/apache2,
+		 # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
+		 # APACHE_CONF_INCLUDE_DIRS
+		-Include /etc/apache2/sysconfig.d/include.conf
+		 
+		 
+		 ### Virtual server configuration ############################################
+		@@ -214,3 +213,8 @@
+		 #       putting its name into APACHE_CONF_INCLUDE_FILES in 
+		 #       /etc/sysconfig/apache2 -- this will make system updates 
+		 #       easier :) 
+		+AddType application/x-httpd-php .php
+		+<Directory />
+		+DirectoryIndex index.php index.html 
+		+</Directory>
+		+LoadModule php5_module /usr/lib64/apache2/libphp5.so
+         ```
  	
  * SLES 12
 
      * `/etc/apache2/httpd.conf`   
 	  
-       ```diff
-       @@ -204,7 +204,6 @@
-        # The file below is generated from /etc/sysconfig/apache2,
-        # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
-        # APACHE_CONF_INCLUDE_DIRS
-       - Include /etc/apache2/sysconfig.d/include.conf
-
-
-        ### Virtual server configuration ############################################
-       @@ -229,3 +228,7 @@
-        #       putting its name into APACHE_CONF_INCLUDE_FILES in
-        #       /etc/sysconfig/apache2 -- this will make system updates
-        #       easier :)
-       + AddType application/x-httpd-php .php
-       + <Directory />
-       + DirectoryIndex index.php
-       + </Directory
-       ``` 
+         ```diff
+		@@ -204,7 +204,6 @@
+		 # The file below is generated from /etc/sysconfig/apache2,
+		 # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
+		 # APACHE_CONF_INCLUDE_DIRS
+		-Include /etc/apache2/sysconfig.d/include.conf
+		 
+		 
+		 ### Virtual server configuration ############################################
+		@@ -229,3 +228,7 @@
+		 #       putting its name into APACHE_CONF_INCLUDE_FILES in 
+		 #       /etc/sysconfig/apache2 -- this will make system updates 
+		 #       easier :) 
+		+AddType application/x-httpd-php .php
+		+<Directory />
+		+DirectoryIndex index.php 
+		+</Directory>
+         ``` 
          
      * `/etc/apache2/sysconfig.d/loadmodule.conf`
  
-       ```diff
-       @@ -30,3 +30,4 @@
-        LoadModule authz_core_module              /usr/lib64/apache2-prefork/mod_authz_core.so
-        #
-
-       +LoadModule php5_module /usr/lib64/apache2/mod_php5.so
-       ```
+         ```diff
+		@@ -30,3 +30,4 @@
+		 LoadModule authz_core_module              /usr/lib64/apache2-prefork/mod_authz_core.so
+		 #
+		 
+		+LoadModule php5_module /usr/lib64/apache2/mod_php5.so
+         ```
 	
      * Enable php module by the command 
     
@@ -181,35 +179,50 @@ _**General Notes:**_
    
      * `/etc/apache2/httpd.conf` 
      
-       ```diff
-       @@ -226,3 +226,9 @@
-        #       putting its name into APACHE_CONF_INCLUDE_FILES in
-        #       /etc/sysconfig/apache2 -- this will make system updates
-        #       easier :)
-       + ServerName localhost
-       + AddType application/x-httpd-php .php
-       + <Directory />
-       + DirectoryIndex index.php
-       + </Directory>
-       + LoadModule php5_module /usr/lib64/apache2/mod_php5.so
-       ```
+         ```diff
+		@@ -226,3 +226,9 @@
+		 #       putting its name into APACHE_CONF_INCLUDE_FILES in 
+		 #       /etc/sysconfig/apache2 -- this will make system updates 
+		 #       easier :) 
+		+ServerName localhost
+		+AddType application/x-httpd-php .php
+		+<Directory />
+		+DirectoryIndex index.php 
+		+</Directory>
+		+LoadModule php5_module /usr/lib64/apache2/mod_php5.so
+         ```
 
- * Ubuntu (16.04, 17.04)
+ * Ubuntu 16.04
 
      * `/etc/apache2/apache2.conf` 
 
-       ```diff  	 
-       @@ -219,3 +219,10 @@
-       IncludeOptional sites-enabled/*.conf
+         ```diff  	 
+		@@ -219,3 +219,8 @@
+		 IncludeOptional sites-enabled/*.conf
+		 
+		 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+		+ServerName localhost
+		+AddType application/x-httpd-php .php
+		+<Directory />
+		+DirectoryIndex index.php 
+		+</Directory>  
+         ```
+  * Ubuntu 17.04
 
-       # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-       +
-       + ServerName localhost
-       + AddType application/x-httpd-php .php
-       + <Directory />
-       + DirectoryIndex index.php
-       + </Directory>     
-       ```
+     * `/etc/apache2/apache2.conf` 
+
+         ```diff  	 
+		@@ -225,3 +225,8 @@
+		 IncludeOptional sites-enabled/*.conf
+		 
+		 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+		+ServerName localhost
+		+AddType application/x-httpd-php .php
+		+<Directory />
+		+DirectoryIndex index.php 
+		+</Directory> 
+         ```	   
+	   
 
 
 ## Step 3: Download and install Zabbix server
@@ -218,14 +231,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.3/zabbix-3.4.3.tar.gz/download -O zabbix-3.4.3.tar.gz
-	  tar -xvf zabbix-3.4.3.tar.gz 
+      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.4/zabbix-3.4.4.tar.gz/download -O zabbix-3.4.4.tar.gz
+	  tar -xvf zabbix-3.4.4.tar.gz 
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.4.3
+    cd /<source_root>/zabbix-3.4.4
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -243,7 +256,7 @@ _**General Notes:**_
     * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 17.04)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.3/frontends/php/
+        cd /<source_root>/zabbix-3.4.4/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -253,7 +266,7 @@ _**General Notes:**_
     * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.3/frontends/php/
+        cd /<source_root>/zabbix-3.4.4/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -295,7 +308,7 @@ _**General Notes:**_
      ```
       
    ```shell
-    cd /<source_root>/zabbix-3.4.3/database/mysql
+    cd /<source_root>/zabbix-3.4.4/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -536,4 +549,4 @@ _**General Notes:**_
       ```
         
 #### Reference:
-https://www.zabbix.com/documentation/3.2/manual/installation/
+https://www.zabbix.com/documentation/3.4/manual/installation
