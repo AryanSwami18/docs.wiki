@@ -9,7 +9,7 @@ Below versions of Puppet are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build Puppet 5.3.3 on Linux on IBM Z for the following distributions
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
+* SLES (11 SP4, SLES 12, 12 SP1, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.04)
 
 _**General Notes:**_  
@@ -25,7 +25,7 @@ _**General Notes:**_
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	```
 	
-  * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
+  * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)  
     ````
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
@@ -56,7 +56,7 @@ _**General Notes:**_
     ./configure && make && sudo make install
     ````
 
- * SLES (11 SP4, 12, 12 SP1, 12 SP2)
+ * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
     ````
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
@@ -67,7 +67,7 @@ _**General Notes:**_
     ````
 
 #### 1.3) Download and install RubyGems
- * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+ * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
     ````
     cd /<source_root>/
     wget https://rubygems.org/rubygems/rubygems-2.2.2.tgz
@@ -87,7 +87,7 @@ _**General Notes:**_
 
 #### 1.5) Install bundler
 
- * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
+ * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2, 12 SP3)
     ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -105,7 +105,7 @@ _**General Notes:**_
     ````
 
 #### 1.6) Install Puppet
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2, 12 SP3)
 ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install puppet -v 5.3.3
@@ -182,7 +182,7 @@ The output gives the directory. If such directory does not exist, create one.
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	````
 	
-  * SLES (11 SP4, 12, 12 SP1, 12 SP2)  
+  * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)  
     ````
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
@@ -213,7 +213,7 @@ The output gives the directory. If such directory does not exist, create one.
     ./configure && make && sudo make install
     ````
 
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
     ````
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
@@ -224,7 +224,7 @@ The output gives the directory. If such directory does not exist, create one.
     ````
 
 #### 2.3) Download and install RubyGems
- * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+ * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
     ````
     cd /<source_root>/
     wget https://rubygems.org/rubygems/rubygems-2.2.2.tgz
@@ -243,7 +243,7 @@ The output gives the directory. If such directory does not exist, create one.
   ```
 
 #### 2.5) Install bundler
- * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
+ * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2, 12 SP3)
     ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -261,7 +261,7 @@ The output gives the directory. If such directory does not exist, create one.
     ````
 
 #### 2.6) Install Puppet
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2, 12 SP3)
 ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install puppet -v 5.3.3
@@ -408,7 +408,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 	export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
     ```
-    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2)
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
     ```
     export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
