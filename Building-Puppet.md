@@ -7,7 +7,7 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 17.04 has `4.8.2`
  
 
-The instructions provided below specify the steps to build Puppet 5.3.2 on Linux on IBM Z for the following distributions
+The instructions provided below specify the steps to build Puppet 5.3.3 on Linux on IBM Z for the following distributions
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)
 * Ubuntu (16.04, 17.04)
@@ -108,19 +108,19 @@ _**General Notes:**_
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.3.2
+    sudo /usr/local/bin/gem install puppet -v 5.3.3
 ````
 
 * SLES 11 SP4
 ````
     cd /<source_root>/
-    sudo -E /usr/local/bin/gem install puppet -v 5.3.2
+    sudo -E /usr/local/bin/gem install puppet -v 5.3.3
 ````
 
 * Ubuntu (16.04, 17.04)
 ````
     cd /<source_root>/
-    sudo /usr/bin/gem install puppet -v 5.3.2
+    sudo /usr/bin/gem install puppet -v 5.3.3
 ````
 
 #### 1.7) Locate the  $confdir  by command  
@@ -264,19 +264,19 @@ The output gives the directory. If such directory does not exist, create one.
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.3.2
+    sudo /usr/local/bin/gem install puppet -v 5.3.3
 ````
 
 * SLES 11 SP4
 ````
     cd /<source_root>/
-    sudo -E /usr/local/bin/gem install puppet -v 5.3.2
+    sudo -E /usr/local/bin/gem install puppet -v 5.3.3
 ````
 
 * Ubuntu (16.04, 16.10, 17.04)
 ````
     cd /<source_root>/
-    sudo /usr/bin/gem install puppet -v 5.3.2
+    sudo /usr/bin/gem install puppet -v 5.3.3
 ````
 
 #### 2.7) Locate the  $confdir  by command    
@@ -354,7 +354,7 @@ For testing, run the tests from the source code on Master machine.
     cd /home/puppet
     git clone git://github.com/puppetlabs/puppet
     cd puppet
-    git checkout 5.3.2
+    git checkout 5.3.3
     export SSL_CERT_FILE=/<src_root>/ca-bundle.crt        # (For SLES 11 SP4 only)
     bundle install --path .bundle/gems/
 ````
