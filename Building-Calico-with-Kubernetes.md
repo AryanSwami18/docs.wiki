@@ -29,7 +29,7 @@ cd $GOPATH/src/github.com/projectcalico/cni-plugin
 git checkout v1.10.0
 mkdir dist
 ```
-Modify `Dockerfile` to change `FROM alpine:latest` to `FROM s390x/alpine:3.6`,
+Modify `Dockerfile` to change `FROM busybox` to `FROM s390x/alpine:3.6`,
 
 Make changes to `Makefile`
 ```diff
