@@ -95,7 +95,7 @@ _**General Notes:**_
  ```shell                
        make tests 
  ```
-**Note: Following failures are observed on RHEL and SLES **
+_**Note:**  Following failures are observed on RHEL and SLES:_  
 
 * test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_travis_yml 
 * test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_travis_yml
