@@ -8,7 +8,7 @@ Below versions of Go are available in respective distributions at the time of th
 
 The instructions provided below specify the steps to install Go version 1.9 on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*    SLES (11 SP4, 12, 12 SP1, 12 SP2)
+*    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 *    Ubuntu (16.04, 16.10, 17.04)
  
 _**General Notes:**_   
@@ -24,7 +24,7 @@ _**General Notes:**_
       ```  
         sudo yum install tar wget gcc
       ```
-   * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2)  
+   * SLES (11 SP4, SLES 12, 12 SP1, 12 SP2, 12 SP3)  
 
       ```
         sudo zypper install tar wget gcc
