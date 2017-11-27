@@ -1,9 +1,9 @@
 ## Building Magento
 
-The instructions provided below specify the steps to build Magento 2.1.8 on on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Magento 2.2.0 on on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*    SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*    Ubuntu (16.04, 16.10, 17.04)
+*    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+*    Ubuntu (16.04, 17.04)
 
 
 _**General Notes:**_  
@@ -17,12 +17,12 @@ _**General Notes:**_
  * RHEL 6.9
 
     ```shell
-    sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel openssl-devel.s390x curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x 
+    sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel openssl-devel.s390x curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x freetype.s390x freetype-devel.s390x
     ```
  * RHEL (7.1, 7.2, 7.3, 7.4)
 
     ```shell
-    sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x openssl-devel.s390x openssl.s390x openssl-libs.s390 libcurl-devel.s390x
+    sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x openssl-devel.s390x openssl.s390x openssl-libs.s390 libcurl-devel.s390x freetype.s390x freetype-devel.s390x
     ```
 * SLES 11 SP4
   
@@ -30,23 +30,23 @@ _**General Notes:**_
     sudo zypper install -y gcc-c++ tar wget curl vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel 
 
     ```
- * SLES (12, 12 SP1, 12 SP2) 
+ * SLES (12, 12 SP1, 12 SP2, 12 SP3) 
   
     ```shell
-    sudo zypper install -y tar wget curl libjpeg8-devel libpng-devel curl-devel cronie openssh libicu-devel pkg-config libxslt-devel gcc-c++ cmake mariadb libmysqld-devel  apache2 apache2-devel  libmcrypt libmcrypt-devel
+    sudo zypper install -y tar wget curl libjpeg8-devel libpng-devel curl-devel cronie openssh libicu-devel pkg-config libxslt-devel gcc-c++ cmake mariadb libmysqld-devel  apache2 apache2-devel  libmcrypt libmcrypt-devel freetype2 freetype2-devel
     ```
- * Ubuntu (16.04, 16.10, 17.04) 
+ * Ubuntu (16.04, 17.04) 
   
     ```shell
     sudo apt-get update 
-    sudo apt-get install -y wget tar curl composer apache2 mysql-server php7.0-mysql  php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd libapache2-mod-php7.0
+    sudo apt-get install -y wget tar curl composer apache2 mysql-server php7.0-mysql  php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd libapache2-mod-php7.0 php7.0-soap
 
     ```
 
 
  * ###  Other dependencies  
          
-   * MySQL-5.7.19
+   * MySQL-5.7.20
 
      * RHEL and SLES 11 SP4
 
@@ -85,23 +85,23 @@ _**General Notes:**_
 
            * RHEL 6.9
            ```shell
-           ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl
+           ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl  --with-freetype-dir=/usr/lib64/
 
            ```
-           * RHEL (7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2)
+           * RHEL (7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2, 12 SP3)
            ```shell
-           ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl
+           ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/
 
            ```
            * SLES 11 SP4
            ```shell
-           ./configure --with-apxs2=/usr/sbin/apxs2 --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl
+           ./configure --with-apxs2=/usr/sbin/apxs2 --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/
            
            ```
 
            * SLES 12
            ```shell
-           ./configure --with-apxs2=/usr/bin/apxs2 --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl
+           ./configure --with-apxs2=/usr/bin/apxs2 --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/
            
            ```
         * Installation
@@ -304,7 +304,7 @@ _**General Notes:**_
        sudo a2enmod rewrite
        sudo a2enmod php
        ```
- * SLES (12 SP1, 12 SP2)
+ * SLES (12 SP1, 12 SP2, 12 SP3)
 
      * Edit `/etc/apache2/httpd.conf`
 
@@ -428,7 +428,7 @@ _**General Notes:**_
      ```
 ## Step 4: Install Magento CE
 
-   To install Magento CE, refer to the [Magento getting started guide](http://devdocs.magento.com/guides/v2.1/install-gde/prereq/zip_install.html).
+   To install Magento CE, refer to the [Magento getting started guide](http://devdocs.magento.com/guides/v2.2/install-gde/prereq/zip_install.html).
     
  _**Notes:**_
   
@@ -441,34 +441,33 @@ _**General Notes:**_
      * Edit `/Magento_root_folder/pub/.htaccess`
        
        ```diff
-       @@ -189,8 +189,7 @@
-        ## Deny access to release notes to prevent disclosure of the installed Magento version
-
-            <Files RELEASE_NOTES.txt>
+       @@ -190,8 +190,7 @@
+       ## Deny access to release notes to prevent disclosure of the installed Magento version
+       <Files RELEASE_NOTES.txt>
        -        order allow,deny
        -        deny from all
-       +       Require all denied
-            </Files>
+       +        Require all denied
+       </Files>
 
-        # For 404s and 403s that aren't handled by the application, show plain 404 response
-       @@ -206,8 +205,7 @@
-        ###########################################
-        ## Deny access  to cron.php
-            <Files cron.php>
+       # For 404s and 403s that aren't handled by the application, show plain 404 response
+       @@ -207,8 +206,7 @@ ErrorDocument 403 /errors/404.php
+       ###########################################
+       ## Deny access  to cron.php
+       <Files cron.php>
        -        order allow,deny
        -        deny from all
-       +       Require all denied
-            </Files>
+       +        Require all denied
+      </Files>
 
-        <IfModule mod_headers.c>
-        ```
-
+      <IfModule mod_headers.c>
+      
+      
      * Edit `/Magento_root_folder/.htaccess`
-       
+            
        ```diff
-       @@ -39,76 +39,58 @@
-        </IfModule>
+       @@ -203,76 +203,58 @@
             RedirectMatch 403 /\.git
+
             <Files composer.json>
        -        order allow,deny
        -        deny from all
@@ -494,7 +493,7 @@ _**General Notes:**_
        -        deny from all
        +        Require all denied
             </Files>
-            <Files .php_cs>
+            <Files .php_cs.dist>
        -        order allow,deny
        -        deny from all
        +        Require all denied
@@ -558,13 +557,13 @@ _**General Notes:**_
        -        order allow,deny
        -        deny from all
        +        Require all denied
-            </Files>
-
-        ```
+            </Files>"
+       
+       ```
      
 #### References:
 https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL  
-http://devdocs.magento.com/guides/v2.1/install-gde/install-quick-ref.html  
-http://devdocs.magento.com/guides/v2.1/install-gde/prereq/zip_install.html          
-http://devdocs.magento.com/guides/v2.1/install-gde/trouble/tshoot_access-browser.html
+http://devdocs.magento.com/guides/v2.2/install-gde/install-quick-ref.html  
+http://devdocs.magento.com/guides/v2.2/install-gde/prereq/zip_install.html          
+http://devdocs.magento.com/guides/v2.2/install-gde/trouble/tshoot_access-browser.html
 
