@@ -1,6 +1,8 @@
 ## Building Swift
 
-Swift 3.1.1 has been built and tested on Linux on IBM Z.  The following instructions can be used for RHEL 7.1, 7.2, 7.3, SLES 12, SLES 12 SP1, 12 SP2 and Ubuntu 16.04.
+Swift 4.0.2 has been built and tested on Linux on IBM Z.  The official Swift supports [Ubuntu 16.04](https://swift.org/download/#using-downloads).  For proof of concept purpose, instructions are provided for RHEL 7.1, 7.2, 7.3.
+
+Due to https://bugs.swift.org/browse/SR-5800, Swift 4.x cannot be built on SLES.
 
 ##### General Notes:
 
@@ -19,63 +21,6 @@ Swift 3.1.1 has been built and tested on Linux on IBM Z.  The following instruct
         icu-devtools libbsd-dev libedit-dev libxml2-dev \
         libsqlite3-dev swig libpython-dev libncurses5-dev \
         pkg-config libcurl4-openssl-dev tzdata
-    ```
-* SLES 12, 12 SP1, 12 SP2
-    ```
-    sudo zypper install binutils-devel gcc-c++ git \
-      libarchive-devel libbz2-devel libcurl-devel \
-      libedit-devel libexpat-devel libicu-devel \
-      libuuid-devel libxml2-devel ncurses-devel \
-      pkg-config python-devel sqlite3-devel swig xz-devel \
-      wget tar make which python-xml autoconf libtool
-
-    cd /usr/lib64
-    sudo ln -s libncurses.so libcurses.so
-
-    cd /usr/include
-    sudo ln -s /usr/include/ncurses/panel.h
-
-    cd $HOME
-    ```
-    Install GCC 5:
-
-    ```
-    sudo zypper addrepo http://download.opensuse.org/repositories/devel:gcc/SLE-12/devel:gcc.repo
-    sudo zypper refresh devel_gcc
-
-    sudo zypper install gcc5-c++ gcc5-32bit libatomic1-gcc5 \
-        libatomic1-gcc5-32bit libgcc_s1-gcc5 libgcc_s1-gcc5-debuginfo \
-        libgcc_s1-gcc5-32bit libgomp1-gcc5 libgomp1-gcc5-32bit libitm1-gcc5 \
-        libitm1-gcc5-32bit libstdc++6-devel-gcc5 libstdc++6-devel-gcc5-32bit \
-        libstdc++6-gcc5 libstdc++6-gcc5-32bit libstdc++6-gcc5-debuginfo
-
-    (if there are conflicting packages, uninstall the older version (non-gcc5) when prompted)
-    ```
-
-    Configure symbolic links:
-    ```
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 100 --slave /usr/bin/g++ g++ /usr/bin/g++-4.8
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 50 --slave /usr/bin/g++ g++ /usr/bin/g++-5
-    sudo update-alternatives --config gcc
-
-    (choose gcc-5 when prompted)
-    ```
-
-    Install additional prerequisites by adding the following repos:
-    ```
-    For SLES 12, 12 SP1:
-    sudo zypper addrepo http://download.opensuse.org/repositories/devel:/tools:/building/SLE_12_SP1/devel:tools:building.repo
-    sudo zypper addrepo http://download.opensuse.org/repositories/devel:/libraries:/c_c++/SLE_12_SP2/devel:libraries:c_c++.repo
-
-    For SLES 12 SP2:
-    sudo zypper addrepo http://download.opensuse.org/repositories/devel:/tools:/building/SLE_12_SP2/devel:tools:building.repo
-    sudo zypper addrepo http://download.opensuse.org/repositories/devel:/libraries:/c_c++/SLE_12_SP2/devel:libraries:c_c++.repo
-    ```
-
-    Install the prerequisites:
-    ```
-    sudo zypper refresh
-    sudo zypper install cmake ninja libbsd-devel libbsd0
     ```
 
 * RHEL 7.1, 7.2, 7.3
@@ -208,7 +153,7 @@ LLVM 3.9 or above is needed for building Swift and its components.
     cd ../..
     ```
 
-  * For SLES 12, 12 SP1, 12 SP2 & RHEL 7.1, 7.2, 7.3
+  * For RHEL 7.1, 7.2, 7.3
     ```
     cd ..
     mkdir build
@@ -233,16 +178,11 @@ LLVM 3.9 or above is needed for building Swift and its components.
 
 1. Clone from our team's repository (which may have additional fixes pending upstream) and update the other swift components:
 
-        mkdir swift31 && cd swift31
-        git clone https://github.com/linux-on-ibm-z/swift.git
-        cd swift
-        git checkout swift-3.1.1-RELEASE-s390x
-        ./utils/update-checkout --clone --scheme swift-3.1.1-RELEASE-s390x --config $PWD/utils/update-checkout-config-s390x.json
-        rm -f ./utils/swift_build_support/__init__.pyc
-        cd ../swift-corelibs-libdispatch
-        git submodule init
-        git submodule update --recursive
-        cd ../swift
+       mkdir swift4 && cd swift4
+       git clone https://github.com/linux-on-ibm-z/swift.git
+       cd swift
+       git checkout swift-4.0.2-RELEASE-s390x
+       ./utils/update-checkout --clone --scheme swift-4.0.2-RELEASE-s390x --config $PWD/utils/update-checkout-config-s390x.json
 
 2. Build the code (`$MYDESTDIR` can be any blank directory where the installable package is assembled, for example `$HOME/swift/install`):
 
@@ -271,11 +211,11 @@ LLVM 3.9 or above is needed for building Swift and its components.
 
     - Replace the -r option with -R to get a release build (no debugging symbols and no assert).
 
-**_Additional Notes for SLES 12, 12 SP1, 12 SP2 & RHEL 7.1, 7.2, 7.3:_**
+**_Additional Notes for RHEL 7.1, 7.2, 7.3:_**
 
 Currently, the build will stop during the installation phase due to a known issue in LLDB's CMake files.
 
-This is a LLDB bug (https://llvm.org/bugs/show_bug.cgi?id=23785), preventing the installation of REPL/LLDB on SLES and RHEL:
+This is a LLDB bug (https://llvm.org/bugs/show_bug.cgi?id=23785), preventing the installation of REPL/LLDB on RHEL:
 
         CMake Error at scripts/cmake_install.cmake:36 (file):
           file INSTALL cannot find
@@ -342,9 +282,9 @@ To run unit tests
 
 And for the complete validation test suite
 
-    ./utils/build-script -j 2 -r -T
+    ./utils/build-script -j 2 --assertions --release --test --validation-test --lit-args=-v
 
-It is possible to add the -t or -T option to the build Swift command to build and test at the same run.
+It is possible to add the -t or -T option to the build Swift command to both build and test on the same run.
 
 To run tests in Foundation and Swift Package Manager
 
@@ -357,19 +297,19 @@ To run tests in Foundation and Swift Package Manager
     --skip-test-cmark --skip-test-swift --skip-test-lldb --skip-test-llbuild --skip-test-xctest --skip-test-libdispatch
 
 
-There are a small number of test failures which are currently being investigated.  The unit test success rate is at 99.7% and validation test success rate is at 99.9%.  The success rates in Foundation and Swift Package Manager are 99.4% and 99.8% respectively.
+There are a small number of test failures which are currently being investigated.  The unit test success rate is at 99.7% and validation test success rate is at 99.8%.  The success rates in Foundation and Swift Package Manager are 99.9% and 100% respectively.
 
 
 ## Swift LinuxONE Sandbox
 
-IBM Swift Sandbox (https://swift.sandbox.bluemix.net/) also supports running Swift code in LinuxONE.  Version 3.1.1 is created using the steps outlined in this recipe.
+IBM Swift Sandbox (https://swift.sandbox.bluemix.net/) also supports running Swift code in LinuxONE.  Version 4.0.2 is created using the steps outlined in this recipe.
 
 To run Swift code in Swift LinuxONE Sandbox
 
 
 * Click on "Settings" in the bottom right corner, select `LinuxONE (s390x)` as the architecture
 
-* Select a version to use, such as `Ver. 3.1.1 (Release)`
+* Select a version to use, such as `Ver. 4.0.2 (Release)`
 
 * Put or load Swift code in the left pane
 
