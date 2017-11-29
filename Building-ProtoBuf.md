@@ -2,23 +2,23 @@
 
 Below versions of Protobuf are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.1, 7.2,7.3, 7.4) has `2.5.0`
-*    SLES 12-SP2 has `2.6.1`
+*    RHEL (7.1, 7.2, 7.3, 7.4) has `2.5.0`
+*    SLES (12 SP2, 12 SP3) has `2.6.1`
 *    Ubuntu 16.04 has `2.6.1`
-*    Ubuntu (16.10, 17.04) has `3.0.0`
+*    Ubuntu (17.04, 17.10) has `3.0.0`
 
-The instructions provided below specify the steps to build Google Protobuf v3.4.1 on Linux on IBM Z  for
+The instructions provided below specify the steps to build Google Protobuf v3.5.0 on Linux on IBM Z  for
 
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2) 
-* Ubuntu (16.04, 16.10. 17.04) 
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
+* Ubuntu (16.04, 17.04. 17.10) 
 
 _**General notes:**_ 
 
 * When following the steps below please use a standard permission user unless otherwise specified.  
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
-## Step 1: Building Protobuf 3.4.1
+## Step 1: Building Protobuf  
 
 #### 1.1) Install the build time dependencies
 
@@ -33,17 +33,16 @@ _**General notes:**_
   sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel 
   ```
 
-  * SLES (11 SP4, 12, 12 SP1, 12 SP2) 
+  * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
   ```shell
   sudo zypper install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
   ```
 
-  * Ubuntu (16.04, 16.10, 17.04)
+  * Ubuntu (16.04, 17.04, 17.10)
   ```shell
   sudo apt-get install tar wget autoconf libtool automake g++ make git bzip2 curl unzip zlib1g-dev
   ```
 
-You may already have these packages installed - just install any missing.
 
 #### 1.2) For RHEL 6.9 and SLES 11 SP4 you will need to build Gcc 4.8+ directly
 
@@ -92,32 +91,55 @@ You may already have these packages installed - just install any missing.
   cd /<source_root>/
   git clone https://github.com/google/protobuf.git
   cd protobuf
-  git checkout v3.4.1
+  git checkout v3.5.0
   ```
 
-#### 1.4) Generate and then run the configuration
+#### 1.4) Apply below patch to file  `/<source_root>/protobuf/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h`
+
+  ```diff  
+--- a/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
++++ b/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
+@@ -146,6 +146,15 @@ inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) {
+   return __atomic_load_n(ptr, __ATOMIC_RELAXED);
+ }
+
++inline Atomic64 Release_CompareAndSwap(volatile Atomic64* ptr,
++                                       Atomic64 old_value,
++                                       Atomic64 new_value) {
++  __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
++                              __ATOMIC_RELEASE, __ATOMIC_ACQUIRE);
++  return old_value;
++}
++
++
+ #endif // defined(__LP64__)
+
+
+ }  // namespace internal
+  ```
+  
+#### 1.5) Generate and then run the configuration
 
   ```shell
   ./autogen.sh
   ./configure
   ```
   
-#### 1.5) Build and test
+#### 1.6) Build and test
 
   ```shell
   make
   make check
   ```
- _**Note:** There are 7 tests/suites.  All 7 should pass_
-
-#### 1.6) Install Protobuf and verify the installation
+ 
+#### 1.7) Install Protobuf and verify the installation
 
   ```shell
   sudo make install
   export LD_LIBRARY_PATH=/usr/local/lib
   protoc --version
   ```
-  _**Note:** Although the tag used is 3.4.1, the Protobuf compiler version is 3.4.0.Hence, it should report version `libproto 3.4.0`_
+ 
 
 ## References:
   https://developers.google.com/protocol-buffers/  
