@@ -45,9 +45,13 @@ Use the following commands to obtain dependencies
   sudo zypper install -y git java-1_7_0-ibm-devel tar
   ```
 
-### Dependency Build - Maven 3.2.5
-
-  This recipe uses Maven to build ANTLR so it is first necessary to build Maven. Full instructions can be found at [Building-Maven](https://github.com/linux-on-ibm-z/docs/wiki/Building-Maven).
+### Install Maven 3.3.9 (RHEL and SLES only)
+```bash
+cd /<source_root>/
+wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+tar -xvzf apache-maven-3.3.9-bin.tar.gz
+export PATH=/<source_root>/apache-maven-3.3.9/bin::$PATH
+```
   
 ### Product Build - ANTLR
 
