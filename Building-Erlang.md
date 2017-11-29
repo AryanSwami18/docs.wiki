@@ -2,12 +2,14 @@
 
 Below versions of Erlang are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 16.04/16.10 have `18.3`
+*    Ubuntu 16.04 has `18.3`
+*    Ubuntu 17.04 has `19.2`
+*    Ubuntu 17.10 has `20.0`
 
-The instructions provided below specify the steps to build Erlang version 19.3 on IBM z Systems for following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3)
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*	Ubuntu (16.04, 16.10)
+The instructions provided below specify the steps to build Erlang version 20.0 on Linux on IBM Z for following distributions:
+*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+*	Ubuntu (16.04, 17.04)
 
 
 _**General Notes:**_ 	 
@@ -21,14 +23,14 @@ _**General Notes:**_
   
   * RHEL 6.9
   ```
-  sudo yum install java-1.7.1-ibm java-1.7.1-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel
+  sudo yum install java-1.8.0-ibm java-1.8.0-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel
   ```
   
-  * RHEL (7.1,7.2,7.3)
+  * RHEL (7.1,7.2,7.3,7.4)
 	
     * With IBM JDK  
       ```
-      sudo yum install java-1.7.1-ibm java-1.7.1-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel
+      sudo yum install java-1.8.0-ibm java-1.8.0-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel
       ```
 	
     * With OpenJDK 
@@ -38,15 +40,21 @@ _**General Notes:**_
 
   * SLES 11 SP4
   ```
-  sudo zypper install java-1_7_0-ibm java-1_7_0-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
+  sudo zypper install wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
   ```
+  
+  * To install IBM Java 8, download IBM Java 8 sdk binary from  [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
+
   
   * SLES 12
     
     * With IBM JDK
       ```bash
-      sudo zypper install java-1_7_1-ibm java-1_7_1-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
+      sudo zypper install wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
       ```
+
+	* To install IBM Java 8, download IBM Java 8 sdk binary from  [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
+	  
 	
     * With OpenJDK 
       ```bash
@@ -57,7 +65,7 @@ _**General Notes:**_
     
     * With IBM JDK
       ```bash
-      sudo zypper install java-1_7_1-ibm java-1_7_1-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
+      sudo zypper install java-1_8_0-ibm java-1_8_0-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
       ```
 	
     * With OpenJDK 
@@ -65,7 +73,7 @@ _**General Notes:**_
       sudo zypper install java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
       ```
 
-  * Ubuntu (16.04, 16.10)
+  * Ubuntu (16.04, 17.04)
     
     * With IBM JDK
 	
@@ -74,9 +82,7 @@ _**General Notes:**_
       sudo apt-get install wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev
       ```
 		
-      Install IBM Java 8
-	
-      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
+      To install IBM Java 8, download IBM Java 8 sdk binary from  [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
 
     * With OpenJDK
       ```bash
@@ -91,13 +97,13 @@ _**General Notes:**_
   ```
 #### 1.3) Download the Erlang/OTP source code from Erlang's official website
   ```
-  wget http://www.erlang.org/download/otp_src_19.3.tar.gz
+  wget http://www.erlang.org/download/otp_src_20.0.tar.gz
   ```
 
 #### 1.4) Untar the source code and step down into a new working directory
    ```
-  tar zxf otp_src_19.3.tar.gz
-  cd otp_src_19.3
+  tar zxf otp_src_20.0.tar.gz
+  cd otp_src_20.0
   export ERL_TOP=$(pwd)
    ```
  _**Note:**_ *The export variable ERL_TOP must be set exactly as shown to allow the tests to function correctly.*
@@ -114,15 +120,16 @@ _**General Notes:**_
   ```
 You should see a shell as shown below:
 
- 	 > Erlang/OTP 19 [erts-8.3] [source] [64-bit] [smp:4:4] [async-threads:10] [kernel-poll:false]
+ 	 > Erlang/OTP 20 [erts-9.0] [source] [64-bit] [smp:1:1] [ds:1:1:10] [async-threads:10] [kernel-poll:false]
 
- 	 >Eshell V8.3  (abort with ^G)
+ 	 > Eshell V9.0  (abort with ^G)
+
  	
 _**Note:**_ *To exit from the shell type \<ctrl\>-G, and then, once User switch command is displayed type q then return.*
 
 #### 1.7) Install Erlang
   ```
-  cd /<source_root>/otp_src_19.3 
+  cd /<source_root>/otp_src_20.0 
   sudo make install
   ```
 
@@ -132,7 +139,7 @@ _**Note:**_ *To exit from the shell type \<ctrl\>-G, and then, once User switch 
 
 #### 2.1) Run the smoke tests
   ```
-  cd /<source_root>/otp_src_19.3 
+  cd /<source_root>/otp_src_20.0 
   make release_tests
   cd release/tests/test_server
   $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
@@ -158,7 +165,7 @@ _**Note:**_ *Based on your timezone, Smoke tests could fail 2 test cases in `tim
 #### 2.2) OPTIONAL - Run the full functional verification test suites. This will take a long time (approximately 12 hours)
  
   ```
-  cd /<source_root>/otp_src_19.3 
+  cd /<source_root>/otp_src_20.0 
   make release_tests
   cd release/tests/test_server
   $ERL_TOP/bin/erl
