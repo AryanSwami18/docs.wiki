@@ -6,13 +6,14 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    RHEL 7.1 has `2.0.0p598`
 *    RHEL (7.2, 7.3) has `2.0.0.648`
 *    SLES 12 has `2.1-1.6`
-*    SLES (12 SP1, 12 SP2) has `2.1.2-12.3`
+*    SLES (12 SP1, 12 SP2) has `2.1.2-12.3`  
+*    SLES 12 SP3 has `2.1.9p490`
 *    SLES 11 SP4 has `1.8.7p357`
 *    Ubuntu (16.04) has `2.3.1p112`
 
 The instructions provided below specify the steps to build Ruby version 2.4.2 on Linux on IBM Z following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*    SLES (11 SP4, 12, 12 SP1, 12 SP2)
+*    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.04)
  
 
@@ -39,7 +40,7 @@ _**General Notes:**_
   sudo yum install bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
   ```
 
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
     
   ```
   sudo zypper install bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
