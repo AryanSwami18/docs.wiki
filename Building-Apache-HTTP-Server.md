@@ -79,39 +79,23 @@ cd /<source_root>/
 git clone https://github.com/apache/httpd.git 
 cd /<source_root>/httpd
 git checkout 2.4.29
+
 cd /<source_root>/httpd/srclib
 git clone https://github.com/apache/apr.git
+cd /<source_root>/httpd/srclib/apr 
+git checkout 1.6.3
+
+cd /<source_root>/httpd/srclib
+git clone https://github.com/apache/apr-util.git
+cd /<source_root>/httpd/srclib/apr-util
+git checkout 1.6.1
 ```
 
-#### 1.5) Build Apache Portable Runtime
-```sh
-cd /<source_root>/httpd/srclib/apr
-./buildconf 
-./configure
-make
-sudo make install
-```
-
-_**Note:** The apache2-utils binaries are created in `/<source_root>/httpd/support/` folder. Following is the list of binaries that are created:_
-* ab 
-* logresolve
-* htpasswd
-* htdigest
-* htdbm
-* rotatelogs
-* checkgid
-* dbmmanage
-* split-logfile
-* check_forensic
-* httxt2dbm
-* fcgistarter
-* htcacheclean
-
-#### 1.6) Build and Install Apache HTTP Server
+#### 1.5) Build and Install Apache HTTP Server
 ```sh
 cd /<source_root>/httpd
 ./buildconf
-./configure --prefix=<build-location>
+./configure --with-included-apr --prefix=<build-location>
 make
 sudo make install
 ```
