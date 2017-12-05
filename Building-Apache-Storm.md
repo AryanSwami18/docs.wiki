@@ -1,9 +1,9 @@
 # Apache Storm
-The instructions provided below specify the steps to build Apache Storm version 1.1.0 on Linux on z Systems for the following distributions:
+The instructions provided below specify the steps to build Apache Storm version 1.1.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.1, 7.2, 7.3)
-* SLES (12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+* RHEL (7.1, 7.2, 7.3, 7.4)
+* SLES (12 SP1, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -12,17 +12,17 @@ _**General Notes:**_
 ## Step 1: Building and installing Apache Storm
 #### 1.1) Install Dependencies
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
   ```bash
   sudo yum install git tar java-1.8.0-openjdk-devel.s390x  
   ```
 
-* SLES (12 SP1, 12 SP2)
+* SLES (12 SP1, 12 SP2, 12 SP3)
   ```bash
   sudo zypper install git java-1_8_0-openjdk tar  
   ```
 
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
   ```bash
   sudo apt-get install git tar ant wget openjdk-8-jdk maven curl gpgv nodejs gnupg2 python
   ```
@@ -58,9 +58,7 @@ wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.26.1/install.sh | 
 
 Setup up Maven and JAVA:
 ```bash
-export JAVA_HOME=/usr/lib/jvm/java                 #for RHEL
-export JAVA_HOME=/usr/lib64/jvm/java               #for SLES
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x #for Ubuntu
+export JAVA_HOME=<path to java>          
 export PATH=$JAVA_HOME/bin:$PATH
 export _JAVA_OPTIONS=-Xmx4096m
 export JVM_ARGS="-Xms4096m -Xmx4096m"
@@ -73,7 +71,7 @@ export MAVEN_OPTS="-Xms4096m -Xmx8192m -Xss4096k"
 cd /<source_root>/
 git clone https://github.com/apache/storm.git  
 cd storm  
-git checkout tags/v1.1.0
+git checkout tags/v1.1.1
 ```
 
 #### 1.7) Build Apache Storm
@@ -92,7 +90,9 @@ To run Clojure and Java unit tests but no integration tests execute the command
 cd /<source_root>/storm
 mvn test
 ```
-_**Note:** Integration tests require that you activate the profile integration-test and that you specify the maven-failsafe-plugin in the module pom file._
+_**Note:**_
+* Integration tests require that you activate the profile integration-test and that you specify the maven-failsafe-plugin in the module pom file.
+* `JmsSpoutTest` fails intermittently.
 
 ## Step 3: Create a Storm distribution (packaging)
 
@@ -102,8 +102,9 @@ mvn package
 ```
 _**Note:**_
 * _After running mvn package you may be asked to enter your GPG/PGP credentials (once for each binary file, in fact). This happens because the packaging step will create *.asc digital signatures for all the binaries, and in the workflow above your GPG private key will be used to create those signatures._
+* _You can disbale GPG signing by adding `-Dgpg.skip=true`_
 * *The binaries can be found at `/<source_root>/storm/storm-dist/binary/target/`.*
 
 ## References:
 * http://storm.apache.org/releases/current/index.html
-* https://github.com/apache/storm/blob/v1.1.0/DEVELOPER.md
+* https://github.com/apache/storm/blob/v1.1.1/DEVELOPER.md
