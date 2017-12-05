@@ -2,12 +2,12 @@
 
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu (16.04, 17.04) has ` 2.4.0.0`
+*    Ubuntu (16.04, 17.04, 17.10) has ` 2.4.1.0`
 
 
 Latest Ubuntu builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.4.0.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.4.1.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
@@ -23,8 +23,9 @@ _**General Notes:**_
 * RHEL (7.1, 7.2, 7.3, 7.4)
 
    ```shell
-    sudo yum install -y git wget tar svn bzip2 unzip gcc python-devel make which autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel python-memcached systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch systemd-python.s390x patch
+    sudo yum install -y git wget tar svn bzip2 unzip gcc python-devel make which autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel python-memcached systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch systemd-python.s390x patch libxml2-python.s390x
    ```
+   
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
    ```shell
     sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml docker patch ncurses ncurses-devel
@@ -48,13 +49,13 @@ _**General Notes:**_
     sudo python setup.py install
    ```   
 		
-#### 1.3) Clone the latest stable Ansible 2.4.0.0 GitHub source tree:
+#### 1.3) Clone the latest stable Ansible 2.4.1.0 GitHub source tree:
 
  ```shell
        cd /<source_root>/
        git clone https://github.com/ansible/ansible.git
        cd /<source_root>/ansible
-       git checkout v2.4.0.0-1
+       git checkout v2.4.1.0-1
  ```
 #### 1.4) Setup the environment and get Ansible modules:
  ```shell
@@ -66,7 +67,7 @@ _**General Notes:**_
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
    ```shell
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis
+      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis s3 placebo netaddr pyVmomi xmljson f5-sdk
    ```
 * On SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
@@ -78,7 +79,7 @@ _**General Notes:**_
       sudo python setup.py install
       cd /<source_root>/ansible
       sudo python -m pip install -U pip         ### For SLES 12 only
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached
+      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk
    ```
     
 ## Step 2: Installation
