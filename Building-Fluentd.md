@@ -1,10 +1,10 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 0.12.40 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 0.12.41 on Linux on IBM Z for the following distributions:
 
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*	Ubuntu (16.04, 17.04)
+*	Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,15 +16,16 @@ _**General Notes:**_
 
   * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and  SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
   
-  * Ubuntu (16.04, 17.04) 
+  * Ubuntu (16.04, 17.04, 17.10) 
   
 	```shell
+	sudo apt-get update
 	sudo apt-get install ruby ruby-dev gcc make
 	```
 
   Once the Ruby build is completed and installed continue with the instructions below
 
-#### 1.2) Setup the GEM_HOME and PATH environment for a standard user
+#### 1.2) Setup the GEM_HOME and PATH environment for a standard user (For RHEL and SLES)
 
   ```shell
   export GEM_HOME=/home/<USER>/.gem/ruby
@@ -37,7 +38,7 @@ _**General Notes:**_
   Fluentd is a gem based product, so the rubygem install process will automatically build the necessary native parts
 	
   ```shell
-  gem install fluentd -v 0.12.40
+  gem install fluentd -v 0.12.41
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
@@ -53,8 +54,8 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2017-11-06 13:21:26 +0000 [info]: listening fluent socket on 0.0.0.0:24224  
-  2017-11-06 13:22:25 +0000 debug.test: {"json":"message"}  
+  2017-12-05 08:51:24 +0000 [info]: listening fluent socket on 0.0.0.0:24224  
+  2017-12-05 08:52:06 +0000 debug.test: {"json":"message"}  
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
