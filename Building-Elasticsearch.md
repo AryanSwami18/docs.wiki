@@ -18,58 +18,26 @@ _**General Notes**_
 #### 1.1) Install Build Dependencies
 
 * RHEL (7.1, 7.2, 7.3. 7.4)
-   
-  * With OpenJDK 
-  
+
   ```bash
   sudo yum install java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x tar wget unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit.noarch hostname
   ```
-  
-  * With AdoptOpenJDK 9
-  
-  ```bash
-  sudo yum install tar wget unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit.noarch  hostname
-  ```
-  
-  Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
-  
  
   
 * SLES (12 SP1, 12 SP2, 12 SP3 )
-
-  * With OpenJDK 
    
   ```bash
   sudo zypper install java-1_8_0-openjdk java-1_8_0-openjdk-devel tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
   ```
-  
-  * With AdoptOpenJDK 9
-  
-  ```bash
-  sudo zypper install tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
-  ```
-  
-  Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
- 
+
 
 * Ubuntu (16.04, 17.04)
-
-  * With OpenJDK 
-  
+ 
   ```bash  
   sudo apt-get update
   sudo apt-get install tar wget unzip curl maven openjdk-8-jdk openjdk-8-jre git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
   ```
-
-  * With AdoptOpenJDK 9
-   
-  ```bash  
-  sudo apt-get update
-  sudo apt-get install tar wget unzip curl maven git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
-  ```
-  Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
-
-  
+ 
 #### 1.2) Download Gradle 3.3 and add to the path
 ```bash
 cd /<source_root>/
@@ -85,9 +53,9 @@ export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
 export JAVA_HOME=/<path to java>/       
 export PATH=$JAVA_HOME/bin:$PATH
-export _JAVA_OPTIONS="-Xmx10g"                     # Only for OpenJDK 
-export ANT_HOME=/usr/share/ant/                    # With AdoptOpenJDK 9 (RHEL, SLES), With OpenJDK  for SLES
-export PATH=$ANT_HOME/bin:$PATH                    # With AdoptOpenJDK 9 (RHEL, SLES), With OpenJDK  for SLES 
+export _JAVA_OPTIONS="-Xmx10g"                     
+export ANT_HOME=/usr/share/ant/                    #  for SLES
+export PATH=$ANT_HOME/bin:$PATH                    #  for SLES 
 ```
 	
 #### 1.4) Download Elasticsearch source code
@@ -112,8 +80,6 @@ cd jna
 git checkout 4.4.0
 ant
 ```
-
-_**Note:** With AdoptOpenJDK some test cases failures are observed for jna, those test cases are passing on master and hence can be ignored._
 	
 #### 1.7) Replace the jar files
 ```bash
@@ -137,7 +103,7 @@ gradle test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=local
 ```
 _**Note:** `:modules:lang-painless:test ` test case fails when built with OpenJDK, same failure is observed on Intel x86 and can be ignored._
 	
-_**Note:** If some test case fails with stack overflow error for OpenJDK, export `_JAVA_OPTIONS="-Xss1g -Xmx10g"`_
+_**Note:** If some test case fails with stack overflow error, export `_JAVA_OPTIONS="-Xss1g -Xmx10g"`_
 
 _**Note:** You may resolve some test case failures by increasing the timeout through command promt as follows:_
 ```bash
