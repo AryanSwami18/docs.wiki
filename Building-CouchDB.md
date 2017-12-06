@@ -17,8 +17,8 @@ The instructions provided below specify the steps to build CouchDB version 2.1.0
 
 ### Prerequisites
 
-* Erlang 19.3 (RHEL & SLES)
-  -- Instructions for building Erlang 19.3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang)
+* Erlang (RHEL & SLES)
+  -- Instructions for building Erlang can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang)
   
 ## Step 1 : Building CouchDB
 #### 1.1) Install dependencies  
