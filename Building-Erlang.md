@@ -61,7 +61,7 @@ _**General Notes:**_
       sudo zypper install -y java-1_7_0-openjdk java-1_7_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel
       ```
 
-  * SLES (12 SP1,12 SP2)
+  * SLES (12 SP1,12 SP2, 12 SP3)
     
     * With IBM JDK
       ```bash
