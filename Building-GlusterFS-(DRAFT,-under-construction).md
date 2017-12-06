@@ -3,10 +3,11 @@
 Below versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 - `3.7.6`
 * Ubuntu 17.04 - `3.8.7`
+* Ubuntu 17.10 - `3.11.2`
 
 The instructions provided below specify the steps to build GlusterFS 3.12.3 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
 
 ### _**General Note:**_
 * _When following the steps below please use a super user unless otherwise specified_
@@ -44,7 +45,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
     make install
     ```
 
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
   ```bash
   apt-get update
   apt-get install make automake autoconf libtool flex bison pkg-config libssl-dev libxml2-dev python-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev wget tar dbench git xfsprogs attr nfs-common yajl-tools sqlite3 libxml2-utils thin-provisioning-tools bc
@@ -76,6 +77,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
 * Set environment variables
   ```bash
   export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+  ldconfig
   ```
 
 ### Step 3: Run the test cases (optional)
