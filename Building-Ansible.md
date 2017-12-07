@@ -28,10 +28,9 @@ _**General Notes:**_
    
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
    ```shell
-    sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml docker patch ncurses ncurses-devel
+    sudo zypper install -y git tar bzip2 unzip python-devel make which autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml patch ncurses ncurses-devel
 
    ```
-*  For RHEL (7.1, 7.2, 7.3, 7.4): To install Docker see instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.html)
 		
 #### 1.2) In order to install certain Python modules for Ansible later on, *pip* is required:
    
