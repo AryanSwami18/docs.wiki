@@ -67,7 +67,7 @@ _**General Notes:**_
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
    ```shell
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis s3 placebo netaddr pyVmomi xmljson f5-sdk
+      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis s3 placebo netaddr pyVmomi xmljson f5-sdk
    ```
 * On SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
@@ -79,7 +79,7 @@ _**General Notes:**_
       sudo python setup.py install
       cd /<source_root>/ansible
       sudo python -m pip install -U pip         ### For SLES 12 only
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk
+      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk
    ```
     
 ## Step 2: Installation
