@@ -298,19 +298,3 @@ To run tests in Foundation and Swift Package Manager
 
 
 There are a small number of test failures which are currently being investigated.  The unit test success rate is at 99.7% and validation test success rate is at 99.8%.  The success rates in Foundation and Swift Package Manager are 99.9% and 100% respectively.
-
-
-## Swift LinuxONE Sandbox
-
-IBM Swift Sandbox (https://swift.sandbox.bluemix.net/) also supports running Swift code in LinuxONE.  Version 4.0.2 is created using the steps outlined in this recipe.
-
-To run Swift code in Swift LinuxONE Sandbox
-
-
-* Click on "Settings" in the bottom right corner, select `LinuxONE (s390x)` as the architecture
-
-* Select a version to use, such as `Ver. 4.0.2 (Release)`
-
-* Put or load Swift code in the left pane
-
-* Click the Play icon in the bottom to see the code at work
