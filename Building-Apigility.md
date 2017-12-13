@@ -27,7 +27,7 @@ _**General Notes:**_
 
 	* RHEL 6.8
 	  ```
-	  sudo yum install -y curl openssl openssl-devel git wget gcc tar ibtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel httpd-devel
+	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel httpd-devel
 	  ```
 	
 	* RHEL 7.1/7.2/7.3
