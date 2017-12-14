@@ -4,11 +4,12 @@ Below versions of R are available in respective distributions at the time of cre
 
 * Ubuntu 16.04 has `3.2.3`
 * Ubuntu 17.04 has `3.3.2`
+* Ubuntu 17.10 has `3.4.2`
 
-The instructions provided below specify the steps to build R version 3.4.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build R version 3.4.3 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*	Ubuntu (16.04, 17.04)
+*	Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -117,7 +118,7 @@ _**General Notes:**_
       ```
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
 
-  * Ubuntu (16.04, 17.04)  
+  * Ubuntu (16.04, 17.04, 17.10)  
 
     * With IBM JDK:
 
@@ -224,14 +225,14 @@ _**General Notes:**_
 
   ```bash
   cd /<source_root>/
-  wget https://cran.r-project.org/src/base/R-3/R-3.4.2.tar.gz
-  tar zxvf R-3.4.2.tar.gz
+  wget https://cran.r-project.org/src/base/R-3/R-3.4.3.tar.gz
+  tar zxvf R-3.4.3.tar.gz
   ```
 
 #### 1.5) Build and Install R
 
   ```bash
-  cd /<source_root>/R-3.4.2
+  cd /<source_root>/R-3.4.3
   ./configure --with-x=no
   make
   sudo make install
@@ -254,7 +255,7 @@ _**General Notes:**_
 	make check
 	```
 	
-  * For Ubuntu (16.04, 17.04)
+  * For Ubuntu (16.04, 17.04, 17.10)
     ```bash
     sudo locale-gen "en_US.UTF-8"
     sudo locale-gen "en_GB.UTF-8"
