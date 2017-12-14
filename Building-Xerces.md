@@ -26,32 +26,32 @@ _**General Notes:**_
 *   Rhel 6.9, 7.1, 7.2, 7.3, 7.4
 
     ```shell
-    sudo yum install git automake libtool make gcc-c++
+    sudo yum install git automake libtool make gcc-c++ tar
     ```
 	
 *   Sles 11 SP4
 	
     ```shell
-    sudo zypper install gcc-c++ make git wget m4
+    sudo zypper install gcc-c++ make git wget m4 awk tar
     ```
 	
 *   Sles 12, 12 SP1, 12 SP2
 	
     ```shell
-    sudo zypper install libtool automake gcc-c++ make git
+    sudo zypper install libtool automake gcc-c++ make git tar
     ```
 	
 *   Ubuntu 16.04, 16.10
 	
     ```shell
     sudo apt-get update
-    sudo apt-get install libtool automake g++ make git
+    sudo apt-get install libtool automake g++ make git tar
     ```
 *   Ubuntu 17.04
 	
     ```shell
     sudo apt-get update
-    sudo apt-get install libtool automake g++ make git locales
+    sudo apt-get install libtool automake g++ make git locales tar
     ```	
     
    
