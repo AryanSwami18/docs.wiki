@@ -66,6 +66,7 @@ go get github.com/mitchellh/gox
 
 ```
 cd $GOPATH/src/github.com/mitchellh/gox
+git checkout v0.4.0
 wget https://github.com/mitchellh/gox/pull/85.patch
 git am 85.patch
 ```
