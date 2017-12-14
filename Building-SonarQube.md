@@ -1,12 +1,12 @@
 # Building SonarQube
 
-[SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) is an open source quality management platform, dedicated to continuously analyze and measure technical quality, from project portfolio to method.
+[SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) is an open source quality management platform, dedicated to continuously analyse and measure technical quality, from project portfolio to method.
 
-The instructions provided below specify the steps to run SonarQube 6.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run SonarQube 6.7 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_  
 *  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -56,7 +56,7 @@ _**General Notes:**_
 
        *  Download and Install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
-*	Ubuntu 16.04, 17.04
+*	Ubuntu 16.04, 17.04, 17.10
      
     With IBM SDK:
 
@@ -77,12 +77,12 @@ _**General Notes:**_
 
        *  Download and Install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
-### Step 2: Download and extract SonarQube 6.6 and sonar-scanner-cli 3.0.3
+### Step 2: Download and extract SonarQube 6.7 and sonar-scanner-cli 3.0.3
 
   ```bash
 	cd /<source_root>/
-	wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-6.6.zip
-	unzip sonarqube-6.6.zip
+	wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-6.7.zip
+	unzip sonarqube-6.7.zip
 	wget https://sonarsource.bintray.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.0.3.778-linux.zip
 	unzip sonar-scanner-cli-3.0.3.778-linux.zip
   ```
@@ -90,8 +90,8 @@ _**General Notes:**_
 ### Step 3: Running SonarQube
 
   ```bash
-	cd /<source_root>/sonarqube-6.6/lib/
-	java -jar sonar-application-6.6.jar
+	cd /<source_root>/sonarqube-6.7/lib/
+	java -jar sonar-application-6.7.jar
   ```
 
 ### Step 4: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
