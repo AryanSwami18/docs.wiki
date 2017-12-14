@@ -5,7 +5,7 @@ Below versions of Apache JMeter are available in respective distributions at the
 *    Ubuntu 16.10 has `2.13-1`
 *    Ubuntu 17.04 has `2.13-2`
 
-The instructions provided below specify the steps to build [Apache JMeter](http://jmeter.apache.org/) version 3.2 on Linux on the IBM Z for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12 SP1, 12 SP2) and Ubuntu (16.04, 16.10, 17.04).
+The instructions provided below specify the steps to build [Apache JMeter](http://jmeter.apache.org/) version 3.2 on Linux on IBM Z for RHEL (7.1, 7.2, 7.3, 7.4), SLES (12 SP1, 12 SP2) and Ubuntu (16.04, 16.10, 17.04).
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,13 +19,13 @@ _**General Notes:**_
 *    RHEL (7.1, 7.2, 7.3, 7.4):
 
 ```
-sudo yum install -y git java-1.8.0-openjdk-devel ant subversion dejavu-serif-fonts
+sudo yum install -y git java-1.8.0-openjdk-devel ant dejavu-serif-fonts
 ```
 
 *    SLES (12 SP1, 12 SP2):
 
 ```
-sudo zypper install -y git java-1_8_0-openjdk-devel=1.8.0.65-1.13 ant subversion liberation-fonts
+sudo zypper install -y git java-1_8_0-openjdk-devel=1.8.0.65-1.13 ant liberation-fonts
 ```
 
 _**Note:** We need to install a specific minor version of OpenJDK 8 because it is needed to build OpenJFX._
@@ -34,7 +34,7 @@ _**Note:** We need to install a specific minor version of OpenJDK 8 because it i
 
 ```
 sudo apt-get update 
-sudo apt-get install -y subversion openjdk-8-jdk ant openssl openjfx
+sudo apt-get install -y git openjdk-8-jdk ant openssl openjfx
 ```
 
 #### 1.2) Set environment variables:
@@ -156,13 +156,15 @@ sudo cp /<source_root>/rt/build/sdk/rt/lib/ext/jfxrt.jar  $JAVA_HOME/jre/lib/ext
 
 ```
 cd /<source_root>/
-svn co http://svn.apache.org/repos/asf/jmeter/tags/v3_2
+git clone git://git.apache.org/jmeter.git
+cd jmeter/
+git checkout v3_2
 ```
 
 #### 2.2) Build Apache JMeter
 
 ```
-cd /<source_root>/v3_2
+cd /<source_root>/jmeter
 ant download_jars
 ant
 ```
@@ -177,7 +179,7 @@ https://bz.apache.org/bugzilla/show_bug.cgi?id=61277
 
 https://bz.apache.org/bugzilla/show_bug.cgi?id=61278
 
- * Edit /<source_root>/build.xml
+ * Edit /<source_root>/jmeter/build.xml
  
   ```diff
   
@@ -196,7 +198,7 @@ https://bz.apache.org/bugzilla/show_bug.cgi?id=61278
 
 #### 2.4) Increase test timeout
 
- * Edit /<source_root>/bin/testfiles/TestSchedulerWithTimer.jmx
+ * Edit /<source_root>/jmeter/bin/testfiles/TestSchedulerWithTimer.jmx
  
   ```diff
   
@@ -221,7 +223,7 @@ ant test -Djava.awt.headless=true
 
 #### 3.1) Comment out G1GC algorithm as it is unimplemented in OpenJDK zero variant
 
- * Edit /<source_root>/bin/jmeter
+ * Edit /<source_root>/jmeter/bin/jmeter
  
   ```diff
   
