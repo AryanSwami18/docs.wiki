@@ -3,13 +3,13 @@
 
 The following version of Consul are available in the respective distribution at the time of creation of these build instructions:
 
-* Ubuntu 17.04 has `0.6.4`
+* Ubuntu (17.04, 17.10) has `0.6.4`
 
-The instructions provided below specify the steps to build Consul v0.9.3 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Consul v1.0.1 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.1, 7.2, 7.3, 7.4)
 *    SLES (12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04)
+*    Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_
 
@@ -33,19 +33,19 @@ _**General Notes:**_
      sudo zypper install -y gcc git make tar unzip vim wget zip curl 
      ```
     
-*    Ubuntu (16.04, 17.04)
+*    Ubuntu (16.04, 17.04, 17.10)
 
      ```
-     sudo apt-get update && \
+     sudo apt-get update
      sudo apt-get install -y gcc git make tar unzip vim wget zip curl 
      ```
 
-#### 2) Install GO 1.8+ locally and Set GOPATH Environment Variables
+#### 2) Install GO 1.9+ locally and Set GOPATH Environment Variables
    
 ```
 cd /<source_root>/
-wget https://storage.googleapis.com/golang/go1.8.3.linux-s390x.tar.gz
-tar -xzf go1.8.3.linux-s390x.tar.gz
+wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
+tar -xzf go1.9.2.linux-s390x.tar.gz
 export GOPATH=/<source_root>
 export PATH=$PATH:$GOPATH/bin:$GOPATH/go/bin
 export GOROOT=/<source_root>/go
@@ -58,7 +58,7 @@ export CC=gcc
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
-cd consul && git checkout tags/v0.9.3
+cd consul && git checkout tags/v1.0.1
 go get github.com/mitchellh/gox
 ```
 
