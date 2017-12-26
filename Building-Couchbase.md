@@ -16,7 +16,7 @@ _**General Notes:**_
 
 *	RHEL 6.9 
  
-		sudo yum install autoconf automake bzip2-devel check-devel cmake curl expat-devel gcc gcc-c++ gettext-devel git java-1.7.1-ibm java-1.7.1-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel openssl-devel patch perl-devel pkgconfig openssl ruby-devel snappy-devel sqlite-devel subversion tar unixODBC unixODBC-devel vim wget xz xz-devel zlib-devel
+		sudo yum install autoconf automake bzip2 bzip2-devel check-devel cmake curl expat-devel gcc gcc-c++ gettext-devel git java-1.7.1-ibm java-1.7.1-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel openssl-devel patch perl-devel pkgconfig openssl ruby-devel snappy-devel sqlite-devel subversion tar unixODBC unixODBC-devel vim wget xz xz-devel zlib-devel
 
 
 *	RHEL (7.1 ,7.2, 7.3)
@@ -108,7 +108,7 @@ _**General Notes:**_
 		
 **Other dependencies**
 
-*	To install Go 1.8+, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
+*	To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
   
   	_**Note:**_ Replace ```sudo ln gcc s390x-linux-gnu-gcc``` with ```sudo ln /usr/bin/gcc-4.8 /usr/bin/s390x-linux-gnu-gcc``` for SLES 11 SP4 and with ```sudo ln /usr/local/bin/s390x-ibm-linux-gnu-gcc /usr/bin/s390x-linux-gnu-gcc``` for RHEL 6.9
 
