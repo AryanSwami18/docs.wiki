@@ -1,9 +1,9 @@
 ## Building Magento
 
-The instructions provided below specify the steps to build Magento 2.2.0 on on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Magento 2.2.1 on on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04)
+*    Ubuntu (16.04, 17.04, 17.10)
 
 
 _**General Notes:**_  
@@ -39,8 +39,13 @@ _**General Notes:**_
   
     ```shell
     sudo apt-get update 
-    sudo apt-get install -y wget tar curl composer apache2 mysql-server php7.0-mysql  php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd libapache2-mod-php7.0 php7.0-soap
-
+    sudo apt-get install -y wget tar curl composer apache2 mysql-server php7.0-mysql php7.0-curl php7.0-json php7.0-xsl php7.0-xml php7.0-mcrypt php7.0-mbstring php7.0-intl php7.0-zip php7.0-gd libapache2-mod-php7.0 php7.0-soap
+    ```
+ * Ubuntu 17.10
+  
+    ```shell
+    sudo apt-get update 
+    sudo apt-get install -y wget tar curl composer apache2 mysql-server php7.1-mysql php7.1-curl php7.1-json php7.1-xsl php7.1-xml php7.1-mcrypt php7.1-mbstring php7.1-intl php7.1-zip php7.1-gd libapache2-mod-php7.1 php7.1-soap
     ```
 
 
@@ -132,7 +137,6 @@ _**General Notes:**_
  * RHEL 6.9
 
      * Edit ` /etc/httpd/conf/httpd.conf`
-
        ```diff
        @@ -302,7 +302,7 @@
         #
@@ -195,49 +199,44 @@ _**General Notes:**_
      * Edit `/etc/apache2/httpd.conf`
 
        ```diff
-       @@ -189,7 +189,7 @@
+       @@ -189,7 +189,6 @@
         # The file below is generated from /etc/sysconfig/apache2,
         # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
         # APACHE_CONF_INCLUDE_DIRS
        -Include /etc/apache2/sysconfig.d/include.conf
-       +#Include /etc/apache2/sysconfig.d/include.conf
-
-
+ 
+ 
         ### Virtual server configuration ############################################
-       @@ -213,4 +213,12 @@
-        #       adding it in your own file (/etc/apache2/httpd.conf.local)
-        #       putting its name into APACHE_CONF_INCLUDE_FILES in
-        #       /etc/sysconfig/apache2 -- this will make system updates
-       -#       easier :)
-       +#       easier :)
-       + ServerName localhost
-       + AddType application/x-httpd-php .php
-       + AddHandler cgi-script .cgi
-       + <Directory />
-       + DirectoryIndex index.php index.html index.var
-       + </Directory>
-       + LoadModule php7_module /usr/lib64/apache2/libphp7.so
-       + LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
-
+       @@ -214,3 +213,11 @@
+        #       putting its name into APACHE_CONF_INCLUDE_FILES in 
+        #       /etc/sysconfig/apache2 -- this will make system updates 
+        #       easier :) 
+       +ServerName localhost
+       +AddType application/x-httpd-php .php
+       +AddHandler cgi-script .cgi
+       +<Directory />
+       +DirectoryIndex index.php index.html index.var
+       +</Directory>
+       +LoadModule php7_module /usr/lib64/apache2/libphp7.so
+       +LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
        ```
      * Edit `/etc/apache2/default-server.conf`  
        
        ```diff
        @@ -19,11 +19,11 @@
-               # The Options directive is both complicated and important.  Please see
-               # http://httpd.apache.org/docs-2.2/mod/core.html#options
-               # for more information.
-       -       Options None
-       +       Options Indexes FollowSymLinks
-               # AllowOverride controls what directives may be placed in .htaccess files.
-               # It can be "All", "None", or any combination of the keywords:
-               #   Options FileInfo AuthConfig Limit
-       -       AllowOverride None
-       +       AllowOverride All
-               # Controls who can get stuff from this server.
-               Order allow,deny
-               Allow from all
-
+ 	       # The Options directive is both complicated and important.  Please see
+ 	       # http://httpd.apache.org/docs-2.2/mod/core.html#options
+ 	       # for more information.
+       -	Options None
+       +	Options Indexes FollowSymLinks
+ 	       # AllowOverride controls what directives may be placed in .htaccess files.
+ 	       # It can be "All", "None", or any combination of the keywords:
+ 	       #   Options FileInfo AuthConfig Limit
+       -	AllowOverride None
+       +	AllowOverride All
+ 	       # Controls who can get stuff from this server.
+ 	       Order allow,deny
+ 	       Allow from all
        ``` 
      * Enable php, rewrite modules  
      
@@ -250,42 +249,41 @@ _**General Notes:**_
      * Edit `/etc/apache2/httpd.conf`
 
        ```diff
-       @@ -204,7 +204,7 @@
+       @@ -204,7 +204,6 @@
         # The file below is generated from /etc/sysconfig/apache2,
         # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
         # APACHE_CONF_INCLUDE_DIRS
        -Include /etc/apache2/sysconfig.d/include.conf
-       +#Include /etc/apache2/sysconfig.d/include.conf
 
 
         ### Virtual server configuration ############################################
-       @@ -229,3 +229,18 @@
+       @@ -229,3 +228,17 @@
         #       putting its name into APACHE_CONF_INCLUDE_FILES in
         #       /etc/sysconfig/apache2 -- this will make system updates
         #       easier :)
-       + ServerName localhost
-       + AddType application/x-httpd-php .php
-       + AddHandler cgi-script .cgi
-       + <Directory />
-       + DirectoryIndex index.php index.html index.var
-       + </Directory>
-       + LoadModule php7_module /usr/lib64/apache2/libphp7.so
-       + LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
-       + Define DOCROOT "/srv/www/htdocs"
-       + DocumentRoot "${DOCROOT}"
-       + <Directory "${DOCROOT}">
-       + Options Indexes FollowSymLinks
-       + AllowOverride all
-       + Require all granted
-       + </Directory>
+       +ServerName localhost
+       +AddType application/x-httpd-php .php
+       +AddHandler cgi-script .cgi
+       +<Directory />
+       +DirectoryIndex index.php index.html index.var
+       +</Directory>
+       +LoadModule php7_module /usr/lib64/apache2/libphp7.so
+       +LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
+       +DocumentRoot /srv/www/htdocs
+       +<Directory /srv/www/htdocs>
+       +Options Indexes FollowSymLinks
+       +AllowOverride all
+       +Require all granted
+       +</Directory>
+
        ```
      * Edit `/etc/apache2/default-server.conf`  
        
        ```diff
-       @@ -21,11 +21,11 @@
+       @@ -19,11 +19,11 @@
+               # The Options directive is both complicated and important.  Please see
+               # http://httpd.apache.org/docs/2.4/mod/core.html#options
                # for more information.
-               # NOTE: For directories where RewriteRule is used, FollowSymLinks
-               # or SymLinksIfOwnerMatch needs to be set in Options directive.
        -       Options None
        +       Options Indexes FollowSymLinks
                # AllowOverride controls what directives may be placed in .htaccess files.
@@ -294,9 +292,8 @@ _**General Notes:**_
        -       AllowOverride None
        +       AllowOverride All
                # Controls who can get stuff from this server.
-               <IfModule !mod_access_compat.c>
-                       Require all granted
-
+               <IfModule mod_access_compat.c>
+                   Order allow,deny
        ```
      * Enable php, rewrite modules  
      
@@ -309,25 +306,24 @@ _**General Notes:**_
      * Edit `/etc/apache2/httpd.conf`
 
        ```diff
-       @@ -226,3 +226,18 @@
-        #       putting its name into APACHE_CONF_INCLUDE_FILES in
-        #       /etc/sysconfig/apache2 -- this will make system updates
-        #       easier :)
-       + ServerName localhost
-       + AddType application/x-httpd-php .php
-       + AddHandler cgi-script .cgi
-       + <Directory />
-       + DirectoryIndex index.php index.html index.var
-       + </Directory>
-       + LoadModule php7_module /usr/lib64/apache2/libphp7.so
-       + LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
-       + Define DOCROOT "/srv/www/htdocs"
-       + DocumentRoot "${DOCROOT}"
-       + <Directory "${DOCROOT}">
-       + Options Indexes FollowSymLinks
-       + AllowOverride all
-       + Require all granted
-       + </Directory>
+       @@ -226,3 +226,17 @@
+        #       putting its name into APACHE_CONF_INCLUDE_FILES in 
+        #       /etc/sysconfig/apache2 -- this will make system updates 
+        #       easier :) 
+       +ServerName localhost 	 
+       +AddType application/x-httpd-php .php 	
+       +AddHandler cgi-script .cgi 	
+       +<Directory /> 	
+       +DirectoryIndex index.php index.html index.var 	
+       +</Directory> 	
+       +LoadModule php7_module /usr/lib64/apache2/libphp7.so 	
+       +LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so 	
+       +DocumentRoot /srv/www/htdocs 	
+       +<Directory /srv/www/htdocs>  	
+       +Options Indexes FollowSymLinks 	
+       +AllowOverride all 	
+       +Require all granted 	
+       +</Directory> 	        
        ```
      * Edit `/etc/apache2/default-server.conf`  
        
@@ -346,7 +342,6 @@ _**General Notes:**_
                # Controls who can get stuff from this server.
                <IfModule !mod_access_compat.c>
                        Require all granted
-
        ```
      * Enable php, rewrite modules  
      
@@ -356,64 +351,47 @@ _**General Notes:**_
        ```
 
 
- * Ubuntu (16.04, 16.10)
+ * Ubuntu 16.04
 
      * Edit `/etc/apache2/apache2.conf`
 
        ```diff
-       @@ -219,3 +219,4 @@
+       @@ -219,3 +219,7 @@
         IncludeOptional sites-enabled/*.conf
-
+ 
         # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-       + ServerName localhost
-       ```
-     * Edit `/etc/apache2/sites-available/000-default.conf`  
-       
-       ```diff
-       @@ -29,3 +29,6 @@
-        </VirtualHost>
+       +ServerName localhost
+       +<Directory "/var/www/html">
+       +AllowOverride  All
+       +</Directory>
+       ```      
 
-        # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-       + <Directory "/var/www/html">
-       + AllowOverride  All
-       + </Directory>
-       ```
      * Enable Apache rewrite module  
      
        ```shell
        sudo a2enmod rewrite
        ```
 
-
- * Ubuntu 17.04
+ * Ubuntu (17.04, 17.10)
 
      * Edit `/etc/apache2/apache2.conf`
 
        ```diff
-       @@ -225,3 +225,4 @@
+       @@ -225,3 +225,7 @@
         IncludeOptional sites-enabled/*.conf
-
+ 
         # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-       + ServerName localhost
+       +ServerName localhost
+       +<Directory "/var/www/html">
+       +AllowOverride  All
+       +</Directory>
        ```
-     * Edit `/etc/apache2/sites-available/000-default.conf`  
-       
-       ```diff
-       @@ -29,3 +29,6 @@
-        </VirtualHost>
 
-        # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-       + <Directory "/var/www/html">
-       + AllowOverride  All
-       + </Directory>
-       ```
      * Enable Apache rewrite module  
      
        ```shell
        sudo a2enmod rewrite
        ```
-
-
 
 ## Step 3: Create magento database
 
