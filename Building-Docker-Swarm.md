@@ -39,7 +39,7 @@ _**General Notes:**_
        ```shell
        git --version
        ```   
-         _**Note:**_ Git version 1.8.5 or greater is compatible with Go version 1.8.3. Check installed git version and if above command gives git version lesser than 1.8.5, then follow below steps, else jump to Section 2, i.e. **'Set GOPATH environment variable'.**  
+         _**Note:**_ Git version 1.8.5 or greater is compatible with Go version >= 1.8.3. Check installed git version and if above command gives git version lesser than 1.8.5, then follow below steps, else jump to Section 2, i.e. **'Set GOPATH environment variable'.**  
 
     2. Install build dependencies for git.
     
