@@ -4,15 +4,16 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 * SLES 12 SP1 has `1.5.14`
 * SLES 12 SP2 has `1.6.9`
+* SLES 12 SP3 has `1.6.11`
 * Ubuntu 16.04 has `1.6.3`
-* Ubuntu 16.10 has `1.6.8`
 * Ubuntu 17.04 has `1.7.2`
+* Ubuntu 17.10 has `1.7.9`
 
 
-The instructions provided below specify the steps to build HAProxy version 1.7.8 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+The instructions provided below specify the steps to build HAProxy version 1.8.1 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -20,28 +21,28 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing HAProxy
 #### 1.1) Install the build dependencies
-* RHEL (6.9, 7.1, 7.2, 7.3)
+* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
   ```bash
-  sudo yum install wget tar make gcc
+  sudo yum install wget tar make gcc unzip curl
   ```
 
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
   ```bash
-  sudo zypper install wget tar make gcc
+  sudo zypper install -y tar make gcc curl wget unzip awk
   ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 17.04, 17.10)
   ```bash
   sudo apt-get update
-  sudo apt-get install wget tar make gcc
+  sudo apt-get install wget tar make gcc curl
   ```
   
 #### 1.2) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
-wget http://www.haproxy.org/download/1.7/src/haproxy-1.7.8.tar.gz
-tar xzvf haproxy-1.7.8.tar.gz
-cd haproxy-1.7.8
+wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.1.tar.gz
+tar xzvf haproxy-1.8.1.tar.gz
+cd haproxy-1.8.1
 ```
 
 #### 1.3) Build and install HAProxy 
@@ -80,7 +81,29 @@ serve('0.0.0.0', 9002);
 ```
 _**Note:** To install Node.js, click [here](https://developer.ibm.com/node/sdk/), for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
 
-_**Note:** Node.js requires GCC 4.8 or newer. RHEL 6.9 ship older versions of GCC, so it is necessary to build and install a newer GCC. Refer the "Building and Installing GCC" part of the [GCCGO](https://github.com/linux-on-ibm-z/docs/wiki/Building-gccgo) recipe._
+_**Note:** Node.js requires GCC 4.8 or newer. RHEL 6.9 ships older versions of GCC, so it is necessary to build and install a newer GCC._
+
+* Install GCC 4.8.2 (For RHEL 6.9)
+ ```bash 
+ cd /<source_root>/
+ sudo yum install -y subversion gcc-c++ binutils-devel bzip2
+ wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
+ tar xvf gcc-4.8.2.tar.bz2
+ cd gcc-4.8.2
+ ./contrib/download_prerequisites
+ mkdir /<source_root>/gccbuild
+ cd /<source_root>/gccbuild
+ ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-
+ __cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-
+ multilib
+ make all
+ sudo make install
+ export PATH=/opt/gcc/bin:$PATH
+ export LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib:$LD_LIBRARY_PATH
+ sudo mv /usr/bin/gcc /usr/bin/gcc.bkup
+ sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
+ gcc --version
+ ```
 
 #### 2.2) Create a file `haproxy.config` to serve as the configuration file for the test in the  `/<source_root>/` directory
 
