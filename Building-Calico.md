@@ -1,6 +1,6 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v2.5.1](http://docs.projectcalico.org/v2.5/releases/) on Linux on IBM Z  for following distributions:
+The instructions specify the steps to build `Calico` version [v2.6.3](http://docs.projectcalico.org/v2.6/releases/) on Linux on IBM Z  for following distributions:
 
 *    RHEL (7.1, 7.2, 7.3, 7.4)
 *    Ubuntu (16.04, 17.04)
@@ -178,7 +178,7 @@ Then  build `calico/go-build` image
 ```shell
    git clone https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
    cd $GOPATH/src/github.com/projectcalico/calicoctl
-   git checkout v1.5.0
+   git checkout v1.6.2
 ```
 Modify `Makefile` for s390x
 
@@ -205,6 +205,7 @@ Modify `Makefile` for s390x
 Build the calicoctl binary
 
 ```shell
+   docker tag calico/go-build calico/go-build:v0.8
    make  dist/calicoctl-s390x
 ```
 
@@ -247,7 +248,7 @@ Build the `calico/ctl` image
    cp $GOPATH/src/github.com/projectcalico/docker-glibc-builder/glibc-bin-2.24.tar.gz pkg/
    cp $GOPATH/src/github.com/projectcalico/docker-glibc-builder/ld.so.conf pkg/
    make  calico/ctl
-   docker tag calico/ctl calico/ctl:v1.5.0
+   docker tag calico/ctl calico/ctl:v1.6.2
 ```
 ##### 3.3 Build `bird`
 
@@ -267,10 +268,10 @@ Run `build.sh` to build 3 executable files (in `dist/`)
 ##### 3.4 Build `confd`
 
 ```shell
-   docker tag calico/go-build:latest calico/go-build:v0.4
+   docker tag calico/go-build:latest calico/go-build:v0.8
    git clone https://github.com/projectcalico/confd $GOPATH/src/github.com/projectcalico/confd
    cd $GOPATH/src/github.com/projectcalico/confd
-   git checkout v0.12.1-calico-0.3.0
+   git checkout v0.12.1-calico-0.4.2
    make bin/confd
 ```
 
@@ -279,9 +280,9 @@ Run `build.sh` to build 3 executable files (in `dist/`)
 ```shell
    git clone https://github.com/projectcalico/libnetwork-plugin $GOPATH/src/github.com/projectcalico/libnetwork-plugin
    cd $GOPATH/src/github.com/projectcalico/libnetwork-plugin
-   git checkout  v1.1.0
+   git checkout  v1.1.1
 ```
-Modify `Dockerfile` to change `FROM alpine` to `FROM s390x/alpine:3.6` and build
+Modify `Dockerfile` to change `FROM alpine:3.6` to `FROM s390x/alpine:3.6` and build
 
 ```shell
    make calico/libnetwork-plugin
@@ -319,19 +320,13 @@ Build docker image `calico/protoc`
    docker build -t calico/protoc .
 ```
 
-Tag the image `calico/go-build` with `calico/go-build:v0.6`
-
-```diff
-docker tag calico/go-build:latest calico/go-build:v0.6
-
-```
 
 Build `felix`
 
 ```shell
    git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
    cd $GOPATH/src/github.com/projectcalico/felix
-   git checkout 2.5.1
+   git checkout 2.6.2
    make bin/calico-felix
 ```
 
@@ -354,11 +349,11 @@ Modify `Dockerfile` to change `FROM alpine:3.4` to `FROM s390x/alpine:3.6` and r
 ```shell
    git clone https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
    cd $GOPATH/src/github.com/projectcalico/calico
-   git checkout v2.5.1
+   git checkout v2.6.3
 ```
 Modify `calico_node/Makefile`
 ```diff
-@@ -181,7 +181,7 @@ $(NODE_CONTAINER_BIN_DIR)/allocate-ipip-addr: dist/allocate-ipip-addr
+@@ -225,7 +225,7 @@ $(NODE_CONTAINER_BIN_DIR)/allocate-ipip-addr: dist/allocate-ipip-addr
  ## Build startup.go
  .PHONY: startup
  startup:
@@ -367,7 +362,7 @@ Modify `calico_node/Makefile`
 
  dist/startup: $(STARTUP_FILES) vendor
         mkdir -p dist
-@@ -200,7 +200,7 @@ dist/startup: $(STARTUP_FILES) vendor
+@@ -244,7 +244,7 @@ dist/startup: $(STARTUP_FILES) vendor
  ## Build allocate_ipip_addr.go
  .PHONY: allocate-ipip-addr
  allocate-ipip-addr:
@@ -376,12 +371,14 @@ Modify `calico_node/Makefile`
 
  dist/allocate-ipip-addr: $(ALLOCATE_IPIP_FILES) vendor
         mkdir -p dist
+
+
 ```
 
 Modify `calico_node/Dockerfile`
 
 ```diff
-@@ -11,21 +11,19 @@
+@@ -11,21 +11,18 @@
  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  # See the License for the specific language governing permissions and
  # limitations under the License.
@@ -391,7 +388,7 @@ Modify `calico_node/Dockerfile`
 
  # Set the minimum Docker API version required for libnetwork.
  ENV DOCKER_API_VERSION 1.21
-
+-
 +COPY pkg /pkg/
  # Download and install glibc for use by non-static binaries that require it.
  RUN apk --no-cache add wget ca-certificates libgcc && \
@@ -402,7 +399,7 @@ Modify `calico_node/Dockerfile`
 -    /usr/glibc-compat/sbin/ldconfig /lib /usr/glibc/usr/lib && \
 -    apk del wget && \
 -    rm -f glibc-2.23-r3.apk glibc-bin-2.23-r3.apk
-+    tar xvf pkg/glibc-bin-2.24.tar.gz && \
++tar xvf pkg/glibc-bin-2.24.tar.gz && \
 +    mv pkg/ld.so.conf /usr/glibc-compat/etc/ && \
 +    /usr/glibc-compat/sbin/ldconfig /lib /usr/glibc/usr/lib
 
@@ -416,12 +413,6 @@ Get the yaml binary if not installed, needed for building `calico/node`
    export PATH=$PATH:$GOPATH/bin
 ```
 
-Tag the image `calico/go-build` with `calico/go-build:v0.7`
-
-```diff
-docker tag calico/go-build:latest calico/go-build:v0.7
-
-```
 
 Build `calico/node`
 
@@ -450,13 +441,13 @@ Build `calico/node`
 2. Tag image `calico/node` to `quay.io/calico/node`
 
 ```shell
-   docker tag  calico/node quay.io/calico/node:v2.5.1
+   docker tag  calico/node quay.io/calico/node:v2.6.3
 ```
 3. Start `calico/node`
 
 ```shell
    cd  $GOPATH/src/github.com/projectcalico/calico/calico_node
-   ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node:v2.5.1
+   ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node:v2.6.3
 ```
 
 
