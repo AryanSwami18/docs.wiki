@@ -63,9 +63,9 @@ _**General Notes:**_
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
    ```` 
   
-* Go 1.9 (SLES and Ubuntu)
+* Go (SLES and Ubuntu)
 
-	Steps to install Go 1.9 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
+	Steps to install Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
 
 ### Step 2.1 : Set default permissions
   ```
