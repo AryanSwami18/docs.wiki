@@ -2,18 +2,18 @@
 
 Below versions of MariaDB are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL   7.1,7.2,7.3,7.4           has `5.5.56`
-*    SLES   12            has `10.0.25-20.6.1`
-*    SLES   12 SP1,12 SP2 has `10.0.28-17.2`
-*    SLES   12 SP3        has `10.0.31-29.3.1`
-*    Ubuntu 16.04         has `10.0.31`
-*    Ubuntu 17.04         has `10.1.25`
+*    RHEL   7.1,7.2,7.3,7.4		has `5.5.56`
+*    SLES   12            		has `10.0.25`
+*    SLES   12 SP1,12 SP2 		has `10.0.28`
+*    SLES   12 SP3        		has `10.0.31`
+*    Ubuntu 16.04         		has `10.0.31`
+*    Ubuntu 17.04,17.10   		has `10.1.25`
 
 
-The instructions provided below specify the steps to build MariaDB v10.2.10 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v10.2.11 on Linux on IBM Z for the following distributions:
 * RHEL (6.9,7.1,7.2,7.3,7.4)
 * SLES (11 SP4,12,12 SP1,12 SP2,12 SP3) 
-* Ubuntu (16.04,17.04)
+* Ubuntu (16.04,17.04,17.10)
 
 _**General Notes:**_ 	 
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -22,13 +22,17 @@ _**General Notes:**_
 
 ### Section 1: Install following dependencies
 
-*   RHEL (6.9,7.1,7.2,7.3,7.4)
+*   RHEL (6.9)
     ```
     sudo yum install -y git wget cmake gcc gcc-c++ make ncurses-devel bison tar boost-devel check-devel openssl-devel perl-CPAN 'perl(Test::More)'
     ```
+*   RHEL (7.1,7.2,7.3,7.4)
+    ```
+    sudo yum install -y git wget cmake gcc gcc-c++ make ncurses-devel bison hostname tar boost-devel check-devel openssl-devel perl-CPAN 'perl(Test::More)'
+    ```
 *   SLES 11 SP4
     ```
-    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel openssl-devel bison scons glibc-locale gcc5 gcc5-c++ awk
+    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel libopenssl-devel bison scons glibc-locale gcc5 gcc5-c++ gawk net-tools
     ```
     ```
     sudo /usr/sbin/update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.3 50
@@ -38,10 +42,10 @@ _**General Notes:**_
     ```
 *   SLES (12,12 SP1,12 SP2,12 SP3)
     ```
-    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel openssl-devel bison scons glibc-locale
+    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel libopenssl-devel bison scons glibc-locale gawk net-tools
     ```
 
-*   Ubuntu (16.04,17.04)
+*   Ubuntu (16.04,17.04,17.10)
 
       _**Note:** Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned
       package on Ubuntu is missing._ 
@@ -55,7 +59,7 @@ _**General Notes:**_
     ```
     ```
     sudo apt-get update
-    sudo apt-get install -y build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev             
+    sudo apt-get install -y build-essential hostname libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev             
     ```
 ### Section 2: Build CMake and OpenSSL from source **(Only for SLES 11 SP4)**
 
@@ -87,10 +91,10 @@ _**General Notes:**_
 **3.1** Get MariaDB source
    ```
       cd /<source_root>/
-      wget https://github.com/MariaDB/server/archive/mariadb-10.2.10.tar.gz
-      tar xzf mariadb-10.2.10.tar.gz
+      wget https://github.com/MariaDB/server/archive/mariadb-10.2.11.tar.gz
+      tar xzf mariadb-10.2.11.tar.gz
    ```
-_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.10` to extract the tar.gz file_
+_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.11` to extract the tar.gz file_
 
 **3.2** Get MariaDB Connector/C source into `libmariadb` folder 
    ```
@@ -98,10 +102,10 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.10` to extract t
       git clone https://github.com/MariaDB/mariadb-connector-c.git
       cd mariadb-connector-c
       git checkout v3.0.2
-      cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.10/libmariadb/
+      cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.11/libmariadb/
    ```
 
-**3.3** Edit the file /<source_root>/server-mariadb-10.2.10/libmariadb/include/mariadb_com.h as shown below
+**3.3** Edit the file /<source_root>/server-mariadb-10.2.11/libmariadb/include/mariadb_com.h as shown below
    ```diff
    231d230
    < #define SERVER_SESSION_STATE_CHANGED      (1UL << 14)
@@ -114,16 +118,16 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.10` to extract t
 **3.4** Build and install
  *  RHEL (6.9,7.1,7.2,7.3,7.4) & SLES (11 SP4,12,12 SP1,12 SP2,12 SP3)
     ```
-    cd /<source_root>/server-mariadb-10.2.10
+    cd /<source_root>/server-mariadb-10.2.11
     BUILD/autorun.sh 
     ./configure 
     make 
     sudo make install 
     ```
 
- *  Ubuntu (16.04,17.04)
+ *  Ubuntu (16.04,17.04,17.10)
     ```
-    cd /<source_root>/server-mariadb-10.2.10
+    cd /<source_root>/server-mariadb-10.2.11
     BUILD/autorun.sh 
     ./configure --WITH_SAFEMALLOC=ON --with-debug
     make 
@@ -164,7 +168,7 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.10` to extract t
    
 **3.11** Execute MariaDB test cases(Optional)
    ```
-      cd /<source_root>/server-mariadb-10.2.10
+      cd /<source_root>/server-mariadb-10.2.11
       make test
    ```
 _**Note:** All 83 test cases should pass successfully._
@@ -190,7 +194,7 @@ To do so,enter the choice corresponding to `gcc-5` and `g++-5` at prompt
       wget http://downloads.sourceforge.net/project/scons/scons/2.3.4/scons-2.3.4-1.noarch.rpm
       sudo rpm -i scons-2.3.4-1.noarch.rpm
    ``` 
-**4.3** Install the following dependencies required for galera (Only for **Ubuntu (16.04,17.04)**)
+**4.3** Install the following dependencies required for galera (Only for **Ubuntu (16.04,17.04,17.10)**)
  *   Install makeinfo
 
      ```
@@ -249,7 +253,7 @@ To do so,enter the choice corresponding to `gcc-5` and `g++-5` at prompt
       sudo cp libgalera_smm.so /usr/local/lib64/
       sudo /sbin/ldconfig -v
    ```
- _**Note:** For Ubuntu 16.04,17.04, if `/usr/local/lib64/` path does not exist then using `mkdir -p /usr/local/lib64/` command create the path and copy `libgalera_smm.so`._
+ _**Note:** For Ubuntu 16.04,17.04,17.10, if `/usr/local/lib64/` path does not exist then using `mkdir -p /usr/local/lib64/` command create the path and copy `libgalera_smm.so`._
 
 The MariaDB configuration file  `/server/support-files/my-innodb-heavy-4G.cnf` needs to be updated as well. The exact configuration values will be different for each installation. Following is an example for a two-node cluster:
 
