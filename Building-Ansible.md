@@ -2,12 +2,12 @@
 
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu (16.04, 17.04, 17.10) has ` 2.4.1.0`
+*    Ubuntu (16.04, 17.04, 17.10) has ` 2.4.2.0`
 
 
 Latest Ubuntu builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.4.1.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.4.2.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
@@ -48,13 +48,13 @@ _**General Notes:**_
     sudo python setup.py install
    ```   
 		
-#### 1.3) Clone the latest stable Ansible 2.4.1.0 GitHub source tree:
+#### 1.3) Clone the latest stable Ansible 2.4.2.0 GitHub source tree:
 
  ```shell
        cd /<source_root>/
        git clone https://github.com/ansible/ansible.git
        cd /<source_root>/ansible
-       git checkout v2.4.1.0-1
+       git checkout v2.4.2.0-1
  ```
 #### 1.4) Setup the environment and get Ansible modules:
  ```shell
