@@ -2,18 +2,19 @@
 
 Below versions of Go are available in respective distributions at the time of this recipe creation:   
 * RHEL (7.1, 7.2, 7.3, 7.4) has `1.8.3`
-* Ubuntu 16.04 has `1.6.2`
-* Ubuntu 17.04 has `1.7.4`
-* Ubuntu 17.10 has `1.8.3`
+* Ubuntu 16.04 has `1.6.2` and `1.9.2`
+* Ubuntu 17.04 has `1.7.4`, `1.8.1` and `1.9.2`
+* Ubuntu 17.10 has `1.7.4`, `1.8.3` and `1.9.1`
 
 The instructions provided below specify the steps to install Go version 1.9.2 on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04, 17.10)
+*    Ubuntu (17.10)
+
  
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
 
 ## Step 1: Installing Go 
@@ -28,13 +29,14 @@ _**General Notes:**_
 
       ```
         sudo zypper install tar wget gcc
-      ```
-   * Ubuntu (16.04, 17.04, 17.10) 
+      ```  
+   * Ubuntu (17.10)  
 
       ```
         sudo apt-get update
-        sudo apt-get install wget tar gcc
-      ```
+		sudo apt-get install wget tar gcc  
+      ```  
+   
 #### 1.2) To install Go 1.9.2 for everyone's use on a system
 
 In a directory of your choice:
