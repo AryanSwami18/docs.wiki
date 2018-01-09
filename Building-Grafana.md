@@ -3,10 +3,9 @@
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. 
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:   
+* Ubuntu (16.04, 17.04) has `2.6.0`
 
-* Ubuntu 17.04 has `2.6.0`
-
-The instructions provided below specify the steps to build Grafana v4.6.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v4.6.3 on Linux on IBM Z for following distributions:
 *    RHEL (7.1, 7.2, 7.3, 7.4)
 *    SLES (12, 12 SP1, 12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.04, 17.10)
@@ -17,13 +16,7 @@ The instructions provided below specify the steps to build Grafana v4.6.2 on Lin
 ## Building and Installing Grafana
 
 ### Step 1: Install the dependencies
-* Ubuntu (16.04, 17.04)
-  ```
-  apt-get update
-  apt-get install python openjdk-8-jdk build-essential gcc tar wget git make unzip
-  ```
-
-* Ubuntu 17.10
+* Ubuntu (16.04, 17.04, 17.10)
   ```
   apt-get update
   apt-get install python openjdk-8-jdk build-essential gcc tar wget git make unzip golang-1.9
@@ -53,7 +46,7 @@ The instructions provided below specify the steps to build Grafana v4.6.2 on Lin
    export PATH=$PATH:/root/ibm/node/bin
    ```
 
-* Install Go 
+* Install Go (For RHEL/SLES)
 
   Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. Ensure that step 1.2 is followed to install Go for everyone's use. 
 
@@ -64,7 +57,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v4.6.2
+git checkout v4.6.3
 ```
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
