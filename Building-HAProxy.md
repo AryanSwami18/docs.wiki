@@ -10,7 +10,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 * Ubuntu 17.10 has `1.7.9`
 
 
-The instructions provided below specify the steps to build HAProxy version 1.8.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 1.8.3 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.04, 17.10)
@@ -40,9 +40,9 @@ _**General Notes:**_
 #### 1.2) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
-wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.1.tar.gz
-tar xzvf haproxy-1.8.1.tar.gz
-cd haproxy-1.8.1
+wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.3.tar.gz
+tar xzvf haproxy-1.8.3.tar.gz
+cd haproxy-1.8.3
 ```
 
 #### 1.3) Build and install HAProxy 
@@ -93,9 +93,7 @@ _**Note:** Node.js requires GCC 4.8 or newer. RHEL 6.9 ships older versions of G
  ./contrib/download_prerequisites
  mkdir /<source_root>/gccbuild
  cd /<source_root>/gccbuild
- ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-
- __cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-
- multilib
+ ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-multilib
  make all
  sudo make install
  export PATH=/opt/gcc/bin:$PATH
