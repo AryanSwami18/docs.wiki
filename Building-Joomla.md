@@ -1,9 +1,9 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.8.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Joomla version 3.8.3 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
 
 
 _**General Notes:**_
@@ -37,6 +37,12 @@ _**General Notes:**_
   sudo apt-get update
   sudo apt-get install mysql-server wget apache2 php7.0 php7.0-mysql php7.0-mcrypt libapache2-mod-php7.0 libapache2-mod-perl2  php7.0-cli php7.0-common php7.0-curl php7.0-dev unzip curl
   ```
+* Ubuntu (17.10)
+  ```
+  sudo apt-get update
+  sudo apt-get install mysql-server wget apache2 php7.1 php7.1-mysql php7.1-mcrypt libapache2-mod-php7.1 libapache2-mod-perl2  php7.1-cli php7.1-common php7.1-curl php7.1-dev unzip curl
+  ```  
+  
 
 #### 1.2) Build and Install libmcrypt (For RHEL and SLES)
   ```bash
@@ -199,7 +205,7 @@ _(You should be root to do the below changes.)_
 	+</Directory>
     ```
 	
-* Ubuntu 17.04
+* Ubuntu (17.04, 17.10)
 
   * `/etc/apache2/apache2.conf`
 
@@ -225,8 +231,8 @@ _(You should be root to do the below changes.)_
   cd /var/www/html
   sudo mkdir Joomla
   cd Joomla  
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.8.2/Joomla_3.8.2-Stable-Full_Package.zip
-  sudo unzip Joomla_3.8.2-Stable-Full_Package.zip  
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.8.3/Joomla_3.8.3-Stable-Full_Package.zip
+  sudo unzip Joomla_3.8.3-Stable-Full_Package.zip  
   sudo chmod a+w /var/www/html/Joomla/
   ```
 
@@ -235,8 +241,8 @@ _(You should be root to do the below changes.)_
   cd /srv/www/htdocs
   sudo mkdir Joomla
   cd Joomla
-  sudo wget -O Joomla_3.8.2-Stable-Full_Package.zip https://github.com/joomla/joomla-cms/releases/download/3.8.2/Joomla_3.8.2-Stable-Full_Package.zip
-  sudo unzip Joomla_3.8.2-Stable-Full_Package.zip
+  sudo wget -O Joomla_3.8.3-Stable-Full_Package.zip https://github.com/joomla/joomla-cms/releases/download/3.8.3/Joomla_3.8.3-Stable-Full_Package.zip
+  sudo unzip Joomla_3.8.3-Stable-Full_Package.zip
   sudo chmod a+w /srv/www/htdocs/Joomla/
   ```
 
@@ -257,7 +263,7 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   ```bash
   sudo mkdir -p /var/log/mysql              #(For SLES (11 SP4, 12))
   sudo /usr/bin/mysqld_safe --user=mysql &  #(For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3))
-  sudo service mysql start                  #(For Ubuntu (16.04, 17.04))
+  sudo service mysql start                  #(For Ubuntu (16.04, 17.04, 17.10))
   ```
 
 * Grant privileges
@@ -271,10 +277,10 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   ```bash
   sudo /usr/sbin/httpd -D BACKGROUND   #(For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2, 12 SP3))
   sudo /usr/sbin/httpd2 -D BACKGROUND  #(For SLES (11 SP4, 12))
-  sudo /usr/sbin/apachectl -k start    #(For Ubuntu (16.04, 17.04))
+  sudo /usr/sbin/apachectl -k start    #(For Ubuntu (16.04, 17.04, 17.10))
   ```
 
-#### 2.4) Access the Joomla 3.8.2
+#### 2.4) Access the Joomla 3.8.3
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/Joomla/installation/index.php        
@@ -294,7 +300,7 @@ Remove the ` /<source_root>/` directory to tidy up
 
 ```shell
 sudo rm -rf /<source_root>/
-sudo rm /<http_build_location>/Joomla_3.8.2-Stable-Full_Package.zip
+sudo rm /<http_build_location>/Joomla_3.8.3-Stable-Full_Package.zip
 ```
  
 ## References:  
