@@ -1,6 +1,6 @@
 ## Building Magento
 
-The instructions provided below specify the steps to build Magento 2.2.1 on on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Magento 2.2.2 on on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.04, 17.10)
@@ -207,7 +207,7 @@ _**General Notes:**_
  
  
         ### Virtual server configuration ############################################
-       @@ -214,3 +213,11 @@
+       @@ -214,3 +213,12 @@
         #       putting its name into APACHE_CONF_INCLUDE_FILES in 
         #       /etc/sysconfig/apache2 -- this will make system updates 
         #       easier :) 
@@ -219,6 +219,7 @@ _**General Notes:**_
        +</Directory>
        +LoadModule php7_module /usr/lib64/apache2/libphp7.so
        +LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
+       +LoadModule version_module /usr/lib64/apache2/mod_version.so
        ```
      * Edit `/etc/apache2/default-server.conf`  
        
@@ -257,7 +258,7 @@ _**General Notes:**_
 
 
         ### Virtual server configuration ############################################
-       @@ -229,3 +228,17 @@
+       @@ -229,3 +228,18 @@
         #       putting its name into APACHE_CONF_INCLUDE_FILES in
         #       /etc/sysconfig/apache2 -- this will make system updates
         #       easier :)
@@ -269,6 +270,7 @@ _**General Notes:**_
        +</Directory>
        +LoadModule php7_module /usr/lib64/apache2/libphp7.so
        +LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
+       +LoadModule version_module /usr/lib64/apache2/mod_version.so
        +DocumentRoot /srv/www/htdocs
        +<Directory /srv/www/htdocs>
        +Options Indexes FollowSymLinks
@@ -306,7 +308,7 @@ _**General Notes:**_
      * Edit `/etc/apache2/httpd.conf`
 
        ```diff
-       @@ -226,3 +226,17 @@
+       @@ -226,3 +226,18 @@
         #       putting its name into APACHE_CONF_INCLUDE_FILES in 
         #       /etc/sysconfig/apache2 -- this will make system updates 
         #       easier :) 
@@ -318,12 +320,13 @@ _**General Notes:**_
        +</Directory> 	
        +LoadModule php7_module /usr/lib64/apache2/libphp7.so 	
        +LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so 	
+       +LoadModule version_module /usr/lib64/apache2/mod_version.so 	
        +DocumentRoot /srv/www/htdocs 	
        +<Directory /srv/www/htdocs>  	
        +Options Indexes FollowSymLinks 	
        +AllowOverride all 	
        +Require all granted 	
-       +</Directory> 	        
+       +</Directory> 		        
        ```
      * Edit `/etc/apache2/default-server.conf`  
        
@@ -349,7 +352,6 @@ _**General Notes:**_
        sudo a2enmod rewrite
        sudo a2enmod php
        ```
-
 
  * Ubuntu 16.04
 
@@ -413,132 +415,7 @@ _**General Notes:**_
    * If this Magento installation is for testing purposes then it is recommended that you also install the sample data - 
        running through the installation steps for Magento CE will both test the installation and setup Magento CE on your 
        system.
-
-   * If you get "server error" after accessing magento UI , modify below files.
-
-     * Edit `/Magento_root_folder/pub/.htaccess`
-       
-       ```diff
-       @@ -190,8 +190,7 @@
-       ## Deny access to release notes to prevent disclosure of the installed Magento version
-       <Files RELEASE_NOTES.txt>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-       </Files>
-
-       # For 404s and 403s that aren't handled by the application, show plain 404 response
-       @@ -207,8 +206,7 @@ ErrorDocument 403 /errors/404.php
-       ###########################################
-       ## Deny access  to cron.php
-       <Files cron.php>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-      </Files>
-
-      <IfModule mod_headers.c>
-      
-      
-     * Edit `/Magento_root_folder/.htaccess`
-            
-       ```diff
-       @@ -203,76 +203,58 @@
-            RedirectMatch 403 /\.git
-
-            <Files composer.json>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files composer.lock>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files .gitignore>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files .htaccess>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files .htaccess.sample>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files .php_cs.dist>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files .travis.yml>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files CHANGELOG.md>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files CONTRIBUTING.md>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files COPYING.txt>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files Gruntfile.js>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files LICENSE.txt>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files LICENSE_AFL.txt>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files nginx.conf.sample>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files package.json>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files php.ini.sample>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files README.md>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>
-            <Files magento_umask>
-       -        order allow,deny
-       -        deny from all
-       +        Require all denied
-            </Files>"
-       
-       ```
-     
+  
 #### References:
 https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL  
 http://devdocs.magento.com/guides/v2.2/install-gde/install-quick-ref.html  
