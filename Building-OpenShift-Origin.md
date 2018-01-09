@@ -1,6 +1,6 @@
 # Building OpenShift Origin
 
-[OpenShift Origin](https://github.com/openshift/origin) is a distribution of Kubernetes optimized for continuous application development and multi-tenant deployment. The instructions provided below specify the steps to build OpenShift Origin 3.6.1 on Linux on IBM Z for following distributions:    
+[OpenShift Origin](https://github.com/openshift/origin) is a distribution of Kubernetes optimized for continuous application development and multi-tenant deployment. The instructions provided below specify the steps to build OpenShift Origin 3.7.0 on Linux on IBM Z for following distributions:    
 *	RHEL (7.3, 7.4)
 
 ### _**General Notes:**_  
@@ -34,7 +34,7 @@ See instructions [here](https://github.com/openshift/origin/blob/master/CONTRIBU
      cd $GOPATH/src/github.com/openshift
      git clone https://github.com/openshift/origin.git  
      cd origin  
-     git checkout tags/v3.6.1 -b v3.6.1
+     git checkout tags/v3.7.0 -b v3.7.0
      make clean build
 ```
 
@@ -69,23 +69,23 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 	* `Makefile`, add s390x support:  
 	
         ```diff
-		@@ -285,7 +285,7 @@ install-travis:
+		@@ -276,7 +276,7 @@ install-travis:
 		# Example:
 		#   make build-rpms
 		build-rpms:
-		-	OS_ONLY_BUILD_PLATFORMS='linux/amd64' hack/build-rpm-release.sh
-		+	OS_ONLY_BUILD_PLATFORMS='linux/s390x' hack/build-rpm-release.sh
+		-       OS_ONLY_BUILD_PLATFORMS='linux/amd64' hack/build-rpm-release.sh
+		+       OS_ONLY_BUILD_PLATFORMS='linux/s390x' hack/build-rpm-release.sh
 		.PHONY: build-rpms
-		
-		# Build RPMs for all architectures		
+
+		# Build RPMs for all architectures
 		```
 
 	* `hack/build-images.sh`, add s390x support:  
 	
         ```diff
-		@@ -36,8 +36,8 @@ function ln_or_cp {
+		@@ -34,47 +34,39 @@ function ln_or_cp {
 		}
-		
+
 		# Link or copy image binaries to the appropriate locations.
 		-ln_or_cp "${OS_OUTPUT_BINPATH}/linux/amd64/hello-openshift" examples/hello-openshift/bin
 		-ln_or_cp "${OS_OUTPUT_BINPATH}/linux/amd64/gitserver"       examples/gitserver/bin
@@ -94,41 +94,102 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		
 		# determine the correct tag prefix
 		tag_prefix="${OS_IMAGE_PREFIX:-"openshift/origin"}"
-		@@ -67,4 +67,4 @@ os::build::image "openshift/node"                      images/node
-		os::build::image "openshift/openvswitch"               images/openvswitch
+		
+		# images that depend on "${tag_prefix}-source"
+		-( os::build::image "${tag_prefix}-pod"                   images/pod ) &
+		-( os::build::image "${tag_prefix}-cluster-capacity"      images/cluster-capacity ) &
+		-( os::build::image "${tag_prefix}-service-catalog"       images/service-catalog ) &
+		-( os::build::image "${tag_prefix}-template-service-broker"  images/template-service-broker ) &
+		-
+		-
+		-for i in `jobs -p`; do wait $i; done
+		+os::build::image "${tag_prefix}-pod"                   images/pod
+		+os::build::image "${tag_prefix}-cluster-capacity"      images/cluster-capacity
+		+os::build::image "${tag_prefix}-service-catalog"       images/service-catalog
+		+os::build::image "${tag_prefix}-template-service-broker"  images/template-service-broker
+		
+		# images that depend on "${tag_prefix}-base"
+		-( os::build::image "${tag_prefix}"                       images/origin ) &
+		-( os::build::image "${tag_prefix}-docker-registry"       images/dockerregistry ) &
+		-( os::build::image "${tag_prefix}-egress-router"         images/egress/router ) &
+		-( os::build::image "${tag_prefix}-egress-http-proxy"     images/egress/http-proxy ) &
+		-( os::build::image "${tag_prefix}-federation"            images/federation ) &
+		+os::build::image "${tag_prefix}"                       images/origin
+		+os::build::image "${tag_prefix}-docker-registry"       images/dockerregistry
+		+os::build::image "${tag_prefix}-egress-router"         images/egress/router
+		
+		-for i in `jobs -p`; do wait $i; done
+		+os::build::image "${tag_prefix}-egress-http-proxy"     images/egress/http-proxy
+		+os::build::image "${tag_prefix}-federation"            images/federation
+		
+		# images that depend on "${tag_prefix}
+		-( os::build::image "${tag_prefix}-haproxy-router"        images/router/haproxy ) &
+		-( os::build::image "${tag_prefix}-keepalived-ipfailover" images/ipfailover/keepalived ) &
+		-( os::build::image "${tag_prefix}-gitserver"             examples/gitserver ) &
+		-( os::build::image "${tag_prefix}-deployer"              images/deployer ) &
+		-( os::build::image "${tag_prefix}-recycler"              images/recycler ) &
+		-( os::build::image "${tag_prefix}-docker-builder"        images/builder/docker/docker-builder ) &
+		-( os::build::image "${tag_prefix}-sti-builder"           images/builder/docker/sti-builder ) &
+		-( os::build::image "${tag_prefix}-f5-router"             images/router/f5 ) &
+		-( os::build::image "openshift/node"                      images/node ) &
+		-
+		-for i in `jobs -p`; do wait $i; done
+		+os::build::image "${tag_prefix}-haproxy-router"        images/router/haproxy
+		+os::build::image "${tag_prefix}-keepalived-ipfailover" images/ipfailover/keepalived
+		+os::build::image "${tag_prefix}-gitserver"             examples/gitserver
+		+os::build::image "${tag_prefix}-deployer"              images/deployer
+		+os::build::image "${tag_prefix}-recycler"              images/recycler
+		+os::build::image "${tag_prefix}-docker-builder"        images/builder/docker/docker-builder
+		+os::build::image "${tag_prefix}-sti-builder"           images/builder/docker/sti-builder
+		+os::build::image "${tag_prefix}-f5-router"             images/router/f5
+		+os::build::image "openshift/node"                      images/node
+		
+		# images that depend on "openshift/node"
+		-( os::build::image "openshift/openvswitch"               images/openvswitch ) &
+		+os::build::image "openshift/openvswitch"               images/openvswitch
 		
 		# extra images (not part of infrastructure)
-		-os::build::image "openshift/hello-openshift"           examples/hello-openshift
-		\ No newline at end of file
-		+os::build::image "openshift/hello-openshift"           examples/hello-openshift		
+		-( os::build::image "openshift/hello-openshift"           examples/hello-openshift ) &
+		-
+		-for i in `jobs -p`; do wait $i; done
+		+os::build::image "openshift/hello-openshift"           examples/hello-openshift
 		```
 
 	* `hack/build-local-images.py`, add s390x support:  
 	
         ```diff
-		@@ -185,7 +185,7 @@ def debug(message):
+		@@ -20,7 +20,7 @@ process generates. The script works by creating a temporary context
+		directory for a Docker build, adding a simple Dockerfile FROM the image
+		you wish to rebuild, ADDing in static files to overwrite, and building.
 		
+		-The script supports ADDing binaries from origin/_output/local/bin/linux/amd64/
+		+The script supports ADDing binaries from origin/_output/local/bin/linux/s390x/
+		and ADDing static files from the original context directories under the
+		origin/images/ directories.
 		
-		os_root = abspath(join(dirname(__file__), ".."))
-		-os_bin_path = join(os_root, "_output", "local", "bin", "linux", "amd64")
-		+os_bin_path = join(os_root, "_output", "local", "bin", "linux", "s390x")
-		os_image_path = join(os_root, "images")
+		@@ -219,7 +219,7 @@ for image in image_config:
+			with open(join(context_dir, "Dockerfile"), "w+") as dockerfile:
+				dockerfile.write("FROM {}\n".format(full_name(image)))
 		
-		context_dir = mkdtemp()		
+		-    binary_dir_args = ["_output", "local", "bin", "linux", "amd64"]
+		+    binary_dir_args = ["_output", "local", "bin", "linux", "s390x"]
+			config = image_config[image]
+			for binary in config.get("binaries", []):
+				if "vendor_dir" in config:
 		```
 
 	* `hack/build-rpm-release.sh`, add s390x support:  
 	
         ```diff
-		@@ -9,7 +9,7 @@ os::util::ensure::system_binary_exists tito
+		@@ -17,7 +17,7 @@ os::util::ensure::system_binary_exists tito
 		os::util::ensure::system_binary_exists createrepo
 		os::build::setup_env
- 
+		
 		-if [[ "${OS_ONLY_BUILD_PLATFORMS:-}" == 'linux/amd64' ]]; then
 		+if [[ "${OS_ONLY_BUILD_PLATFORMS:-}" == 'linux/s390x' ]]; then
-			# when the user is asking for only Linux binaries, we will
-			# furthermore not build cross-platform clients in tito
-			make_redistributable=0		
+				# when the user is asking for only Linux binaries, we will
+				# furthermore not build cross-platform clients in tito
+				make_redistributable=0
 		```
 		
 	* `hack/lib/build/binaries.sh`, add s390x support:  
@@ -143,7 +204,7 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		else
 			echo "$(go env GOHOSTOS)-$(go env GOHOSTARCH)"
 		fi
-		@@ -434,14 +434,14 @@ function os::build::place_bins() {
+		@@ -430,14 +430,14 @@ function os::build::place_bins() {
 				elif [[ $platform == "linux-arm64" ]]; then
 				OS_RELEASE_ARCHIVE="openshift-origin-client-tools" os::build::archive::tar "${OS_BINARY_RELEASE_CLIENT_LINUX[@]}"
 				OS_RELEASE_ARCHIVE="openshift-origin-server" os::build::archive::tar "${OS_BINARY_RELEASE_SERVER_LINUX[@]}"
@@ -159,8 +220,30 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		+        if [[ $platform == "linux-64bit" || $platform == "linux-powerpc64" || $platform == "linux-arm64" || $platform == "linux-s390x" ]]; then
 				os::build::archive::tar "./*"
 				else
-				echo "++ ERROR: No release type defined for $platform"		
-		```
+				echo "++ ERROR: No release type defined for $platform"
+		```	
+
+	* `hack/test-end-to-end.sh`, add s390x support:  
+	
+        ```diff
+		@@ -8,11 +8,11 @@ source "$(dirname "${BASH_SOURCE}")/lib/init.sh"
+		readonly JQSETPULLPOLICY='(.items[] | select(.kind == "DeploymentConfig") | .spec.template.spec.containers[0].imagePullPolicy) |= "IfNotPresent"'
+		
+		if [[ "${TEST_END_TO_END:-}" != "direct" ]]; then
+		-       if os::util::ensure::system_binary_exists 'docker'; then
+		-               echo "++ Docker is installed, running hack/test-end-to-end-docker.sh instead."
+		-               "${OS_ROOT}/hack/test-end-to-end-docker.sh"
+		-               exit $?
+		-       fi
+		+       #if os::util::ensure::system_binary_exists 'docker'; then
+		+       #       echo "++ Docker is installed, running hack/test-end-to-end-docker.sh instead."
+		+       #       "${OS_ROOT}/hack/test-end-to-end-docker.sh"
+		+       #       exit $?
+		+       #fi
+				echo "++ Docker is not installed, running end-to-end against local binaries"
+		fi
+		
+		```	
 		
 	* `hack/test-go.sh`, add s390x support:  
 	
@@ -173,23 +256,9 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		+detect_races="${DETECT_RACES:-}"
 		coverage_output_dir="${COVERAGE_OUTPUT_DIR:-}"
 		coverage_spec="${COVERAGE_SPEC:--cover -covermode atomic}"
-		gotest_flags="${GOTEST_FLAGS:-}"	
+		gotest_flags="${GOTEST_FLAGS:-}"
 		```
 
-	* `pkg/cmd/server/kubernetes/node/node_config.go`, add s390x support:  
-	
-        ```diff
-		@@ -170,7 +170,7 @@ func BuildKubernetesNodeConfig(options configapi.NodeConfig, enableProxy, enable
-			server.CPUCFSQuota = true // enable cpu cfs quota enforcement by default
-			server.MaxPods = 250
-			server.PodsPerCore = 10
-		-	server.CgroupDriver = "systemd"
-		+	//server.CgroupDriver = "systemd"
-			server.DockerExecHandlerName = string(options.DockerConfig.ExecHandlerName)
-			server.RemoteRuntimeEndpoint = options.DockerConfig.DockerShimSocket
-			server.RemoteImageEndpoint = options.DockerConfig.DockerShimSocket		
-		```		
-		
   - The docker files need to be changed: 
 
 	* `images/base/Dockerfile`, add s390x support:  
@@ -199,12 +268,12 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		#
 		FROM openshift/origin-source
 		
-		-RUN INSTALL_PKGS="bsdtar ceph-common device-mapper device-mapper-persistent-data e2fsprogs epel-release ethtool findutils git hostname iptables lsof nmap-ncat socat sysvinit-tools tar tree util-linux wget which xfsprogs" && \
+		-RUN INSTALL_PKGS="bsdtar ceph-common device-mapper device-mapper-persistent-data e2fsprogs ethtool findutils git hostname iptables lsof nmap-ncat socat sysvinit-tools tar tree util-linux wget which xfsprogs" && \
 		+RUN INSTALL_PKGS="bsdtar device-mapper device-mapper-persistent-data e2fsprogs ethtool findutils git hostname iptables lsof nmap-ncat socat sysvinit-tools tar tree util-linux wget which xfsprogs" && \
 		+    yum remove -y findutils && \
 			yum install -y ${INSTALL_PKGS} && \
 			rpm -V ${INSTALL_PKGS} && \
-			yum clean all && \		
+			yum clean all && \
 		```
 		
 	* `images/builder/docker/custom-docker-builder/Dockerfile`, add s390x support:  
@@ -257,25 +326,47 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 	* `images/node/Dockerfile`, add s390x support:  
 	
         ```diff
-		@@ -14,7 +14,7 @@ COPY scripts/* /usr/local/bin/
+		@@ -14,15 +14,38 @@ COPY scripts/* /usr/local/bin/
 		COPY system-container/system-container-wrapper.sh /usr/local/bin/
 		COPY system-container/manifest.json system-container/config.json.template system-container/service.template system-container/tmpfiles.template /exports/
 		
 		-RUN INSTALL_PKGS="origin-sdn-ovs libmnl libnetfilter_conntrack conntrack-tools openvswitch \
-		+RUN INSTALL_PKGS="origin-sdn-ovs libmnl libnetfilter_conntrack conntrack-tools \
+		+RUN INSTALL_PKGS="libmnl libnetfilter_conntrack \
 			libnfnetlink iptables iproute bridge-utils procps-ng ethtool socat openssl \
 			binutils xz kmod-libs kmod sysvinit-tools device-mapper-libs dbus \
-			iscsi-initiator-utils bind-utils" && \
-		@@ -23,6 +23,9 @@ RUN INSTALL_PKGS="origin-sdn-ovs libmnl libnetfilter_conntrack conntrack-tools o
+		-      iscsi-initiator-utils bind-utils" && \
+		+      tar wget bzip2 libnfnetlink libnfnetlink-devel libmnl-devel libnetfilter_conntrack-devel libnetfilter_queue-devel gzip \
+		+      iscsi-initiator-utils bind-utils wget tar make gcc openssl python perl" && \
+		+    yum groupinstall "Development Tools" -y && \
+			yum --enablerepo=origin-local-release install -y $INSTALL_PKGS && \
+		+    wget http://netfilter.org/projects/libnetfilter_cttimeout/files/libnetfilter_cttimeout-1.0.0.tar.bz2 && \
+		+    tar xvjf libnetfilter_cttimeout-1.0.0.tar.bz2 && \
+		+    cd libnetfilter_cttimeout-1.0.0 && \
+		+    ./configure PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && make && make install && \
+		+    cd .. && \
+		+    wget http://netfilter.org/projects/libnetfilter_cthelper/files/libnetfilter_cthelper-1.0.0.tar.bz2 && \
+		+    tar xvfj libnetfilter_cthelper-1.0.0.tar.bz2 && \
+		+    cd libnetfilter_cthelper-1.0.0 && \
+		+    ./configure PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && make && make install && \
+		+    cd .. && \
+		+    wget http://www.netfilter.org/projects/conntrack-tools/files/conntrack-tools-1.4.2.tar.bz2 && \
+		+    tar xvjf conntrack-tools-1.4.2.tar.bz2 && cd conntrack-tools-1.4.2 && \
+		+    ./configure PKG_CONFIG_PATH=/usr/local/lib/pkgconfig && make && make install && \
+		+    cd .. && rm -rf conntrack* libnetfilter* && \
+		+    mkdir openvswitch && cd ./openvswitch && wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz && \
+		+  tar -xvf openvswitch-2.4.0.tar.gz && cd openvswitch-2.4.0/ && ./configure && make && make install && rm -rf ../openvswitch-2.4.0* && rm -rf /openvswitch && \
+		+    yum --enablerepo=origin-local-release install -y origin-sdn-ovs -y && \
+			rpm -V $INSTALL_PKGS && \
 			yum clean all && \
 			mkdir -p /usr/lib/systemd/system/origin-node.service.d /usr/lib/systemd/system/docker.service.d
 		
-		+RUN mkdir openvswitch && cd ./openvswitch && wget http://openvswitch.org/releases/openvswitch-2.4.0.tar.gz && \
-		+  tar -xvf openvswitch-2.4.0.tar.gz && cd openvswitch-2.4.0/ && ./configure && make && make install && rm -rf ../openvswitch-2.4.0*
+		+# Install Docker
+		+RUN  wget ftp://ftp.unicamp.br/pub/linuxpatch/s390x/redhat/rhel7.3/docker-17.05.0-ce-rhel7.3-20170523.tar.gz && \
+		+    tar -xvzf docker-17.05.0-ce-rhel7.3-20170523.tar.gz && cp docker-17.05.0-ce-rhel7.3-20170523/docker* /usr/bin && rm -rf docker-17.05.0-ce-rhel7.3-20170523*
 		+
-		LABEL io.k8s.display-name="OpenShift Origin Node" \
-			io.k8s.description="This is a component of OpenShift Origin and contains the software for individual nodes when using SDN." \
-			io.openshift.tags="openshift,node"
+		# Copy the cni plugins to the host file system when they are present, so that they can be shared with cri-o
+		RUN if test -e /opt/cni/bin; then mkdir -p /exports/hostfs/opt/cni/bin/ && cp -r /opt/cni/bin/* /exports/hostfs/opt/cni/bin/; fi
+		
 		```
 		
 	* `images/openvswitch/Dockerfile`, add s390x support:  
@@ -301,150 +392,6 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 			io.k8s.display-name="OpenShift Origin OpenVSwitch Daemon" \		
 		```
 		
-	* `images/release/Dockerfile`, add s390x support:  
-	
-        ```diff
-		@@ -15,14 +15,29 @@ ENV VERSION=1.6 \
-		ENV PATH=$PATH:$GOROOT/bin:$GOPATH/bin
-		
-		RUN mkdir $TMPDIR && \
-		-    INSTALL_PKGS="make gcc zip mercurial krb5-devel bsdtar bc rsync bind-utils file jq openssl" && \
-		+    INSTALL_PKGS="make gcc zip mercurial krb5-devel bsdtar bc rsync bind-utils file wget automake tar gzip openssl" && \
-			yum install -y $INSTALL_PKGS && \
-			rpm -V $INSTALL_PKGS && \
-			yum clean all && \
-		-    curl https://storage.googleapis.com/golang/go$VERSION.linux-amd64.tar.gz | tar -C /usr/local -xzf - && \
-		-    go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
-		+    wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz && \
-		+    chmod ugo+r go1.7.1.linux-s390x.tar.gz && \
-		+    tar -C /usr/local -xzf go1.7.1.linux-s390x.tar.gz && \
-		+    cd /usr/bin && \
-		+    ln gcc s390x-linux-gnu-gcc && rm -rf go1.7.1.linux-s390x.tar.gz
-		+
-		+    RUN go get golang.org/x/tools/cmd/cover github.com/tools/godep github.com/golang/lint/golint && \
-			touch /os-build-image
-		
-		+#Install JQ
-		+RUN wget https://github.com/stedolan/jq/releases/download/jq-1.5/jq-1.5.tar.gz && \
-		+    tar xvfz jq-1.5.tar.gz && \
-		+    cd jq-1.5 && \
-		+    ./configure && \
-		+    make && \
-		+    make install && \
-		+    cd ../ && \
-		+    rm -rf jq-1.5*
-		+
-		# Allows building Origin sources mounted using volume
-		COPY openshift-origin-build.sh /usr/bin/openshift-origin-build.sh
-				
-		```
-
-	* `images/release/golang-1.7/Dockerfile`, add s390x support:  
-	
-        ```diff
-		@@ -16,18 +16,43 @@ ENV PATH=$PATH:$GOROOT/bin:$GOPATH/bin
-		
-		ADD *.rpm /tmp/origin-rpm/
-		RUN mkdir $TMPDIR && \
-		-    INSTALL_PKGS="make gcc glibc-static zip mercurial krb5-devel bsdtar bc rsync bind-utils file jq tito createrepo openssl gpgme gpgme-devel libassuan libassuan-devel" && \
-		+    INSTALL_PKGS="rpm-build python-setuptools python-devel asciidoc git automake libtool wget autoconf  make gcc unzip gcc-c++ glibc-static zip mercurial krb5-devel bsdtar bc rsync bind-utils file createrepo openssl gpgme-devel libassuan-devel" && \
-			yum install -y $INSTALL_PKGS /tmp/origin-rpm/*.rpm && \
-			rpm -V $INSTALL_PKGS && \
-			yum clean all && \
-		-    curl -L https://github.com/google/protobuf/releases/download/v3.0.0-beta-4/protoc-3.0.0-beta-4-linux-x86_64.zip | bsdtar -C /usr/local -xf - && \
-		-    chmod uga+x /usr/local/bin/protoc && \
-		-    curl https://storage.googleapis.com/golang/go$VERSION.linux-amd64.tar.gz | tar -C /usr/local -xzf - && \
-		+    curl https://storage.googleapis.com/golang/go1.7.5.linux-s390x.tar.gz | tar -C /usr/local -xzf - && \
-		+    cd /usr/bin && \
-		+    ln gcc s390x-linux-gnu-gcc && \
-			go get golang.org/x/tools/cmd/cover golang.org/x/tools/cmd/goimports github.com/tools/godep github.com/golang/lint/golint github.com/openshift/imagebuilder/cmd/imagebuilder && \
-			touch /os-build-image && \
-			git config --system user.name origin-release-container && \
-			git config --system user.email none@nowhere.com
-		
-		+#Install JQ, tito, and protobuf
-		+RUN wget https://github.com/stedolan/jq/releases/download/jq-1.5/jq-1.5.tar.gz && \
-		+    tar xvfz jq-1.5.tar.gz && \
-		+    cd jq-1.5 && \
-		+    ./configure && \
-		+    make && \
-		+    make install && \
-		+    cd ../ && \
-		+    rm -rf jq-1.5* && \
-		+    cd /tmp && \
-		+    git clone https://github.com/dgoodwin/tito.git && \
-		+    cd tito && \
-		+    ./setup.py build && \
-		+    ./setup.py install && \
-		+    curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py" && \
-		+    python get-pip.py && \
-		+    pip install blessings bugzilla python-bugzilla && \
-		+    cd ../ && rm -rf tito && \
-		+    cd /tmp && \
-		+    git clone https://github.com/google/protobuf.git && \
-		+    cd protobuf && git checkout v3.4.1 && \
-		+    ./autogen.sh && ./configure && \
-		+    make && make install && export LD_LIBRARY_PATH=/usr/local/lib && \
-		+    cd ../ && rm -rf protobuf*
-		+
-		WORKDIR /go/src/github.com/openshift/origin
-		LABEL io.k8s.display-name="OpenShift Origin Release Environment (golang-$VERSION)" \
-			io.k8s.description="This is the standard release image for OpenShift Origin and contains the necessary build tools to build the platform."		
-		```
-
-	* `images/release/golang-1.8/Dockerfile`, add s390x support:  
-	
-        ```diff
-		@@ -16,18 +16,43 @@ ENV PATH=$PATH:$GOROOT/bin:$GOPATH/bin
-		
-		ADD *.rpm /tmp/origin-rpm/
-		RUN mkdir $TMPDIR && \
-		-    INSTALL_PKGS="make gcc glibc-static zip mercurial krb5-devel bsdtar bc rsync bind-utils file jq tito createrepo openssl gpgme gpgme-devel libassuan libassuan-devel" && \
-		+    INSTALL_PKGS="rpm-build python-setuptools python-devel asciidoc git automake libtool wget autoconf  make gcc unzip gcc-c++ glibc-static zip mercurial krb5-devel bsdtar bc rsync bind-utils file createrepo openssl gpgme-devel libassuan-devel" && \
-			yum install -y $INSTALL_PKGS /tmp/origin-rpm/*.rpm && \
-			rpm -V $INSTALL_PKGS && \
-			yum clean all && \
-		-    curl -L https://github.com/google/protobuf/releases/download/v3.0.0-beta-4/protoc-3.0.0-beta-4-linux-x86_64.zip | bsdtar -C /usr/local -xf - && \
-		-    chmod uga+x /usr/local/bin/protoc && \
-		-    curl https://storage.googleapis.com/golang/go$VERSION.linux-amd64.tar.gz | tar -C /usr/local -xzf - && \
-		+    curl https://storage.googleapis.com/golang/go1.8.1.linux-s390x.tar.gz | tar -C /usr/local -xzf - && \
-		+    cd /usr/bin && \
-		+    ln gcc s390x-linux-gnu-gcc && \
-			go get golang.org/x/tools/cmd/cover golang.org/x/tools/cmd/goimports github.com/tools/godep github.com/golang/lint/golint github.com/openshift/imagebuilder/cmd/imagebuilder && \
-			touch /os-build-image && \
-			git config --system user.name origin-release-container && \
-			git config --system user.email none@nowhere.com
-		
-		+#Install JQ, tito, and protobuf
-		+RUN wget https://github.com/stedolan/jq/releases/download/jq-1.5/jq-1.5.tar.gz && \
-		+    tar xvfz jq-1.5.tar.gz && \
-		+    cd jq-1.5 && \
-		+    ./configure && \
-		+    make && \
-		+    make install && \
-		+    cd ../ && \
-		+    rm -rf jq-1.5* && \
-		+    cd /tmp && \
-		+    git clone https://github.com/dgoodwin/tito.git && \
-		+    cd tito && \
-		+    ./setup.py build && \
-		+    ./setup.py install && \
-		+    curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py" && \
-		+    python get-pip.py && \
-		+    pip install blessings bugzilla python-bugzilla && \
-		+    cd ../ && rm -rf tito && \
-		+    cd /tmp && \
-		+    git clone https://github.com/google/protobuf.git && \
-		+    cd protobuf && git checkout v3.4.1 && \
-		+    ./autogen.sh && ./configure && \
-		+    make && make install && export LD_LIBRARY_PATH=/usr/local/lib && \
-		+    cd ../ && rm -rf protobuf*
-		+
-		WORKDIR /go/src/github.com/openshift/origin
-		LABEL io.k8s.display-name="OpenShift Origin Release Environment (golang-$VERSION)" \
-			io.k8s.description="This is the standard release image for OpenShift Origin and contains the necessary build tools to build the platform."		
-		```
-
 	* `images/router/haproxy/Dockerfile`, add s390x support:  
 	
         ```diff
@@ -467,40 +414,284 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 			touch /var/lib/haproxy/conf/{{os_http_be,os_edge_http_be,os_tcp_be,os_sni_passthrough,os_reencrypt,os_route_http_expose,os_route_http_redirect,cert_config,os_wildcard_domain}.map,haproxy.config} && \		
 		```		
 		
-		* `images/router/haproxy/conf/haproxy-config.template`, add s390x support:  
-	
-        ```diff
-		@@ -144,9 +144,11 @@ defaults
-		
-		{{ if (gt .StatsPort -1) }}
-		{{ if (gt .StatsPort 0) }}
-		-listen stats :{{.StatsPort}}
-		+listen stats
-		+   bind :{{.StatsPort}}
-		{{- else }}
-		-listen stats :1936
-		+listen stats
-		+   bind :1936
-		{{- end }}
-		mode http
-		# Health check monitoring uri.		
-		```		
-		
 	* `images/source/Dockerfile`, add s390x support:  
 	
         ```diff
-		@@ -5,7 +5,7 @@
+		@@ -5,6 +5,6 @@
 		#
 		# The standard name for this image is openshift/origin-source
 		#
 		-FROM centos:7
-		+FROM <your s390x/rhel7.3_base image>
+		+FROM s390x/rhel7.3_base
 		
-		ADD origin-local-release.repo /etc/yum.repos.d/
-		-ADD centos-paas-sig-openshift-origin36.repo /etc/yum.repos.d/
-		+#ADD centos-paas-sig-openshift-origin36.repo /etc/yum.repos.d/		
+		-COPY *.repo /etc/yum.repos.d/
+		+COPY origin-local-release.repo /etc/yum.repos.d/
+		```		
+
+	* `/origin.spec`, add s390x support:  
+	
+        ```diff
+		@@ -120,14 +120,12 @@ Summary: %{product_name} Test Suite
+		%package node
+		Summary:        %{product_name} Node
+		Requires:       %{name} = %{version}-%{release}
+		-Requires:       docker >= %{docker_version}
+		Requires:       tuned-profiles-%{name}-node = %{version}-%{release}
+		Requires:       util-linux
+		Requires:       socat
+		Requires:       nfs-utils
+		Requires:       ethtool
+		Requires:       device-mapper-persistent-data >= 0.6.2
+		-Requires:       conntrack-tools
+		Requires(post):   systemd
+		Requires(preun):  systemd
+		Requires(postun): systemd
+		@@ -177,7 +175,6 @@ Summary:        %{product_name} Pod
+		
+		%package sdn-ovs
+		Summary:          %{product_name} SDN Plugin for Open vSwitch
+		-Requires:         openvswitch >= %{openvswitch_version}
+		Requires:         %{name}-node = %{version}-%{release}
+		Requires:         bridge-utils
+		Requires:         bind-utils
 		```		
 		
+	* `/test/end-to-end/core.sh`, add s390x support:  
+	
+	_**Note:**_ Lot of test cases pull in x86 images while executing tests. These test cases are not applicable on zLinux unless appropriate images are built. Selection of those test cases are commented below but you may need to modify more accordingly.
+	
+        ```diff
+		@@ -402,29 +402,29 @@ os::cmd::try_until_text 'oc get pods -l openshift.io/deployer-pod.type=hook-pre
+		os::cmd::try_until_text 'oc get pods -l openshift.io/deployer-pod.type=hook-mid  -o jsonpath={.items[*].status.phase}' '^Succeeded$'
+		os::cmd::try_until_text 'oc get pods -l openshift.io/deployer-pod.type=hook-post -o jsonpath={.items[*].status.phase}' '^Succeeded$'
+		# test the pre hook on a rolling deployment
+		-os::cmd::expect_success 'oc create -f test/testdata/failing-dc.yaml'
+		-os::cmd::try_until_success 'oc get rc/failing-dc-1'
+		-os::cmd::expect_failure 'oc rollout status dc/failing-dc'
+		-os::cmd::expect_success_and_text 'oc logs dc/failing-dc' 'test pre hook executed'
+		-os::cmd::expect_success_and_text 'oc get po failing-dc-1-deploy -o jsonpath={.spec.activeDeadlineSeconds}' '3600'
+		-os::cmd::try_until_text 'oc rollout latest failing-dc --again -o revision' '2'
+		-os::cmd::expect_success_and_text 'oc logs --version=1 dc/failing-dc' 'test pre hook executed'
+		-os::cmd::expect_success_and_text 'oc logs --previous dc/failing-dc'  'test pre hook executed'
+		+#os::cmd::expect_success 'oc create -f test/testdata/failing-dc.yaml'
+		+#os::cmd::try_until_success 'oc get rc/failing-dc-1'
+		+#os::cmd::expect_failure 'oc rollout status dc/failing-dc'
+		+#os::cmd::expect_success_and_text 'oc logs dc/failing-dc' 'test pre hook executed'
+		+#os::cmd::expect_success_and_text 'oc get po failing-dc-1-deploy -o jsonpath={.spec.activeDeadlineSeconds}' '3600'
+		+#os::cmd::try_until_text 'oc rollout latest failing-dc --again -o revision' '2'
+		+#os::cmd::expect_success_and_text 'oc logs --version=1 dc/failing-dc' 'test pre hook executed'
+		+#os::cmd::expect_success_and_text 'oc logs --previous dc/failing-dc'  'test pre hook executed'
+		# Make sure --since-time adds the right query param, and actually returns logs
+		-os::cmd::expect_success_and_text 'oc logs --previous --since-time=2000-01-01T12:34:56Z --loglevel=6 dc/failing-dc 2>&1' 'sinceTime=2000\-01\-01T12%3A34%3A56Z'
+		-os::cmd::expect_success_and_text 'oc logs --previous --since-time=2000-01-01T12:34:56Z --loglevel=6 dc/failing-dc 2>&1' 'test pre hook executed'
+		-os::cmd::expect_success 'oc delete dc/failing-dc'
+		+#os::cmd::expect_success_and_text 'oc logs --previous --since-time=2000-01-01T12:34:56Z --loglevel=6 dc/failing-dc 2>&1' 'sinceTime=2000\-01\-01T12%3A34%3A56Z'
+		+#os::cmd::expect_success_and_text 'oc logs --previous --since-time=2000-01-01T12:34:56Z --loglevel=6 dc/failing-dc 2>&1' 'test pre hook executed'
+		+#os::cmd::expect_success 'oc delete dc/failing-dc'
+		# test the mid hook on a recreate deployment and the health check
+		-os::cmd::expect_success 'oc create -f test/testdata/failing-dc-mid.yaml'
+		-os::cmd::try_until_success 'oc get rc/failing-dc-mid-1'
+		-os::cmd::expect_success 'oc logs -f dc/failing-dc-mid'
+		-os::cmd::expect_failure 'oc rollout status dc/failing-dc-mid'
+		-os::cmd::expect_success_and_text 'oc logs dc/failing-dc-mid' 'test mid hook executed'
+		+#os::cmd::expect_success 'oc create -f test/testdata/failing-dc-mid.yaml'
+		+#os::cmd::try_until_success 'oc get rc/failing-dc-mid-1'
+		+#os::cmd::expect_success 'oc logs -f dc/failing-dc-mid'
+		+#os::cmd::expect_failure 'oc rollout status dc/failing-dc-mid'
+		+#os::cmd::expect_success_and_text 'oc logs dc/failing-dc-mid' 'test mid hook executed'
+		# The following command is the equivalent of 'oc deploy --latest' on old clients
+		# Ensures we won't break those while removing the dc status update from oc
+		-os::cmd::expect_success "oc patch dc/failing-dc-mid -p '{\"status\":{\"latestVersion\":2}}'"
+		-os::cmd::expect_success_and_text 'oc logs --version=1 dc/failing-dc-mid' 'test mid hook executed'
+		-os::cmd::expect_success_and_text 'oc logs --previous dc/failing-dc-mid'  'test mid hook executed'
+		+#os::cmd::expect_success "oc patch dc/failing-dc-mid -p '{\"status\":{\"latestVersion\":2}}'"
+		+#os::cmd::expect_success_and_text 'oc logs --version=1 dc/failing-dc-mid' 'test mid hook executed'
+		+#os::cmd::expect_success_and_text 'oc logs --previous dc/failing-dc-mid'  'test mid hook executed'
+		
+		os::log::info "Run pod diagnostics"
+		# Requires a node to run the origin-deployer pod; expects registry deployed, deployer image pulled
+		@@ -433,71 +433,71 @@ os::log::info "Run pod diagnostics"
+		#os::cmd::expect_success_and_text 'oc adm diagnostics DiagnosticPod --images='"'""${USE_IMAGES}""'" 'Running diagnostic: PodCheckDns'
+		os::cmd::expect_success_and_not_text "oc adm diagnostics DiagnosticPod --images='${USE_IMAGES}'" ERROR
+		
+		-os::log::info "Applying STI application config"
+		-os::cmd::expect_success "oc create -f ${STI_CONFIG_FILE}"
+		+#os::log::info "Applying STI application config"
+		+#os::cmd::expect_success "oc create -f ${STI_CONFIG_FILE}"
+		
+		# Wait for build which should have triggered automatically
+		-os::cmd::try_until_text "oc get builds --namespace test -o jsonpath='{.items[0].status.phase}'" "Running" "$(( 10*TIME_MIN ))"
+		-BUILD_ID="$( oc get builds --namespace test -o jsonpath='{.items[0].metadata.name}' )"
+		+#os::cmd::try_until_text "oc get builds --namespace test -o jsonpath='{.items[0].status.phase}'" "Running" "$(( 10*TIME_MIN ))"
+		+#BUILD_ID="$( oc get builds --namespace test -o jsonpath='{.items[0].metadata.name}' )"
+		# Ensure that the build pod doesn't allow exec
+		-os::cmd::expect_failure_and_text "oc rsh ${BUILD_ID}-build" 'forbidden'
+		-os::cmd::expect_success "oc logs build/${BUILD_ID} --namespace test -f > '${LOG_DIR}/test-build.log'"
+		-os::cmd::try_until_text "oc get builds --namespace test -o jsonpath='{.items[0].status.phase}'" "Complete" "$(( 1*TIME_MIN ))"
+		-wait_for_app "test"
+		+#os::cmd::expect_failure_and_text "oc rsh ${BUILD_ID}-build" 'forbidden'
+		+#os::cmd::expect_success "oc logs build/${BUILD_ID} --namespace test -f > '${LOG_DIR}/test-build.log'"
+		+#os::cmd::try_until_text "oc get builds --namespace test -o jsonpath='{.items[0].status.phase}'" "Complete" "$(( 1*TIME_MIN ))"
+		+#wait_for_app "test"
+		
+		# logs can't be tested without a node, so has to be in e2e
+		-POD_NAME=$(oc get pods -n test --template='{{(index .items 0).metadata.name}}')
+		-os::cmd::expect_success "oc logs pod/${POD_NAME} --loglevel=6"
+		-os::cmd::expect_success "oc logs ${POD_NAME} --loglevel=6"
+		-
+		-BUILD_NAME=$(oc get builds -n test --template='{{(index .items 0).metadata.name}}')
+		-os::cmd::expect_success "oc logs build/${BUILD_NAME} --loglevel=6"
+		-os::cmd::expect_success "oc logs build/${BUILD_NAME} --loglevel=6"
+		-os::cmd::expect_success 'oc logs bc/ruby-sample-build --loglevel=6'
+		-os::cmd::expect_success 'oc logs buildconfigs/ruby-sample-build --loglevel=6'
+		-os::cmd::expect_success 'oc logs buildconfig/ruby-sample-build --loglevel=6'
+		-echo "logs: ok"
+		+#POD_NAME=$(oc get pods -n test --template='{{(index .items 0).metadata.name}}')
+		+#os::cmd::expect_success "oc logs pod/${POD_NAME} --loglevel=6"
+		+#os::cmd::expect_success "oc logs ${POD_NAME} --loglevel=6"
+		+
+		+#BUILD_NAME=$(oc get builds -n test --template='{{(index .items 0).metadata.name}}')
+		+#os::cmd::expect_success "oc logs build/${BUILD_NAME} --loglevel=6"
+		+#os::cmd::expect_success "oc logs build/${BUILD_NAME} --loglevel=6"
+		+#os::cmd::expect_success 'oc logs bc/ruby-sample-build --loglevel=6'
+		+#os::cmd::expect_success 'oc logs buildconfigs/ruby-sample-build --loglevel=6'
+		+#os::cmd::expect_success 'oc logs buildconfig/ruby-sample-build --loglevel=6'
+		+#echo "logs: ok"
+		
+		os::log::info "Starting build from ${STI_CONFIG_FILE} with non-existing commit..."
+		os::cmd::expect_failure 'oc start-build test --commit=fffffff --wait'
+		
+		# Remote command execution
+		os::log::info "Validating exec"
+		-frontend_pod=$(oc get pod -l deploymentconfig=frontend --template='{{(index .items 0).metadata.name}}')
+		+#frontend_pod=$(oc get pod -l deploymentconfig=frontend --template='{{(index .items 0).metadata.name}}')
+		# when running as a restricted pod the registry will run with a pre-allocated
+		# user in the neighborhood of 1000000+.  Look for a substring of the pre-allocated uid range
+		-os::cmd::expect_success_and_text "oc exec ${frontend_pod} id" '1000'
+		-os::cmd::expect_success_and_text "oc rsh pod/${frontend_pod} id -u" '1000'
+		-os::cmd::expect_success_and_text "oc rsh -T ${frontend_pod} id -u" '1000'
+		+#os::cmd::expect_success_and_text "oc exec ${frontend_pod} id" '1000'
+		+#os::cmd::expect_success_and_text "oc rsh pod/${frontend_pod} id -u" '1000'
+		+#os::cmd::expect_success_and_text "oc rsh -T ${frontend_pod} id -u" '1000'
+		
+		-os::log::info "Check we can get access to statefulset container via rsh"
+		-os::cmd::expect_success_and_text "oc create -f test/testdata/statefulset.yaml" 'statefulset "testapp" created'
+		-os::cmd::try_until_text "oc get pod testapp-0 -o jsonpath='{.status.phase}'" "Running" "$(( 2*TIME_MIN ))"
+		-os::cmd::expect_success_and_text "oc rsh sts/testapp echo 1" "1"
+		-os::cmd::expect_success_and_text "oc delete sts/testapp" 'statefulset "testapp" deleted'
+		+#os::log::info "Check we can get access to statefulset container via rsh"
+		+#os::cmd::expect_success_and_text "oc create -f test/testdata/statefulset.yaml" 'statefulset "testapp" created'
+		+#os::cmd::try_until_text "oc get pod testapp-0 -o jsonpath='{.status.phase}'" "Running" "$(( 2*TIME_MIN ))"
+		+#os::cmd::expect_success_and_text "oc rsh sts/testapp echo 1" "1"
+		+#os::cmd::expect_success_and_text "oc delete sts/testapp" 'statefulset "testapp" deleted'
+		
+		# test that rsh inherits the TERM variable by default
+		# this must be done as an echo and not an argument to rsh because rsh only sets the TERM if
+		# no arguments are supplied.
+		-os::cmd::expect_success_and_text "echo 'echo \$TERM' | TERM=test_terminal oc rsh ${frontend_pod}" test_terminal
+		+#os::cmd::expect_success_and_text "echo 'echo \$TERM' | TERM=test_terminal oc rsh ${frontend_pod}" test_terminal
+		# and does not inherit it when the user provides a command.
+		-os::cmd::expect_success_and_not_text "TERM=test_terminal oc rsh ${frontend_pod} echo '\$TERM'" test_terminal
+		+#os::cmd::expect_success_and_not_text "TERM=test_terminal oc rsh ${frontend_pod} echo '\$TERM'" test_terminal
+		
+		# Wait for the rollout to finish
+		-os::cmd::expect_success "oc rollout status dc/frontend --revision=1"
+		+#os::cmd::expect_success "oc rollout status dc/frontend --revision=1"
+		# Test retrieving application logs from dc
+		-os::cmd::expect_success_and_text "oc logs dc/frontend" 'Connecting to production database'
+		-os::cmd::expect_success_and_text "oc deploy frontend" 'deployed'
+		+#os::cmd::expect_success_and_text "oc logs dc/frontend" 'Connecting to production database'
+		+#os::cmd::expect_success_and_text "oc deploy frontend" 'deployed'
+		
+		# Port forwarding
+		os::log::info "Validating port-forward"
+		-os::cmd::expect_success "oc port-forward -p ${frontend_pod} 10080:8080  &> '${LOG_DIR}/port-forward.log' &"
+		-os::cmd::try_until_success "curl --max-time 2 --fail --silent 'http://localhost:10080'" "$((10*TIME_SEC))"
+		+#os::cmd::expect_success "oc port-forward -p ${frontend_pod} 10080:8080  &> '${LOG_DIR}/port-forward.log' &"
+		+#os::cmd::try_until_success "curl --max-time 2 --fail --silent 'http://localhost:10080'" "$((10*TIME_SEC))"
+		
+		# Rsync
+		os::log::info "Validating rsync"
+		-os::cmd::expect_success "oc rsync examples/sample-app ${frontend_pod}:/tmp"
+		-os::cmd::expect_success_and_text "oc rsh ${frontend_pod} ls /tmp/sample-app" 'application-template-stibuild'
+		+#os::cmd::expect_success "oc rsync examples/sample-app ${frontend_pod}:/tmp"
+		+#os::cmd::expect_success_and_text "oc rsh ${frontend_pod} ls /tmp/sample-app" 'application-template-stibuild'
+		
+		#os::log::info "Applying Docker application config"
+		#oc create -n docker -f "${DOCKER_CONFIG_FILE}"
+		@@ -542,18 +542,18 @@ os::log::info "Validating routed app response..."
+		# will be reachable via the ip of its pod.
+		router_ip=$(oc get pod "${router_pod}" --template='{{.status.podIP}}')
+		CONTAINER_ACCESSIBLE_API_HOST="${CONTAINER_ACCESSIBLE_API_HOST:-${router_ip}}"
+		-os::cmd::try_until_text "curl -s -k --resolve 'www.example.com:443:${CONTAINER_ACCESSIBLE_API_HOST}' https://www.example.com" "Hello from OpenShift" "$((10*TIME_SEC))"
+		+#os::cmd::try_until_text "curl -s -k --resolve 'www.example.com:443:${CONTAINER_ACCESSIBLE_API_HOST}' https://www.example.com" "Hello from OpenShift" "$((10*TIME_SEC))"
+		# Validate that oc create route edge will create an edge terminated route.
+		-os::cmd::expect_success 'oc delete route/route-edge -n test'
+		-os::cmd::expect_success "oc create route edge --service=frontend --cert=${MASTER_CONFIG_DIR}/ca.crt \
+		-                                              --key=${MASTER_CONFIG_DIR}/ca.key                     \
+		-                                              --ca-cert=${MASTER_CONFIG_DIR}/ca.crt                 \
+		-                                              --hostname=www.example.com -n test"
+		-os::cmd::try_until_text "curl -s -k --resolve 'www.example.com:443:${CONTAINER_ACCESSIBLE_API_HOST}' https://www.example.com" "Hello from OpenShift" "$((10*TIME_SEC))"
+		+#os::cmd::expect_success 'oc delete route/route-edge -n test'
+		+#os::cmd::expect_success "oc create route edge --service=frontend --cert=${MASTER_CONFIG_DIR}/ca.crt \
+		+#                                              --key=${MASTER_CONFIG_DIR}/ca.key                     \
+		+#                                              --ca-cert=${MASTER_CONFIG_DIR}/ca.crt                 \
+		+#                                              --hostname=www.example.com -n test"
+		+#os::cmd::try_until_text "curl -s -k --resolve 'www.example.com:443:${CONTAINER_ACCESSIBLE_API_HOST}' https://www.example.com" "Hello from OpenShift" "$((10*TIME_SEC))"
+		# Ensure mixedcase requests work properly for edge/reencrypt routes (SNI-enabled)
+		-os::cmd::try_until_text "curl -s -k --resolve 'www.example.com:443:${CONTAINER_ACCESSIBLE_API_HOST}' https://wWw.ExAmPlE.cOm" "Hello from OpenShift" "$((10*TIME_SEC))"
+		+#os::cmd::try_until_text "curl -s -k --resolve 'www.example.com:443:${CONTAINER_ACCESSIBLE_API_HOST}' https://wWw.ExAmPlE.cOm" "Hello from OpenShift" "$((10*TIME_SEC))"
+		# Ensure mixedcase requests work properly for edge/reencrypt routes (SNI-disabled)
+		-os::cmd::try_until_text "curl -s -k -H 'Host: wWw.ExAmPlE.cOm' https://${CONTAINER_ACCESSIBLE_API_HOST}" "Hello from OpenShift" "$((10*TIME_SEC))"
+		+#os::cmd::try_until_text "curl -s -k -H 'Host: wWw.ExAmPlE.cOm' https://${CONTAINER_ACCESSIBLE_API_HOST}" "Hello from OpenShift" "$((10*TIME_SEC))"
+		# TODO: Ensure mixedcase requests work properly for passthrough routes
+		
+		# Pod node selection
+		@@ -597,13 +597,13 @@ os::cmd::expect_success 'oc adm policy add-cluster-role-to-user system:image-pru
+		os::cmd::try_until_text 'oc adm policy who-can list images' 'system:serviceaccount:cache:builder'
+		
+		# run image pruning
+		-os::cmd::expect_success_and_not_text "oc adm prune images --token='$(oc sa get-token builder -n cache)' --keep-younger-than=0 --keep-tag-revisions=1 --confirm" 'error'
+		+#os::cmd::expect_success_and_not_text "oc adm prune images --token='$(oc sa get-token builder -n cache)' --keep-younger-than=0 --keep-tag-revisions=1 --confirm" 'error'
+		
+		# record the storage after pruning
+		-os::cmd::expect_success "oc exec -p ${registry_pod} du /registry > '${LOG_DIR}/prune-images.after.txt'"
+		+#os::cmd::expect_success "oc exec -p ${registry_pod} du /registry > '${LOG_DIR}/prune-images.after.txt'"
+		
+		# make sure there were changes to the registry's storage
+		-os::cmd::expect_code "diff ${LOG_DIR}/prune-images.before.txt ${LOG_DIR}/prune-images.after.txt" 1
+		+#os::cmd::expect_code "diff ${LOG_DIR}/prune-images.before.txt ${LOG_DIR}/prune-images.after.txt" 1
+		
+		# prune a mirror, external image that is no longer referenced
+		os::cmd::expect_success "oc import-image nginx --confirm -n cache"
+		@@ -614,10 +614,10 @@ os::cmd::expect_success "curl -H 'Authorization: bearer $(oc sa get-token builde
+		os::cmd::try_until_success "oc exec --context='${CLUSTER_ADMIN_CONTEXT}' -n default -p '${registry_pod}' du /registry | tee '${LOG_DIR}/registry-images.txt' | grep '${nginxblob:7:100}' | grep blobs"
+		os::cmd::expect_success "oc delete is nginx -n cache"
+		os::cmd::expect_success "oc exec -p ${registry_pod} du /registry > '${LOG_DIR}/prune-images.before.txt'"
+		-os::cmd::expect_success_and_not_text "oc adm prune images --token='$(oc sa get-token builder -n cache)' --keep-younger-than=0 --confirm --all --registry-url='${DOCKER_REGISTRY}'" 'error'
+		-os::cmd::expect_failure "oc exec --context='${CLUSTER_ADMIN_CONTEXT}' -n default -p '${registry_pod}' du /registry | tee '${LOG_DIR}/registry-images.txt' | grep '${nginxblob:7:100}' | grep blobs"
+		-os::cmd::expect_success "oc exec -p ${registry_pod} du /registry > '${LOG_DIR}/prune-images.after.txt'"
+		-os::cmd::expect_code "diff '${LOG_DIR}/prune-images.before.txt' '${LOG_DIR}/prune-images.after.txt'" 1
+		+#os::cmd::expect_success_and_not_text "oc adm prune images --token='$(oc sa get-token builder -n cache)' --keep-younger-than=0 --confirm --all --registry-url='${DOCKER_REGISTRY}'" 'error'
+		+#os::cmd::expect_failure "oc exec --context='${CLUSTER_ADMIN_CONTEXT}' -n default -p '${registry_pod}' du /registry | tee '${LOG_DIR}/registry-images.txt' | grep '${nginxblob:7:100}' | grep blobs"
+		+#os::cmd::expect_success "oc exec -p ${registry_pod} du /registry > '${LOG_DIR}/prune-images.after.txt'"
+		+#os::cmd::expect_code "diff '${LOG_DIR}/prune-images.before.txt' '${LOG_DIR}/prune-images.after.txt'" 1
+		os::log::info "Validated image pruning"
+		
+		# with registry's re-deployment we loose all the blobs stored in its storage until now
+		@@ -658,8 +658,8 @@ os::log::info "Manifest V2 schema 2 successfully converted to schema 1"
+		
+		os::log::info "Verify image size calculation"
+		busybox_calculated_size="$(oc get -o go-template='{{.dockerImageMetadata.Size}}' image "${busybox_name}" --context="${CLUSTER_ADMIN_CONTEXT}")"
+		-os::cmd::expect_success_and_text "echo '${busybox_calculated_size}'" '^[1-9][0-9]*$'
+		-os::log::info "Image size matches"
+		+#os::cmd::expect_success_and_text "echo '${busybox_calculated_size}'" '^[1-9][0-9]*$'
+		+#os::log::info "Image size matches"
+		
+		os::test::junit::declare_suite_end
+		unset VERBOSE
+		```				
+	
 3. Build base images 
 	
     ```
@@ -514,13 +705,80 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 
    Install Tito as per : https://github.com/dgoodwin/tito
    
-   _**Note:** If you want to build your own release, you must git commit all changes back to your git server so that no dirty version remains._    
-   
-   
-   Build `openshift/origin-release:golang-1.7` for s390x before running `make release` command.
+   _**Note:** If you want to build your own release, you must git commit all changes back to your git server so that no dirty version remains._ 
 
+   Build and tag openshift/origin-release:golang-1.8 for s390x before running make release command based on following Dockerfile:
+	```
+	#
+	# This is the image that controls the standard build environment for releasing OpenShift Origin.
+	# It is responsible for performing a cross platform build of OpenShift.
+	#
+	# The standard name for this image is openshift/origin-release
+	#
+	FROM openshift/origin-base
+	
+	ENV VERSION=1.8.1 \
+		GOARM=5 \
+		GOPATH=/go \
+		GOROOT=/usr/local/go \
+		OS_VERSION_FILE=/go/src/github.com/openshift/origin/os-version-defs \
+		TMPDIR=/openshifttmp
+	ENV PATH=$PATH:$GOROOT/bin:$GOPATH/bin
+	
+	ADD *.rpm /tmp/origin-rpm/
+	RUN yum install glibc-static.s390x  -y
+	RUN mkdir $TMPDIR && \
+		INSTALL_PKGS="rpm-build python-setuptools python-devel asciidoc git automake libtool wget autoconf  make gcc unzip gcc-c++ zip mercurial krb5-devel bsdtar bc rsync bind-utils file createrepo openssl gpgme-devel libassuan-devel" && \
+		yum install -y $INSTALL_PKGS /tmp/origin-rpm/*.rpm && \
+		rpm -V $INSTALL_PKGS && \
+		yum clean all && \
+		curl https://storage.googleapis.com/golang/go1.8.1.linux-s390x.tar.gz | tar -C /usr/local -xzf - && \
+		cd /usr/bin && \
+		ln gcc s390x-linux-gnu-gcc && \
+		go get golang.org/x/tools/cmd/cover golang.org/x/tools/cmd/goimports github.com/tools/godep github.com/golang/lint/golint github.com/openshift/imagebuilder/cmd/imagebuilder && \
+		touch /os-build-image && \
+		git config --system user.name origin-release-container && \
+		git config --system user.email none@nowhere.com
+	
+	#Install JQ, tito, and protobuf
+	RUN wget https://github.com/stedolan/jq/releases/download/jq-1.5/jq-1.5.tar.gz && \
+		tar xvfz jq-1.5.tar.gz && \
+		cd jq-1.5 && \
+		./configure && \
+		make && \
+		make install && \
+		cd ../ && \
+		rm -rf jq-1.5* && \
+		cd /tmp && \
+		git clone https://github.com/dgoodwin/tito.git && \
+		cd tito && \
+		./setup.py build && \
+		./setup.py install && \
+		curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py" && \
+		python get-pip.py && \
+		pip install blessings bugzilla python-bugzilla && \
+		cd ../ && rm -rf tito && \
+		cd /tmp && \
+		git clone https://github.com/google/protobuf.git && \
+		cd protobuf && git checkout v3.4.1 && \
+		./autogen.sh && ./configure && \
+		make && make install && export LD_LIBRARY_PATH=/usr/local/lib && \
+		cd ../ && rm -rf protobuf*
+	
+	WORKDIR /go/src/github.com/openshift/origin
+	LABEL io.k8s.display-name="OpenShift Origin Release Environment (golang-$VERSION)" \
+		io.k8s.description="This is the standard release image for OpenShift Origin and contains the necessary build tools to build the platform."
+	
+	# Expect the working directory to be populated with the repo source
+	CMD hack/build-cross.sh
+	```	 
+    
+	Build the golang-1.8 zLinux image
+	
+	```docker build -t openshift/origin-release:golang-1.8 <directory where your Dockerfile resides>/```
+   
+   	Build the release
     ```
-    docker build -t openshift/origin-release:golang-1.7 images/release/golang-1.7/
     hack/env make release
     ```
 
@@ -530,7 +788,7 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
       cd /<source_root>/
       git clone https://github.com/openshift/origin-metrics.git
       cd /<source_root>/origin-metrics
-      git checkout v3.6.0
+      git checkout v3.7.0
     ```
 
   - Create [wildfly](https://hub.docker.com/r/jboss/wildfly/) images required by origin-metrics. You will also need to build dependent Docker images for wildfly. Dockerfile of hawkular-metrics uses this docker image as base image and should look like as follows:
@@ -584,12 +842,13 @@ _**Notes:**_
   _1. PERMISSIVE_GO=y argument is used to bypass a check for Go 1.6._  
   _2. Ensure that you commit all changes back to your git server so that no dirty version remains that may cause error in the `make test` command._     
   _3. If in case you require to rerun `make test` command, run `make update` first to update to clean up cache._     
-  _4. If in case while running `oc cluster up` command, it starts pulling `openshift/origin:v3.6.1`, tag already created `openshift/origin:latest` image with `openshift/origin:v3.6.1`._   
+  _4. If in case while running `oc cluster up` command, it starts pulling `openshift/origin:v3.7.0`, tag already created `openshift/origin:latest` image with `openshift/origin:v3.7.0`._   
   _5. When running tests you may need to run `hack/update-generated-docs.sh` in case generated man pages are out of date._  
   _6. When running tests you may need to update `test/cmd/basicresources.sh` to ensure correct git tag is included._  
   _7. When running tests you may need to install [Protobuf](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf) and [JQ](https://stedolan.github.io/jq/download/) if not present._  
   _8. `hack/test-end-to-end-docker.sh` might fail if you do not have docker.service defined._  
   _9. A failure to connect may happen during CLEANUP stage of test cases which can be ignored as it does not appear to effect the completion of tests._  
+  _10. Lot of test cases pull in x86 images while executing tests. These test cases are not applicable on zLinux unless appropriate images are built. Selection of those test cases are commented above but you may need to modify them accordingly._
    
 ## Reference
 https://github.com/openshift/origin
