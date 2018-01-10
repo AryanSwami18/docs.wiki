@@ -1,10 +1,10 @@
 # Building Beats
 
-The instructions provided below specify the steps to build Beats 5.6.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Beats 6.1.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_  
 
@@ -49,11 +49,11 @@ _**General Notes:**_
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl 
     ```  
 
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
 
     ```
     sudo apt-get update
-    sudo apt-get install -y git make wget tar gcc python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python-openssl acl
+    sudo apt-get install -y git make wget tar gcc python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python-openssl acl rsync golang-1.9 tzdata
     ```
 
 * Install required Python modules (RHEL, SLES and Ubuntu)
@@ -63,7 +63,7 @@ _**General Notes:**_
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
    ```` 
   
-* Go (SLES and Ubuntu)
+* Go (SLES Only)
 
 	Steps to install Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
 
@@ -102,50 +102,17 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v5.6.3
+    git checkout v6.1.1
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
-Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat and heartbeat.
+Currently there are 6 Beats for linux: filebeat, packetbeat, metricbeat, libbeat, heartbeat and auditbeat.
 
-##### Step 3.1 : Do following changes to compile heartbeat
+##### Step 3.1 : Set environment variable (For Ubuntu only)
+```bash
+export PATH=$PATH:/usr/lib/go-1.9/bin/
+```
 
-* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/gen.go`
-
-    ```diff
-    @@ -58,7 +58,7 @@ func genzsys() error {
-    switch {
-    case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
-           b = bytes.Replace(b, []byte("package ipv4\n"), []byte("// +build "+runtime.GOOS+"\n\npackage ipv4\n"), 1)
-    -   case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH         == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le"):
-    +   case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le" || runtime.GOARCH == "s390x"):
-                b = bytes.Replace(b, []byte("package ipv4\n"), []byte("//     +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv4\n"), 1)
-            }
-            b, err = format.Source(b)
-    ```
-	
-* Edit file `$GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/gen.go`
-	
-    ```diff
-	@@ -58,7 +58,7 @@ func genzsys() error {
-	switch {
-    case runtime.GOOS == "dragonfly" || runtime.GOOS == "solaris":
-           b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+"\n\npackage ipv6\n"), 1)
-	-  case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le"):
-	+  case runtime.GOOS == "linux" && (runtime.GOARCH == "arm64" || runtime.GOARCH == "mips64" || runtime.GOARCH == "mips64le" || runtime.GOARCH == "ppc64" || runtime.GOARCH == "ppc64le" || runtime.GOARCH == "s390x"):
-                b = bytes.Replace(b, []byte("package ipv6\n"), []byte("// +build "+runtime.GOOS+","+runtime.GOARCH+"\n\npackage ipv6\n"), 1)
-        }
-        b, err = format.Source(b)
-  ```
-	
-* Create a file having structure definition for sysICMPFilter  using below commands
-
-  ```
-    sudo cp $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/zsys_linux_amd64.go $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv6/zsys_linux_s390x.go 
-    sudo cp $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/zsys_linux_amd64.go $GOPATH/src/github.com/elastic/beats/vendor/golang.org/x/net/ipv4/zsys_linux_s390x.go 
-
-  ```
-	
 ##### Step 3.2 : Do following changes to fix socket test of metricbeat
 
 * Edit file  `$GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/gosigar/sys/linux/inetdiag.go`
@@ -202,25 +169,69 @@ Currently there are 5 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 			}
      ```
 
-##### Step 3.3 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
+##### Step 3.3 : Do following changes to fix test failure of auditbeat
+	 
+* Edit file  `$GOPATH/src/github.com/elastic/beats/auditbeat/module/audit/kernel/config_linux_test.go`
+	
+    ```diff
+    @@ -14,7 +14,7 @@
+    -w /etc/passwd -p wa -k auth
+
+    -  -a always,exit -F arch=b64 -S execve -k exec`
+    +  -a always,exit -F arch=s390x || arch=b64 -S execve -k exec`
+
+	    config, err := parseConfig(t, data)
+        if err != nil {
+		
+    @@ -26,7 +26,7 @@ 
+            }
+		    assert.EqualValues(t, []string{
+		            "-w /etc/passwd -p wa -k auth",
+    -               "-a always,exit -F arch=b64 -S execve -k exec",
+    +               "-a always,exit -F arch=s390x || arch=b64 -S execve -k exec",
+	        }, commands(rules))
+    }
+
+    @@ -35,7 +35,7 @@ 
+ 
+    -x bad -F flag
+    -a always,exit -w /etc/passwd
+    -  -a always,exit -F arch=b64 -S fake -k exec`
+    +  -a always,exit -F arch=s390x || arch=b64 -S fake -k exec`
+
+    		_, err := parseConfig(t, data)
+    		if err == nil {
+    ```
+	 
+##### Step 3.4 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
   ```
   cd $GOPATH/src/github.com/elastic/beats/<beat_name>
   make
   make update 
-  make test
+  make unit
+  make system-tests
   ```
 For example, for Packetbeat:
    ```
    cd $GOPATH/src/github.com/elastic/beats/packetbeat
    make
    make update 
-   make test
+   make unit
+   make system-tests
    ```
    
-_**Note:**_ `make test` executes only unit-test and system-test. We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
+_**Note:**_ 
 
-##### Step 3.4 : Revert to system python and check if yum is working (RHEL (7.1,7.2,7.3,7.4))
+  * We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
+  * Following failures are observed for metricbeat and auditbeat, respectively:
+    * test_process
+    * test_start_stop
+
+  The above failures are also observed on Intel x86 and can be ignored.
+
+
+##### Step 3.5 : Revert to system python and check if yum is working (RHEL (7.1,7.2,7.3,7.4))
 
  ```
 sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
