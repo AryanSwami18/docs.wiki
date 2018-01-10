@@ -1,4 +1,4 @@
-Zabbix server and agent version 3.4.4 have been ported on Linux on IBM Z, and the following articles explain how to obtain and build the code:
+Zabbix server and agent version 3.4.5 have been ported on Linux on IBM Z, and the following articles explain how to obtain and build the code:
 
 - [[Building Zabbix agent]]
 - [[Building Zabbix server]]
