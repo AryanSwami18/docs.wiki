@@ -3,11 +3,12 @@
 Below versions of Prometheus are available in respective distributions at the time of creation of these build instructions:   
 
 * Ubuntu 17.04 has `1.5.2`
+* Ubuntu 17.10 has `1.7.1`
 
 The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.0.0 on Linux on IBM Z for the following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)   
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
-*	Ubuntu (16.04, 17.04)  
+*	Ubuntu (16.04, 17.04, 17.10)  
 
 
 _**General Notes:**_   
@@ -30,29 +31,34 @@ _**General Notes:**_
         
         sudo zypper install -y make cmake gcc gcc-c++ wget tar git    
 
-* Ubuntu (16.04, 17.04)   
+* Ubuntu (16.04, 17.04, 17.10)   
 
         sudo apt-get install -y make cmake gcc g++ wget tar git  
-   
-#### 1.2) Set environment variables   
 
-        export GOPATH=/<source_root>/
-        export PATH=$PATH:$GOPATH/bin:$HOME/go/bin
-    
-
-#### 1.3) Other dependencies  
+#### 1.2) Other dependencies  
 * Go
    
    * RHEL (7.1, 7.2, 7.3 ,7.4)
       ```shell
         sudo yum install -y golang
       ```
-   * RHEL 6.9, SLES, Ubuntu
+   * RHEL 6.9, SLES
 
       * Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
      
-        
-
+   * Ubuntu 
+      ```shell
+        sudo apt-get install -y golang-1.9
+      ``` 
+       
+#### 1.3) Set environment variables   
+    
+   ```shell
+      export GOPATH=/<source_root>/
+      export PATH=$PATH:$GOPATH/bin:$HOME/go/bin         ### for RHEL6.9 & SLES only
+      export PATH=$PATH:$GOPATH/bin                      ### for RHEL 7.1, 7.2, 7.3, 7.4 only
+      export PATH=$PATH:$GOPATH/bin:/usr/lib/go-1.9/bin  ### for Ubuntu only 
+   ```
 ## Step 2: Download, build and configure
 
 #### 2.1) Download Prometheus code and build
