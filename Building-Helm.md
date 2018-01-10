@@ -8,8 +8,8 @@ The instructions provided below specify the steps to build Helm version 2.7.2 on
 * Ubuntu (16.04 , 17.10)
 
 ### Prerequisites
-  * Go
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+  * Go (Only for RHEL & SLES)
+  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go). 
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -26,16 +26,10 @@ _**General Notes:**_
 
         sudo zypper install -y git make mercurial wget 
 
-* Ubuntu 16.04
-    
-        sudo apt-get update
-        sudo apt-get install -y git make mercurial wget
-
-* Ubuntu 17.10
+* Ubuntu 16.04, 17.10
     
         sudo apt-get update
         sudo apt-get install -y git make mercurial wget golang-1.9
-
 
 
 #### Step 2: Build and install Helm
@@ -44,7 +38,7 @@ _**General Notes:**_
 
         export GOPATH=/<source_root>/
         export PATH=$GOPATH/bin:$PATH
-        export PATH=/usr/lib/go-1.9/bin:$PATH    # (For Ubuntu 17.10 only)
+        export PATH=/usr/lib/go-1.9/bin:$PATH    # (For Ubuntu only)
 
  * Install glide
  
