@@ -1,6 +1,12 @@
 # Building C MongoDB Driver
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.8.2 on Linux on IBM Z for following distributions:
+Below versions of C MongoDB Driver are available in respective distributions at the time of creation of these build instructions:   
+
+*  Ubuntu 16.04  has `1.3.1`
+*  Ubuntu 17.04  has `1.5.4`
+*  Ubuntu 17.10  has `1.7.0`
+
+The instructions provided below specify the steps to build C MongoDB Driver version 1.9.0 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 *	Ubuntu (16.04, 17.04, 17.10)
@@ -16,25 +22,20 @@ _**General Notes:**_
 
 #### 1.1) Install build dependencies
   
-  * RHEL 6.9
+  * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
   ```
-  sudo yum install -y autoconf automake gcc-c++ libtool make tar which wget
-  ```
-  
-  * RHEL (7.1, 7.2, 7.3, 7.4)
-  ```
-  sudo yum install -y autoconf automake gcc-c++ libtool make which wget
+  sudo yum install -y autoconf automake gcc-c++ libtool make which wget tar
   ```
  
   * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
   ```
-  sudo zypper install -y autoconf automake gcc-c++ libtool make pkg-config tar wget
+  sudo zypper install -y autoconf automake gcc-c++ libtool make pkg-config tar wget awk
   ```
     
   * Ubuntu (16.04, 17.04, 17.10)  
   ```
   sudo apt-get update
-  sudo apt-get install -y autoconf automake gcc libtool make wget pkg-config
+  sudo apt-get install -y autoconf automake gcc libtool make wget pkg-config tar
   ```
    
   
@@ -42,9 +43,9 @@ _**General Notes:**_
    
   ```
     cd /<source_root>/
-	wget -O mongo-c-driver-1.8.2.tar.gz  https://github.com/mongodb/mongo-c-driver/releases/download/1.8.2/mongo-c-driver-1.8.2.tar.gz
-	tar xzf mongo-c-driver-1.8.2.tar.gz
-	cd mongo-c-driver-1.8.2
+	wget -O mongo-c-driver-1.9.0.tar.gz  https://github.com/mongodb/mongo-c-driver/releases/download/1.9.0/mongo-c-driver-1.9.0.tar.gz
+	tar xzf mongo-c-driver-1.9.0.tar.gz
+	cd mongo-c-driver-1.9.0
 	./configure
   ```
 
@@ -75,7 +76,7 @@ The example code section given below is used to perform a basic test to ensure t
     
 #### 2.2) The Test Code
     
-  Create a file named test.c with the content shown below.  This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
+  Create a file named `test.c` with the content shown below.  This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
 	
  _**Remember**_, if you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
 
@@ -120,7 +121,7 @@ The example code section given below is used to perform a basic test to ensure t
       BSON_APPEND_UTF8 (doc, "company", "IBM");
       BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
       BSON_APPEND_UTF8 (doc, "language", "C");
-      BSON_APPEND_UTF8 (doc, "version", "1.8.2-dev");
+      BSON_APPEND_UTF8 (doc, "version", "1.9.0-dev");
 
       if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
           printf ("%s\n", error.message);
@@ -171,7 +172,7 @@ The example code section given below is used to perform a basic test to ensure t
   Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
   ```
-    { "_id" : { "$oid" : "55f84c94646895004533b171" }, "company" : "IBM", "project" : "zLinux", "driver" : "C", "version" : "1.8.2" }
+    { "_id" : { "$oid" : "55f84c94646895004533b171" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.9.0" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b172" }, "row" : "0" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b173" }, "row" : "1" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b174" }, "row" : "2" }
