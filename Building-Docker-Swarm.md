@@ -30,50 +30,61 @@ _**General Notes:**_
 
 * #### Other dependencies  
 
-  * go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe) 
-  
+  * Go
+
+    * RHEL and SLES 
+
+      * Go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe) 
+
+    * Ubuntu
+
+       ```shell
+        sudo apt-get install golang-1.9
+       ```
+ 
   * git
 
-    1. Check the version of existing git executable.
+     1. Check the version of existing git executable.
        
-       ```shell
-       git --version
-       ```   
-         _**Note:**_ Git version 1.8.5 or greater is compatible with Go version >= 1.8.3. Check installed git version and if above command gives git version lesser than 1.8.5, then follow below steps, else jump to Section 2, i.e. **'Set GOPATH environment variable'.**  
+         ```shell
+          git --version
+         ```   
+       _**Note:**_ Git version 1.8.5 or greater is compatible with Go version >= 1.8.3. Check installed git version and if above command gives git version lesser than 1.8.5, then follow below steps, else jump to Section 2, i.e. **'Set GOPATH environment variable'.**  
 
-    2. Install build dependencies for git.
+     2. Install build dependencies for git.
     
-       ```shell
-       sudo yum install -y asciidoc-8.6.8-5.el7.noarch openssl-devel curl-devel expat-devel perl-ExtUtils-MakeMaker gettext-devel tar make
-       ```  
+         ```shell
+          sudo yum install -y asciidoc-8.6.8-5.el7.noarch openssl-devel curl-devel expat-devel perl-ExtUtils-MakeMaker gettext-devel tar make
+         ```  
+     3. Download the source from github.
 
-    3. Download the source from github.
+         ```shell
+          cd /<source_root>/
+          git clone https://github.com/git/git.git
+          cd /<source_root>/git/
+          git checkout v1.8.5
+         ```
 
-       ```shell
-       cd /<source_root>/
-       git clone https://github.com/git/git.git
-       cd /<source_root>/git/
-       git checkout v1.8.5
-       ```
+     4. Build and Install git.
 
-    4. Build and Install git.
+         ```shell
+          make prefix=/usr/local && sudo make prefix=/usr/local install 
+         ```
 
-       ```shell
-       make prefix=/usr/local && sudo make prefix=/usr/local install 
-       ```
+     5. Export git binary path to PATH environment variable.
 
-    5. Export git binary path to PATH environment variable.
-
-       ```shell
-       export PATH=/usr/local/bin:$PATH  
-       ```
+         ```shell
+          export PATH=/usr/local/bin:$PATH  
+         ```
 
 ## Section 2:  Set GOPATH environment variable
 
-     export GOPATH=/<source_root>/
-     export PATH=$HOME/go/bin:$PATH:$GOPATH/bin
-     export GOPATH=$GOPATH:$GOPATH/src/github.com/docker/swarm/Godeps/_workspace/
-
+   ```shell
+    export GOPATH=/<source_root>/
+    export PATH=$HOME/go/bin:$PATH:$GOPATH/bin                 ### for RHEL and SLES only
+    export PATH=/usr/lib/go-1.9/bin:$PATH:$GOPATH/bin          ### for Ubuntu only
+    export GOPATH=$GOPATH:$GOPATH/src/github.com/docker/swarm/Godeps/_workspace/
+   ```
 ## Section 3: Download the source and install Docker Swarm
 
 1.  Get dependent tools
