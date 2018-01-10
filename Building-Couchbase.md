@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build Couchbase version 4.6
 
 * RHEL (6.9, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04)
 
 _**General Notes:**_  
 
@@ -36,16 +36,17 @@ _**General Notes:**_
 		sudo zypper install autoconf automake bzip2 check-devel cmake compat curl flex gcc gcc-c++ git java-1_7_1-ibm-devel libaio-devel libbz2-devel libcloog-isl4 libcurl-devel libevent-devel libglib-2_0-0 libmozjs-17_0 libopenssl-devel libstdc++-devel libtool libxml2-tools libxslt-tools lksctp-tools-devel make m4 ncurses-devel openssl patch pkg-config python-devel python-pyOpenSSL python-xml ruby2.1 snappy-devel sqlite3-devel subversion tar unixODBC unixODBC-devel vim wget which xz xz-devel zip zlib-devel
         
        
-*	Ubuntu (16.04, 16.10)
+*	Ubuntu (16.04)
  
-		sudo apt-get update && sudo apt-get install autoconf automake check cmake curl flex gcc-4.8 git g++-4.8 libcloog-pplv4-dev libcurl4-openssl-dev libevent-dev libglib2.0-dev libmozjs-24-dev libncurses5-dev libsnappy-dev libssl-dev libtool libxml2-utils make openssl pkg-config python python-dev ruby sqlite3 subversion tar unixodbc unixodbc-dev vim wget xsltproc
+		sudo apt-get update && sudo apt-get install autoconf automake check cmake curl flex gcc-4.8 git g++-4.8 libcloog-pplv4-dev libcurl4-openssl-dev libevent-dev libglib2.0-dev libmozjs-24-dev libncurses5-dev libsnappy-dev libssl-dev libtool libxml2-utils make openssl pkg-config python python-dev ruby sqlite3 subversion tar unixodbc unixodbc-dev vim wget xsltproc golang-1.9
 		sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 40
 		sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 40
 		sudo update-alternatives --config gcc
 		sudo update-alternatives --config g++
+		export PATH=/usr/lib/go-1.9/bin:$PATH
 
 
-	Install java using the below link **(Ubuntu 16.04/16.10 Only)**
+	Install java using the below link **(Ubuntu 16.04)**
     
 	Download the Java SDK 8 Installable package for Linux on z Systems 64-bit from [here](https://developer.ibm.com/javasdk/downloads/#tab_sdk8) and use the command below to install java  
 		
@@ -108,7 +109,7 @@ _**General Notes:**_
 		
 **Other dependencies**
 
-*	To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
+*	Install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe (For RHEL & SLES)
   
   	_**Note:**_ Replace ```sudo ln gcc s390x-linux-gnu-gcc``` with ```sudo ln /usr/bin/gcc-4.8 /usr/bin/s390x-linux-gnu-gcc``` for SLES 11 SP4 and with ```sudo ln /usr/local/bin/s390x-ibm-linux-gnu-gcc /usr/bin/s390x-linux-gnu-gcc``` for RHEL 6.9
 
@@ -140,23 +141,7 @@ _**General Notes:**_
 	./configure --prefix=/usr/local
 	make && sudo make install
 	```
-  
-*	To install Glibc 2.23 (For Ubuntu 16.10 only), follow the steps given below
-     
-	```bash
-	sudo apt-get install gawk
-	cd /<source_root>/
-	wget https://ftp.gnu.org/gnu/libc/glibc-2.23.tar.gz
-	tar -xzf glibc-2.23.tar.gz && cd glibc-2.23
-	mkdir build && cd build
-	../configure --prefix=/usr/local --disable-sanity-checks
-	make && sudo make install
-	sudo mv /usr/bin/ldd /usr/bin/ldd_old
-	sudo ln -sf /usr/local/bin/ldd /usr/bin/
-	ldd --version
-	```    
-	_**Note:** ```ldd --version``` should show ```ldd (GNU libc) 2.23```. Glibc version >=2.24 generates errors while compiling V8 libraries with required configuration_
-	
+ 
 
 *	To install Erlang couchbase-watson, follow the steps given below:
    
@@ -584,7 +569,6 @@ _**General Notes:**_
 	cd crc32-s390x
 	export CC=/usr/bin/gcc (For RHEL 6.9 and SLES 11 SP4 only)
 	export CC=/usr/bin/gcc-5 (For Ubuntu 16.04 only)
-	export CC=/usr/bin/gcc-6 (For Ubuntu 16.10 only)
 	make && sudo cp crc32-s390x.h /usr/local/include/
 	```
     
@@ -613,11 +597,23 @@ _**General Notes:**_
 	```bash
 	export GOPATH=$HOME/go
 	go get -u golang.org/x/tools/cmd/goyacc
-	sudo cp $HOME/go/bin/goyacc /usr/local/go/pkg/tool/linux_s390x/
-	sudo chown root:root /usr/local/go/pkg/tool/linux_s390x/goyacc
-	sudo chmod -f 755 /usr/local/go/pkg/tool/linux_s390x/goyacc
-	sudo ln -sf /usr/local/go/pkg/tool/linux_s390x/goyacc /usr/local/go/pkg/tool/linux_s390x/yacc
-	```	
+    ```
+
+	*  RHEL & SLES
+    ```bash
+	sudo cp $HOME/go/bin/goyacc /usr/local/go/pkg/tool/linux_s390x/      
+	sudo chown root:root /usr/local/go/pkg/tool/linux_s390x/goyacc        
+	sudo chmod -f 755 /usr/local/go/pkg/tool/linux_s390x/goyacc          
+	sudo ln -sf /usr/local/go/pkg/tool/linux_s390x/goyacc /usr/local/go/pkg/tool/linux_s390x/yacc    
+	```
+       
+    *  Ubuntu
+	```bash
+	sudo cp $HOME/go/bin/goyacc /usr/lib/go-1.9/pkg/tool/linux_s390x/      
+	sudo chown root:root /usr/lib/go-1.9/pkg/tool/linux_s390x/goyacc      
+	sudo chmod -f 755 /usr/lib/go-1.9/pkg/tool/linux_s390x/goyacc         
+	sudo ln -sf /usr/lib/go-1.9/pkg/tool/linux_s390x/goyacc /usr/lib/go-1.9/pkg/tool/linux_s390x/yacc 
+    ```	
 
 *	Run the make command and start the building procedure
  
