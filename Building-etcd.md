@@ -2,15 +2,15 @@
 
 Below versions of etcd are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 16.04 & 16.10 have `2.2.5`
-*    Ubuntu 17.04 has `3.1.0-1`
+*    Ubuntu 16.04 have `2.2.5`
+*    Ubuntu (17.04, 17.10) has `3.1.0-1`
 
 The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.2.9 on Linux on IBM Z for following distributions:
 
 
 *	RHEL (7.1, 7.2, 7.3, 7.4)  
 *	SLES (12, 12 SP1, 12 SP2 ,12 SP3)  
-*	Ubuntu (16.04, 17.04)  
+*	Ubuntu (16.04, 17.04, 17.10)  
 
 
 _**General Notes:**_ 	 
@@ -31,13 +31,14 @@ _**General Notes:**_
     sudo zypper install curl git wget tar gcc which
     
     ```
-    For Ubuntu (16.04, 16.10, 17.04)
+    For Ubuntu (16.04, 17.04, 17.10)
     ```shell
     sudo apt-get update
-    sudo apt-get install git curl wget tar gcc
+    sudo apt-get install git curl wget tar gcc golang-1.9
+    export PATH=/usr/lib/go-1.9/bin:$PATH
     ```
 
-2. Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+2. Install Go (For RHEL/SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
   
 3. Get etcd source code from github
 
