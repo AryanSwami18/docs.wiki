@@ -8,7 +8,7 @@ The instructions provided below specify the steps to build Heapster version 1.5.
 * Ubuntu (16.04, 17.04, 17.10)
 
 ### Prerequisites
-  * Go
+  * Go ( Only for RHEL and SLES )
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 _**General Notes:**_  
@@ -28,7 +28,9 @@ _**General Notes:**_
 
 * Ubuntu (16.04, 17.04, 17.10)    
 
-		sudo apt-get install -y git make tar wget
+        sudo apt-get install -y git make tar wget gcc golang-1.9
+        export PATH=/usr/lib/go-1.9/bin:$PATH
+		
 
 #### Step 2: Build and install Heapster
 
