@@ -2,13 +2,13 @@
 
 Below versions of Zabbix server are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 16.04 has `1:2.4.7+dfsg-2ubuntu2.1`
-*    Ubuntu 17.04 has `1:3.0.7+dfsg-1`
+*    Ubuntu 16.04 has `2.4.7`
+*    Ubuntu (17.04, 17.10) has `3.0.7`
 
-The instructions provided below specify the steps to build Zabbix server version 3.4.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 3.4.5 on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04)
+*    Ubuntu (16.04, 17.04, 17.10)
  
 _**General Notes:**_                  
 
@@ -47,7 +47,12 @@ _**General Notes:**_
     sudo apt-get update 
     sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.0-xml php7.0-gd php-bcmath php-mbstring php7.0-ldap libevent-dev libpcre3-dev
    ``` 
-
+ * Ubuntu 17.10
+  
+   ```shell
+    sudo apt-get update 
+    sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.1-xml php7.1-gd php-bcmath php-mbstring php7.1-ldap libevent-dev libpcre3-dev
+   ``` 
 
  * ####  Other dependencies    
          
@@ -117,23 +122,18 @@ _**General Notes:**_
      * `/etc/apache2/httpd.conf` 
   
          ```diff
-		@@ -189,7 +189,6 @@
-		 # The file below is generated from /etc/sysconfig/apache2,
-		 # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
-		 # APACHE_CONF_INCLUDE_DIRS
-		-Include /etc/apache2/sysconfig.d/include.conf
-		 
-		 
-		 ### Virtual server configuration ############################################
-		@@ -214,3 +213,8 @@
-		 #       putting its name into APACHE_CONF_INCLUDE_FILES in 
-		 #       /etc/sysconfig/apache2 -- this will make system updates 
-		 #       easier :) 
+		@@ -215,6 +215,11 @@
+		 AddType application/x-httpd-php .php
+		 <Directory />
+		 DirectoryIndex index.php index.html 
+		+</Directory>
+		+LoadModule php5_module /usr/lib64/apache2/libphp5.so
 		+AddType application/x-httpd-php .php
 		+<Directory />
 		+DirectoryIndex index.php index.html 
-		+</Directory>
-		+LoadModule php5_module /usr/lib64/apache2/libphp5.so
+		 </Directory>
+		 LoadModule php5_module /usr/lib64/apache2/libphp5.so
+		 AddType application/x-httpd-php .php
          ```
  	
  * SLES 12
@@ -207,7 +207,7 @@ _**General Notes:**_
 		+DirectoryIndex index.php 
 		+</Directory>  
          ```
-  * Ubuntu 17.04
+  * Ubuntu (17.04, 17.10)
 
      * `/etc/apache2/apache2.conf` 
 
@@ -231,14 +231,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.4/zabbix-3.4.4.tar.gz/download -O zabbix-3.4.4.tar.gz
-	  tar -xvf zabbix-3.4.4.tar.gz 
+      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.5/zabbix-3.4.5.tar.gz/download -O zabbix-3.4.5.tar.gz
+	  tar -xvf zabbix-3.4.5.tar.gz 
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.4.4
+    cd /<source_root>/zabbix-3.4.5
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -253,10 +253,10 @@ _**General Notes:**_
 
 *  Installing Zabbix web interface
       
-    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 17.04)
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 17.04, 17.10)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.4/frontends/php/
+        cd /<source_root>/zabbix-3.4.5/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -266,7 +266,7 @@ _**General Notes:**_
     * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.4/frontends/php/
+        cd /<source_root>/zabbix-3.4.5/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -289,7 +289,7 @@ _**General Notes:**_
       sudo /usr/sbin/httpd2 -D BACKGROUND 
       ```
 
-    * Ubuntu (16.04, 17.04)
+    * Ubuntu (16.04, 17.04, 17.10)
 
       ```shell
       sudo service apache2 start          
@@ -308,7 +308,7 @@ _**General Notes:**_
      ```
       
    ```shell
-    cd /<source_root>/zabbix-3.4.4/database/mysql
+    cd /<source_root>/zabbix-3.4.5/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -355,6 +355,49 @@ _**General Notes:**_
        -;date.timezone =
        + date.timezone = 'Asia/Kolkata'
 
+        ; http://php.net/date.default-latitude
+        ;date.default_latitude = 31.7667
+       ```
+
+ * Ubuntu 17.10
+
+     * `/etc/php/7.1/apache2/php.ini` 
+
+       ```diff
+       @@ -380,7 +380,7 @@
+        ; Maximum execution time of each script, in seconds
+        ; http://php.net/max-execution-time
+        ; Note: This directive is hardcoded to 0 for the CLI SAPI
+       -max_execution_time = 30
+       +max_execution_time = 300
+ 
+        ; Maximum amount of time each script may spend parsing request data. It's a good
+        ; idea to limit this time on productions servers in order to eliminate unexpectedly
+       @@ -390,7 +390,7 @@
+        ; Development Value: 60 (60 seconds)
+        ; Production Value: 60 (60 seconds)
+        ; http://php.net/max-input-time
+       -max_input_time = 60
+       +max_input_time = 300
+
+        ; Maximum input variable nesting level
+        ; http://php.net/max-input-nesting-level
+       @@ -668,7 +668,7 @@
+        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
+        ; is disabled through enable_post_data_reading.
+        ; http://php.net/post-max-size
+       -post_max_size = 8M
+       +post_max_size = 16M
+ 
+        ; Automatically add files before PHP document.
+        ; http://php.net/auto-prepend-file
+       @@ -936,7 +936,7 @@
+        [Date]
+        ; Defines the default timezone used by the date functions
+        ; http://php.net/date.timezone
+       -;date.timezone =
+       +date.timezone = 'Asia/Kolkata'
+ 
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
        ```
@@ -517,7 +560,7 @@ _**General Notes:**_
        sudo httpd2 -k restart        
       ```
 
-    * Ubuntu (16.04, 17.04)
+    * Ubuntu (16.04, 17.04, 17.10)
      
       ```shell
        sudo service apache2 restart  
@@ -533,7 +576,7 @@ _**General Notes:**_
 *  After starting Zabbix server, direct your Web browser to the Zabbix Console by using following URL:
   
      ```shell
-      http://<HOST_IP>:<PORT>/zabbix     
+      http://<HOST_IP>:80/zabbix     
      ```
 *  Follow below instruction to configure Zabbix
 
