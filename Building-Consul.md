@@ -77,6 +77,7 @@ _**Note**: A PR is already created which includes changes mentioned in above pat
 
 ```
 cd $GOPATH/src/github.com/mitchellh/
+go get github.com/mitchellh/iochan
 go install ./... 
 ```
 
