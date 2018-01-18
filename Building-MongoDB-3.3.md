@@ -1,6 +1,6 @@
 # Building MongoDB
 
-The instructions provided below specify the steps to build MongoDB version 3.3.12 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+The instructions provided below specify the steps to build MongoDB version 3.3.12 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04.
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,16 +28,9 @@ _**General Notes:**_
   
 * Ubuntu 16.04
   ```       
-  sudo apt-get install -y wget tar make flex gcc g++ zlib1g-dev git libssl-dev binutils binutils-dev subversion glibc-source build-essential bzip2 texinfo
+  sudo apt-get install -y wget tar make flex gcc-5 g++-5 zlib1g-dev git libssl-dev libmpc-dev binutils binutils-dev glibc-source build-essential bzip2 texinfo
   ```
-  
-* Ubuntu 16.10
-  ```       
-  sudo apt-get install -y wget tar make flex gcc-5 g++-5 zlib1g-dev git libssl-dev
-  sudo ln -sf /usr/bin/g++-5 /usr/bin/g++
-  sudo ln -sf /usr/bin/gcc-5 /usr/bin/gcc
-  ```  
- 
+
 1.2) Install GCC 5.3
 * MongoDB 3.3.12 requires GCC 5.3
 
@@ -64,7 +57,7 @@ _**General Notes:**_
   sudo rpm -i scons-2.3.5-1.noarch.rpm
   ```
   
-* Ubuntu 16.04/16.10 
+* Ubuntu 16.04
   ```
   sudo apt-get install scons
   ```
@@ -126,7 +119,7 @@ To run self-verifying tests, two Python modules [PyMongo](http://api.mongodb.org
   cd pymongo
   sudo python setup.py install
   ```
-* Ubuntu 16.04/16.10 
+* Ubuntu 16.04
 
   ```
   sudo apt-get -y install python-pip
@@ -149,19 +142,13 @@ To run self-verifying tests, two Python modules [PyMongo](http://api.mongodb.org
   cd pyyaml
   sudo python setup.py install
   ```
-* Ubuntu 16.04/16.10 
+* Ubuntu 16.04
 
   ```
   sudo python -m pip install pyyaml
   ```  
-  
-3.3) Additional dependencies required for testcases 
-* Ubuntu 16.10
-  ```
-  sudo apt-get install -y binutils binutils-dev glibc-source build-essential bzip2 texinfo
-  ```
-_**Note:** The above dependencies are required for running tests after MongoDB is build on Ubuntu 16.10 only.The dependencies change the GCC version to 6.2.0._  
-3.4) There are 3 main categories of tests:
+
+3.3) There are 3 main categories of tests:
 
 * JavaScript integration tests:
   ```
