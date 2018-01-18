@@ -1,280 +1,355 @@
-# Building ScyllaDB
+# Building ScyllaDB 2.0.1
 
-ScyllaDB (https://github.com/scylladb/scylla) , is a modern open source NoSQL database.
-The instructions provided below specify the steps to build ScyllaDB 1.3 on the IBM z Systems for following distributions:
+ScyllaDB is a high performance distributed NoSQL database. For more information see the ScyllaDB website: http://www.scylladb.com.
 
-* RHEL (7.1, 7.2, 7.3)
-* Ubuntu (16.04, 16.10)
+## Pre-requisites
 
-## Prerequisite
+ScyllaDB has been successfully built on the following Linux distributions:
 
-* GCC 5.2
-* ninja (https://github.com/ninja-build/ninja)
-* ragel (https://github.com/bnoordhuis/ragel)
-* thrift (https://thrift.apache.org/docs/install/)
-* yamlcpp 0.5.3 (https://github.com/jbeder/yaml-cpp/blob/master/install.txt)
-* Boost Library 1.55 (http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html)
-* libcrypto (https://github.com/openssl/openssl/blob/master/INSTALL)
-* jsoncpp-1.7.7 (https://github.com/open-source-parsers/jsoncpp)
-* lz4 (https://github.com/lz4/lz4)
-* python3 (https://docs.python.org/3/using/unix.html)
-* AntLR3 (follow this instruction to install AntLR on z platform: https://github.com/linux-on-ibm-z/docs/wiki/Building-ANTLR-3)
+* RHEL (7.4)
 
-## STEP1: Download the source code
+Ensure that the kernel you are using is the latest available.
 
-```
-git clone https://github.com/scylladb/scylla scylla-1.3
-```
+General Notes:
+* _ScyllaDB and its dependencies are large projects and take a significant amount of time to build. The build can be sped up on large systems by increasing the `-j` parameter passed to make and/or ninja. The build was tested on a machine with 8 vCPUs and 32GB RAM._
+* _Building ScyllaDB takes a large amount of disk space. Ensure you have at least 75GB available on the filesystem you are using. Significantly more space will be necessary if you wish to add debug information to the test binaries._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-## STEP2: Switch to the branch 1.3
+The following instructions assume the `root` user. The command `sudo -i` can be used to enter commands as root.
 
-```
-cd scylla-1.3/
-git checkout branch-1.3
-SRC_DIR=`pwd`
+## 1) Install Dependencies
+
+### 1.1) Install pre-built packages
+
+* RHEL (7.4):
+
+```bash
+yum install ant java-1.8.0-openjdk-devel python-devel gnutls-devel libaio-devel systemtap-sdt-devel \
+            lksctp-tools-devel xfsprogs-devel snappy-devel libyaml-devel maven cmake openssl-devel  \
+            perl-devel c-ares libevent-devel libyaml-devel gmp-devel mpfr-devel libmpcdec xz-devel  \
+            automake gcc git make texinfo
 ```
 
-## STEP3: Initialize the submodules
+### 1.2) Install Python 3
 
+The scripts shipped with ScyllaDB, including the build scripts, require python3.
+
+```bash
+cd /<source_root>/
+mkdir python3
+cd python3
+wget https://www.python.org/ftp/python/3.6.2/Python-3.6.2.tgz
+tar -xf Python-3.6.2.tgz
+cd Python-3.6.2
+./configure
+make -j 8
 ```
-git submodule init
+
+Some scripts directly reference `/usr/bin/python3` so we need to create that as well.
+
+```bash
+ln -sf `pwd`/python /usr/bin/python3
+```
+
+### 1.3) Install pyparsing
+
+Pyparsing is a python library for building parsers.
+
+```bash
+cd /<source_root>/
+mkdir pyparsing
+cd pyparsing
+wget https://sourceforge.net/projects/pyparsing/files/pyparsing/pyparsing-2.2.0/pyparsing-2.2.0.tar.gz
+tar -xf pyparsing-2.2.0.tar.gz
+cd pyparsing-2.2.0
+python3 setup.py install
+```
+
+### 1.4) Install Ninja
+
+ScyllaDB uses `ninja` to manage builds.
+
+```bash
+cd /<source_root>/
+mkdir ninja
+cd ninja
+wget https://github.com/ninja-build/ninja/archive/v1.7.2.zip
+unzip v1.7.2.zip
+cd ninja-1.7.2
+./configure.py --bootstrap
+cp ninja /usr/local/bin
+```
+
+### 1.5) Install Ragel
+
+Ragel is a state machine compiler for regular expressions.
+
+```bash
+cd /<source_root>/
+mkdir ragel
+cd ragel
+wget http://www.colm.net/files/ragel/ragel-6.10.tar.gz
+tar -xzf ragel-6.10.tar.gz
+cd ragel-6.10
+./configure
+make -j 8
+make install
+```
+
+### 1.6) Install Crypto++
+
+Crypto++ is a library of cryptographic algorithms in C++.
+
+```bash
+cd /<source_root>/
+mkdir cryptopp
+cd cryptopp
+wget https://www.cryptopp.com/cryptopp565.zip
+unzip cryptopp565.zip
+CXXFLAGS="-std=c++11 -g -O2" make
+make install
+```
+
+### 1.7) Install LZ4
+
+LZ4 is a compression library.
+
+```bash
+cd /<source_root>/
+mkdir lz4
+cd lz4
+wget https://github.com/lz4/lz4/archive/v1.7.5.tar.gz
+tar -xzf v1.7.5.tar.gz
+cd lz4-1.7.5
+CC=gcc CFLAGS="-g -O3" make install
+```
+
+### 1.8) Install Antlr 3
+
+Antlr is a parser generator.
+
+```bash
+cd /<source_root>/
+mkdir antlr3
+cd antlr3
+wget https://github.com/antlr/antlr3/archive/3.5.2.tar.gz
+tar -xzf 3.5.2.tar.gz
+cd antlr3-3.5.2
+cp runtime/Cpp/include/antlr3* /usr/local/include/
+cd antlr-complete
+MAVEN_OPTS="-Xmx4G" mvn
+echo 'java -cp '`pwd`'/target/antlr-complete-3.5.2.jar org.antlr.Tool $@' > /usr/local/bin/antlr3
+chmod +x /usr/local/bin/antlr3
+```
+### 1.9) Install libunwind
+
+Libunwind is required so that ScyllaDB can generate stack traces when something goes wrong. A more detailed recipe may be found here: https://github.com/linux-on-ibm-z/docs/wiki/Building-libunwind.
+
+```bash
+cd /<source_root>/
+git clone https://github.com/linux-on-ibm-z/libunwind
+cd libunwind
+git checkout s390x-rebased
+./autogen.sh
+./configure
+make install
+```
+
+### 1.10) Install GCC 7
+
+ScyllaDB requires GCC 7.x for C++14 and over-alignment support. We will use this version of GCC to install all of ScyllaDB's other dependencies.
+
+```bash
+cd /<source_root>/
+mkdir gcc
+cd gcc
+wget https://ftpmirror.gnu.org/gcc/gcc-7.2.0/gcc-7.2.0.tar.xz
+tar -xf gcc-7.2.0.tar.xz
+cd gcc-7.2.0
+./contrib/download_prerequisites
+mkdir objdir
+cd objdir
+../configure --prefix=/opt/gcc-7.2.0 --enable-languages=c,c++ --with-arch=z196 --with-long-double-128 \
+             --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
+             --enable-threads=posix --with-system-zlib --disable-multilib
+make -j 8
+make install
+```
+
+Once GCC 7.2 has been installed we need to set up our environment to use it. You may find it useful to put this into a script and use the `source` command to update your environment with it.
+
+```bash
+export PATH=/opt/gcc-7.2.0/bin:"$PATH"
+export LD_LIBRARY_PATH=/opt/gcc-7.2.0/lib64:"$LD_LIBRARY_PATH"
+export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig/
+```
+
+### 1.11) Install Boost
+
+Boost is a suite of C++ libraries that ScyllaDB makes use of.
+
+```bash
+cd /<source_root>/
+mkdir boost
+cd boost
+wget https://dl.bintray.com/boostorg/release/1.64.0/source/boost_1_64_0.tar.gz
+tar -xf boost_1_64_0.tar.gz
+cd boost_1_64_0
+```
+
+We need to patch a couple of files to work around https://svn.boost.org/trac/boost/ticket/12982.
+
+```bash
+sed -i 's/array\.hpp/array_wrapper.hpp/g' boost/numeric/ublas/matrix.hpp
+sed -i 's/array\.hpp/array_wrapper.hpp/g' boost/numeric/ublas/storage.hpp
+```
+
+For optimal performance we also need to patch lockfree queues.
+
+```bash
+sed -i 's/BOOST_LOCKFREE_CACHELINE_BYTES 64/BOOST_LOCKFREE_CACHELINE_BYTES 256/g' \
+       boost/lockfree/detail/prefix.hpp
+```
+
+Once the patches have been applied we can continue with the build.
+
+```bash
+./bootstrap.sh
+./b2 toolset=gcc variant=release link=static runtime-link=static threading=multi cxxflags="-g -std=c++11" --prefix=/usr/local/ install
+```
+
+### 1.12) Install Thrift 0.9.3
+
+Thrift is a framework for services and is an alternative to CQL.
+
+```bash
+cd /<source_root>/
+mkdir thrift
+cd thrift
+wget http://archive.apache.org/dist/thrift/0.9.3/thrift-0.9.3.tar.gz
+tar -xzf thrift-0.9.3.tar.gz
+cd thrift-0.9.3
+./configure --without-lua --without-go
+make -j 8
+make install
+```
+
+### 1.13) Install yaml-cpp
+
+YAML library for C++.
+
+```bash
+cd /<source_root>/
+mkdir yaml-cpp
+cd yaml-cpp
+wget https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.5.3.tar.gz
+tar -xzf yaml-cpp-0.5.3.tar.gz
+mkdir yaml-cpp-yaml-cpp-0.5.3/build
+cd yaml-cpp-yaml-cpp-0.5.3/build
+cmake .. -DCMAKE_CXX_COMPILER=/opt/gcc-7.2.0/bin/g++
+make
+make install
+```
+
+### 1.14) Install jsoncpp
+
+JSON library for C++.
+
+```bash
+cd /<source_root>/
+mkdir jsoncpp
+cd jsoncpp
+wget https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz
+tar -xzf 1.7.7.tar.gz
+cd jsoncpp-1.7.7
+mkdir -p build/release
+cd build/release
+cmake ../.. -DCMAKE_CXX_COMPILER=/opt/gcc-7.2.0/bin/g++
+make -j 8
+make install
+```
+
+### 1.15) Install Protobuf
+
+Protobuf is a serialization library.
+
+```bash
+cd /<source_root>/
+mkdir protobuf
+cd protobuf
+wget https://github.com/google/protobuf/archive/v3.3.0.tar.gz
+tar -xzf v3.3.0.tar.gz
+cd protobuf-3.3.0
+./autogen.sh
+./configure
+make -j 8
+make check
+make install
+```
+
+## 2) Build ScyllaDB
+
+### 2.1) Checkout
+
+The following commands will clone the repository for v2.0.1 and initialize its submodules.
+
+```bash
+cd /<source_root>/
+git clone https://github.com/linux-on-ibm-z/scylla
+cd scylla
+git checkout 2.0.1-s390x
 git submodule update --init --recursive
 ```
 
-## STEP4: Configure scyllaDB
+### 2.2) Configure and compile ScyllaDB
 
-`./configure.py --mode=release --with=scylla --disable-xen`
-
-
-## STEP5: Make Changes to the build scripts `build.ninja`
-
-
-`-march=nehalem` is an Intel target, change it to `-march=zEC12` to support s390x.
+The following commands will build a release binary targeting z13 and newer machines. You can override the target (e.g. to target a zEC12) by modifying the `--target` flag. Boost and Thrift are linked into ScyllaDB statically in this example.
 
 ```bash
-for build_script in `find . -name "build.ninja"`
-do
-sed -i 's/-march=nehalem/-march=zEC12/g' $build_script
-done
+cd /<source_root>/scylla
+./configure.py --mode=release --target=z13  --cflags='-fsigned-char' --debuginfo 1 --static-boost --static-thrift
+ninja -j 8
 ```
 
-## STEP6: Make Code Changes to: `./build/release/gen/Cassandra.cpp`
+**Note**: if you encounter error messages from the linker about missing symbols then the most likely cause is an ABI mismatch between object files generated by the two versions of GCC being used. Libraries compiled using GCC 7.2 will try to link against strings containing `[cxx11]` (this may be mangled), which the system default GCC doesn't generate. Recompiling the affected library using GCC 7.2 should fix the issue.
 
-First, run the following build command to trigger the source code generation for Cassandra files.
-```
-ninja -j8
-```
+## 3) Test ScyllaDB
 
-The above command will fail at some point, now is time to execute the following command
+Once ScyllaDB has been built we can run the tests. By default the tests will not contain debug information. To enable debug information add `--tests-debuginfo 1` to the `configure.py` parameters above. This will make the build significantly larger (10s of gigabytes).
 
 ```bash
-cd build/release/gen
-sed -i "s/apache::thrift::protocol::TInputRecursionTracker/::apache::thrift::protocol::TInputRecursionTracker/" Cassandra.cpp cassandra_types.cpp
-sed -i "s/apache::thrift::protocol::TOutputRecursionTracker/::apache::thrift::protocol::TOutputRecursionTracker/" Cassandra.cpp cassandra_types.cpp
-cd -
+export LD_LIBRARY_PATH=/opt/gcc-7.2.0/lib64:/usr/local/lib:"$LD_LIBRARY_PATH"
+./test.py --mode=release
 ```
 
-After these `sed` commands, rerun the build process:
+All 62 tests are expected to pass.
 
-```
-ninja -j8
-```
+## 4) Performance Tuning
 
-## STEP7: Make Code Changes to: ./utils/crc.hh
+The performance tuning scripts that ship with ScyllaDB don't fully support LinuxONE at this stage. To maximize performance receive packet steering (RPS) should be enabled on network adapters.
 
-1. Remove the include statement of `smmintrin.h` which is Intel specific, for the crc32 function calls in this module
-2. Comment out all the function calls of `_mm_crc32_*()`. This should be replaced by Boost library's CRC32 utility or the CRC32-S390x implementation in the future.
+## 5) Run ScyllaDB
 
-Replace the _mm_crc32_ function calls with 0, to skip CRC32 checksum in the server. The following is the diff log for the changes.
+The `scylla` binary can be found at `/<source_root>/build/release/scylla`. To run it the `LD_LIBRARY_PATH` needs to be set up as follows:
 
-```c++
-diff --git a/utils/crc.hh b/utils/crc.hh
-index 0a82905..9b23e6e 100644
---- a/utils/crc.hh
-+++ b/utils/crc.hh
-@@ -22,7 +22,10 @@
-#pragma once
-
-#include <cstdint>
--#include <smmintrin.h>
-+//#include <smmintrin.h>
-
-class crc32 {
-     uint32_t _r = 0;
-@@ -31,28 +34,28 @@ class crc32 {
-     // host byte order (i.e. equivalent to storing
-     // the value in a buffer and crcing the buffer).
-     void process(int8_t in) {
--        _r = _mm_crc32_u8(_r, in);
-+        _r = 0; // _mm_crc32_u8(_r, in);
-     }
-     void process(uint8_t in) {
--        _r = _mm_crc32_u8(_r, in);
-+        _r = 0; //_mm_crc32_u8(_r, in);
-     }
-     void process(int16_t in) {
--        _r = _mm_crc32_u16(_r, in);
-+        _r = 0; //_mm_crc32_u16(_r, in);
-     }
-     void process(uint16_t in) {
--        _r = _mm_crc32_u16(_r, in);
-+        _r = 0; //_mm_crc32_u16(_r, in);
-     }
-     void process(int32_t in) {
--        _r = _mm_crc32_u32(_r, in);
-+        _r = 0; //_mm_crc32_u32(_r, in);
-     }
-     void process(uint32_t in) {
--        _r = _mm_crc32_u32(_r, in);
-+        _r = 0; //_mm_crc32_u32(_r, in);
-     }
-     void process(int64_t in) {
--        _r = _mm_crc32_u64(_r, in);
-+        _r = 0; //_mm_crc32_u64(_r, in);
-     }
-     void process(uint64_t in) {
--        _r = _mm_crc32_u64(_r, in);
-+        _r = 0; //_mm_crc32_u64(_r, in);
-     }
+```bash
+export LD_LIBRARY_PATH=/opt/gcc-7.2.0/lib64:/usr/local/lib:"$LD_LIBRARY_PATH"
+/<source_root>/scylla/build/release/scylla --help
 ```
 
-## STEP8: Making Code Changes to: ./main.cc
-
-Comment out the block in `static bool cpu_sanity()` where it checks if the platform has SSE 4.2 support, which is only available on Intel platform.
-
-```c++
-diff --git a/main.cc b/main.cc
-index e3a2eac..c55ee66 100644
---- a/main.cc
-+++ b/main.cc
-@@ -228,10 +228,12 @@ class directories {
-}
-
-static bool cpu_sanity() {
-+    /*
-     if (!__builtin_cpu_supports("sse4.2")) {
-         std::cerr << "Scylla requires a processor with SSE 4.2 support\n";
-         return false;
-     }
-+    */
-     return true;
-}
+To run the binary on a different machine it can be easier to copy across only the shared libraries that are needed at runtime and setup `LD_LIBRARY_PATH` to point at them. For example:
 
 ```
-
-## STEP9: Make Code Changes to: ./seastar/core/reactor.cc
-
-1. Remove the include statement of `xmmintrin.h`
-2. Remove the function call of `_mm_pause()`
-3. Enable the option of `num-io-queues` option
-
-> `#include <xmmintrin.h>` is an Intel specific header file contains a set of utilities that are implemented with hardware exploitation including `_mm_pause()`, which is to hint the CPU that it can pause there. Removing `_mm_pause()` may cause performance degradation and energy waste in this busy loop.
-
-```c++
-diff --git a/core/reactor.cc b/core/reactor.cc
-index 4cd9107..32ad099 100644
---- a/core/reactor.cc
-+++ b/core/reactor.cc
-@@ -81,7 +81,8 @@
-#include <osv/newpoll.hh>
-#endif
-
--#include <xmmintrin.h>
-+//#include <xmmintrin.h>
-
-using namespace std::chrono_literals;
-
-@@ -1989,7 +1990,7 @@ int reactor::run() {
-                 report_exception("Exception while running idle cpu handler", std::current_exception());
-             }
-             if (go_to_sleep) {
--                _mm_pause();
-+                //_mm_pause();
-                 if (idle_end - idle_start > _max_poll_time) {
-                     sleep();
-                     // We may have slept for a while, so freshen idle_end
-@@ -2541,12 +2542,12 @@ sstring network_stack_registry::default_stack() {
-         ("hugepages", bpo::value<std::string>(), "path to accessible hugetlbfs mount (typically /dev/hugepages/something)")
-         ("lock-memory", bpo::value<bool>(), "lock all memory (prevents swapping)")
-         ("thread-affinity", bpo::value<bool>()->default_value(true), "pin threads to their cpus (disable for overprovisioning)")
--#ifdef HAVE_HWLOC
-+//#ifdef HAVE_HWLOC
-         ("num-io-queues", bpo::value<unsigned>(), "Number of IO queues. Each IO unit will be responsible for a fraction of the IO requests. Defaults to the
-         ("max-io-requests", bpo::value<unsigned>(), "Maximum amount of concurrent requests to be sent to the disk. Defaults to 128 times the number of IO qu
--#else
--        ("max-io-requests", bpo::value<unsigned>(), "Maximum amount of concurrent requests to be sent to the disk. Defaults to 128 times the number of proce
--#endif
-+//#else
-+//        ("max-io-requests", bpo::value<unsigned>(), "Maximum amount of concurrent requests to be sent to the disk. Defaults to 128 times the number of pro
-+//#endif
-         ;
-     return opts;
-}
+/opt/gcc-7.2.0/lib64/libstdc++.so.6
+/opt/gcc-7.2.0/lib64/libgcc_s.so.1
+/usr/local/lib/liblz4.so.1
+/usr/local/lib/libunwind.so.8
+/usr/local/lib/libprotobuf.so.13
 ```
 
-## STEP10: Make Code Changes to ./transport/server.cc
+For more information on how to run and test ScyllaDB see the links below.
 
-Replace all occurrences of `column_count()` with `value_count()`
+## References
 
-```
-diff --git a/transport/server.cc b/transport/server.cc
-index bd94871..b7867cc 100644
---- a/transport/server.cc
-+++ b/transport/server.cc
-@@ -1087,7 +1087,7 @@ class cql_server::fmt_visitor : public messages::result_message::visitor_base {
-         _response->write(rs.get_metadata());
-         _response->write_int(rs.size());
-         for (auto&& row : rs.rows()) {
--            for (auto&& cell : row | boost::adaptors::sliced(0, rs.get_metadata().column_count())) {
-+            for (auto&& cell : row | boost::adaptors::sliced(0, rs.get_metadata().value_count())) {
-                 _response->write_value(cell);
-             }
-         }
-@@ -1738,7 +1738,7 @@ void cql_server::response::write(const cql3::metadata& m) {
-     bool has_more_pages = m.flags().contains<cql3::metadata::flag::HAS_MORE_PAGES>();
- 
-     write_int(m.flags().mask());
--    write_int(m.column_count());
-+    write_int(m.value_count());
- 
-     if (has_more_pages) {
-         write_value(m.paging_state()->serialize());
-@@ -1756,7 +1756,7 @@ void cql_server::response::write(const cql3::metadata& m) {
-         write_string(first_spec->cf_name);
-     }
- 
--    for (uint32_t i = 0; i < m.column_count(); ++i, ++names_i) {
-+    for (uint32_t i = 0; i < m.value_count(); ++i, ++names_i) {
-         ::shared_ptr<cql3::column_specification> name = *names_i;
-         if (!global_tables_spec) {
-             write_string(name->ks_name);
-
-```
-
-## STEP11: Compile and Link
-
-```
-ninja -j2
-```
-
-
-## STEP12: Run ScyllaDB
-
-* Run Scylla
-```
-./build/release/scylla
-```
-* run Scylla with one CPU and ./tmp as data directory
-```
-./build/release/scylla --datadir tmp --commitlog-directory tmp --smp 1
-```
-
-* For more options, please consult:
-```
-./build/release/scylla --help
-```
-
-# Reference
-
-* https://github.com/scylladb/scylla
-* https://github.com/scylladb/seastar/wiki/Building-Seastar
+* http://www.scylladb.com/
+* https://github.com/scylladb/scylla/blob/master/HACKING.md
