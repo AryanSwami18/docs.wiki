@@ -66,9 +66,30 @@ The instructions provided below specify the steps to build Apache ZooKeeper v3.4
   cd /<source_root>/
   wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz
   tar zxf apache-ant-1.9.4-bin.tar.gz    
-
   export ANT_HOME=/<source_root>/apache-ant-1.9.4
   export PATH=$PATH:$ANT_HOME/bin
+  
+  cd /<source_root>/
+  git clone https://github.com/openssl/openssl.git
+  cd openssl && git checkout OpenSSL_1_0_2l	 
+  ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+  make && sudo make install
+
+  cd /<source_root>/
+  git clone https://github.com/curl/curl.git
+  cd curl && git checkout curl-7_52_1
+  ./buildconf 
+  ./configure --prefix=/usr/local --with-ssl --disable-shared
+  make && sudo make install
+  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+  export PATH=/usr/local/bin:$PATH
+
+  echo insecure >> $HOME/.curlrc
+  wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+  perl mk-ca-bundle.pl -k
+  export SSL_CERT_FILE=`pwd`/ca-bundle.crt
+  rm  $HOME/.curlrc
+
   ```
 
 #### 1.3) Set environment variables
@@ -94,7 +115,8 @@ ant compile_jute
 cd /<source_root>/zookeeper/src/c
 ACLOCAL="aclocal -I /usr/share/aclocal" autoreconf -if
 
-wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch 
+wget https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch #For distributions other than SLES 11 SP4
+curl -o mt_adaptor.c.patch https://issues.apache.org/jira/secure/attachment/12570030/mt_adaptor.c.patch #SLES 11 SP4 Only 
 patch src/mt_adaptor.c mt_adaptor.c.patch 
 
 ./configure && make && sudo make install
