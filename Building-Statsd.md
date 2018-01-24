@@ -15,22 +15,27 @@ _**General Notes:**_
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
 
-        sudo yum install -y git wget unzip hostname java-1.8.0-openjdk-devel.s390x
+        sudo yum install -y git wget unzip hostname java-1.8.0-openjdk-devel.s390x make gcc-c++
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3) 
+* SLES 12 
 
-        sudo zypper install -y git wget unzip java-1_8_0-openjdk-devel
+        sudo zypper install -y git wget unzip java-1_7_0-openjdk-devel make gcc-c++
+		
+* SLES (12 SP1, 12 SP2, 12 SP3) 
+
+        sudo zypper install -y git wget unzip java-1_8_0-openjdk-devel make gcc-c++
 
 * Ubuntu (16.04, 17.10)
 
         sudo apt-get install -y git wget unzip hostname  openjdk-8-jdk python g++ make
 
 * Install Nodejs 
-   ```
-   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/6.11.3.0/linux/s390x/ibm-6.11.3.0-node-v6.11.3-linux-s390x.bin
-   chmod +x ibm-6.11.3.0-node-v6.11.3-linux-s390x.bin
-   ./ibm-6.11.3.0-node-v6.11.3-linux-s390x.bin
-   export PATH=$PATH:/root/ibm/node/bin
+   ```bash
+   cd /<source_root>/
+   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/6.12.2.0/linux/s390x/ibm-6.12.2.0-node-v6.12.2-linux-s390x.bin
+   chmod +x ibm-6.12.2.0-node-v6.12.2-linux-s390x.bin
+   ./ibm-6.12.2.0-node-v6.12.2-linux-s390x.bin
+   export PATH=$PATH:/<source_root>/ibm/node/bin
    ```
 
 #### Step 2: Build and install Statsd
@@ -66,3 +71,4 @@ _**General Notes:**_
 
 #### References: 
 https://github.com/etsy/statsd
+
