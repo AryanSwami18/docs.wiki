@@ -1,6 +1,6 @@
 # Building Istio
 
-The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) 0.4.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 0.4.0 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * Ubuntu (16.04, 17.10)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
@@ -93,7 +93,8 @@ The instructions provided below specify the steps to build [Istio](https://githu
 ```  
 #### 2.3)  Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to a local Envoy binary from a tar file
 
-Copy the Envoy binary <envoy_binary_path> build from the Proxy recipe in a local folder, and create a tar folder with Envoy binary in said path.
+Copy the Envoy binary <envoy_binary_path> built as a part of step 1.6 from the [Istio Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) recipe in a local folder, and create a tar folder with Envoy binary in said path.
+
   ```bash
   cd <source_root>
   mkdir -p usr/local/bin/
@@ -128,7 +129,7 @@ Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary
 
 #### Prerequisites  
 
-  You must have Kubernetes cluster setup of version 1.7.3+ . At the time of creation of these build instructions Istio was verified using  Kubernetes version 1.8.3.
+  You must have Kubernetes cluster setup of version 1.7.3+ . At the time of creation of these build instructions Istio was verified using Kubernetes version 1.8.3.
   You should also have a local configured copy of kubectl.
  Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182) .
 
