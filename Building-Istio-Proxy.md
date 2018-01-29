@@ -109,26 +109,26 @@ _**General Notes:**_
 #### 1.3) Download source code of envoy
 
 ```bash
-	cd /<source_root>/
-	wget https://github.com/envoyproxy/envoy/archive/e593fedc3232fbb694f3ec985567a2c7dff05212.zip
-	unzip e593fedc3232fbb694f3ec985567a2c7dff05212.zip
-	mv envoy-e593fedc3232fbb694f3ec985567a2c7dff05212/ envoy    
+    cd /<source_root>/
+    wget https://github.com/envoyproxy/envoy/archive/e593fedc3232fbb694f3ec985567a2c7dff05212.zip
+    unzip e593fedc3232fbb694f3ec985567a2c7dff05212.zip
+    mv envoy-e593fedc3232fbb694f3ec985567a2c7dff05212/ envoy    
 ```
 
 * Edit file `/<source_root>/envoy/ci/build_container/build_recipes/backward.sh`:
 
-	```diff
-	@@ -6,4 +6,5 @@ VERSION=1.3
+    ```diff
+    @@ -6,4 +6,5 @@ VERSION=1.3
 
 	wget -O backward-cpp-$VERSION.tar.gz https://github.com/bombela/backward-cpp/archive/v$VERSION.tar.gz
 	tar xf backward-cpp-$VERSION.tar.gz
 	+sed -i '/uctx->uc_mcontext.regs->nip/a \#elif defined(__s390x__)\n\                error_addr = reinterpret_cast<void*>(uctx->uc_mcontext.psw.addr);' backward-cpp-$VERSION/backward.hpp
 	cp backward-cpp-$VERSION/backward.hpp $THIRDPARTY_BUILD/include
-	```
+    ```
 	
 * Edit file `/<source_root>/envoy/ci/build_container/build_recipes/boringssl.sh`:
 	
-	```diff
+    ```diff
 	@@ -7,6 +7,8 @@ COMMIT=68f84f5c40644e029ed066999448696b01caba7a  # chromium-60.0.3112.78
 	 git clone https://boringssl.googlesource.com/boringssl
 	 cd boringssl
@@ -138,30 +138,30 @@ _**General Notes:**_
 	 cmake -DCMAKE_CXX_FLAGS:STRING="${CXXFLAGS} ${CPPFLAGS}" \
 	   -DCMAKE_C_FLAGS:STRING="${CFLAGS} ${CPPFLAGS}" \
 	   -DCMAKE_BUILD_TYPE=RelWithDebInfo .  
-	```
+    ```
 * Edit file `/<source_root>/envoy/ci/build_container/build_recipes/luajit.sh`:
 	
-	```diff 
-	@@ -2,11 +2,9 @@
+    ```diff 
+    @@ -2,11 +2,9 @@
 
-	set -e
+    set -e
 
-	-VERSION=2.0.5
-	-
-	-wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
-	-tar xf LuaJIT-"$VERSION".tar.gz
-	-cd LuaJIT-"$VERSION"
-	+git clone https://github.com/linux-on-ibm-z/LuaJIT.git
-	+cd LuaJIT
-	+git checkout v2.1
-	
-	# Fixup Makefile with things that cannot be set via env var.
-	cat > ../luajit_make.diff << EOF
+    -VERSION=2.0.5
+    -
+    -wget -O LuaJIT-"$VERSION".tar.gz https://github.com/LuaJIT/LuaJIT/archive/v"$VERSION".tar.gz
+    -tar xf LuaJIT-"$VERSION".tar.gz
+    -cd LuaJIT-"$VERSION"
+    +git clone https://github.com/linux-on-ibm-z/LuaJIT.git
+    +cd LuaJIT
+    +git checkout v2.1
+    
+    # Fixup Makefile with things that cannot be set via env var.
+    cat > ../luajit_make.diff << EOF
 
-	```
+    ```
 * Edit file `/<source_root>/envoy/source/exe/signal_action.cc`:
 
-	```diff    	
+    ```diff    	
 	@@ -18,6 +18,8 @@ void SignalAction::sigHandler(int sig, siginfo_t* info, void* context) {
 		 error_pc = reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_RIP]);
 	 #elif defined(__APPLE__) && defined(__x86_64__)
@@ -172,14 +172,14 @@ _**General Notes:**_
 	 #warning "Please enable and test PC retrieval code for your arch in signal_action.cc"
 	 // x86 Classic: reinterpret_cast<void*>(ucontext->uc_mcontext.gregs[REG_EIP]);
 
-	```
+    ```
 * Edit file `/<source_root>/envoy/ci/prebuilt/BUILD`  (Only for SLES and RHEL)
 
 ```diff
 @@ -37,10 +37,10 @@
 
  cc_library(
-	 name = "googletest",
+     name = "googletest",
 -    srcs = [
 -        "thirdparty_build/lib/libgmock.a",
 -        "thirdparty_build/lib/libgtest.a",
@@ -188,23 +188,23 @@ _**General Notes:**_
 +        "thirdparty_build/lib*/libgmock.a",
 +        "thirdparty_build/lib*/libgtest.a",
 +    ]),
-	 hdrs = glob([
-		 "thirdparty_build/include/gmock/**/*.h",
-		 "thirdparty_build/include/gtest/**/*.h",
+     hdrs = glob([
+         "thirdparty_build/include/gmock/**/*.h",
+         "thirdparty_build/include/gtest/**/*.h",
 
 ```
  
 #### 1.4) Download source code of bazelbuild/rules_go version 0.8.0
 ```bash
-	cd /<source_root>/
-	git clone https://github.com/bazelbuild/rules_go.git
-	cd rules_go 
-	git checkout 0.8.0
+    cd /<source_root>/
+    git clone https://github.com/bazelbuild/rules_go.git
+    cd rules_go 
+    git checkout 0.8.0
 ```
 * Edit file `/<source_root>/rules_go/go/private/rules/stdlib.bzl`: 
 
-	```diff
-	@@ -59,7 +59,7 @@ def _stdlib_impl(ctx):
+    ```diff
+   	@@ -59,7 +59,7 @@ def _stdlib_impl(ctx):
 	"GOOS": ctx.attr.goos,
 	"GOARCH": ctx.attr.goarch,
 	"CGO_ENABLED": "1" if ctx.attr.cgo else "0",
@@ -213,21 +213,21 @@ _**General Notes:**_
 	"CXX": cc_path,
 	"COMPILER_PATH": linker_path
 	}
-	```
+    ```
 #### 1.5) Download source code of Istio Proxy version 0.4.0
 ```bash
-	cd /<source_root>/
-	git clone https://github.com/istio/proxy.git
-	cd proxy && git checkout 0.4.0
+    cd /<source_root>/
+    git clone https://github.com/istio/proxy.git
+    cd proxy && git checkout 0.4.0
 ```
 * Edit file `/<source_root>/proxy/WORKSPACE`:
 
    _**Note:** Substitute for /<source_root>/ in the below diff._  
 
-	```diff
+    ```diff
 	@@ -34,12 +34,17 @@ bind(
-		actual = "//external:ssl",
-		)
+        actual = "//external:ssl",
+        )
 	-ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
 	+#ENVOY_SHA = "e593fedc3232fbb694f3ec985567a2c7dff05212"  # Oct 31, 2017
 
@@ -254,7 +254,7 @@ _**General Notes:**_
 	+ name = "io_bazel_rules_go",
 	+ path = "/<source_root>/rules_go",
 	 ) 
-	```
+    ```
 
 #### 1.6) Build Istio Proxy
 ```bash
@@ -278,7 +278,7 @@ make: *** [build] Error 1
 ## Step 2:  Execute Test Suite (Optional)
 * Edit file `/<source_root>/proxy/Makefile` to run only ipv4 test cases as ipv6 ones are not supported:
 
-	```diff    	
+    ```diff    	
 	@@ -34,7 +34,7 @@ clean:
 			@bazel clean
 
@@ -289,7 +289,7 @@ make: *** [build] Error 1
 	 test_envoy:
 			@bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //src/envoy/mixer/...
 
-	```
+    ```
 
 * Run the test suite
    ```bash
