@@ -50,7 +50,7 @@ _**General Notes:**_
 	sudo ln -s /usr/bin/gcc /usr/bin/cc
 	```
 
-	* Install GO:  
+	* Install Go:  
 
 		```bash
 		cd /<source_root>/
