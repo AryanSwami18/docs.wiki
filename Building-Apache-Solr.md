@@ -1,9 +1,9 @@
 # Building Apache Solr
 
-The instructions provided below specify the steps to build Apache Solr version 7.0.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Solr version 7.2.0 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.04) 
+* Ubuntu (16.04, 17.10) 
 
 _**General Notes:**_ 	
 
@@ -58,7 +58,14 @@ _**General Notes:**_
 	   ```shell
 	   sudo zypper install -y wget tar awk 
 	   ```
-		
+
+	* With AdoptOpenJDK 9
+
+        ```shell  
+        sudo zypper install -y wget tar
+        ```
+      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
+
 * SLES (12 SP1, 12 SP2, 12 SP3)
 	
 	* With IBM SDK
@@ -78,7 +85,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
  
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.10)
 	
 	* With IBM SDK
 	 
@@ -116,12 +123,12 @@ _**General Notes:**_
 	
   _**Note:** ant version available in yum and zypper is very low version. It needs to be at least at version 1.9.6._  
 
-#### 1.3) Download Apache Solr 7.0.1 source code
+#### 1.3) Download Apache Solr 7.2.0 source code
 
 ```shell
      cd /<source_root>/
-     wget http://archive.apache.org/dist/lucene/solr/7.0.1/solr-7.0.1-src.tgz
-     tar zxvf solr-7.0.1-src.tgz
+     wget http://archive.apache.org/dist/lucene/solr/7.2.0/solr-7.2.0-src.tgz
+     tar zxvf solr-7.2.0-src.tgz
 ```
   
 #### 1.4) Set Environment Variables
@@ -132,12 +139,18 @@ _**General Notes:**_
   	export JAVA_HOME=<path to Java installation directory>
   	export PATH=$JAVA_HOME/bin:$PATH
 	```
- 
+* Set ANT Options (Only for OpenJDK)
+
+    ```shell
+	 export ANT_OPTS="-Xmx1024m -Xss1g"
+	```
+    
 #### 1.5) Configure and make
   
   ```shell
-  cd /<source_root>/solr-7.0.1/solr
+  cd /<source_root>/solr-7.2.0/solr
   ant ivy-bootstrap
+  ant compile
   ant server
   ```
 
@@ -146,8 +159,8 @@ _**General Notes:**_
 #### 2.1) Start Solr and create a core
   
    ```shell
-   cd /<source_root>/solr-7.0.1/solr/bin
-   chmod a+x solr
+   cd /<source_root>/solr-7.2.0/solr/bin
+   sudo chmod a+x solr
    ./solr start
    ./solr create -c samp
    ```
@@ -157,9 +170,7 @@ _**General Notes:**_
    The solr start command will start the solr server on port 8983. `./solr create -c samp` command would create the samp as
   
    ```
-   {"responseHeader":{
-   "status":0,
-   "QTime":720},"core":"samp"}
+   Created new core 'samp'
    ```
 
   _**Note:** If the solr create command fails due to any reason, please stop and start the solr server and then rerun the command._ 
