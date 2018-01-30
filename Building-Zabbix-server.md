@@ -3,12 +3,12 @@
 Below versions of Zabbix server are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.4.7`
-*    Ubuntu (17.04, 17.10) has `3.0.7`
+*    Ubuntu 17.10 has `3.0.7`
 
-The instructions provided below specify the steps to build Zabbix server version 3.4.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 3.4.6 on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04, 17.10)
+*    Ubuntu (16.04, 17.10)
  
 _**General Notes:**_                  
 
@@ -41,7 +41,7 @@ _**General Notes:**_
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap libevent-devel pcre-devel
    ```
       
- * Ubuntu (16.04, 17.04) 
+ * Ubuntu 16.04
   
    ```shell
     sudo apt-get update 
@@ -207,7 +207,7 @@ _**General Notes:**_
 		+DirectoryIndex index.php 
 		+</Directory>  
          ```
-  * Ubuntu (17.04, 17.10)
+  * Ubuntu 17.10
 
      * `/etc/apache2/apache2.conf` 
 
@@ -231,14 +231,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.5/zabbix-3.4.5.tar.gz/download -O zabbix-3.4.5.tar.gz
-	  tar -xvf zabbix-3.4.5.tar.gz 
+      wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.6/zabbix-3.4.6.tar.gz/download -O zabbix-3.4.6.tar.gz
+	  tar -xvf zabbix-3.4.6.tar.gz 
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.4.5
+    cd /<source_root>/zabbix-3.4.6
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -253,10 +253,10 @@ _**General Notes:**_
 
 *  Installing Zabbix web interface
       
-    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 17.04, 17.10)
+    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 17.10)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.5/frontends/php/
+        cd /<source_root>/zabbix-3.4.6/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -266,7 +266,7 @@ _**General Notes:**_
     * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.5/frontends/php/
+        cd /<source_root>/zabbix-3.4.6/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -289,7 +289,7 @@ _**General Notes:**_
       sudo /usr/sbin/httpd2 -D BACKGROUND 
       ```
 
-    * Ubuntu (16.04, 17.04, 17.10)
+    * Ubuntu (16.04, 17.10)
 
       ```shell
       sudo service apache2 start          
@@ -308,7 +308,7 @@ _**General Notes:**_
      ```
       
    ```shell
-    cd /<source_root>/zabbix-3.4.5/database/mysql
+    cd /<source_root>/zabbix-3.4.6/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -316,7 +316,7 @@ _**General Notes:**_
 
 ## Step 5: Change php.ini file
 
- * Ubuntu (16.04, 17.04)
+ * Ubuntu 16.04
 
      * `/etc/php/7.0/apache2/php.ini` 
 
@@ -560,7 +560,7 @@ _**General Notes:**_
        sudo httpd2 -k restart        
       ```
 
-    * Ubuntu (16.04, 17.04, 17.10)
+    * Ubuntu (16.04, 17.10)
      
       ```shell
        sudo service apache2 restart  
