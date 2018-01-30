@@ -2,7 +2,7 @@ The instructions provided below specify the steps to install Kibana 5.6.1 on Lin
 
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -115,7 +115,7 @@ _**General Notes:**_
     Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
   
     
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04)
   * With IBM SDK
     
     ```shell
@@ -166,11 +166,11 @@ sudo cp /opt/gcc/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6
 ```
 #### 4. Install Node.js
 
-Download Node.js Version `6.10.3` from [here](http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/), follow the instruction to download IBM SDK for Node.js 64-bit version and run the following command to run the installer.
+Download Node.js Version `6.12.2.0` from [here](http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/), follow the instruction to download IBM SDK for Node.js 64-bit version and run the following command to run the installer.
 
 ```bash
-chmod +x ibm-6.10.3.0-node-v6.10.3-linux-s390x.bin
-./ibm-6.10.3.0-node-v6.10.3-linux-s390x.bin
+chmod +x  ibm-6.12.2.0-node-v6.12.2-linux-s390x.bin
+./ibm-6.12.2.0-node-v6.12.2-linux-s390x.bin
 ```
 Follow screen instruction to install `Node.js` to a folder (for example, `IBM_NODE_HOME`).
 
