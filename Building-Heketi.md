@@ -1,0 +1,105 @@
+# Building Heketi
+
+Below versions of Heketi are available in respective distributions at the time of creation of these build instructions:
+
+The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 5.0.1 on Linux on IBM Z for following distributions:
+
+*	RHEL (7.1, 7.2, 7.3, 7.4)  
+*	Ubuntu (16.04, 17.10)  
+
+
+_**General Notes:**_ 	 
+* _When following the steps below please use a standard permission user unless otherwise specified._
+
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+
+
+1. Install the build dependencies
+
+    * RHEL (7.1, 7.2, 7.3, 7.4) 
+    ```shell
+        sudo yum install git wget gcc make
+    ```
+    
+   Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+    
+
+    * Ubuntu (16.04, 17.10)
+    ```shell
+        sudo apt-get update
+        sudo apt-get install git golang-1.9
+        export PATH=/usr/lib/go-1.9/bin:$PATH
+
+    ```
+
+  
+2. Set GOPATH 
+   
+    ```shell
+    export GOPATH=/<source_root>/
+    export PATH=$GOPATH/bin:$PATH
+    mkdir $GOPATH/bin
+	```
+    
+3. Build Heketi
+
+    ```shell
+    git clone https://github.com/heketi/heketi.git $GOPATH/src/github.com/heketi/heketi
+    cd $GOPATH/src/github.com/heketi/heketi
+    git checkout v5.0.1
+    curl https://glide.sh/get | sh
+    make
+    ```
+4. Basic test cases (optional)
+   ```shell
+    cd $GOPATH/src/github.com/heketi/heketi
+    make test
+   ```
+
+5. Starting Heketi service
+
+    ```shell
+    cd $GOPATH/src/github.com/heketi/heketi
+    ./heketi --config=etc/heketi.json
+    ```
+
+    _**Note:** The `heketi.json` config file has information required to run the Heketi server. Check [document](https://github.com/heketi/heketi/blob/master/doc/admin/server.md) for more information._
+    
+    This will bring up Heketi listening on port 8080.
+ 
+    Next, let's check the connection.
+
+    ```shell
+    curl http://localhost:8080/hello
+    ```
+    
+    should display:
+    
+    ```
+    Hello from Heketi
+    ```
+    You have successfully started heketi server and you can use the heketi api to access the service.
+    
+    _**Note:** To communicate with the Heketi service, you will need to either use a client library or directly communicate with the REST endpoints. Here heketi-cli is used. Check [document](https://github.com/heketi/heketi/blob/master/doc/api/api.md#overview) for more information_
+        
+    
+    Use the `heketi-cli` to create the cluster
+    
+    ```shell
+    export HEKETI_CLI_SERVER=http://localhost:8080
+    cd $GOPATH/src/github.com/heketi/heketi/client/cli/go/
+    ./heketi-cli cluster create mycluster
+    ```
+
+    should create cluster and should display the unique id as follow:
+    
+    ```
+    Cluster id: xxxx
+    ```
+    
+    You have successfully created the cluster.
+ 
+### References:
+https://github.com/heketi/heketi
+
+https://github.com/heketi/heketi/blob/master/doc/api/api.md#overview
