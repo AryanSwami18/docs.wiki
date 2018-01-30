@@ -2,12 +2,12 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*    Ubuntu 16.04 has `5.7.20`
-*    Ubuntu 17.04 has `5.7.20`
-*    SLES 11 SP4 has `5.5.55`
+*    Ubuntu 16.04 has `5.7.21`
+*    Ubuntu 17.10 has `5.7.21`
+*    SLES 11 SP4 has `5.5.58`
 *    RHEL 6.9 has `5.1.73`
 
-The instructions provided below specify the steps to build MySQL version 5.7.20 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MySQL version 5.7.21 on Linux on IBM Z for the following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
 
@@ -30,17 +30,17 @@ _**General Notes:**_
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
   ```shell
-  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget
+  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget hostname
   ```
-  
+
 * SLES 11 SP4 - _(Additional support packages are needed to update cmake)_
   ```shell
-  sudo zypper install git gcc5 gcc5-c++ make cmake bison ncurses-devel util-linux tar zip wget glibc-devel-32bit zlib-devel cpp
+  sudo zypper install git gcc5 gcc5-c++ make cmake bison ncurses-devel util-linux tar zip wget glibc-devel-32bit zlib-devel cpp gawk
   sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
   sudo ln -s /usr/bin/g++-5 /usr/bin/g++
   sudo ln -s /usr/bin/gcc /usr/bin/cc
   ```
-  
+
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
   ```shell
   sudo zypper install git gcc gcc-c++ make cmake bison ncurses-devel wget tar net-tools
@@ -66,14 +66,14 @@ _**General Notes:**_
     ./contrib/download_prerequisites
     mkdir build
     cd build
-    ```	
-  
+    ```
+
 * Configure the Makefile. Then Make and Install the utility.
 
   ```shell
   ../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/opt/gcc4.8
-  make 
-  sudo make install 
+  make
+  sudo make install
   ```
 
 * Set the environment variable.
@@ -98,7 +98,7 @@ _**General Notes:**_
   $(which cmake) --version
   ```
   _**Note:** A `cmake` at version 2.6.3 or later should be usable without upgrade._
-   
+
 * Download the cmake source code, then extract it
 
   ```shell
@@ -123,7 +123,7 @@ _**General Notes:**_
   which cmake
   $(which cmake) --version
   ```
-	  
+
 ### Product Build - MySQL
 
 #### 1. Download the MySQL source code from Github
@@ -133,16 +133,16 @@ cd /<source_root>/
 git clone https://github.com/mysql/mysql-server.git
 ```
 
-#### 2. Move into the ` mysql-server` sub-directory, and checkout 5.7.20
+#### 2. Move into the ` mysql-server` sub-directory, and checkout 5.7.21
 
 ```shell
 cd mysql-server
 git branch
-git checkout tags/mysql-5.7.20
+git checkout tags/mysql-5.7.21
 ```
 
 #### 3. Configure and Build the MySQL
-    
+
 * RHEL 6.9
 
   ```shell
@@ -156,7 +156,7 @@ git checkout tags/mysql-5.7.20
   cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
   gmake
   ```
-	
+
 * SLES 11 SP4
 
   ```shell
@@ -165,12 +165,12 @@ git checkout tags/mysql-5.7.20
   cmake -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
   gmake
   ```
-	
+
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
   ```shell
-  wget http://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz 
-  tar xzf boost_1_59_0.tar.gz 
+  wget http://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz
+  tar xzf boost_1_59_0.tar.gz
   cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
   gmake
   ```
@@ -193,7 +193,7 @@ The testing should take only a few seconds.
   sudo gmake install
   ```
 
-* RHEL 6.9 
+* RHEL 6.9
 
   ```shell
   sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/
