@@ -3,12 +3,12 @@
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more. 
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:   
-* Ubuntu (16.04, 17.04) has `2.6.0`
+* Ubuntu 16.04 has `2.6.0`
 
 The instructions provided below specify the steps to build Grafana v4.6.3 on Linux on IBM Z for following distributions:
 *    RHEL (7.1, 7.2, 7.3, 7.4)
 *    SLES (12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04, 17.10)
+*    Ubuntu (16.04, 17.10)
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
@@ -16,7 +16,7 @@ The instructions provided below specify the steps to build Grafana v4.6.3 on Lin
 ## Building and Installing Grafana
 
 ### Step 1: Install the dependencies
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
   ```
   apt-get update
   apt-get install python openjdk-8-jdk build-essential gcc tar wget git make unzip golang-1.9
@@ -40,9 +40,9 @@ The instructions provided below specify the steps to build Grafana v4.6.3 on Lin
 
 * Install Nodejs v4+
    ```
-   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/6.11.5.0/linux/s390x/ibm-6.11.5.0-node-v6.11.5-linux-s390x.bin
-   chmod +x ibm-6.11.5.0-node-v6.11.5-linux-s390x.bin
-   ./ibm-6.11.5.0-node-v6.11.5-linux-s390x.bin
+   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/8.9.4.0/linux/s390x/ibm-8.9.4.0-node-v8.9.4-linux-s390x.bin
+   chmod +x ibm-8.9.4.0-node-v8.9.4-linux-s390x.bin
+   ./ibm-8.9.4.0-node-v8.9.4-linux-s390x.bin
    export PATH=$PATH:/root/ibm/node/bin
    ```
 
@@ -93,7 +93,7 @@ Then the binary `grafana-server` and `grafana-cli` will be created in folder `$G
 ### Step 3: Build Grafana frontend assets
 * Install `PhantomJS`
    
-   	* Ubuntu (16.04, 17.04, 17.10)
+   	* Ubuntu (16.04, 17.10)
    	  ```
    	  apt-get install phantomjs
 	  export QT_QPA_PLATFORM=offscreen
