@@ -1,4 +1,4 @@
-# Building Istio
+ # Building Istio
 
 The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 0.4.0 on Linux on IBM Z for following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4)
@@ -15,7 +15,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
 
 ## Step 1: Install the dependencies
 
-#### 1.1)Install packages
+#### 1.1) Install packages
 
 * Ubuntu (16.04, 17.10)
   ```bash
@@ -37,7 +37,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
    sudo easy_install pip
    sudo pip install wheel mock scipy
   ```  
-#### 1.2)Building Bazel
+#### 1.2) Building Bazel
 * Download Bazel 
   ```shell
    cd /<source_root>/
@@ -70,7 +70,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
   cd istio
   git checkout 0.4.0
   ```
-#### 2.2)  Edit `<source_root>/WORKSPACE` file to download rules_go version `0.8.0` and pull `protobuf code with Release_CompareAndSwap for 64-bit Variant`
+#### 2.2)  Edit `/<source_root>/WORKSPACE` file to download rules_go version `0.8.0` and pull `protobuf code with Release_CompareAndSwap for 64-bit Variant`
 
 ``` diff
 @@ -7,8 +7,16 @@ load("//:check_bazel_version.bzl", "check_version")
@@ -91,47 +91,46 @@ The instructions provided below specify the steps to build [Istio](https://githu
  )
 
 ```  
-#### 2.3)  Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to a local Envoy binary from a tar file
+#### 2.3)  Edit `/<source_root>/pilot/proxy/envoy/BUILD` file to refer to a local Envoy binary from a tar file
 
-Copy the Envoy binary <envoy_binary_path> built as a part of step 1.6 from the [Istio Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) recipe in a local folder, and create a tar folder with Envoy binary in said path.
+  * Copy the Envoy binary built as a part of [Istio Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) recipe in a local folder.
 
   ```bash
-  cd <source_root>
+  cd /<source_root>/
   mkdir -p usr/local/bin/
   cp <envoy_binary_path>/envoy usr/local/bin/ 
   tar -czvf /home/envoy_binary.tar.gz usr/local/bin/
   ```
  
-Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary from a tar folder
-``` diff
-@@ -66,5 +66,5 @@ genrule(
-     name = "envoy_binary",
-     srcs = ["@envoy_binary//file"],
-     outs = ["envoy"],
--    cmd = "tar xzf $(location @envoy_binary//file); mv usr/local/bin/envoy $@",
-+    cmd = "tar xzf /home/envoy_binary.tar.gz; mv usr/local/bin/envoy $@",
- )
-
-```  
+   * Edit `/<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary from a tar folder
+   ``` diff
+   @@ -66,5 +66,5 @@ genrule(
+   name = "envoy_binary",
+   srcs = ["@envoy_binary//file"],
+   outs = ["envoy"],
+   -    cmd = "tar xzf $(location @envoy_binary//file); mv usr/local/bin/envoy $@",
+   +    cmd = "tar xzf /home/envoy_binary.tar.gz; mv usr/local/bin/envoy $@",
+   )
+   ```  
 
 #### 2.4) Build Istio
 
   ```bash
   cd /<source_root>/istio
   mkdir ~/.kube 
-  cp <source_root>/istio/.circleci/config ~/.kube/config 
+  cp /<source_root>/istio/.circleci/config ~/.kube/config 
   ln -s ~/.kube/config <source_root>/istio/pilot/platform/kube/config  
   make build
-  export PATH=$PATH:<source_root>/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/istioctl/linux_s390x_stripped/
+  export PATH=$PATH:/<source_root>/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/istioctl/linux_s390x_stripped/
   ```
    
 ## Step 3: Run the test cases (optional)
 
 #### Prerequisites  
 
-  You must have Kubernetes cluster setup of version 1.7.3+ . At the time of creation of these build instructions Istio was verified using Kubernetes version 1.8.3.
-  You should also have a local configured copy of kubectl.
- Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182) .
+  * You must have Kubernetes cluster setup of version 1.7.3+ . At the time of creation of these build instructions Istio was verified using Kubernetes version 1.8.3.
+  * You should also have a local configured copy of kubectl.
+ Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182).
 
 #### 3.1) Run the test cases
   ```bash
@@ -141,10 +140,20 @@ Edit `<source_root>/pilot/proxy/envoy/BUILD` file to refer to local Envoy binary
 
  _**Note:**_ 
 
-* _//pilot/platform/kube/admit:go_default_test and //mixer/pkg/config/crd:go_default_test TC's are fixed in master branch_
+* Below Test Cases pass on master branch.
+   *   /pilot/platform/kube/admit:go_default_test
+   *   /mixer/pkg/config/crd:go_default_test
 
-* _TC's //broker/pkg/platform/kube/crd:go_default_test ,//pilot/adapter/config/crd:go_default_test , //pilot/platform/kube:go_default_test , //pilot/platform/kube/inject:go_default_test pass on setting up Kubernetes cluster_
+* Below Test Cases pass on setting up Kubernetes cluster.
+    *   /broker/pkg/platform/kube/crd:go_default_test
+    *   /pilot/adapter/config/crd:go_default_test
+    *   /pilot/platform/kube:go_default_test
+    *   /pilot/platform/kube/inject:go_default_test
 
+## Step 4: Istio Integration 
+      
 
+  *  [Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
+   
 ## Reference
 https://istio.io/
