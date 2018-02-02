@@ -36,7 +36,7 @@ _**General Notes:**_
 ### 2. Download and unpack the htop 2.0.2 source code
 ```
     cd /<source_root>/
-    wget https://hisham.hm/htop/releases/2.0.2/htop-2.0.2.tar.gz
+    wget http://hisham.hm/htop/releases/2.0.2/htop-2.0.2.tar.gz
     tar xvzf htop-2.0.2.tar.gz
 ```
 ### 3. Configure and build htop-2.0.2
