@@ -208,9 +208,9 @@ _**General Notes:**_
 
 #### 1.4) Build envoy_debug image
 
-  * Copy the Envoy binary built from the [Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Prox) recipe to `$GOPATH/istio/pilot/docker`.
+  * Copy the Envoy binary built from the [Istio Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) recipe to `$GOPATH/istio/pilot/docker`.
   ```bash
-  cp  /<path_to_envoy_binary>/envoy $GOPATH/istio/pilot/docker/
+  cp  /<envoy_binary_path>/envoy $GOPATH/istio/pilot/docker/
   ```
 
   * Create `Dockerfile.envoy-debug` file
@@ -282,7 +282,7 @@ _**General Notes:**_
   docker build -f Dockerfile.proxy_init -t istio/proxy_init:0.4.0 .
   ```
 
-#### 2.8) Building pilot image
+#### 2.8) Build pilot image
 
   * Copy `pilot-discovery` binary to `$GOPATH/istio/pilot/docker`
   ```
@@ -302,7 +302,7 @@ _**General Notes:**_
   docker build -f Dockerfile.pilot -t istio/pilot:0.4.0 .
   ```
 
-#### 2.9) Building istio-ca image
+#### 2.9) Build istio-ca image
 
   * Copy `istio-ca` binary to `$GOPATH/istio/security/docker`
   ```
