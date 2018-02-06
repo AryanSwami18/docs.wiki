@@ -44,7 +44,8 @@ The following prerequisites must be met to install Miniconda for the various dis
 
    ```shell
    sudo yum update
-   sudo yum install bzip2-devel sqlite-devel xz-devel tk-devel gdbm-devel readline-devel openssl-devel git vim wget gcc make bzip2 patch gcc-c++
+   sudo yum install bzip2-devel sqlite-devel xz-devel tk-devel gdbm-devel readline-devel openssl-devel git vim wget gcc make bzip2 patch gcc-c++ which python-setuptools
+   sudo easy_install pip
    ```
 
 * SLES (12 SP2)
@@ -53,7 +54,8 @@ The following prerequisites must be met to install Miniconda for the various dis
 
    ```shell
    sudo zypper update
-   sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel tar gcc make openssl-devel zlib-devel vim git wget patch gcc-c++ python-devel python3-devel
+   sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel tar gcc make openssl-devel zlib-devel vim git wget patch gcc-c++ python-devel python3-devel which python-setuptools
+   sudo easy_install pip
    ```
 
 ### 1.2 Setting locale
