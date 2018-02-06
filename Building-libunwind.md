@@ -17,15 +17,15 @@ General Notes:
 
 * RHEL (7.4)
 ```
-sudo yum install automake gcc git make texinfo
+sudo yum install automake gcc git make texinfo libtool gcc-c++
 ```
 * SLES (12 SP3)
 ```
-sudo zypper install automake gcc git make texinfo
+sudo zypper install automake gcc git make texinfo libtool pkg-config gcc-c++
 ```
 * Ubuntu (16.04)
 ```
-sudo apt-get install automake gcc git make texinfo
+sudo apt-get install automake gcc git make texinfo libtool libltdl-dev pkg-config
 ```
 ### 1.2) Download libunwind
 
