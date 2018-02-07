@@ -42,6 +42,7 @@ _**General Notes:**_
 * This builds a docker image `calico/go-build` that is used to build other components
   ```shell
   cd /<source_root>/
+  export GOPATH=`pwd`
   git clone https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
   cd $GOPATH/src/github.com/projectcalico/go-build
   ```
@@ -114,21 +115,11 @@ _**General Notes:**_
   ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/entrypoint.sh"]
   ```
 
-* Modify `Makefile` as follows
-  ```diff
-  @@ -4,3 +4,6 @@ calico/go-build:
-  
-   calico/go-build-ppc64le:
-          docker build --pull -t calico/go-build-ppc64le -f Dockerfile.ppc64le .
-  +
-  +calico/go-build-s390x:
-  +       docker build -t calico/go-build-s390x  -f Dockerfile.s390x .
-  ```
-
 * Then  build `calico/go-build` image
   ```shell
-  make calico/go-build-s390x
-  docker tag calico/go-build-s390x:latest calico/go-build:latest
+  make calico/go-build
+  docker tag calico/go-build:latest-s390x calico/go-build:latest
+  docker tag calico/go-build:latest-s390x calico/go-build-s390x:latest
   ```
 
 #### 2.2) Build `calicoctl` binary and `calico/ctl` image
@@ -475,7 +466,7 @@ _**General Notes:**_
 
 * Modify `calico_node/Dockerfile` as follows
   ```diff
-  @@ -11,22 +11,12 @@
+  @@ -11,27 +11,14 @@
    # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    # See the License for the specific language governing permissions and
    # limitations under the License.
@@ -496,7 +487,14 @@ _**General Notes:**_
   -    apk del wget && \
   -    rm -f glibc-2.23-r3.apk glibc-bin-2.23-r3.apk
   -
-   # Install runit from the community repository, as its not yet available in global
+  -# Install runit from the community repository, as its not yet available in global
+  -RUN apk add --no-cache --repository "http://alpine.gliderlabs.com/alpine/edge/community" runit
+  -
+   # Install remaining runtime deps required for felix from the global repository
+  -RUN apk add --no-cache ip6tables ipset iputils iproute2 conntrack-tools
+  +RUN apk add --no-cache ip6tables ipset iputils iproute2 conntrack-tools runit file
+
+   # Copy in the filesystem - this contains felix, bird, calico-bgp-daemon etc...
   ```
 
 * Get the yaml binary if not installed, needed for building `calico/node`
