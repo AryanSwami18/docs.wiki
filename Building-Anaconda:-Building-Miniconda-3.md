@@ -114,7 +114,7 @@ Complete the following steps to install Miniconda:
 
 Miniconda 3 depends on Python 3.6. Most operating systems do not have Python 3.6 installed on them by default, therefore you must first build Python 3.6.
 
-You must build Python 3.6.1 in the `/<source_root>/` directory. For more information about the steps to build Python 3.6, see [Building Python 3.6.1](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x/63c0e18ffca62682e78245fa8688a38c349135c5) and follow steps till Step 1.4 to build Python. After the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` is created.
+You must build Python 3.6.1 in the `/<source_root>/` directory. For more information about the steps to build Python 3.6, see [Building Python 3.6.1](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x/63c0e18ffca62682e78245fa8688a38c349135c5) and follow steps till Step 1.4. After the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` is created.
 
 
 ### 3.2 Modifying the installation shell script
