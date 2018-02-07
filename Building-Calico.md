@@ -45,6 +45,7 @@ _**General Notes:**_
   export GOPATH=`pwd`
   git clone https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
   cd $GOPATH/src/github.com/projectcalico/go-build
+  git checkout v0.9
   ```
 * Create `Dockerfile.s390x` with following content
   ```bash
@@ -114,12 +115,21 @@ _**General Notes:**_
   COPY entrypoint.sh /usr/local/bin/entrypoint.sh
   ENTRYPOINT ["/sbin/tini", "--", "/usr/local/bin/entrypoint.sh"]
   ```
+* Modify `Makefile` as follows
+  ```diff
+  @@ -4,3 +4,6 @@ calico/go-build:
 
-* Then  build `calico/go-build` image
+   calico/go-build-ppc64le:
+          docker build --pull -t calico/go-build-ppc64le -f Dockerfile.ppc64le .
+  +
+  +calico/go-build-s390x:
+  +       docker build --pull -t calico/go-build-s390x -f Dockerfile.s390x .
+  ```
+
+* Then  build `calico/go-build-s390x` image
   ```shell
-  make calico/go-build
-  docker tag calico/go-build:latest-s390x calico/go-build:latest
-  docker tag calico/go-build:latest-s390x calico/go-build-s390x:latest
+  make calico/go-build-s390x
+  docker tag calico/go-build-s390x:latest calico/go-build:latest
   ```
 
 #### 2.2) Build `calicoctl` binary and `calico/ctl` image
