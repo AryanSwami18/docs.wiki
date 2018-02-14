@@ -1,9 +1,9 @@
 # Building Apache Camel
 
-The instructions provided below specify the steps to build Apache Camel version 2.20.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Apache Camel version 2.20.2 on Linux on IBM Z for the following distributions:
 *	RHEL (7.1, 7.2, 7.3, 7.4)
 *	SLES (12, 12 SP1, 12 SP2, 12 SP3)
-*	Ubuntu (16.04, 17.04, 17.10)
+*	Ubuntu (16.04, 17.10)
 
 ### **_General Notes:_**
 
@@ -24,7 +24,7 @@ The instructions provided below specify the steps to build Apache Camel version 
   
   * With Open JDK:
     ```
-    sudo yum install java-1.8.0-openjdk-devel.s390x tar wget 
+    sudo yum install java-1.8.0-openjdk-devel tar wget 
     ```
 
 * SLES 12
@@ -35,7 +35,7 @@ The instructions provided below specify the steps to build Apache Camel version 
     ```
  	Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 	
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP1, 12 SP2, 12 SP3)
    
   * With IBM SDK:
     ```
@@ -46,7 +46,7 @@ The instructions provided below specify the steps to build Apache Camel version 
     sudo zypper install java-1_8_0-openjdk-devel tar wget 
     ```
 
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
   
   * With IBM SDK:
     ```
@@ -71,26 +71,26 @@ The instructions provided below specify the steps to build Apache Camel version 
 
 #### 1.3) Set environment variables
 
-  ```
+  ```bash
   export JAVA_HOME=<path to java>
   export MAVEN_OPTS="-Xms1024m"        #Only for Open JDK
   export MAVEN_OPTS="-Xmx1024m"        #Only for IBM SDK
   export PATH=$JAVA_HOME/bin:$PATH
   ```
   
-#### 1.4) Build and install Apache Camel 2.20.1
+#### 1.4) Build and install Apache Camel 2.20.2
 
   ```bash
   cd /<source_root>/
-  wget https://github.com/apache/camel/archive/camel-2.20.1.tar.gz
-  tar -xvzf camel-2.20.1.tar.gz
-  mv camel-camel-2.20.1 camel
+  wget https://github.com/apache/camel/archive/camel-2.20.2.tar.gz
+  tar -xvzf camel-2.20.2.tar.gz
+  mv camel-camel-2.20.2 camel
   cd camel/apache-camel
   mvn clean install -fn
   ```
   
-On Successful build `"apache-camel-2.20.1.tar.gz"` will be created in  `/<source_root>/camel/apache-camel/target/` folder.
-Extract the package to use Apache Camel framework. Refer to examples in `/apache-camel-2.20.1/examples/` folder. Each example has a README which explains steps to execute.
+On Successful build `"apache-camel-2.20.2.tar.gz"` will be created in  `/<source_root>/camel/apache-camel/target/` folder.
+Extract the package to use Apache Camel framework. Refer to examples in `/apache-camel-2.20.2/examples/` folder. Each example has a README which explains steps to execute.
 
    
 ## References:
