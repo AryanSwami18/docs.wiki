@@ -1,10 +1,10 @@
 # Building Beats
 
-The instructions provided below specify the steps to build Beats 6.1.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Beats 6.2.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
 
 _**General Notes:**_  
 
@@ -19,7 +19,7 @@ _**General Notes:**_
 * RHEL (7.1, 7.2, 7.3, 7.4)
 
     ```
-    sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel golang
+    sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel
     ```
 	
 	* Python 2.7.14
@@ -49,7 +49,7 @@ _**General Notes:**_
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl 
     ```  
 
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
 
     ```
     sudo apt-get update
@@ -63,7 +63,7 @@ _**General Notes:**_
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
    ```` 
   
-* Go (SLES Only)
+* Go v1.9.2(For RHEL and SLES Only)
 
 	Steps to install Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
 
@@ -102,7 +102,7 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v6.1.1
+    git checkout v6.2.1
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
@@ -171,7 +171,7 @@ export PATH=$PATH:/usr/lib/go-1.9/bin/
 
 ##### Step 3.3 : Do following changes to fix test failure of auditbeat
 	 
-* Edit file  `$GOPATH/src/github.com/elastic/beats/auditbeat/module/audit/kernel/config_linux_test.go`
+* Edit file  `$GOPATH/src/github.com/elastic/beats/auditbeat/module/auditd/config_linux_test.go`
 	
     ```diff
     @@ -14,7 +14,7 @@
