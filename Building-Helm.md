@@ -1,7 +1,7 @@
 
 # Building Helm
 
-The instructions provided below specify the steps to build Helm version 2.7.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Helm version 2.8.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.1, 7.2, 7.3, 7.4)
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
@@ -26,7 +26,7 @@ _**General Notes:**_
 
         sudo zypper install -y git make mercurial wget 
 
-* Ubuntu 16.04, 17.10
+* Ubuntu (16.04, 17.10)
     
         sudo apt-get update
         sudo apt-get install -y git make mercurial wget golang-1.9
@@ -54,7 +54,7 @@ _**General Notes:**_
         cd $GOPATH/src/k8s.io
         git clone https://github.com/kubernetes/helm.git
         cd helm
-        git checkout v2.7.2
+        git checkout v2.8.0
 
 
 * Build Helm
@@ -101,36 +101,35 @@ Tiller, the server portion of Helm, typically runs inside of your Kubernetes clu
 
 	* Prerequisites  
 
-	  You must have Kubernetes installed. At the time of creation of these build instructions Helm was verified using  Kubernetes version 1.8.2.
+	  You must have Kubernetes installed. At the time of creation of these build instructions Helm was verified using  Kubernetes version 1.9.2.
 	  You should also have a local configured copy of kubectl.
-	  Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182) .
+	  Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#v192) .
 
 
 	* Make changes to `$GOPATH/src/k8s.io/helm/Makefile`
-	 
-	 ```diff
-	 @@ -60,7 +60,7 @@ check-docker:
-	 docker-binary: BINDIR = ./rootfs
-	 docker-binary: GOFLAGS += -a -installsuffix cgo
-	 docker-binary:
-	-       GOOS=linux GOARCH=amd64 CGO_ENABLED=0 $(GO) build -o $(BINDIR)/tiller $(GOFLAGS) -tags '$(TAGS)' -ldflags '$(LDFLAGS)' k8s.io/helm/cmd/tiller
-	+       GOOS=linux GOARCH=s390x CGO_ENABLED=0 $(GO) build -o $(BINDIR)/tiller $(GOFLAGS) -tags '$(TAGS)' -ldflags '$(LDFLAGS)' k8s.io/helm/cmd/tiller
+      ```diff
+      @@ -60,7 +60,7 @@ check-docker:
+	      docker-binary: BINDIR = ./rootfs
+	      docker-binary: GOFLAGS += -a -installsuffix cgo
+	      docker-binary:
+      -       GOOS=linux GOARCH=amd64 CGO_ENABLED=0 $(GO) build -o $(BINDIR)/tiller $(GOFLAGS) -tags '$(TAGS)' -ldflags '$(LDFLAGS)' k8s.io/helm/cmd/tiller
+      +       GOOS=linux GOARCH=s390x CGO_ENABLED=0 $(GO) build -o $(BINDIR)/tiller $(GOFLAGS) -tags '$(TAGS)' -ldflags '$(LDFLAGS)' k8s.io/helm/cmd/tiller
 
-	 .PHONY: docker-build
-	 docker-build: check-docker docker-binary
-	 ```
+      .PHONY: docker-build
+      docker-build: check-docker docker-binary
+      ```
 
-     * Make changes to `$GOPATH/src/k8s.io/helm/rootfs/Dockerfile`
-	 ```diff
-	 @@ -12,7 +12,7 @@
-	 # See the License for the specific language governing permissions and
-	 # limitations under the License.
+	* Make changes to `$GOPATH/src/k8s.io/helm/rootfs/Dockerfile`
+       ```diff
+       @@ -12,7 +12,7 @@
+       # See the License for the specific language governing permissions and
+       # limitations under the License.
 
-	-FROM alpine:3.3
-	+FROM s390x/alpine:3.6
+      -FROM alpine:3.3
+      +FROM s390x/alpine:3.6
 
-	 RUN apk update && apk add ca-certificates && rm -rf /var/cache/apk/*
-	 ```
+       RUN apk update && apk add ca-certificates && rm -rf /var/cache/apk/*
+       ```
         
 	 * Create Tiller docker image for s390x
 	 ```bash
