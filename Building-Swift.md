@@ -1,6 +1,6 @@
 ## Building Swift
 
-Swift 4.0.2 has been built and tested on Linux on IBM Z.  The official Swift supports [Ubuntu 16.04](https://swift.org/download/#using-downloads).  For proof of concept purpose, instructions are provided for RHEL 7.1, 7.2, 7.3.
+Swift 4.0.3 has been built and tested on Linux on IBM Z.  The official Swift supports [Ubuntu 16.04](https://swift.org/download/#using-downloads).  For proof of concept purpose, instructions are provided for RHEL 7.1, 7.2, 7.3, 7.4.
 
 Due to https://bugs.swift.org/browse/SR-5800, Swift 4.x cannot be built on SLES.
 
@@ -20,10 +20,10 @@ Due to https://bugs.swift.org/browse/SR-5800, Swift 4.x cannot be built on SLES.
         python-dev python3-dev uuid-dev libicu-dev \
         icu-devtools libbsd-dev libedit-dev libxml2-dev \
         libsqlite3-dev swig libpython-dev libncurses5-dev \
-        pkg-config libcurl4-openssl-dev tzdata
+        pkg-config libcurl4-openssl-dev systemtap-sdt-dev tzdata
     ```
 
-* RHEL 7.1, 7.2, 7.3
+* RHEL 7.1, 7.2, 7.3, 7.4
 
     Ensure the RHEL 7 [Optional and Supplementary repositories](Adding-RHEL-Optional-and-Supplementary-Repositories) are enabled before installing the prerequisites.
 
@@ -35,7 +35,7 @@ Due to https://bugs.swift.org/browse/SR-5800, Swift 4.x cannot be built on SLES.
            rpm-build rpmdevtools libedit-devel glibc-devel \
            autoconf libtool automake which openssl-devel \
            cpio curl-devel expat-devel gcc gettext-devel \
-           perl-ExtUtils-MakeMaker zlib-devel
+           perl-ExtUtils-MakeMaker zlib-devel libatomic
 
     cd $HOME
     wget https://github.com/git/git/archive/v2.13.0.tar.gz
@@ -48,7 +48,7 @@ Due to https://bugs.swift.org/browse/SR-5800, Swift 4.x cannot be built on SLES.
     export PATH=/opt/git/bin:$PATH
     cd ..
 
-    sudo yum remove perl-devel gdbm-devel libdb-devel systemtap-sdt-devel expat-devel
+    sudo yum remove perl-devel gdbm-devel libdb-devel expat-devel
 
     wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz
     tar xzf cmake-3.5.2.tar.gz
@@ -153,7 +153,7 @@ LLVM 3.9 or above is needed for building Swift and its components.
     cd ../..
     ```
 
-  * For RHEL 7.1, 7.2, 7.3
+  * For RHEL 7.1, 7.2, 7.3, 7.4
     ```
     cd ..
     mkdir build
@@ -181,8 +181,8 @@ LLVM 3.9 or above is needed for building Swift and its components.
        mkdir swift4 && cd swift4
        git clone https://github.com/linux-on-ibm-z/swift.git
        cd swift
-       git checkout swift-4.0.2-RELEASE-s390x
-       ./utils/update-checkout --clone --scheme swift-4.0.2-RELEASE-s390x --config $PWD/utils/update-checkout-config-s390x.json
+       git checkout swift-4.0.3-RELEASE-s390x
+       ./utils/update-checkout --clone --scheme swift-4.0.3-RELEASE-s390x --config $PWD/utils/update-checkout-config-s390x.json
 
 2. Build the code (`$MYDESTDIR` can be any blank directory where the installable package is assembled, for example `$HOME/swift/install`):
 
@@ -298,3 +298,4 @@ To run tests in Foundation and Swift Package Manager
 
 
 There are a small number of test failures which are currently being investigated.  The unit test success rate is at 99.7% and validation test success rate is at 99.8%.  The success rates in Foundation and Swift Package Manager are 99.9% and 100% respectively.
+
