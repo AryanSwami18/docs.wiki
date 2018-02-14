@@ -1,8 +1,8 @@
 # Building Apache Zeppelin
-The instructions provided below specify the steps to build Apache Zeppelin version 0.7.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.1, 7.2, 7.3)
-* SLES (12, 12 SP1, 12 SP2) 
-* Ubuntu (16.04, 16.10)
+The instructions provided below specify the steps to build Apache Zeppelin version 0.7.3 on Linux on IBM Z for the following distributions:
+* RHEL (7.1, 7.2, 7.3, 7.4)
+* SLES (12, 12 SP1, 12 SP2, 12 SP3) 
+* Ubuntu (16.04, 17.10)
 
 _**General Notes:**_  
 
@@ -14,10 +14,10 @@ _**General Notes:**_
 
 #### 1.1) Install packages
 
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.1, 7.2, 7.3, 7.4)
 
     ```
-    sudo yum install git tar wget  java-1.8.0-openjdk-headless.s390x java-1.8.0-openjdk-devel.s390x
+    sudo yum install git tar wget  java-1.8.0-openjdk-headless java-1.8.0-openjdk-devel
     ```
 
 * SLES 12
@@ -25,13 +25,13 @@ _**General Notes:**_
     sudo zypper install java-1_7_0-openjdk-devel java-1_7_0-openjdk-headless java-1_7_0-openjdk tar wget git 
     ```
   
-* SLES (12 SP1, 12 SP2)
+* SLES (12 SP1, 12 SP2, 12 SP3)
 
     ```
-    sudo zypper install git  tar wget java-1_8_0-openjdk java-1_8_0-openjdk-devel
+    sudo zypper install git tar wget java-1_8_0-openjdk java-1_8_0-openjdk-devel 
     ```
 
- * Ubuntu (16.04, 16.10)
+ * Ubuntu (16.04, 17.10)
 
     ```
     sudo apt-get update
@@ -40,33 +40,33 @@ _**General Notes:**_
 
 #### 1.2 ) Download maven binary executable (Only for RHEL/SLES)
 
-	cd <source_root> 
+	cd /<source_root>/ 
 	wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
 	tar -zxvf apache-maven-3.3.9-bin.tar.gz
-	export PATH=<source_root>/apache-maven-3.3.9/bin:$PATH
+	export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH
 
 #### 1.3) Set environment variable
 
 	export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=1024m"
-	export JAVA_HOME=/usr/lib64/jvm/java                 # SLES(12, 12 SP1, 12 SP2)
-	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x   # Ubuntu (16.04, 16.10)
-	export JAVA_HOME=/usr/lib/jvm/java                   # RHEL (7.1, 7.2, 7.3)
-	export PATH=$PATH:$JAVA_HOME/bin
+	export JAVA_HOME=/usr/lib64/jvm/java                 # SLES(12, 12 SP1, 12 SP2, 12 SP3)
+	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x   # Ubuntu (16.04, 17.10)
+	export JAVA_HOME=/usr/lib/jvm/java                   # RHEL (7.1, 7.2, 7.3, 7.4)
+	export PATH=$JAVA_HOME/bin:$PATH
       	
 #### 1.4) Install Yarn 
 
-* For Ubuntu (16.04, 16.10)
+* For Ubuntu
     ```
-	cd <source_root>
+	cd /<source_root>/
 	wget https://github.com/yarnpkg/yarn/releases/download/v0.24.1/yarn_0.24.1_all.deb
 	sudo dpkg -i yarn_0.24.1_all.deb
     ```  
-* For RHEL (7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)
+* For RHEL and SLES
     ```
-	cd <source_root>
+	cd /<source_root>/
 	wget https://yarnpkg.com/latest.tar.gz
 	tar zvxf latest.tar.gz
-	export PATH=$PATH:<source_root>/dist/bin
+	export PATH=$PATH:/<source_root>/dist/bin
     ```
 
 ### Step 2 : Build and Install Apache Zeppelin
@@ -76,10 +76,10 @@ _**General Notes:**_
   ```
 git clone https://github.com/apache/zeppelin.git
 cd zeppelin/
-git checkout v0.7.1
+git checkout v0.7.3
   ```
     
-#### 2.2) Edit `<source_root>/zeppelin/zeppelin-web/pom.xml`
+#### 2.2) Edit `/<source_root>/zeppelin/zeppelin-web/pom.xml`
 
 ```diff
 @@ -44,7 +44,7 @@
@@ -111,7 +111,7 @@ mvn clean package
 
 * _Individual test case can be executed  by running command `mvn clean test` in the respective modules_
 
-* _Test case failures in modules `Zengine `, `Spark` , `python Interpreter `, `web Application` can be ignored as they are seen on x86 system as well_
+* _Test case failures in modules `Zengine `, `Spark` , `python Interpreter `, `web Application`, `server` can be ignored as they are seen on x86 system as well_
 
 * _Test case failures in modules `Cassandra` passed on increasing server wait time in Achilles source code_
 
@@ -126,3 +126,5 @@ mvn clean package
   
 ### References
 * https://zeppelin.apache.org/
+
+
