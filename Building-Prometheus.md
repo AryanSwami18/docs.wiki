@@ -2,13 +2,12 @@
 
 Below versions of Prometheus are available in respective distributions at the time of creation of these build instructions:   
 
-* Ubuntu 17.04 has `1.5.2`
 * Ubuntu 17.10 has `1.7.1`
 
-The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.0.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.1.0 on Linux on IBM Z for the following distributions:
 *	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)   
 *	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
-*	Ubuntu (16.04, 17.04, 17.10)  
+*	Ubuntu (16.04, 17.10)  
 
 
 _**General Notes:**_   
@@ -31,19 +30,15 @@ _**General Notes:**_
         
         sudo zypper install -y make cmake gcc gcc-c++ wget tar git    
 
-* Ubuntu (16.04, 17.04, 17.10)   
+* Ubuntu (16.04, 17.10)   
 
-        sudo apt-get install -y make cmake gcc g++ wget tar git  
+        sudo apt-get install -y make cmake gcc g++ wget tar git curl
 
 #### 1.2) Other dependencies  
 * Go
    
-   * RHEL (7.1, 7.2, 7.3 ,7.4)
-      ```shell
-        sudo yum install -y golang
-      ```
-   * RHEL 6.9, SLES
-
+   * RHEL and SLES
+      
       * Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
      
    * Ubuntu 
@@ -55,8 +50,7 @@ _**General Notes:**_
     
    ```shell
       export GOPATH=/<source_root>/
-      export PATH=$PATH:$GOPATH/bin:$HOME/go/bin         ### for RHEL6.9 & SLES only
-      export PATH=$PATH:$GOPATH/bin                      ### for RHEL 7.1, 7.2, 7.3, 7.4 only
+      export PATH=$PATH:$GOPATH/bin                      ### for RHEL and SLES only
       export PATH=$PATH:$GOPATH/bin:/usr/lib/go-1.9/bin  ### for Ubuntu only 
    ```
 ## Step 2: Download, build and configure
@@ -68,7 +62,7 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/prometheus
       git clone https://github.com/prometheus/prometheus.git
       cd prometheus
-      git checkout v2.0.0
+      git checkout v2.1.0
       make build   
    ```	
 #### 2.2) Run tests (Optional)
@@ -119,4 +113,4 @@ scrape_configs:
 
 ### References
 * https://prometheus.io/docs/introduction/getting_started/
-* https://github.com/prometheus/prometheus/tree/v2.0.0
+* https://github.com/prometheus/prometheus/tree/v2.1.0
