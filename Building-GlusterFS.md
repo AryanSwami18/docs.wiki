@@ -2,12 +2,12 @@
 
 Below versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 - `3.7.6`
-* Ubuntu 17.04 - `3.8.7`
 * Ubuntu 17.10 - `3.11.2`
 
 The instructions provided below specify the steps to build GlusterFS 3.12.3 on Linux on IBM Z for following distributions:
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* Ubuntu (16.04, 17.04, 17.10)
+* RHEL (7.3, 7.4)
+* SLES (12-SP2, 12-SP3)
+* Ubuntu (16.04, 17.10)
 
 ### _**General Note:**_
 * _When following the steps below please use a super user unless otherwise specified_
@@ -17,12 +17,24 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
 
 ### Step 1: Install the dependencies
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```bash
   yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc bc
   ```
-  
-  * Building URCU
+
+* SLES (12-SP2, 12-SP3)
+  ```bash
+  zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel libxml2-devel sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools
+  ```
+
+* Ubuntu (16.04, 17.10)
+  ```bash
+  apt-get update
+  apt-get install make automake autoconf libtool flex bison pkg-config libssl-dev libxml2-dev python-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev wget tar dbench git xfsprogs attr nfs-common yajl-tools sqlite3 libxml2-utils thin-provisioning-tools bc
+  ```
+
+* Install other dependencies 
+  * Building URCU (**ONLY for RHEL and SLES**)
     ```bash
 	cd /<source_root>/
     git clone git://git.liburcu.org/userspace-rcu.git
@@ -34,7 +46,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
     ldconfig
     ```
 
-  * Building thin-provisioning-tools
+  * Building thin-provisioning-tools (**ONLY for RHEL**)
     ```bash
     cd /<source_root>/
     git clone https://github.com/jthornber/thin-provisioning-tools
@@ -44,12 +56,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
     make
     make install
     ```
-
-* Ubuntu (16.04, 17.04, 17.10)
-  ```bash
-  apt-get update
-  apt-get install make automake autoconf libtool flex bison pkg-config libssl-dev libxml2-dev python-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev wget tar dbench git xfsprogs attr nfs-common yajl-tools sqlite3 libxml2-utils thin-provisioning-tools bc
-  ```
+	
 
 ### Step 2: Download , Configure and Build GlusterFS
 * Download and configure source
@@ -59,7 +66,8 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   cd glusterfs
   git checkout v3.12.3
   ./autogen.sh
-  ./configure --enable-gnfs
+  ./configure --enable-gnfs			# for RHEL and Ubuntu
+  ./configure --enable-gnfs --disable-events	# for SLES
   ```
 
 * Update `rculist-extra.h` (**Only for RHEL**)
@@ -82,7 +90,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
 
 ### Step 3: Run the test cases (optional)
 
-* Building dbench (**Only for RHEL**)
+* Building DBENCH (**Only for RHEL and SLES**)
     ```bash
     cd /<source_root>/
     git clone https://github.com/sahlberg/dbench
@@ -93,13 +101,32 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
     make install
     ```
 
+* Building yajl (**Only for SLES**)
+  ```bash
+  cd /<source_root>/
+  git clone https://github.com/lloyd/yajl
+  cd yajl
+  git checkout 2.1.0
+  mkdir build
+  cd build/
+  cmake ..
+  make
+  export PATH=$PATH:$PWD/yajl-2.1.0/bin
+  ```
+
 * Run the test cases
   ```bash
   cd /<source_root>/glusterfs
   ./run-tests.sh
   ```
 
-_**Note:** Additional information on GlusterFS test can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
+_**Note:**_
+* _If you want to use the kernel NFS server or client on a Gluster storage server, make sure to disable the Gluster NFS server:_
+  ```bash
+  gluster volume set <VOLUME> nfs.disable true
+  ```
+
+* _Additional information on GlusterFS test can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
 
 ### Step 4: Run the GlusterFS Daemon (Optional)
 ```bash
