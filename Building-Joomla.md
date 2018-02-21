@@ -24,7 +24,7 @@ _**General Notes:**_
 
 * SLES 11 SP4
   ```
-  sudo zypper install apache2 apache2-devel tar wget gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip net-tools
+  sudo zypper install apache2 apache2-devel tar wget gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip net-tools libmcrypt libmcrypt-devel
   ```
 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
@@ -44,11 +44,10 @@ _**General Notes:**_
   ```  
   
 
-#### 1.2) Build and Install libmcrypt (For RHEL and SLES)
+#### 1.2) Build and Install libmcrypt (For RHEL and SLES (12, 12 SP1, 12 SP2, 12 SP3))
   ```bash
   cd /<source_root>/
-  wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz --no-check-certificate #(For SLES 11-SP4 only)
-  wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz                        #(For RHEL and SLES (12, 12 SP1, 12 SP2, 12 SP3))
+  wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz                        
   tar -xvzf libmcrypt-2.5.8.tar.gz
   cd libmcrypt-2.5.8
   ./configure
