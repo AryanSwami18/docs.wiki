@@ -160,7 +160,7 @@ git checkout tags/mysql-5.7.21
 * SLES 11 SP4
 
   ```shell
-  wget http://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz
+  wget https://superb-sea2.dl.sourceforge.net/project/boost/boost/1.59.0/boost_1_59_0.tar.gz
   tar xzf boost_1_59_0.tar.gz
   cmake -DCMAKE_C_COMPILER=/usr/bin/cc -DCMAKE_CXX_COMPILER=/usr/bin/g++ -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
   gmake
