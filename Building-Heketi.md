@@ -4,7 +4,8 @@ Below versions of Heketi are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 5.0.1 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.1, 7.2, 7.3, 7.4)  
+*	RHEL (7.3, 7.4)  
+*   SLES (12 SP2, 12 SP3)
 *	Ubuntu (16.04, 17.10)  
 
 
@@ -16,29 +17,34 @@ _**General Notes:**_
 
 1. Install the build dependencies
 
-    * RHEL (7.1, 7.2, 7.3, 7.4) 
+    * RHEL (7.3, 7.4) 
     ```shell
         sudo yum install git wget gcc make
     ```
     
-   Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+    * SLES (12 SP2, 12 SP3)
+    ```shell
+        sudo zypper install git wget gcc make tar
+    ```
     
-
     * Ubuntu (16.04, 17.10)
     ```shell
         sudo apt-get update
         sudo apt-get install git golang-1.9
         export PATH=/usr/lib/go-1.9/bin:$PATH
-
     ```
-
+    
+    * Install Go (RHEL/SLES)- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+    
   
-2. Set GOPATH 
+2. Set GOPATH and Install glide
    
     ```shell
     export GOPATH=/<source_root>/
     export PATH=$GOPATH/bin:$PATH
     mkdir $GOPATH/bin
+    wget https://glide.sh/get
+    sh get
 	```
     
 3. Build Heketi
@@ -47,10 +53,11 @@ _**General Notes:**_
     git clone https://github.com/heketi/heketi.git $GOPATH/src/github.com/heketi/heketi
     cd $GOPATH/src/github.com/heketi/heketi
     git checkout v5.0.1
-    curl https://glide.sh/get | sh
     make
     ```
+    
 4. Basic test cases (optional)
+
    ```shell
     cd $GOPATH/src/github.com/heketi/heketi
     make test
@@ -67,17 +74,12 @@ _**General Notes:**_
     
     This will bring up Heketi listening on port 8080.
  
-    Next, let's check the connection.
+    Next, Go to url `http://<HEKETI_SERVER_IP>:8080/hello`, Following should be displayed
 
-    ```shell
-    curl http://localhost:8080/hello
-    ```
-    
-    should display:
-    
     ```
     Hello from Heketi
     ```
+    
     You have successfully started heketi server and you can use the heketi api to access the service.
     
     _**Note:** To communicate with the Heketi service, you will need to either use a client library or directly communicate with the REST endpoints. Here heketi-cli is used. Check [document](https://github.com/heketi/heketi/blob/master/doc/api/api.md#overview) for more information_
