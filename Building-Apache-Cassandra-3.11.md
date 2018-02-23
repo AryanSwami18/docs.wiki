@@ -1,9 +1,9 @@
 # Building Apache Cassandra
 
 The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.1  on Linux on IBM Z for the following distributions:  
-*	RHEL (7.1, 7.2, 7.3, 7.4)  
-*	SLES (12 SP1, 12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.04, 17.10)  
+*	RHEL (7.3, 7.4)  
+*	SLES (12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 17.10)  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -12,17 +12,17 @@ _**General Notes:**_
 ## Step 1: Building and installing Apache Cassandra
 
 #### 1.1) Install dependencies
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```bash
   sudo yum install git which java-1.8.0-openjdk-devel.s390x gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
   ```
   
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```bash
   sudo zypper install git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo unzip python
   ```
 
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
   ```bash
   sudo apt-get update
   sudo apt-get install git tar g++ make automake autoconf libtool  wget patch libx11-dev libxt-dev openjdk-8-jre openjdk-8-jdk pkg-config texinfo locales-all unzip python
@@ -61,7 +61,31 @@ _**General Notes:**_
   cd /<source_root>/cassandra
   ant
   ``` 
-
+_**Note:** If JDK 8u161 breaks JMX integration then update '/<source_root>/cassandra/src/java/org/apache/cassandra/utils/JMXServerUtils.java` as shown below:_
+  ```diff
+  @@ -46,6 +46,7 @@ import org.slf4j.LoggerFactory;
+   import com.sun.jmx.remote.internal.RMIExporter;
+   import com.sun.jmx.remote.security.JMXPluggableAuthenticator;
+   import org.apache.cassandra.auth.jmx.AuthenticationProxy;
+  +import sun.misc.ObjectInputFilter;
+   import sun.rmi.registry.RegistryImpl;
+   import sun.rmi.server.UnicastServerRef2;
+  
+  @@ -308,10 +309,10 @@ public class JMXServerUtils
+           // to our custom Registry too.
+           private Remote connectorServer;
+  
+  -         public Remote exportObject(Remote obj, int port, RMIClientSocketFactory csf, RMIServerSocketFactory ssf)
+  +         public Remote exportObject(Remote obj, int port, RMIClientSocketFactory csf, RMIServerSocketFactory ssf, ObjectInputFilter filter)
+           throws RemoteException
+           {
+  -            Remote remote = new UnicastServerRef2(port, csf, ssf).exportObject(obj, null, true);
+  +            Remote remote = new UnicastServerRef2(port, csf, ssf, filter).exportObject(obj, null, true);
+               // Keep a reference to the first object exported, the JMXConnectorServer
+               if (connectorServer == null)
+                   connectorServer = remote;
+  ```
+  
 ## Step 2: Replace x86 specific jar files
 * Replace Snappy-Java
   ```bash
