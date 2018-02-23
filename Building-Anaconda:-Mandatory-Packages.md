@@ -4,15 +4,15 @@ You must build the following mandatory packages if you want to install other pac
 
 * [conda-build](https://github.com/conda/conda-build)    (2.1.16)
 * [OpenSSL](https://github.com/openssl/openssl)          (1.0.2l)
-* [Python](https://www.python.org/)                      (2.7.13, 3.5.3, 3.6.1)
+* [Python](https://www.python.org/)                      (2.7.13, 3.5.4, 3.6.2)
 * [readline](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) (6.2)
 * [SQLite](https://www.sqlite.org/)                      (3.13.0)
-* [zlib](https://zlib.net/)                              (1.2.8)
+* [zlib](https://zlib.net/)                              (1.2.11)
 * [tk](http://www.tcl.tk/)                               (8.5.18)
-* [xz](http://tukaani.org/xz/)                           (5.2.2)
+* [xz](http://tukaani.org/xz/)                           (5.2.3)
 * [pip](https://pypi.python.org/pypi/pip)                (9.0.1)
 * [wheel](https://pypi.python.org/pypi/wheel)            (0.29.0)
-* [setuptools](https://pypi.python.org/pypi/setuptools)  (27.2.0)
+* [setuptools](https://pypi.python.org/pypi/setuptools)  (36.4.0)
 * [NumPy](http://www.numpy.org/)                         (1.13.1)
 
 This page provides the steps to build mandatory packages on Linux on IBM Z for the following distribution:
@@ -32,8 +32,11 @@ _**Notes:**_
 ## 1. Installing the conda-build package
 
 Complete the following steps to install the conda-build package:
+1. Edit the `~/.condarc` file 
+   * To disable Update conda automatically : Add `auto_update_conda: False` to your .condarc file.
+   * To make conda use the old method and install the newest version of a package in any listed channel: Add `channel_priority: false` to your .condarc file.
 
-1. Edit the `link.py` file to disable a link error:
+2. Edit the `link.py` file to disable a link error:
    
    ```
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda/core/link.py
@@ -51,19 +54,19 @@ Complete the following steps to install the conda-build package:
                       "consider notifying the package maintainer", action, dist)
    ```
 
-2. Run the following command to install the conda-build package:
+3. Run the following command to install the conda-build package:
    
    ```
    conda install conda-build=2.1.16
    ```
 
-3. Run the following command to replace the Python binary file:
+4. Run the following command to replace the Python binary file:
    
    ```
    cp /<source_root>/Python-3.6.1/python /<source_root>/miniconda3/bin/python
    ```
 
-4. To verify that the conda-build package is installed, run the following commands to view its Help and version number:
+5. To verify that the conda-build package is installed, run the following commands to view its Help and version number:
    
    ```
    conda build -h
@@ -123,7 +126,12 @@ Complete the following steps to build and install the OpenSSL package:
    conda build .
    ```
 
-5. Run the following command to check whether OpenSSL is built and stored in the local channel:
+5. Run the following command to install OpenSSL to the Anaconda root environment:
+   
+   ```
+   conda install openssl
+   ```
+6. Run the following command to check whether OpenSSL is built and stored in the local channel:
    
    ```
    $ conda search openssl
@@ -133,13 +141,6 @@ Complete the following steps to build and install the OpenSSL package:
                              *  1.0.2l                        0  file://root/miniconda3/conda-bld
    ...
    ```
-
-6. Run the following command to install OpenSSL to the Anaconda root environment:
-   
-   ```
-   conda install openssl
-   ```
-
 7. Run and test the OpenSSL installation:
    
    ```
@@ -149,11 +150,6 @@ Complete the following steps to build and install the OpenSSL package:
    OpenSSL 1.0.2l  25 May 2017
    $ openssl
    OpenSSL>
-   ```
-
-8. Install OpenSSL just built
-   ```
-   conda install openssl
    ```
 
 ## 3. Building the readline, sqlite, xz, and zlib packages
@@ -203,32 +199,41 @@ Complete the following steps to build the readline, sqlite, xz, and zlib package
    vim zlib/meta.yaml
    ```
    ```diff
-   @@ -4,8 +4,7 @@ package:
-
+   @@ -1,11 +1,10 @@
+    package:
+      name: zlib
+   -  version: 1.2.8
+   +  version: 1.2.11
+   
     source:
-      fn: zlib-1.2.8.tar.gz
+   -  fn: zlib-1.2.8.tar.gz
    -  url: http://zlib.net/zlib-1.2.8.tar.gz
    -  md5: 44d667c142d7cda120332623eab69f40
-   +  url: https://zlib.net/fossils/zlib-1.2.8.tar.gz
-
+   +  fn: zlib-1.2.11.tar.gz
+   +  url: https://zlib.net/fossils/zlib-1.2.11.tar.gz
+   
     build:
       number: 1
    ```
 
 4. Edit the `xz/meta.yaml` file:
+
+   ```
+   vim xz/meta.yaml
+   ```
    ```diff
    @@ -1,11 +1,10 @@
     package:
       name: xz
    -  version: 5.0.8
-   +  version: 5.2.2
+   +  version: 5.2.3
 
     source:
    -  fn:  xz-5.0.8.tar.bz2
    -  url: http://tukaani.org/xz/xz-5.0.8.tar.bz2
    -  md5: 98c1a916a37a0e5f1e6ad060b3376e90
-   +  fn:  xz-5.2.2.tar.bz2
-   +  url: http://tukaani.org/xz/xz-5.2.2.tar.bz2
+   +  fn:  xz-5.2.3.tar.bz2
+   +  url: http://tukaani.org/xz/xz-5.2.3.tar.bz2
 
     about:
       home: http://tukaani.org/xz/
@@ -267,10 +272,10 @@ Complete the following steps to build the readline, sqlite, xz, and zlib package
 
 5. Install the packages just built
    ```
-   conda install readline
-   conda install sqlite
-   conda install xz
-   conda install zlib
+   conda install readline=6.2
+   conda install sqlite=3.13.0
+   conda install xz=5.2.3
+   conda install zlib=1.2.11
    ```
 
 ## 4. Building the tk package
@@ -323,7 +328,7 @@ Complete the following steps to build the tk package:
 
 4. Install tk just built
    ```
-   conda install tk
+   conda install tk=8.5.18
    ```
 
 ## 5. Building the system package
@@ -360,7 +365,7 @@ Complete the following steps to build the system package:
 
 3. Install system just built
    ```
-   conda install system
+   conda install system=5.8
    ```
 
 ## 6. Building and installing the Python 3.6 package
@@ -381,7 +386,7 @@ Complete the following steps to create the Python 3.6 recipe:
 
 4. Edit `meta.yaml` file:
 
-   **Note:** These instructions use Python version 3.6.1 as an example.
+   **Note:** These instructions use Python version 3.6.2 as an example.
    
    ```
    vim python-3.6/meta.yaml
@@ -391,14 +396,14 @@ Complete the following steps to create the Python 3.6 recipe:
    package:
      name: python
    -  version: 3.5.0b4
-   +  version: 3.6.1
+   +  version: 3.6.2
    
    source:
    -  fn: Python-3.5.0b4.tar.xz
    -  url: https://www.python.org/ftp/python/3.5.0/Python-3.5.0b4.tar.xz
    -  md5: 17a44df9ec94cfb00cad7c57256d4208
-   +  fn: Python-3.6.1.tar.xz
-   +  url: https://www.python.org/ftp/python/3.6.1/Python-3.6.1.tar.xz
+   +  fn: Python-3.6.2.tar.xz
+   +  url: https://www.python.org/ftp/python/3.6.2/Python-3.6.2.tar.xz
 
    build:
      no_link: bin/python
@@ -490,7 +495,7 @@ Complete the following steps to create the Python 3.6 recipe:
    **Note:** Regardless of the Python version that you want to use in the virtual environments, you must install Python 3.6 in the Anaconda root environment as Miniconda 3 depends on Python 3.6.
    
    ```
-   conda install python=3.6
+   conda install python=3.6.2
    ```
 
 8. Run and test Python 3.6 in the root environment.
@@ -499,7 +504,7 @@ Complete the following steps to create the Python 3.6 recipe:
    $ which python
    /<source_root>/miniconda3/bin/python
    $ python
-   Python 3.6.1 (default, Jun 29 2017, 15:14:58)
+   Python 3.6.2 (default, Feb 21 2018, 07:09:33)
    [GCC 5.4.0 20160609] on linux
    Type "help", "copyright", "credits" or "license" for more information.
    >>>
@@ -527,7 +532,7 @@ Complete the following steps to test Python in the virtual environments:
    (<python-3.6_env>) $ which python
    /<source_root>/miniconda3/envs/<python-3.6_env>/bin/python
    (<python-3.6_env>) $ python
-   Python 3.6.1 (default, Jun 29 2017, 14:54:00)
+   Python 3.6.2 (default, Feb 21 2018, 07:09:33)
    [GCC 5.4.0 20160609] on linux2
    Type "help", "copyright", "credits" or "license" for more information.
    >>>
@@ -567,21 +572,21 @@ Complete the following steps to build and install the setuptools package:
    ```
    conda create -n temp_env python=3.6
    source activate temp_env
-   conda install setuptools=27.2.0
+   conda install setuptools=36.4.0
    source deactivate
    ```
  
 2. Run the following command to copy the package to a local repository, and update the repository index:
    
    ```
-   cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py36_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
+   cp /<source_root>/miniconda3/pkgs/setuptools-36.4.0-py36_1.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
  
 3. Run the following command to install the setuptools package in the Anaconda root environment:
    
    ```
-   conda install setuptools
+   conda install setuptools=36.4.0
    ```
    
 #### 6.2.2 Building and installing the pip package and its dependencies for Python 3.6
@@ -598,16 +603,67 @@ Complete the following steps to build and install the pip package and its depend
 2. Run the following commands to build the other dependencies:
    
    ```
+   conda skeleton pypi pbr
    conda skeleton pypi scripttest
    conda skeleton pypi mock
    conda skeleton pypi pretend
-   conda build scripttest mock pretent --python 3.6
+   ```
+   Edit `pbr/meta.yaml`
+   ```
+   vim pbr/meta.yaml
+   ```
+   ```diff
+   @@ -42,7 +42,7 @@ test:
+        - pbr
+        - pbr.cmd
+        - pbr.hooks
+   -    - pbr.tests
+   +    # - pbr.tests
+
+      commands:
+        # You can put test commands to be run here.  Use this to test that the
+   @@ -54,19 +54,6 @@ test:
+      # at test time.
+
+      requires:
+   -    - coverage !=4.4,>=4.0
+   -    - fixtures >=3.0.0
+   -    - hacking !=0.13.0,<0.14,>=0.12.0
+   -    - mock >=2.0
+   -    - oslosphinx >=4.7.0
+   -    - python-subunit >=0.0.18
+   -    - six >=1.9.0
+   -    - sphinx !=1.6.1,>=1.5.1
+   -    - testrepository >=0.0.18
+   -    - testresources >=0.2.4
+   -    - testscenarios >=0.4
+   -    - testtools >=1.4.0
+   -    - virtualenv >=13.1.0
+        # Put any additional test requirements here.  For example
+        # - nose
    ```
 
+   Edit `mock/meta.yaml`
+   ```
+   vim mock/meta.yaml
+   ```
+   ```diff
+   @@ -30,6 +30,7 @@ requirements:
+      build:
+        - python
+        - setuptools
+   +    - pbr
+
+      run:
+        - python
+   ```
+   ```
+   conda build pbr scripttest mock pretend --python 3.6
+   ```
 3. Run the following commands to create and modify the recipe:
    
    ```
-   conda skeleton pypi pip
+   conda skeleton pypi pip --version 9.0.1
    vim pip/meta.yaml
    ```
    ```diff
@@ -647,7 +703,7 @@ Complete the following steps to build and install the pip package and its depend
 6. Run the following command to install the pip package in the Anaconda root environment:
    
    ```
-   conda install pip
+   conda install pip=9.0.1
    ```
 
 #### 6.2.3 Building and installing the NumPy package for Python 3.6
@@ -677,7 +733,7 @@ Complete the following steps to build and install the NumPy package:
 2. Run the following command to create the recipe:
    
    ```
-   conda skeleton pypi numpy --version 1.13.0
+   conda skeleton pypi numpy --version 1.13.1
    ```
 
 3. Edit the `meta.yaml` file:
@@ -726,7 +782,7 @@ Complete the following steps to build and install the NumPy package:
 6. Run the following command to install the NumPy package in the Anaconda root environment:
    
    ```
-   conda install numpy
+   conda install numpy=1.13.1
    ```
 
 7. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
@@ -753,7 +809,7 @@ Complete the following steps to create the Python 3.5 recipe:
 
 4. Create a `meta.yaml` file, and add some tests to it:
    
-   **Note:** These instructions use Python version 3.5.3 as an example.
+   **Note:** These instructions use Python version 3.5.4 as an example.
    
    ```
    vim python-3.5/meta.yaml
@@ -763,14 +819,14 @@ Complete the following steps to create the Python 3.5 recipe:
    package:
      name: python
    -  version: 3.5.0b4
-   +  version: 3.5.3
+   +  version: 3.5.4
    
    source:
    -  fn: Python-3.5.0b4.tar.xz
    -  url: https://www.python.org/ftp/python/3.5.0/Python-3.5.0b4.tar.xz
    -  md5: 17a44df9ec94cfb00cad7c57256d4208
-   +  fn: Python-3.5.3.tar.xz
-   +  url: https://www.python.org/ftp/python/3.5.3/Python-3.5.3.tar.xz
+   +  fn: Python-3.5.4.tar.xz
+   +  url: https://www.python.org/ftp/python/3.5.4/Python-3.5.4.tar.xz
    
    build:
       no_link: bin/python
@@ -876,7 +932,7 @@ Complete the following steps to test Python 3.5 in virtual environments:
    (<python-3.5_env>) $ which python
    /<source_root>/miniconda3/envs/<python-3.5_env>/bin/python
    (<python-3.5_env>) $ python
-   Python 3.5.3 (default, Jun 29 2017, 14:54:00)
+   Python 3.5.4 (default, Feb 21 2018, 09:13:48)
    [GCC 5.4.0 20160609] on linux2
    Type "help", "copyright", "credits" or "license" for more information.
    >>>
@@ -916,22 +972,17 @@ Complete the following steps to build and install the setuptools package:
    ```
    conda create -n temp_env python=3.5
    source activate temp_env
-   conda install setuptools=27.2.0
+   conda install setuptools=36.4.0
    source deactivate
    ```
 
 2. Run the following command to copy the package to a local repository, and update the repository index:
    
    ```
-   cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py35_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
+   cp /<source_root>/miniconda3/pkgs/setuptools-36.4.0-py35_1.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
 
-3. Run the following command to install the setuptools package in the Anaconda root environment:
-   
-   ```
-   conda install setuptools
-   ```
 
 #### 7.2.2  Building and installing the pip package and its dependencies for Python 3.5
 
@@ -940,23 +991,76 @@ Complete the following steps to build and install the pip package and its depend
 1. Run the following commands to build the wheel package:
    
    ```
-   conda skeleton pypi --python-version 3.5 wheel
+   conda skeleton pypi --python-version 3.5 wheel --version 0.29.0
    conda build wheel --python 3.5
    ```
 
 2. Run the following commands to build other dependencies:
    
    ```
+   conda skeleton pypi --python-version 3.5 pbr
    conda skeleton pypi --python-version 3.5 scripttest
    conda skeleton pypi --python-version 3.5 mock
    conda skeleton pypi --python-version 3.5 pretend
-   conda build scripttest mock pretent --python 3.5
+   ```
+   Edit `pbr/meta.yaml`
+   ```
+   vim pbr/meta.yaml
+   ```
+   ```diff
+   @@ -42,7 +42,7 @@ test:
+        - pbr
+        - pbr.cmd
+        - pbr.hooks
+   -    - pbr.tests
+   +    # - pbr.tests
+
+      commands:
+        # You can put test commands to be run here.  Use this to test that the
+   @@ -54,19 +54,6 @@ test:
+      # at test time.
+
+      requires:
+   -    - coverage !=4.4,>=4.0
+   -    - fixtures >=3.0.0
+   -    - hacking !=0.13.0,<0.14,>=0.12.0
+   -    - mock >=2.0
+   -    - oslosphinx >=4.7.0
+   -    - python-subunit >=0.0.18
+   -    - six >=1.9.0
+   -    - sphinx !=1.6.1,>=1.5.1
+   -    - testrepository >=0.0.18
+   -    - testresources >=0.2.4
+   -    - testscenarios >=0.4
+   -    - testtools >=1.4.0
+   -    - virtualenv >=13.1.0
+        # Put any additional test requirements here.  For example
+        # - nose
+   ```
+
+   Edit `mock/meta.yaml`
+   ```
+   vim mock/meta.yaml
+   ```
+   ```diff
+   @@ -30,6 +30,7 @@ requirements:
+      build:
+        - python
+        - setuptools
+   +    - pbr
+
+      run:
+        - python
+   ```
+
+   ```
+   conda build pbr scripttest mock pretend --python 3.5
    ```
 
 3. Run the following commands to create and modify the recipe:
    
    ```
-   conda skeleton pypi pip
+   conda skeleton pypi --python-version 3.5 pip --version 9.0.1
    vim pip/meta.yaml
    ```
    ```diff
@@ -1020,7 +1124,7 @@ Complete the following steps to build and install the NumPy package:
 2. Run the following command to create the recipe:
    
    ```
-   conda skeleton pypi numpy --version 1.13.0 --python-version 3.5
+   conda skeleton pypi numpy --version 1.13.1 --python-version 3.5
    ```
 
 3. Edit the `meta.yaml` file:
@@ -1219,22 +1323,17 @@ Complete the following steps to build and install the setuptools package:
    ```
    conda create -n temp_env python=2.7
    source activate temp_env
-   conda install setuptools=27.2.0
+   conda install setuptools=36.4.0
    source deactivate
    ```
 
 2. Run the following command to copy the package to a local repository, and update the repository index:
    
    ```
-   cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py27_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
+   cp /<source_root>/miniconda3/pkgs/setuptools-36.4.0-py27_1.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
 
-3. Run the following command to install the setuptools package in the Anaconda root environment:
-   
-   ```
-   conda install setuptools
-   ```
 
 #### 8.2.2  Building and installing the pip package and its dependencies for Python 2.7
 
@@ -1243,7 +1342,7 @@ Complete the following steps to build and install the pip package and its depend
 1. Run the following commands to build the wheel package:
    
    ```
-   conda skeleton pypi --python-version 2.7 wheel
+   conda skeleton pypi --python-version 2.7 wheel --version 0.29.0
    conda build wheel --python 2.7
    ```
 
@@ -1261,7 +1360,7 @@ Complete the following steps to build and install the pip package and its depend
    vim pbr/meta.yaml
    ```
    ```diff
-      @@ -42,7 +42,7 @@ test:
+   @@ -42,7 +42,7 @@ test:
         - pbr
         - pbr.cmd
         - pbr.hooks
@@ -1312,50 +1411,46 @@ Complete the following steps to build and install the pip package and its depend
    conda build mock --python 2.7
    conda build pretend --python 2.7
    ```
-
-3. Edit `build.py` to remove pip from being installed as a requirement of Python
+3. Run the following commands to create and modify the recipe:
    
    ```
-   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/build.py
+   conda skeleton pypi --python-version 2.7 pip --version 9.0.1
+   vim pip/meta.yaml
    ```
    ```diff
-   @@ -676,6 +676,7 @@ def create_env(prefix, specs, config, clear_cache=True, retry=0):
-                            if config.disable_pip:
-                                actions['LINK'] = [spec for spec in actions['LINK'] if not spec.startswith('pip-')]  # noqa
-                                actions['LINK'] = [spec for spec in actions['LINK'] if not spec.startswith('setuptools-')]  # noqa
-   +                        actions['LINK'] = [x for x in actions['LINK'] if x.name != 'pip']
-                            display_actions(actions, index)
-                            if utils.on_win:
-                                for k, v in os.environ.items():
+   @@ -12,7 +12,7 @@ source:
+   
+    build:
+      # noarch: python
+   -  # preserve_egg_dir: True
+   +  preserve_egg_dir: True
+      entry_points:
+        # Put any entry points (scripts to be generated automatically) here. The
+        # syntax is module:function.  For example
    ```
 
-3. Run the following commands to build the pip package:
+4. Edit the `meta.yaml` file to add the wheel package to requirements:
    
    ```
-   conda skeleton pypi pip --python-version 2.7
-   conda build pip --python 2.7 --no-test
-   ```
-
-4. Edit `build.sh` again to undo the changes
-   ```
-   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/build.py
+   vim pip/meta.yaml
    ```
    ```diff
-   @@ -676,6 +676,7 @@ def create_env(prefix, specs, config, clear_cache=True, retry=0):
-                            if config.disable_pip:
-                                actions['LINK'] = [spec for spec in actions['LINK'] if not spec.startswith('pip-')]  # noqa
-                                actions['LINK'] = [spec for spec in actions['LINK'] if not spec.startswith('setuptools-')]  # noqa
-   -                        actions['LINK'] = [x for x in actions['LINK'] if x.name != 'pip']
-                            display_actions(actions, index)
-                            if utils.on_win:
-                                for k, v in os.environ.items():
+   @@ -36,6 +36,7 @@ requirements:
+     
+      run:
+        - python
+   +    - wheel
+   
+   test:
+     # Python imports
    ```
 
-5. Run the following command to test the build:
+5. Run the following command to build the pip package:
+   
+   ```
+   conda build pip --python 2.7
+   ```
 
-   ```
-   conda build pip --python 2.7 -t
-   ```
 
 #### 8.2.3 Building and installing the NumPy package for Python 2.7
 
@@ -1384,7 +1479,7 @@ Complete the following steps to build and install the NumPy package:
 2. Run the following command to create the recipe:
    
    ```
-   conda skeleton pypi numpy --version 1.13.0 --python-version 2.7
+   conda skeleton pypi numpy --version 1.13.1 --python-version 2.7
    ```
 
 3. Edit the `meta.yaml` file:
@@ -1444,7 +1539,7 @@ To test the Anaconda functionalities, all the management functions must be avail
 
 Complete the following steps to test the Anaconda functionality:
 
-1. Run the following command to verify the version number of the conda that is installed. Conda should update itself during the operations above, and thus the latest conda version should appear.
+1. Run the following command to verify the version number of the conda that is installed. 
    
    ```
    $ conda --version
@@ -1456,7 +1551,7 @@ Complete the following steps to test the Anaconda functionality:
    $ conda create -n <p36_env> python=3.6
    $ source activate <p36_env>
    (<p36_env>) $ python --version
-   Python 3.6.1
+   Python 3.6.2
    (<p36_env>) $ conda install nltk
    (<p36_env>) $ conda list
    # packages in environment at /<source_root>/miniconda3/envs/<p36_env>:
@@ -1464,7 +1559,7 @@ Complete the following steps to test the Anaconda functionality:
    nltk                      3.2.4                    py36_0
    openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
    pip                       9.0.1                    py36_0    file://<source_root>/miniconda3/conda-bld
-   python                    3.6.1                         0    file://<source_root>/miniconda3/conda-bld
+   python                    3.6.2                         0    file://<source_root>/miniconda3/conda-bld
    ...
    (<p36_env>) $ conda remove nltk
    (<p36_env>) $ conda list
@@ -1472,7 +1567,7 @@ Complete the following steps to test the Anaconda functionality:
    #
    openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
    pip                       9.0.1                    py36_0    file://<source_root>/miniconda3/conda-bld
-   python                    3.6.1                         0    file://<source_root>/miniconda3/conda-bld
+   python                    3.6.2                         0    file://<source_root>/miniconda3/conda-bld
    ...
    (<p36_env>) $ source deactivate
    ```
@@ -1483,7 +1578,7 @@ Complete the following steps to test the Anaconda functionality:
     $ conda create -n <p35_env> python=3.5
     $ source activate <p35_env>
     (<p35_env>) $ python --version
-    Python 3.5.3
+    Python 3.5.4
     (<p35_env>) $ conda install nltk
     (<p35_env>) $ conda list
     # packages in environment at /<source_root>/miniconda3/envs/<p36_env>:
@@ -1491,7 +1586,7 @@ Complete the following steps to test the Anaconda functionality:
     nltk                      3.2.4                    py35_0
     openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
     pip                       9.0.1                    py35_0    file://<source_root>/miniconda3/conda-bld
-    python                    3.5.3                         0    file://<source_root>/miniconda3/conda-bld
+    python                    3.5.4                         0    file://<source_root>/miniconda3/conda-bld
     ...
     (<p35_env>) $ conda remove nltk
     (<p35_env>) $ conda list
@@ -1499,7 +1594,7 @@ Complete the following steps to test the Anaconda functionality:
     #
     openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
     pip                       9.0.1                    py35_0    file://<source_root>/miniconda3/conda-bld
-    python                    3.5.3                         0    file://<source_root>/miniconda3/conda-bld
+    python                    3.5.4                         0    file://<source_root>/miniconda3/conda-bld
     ...
     (<p35_env>) $ source deactivate
     ```
