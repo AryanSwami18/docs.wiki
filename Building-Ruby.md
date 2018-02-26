@@ -64,7 +64,7 @@ _**General Notes:**_
    ./contrib/download_prerequisites
    mkdir /<source_root>/gccbuild
    cd /<source_root>/gccbuild
-   ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable multilib
+   ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-multilib
    make all
    sudo make install
    export PATH=/opt/gcc/bin:$PATH
