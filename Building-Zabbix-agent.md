@@ -45,7 +45,7 @@ _**General Notes:**_
 
     ```shell
      cd /<source_root>/
-     wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.4.6/zabbix-3.4.6.tar.gz/download -O zabbix-3.4.6.tar.gz
+     wget https://superb-dca2.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/3.4.6/zabbix-3.4.6.tar.gz
 	 tar -xvf zabbix-3.4.6.tar.gz
     ```
 
