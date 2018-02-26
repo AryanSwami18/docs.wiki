@@ -75,6 +75,7 @@ git checkout cassandra-2.2.5
     cd /<source_root>/
     git clone https://github.com/java-native-access/jna.git
     cd jna
+    git checkout 4.0
     ant
     cp /<source_root>/jna/build/jna.jar /<source_root>/cassandra/lib/jna.jar
     rm /<source_root>/cassandra/lib/jna-4.0.0.jar
