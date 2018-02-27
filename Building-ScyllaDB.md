@@ -7,6 +7,7 @@ ScyllaDB is a high performance distributed NoSQL database. For more information 
 ScyllaDB has been successfully built on the following Linux distributions:
 
 * RHEL (7.4)
+* Ubuntu (16.04)
 
 Ensure that the kernel you are using is the latest available.
 
@@ -27,7 +28,18 @@ The following instructions assume the `root` user. The command `sudo -i` can be 
 yum install ant java-1.8.0-openjdk-devel python-devel gnutls-devel libaio-devel systemtap-sdt-devel \
             lksctp-tools-devel xfsprogs-devel snappy-devel libyaml-devel maven cmake openssl-devel  \
             perl-devel c-ares libevent-devel libyaml-devel gmp-devel mpfr-devel libmpcdec xz-devel  \
-            automake gcc git make texinfo
+            automake gcc git make texinfo wget unzip gcc-c++ libtool tar bzip2
+```
+
+* Ubuntu (16.04):
+
+```bash
+apt-get update
+apt-get -y install ant openjdk-8-jdk python libgnutls-dev systemtap-sdt-dev lksctp-tools xfsprogs snappy \
+				libyaml-dev maven cmake openssl perl libc-ares-dev libevent-dev libmpfr-dev libmpcdec-dev \
+				xz-utils automake gcc git make texinfo wget unzip libtool libssl-dev curl libsystemd-dev \
+				libhwloc-dev libaio-dev libsctp-dev libsnappy-dev libpciaccess-dev libxml2-dev xfslibs-dev \
+				libgnutls28-dev libiconv-hook-dev mpi-default-dev libbz2-dev python-dev libxslt-dev
 ```
 
 ### 1.2) Install Python 3
@@ -212,10 +224,18 @@ sed -i 's/BOOST_LOCKFREE_CACHELINE_BYTES 64/BOOST_LOCKFREE_CACHELINE_BYTES 256/g
 ```
 
 Once the patches have been applied we can continue with the build.
+* RHEL (7.4):
 
 ```bash
 ./bootstrap.sh
 ./b2 toolset=gcc variant=release link=static runtime-link=static threading=multi cxxflags="-g -std=c++11" --prefix=/usr/local/ install
+```
+
+* Ubuntu (16.04):
+
+```bash
+./bootstrap.sh
+./b2 toolset=gcc variant=release link=static threading=multi cxxflags="-g -std=c++11" --prefix=/usr/local/ install
 ```
 
 ### 1.12) Install Thrift 0.9.3
@@ -307,6 +327,7 @@ The following commands will build a release binary targeting z13 and newer machi
 
 ```bash
 cd /<source_root>/scylla
+export LD_LIBRARY_PATH=/opt/gcc-7.2.0/lib64:/usr/local/lib:"$LD_LIBRARY_PATH"
 ./configure.py --mode=release --target=z13  --cflags='-fsigned-char' --debuginfo 1 --static-boost --static-thrift
 ninja -j 8
 ```
