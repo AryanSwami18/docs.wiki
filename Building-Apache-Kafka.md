@@ -1,10 +1,10 @@
 # Building Apache Kafka
 
-The instructions provided below specify the steps to build Apache Kafka 0.11.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Kafka 1.0.0 on Linux on IBM Z for following distributions:
 
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
-*	Ubuntu (16.04, 16.10, 17.04) 
+*	RHEL (6.9, 7.3, 7.4)  
+*	SLES (11 SP4, 12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 17.10) 
 
 
 _**General Notes:**_  
@@ -25,7 +25,7 @@ _**General Notes:**_
 
     
 	
-  * RHEL (7.1, 7.2, 7.3, 7.4)
+  * RHEL (7.3, 7.4)
 	
      With IBM SDK
       
@@ -48,18 +48,8 @@ _**General Notes:**_
       Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
    
      
-  * SLES 12
-    
-     With IBM SDK
       
-        sudo zypper install git wget unzip 
-     
-     Install IBM Java 8
-	
-      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.	
-
-    
-  * SLES (12 SP1, 12 SP2)
+  * SLES (12 SP2, 12 SP3)
     
      With IBM SDK
       
@@ -71,7 +61,7 @@ _**General Notes:**_
          sudo zypper install git wget unzip java-1_8_0-openjdk-devel
       
 
-  * Ubuntu (16.04, 16.10, 17.04)
+  * Ubuntu (16.04, 17.10)
     
      With IBM SDK
 	
@@ -95,8 +85,8 @@ _**General Notes:**_
 
   
     cd /<source_root>/
-    wget https://services.gradle.org/distributions/gradle-3.5-bin.zip
-    unzip gradle-3.5-bin.zip
+    wget https://services.gradle.org/distributions/gradle-4.2-bin.zip
+    unzip gradle-4.2-bin.zip
   
 
 #### 1.3) Download the source code
@@ -104,61 +94,51 @@ _**General Notes:**_
     cd /<source_root>/ 
     git clone https://github.com/apache/kafka
     cd kafka
-    git checkout 0.11.0.0
+    git checkout 1.0.0
   
 #### 1.4) Update build parameters
 
    
   * Update file `./build.gradle`
 
-    ```diff    
-    @@ -314,7 +314,7 @@ subprojects {
+```diff    
+   @@ -351,7 +351,7 @@ subprojects {
 
      configure(scalaCompileOptions.forkOptions) {
        memoryMaximumSize = '1g'
-    -      jvmArgs = ['-Xss2m'] + maxPermSizeArgs
-    +      jvmArgs = ['-Xss256m'] + maxPermSizeArgs
-       }
+-      jvmArgs = ['-Xss2m'] + maxPermSizeArgs
++      jvmArgs = ['-Xss256m'] + maxPermSizeArgs
      }
+   }
 
-    ```
+```
    
   * For OpenJDK only
 
     This change is requires only for testing purpose.
 
-    ```diff
-    @@ -334,6 +334,7 @@ subprojects {
+```diff
+@@ -372,6 +372,7 @@ subprojects {
      test.dependsOn('findbugsMain')
- 
-       tasks.withType(FindBugs) {
-    +  maxHeapSize = '4g'
+
+     tasks.withType(FindBugs) {
++    maxHeapSize = '4g'
        reports {
-         xml.enabled (project.hasProperty('xmlFindBugsReport'))
-         html.enabled (!project.hasProperty('xmlFindBugsReport'))
-    ```
+         xml.enabled(project.hasProperty('xmlFindBugsReport'))
+         html.enabled(!project.hasProperty('xmlFindBugsReport'))
+
+```
    
 #### 1.5) Set environment variables
 
 
-    export PATH=$PATH:/<source_root>/gradle-3.5/bin
+    export PATH=$PATH:/<source_root>/gradle-4.2/bin
     export JAVA_HOME=<path to java>
     export PATH=$JAVA_HOME/bin:$PATH
   
  
-#### 1.6) Edit /<source_root>/kafka/gradle/dependencies.gradle file
-```diff
-@@ -62,7 +62,7 @@ versions += [
-   metrics: "2.2.0",
-   powermock: "1.6.4",
-   reflections: "0.9.11",
--  rocksDB: "5.0.1",
-+  rocksDB: "5.7.2",
-   scalaTest: "3.0.2",
-   scalaParserCombinators: "1.0.4",
-   scoverage: "1.3.0",  
-```
-#### 1.7) Setup Gradle and build the jar files
+
+#### 1.6) Setup Gradle and build the jar files
 
     gradle
     gradle jar
@@ -184,7 +164,7 @@ This change is requires only for testing purpose.
    </module>
  </module>
 ```
-## Step 2: Create rocksdbjni-5.7.2.jar for s390x
+## Step 2: Create rocksdbjni-5.7.3.jar for s390x
 This step is requires only for testing purpose.
 
 
@@ -214,7 +194,7 @@ This step is requires only for testing purpose.
    export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH 
    ```
 
-  * RHEL (7.1, 7.2, 7.3, 7.4)
+  * RHEL (7.3, 7.4)
   ```bash
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel curl gcc-c++ make which
   ```
@@ -239,12 +219,12 @@ This step is requires only for testing purpose.
   sudo /sbin/ldconfig
   ```
 
-  * SLES (12 , 12 SP1 , 12 SP2)
+  * SLES (12 SP2, 12 SP3)
   ```
   sudo zypper install -y snappy-devel libzip2 bzip2 curl gcc-c++ make which
   ```
 
-  * Ubuntu (16.04 , 16.10 ,17.04)
+  * Ubuntu (16.04, 17.10)
   ```bash
   sudo apt-get install -y libsnappy-dev libbz2-dev curl gcc g++ make
   ```
@@ -254,7 +234,7 @@ This step is requires only for testing purpose.
 cd /<source_root>/
 git clone https://github.com/facebook/rocksdb.git
 cd rocksdb
-git checkout v5.7.2
+git checkout v5.7.3
 sed -i -e "s/-march=native/-march=z196/" build_tools/build_detect_platform
 sed -i -e "s/-momit-leaf-frame-pointer/-DDUMBDUMMY/" Makefile
 PORTABLE=1 make shared_lib
@@ -263,17 +243,17 @@ make rocksdbjava                 #Java should be installed and JAVA_HOME should 
 * Replace Rocksdbjni jar
 ```
 cd /<source_root>/rocksdb/java/target/
-cp rocksdbjni-5.7.2-linux64.jar rocksdbjni-5.7.2-linux64.jar.backup
-jar -xf rocksdbjni-5.7.2-linux64.jar
+cp rocksdbjni-5.7.3-linux64.jar rocksdbjni-5.7.3-linux64.jar.backup
+jar -xf rocksdbjni-5.7.3-linux64.jar
 cp librocksdbjni-linux64.so librocksdbjni-linux32.so
-jar -ufv rocksdbjni-5.7.2-linux64.jar librocksdbjni-linux32.so
-jar -tf rocksdbjni-5.7.2-linux64.jar
-mv rocksdbjni-5.7.2-linux64.jar rocksdbjni-5.7.2.jar
-cp -vf rocksdbjni-5.7.2.jar /<source_root>/kafka/streams/examples/build/dependant-libs-2.11.11/
-cp -vf rocksdbjni-5.7.2.jar /<source_root>/kafka/streams/build/dependant-libs-2.11.11/
-cp -vf rocksdbjni-5.7.2.jar $HOME/.gradle/caches/modules-2/files-2.1/org.rocksdb/rocksdbjni/5.7.2/e3aa988ff3e0ba70a63a00ecdc96d5d6c97ba385/
+jar -ufv rocksdbjni-5.7.3-linux64.jar librocksdbjni-linux32.so
+jar -tf rocksdbjni-5.7.3-linux64.jar
+mv rocksdbjni-5.7.3-linux64.jar rocksdbjni-5.7.3.jar
+cp -vf rocksdbjni-5.7.3.jar /<source_root>/kafka/streams/examples/build/dependant-libs-2.11.11/
+cp -vf rocksdbjni-5.7.3.jar /<source_root>/kafka/streams/build/dependant-libs-2.11.11/
+cp -vf rocksdbjni-5.7.3.jar $HOME/.gradle/caches/modules-2/files-2.1/org.rocksdb/rocksdbjni/5.7.3/421b44ad957a2b6cce5adedc204db551831b553d/
 ```
-_**Note:** Please make sure that you have replaced all rocksdbjni-5.7.2.jar files with updated s390x rocksdbjni-5.7.2.jar files._
+_**Note:** Please make sure that you have replaced all rocksdbjni-5.7.3.jar files with updated s390x rocksdbjni-5.7.3.jar files._
 
 ## Step 3: Testing (Optional)
 
@@ -294,17 +274,16 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
 * With IBM SDK
      
   * Update `/<source_root>/kafka/bin/kafka-run-class.sh`
-    
+        
     ```diff
-    @@ -245,7 +245,7 @@ GC_FILE_SUFFIX='-gc.log'
-    GC_LOG_FILE_NAME=''
-    if [ "x$GC_LOG_ENABLED" = "xtrue" ]; then
-    GC_LOG_FILE_NAME=$DAEMON_NAME$GC_FILE_SUFFIX
-    -  KAFKA_GC_LOG_OPTS="-Xloggc:$LOG_DIR/$GC_LOG_FILE_NAME -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintGCTimeStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=10 -XX:GCLogFileSize=100M"
-    +  KAFKA_GC_LOG_OPTS="-Xverbosegclog:$LOG_DIR/$GC_LOG_FILE_NAME -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintGCTimeStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=10 -XX:GCLogFileSize=100M"
+    @@ -256,7 +256,7 @@ if [ "x$GC_LOG_ENABLED" = "xtrue" ]; then
+    if [[ "$JAVA_MAJOR_VERSION" -ge "9" ]] ; then
+    KAFKA_GC_LOG_OPTS="-Xlog:gc*:file=$LOG_DIR/$GC_LOG_FILE_NAME:time,tags:filecount=10,filesize=102400"
+    else
+    -    KAFKA_GC_LOG_OPTS="-Xloggc:$LOG_DIR/$GC_LOG_FILE_NAME -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintGCTimeStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=10 -XX:GCLogFileSize=100M"
+    +    KAFKA_GC_LOG_OPTS="-Xverbosegclog:$LOG_DIR/$GC_LOG_FILE_NAME -verbose:gc -XX:+PrintGCDetails -XX:+PrintGCDateStamps -XX:+PrintGCTimeStamps -XX:+UseGCLogFileRotation -XX:NumberOfGCLogFiles=10 -XX:GCLogFileSize=100M"
+     fi
     fi
- 
-    # If Cygwin is detected, classpath is converted to Windows format.
     ```
       
   * Update `/<source_root>/kafka/bin/zookeeper-server-start.sh` (**Only** for Ubuntu)
@@ -340,13 +319,14 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
   * Update `/<source_root>/kafka/bin/kafka-run-class.sh`
     
     ```diff
-    @@ -212,7 +212,7 @@ fi
+    @@ -217,7 +217,7 @@ fi
 
     # JVM performance options
     if [ -z "$KAFKA_JVM_PERFORMANCE_OPTS" ]; then
-    -  KAFKA_JVM_PERFORMANCE_OPTS="-server -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+DisableExplicitGC -Djava.awt.headless=true"
-    +  KAFKA_JVM_PERFORMANCE_OPTS="-server  -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+DisableExplicitGC -Djava.awt.headless=true"
+    -  KAFKA_JVM_PERFORMANCE_OPTS="-server -XX:+UseG1GC -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+ExplicitGCInvokesConcurrent -Djava.awt.headless=true"
+    +  KAFKA_JVM_PERFORMANCE_OPTS="-server  -XX:MaxGCPauseMillis=20 -XX:InitiatingHeapOccupancyPercent=35 -XX:+ExplicitGCInvokesConcurrent -Djava.awt.headless=true"
     fi
+
 
 	```
 
