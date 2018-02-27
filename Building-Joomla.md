@@ -1,8 +1,8 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.8.4 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+The instructions provided below specify the steps to build Joomla version 3.8.5 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)
 
 
@@ -17,19 +17,19 @@ _**General Notes:**_
   sudo yum install httpd mysql mysql-server wget libjpeg-devel libpng-devel unzip tar gcc gcc-c++ make cmake httpd-devel libxml2 libxml2-devel
   ```
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```
   sudo yum install wget httpd httpd-devel.s390x mariadb mariadb-server unzip tar make libxml2 libxml2-devel libpng libpng-devel gcc-c++
   ```
 
 * SLES 11 SP4
   ```
-  sudo zypper install apache2 apache2-devel tar wget gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip net-tools libmcrypt libmcrypt-devel
+  sudo zypper install apache2 apache2-devel tar wget gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip net-tools libmcrypt libmcrypt-devel 
   ```
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```
-  sudo zypper install apache2 apache2-devel tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools
+  sudo zypper install apache2 apache2-devel tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools libmcrypt libmcrypt-devel
   ```
 
 * Ubuntu 16.04
@@ -44,7 +44,7 @@ _**General Notes:**_
   ```  
   
 
-#### 1.2) Build and Install libmcrypt (For RHEL and SLES (12, 12 SP1, 12 SP2, 12 SP3))
+#### 1.2) Build and Install libmcrypt (For RHEL)
   ```bash
   cd /<source_root>/
   wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz                        
@@ -71,13 +71,13 @@ _**General Notes:**_
     ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/sbin/apxs
     ```
 
-  * RHEL (7.1, 7.2, 7.3, 7.4)
+  * RHEL (7.3, 7.4)
     ```bash
     cd /<source_root>/php-5.6.8
     ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/bin/apxs
     ```
 
-  * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+  * SLES (11 SP4, 12 SP2, 12 SP3)
     ```bash
     cd /<source_root>/php-5.6.8
     ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs2 --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib  --with-mcrypt 
@@ -89,7 +89,7 @@ _**General Notes:**_
   make  
   sudo make install
   export PATH=/usr/local/php/bin/:$PATH       
-  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar   #(RHEL (7.1, 7.2, 7.3, 7.4))
+  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar   #(RHEL (7.3, 7.4))
   ```
 
 #### 1.4) Make Changes in the configuration files
@@ -111,7 +111,7 @@ _(You should be root to do the below changes.)_
 	+ DirectoryIndex index.php 
 	+</Directory>
     ```
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
 
   * `/etc/httpd/conf/httpd.conf`
 
@@ -149,31 +149,8 @@ _(You should be root to do the below changes.)_
 	+LoadModule php5_module /usr/lib64/apache2/libphp5.so
     ```
 	
-* SLES 12
-
-  * `/etc/apache2/httpd.conf`
-
-    ```diff
-	@@ -204,7 +204,6 @@
-	 # The file below is generated from /etc/sysconfig/apache2,
-	 # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
-	 # APACHE_CONF_INCLUDE_DIRS
-	-Include /etc/apache2/sysconfig.d/include.conf
-	 
-	 
-	 ### Virtual server configuration ############################################
-	@@ -229,3 +228,8 @@
-	 #       putting its name into APACHE_CONF_INCLUDE_FILES in 
-	 #       /etc/sysconfig/apache2 -- this will make system updates 
-	 #       easier :) 
-	+AddType application/x-httpd-php .php
-	+<Directory />
-	+ DirectoryIndex index.php 
-	+</Directory>
-	+LoadModule php5_module /usr/lib64/apache2/libphp5.so
-    ```
-
-* SLES (12 SP1, 12 SP2, 12 SP3)
+	
+* SLES (12 SP2, 12 SP3)
 
   * `/etc/apache2/httpd.conf`
 
@@ -231,8 +208,8 @@ _(You should be root to do the below changes.)_
   cd /var/www/html
   sudo mkdir Joomla
   cd Joomla  
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.8.4/Joomla_3.8.4-Stable-Full_Package.zip
-  sudo unzip Joomla_3.8.4-Stable-Full_Package.zip  
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.8.5/Joomla_3.8.5-Stable-Full_Package.zip
+  sudo unzip Joomla_3.8.5-Stable-Full_Package.zip  
   sudo chmod a+w /var/www/html/Joomla/
   ```
 
@@ -241,8 +218,8 @@ _(You should be root to do the below changes.)_
   cd /srv/www/htdocs
   sudo mkdir Joomla
   cd Joomla
-  sudo wget -O Joomla_3.8.4-Stable-Full_Package.zip https://github.com/joomla/joomla-cms/releases/download/3.8.4/Joomla_3.8.4-Stable-Full_Package.zip
-  sudo unzip Joomla_3.8.4-Stable-Full_Package.zip
+  sudo wget -O Joomla_3.8.5-Stable-Full_Package.zip https://github.com/joomla/joomla-cms/releases/download/3.8.5/Joomla_3.8.5-Stable-Full_Package.zip
+  sudo unzip Joomla_3.8.5-Stable-Full_Package.zip
   sudo chmod a+w /srv/www/htdocs/Joomla/
   ```
 
@@ -261,7 +238,7 @@ sudo mv installation/configuration.php-dist installation/configuration.php
 
 * Start MySQL server
   ```bash
-  sudo mkdir -p /var/log/mysql              #(For SLES (11 SP4, 12) only)
+  sudo mkdir -p /var/log/mysql              #(For SLES11 SP4 only)
   sudo /usr/bin/mysqld_safe --user=mysql &  #(For RHEL and SLES)
   sudo service mysql start                  #(For Ubuntu)
   ```
@@ -275,12 +252,12 @@ sudo mv installation/configuration.php-dist installation/configuration.php
 
 * Start Apache http server
   ```bash
-  sudo /usr/sbin/httpd -D BACKGROUND   #(For RHEL and SLES (12 SP1, 12 SP2, 12 SP3))
-  sudo /usr/sbin/httpd2 -D BACKGROUND  #(For SLES (11 SP4, 12))
+  sudo /usr/sbin/httpd -D BACKGROUND   #(For RHEL and SLES (12 SP2, 12 SP3))
+  sudo /usr/sbin/httpd2 -D BACKGROUND  #(For SLES11 SP4)
   sudo /usr/sbin/apachectl -k start    #(For Ubuntu)
   ```
 
-#### 2.4) Access the Joomla 3.8.4
+#### 2.4) Access the Joomla 3.8.5
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/Joomla/installation/index.php        
@@ -300,7 +277,7 @@ Remove the ` /<source_root>/` directory to tidy up
 
 ```shell
 sudo rm -rf /<source_root>/
-sudo rm /<http_build_location>/Joomla_3.8.4-Stable-Full_Package.zip
+sudo rm /<http_build_location>/Joomla_3.8.5-Stable-Full_Package.zip
 ```
  
 ## References:  
