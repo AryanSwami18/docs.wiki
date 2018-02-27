@@ -1,8 +1,8 @@
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.4.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.5.0 on Linux on IBM Z for following distributions:
 
-*    RHEL (6.9, 7.1, 7.2, 7.3)
-*    SLES (11 SP4, 12, 12 SP1, 12 SP2)
-*    Ubuntu (16.04, 16.10, 17.04)
+*    RHEL (6.9, 7.3, 7.4)
+*    SLES (11 SP4, 12 SP2, 12 SP3)
+*    Ubuntu (16.04, 17.10)
 
 
 _**General Notes:**_ 	
@@ -13,19 +13,19 @@ _**General Notes:**_
 
 1. Install the build dependencies 
 
-    * RHEL (6.9, 7.1, 7.2)
+    * RHEL (6.9, 7.3, 7.4)
     
       ```
       sudo yum install ruby ruby-devel make gcc gcc-c++
       ```
 
-    * SLES (12, 12 SP1, 12 SP2, 11 SP4) 
+    * SLES (11 SP4, 12 SP2, 12 SP3) 
 
       ```
       sudo zypper install ruby ruby-devel make gcc gcc-c++
       ```
 
-    * Ubuntu (16.04, 16.10, 17.04) 
+    * Ubuntu (16.04, 17.10) 
 
       ```
       sudo apt-get update
@@ -33,10 +33,11 @@ _**General Notes:**_
       ```
   You may already have some of these packages installed - just install any that are missing.
 
-2. Build Ruby from source (**only for Mongo 2.x and RHEL 6.9 / SLES 11 SP4**)
-
-    Ruby MongoDB Driver 2.x requires Ruby version >= 1.9.3 and the RPM packages available for RHEL 6.9 and SLES 11 SP4 are too low level. Instructions for building Ruby 2.4.1 are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
-3. Correct the gem environment for a standard user (skip if on RHEL 7.1/7.2)
+2. Build Ruby from source (**only for RHEL 6.9 / SLES 11 SP4**)
+	
+	Ruby MongoDB Driver 2.x requires Ruby version >= 1.9.3 and the RPM packages available for RHEL 6.9 and SLES 11 SP4 are too low level. Instructions for building Ruby 2.5.0 are available  [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+	  
+3. Correct the gem environment for a standard user (skip if on RHEL 7.3/7.4)
 
     ```shell
     export GEM_HOME=/home/<USER>/.gem/ruby
@@ -46,10 +47,10 @@ _**General Notes:**_
     _**Note:** Run `gem env` to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly._
 4. Install the mongo gem (and dependent bson gem)
 
-	For the 2.4.3 version install mongo gem as given below:
+	For the 2.5.0 version install mongo gem as given below:
 	
     ```shell
-     gem install mongo -v 2.4.3
+     gem install mongo -v 2.5.0
     ```
     _**Note:**_ If the `-v` flag is omitted entirely the latest version will be installed
 
@@ -68,7 +69,7 @@ The example code section given below is used to perform a basic test to ensure t
     Which would typically give a command prompt such as:
     
     ```shell
-    MongoDB shell version: 2.4.10 connecting to: localhost:27017/test > 
+    MongoDB shell version: 3.6.2 connecting to: localhost:27017/test > 
     ```
     The example code below will need to be modified to use your remote server hostname or IP address instead of "localhost", if you are attempting to connect to your own (remote) server.
     
@@ -78,7 +79,7 @@ The example code section given below is used to perform a basic test to ensure t
 	
 	_**Remember**_, if you are connecting to a remote server then you need to substitute the **`localhost`** with the hostname or IP address of the MongoDB server.
    
-   **Mongo Ruby Driver 2.4.3**  
+   **Mongo Ruby Driver 2.5.0**  
    
    ```shell
     require 'mongo'
@@ -95,7 +96,7 @@ The example code section given below is used to perform a basic test to ensure t
 
     db[:collection].drop
 
-    result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.4.3'})
+    result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.5.0'})
 
     3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -111,7 +112,7 @@ The example code section given below is used to perform a basic test to ensure t
     ```
     Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
     ```shell
-    {"_id"=>BSON::ObjectId('000002aafe4122006d000002'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.4.3"}
+    {"_id"=>BSON::ObjectId('000002aafe4122006d000002'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.5.0"}
     {"_id"=>1, "line"=>1}
     {"_id"=>2, "line"=>2}
     {"_id"=>3, "line"=>3}
