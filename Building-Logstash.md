@@ -1,10 +1,10 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Apache Logstash v6.1.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Logstash v6.2.2 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04, 17.10)
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,7 +21,7 @@ _**General Notes:**_
 	sudo yum install -y java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x wget unzip tar gcc make
 	```
 
- *	RHEL (7.1, 7.2, 7.3, 7.4)
+ *	RHEL (7.3, 7.4)
 
 	With IBM SDK:
 
@@ -41,14 +41,8 @@ _**General Notes:**_
 
 	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
- *	SLES 12  
-	```
-	sudo zypper install -y ant wget unzip make gcc unzip tar
-	```
-
-	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
-
- *	SLES (12 SP1, 12 SP2, 12 SP3)
+ 
+ *	SLES (12 SP2, 12 SP3)
 
 	With IBM SDK:
 
@@ -62,7 +56,7 @@ _**General Notes:**_
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget unzip make gcc tar
 	```
 
- *  Ubuntu (16.04, 17.04, 17.10)
+ *  Ubuntu (16.04, 17.10)
 
 	With IBM SDK:
 	```			
@@ -78,9 +72,9 @@ _**General Notes:**_
  * Install other dependency for RHEL 6.9 and SLES 11 SP4 i.e. **Ant**:
     ```bash
 	cd /<source_root>/
-	wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz
-	tar -zxvf apache-ant-1.9.4-bin.tar.gz
-	export ANT_HOME=`pwd`/apache-ant-1.9.4
+	wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.10-bin.tar.gz
+	tar -zxvf apache-ant-1.9.10-bin.tar.gz
+	export ANT_HOME=`pwd`/apache-ant-1.9.10
     ```
     
 #### 1.2) Set Environment Variables
@@ -94,27 +88,25 @@ _**General Notes:**_
 
 ```bash
     cd /<source_root>/
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-6.1.1.zip
-    unzip -u logstash-6.1.1.zip
+    wget https://artifacts.elastic.co/downloads/logstash/logstash-6.2.2.zip
+    unzip -u logstash-6.2.2.zip
 ```
 
  Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
 ```bash
     cd /<source_root>/
-    wget https://github.com/jnr/jffi/archive/master.zip -O master.zip
-    unzip master.zip 
-    cd jffi-master
+    wget https://github.com/jnr/jffi/archive/jffi-1.2.16.zip
+    unzip -u jffi-1.2.16.zip 
+    cd jffi-jffi-1.2.16
     ant
 ```
-#### 1.4) Copy libjffi-1.2.so to Logstash folder
+#### 1.4) Add libjffi-1.2.so to `LD_LIBRARY_PATH`
 ```bash
-    cd /<source_root>/
-    mkdir logstash-6.1.1/vendor/jruby/lib/jni/s390x-Linux
-    cp jffi-master/build/jni/libjffi-1.2.so logstash-6.1.1/vendor/jruby/lib/jni/s390x-Linux/libjffi-1.2.so
+    export LD_LIBRARY_PATH=/<source_root>/jffi-jffi-1.2.16/build/jni/:$LD_LIBRARY_PATH
 ```
 ## Step 2: Run Logstash
 ```bash
-cd /<source_root>/logstash-6.1.1
+cd /<source_root>/logstash-6.2.2
 bin/logstash -V
 ```
 
