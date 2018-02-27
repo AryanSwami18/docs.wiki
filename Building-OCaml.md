@@ -2,16 +2,16 @@
 
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.1, 7.2, 7.3, 7.4) have `4.01.0`
+*    RHEL (7.3, 7.4) have `4.01.0`
 *    SLES 11 SP4 has `4.02.1`
-*    SLES (12, 12 SP1)  have `4.02.3`
 *    SLES (12 SP2, 12 SP3)  have `4.03.0`
-*    Ubuntu (16.04, 17.04) have `4.02.3`
+*    Ubuntu 16.04 haa `4.02.3`
+*    Ubuntu 17.10 has `4.04.0`
 
-[OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.06.0 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04)
+[OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.06.1 on Linux on IBM Z for following distributions:
+*    RHEL (6.9, 7.3, 7.4)
+*    SLES (11 SP4, 12 SP2, 12 SP3)
+*    Ubuntu (16.04, 17.10)
 
 _**General Notes:**_  
 
@@ -23,17 +23,17 @@ _**General Notes:**_
 
 #### 1. Ensure that GCC and GNU make are installed and up to date:
 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4)
   ```shell
   sudo yum install gcc make git
   ```
 
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
+* SLES (11 SP4, 12 SP2, 12 SP3) 
   ```shell
   sudo zypper install gcc make git awk
   ```
 
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.10)
   ```shell
   sudo apt-get update
   sudo apt-get install gcc make git
@@ -43,7 +43,7 @@ _**General Notes:**_
   ```shell
   git clone https://github.com/ocaml/ocaml.git
   cd ocaml
-  git checkout 4.06.0
+  git checkout 4.06.1
   ```
 
 ## Building and Installation
