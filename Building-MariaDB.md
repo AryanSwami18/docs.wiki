@@ -11,3 +11,6 @@ The instructions for building previous version(s) of MariaDB are included here:
 
 MariaDB MaxScale is a database proxy that extends the high availability, scalability, and security of MariaDB Server. It has been ported to Linux on IBM Z, and the following articles explain how to obtain and build the code:
 * [[Building MariaDB MaxScale]]
+
+MariaDB Connector/ODBC is a standardized, database driver using the industry standard Open Database Connectivity (ODBC) API. It has been ported to Linux on IBM Z, and the following articles explain how to obtain and build the code:
+* [[Building-MariaDB-Connector-ODBC]]
