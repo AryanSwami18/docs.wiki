@@ -4,7 +4,10 @@ Below versions of Apache JMeter are available in respective distributions at the
 *    Ubuntu 16.04 has `2.11-5`
 *    Ubuntu 17.10 has `2.13-3`
 
-The instructions provided below specify the steps to build [Apache JMeter](http://jmeter.apache.org/) version 4.0 on Linux on IBM Z for RHEL (7.3, 7.4), SLES (12 SP2, 12 SP3) and Ubuntu (16.04, 17.10).
+The instructions provided below specify the steps to build [Apache JMeter](http://jmeter.apache.org/) version 4.0 on Linux on IBM Z for the following distributions:
+*	RHEL (7.3, 7.4)
+*	SLES (12 SP2, 12 SP3) 
+*	Ubuntu (16.04, 17.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,14 +21,14 @@ _**General Notes:**_
 *    RHEL (7.3, 7.4):
 
 ```
-sudo yum install -y git java-1.8.0-openjdk-devel ant dejavu-serif-fonts
+sudo yum install -y git java-1.8.0-openjdk-devel ant dejavu-serif-fonts hostname
 ```
 
 
 *    SLES (12 SP2, 12 SP3):
 
 ```
-sudo zypper install -y git java-1_8_0-openjdk-devel ant liberation-fonts
+sudo zypper install -y git java-1_8_0-openjdk-devel ant liberation-fonts net-tools hostname
 ```
 
 *    Ubuntu (16.04, 17.10):
@@ -234,67 +237,8 @@ https://bz.apache.org/bugzilla/show_bug.cgi?id=61278
  	SampleResult.setResponseData(&quot;Duration &quot;+duration+&quot; exceeded expected duration of &quot;+maxDurationPlusMargin);
  ```  
 
-#### 2.5) Apply below patch to fix test failure: `testNowPlusOneDayWithLocale`
-
- * Edit `/<source_root>/jmeter/test/src/org/apache/jmeter/functions/TestTimeShiftFunction.java`
- 
-  ```diff
-  
-@@ -100,7 +100,7 @@ public class TestTimeShiftFunction extends JMeterTestCase {
-
-     @Test
-     public void testNowPlusOneDay() throws Exception {
--        Collection<CompoundVariable> params = makeParams("YYYY-MM-dd", "", "P1d", "");
-+        Collection<CompoundVariable> params = makeParams("yyyy-MM-dd", "", "P1d", "");
-         function.setParameters(params);
-         value = function.execute(result, null);
-         LocalDate tomorrow = LocalDate.now().plusDays(1);
-@@ -110,7 +110,7 @@ public class TestTimeShiftFunction extends JMeterTestCase {
-
-     @Test
-     public void testNowWithComplexPeriod() throws Exception {
--        Collection<CompoundVariable> params = makeParams("YYYY-MM-dd'T'HH:mm:ss", "", "P10DT-1H-5M5S", "");
-+        Collection<CompoundVariable> params = makeParams("yyyy-MM-dd'T'HH:mm:ss", "", "P10DT-1H-5M5S", "");
-         function.setParameters(params);
-         value = function.execute(result, null);
-         LocalDateTime futureDate = LocalDateTime.now().plusDays(10).plusHours(-1).plusMinutes(-5).plusSeconds(5);
-@@ -144,7 +144,7 @@ public class TestTimeShiftFunction extends JMeterTestCase {
-         Random r = new Random();
-         int randomInt = r.ints(1, 60).limit(1).findFirst().getAsInt();
-         vars.put("random", String.valueOf( randomInt ) );
--        Collection<CompoundVariable> params = makeParams("YYYY-MM-dd'T'HH:mm:ss", "", "PT${random}M", "");
-+        Collection<CompoundVariable> params = makeParams("yyyy-MM-dd'T'HH:mm:ss", "", "PT${random}M", "");
-         function.setParameters(params);
-         value = function.execute(result, null);
-         LocalDateTime randomFutureDate = LocalDateTime.parse(value);
-@@ -162,19 +162,19 @@ public class TestTimeShiftFunction extends JMeterTestCase {
-
-     @Test
-     public void testNowPlusOneDayWithLocale() throws Exception {
--        Collection<CompoundVariable> params = makeParams("YYYY-MMMM-dd", "2017-juillet-01", "P1D", "fr_FR", "");
-+        Collection<CompoundVariable> params = makeParams("yyyy-MMMM-dd", "2017-juillet-01", "P1D", "fr_FR", "");
-         function.setParameters(params);
-         value = function.execute(result, null);
-         assertThat(value, is(equalTo("2017-juillet-02")));
--        params = makeParams("YYYY-MMMM-dd", "2017-July-01", "P1D", "en_EN", "");
-+        params = makeParams("yyyy-MMMM-dd", "2017-July-01", "P1D", "en_EN", "");
-         function.setParameters(params);
-         value = function.execute(result, null);
-         assertThat(value, is(equalTo("2017-July-02")));
--        params = makeParams("YYYY-MMMM-dd", "2017-julio-01", "P1D", "es_ES", "");
-+        params = makeParams("yyyy-MMMM-dd", "2017-julio-01", "P1D", "es_ES", "");
-         function.setParameters(params);
-         value = function.execute(result, null);
-         assertThat(value, is(equalTo("2017-julio-02")));
--        params = makeParams("YYYY-MMMM-dd", "2017-Juli-01", "P1D", "de_DE", "");
-+        params = makeParams("yyyy-MMMM-dd", "2017-Juli-01", "P1D", "de_DE", "");
-         function.setParameters(params);
-         value = function.execute(result, null);
-         assertThat(value, is(equalTo("2017-Juli-02")));
-
- ```
    
-#### 2.6) Run tests
+#### 2.5) Run tests
 
 ```
 ant test -Djava.awt.headless=true
