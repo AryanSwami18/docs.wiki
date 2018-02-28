@@ -2,7 +2,7 @@
 The instructions provided below specify the steps to build Apache Mesos version 1.3.1 on Linux on IBM Z for the following distributions:
 * RHEL (7.1, 7.2, 7.3, 7.4) 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04) 
+* Ubuntu (16.04, 17.04, 17.10) 
 
 
 _**General Notes:**_  
@@ -65,7 +65,7 @@ _**General Notes:**_
     export JAVA_HOME=/usr/lib64/jvm/java-1.8.0
     export PATH=/usr/lib64/jvm/java-1.8.0/bin:$PATH
     ```
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
 
   * With IBM SDK
     ```bash
