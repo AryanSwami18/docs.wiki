@@ -47,7 +47,7 @@ _**General Notes:**_
 * SLES 11 SP4 
 
   ```
-  sudo zypper install bison libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make awk wget tar bzip2 subversion gcc-c++ binutils-devel 
+  sudo zypper install bison libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make awk wget tar bzip2 subversion gcc-c++ binutils-devel ncurses patch zlib git unzip openssl-devel automake autoconf libtool net-tools libxslt-devel libbz2-devel xz
   ```
 * Ubuntu (16.04, 17.04, 17.10)
 
@@ -73,7 +73,43 @@ _**General Notes:**_
    sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
    gcc --version
    ```
-
+ 
+ * Build openssl (For SLES11-SP4)
+   ```bash
+   cd /<source_root>/
+   sudo rm -rf openssl
+   git clone git://git.openssl.org/openssl.git
+   cd openssl
+   git checkout OpenSSL_1_0_2l	 
+   ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+   make
+   sudo make install
+   openssl version
+   ```
+	
+ * Build curl (For SLES11-SP4)
+   ```bash
+   cd /<source_root>/
+   sudo rm -rf curl
+   git clone git://github.com/curl/curl.git
+   cd curl
+   git checkout curl-7_52_1
+   ./buildconf 
+   ./configure --prefix=/usr/local --with-ssl --disable-shared
+   make && sudo make install
+   export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+   export PATH=/usr/local/bin:$PATH
+   ```
+   
+ * Generate ca-bundle.crt for curl (For SLES11-SP4)
+   ```bash
+   echo insecure >> $HOME/.curlrc
+   wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+   perl mk-ca-bundle.pl -k
+   export SSL_CERT_FILE=`pwd`/ca-bundle.crt
+   rm  $HOME/.curlrc
+   ```
+   
 	
 ### 2. Download Ruby 2.5.0 source code 
 
@@ -89,21 +125,27 @@ _**General Notes:**_
  ./configure
  make
  ```
+ 
+### 4. Configure and build Ruby 2.5.0 (For SLES11-SP4 Only)
+ ```sh
+ ./configure LDFLAGS='-L/<source_root>/openssl' --with-openssl-include=/<source_root>/openssl/include --with-openssl-dir=/usr/
+ make
+ ```
 
-### 4. Install Ruby 2.5.0
+### 5. Install Ruby 2.5.0
  ```sh
  sudo -E make install
  ```
    _**Note:** Add `/usr/local/bin` to PATH environment variable if not already present_
 
-### 5. Test the results (optional) 
+### 6. Test the results (optional) 
  ```sh
  make test
  ```
    _**Note:** The tests should not report any failures_
 
 
-### 6. Verify Ruby 2.5.0
+### 7. Verify Ruby 2.5.0
  ```
  ruby -v
  gem env
