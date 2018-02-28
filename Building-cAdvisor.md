@@ -5,10 +5,10 @@ Below versions of cAdvisor are available in respective distributions at the time
 *    Ubuntu 16.04 has `0.20.5`
 *    Ubuntu 17.10 has `0.25.0`
 
-The instructions provided below specify the steps to build cAdvisor version 0.28.3 on Linux on IBM Z for the following distributions:
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04, 17.10)
+The instructions provided below specify the steps to build cAdvisor version 0.27.4 on Linux on IBM Z for the following distributions:
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -17,19 +17,19 @@ _**General Notes:**_
 
 ### Step 1: Install the dependencies
 
-  * RHEL (7.1, 7.2, 7.3, 7.4) 
+  * RHEL (7.3, 7.4) 
     ```sh
     sudo yum install -y git libseccomp-devel golang
     ```
 
-  * SLES (12, 12 SP1, 12 SP2, 12 SP3)
+  * SLES (12 SP2, 12 SP3)
     ```sh
     sudo zypper install -y git libseccomp-devel wget tar curl gcc
     ```
  
 	* Install Go from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
     
-  * Ubuntu (16.04, 17.04, 17.10)
+  * Ubuntu (16.04, 17.10)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git golang-1.9 libseccomp-dev curl
@@ -56,7 +56,7 @@ _**General Notes:**_
   cd $GOPATH/src/github.com/google
   git clone https://github.com/google/cadvisor.git
   cd cadvisor
-  git checkout v0.28.3
+  git checkout v0.27.4
   ```
 ### Step 5: Add below code at the end of the file `$GOPATH/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go` 
   ```diff
