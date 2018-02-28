@@ -1,8 +1,8 @@
 # Building Marathon
 The instructions provided below specify the steps to build  [Marathon](https://github.com/mesosphere/marathon) version 1.4.5 on Linux on IBM Z for the following distributions:
-*	RHEL (7.1, 7.2, 7.3)  
-*	SLES (12, 12 SP1, 12 SP2)  
-*	Ubuntu (16.04, 16.10, 17.04)  
+*	RHEL (7.3, 7.4)  
+*	SLES (12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 17.10)  
 
 
 _**General Notes:**_   
@@ -12,7 +12,7 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install package:
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.3, 7.4)
 
   * With IBM-SDK
     ```bash
@@ -24,14 +24,7 @@ _**General Notes:**_
     sudo yum install git tar wget java-1.8.0-openjdk-devel patch which
     ```
 
-* SLES 12
-  ```bash
-  sudo zypper install git wget tar patch which
-  ```
-
-  Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
-
-* SLES (12 SP1, 12 SP2)
+* SLES (12 SP2, 12 SP3)
 
   * With IBM-SDK
     ```bash
@@ -43,14 +36,14 @@ _**General Notes:**_
     sudo zypper install git wget tar java-1_8_0-openjdk-devel patch which
 	```
    
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.10)
 
   * With IBM-SDK
     ```bash
     sudo apt-get install git tar wget patch
     ```
 
-    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+    * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
   * With OpenJDK
     ```bash
@@ -75,7 +68,7 @@ Note: [Reference for sbt installation](http://www.scala-sbt.org/0.13/tutorial/Se
 
 #### 1.4) Install Apache Mesos
 
-Apache Mesos v1.2.0 installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
+Apache Mesos v1.3.1 installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
 
 ## Step 2: Build Marathon
 
@@ -99,7 +92,7 @@ sbt "set test in assembly := {}" clean assembly
 
 #### 2.2)  Pack an executable JAR (optional)
 
-* Change `./bin/build-distribution` as below on RHEL (7.1, 7.2, 7.3) only 
+* Change `./bin/build-distribution` as below on RHEL (7.3, 7.4) only 
 
 ```diff
 @@ -27,7 +27,7 @@ function runnable_jar {
