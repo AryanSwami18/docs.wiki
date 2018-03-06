@@ -3,18 +3,16 @@
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL   6.9 has `6.0.24`
-*    RHEL   (7.1, 7.2, 7.3 and 7.4) have `7.0.76`
+*    RHEL   (7.3 and 7.4) have `7.0.76`
 *    SLES   11 SP4 has `6.0.53-0.56.1`
-*    SLES   12 has `7.0.68-7.6.1`
-*    SLES   12 SP1 has `8.0.43-10.19.1`
 *    SLES   (12 SP2, 12 SP3) has `8.0.43-29.5.1`
 *    Ubuntu 16.04 has `8.0.32`
 *    Ubuntu 17.10 has `8.5.21`
 
-The instructions provided below specify the steps to build Apache Tomcat v8.5.24 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Tomcat v8.5.28 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)
 
 _**General Notes:**_  
@@ -31,7 +29,7 @@ _**General Notes:**_
 		sudo yum install -y wget git tar java-1.8.0-ibm-devel make gcc
 	```
 
- *	RHEL (7.1, 7.2, 7.3, 7.4)
+ *	RHEL (7.3, 7.4)
 
 	With IBM SDK:
 
@@ -51,22 +49,8 @@ _**General Notes:**_
 
 	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
- *	SLES 12  
-
-	With IBM SDK:
-
-	```
-		sudo zypper install -y wget git tar make gcc
-	```
-
-	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
-
-	With OpenJDK:  
-	```
-		sudo zypper install -y wget git tar java-1_7_0-openjdk-devel make gcc
-	```
-
- *	SLES (12 SP1, 12 SP2, 12 SP3)
+ 
+ *	SLES (12 SP2, 12 SP3)
 
 	With IBM SDK:
 
@@ -95,18 +79,18 @@ _**General Notes:**_
 
 
 
-* Install OpenSSL version 1.0.2k using following steps
+* Install OpenSSL version 1.1.0 using following steps
 
              cd /<source_root>/
              git clone https://github.com/openssl/openssl.git
              cd openssl
-             git checkout OpenSSL_1_0_2k
+             git checkout OpenSSL_1_1_0
 
              ./config --prefix=/usr --openssldir=/usr/local/openssl shared
              make
              sudo make install
 
-* Install Ant using following steps (For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) only.)
+* Install Ant using following steps (For RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3) only.)
 
 			cd /<source_root>/
 			wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.6-bin.tar.gz
@@ -118,7 +102,7 @@ _**General Notes:**_
 			export JAVA_HOME=<path to Java installation directory>
 			export PATH=$JAVA_HOME/bin:$PATH
 
-* Set ANT_HOME and PATH (For RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) only.)
+* Set ANT_HOME and PATH (For RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3) only.)
 
 			export ANT_HOME=/<source_root>/apache-ant-1.9.6
 			export PATH=$PATH:$ANT_HOME/bin
@@ -129,7 +113,7 @@ _**General Notes:**_
 			cd /<source_root>/
 			git clone https://github.com/apache/tomcat85.git
 			cd tomcat85
-			git checkout TOMCAT_8_5_24
+			git checkout TOMCAT_8_5_28
 
 * Create build properties file
 
@@ -189,8 +173,8 @@ _**General Notes:**_
 
 	ant test
 
-   **Note:** With IBM Java, failures in test cases 'TestWebappServiceLoader', 'TestXxxEndpoint' are also seen on x86. These can be ignored.
-   With OpenJDK, the test case 'testHeaderLimits10x512k' is failing in v8.5.24 however passing on master.
+   **Note:** With IBM Java, failures in test cases `TestWebappServiceLoader`, `TestXxxEndpoint` are also seen on x86. These can be ignored.    
+ 
 
 * Set CATALINA_HOME and PATH
 
