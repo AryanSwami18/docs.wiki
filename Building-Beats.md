@@ -67,7 +67,9 @@ _**General Notes:**_
 
 	Steps to install Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
 
-### Step 2.1 : Set default permissions
+### Step 2 : Get Beats source
+
+#### Step 2.1 : Set default permissions
   ```
     export GOPATH=/<source_root>/
   ```
@@ -96,7 +98,7 @@ _**General Notes:**_
   
   Please note that ACL cannot be enabled or modified from NFS client.
   
-### Step 2.2 : Download Beats Source 
+#### Step 2.2 : Download Beats Source 
   ```
     mkdir -p $GOPATH/src/github.com/elastic
     cd $GOPATH/src/github.com/elastic
@@ -269,10 +271,4 @@ _**Note:**_ Above command cannot be used for libbeat.
  
   
 ### Reference:
-https://github.com/elastic/beats/blob/v5.6.3/CONTRIBUTING.md
-
-https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html
-
-https://help.ubuntu.com/community/FilePermissionsACLs
-
-https://www.suse.com/documentation/sles10/stor_admin/data/devmntopt.html
+https://github.com/elastic/beats/blob/v6.2.2/CONTRIBUTING.md
