@@ -3,13 +3,13 @@
 
 The following version of Consul are available in the respective distribution at the time of creation of these build instructions:
 
-* Ubuntu (17.04, 17.10) has `0.6.4`
+* Ubuntu (17.10) has `0.6.4`
 
-The instructions provided below specify the steps to build Consul v1.0.1 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Consul v1.0.6 on Linux on IBM Z for following distributions:  
 
-*    RHEL (7.1, 7.2, 7.3, 7.4)
-*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04, 17.10)
+*    RHEL (7.3, 7.4)
+*    SLES (12 SP2, 12 SP3)
+*    Ubuntu (16.04, 17.10)
 
 _**General Notes:**_
 
@@ -21,44 +21,37 @@ _**General Notes:**_
 
 #### 1) Install dependencies
 
-*    RHEL (7.1, 7.2, 7.3, 7.4)
+*    RHEL (7.3, 7.4)
 
      ```
      sudo yum install -y gcc git make tar unzip vim wget zip curl
      ```
 
-*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
+*    SLES (12 SP2, 12 SP3)
 
      ```
      sudo zypper install -y gcc git make tar unzip vim wget zip curl 
      ```
     
-*    Ubuntu (16.04, 17.04, 17.10)
+*    Ubuntu (16.04, 17.10)
 
      ```
      sudo apt-get update
-     sudo apt-get install -y gcc git make tar unzip vim wget zip curl 
+     sudo apt-get install -y gcc git make tar unzip vim wget zip curl golang-1.9
      ```
 
-#### 2) Install GO 1.9+ locally and Set GOPATH Environment Variables
-   
-```
-cd /<source_root>/
-wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
-tar -xzf go1.9.2.linux-s390x.tar.gz
-export GOPATH=/<source_root>
-export PATH=$PATH:$GOPATH/bin:$GOPATH/go/bin
-export GOROOT=/<source_root>/go
-export CC=gcc
-```
-
+#### 2) Install Go (For RHEL/SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+       
 #### 3) Get the source code
 
 ```
+export GOPATH=/<source_root>/
+export PATH=$GOPATH/bin:$PATH
+export PATH=/usr/lib/go-1.9/bin:$PATH    # (For Ubuntu only)
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
-cd consul && git checkout tags/v1.0.1
+cd consul && git checkout tags/v1.0.6
 go get github.com/mitchellh/gox
 ```
 
