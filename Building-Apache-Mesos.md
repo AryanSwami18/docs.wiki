@@ -110,8 +110,19 @@ git clone https://github.com/apache/mesos
 cd mesos/
 git checkout 1.3.1
 ```      
+##### 1.3) Edit file 3rdparty/stout/include/stout/jsonify.hpp (For Ubuntu 17.10)
+```diff
+@@ -14,7 +14,7 @@
+ #define __STOUT_JSONIFY__
 
-##### 1.3) Build and Install Apache Mesos
+ #ifndef __WINDOWS__
+-#include <xlocale.h>
++#include <locale.h>
+ #endif // __WINDOWS__
+
+ #include <clocale>
+```
+##### 1.4) Build and Install Apache Mesos
 ```bash
 cd /<source_root>/mesos
 ./bootstrap
