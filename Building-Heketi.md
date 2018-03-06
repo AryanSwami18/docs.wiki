@@ -2,11 +2,11 @@
 
 Below versions of Heketi are available in respective distributions at the time of creation of these build instructions:
 
-The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 5.0.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 6.0.0 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.3, 7.4)  
+*   RHEL (7.3, 7.4)
 *   SLES (12 SP2, 12 SP3)
-*	Ubuntu (16.04, 17.10)  
+*   Ubuntu (16.04, 17.10)
 
 
 _**General Notes:**_ 	 
@@ -17,28 +17,27 @@ _**General Notes:**_
 
 1. Install the build dependencies
 
-    * RHEL (7.3, 7.4) 
+    * RHEL (7.3, 7.4)
     ```shell
-        sudo yum install git wget gcc make
-    ```
-    
+        sudo yum install git wget gcc make which        
+    ```  
+
     * SLES (12 SP2, 12 SP3)
     ```shell
-        sudo zypper install git wget gcc make tar
-    ```
-    
+        sudo zypper install git wget gcc make tar which        
+    ```  
+
     * Ubuntu (16.04, 17.10)
     ```shell
         sudo apt-get update
-        sudo apt-get install git golang-1.9
+        sudo apt-get install git golang-1.9 wget python
         export PATH=/usr/lib/go-1.9/bin:$PATH
     ```
-    
+
     * Install Go (RHEL/SLES)- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
-    
-  
+
 2. Set GOPATH and Install glide
-   
+
     ```shell
     export GOPATH=/<source_root>/
     export PATH=$GOPATH/bin:$PATH
@@ -46,16 +45,16 @@ _**General Notes:**_
     wget https://glide.sh/get
     sh get
 	```
-    
+
 3. Build Heketi
 
     ```shell
     git clone https://github.com/heketi/heketi.git $GOPATH/src/github.com/heketi/heketi
     cd $GOPATH/src/github.com/heketi/heketi
-    git checkout v5.0.1
+    git checkout v6.0.0
     make
     ```
-    
+
 4. Basic test cases (optional)
 
    ```shell
@@ -65,28 +64,27 @@ _**General Notes:**_
 
 5. Starting Heketi service
 
+
     ```shell
-    cd $GOPATH/src/github.com/heketi/heketi
-    ./heketi --config=etc/heketi.json
+    cd $GOPATH/src/github.com/heketi/heketi    
+    ./heketi --config=heketi.json
     ```
 
-    _**Note:** The `heketi.json` config file has information required to run the Heketi server. Check [document](https://github.com/heketi/heketi/blob/master/doc/admin/server.md) for more information._
-    
+    _**Note:** The `heketi.json` config file has information required to run the Heketi server. Check [document](https://github.com/heketi/heketi/blob/master/docs/admin/server.md) for more information._
+
     This will bring up Heketi listening on port 8080.
- 
+
     Next, Go to url `http://<HEKETI_SERVER_IP>:8080/hello`, Following should be displayed
 
     ```
     Hello from Heketi
     ```
-    
     You have successfully started heketi server and you can use the heketi api to access the service.
-    
-    _**Note:** To communicate with the Heketi service, you will need to either use a client library or directly communicate with the REST endpoints. Here heketi-cli is used. Check [document](https://github.com/heketi/heketi/blob/master/doc/api/api.md#overview) for more information_
-        
-    
+
+    _**Note:** To communicate with the Heketi service, you will need to either use a client library or directly communicate with the REST endpoints. Here heketi-cli is used. Check [document](https://github.com/heketi/heketi/blob/master/docs/api/api.md#overview) for more information_
+
     Use the `heketi-cli` to create the cluster
-    
+
     ```shell
     export HEKETI_CLI_SERVER=http://localhost:8080
     cd $GOPATH/src/github.com/heketi/heketi/client/cli/go/
@@ -94,14 +92,16 @@ _**General Notes:**_
     ```
 
     should create cluster and should display the unique id as follow:
-    
+
     ```
     Cluster id: xxxx
     ```
-    
+
     You have successfully created the cluster.
- 
+
 ### References:
 https://github.com/heketi/heketi
 
-https://github.com/heketi/heketi/blob/master/doc/api/api.md#overview
+https://github.com/heketi/heketi/blob/master/docs/api/api.md#overview
+
+https://github.com/heketi/heketi/blob/master/docs/contributing.md
