@@ -14,8 +14,8 @@
 
     sudo yum install git tar which wget make gcc createrepo bsdtar krb5-devel rsync go rpm-build gpgme-devel libassuan-devel
 	curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py"
-	python get-pip.py
-	pip install blessings bugzilla python-bugzilla
+	sudo python get-pip.py
+	sudo pip install blessings bugzilla python-bugzilla
 
 ### Step 2: Install Docker
 See instructions [here](http://www.ibm.com/developerworks/linux/linux390/docker.html)    
@@ -394,7 +394,7 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		# The standard name for this image is openshift/origin-source
 		#
 		-FROM centos:7
-		+FROM s390x/rhel7.3_base
+		+FROM s390x/rhel7.4_base
 		
 		-COPY *.repo /etc/yum.repos.d/
 		+COPY origin-local-release.repo /etc/yum.repos.d/
@@ -436,9 +436,7 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		Requires:         bind-utils
 		```		
 		
-	* `/test/end-to-end/core.sh`, add s390x support:  
-	
-	_**Note:**_ Lot of test cases pull in x86 images while executing tests. These test cases are not applicable on zLinux unless appropriate images are built. Selection of those test cases are commented below but you may need to modify more accordingly.
+	* `/test/end-to-end/core.sh`, add s390x support:  (Please note that lot of test cases pull in x86 images while executing tests. These test cases are not applicable on zLinux unless appropriate images are built. Selection of those test cases are commented below but you may need to modify more accordingly)
 	
         ```diff
 		@@ -395,36 +395,36 @@ os::cmd::expect_success 'oc whoami'
@@ -476,6 +474,9 @@ _**Note:** In order to use OpenShift Origin you must generate core OpenShift Doc
 		# Make sure --since-time adds the right query param, and actually returns logs
 		-os::cmd::expect_success_and_text 'oc logs --previous --since-time=2000-01-01T12:34:56Z --loglevel=6 dc/failing-dc 2>&1' 'sinceTime=2000\-01\-01T12%3A34%3A56Z'
 		-os::cmd::expect_success_and_text 'oc logs --previous --since-time=2000-01-01T12:34:56Z --loglevel=6 dc/failing-dc 2>&1' 'test pre hook executed'
+		-os::cmd::expect_success 'oc delete dc/failing-dc'
+		+#os::cmd::expect_success_and_text 'oc logs --previous --since-time=2000-01-01T12:34:56Z --loglevel=6 dc/failing-dc 2>&1' 'sinceTime=2000\-01\-01T12%3A34%3A56Z'
+		+#os::cmd::expect_success_and_text 'oc logs --previous --since-time=2000-01-01T12:34:56Z --loglevel=6 dc/failing-dc 2>&1' 'test pre hook executed'
 		+#os::cmd::expect_success 'oc delete dc/failing-dc'
 		# test the mid hook on a recreate deployment and the health check
 		-os::cmd::expect_success 'oc create -f test/testdata/failing-dc-mid.yaml'
