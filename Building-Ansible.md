@@ -60,7 +60,7 @@ _**General Notes:**_
      
 	```bash
     cd /<source_root>/
-    git clone https://github.com/openssl/openssl.git
+    git clone git://github.com/openssl/openssl.git
     cd openssl
     git checkout OpenSSL_1_0_2l	 
     ./config --prefix=/usr --openssldir=/usr/local/openssl shared
@@ -93,7 +93,7 @@ _**General Notes:**_
 
  ```shell
        cd /<source_root>/
-       git clone https://github.com/ansible/ansible.git
+       git clone git://github.com/ansible/ansible.git
        cd /<source_root>/ansible
        git checkout v2.4.3.0-1
  ```
