@@ -76,17 +76,17 @@ _**Note:** RHEL 6.9 and SLES 11 SP4 has an older version of libtool available. A
 #### 1.4) Extract Apache HTTP source code (and supporting packages)
 ```sh
 cd /<source_root>/
-git clone https://github.com/apache/httpd.git 
+git clone git://github.com/apache/httpd.git 
 cd /<source_root>/httpd
 git checkout 2.4.29
 
 cd /<source_root>/httpd/srclib
-git clone https://github.com/apache/apr.git
+git clone git://github.com/apache/apr.git
 cd /<source_root>/httpd/srclib/apr 
 git checkout 1.6.3
 
 cd /<source_root>/httpd/srclib
-git clone https://github.com/apache/apr-util.git
+git clone git://github.com/apache/apr-util.git
 cd /<source_root>/httpd/srclib/apr-util
 git checkout 1.6.1
 ```
