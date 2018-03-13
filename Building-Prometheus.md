@@ -60,6 +60,7 @@ _**General Notes:**_
    ```shell
       mkdir -p $GOPATH/src/github.com/prometheus
       cd $GOPATH/src/github.com/prometheus
+	  git config --global url."git://github.com/".insteadOf "https://github.com/"
       git clone https://github.com/prometheus/prometheus.git
       cd prometheus
       git checkout v2.1.0
