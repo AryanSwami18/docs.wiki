@@ -131,7 +131,7 @@ _**General Notes:**_
 #### 1.6) Check-out Doxygen from github, it will be placed in a sub-directory `doxygen`
   ```sh
   cd /<source_root>/
-  git clone https://github.com/doxygen/doxygen.git
+  git clone git://github.com/doxygen/doxygen.git
   cd doxygen
   git checkout Release_1_8_14
   ```
