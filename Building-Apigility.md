@@ -37,7 +37,7 @@ _**General Notes:**_
 	
 	* SLES 11-SP4
 	  ```
-	  sudo zypper install -y git gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk
+	  sudo zypper install -y git gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk curl-openssl1
 	  ```
 
 	* SLES 12/12-SP1/12-SP2
@@ -91,6 +91,7 @@ _**General Notes:**_
 #### 1.3) Get the source for Apigility
   ```
   cd /<source_root>/
+  git config --global url."git://github.com/".insteadOf "https://github.com/"   (SLES11 SP4 only)
   git clone https://github.com/zfcampus/zf-apigility-skeleton.git 
   cd zf-apigility-skeleton 
   git checkout 1.4.1
