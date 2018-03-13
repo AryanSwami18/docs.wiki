@@ -35,7 +35,7 @@ _**General Notes:**_
 
 * SLES 11 SP4 - _(Additional support packages are needed to update cmake)_
   ```shell
-  sudo zypper install git gcc5 gcc5-c++ make cmake bison ncurses-devel util-linux tar zip wget glibc-devel-32bit zlib-devel cpp gawk
+  sudo zypper install git gcc5 gcc5-c++ make cmake bison ncurses-devel util-linux tar zip wget glibc-devel-32bit zlib-devel cpp gawk wget-openssl1 curl-openssl1
   sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
   sudo ln -s /usr/bin/g++-5 /usr/bin/g++
   sudo ln -s /usr/bin/gcc /usr/bin/cc
@@ -130,7 +130,7 @@ _**General Notes:**_
 
 ```shell
 cd /<source_root>/
-git clone https://github.com/mysql/mysql-server.git
+git clone git://github.com/mysql/mysql-server.git
 ```
 
 #### 2. Move into the ` mysql-server` sub-directory, and checkout 5.7.21
