@@ -1,12 +1,12 @@
 # Building ANTLR v4
 Below versions of ANTLR (ANother Tool for Language Recognition) v4 are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 has `4.5.1`
-* Ubuntu 16.10 and 17.04 have `4.5.3`
+* Ubuntu 17.04 have `4.5.3`
 
 The instructions provided below specify the steps to build ANTLR v4 version 4.7 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.04, 17.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,7 +33,7 @@ _**General Notes:**_
 
 * SLES 11 SP4
   ```bash
-  sudo zypper install tar python wget git java-1_7_1-ibm-devel ant
+  sudo zypper install tar python wget git java-1_7_1-ibm-devel ant wget-openssl1
   ```
 
 * SLES 12
@@ -47,7 +47,7 @@ _**General Notes:**_
 	sudo zypper install tar python wget git java-1_7_0-openjdk-devel ant
 	```
 
-* SLES (12 SP1, 12 SP2)
+* SLES (12 SP1, 12 SP2, 12 SP3)
   * With IBM-SDK
     ```bash
     sudo zypper install tar python wget git java-1_8_0-ibm-devel ant
@@ -58,7 +58,7 @@ _**General Notes:**_
     sudo zypper install tar python wget git java-1_8_0-openjdk-devel ant
     ```
 
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 17.04, 17.10)
   * With IBM-SDK
     ```bash
     sudo apt-get update
@@ -103,12 +103,12 @@ _**General Notes:**_
     sudo ln -sf /usr/bin/cpp-4.8 /usr/bin/cpp
     ```
 
-  * SLES (12, 12 SP1, 12 SP2)
+  * SLES (12, 12 SP1, 12 SP2, 12 SP3)
     ```bash
     sudo zypper install autoconf automake libtool which gcc-c++ make ncurses patch timezone
 	```
 	
-  * Ubuntu (16.04, 16.10, 17.04)
+  * Ubuntu (16.04, 17.04, 17.10)
     ```bash
     sudo apt-get install autoconf automake libtool make libncurses-dev tzdata
     ```
@@ -145,7 +145,7 @@ _**General Notes:**_
 * Download source and build Mono 4.8.0
   ```bash
   cd /<source_root>/
-  git clone https://github.com/mono/mono
+  git clone git://github.com/mono/mono
   cd mono
   git checkout mono-4.8.0.524
   ./autogen.sh --disable-nls
@@ -184,13 +184,13 @@ export JAVA_HOME=<path_to_java>
 
 #### 2.2) Download ANTLR4 source code
 ```bash
-git clone https://github.com/antlr/antlr4.git
+git clone git://github.com/antlr/antlr4.git
 cd antlr4
 git checkout 4.7
 export MAVEN_OPTS="-Xmx1G"
 ```
 
-#### 2.3) Make the following changes to the source 
+#### 2.3) Make the following changes to the source
 ```diff
 --- a/runtime/CSharp/runtime/CSharp/Antlr4.Runtime/Atn/ATNDeserializer.cs
 +++ b/runtime/CSharp/runtime/CSharp/Antlr4.Runtime/Atn/ATNDeserializer.cs
