@@ -1,17 +1,18 @@
-# Building Xerces-C 3.2.0
+# Building Xerces-C 3.2.1
 
 Below versions of Xerces-C are available in respective distributions at the time of creation of these build instructions:
 
-*    Rhel 7.1, 7.2, 7.3, 7.4 have `3.1.1`
-*    Sles 11-SP4  has `2.8.0`
-*    Sles 12-SP1, 12-SP2 have `3.1.1`
-*    Ubuntu 16.04, 16.10 have `3.1.3`
-*    Ubuntu 17.04 has `3.1.4`
+*    RHEL (7.3, 7.4) have `3.1.1`
+*    SLES 11 SP4  has `2.8.0`
+*    SLES (12 SP2, 12SP3) have `3.1.1`
+*    Ubuntu 16.04 have `3.1.3`
+*    Ubuntu 17.10 has `3.1.4`  
 
-The instructions provided below specify the steps to build Xerces-C 3.2.0 on Linux on IBM Z for the following distributions:
-*   Rhel 6.9, 7.1, 7.2, 7.3, 7.4 
-*   Sles 11 SP4, 12, 12 SP1, 12 SP2
-*   Ubuntu 16.04, 16.10, 17.04  
+
+The instructions provided below specify the steps to build Xerces-C 3.2.1 on Linux on IBM Z for the following distributions:
+*   RHEL (6.9, 7.3, 7.4) 
+*   SLES (11 SP4, 12 SP2, 12 SP3)
+*   Ubuntu (16.04, 17.10) 
 
 _**General Notes:**_ 	
 
@@ -23,31 +24,25 @@ _**General Notes:**_
 
 ### 1.1) Install dependencies
 	
-*   Rhel 6.9, 7.1, 7.2, 7.3, 7.4
+*   RHEL (6.9, 7.3, 7.4)
 
     ```shell
     sudo yum install git automake libtool make gcc-c++ tar
     ```
 	
-*   Sles 11 SP4
+*   SLES 11 SP4
 	
     ```shell
     sudo zypper install gcc-c++ make git wget m4 awk tar
     ```
 	
-*   Sles 12, 12 SP1, 12 SP2
+*   SLES (12 SP2, 12 SP3)
 	
     ```shell
     sudo zypper install libtool automake gcc-c++ make git tar
     ```
 	
-*   Ubuntu 16.04, 16.10
-	
-    ```shell
-    sudo apt-get update
-    sudo apt-get install libtool automake g++ make git tar
-    ```
-*   Ubuntu 17.04
+*   Ubuntu (16.04, 17.10)
 	
     ```shell
     sudo apt-get update
@@ -89,38 +84,37 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
         cd /<source_root>/
         wget http://ftpmirror.gnu.org/automake/automake-1.15.1.tar.gz   
         tar -xvf automake-1.15.1.tar.gz   
-        cd automake-1.13.4
+        cd automake-1.15.1
         ./configure
         make
         sudo make install
    ```
 
-### 1.3) Download Xerces-C 3.2.0 source code
+### 1.3) Download Xerces-C 3.2.1 source code
 
    ```shell
         cd /<source_root>/
-        git clone https://github.com/apache/xerces-c.git 
+        git clone git://github.com/apache/xerces-c.git 
         cd xerces-c
-        git checkout Xerces-C_3_2_0
+        git checkout Xerces-C_3_2_1
    ```
 ### 1.4) Set Environment variables
-  * Rhel 6.9, 7.1, 7.2, 7.3, 7.4
+  * RHEL (6.9, 7.3, 7.4)
 	
    ```shell
         export LANG='en_US.UTF-8'
         export LC_ALL='en_US.UTF-8'
-   ```
-   _**Note:** On RHEL7.1, if the command `locale -a` does not return a list including 'en_US.UTF-8' then try try to reload  glibc-common using the command `sudo yum reinstall glibc-common`._ 
+   ``` 
 	
 
-  * Sles 11 SP4, 12, 12 SP1, 12 SP2
+  * SLES (11 SP4, 12 SP2, 12 SP3)
 
    ```shell
         export LANG='en_US.UTF-8'
         export LANGUAGE='en_US.UTF-8'
    ```
 	
-  * Ubuntu 16.04, 16.10, 17.04
+  * Ubuntu (16.04, 17.10)
 
    ```shell
         sudo locale-gen en_US en_US.UTF-8
