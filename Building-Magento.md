@@ -27,8 +27,12 @@ _**General Notes:**_
 * SLES 11 SP4
   
     ```shell
-    sudo zypper install -y gcc-c++ tar wget curl vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel 
+    sudo zypper install -y gcc-c++ tar wget-openssl1 curl-openssl1 vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel 
 
+    ```
+    Perform following step to resolve git connectivity issue:
+    ```
+    git config --global url."git://github.com/".insteadOf "https://github.com/"
     ```
  * SLES (12, 12 SP1, 12 SP2, 12 SP3) 
   
