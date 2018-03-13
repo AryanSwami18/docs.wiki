@@ -26,10 +26,13 @@ _**General Notes:**_
 
 *	SLES 11 SP4
 
-		sudo zypper install autoconf automake bzip2 check-devel compat curl flex gawk gcc gcc-c++ gcc-z9 gcc48-c++ git java-1_7_1-ibm-devel libaio-devel libbz2-devel libcurl-devel libevent-devel libglib-2_0-0 libopenssl-devel libtool lksctp-tools-devel make m4 ncurses-devel openssl patch pkg-config python-devel python-xml sqlite3-devel subversion tar unixODBC unixODBC-devel vim wget xz zip zlib-devel
+		sudo zypper install autoconf automake bzip2 check-devel compat curl-openssl1 flex gawk gcc gcc-c++ gcc-z9 gcc48-c++ git java-1_7_1-ibm-devel libaio-devel libbz2-devel libcurl-devel libevent-devel libglib-2_0-0 libopenssl-devel libtool lksctp-tools-devel make m4 ncurses-devel openssl patch pkg-config python-devel python-xml sqlite3-devel subversion tar unixODBC unixODBC-devel vim wget-openssl1 xz zip zlib-devel
 		export CC=/usr/bin/gcc-4.8
 		export CXX=/usr/bin/g++-4.8
-
+    Perform following step to resolve git connectivity issue:
+    ```
+    git config --global url."git://github.com/".insteadOf "https://github.com/"
+    ```
     
 *	SLES (12, 12 SP1, 12 SP2)
 
