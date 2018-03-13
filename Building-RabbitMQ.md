@@ -24,7 +24,7 @@ _**General Notes:**_
 
 * SLES 11 SP4
   ```sh
-  sudo zypper install zip unzip libxslt xmlto patch subversion procps ant ant-junit python-devel python-xml  git-core xz
+  sudo zypper install -y zip unzip libxslt xmlto patch subversion procps ant ant-junit python-devel python-xml  git-core xz wget tar make gcc gcc-c++
   ```
 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
@@ -99,7 +99,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 #### 3.1) Build and install Elixir
   ```sh
   cd /<source_root>/
-  git clone https://github.com/elixir-lang/elixir
+  git clone git://github.com/elixir-lang/elixir
   cd /<source_root>/elixir
   git checkout v1.5.2
   make
