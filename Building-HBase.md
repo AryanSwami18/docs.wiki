@@ -39,7 +39,7 @@ _**General Notes:**_
 * SLES (11 SP4, 12)
   * With IBM SDK
     ```bash
-    sudo zypper install git wget tar make gcc ant ant-junit ant-nodeps awk net-tools
+    sudo zypper install git wget tar make gcc ant ant-junit ant-nodeps awk net-tools wget-openssl1 curl-openssl1
     ```
 
     Download [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/sdk8/) binary and follow the instructions mentioned in the link.  
@@ -91,7 +91,7 @@ _**General Notes:**_
 
   ```bash
   cd /<source_root>/
-  git clone https://github.com/apache/hbase.git
+  git clone git://github.com/apache/hbase.git
   cd hbase
   git checkout rel/1.2.6
   ```
