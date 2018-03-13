@@ -33,7 +33,7 @@ _**General Notes:**_
 
 * SLES 11 SP4
   ```bash
-  sudo zypper install -y gcc gcc-c++ make ncurses patch wget tar bzip2 zlib-devel xz readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-4_5-devel gdb awk glibc-debuginfo netcfg libbz2-devel
+  sudo zypper install -y gcc gcc-c++ make ncurses patch wget tar bzip2 zlib-devel xz readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-4_5-devel gdb awk glibc-debuginfo netcfg libbz2-devel wget-openssl1 curl-openssl1
   ```
 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
