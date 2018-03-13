@@ -77,7 +77,7 @@ _**General Notes:**_
 #### 3) Get the source code
    ```shell
      cd /<source_root>/
-     git clone https://github.com/lsh123/xmlsec.git
+     git clone git://github.com/lsh123/xmlsec.git
      cd xmlsec
      git checkout xmlsec-1_2_25
    ```
