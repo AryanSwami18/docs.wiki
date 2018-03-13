@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build Apache ZooKeeper v3.4
 
 * SLES 11 SP4
   ```bash
-  sudo zypper install git gcc-c++ make tar wget java-1_7_0-ibm java-1_7_0-ibm-devel libcppunit-devel libtool xz awk
+  sudo zypper install git gcc-c++ make tar wget-openssl1 java-1_7_0-ibm java-1_7_0-ibm-devel libcppunit-devel libtool xz awk
   ```
 
 * SLES (12, 12 SP1, 12 SP2)
@@ -81,7 +81,7 @@ The instructions provided below specify the steps to build Apache ZooKeeper v3.4
 #### 1.4) Get the source
 ```bash
 cd /<source_root>/
-git clone https://github.com/apache/zookeeper
+git clone git://github.com/apache/zookeeper
 cd zookeeper
 git checkout tags/release-3.4.11
 ```		
