@@ -34,7 +34,7 @@ _**General Notes:**_
 #### 1.2) Download  LuaJIT 
   ```bash
   cd /<source_root>/
-  git clone https://github.com/linux-on-ibm-z/LuaJIT.git
+  git clone git://github.com/linux-on-ibm-z/LuaJIT.git
   cd LuaJIT
   git checkout v2.1
   ```
