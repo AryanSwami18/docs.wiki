@@ -37,7 +37,7 @@ _**General Notes:**_
 	
 	* With IBM SDK 
 		``` 
-		sudo zypper install -y tar wget git-core awk dejavu gcc5 gcc5-c++
+		sudo zypper install -y tar wget git-core awk dejavu gcc5 gcc5-c++ wget-openssl1
 		sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
 		sudo ln -s /usr/bin/g++-5 /usr/bin/g++
 		sudo ln -s /usr/bin/gcc /usr/bin/cc
@@ -162,7 +162,7 @@ Update the MANIFEST.MF in the jenkins.war
 ##### 2.2.1) Get the source code
 		
 	cd /<source_root>/
-	git clone https://github.com/jenkinsci/jenkins.git
+	git clone git://github.com/jenkinsci/jenkins.git
 	cd /<source_root>/jenkins
 	git checkout jenkins-2.89.2
 	
