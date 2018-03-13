@@ -35,7 +35,7 @@ _**General notes:**_
    *  Build OpenSSL
        ```bash	
 		cd /source_root/
-		git clone https://github.com/openssl/openssl.git
+		git clone git://github.com/openssl/openssl.git
 		cd openssl
 		git checkout OpenSSL_1_0_2l	 
 		./config --prefix=/usr --openssldir=/usr/local/openssl shared
@@ -45,7 +45,7 @@ _**General notes:**_
     *  Build curl
        ```bash	
 		cd /source_root/
-		git clone https://github.com/curl/curl.git
+		git clone git://github.com/curl/curl.git
 		cd curl
 		git checkout curl-7_52_1
 		./buildconf 
@@ -71,6 +71,7 @@ _**General notes:**_
 
 * Ubuntu (16.04, 17.04)
   ```bash
+  sudo apt-get update -y
   sudo apt-get install git wget tar make bzip2 unzip gcc python python-dev python-setuptools python-lxml python-ldap libxslt1-dev libffi-dev openssl libtool g++ libssl-dev 
   sudo easy_install pip
   ```
@@ -117,7 +118,7 @@ _**General notes:**_
 ### Step 2: Clone the repository and install SaltStack 
 ```bash
 cd /<source_root>/
-git clone https://github.com/saltstack/salt
+git clone git://github.com/saltstack/salt
 cd salt        
 git checkout v2017.7.2
 sudo pip install -e .
