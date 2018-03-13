@@ -66,14 +66,14 @@ _**General Notes:**_
 
     * With IBM SDK: 
         ```shell  
-        sudo zypper install -y wget tar
+        sudo zypper install -y wget tar wget-openssl1
         ```
       * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).  
 
     * With AdoptOpenJDK 9: 
 
         ```shell  
-        sudo zypper install -y wget tar
+        sudo zypper install -y wget tar wget-openssl1
         ```
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
   
