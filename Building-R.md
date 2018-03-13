@@ -61,7 +61,7 @@ _**General Notes:**_
     * With IBM JDK:
 
       ```shell
-      sudo zypper install wget tar help2man ncurses-devel zlib-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource git php53-posix man-pages-posix glibc-locale
+      sudo zypper install wget tar help2man ncurses-devel zlib-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource git php53-posix man-pages-posix glibc-locale wget-openssl1 curl-openssl1
       sudo zypper install gcc45-fortran
       sudo ln -fs /usr/bin/gfortran-4.5 /usr/bin/gfortran
       sudo mkdir -p $HOME/packages/lib
@@ -72,7 +72,7 @@ _**General Notes:**_
     * With AdoptOpenJDK 9: 
 
       ```shell
-      sudo zypper install wget tar help2man ncurses-devel zlib-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource git php53-posix man-pages-posix glibc-locale
+      sudo zypper install wget tar help2man ncurses-devel zlib-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource git php53-posix man-pages-posix glibc-locale wget-openssl1 curl-openssl1
       sudo zypper install gcc45-fortran
       sudo ln -fs /usr/bin/gfortran-4.5 /usr/bin/gfortran
       sudo mkdir -p $HOME/packages/lib
@@ -181,8 +181,8 @@ _**General Notes:**_
   * Build and install XZ Utils
     ```bash
     cd /<source_root>/
-    wget http://tukaani.org/xz/xz-5.2.2.tar.gz
-    tar xzvf xz-5.2.2.tar.gz
+    wget https://distfiles.macports.org/xz/xz-5.2.2.tar.bz2
+    tar xjvf xz-5.2.2.tar.bz2
     cd xz-5.2.2
     ./configure --prefix=$HOME/packages
     make -j3 && sudo make install
@@ -201,7 +201,7 @@ _**General Notes:**_
   * Build and install OpenSSL
     ```bash
     cd /<source_root>/
-    git clone https://github.com/openssl/openssl.git
+    git clone git://github.com/openssl/openssl.git
     cd openssl && git checkout OpenSSL_1_1_0e
     ./config enable-shared && sudo make depend && make && sudo make install
     sudo ln -sf /usr/local/ssl/bin/openssl `which openssl`
