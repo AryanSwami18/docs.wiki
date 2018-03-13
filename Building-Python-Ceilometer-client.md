@@ -34,7 +34,7 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
 
 *  For SLES 11 SP4
  
-        sudo zypper install -y awk git-core wget gcc zlib-devel xz tar findutils ncurses-devel openssl-devel libbz2-devel libffi-devel make network-autoconfig sysconfig libtool autoconf automake bzip2 cyrus-sasl-devel flex freetype2-devel gcc-c++ gdbm-devel gmp-devel groff libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel pkg-config pcre-devel readline-devel unixODBC-devel vim xorg-x11-libXpm-devel
+        sudo zypper install -y awk git-core wget-openssl1 gcc zlib-devel xz tar findutils ncurses-devel openssl-devel libbz2-devel libffi-devel make network-autoconfig sysconfig libtool autoconf automake bzip2 cyrus-sasl-devel flex freetype2-devel gcc-c++ gdbm-devel gmp-devel groff libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel pkg-config pcre-devel readline-devel unixODBC-devel vim xorg-x11-libXpm-devel
 
 *  For SLES (12, 12 SP1, 12 SP2, 12 SP3)
  
@@ -69,40 +69,9 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 		
 * SLES 11 SP4
 			
-    *  Build OpenSSL
-       ```bash	
-		cd /source_root/
-		git clone https://github.com/openssl/openssl.git
-		cd openssl
-		git checkout OpenSSL_1_0_2l	 
-		./config --prefix=/usr --openssldir=/usr/local/openssl shared
-		make
-		sudo make install
-         ```
-    *  Build curl
-       ```bash	
-		cd /source_root/
-		git clone https://github.com/curl/curl.git
-		cd curl
-		git checkout curl-7_52_1
-		./buildconf 
-		./configure --prefix=/usr/local --with-ssl --disable-shared
-		make && sudo make install
-		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
-         ```
-    *  Generate ca-bundle.crt for curl
-       ```bash	
-		echo insecure >> $HOME/.curlrc
-		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
-		perl mk-ca-bundle.pl -k
-		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
-		rm  $HOME/.curlrc
-         ```
-    *  Install pip
-       ```bash	
-		curl -o /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py
-		sudo /usr/local/bin/python2.7 /tmp/get-pip.py
-         ```
+        wget https://bootstrap.pypa.io/get-pip.py
+        sudo /usr/local/bin/python2.7 get-pip.py
+         
 *  SLES (12, 12 SP1, 12 SP2, 12 SP3)
 		
         curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
@@ -136,7 +105,7 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 #### 1.5) Download the version 2.9.0 of Python Ceilometer client
 
         cd /<source_root>/
-        git clone https://github.com/openstack/python-ceilometerclient.git
+        git clone git://github.com/openstack/python-ceilometerclient.git
         cd python-ceilometerclient
         git checkout 2.9.0
 
