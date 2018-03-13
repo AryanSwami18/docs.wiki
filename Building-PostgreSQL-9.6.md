@@ -59,7 +59,7 @@ _**General Notes:**_
   ```bash
   su postgres -s /bin/bash
   cd /<source_root>/
-  git clone https://github.com/postgres/postgres.git
+  git clone git://github.com/postgres/postgres.git
   cd postgres/
   git checkout REL9_6_5
   ```
