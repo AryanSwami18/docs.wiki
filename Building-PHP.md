@@ -34,7 +34,7 @@ _**General Notes:**_
    
 * SLES 11 SP4
    ```
-     sudo zypper install autoconf automake bzip2 cyrus-sasl-devel flex freetype2-devel gawk gcc gcc-c++ gdbm-devel git gmp-devel groff libbz2-devel libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel make pkg-config pcre-devel readline-devel tar unixODBC-devel vim wget xorg-x11-libXpm-devel xz zlib-devel network-autoconfig sysconfig
+     sudo zypper install autoconf automake bzip2 cyrus-sasl-devel flex freetype2-devel gawk gcc gcc-c++ gdbm-devel git gmp-devel groff libbz2-devel libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel make pkg-config pcre-devel readline-devel tar unixODBC-devel vim wget wget-openssl1 xorg-x11-libXpm-devel xz zlib-devel network-autoconfig sysconfig
     ```
    
 * SLES (12, 12 SP1, 12 SP2)
@@ -122,7 +122,7 @@ _**General Notes:**_
    		
    		```
    		cd /<source_root> 
-		git clone https://github.com/curl/curl.git
+		git clone git://github.com/curl/curl.git
 		cd curl
 		git checkout curl-7_52_1
 		./buildconf 
@@ -134,7 +134,7 @@ _**General Notes:**_
    		
    		```
    		cd /<source_root> 
-		wget https://sourceforge.net/projects/net-snmp/files/net-snmp/5.7.3/net-snmp-5.7.3.tar.gz
+		wget https://sourceforge.net/projects/net-snmp/files/net-snmp/5.7.3/net-snmp-5.7.3.tar.gz 
 		tar zxf net-snmp-5.7.3.tar.gz
 		cd net-snmp-5.7.3
 		./configure --prefix=/usr/local --with-perl-modules --disable-agent --with-default-snmp-version="3" --with-sys-contact="@@no.where" --with-sys-location="Unknown" --with-logfile="/var/log/snmpd.log" --with-persistent-directory="/var/net-snmp"
@@ -156,7 +156,7 @@ _**General Notes:**_
    		
    		```
    		cd /<source_root> 
-		wget http://ftp.kaist.ac.kr/mysql/Downloads/MySQL-5.6/mysql-5.6.38.tar.gz
+		wget https://downloads.mysql.com/archives/get/file/mysql-5.6.38.tar.gz
 		tar zxf mysql-5.6.38.tar.gz
 		cd mysql-5.6.38
 		cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local -DINSTALL_INCLUDEDIR=/usr/local/include/mysql -DSYSCONFDIR=/usr/local/etc/mysql -DWITHOUT_SERVER=ON -DWITH_SSL=system
@@ -168,7 +168,7 @@ _**General Notes:**_
 
 ```
 cd /<source_root>
-git clone https://github.com/php/php-src.git
+git clone git://github.com/php/php-src.git
 cd php-src
 git checkout tags/php-7.1.2
 ```
@@ -230,7 +230,7 @@ git checkout tags/php-7.1.2
 		wget http://archive.apache.org/dist/httpd/httpd-2.4.25.tar.gz
 		tar zxf httpd-2.4.25.tar.gz
 		cd httpd-2.4.25/srclib
-		git clone https://github.com/apache/apr.git
+		git clone git://github.com/apache/apr.git
 		cd apr
 		./buildconf
 		./configure --prefix=/usr/local
@@ -373,7 +373,7 @@ git checkout tags/php-7.1.2
 			wget http://archive.apache.org/dist/httpd/httpd-2.4.25.tar.gz
 			tar zxf httpd-2.4.25.tar.gz
 			cd httpd-2.4.25/srclib
-			git clone https://github.com/apache/apr.git
+			git clone git://github.com/apache/apr.git
 			cd apr
 			./buildconf
 			./configure --prefix=/usr/local
