@@ -44,7 +44,7 @@ _**General Notes:**_
 
  *	SLES 11 SP4  
 	```
-		sudo zypper install -y wget tar git make gcc
+		sudo zypper install -y wget-openssl1 tar git make gcc
 	```
 
 	* To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
@@ -82,7 +82,7 @@ _**General Notes:**_
 * Install OpenSSL version 1.1.0 using following steps
 
              cd /<source_root>/
-             git clone https://github.com/openssl/openssl.git
+             git clone git://github.com/openssl/openssl.git
              cd openssl
              git checkout OpenSSL_1_1_0
 
@@ -111,7 +111,7 @@ _**General Notes:**_
 * Get the source
 
 			cd /<source_root>/
-			git clone https://github.com/apache/tomcat85.git
+			git clone git://github.com/apache/tomcat85.git
 			cd tomcat85
 			git checkout TOMCAT_8_5_28
 
