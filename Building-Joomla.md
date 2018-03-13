@@ -24,7 +24,7 @@ _**General Notes:**_
 
 * SLES 11 SP4
   ```
-  sudo zypper install apache2 apache2-devel tar wget gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip net-tools libmcrypt libmcrypt-devel 
+  sudo zypper install apache2 apache2-devel tar wget-openssl1 curl-openssl1 gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql libjpeg-devel libpng-devel unzip net-tools libmcrypt libmcrypt-devel 
   ```
 
 * SLES (12 SP2, 12 SP3)
