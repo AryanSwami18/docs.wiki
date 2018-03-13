@@ -31,7 +31,7 @@ _**General Notes:**_
     ```
 *   SLES 11 SP4
     ```
-    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel libopenssl-devel bison scons glibc-locale gcc5 gcc5-c++ gawk net-tools
+    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel libopenssl-devel bison scons glibc-locale gcc5 gcc5-c++ gawk net-tools wget-openssl1 
     ```
     ```
     sudo /usr/sbin/update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.3 50
@@ -78,7 +78,7 @@ _**General Notes:**_
     
    ```
       cd /<source_root>/
-      git clone https://github.com/openssl/openssl.git
+      git clone git://github.com/openssl/openssl.git
       cd openssl
       git checkout OpenSSL_1_0_2l
       ./config --prefix=/usr --openssldir=/usr/local/openssl shared
@@ -93,12 +93,12 @@ _**General Notes:**_
       wget https://github.com/MariaDB/server/archive/mariadb-10.2.13.tar.gz
       tar xzf mariadb-10.2.13.tar.gz
    ```
-_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.13` to extract the tar.gz file_
+_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.13` to extract the tar.gz file and use '--no-check-certificate' in wget command_
 
 **3.2** Get MariaDB Connector/C source into `libmariadb` folder 
    ```
       cd /<source_root>/
-      git clone https://github.com/MariaDB/mariadb-connector-c.git
+      git clone git://github.com/MariaDB/mariadb-connector-c.git
       cd mariadb-connector-c
       git checkout v3.0.2
       cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.13/libmariadb/
@@ -190,9 +190,12 @@ To do so,enter the choice corresponding to `gcc-5` and `g++-5` at prompt
 
    ```
       cd /<source_root>/
-      wget http://downloads.sourceforge.net/project/scons/scons/2.3.4/scons-2.3.4-1.noarch.rpm
+      wget http://downloads.sourceforge.net/project/scons/scons/2.3.4/scons-2.3.4-1.noarch.rpm 
       sudo rpm -i scons-2.3.4-1.noarch.rpm
    ``` 
+_**Note**: On SLES 11 SP4 use '--no-check-certificate' in wget command_
+
+   
 **4.3** Install the following dependencies required for galera (Only for **Ubuntu (16.04, 17.10)**)
  *   Install makeinfo
 
@@ -224,7 +227,7 @@ To do so,enter the choice corresponding to `gcc-5` and `g++-5` at prompt
 
    ```
       cd /<source_root>/
-      wget -O jemalloc https://github.com/jemalloc/jemalloc/releases/download/3.6.0/jemalloc-3.6.0.tar.bz2
+      wget -O jemalloc https://github.com/jemalloc/jemalloc/releases/download/3.6.0/jemalloc-3.6.0.tar.bz2 --no-check-certificate
       tar xjf jemalloc
       cd jemalloc-3.6.0 
       ./configure && make && sudo make install && sudo /sbin/ldconfig -v
@@ -234,7 +237,7 @@ To do so,enter the choice corresponding to `gcc-5` and `g++-5` at prompt
 
    ```
       cd /<source_root>/
-      git clone https://github.com/codership/galera.git
+      git clone git://github.com/codership/galera.git
       cd galera
       git checkout release_25.3.21
    ```
