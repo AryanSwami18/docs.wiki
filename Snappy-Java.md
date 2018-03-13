@@ -35,9 +35,14 @@ _**General Notes:**_
 
    * SLES 11 SP4
    ```
-   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch curl net-tools awk
+   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget-openssl1 tar make patch curl-openssl1 net-tools awk
    ```
    Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+
+   Perform following step to resolve git connectivity issue:
+```
+git config --global url."git://github.com/".insteadOf "https://github.com/"
+```
 
   * SLES (12, 12 SP1, 12 SP2, 12 SP3)
   ```
