@@ -30,7 +30,7 @@ _**General Notes:**_
 
 * SLES 11 SP4
   ```sh
-  sudo zypper install apache2 apache2-devel tar wget git-core gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git
+  sudo zypper install apache2 apache2-devel tar wget git-core gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git wget-openssl1
   ```
 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
@@ -175,7 +175,7 @@ _(You should be root to do the below changes.)_
   ```sh
   cd /var/www/html   #RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  and Ubuntu (16.04, 17.10)
   cd /srv/www/htdocs #SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-  sudo git clone https://github.com/WordPress/WordPress.git
+  sudo git clone git://github.com/WordPress/WordPress.git
   cd WordPress
   sudo git checkout 4.9.4
   ```
