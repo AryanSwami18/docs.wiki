@@ -25,7 +25,7 @@ _**General Notes:**_
 
   * SLES 11 SP4
     ```shell
-    sudo zypper install git subversion make gcc47-c++ tar wget bzip2 perl-libwww-perl curl
+    sudo zypper install git subversion make gcc47-c++ tar wget bzip2 perl-libwww-perl curl wget-openssl1 curl-openssl1
     sudo ln -s /usr/bin/gcc-4.7 /usr/bin/gcc
     sudo ln -s /usr/bin/g++-4.7 /usr/bin/g++
     sudo ln -s /usr/bin/gcc /usr/bin/cc
