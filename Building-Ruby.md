@@ -77,10 +77,9 @@ _**General Notes:**_
  * Build openssl (For SLES11-SP4)
    ```bash
    cd /<source_root>/
-   sudo rm -rf openssl
-   git clone git://git.openssl.org/openssl.git
-   cd openssl
-   git checkout OpenSSL_1_0_2l	 
+   wget ftp://ftp.openssl.org/source/old/1.0.2/openssl-1.0.2.tar.gz
+   tar -xf openssl-1.0.2.tar.gz
+   cd openssl-1.0.2	 
    ./config --prefix=/usr --openssldir=/usr/local/openssl shared
    make
    sudo make install
