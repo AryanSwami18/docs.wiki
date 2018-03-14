@@ -69,7 +69,7 @@ _**General Notes:**_
   * With AdoptOpenJDK 9
   
     ```shell
-    sudo zypper install awk wget tar 
+    sudo zypper install awk wget tar wget-openssl1   
     ```
     Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
