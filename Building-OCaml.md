@@ -41,7 +41,7 @@ _**General Notes:**_
 
 #### 2. Download the OCaml source and navigate into the top-level directory:
   ```shell
-  git clone https://github.com/ocaml/ocaml.git
+  git clone git://github.com/ocaml/ocaml.git
   cd ocaml
   git checkout 4.06.1
   ```
