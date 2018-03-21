@@ -3,13 +3,14 @@
 Below versions of SaltStack(Salt) are available in respective distributions at the time of creation of these build instructions:  
 
 * Ubuntu 16.04 has `2015.8.8`
-* Ubuntu 17.04 has `2016.11.2`
+* Ubuntu 17.10 has `2016.11.5`  
 
-The instructions provided below specify the steps to build SaltStack v2017.7.2 on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04)
 
+The instructions provided below specify the steps to build SaltStack v2017.7.4 on Linux on IBM Z for the following distributions:
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10)
+           
 _**General notes:**_ 
 
 * _When following the steps below please use a standard permission user unless otherwise specified._  
@@ -23,7 +24,7 @@ _**General notes:**_
   sudo yum install -y git wget tar make bzip2 unzip gcc gcc-c++ make autoconf  net-tools ssh sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl  libtool libbz2-devel bzip2-devel.s390x
   ```
  
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```bash
   sudo yum install -y git wget tar make bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel
   sudo easy_install pip
@@ -63,15 +64,15 @@ _**General notes:**_
 		rm  $HOME/.curlrc
          ```
   
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```bash
   sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel
   sudo easy_install pip
   ```
 
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.10)
   ```bash
-  sudo apt-get update -y
+  sudo apt-get update 
   sudo apt-get install git wget tar make bzip2 unzip gcc python python-dev python-setuptools python-lxml python-ldap libxslt1-dev libffi-dev openssl libtool g++ libssl-dev 
   sudo easy_install pip
   ```
@@ -99,7 +100,7 @@ _**General notes:**_
 
 * Install required packages using pip  
   
-  * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2, 12 SP3)
+  * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
    ```
   sudo pip install paramiko httplib2 passlib six patch 'django<2.0' call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto cryptography==2.0.3 msgpack-python jinja2 psutil futures tornado
    ```
@@ -110,7 +111,7 @@ _**General notes:**_
   sudo pip install paramiko httplib2 passlib six patch 'django<2.0' call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
   ```
 
-  * Ubuntu (16.04, 17.04)
+  * Ubuntu (16.04, 17.10)
    ```bash
     sudo pip install paramiko httplib2 passlib six patch 'django<2.0' call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
    ```
@@ -120,7 +121,7 @@ _**General notes:**_
 cd /<source_root>/
 git clone git://github.com/saltstack/salt
 cd salt        
-git checkout v2017.7.2
+git checkout v2017.7.4
 sudo pip install -e .
 sudo python ./setup.py install   (Only for RHEL 6.9) 
 ```  
