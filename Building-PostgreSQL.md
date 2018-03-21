@@ -1,5 +1,5 @@
-The latest stable version of [PostgreSQL](http://www.postgresql.org/) is version 10.1. The following articles explain how to obtain and build the code:
-* [[Building PostgreSQL 10.1]]
+The latest stable version of [PostgreSQL](http://www.postgresql.org/) is version 10.3. The following articles explain how to obtain and build the code:
+* [[Building PostgreSQL 10.x]]
 * [[Building PostgreSQL 9.6]]
 
 
