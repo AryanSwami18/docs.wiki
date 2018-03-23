@@ -28,7 +28,11 @@ The instructions provided below specify the steps to build CouchDB version 2.1.1
 
 * SLES 11 SP4
   ```bash
-  sudo zypper install libicu-devel libcurl4 libcurl-devel git wget autoconf213 zip fontconfig-devel pkg-config  yasm tar make gtk2-devel  dbus-1-devel dbus-1-glib-devel  libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel libtool pkg-config curl automake libidl-devel libnotify-devel fontconfig libasound2 python wget perl perl-base
+  sudo zypper install libicu-devel libcurl4 libcurl-devel git wget autoconf213 zip fontconfig-devel pkg-config  yasm tar make gtk2-devel  dbus-1-devel dbus-1-glib-devel  libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel libtool pkg-config curl automake libidl-devel libnotify-devel fontconfig libasound2 python wget perl perl-base wget-openssl1 curl-openssl1
+  ```
+  Perform following step to resolve git connectivity issue:
+  ```
+  git config --global url."git://github.com/".insteadOf "https://github.com/"
   ```
 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
