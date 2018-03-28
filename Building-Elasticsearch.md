@@ -97,7 +97,7 @@ cd /<source_root>/elasticsearch
 
 _**Note:** To execute tests with with `JDK8`, Install `OpenJDK8` & set `RUNTIME_JAVA_HOME`. Then execute commands mentioned in `Step 2: Testing`._
 
-## Step 3: Starting Elastic Search Server
+## Step 3: Starting Elasticsearch Server
 
 ```bash
 cd /<source_root>/elasticsearch
@@ -109,7 +109,7 @@ sudo chown [username]:[username] -R /usr/share/elasticsearch
 /usr/share/elasticsearch/bin/elasticsearch 
 ```
 
-_**Note:**  Elastic Search needs to be run by a non-root user which has standard permission rights, hence we have changed the owner in the above step_
+_**Note:**  Elasticsearch needs to be run by a non-root user which has standard permission rights, hence we have changed the owner in the above step_
 
 _**Note:**  Click [here](https://www.elastic.co/downloads/elasticsearch) to know more about starting the Elasticsearch service._
 
