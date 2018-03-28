@@ -1,10 +1,10 @@
 # Building CXX MongoDB Driver
 
-The instructions provided below specify the steps to build CXX MongoDB Driver r3.1.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build CXX MongoDB Driver r3.2.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10)
 
 _**General Notes:**_ 
  
@@ -12,43 +12,43 @@ _**General Notes:**_
 
 * _A directory  `/<source_root>/`  will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Step 1: Build and Install CXX MongoDB Driver r3.1.3
+### Step 1: Build and Install CXX MongoDB Driver r3.2.0
 
 #### 1.1) Install dependencies	
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
 	```shell
-	sudo yum install -y openssl-devel cyrus-sasl-devel pkgconfig wget curl tar git automake boost-devel libtool gcc-c++ git make which autoconf libtool
+	sudo yum install -y openssl-devel cyrus-sasl-devel pkgconfig wget curl tar git automake boost-devel libtool gcc-c++ make which autoconf
 	```
   
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12 SP2, 12 SP3)
 	```shell
-	sudo zypper install -y automake boost-devel libtool gcc-c++ git make openssl-devel cyrus-sasl-devel pkgconfig wget which curl git
+	sudo zypper install -y automake boost-devel libtool gcc-c++ git make openssl-devel cyrus-sasl-devel pkgconfig wget which curl
 	```
   
-* Ubuntu (16.04, 16.10)
+* Ubuntu 16.04 
 	```shell
 	sudo apt-get update
-	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-3.6 git libtool wget tar  dh-autoreconf pkg-config curl
+	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-4.0 git libtool wget tar  dh-autoreconf pkg-config curl
 	```
 	
-* Ubuntu (17.04)
+* Ubuntu (17.10)
 	```shell
 	sudo apt-get update
-	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-3.6 git libtool wget tar  dh-autoreconf pkg-config curl cmake
+	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-4.0 git libtool wget tar  dh-autoreconf pkg-config curl cmake
 	```
 	
 
 #### 1.2) Build and Install cmake 3.7.1 
 
-* RHEL, SLES and Ubuntu (16.04, 16.10)
+* RHEL, SLES and Ubuntu (16.04)
 
 ```shell
      wget https://cmake.org/files/v3.7/cmake-3.7.1.tar.gz
      tar xzf cmake-3.7.1.tar.gz && cd cmake-3.7.1
      ./bootstrap --prefix=/usr
-     gmake && sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/ (For RHEL 7 and SLES 12 )
-     make && sudo make install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/ (For Ubuntu 16.04 & 16.10)
+     gmake && sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/       ### For RHEL and SLES
+     make && sudo make install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/         ### For Ubuntu 16.04 
      cmake --version
 ```
 
@@ -58,10 +58,10 @@ _**General Notes:**_
      cd /<source_root>/
      git clone https://github.com/mongodb/mongo-c-driver.git
      cd mongo-c-driver
-     git checkout r1.5
+     git checkout r1.9
      ./autogen.sh
-     ./configure --prefix=/usr --libdir=/usr/lib64 (For RHEL 7)
-     ./configure (For Ubuntu and SLES)
+     ./configure --prefix=/usr --libdir=/usr/lib64       ### For RHEL 
+     ./configure                                         ### For Ubuntu and SLES
      make && sudo make install	
 ```
     
@@ -69,9 +69,9 @@ _**General Notes:**_
 	
 ```shell
      cd /<source_root>
-     curl -OL https://github.com/mongodb/mongo-cxx-driver/archive/r3.1.3.tar.gz
-     tar -xzf r3.1.3.tar.gz
-     cd mongo-cxx-driver-r3.1.3/build
+     curl -OL https://github.com/mongodb/mongo-cxx-driver/archive/r3.2.0.tar.gz
+     tar -xzf r3.2.0.tar.gz
+     cd mongo-cxx-driver-r3.2.0/build
      cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..  
 ```
 
@@ -93,13 +93,13 @@ The example code section given below is used to perform a basic test to ensure t
 #### 2.1) Prerequisites
 
 The MongoDB Driver needs access to a running MongoDB server, either on your local server or a remote system.
-Download MongoDB binaries for [here](https://repo.mongodb.com/apt/ubuntu/dists/xenial/mongodb-enterprise/3.5/multiverse/binary-s390x), install them and run MongoDB server.
+Download MongoDB binaries from [here](https://repo.mongodb.com), install them and run MongoDB server.
 
 #### 2.2) Test code  
 
 Save the following source file with the filename test.cpp underneath any directory:
 
-```
+```shell
      #include <iostream>
      #include <bsoncxx/builder/stream/document.hpp>
      #include <bsoncxx/json.hpp>
@@ -127,25 +127,25 @@ Save the following source file with the filename test.cpp underneath any directo
 #### 2.3) Compile and execute the test
 Compile the test program with following command:
 	
-```
+```shell
      export LD_LIBRARY_PATH=/usr/local/lib/
      export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
      c++ --std=c++11 test.cpp -o test $(pkg-config --cflags --libs libmongocxx)
 ```
 _**Note:**_	
 The default location of pkg-config is `/usr/local`. If installed to different path then set the PKG_CONFIG_PATH environment variable accordingly:
-```
+```shell
      export PKG_CONFIG_PATH="$MY_INSTALL_PREFIX/lib/pkgconfig"
 ```
 
 Execute the test program with following command:
 
-```
+```shell
     ./test
 ```
 Executing the script should produce output similar to this:
 
-```
+```shell
     { "_id" : { "$oid" : "58f885a951e6e39b297d7ab2" }, "hello" : "world" }
 ```
 
