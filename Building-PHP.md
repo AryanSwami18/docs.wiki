@@ -2,17 +2,17 @@
 
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:   
 
-*  RHEL 6.8 has `5.3.3-49`
-*  RHEL (7.1, 7.2, 7.3) has `5.4.16-42`
-*  SLES 11 SP4 has `5.3.17-101.1`
-*  Ubuntu (16.04, 16.10) has `v7.0.15`
+*  RHEL 6.9 has `5.3.3-49`
+*  RHEL (7.3, 7.4) has `5.4.16-42`
+*  SLES 11 SP4 has `5.3.17`
+*  Ubuntu (16.04) has `v7.0.22`
+*  Ubuntu (17.10) has `v7.1.11`
 
+The instructions provided below specify the steps to build PHP v7.2.1 on Linux on IBM Z for the following distributions: 
 
-The instructions provided below specify the steps to build PHP v7.1.2 on Linux on IBM Z for the following distributions: 
-
-*	RHEL (6.8, 7.1, 7.2, 7.3)  
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2)  
-*	Ubuntu (16.04, 16.10)
+*	RHEL (6.9, 7.3, 7.4)  
+*	SLES (11 SP4, 12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 17.10)
 
 _**General Notes:**_ 	 
 
@@ -22,27 +22,27 @@ _**General Notes:**_
 ## Step 1: Building and Installing PHP
 #### 1) Install dependencies
 	
-* RHEL 6.8
+* RHEL 6.9
    ```
-     sudo yum install autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdbi libjpeg-turbo-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openldap-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget
+     sudo yum install autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdbi libjpeg-turbo-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openldap-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget tar
     ```
    
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.3, 7.4)
    ```
      sudo yum install autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-devel libjpeg-devel openldap-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget
     ```
    
 * SLES 11 SP4
    ```
-     sudo zypper install autoconf automake bzip2 cyrus-sasl-devel flex freetype2-devel gawk gcc gcc-c++ gdbm-devel git gmp-devel groff libbz2-devel libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel make pkg-config pcre-devel readline-devel tar unixODBC-devel vim wget wget-openssl1 xorg-x11-libXpm-devel xz zlib-devel network-autoconfig sysconfig
+     sudo zypper install autoconf automake bzip2 cyrus-sasl-devel flex freetype2-devel gawk gcc gcc-c++ gdbm-devel git gmp-devel groff libbz2-devel libdb-4_5-devel libjpeg-devel libpng-devel libxml2-devel libxslt-devel make pkg-config pcre-devel readline-devel tar unixODBC-devel vim wget wget-openssl1 xorg-x11-libXpm-devel xz zlib-devel network-autoconfig sysconfig tar
     ```
    
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12 SP2, 12 SP3)
    ```
      sudo zypper install autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config postgresql94-devel readline-devel unixODBC-devel vim wget
     ```
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 17.10)
    ```
      sudo apt-get update && \
      sudo apt-get install autoconf automake bison flex gcc git libbz2-dev libcurl4-gnutls-dev libdb-dev libfreetype6-dev libgdbm-dev libgmp3-dev libjpeg-dev libldap2-dev libmysqlclient-dev libpcre3-dev libpng-dev libpq-dev libreadline-dev libsasl2-dev libsnmp-dev libssl-dev libtool-bin libxml2-dev libxpm-dev libxslt1-dev libzip-dev make openssl pkg-config re2c snmp-mibs-downloader unixodbc-dev vim
@@ -134,7 +134,7 @@ _**General Notes:**_
    		
    		```
    		cd /<source_root> 
-		wget https://sourceforge.net/projects/net-snmp/files/net-snmp/5.7.3/net-snmp-5.7.3.tar.gz 
+		wget https://sourceforge.net/projects/net-snmp/files/net-snmp/5.7.3/net-snmp-5.7.3.tar.gz
 		tar zxf net-snmp-5.7.3.tar.gz
 		cd net-snmp-5.7.3
 		./configure --prefix=/usr/local --with-perl-modules --disable-agent --with-default-snmp-version="3" --with-sys-contact="@@no.where" --with-sys-location="Unknown" --with-logfile="/var/log/snmpd.log" --with-persistent-directory="/var/net-snmp"
@@ -163,19 +163,129 @@ _**General Notes:**_
 		make && sudo make install
    		```
 
+* Build `autoconf v2.69` (SLES 11 SP4 & RHEL 6.9 only)
 
+```shell
+        wget https://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz
+        tar xvf autoconf-2.69.tar.gz
+        cd autoconf-2.69
+        ./configure
+        make && sudo make install
+```
 #### 2) Get the source code
 
 ```
 cd /<source_root>
 git clone git://github.com/php/php-src.git
 cd php-src
-git checkout tags/php-7.1.2
+git checkout tags/php-7.2.1
 ```
+#####  Applying following patch 
+Update `ext/mbstring/oniguruma/src/regint.h`
+
+```diff
+@@ -528,7 +528,7 @@ typedef int AbsAddrType;
+ typedef int LengthType;
+ typedef int RepeatNumType;
+ typedef int MemNumType;
+-typedef short int StateCheckNumType;
++typedef int StateCheckNumType;
+ typedef void* PointerType;
+```
+Update `ext/pcntl/pcntl.c`
+```diff
+@@ -775,7 +775,7 @@ PHP_FUNCTION(pcntl_wifexited)
+               return;
+        }
+
+-       if (WIFEXITED(status_word))
++       if (WIFEXITED((int)status_word))
+                RETURN_TRUE;
+ #endif
+        RETURN_FALSE;
+@@ -793,7 +793,7 @@ PHP_FUNCTION(pcntl_wifstopped)
+               return;
+        }
+
+-       if (WIFSTOPPED(status_word))
++       if (WIFSTOPPED((int)status_word))
+                RETURN_TRUE;
+ #endif
+        RETURN_FALSE;
+@@ -811,7 +811,7 @@ PHP_FUNCTION(pcntl_wifsignaled)
+               return;
+        }
+
+-       if (WIFSIGNALED(status_word))
++       if (WIFSIGNALED((int)status_word))
+                RETURN_TRUE;
+ #endif
+        RETURN_FALSE;
+@@ -828,7 +828,7 @@ PHP_FUNCTION(pcntl_wifcontinued)
+               return;
+        }
+
+-       if (WIFCONTINUED(status_word))
++       if (WIFCONTINUED((int)status_word))
+                RETURN_TRUE;
+ #endif
+        RETURN_FALSE;
+@@ -846,8 +846,7 @@ PHP_FUNCTION(pcntl_wexitstatus)
+        if (zend_parse_parameters(ZEND_NUM_ARGS(), "l", &status_word) == FAILURE) {
+               return;
+        }
+-
+-       RETURN_LONG(WEXITSTATUS(status_word));
++       RETURN_LONG(WEXITSTATUS((int)status_word));
+ #else
+        RETURN_FALSE;
+ #endif
+@@ -865,7 +864,7 @@ PHP_FUNCTION(pcntl_wtermsig)
+               return;
+        }
+
+-       RETURN_LONG(WTERMSIG(status_word));
++       RETURN_LONG(WTERMSIG((int)status_word));
+ #else
+        RETURN_FALSE;
+ #endif
+@@ -883,7 +882,7 @@ PHP_FUNCTION(pcntl_wstopsig)
+               return;
+        }
+
+-       RETURN_LONG(WSTOPSIG(status_word));
++       RETURN_LONG(WSTOPSIG((int)status_word));
+ #else
+        RETURN_FALSE;
+ #endif
+```
+Update `ext/standard/streamsfuncs.c`
+```diff
+@@ -1627,7 +1627,7 @@ PHP_FUNCTION(stream_isatty)
+ {
+        zval *zsrc;
+        php_stream *stream;
+-       zend_long fileno;
++       php_socket_t fileno;
+
+        ZEND_PARSE_PARAMETERS_START(1, 1)
+```
+Update `main/php_globals.h`
+```diff
+@@ -106,7 +106,7 @@ struct _php_core_globals {
+        HashTable rfc1867_protected_variables;
+
+        short connection_status;
+-       short ignore_user_abort;
++       zend_bool ignore_user_abort;
+
+        unsigned char header_is_being_sent;
+```
+
 
 #### 3) Symlink LDAP libraries and GMP header
 
-* RHEL (6.8, 7.1, 7.2, 7.3) 
+* RHEL (6.9, 7.3, 7.4) 
    
     ```
     sudo ln -sf /usr/lib64/libldap.so /usr/lib/libldap.so
@@ -183,14 +293,14 @@ git checkout tags/php-7.1.2
     sudo ln -sf /usr/include/gmp-s390x.h /usr/include/gmp.h
     ``` 
 
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12 SP2, 12 SP3)
    
     ```
     sudo ln -sf /usr/lib64/libldap.so /usr/lib/libldap.so
     sudo ln -sf /usr/lib64/liblber.so /usr/lib/liblber.so
     ``` 
 
-* Ubuntu (16.04, 16.10)
+* Ubuntu (16.04, 17.10)
    
     ```
     sudo ln -sf /usr/lib/s390x-linux-gnu/libldap.so /usr/lib/libldap.so
@@ -216,7 +326,7 @@ git checkout tags/php-7.1.2
 
 	##### Install Apache with development headers
 
- 	* RHEL (6.8, 7.1, 7.2, 7.3)
+ 	* RHEL (6.9, 7.3, 7.4)
     
     	```
     	sudo yum install httpd httpd-devel
@@ -242,13 +352,13 @@ git checkout tags/php-7.1.2
 		sudo chown -R wwwrun:www /srv/www
    	 	```
  	
- 	* SLES (12, 12 SP1, 12 SP2)
+ 	* SLES (12 SP2, 12 SP3)
     
     	```
     	sudo zypper install apache2 apache2-devel which w3m
    	 	```
    
- 	* Ubuntu (16.04, 16.10)
+ 	* Ubuntu (16.04,  17.10)
     
     	```
     	sudo apt-get install apache2 apache2-dev
@@ -256,9 +366,9 @@ git checkout tags/php-7.1.2
 		
     ##### Build with apxs2
 
- 	_**Note:**_ In the ./configure command below, replace `<user>` with _**apache**_ for RHEL (6.8, 7.1, 7.2, 7.3) or with _**www-data**_ for SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
+ 	_**Note:**_ In the ./configure command below, replace `<user>` with _**apache**_ for RHEL (6.9, 7.3, 7.4) or with _**www-data**_ for SLES (12 SP2, 12 SP3) and Ubuntu (16.04,  17.10)
 
- 	* RHEL (6.8, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
+ 	* RHEL (6.9, 7.3, 7.4) and Ubuntu (16.04, 17.10)
    		
    		```
    		cd /<source_root>/php-src
@@ -274,7 +384,7 @@ git checkout tags/php-7.1.2
  		./configure --datadir=/usr/local/share/php --localstatedir=/var --mandir=/usr/local/share/man --prefix=/usr/local --sysconfdir=/usr/local/etc --enable-bcmath --enable-calendar --enable-ctype --with-curl --enable-dba=shared --enable-exif --enable-filter --enable-flatfile --enable-fpm --enable-ftp --enable-gd-native-ttf --enable-inifile --enable-mbstring --enable-mysqlnd --enable-opcache --enable-pcntl --enable-shmop --enable-simplexml --enable-sockets --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-xmlreader --enable-xmlwriter --enable-zend-signals --enable-zip --disable-phpdbg --disable-phpdbg-webhelper --with-apxs2=/usr/local/bin/apxs --with-bz2 --with-config-file-path=/usr/local/etc --with-config-file-scan-dir=/usr/local/etc/conf.d --with-fpm-group=www --with-fpm-user=wwwrun --with-freetype-dir --with-gd --with-gdbm --with-gettext --with-gmp --with-iconv --with-jpeg-dir --with-kerberos --with-ldap --with-ldap-sasl --with-mysql-sock=/var/lib/mysql/mysql.sock --with-mysqli=mysqlnd --with-openssl --with-pcre-regex --with-pdo-mysql=mysqlnd --with-pdo-odbc=unixODBC,/usr --with-pdo-pgsql --with-pdo-sqlite --with-pgsql --with-png-dir --with-readline --with-snmp --with-sqlite3 --with-unixODBC=/usr --with-xpm-dir=/usr --with-xsl --with-zlib --without-pcre-jit
    		```
  	
- 	* SLES (12, 12 SP1, 12 SP2)
+ 	* SLES (12 SP2, 12 SP3)
    		
    		```
    		cd /<source_root>/php-src
@@ -293,7 +403,7 @@ git checkout tags/php-7.1.2
    	
 * Install extensions dependencies
 
-   	* RHEL (7.1, 7.2, 7.3)
+   	* RHEL (7.3, 7.4)
    	
    		```
 		sudo yum install libicu-devel
@@ -310,19 +420,19 @@ git checkout tags/php-7.1.2
    		make && sudo make install
    		```
    	
-   	* SLES (12, 12-SP1, 12-SP2)
+   	* SLES (12 SP2, 12 SP3)
    	
    		```
 		sudo zypper install libicu-devel
    		```
 	
-	* Ubuntu (16.04, 16.10)
+	* Ubuntu (16.04, 17.10)
    	
    		```
    		sudo apt-get install libicu-dev libmcrypt-dev
    		```	
 
-* Install libmcrypt and libmcrypt-devel (RHEL (6.8, 7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2) only)
+* Install libmcrypt and libmcrypt-devel (RHEL (6.9,7.3,7.4) and SLES (12 SP2, 12 SP3) only)
    
    	```
 	cd /<source_root>
@@ -332,7 +442,7 @@ git checkout tags/php-7.1.2
    	sudo rpm -ivh libmcrypt-devel-2.5.8-18.fc24.s390x.rpm
    	```
 		
-* Build ICU (RHEL 6.8 and SLES 11 SP4 only)
+* Build ICU (RHEL 6.9 and SLES 11 SP4 only)
    
    	```
    	cd /<source_root>
@@ -359,7 +469,7 @@ git checkout tags/php-7.1.2
 
 	 	##### Install Apache with development headers
 
-	 	* RHEL (6.8, 7.1, 7.2, 7.3)
+	 	* RHEL (6.9, 7.3, 7.4)
 	    
 	    	```
 	    	sudo yum install httpd httpd-devel
@@ -385,13 +495,13 @@ git checkout tags/php-7.1.2
 			sudo chown -R wwwrun:www /srv/www
    	 		```
 	 	
-	 	* SLES (12, 12 SP1, 12 SP2)
+	 	* SLES (12 SP2, 12 SP3)
 	    
 	    	```
 	    	sudo zypper install apache2 apache2-devel which w3m
 	    	```
    
-	 	* Ubuntu (16.04, 16.10)
+	 	* Ubuntu (16.04, 17.10)
 	    
 	    	```
 	    	sudo apt-get install apache2 apache2-dev
@@ -399,9 +509,9 @@ git checkout tags/php-7.1.2
 			
 		##### Build with apxs2
 
-	 	_**Note:**_ In the ./configure command below, replace `<user>` with _**apache**_ for RHEL (6.8, 7.1, 7.2, 7.3) or with _**www-data**_ for SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
+	 	_**Note:**_ In the ./configure command below, replace `<user>` with _**apache**_ for RHEL (6.9, 7.3, 7.4) or with _**www-data**_ for SLES (12 SP2, 12 SP3) and Ubuntu (16.04, 17.10)
 
-		* RHEL (6.8, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
+		* RHEL (6.9,7.3, 7.4) and Ubuntu (16.04, 17.10)
 	   		
 	   		```
 	   		cd /<source_root>/php-src
@@ -417,7 +527,7 @@ git checkout tags/php-7.1.2
 	   		./configure --datadir=/usr/local/share/php --localstatedir=/var --mandir=/usr/local/share/man --prefix=/usr/local --sysconfdir=/usr/local/etc --enable-bcmath --enable-calendar --enable-ctype --with-curl --enable-dba=shared --enable-exif --enable-filter --enable-flatfile --enable-fpm --enable-ftp --enable-gd-native-ttf --enable-inifile --enable-intl --enable-mbstring --enable-mysqlnd --enable-opcache --enable-pcntl --enable-shmop --enable-simplexml --enable-sockets --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-xmlreader --enable-xmlwriter --enable-zend-signals --enable-zip --disable-phpdbg --disable-phpdbg-webhelper --with-apxs2=/usr/local/bin/apxs --with-bz2 --with-config-file-path=/usr/local/etc --with-config-file-scan-dir=/usr/local/etc/conf.d --with-fpm-group=www --with-fpm-user=wwwrun --with-freetype-dir --with-gd --with-gdbm --with-gettext --with-gmp --with-iconv --with-jpeg-dir --with-kerberos --with-ldap --with-ldap-sasl --with-mcrypt --with-mysql-sock=/var/lib/mysql/mysql.sock --with-mysqli=mysqlnd --with-openssl --with-pcre-regex --with-pdo-mysql=mysqlnd --with-pdo-odbc=unixODBC,/usr --with-pdo-pgsql --with-pdo-sqlite --with-pgsql --with-png-dir --with-readline --with-snmp --with-sqlite3 --with-unixODBC=/usr --with-xpm-dir=/usr --with-xsl --with-zlib --without-pcre-jit
 	   		```
 	 	
-	 	* SLES (12, 12 SP1, 12 SP2)
+	 	* SLES (12 SP2, 12 SP3)
 	   		
 	   		```
 	   		cd /<source_root>/php-src
@@ -438,7 +548,7 @@ git checkout tags/php-7.1.2
 make test
 ```
 
-_**Note:**_ _There are few test case failures which are also observed on Intel x86 platform. These failures can be ignored._
+_**Note:**_ _There are  test case failures, most of which are also observed on Intel x86 platform.  There may be a few cases of `socket send/receive message` having different test results than the expected, but the function works well. These failures can be ignored._
 	
 
 #### 6) Install PHP
@@ -480,7 +590,7 @@ php -v
   	sudo mv /usr/local/etc/php-fpm.d/www.conf.default /usr/local/etc/php-fpm.d/www.conf
   	```
 
-   * RHEL 6.8 and SLES 11 SP4
+   * RHEL 6.9 and SLES 11 SP4
 
      * Modify the file /<source_root>/php-src/sapi/fpm/init.d.php-fpm.in to set php-fpm service environment variables:
 			
@@ -509,7 +619,7 @@ php -v
 		sudo chmod 755 /etc/init.d/php-fpm
     	```
 		
-		* RHEL 6.8
+		* RHEL 6.9
     		
     		```
    			sudo chkconfig --levels 235 php-fpm on
@@ -521,15 +631,15 @@ php -v
    			sudo chkconfig php-fpm on
     		```
 		
-		* RHEL 6.8 and SLES 11 SP4
+		* RHEL 6.9 and SLES 11 SP4
     	
     		```
    			sudo /etc/init.d/php-fpm start
     		```
    
-   * RHEL (7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2), and Ubuntu (16.04, 16.10)
+   * RHEL (7.3, 7.4), SLES (12 SP2, 12 SP3), and Ubuntu (16.04, 17.10)
 	
-     * Modify the file /<source_root>/php-src/sapi/fpm/php-fpm.service.in to set php-fpm service environment variables:
+      * Modify the file /<source_root>/php-src/sapi/fpm/php-fpm.service.in to set php-fpm service environment variables:
 		
 		```diff
 		@@ -7,9 +7,9 @@ Description=The PHP FastCGI Process Manager
@@ -543,24 +653,23 @@ php -v
 		+ PIDFile=/var/run/php-fpm.pid
 		+ ExecStart=/usr/local/sbin/php-fpm --nodaemonize --fpm-config /usr/local/etc/php-fpm.conf
 		 ExecReload=/bin/kill -USR2 $MAINPID
-		 PrivateTmp=true
-		```
+		 PrivateTmp=true  
 	
      * Execute the following commands:
 
-		* RHEL (7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
+		* RHEL (7.3, 7.4) and Ubuntu (16.04, 17.10)
    			
    			```
    			sudo cp /<source_root>/php-src/sapi/fpm/php-fpm.service.in /lib/systemd/system/php-fpm.service
    			```
 		
-		* SLES (12, 12 SP1, 12 SP2)
+		* SLES (12 SP2, 12 SP3)
    			
    			```
    			sudo cp /<source_root>/php-src/sapi/fpm/php-fpm.service.in /usr/lib/systemd/system/php-fpm.service
    			```
 		
-		* RHEL (7.1, 7.2, 7.3), SLES (12, 12 SP1, 12 SP2), and Ubuntu (16.04, 16.10)
+		* RHEL (7.3, 7.4), SLES (12 SP2, 12 SP3), and Ubuntu (16.04, 17.10)
    		
    			```
    	 		sudo systemctl enable php-fpm.service
@@ -583,14 +692,14 @@ php -v
      ;opcache.enable_cli=1
      ```		
    	
-   _**Note:**_ Execute the command _**php -v**_ to notice the message **with Zend OPcache v7.1.2**
+   _**Note:**_ Execute the command _**php -v**_ to notice the message **with Zend OPcache v7.2.1**
 
 
 #### 3) Apache if built with PHP
    
-   * RHEL (6.8, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10)
+   * RHEL (6.9, 7.3, 7.4) and Ubuntu (16.04, 17.10)
 
-     * Open the file /etc/httpd/conf/httpd.conf on RHEL (6.8, 7.1, 7.2, 7.3) or the file /etc/apache2/apache2.conf on Ubuntu (16.04, 16.10) and add the following lines:
+     * Open the file /etc/httpd/conf/httpd.conf on RHEL (6.9, 7.3, 7.4) or the file /etc/apache2/apache2.conf on Ubuntu (16.04, 17.10) and add the following lines:
    
    		```
    		<FilesMatch \.php$>
@@ -600,19 +709,19 @@ php -v
 
      * Execute the following commands:
 
-		* RHEL 6.8
+		* RHEL 6.9
 		
 			```
 			sudo service httpd restart
 			```
 		
-		* RHEL (7.1, 7.2, 7.3)
+		* RHEL (7.3, 7.4)
    		
    			```
    			sudo systemctl restart httpd
    			```
 	
-		* Ubuntu (16.04, 16.10)
+		* Ubuntu (16.04, 17.10)
    		
    			```
    			sudo a2dismod mpm_event
@@ -676,7 +785,7 @@ php -v
 		sudo /usr/local/bin/apachectl -k start
    	    ```
    
-   * SLES (12, 12 SP1, 12 SP2)
+   * SLES (12 SP2, 12 SP3)
 
      * Open the file /etc/apache2/httpd.conf and add the following lines:
    
@@ -697,7 +806,7 @@ php -v
 
 ## Step 3: Verify if PHP works on Apache HTTP Server
    
-* Create the file `info.php` inside the directory _**/var/www/html**_ for RHEL (6.8, 7.1, 7.2, 7.3) and Ubuntu (16.04, 16.10) or inside the directory _**/srv/www/htdocs**_ for SLES (11 SP4, 12, 12 SP1, 12 SP2) and add the following lines:
+* Create the file `info.php` inside the directory _**/var/www/html**_ for RHEL (6.9, 7.3, 7.4) and Ubuntu (16.04, 17.10) or inside the directory _**/srv/www/htdocs**_ for SLES (11 SP4, 12 SP2, 12 SP3) and add the following lines:
    
    	```
    	<?php
@@ -707,13 +816,13 @@ php -v
    	
    * Execute the following commands:
 
-     * RHEL 6.8
+     * RHEL 6.9
    	
    		```
    		sudo service httpd restart
    		```
 	
-     * RHEL (7.1, 7.2, 7.3)
+     * RHEL (7.3, 7.4)
    	
    		```
    		sudo systemctl restart httpd
@@ -726,7 +835,7 @@ php -v
 		sudo /usr/local/bin/apachectl -k start
 		```
    	
-     * SLES (12, 12 SP1, 12 SP2) and Ubuntu (16.04, 16.10)
+     * SLES (12 SP2, 12 SP3) and Ubuntu (16.04, 17.10)
    	
    		```
    		sudo systemctl restart apache2
@@ -735,7 +844,7 @@ php -v
    * Access http://IP-address/info.php to see PHP and Apache HTTP Server information
 
 
-### References:
+### References: 
 
   [PHP Website](https://www.php.net/)  	
   [PHP Wiki](https://wiki.php.net)  
