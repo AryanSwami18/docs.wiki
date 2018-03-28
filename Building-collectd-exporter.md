@@ -74,7 +74,7 @@ _**General Notes:**_
 
 * Open ```http://<ip_address>:9103/metrics``` in your browser to access metrics exposed by collectd exporter.
 * Follow below steps to view metrics via Prometheus:   
-   * Refer [Prometheus](https://github.com/linux-on-ibm-z/docs/wiki/Building-Prometheus-2.x) recipe to build Prometheus and create `prometheus.yml` file.  
+   * Click [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Prometheus-2.x) to refer to build instructions for Prometheus and create `prometheus.yml` file.  
    * Edit `prometheus.yml` to append below lines before starting Prometheus.   
      ```
      scrape_configs:  
