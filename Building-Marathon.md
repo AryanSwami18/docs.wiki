@@ -1,8 +1,8 @@
 # Building Marathon
-The instructions provided below specify the steps to build  [Marathon](https://github.com/mesosphere/marathon) version 1.4.5 on Linux on IBM Z for the following distributions:
-*	RHEL (7.3, 7.4)  
-*	SLES (12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.10)  
+The instructions provided below specify the steps to build  [Marathon](https://github.com/mesosphere/marathon) version 1.5.6 on Linux on IBM Z for the following distributions:
+*	RHEL (7.3, 7.4)
+*	SLES (12 SP2, 12 SP3)
+*	Ubuntu (16.04)
 
 
 _**General Notes:**_   
@@ -35,8 +35,8 @@ _**General Notes:**_
     ```bash
     sudo zypper install git wget tar java-1_8_0-openjdk-devel patch which
 	```
-   
-* Ubuntu (16.04, 17.10)
+
+* Ubuntu (16.04)
 
   * With IBM-SDK
     ```bash
@@ -68,7 +68,7 @@ Note: [Reference for sbt installation](http://www.scala-sbt.org/0.13/tutorial/Se
 
 #### 1.4) Install Apache Mesos
 
-Apache Mesos v1.3.1 installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
+Apache Mesos v1.5.0 installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).
 
 ## Step 2: Build Marathon
 
@@ -77,39 +77,21 @@ Apache Mesos v1.3.1 installation instructions can be found from [here](https://g
 cd /<source_root>/
 git clone https://github.com/mesosphere/marathon.git
 cd marathon
-git checkout v1.4.5
-sbt assembly
+git checkout v1.5.6
+sbt stage
 ```
+Launcher script and libs will be available at `/<source_root>/marathon/target/universal/stage`.
+
 _**NOTE:** If build fails with error `Cannot allocate memory` or `Failed to allocate default memory space` set the below sbt parameter and build again._
 ```bash
 export SBT_OPTS="-Xmx2g"
 ```
+#### 2.2) Package Marathon into a tarball (optional)
 
-_**NOTE:** If there are any failed test cases, build with following command to skip unit test:_
 ```bash
-sbt "set test in assembly := {}" clean assembly
+sbt universal:packageZipTarball
 ```
-
-#### 2.2)  Pack an executable JAR (optional)
-
-* Change `./bin/build-distribution` as below on RHEL (7.3, 7.4) only 
-
-```diff
-@@ -27,7 +27,7 @@ function runnable_jar {
-        printf ' %s\n' "${jars[@]}" >&2
-        exit 2 ;;
-   esac
--  local jarID=$(shasum ${jars[0]} | cut -f1 -d' ' || echo 1)
-+  local jarID=$(sha1sum ${jars[0]} | cut -f1 -d' ' || echo 1)
-   cat bin/marathon-framework | sed -e 's/^jarID=.*$/jarID='"$jarID"'/' > "$target"
-   cat "${jars[0]}" >> "$target"
- }
-``` 
-
-* Run following command to package Marathon as an executable JAR:
-  ```bash
-  ./bin/build-distribution 
-  ```
+The packaged Marathon tarball will be available at `/<source_root>/marathon/target/universal/marathon-1.5.6.tgz`.
 
 ## Step 3: Start Marathon
 #### 3.1) Start Zookeeper service using following commands
@@ -122,8 +104,10 @@ sudo env PATH=$PATH ./bin/zkServer.sh start
 #### 3.2) Start Marathon master
 
 ```bash
+export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
+mesos-local
 cd /<source_root>/marathon
-sudo env PATH=$PATH ./bin/start --master local --zk zk://<ip_address>:2181/marathon
+sbt 'run --master localhost:5050 --zk zk://localhost:2181/marathon'
 ```
 
 #### 3.3) Open ```http://<ip_address>:8080``` in your browser to access Web UI.
