@@ -5,9 +5,9 @@ Below versions of Zabbix server are available in respective distributions at the
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 17.10 has `3.0.7`
 
-The instructions provided below specify the steps to build Zabbix server version 3.4.6 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+The instructions provided below specify the steps to build Zabbix server version 3.4.7 on Linux on IBM Z for following distributions:
+*    RHEL (6.9, 7.3, 7.4)
+*    SLES (11 SP4, 12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.10)
  
 _**General Notes:**_                  
@@ -24,7 +24,7 @@ _**General Notes:**_
     sudo yum install -y tar wget curl vim gcc  pcre pcre-devel make net-snmp  net-snmp-devel httpd-devel mysql mysql-server mysql-devel mysql-libs git httpd libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel libevent-devel pcre-devel
    ```
     
- * RHEL (7.1, 7.2, 7.3, 7.4)
+ * RHEL (7.3, 7.4)
   
    ```shell
     sudo yum install -y httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mariadb-devel php-mysql mariadb-libs git httpd php php-mysql libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap libevent-devel pcre-devel
@@ -35,7 +35,7 @@ _**General Notes:**_
     sudo zypper install -y tar wget curl vim gcc make net-snmp net-snmp-devel mysql git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmysqlclient-devel libevent-devel pcre-devel
    ```
 
- * SLES (12, 12 SP1, 12 SP2, 12 SP3)
+ * SLES (12 SP2, 12 SP3)
 
    ```shell
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap libevent-devel pcre-devel
@@ -52,8 +52,8 @@ _**General Notes:**_
    ```shell
     sudo apt-get update 
     sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.1-xml php7.1-gd php-bcmath php-mbstring php7.1-ldap libevent-dev libpcre3-dev
-   ``` 
-
+   ```   
+   
  * ####  Other dependencies    
          
     For RHEL 6.9 and SLES 11 SP4, install following additional dependency:   
@@ -102,7 +102,7 @@ _**General Notes:**_
 		+</Directory>
          ```
 
- * RHEL (7.1, 7.2, 7.3, 7.4)
+ * RHEL (7.3, 7.4)
  
      * `/etc/httpd/conf/httpd.conf`  
 
@@ -136,46 +136,7 @@ _**General Notes:**_
 		 AddType application/x-httpd-php .php
          ```
  	
- * SLES 12
-
-     * `/etc/apache2/httpd.conf`   
-	  
-         ```diff
-		@@ -204,7 +204,6 @@
-		 # The file below is generated from /etc/sysconfig/apache2,
-		 # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
-		 # APACHE_CONF_INCLUDE_DIRS
-		-Include /etc/apache2/sysconfig.d/include.conf
-		 
-		 
-		 ### Virtual server configuration ############################################
-		@@ -229,3 +228,7 @@
-		 #       putting its name into APACHE_CONF_INCLUDE_FILES in 
-		 #       /etc/sysconfig/apache2 -- this will make system updates 
-		 #       easier :) 
-		+AddType application/x-httpd-php .php
-		+<Directory />
-		+DirectoryIndex index.php 
-		+</Directory>
-         ``` 
-         
-     * `/etc/apache2/sysconfig.d/loadmodule.conf`
- 
-         ```diff
-		@@ -30,3 +30,4 @@
-		 LoadModule authz_core_module              /usr/lib64/apache2-prefork/mod_authz_core.so
-		 #
-		 
-		+LoadModule php5_module /usr/lib64/apache2/mod_php5.so
-         ```
-	
-     * Enable php module by the command 
-    
-       ```diff
-       sudo a2enmod php
-       ```
-
- * SLES (12 SP1, 12 SP2, 12 SP3)
+ * SLES (12 SP2, 12 SP3)
    
      * `/etc/apache2/httpd.conf` 
      
@@ -231,14 +192,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget https://superb-dca2.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/3.4.6/zabbix-3.4.6.tar.gz
-	  tar -xvf zabbix-3.4.6.tar.gz 
+      wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/3.4.7/zabbix-3.4.7.tar.gz
+	  tar -xvf zabbix-3.4.7.tar.gz 
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.4.6
+    cd /<source_root>/zabbix-3.4.7
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -253,20 +214,20 @@ _**General Notes:**_
 
 *  Installing Zabbix web interface
       
-    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and Ubuntu (16.04, 17.10)
+    * RHEL (6.9, 7.3, 7.4) and Ubuntu (16.04, 17.10)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.6/frontends/php/
+        cd /<source_root>/zabbix-3.4.7/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
         sudo chown -R zabbix:zabbix conf 
         ```
                 
-    * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+    * SLES (11 SP4, 12 SP2, 12 SP3)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.6/frontends/php/
+        cd /<source_root>/zabbix-3.4.7/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -278,12 +239,12 @@ _**General Notes:**_
 
 *  Start httpd server 
 
-    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2, 12 SP3)
+    * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
 
       ```shell    
       sudo /usr/sbin/httpd -D BACKGROUND  
       ```
-    * SLES (11 SP4, 12)
+    * SLES (11 SP4)
 
       ```shell   
       sudo /usr/sbin/httpd2 -D BACKGROUND 
@@ -308,7 +269,7 @@ _**General Notes:**_
      ```
       
    ```shell
-    cd /<source_root>/zabbix-3.4.6/database/mysql
+    cd /<source_root>/zabbix-3.4.7/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -321,33 +282,6 @@ _**General Notes:**_
      * `/etc/php/7.0/apache2/php.ini` 
 
        ```diff
-       @@ -365,7 +365,7 @@
-        ; Maximum execution time of each script, in seconds
-        ; http://php.net/max-execution-time
-        ; Note: This directive is hardcoded to 0 for the CLI SAPI
-       -max_execution_time = 30
-       + max_execution_time = 300
-
-        ; Maximum amount of time each script may spend parsing request data. It's a good
-        ; idea to limit this time on productions servers in order to eliminate unexpectedly
-       @@ -375,7 +375,7 @@
-        ; Development Value: 60 (60 seconds)
-        ; Production Value: 60 (60 seconds)
-        ; http://php.net/max-input-time
-       -max_input_time = 60
-       +max_input_time = 300
-
-        ; Maximum input variable nesting level
-        ; http://php.net/max-input-nesting-level
-       @@ -653,7 +653,7 @@
-        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
-        ; is disabled through enable_post_data_reading.
-        ; http://php.net/post-max-size
-       -post_max_size = 8M
-       + post_max_size = 16M
-
-        ; Automatically add files before PHP document.
-        ; http://php.net/auto-prepend-file
        @@ -921,7 +921,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -364,33 +298,6 @@ _**General Notes:**_
      * `/etc/php/7.1/apache2/php.ini` 
 
        ```diff
-       @@ -380,7 +380,7 @@
-        ; Maximum execution time of each script, in seconds
-        ; http://php.net/max-execution-time
-        ; Note: This directive is hardcoded to 0 for the CLI SAPI
-       -max_execution_time = 30
-       +max_execution_time = 300
- 
-        ; Maximum amount of time each script may spend parsing request data. It's a good
-        ; idea to limit this time on productions servers in order to eliminate unexpectedly
-       @@ -390,7 +390,7 @@
-        ; Development Value: 60 (60 seconds)
-        ; Production Value: 60 (60 seconds)
-        ; http://php.net/max-input-time
-       -max_input_time = 60
-       +max_input_time = 300
-
-        ; Maximum input variable nesting level
-        ; http://php.net/max-input-nesting-level
-       @@ -668,7 +668,7 @@
-        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
-        ; is disabled through enable_post_data_reading.
-        ; http://php.net/post-max-size
-       -post_max_size = 8M
-       +post_max_size = 16M
- 
-        ; Automatically add files before PHP document.
-        ; http://php.net/auto-prepend-file
        @@ -936,7 +936,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -402,38 +309,11 @@ _**General Notes:**_
         ;date.default_latitude = 31.7667
        ```
 
- * RHEL (7.1, 7.2, 7.3, 7.4)
+ * RHEL (7.3, 7.4)
 
      * `/etc/php.ini`
 
        ```diff
-       @@ -381,7 +381,7 @@
-        ; Maximum execution time of each script, in seconds
-        ; http://php.net/max-execution-time
-        ; Note: This directive is hardcoded to 0 for the CLI SAPI
-       -max_execution_time = 30
-       +max_execution_time = 300
-
-        ; Maximum amount of time each script may spend parsing request data. It's a good
-        ; idea to limit this time on productions servers in order to eliminate unexpectedly
-       @@ -391,7 +391,7 @@
-        ; Development Value: 60 (60 seconds)
-        ; Production Value: 60 (60 seconds)
-        ; http://php.net/max-input-time
-       -max_input_time = 60
-       +max_input_time = 300
-
-        ; Maximum input variable nesting level
-        ; http://php.net/max-input-nesting-level
-       @@ -669,7 +669,7 @@
-        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
-        ; is disabled through enable_post_data_reading.
-        ; http://php.net/post-max-size
-       -post_max_size = 8M
-       +post_max_size = 16M
-
-        ; Automatically add files before PHP document.
-        ; http://php.net/auto-prepend-file
        @@ -875,7 +875,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -445,38 +325,11 @@ _**General Notes:**_
         ;date.default_latitude = 31.7667
        ```
 
- * SLES (12, 12 SP1, 12 SP2, 12 SP3)
+ * SLES (12 SP2, 12 SP3)
 
      * `/etc/php5/apache2/php.ini`   
      
        ```diff
-       @@ -372,7 +372,7 @@
-        ; Maximum execution time of each script, in seconds
-        ; http://php.net/max-execution-time
-        ; Note: This directive is hardcoded to 0 for the CLI SAPI
-       -max_execution_time = 30
-       +max_execution_time = 300
-
-        ; Maximum amount of time each script may spend parsing request data. It's a good
-        ; idea to limit this time on productions servers in order to eliminate unexpectedly
-       @@ -382,7 +382,7 @@
-        ; Development Value: 60 (60 seconds)
-        ; Production Value: 60 (60 seconds)
-        ; http://php.net/max-input-time
-       -max_input_time = 60
-       +max_input_time = 300
-
-        ; Maximum input variable nesting level
-        ; http://php.net/max-input-nesting-level
-       @@ -660,7 +660,7 @@
-        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
-        ; is disabled through enable_post_data_reading.
-        ; http://php.net/post-max-size
-       -post_max_size = 8M
-       +post_max_size = 16M
-
-        ; Automatically add files before PHP document.
-        ; http://php.net/auto-prepend-file
        @@ -910,7 +910,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -493,42 +346,6 @@ _**General Notes:**_
      * `/usr/local/php/php.ini` 
      
        ```diff
-       @@ -369,7 +369,7 @@
-        ; Maximum execution time of each script, in seconds
-        ; http://php.net/max-execution-time
-        ; Note: This directive is hardcoded to 0 for the CLI SAPI
-       -max_execution_time = 30
-       +max_execution_time = 300
-
-        ; Maximum amount of time each script may spend parsing request data. It's a good
-        ; idea to limit this time on productions servers in order to eliminate unexpectedly
-       @@ -379,7 +379,7 @@
-        ; Development Value: 60 (60 seconds)
-        ; Production Value: 60 (60 seconds)
-        ; http://php.net/max-input-time
-       -max_input_time = 60
-       +max_input_time = 300
-
-        ; Maximum input variable nesting level
-        ; http://php.net/max-input-nesting-level
-       @@ -657,7 +657,7 @@
-        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
-        ; is disabled through enable_post_data_reading.
-        ; http://php.net/post-max-size
-       -post_max_size = 8M
-       +post_max_size = 16M
-
-        ; Automatically add files before PHP document.
-        ; http://php.net/auto-prepend-file
-       @@ -701,7 +701,7 @@
-        ; If post reading is disabled through enable_post_data_reading,
-        ; $HTTP_RAW_POST_DATA is *NOT* populated.
-        ; http://php.net/always-populate-raw-post-data
-       -;always_populate_raw_post_data = -1
-       +always_populate_raw_post_data = -1
-
-        ;;;;;;;;;;;;;;;;;;;;;;;;;
-        ; Paths and Directories ;
        @@ -924,7 +924,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -548,13 +365,13 @@ _**General Notes:**_
      zabbix_server
     ```
  
-    * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2, 12 SP3)   
+    * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)   
    
       ```shell
        sudo httpd -k restart           
       ```     
 
-    * SLES (11 SP4, 12)
+    * SLES (11 SP4)
      
       ```shell
        sudo httpd2 -k restart        
