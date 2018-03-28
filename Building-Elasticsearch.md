@@ -3,12 +3,12 @@
 Below versions of Elasticsearch are available in respective distributions at the time of this recipe creation:
 
 * Ubuntu 16.04 has `1.7.3`
-* Ubuntu 17.04 has `1.7.5`
+* Ubuntu 17.10 has `1.7.5`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 5.6.1 on Linux on IBM Z for following distributions:
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12 SP1, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.04)
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 6.2.2 on Linux on IBM Z for following distributions:
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3) 
+* Ubuntu (16.04, 17.10)
 
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,41 +17,36 @@ _**General Notes**_
 ## Step 1: Building and installing Elasticsearch
 #### 1.1) Install Build Dependencies
 
-* RHEL (7.1, 7.2, 7.3. 7.4)
+* RHEL (7.3. 7.4)
 
   ```bash
-  sudo yum install java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x tar wget unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit.noarch hostname
+  sudo yum install unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit.noarch hostname
   ```
  
   
-* SLES (12 SP1, 12 SP2, 12 SP3 )
+* SLES (12 SP2, 12 SP3)
    
   ```bash
-  sudo zypper install java-1_8_0-openjdk java-1_8_0-openjdk-devel tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
+  sudo zypper install tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
   ```
 
 
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.10)
  
   ```bash  
   sudo apt-get update
-  sudo apt-get install tar wget unzip curl maven openjdk-8-jdk openjdk-8-jre git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
+  sudo apt-get install tar wget unzip curl maven git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
   ```
- 
-#### 1.2) Download Gradle 3.3 and add to the path
-```bash
-cd /<source_root>/
-wget https://services.gradle.org/distributions/gradle-3.3-bin.zip
-unzip gradle-3.3-bin.zip
-export PATH=$PATH:/<source_root>/gradle-3.3/bin
-```
+
+  
+#### 1.2) Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
 
 #### 1.3) Set the environment variable 
 ```bash
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-export JAVA_HOME=/<path to java>/       
+export JAVA_HOME=/<path to AdoptOpenJDK 9>/        
 export PATH=$JAVA_HOME/bin:$PATH
 export _JAVA_OPTIONS="-Xmx10g"                     
 export ANT_HOME=/usr/share/ant/                    #  for SLES
@@ -63,29 +58,13 @@ export PATH=$ANT_HOME/bin:$PATH                    #  for SLES
 cd /<source_root>/
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v5.6.1
+git checkout v6.2.2
 ```
 	
 #### 1.5) Build the package
 ```bash
 cd /<source_root>/elasticsearch
-gradle assemble
-```
-
-#### 1.6) Build JNA
-```bash
-cd /<source_root>/
-git clone https://github.com/java-native-access/jna.git
-cd jna
-git checkout 4.4.0
-ant
-```
-	
-#### 1.7) Replace the jar files
-```bash
-cd $HOME/.gradle/caches/modules-2/files-2.1/org.elasticsearch/jna/4.4.0-1/c9dfcec6f07ee4b1d7a6c09a7eaa9dd4fb6d2c79/ 
-mv jna-4.4.0-1.jar oldjna-4.4.0-1.jar.old 
-cp /<source_root>/jna/build/jna.jar jna-4.4.0-1.jar
+./gradlew assemble
 ```
 
 ## Step 2: Testing(Optional)
@@ -93,34 +72,37 @@ cp /<source_root>/jna/build/jna.jar jna-4.4.0-1.jar
 #### 2.1) Run Network test cases
 ```bash
 cd /<source_root>/elasticsearch
-gradle test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=network 
+./gradlew test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=network 
 ```	
 	
 #### 2.2) Run Local test cases
 ```bash
 cd /<source_root>/elasticsearch
-gradle test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=local 
+./gradlew test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=local 
 ```
-_**Note:** `:modules:lang-painless:test ` test case fails when built with OpenJDK, same failure is observed on Intel x86 and can be ignored._
+
+
+* `:modules:lang-painless:test ` test case fails when RUNTIME_JAVA_HOME is set to OpenJDK8, same failure is observed on Intel x86 and can be ignored.
 	
-_**Note:** If some test case fails with stack overflow error, export `_JAVA_OPTIONS="-Xss1g -Xmx10g"`_
+* If some test case fails with stack overflow error, export `_JAVA_OPTIONS="-Xss1g -Xmx10g"`
 
-_**Note:** You may resolve some test case failures by increasing the timeout through command promt as follows:_
-```bash
+* You may resolve some test case failures by increasing the timeout through command promt as follows:
 
-* gradle :core:test -Dtests.seed=EA6105E71255C23E  -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.cluster.routing.allocation.BalanceUnbalancedClusterTests -Dtests.method="testRun" -Dtests.security.manager=true -Dtests.locale=ar-BH -Dtests.timezone=America/Cordoba 
+   ```bash 
+   ./gradlew :core:test -Dtests.seed=EA6105E71255C23E  -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.cluster.routing.allocation.BalanceUnbalancedClusterTests -Dtests.method="testRun" -Dtests.security.manager=true -Dtests.locale=ar-BH -Dtests.timezone=America/Cordoba
+    ```
+   ```bash 
+   ./gradlew :core:test -Dtests.seed=EA6105E71255C23E -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.search.geo.GeoShapeQueryTests -Dtests.method="testContainsShapeQuery" -Dtests.security.manager=true -Dtests.locale=sq -Dtests.timezone=Europe/Sarajevo	
+   ```
 
-* gradle :core:test -Dtests.seed=EA6105E71255C23E -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.search.geo.GeoShapeQueryTests -Dtests.method="testContainsShapeQuery" -Dtests.security.manager=true -Dtests.locale=sq -Dtests.timezone=Europe/Sarajevo
-	
-```
+_**Note:** To execute tests with with `JDK8`, Install `OpenJDK8` & set `RUNTIME_JAVA_HOME`. Then execute commands mentioned in `Step 2: Testing`._
 
 ## Step 3: Starting Elastic Search Server
 
 ```bash
 cd /<source_root>/elasticsearch
-sudo tar -C /usr/share/ -xf  distribution/tar/build/distributions/elasticsearch-5.6.1-SNAPSHOT.tar.gz
-sudo mv /usr/share/elasticsearch-5.6.1-SNAPSHOT /usr/share/elasticsearch
-sudo cp /<source_root>/jna/build/jna.jar /usr/share/elasticsearch/lib/jna-4.4.0-1.jar
+sudo tar -C /usr/share/ -xf  distribution/tar/build/distributions/elasticsearch-6.2.2-SNAPSHOT.tar.gz
+sudo mv /usr/share/elasticsearch-6.2.2-SNAPSHOT /usr/share/elasticsearch
 sudo /usr/sbin/groupadd [username]                                # If group is not already created
 sudo chown [username]:[username] -R /usr/share/elasticsearch
 /usr/share/elasticsearch/bin/elasticsearch --version 
