@@ -1,9 +1,9 @@
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate 5.2.12 on the Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Hibernate 5.2.15 on the Linux on IBM Z for the following distributions:
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)
 
 
@@ -14,13 +14,13 @@ _**General Notes:**_
 
 ### Step 1: Install the Dependencies
 		     	
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
 	
    ```bash	
    sudo yum install -y git java-1.8.0-openjdk java-1.8.0-openjdk-devel boost-locale glibc-common
    ```
 
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
 
    ```bash	 
    sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale   
@@ -50,7 +50,7 @@ _**General Notes:**_
     cd /<source_root>/
     git clone git://github.com/hibernate/hibernate-orm.git
     cd hibernate-orm
-    git checkout 5.2.12
+    git checkout 5.2.15
     ```
 
   * Build Hibernate  
@@ -84,4 +84,4 @@ _**Note:** If  `hibernate-core:test` module  fails due to memory issues, edit th
 ```
 
 ### References  
-https://github.com/hibernate/hibernate-orm/tree/5.2.12
+https://github.com/hibernate/hibernate-orm/tree/5.2.15
