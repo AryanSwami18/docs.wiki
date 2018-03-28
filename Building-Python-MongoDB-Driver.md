@@ -2,12 +2,12 @@
 Below versions of Python MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `3.2`
-*    Ubuntu 17.04, 17.10 have `3.4.0`
+*    Ubuntu 17.10 has `3.4.0`
 
-The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.6.0 on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04, 17.10)
+The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.6.1 on Linux on IBM Z for the following distributions:
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10)
 
 _**General Notes:**_ 	
 
@@ -25,7 +25,7 @@ _**General Notes:**_
 
    ``` 
 
-   * RHEL (7.1, 7.2, 7.3, 7.4)
+   * RHEL (7.3, 7.4)
 
    ```shell
    sudo yum install -y git openssl openssl-devel pyOpenSSL  python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel gcc
@@ -36,13 +36,13 @@ _**General Notes:**_
    ```shell
    sudo zypper install -y git curl  python-xml python-openssl  python-setuptools openssl-devel openssl tar python-devel gcc  
    ```
-   * SLES (12, 12 SP1, 12 SP2, 12 SP3)
+   * SLES (12 SP2, 12 SP3)
 
    ```shell
    sudo zypper install -y git wget python-xml python-devel python-cffi openssl-devel libffi-devel gcc
    ```
    
-   * Ubuntu (16.04, 17.04, 17.10)
+   * Ubuntu (16.04, 17.10)
    ```shell
    sudo apt-get update
    sudo apt-get install -y git openssl libssh-dev python python-openssl python-setuptools python-dev gcc 
@@ -59,7 +59,7 @@ _**General Notes:**_
    sudo /usr/bin/easy_install pip		
    ```
 
-  *  RHEL (7.1, 7.2, 7.3, 7.4)  and Ubuntu (16.04, 17.04, 17.10)	
+  *  RHEL (7.3, 7.4)  and Ubuntu (16.04, 17.10)	
    ```shell
    sudo easy_install pip
    ```
@@ -73,7 +73,7 @@ _**General Notes:**_
    sudo ln -sfn /usr/local/bin/pip /usr/bin/pip	
    ```
 	
-  * SLES (12, 12 SP1, 12 SP2, 12 SP3)
+  * SLES (12 SP2, 12 SP3)
    ```shell
     wget https://bootstrap.pypa.io/ez_setup.py && sudo python ez_setup.py	   
     sudo easy_install pip==1.2.1
@@ -85,7 +85,7 @@ _**General Notes:**_
    cd /<source_root>/
    git clone git://github.com/mongodb/mongo-python-driver.git pymongo
    cd pymongo
-   git checkout 3.6.0
+   git checkout 3.6.1
    sudo python setup.py install
    ```
    
@@ -120,7 +120,7 @@ The example code section given below is used to perform a basic test to ensure t
   Which would typically give a command prompt such as
     
   ```shell
-  MongoDB shell version: 2.4.10 connecting to: localhost:27017/test > 
+  MongoDB shell version: 3.6.3 connecting to: localhost:27017/test > 
   ```
     
   The example code below will need to be modified to use your remote server hostname or IP address instead of "localhost", if you are attempting to connect to your own (remote) server.
@@ -152,7 +152,7 @@ The example code section given below is used to perform a basic test to ensure t
   header = {"company": "IBM",
         "project": "MongoDB Driver",
         "language": "python",
-        "version": "3.6.0"};
+        "version": "3.6.1"};
 
   db[collection].insert_one(header);
 
@@ -178,7 +178,7 @@ The example code section given below is used to perform a basic test to ensure t
   u'company': u'IBM',
   u'language': u'python',
   u'project': u'MongoDB Driver',
-  u'version': u'3.6.0'}
+  u'version': u'3.6.1'}
   {u'_id': ObjectId('560eb1ff051ba90001d927a1'), u'line': 0}
   {u'_id': ObjectId('560eb1ff051ba90001d927a2'), u'line': 1}
   {u'_id': ObjectId('560eb1ff051ba90001d927a3'), u'line': 2}
