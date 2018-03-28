@@ -1,8 +1,8 @@
 # Building WildFly
 
-The instructions provided below specify the steps to build WildFly version 11.0 on Linux on IBM Z for following distributions:
-*	RHEL (7.1, 7.2, 7.3, 7.4)  
-*	Ubuntu (16.04, 17.04)  
+The instructions provided below specify the steps to build WildFly version 12.0 on Linux on IBM Z for following distributions:
+*	RHEL (7.3, 7.4)  
+*	Ubuntu (16.04, 17.10)  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -11,7 +11,7 @@ _**General Notes:**_
 ## Step 1: Building and installing WildFly
 #### 1.1) Install dependencies  
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   
   * With IBM SDK
     ```bash
@@ -30,7 +30,7 @@ _**General Notes:**_
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
 
   
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.10)
  
   * With IBM SDK
     ```bash
@@ -65,7 +65,7 @@ tar -xvzf apache-maven-3.3.9-bin.tar.gz
 cd /<source_root>/
 git clone https://github.com/wildfly/wildfly.git
 cd wildfly
-git checkout 11.0.0.Final
+git checkout 12.0.0.Final
 ```
 
 #### 1.4) Set Environment Variables 
@@ -74,7 +74,7 @@ export M2_HOME=<path to apache maven>
 export JAVA_HOME=<path to java>
 export MAVEN_OPTS="-Xmx512m -XX:MaxPermSize=1024m"  	   # with IBM SDK
 export MAVEN_OPTS="-Xmx1024m"                              # with OpenJDK
-export JBOSS_HOME=/<source_dir>/wildfly/build/target/wildfly-11.0.0.Final/
+export JBOSS_HOME=/<source_dir>/wildfly/build/target/wildfly-12.0.0.Final/
 export PATH=$M2_HOME/bin:$JAVA_HOME/bin:$JBOSS_HOME/bin:$PATH                             
 ```
 
@@ -92,15 +92,16 @@ Since WildFly server cannot be directly accessed with the default configuration,
 	
 * Standalone Mode
   ```bash
-  sh ./dist/target/wildfly-11.0.0.Final/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+  sh ./dist/target/wildfly-12.0.0.Final/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
   ```
 
 * Domain Mode
   ```bash
-  sh ./dist/target/wildfly-11.0.0.Final/bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+  sh ./dist/target/wildfly-12.0.0.Final/bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
   ```
 
 After starting WildFly, direct your Web browser to the WildFly Console at: `http://<HOST_IP>:8080`
+The Wildfly Console will mention "Welcome to WildFly 11",  even though the server has been started from wildfly-12.0.0.Final. This issue has been resolved in the master branch of this package.
 
 ## References:
 https://wildfly.org
