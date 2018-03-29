@@ -3,11 +3,11 @@ Below versions of AntLR are available in respective distributions at the time of
 
 *	RHEL 6.7 has `2.7.7-6.5.el6`
 *	RHEL 7.1/7.2 has `	2.7.7-30.el7`
-*	SLES 11-SP3 has `2.7.7-1.27`
+*	RHEL 11-SP3 has `	2.7.7-1.27`
 *	SLES 12/12-SP1 has `2.7.7-98.147`
 *	Ubuntu 16.04 has `3.5.2`
 
-The instructions provided below specify the steps to build [AntLR](http://www.antlr.org/) 3.5.2 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2 and SLES 11-SP3/12/12-SP1.
+The instructions provided below specify the steps to build [AntLR](http://www.antlr.org/) 3.5.2 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2 and SLES 12/12-SP1.
 
 _**General Notes:**_ 	
 
@@ -37,14 +37,8 @@ Use the following commands to obtain dependencies
 
   ```shell
   sudo zypper install -y git java-1_7_1-ibm-devel tar 
-  ```
+  ```  
 	
-  For SLES 11-SP3
-
-  ```shell
-  sudo zypper install -y git java-1_7_0-ibm-devel tar
-  ```
-
 ### Install Maven 3.3.9 (RHEL and SLES only)
 ```bash
 cd /<source_root>/
@@ -57,7 +51,7 @@ export PATH=/<source_root>/apache-maven-3.3.9/bin::$PATH
 
 1. Set environment variables and working directory
 
-  * For SLES 11 SP3 and SLES 12/12 SP1
+  * For SLES 12/12 SP1
   
   ```shell
   export JAVA_HOME=/usr/lib64/jvm/java
@@ -69,7 +63,7 @@ export PATH=/<source_root>/apache-maven-3.3.9/bin::$PATH
   export JAVA_HOME=/usr/lib/jvm/java
   ```
   
-  * For RHEL 6.7, RHEL 7.1/7.2 , SLES 11 SP3 and SLES 12/12 SP1
+  * For RHEL 6.7, RHEL 7.1/7.2 and SLES 12/12 SP1
   
   ```shell
   cd /<source_root>/
@@ -83,7 +77,7 @@ export PATH=/<source_root>/apache-maven-3.3.9/bin::$PATH
 
   ```shell
   cd $WORK_DIR
-  git clone https://github.com/antlr/antlr3
+  git clone git://github.com/antlr/antlr3
   cd antlr3
   git checkout 3.5.2
   ```
