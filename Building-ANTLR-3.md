@@ -3,7 +3,7 @@ Below versions of AntLR are available in respective distributions at the time of
 
 *	RHEL 6.7 has `2.7.7-6.5.el6`
 *	RHEL 7.1/7.2 has `	2.7.7-30.el7`
-*	RHEL 11-SP3 has `	2.7.7-1.27`
+*	SLES 11-SP3 has `	2.7.7-1.27`
 *	SLES 12/12-SP1 has `2.7.7-98.147`
 *	Ubuntu 16.04 has `3.5.2`
 
