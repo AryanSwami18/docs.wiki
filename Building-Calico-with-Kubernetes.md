@@ -2,9 +2,9 @@
 
 Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
-*    RHEL (7.1, 7.2, 7.3, 7.4)
+*    RHEL (7.3, 7.4)
 *    Ubuntu (16.04, 17.10)
-*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
+*    SLES (12 SP2, 12 SP3) 
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,7 +19,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
 #### 2.1. Install Calico CNI plugins
 * Create `/opt/cni/bin` on your machine
   ```bash
-  mkdir -p /opt/cni/bin
+  sudo mkdir -p /opt/cni/bin
   ```
 
 * Download the source code for cni-plugin
@@ -27,7 +27,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
   export GOPATH=/<source_root>/
   git clone https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
   cd $GOPATH/src/github.com/projectcalico/cni-plugin
-  git checkout v2.0.0
+  git checkout v2.0.1
   mkdir dist
   ```
 
@@ -85,8 +85,8 @@ Instructions for building the basic Calico components, which includes `calicoctl
 * Build CNI plugins binaries and CNI image
   ```bash
   ARCH=s390x make docker-image
-  cp dist/s390x/* /opt/cni/bin
-  docker tag  calico/cni-s390x:latest quay.io/calico/cni:v2.0.0
+  sudo cp dist/s390x/* /opt/cni/bin
+  docker tag  calico/cni-s390x:latest quay.io/calico/cni:v2.0.1
   ```
 
 #### 2.2. Build the Calico network policy controller
@@ -94,7 +94,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
   ```bash
   git clone https://github.com/projectcalico/k8s-policy.git $GOPATH/src/github.com/projectcalico/k8s-policy
   cd $GOPATH/src/github.com/projectcalico/k8s-policy
-  git checkout v2.0.0
+  git checkout v2.0.1
   ```
 
 * Modify `Makefile` as follows
@@ -138,7 +138,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
 * Then build the image
   ```bash
   ARCH=s390x make docker-image
-  docker tag calico/kube-controllers-s390x quay.io/calico/kube-controllers:v2.0.0
+  docker tag calico/kube-controllers-s390x quay.io/calico/kube-controllers:v2.0.1
   ```
 
 ### 3. Install Calico in Kubernetes environment
@@ -146,7 +146,7 @@ Once you have all necessary components built on z systems, you can
 
 * Run `calico/node` by
   ```
-  sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run --node-image=quay.io/calico/node:v3.0.1
+  sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run --node-image=quay.io/calico/node:v3.0.3
   ```
 
   This assumes you already have `calicoctl` built from the [basic calico building instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico) and its location is in your `PATH` environment variable.
@@ -163,5 +163,5 @@ The demos of the simple usage of calico with Kubernetes can be found at
 * [Star policy demo](http://docs.projectcalico.org/v3.0/getting-started/kubernetes/tutorials/stars-policy/)
 * [Advanced policy demo](http://docs.projectcalico.org/v3.0/getting-started/kubernetes/tutorials/advanced-policy)
 
-So far the Simple policy demo has been verified on s390x with Kubernetes v1.7.4, which was the latest stable Kubernetes version when the porting was conducted. Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.
+Simple policy demo has been verified on s390x with Kubernetes v1.7.4. Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.
  
