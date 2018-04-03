@@ -26,7 +26,6 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   ```bash
   zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel libxml2-devel sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools
   ```
-
 * Ubuntu (16.04, 17.10)
   ```bash
   apt-get update
@@ -90,6 +89,29 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
 
 ### Step 3: Run the test cases (optional)
 
+* Building xfsprogs 
+  * Install Dependencies
+    * For Ubuntu
+      ```bash
+      apt-get install gettext libblkid-dev uuid-dev
+      ```
+    * For RHEL 
+      ```bash
+      yum install gettext libblkid-devel.s390x uuid-devel.s390x 
+      ```
+    * For SLES
+      ```bash
+      zypper install gettext libblkid-devel.s390x uuid-devel.s390x 
+      ```
+  * Build xfsprogs 
+    ```bash
+    cd /<source_root>/
+    wget -c https://mirrors.edge.kernel.org/pub/linux/utils/fs/xfs/xfsprogs/xfsprogs-4.15.1.tar.gz
+    tar -xvf xfsprogs-4.15.1.tar.gz
+    cd xfsprogs-4.15.1 
+    make
+    make install
+    ```
 * Building DBENCH (**Only for RHEL and SLES**)
     ```bash
     cd /<source_root>/
@@ -113,7 +135,67 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   make
   export PATH=$PATH:$PWD/yajl-2.1.0/bin
   ```
+* Make Changes to the file /<source_root>/glusterfs/tests/basic/distribute/throttle-rebal.t
+  ```diff
+  @@ -17,7 +17,7 @@ function set_throttle {
+  }
+	
+  #Determine number of cores
+  -cores=$(cat /proc/cpuinfo | grep processor | wc -l)
+  +cores=$(cat /proc/cpuinfo | grep -w processor | wc -l)
+  if [ "$cores" == "" ]; then
+	echo "Could not get number of cores available"
+  fi
+    ```
+* Make Changes to the file /<source_root>/glusterfs/tests/basic/mount-nfs-auth.t
+  ```diff
+  @@ -15,16 +15,17 @@ TEST glusterd
+  TEST pidof glusterd
+  TEST $CLI volume info
 
+  -H0IP=$(ip addr show |grep -w inet |grep -v 127.0.0.1|awk '{ print $2 }'| cut -d "/" -f 1)
+  +#H0IP=$(ip addr show |grep -w inet |grep -v 127.0.0.1|awk '{ print $2 }'| cut -d "/" -f 1)
+  +H0IP=$(hostname -i | awk '{ print $1 }')
+   H0IP6=$(host $HOSTNAME | grep IPv6 | awk '{print $NF}')
+
+  # Export variables for allow & deny
+  -EXPORT_ALLOW="/$V0 $H0(sec=sys,rw,anonuid=0) @ngtop(sec=sys,rw,anonuid=0)"
+  -EXPORT_ALLOW_SLASH="/$V0/ $H0(sec=sys,rw,anonuid=0) @ngtop(sec=sys,rw,anonuid=0)"
+  +EXPORT_ALLOW="/$V0 $H0IP(sec=sys,rw,anonuid=0) @ngtop(sec=sys,rw,anonuid=0)"
+  +EXPORT_ALLOW_SLASH="/$V0/ $H0IP(sec=sys,rw,anonuid=0) @ngtop(sec=sys,rw,anonuid=0)"
+   EXPORT_DENY="/$V0 1.2.3.4(sec=sys,rw,anonuid=0) @ngtop(sec=sys,rw,anonuid=0)"
+
+  # Netgroup variables for allow & deny
+  -NETGROUP_ALLOW="ngtop ng1000\nng1000 ng999\nng999 ng1\nng1 ng2\nng2 ($H0,,)"
+  +NETGROUP_ALLOW="ngtop ng1000\nng1000 ng999\nng999 ng1\nng1 ng2\nng2 ($H0IP,,)"
+  NETGROUP_DENY="ngtop ng1000\nng1000 ng999\nng999 ng1\nng1 ng2\nng2 (1.2.3.4,,)"
+
+  V0L1="$V0/L1"
+  @@ -32,8 +33,8 @@ V0L2="$V0L1/L2"
+  V0L3="$V0L2/L3"
+
+  # Other variations for allow & deny
+  -EXPORT_ALLOW_RO="/$V0 $H0(sec=sys,ro,anonuid=0) @ngtop(sec=sys,ro,anonuid=0)"
+  -EXPORT_ALLOW_L1="/$V0L1 $H0(sec=sys,rw,anonuid=0) @ngtop(sec=sys,rw,anonuid=0)"
+  +EXPORT_ALLOW_RO="/$V0 $H0IP(sec=sys,ro,anonuid=0) @ngtop(sec=sys,ro,anonuid=0)"
+  +EXPORT_ALLOW_L1="/$V0L1 $H0IP(sec=sys,rw,anonuid=0) @ngtop(sec=sys,rw,anonuid=0)"
+  EXPORT_WILDCARD="/$V0 *(sec=sys,rw,anonuid=0) @ngtop(sec=sys,rw,anonuid=0)"
+
+  function build_dirs () {
+  ```
+
+* Make Changes to the file /<source_root>/glusterfs/tests/basic/tier/frequency-counters.t 
+  ```diff
+  @@ -6,8 +6,8 @@
+  NUM_BRICKS=3
+  -DEMOTE_FREQ=10
+  -PROMOTE_FREQ=10
+  +DEMOTE_FREQ=35
+  +PROMOTE_FREQ=35
+
+  NUM_FILES=5
+  TEST_DIR=test
+  ```
 * Run the test cases
   ```bash
   cd /<source_root>/glusterfs
@@ -121,6 +203,11 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   ```
 
 _**Note:**_
+
+* _If  any of the tests fail with error volume create: patchy: failed: Host <hostname> is not in 'Peer in Cluster' state,_
+  _make changes to file /etc/hosts by copying the host details entry that is present in the beginning to the section IPv6 capable hosts and_
+  _replace 0.0.0.0 with the IP address of the host. It should be similar to : 0.0.0.0 <hostname>.xyz.com hostname_
+
 * _If you want to use the kernel NFS server or client on a Gluster storage server, make sure to disable the Gluster NFS server:_
   ```bash
   gluster volume set <VOLUME> nfs.disable true
