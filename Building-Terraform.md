@@ -1,6 +1,6 @@
 ### Building Terraform
 
-The instructions provided below specify the steps to build Terraform 0.11.3 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Terraform 0.11.5 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.3, 7.4)
 *    SLES (12 SP2, 12 SP3)
@@ -47,7 +47,7 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
 cd terraform/
-git checkout v0.11.3
+git checkout v0.11.5
 make
 go get github.com/mitchellh/gox
 ```
@@ -74,6 +74,7 @@ go install ./...
 
 ```
 cd $GOPATH/src/github.com/hashicorp/terraform/
+make fmt
 XC_OS=linux XC_ARCH=s390x make bin
 ```
 The `terraform` binary will be created in folder `$GOPATH/src/github.com/hashicorp/terraform/pkg/linux_s390x/`
