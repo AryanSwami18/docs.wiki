@@ -1,9 +1,9 @@
 # Building Docker Compose  
 Below versions of Docker Compose are available in respective distributions at the time of creation of these build instructions:   
 
-*    Ubuntu (16.04, 17.10)  have `1.8.0`
+*    Ubuntu (16.04, 17.10)  have `1.8.0`  
 
-The instructions provided below specify the steps to build Docker Compose version  1.19.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Docker Compose version 1.20.1 on Linux on IBM Z for following distributions:
 *   RHEL (7.3, 7.4) 
 *   SLES (12 SP2, 12 SP3) 
 *   Ubuntu (16.04, 17.10)  
@@ -43,7 +43,7 @@ sudo pip install backports.ssl_match_hostname --upgrade
 ```
 #### 1.4) Install docker-compose	
 ```
-sudo pip install docker-compose==1.19.0
+sudo pip install docker-compose==1.20.1
 ```
 		
 #### 1.5) To verify the Docker Compose installation
