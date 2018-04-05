@@ -2,18 +2,17 @@
 
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
-* SLES 12 SP1 has `1.5.14`
+
 * SLES 12 SP2 has `1.6.9`
 * SLES 12 SP3 has `1.6.11`
 * Ubuntu 16.04 has `1.6.3`
-* Ubuntu 17.04 has `1.7.2`
-* Ubuntu 17.10 has `1.7.9`
+* Ubuntu 17.10 has `1.7.9`  
 
 
-The instructions provided below specify the steps to build HAProxy version 1.8.3 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04, 17.10)
+The instructions provided below specify the steps to build HAProxy version 1.8.5 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,17 +20,17 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing HAProxy
 #### 1.1) Install the build dependencies
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4)
   ```bash
   sudo yum install wget tar make gcc unzip curl
   ```
 
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (11 SP4, 12 SP2, 12 SP3)
   ```bash
   sudo zypper install -y tar make gcc curl wget unzip awk
   ```
 
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
   ```bash
   sudo apt-get update
   sudo apt-get install wget tar make gcc curl
@@ -40,9 +39,46 @@ _**General Notes:**_
 #### 1.2) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
-wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.3.tar.gz
-tar xzvf haproxy-1.8.3.tar.gz
-cd haproxy-1.8.3
+wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.5.tar.gz
+tar xzvf haproxy-1.8.5.tar.gz
+cd haproxy-1.8.5
+```
+
+Apply the below patch to file `/<source_root>/haproxy-1.8.5/src/queue.c':
+
+```diff
+diff --git a/src/queue.c b/src/queue.c
+index 7cad813b..1c730c75 100644
+--- a/src/queue.c
++++ b/src/queue.c
+@@ -181,7 +181,7 @@ void process_srv_queue(struct server *s)
+ 	HA_SPIN_UNLOCK(PROXY_LOCK,  &p->lock);
+ 
+ 	if (remote)
+-		thread_want_sync();
++		THREAD_WANT_SYNC();
+ }
+ 
+ /* Adds the stream <strm> to the pending connection list of server <strm>->srv
+@@ -269,8 +269,7 @@ int pendconn_redistribute(struct server *s)
+ 	HA_SPIN_UNLOCK(SERVER_LOCK, &s->lock);
+ 
+ 	if (remote)
+-		thread_want_sync();
+-
++		THREAD_WANT_SYNC();
+ 	return xferred;
+ }
+ 
+@@ -308,8 +307,7 @@ int pendconn_grab_from_px(struct server *s)
+ 	HA_SPIN_UNLOCK(PROXY_LOCK, &s->proxy->lock);
+ 
+ 	if (remote)
+-		thread_want_sync();
+-
++		THREAD_WANT_SYNC();
+ 	return xferred;
+ }
 ```
 
 #### 1.3) Build and install HAProxy 
