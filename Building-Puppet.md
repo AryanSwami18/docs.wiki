@@ -30,7 +30,7 @@ _**General Notes:**_
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
      * Build Openssl 1.0.2k
-       ```
+       ```bash
        cd /<source_root>/
        wget https://www.openssl.org/source/old/1.0.2/openssl-1.0.2k.tar.gz
        tar zxf openssl-1.0.2k.tar.gz
@@ -48,35 +48,25 @@ _**General Notes:**_
 
 #### 1.2) Download and install Ruby
   * RHEL (6.9, 7.3, 7.4)
-    ````
+    ````bash
     cd /<source_root>/
-    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
-    tar -xvf ruby-2.2.2.tar.gz
-    cd ruby-2.2.2
+    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.9.tar.gz
+    tar -xvf ruby-2.2.9.tar.gz
+    cd ruby-2.2.9
     ./configure && make && sudo make install
     ````
 
  * SLES (11 SP4, 12 SP2, 12 SP3)
-    ````
+    ````bash
     cd /<source_root>/
-    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
-    tar -xvf ruby-2.2.2.tar.gz
-    cd ruby-2.2.2
+    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.9.tar.gz
+    tar -xvf ruby-2.2.9.tar.gz
+    cd ruby-2.2.9
     ./configure LDFLAGS='-L/<source_root>/openssl-1.0.2k' --with-openssl-include=/<source_root>/openssl-1.0.2k/include --with-openssl-dir=/usr/
     make && sudo make install
     ````
 
-#### 1.3) Download and install RubyGems
- * RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3)
-    ````
-    cd /<source_root>/
-    wget https://rubygems.org/rubygems/rubygems-2.2.2.tgz
-    tar -xvf rubygems-2.2.2.tgz
-    cd rubygems-2.2.2
-    sudo /usr/local/bin/ruby setup.rb                
-    ````
-
-#### 1.4) Download cacert file **(For SLES 11 SP4 only)**  
+#### 1.3) Download cacert file **(For SLES 11 SP4 only)**  
 
   ```shell
   cd /<source_root>/
@@ -85,7 +75,7 @@ _**General Notes:**_
   export SSL_CERT_FILE=/<src_root>/ca-bundle.crt
   ```
 
-#### 1.5) Install bundler
+#### 1.4) Install bundler
 
  * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
     ````
@@ -104,7 +94,7 @@ _**General Notes:**_
     sudo /usr/bin/gem install bundler rake-compiler	
     ````
 
-#### 1.6) Install Puppet
+#### 1.5) Install Puppet
 * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
 ````
     cd /<source_root>/
@@ -112,30 +102,30 @@ _**General Notes:**_
 ````
 
 * SLES 11 SP4
-````
+````bash
     cd /<source_root>/
     sudo -E /usr/local/bin/gem install puppet -v 5.4.0
 ````
 
 * Ubuntu (16.04, 17.10)
-````
+````bash
     cd /<source_root>/
     sudo /usr/bin/gem install puppet -v 5.4.0
 ````
 
-#### 1.7) Locate the  $confdir  by command  
+#### 1.6) Locate the  $confdir  by command  
 **_Note:_** *Please make sure the directory `/usr/local/lib` has sufficient read and execute permissions to run the above command. Incase it doesn't, run `sudo chmod 755 /usr/local/lib` to give the necessary permissions. Make sure that `/usr/local/bin` is available in PATH environment variable.* 
-````
+````bash
     confdir=`puppet master --configprint confdir`
     echo $confdir
 ````
 The output gives the directory. If such directory does not exist, create one. 
-````	
+````bash	
     mkdir -p $confdir
 ````
 
-#### 1.8) Create necessary directories and files in $confdir
-````
+#### 1.7) Create necessary directories and files in $confdir
+````bash
     mkdir $confdir/modules
     mkdir $confdir/manifests
     cd $confdir
@@ -145,18 +135,16 @@ The output gives the directory. If such directory does not exist, create one.
     mkdir -p $confdir/var/log/puppetlabs
 ````
 
-#### 1.9) Create "puppet" user and group
-````
+#### 1.8) Create "puppet" user and group
+````bash
     sudo useradd -d /home/puppet -m -s /bin/bash puppet
     sudo /usr/local/bin/puppet resource group puppet ensure=present
 ````
 **_Note:_** Set a user specified password for puppet user .Running **sudo passwd puppet** will prompt for new password
     
-
-
-#### 1.10) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com)    
+#### 1.9) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com)    
 **_Note:_** *Hostname can found by running the command `hostname -f`* 
-````
+````bash
     [main]
           logdir = $confdir/var/log/puppetlabs
           basemodulepath = $confdir/modules
@@ -169,7 +157,7 @@ The output gives the directory. If such directory does not exist, create one.
           autosign = true
 ````
 
-#### 1.11) The Puppet master runs on TCP port 8140. This port needs to be open on your master firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the master. To do this, you need to have an appropriate firewall rule on your master, such as the following rule for the Netfilter firewall
+#### 1.10) The Puppet master runs on TCP port 8140. This port needs to be open on your master firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the master. To do this, you need to have an appropriate firewall rule on your master, such as the following rule for the Netfilter firewall
 ````
     sudo iptables -A INPUT -p tcp -m state --state NEW --dport 8140 -j ACCEPT 
 ````
@@ -187,7 +175,7 @@ The output gives the directory. If such directory does not exist, create one.
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
      * Build Openssl 1.0.2k
-       ```
+       ```bash
        cd /<source_root>/
        wget https://www.openssl.org/source/old/1.0.2/openssl-1.0.2k.tar.gz
        tar zxf openssl-1.0.2k.tar.gz
@@ -205,35 +193,25 @@ The output gives the directory. If such directory does not exist, create one.
 
 #### 2.2) Download and install Ruby
   * RHEL (6.9, 7.3, 7.4)
-    ````
+    ````bash
     cd /<source_root>/
-    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
-    tar -xvf ruby-2.2.2.tar.gz
-    cd ruby-2.2.2
+    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.9.tar.gz
+    tar -xvf ruby-2.2.9.tar.gz
+    cd ruby-2.2.9
     ./configure && make && sudo make install
     ````
 
 * SLES (11 SP4, 12 SP2, 12 SP3)
-    ````
+    ````bash
     cd /<source_root>/
-    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.2.tar.gz
-    tar -xvf ruby-2.2.2.tar.gz
+    wget http://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.9.tar.gz
+    tar -xvf ruby-2.2.9.tar.gz
     cd ruby-2.2.2
     ./configure LDFLAGS='-L/<source_root>/openssl-1.0.2k' --with-openssl-include=/<source_root>/openssl-1.0.2k/include --with-openssl-dir=/usr/
     make && sudo make install
     ````
 
-#### 2.3) Download and install RubyGems
- * RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3)
-    ````
-    cd /<source_root>/
-    wget https://rubygems.org/rubygems/rubygems-2.2.2.tgz
-    tar -xvf rubygems-2.2.2.tgz
-    cd rubygems-2.2.2
-    sudo /usr/local/bin/ruby setup.rb                
-    ````
-
-#### 2.4) Download cacert file **(For SLES 11 SP4 only)**  
+#### 2.3) Download cacert file **(For SLES 11 SP4 only)**  
 
   ```shell
   cd /<source_root>/
@@ -242,7 +220,7 @@ The output gives the directory. If such directory does not exist, create one.
   export SSL_CERT_FILE=/<src_root>/ca-bundle.crt
   ```
 
-#### 2.5) Install bundler
+#### 2.4) Install bundler
  * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
     ````
     cd /<source_root>/
@@ -260,7 +238,7 @@ The output gives the directory. If such directory does not exist, create one.
     sudo /usr/bin/gem install bundler rake-compiler	
     ````
 
-#### 2.6) Install Puppet
+#### 2.5) Install Puppet
 * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
 ````
     cd /<source_root>/
@@ -279,7 +257,7 @@ The output gives the directory. If such directory does not exist, create one.
     sudo /usr/bin/gem install puppet -v 5.4.0
 ````
 
-#### 2.7) Locate the  $confdir  by command    
+#### 2.6) Locate the  $confdir  by command    
 **_Note:_** *Please make sure the directory `/usr/local/lib` has sufficent read and execute permissions to run the above command. Incase it doesn't, run `sudo chmod 755 /usr/local/lib` to give the necessary permissions. Make sure that `/usr/local/bin` is available in PATH environment variable.* 
 ````
     confdir=`puppet agent --configprint confdir`
@@ -290,17 +268,17 @@ The output gives the directory. If such directory does not exist, create one.
     mkdir -p $confdir
 ````
 
-#### 2.8) Create necessary directories and files in  $confdir
-````
+#### 2.7) Create necessary directories and files in  $confdir
+````bash
     cd $confdir
     mkdir -p $confdir/opt/puppetlabs/puppet
     mkdir -p $confdir/var/log/puppetlabs
     touch puppet.conf
 ````
 
-#### 2.9) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com and hostname of the agent machine is agent.myhost.com)    
+#### 2.8) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com and hostname of the agent machine is agent.myhost.com)    
 **_Note:_** *Hostname can found by running the command `hostname -f`* 
-````
+````bash
     [main]
           logdir =  $confdir/var/log/puppetlabs
           basemodulepath = /etc/puppetlabs/puppet/modules
@@ -314,7 +292,7 @@ The output gives the directory. If such directory does not exist, create one.
           pluginsync = false
 ````
 
-#### 2.10) Add an entry in /etc/hosts file with ipaddress and hostname of master node
+#### 2.9) Add an entry in /etc/hosts file with ipaddress and hostname of master node
 ````
      sudo vi /etc/hosts
      <master ipaddress> <master hostname>
@@ -349,7 +327,7 @@ The --verbose option outputs verbose logging and the --no-daemonize option keeps
 For testing, run the tests from the source code on Master machine. 
  
 #### 4.1) Switch user to puppet, clone Puppet git repository in /home/puppet and execute "bundle install" to install the required gems    
-````
+````bash
     su puppet
     cd /home/puppet
     git clone git://github.com/puppetlabs/puppet
@@ -370,14 +348,14 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 
 * Create a shell script   
     For example,` rootuser_tests.sh `
-````
+````bash
 	cd /home/puppet/puppet  
 	touch rootuser_tests.sh  
 	chmod +x rootuser_tests.sh  
 ````
 
 * Add the following content to the shell script         
-````
+````bash
 	#!/bin/bash
 	set -e
 		
@@ -422,14 +400,14 @@ _* data_binding_spec.rb file is not executed as it does not involve any testcase
     
 * Create a shell script  
     For example `puppetuser_tests.sh` 
-````
+````bash
 	cd /home/puppet/puppet
 	touch puppetuser_tests.sh
 	chmod +x puppetuser_tests.sh
 ````
 
 * Add the following content to the script  
-````
+````bash
 	#!/bin/bash
 	set -e
 		
