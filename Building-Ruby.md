@@ -3,17 +3,16 @@
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL 6.9 has `1.8.7.374`
-*    RHEL (7.1, 7.2, 7.3, 7.4) has `2.0.0.648`
-*    SLES 12 has `2.1-1.6`
-*    SLES (12 SP1, 12 SP2, 12 SP3) has `2.1.9p490`  
-*    SLES 11 SP4 has `1.8.7.p357`
-*    Ubuntu 16.04 has `	2.3.1-2`
-*    Ubuntu (17.04, 17.10) has `2.3.3`
+*    RHEL (7.3, 7.4) has `2.0.0.648`
+*    SLES (12 SP2, 12 SP3) has `2.1-1.6`  
+*    SLES 11 SP4 has `1.8.7.p357-0.9.19.1`
+*    Ubuntu 16.04 has `2.3.0+1`
+*    Ubuntu 17.10 has `2.3.3`
 
-The instructions provided below specify the steps to build Ruby version 2.5.0 on Linux on IBM Z following distributions:
-*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*    SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.04, 17.10)
+The instructions provided below specify the steps to build Ruby version 2.5.1 on Linux on IBM Z following distributions:
+*    RHEL (6.9, 7.3, 7.4)
+*    SLES (11 SP4,  12 SP2, 12 SP3)
+*    Ubuntu (16.04, 17.10)
  
 
 
@@ -33,13 +32,13 @@ _**General Notes:**_
   ```
 
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
     
   ```sh
   sudo yum install bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
   ```
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
     
   ```
   sudo zypper install bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
@@ -49,7 +48,7 @@ _**General Notes:**_
   ```
   sudo zypper install bison libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make awk wget tar bzip2 subversion gcc-c++ binutils-devel ncurses patch zlib git unzip openssl-devel automake autoconf libtool net-tools libxslt-devel libbz2-devel xz
   ```
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
 
   ```
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
@@ -110,28 +109,28 @@ _**General Notes:**_
    ```
    
 	
-### 2. Download Ruby 2.5.0 source code 
+### 2. Download Ruby 2.5.1 source code 
 
  ```sh
  cd /<source_root>/
- wget http://cache.ruby-lang.org/pub/ruby/2.5/ruby-2.5.0.tar.gz
- tar zxf ruby-2.5.0.tar.gz
- cd ruby-2.5.0
+ wget http://cache.ruby-lang.org/pub/ruby/2.5/ruby-2.5.1.tar.gz
+ tar zxf ruby-2.5.1.tar.gz
+ cd ruby-2.5.1
  ```
 
-### 3. Configure and build Ruby 2.5.0
+### 3. Configure and build Ruby 2.5.1
  ```sh
  ./configure
  make
  ```
  
-### 4. Configure and build Ruby 2.5.0 (For SLES11-SP4 Only)
+### 4. Configure and build Ruby 2.5.1 (For SLES11-SP4 Only)
  ```sh
  ./configure LDFLAGS='-L/<source_root>/openssl' --with-openssl-include=/<source_root>/openssl/include --with-openssl-dir=/usr/
  make
  ```
 
-### 5. Install Ruby 2.5.0
+### 5. Install Ruby 2.5.1
  ```sh
  sudo -E make install
  ```
@@ -144,7 +143,7 @@ _**General Notes:**_
    _**Note:** The tests should not report any failures_
 
 
-### 7. Verify Ruby 2.5.0
+### 7. Verify Ruby 2.5.1
  ```
  ruby -v
  gem env
