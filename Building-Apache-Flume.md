@@ -1,137 +1,136 @@
-<!---PACKAGE:Apache Flume--->
-<!---DISTRO:SLES 12.x:1.7--->
-<!---DISTRO:RHEL 7.x.1:1.7--->
-<!---DISTRO:Ubuntu 16.x:1.7--->
-
 # Building Apache Flume
 
-The instructions provided below specify the steps to build Apache Flume 1.7 on the IBM z Systems for following distributions:
-* RHEL (7.1, 7.2, 7.3)
-* SLES (12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10)
+The instructions provided below specify the steps to build Apache Flume 1.8 on Linux on IBM Z for the following distributions:
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10)
 
-_**General Note:**_
+_**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified. 90MB of local disk space is required._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Building Apache Flume for Linux on z Systems is a two-stage process
+## Step 1: Building Apache Flume
+#### 1.1. Install Dependencies
 
-1. Obtain the Flume dependencies including IBM JDK 1.8.0 or above, Maven and Google Protocol Buffer.
-2. Build Flume from source code.
+* RHEL (7.3, 7.4)
 
-For more generic information on how the Flume Data flow works take a look at this [Flume Architecture](https://flume.apache.org/FlumeUserGuide.html).
-
-## Obtaining Build Dependencies
-
-Dependencies include IBM JDK, Open JDK, Maven and Google Protocol Buffer. This guide has been tested on SLES (12 SP1, 12 SP2) and RHEL 7.x and Ubuntu (16.04, 16.10).
-
-#### 1. Install Dependencies
-
-* RHEL (7.1, 7.2, 7.3)
+  With IBM SDK:
   ```bash
-  sudo yum install java-1_8_0-ibm java-1.8.0-ibm-devel tar wget ant tar git telnet
+  sudo yum install  tar wget git telnet java-1.8.0-ibm java-1.8.0-ibm-devel
   ```
-
-* SLES (12 SP1, 12 SP2)
+  With OpenJDK:
   ```bash
-  sudo zypper install java-1_8_0-ibm  java-1_8_0-ibm-devel ant tar wget git telnet
+  sudo yum install  tar wget git telnet java-1.8.0-openjdk java-1.8.0-openjdk-devel 
   ```
+  With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+  ```bash
+  sudo yum install  tar wget git telnet  
+  ```
+  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
-* Ubuntu (16.04, 16.10)
+* SLES (12 SP2, 12 SP3)
+
+  With IBM SDK:
+  ```bash
+  sudo zypper install tar wget git telnet java-1_8_0-ibm java-1_8_0-ibm-devel
+  ```
+  With OpenJDK:
+  ```bash
+  sudo zypper install tar wget git telnet java-1_8_0-openjdk java-1_8_0-openjdk-devel
+  ```
+  With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+  ```bash
+  sudo zypper install tar wget git telnet 
+  ```
+  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+
+* Ubuntu (16.04, 17.10)
+
+  With IBM SDK:
   ```bash
   sudo apt-get update
-  sudo apt-get install openjdk-8-jdk maven protobuf-compiler ant tar wget git telnet
+  sudo apt-get install  maven protobuf-compiler tar wget git telnet
+  ```
+  * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
+
+  With OpenJDK:
+  ```bash
+  sudo apt-get update
+  sudo apt-get install  maven protobuf-compiler tar wget git telnet openjdk-8-jdk
+  ```
+  With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+  ```bash
+  sudo apt-get update
+  sudo apt-get install  maven protobuf-compiler tar wget git telnet
+  ```
+  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+
+#### 1.2. Build and install Protobuf (Only For RHEL and SLES) by following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf).
+
+#### 1.3. Install Maven (Only for RHEL and SLES)
+
+  ```bash
+  cd /<source_root>/
+  wget https://archive.apache.org/dist/maven/maven-3/3.5.2/binaries/apache-maven-3.5.2-bin.tar.gz
+  tar -xvzf apache-maven-3.5.2-bin.tar.gz
   ```
 
-#### 2. Create a temporary working directory
+#### 1.4. Set Environment Variables
 
-```bash
-mkdir /<source_root>
-cd /<source_root>/
-export WORK_DIR=`pwd`
-```
-
-#### 3. Path Configuration
-
-* SLES (12 SP1, 12 SP2)
   ```bash
-  export JAVA_HOME=/usr/lib64/jvm/java
-  export M2_HOME=<source_root>/apache-maven-3.2.5/maven
+  export JAVA_HOME=<path_to_java_installation>
+  export M2_HOME=/usr/share/maven (#For Ubuntu)
+  export M2_HOME=/<source_root>/apache-maven-3.5.2 (#For RHEL & SLES)
   export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
   ```
 
-* RHEL (7.1, 7.2, 7.3)
+#### 1.5 Checkout the Source
+
   ```bash
-  export JAVA_HOME=/etc/alternatives/java_sdk_1.8.0_ibm
-  export M2_HOME=<source_root>/apache-maven-3.2.5/maven
-  export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
+  cd /<source_root>/
+  git clone https://github.com/apache/flume.git flume
+  cd flume
+  git checkout flume-1.8
+  ```
+  Apache Flume build requires more memory than the default configuration.
+
+  ```bash
+  export MAVEN_OPTS="-Xms1024m -Xmx1024m -XX:MaxPermSize=1024m"
+  ```
+  Increase the maximum number of files that are allowed to be opened on the system  by setting `ulimit -n 4096`.
+
+#### 1.6. Build the code
+
+* Build the code without running the tests (note: use mvn install, not mvn package, since we deploy Jenkins SNAPSHOT jars daily, and Flume is a multi-module project)
+  ```bash
+  mvn install -DskipTests -Drat.numUnapprovedLicenses=100
   ```
 
-* Ubuntu (16.04, 16.10)
+## Step 2: Run Tests(Optional)
+
   ```bash
-  export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x
-  export M2_HOME=/usr/share/maven
-  export PATH=$PATH:$JAVA_HOME:$JAVA_HOME/bin:$M2_HOME/bin
+  mvn install -fn -Drat.numUnapprovedLicenses=100
   ```
 
-#### 4. Build Maven (Only for RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2))
+  _**Note:**_  
+  _1. Failures of below modules can be ignored as they are seen on x86 also:_  
+     `Flume Kafka Source`  
+     `NG Core`  
+     `NG Morphline Solr Sink` 
+     
+  _2. `NG file-based channel` module may fail intermittently, it passes on rerun._   
+       
+  _3. `NG Spillable Memory channel` module may also fail, it passes by changing surefire version to `2.21.0` in pom.xml._
+
+  _4. `NG Sinks` modules may fail with error "failure to login", to resolve this issue:_     
+     `export HADOOP_USER_NAME="hadoop"`     
+
+## Step 3: Verify the build
+
+#### 3.11. Create example.conf to set up a single node data streaming server
 
 ```bash
-wget http://apache.cs.utah.edu/maven/maven-3/3.2.5/source/apache-maven-3.2.5-src.tar.gz 
-tar -zxvf apache-maven-3.2.5-src.tar.gz 
-cd apache-maven-3.2.5
-ant
-```
-
-#### 5. Build ProtoBuf (Only for RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2)), by following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf).
-
-## Building Flume
-
-#### 1. Checkout the Source
-
-```bash
-git clone https://github.com/apache/flume.git flume
-cd flume
-git checkout flume-1.7
-```
-
-#### 2. Configure the Maven option setting
-
-Apache Flume build requires more memory than the default configuration.
-
-```bash
-export MAVEN_OPTS="-Xms1024m -Xmx1024m -XX:MaxPermSize=1024m"
-```
-
-#### 3. Edit the pom.xml file to change the version of snappy-java in pom.xml from 1.1.0 to 1.1.2
-
-```xml
-<dependency>
-    <groupId>org.xerial.snappy</groupId>
-    <artifactId>snappy-java</artifactId>
-    <version>1.1.2</version>
-</dependency>
-```
-
-#### 4. Increase the maximum number of files that are allowed to be opened on the system to 4096 by using  "ulimit -n 4096".
-
-#### 5. Build the code
-
-* Build the code and run the tests (note: use mvn install, not mvn package, since we deploy Jenkins SNAPSHOT jars daily, and Flume is a multi-module project)
-  ```bash
-  mvn install -Drat.numUnapprovedLicenses=100
-  ```
-
-* Build the code without running the tests
-  ```bash
-  mvn install -DskipTests  -Drat.numUnapprovedLicenses=100
-  ```
-
-## Verify the build
-
-#### 1. Create example.conf to set up a single node data streaming server
-
-```bash
-cd /<source_root>/flume/flume-ng-dist/target/apache-flume-1.7.0-bin/apache-flume-1.7.0-bin
+cd /<source_root>/flume/flume-ng-dist/target/apache-flume-1.8.0-bin/apache-flume-1.8.0-bin
 vi example.conf
 ```
 
@@ -161,13 +160,13 @@ Input the following content to example.conf
    a1.sinks.k1.channel = c1
 ```
 
-#### 2. Run Flume NG
+#### 3.2. Run Flume NG
 
 ```bash
 bin/flume-ng agent --conf conf --conf-file example.conf --name a1 -Dflume.root.logger=INFO,console
 ```
 
-#### 3. Verify
+#### 3.3. Verify
 
 Open another session and input the following command:
 ```bash
