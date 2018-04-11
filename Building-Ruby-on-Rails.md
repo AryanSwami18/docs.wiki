@@ -2,10 +2,11 @@
 
 Below versions of Ruby on Rails are available in respective distributions at the time of creation of these build instructions:
 
-  * Ubuntu 16.04 has `4.2.6`
-  * Ubuntu 17.10 has `4.2.9`
+  * Ubuntu 16.04 has `4.2.6-1`
+  * Ubuntu 17.10 has `4.2.9-2`  
+    
   
-The instructions provided below specify the steps to build Rails version 5.1.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Rails version 5.1.6 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)  
@@ -49,17 +50,17 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 
    * RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3)
       
-          gem install rails -v 5.1.5
+          gem install rails -v 5.1.6
           
    * Ubuntu (16.04, 17.04)
            
-          sudo gem install rails -v 5.1.5
+          sudo gem install rails -v 5.1.6
     
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
     
    * (Output)
       
-          5.1.5
+          5.1.6
      
 ## References:	 
 * http://rubyonrails.org/
