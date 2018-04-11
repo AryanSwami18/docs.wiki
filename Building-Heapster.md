@@ -1,7 +1,7 @@
 
 # Building Heapster
 
-The instructions provided below specify the steps to build Heapster version 1.5.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Heapster version 1.5.2 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3)
@@ -28,7 +28,8 @@ _**General Notes:**_
 
 * Ubuntu (16.04, 17.10)
 
-        sudo apt-get install -y git make tar wget gcc golang-1.9
+        sudo apt-get update
+		sudo apt-get install -y git make tar wget gcc golang-1.9
         export PATH=/usr/lib/go-1.9/bin:$PATH
 
 
@@ -49,7 +50,7 @@ _**General Notes:**_
         cd /<source_root>/src/k8s.io/
         git clone https://github.com/kubernetes/heapster.git
         cd heapster
-        git checkout tags/v1.5.1
+        git checkout tags/v1.5.2
 
 
 * Build Heapster
