@@ -52,7 +52,7 @@ _**General Notes:**_
    ```shell
     sudo apt-get update 
     sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.1-xml php7.1-gd php-bcmath php-mbstring php7.1-ldap libevent-dev libpcre3-dev
-   ```   
+   ``` 
    
  * ####  Other dependencies    
          
@@ -282,6 +282,33 @@ _**General Notes:**_
      * `/etc/php/7.0/apache2/php.ini` 
 
        ```diff
+       @@ -365,7 +365,7 @@
+        ; Maximum execution time of each script, in seconds
+        ; http://php.net/max-execution-time
+        ; Note: This directive is hardcoded to 0 for the CLI SAPI
+       -max_execution_time = 30
+       + max_execution_time = 300
+
+        ; Maximum amount of time each script may spend parsing request data. It's a good
+        ; idea to limit this time on productions servers in order to eliminate unexpectedly
+       @@ -375,7 +375,7 @@
+        ; Development Value: 60 (60 seconds)
+        ; Production Value: 60 (60 seconds)
+        ; http://php.net/max-input-time
+       -max_input_time = 60
+       +max_input_time = 300
+
+        ; Maximum input variable nesting level
+        ; http://php.net/max-input-nesting-level
+       @@ -653,7 +653,7 @@
+        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
+        ; is disabled through enable_post_data_reading.
+        ; http://php.net/post-max-size
+       -post_max_size = 8M
+       + post_max_size = 16M
+
+        ; Automatically add files before PHP document.
+        ; http://php.net/auto-prepend-file
        @@ -921,7 +921,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -298,6 +325,33 @@ _**General Notes:**_
      * `/etc/php/7.1/apache2/php.ini` 
 
        ```diff
+       @@ -380,7 +380,7 @@
+        ; Maximum execution time of each script, in seconds
+        ; http://php.net/max-execution-time
+        ; Note: This directive is hardcoded to 0 for the CLI SAPI
+       -max_execution_time = 30
+       +max_execution_time = 300
+ 
+        ; Maximum amount of time each script may spend parsing request data. It's a good
+        ; idea to limit this time on productions servers in order to eliminate unexpectedly
+       @@ -390,7 +390,7 @@
+        ; Development Value: 60 (60 seconds)
+        ; Production Value: 60 (60 seconds)
+        ; http://php.net/max-input-time
+       -max_input_time = 60
+       +max_input_time = 300
+
+        ; Maximum input variable nesting level
+        ; http://php.net/max-input-nesting-level
+       @@ -668,7 +668,7 @@
+        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
+        ; is disabled through enable_post_data_reading.
+        ; http://php.net/post-max-size
+       -post_max_size = 8M
+       +post_max_size = 16M
+ 
+        ; Automatically add files before PHP document.
+        ; http://php.net/auto-prepend-file
        @@ -936,7 +936,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -314,6 +368,33 @@ _**General Notes:**_
      * `/etc/php.ini`
 
        ```diff
+       @@ -381,7 +381,7 @@
+        ; Maximum execution time of each script, in seconds
+        ; http://php.net/max-execution-time
+        ; Note: This directive is hardcoded to 0 for the CLI SAPI
+       -max_execution_time = 30
+       +max_execution_time = 300
+
+        ; Maximum amount of time each script may spend parsing request data. It's a good
+        ; idea to limit this time on productions servers in order to eliminate unexpectedly
+       @@ -391,7 +391,7 @@
+        ; Development Value: 60 (60 seconds)
+        ; Production Value: 60 (60 seconds)
+        ; http://php.net/max-input-time
+       -max_input_time = 60
+       +max_input_time = 300
+
+        ; Maximum input variable nesting level
+        ; http://php.net/max-input-nesting-level
+       @@ -669,7 +669,7 @@
+        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
+        ; is disabled through enable_post_data_reading.
+        ; http://php.net/post-max-size
+       -post_max_size = 8M
+       +post_max_size = 16M
+
+        ; Automatically add files before PHP document.
+        ; http://php.net/auto-prepend-file
        @@ -875,7 +875,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -330,6 +411,33 @@ _**General Notes:**_
      * `/etc/php5/apache2/php.ini`   
      
        ```diff
+       @@ -372,7 +372,7 @@
+        ; Maximum execution time of each script, in seconds
+        ; http://php.net/max-execution-time
+        ; Note: This directive is hardcoded to 0 for the CLI SAPI
+       -max_execution_time = 30
+       +max_execution_time = 300
+
+        ; Maximum amount of time each script may spend parsing request data. It's a good
+        ; idea to limit this time on productions servers in order to eliminate unexpectedly
+       @@ -382,7 +382,7 @@
+        ; Development Value: 60 (60 seconds)
+        ; Production Value: 60 (60 seconds)
+        ; http://php.net/max-input-time
+       -max_input_time = 60
+       +max_input_time = 300
+
+        ; Maximum input variable nesting level
+        ; http://php.net/max-input-nesting-level
+       @@ -660,7 +660,7 @@
+        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
+        ; is disabled through enable_post_data_reading.
+        ; http://php.net/post-max-size
+       -post_max_size = 8M
+       +post_max_size = 16M
+
+        ; Automatically add files before PHP document.
+        ; http://php.net/auto-prepend-file
        @@ -910,7 +910,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -340,12 +448,48 @@ _**General Notes:**_
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
          ```
-
+	
  * RHEL 6.9 and SLES 11 SP4
  
      * `/usr/local/php/php.ini` 
      
        ```diff
+       @@ -369,7 +369,7 @@
+        ; Maximum execution time of each script, in seconds
+        ; http://php.net/max-execution-time
+        ; Note: This directive is hardcoded to 0 for the CLI SAPI
+       -max_execution_time = 30
+       +max_execution_time = 300
+
+        ; Maximum amount of time each script may spend parsing request data. It's a good
+        ; idea to limit this time on productions servers in order to eliminate unexpectedly
+       @@ -379,7 +379,7 @@
+        ; Development Value: 60 (60 seconds)
+        ; Production Value: 60 (60 seconds)
+        ; http://php.net/max-input-time
+       -max_input_time = 60
+       +max_input_time = 300
+
+        ; Maximum input variable nesting level
+        ; http://php.net/max-input-nesting-level
+       @@ -657,7 +657,7 @@
+        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
+        ; is disabled through enable_post_data_reading.
+        ; http://php.net/post-max-size
+       -post_max_size = 8M
+       +post_max_size = 16M
+
+        ; Automatically add files before PHP document.
+        ; http://php.net/auto-prepend-file
+       @@ -701,7 +701,7 @@
+        ; If post reading is disabled through enable_post_data_reading,
+        ; $HTTP_RAW_POST_DATA is *NOT* populated.
+        ; http://php.net/always-populate-raw-post-data
+       -;always_populate_raw_post_data = -1
+       +always_populate_raw_post_data = -1
+
+        ;;;;;;;;;;;;;;;;;;;;;;;;;
+        ; Paths and Directories ;
        @@ -924,7 +924,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
@@ -356,6 +500,7 @@ _**General Notes:**_
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
        ```
+	
 
 ## Step 6: Start Zabbix server                
 *  Start Zabbix server and restart http service
