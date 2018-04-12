@@ -21,7 +21,7 @@ _**General Notes:**_
    * RHEL 6.9
 
    ```shell
-   sudo yum install -y git python-devel python-setuptools python-setuptools-devel python-virtualenv curl gcc
+   sudo yum install -y git python-devel python-setuptools python-setuptools-devel python-virtualenv curl gcc python-argparse.noarch
 
    ``` 
 
@@ -48,15 +48,22 @@ _**General Notes:**_
    sudo apt-get install -y git openssl libssh-dev python python-openssl python-setuptools python-dev gcc 
    ```
    
+   * Install Python 2.7.14 (Only for RHEL 6.9)
+     
+       Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x). After installing Python in /usr/local, set the newly installed Python as default.
+       ```shell 
+       export PATH=/usr/local/bin:$PATH
+       sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/local/bin/python 10
+       sudo /usr/sbin/update-alternatives --display python
+       python -V
+       ``` 
+       _**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
 
 #### 1.2) Install pip 
 
   *  RHEL 6.9
    ```shell	
-   curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
-   sudo /usr/bin/python2.6 /tmp/ez_setup.py
-   sudo sed --in-place 's#http://pypi.python.org#https://pypi.python.org#g' /usr/lib/python2.6/site-packages/setuptools/command/easy_install.py
-   sudo /usr/bin/easy_install pip		
+   sudo python -m ensurepip	
    ```
 
   *  RHEL (7.3, 7.4)  and Ubuntu (16.04, 17.10)	
@@ -75,8 +82,8 @@ _**General Notes:**_
 	
   * SLES (12 SP2, 12 SP3)
    ```shell
-    wget https://bootstrap.pypa.io/ez_setup.py && sudo python ez_setup.py	   
-    sudo easy_install pip==1.2.1
+   wget https://bootstrap.pypa.io/ez_setup.py && sudo python ez_setup.py	   
+   sudo easy_install pip==1.2.1
    ```
 
 #### 1.3) Download Pymongo source and Install
