@@ -40,9 +40,45 @@ _**General Notes:**_
 
 * SLES (11 SP4)
    ```shell
-    sudo zypper install -y git tar bzip2 unzip make autoconf net-tools wget libxslt-devel gcc openssl libopenssl-devel libffi-devel patch ncurses ncurses-devel xz python-setuptools awk automake libtool
+    sudo zypper install -y git tar bzip2 unzip make autoconf net-tools wget wget-openssl1 curl-openssl1 libxslt-devel gcc openssl libopenssl-devel libffi-devel patch ncurses ncurses-devel xz python-setuptools awk automake libtool
    ```
-		
+	*  Build OpenSSL
+       ```bash	
+		cd /source_root/
+		git clone git://github.com/openssl/openssl.git
+		cd openssl
+		git checkout OpenSSL_1_0_2l	 
+		./config --prefix=/usr --openssldir=/usr/local/openssl shared
+		make
+		sudo make install
+         ```
+    *  Build curl
+       ```bash	
+		cd /source_root/
+		git clone git://github.com/curl/curl.git
+		cd curl
+		git checkout curl-7_52_1
+		./buildconf 
+		./configure --prefix=/usr/local --with-ssl --disable-shared
+		make && sudo make install
+		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+		export PATH=/usr/local/bin:$PATH
+         ```
+    *  Generate ca-bundle.crt for curl
+       ```bash	
+		echo insecure >> $HOME/.curlrc
+		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+		perl mk-ca-bundle.pl -k
+		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
+		rm  $HOME/.curlrc
+         ```
+  	*  Set the Environment variables
+	   ```bash
+	    export LDFLAGS="-L/usr/local/lib/"
+        export LD_LIBRARY_PATH="/usr/local/lib/"
+        export CPPFLAGS="-I/usr/local/include -I/usr/local/include/openssl"
+		 ```
+		 
 *  Install Python 2.7.14 (Only for RHEL 6.9 and SLES 11 SP4)
    
     Python >2.6 is required for build and tests. But upgrading Python on RHEL breaks system tools like yum. So we will install Python 2.7.14 from source in `/usr/local`. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
@@ -56,18 +92,7 @@ _**General Notes:**_
     ``` 
 	_**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
 	 		
-* Install Openssl (Only for SLES 11 SP4)
-     
-	```bash
-    cd /<source_root>/
-    git clone git://github.com/openssl/openssl.git
-    cd openssl
-    git checkout OpenSSL_1_0_2l	 
-    ./config --prefix=/usr --openssldir=/usr/local/openssl shared
-    make
-    sudo make install
-    ```		
-		
+
 #### 1.2) In order to install certain Python modules for Ansible later on, *pip* is required:
    
 * RHEL 6.9 and SLES 11 SP4
@@ -125,6 +150,7 @@ _**General Notes:**_
       sudo python setup.py install
       cd /<source_root>/ansible
       sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk # SLES (12 SP2, 12 SP3)
+	  sudo pip install -U cffi>=1.7 # SLES 11 SP4
 	  sudo python -m pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk  # SLES 11 SP4
    ```
     
