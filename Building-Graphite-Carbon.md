@@ -4,13 +4,12 @@ Carbon is one of the components of Graphite which is responsible for receiving m
 
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
 *    Ubuntu (16.04, 17.10) has `0.9.15-1`
-*    Ubuntu 18.04 has `1.0.2-1`
 
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.2 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.3, 7.4)
 *    SLES (12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10, 18.04)
+*    Ubuntu (16.04, 17.10)
 
 _**General Notes:**_
 
@@ -30,7 +29,7 @@ _**General Notes:**_
      sudo zypper install -y python-devel python-pip gcc
      ```
     
-*    Ubuntu (16.04, 17.10, 18.04)
+*    Ubuntu (16.04, 17.10)
 
      ```
      sudo apt-get update
