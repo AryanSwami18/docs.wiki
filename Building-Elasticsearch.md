@@ -17,7 +17,7 @@ _**General Notes**_
 ## Step 1: Building and installing Elasticsearch
 #### 1.1) Install Build Dependencies
 
-* RHEL (7.3. 7.4)
+* RHEL (7.3, 7.4)
 
   ```bash
   sudo yum install unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit.noarch hostname
@@ -111,7 +111,43 @@ sudo chown [username]:[username] -R /usr/share/elasticsearch
 
 _**Note:**  Elasticsearch needs to be run by a non-root user which has standard permission rights, hence we have changed the owner in the above step_
 
-_**Note:**  Click [here](https://www.elastic.co/downloads/elasticsearch) to know more about starting the Elasticsearch service._
+_**Note:**  Click [here](https://www.elastic.co/downloads/elasticsearch) to know more about starting the Elasticsearch service._   
+
+## Step 4: Installing Elasticsearch Curator client(Optional)  
+
+Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices and snapshots. It can be installed using below steps:
+
+#### 4.1) Install dependencies
+
+* RHEL (7.3, 7.4)
+
+  ```bash
+  sudo yum install -y python-setuptools  
+  sudo easy_install pip  
+  ```
+ 
+  
+* SLES (12 SP2, 12 SP3)
+   
+  ```bash
+  sudo zypper install -y python-pip python-devel  
+  ```
+
+
+* Ubuntu (16.04, 17.10)
+ 
+  ```bash  
+  sudo apt-get update
+  sudo apt-get install -y python-pip 
+  ```
+
+#### 4.2) Install Elasticsearch Curator  
+
+  ```bash  
+  sudo pip install elasticsearch-curator
+  ```
+
 
 ## References:
 https://www.elastic.co/downloads/elasticsearch
+https://www.elastic.co/guide/en/elasticsearch/client/curator/5.x/about.html
