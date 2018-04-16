@@ -36,8 +36,8 @@ The instructions provided below specify the steps to build TensorFlow version 1.
   ```shell
    cd /<source_root>/
    mkdir bazel && cd bazel
-   wget https://github.com/bazelbuild/bazel/releases/download/0.7.0/bazel-0.7.0-dist.zip
-   unzip bazel-0.7.0-dist.zip 
+   wget https://github.com/bazelbuild/bazel/releases/download/0.10.0/bazel-0.10.0-dist.zip
+   unzip bazel-0.10.0-dist.zip 
    chmod -R +w .
   ```
 
@@ -69,7 +69,7 @@ The instructions provided below specify the steps to build TensorFlow version 1.
 
   ```shell
   ./configure  
-  You have bazel 0.7.0- (@non-git) installed.  
+  You have bazel 0.10.0- (@non-git) installed.  
   Please specify the location of python. [Default is /usr/bin/python]:  
   Found possible Python library paths:  
     /usr/lib/python2.7/dist-packages  
@@ -114,9 +114,33 @@ The instructions provided below specify the steps to build TensorFlow version 1.
   ```  
 
 ##### 1.3.1)  Build without vectorization   
+    
+     bazel build -c opt  --incompatible_load_argument_is_label=false --incompatible_disallow_uncalled_set_constructor=false  //tensorflow/tools/pip_package:build_pip_package
+    
+  TensorFlow build will fail with below error when compiling 'closure' which gets downloaded as an external dependency during build:   
+  `Closure Rules requires Bazel >=0.4.5 but was 0.10.0- (@non-git)`  
+  
+  Apply below patch in file `<user_home_dir>/.cache/bazel/_bazel_test/24685d064c07f7346b48c2d13ec3ad69/external/io_bazel_rules_closure/closure/repositories.bzl`:      
+  ```diff  
+  diff --git a/closure/repositories.bzl b/closure/repositories.bzl
+  index a02bb94..4584f6c 100644
+  --- a/closure/repositories.bzl
+  +++ b/closure/repositories.bzl
+  @@ -181,7 +181,7 @@ def _parse_bazel_version(bazel_version):
+     # Turn "release" into a tuple of strings
+     version_tuple = ()
+     for number in parts[0].split("."):
+  -    version_tuple += (str(number),)
+  +    version_tuple += (int(number),)
+     return version_tuple
+    
+     # MAINTAINERS
+  ```  
 
-     bazel build -c opt //tensorflow/tools/pip_package:build_pip_package
-         
+  Restart the build:   
+     
+     bazel build -c opt  --incompatible_load_argument_is_label=false --incompatible_disallow_uncalled_set_constructor=false  //tensorflow/tools/pip_package:build_pip_package   
+        
 
 ##### 1.3.2)  Build with vectorization on z13 and higher (Optional)   
 
@@ -162,10 +186,37 @@ The instructions provided below specify the steps to build TensorFlow version 1.
     sudo ln -sf /opt/gcc/lib64/libstdc++.so.6 /usr/lib/s390x-linux-gnu/libstdc++.so.6  
     ```  
 
-* Build TensorFlow
+* Build TensorFlow  
+
   ```shell  
   cd /<source_root>/tensorflow  
-  bazel build -c opt --config=opt  --copt="-mzvector" //tensorflow/tools/pip_package:build_pip_package
+  bazel build -c opt  --incompatible_load_argument_is_label=false --incompatible_disallow_uncalled_set_constructor=false  --config=opt  --copt="-mzvector" //tensorflow/tools/pip_package:build_pip_package
+   ```    
+   
+  TensorFlow build will fail with below error when compiling 'closure' which gets downloaded as an external dependency during build:   
+  `Closure Rules requires Bazel >=0.4.5 but was 0.10.0- (@non-git)`  
+  
+  Apply below patch in file `<user_home_dir>/.cache/bazel/_bazel_test/24685d064c07f7346b48c2d13ec3ad69/external/io_bazel_rules_closure/closure/repositories.bzl`:      
+  ```diff  
+  diff --git a/closure/repositories.bzl b/closure/repositories.bzl
+  index a02bb94..4584f6c 100644
+  --- a/closure/repositories.bzl
+  +++ b/closure/repositories.bzl
+  @@ -181,7 +181,7 @@ def _parse_bazel_version(bazel_version):
+     # Turn "release" into a tuple of strings
+     version_tuple = ()
+     for number in parts[0].split("."):
+  -    version_tuple += (str(number),)
+  +    version_tuple += (int(number),)
+     return version_tuple
+    
+     # MAINTAINERS
+  ```  
+
+  Restart the build:   
+      
+  ```shell  
+  bazel build -c opt  --incompatible_load_argument_is_label=false --incompatible_disallow_uncalled_set_constructor=false  --config=opt  --copt="-mzvector" //tensorflow/tools/pip_package:build_pip_package
    ```    
 
 #### 1.4)  Build TensorFlow wheel and install TensorFlow  
@@ -199,16 +250,16 @@ The instructions provided below specify the steps to build TensorFlow version 1.
 * Run complete testsuite  
 
   ```shell
-  bazel --host_jvm_args="-Xms512m" --host_jvm_args="-Xmx1024m" test --test_timeout 300,450,1200,3600 --build_tests_only -- //tensorflow/... -//tensorflow/compiler/...   
+  bazel --host_jvm_args="-Xms512m" --host_jvm_args="-Xmx1024m" test --test_timeout 300,450,1200,3600  --incompatible_load_argument_is_label=false --incompatible_disallow_uncalled_set_constructor=false  --build_tests_only -- //tensorflow/... -//tensorflow/compiler/...   
 
   ```
 * Run individual test 
   ```shell
-  bazel test  -c opt //tensorflow/<module_name>:<testcase_name>
+  bazel test  -c opt  --incompatible_load_argument_is_label=false --incompatible_disallow_uncalled_set_constructor=false  //tensorflow/<module_name>:<testcase_name>
   ```  
     For example,   
     ```shell
-    bazel test  -c opt //tensorflow/python/kernel_tests:topk_op_test
+    bazel test  -c opt  --incompatible_load_argument_is_label=false --incompatible_disallow_uncalled_set_constructor=false  //tensorflow/python/kernel_tests:topk_op_test
     ```  
  
   _**Note:**_  
