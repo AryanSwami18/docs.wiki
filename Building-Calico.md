@@ -1,6 +1,6 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v3.0.3](http://docs.projectcalico.org/v3.0/releases/) on Linux on IBM Z  for following distributions:
+The instructions specify the steps to build `Calico` version [v3.0.4](http://docs.projectcalico.org/v3.0/releases/) on Linux on IBM Z  for following distributions:
 
 *    RHEL (7.3, 7.4)
 *    SLES (12 SP2, 12 SP3)
@@ -14,7 +14,8 @@ _**General Notes:**_
 ### Prerequisites
   * Go
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
-  * Docker -- Instructions for install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html) (docker-ce 1.18.03 is required on Ubuntu)
+  * Docker -- Instructions for install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html) (Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. 
+Use Docker-ce version 18.03 and above or if you need to use an older version of docker, use 17.05 and below)
   * etcd  -- Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd)
 ### Building Calico
 ### 1. Install the system dependencies
@@ -137,7 +138,7 @@ _**General Notes:**_
   ```bash
   git clone https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
   cd $GOPATH/src/github.com/projectcalico/calicoctl
-  git checkout v2.0.1
+  git checkout v2.0.2
   ```
 
 * Modify `Makefile` as follows
@@ -191,7 +192,7 @@ _**General Notes:**_
   ```bash
   cd $GOPATH/src/github.com/projectcalico/calicoctl
   ARCH=s390x make calico/ctl
-  docker tag calico/ctl-s390x:latest calico/ctl:v2.0.1
+  docker tag calico/ctl-s390x:latest calico/ctl:v2.0.2
   ```
 
 #### 2.3 Build `bird`
@@ -238,23 +239,7 @@ _**General Notes:**_
   ```shell
   git clone https://github.com/projectcalico/confd $GOPATH/src/github.com/projectcalico/confd
   cd $GOPATH/src/github.com/projectcalico/confd
-  git checkout v1.0.2
-  ```
-
-* Modify `Makefile` as follows
-  ```diff
-  @@ -14,6 +14,11 @@ ifeq ($(ARCH),ppc64le)
-          GO_BUILD_VER?=latest
-   endif
-  
-  +ifeq ($(ARCH),s390x)
-  +        ARCHTAG:=-s390x
-  +        GO_BUILD_VER?=latest
-  +endif
-  +
-   # Disable make's implicit rules, which are not useful for golang, and slow down the build
-   # considerably.
-   .SUFFIXES:
+  git checkout v1.0.3
   ```
 
 * Modify `Dockerfile` to change `FROM alpine` to `FROM s390x/alpine:3.6`
@@ -269,7 +254,7 @@ _**General Notes:**_
   ```shell
   git clone https://github.com/projectcalico/libnetwork-plugin $GOPATH/src/github.com/projectcalico/libnetwork-plugin
   cd $GOPATH/src/github.com/projectcalico/libnetwork-plugin
-  git checkout  v1.1.0
+  git checkout v1.1.0
   ```
 
 * Modify `Dockerfile` to change `FROM alpine:latest` to `FROM s390x/alpine:3.6` and build
@@ -362,7 +347,7 @@ _**General Notes:**_
 
 * Build `felix`
 
-  * RHEL (7.3, 7.4) and Ubuntu (16.04, 17.10)
+  * RHEL (7.3, 7.4) 
 
      ```shell
       git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
@@ -418,9 +403,9 @@ _**General Notes:**_
       CMD ["calico-felix-wrapper"]
       ```
 
-  * SLES (12 SP2, 12 SP3)
+  * SLES (12 SP2, 12 SP3) and Ubuntu (16.04, 17.10)
 
-     _**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests only on SLES distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676)._
+     _**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests on SLES and Ubuntu distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676)._
      ```shell
       git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
       cd $GOPATH/src/github.com/projectcalico/felix
@@ -464,7 +449,7 @@ _**General Notes:**_
   ```shell
   git clone https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
   cd $GOPATH/src/github.com/projectcalico/calico
-  git checkout v3.0.3
+  git checkout v3.0.4
   ```
 
 * Modify `calico_node/Makefile` as follows
@@ -623,7 +608,7 @@ _**General Notes:**_
   docker tag calico/go-build calico/go-build:v0.9
   docker tag calico/libnetwork-plugin calico/libnetwork-plugin:v1.1.0
   docker tag calico/felix-s390x calico/felix:3.0.3
-  docker tag calico/confd calico/confd:v1.0.2
+  docker tag calico/confd calico/confd:v1.0.3
   cd $GOPATH/src/github.com/projectcalico/calico/calico_node
   make dist/calicoctl
   mkdir filesystem/bin
@@ -641,13 +626,13 @@ _**General Notes:**_
 
 * Tag image `calico/node` to `quay.io/calico/node`
   ```shell
-  docker tag  calico/node quay.io/calico/node:v3.0.3
+  docker tag  calico/node quay.io/calico/node:v3.0.4
   ```
 
 * Start `calico/node`
   ```shell
   cd  $GOPATH/src/github.com/projectcalico/calico/calico_node
-  sudo ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node:v3.0.3
+  sudo ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node:v3.0.4
   ```
 
 Check the output and confirm  that `calico/node` is  successfully started.
@@ -697,7 +682,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
     sudo mkdir -p /opt/cni/bin
     git clone https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
     cd $GOPATH/src/github.com/projectcalico/cni-plugin
-    git checkout v2.0.1
+    git checkout v2.0.3
     mkdir dist
     ```
     
@@ -759,7 +744,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
     ```
     ARCH=s390x make docker-image
     sudo cp dist/s390x/* /opt/cni/bin
-    docker tag calico/cni-s390x:latest quay.io/calico/cni:v2.0.1
+    docker tag calico/cni-s390x:latest quay.io/calico/cni:v2.0.3
     ```
 
 * Build `calico/routereflector`
@@ -769,7 +754,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   cd $GOPATH/src/github.com/projectcalico/routereflector
   git checkout v0.5.0
   cp $GOPATH/src/github.com/projectcalico/bird/dist/s390x/* image/
-  docker tag calico/confd:v1.0.2 calico/confd:v1.0.0-beta1-4-g4619952
+  docker tag calico/confd:v1.0.3 calico/confd:v1.0.0-beta1-4-g4619952
   ```
   
   Modify `Dockerfile` as follows
@@ -919,7 +904,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 * Run the test cases
 
-  ```
+  ```shell
   cd $GOPATH/src/github.com/projectcalico/calico/calico_node
   cp dist/calicoctl dist/calicoctl-v1.0.2
   docker pull s390x/busybox
@@ -927,7 +912,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   docker pull s390x/nginx
   docker tag s390x/nginx nginx
   docker tag calico/routereflector calico/routereflector:v0.5.0
-  docker tag calico/cni-s390x calico/cni:v2.0.1
+  docker tag calico/cni-s390x calico/cni:v2.0.3
   ```
   
   Modify `workload/Dockerfile`
@@ -945,21 +930,6 @@ Check the output and confirm  that `calico/node` is  successfully started.
   
   ```
   make st
-  ```
-_**Note:**_
-
-  Below tests are failing on s390x for Ubuntu (16.04, 17.10) and investigation is in progress:
-  ```bash
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_host_endpoint_combinations   
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_local_allow_with_forward_empty    
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_local_deny_with_lower_forward_allow   
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_local_egress_allow_with_lower_egress_forward_deny  
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_local_forward_opposite_policy_0 
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_local_ingress_allow_with_lower_ingress_forward_deny  
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_local_forward_opposite_policy_1   
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_empty_policy_for_forward_traffic
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_default_deny_for_local_traffic   
-    tests/st/policy/test_felix_gateway.py:TestFelixOnGateway.test_can_connect_by_default   
   ```
 
 ### 3. Calico Integration
