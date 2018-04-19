@@ -3,12 +3,12 @@
 Below versions of WordPress are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `4.4.2`
-* Ubuntu 17.10 has `4.8.2`
+* Ubuntu 17.10 has `4.8.2`  
 
-The instructions provided below specify the steps to build WordPress version 4.9.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build WordPress version 4.9.5 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)
 
 _**General Notes:**_ 	 
@@ -23,7 +23,7 @@ _**General Notes:**_
   sudo yum install httpd php php-mysql git mysql mysql-server 
   ```
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```sh
   sudo yum install httpd php php-mysql git mariadb mariadb-server 
   ```
@@ -33,7 +33,7 @@ _**General Notes:**_
   sudo zypper install apache2 apache2-devel tar wget git-core gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git wget-openssl1
   ```
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```sh
   sudo zypper install apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
   ```
@@ -44,7 +44,7 @@ _**General Notes:**_
   sudo apt-get install git apache2 mysql-server php php-mysql libapache2-mod-php
   ```
   
-#### 1.2) Build and Install PHP for SLES ( 11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+#### 1.2) Build and Install PHP for SLES ( 11 SP4, 12 SP2, 12 SP3)
 ```sh
 cd /<source_root>/
 wget http://www.php.net/distributions/php-5.6.8.tar.gz 
@@ -56,7 +56,7 @@ sudo make install
 
 #### 1.3) Make changes in the configuration file 
 _(You should be root to do the below changes.)_
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4)
   * `/etc/httpd/conf/httpd.conf`
     ```diff
     @@ -116,7 +116,7 @@
@@ -87,7 +87,7 @@ _(You should be root to do the below changes.)_
     +</Directory>
     ```
 
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (11 SP4, 12 SP2, 12 SP3)
 
   * `/etc/apache2/default-server.conf` 
     ```diff
@@ -109,7 +109,7 @@ _(You should be root to do the below changes.)_
     ```
 
   * `/etc/apache2/httpd.conf`
-    * SLES (11 SP4, SLES 12)
+    * SLES 11 SP4
       ```diff
       @@ -204,7 +204,6 @@
        # The file below is generated from /etc/sysconfig/apache2,
@@ -130,7 +130,7 @@ _(You should be root to do the below changes.)_
       +LoadModule php5_module /usr/lib64/apache2/libphp5.so
       ```
 
-    * SLES (12 SP1, 12 SP2, 12 SP3)
+    * SLES (12 SP2, 12 SP3)
       ```diff
       @@ -226,3 +226,8 @@
        #       putting its name into APACHE_CONF_INCLUDE_FILES in
@@ -173,11 +173,11 @@ _(You should be root to do the below changes.)_
 #### 1.4) Download and install WordPress
 * Download WordPress source code
   ```sh
-  cd /var/www/html   #RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  and Ubuntu (16.04, 17.10)
-  cd /srv/www/htdocs #SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+  cd /var/www/html   #RHEL (6.9, 7.3, 7.4)  and Ubuntu (16.04, 17.10)
+  cd /srv/www/htdocs #SLES (11 SP4, 12 SP2, 12 SP3)
   sudo git clone git://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 4.9.4
+  sudo git checkout 4.9.5
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
@@ -215,12 +215,12 @@ _(You should be root to do the below changes.)_
 
 *  Start httpd server 
 
-   * RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (12 SP1, 12 SP2, 12 SP3)
+   * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
 
     ```shell    
      sudo /usr/sbin/httpd -D BACKGROUND  
     ```
-   * SLES (11 SP4, 12) 
+   * SLES 11 SP4
 
     ```shell   
      sudo /usr/sbin/httpd2 -D BACKGROUND 
