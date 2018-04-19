@@ -1,58 +1,54 @@
-<!---PACKAGE:Apigility--->
-<!---DISTRO:SLES 12:1.4.1--->
-<!---DISTRO:SLES 11:1.4.1--->
-<!---DISTRO:RHEL 7.1:1.4.1--->
-<!---DISTRO:RHEL 6.6:1.4.1--->
-<!---DISTRO:Ubuntu 16.x:1.4.1--->
+# **Building Apigility**
 
-# Building Apigility
+The instructions provided below specify the steps to build Apigility v1.4.2 on Linux on IBM Z  for
 
-The instructions provided below specify the steps to build Apigility 1.4.1 on IBM z Systems for RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2 and Ubuntu 16.04/16.10.
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3) 
+* Ubuntu (16.04, 17.10) 
 
-_**General Notes:**_
-      
-* _When following the steps below please use a standard permission user unless otherwise specified._
+_**General notes:**_ 
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* When following the steps below please use a standard permission user unless otherwise specified.  
+* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
+## Step 1: Building Apigility  
 
-## Step 1: Building and Installing Apigility
 #### 1.1) Install dependencies
 
-* For RHEL 6.8/7.1/7.2/7.3, SLES 11-SP4/12/12-SP1/12-SP2
+* For RHEL and SLES :
 
     Install Apache Http Server from [here.](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-Server)
     
 * Other dependencies
 
-	* RHEL 6.8
+	* RHEL 6.9
 	  ```
 	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel httpd-devel
 	  ```
 	
-	* RHEL 7.1/7.2/7.3
+	* RHEL (7.3, 7.4)
 	  ```
 	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel  
 	  ```
 	
-	* SLES 11-SP4
+	* SLES 11 SP4
 	  ```
 	  sudo zypper install -y git gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk curl-openssl1
 	  ```
 
-	* SLES 12/12-SP1/12-SP2
+	* SLES (12 SP2, 12 SP3)
 	  ```
 	  sudo zypper install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 	  ```
-	
-    * Ubuntu 16.04/16.10
+    
+	* Ubuntu
 	  ```
 	  sudo apt-get update
-      sudo apt-get install git apache2 curl openssl make wget tar gcc libssl-dev libxml2 libxml2-dev libxml-parser-perl pkg-config
+	  sudo apt-get install git apache2 curl openssl make wget tar gcc libssl-dev libxml2 libxml2-dev libxml-parser-perl pkg-config
 	  ```
-
 #### 1.2) Install PHP
-  
+
+* For RHEL and SLES :
   * Download PHP
     ```
     cd /<source_root>/
@@ -62,30 +58,29 @@ _**General Notes:**_
 
   * Configure PHP with Openssl
 	
-    * RHEL 6.8/7.1/7.2/7.3 and SLES 12/12-SP1/12-SP2
+    * RHEL and SLES (12 SP2, 12 SP3)
 	  ```
       ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl
       ```
 	
-    * SLES 11-SP4
+    * SLES 11 SP4
       ```
       ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl --enable-opcache --with-ldap --with-libdir=lib64
       ```
-	
-    * Ubuntu 16.04/16.10  
-      ```
-      ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-openssl
-      ```
-	
+
   * Install PHP
-	```
-	make
+    ```
+    make
     sudo make install
     ```
 
   * Set environment path for the PHP
     ```
     export PATH=/usr/local/php/bin:$PATH
+    ```
+* For Ubuntu :
+    ```
+    sudo apt-get install php
     ```
 
 #### 1.3) Get the source for Apigility
@@ -94,7 +89,7 @@ _**General Notes:**_
   git config --global url."git://github.com/".insteadOf "https://github.com/"   (SLES11 SP4 only)
   git clone https://github.com/zfcampus/zf-apigility-skeleton.git 
   cd zf-apigility-skeleton 
-  git checkout 1.4.1
+  git checkout 1.4.2
   ```
 
 #### 1.4) Install composer
@@ -113,7 +108,7 @@ _**General Notes:**_
   ```
   export IP=$(hostname -i)
   cd  /<source_root>/zf-apigility-skeleton
-  php -S $IP:8080 -t public public/index.php
+  php -S $IP:8080 -t public -f public/index.php
   ```
   
 ## References:
