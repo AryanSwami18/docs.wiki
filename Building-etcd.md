@@ -3,10 +3,9 @@
 Below versions of etcd are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 have `2.2.5`
-*    Ubuntu 17.10 has `3.1.0-1`
+*    Ubuntu 17.10 has `3.1.0-1`  
 
-
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.3 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.3, 7.4)  
 *	SLES (12 SP2 ,12 SP3)  
@@ -48,7 +47,7 @@ _**General Notes:**_
     cd /<source_root>/src/github.com/coreos
     git clone git://github.com/coreos/etcd
     cd etcd
-    git checkout v3.3.2
+    git checkout v3.3.3
     ```
 4. Set GOPATH and ETCD_DATA_DIR
    
