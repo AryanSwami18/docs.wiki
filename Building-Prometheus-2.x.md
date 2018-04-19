@@ -2,11 +2,11 @@
 
 Below versions of Prometheus are available in respective distributions at the time of creation of these build instructions:   
 
-* Ubuntu 17.10 has `1.7.1`
+* Ubuntu 17.10 has `1.7.1`  
 
-The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.1.0 on Linux on IBM Z for the following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)   
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
+The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.2.1 on Linux on IBM Z for the following distributions:
+*	RHEL (6.9, 7.3, 7.4)   
+*	SLES (11 SP4, 12 SP2, 12 SP3) 
 *	Ubuntu (16.04, 17.10)  
 
 
@@ -17,7 +17,7 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install dependencies 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)   
+* RHEL (6.9, 7.3, 7.4)   
 
         sudo yum install -y make cmake gcc wget tar git 
 
@@ -26,7 +26,7 @@ _**General Notes:**_
         sudo zypper install -y make cmake gcc48 gcc48-c++ wget tar git  
         sudo ln -sf /usr/bin/gcc-4.8 /usr/bin/gcc       
         
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)   
+* SLES (12 SP2, 12 SP3)   
         
         sudo zypper install -y make cmake gcc gcc-c++ wget tar git    
 
@@ -43,7 +43,7 @@ _**General Notes:**_
      
    * Ubuntu 
       ```shell
-        sudo apt-get install -y golang-1.9
+        sudo apt-get install -y golang-1.10
       ``` 
        
 #### 1.3) Set environment variables   
@@ -51,7 +51,7 @@ _**General Notes:**_
    ```shell
       export GOPATH=/<source_root>/
       export PATH=$PATH:$GOPATH/bin                      ### for RHEL and SLES only
-      export PATH=$PATH:$GOPATH/bin:/usr/lib/go-1.9/bin  ### for Ubuntu only 
+      export PATH=$PATH:$GOPATH/bin:/usr/lib/go-1.10/bin  ### for Ubuntu only 
    ```
 ## Step 2: Download, build and configure
 
@@ -63,11 +63,23 @@ _**General Notes:**_
 	  git config --global url."git://github.com/".insteadOf "https://github.com/"
       git clone https://github.com/prometheus/prometheus.git
       cd prometheus
-      git checkout v2.1.0
+      git checkout v2.2.1
       make build   
    ```	
 #### 2.2) Run tests (Optional)
 
+Make below changes to the Makefile:
+   ```diff
+   @@ -57,7 +57,7 @@
+
+    test:
+           @echo ">> running all tests"
+   -       @$(GO) test -race $(shell $(GO) list ./... | grep -v /vendor/ | grep -v examples)
+   +       @$(GO) test  $(shell $(GO) list ./... | grep -v /vendor/ | grep -v examples)
+
+    format:
+           @echo ">> formatting code"
+   ```
         make test  
 		
 _**Note:** Some of the test cases may fail with error like `grpc:addrConn.resetTransport failed to create client transport` for rhel distro. We can resolve this error by enabling ipv6 support with following commands._
@@ -114,4 +126,4 @@ scrape_configs:
 
 ### References
 * https://prometheus.io/docs/introduction/getting_started/
-* https://github.com/prometheus/prometheus/tree/v2.1.0
+* https://github.com/prometheus/prometheus/tree/v2.2.1
