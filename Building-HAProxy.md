@@ -9,7 +9,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 * Ubuntu 17.10 has `1.7.9`  
 
 
-The instructions provided below specify the steps to build HAProxy version 1.8.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 1.8.7 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)
@@ -39,12 +39,12 @@ _**General Notes:**_
 #### 1.2) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
-wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.5.tar.gz
-tar xzvf haproxy-1.8.5.tar.gz
-cd haproxy-1.8.5
+wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.7.tar.gz
+tar xzvf haproxy-1.8.7.tar.gz
+cd haproxy-1.8.7
 ```
 
-Apply the below patch to file `/<source_root>/haproxy-1.8.5/src/queue.c':
+Apply the below patch to file `/<source_root>/haproxy-1.8.7/src/queue.c':
 
 ```diff
 diff --git a/src/queue.c b/src/queue.c
