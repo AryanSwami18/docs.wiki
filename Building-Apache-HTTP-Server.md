@@ -2,19 +2,17 @@
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL 6.9 has `2.2.15`
-*    RHEL (7.1, 7.2, 7.3, 7.4) has `2.4.6`
+*    RHEL (7.3, 7.4) has `2.4.6`
 *    SLES 11 SP4 has `2.2.12`
-*    SLES 12 has `2.4.10`
-*    SLES 12 SP1 has `2.4.16`
-*    SLES 12 SP2 has `2.4.23`
-*    SLES 12 SP3 has `2.4.23`
+*    SLES (12 SP2, 12 SP3) has `2.4.23`
 *    Ubuntu 16.04 has `2.4.18`
-*    Ubuntu 17.04 has `2.4.25`
+*    Ubuntu 17.10 has `2.4.27`  
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.29 on Linux on IBM Z for following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.04)  
+
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.33 on Linux on IBM Z for following distributions:
+*	RHEL (6.9, 7.3, 7.4)  
+*	SLES (11 SP4, 12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 17.10)  
 
 _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
@@ -27,7 +25,7 @@ _**General Notes:**_
   sudo yum install git openssl openssl-devel gcc autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```sh
   sudo yum install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
@@ -37,12 +35,12 @@ _**General Notes:**_
   sudo zypper install git gcc autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk
   ```
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```sh
   sudo zypper install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar
   ```
 
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.10)
   ```sh
   sudo apt-get update
   sudo apt-get install git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
@@ -78,7 +76,7 @@ _**Note:** RHEL 6.9 and SLES 11 SP4 has an older version of libtool available. A
 cd /<source_root>/
 git clone git://github.com/apache/httpd.git 
 cd /<source_root>/httpd
-git checkout 2.4.29
+git checkout 2.4.33
 
 cd /<source_root>/httpd/srclib
 git clone git://github.com/apache/apr.git
