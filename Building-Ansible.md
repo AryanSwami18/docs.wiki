@@ -2,12 +2,11 @@
 
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu (16.04, 17.10) has ` 2.4.3.0`
+*    Ubuntu (16.04, 17.10) has ` 2.5.0`
 
+Latest Ubuntu(16.04, 17.10) builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
-Latest Ubuntu builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
-
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.4.3.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.5.0 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3)
 
@@ -24,7 +23,6 @@ _**General Notes:**_
 
    ```shell
     sudo yum install -y git wget tar svn bzip2 unzip gcc make which autoconf net-tools ssh python-setuptools sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl systemd-devel systemd ncurses-devel bzip2-devel  zlib zlib-devel systemd-devel patch xz
-
    ```
 
 * RHEL (7.3, 7.4)
@@ -79,7 +77,7 @@ _**General Notes:**_
         export CPPFLAGS="-I/usr/local/include -I/usr/local/include/openssl"
 		 ```
 		 
-*  Install Python 2.7.14 (Only for RHEL 6.9 and SLES 11 SP4)
+*  Install Python 2.7.14 (RHEL and SLES)
    
     Python >2.6 is required for build and tests. But upgrading Python on RHEL breaks system tools like yum. So we will install Python 2.7.14 from source in `/usr/local`. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
     After installing Python in /usr/local, set the newly installed Python as default.
@@ -90,77 +88,69 @@ _**General Notes:**_
     sudo /usr/sbin/update-alternatives --display python
     python -V
     ``` 
-	_**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
-	 		
+	
 
 #### 1.2) In order to install certain Python modules for Ansible later on, *pip* is required:
    
-* RHEL 6.9 and SLES 11 SP4
+* RHEL 
    ```bash
-    sudo python -m ensurepip
-   ```  
-   
-* RHEL (7.3, 7.4)
-   ```shell	
-    wget https://bootstrap.pypa.io/get-pip.py
-    sudo python get-pip.py 
+    sudo env PATH=$PATH python -m ensurepip
+    sudo env PATH=$PATH pip install --upgrade pip
    ```	        
 
-* SLES (12 SP2, 12 SP3)
+* SLES 
    ```shell   
-    wget https://pypi.python.org/packages/11/b6/abcb525026a4be042b486df43905d6893fb04f05aac21c32c638e939e447/pip-9.0.1.tar.gz
-    tar zxvf pip-9.0.1.tar.gz
-    cd pip-9.0.1
-    sudo python setup.py install
+    sudo python -m ensurepip
+    sudo python -m pip install --upgrade pip
    ```   
 		
-#### 1.3) Clone the latest stable Ansible 2.4.3.0 GitHub source tree:
+#### 1.3) Clone the latest stable Ansible 2.5.0 GitHub source tree:
 
  ```shell
        cd /<source_root>/
        git clone git://github.com/ansible/ansible.git
        cd /<source_root>/ansible
-       git checkout v2.4.3.0-1
+       git checkout v2.5.0
  ```
+ 
 #### 1.4) Setup the environment and get Ansible modules:
  ```shell
        source ./hacking/env-setup
        git submodule update --init --recursive
        source ./hacking/env-setup -q
  ```
+ 
 #### 1.5) Ansible uses the following Python modules which need to be installed:
 
-* RHEL (6.9)
+* RHEL 
    
-   ```bash
-      sudo python -m pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis s3 placebo netaddr pyVmomi xmljson f5-sdk
+   ```shell
+      sudo env PATH=$PATH python -m pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis s3 placebo netaddr pyVmomi xmljson f5-sdk packaging
    ```
- * RHEL (7.3, 7.4)
+   
+*  SLES 
 
    ```shell
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 pycrypto boto3 botocore readline  pytest-xdist pytest-mock boto redis s3 placebo netaddr pyVmomi xmljson f5-sdk
-   ```
-*  SLES (11 SP4, 12 SP2, 12 SP3)
-
-   ```shell
-      cd /<source_root>/
-      wget https://pypi.python.org/packages/f7/83/377e3dd2e95f9020dbd0dfd3c47aaa7deebe3c68d3857a4e51917146ae8b/pyasn1-0.1.9.tar.gz#md5=f00a02a631d4016818659d1cc38d229a
-      tar zxf pyasn1-0.1.9.tar.gz
-      cd pyasn1-0.1.9/
-      sudo python setup.py install
-      cd /<source_root>/ansible
-      sudo pip install paramiko PyYAML jinja2 httplib2 passlib nose mock  mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk # SLES (12 SP2, 12 SP3)
-	  sudo pip install -U cffi>=1.7 # SLES 11 SP4
-	  sudo python -m pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk  # SLES 11 SP4
+      sudo pip install -U cffi>=1.7 # SLES 11 SP4
+	  sudo python -m pip install paramiko PyYAML jinja2 httplib2 passlib nose mock mercurial six patch django==1.11.7 call coverage coveralls funcsigs cryptography==2.0.3 boto3 botocore boto redis readline  pytest-xdist pytest-mock python-memcached pycrypto s3 placebo netaddr pyVmomi f5-sdk packaging pyasn1 # SLES (11-SP4, 12-SP2, 12-SP3)
    ```
     
 ## Step 2: Installation
 
 #### 2.1) Run this command
 
- ```shell 
-       sudo make install
- ```
+* RHEL 
+
+   ```shell 
+      sudo env PATH=$PATH make install
+   ```
+   
+*  SLES 
+   
+   ```shell 
+      sudo make install 
+   ```
+   
 ## Step 3: Testing (Optional)
 
 #### 3.1) Run the following command in ansible/ main directory
@@ -168,12 +158,6 @@ _**General Notes:**_
  ```shell                
        make tests 
  ```
-_**Note:**  Following failures are observed on RHEL 7.x and SLES 12 distributions :_  
-
-* test/units/cli/test_galaxy.py::TestGalaxyInitDefault::test_travis_yml 
-* test/units/cli/test_galaxy.py::TestGalaxyInitContainerEnabled::test_travis_yml
-
-The above failures are also observed on Intel x86 and can be ignored.
 
 
 ## References
