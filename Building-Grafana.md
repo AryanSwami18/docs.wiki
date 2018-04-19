@@ -5,10 +5,11 @@
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:   
 * Ubuntu 16.04 has `2.6.0`
 
-The instructions provided below specify the steps to build Grafana v4.6.3 on Linux on IBM Z for following distributions:
-*    RHEL (7.1, 7.2, 7.3, 7.4)
-*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)
+The instructions provided below specify the steps to build Grafana v5.0.4 on Linux on IBM Z for following distributions:
+*    RHEL (7.3, 7.4)
+*    SLES (12 SP2, 12 SP3)
+*    Ubuntu (16.04, 17.10)  
+
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
@@ -23,26 +24,21 @@ The instructions provided below specify the steps to build Grafana v4.6.3 on Lin
   export PATH=/usr/lib/go-1.9/bin:$PATH
   ```
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```
   yum install java-1.8.0-openjdk make gcc tar wget git unzip 
   ```
   
-* SLES 12
-  ```
-  zypper install java-1_7_0-openjdk make gcc wget tar git unzip
-  ```
-  
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```
   zypper install java-1_8_0-openjdk make gcc wget tar git unzip
   ```
 
 * Install Nodejs v4+
    ```
-   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/8.9.4.0/linux/s390x/ibm-8.9.4.0-node-v8.9.4-linux-s390x.bin
-   chmod +x ibm-8.9.4.0-node-v8.9.4-linux-s390x.bin
-   ./ibm-8.9.4.0-node-v8.9.4-linux-s390x.bin
+   wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/nodejs/8.9.0.0/linux/s390x/ibm-8.9.0.0-node-v8.9.0-linux-s390x.bin
+   chmod +x ibm-8.9.0.0-node-v8.9.0-linux-s390x.bin
+   ./ibm-8.9.0.0-node-v8.9.0-linux-s390x.bin
    export PATH=$PATH:/root/ibm/node/bin
    ```
 
@@ -57,12 +53,12 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v4.6.3
+git checkout v5.0.4
 ```
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
 ```diff
-@@ -14,7 +14,7 @@ import (
+@@ -17,7 +17,7 @@ import (
         "time"
 
         "github.com/klauspost/compress/flate"
@@ -73,7 +69,7 @@ Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
 
 Make changes to `vendor/github.com/klauspost/compress/gzip/gzip.go`
 ```diff
-@@ -11,7 +11,7 @@ import (
+@@ -13,7 +13,7 @@ import (
         "io"
 
         "github.com/klauspost/compress/flate"
@@ -99,7 +95,7 @@ Then the binary `grafana-server` and `grafana-cli` will be created in folder `$G
 	  export QT_QPA_PLATFORM=offscreen
    	  ```
 
-   	* RHEL (7.1, 7.2, 7.3, 7.4)
+   	* RHEL (7.3, 7.4)
    	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
 	  
 	  Install  `gperf` from rpm as follows
@@ -109,7 +105,7 @@ Then the binary `grafana-server` and `grafana-cli` will be created in folder `$G
    	  rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
    	  ```
 
-   	* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+   	* SLES (12 SP2, 12 SP3)
    	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable
 
 * Install `yarn`
