@@ -7,7 +7,7 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 17.10 has `4.10.4`
  
 
-The instructions provided below specify the steps to build Puppet 5.4.0 on Linux on IBM Z for the following distributions
+The instructions provided below specify the steps to build Puppet 5.5.0 on Linux on IBM Z for the following distributions
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)
@@ -98,19 +98,19 @@ _**General Notes:**_
 * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.4.0
+    sudo /usr/local/bin/gem install puppet -v 5.5.0
 ````
 
 * SLES 11 SP4
 ````bash
     cd /<source_root>/
-    sudo -E /usr/local/bin/gem install puppet -v 5.4.0
+    sudo -E /usr/local/bin/gem install puppet -v 5.5.0
 ````
 
 * Ubuntu (16.04, 17.10)
 ````bash
     cd /<source_root>/
-    sudo /usr/bin/gem install puppet -v 5.4.0
+    sudo /usr/bin/gem install puppet -v 5.5.0
 ````
 
 #### 1.6) Locate the  $confdir  by command  
@@ -242,19 +242,19 @@ The output gives the directory. If such directory does not exist, create one.
 * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
 ````
     cd /<source_root>/
-    sudo /usr/local/bin/gem install puppet -v 5.4.0
+    sudo /usr/local/bin/gem install puppet -v 5.5.0
 ````
 
 * SLES 11 SP4
 ````
     cd /<source_root>/
-    sudo -E /usr/local/bin/gem install puppet -v 5.4.0
+    sudo -E /usr/local/bin/gem install puppet -v 5.5.0
 ````
 
 * Ubuntu (16.04, 17.10)
 ````
     cd /<source_root>/
-    sudo /usr/bin/gem install puppet -v 5.4.0
+    sudo /usr/bin/gem install puppet -v 5.5.0
 ````
 
 #### 2.6) Locate the  $confdir  by command    
@@ -332,7 +332,7 @@ For testing, run the tests from the source code on Master machine.
     cd /home/puppet
     git clone git://github.com/puppetlabs/puppet
     cd puppet
-    git checkout 5.4.0
+    git checkout 5.5.0
     export SSL_CERT_FILE=/<src_root>/ca-bundle.crt        # (For SLES 11 SP4 only)
     bundle install --path .bundle/gems/
 ````
