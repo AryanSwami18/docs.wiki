@@ -32,8 +32,45 @@ _**General Notes:**_
 
 * SLES 11 SP4
   ```bash
-  sudo zypper install gcc gcc-c++ make ncurses patch zlib-devel wget tar xz awk netcfg
+  sudo zypper install gcc gcc-c++ make ncurses patch zlib-devel wget tar xz awk netcfg wget-openssl1 curl-openssl1 libtool automake autoconf
   ```
+    *  Build OpenSSL
+       ```bash	
+		cd /source_root/
+		git clone git://github.com/openssl/openssl.git
+		cd openssl
+		git checkout OpenSSL_1_0_2l	 
+		./config --prefix=/usr --openssldir=/usr/local/openssl shared
+		make
+		sudo make install
+         ```
+    *  Build curl
+       ```bash	
+		cd /source_root/
+		git clone git://github.com/curl/curl.git
+		cd curl
+		git checkout curl-7_52_1
+		./buildconf 
+		./configure --prefix=/usr/local --with-ssl --disable-shared
+		make && sudo make install
+		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+		export PATH=/usr/local/bin:$PATH
+         ```
+    *  Generate ca-bundle.crt for curl
+       ```bash	
+		echo insecure >> $HOME/.curlrc
+		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+		perl mk-ca-bundle.pl -k
+		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
+		rm  $HOME/.curlrc
+         ```
+    *  Set the Environment variables
+	   ```bash
+	    export LDFLAGS="-L/usr/local/lib/"
+        export LD_LIBRARY_PATH="/usr/local/lib/"
+        export CPPFLAGS="-I/usr/local/include -I/usr/local/include/openssl"
+		 ```
+	
 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
   ```bash
