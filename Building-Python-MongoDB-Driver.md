@@ -18,46 +18,86 @@ _**General Notes:**_
 ## Step 1: Building and Installing PyMongo
 #### 1.1) Install dependencies
 
-   * RHEL 6.9
+ * RHEL 6.9
 
    ```shell
    sudo yum install -y git python-devel python-setuptools python-setuptools-devel python-virtualenv curl gcc python-argparse.noarch
 
    ``` 
 
-   * RHEL (7.3, 7.4)
+ * RHEL (7.3, 7.4)
 
    ```shell
    sudo yum install -y git openssl openssl-devel pyOpenSSL  python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel gcc
 
    ``` 
-   * SLES 11 SP4
+ * SLES 11 SP4
 
    ```shell
-   sudo zypper install -y git curl  python-xml python-openssl  python-setuptools openssl-devel openssl tar python-devel gcc  
+   sudo zypper install -y git curl  python-xml python-openssl  python-setuptools openssl-devel openssl tar python-devel gcc wget-openssl1 curl-openssl1 libtool make awk automake autoconf
    ```
-   * SLES (12 SP2, 12 SP3)
+   *  Build OpenSSL
+       ```bash	
+		cd /source_root/
+		git clone git://github.com/openssl/openssl.git
+		cd openssl
+		git checkout OpenSSL_1_0_2l	 
+		./config --prefix=/usr --openssldir=/usr/local/openssl shared
+		make
+		sudo make install
+         ```
+    *  Build curl
+       ```bash	
+		cd /source_root/
+		git clone git://github.com/curl/curl.git
+		cd curl
+		git checkout curl-7_52_1
+		./buildconf 
+		./configure --prefix=/usr/local --with-ssl --disable-shared
+		make && sudo make install
+		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+		export PATH=/usr/local/bin:$PATH
+         ```
+    *  Generate ca-bundle.crt for curl
+       ```bash	
+		echo insecure >> $HOME/.curlrc
+		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+		perl mk-ca-bundle.pl -k
+		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
+		rm  $HOME/.curlrc
+         ```
+  	*  Set the Environment variables
+	   ```bash
+	    export LDFLAGS="-L/usr/local/lib/"
+        export LD_LIBRARY_PATH="/usr/local/lib/"
+        export CPPFLAGS="-I/usr/local/include -I/usr/local/include/openssl"
+		 ```
+		 
+    
+ * SLES (12 SP2, 12 SP3)
 
    ```shell
    sudo zypper install -y git wget python-xml python-devel python-cffi openssl-devel libffi-devel gcc
    ```
    
-   * Ubuntu (16.04, 17.10)
+ * Ubuntu (16.04, 17.10)
    ```shell
    sudo apt-get update
    sudo apt-get install -y git openssl libssh-dev python python-openssl python-setuptools python-dev gcc 
    ```
    
-   * Install Python 2.7.14 (Only for RHEL 6.9)
+ * Install Python 2.7.14 (Only for RHEL 6.9, SLES 11 SP4)
      
-       Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x). After installing Python in /usr/local, set the newly installed Python as default.
-       ```shell 
+   Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x). After installing Python in /usr/local, set the newly installed Python as default.
+
+       
        export PATH=/usr/local/bin:$PATH
        sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/local/bin/python 10
        sudo /usr/sbin/update-alternatives --display python
        python -V
-       ``` 
-       _**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
+        
+
+   _**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
 
 #### 1.2) Install pip 
 
@@ -73,11 +113,7 @@ _**General Notes:**_
 
   *  SLES 11 SP4
    ```shell	
-   curl -O https://pypi.python.org/packages/source/p/pip/pip-1.2.1.tar.gz
-   tar xvfz pip-1.2.1.tar.gz
-   cd pip-1.2.1
-   sudo python setup.py install
-   sudo ln -sfn /usr/local/bin/pip /usr/bin/pip	
+   sudo python -m ensurepip
    ```
 	
   * SLES (12 SP2, 12 SP3)
