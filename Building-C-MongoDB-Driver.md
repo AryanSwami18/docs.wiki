@@ -5,8 +5,7 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 *  Ubuntu 16.04 has `1.3.1`
 *  Ubuntu 17.10 has `1.7.0`  
 
-
-The instructions provided below specify the steps to build C MongoDB Driver version 1.9.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build C MongoDB Driver version 1.9.4 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.3, 7.4)
 *	SLES (11 SP4, 12 SP2, 12 SP3)
 *	Ubuntu (16.04, 17.10)
@@ -48,9 +47,9 @@ _**General Notes:**_
    
    ```shell
      cd /<source_root>/
-     wget -O mongo-c-driver-1.9.3.tar.gz  https://github.com/mongodb/mongo-c-driver/releases/download/1.9.3/mongo-c-driver-1.9.3.tar.gz
-     tar xzf mongo-c-driver-1.9.3.tar.gz
-     cd mongo-c-driver-1.9.3
+     wget -O mongo-c-driver-1.9.4.tar.gz  https://github.com/mongodb/mongo-c-driver/releases/download/1.9.4/mongo-c-driver-1.9.4.tar.gz
+     tar xzf mongo-c-driver-1.9.4.tar.gz
+     cd mongo-c-driver-1.9.4
      ./configure
    ```
 
@@ -124,7 +123,7 @@ The example code section given below is used to perform a basic test to ensure t
       BSON_APPEND_UTF8 (doc, "company", "IBM");
       BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
       BSON_APPEND_UTF8 (doc, "language", "C");
-      BSON_APPEND_UTF8 (doc, "version", "1.9.3");
+      BSON_APPEND_UTF8 (doc, "version", "1.9.4");
 
       if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
           printf ("%s\n", error.message);
@@ -175,7 +174,7 @@ The example code section given below is used to perform a basic test to ensure t
   Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
   ```shell
-    { "_id" : { "$oid" : "55f84c94646895004533b171" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.9.3" }
+    { "_id" : { "$oid" : "55f84c94646895004533b171" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.9.4" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b172" }, "row" : "0" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b173" }, "row" : "1" }
 	{ "_id" : { "$oid" : "55f84c94646895004533b174" }, "row" : "2" }
