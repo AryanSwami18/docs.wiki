@@ -5,7 +5,7 @@ Below versions of AntLR are available in respective distributions at the time of
 *	RHEL 7.1/7.2 has `	2.7.7-30.el7`
 *	SLES 11-SP3 has `	2.7.7-1.27`
 *	SLES 12/12-SP1 has `2.7.7-98.147`
-*	Ubuntu 16.04 has `3.5.2`
+*	Ubuntu 16.04/18.04 has `3.5.2`
 
 The instructions provided below specify the steps to build [AntLR](http://www.antlr.org/) 3.5.2 on Linux on the IBM z Systems for RHEL 6.7/7.1/7.2 and SLES 12/12-SP1.
 
