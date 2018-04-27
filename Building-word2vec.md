@@ -1,43 +1,40 @@
-<!---PACKAGE:word2vec--->
-<!---DISTRO:SLES 12:0.1c--->
-<!---DISTRO:SLES 11:0.1c--->
-<!---DISTRO:RHEL 7.1:0.1c--->
-<!---DISTRO:RHEL 6.6:0.1c--->
-<!---DISTRO:Ubuntu 16.x:0.1c--->
-
 # Building word2vec
 
-The instructions provided below specify the steps to build word2vec v0.1c on Linux on z Systems for RHEL 6.6/7.2, SLES11/12 and Ubuntu 16.04.
+The instructions provided below specify the steps to build word2vec version 0.1c on Linux on IBM Z for following distributions:
+*	RHEL (6.9, 7.3, 7.4, 7.5)
+*	SLES (11 SP4, 12 SP2, 12 SP3)
+*	Ubuntu (16.04, 17.10, 18.04)
 
-##### General Notes:
+_**General notes:**_ 
       
-i) When following the steps below please use a standard permission user unless otherwise specified.
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it.
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ### Building word2vec
 
 1. Install standard utilities, packages and platform specific dependencies
 
-    RHEL7.2/RHEL6.6:
+* RHEL (6.9, 7.3, 7.4, 7.5)
 
-    ```
+   ```shell
     sudo yum install -y git gcc make wget tar unzip
-     ```
+   ```
 
-    SLES11/SLES12 (SP1):
-    ```
+* SLES (11 SP4, 12 SP2, 12 SP3)
+
+   ```shell
     sudo zypper install -y git gcc make wget tar unzip
-    ```
-
-    Ubuntu 16.04
-    ```
+   ```
+   
+* Ubuntu (16.04, 17.10, 18.04)   
+    
+   ```shell
     sudo apt-get update
     sudo apt-get install -y git gcc make wget tar unzip
-    ```
+   ```
  
-2. Create a working directory and download word2vec source code 
-
+2. Create a working directory and download word2vec source code
    ```
     mkdir /<source_root>/
     cd /<source_root>/
@@ -65,8 +62,8 @@ ii) A directory `/<source_root>/` will be referred to in these instructions, thi
     ./demo-phrases.sh
    ```
     _**Note:**_ Enter test corpus as input and get word vectors as output, e.g. Input=france
-6. Run word2vec binary
 
+6. Run word2vec binary
     
    ```
     word2vec
