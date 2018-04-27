@@ -1,9 +1,14 @@
 ### Building Perl MongoDB Driver
+Below versions of Perl MongoDB Driver are available in respective distributions at the time of creation of these build instructions:   
+
+*  Ubuntu 16.04 has `1.2.2`
+*  Ubuntu 17.10 has `1.8.0`
+*  Ubuntu 18.04 has `1.8.1`
 
 The instructions provided below specify the steps to build Perl MongoDB Driver version 1.8.1 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10)
 
 _**General Notes:**_   
@@ -16,12 +21,12 @@ _**General Notes:**_
 
 #### 1.1) Install the dependencies
 
-   * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+   * RHEL (6.9, 7.3, 7.4)
    ```shell
    sudo yum install -y make gcc tar zip perl perl-YAML cpan
    ```
 
-   * SLES (12, 12 SP1, 12 SP2, 12 SP3)
+   * SLES (12 SP2, 12 SP3)
   
    (_Note : On SLES CPAN is bundled with Perl_)
    ```shell
@@ -92,17 +97,17 @@ _**General Notes:**_
 
    * Install dependent modules 
    
-		SLES (12, 12 SP1, 12 SP2, 12 SP3)
+		SLES (12 SP2, 12 SP3)
 		```shell
 		sudo cpan -fi Moo Moo::Role Authen::SCRAM::Client BSON::Decimal128 BSON::Types 
 		```
-     RHEL (7.1, 7.2, 7.3, 7.4)  SLES 11-SP4 and Ubuntu (16.04, 17.10)
+     RHEL (7.3, 7.4)  SLES 11-SP4 and Ubuntu (16.04, 17.10)
 	  ```shell
 	  sudo cpan -fi BSON::Decimal128 BSON::Types   
 	  ```
    * Install PerlMongoDB drivers (Respond to dialog questions as they occur by accepting the default)
    
-      RHEL (7.1, 7.2, 7.3, 7.4) SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) and Ubuntu (16.04, 17.10)
+      RHEL (7.3, 7.4) SLES (11 SP4, 12 SP2, 12 SP3) and Ubuntu (16.04, 17.10)
 	  ```shell
       sudo cpan MongoDB
       ```
