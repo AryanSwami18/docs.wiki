@@ -7,8 +7,8 @@ Below versions of Apache Tomcat are available in respective distributions at the
 *    SLES   11 SP4 has `6.0.53-0.56.1`
 *    SLES   (12 SP2, 12 SP3) has `8.0.43-29.5.1`
 *    Ubuntu 16.04 has `8.0.32`
-*    Ubuntu 17.10 has `8.5.21`  
-
+*    Ubuntu 17.10 has `8.5.21`
+*    Ubuntu 18.04 has `8.5.29`
 
 The instructions provided below specify the steps to build Apache Tomcat v8.5.29 on Linux on IBM Z for following distributions:
 
