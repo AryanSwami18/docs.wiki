@@ -1,13 +1,13 @@
 # Building Alertmanager
 
 Below versions of Alertmanager are available in respective distributions at the time of creation of these build instructions:
-*    Ubuntu (17.10) has `0.6.2`
+*    Ubuntu (17.10, 18.04) has `0.6.2`
 
 The instructions provided below specify the steps to build [Alertmanager](https://github.com/prometheus/alertmanager)   version 0.14.0 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.3, 7.4)
 *    SLES (12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_
 
@@ -29,7 +29,7 @@ _**General Notes:**_
      sudo zypper install -y git make curl
      ```
     
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 
      ```
      sudo apt-get update
