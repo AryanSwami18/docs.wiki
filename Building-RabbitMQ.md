@@ -3,12 +3,14 @@
 Below version of RabbitMQ is available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `3.5.7-1`
-* Ubuntu 17.04 has `3.6.6-1`
+* Ubuntu 18.04 has `3.6.10-1`
+
+
 
 The instructions provided below specify the steps to build RabbitMQ version 3.6.14 on Linux on IBM Z for the following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.04) 
+*	RHEL (6.9, 7.3, 7.4)  
+*	SLES (11 SP4, 12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +19,7 @@ _**General Notes:**_
 ## Step 1: Building and installing RabbitMQ
 #### 1.1) Install dependencies
 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4)
   ```sh
   sudo yum install -y c gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit  xz xz-devel git wget tar make curl
   ```
@@ -27,12 +29,12 @@ _**General Notes:**_
   sudo zypper install -y zip unzip libxslt xmlto patch subversion procps ant ant-junit python-devel python-xml  git-core xz wget tar make gcc gcc-c++
   ```
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```sh
   sudo zypper install -y curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core  
   ```
   
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 18.04)
   ```sh
   sudo apt-get update
   sudo apt-get install ant openjdk-8-jdk erlang openssl wget tar xz-utils make python xsltproc rsync git zip
