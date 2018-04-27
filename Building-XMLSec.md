@@ -2,15 +2,16 @@
 
 Below versions of XMLSec are available in respective distributions:
 
-*    RHEL 6.9 has `1.2.20`
-*    RHEL (7.1, 7.2, 7.3, 7.4)   has `1.2.20`
-*    Ubuntu (16.04, 16.10, 17.04) has `1.2.20`
+*    RHEL (6.9, 7.3, 7.4) has `1.2.20`
+*    Ubuntu 16.04 has `1.2.20`
+*    Ubuntu 17.10 has `1.2.24`
+*    Ubuntu 18.04 has `1.2.25`
 
 The instructions provided below specify the steps to build XMLSec 1.2.25 on Linux on IBM Z for following distributions:  
 
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  
-*	SLES (11-SP4, 12, 12 SP1, 12 SP2)  
-*	Ubuntu (16.04, 16.10, 17.04)
+*	RHEL (6.9, 7.3, 7.4)  
+*	SLES (11-SP4, 12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 17.10)
 
 
 _**General Notes:**_ 
@@ -29,7 +30,7 @@ _**General Notes:**_
     sudo yum install tar wget git make libtool libtool-ltdl-devel python-devel libgcrypt-devel
     ```
 
-*	RHEL (7.1, 7.2, 7.3, 7.4)
+*	RHEL (7.3, 7.4)
 
     ```shell
     sudo yum install git make libtool libxslt-devel libtool-ltdl-devel    
@@ -41,12 +42,12 @@ _**General Notes:**_
      sudo zypper install tar pkg-config autoconf automake git-core gcc make libtool libxslt-devel awk wget python-devel 
      ```
 
-*   SLES (12, 12-SP1, 12-SP2)
+*   SLES (12-SP2, 12-SP3)
     ```shell
     sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel
     ```
 
-*  Ubuntu (16.04, 16.10, 17.04) 
+*  Ubuntu (16.04, 17.10) 
    ```shell
    sudo apt-get update
    sudo apt-get install git make libtool libtool-bin libxslt1-dev autoconf libxmlsec1-dev
@@ -90,7 +91,7 @@ _**General Notes:**_
      ./autogen.sh --with-libxml=/usr/local/lib/ --with-libxslt=/usr/local/lib/
    ```
       
-   RHEL (7.1, 7.2, 7.3, 7.4), SLES (12, 12-SP1, 12-SP2) and Ubuntu (16.04, 16.10, 17.04)
+   RHEL (7.3, 7.4), SLES (12-SP2, 12-SP3) and Ubuntu (16.04, 17.10)
    ```  
      ./autogen.sh
    ```
