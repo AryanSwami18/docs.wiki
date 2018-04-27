@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build Hibernate 5.2.15 on t
 
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 
 _**General Notes:**_  
@@ -26,7 +26,7 @@ _**General Notes:**_
    sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale   
    ``` 
 	
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
   ```bash
   sudo apt-get update
