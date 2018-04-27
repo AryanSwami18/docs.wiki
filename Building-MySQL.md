@@ -2,14 +2,13 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*    Ubuntu 16.04 has `5.7.21`
-*    Ubuntu 17.10 has `5.7.21`
+*    Ubuntu (16.04, 17.10, 18.04) has `5.7.21`  
 *    SLES 11 SP4 has `5.5.58`
 *    RHEL 6.9 has `5.1.73`
 
 The instructions provided below specify the steps to build MySQL version 5.7.21 on Linux on IBM Z for the following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+*	RHEL (6.9, 7.3, 7.4)
+*	SLES (11 SP4, 12 SP2, 12 SP3)
 
 More information on MySQL is available at https://www.mysql.com and the source code can be downloaded from https://github.com/mysql/mysql-server.git.
 
@@ -28,7 +27,7 @@ _**General Notes:**_
   sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel util-linux tar zip wget zlib-devel bzip2.s390x libtool.s390x
   ```
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```shell
   sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget hostname
   ```
@@ -41,7 +40,7 @@ _**General Notes:**_
   sudo ln -s /usr/bin/gcc /usr/bin/cc
   ```
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```shell
   sudo zypper install git gcc gcc-c++ make cmake bison ncurses-devel wget tar net-tools
   ```
@@ -150,7 +149,7 @@ git checkout tags/mysql-5.7.21
   gmake
   ```
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
 
   ```shell
   cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
@@ -166,7 +165,7 @@ git checkout tags/mysql-5.7.21
   gmake
   ```
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
 
   ```shell
   wget http://sourceforge.net/projects/boost/files/boost/1.59.0/boost_1_59_0.tar.gz
@@ -179,7 +178,7 @@ git checkout tags/mysql-5.7.21
 
 The testing should take only a few seconds.
 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3)
 
   ```shell
   gmake test
@@ -187,7 +186,7 @@ The testing should take only a few seconds.
 
 #### 5. Install MySQL into the standard location
 
-* RHEL (7.1, 7.2, 7.3, 7.4) and SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* RHEL (7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3)
 
   ```shell
   sudo gmake install
