@@ -8,6 +8,7 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    SLES 11 SP4 has `1.8.7.p357-0.9.19.1`
 *    Ubuntu 16.04 has `2.3.0+1`
 *    Ubuntu 17.10 has `2.3.3`
+*    Ubuntu 18.04 has `2.5.1`
 
 The instructions provided below specify the steps to build Ruby version 2.5.1 on Linux on IBM Z following distributions:
 *    RHEL (6.9, 7.3, 7.4)
