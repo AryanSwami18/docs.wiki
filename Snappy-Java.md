@@ -2,11 +2,10 @@
 
 Below versions of Snappy-Java are available in respective distributions at the time of this recipe creation:
 
-*    RHEL (6.9, 7.1, 7.2, 7.3, 7.4) have `1.1.0`
-*    SLES 12 has `1.1.1-1.43`
-*    SLES (12 SP1, 12 SP2, 12 SP3) has `1.1.3-1.2`  
+*    RHEL (6.9, 7.3, 7.4) have `1.1.0`
+*    SLES (12 SP2, 12 SP3) has `1.1.3-1.2`  
 *    Ubuntu 16.04 has `1.1.2.1-2`
-*    Ubuntu 17.10 has `1.1.4-1`
+*    Ubuntu 17.10 and 18.04 have `1.1.4-1`
 
 [Snappy-Java](https://github.com/xerial/snappy-java) is a library that provides Java bindings for the popular [snappy](http://google.github.io/snappy/) compression engine from Google. The [latest release in Maven Central](http://search.maven.org/#artifactdetails|org.xerial.snappy|snappy-java|1.1.7|bundle) already contains support for Linux on IBM Z.
 
@@ -14,9 +13,9 @@ If you are running a Java application on Linux on z Systems that already bundles
 
 The instructions provided below specify the steps to build Snappy Java 1.1.7 on Linux on IBM Z for following distributions:
 
- * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
- * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
- * Ubuntu (16.04, 17.10)
+ * RHEL (6.9, 7.3, 7.4)
+ * SLES (11 SP4, 12 SP2, 12 SP3) 
+ * Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_ 	
 
@@ -28,7 +27,7 @@ _**General Notes:**_
 
 #### 1.1) Install the prerequisites:
 
-   * RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+   * RHEL (6.9, 7.3, 7.4)
    ```
    sudo yum install -y  automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static git wget tar make patch curl java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x
    ```
@@ -44,13 +43,13 @@ _**General Notes:**_
 git config --global url."git://github.com/".insteadOf "https://github.com/"
 ```
 
-  * SLES (12, 12 SP1, 12 SP2, 12 SP3)
+  * SLES (12 SP2, 12 SP3)
   ```
   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch which curl net-tools
   ```
    Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
-  * Ubuntu (16.04, 17.10)
+  * Ubuntu (16.04, 17.10, 18.04)
   ```    
   sudo apt-get update
   sudo apt-get install -y openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch cmake curl
