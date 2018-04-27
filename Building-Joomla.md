@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Joomla version 3.8.6 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 
 _**General Notes:**_
@@ -42,6 +42,11 @@ _**General Notes:**_
   sudo apt-get update
   sudo apt-get install mysql-server wget apache2 php7.1 php7.1-mysql php7.1-mcrypt libapache2-mod-php7.1 libapache2-mod-perl2  php7.1-cli php7.1-common php7.1-curl php7.1-dev unzip curl
   ``` 
+* Ubuntu 18.04
+  ```
+  sudo apt-get update
+  sudo apt-get install mysql-server wget apache2 php7.2 php7.2-mysql libapache2-mod-php7.2 libapache2-mod-perl2  php7.2-cli php7.2-common php7.2-curl php7.2-dev unzip curl
+  ```  
   
 #### 1.2) Build and Install libmcrypt (For RHEL)
   ```bash
@@ -181,7 +186,7 @@ _(You should be root to do the below changes.)_
 	+</Directory>
     ```
 	
-* Ubuntu (17.10)
+* Ubuntu (17.10, 18.04)
 
   * `/etc/apache2/apache2.conf`
 
