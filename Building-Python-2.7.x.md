@@ -2,17 +2,18 @@
 
 Below versions of Python are available in respective distributions at the time of this recipe creation:
 *    RHEL 6.9 has `2.6.6`
-*    RHEL 7.1, 7.2, 7.3 and 7.4 have `2.7.5`
+*    RHEL 7.3 and 7.4 have `2.7.5`
 *    SLES 11 SP4 has `2.6.9`
-*    SLES 12, 12 SP1 and 12 SP2 have `2.7.9`
+*    SLES 12 SP2 have `2.7.9`
 *    SLES 12 SP3 has `2.7.13`
 *    Ubuntu 16.04 has `2.7.11`
-*    Ubuntu 17.04 has `2.7.13`
+*    Ubuntu 17.10 has `2.7.14`
+*    Ubuntu 18.04 has `2.7.14-4`
 
 The instructions provided below specify the steps to build Python version 2.7.14 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04)
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
+* Ubuntu (16.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,7 +27,7 @@ _**General Notes:**_
   sudo yum install -y gcc gcc-c++ make ncurses patch wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel db4-devel gdb
   ```
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```bash
   sudo yum install -y gcc gcc-c++ make ncurses patch wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-devel gdb
   ```
@@ -36,12 +37,12 @@ _**General Notes:**_
   sudo zypper install -y gcc gcc-c++ make ncurses patch wget tar bzip2 zlib-devel xz readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-4_5-devel gdb awk glibc-debuginfo netcfg libbz2-devel wget-openssl1 curl-openssl1
   ```
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```bash
   sudo zypper install -y gcc gcc-c++ make ncurses patch wget tar bzip2 zlib-devel xz readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-4_8-devel gdb awk netcfg libbz2-devel glibc-locale
   ```
 
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04)
   ```bash
   sudo apt-get update
   sudo apt-get install -y gcc g++ make libncurses5-dev libreadline6-dev libssl-dev libgdbm-dev libc6-dev libsqlite3-dev libbz2-dev xz-utils patch wget tar curl patch bzip2 zlib1g-dev libdb1-compat libdb-dev tk8.5-dev gdb
