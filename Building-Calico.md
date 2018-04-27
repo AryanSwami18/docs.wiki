@@ -4,7 +4,7 @@ The instructions specify the steps to build `Calico` version [v3.0.4](http://doc
 
 *    RHEL (7.3, 7.4)
 *    SLES (12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,7 +29,7 @@ _**General Notes:**_
   sudo zypper install curl git wget tar gcc glibc-static.s390x make
   ```
  
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
   ```shell
   sudo apt-get update
   sudo apt-get install git curl tar gcc wget make
@@ -402,7 +402,7 @@ _**General Notes:**_
       CMD ["calico-felix-wrapper"]
       ```
 
-  * SLES (12 SP2, 12 SP3) and Ubuntu (16.04, 17.10)
+  * SLES (12 SP2, 12 SP3) and Ubuntu (16.04, 17.10, 18.04)
 
      _**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests on SLES and Ubuntu distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676)._
      ```shell
