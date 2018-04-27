@@ -3,8 +3,8 @@
 Below versions of SaltStack(Salt) are available in respective distributions at the time of creation of these build instructions:  
 
 * Ubuntu 16.04 has `2015.8.8`
-* Ubuntu 17.10 has `2016.11.5`  
-
+* Ubuntu 17.10 has `2016.11.5`
+* Ubuntu 18.04 has `2017.7.4`
 
 The instructions provided below specify the steps to build SaltStack v2017.7.4 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.3, 7.4)
