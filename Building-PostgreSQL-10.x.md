@@ -8,7 +8,7 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * SLES 12 SP3 has `9.6.4`
 * Ubuntu 16.04 has  `9.5.12`
 * Ubuntu 17.10 has  `9.6.8`
-
+* Ubuntu 18.04 has  `10.3`
 
 The instructions provided below specify the steps to build PostgreSQL version 10.3 on Linux on IBM Z for
 * RHEL(6.9, 7.3, 7.4)
