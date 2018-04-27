@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build Beats 6.2.2 on Linux 
 
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_  
 
@@ -49,7 +49,7 @@ _**General Notes:**_
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl 
     ```  
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
     ```
     sudo apt-get update
