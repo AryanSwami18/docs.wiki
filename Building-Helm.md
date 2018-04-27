@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build Helm version 2.8.2 on
 
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04 , 17.10)
+* Ubuntu (16.04 , 17.10, 18.04)
 
 ### Prerequisites
   * Go (Only for RHEL & SLES)
@@ -25,7 +25,7 @@ _**General Notes:**_
 
         sudo zypper install -y git make mercurial wget 
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
     
         sudo apt-get update
         sudo apt-get install -y git make mercurial wget golang-1.9
@@ -84,6 +84,8 @@ _**Note:** The build target will compile helm and place it in bin/helm. Tiller i
 cd $GOPATH/src/k8s.io/helm/
 make test
 ```
+
+_**Note:** There is a Test failure related `TestVCSInstallerUpdate` on Ubuntu 18.04 which can be ignored as it appears on x86 also._
 
 #### Step 4: Tiller Installation
 
