@@ -2,13 +2,13 @@
 
 Below versions of Apache ActiveMQ are available in respective distributions at the time of creation of these build instructions: 
 * 	Ubuntu 16.04 has `5.13.2`
-* 	Ubuntu 17.04 has `5.14.3` 
 * 	Ubuntu 17.10 has `5.14.5`
+* 	Ubuntu 18.04 has `5.15.2`  
 
 The instructions provided below specify the steps to build Apache ActiveMQ version 5.15.2 on Linux on IBM Z for following distributions:
-*	RHEL (7.1, 7.2, 7.3, 7.4)
-*	SLES (12 SP1, 12 SP2, 12 SP3)
-*	Ubuntu (16.04, 17.04, 17.10)
+*	RHEL (7.3, 7.4)
+*	SLES (12 SP2, 12 SP3)
+*	Ubuntu (16.04, 17.10)
 
 ### **_General Notes:_**
 
@@ -20,19 +20,19 @@ The instructions provided below specify the steps to build Apache ActiveMQ versi
 
 #### 1.1) Install the Dependencies
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
 
   ```
   sudo yum install java-1.8.0-openjdk-devel.s390x tar wget git 
   ```
 
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
 
   ```
   sudo zypper install java-1_8_0-openjdk-devel tar wget git
   ```
 
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
 
   ```
   sudo apt-get update
@@ -50,17 +50,17 @@ The instructions provided below specify the steps to build Apache ActiveMQ versi
 
 #### 1.3) Set JAVA_HOME
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
 
   ```
   export JAVA_HOME=/usr/lib/jvm/java
   ```
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
 
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 17.10)
   ```
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
