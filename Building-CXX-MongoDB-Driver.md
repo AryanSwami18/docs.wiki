@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build CXX MongoDB Driver r3
 
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_ 
  
@@ -32,7 +32,7 @@ _**General Notes:**_
 	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-4.0 git libtool wget tar  dh-autoreconf pkg-config curl
 	```
 	
-* Ubuntu (17.10)
+* Ubuntu (17.10, 18.04)
 	```shell
 	sudo apt-get update
 	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-4.0 git libtool wget tar  dh-autoreconf pkg-config curl cmake
