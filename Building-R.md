@@ -3,13 +3,12 @@
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `3.2.3`
-* Ubuntu 17.04 has `3.3.2`
 * Ubuntu 17.10 has `3.4.2`
 
 The instructions provided below specify the steps to build R version 3.4.3 on Linux on IBM Z for following distributions:
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-*	Ubuntu (16.04, 17.04, 17.10)
+*	RHEL (6.9, 7.3, 7.4)
+*	SLES (11 SP4, 12 SP2, 12 SP3)
+*	Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -35,7 +34,7 @@ _**General Notes:**_
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
 
 
-  * RHEL (7.1, 7.2, 7.3, 7.4)  
+  * RHEL (7.3, 7.4)  
 
     * With IBM JDK:
 
@@ -97,7 +96,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
 
-  * SLES (12 SP1, 12 SP2, 12 SP3)  
+  * SLES (12 SP2, 12 SP3)  
 
     * With IBM JDK:
 
@@ -118,7 +117,7 @@ _**General Notes:**_
       ```
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
 
-  * Ubuntu (16.04, 17.04, 17.10)  
+  * Ubuntu (16.04, 17.10, 18.04)  
 
     * With IBM JDK:
 
@@ -242,7 +241,7 @@ _**General Notes:**_
 
 #### 2.1) Execute test cases
 
-  * For RHEL (7.1, 7.2, 7.3, 7.4) and SLES (12, 12 SP1, 12 SP2, 12 SP3)
+  * For RHEL (7.3, 7.4) and SLES (12 SP2, 12 SP3)
     ```bash
     export LANG="en_US.UTF-8"
     make check
@@ -255,7 +254,7 @@ _**General Notes:**_
 	make check
 	```
 	
-  * For Ubuntu (16.04, 17.04, 17.10)
+  * For Ubuntu (16.04, 17.10, 18.04)
     ```bash
     sudo locale-gen "en_US.UTF-8"
     sudo locale-gen "en_GB.UTF-8"
