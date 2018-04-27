@@ -5,7 +5,7 @@ The instructions provided below specify the steps to build Heapster version 1.5.
 
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 ### Prerequisites
   * Go ( Only for RHEL and SLES )
@@ -26,7 +26,7 @@ _**General Notes:**_
 
         sudo zypper install -y git make wget gcc tar
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
         sudo apt-get update
 		sudo apt-get install -y git make tar wget gcc golang-1.9
