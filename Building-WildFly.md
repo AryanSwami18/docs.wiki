@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build WildFly version 12.0 on Linux on IBM Z for following distributions:
 *	RHEL (7.3, 7.4)  
-*	Ubuntu (16.04, 17.10)  
+*	Ubuntu (16.04, 17.10, 18.04)  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -30,7 +30,7 @@ _**General Notes:**_
       * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
 
   
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
  
   * With IBM SDK
     ```bash
