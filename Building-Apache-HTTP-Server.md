@@ -6,13 +6,13 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    SLES 11 SP4 has `2.2.12`
 *    SLES (12 SP2, 12 SP3) has `2.4.23`
 *    Ubuntu 16.04 has `2.4.18`
-*    Ubuntu 17.10 has `2.4.27`  
-
+*    Ubuntu 17.10 has `2.4.27`
+*	 Ubuntu 18.04 has `2.4.29`
 
 The instructions provided below specify the steps to build Apache HTTP Server version 2.4.33 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.3, 7.4)  
 *	SLES (11 SP4, 12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.10)  
+*	Ubuntu (16.04, 17.10, 18.04)  
 
 _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
@@ -40,7 +40,7 @@ _**General Notes:**_
   sudo zypper install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar
   ```
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
   ```sh
   sudo apt-get update
   sudo apt-get install git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
