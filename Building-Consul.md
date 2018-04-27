@@ -3,13 +3,13 @@
 
 The following version of Consul are available in the respective distribution at the time of creation of these build instructions:
 
-* Ubuntu (17.10) has `0.6.4`
+* Ubuntu (17.10, 18.04) has `0.6.4`
 
 The instructions provided below specify the steps to build Consul v1.0.6 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.3, 7.4)
 *    SLES (12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_
 
@@ -33,21 +33,30 @@ _**General Notes:**_
      sudo zypper install -y gcc git make tar unzip vim wget zip curl 
      ```
     
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 
      ```
      sudo apt-get update
      sudo apt-get install -y gcc git make tar unzip vim wget zip curl golang-1.9
      ```
 
-#### 2) Install Go (For RHEL/SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+#### 2) Install GO 1.9+ locally and Set GOPATH Environment Variables (For RHEL/SLES)
+
+```
+cd /<source_root>/
+wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
+tar -xzf go1.9.2.linux-s390x.tar.gz
+export GOPATH=/<source_root>
+export PATH=$PATH:$GOPATH/bin:$GOPATH/go/bin
+export GOROOT=/<source_root>/go
+export CC=gcc
+```
        
 #### 3) Get the source code
 
 ```
-export GOPATH=/<source_root>/
-export PATH=$GOPATH/bin:$PATH
-export PATH=/usr/lib/go-1.9/bin:$PATH    # (For Ubuntu only)
+export GOPATH=/<source_root>/                        # (For Ubuntu only)
+export PATH=/usr/lib/go-1.9/bin:$GOPATH/bin:$PATH    # (For Ubuntu only)
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
