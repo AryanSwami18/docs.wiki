@@ -1,9 +1,9 @@
 ### Building Alfresco
 
 The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 5.2  on Linux on IBM Z for following distributions:  
-*	RHEL (6.9, 7.1, 7.2, 7.3, 7.4)  
-*	SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.04)  
+*	RHEL (7.3, 7.4)  
+*	SLES (11 SP4, 12 SP2, 12 SP3)  
+*	Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,7 +19,7 @@ _**General Notes:**_
 		
 		sudo yum install -y wget tar subversion  java-1.8.0-ibm.s390x  java-1.8.0-ibm-devel.s390x
 
-  * RHEL (7.1, 7.2, 7.3, 7.4)
+  * RHEL (7.3, 7.4)
   
     With IBM SDK:
 		
@@ -37,17 +37,8 @@ _**General Notes:**_
 			
 	*  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 	
-	
-  * SLES 12
-  
-	With IBM SDK:
-			
-		sudo zypper install -y wget tar subversion
-			
-	*  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
-	
-  
-  * SLES (12 SP1, 12 SP2, 12 SP3)
+ 
+  * SLES (12 SP2, 12 SP3)
   
 	With IBM SDK:
 			
@@ -57,7 +48,7 @@ _**General Notes:**_
 		
 		sudo zypper install -y wget tar subversion java-1_8_0-openjdk java-1_8_0-openjdk-devel java-1_8_0-openjdk-headless
 		
-  * Ubuntu (16.04, 17.04)
+  * Ubuntu (16.04, 18.04)
   
 	With IBM SDK:
 			
