@@ -3,7 +3,8 @@
 Below versions of WordPress are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `4.4.2`
-* Ubuntu 17.10 has `4.8.2`  
+* Ubuntu 17.10 has `4.8.2`
+* Ubuntu 18.04 has `4.9.5`
 
 The instructions provided below specify the steps to build WordPress version 4.9.5 on Linux on IBM Z for following distributions:
 
