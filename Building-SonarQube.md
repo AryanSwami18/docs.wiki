@@ -6,7 +6,7 @@ The instructions provided below specify the steps to run SonarQube 7.0 on Linux 
 
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_  
 *  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -48,7 +48,7 @@ _**General Notes:**_
 
        *  Download and Install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/installation.html?variant=openjdk9#s390x_linux)
 
-*	Ubuntu 16.04, 17.10
+*	Ubuntu 16.04, 17.10, 18.04
 
     With IBM SDK:
 
