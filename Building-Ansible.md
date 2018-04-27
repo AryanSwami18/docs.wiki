@@ -2,7 +2,7 @@
 
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu (16.04, 17.10) has ` 2.5.0`
+*    Ubuntu (16.04, 17.10, 18.04) has ` 2.5.0`
 
 Latest Ubuntu(16.04, 17.10) builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
