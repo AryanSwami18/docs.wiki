@@ -7,7 +7,7 @@ ScyllaDB is a high performance distributed NoSQL database. For more information 
 ScyllaDB has been successfully built on the following Linux distributions:
 
 * RHEL (7.4)
-* Ubuntu (16.04)
+* Ubuntu (16.04, 18.04)
 
 Ensure that the kernel you are using is the latest available.
 
@@ -35,11 +35,22 @@ yum install ant java-1.8.0-openjdk-devel python-devel gnutls-devel libaio-devel 
 
 ```bash
 apt-get update
-apt-get -y install ant openjdk-8-jdk python libgnutls-dev systemtap-sdt-dev lksctp-tools xfsprogs snappy \
+apt-get install ant openjdk-8-jdk python libgnutls-dev systemtap-sdt-dev lksctp-tools xfsprogs snappy \
 				libyaml-dev maven cmake openssl perl libc-ares-dev libevent-dev libmpfr-dev libmpcdec-dev \
 				xz-utils automake gcc git make texinfo wget unzip libtool libssl-dev curl libsystemd-dev \
 				libhwloc-dev libaio-dev libsctp-dev libsnappy-dev libpciaccess-dev libxml2-dev xfslibs-dev \
 				libgnutls28-dev libiconv-hook-dev mpi-default-dev libbz2-dev python-dev libxslt-dev
+```
+
+* Ubuntu (18.04):
+
+```bash
+apt-get update
+apt-get install ant openjdk-8-jdk python systemtap-sdt-dev lksctp-tools xfsprogs libssl1.0-dev \
+				libyaml-dev maven cmake openssl perl libc-ares-dev libevent-dev libmpfr-dev libmpcdec-dev \
+				xz-utils automake gcc git make texinfo wget unzip libtool curl libsystemd-dev \
+				libhwloc-dev libaio-dev libsctp-dev libsnappy-dev libpciaccess-dev libxml2-dev xfslibs-dev \
+				libgnutls28-dev libiconv-hook-dev mpi-default-dev libbz2-dev python-dev libxslt-dev 
 ```
 
 ### 1.2) Install Python 3
@@ -231,7 +242,7 @@ Once the patches have been applied we can continue with the build.
 ./b2 toolset=gcc variant=release link=static runtime-link=static threading=multi cxxflags="-g -std=c++11" --prefix=/usr/local/ install
 ```
 
-* Ubuntu (16.04):
+* Ubuntu (16.04, 18.04):
 
 ```bash
 ./bootstrap.sh
