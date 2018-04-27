@@ -1,9 +1,9 @@
 # Building OpenResty 
 
 The instructions provided below specify the steps to build OpenResty 1.13.6.1 on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.04, 17.10) 
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3) 
+* Ubuntu (16.04, 17.10, 18.04) 
 
 ### Prerequisites:
   * LuaJIT 
@@ -58,7 +58,7 @@ _**General Notes:**_
 		perl -v
 		```
 		
-  * RHEL (7.1, 7.2, 7.3, 7.4)
+  * RHEL (7.3, 7.4)
 
    
 	```
@@ -97,29 +97,30 @@ _**General Notes:**_
 		```
 
 
-  * SLES (12, 12 SP1, 12 SP2)
+  * SLES 12 SP2
 
-   
 	```
 	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql94-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
 	```
   * SLES 12 SP3
-
-   
+ 
 	```
 	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql96-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
 	```
+  
+  * Ubuntu (16.04, 17.10)
 
-    
-  * Ubuntu (16.04, 17.04, 17.10)
-
-   
 	```
 	sudo apt-get update
 	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev openssl libssl-dev perl
-    sudo ln -s make /usr/bin/gmake
+	sudo ln -s make /usr/bin/gmake
 	```
-	
+ * Ubuntu 18.04
+	```
+	sudo apt-get update
+	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3  libncursesada*-dev postgresql libpq-dev openssl1.0 libssl1.0-dev perl zlib1g zlib1g-dev
+	sudo ln -s make /usr/bin/gmake
+	```
 _**Note:** Set `/sbin` to your PATH environment variable if not already set._
 	
 ### Step 2: Download the source code
@@ -199,6 +200,7 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
   resty -V  
   ```
 _**Notes:**_ Openresty installation is completed. Please follow the below optional steps to run sanity tests on Openresty. 
+
 ### Step 7: Install cpan modules
   ```bash
   sudo cpan Cwd IPC::Run3 Test::Base Test::LongString
@@ -243,7 +245,7 @@ _**Notes:**_
 
  * Edit file `/<source_root>/openresty-1.13.6.1/t/sanity.t`
 
-   * Ubuntu (16.04, 17.04, 17.10)
+   * Ubuntu (16.04, 17.10, 18.04)
 
      ```diff
      @@ -1710,8 +1710,8 @@
@@ -269,7 +271,7 @@ _**Notes:**_
      ```
 
 
-   * SLES (11 SP4, 12, 12 SP1, 12 SP2)
+   * SLES (11 SP4, 12 SP2)
  
      ```diff
      @@ -1710,8 +1710,8 @@
@@ -331,12 +333,10 @@ _**Notes:**_
 ### Step 9: Run test cases 
   ```bash
   
-  export PERL5LIB=/<source_root>/openresty-1.13.6.1         # For Ubuntu (17.04, 17.10) only
+  export PERL5LIB=/<source_root>/openresty-1.13.6.1         # For Ubuntu (17.10, 18.04) only
   cd /<source_root>/openresty-1.13.6.1
   prove -r t 
   ```
-
-
 
 ### References
 https://openresty.org/
