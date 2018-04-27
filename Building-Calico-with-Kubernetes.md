@@ -3,7 +3,7 @@
 Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
 *    RHEL (7.3, 7.4)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 *    SLES (12 SP2, 12 SP3) 
 
 _**General Notes:**_
