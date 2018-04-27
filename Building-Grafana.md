@@ -8,7 +8,7 @@ Below versions of Grafana are available in respective distributions at the time 
 The instructions provided below specify the steps to build Grafana v5.0.4 on Linux on IBM Z for following distributions:
 *    RHEL (7.3, 7.4)
 *    SLES (12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)  
+*    Ubuntu (16.04, 17.10, 18.04)
 
 ### _**General Note:**_
 * _When following the steps below please use a super permission user unless otherwise specified_
@@ -17,7 +17,7 @@ The instructions provided below specify the steps to build Grafana v5.0.4 on Lin
 ## Building and Installing Grafana
 
 ### Step 1: Install the dependencies
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
   ```
   apt-get update
   apt-get install python openjdk-8-jdk build-essential gcc tar wget git make unzip golang-1.9
@@ -89,7 +89,7 @@ Then the binary `grafana-server` and `grafana-cli` will be created in folder `$G
 ### Step 3: Build Grafana frontend assets
 * Install `PhantomJS`
    
-   	* Ubuntu (16.04, 17.10)
+   	* Ubuntu (16.04, 17.10, 18.04)
    	  ```
    	  apt-get install phantomjs
 	  export QT_QPA_PLATFORM=offscreen
