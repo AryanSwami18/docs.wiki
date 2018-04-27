@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build TensorFlow version 1.4.1 on Linux on IBM Z for the following distributions:  
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 
 ### _**General Notes:**_  
@@ -28,7 +28,14 @@ The instructions provided below specify the steps to build TensorFlow version 1.
   sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-8-jdk python-pip python-virtualenv python-numpy swig python-dev libcurl3-dev python-mock python-scipy bzip2 glibc*  
   sudo easy_install pip  
   sudo pip install wheel backports.weakref portpicker futures grpc scikit-learn enum34   
- ```
+ ```  
+ 
+   * Ubuntu 18.04
+ ```shell
+  sudo apt-get update  
+  sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-8-jdk python-pip python-virtualenv python-numpy swig python-dev libcurl3-dev python-mock python-scipy bzip2 glibc* python-sklearn   
+  sudo pip install wheel backports.weakref portpicker futures grpc enum34   
+ ```  
 
 #### 1.2)  Build Bazel
 
@@ -160,7 +167,7 @@ The instructions provided below specify the steps to build TensorFlow version 1.
 
     ```
     _**Note:** By changing the prefix, you can specify a different installation directory. Make sure to use the same directory in below commands_  
-    _**Note:** Modify `/<source_root>/gcc-6.3.0/gcc/ubsan.c` file as per below patch `only on Ubuntu 17.10` before building:_   
+    _**Note:** Modify `/<source_root>/gcc-6.3.0/gcc/ubsan.c` file as per below patch `only on Ubuntu 17.10 and Ubuntu 18.04` before building:_   
     ```diff
     --- a/gcc/ubsan.c
     +++ b/gcc/ubsan.c
@@ -288,7 +295,7 @@ The instructions provided below specify the steps to build TensorFlow version 1.
      `//tensorflow/python/debug:dist_session_debug_grpc_test`  
      `//tensorflow/python/debug:session_debug_grpc_test`  
 
-  _4. Below tests are failing on Ubuntu 17.10 on s390x and x86 as well:_   
+  _4. Below tests are failing on Ubuntu 17.10/18.04 on s390x and x86 as well:_   
      `//tensorflow/core:util_tensor_slice_set_test`  
      `//tensorflow/contrib/lookup:lookup_ops_test`  
 
