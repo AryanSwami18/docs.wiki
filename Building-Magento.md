@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Magento 2.2.3 on on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.3, 7.4)
 *    SLES (11 SP4, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 
 
 _**General Notes:**_  
@@ -76,7 +76,12 @@ _**General Notes:**_
     sudo apt-get update 
     sudo apt-get install -y wget tar curl composer apache2 mysql-server php-mysql php-curl php-json php-xsl php-xml php-mcrypt php-mbstring php-intl php-zip php-gd libapache2-mod-php php-soap
     ```
-
+ * Ubuntu 18.04
+  
+    ```shell
+    sudo apt-get update 
+    sudo apt-get install -y wget tar curl apache2 apache2-dev mysql-server openssl libxml2-dev  libjpeg-dev libpng-dev libcurl4-openssl-dev libfreetype6 libfreetype6-dev libmcrypt-dev libssl-dev
+    ```
 
  * ###  Other dependencies  
          
@@ -107,7 +112,7 @@ _**General Notes:**_
        ```
    * PHP-7.0.23
 
-     * RHEL and SLES 
+     * RHEL, SLES and Ubuntu 18.04 
 
        ```shell
        cd /<source_root>/
@@ -122,9 +127,9 @@ _**General Notes:**_
            ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl  --with-freetype-dir=/usr/lib64/
 
            ```
-           * RHEL (7.3, 7.4) and SLES (12 SP2, 12 SP3)
+           * RHEL (7.3, 7.4), SLES (12 SP2, 12 SP3) and Ubuntu 18.04
            ```shell
-           ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/
+           ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/
 
            ```
            * SLES 11 SP4
@@ -145,7 +150,7 @@ _**General Notes:**_
 
    * composer
 
-     * RHEL and SLES 
+     * RHEL, SLES, Ubuntu 18.04 
       
           ```shell
           cd /<source_root>/
@@ -361,6 +366,41 @@ _**General Notes:**_
        sudo a2enmod rewrite
        ```
 
+ * Ubuntu 18.04
+
+     * Edit `/etc/apache2/apache2.conf`
+       ```diff
+       @@ -158,8 +158,8 @@
+        # access here, or in any related virtual host.
+        <Directory />
+		       Options FollowSymLinks
+       -       AllowOverride None
+       -       Require all denied
+       +       AllowOverride All
+       +       Require all granted
+        </Directory>
+
+        <Directory /usr/share>
+       @@ -225,3 +225,10 @@
+        IncludeOptional sites-enabled/*.conf
+
+        # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+       +ServerName localhost
+       +<Directory "/var/www/html">
+       +AllowOverride  All
+       +AddType application/x-httpd-php .php
+       +DirectoryIndex index.php index.html index.var
+       +LoadModule php7_module /usr/lib/apache2/modules/libphp7.so
+       +</Directory>
+       ```
+     * Enable Apache rewrite and mpm_prefork moudules
+     
+       ```shell
+       sudo a2enmod rewrite
+       sudo a2dismod mpm_event
+       sudo a2enmod mpm_prefork
+       ```
+
 ## Step 3: Create magento database
 
  * Start MySQL service  
@@ -376,8 +416,8 @@ _**General Notes:**_
 ## Step 4: Download and install Magento
 
    ```shell
-   cd /var/www/html   #RHEL (6.9, 7.3, 7.4)  and Ubuntu (16.04, 17.10)
-   cd /srv/www/htdocs #SLES (11 SP4, 12 SP2, 12 SP3)
+   cd /var/www/html     ### For RHEL and Ubuntu 
+   cd /srv/www/htdocs   ### For SLES 
    git clone https://github.com/magento/magento2.git
    cd magento2
    git checkout 2.2.3
