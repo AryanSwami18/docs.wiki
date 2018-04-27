@@ -6,7 +6,7 @@ The instructions provided below specify the steps to build [Heketi](https://gith
 
 *   RHEL (7.3, 7.4)
 *   SLES (12 SP2, 12 SP3)
-*   Ubuntu (16.04, 17.10)
+*   Ubuntu (16.04, 17.10, 18.04)
 
 
 _**General Notes:**_ 	 
@@ -27,7 +27,7 @@ _**General Notes:**_
         sudo zypper install git wget gcc make tar which        
     ```  
 
-    * Ubuntu (16.04, 17.10)
+    * Ubuntu (16.04, 17.10, 18.04)
     ```shell
         sudo apt-get update
         sudo apt-get install git golang-1.9 wget python
