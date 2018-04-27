@@ -4,11 +4,12 @@ Below versions of htop are available in respective distributions at the time of 
 
 *    Ubuntu 16.04 has `2.0.1`
 *    Ubuntu 17.10 has `2.0.2`
+*    Ubuntu 18.04 has `2.1.0`
 
 The instructions provided below specify the steps to build htop v2.2.0 on Linux on IBM Z for following distributions:
 *    RHEL (6.9,7.3, 7.4)
 *    SLES (11 SP4, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_
 
@@ -30,7 +31,7 @@ _**General Notes:**_
    sudo zypper install ncurses ncurses-devel gcc make wget tar python
   ```
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
     
   ```sh
    sudo apt-get install gcc make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev python
