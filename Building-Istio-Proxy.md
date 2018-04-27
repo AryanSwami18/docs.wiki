@@ -1,9 +1,9 @@
 # Building Istio Proxy
 
 The instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 0.4.0 on Linux on IBM Z for following distributions:
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -13,7 +13,7 @@ _**General Notes:**_
 
 ## Step 1: Building Istio Proxy
 #### 1.1) Install dependencies
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
    
 	```
 	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel bzip2 make
@@ -41,7 +41,7 @@ _**General Notes:**_
 		export LD_LIBRARY_PATH='/opt/gcc/$LIB'
 		```	
 
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
    
 	```
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch which
@@ -69,8 +69,33 @@ _**General Notes:**_
 	sudo ln -s /usr/bin/g++-6 /usr/bin/g++
 	sudo ln -s /usr/bin/gcc /usr/bin/cc		
 	```
+	
+* Ubuntu 18.04
+   
+	```
+	sudo apt-get update
+	sudo apt-get install -y git openjdk-8-jdk pkg-config zip zlib1g-dev unzip python libtool automake cmake golang-any curl wget build-essential rsync clang g++-6 libgtk2.0-0
+	sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+	sudo ln -s /usr/bin/gcc-6 /usr/bin/gcc
+	sudo ln -s /usr/bin/g++-6 /usr/bin/g++
+	sudo ln -s /usr/bin/gcc /usr/bin/cc		
+	```
 
 #### 1.2)  Build Bazel version 0.8.0
+*   For Ubuntu 18.04 only: Bazel v0.8.0 requires OpenJDK version 1.8.0_151.  Install required openjdk version using steps below:   
+
+	```bash
+	cd /<source_root>/
+	wget http://launchpadlibrarian.net/343922794/openjdk-8-jdk_8u151-b12-1_s390x.deb
+	wget http://launchpadlibrarian.net/343922796/openjdk-8-jre_8u151-b12-1_s390x.deb
+	wget http://launchpadlibrarian.net/343922793/openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+	wget http://launchpadlibrarian.net/343922795/openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+
+	sudo dpkg -i openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+	sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+	sudo dpkg -i openjdk-8-jre_8u151-b12-1_s390x.deb
+	sudo dpkg -i  openjdk-8-jdk_8u151-b12-1_s390x.deb
+	```  	
 
 * Download Bazel 
   ```shell
@@ -263,7 +288,16 @@ INFO: Elapsed time: 697.338s
 Makefile:25: recipe for target 'build' failed
 make: *** [build] Error 1
 ```
-_**Note:** Once the build completes, the binary file named `envoy` will be created at the following location: `/<source_root>/proxy/bazel-bin/src/envoy`._ 
+
+_**Note:** While building Istio Proxy, if build fails with an error `java.lang.OutOfMemoryError: Java heap space`, add below options in `/<source_root>/proxy/Makefile`:_  
+
+  ```diff
+  build:
+  -       @bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) //...
+  +       @bazel $(BAZEL_STARTUP_ARGS) --host_jvm_args="-Xms512m" --host_jvm_args="-Xmx2g"  build $(BAZEL_BUILD_ARGS) //...
+  ```  	
+
+  _**Note:** Once the build completes, the binary file named `envoy` will be created at the following location: `/<source_root>/proxy/bazel-bin/src/envoy`._ 
 
 ## Step 2:  Execute Test Suite (Optional)
 * Edit file `/<source_root>/proxy/Makefile` to run only ipv4 test cases as ipv6 ones are not supported:
