@@ -4,11 +4,12 @@ Below versions of cAdvisor are available in respective distributions at the time
 
 *    Ubuntu 16.04 has `0.20.5`
 *    Ubuntu 17.10 has `0.25.0`
+*    Ubuntu 18.04 has `0.27.1`
 
 The instructions provided below specify the steps to build cAdvisor version 0.27.4 on Linux on IBM Z for the following distributions:
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -29,7 +30,7 @@ _**General Notes:**_
  
 	* Install Go from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
     
-  * Ubuntu (16.04, 17.10)
+  * Ubuntu (16.04, 17.10, 18.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git golang-1.9 libseccomp-dev curl
