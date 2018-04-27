@@ -2,12 +2,12 @@
 
 Below versions of PhantomJS are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (16.04, 16.10, 17.04, 17.10) has `2.1.1`
+* Ubuntu (16.04, 17.10, 18.04) has `2.1.1`
 
 The instructions provided below specify the steps to build PhantomJS version 2.1.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3)
 
 
 ### *General Notes:*
@@ -27,14 +27,14 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 ## Step 1: Building and Installing PhantomJS 
 #### 1.1)  Install dependencies
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
  
   ```bash
      sudo yum -y install gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel libXfont.s390x libXfont-devel.s390x xorg-x11-utils.s390x xorg-x11-font-utils.s390x tzdata.noarch tzdata-java.noarch xorg-x11-fonts-Type1.noarch  xorg-x11-font-utils.s390x python-setuptools git wget tar 
   ```
   * To install Python v2.7.9 see instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.9)
 
-* SLES (12, 12 SP1, 12 SP2)
+* SLES (12 SP2)
    
   ```bash
      sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel python python-devel python-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python-pytz
