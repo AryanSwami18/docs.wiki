@@ -3,14 +3,14 @@
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `1.10.3`
-*    Ubuntu 17.04 has `1.10.3`
+*    Ubuntu 17.10 has `1.12.1`
+*    Ubuntu 18.04 has `1.14.0`
 
+The instructions provided below specify the steps to build NGINX version 1.14.0 on Linux on IBM Z for following distributions:
 
-The instructions provided below specify the steps to build NGINX version 1.12.2 on Linux on IBM Z for following distributions:
-
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04)
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 17.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -20,33 +20,33 @@ _**General Notes:**_
 ## Step 1 : Building and Installing NGINX
 
 #### 1.1)  Install dependencies
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4)
 
     ```source-shell
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel
     ```
 
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
+* SLES (11 SP4, 12 SP2, 12 SP3)
 
     ```source-shell
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel
     ```
 	
-* Ubuntu (16.04, 17.04)
+* Ubuntu (16.04, 17.10)
 
     ```source-shell
     sudo apt-get update
     sudo apt-get install -y  wget tar gcc make libpcre3-dev openssl libssl-dev
     ``` 
 
-#### 1.2)  Download and unpack the NGINX 1.12.2 source package
+#### 1.2)  Download and unpack the NGINX 1.14.0 source package
 
 ```source-shell
 mkdir /<source_root>/
 cd /<source_root>/
-wget http://nginx.org/download/nginx-1.12.2.tar.gz
-tar xvf nginx-1.12.2.tar.gz
-cd nginx-1.12.2
+wget http://nginx.org/download/nginx-1.14.0.tar.gz
+tar xvf nginx-1.14.0.tar.gz
+cd nginx-1.14.0
 ```
 
 #### 1.3)  Build and install NGINX
@@ -133,10 +133,11 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
    Note that this will normally need to be done as root, or NGINX will not have authority to access one or more ports, such as 80 and 8080.
 
    Navigate a web browser to the address of the server running NGINX. The browser should display the webpage specified in `index.html`.
-
+   
 ## Step 3: NGINX Ingress Controller for Kubernetes (Optional)
 
-Instructions for building NGINX Ingress Controller for Kubernetes can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-NGINX-Ingress-Controller)
+Instructions for building NGINX Ingress Controller for Kubernetes can be found [here] ()
+
 
 
 ## [<span class="octicon octicon-link"></span>](#references)References:
