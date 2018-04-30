@@ -7,10 +7,6 @@ The instructions provided below specify the steps to build Heapster version 1.5.
 * SLES (12 SP2, 12 SP3)
 * Ubuntu (16.04, 17.10, 18.04)
 
-### Prerequisites
-  * Go ( Only for RHEL and SLES )
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
-
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
 
@@ -29,11 +25,22 @@ _**General Notes:**_
 * Ubuntu (16.04, 17.10, 18.04)
 
         sudo apt-get update
-		sudo apt-get install -y git make tar wget gcc golang-1.9
+        sudo apt-get install -y git make tar wget gcc golang-1.9
         export PATH=/usr/lib/go-1.9/bin:$PATH
 
+#### Step 2: Install GO 1.9+ (For RHEL/SLES)
 
-#### Step 2: Build and install Heapster
+```
+cd /<source_root>/
+wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
+chmod ugo+r go1.9.2.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+cd /usr/bin
+sudo ln gcc s390x-linux-gnu-gcc
+```
+
+#### Step 3: Build and install Heapster
 
  * Setup Environment variable and source folder to build the package
 
