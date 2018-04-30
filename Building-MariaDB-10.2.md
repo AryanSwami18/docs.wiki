@@ -7,12 +7,13 @@ Below versions of MariaDB are available in respective distributions at the time 
 *    SLES   (12 SP3)        			has `10.0.31`
 *    Ubuntu (16.04)         			has `10.0.31`
 *    Ubuntu (17.10)   					has `10.1.25`
+*    Ubuntu (18.04)   					has `10.1.29`
 
 
-The instructions provided below specify the steps to build MariaDB v10.2.13 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v10.2.14 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_ 	 
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -31,7 +32,7 @@ _**General Notes:**_
     ```
 *   SLES 11 SP4
     ```
-    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel libopenssl-devel bison scons glibc-locale gcc5 gcc5-c++ gawk net-tools wget-openssl1 
+    sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel libopenssl-devel bison scons glibc-locale gcc5 gcc5-c++ gawk net-tools wget-openssl1 curl-openssl1
     ```
     ```
     sudo /usr/sbin/update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.3 50
@@ -60,6 +61,15 @@ _**General Notes:**_
     sudo apt-get update
     sudo apt-get install -y build-essential hostname libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev             
     ```
+	
+*   Ubuntu (18.04)
+
+    ```
+    sudo apt-get update
+	sudo apt-get install -y libssl-dev
+    sudo apt-get install -y build-essential hostname libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl1.0-dev             
+    ```
+	
 ### Section 2: Build CMake and OpenSSL from source **(Only for SLES 11 SP4)**
 
 **2.1** Building MariaDB requires CMake 2.6.3 or newer. Run the following commands to build and install CMake 3.3.0
@@ -90,10 +100,10 @@ _**General Notes:**_
 **3.1** Get MariaDB source
    ```
       cd /<source_root>/
-      wget https://github.com/MariaDB/server/archive/mariadb-10.2.13.tar.gz
-      tar xzf mariadb-10.2.13.tar.gz
+      wget https://github.com/MariaDB/server/archive/mariadb-10.2.14.tar.gz
+      tar xzf mariadb-10.2.14.tar.gz
    ```
-_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.13` to extract the tar.gz file and use '--no-check-certificate' in wget command_
+_**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.14` to extract the tar.gz file and use '--no-check-certificate' in wget command_
 
 **3.2** Get MariaDB Connector/C source into `libmariadb` folder 
    ```
@@ -101,10 +111,10 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.13` to extract t
       git clone git://github.com/MariaDB/mariadb-connector-c.git
       cd mariadb-connector-c
       git checkout v3.0.2
-      cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.13/libmariadb/
+      cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.2.14/libmariadb/
    ```
 
-**3.3** Edit the file /<source_root>/server-mariadb-10.2.13/libmariadb/include/mariadb_com.h as shown below
+**3.3** Edit the file /<source_root>/server-mariadb-10.2.14/libmariadb/include/mariadb_com.h as shown below
    ```diff
    231d230
    < #define SERVER_SESSION_STATE_CHANGED      (1UL << 14)
@@ -117,16 +127,16 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.13` to extract t
 **3.4** Build and install
  *  RHEL (6.9, 7.3, 7.4) & SLES (11 SP4, 12 SP2, 12 SP3)
     ```
-    cd /<source_root>/server-mariadb-10.2.13
+    cd /<source_root>/server-mariadb-10.2.14
     BUILD/autorun.sh 
     ./configure 
     make 
     sudo make install 
     ```
 
- *  Ubuntu (16.04, 17.10)
+ *  Ubuntu (16.04, 17.10, 18.04)
     ```
-    cd /<source_root>/server-mariadb-10.2.13
+    cd /<source_root>/server-mariadb-10.2.14
     BUILD/autorun.sh 
     ./configure --WITH_SAFEMALLOC=ON --with-debug
     make 
@@ -167,7 +177,7 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.13` to extract t
    
 **3.11** Execute MariaDB test cases(Optional)
    ```
-      cd /<source_root>/server-mariadb-10.2.13
+      cd /<source_root>/server-mariadb-10.2.14
       make test
    ```
 _**Note:** All 83 test cases should pass successfully._
@@ -196,7 +206,7 @@ To do so,enter the choice corresponding to `gcc-5` and `g++-5` at prompt
 _**Note**: On SLES 11 SP4 use '--no-check-certificate' in wget command_
 
    
-**4.3** Install the following dependencies required for galera (Only for **Ubuntu (16.04, 17.10)**)
+**4.3** Install the following dependencies required for galera (Only for **Ubuntu (16.04, 17.10, 18.04)**)
  *   Install makeinfo
 
      ```
@@ -255,7 +265,7 @@ _**Note**: On SLES 11 SP4 use '--no-check-certificate' in wget command_
       sudo cp libgalera_smm.so /usr/local/lib64/
       sudo /sbin/ldconfig -v
    ```
- _**Note:** For Ubuntu 16.04, 17.10, if `/usr/local/lib64/` path does not exist then using `mkdir -p /usr/local/lib64/` command create the path and copy `libgalera_smm.so`._
+ _**Note:** For Ubuntu if `/usr/local/lib64/` path does not exist then using `mkdir -p /usr/local/lib64/` command create the path and copy `libgalera_smm.so`._
 
 The MariaDB configuration file  `/server/support-files/my-innodb-heavy-4G.cnf` needs to be updated as well. The exact configuration values will be different for each installation. Following is an example for a two-node cluster:
 
