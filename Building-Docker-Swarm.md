@@ -39,7 +39,7 @@ _**General Notes:**_
     * Ubuntu
 
        ```shell
-        sudo apt-get install golang-1.9
+        sudo apt-get install golang-1.10
        ```
  
   * git
@@ -81,8 +81,8 @@ _**General Notes:**_
 
    ```shell
     export GOPATH=/<source_root>/
-    export PATH=$HOME/go/bin:$PATH:$GOPATH/bin                 ### for RHEL and SLES only
-    export PATH=/usr/lib/go-1.9/bin:$PATH:$GOPATH/bin          ### for Ubuntu only
+    export PATH=$HOME/go/bin:$PATH:$GOPATH/bin                  ### for RHEL and SLES only
+    export PATH=/usr/lib/go-1.10/bin:$PATH:$GOPATH/bin          ### for Ubuntu only
     export GOPATH=$GOPATH:$GOPATH/src/github.com/docker/swarm/Godeps/_workspace/
    ```
 ## Section 3: Download the source and install Docker Swarm
