@@ -4,11 +4,12 @@ Below versions of Zabbix server are available in respective distributions at the
 
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 17.10 has `3.0.7`
+*    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix server version 3.4.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 3.4.8 on Linux on IBM Z for following distributions:
 *    RHEL (6.9, 7.3, 7.4)
 *    SLES (11 SP4, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
  
 _**General Notes:**_                  
 
@@ -52,6 +53,12 @@ _**General Notes:**_
    ```shell
     sudo apt-get update 
     sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.1-xml php7.1-gd php-bcmath php-mbstring php7.1-ldap libevent-dev libpcre3-dev
+   ``` 
+* Ubuntu 18.04
+  
+   ```shell
+    sudo apt-get update 
+    sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php php7.2-xml php7.2-gd php-bcmath php-mbstring php7.2-ldap libevent-dev libpcre3-dev
    ``` 
    
  * ####  Other dependencies    
@@ -168,7 +175,7 @@ _**General Notes:**_
 		+DirectoryIndex index.php 
 		+</Directory>  
          ```
-  * Ubuntu 17.10
+  * Ubuntu (17.10, 18.04)
 
      * `/etc/apache2/apache2.conf` 
 
@@ -192,14 +199,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/3.4.7/zabbix-3.4.7.tar.gz
-	  tar -xvf zabbix-3.4.7.tar.gz 
+      wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/3.4.8/zabbix-3.4.8.tar.gz
+	  tar -xvf zabbix-3.4.8.tar.gz 
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.4.7
+    cd /<source_root>/zabbix-3.4.8
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -214,10 +221,10 @@ _**General Notes:**_
 
 *  Installing Zabbix web interface
       
-    * RHEL (6.9, 7.3, 7.4) and Ubuntu (16.04, 17.10)
+    * RHEL (6.9, 7.3, 7.4) and Ubuntu (16.04, 17.10, 18.04)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.7/frontends/php/
+        cd /<source_root>/zabbix-3.4.8/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -227,7 +234,7 @@ _**General Notes:**_
     * SLES (11 SP4, 12 SP2, 12 SP3)
        
         ```shell
-        cd /<source_root>/zabbix-3.4.7/frontends/php/
+        cd /<source_root>/zabbix-3.4.8/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -250,7 +257,7 @@ _**General Notes:**_
       sudo /usr/sbin/httpd2 -D BACKGROUND 
       ```
 
-    * Ubuntu (16.04, 17.10)
+    * Ubuntu (16.04, 17.10, 18.04)
 
       ```shell
       sudo service apache2 start          
@@ -269,7 +276,7 @@ _**General Notes:**_
      ```
       
    ```shell
-    cd /<source_root>/zabbix-3.4.7/database/mysql
+    cd /<source_root>/zabbix-3.4.8/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -320,7 +327,7 @@ _**General Notes:**_
         ;date.default_latitude = 31.7667
        ```
 
- * Ubuntu 17.10
+ * Ubuntu (17.10,18.04)
 
      * `/etc/php/7.1/apache2/php.ini` 
 
@@ -522,7 +529,7 @@ _**General Notes:**_
        sudo httpd2 -k restart        
       ```
 
-    * Ubuntu (16.04, 17.10)
+    * Ubuntu (16.04, 17.10, 18.04)
      
       ```shell
        sudo service apache2 restart  
