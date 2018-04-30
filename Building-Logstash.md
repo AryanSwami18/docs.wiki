@@ -1,10 +1,10 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Apache Logstash v6.2.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Logstash v6.2.4 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,7 +21,7 @@ _**General Notes:**_
 	sudo yum install -y java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x wget unzip tar gcc make
 	```
 
- *	RHEL (7.3, 7.4)
+ *	RHEL (7.3, 7.4, 7.5)
 
 	With IBM SDK:
 
@@ -36,7 +36,7 @@ _**General Notes:**_
 
  *	SLES 11 SP4  
 	```
-	sudo zypper install -y wget tar gcc make unzip
+	sudo zypper install -y wget tar gcc make unzip wget-openssl1
 	```
 
 	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
@@ -56,7 +56,7 @@ _**General Notes:**_
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget unzip make gcc tar
 	```
 
- *  Ubuntu (16.04, 17.10)
+ *  Ubuntu (16.04, 17.10, 18.04)
 
 	With IBM SDK:
 	```			
@@ -88,8 +88,8 @@ _**General Notes:**_
 
 ```bash
     cd /<source_root>/
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-6.2.2.zip
-    unzip -u logstash-6.2.2.zip
+    wget https://artifacts.elastic.co/downloads/logstash/logstash-6.2.4.zip
+    unzip -u logstash-6.2.4.zip
 ```
 
  Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
@@ -106,7 +106,7 @@ _**General Notes:**_
 ```
 ## Step 2: Run Logstash
 ```bash
-cd /<source_root>/logstash-6.2.2
+cd /<source_root>/logstash-6.2.4
 bin/logstash -V
 ```
 
