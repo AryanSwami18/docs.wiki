@@ -136,7 +136,7 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
    
 ## Step 3: NGINX Ingress Controller for Kubernetes (Optional)
 
-Instructions for building NGINX Ingress Controller for Kubernetes can be found [here] ()
+Instructions for building NGINX Ingress Controller for Kubernetes can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-NGINX-Ingress-Controller)
 
 
 
