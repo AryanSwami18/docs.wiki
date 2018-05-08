@@ -3,11 +3,12 @@
 Below versions of Keystone are available in respective distributions at the time of creation of these build instructions:  
 
   * Ubuntu 16.04 has `9.3.0`
-  * Ubuntu 17.04 has `11.0.3`
-
+  * Ubuntu 17.10 has `12.0.0`
+  * Ubuntu 18.04 has `13.0.0`
+  
 The instructions provided below specify the steps to build Keystone stable/Ocata version 11.0.3 on Linux on IBM Z for following distributions:
-*	RHEL (7.1, 7.2, 7.3)
-*	SLES (12, 12 SP1, 12 SP2)
+*	RHEL (7.3, 7.4)
+*	SLES 12 SP2
 *	Ubuntu 16.04
 
 _**General notes:**_ 
@@ -17,7 +18,7 @@ _**General notes:**_
 
 ### Step 1: Install the dependencies
 
-* RHEL (7.1, 7.2, 7.3)  
+* RHEL (7.3, 7.4)  
 
 	```
 	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mod_wsgi mariadb mariadb-server postgresql-devel
@@ -25,7 +26,7 @@ _**General notes:**_
 	sudo pip install --upgrade setuptools
 	sudo pip install cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
 	```
-* SLES (12, 12 SP1, 12 SP2)  
+* SLES 12 SP2  
 
 	```
 	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb postgresql-devel make   
@@ -37,7 +38,7 @@ _**General notes:**_
 
 	```
 	sudo apt-get update 
-	sudo apt-get install libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi mysql-server python-pkgconfig  python-psycopg2
+	sudo apt-get install libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi mysql-server python-pkgconfig 
     sudo easy_install pip  
 	sudo pip install --upgrade setuptools
     sudo pip install cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
@@ -47,7 +48,7 @@ _**General notes:**_
 
 * Initialize MariaDB server
 
-  * RHEL (7.1, 7.2, 7.3) and SLES (12, 12 SP1, 12 SP2)   
+  * RHEL (7.3, 7.4) and SLES 12 SP2   
       ```
       sudo /usr/bin/mysql_install_db --user=mysql
       ```
@@ -57,7 +58,7 @@ _**General notes:**_
       sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
       ```
 
-* Configure Log folder SLES (12, 12 SP1, 12 SP2) and Ubuntu 16.04
+* Configure Log folder SLES 12 SP2 and Ubuntu 16.04
   ```
   sudo mkdir -p  /var/log/mysql 
   sudo mkdir /var/run/mysqld      #(For Ubuntu only)
@@ -98,8 +99,8 @@ Follow below instruction to create Keystone database and grant required privileg
 	git clone https://github.com/openstack/keystone.git
     cd keystone/
     git checkout 11.0.3
-    sudo pip install -r requirements.txt
-    sudo pip install -r test-requirements.txt 
+    sudo pip install --ignore-installed -r requirements.txt
+    sudo pip install --ignore-installed -r test-requirements.txt 
     sudo python setup.py install
 	
 ## Step 5: Configure Keystone  
@@ -163,7 +164,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * #### Edit httpd.conf
 
-  * RHEL (7.1, 7.2, 7.3) 
+  * RHEL (7.3, 7.4) 
 
 	* Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 	
@@ -172,7 +173,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
         Include /etc/httpd/sites-enabled/	
         ```                
 
-  * SLES (12, 12 SP1, 12 SP2)
+  * SLES 12 SP2
 
 	* Add below content at end of **/etc/apache2/httpd.conf** file:
 	
@@ -196,7 +197,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * #### Add wsgi-keystone.conf
 
-  * RHEL (7.1, 7.2, 7.3) 
+  * RHEL (7.3, 7.4) 
 
 	```
 	cd /etc/httpd/
@@ -277,7 +278,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	  WSGIPassAuthorization On
 	</Location>		
 	```
-  * SLES (12, 12 SP1, 12 SP2) 
+  * SLES 12 SP2
 
 	```
 	cd /etc/apache2/
@@ -446,13 +447,13 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	
 * #### Enable the Identity service virtual host
 
-  * RHEL (7.1, 7.2, 7.3) 
+  * RHEL (7.3, 7.4) 
 
 	```
 	sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled 
 	```
 
-  * SLES (12, 12 SP1, 12 SP2) and Ubuntu 16.04
+  * SLES 12 SP2 and Ubuntu 16.04
 
 	```
 	sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
@@ -460,16 +461,12 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	
 * #### Start apache service 
 
-  * RHEL (7.1, 7.2, 7.3) and SLES (12 SP1, 12 SP2) 
+  * RHEL (7.3, 7.4) and SLES 12 SP2 
 
 	```
 	sudo /usr/sbin/httpd 
 	```
-  * SLES 12  
-
-	```
-	sudo /usr/sbin/httpd2 
-	```	
+  	
   * Ubuntu 16.04
 
 	```
