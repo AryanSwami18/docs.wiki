@@ -5,10 +5,11 @@ Below versions of etcd are available in respective distributions at the time of 
 *    Ubuntu 16.04 have `2.2.5`
 *    Ubuntu 17.10 has `3.1.0-1`
 *    Ubuntu 18.04 has `3.2.17`
+*	 RHEL (7.3, 7.4, 7.5) has `3.2.15`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.4 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.3, 7.4)  
+*	RHEL (7.3, 7.4, 7.5)  
 *	SLES (12 SP2 ,12 SP3)  
 *	Ubuntu (16.04, 17.10, 18.04)  
 
@@ -21,7 +22,7 @@ _**General Notes:**_
 ### Building etcd
 1. Install the build dependencies
 
-    * RHEL (7.3, 7.4) 
+    * RHEL (7.3, 7.4, 7.5) 
     ```shell
     sudo yum install curl git wget tar gcc which
     ```
@@ -38,7 +39,16 @@ _**General Notes:**_
     export PATH=/usr/lib/go-1.9/bin:$PATH
     ```
 
-2. Install Go (For RHEL/SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+2. Install GO 1.9+ locally and Set Environment Variables (For RHEL/SLES)
+
+	```
+	cd /<source_root>/
+	wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
+	chmod ugo+r go1.9.2.linux-s390x.tar.gz
+	sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
+	export PATH=$PATH:/usr/local/go/bin
+	sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+	```
   
 3. Get etcd source code from github
 
@@ -48,7 +58,7 @@ _**General Notes:**_
     cd /<source_root>/src/github.com/coreos
     git clone git://github.com/coreos/etcd
     cd etcd
-    git checkout v3.3.3
+    git checkout v3.3.4
     ```
 4. Set GOPATH and ETCD_DATA_DIR
    
