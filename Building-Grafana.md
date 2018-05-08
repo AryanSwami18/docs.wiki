@@ -5,8 +5,8 @@
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:   
 * Ubuntu 16.04 has `2.6.0`
 
-The instructions provided below specify the steps to build Grafana v5.0.4 on Linux on IBM Z for following distributions:
-*    RHEL (7.3, 7.4)
+The instructions provided below specify the steps to build Grafana v5.1.0 on Linux on IBM Z for following distributions:
+*    RHEL (7.3, 7.4, 7.5)
 *    SLES (12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.10, 18.04)
 
@@ -20,11 +20,11 @@ The instructions provided below specify the steps to build Grafana v5.0.4 on Lin
 * Ubuntu (16.04, 17.10, 18.04)
   ```
   apt-get update
-  apt-get install python openjdk-8-jdk build-essential gcc tar wget git make unzip golang-1.9
-  export PATH=/usr/lib/go-1.9/bin:$PATH
+  apt-get install python openjdk-8-jdk build-essential gcc tar wget git make unzip golang-1.10
+  export PATH=/usr/lib/go-1.10/bin:$PATH
   ```
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```
   yum install java-1.8.0-openjdk make gcc tar wget git unzip 
   ```
@@ -53,29 +53,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v5.0.4
-```
-
-Make changes to `vendor/github.com/klauspost/compress/gzip/gunzip.go`
-```diff
-@@ -17,7 +17,7 @@ import (
-        "time"
-
-        "github.com/klauspost/compress/flate"
--       "github.com/klauspost/crc32"
-+       "hash/crc32"
-)
-```
-
-Make changes to `vendor/github.com/klauspost/compress/gzip/gzip.go`
-```diff
-@@ -13,7 +13,7 @@ import (
-        "io"
-
-        "github.com/klauspost/compress/flate"
--       "github.com/klauspost/crc32"
-+       "hash/crc32"
-)
+git checkout v5.1.0
 ```
 
 Then
