@@ -2,12 +2,12 @@
 Below versions of Python MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `3.2`
-*    Ubuntu 17.10 has `3.4.0`
+*    Ubuntu (17.10, 18.04) has `3.4.0`
 
 The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.6.1 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_ 	
 
@@ -84,6 +84,12 @@ _**General Notes:**_
    ```shell
    sudo apt-get update
    sudo apt-get install -y git openssl libssh-dev python python-openssl python-setuptools python-dev gcc 
+   ```
+
+ * Ubuntu 18.04
+   ```shell
+   sudo apt-get update
+   sudo apt-get install -y git openssl libssh-dev python python-openssl python-setuptools python-dev gcc python-pip
    ```
    
  * Install Python 2.7.14 (Only for RHEL 6.9, SLES 11 SP4)
