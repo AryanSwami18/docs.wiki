@@ -106,6 +106,7 @@ _**General notes:**_
 
 ## Step 2: Start the Apigility application
   ```
+  sudo  apache2ctl start
   export IP=$(hostname -i)
   cd  /<source_root>/zf-apigility-skeleton
   php -S $IP:8080 -t public -f public/index.php
