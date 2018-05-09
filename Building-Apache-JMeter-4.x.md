@@ -2,12 +2,12 @@
 Below versions of Apache JMeter are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.11-5`
-*    Ubuntu 17.10 has `2.13-3`
+*    Ubuntu (17.10, 18.04) has `2.13-3`
 
 The instructions provided below specify the steps to build [Apache JMeter](http://jmeter.apache.org/) version 4.0 on Linux on IBM Z for the following distributions:
 *	RHEL (7.3, 7.4)
 *	SLES (12 SP2, 12 SP3) 
-*	Ubuntu (16.04, 17.10)
+*	Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -38,6 +38,13 @@ sudo apt-get update
 sudo apt-get install -y git openjdk-8-jdk ant openssl openjfx
 ```
 
+*    Ubuntu (18.04):
+
+```
+sudo apt-get update 
+sudo apt-get install -y git openjdk-8-jdk ant openssl
+```
+
 #### 1.2) Set environment variables:
 
 ```
@@ -45,7 +52,7 @@ export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-#### 1.3) Build Openjfx (RHEL and SLES only)
+#### 1.3) Build Openjfx (RHEL, SLES and Ubuntu(18.04))
 
 ##### 1.3.1) Install openjfx dependencies
 
@@ -59,6 +66,11 @@ sudo yum install -y mercurial bison flex gperf ksh pkgconfig libpng12-devel libj
 
 ```
 sudo zypper install -y mercurial bison flex gperf ksh pkgconfig libpng12-devel libjpeg-devel libxml2-devel libxslt-devel systemd-devel glib2-devel gtk2-devel libXtst-devel pango-devel freetype-devel wget unzip ant gcc gcc-c++
+```
+*    Ubuntu (18.04):
+
+```
+sudo apt-get install -y ksh libasound2-dev libgl1-mesa-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libjpeg-dev libpng-dev libx11-dev libxml2-dev libxslt1-dev libxt-dev libxxf86vm-dev pkg-config x11proto-core-dev x11proto-xf86vidmode-dev libavcodec-dev mercurial libgtk2.0-dev libgtk-3-dev libxtst-dev libudev-dev libavformat-dev cmake bison flex gperf ruby
 ```
 
 ##### 1.3.2) Install gradle 1.8
@@ -117,7 +129,30 @@ hg clone http://hg.openjdk.java.net/openjfx/8u60/rt
      ignoreExitValue = true
  }
  ```
-
+ * Edit the file `/<source_root>/modules/fxpackager/src/main/native/library/common/PosixPlatform.cpp` (Only for Ubuntu (18.04))
+ 
+  ```diff
+  
+@@ -46,7 +46,7 @@
+ #include <iostream>
+ #include <dlfcn.h>
+ #include <signal.h>
+-
++#include <sys/wait.h>
+ 
+ PosixPlatform::PosixPlatform(void) {
+ }
+@@ -232,7 +232,7 @@
+ 
+     //TODO Use waitpid instead of wait
+ #ifdef LINUX
+-    wait();
++wait(&status);
+ #endif
+ #ifdef MAC
+     wpid = wait(&status);
+ ```
+ 
  * Edit the file `/<source_root>/rt/modules/swing/src/main/java/javafx/embed/swing/JFXPanel.java` (Only for SLES (12 SP2, 12 SP3))
  
   ```diff
