@@ -2,12 +2,15 @@
 
 Below version of IPTraf is available in respective distributions at the time of this recipe creation:
 
-*    RHEL 6.8 has `3.0.1`
-*    RHEL 7.1, 7.2 have `1.1.4`
-*    SLES 11 has `3.0.0`
-*    Ubuntu 16.04 has `3.0.0`
+*    Rhel 6.9 has `3.0.1`
+*    SLES 11 SP4 has `3.0.0`
+*    Ubuntu (16.04, 17.10, 18.04) has `1.1.4`
 
-The instructions provided below specify the steps to build IPTraf version 3.0.0 on Linux on the IBM z Systems for RHEL 7.1/7.2, SLES 12/12 SP1.
+The instructions provided below specify the steps to build IPTraf version 3.0.0 on Linux on the IBM Z Systems for:
+
+*	 RHEL (7.3, 7.4)
+*	 SLES (12 SP2, 12 SP3)
+*	 Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_
 
@@ -18,17 +21,17 @@ _**General Notes:**_
 
 ### 1. Install build dependencies
 
-For RHEL 7.1/7.2
+For RHEL (7.3, 7.4)
 
 	sudo yum install gcc tar git wget ncurses-devel ncurses make
 
-For SLES 12-SP1
+For SLES (12 SP2, 12 SP3)
 
 	sudo zypper install gcc tar git wget ncurses-devel ncurses make
-
-For SLES 12
-
-	sudo zypper install  gcc tar git wget ncurses-devel libncurses5 make
+	
+For Ubuntu (16.04, 17.10, 18.04)
+	
+	sudo apt-get install gcc tar git wget libncurses5-dev libncurses5 make
 
 ### 2. Download and extract IPTraf source tarball
 
