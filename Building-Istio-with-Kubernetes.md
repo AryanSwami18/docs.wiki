@@ -3,9 +3,9 @@
 Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. 
 The instructions provided below specify the steps to integrate Istio(v0.4.0) with Kubernetes on Linux on IBM Z for following distribution:
 
-*    RHEL (7.1, 7.2, 7.3, 7.4)
-*    Ubuntu (16.04, 17.10)
-*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
+*    RHEL (7.3, 7.4)
+*    Ubuntu (16.04, 17.10, 18.04)
+*    SLES (12 SP2, 12 SP3)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -48,19 +48,20 @@ _**General Notes:**_
 
   ```diff
   @@ -1,4 +1,4 @@
+  -FROM debian:stretch
+  +FROM s390x/ubuntu:16.04
+  
+   RUN \
+       apt-get update && apt-get install -y --no-install-recommends \
+  @@ -27,7 +27,7 @@ RUN set -x \
+           fi; \
+       done
+  
   -FROM        busybox:glibc
   +FROM        s390x/busybox:glibc
    MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
-  ```
-
-  * Modify `glibc/Dockerfile.builder`
-
-  ```diff
-  @@ -1,4 +1,4 @@
-  -FROM debian:jessie
-  +FROM s390x/ubuntu:16.04
-
-   RUN \
+  
+   COPY --from=0 /rootfs /
   ```
 
  * Update dependencies and build image 
@@ -74,7 +75,7 @@ _**General Notes:**_
   ```bash
   git clone https://github.com/prometheus/statsd_exporter $GOPATH/src/github.com/prometheus/statsd_exporter
   cd $GOPATH/src/github.com/prometheus/statsd_exporter
-  git checkout v0.4.0
+  git checkout v0.5.0
   go build
   ```
 
@@ -83,14 +84,14 @@ _**General Notes:**_
   ```diff
   @@ -1,4 +1,4 @@
   -FROM        quay.io/prometheus/busybox:latest
-  +FROM quay.io/prometheus/s390x/busybox:glibc-master
+  +FROM        quay.io/prometheus/s390x/busybox:glibc-master
   MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
   ```
 
   * Build `promethues/statsd_exporter` image 
   ```bash
   make docker
-  docker tag statsd-exporter:HEAD prom/statsd-exporter:0.4.0
+  docker tag statsd-exporter:HEAD prom/statsd-exporter:v0.5.0
   ```
 
 #### 1.2) Build mixer image
@@ -248,7 +249,7 @@ _**General Notes:**_
 
   * Build `proxy_debug` image
   ```
-  docker build -f Dockerfile.proxy_debug -t istio/proxy_debug:0.4.0 .
+  docker build -f Dockerfile.proxy_debug -t istio/proxy-debug:0.4.0 .
   docker tag istio/proxy-debug:0.4.0 istio/proxy:0.4.0 
   ```
 
@@ -267,7 +268,7 @@ _**General Notes:**_
   docker build -f Dockerfile.iptables -t istio/iptables:0.4.0 .
   ```
 
-#### 2.7) Build proxy_init image
+#### 1.7) Build proxy_init image
 
   * Update the `Dockerfile.proxy_init` to point to iptables
   ```diff
@@ -282,11 +283,11 @@ _**General Notes:**_
   docker build -f Dockerfile.proxy_init -t istio/proxy_init:0.4.0 .
   ```
 
-#### 2.8) Build pilot image
+#### 1.8) Build pilot image
 
   * Copy `pilot-discovery` binary to `$GOPATH/istio/pilot/docker`
   ```
-   cp /$GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot discovery/linux_s390x_stripped/pilot-discovery .
+   cp /$GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot-discovery/linux_s390x_stripped/pilot-discovery .
   ```
 
   * Update the `Dockerfile.pilot` to point to s390x/ubuntu:16.04 
