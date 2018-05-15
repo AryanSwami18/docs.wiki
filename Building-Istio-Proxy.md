@@ -16,7 +16,7 @@ _**General Notes:**_
 * RHEL (7.3, 7.4)
    
 	```
-	sudo yum install -y git java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel bzip2 make
+	sudo yum install -y git java-1.8.0-openjdk-1.8.0.151-5.b12.el7_4 java-1.8.0-openjdk-devel-1.8.0.151-5.b12.el7_4 zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel bzip2 make
 	```
 
 	* Build GCC  6.3.0:  
@@ -82,20 +82,51 @@ _**General Notes:**_
 	```
 
 #### 1.2)  Build Bazel version 0.8.0
-*   For Ubuntu 18.04 only: Bazel v0.8.0 requires OpenJDK version 1.8.0_151.  Install required openjdk version using steps below:   
+*   For Ubuntu: Bazel v0.8.0 requires OpenJDK version 1.8.0_151.  Install required openjdk version using steps below:   
+	
+	* Ubuntu 16.04   
+		```bash
+		cd /<source_root>/
+		wget http://launchpadlibrarian.net/343922794/openjdk-8-jdk_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922796/openjdk-8-jre_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922793/openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922795/openjdk-8-jre-headless_8u151-b12-1_s390x.deb
 
-	```bash
-	cd /<source_root>/
-	wget http://launchpadlibrarian.net/343922794/openjdk-8-jdk_8u151-b12-1_s390x.deb
-	wget http://launchpadlibrarian.net/343922796/openjdk-8-jre_8u151-b12-1_s390x.deb
-	wget http://launchpadlibrarian.net/343922793/openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
-	wget http://launchpadlibrarian.net/343922795/openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jre_8u151-b12-1_s390x.deb
+		sudo dpkg -i  openjdk-8-jdk_8u151-b12-1_s390x.deb
+		```  	
 
-	sudo dpkg -i openjdk-8-jre-headless_8u151-b12-1_s390x.deb
-	sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
-	sudo dpkg -i openjdk-8-jre_8u151-b12-1_s390x.deb
-	sudo dpkg -i  openjdk-8-jdk_8u151-b12-1_s390x.deb
-	```  	
+	* Ubuntu 17.10   
+		```bash
+		cd /<source_root>/
+		wget http://launchpadlibrarian.net/343339131/openjdk-8-jdk_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		wget http://launchpadlibrarian.net/343339130/openjdk-8-jdk-headless_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		wget http://launchpadlibrarian.net/343339132/openjdk-8-jre-headless_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		wget http://launchpadlibrarian.net/343339133/openjdk-8-jre_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		
+		sudo dpkg -i openjdk-8-jre-headless_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		sudo dpkg -i openjdk-8-jre_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		sudo dpkg -i openjdk-8-jdk_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		
+		``` 
+
+	* Ubuntu 18.04   
+		```bash
+		cd /<source_root>/
+		wget http://launchpadlibrarian.net/343922794/openjdk-8-jdk_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922796/openjdk-8-jre_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922793/openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922795/openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+		
+		sudo dpkg -i openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jre_8u151-b12-1_s390x.deb
+		sudo dpkg -i  openjdk-8-jdk_8u151-b12-1_s390x.deb
+
+		``` 
 
 * Download Bazel 
   ```shell
