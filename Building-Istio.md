@@ -19,7 +19,7 @@ The instructions provided below specify the steps to build [Istio](https://githu
 
 * RHEL (7.3, 7.4)
   ```bash
-   sudo yum install -y wget tar make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which java-1.8.0-openjdk-devel.s390x automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy
+   sudo yum install -y wget tar make flex zip unzip git vim gcc gcc-c++ libstdc++-* binutils-devel bzip2 which java-1.8.0-openjdk-1.8.0.151-5.b12.el7_4 java-1.8.0-openjdk-devel-1.8.0.151-5.b12.el7_4 automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy
    sudo easy_install pip
    sudo pip install wheel mock
   ```
@@ -49,20 +49,51 @@ The instructions provided below specify the steps to build [Istio](https://githu
   ```
 		
 #### 1.2) Building Bazel
-*   For Ubuntu 18.04 only: Bazel v0.8.0 requires OpenJDK version 1.8.0_151.  Install required openjdk version using steps below:   
+*   For Ubuntu: Bazel v0.8.0 requires OpenJDK version 1.8.0_151.  Install required openjdk version using steps below:   
+	
+	* Ubuntu 16.04   
+		```bash
+		cd /<source_root>/
+		wget http://launchpadlibrarian.net/343922794/openjdk-8-jdk_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922796/openjdk-8-jre_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922793/openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922795/openjdk-8-jre-headless_8u151-b12-1_s390x.deb
 
-	```bash
-	cd /<source_root>/
-	wget http://launchpadlibrarian.net/343922794/openjdk-8-jdk_8u151-b12-1_s390x.deb
-	wget http://launchpadlibrarian.net/343922796/openjdk-8-jre_8u151-b12-1_s390x.deb
-	wget http://launchpadlibrarian.net/343922793/openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
-	wget http://launchpadlibrarian.net/343922795/openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jre_8u151-b12-1_s390x.deb
+		sudo dpkg -i  openjdk-8-jdk_8u151-b12-1_s390x.deb
+		```  	
 
-	sudo dpkg -i openjdk-8-jre-headless_8u151-b12-1_s390x.deb
-	sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
-	sudo dpkg -i openjdk-8-jre_8u151-b12-1_s390x.deb
-	sudo dpkg -i  openjdk-8-jdk_8u151-b12-1_s390x.deb
-	```  	
+	* Ubuntu 17.10   
+		```bash
+		cd /<source_root>/
+		wget http://launchpadlibrarian.net/343339131/openjdk-8-jdk_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		wget http://launchpadlibrarian.net/343339130/openjdk-8-jdk-headless_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		wget http://launchpadlibrarian.net/343339132/openjdk-8-jre-headless_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		wget http://launchpadlibrarian.net/343339133/openjdk-8-jre_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		
+		sudo dpkg -i openjdk-8-jre-headless_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		sudo dpkg -i openjdk-8-jre_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		sudo dpkg -i openjdk-8-jdk_8u151-b12-0ubuntu0.17.10.2_s390x.deb
+		
+		``` 
+
+	* Ubuntu 18.04   
+		```bash
+		cd /<source_root>/
+		wget http://launchpadlibrarian.net/343922794/openjdk-8-jdk_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922796/openjdk-8-jre_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922793/openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+		wget http://launchpadlibrarian.net/343922795/openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+		
+		sudo dpkg -i openjdk-8-jre-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jdk-headless_8u151-b12-1_s390x.deb
+		sudo dpkg -i openjdk-8-jre_8u151-b12-1_s390x.deb
+		sudo dpkg -i  openjdk-8-jdk_8u151-b12-1_s390x.deb
+
+		``` 
 
 * Download Bazel 
   ```shell
@@ -155,6 +186,11 @@ The instructions provided below specify the steps to build [Istio](https://githu
   -       @bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) //...
   +       @bazel $(BAZEL_STARTUP_ARGS) --host_jvm_args="-Xms512m" --host_jvm_args="-Xmx2g"  build $(BAZEL_BUILD_ARGS) //...
   ```  	
+
+_**Note:** RHEL only : While building Istio, if build fails with an error `/lib64/libstdc++.so.6: version GLIBCXX_3.4.21' not found`, resolve it by creating below mentioned softlink:_
+  ```bash
+  sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /lib64/libstdc++.so.6
+  ```
    
 ## Step 3: Run the test cases (optional)
 
