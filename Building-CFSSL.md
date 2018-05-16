@@ -70,6 +70,10 @@ _**General Notes:**_
         cd /<source_root>/src/github.com/cloudflare/cfssl
         ./test.sh
 
+_**Note:**_
+
+* _There is a Test failure  `github.com/cloudflare/cfssl/bundler` which can be ignored as it appears on x86 also._
+
 #### References:
 https://github.com/cloudflare/cfssl
 
