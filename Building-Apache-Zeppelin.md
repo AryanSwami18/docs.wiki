@@ -1,8 +1,8 @@
 # Building Apache Zeppelin
 The instructions provided below specify the steps to build Apache Zeppelin version 0.7.3 on Linux on IBM Z for the following distributions:
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12, 12 SP1, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10)
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3) 
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 
@@ -14,24 +14,19 @@ _**General Notes:**_
 
 #### 1.1) Install packages
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
 
     ```
     sudo yum install git tar wget  java-1.8.0-openjdk-headless java-1.8.0-openjdk-devel
     ```
 
-* SLES 12
-    ```
-    sudo zypper install java-1_7_0-openjdk-devel java-1_7_0-openjdk-headless java-1_7_0-openjdk tar wget git 
-    ```
-  
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
 
     ```
     sudo zypper install git tar wget java-1_8_0-openjdk java-1_8_0-openjdk-devel 
     ```
 
- * Ubuntu (16.04, 17.10)
+ * Ubuntu (16.04, 18.04)
 
     ```
     sudo apt-get update
@@ -48,9 +43,9 @@ _**General Notes:**_
 #### 1.3) Set environment variable
 
 	export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=1024m"
-	export JAVA_HOME=/usr/lib64/jvm/java                 # SLES(12, 12 SP1, 12 SP2, 12 SP3)
-	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x   # Ubuntu (16.04, 17.10)
-	export JAVA_HOME=/usr/lib/jvm/java                   # RHEL (7.1, 7.2, 7.3, 7.4)
+	export JAVA_HOME=/usr/lib64/jvm/java                 # SLES(12 SP2, 12 SP3)
+	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x   # Ubuntu (16.04, 18.04)
+	export JAVA_HOME=/usr/lib/jvm/java                   # RHEL (7.3, 7.4)
 	export PATH=$JAVA_HOME/bin:$PATH
       	
 #### 1.4) Install Yarn 
