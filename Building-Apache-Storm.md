@@ -1,9 +1,9 @@
 # Apache Storm
 The instructions provided below specify the steps to build Apache Storm version 1.1.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
-* SLES (12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04, 17.10)
+* RHEL (7.3, 7.4)
+* SLES (12 SP2, 12 SP3)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -12,17 +12,17 @@ _**General Notes:**_
 ## Step 1: Building and installing Apache Storm
 #### 1.1) Install Dependencies
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   ```bash
   sudo yum install git tar java-1.8.0-openjdk-devel.s390x  
   ```
 
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES (12 SP2, 12 SP3)
   ```bash
   sudo zypper install git java-1_8_0-openjdk tar  
   ```
 
-* Ubuntu (16.04, 17.04, 17.10)
+* Ubuntu (16.04, 18.04)
   ```bash
   sudo apt-get install git tar ant wget openjdk-8-jdk maven curl gpgv nodejs gnupg2 python
   ```
