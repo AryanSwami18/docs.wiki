@@ -5,12 +5,13 @@ Below versions of Puppet are available in respective distributions at the time o
 * SLES 11-SP4 has  `2.7.26`
 * Ubuntu 16.04 has `3.8.5`
 * Ubuntu 17.10 has `4.10.4`
+* Ubuntu 18.04 has `5.4.0`
  
 
 The instructions provided below specify the steps to build Puppet 5.5.0 on Linux on IBM Z for the following distributions
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 
 _**General Notes:**_  
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -45,6 +46,13 @@ _**General Notes:**_
     sudo apt-get update
     sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales ruby ruby-dev
 	````
+  
+  * Ubuntu (18.04)
+    ````
+    sudo apt-get update
+    sudo apt-get install -y g++ libreadline7 libreadline-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales ruby ruby-dev
+	````
+	
 
 #### 1.2) Download and install Ruby
   * RHEL (6.9, 7.3, 7.4)
@@ -88,7 +96,7 @@ _**General Notes:**_
     cd /<source_root>/
     sudo -E /usr/local/bin/gem install bundler rake-compiler	
     ````
- * Ubuntu (16.04, 17.10)
+ * Ubuntu (16.04, 17.10, 18.04)
     ````
     cd /<source_root>/
     sudo /usr/bin/gem install bundler rake-compiler	
@@ -107,7 +115,7 @@ _**General Notes:**_
     sudo -E /usr/local/bin/gem install puppet -v 5.5.0
 ````
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 ````bash
     cd /<source_root>/
     sudo /usr/bin/gem install puppet -v 5.5.0
@@ -190,6 +198,12 @@ The output gives the directory. If such directory does not exist, create one.
 	sudo apt-get update
 	sudo apt-get install -y g++ libreadline6 libreadline6-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales ruby ruby-dev
 	````
+  
+  * Ubuntu (18.04)
+    ````
+    sudo apt-get update
+    sudo apt-get install -y g++ libreadline7 libreadline-dev tar openssl unzip libyaml-dev libssl-dev make git wget libsqlite3-dev libc6-dev cron locales ruby ruby-dev
+	````	
 
 #### 2.2) Download and install Ruby
   * RHEL (6.9, 7.3, 7.4)
@@ -232,7 +246,7 @@ The output gives the directory. If such directory does not exist, create one.
     cd /<source_root>/
     sudo -E /usr/local/bin/gem install bundler rake-compiler	
     ````
- * Ubuntu (16.04, 17.10)
+ * Ubuntu (16.04, 17.10, 18.04)
     ````
     cd /<source_root>/
     sudo /usr/bin/gem install bundler rake-compiler	
@@ -251,7 +265,7 @@ The output gives the directory. If such directory does not exist, create one.
     sudo -E /usr/local/bin/gem install puppet -v 5.5.0
 ````
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 17.10, 18.04)
 ````
     cd /<source_root>/
     sudo /usr/bin/gem install puppet -v 5.5.0
@@ -380,7 +394,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 
 * Run the shell script
  
-    * Ubuntu (16.04, 17.10)
+    * Ubuntu (16.04, 17.10, 18.04)
     ```
     locale-gen "en_US.UTF-8"
 	export LC_ALL="en_US.UTF8"
@@ -450,6 +464,16 @@ _* data_binding_spec.rb file is not executed as it does not involve any testcase
             got: false
      # ./spec/integration/transaction_spec.rb:371:in `block (3 levels) in <top (required)>'
   ```
+  
+ **_Note:_** Following test failure is observed only on Ubuntu 18.04 and can be ignored:
+ 
+  ```
+  Puppet::Type::File::ParameterSource#validate should strip trailing forward slashes
+  Failure/Error: expect(resource[:source]).to eq(%w{file:/foo/bar\\}) 
+  ```
+  For more details refer: https://tickets.puppetlabs.com/browse/PUP-8708
+  
+  
   
 ## References:
 [https://puppetlabs.com/](https://puppetlabs.com/)
