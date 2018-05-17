@@ -1,6 +1,6 @@
 ## Building Swift
 
-Swift 4.0.3 has been built and tested on Linux on IBM Z.  The official Swift supports [Ubuntu 16.04](https://swift.org/download/#using-downloads).  For proof of concept purpose, instructions are provided for RHEL 7.1, 7.2, 7.3, 7.4.
+Swift 4.0.3 has been built and tested on Linux on IBM Z.  The official Swift supports [Ubuntu 16.04](https://swift.org/download/#using-downloads). 
 
 Due to https://bugs.swift.org/browse/SR-5800, Swift 4.x cannot be built on SLES.
 
@@ -22,72 +22,6 @@ Due to https://bugs.swift.org/browse/SR-5800, Swift 4.x cannot be built on SLES.
         libsqlite3-dev swig libpython-dev libncurses5-dev \
         pkg-config libcurl4-openssl-dev systemtap-sdt-dev tzdata
     ```
-
-* RHEL 7.1, 7.2, 7.3, 7.4
-
-    Ensure the RHEL 7 [Optional and Supplementary repositories](Adding-RHEL-Optional-and-Supplementary-Repositories) are enabled before installing the prerequisites.
-
-    ```
-    sudo yum install binutils-devel gcc-c++ git \
-           libcurl-devel bzip2-devel sqlite-devel \
-           libicu-devel libuuid-devel libxml2-devel ncurses-devel \
-           python-devel swig xz-devel wget tar make \
-           rpm-build rpmdevtools libedit-devel glibc-devel \
-           autoconf libtool automake which openssl-devel \
-           cpio curl-devel expat-devel gcc gettext-devel \
-           perl-ExtUtils-MakeMaker zlib-devel libatomic
-
-    cd $HOME
-    wget https://github.com/git/git/archive/v2.13.0.tar.gz
-    tar xzf v2.13.0.tar.gz
-    cd git-2.13.0
-    make configure
-    ./configure --prefix=/opt/git
-    make
-    sudo make install
-    export PATH=/opt/git/bin:$PATH
-    cd ..
-
-    sudo yum remove perl-devel gdbm-devel libdb-devel expat-devel
-
-    wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz
-    tar xzf cmake-3.5.2.tar.gz
-    cd cmake-3.5.2
-    ./configure --prefix=/opt/cmake
-    make
-    sudo make install
-    export PATH=/opt/cmake/bin:$PATH
-    cd ..
-    ```
-    Upgrade `curl` to version 7.37.  This is required to build `swift-foundation` and `swiftpm`:
-    ```
-    git clone https://github.com/curl/curl.git
-    cd curl
-    git checkout curl-7_37_0
-    ./buildconf
-    ./configure --prefix=/opt/curl
-    make
-    sudo make install
-    cd ..
-
-    export PATH=/opt/curl/bin:$PATH
-    export LD_LIBRARY_PATH=/opt/curl/lib:$LD_LIBRARY_PATH
-    export CPATH=/opt/curl/include:$CPATH
-
-    wget http://repos.opensuse.org/repositories/server:/mail/CentOS_6/src/libbsd-0.7.0-2.1.src.rpm
-    rpmbuild --rebuild libbsd-0.7.0-2.1.src.rpm
-    cd $HOME/rpmbuild/RPMS/s390x/
-    sudo rpm -i libbsd0-0.7.0-2.1.s390x.rpm \
-                libbsd-devel-0.7.0-2.1.s390x.rpm
-    cd $HOME
-    ```
-    Due to a bug in `glibc-headers` (https://bugzilla.redhat.com/show_bug.cgi?id=1009623), edit `/usr/include/unistd.h` as follows:
-
-    ```
-    sudo sed -i -e 's/\*__block/\*__libc_block/g' /usr/include/unistd.h
-    ```
-
-    **_Note:_** The link to wget is tested at the time when this recipe is verified.  If the above link does not work, try to search for a similar source rpm.
 
 ### Step 2: Install Blocks runtime library:
    ```
@@ -153,22 +87,6 @@ LLVM 3.9 or above is needed for building Swift and its components.
     cd ../..
     ```
 
-  * For RHEL 7.1, 7.2, 7.3, 7.4
-    ```
-    cd ..
-    mkdir build
-
-    cd build
-    cmake -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_INSTALL_PREFIX=/opt/llvm \
-            ../llvm
-
-    make -j4
-    make check   # optional
-    make install # or "sudo make install"
-    cd ../..
-    ```
-
 3. Add the new LLVM installation to the PATH variable
 
         export PATH=/opt/llvm/bin:$PATH
@@ -210,38 +128,6 @@ LLVM 3.9 or above is needed for building Swift and its components.
     - Replace the -r option with -d to get a debug build.
 
     - Replace the -r option with -R to get a release build (no debugging symbols and no assert).
-
-**_Additional Notes for RHEL 7.1, 7.2, 7.3:_**
-
-Currently, the build will stop during the installation phase due to a known issue in LLDB's CMake files.
-
-This is a LLDB bug (https://llvm.org/bugs/show_bug.cgi?id=23785), preventing the installation of REPL/LLDB on RHEL:
-
-        CMake Error at scripts/cmake_install.cmake:36 (file):
-          file INSTALL cannot find
-          "/localbox/bryanpkc/swift/build/Ninja-RelWithDebInfoAssert/lldb-linux-s390x/lib/python2.7".
-        Call Stack (most recent call first):
-          cmake_install.cmake:42 (include)
-
-According to SR-39 (https://bugs.swift.org/browse/SR-39), this can be worked around by adjusting the generated Ninja scripts to use lib64/python2.7 instead of lib/python2.7. Two files need to be changed:
-
-1. Replace all occurrences of `/lib` with `/lib64` in `build/Ninja-RelWithDebInfoAssert/lldb-linux-s390x/scripts/cmake_install.cmake`
-
-        vim [Swift_source_root]/build/Ninja-RelWithDebInfoAssert/lldb-linux-s390x/scripts/cmake_install.cmake
-
-        (in vim)
-        :%s#/lib#/lib64#g
-
-2. Replace all occurrences of `lib/python2.7` with `lib64/python2.7` in `build/Ninja-RelWithDebInfoAssert/lldb-linux-s390x/scripts/Python/modules/readline/cmake_install.cmake`
-
-        vim [Swift_source_root]/build/Ninja-RelWithDebInfoAssert/lldb-linux-s390x/scripts/Python/modules/readline/cmake_install.cmake
-
-        (in vim)
-        :%s#/lib/python2.7#/lib64/python2.7#g
-
-After editing the cmake_install.cmake files as described, the (incremental, i.e. no -c) build-script command can be re-issued and it will pick from where it left off and finish the installation. The corrected files will continue to work for future incremental builds unless the build is reconfigured with CMake.
-
-
 
 ## Using Swift
 
@@ -298,4 +184,3 @@ To run tests in Foundation and Swift Package Manager
 
 
 There are a small number of test failures which are currently being investigated.  The unit test success rate is at 99.7% and validation test success rate is at 99.8%.  The success rates in Foundation and Swift Package Manager are 99.9% and 100% respectively.
-
