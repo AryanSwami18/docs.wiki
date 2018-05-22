@@ -1,14 +1,13 @@
 # Building Elasticsearch
 
-Below versions of Elasticsearch are available in respective distributions at the time of this recipe creation:
+Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
 * Ubuntu 16.04 has `1.7.3`
-* Ubuntu 17.10 has `1.7.5`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 6.2.2 on Linux on IBM Z for following distributions:
-* RHEL (7.3, 7.4)
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 6.2.4 on Linux on IBM Z for following distributions:
+* RHEL (7.3, 7.4, 7.5)
 * SLES (12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +16,7 @@ _**General Notes**_
 ## Step 1: Building and installing Elasticsearch
 #### 1.1) Install Build Dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
   ```bash
   sudo yum install unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo ant ant-junit.noarch hostname
@@ -27,11 +26,11 @@ _**General Notes**_
 * SLES (12 SP2, 12 SP3)
    
   ```bash
-  sudo zypper install tar wget unzip curl which git tar words gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
+  sudo zypper install tar wget unzip curl which git words gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
   ```
 
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
  
   ```bash  
   sudo apt-get update
@@ -58,7 +57,21 @@ export PATH=$ANT_HOME/bin:$PATH                    #  for SLES
 cd /<source_root>/
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v6.2.2
+git checkout v6.2.4
+```
+
+_**Note:** Apply below patch to resolve warning java.lang.UnsupportedOperationException: seccomp unavailable: 's390x' architecture unsupported._
+```diff
+diff a/server/src/main/java/org/elasticsearch/bootstrap/SystemCallFilter.java b/server/src/main/java/org/elasticsearch/bootstrap/SystemCallFilter.java
+--- a/server/src/main/java/org/elasticsearch/bootstrap/SystemCallFilter.java 
++++ b/server/src/main/java/org/elasticsearch/bootstrap/SystemCallFilter.java  
+@@ -242,6 +242,7 @@
+         Map<String,Arch> m = new HashMap<>();
+         m.put("amd64", new Arch(0xC000003E, 0x3FFFFFFF, 57, 58, 59, 322, 317));
+         m.put("aarch64",  new Arch(0xC00000B7, 0xFFFFFFFF, 1079, 1071, 221, 281, 277));
++        m.put("s390x", new Arch(0x80000016, 0xFFFFFFFF, 1, 190, 11, 354, 348));
+         ARCHITECTURES = Collections.unmodifiableMap(m);
+     } 
 ```
 	
 #### 1.5) Build the package
@@ -101,8 +114,8 @@ _**Note:** To execute tests with with `JDK8`, Install `OpenJDK8` & set `RUNTIME_
 
 ```bash
 cd /<source_root>/elasticsearch
-sudo tar -C /usr/share/ -xf  distribution/tar/build/distributions/elasticsearch-6.2.2-SNAPSHOT.tar.gz
-sudo mv /usr/share/elasticsearch-6.2.2-SNAPSHOT /usr/share/elasticsearch
+sudo tar -C /usr/share/ -xf  distribution/tar/build/distributions/elasticsearch-6.2.4-SNAPSHOT.tar.gz
+sudo mv /usr/share/elasticsearch-6.2.4-SNAPSHOT /usr/share/elasticsearch
 sudo /usr/sbin/groupadd [username]                                # If group is not already created
 sudo chown [username]:[username] -R /usr/share/elasticsearch
 /usr/share/elasticsearch/bin/elasticsearch --version 
@@ -119,33 +132,33 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
 
 #### 4.1) Install dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
-  ```bash
+```bash
   sudo yum install -y python-setuptools  
   sudo easy_install pip  
-  ```
+```
  
   
 * SLES (12 SP2, 12 SP3)
    
-  ```bash
+```bash
   sudo zypper install -y python-pip python-devel  
-  ```
+```
 
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
  
-  ```bash  
+```bash  
   sudo apt-get update
   sudo apt-get install -y python-pip 
-  ```
+```
 
 #### 4.2) Install Elasticsearch Curator  
 
-  ```bash  
+```bash  
   sudo pip install elasticsearch-curator
-  ```
+```
 
 
 ## References:
