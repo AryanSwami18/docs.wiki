@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build HBase version 1.2.6 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.1, 7.2, 7.3)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+* RHEL (6.9, 7.3)
+* SLES (11 SP4, 12 SP2)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +25,7 @@ _**General Notes:**_
     ```bash
     sudo yum install -y git wget tar make gcc java-1.8.0-ibm java-1.8.0-ibm-devel ant ant-junit.s390x ant-nodeps.s390x
     ```
-* RHEL (7.1, 7.2, 7.3)
+* RHEL 7.3
   * With IBM SDK
     ```bash
     sudo yum install -y git wget tar make gcc maven java-1.8.0-ibm java-1.8.0-ibm-devel ant ant-junit.noarch
@@ -36,7 +36,7 @@ _**General Notes:**_
     sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant ant-junit.noarch
     ```
 
-* SLES (11 SP4, 12)
+* SLES 11 SP4
   * With IBM SDK
     ```bash
     sudo zypper install git wget tar make gcc ant ant-junit ant-nodeps awk net-tools wget-openssl1 curl-openssl1
@@ -44,7 +44,7 @@ _**General Notes:**_
 
     Download [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/sdk8/) binary and follow the instructions mentioned in the link.  
 
-* SLES (12 SP1, 12 SP2)
+* SLES 12 SP2
   * With IBM SDK
     ```bash
     sudo zypper install git wget tar make gcc java-1_8_0-ibm java-1_8_0-ibm-devel ant ant-junit ant-nodeps net-tools
@@ -55,7 +55,7 @@ _**General Notes:**_
     sudo zypper install git wget tar make gcc java-1_8_0-openjdk java-1_8_0-openjdk-devel ant ant-junit ant-nodeps net-tools
     ```
 
-* Ubuntu (16.04, 16.10, 17.04)	
+* Ubuntu (16.04, 18.04)	
   * With IBM SDK   
     ```bash
     sudo apt-get update
@@ -95,14 +95,20 @@ _**General Notes:**_
   cd hbase
   git checkout rel/1.2.6
   ```
+  
+#### 1.5) Apply patch (Ubuntu 18.04 only)
+  ```bash
+  wget https://issues.apache.org/jira/secure/attachment/12899868/HBASE-19188.branch-1.2.002.patch
+  patch -p1 -i HBASE-19188.branch-1.2.002.patch
+  ```
 
-#### 1.5) Build HBase
+#### 1.6) Build HBase
 
   ```bash
   mvn package -DskipTests
   ```
 
-#### 1.6) Run test cases(Optional)  
+#### 1.7) Run test cases(Optional)  
 
   ```bash
   mvn test -fn
