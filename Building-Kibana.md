@@ -72,7 +72,7 @@ mv node-v6.6.0-linux-s390x nodejs
 
 #### 4. Install Node.js (RHEL 7.3, 7.4, 7.5, Ubuntu 16.04, 18.04 and SLES 12 SP2, 12 SP3)
 
-Download Node.js Version `6.12.2` from [here](https://nodejs.org/dist/v8.9.4/), follow the instruction to download Node.js and run the following commands.
+Download Node.js Version `8.9.4` from [here](https://nodejs.org/dist/v8.9.4/), follow the instruction to download Node.js and run the following commands.
 
 ```bash
 cd /<source_root>/
