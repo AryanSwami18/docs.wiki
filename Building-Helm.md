@@ -6,10 +6,6 @@ The instructions provided below specify the steps to build Helm version 2.8.2 on
 * SLES (12 SP2, 12 SP3)
 * Ubuntu (16.04 , 17.10, 18.04)
 
-### Prerequisites
-  * Go (Only for RHEL & SLES)
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go). 
-
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
 
@@ -19,19 +15,27 @@ _**General Notes:**_
 
 * RHEL (7.3, 7.4)
 
-        sudo yum install -y git make mercurial wget       
+        sudo yum install -y git make mercurial wget tar      
 
 * SLES (12 SP2, 12 SP3)
 
-        sudo zypper install -y git make mercurial wget 
+        sudo zypper install -y git make mercurial wget tar
 
 * Ubuntu (16.04, 17.10, 18.04)
     
         sudo apt-get update
         sudo apt-get install -y git make mercurial wget golang-1.9
 
+#### Step 2: Install GO 1.9+ (For RHEL/SLES only)
 
-#### Step 2: Build and install Helm
+        cd /<source_root>/		
+        wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
+        chmod ugo+r go1.9.2.linux-s390x.tar.gz
+        sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
+        export PATH=$PATH:/usr/local/go/bin
+        go version
+
+#### Step 3: Build and install Helm
 
  * Setup Environment variable and source folder to build the package
 
