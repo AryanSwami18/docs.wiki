@@ -2,11 +2,11 @@
 
 [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) is an open source quality management platform, dedicated to continuously analyse and measure technical quality, from project portfolio to method.
 
-The instructions provided below specify the steps to run SonarQube 7.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run SonarQube 7.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4)
 * SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 *  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -48,7 +48,7 @@ _**General Notes:**_
 
        *  Download and Install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/installation.html?variant=openjdk9#s390x_linux)
 
-*	Ubuntu 16.04, 17.10, 18.04
+*	Ubuntu 16.04, 18.04
 
     With IBM SDK:
 
@@ -69,12 +69,12 @@ _**General Notes:**_
 
        *  Download and Install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/installation.html?variant=openjdk9#s390x_linux)
 
-### Step 2: Download and extract SonarQube 7.0 and sonar-scanner-cli 3.0.3
+### Step 2: Download and extract SonarQube 7.1 and sonar-scanner-cli 3.0.3
 
   ```bash
 	cd /<source_root>/
-	wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-7.0.zip
-	unzip sonarqube-7.0.zip
+	wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-7.1.zip
+	unzip sonarqube-7.1.zip
 	wget https://sonarsource.bintray.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.0.3.778-linux.zip
 	unzip sonar-scanner-cli-3.0.3.778-linux.zip
   ```
@@ -82,8 +82,8 @@ _**General Notes:**_
 ### Step 3: Running SonarQube
 
   ```bash
-	cd /<source_root>/sonarqube-7.0/lib/
-	java -jar sonar-application-7.0.jar
+	cd /<source_root>/sonarqube-7.1/lib/
+	java -jar sonar-application-7.1.jar
   ```
 
 ### Step 4: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
