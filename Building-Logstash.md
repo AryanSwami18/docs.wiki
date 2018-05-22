@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build Apache Logstash v6.2.
 
 * RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,6 +33,12 @@ _**General Notes:**_
 	```
 	sudo yum install -y java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant wget unzip make gcc tar
 	```
+	
+	With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+    ```bash
+    sudo yum install ant wget unzip make gcc tar 
+    ```
+    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
  *	SLES 11 SP4  
 	```
@@ -55,8 +61,14 @@ _**General Notes:**_
 	```
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget unzip make gcc tar
 	```
+	
+	With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+    ```bash
+    sudo zypper install ant wget unzip make gcc tar
+    ```
+    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
- *  Ubuntu (16.04, 17.10, 18.04)
+ *  Ubuntu (16.04, 18.04)
 
 	With IBM SDK:
 	```			
@@ -68,6 +80,13 @@ _**General Notes:**_
 	```		
 	sudo apt-get install -y ant make wget unzip tar gcc openjdk-8-jdk
 	```
+	
+	With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install ant make wget unzip tar gcc
+    ```
+    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 	
  * Install other dependency for RHEL 6.9 and SLES 11 SP4 i.e. **Ant**:
     ```bash
@@ -109,6 +128,8 @@ _**General Notes:**_
 cd /<source_root>/logstash-6.2.4
 bin/logstash -V
 ```
+
+_**NOTE :**_ AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)  yields better performance as compare to OpenJDK 8.
 
 ## References:
 
