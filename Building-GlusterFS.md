@@ -2,13 +2,12 @@
 
 Below versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 - `3.7.6`
-* Ubuntu 17.10 - `3.11.2`
 * Ubuntu 18.04 - `3.11.2`
 
 The instructions provided below specify the steps to build GlusterFS 3.12.3 on Linux on IBM Z for following distributions:
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 * SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
 * _When following the steps below please use a super user unless otherwise specified_
@@ -18,7 +17,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
 
 ### Step 1: Install the dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```bash
   yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc libibverbs-devel librdmacm-devel readline-devel lvm2-devel glib2-devel fuse-devel bc
   ```
@@ -27,7 +26,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   ```bash
   zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel libxml2-devel sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools
   ```
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04)
   ```bash
   apt-get update
   apt-get install make automake autoconf libtool flex bison pkg-config libssl-dev libxml2-dev python-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev wget tar dbench git xfsprogs attr nfs-common yajl-tools sqlite3 libxml2-utils thin-provisioning-tools bc
@@ -82,6 +81,19 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   cp /usr/local/include/urcu/rculist.h contrib/userspace-rcu/rculist-extra.h
   ```
   
+* Make Changes to the file `xlators/performance/io-threads/src/io-threads.h` (**Only for Ubuntu & SLES**)
+  ```diff
+  @@ -37,7 +37,7 @@ struct iot_conf;
+  #define IOT_MAX_THREADS         64
+
+
+  -#define IOT_THREAD_STACK_SIZE   ((size_t)(256*1024))
+  +#define IOT_THREAD_STACK_SIZE   ((size_t)(512*1024))
+
+
+  typedef enum {
+  ```
+
 * Build and install
   ```bash
   make
@@ -214,7 +226,6 @@ _**Note:**_
 * _If  any of the tests fail with error volume create: patchy: failed: Host <hostname> is not in 'Peer in Cluster' state,_
   _make changes to file /etc/hosts by copying the host details entry that is present in the beginning to the section IPv6 capable hosts and_
   _replace 0.0.0.0 with the IP address of the host. It should be similar to : 0.0.0.0 <hostname>.xyz.com hostname_
-* _Weighted-rebalance.t test case failure is seen on Ubuntu/SLES distributions. The test passes if the number of files to be rebalanced `NFILES` in the test, is changed from 1000 to <=700_
 * _If you want to use the kernel NFS server or client on a Gluster storage server, make sure to disable the Gluster NFS server:_
   ```bash
   gluster volume set <VOLUME> nfs.disable true
