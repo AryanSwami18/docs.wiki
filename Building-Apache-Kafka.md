@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build Apache Kafka 1.0.0 on
 
 *	RHEL (6.9, 7.3, 7.4)  
 *	SLES (11 SP4, 12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.10) 
+*	Ubuntu (16.04, 18.04) 
 
 
 _**General Notes:**_  
@@ -61,7 +61,7 @@ _**General Notes:**_
          sudo zypper install git wget unzip java-1_8_0-openjdk-devel
       
 
-  * Ubuntu (16.04, 17.10)
+  * Ubuntu (16.04, 18.04)
     
      With IBM SDK
 	
@@ -224,7 +224,7 @@ This step is requires only for testing purpose.
   sudo zypper install -y snappy-devel libzip2 bzip2 curl gcc-c++ make which
   ```
 
-  * Ubuntu (16.04, 17.10)
+  * Ubuntu (16.04, 18.04)
   ```bash
   sudo apt-get install -y libsnappy-dev libbz2-dev curl gcc g++ make
   ```
@@ -337,7 +337,9 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
   bin/kafka-server-start.sh -daemon config/server.properties
   ```
 		
-_**Note:** Both servers should start in the background, check the logs in `/<source_root>/kafka/logs/` for more information._
+_**Note:** Both servers should start in the background, check the logs in `/<source_root>/kafka/logs/` for more information._   
+ 
+_**Note:** Apache Kafka server fails to start with IBM JAVA. More details available at [KAFKA-6918](https://issues.apache.org/jira/browse/KAFKA-6918)_
 		
 #### 4.3) Now create and list a simple test topic and messages file
 
