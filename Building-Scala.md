@@ -3,14 +3,13 @@
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.11.6`
-*    Ubuntu 17.10 has `2.11.8`
 *    Ubuntu 18.04 has `2.11.12`
 
 The instructions provided below specify the steps to build Scala version 2.12.4 on Linux on IBM Z Systems for following distributions:
 
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10, 18.04) 
+* Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
 
@@ -40,7 +39,7 @@ _**General Notes:**_
         ```shell  
         sudo yum install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotsopt or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
 
   * RHEL (7.3, 7.4) 
 
@@ -61,7 +60,7 @@ _**General Notes:**_
         ```shell  
         sudo yum install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotsopt or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
 
   * SLES 11 SP4 
 
@@ -76,7 +75,7 @@ _**General Notes:**_
         ```shell  
         sudo zypper install -y wget tar wget-openssl1
         ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotsopt or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
   
   * SLES (12 SP2, 12 SP3) 
 
@@ -97,9 +96,9 @@ _**General Notes:**_
         ```shell  
         sudo zypper install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotsopt or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
  
-  * Ubuntu (16.04, 17.10, 18.04)
+  * Ubuntu (16.04, 18.04)
 
     * With IBM SDK: 
 
@@ -121,7 +120,7 @@ _**General Notes:**_
         sudo apt-get update
         sudo apt-get install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotsopt or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
 
 #### 1.2) Set Environment Variables
       
