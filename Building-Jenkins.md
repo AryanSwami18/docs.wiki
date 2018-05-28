@@ -1,12 +1,12 @@
 # Building Jenkins
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
-* Ubuntu (16.04, 17.04, 17.10) have `2.89.2`
+* Ubuntu (16.04, 18.04) have `2.107.3`
 
-The instructions provided below specify the steps to build/install Jenkins version 2.89.2 on Linux on IBM Z for
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.04, 17.10)
+The instructions provided below specify the steps to build/install Jenkins version 2.107.3 on Linux on IBM Z for
+* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (11 SP4, 12 SP2, 12 SP3)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -22,7 +22,7 @@ _**General Notes:**_
 		sudo yum install -y git java-1.8.0-ibm java-1.8.0-ibm-devel tar wget 
 		```
 	
-*	RHEL (7.1, 7.2, 7.3, 7.4)
+*	RHEL (7.3, 7.4, 7.5)
 	
 	* With IBM SDK 
 		```
@@ -33,6 +33,14 @@ _**General Notes:**_
 		```
 		sudo yum install -y git java-1.8.0-openjdk-devel tar wget 
 		```
+		
+	* With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) 
+		```
+		sudo yum install -y git tar wget curl 
+		```
+		
+		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+		
 *	SLES 11 SP4
 	
 	* With IBM SDK 
@@ -45,17 +53,8 @@ _**General Notes:**_
         
         * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
-*	SLES 12
 	
-	* With IBM SDK 
-		``` 
-		sudo zypper install -y tar wget git-core awk dejavu-fonts 
-
-		```	
-
-        * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
-	
-*	SLES (12 SP1, 12 SP2, 12 SP3)
+*	SLES (12 SP2, 12 SP3)
 	
 	* With IBM SDK 
 	
@@ -68,8 +67,15 @@ _**General Notes:**_
 		```
 		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget git-core awk wget tar dejavu-fonts 
 		```
+		
+	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	
+		```
+		sudo zypper install -y curl tar wget git-core awk wget tar dejavu-fonts 
+		```	
+		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
-*	Ubuntu (16.04, 17.04, 17.10)
+*	Ubuntu (16.04, 18.04)
 	
 	```
     sudo apt-get update && sudo apt-get install -y wget texinfo make autoconf ant openjdk-8-jdk git libtool autogen zip
@@ -136,14 +142,17 @@ Install Jenkins and update JNA library for s390x. Also update the Manifest file 
 Modify the META-INF/MANIFEST.MF and remove all the lines after the Main class. 
 Contents of the MANIFEST.MF should look like below after deletion of the JAR signature data
 
-	Manifest-Version: 1.0
-	Hudson-Version: 1.395
-	Implementation-Version: 2.89.2
-	Built-By: kohsuke
-	Jenkins-Version: 2.89.2
-	Created-By: Apache Maven 3.3.9
-	Build-Jdk: 1.8.0_144
-	Main-Class: Main
+	  Manifest-Version: 1.0
+      Hudson-Version: 1.395
+      Remoting-Minimum-Supported-Version: 2.60
+      Implementation-Version: 2.107.3
+      Built-By: kohsuke
+      Remoting-Embedded-Version: 3.17
+      Jenkins-Version: 2.107.3
+      Created-By: Apache Maven 3.5.3
+      Build-Jdk: 1.8.0_144
+	  Main-Class: Main
+
 
 Update the MANIFEST.MF in the jenkins.war
 	
@@ -164,7 +173,7 @@ Update the MANIFEST.MF in the jenkins.war
 	cd /<source_root>/
 	git clone git://github.com/jenkinsci/jenkins.git
 	cd /<source_root>/jenkins
-	git checkout jenkins-2.89.2
+	git checkout jenkins-2.107.3
 	
 ##### 2.2.2) Build the gulp and node modules
 	
@@ -182,15 +191,15 @@ Update the MANIFEST.MF in the jenkins.war
  * Edit `/<source_root>/jenkins/war/pom.xml`
 
 ```diff
-@@ -561,6 +561,7 @@ THE SOFTWARE.
+@@ -562,6 +562,7 @@ THE SOFTWARE.
+         Hopefully we can push these profiles down into a parent pom.
          See https://github.com/tfennelly/jenkins-js-builder#maven-integration
      -->
-
-+    <!--
++<!--
+ 
      <profile>
        <id>gulp-execution</id>
-       <activation>
-@@ -585,7 +586,6 @@ THE SOFTWARE.
+@@ -587,7 +588,6 @@ THE SOFTWARE.
                        <version>3.1.0</version>
                      </requireMavenVersion>
                      <requireJavaVersion>
@@ -198,15 +207,15 @@ Update the MANIFEST.MF in the jenkins.war
                        <version>[1.8.0-101,]</version>
                      </requireJavaVersion>
                    </rules>
-@@ -609,7 +609,6 @@ THE SOFTWARE.
+@@ -611,7 +611,6 @@ THE SOFTWARE.
                    <nodeVersion>v${node.version}</nodeVersion>
                    <yarnVersion>v${yarn.version}</yarnVersion>
                    <nodeDownloadRoot>https://repo.jenkins-ci.org/nodejs-dist/</nodeDownloadRoot>
 -                  <!-- tried to create a mirror for yarnDownloadRoot but it did not work -->
                  </configuration>
                </execution>
-
-@@ -620,9 +619,6 @@ THE SOFTWARE.
+ 
+@@ -622,9 +621,6 @@ THE SOFTWARE.
                    <goal>yarn</goal>
                  </goals>
                  <configuration>
@@ -215,15 +224,15 @@ Update the MANIFEST.MF in the jenkins.war
 -                  <arguments>--mutex network</arguments>
                  </configuration>
                </execution>
-
-@@ -686,5 +682,6 @@ THE SOFTWARE.
+ 
+@@ -688,5 +684,6 @@ THE SOFTWARE.
          </plugins>
        </build>
      </profile>
 +-->
    </profiles>
  </project>
-
+ 
 ```
 	
 Build the source and update the war file with the JNA  for s390x. 
