@@ -101,7 +101,8 @@ cp conf/zoo_sample.cfg conf/zoo.cfg
 sudo env PATH=$PATH ./bin/zkServer.sh start
 ```
 
-#### 3.2) Start Marathon master
+#### 3.2) Start Marathon master  
+_**Note:** Make sure `/usr/local/bin` is available in `PATH` environment variable._  
 
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
