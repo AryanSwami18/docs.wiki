@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build WildFly version 12.0 on Linux on IBM Z for following distributions:
 *	RHEL (7.3, 7.4)  
-*	Ubuntu (16.04, 17.10, 18.04)  
+*	Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,10 +27,10 @@ _**General Notes:**_
     ```shell  
     sudo yum install git wget tar
     ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
+      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
 
   
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
  
   * With IBM SDK
     ```bash
@@ -51,7 +51,7 @@ _**General Notes:**_
     sudo apt-get update
     sudo apt-get install git wget tar maven
     ```
-    * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
+    * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html). 
 	
 #### 1.2) Install Maven 
 ```bash
@@ -101,7 +101,7 @@ Since WildFly server cannot be directly accessed with the default configuration,
   ```
 
 After starting WildFly, direct your Web browser to the WildFly Console at: `http://<HOST_IP>:8080`
-The Wildfly Console will mention "Welcome to WildFly 11",  even though the server has been started from wildfly-12.0.0.Final. This issue has been resolved in the master branch of this package.
+The Wildfly Console will mention "Welcome to WildFly 11",  even though the server has been started from wildfly-12.0.0.Final. This issue has been resolved in the master branch of this package, hence can be ignored.
 
 ## References:
 https://wildfly.org
