@@ -4,7 +4,7 @@
 
 The instructions provided below specify the steps to run SonarQube 7.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 * SLES (12 SP2, 12 SP3)
 * Ubuntu (16.04, 18.04)
 
@@ -15,7 +15,7 @@ _**General Notes:**_
 
 ### Step 1: Building and Installing SonarQube
 
-*	RHEL 7.3, 7.4
+*	RHEL 7.3, 7.4, 7.5
 
     With IBM SDK:
 
@@ -29,7 +29,7 @@ _**General Notes:**_
 
 	    sudo yum install -y wget git unzip which tar
 
-       *  Download and Install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/installation.html?variant=openjdk9#s390x_linux)
+       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html)
 
 
  *	SLES 12 SP2, 12 SP3
@@ -46,7 +46,7 @@ _**General Notes:**_
 
         sudo zypper install -y perl git wget unzip tar which
 
-       *  Download and Install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/installation.html?variant=openjdk9#s390x_linux)
+       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html)
 
 *	Ubuntu 16.04, 18.04
 
@@ -67,7 +67,7 @@ _**General Notes:**_
         sudo apt-get update
         sudo apt-get install -y wget git unzip tar
 
-       *  Download and Install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/installation.html?variant=openjdk9#s390x_linux)
+       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html)
 
 ### Step 2: Download and extract SonarQube 7.1 and sonar-scanner-cli 3.0.3
 
