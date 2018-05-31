@@ -25,7 +25,7 @@ _**General Notes:**_
      ```shell  
      sudo yum install -y wget tar
      ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html). 
 
 *  SLES 11 SP4
    
@@ -40,7 +40,7 @@ _**General Notes:**_
      ```shell  
      sudo zypper install -y wget tar awk wget-openssl1 curl-openssl1
      ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
 *  SLES (12 SP2, 12 SP3)
    
@@ -54,7 +54,7 @@ _**General Notes:**_
      ```shell  
      sudo zypper install -y wget tar awk
      ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html). 
 	
 * Ubuntu (16.04, 17.10, 18.04)
    * With IBM SDK    
@@ -70,7 +70,7 @@ _**General Notes:**_
      sudo apt-get update
      sudo apt-get install -y wget tar 
      ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux). 
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html). 
 
 ## Step 2: Set Environment variables
 
