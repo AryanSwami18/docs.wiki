@@ -3,12 +3,11 @@
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `3.2.3`
-* Ubuntu 17.10 has `3.4.2`
 
 The instructions provided below specify the steps to build R version 3.4.3 on Linux on IBM Z for following distributions:
 *	RHEL (6.9, 7.3, 7.4)
 *	SLES (11 SP4, 12 SP2, 12 SP3)
-*	Ubuntu (16.04, 17.10, 18.04)
+*	Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -31,7 +30,7 @@ _**General Notes:**_
         ```shell  
         sudo yum install wget tar make rpm-build help2man git ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel  xdg-utils pango-devel tcl-devel tk-devel  texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch 
         ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
 
   * RHEL (7.3, 7.4)  
@@ -53,7 +52,7 @@ _**General Notes:**_
         ```shell  
         sudo yum install wget tar make rpm-build help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel
         ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
   * SLES 11 SP4
 
@@ -77,24 +76,8 @@ _**General Notes:**_
       sudo mkdir -p $HOME/packages/lib
       sudo cp /usr/lib64/gcc/s390x-suse-linux/4.5/libgfortran* $HOME/packages/lib/ 
       ````
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
- * SLES 12 
-
-    * With IBM JDK:
-
-      ```shell
-      sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo 
-      ```
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
-
-
-    * With AdoptOpenJDK 9: 
-
-        ```shell  
-        sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo  
-        ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
 
   * SLES (12 SP2, 12 SP3)  
 
@@ -115,9 +98,9 @@ _**General Notes:**_
       ```shell  
       sudo zypper install wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo  
       ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
-  * Ubuntu (16.04, 17.10, 18.04)  
+  * Ubuntu (16.04, 18.04)  
 
     * With IBM JDK:
 
@@ -139,7 +122,7 @@ _**General Notes:**_
         sudo apt-get update
         sudo apt-get install wget tar gcc g++ ratfor gfortran-4.8 libx11-dev make r-base libcurl4-openssl-dev locales
         ```
-      * Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux).
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
 #### 1.2) Set Environment Variables
       
@@ -254,7 +237,7 @@ _**General Notes:**_
 	make check
 	```
 	
-  * For Ubuntu (16.04, 17.10, 18.04)
+  * For Ubuntu (16.04, 18.04)
     ```bash
     sudo locale-gen "en_US.UTF-8"
     sudo locale-gen "en_GB.UTF-8"
