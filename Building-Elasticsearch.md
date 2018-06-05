@@ -38,7 +38,7 @@ _**General Notes**_
   ```
 
   
-#### 1.2) Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9#s390x_linux)
+#### 1.2) Download and install AdoptOpenJDK 9 from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk9)
 
 #### 1.3) Set the environment variable 
 ```bash
