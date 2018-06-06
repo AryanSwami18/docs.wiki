@@ -2,18 +2,16 @@
 
 Below versions of MariaDB are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL   (7.3, 7.4)					has `5.5.56`
-*    SLES   (12 SP2)					has `10.0.28`
-*    SLES   (12 SP3)        			has `10.0.31`
-*    Ubuntu (16.04)         			has `10.0.31`
-*    Ubuntu (17.10)   					has `10.1.25`
+*    RHEL   (7.3, 7.4)					have `5.5.56`
+*    SLES   (12 SP2, 12 SP3)			have `10.0.34`
+*    Ubuntu (16.04)         			has `10.0.34`
 *    Ubuntu (18.04)   					has `10.1.29`
 
 
 The instructions provided below specify the steps to build MariaDB v10.2.14 on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.3, 7.4)
 * SLES (11 SP4, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -45,7 +43,7 @@ _**General Notes:**_
     sudo zypper install -y git wget tar cmake gcc gcc-c++ make ncurses-devel boost-devel check-devel libopenssl-devel bison scons glibc-locale gawk net-tools
     ```
 
-*   Ubuntu (16.04, 17.10)
+*   Ubuntu (16.04)
 
       _**Note:** Add following repos in `/etc/apt/sources.list` file and upgrade the system, if any of the mentioned
       package on Ubuntu is missing._ 
@@ -125,23 +123,14 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.14` to extract t
    ```
 
 **3.4** Build and install
- *  RHEL (6.9, 7.3, 7.4) & SLES (11 SP4, 12 SP2, 12 SP3)
-    ```
-    cd /<source_root>/server-mariadb-10.2.14
-    BUILD/autorun.sh 
-    ./configure 
-    make 
-    sudo make install 
-    ```
 
- *  Ubuntu (16.04, 17.10, 18.04)
-    ```
-    cd /<source_root>/server-mariadb-10.2.14
-    BUILD/autorun.sh 
-    ./configure --WITH_SAFEMALLOC=ON --with-debug
-    make 
-    sudo make install 
-    ```
+   ```
+      cd /<source_root>/server-mariadb-10.2.14
+      BUILD/autorun.sh 
+      ./configure 
+      make 
+      sudo make install 
+   ```
         
 **3.5** Create a user and group with name mysql
    ```
@@ -206,7 +195,7 @@ To do so,enter the choice corresponding to `gcc-5` and `g++-5` at prompt
 _**Note**: On SLES 11 SP4 use '--no-check-certificate' in wget command_
 
    
-**4.3** Install the following dependencies required for galera (Only for **Ubuntu (16.04, 17.10, 18.04)**)
+**4.3** Install the following dependencies required for galera (Only for **Ubuntu (16.04, 18.04)**)
  *   Install makeinfo
 
      ```
