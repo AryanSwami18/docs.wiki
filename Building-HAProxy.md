@@ -6,14 +6,13 @@ Below versions of HAProxy are available in respective distributions at the time 
 * SLES 12 SP2 has `1.6.9`
 * SLES 12 SP3 has `1.6.11`
 * Ubuntu 16.04 has `1.6.3`
-* Ubuntu 17.10 has `1.7.9`
 * Ubuntu 18.04 has `1.8.4`
 
 
-The instructions provided below specify the steps to build HAProxy version 1.8.7 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4)
+The instructions provided below specify the steps to build HAProxy version 1.8.8 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,7 +20,7 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing HAProxy
 #### 1.1) Install the build dependencies
-* RHEL (6.9, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4, 7.5)
   ```bash
   sudo yum install wget tar make gcc unzip curl
   ```
@@ -31,7 +30,7 @@ _**General Notes:**_
   sudo zypper install -y tar make gcc curl wget unzip awk
   ```
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
   ```bash
   sudo apt-get update
   sudo apt-get install wget tar make gcc curl
@@ -40,46 +39,9 @@ _**General Notes:**_
 #### 1.2) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
-wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.7.tar.gz
-tar xzvf haproxy-1.8.7.tar.gz
-cd haproxy-1.8.7
-```
-
-Apply the below patch to file `/<source_root>/haproxy-1.8.7/src/queue.c':
-
-```diff
-diff --git a/src/queue.c b/src/queue.c
-index 7cad813b..1c730c75 100644
---- a/src/queue.c
-+++ b/src/queue.c
-@@ -181,7 +181,7 @@ void process_srv_queue(struct server *s)
- 	HA_SPIN_UNLOCK(PROXY_LOCK,  &p->lock);
- 
- 	if (remote)
--		thread_want_sync();
-+		THREAD_WANT_SYNC();
- }
- 
- /* Adds the stream <strm> to the pending connection list of server <strm>->srv
-@@ -269,8 +269,7 @@ int pendconn_redistribute(struct server *s)
- 	HA_SPIN_UNLOCK(SERVER_LOCK, &s->lock);
- 
- 	if (remote)
--		thread_want_sync();
--
-+		THREAD_WANT_SYNC();
- 	return xferred;
- }
- 
-@@ -308,8 +307,7 @@ int pendconn_grab_from_px(struct server *s)
- 	HA_SPIN_UNLOCK(PROXY_LOCK, &s->proxy->lock);
- 
- 	if (remote)
--		thread_want_sync();
--
-+		THREAD_WANT_SYNC();
- 	return xferred;
- }
+wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.8.tar.gz
+tar xzvf haproxy-1.8.8.tar.gz
+cd haproxy-1.8.8
 ```
 
 #### 1.3) Build and install HAProxy 
@@ -116,10 +78,11 @@ serve('0.0.0.0', 9000);
 serve('0.0.0.0', 9001);
 serve('0.0.0.0', 9002);
 ```
-_**Note:** To install Node.js, click [here](https://developer.ibm.com/node/sdk/), for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
 
-_**Note:** Node.js requires GCC 4.8 or newer. RHEL 6.9 ships older versions of GCC, so it is necessary to build and install a newer GCC._
+_**Note:** For RHEL and SLES, download Node.js v6.12.2 from [here](https://nodejs.org/dist/v6.12.2/), for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
 
+_**Note:** For RHEL6.9, Node.js requires GCC 4.8 or newer. So it is necessary to build and install a newer GCC._
+	
 * Install GCC 4.8.2 (For RHEL 6.9)
  ```bash 
  cd /<source_root>/
