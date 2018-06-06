@@ -1,10 +1,10 @@
 # Building Beats
 
-The instructions provided below specify the steps to build Beats 6.2.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Beats 6.2.4 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 * SLES (12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 
@@ -16,7 +16,7 @@ _**General Notes:**_
 
 ### Step 1 : Install the Dependencies 
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
     ```
     sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel
@@ -49,7 +49,7 @@ _**General Notes:**_
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl 
     ```  
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
     ```
     sudo apt-get update
@@ -61,11 +61,20 @@ _**General Notes:**_
    ``` 
    sudo python -m easy_install pip
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
-   ```` 
+   ``` 
   
-* Go v1.9.2(For RHEL and SLES Only)
+* Install GO v1.9.2 (For RHEL/SLES)
 
-	Steps to install Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) 
+   ```
+   cd /<source_root>/
+   wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
+   chmod ugo+r go1.9.2.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.9.2.linux-s390x.tar.gz
+   export PATH=$PATH:/usr/local/go/bin
+   cd /usr/bin
+   sudo ln gcc s390x-linux-gnu-gcc
+   go version
+   ```	
 
 ### Step 2 : Get Beats source
 
@@ -104,7 +113,7 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v6.2.2
+    git checkout v6.2.4
   ```
 
 ### Step 3 : Compile, test and generate configuration files for Beats
@@ -233,7 +242,7 @@ _**Note:**_
   The above failures are also observed on Intel x86 and can be ignored.
 
 
-##### Step 3.5 : Revert to system python and check if yum is working (RHEL (7.1,7.2,7.3,7.4))
+##### Step 3.5 : Revert to system python and check if yum is working (RHEL (7.3,7.4,7.5))
 
  ```
 sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
@@ -271,4 +280,5 @@ _**Note:**_ Above command cannot be used for libbeat.
  
   
 ### Reference:
-https://github.com/elastic/beats/blob/v6.2.2/CONTRIBUTING.md
+https://github.com/elastic/beats/blob/v6.2.4/CONTRIBUTING.md
+https://www.elastic.co/guide/en/beats/auditbeat/6.2/running-on-docker.html
