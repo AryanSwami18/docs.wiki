@@ -3,14 +3,13 @@
 Below versions of Ruby on Rails are available in respective distributions at the time of creation of these build instructions:
 
   * Ubuntu 16.04 has `4.2.6-1`
-  * Ubuntu 17.10 has `4.2.9-2`
   * Ubuntu 18.04 has `4.2.10-0`
   
   
-The instructions provided below specify the steps to build Rails version 5.1.6 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4)
+The instructions provided below specify the steps to build Rails version 5.2.0 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)  
+* Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -18,12 +17,12 @@ _**General Notes:**_
 
 ## Step 1: Build Ruby
 #### 1.1) Build Ruby
- * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3)) 
+ * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (6.9, 7.3, 7.4, 7.5) and SLES (11 SP4, 12 SP2, 12 SP3)) 
 
 _**Note:** The available yum / zypper version of Ruby is too low level for the distros._
 #### 1.2) Correct the gem environment for a standard user
 
-  * RHEL (6.9, 7.3, 7.4) and  SLES (11 SP4, 12 SP2, 12 SP3)
+  * RHEL (6.9, 7.3, 7.4, 7.5) and  SLES (11 SP4, 12 SP2, 12 SP3)
 		
           export GEM_HOME=/home/<USER>/.gem/ruby
           export PATH=/home/<USER>/.gem/ruby/bin:$PATH
@@ -33,7 +32,7 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 ## Step 2: Installing Ruby on Rails
 #### 2.1) Add build dependencies
     
-   * RHEL (6.9, 7.3, 7.4)
+   * RHEL (6.9, 7.3, 7.4, 7.5)
 
           sudo yum install -y patch make gcc
     
@@ -41,7 +40,7 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 
           sudo zypper install -y patch make gcc
         
-   * Ubuntu (16.04, 17.10, 18.04)
+   * Ubuntu (16.04, 18.04)
  
           sudo apt-get update
 		  sudo apt-get install -y ruby ruby-dev patch make gcc zlib1g-dev
@@ -49,19 +48,19 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 
 #### 2.2) Install Ruby on Rails via gem
 
-   * RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3)
+   * RHEL (6.9, 7.3, 7.4, 7.5) and SLES (11 SP4, 12 SP2, 12 SP3)
       
-          gem install rails -v 5.1.6
+          gem install rails -v 5.2.0
           
-   * Ubuntu (16.04, 17.04, 18.04)
+   * Ubuntu (16.04, 18.04)
            
-          sudo gem install rails -v 5.1.6
+          sudo gem install rails -v 5.2.0
     
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
     
    * (Output)
       
-          5.1.6
+          5.2.0
      
 ## References:	 
 * http://rubyonrails.org/
