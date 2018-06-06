@@ -2,9 +2,9 @@
 
 Below versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 - `3.7.6`
-* Ubuntu 18.04 - `3.11.2`
+* Ubuntu 18.04 - `3.13.2`
 
-The instructions provided below specify the steps to build GlusterFS 3.12.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build GlusterFS 4.0.2 on Linux on IBM Z for following distributions:
 * RHEL (7.3, 7.4, 7.5)
 * SLES (12 SP2, 12 SP3)
 * Ubuntu (16.04, 18.04)
@@ -69,7 +69,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   cd /<source_root>/
   git clone https://github.com/gluster/glusterfs
   cd glusterfs
-  git checkout v3.12.3
+  git checkout v4.0.2
   ./autogen.sh
   ./configure --enable-gnfs			# for RHEL and Ubuntu
   ./configure --enable-gnfs --disable-events	# for SLES
@@ -81,7 +81,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
   cp /usr/local/include/urcu/rculist.h contrib/userspace-rcu/rculist-extra.h
   ```
   
-* Make Changes to the file `xlators/performance/io-threads/src/io-threads.h` (**Only for Ubuntu & SLES**)
+* Make Changes to the file `/<source_root>/glusterfs/xlators/performance/io-threads/src/io-threads.h` (**Only for Ubuntu & SLES**)
   ```diff
   @@ -37,7 +37,7 @@ struct iot_conf;
   #define IOT_MAX_THREADS         64
@@ -116,7 +116,7 @@ The instructions provided below specify the steps to build GlusterFS 3.12.3 on L
       ```
     * For RHEL 
       ```bash
-      yum install gettext libblkid-devel uuid-devel 
+      yum install gettext libblkid-devel uuid-devel
       ```
     * For SLES
       ```bash
@@ -226,10 +226,12 @@ _**Note:**_
 * _If  any of the tests fail with error volume create: patchy: failed: Host <hostname> is not in 'Peer in Cluster' state,_
   _make changes to file /etc/hosts by copying the host details entry that is present in the beginning to the section IPv6 capable hosts and_
   _replace 0.0.0.0 with the IP address of the host. It should be similar to : 0.0.0.0 <hostname>.xyz.com hostname_
+
 * _If you want to use the kernel NFS server or client on a Gluster storage server, make sure to disable the Gluster NFS server:_
   ```bash
   gluster volume set <VOLUME> nfs.disable true
   ```
+* _For geo-replication test case : Password-less SSH login has to be set up. Refer the `Setting Up the Environment for Geo-replication` in the [Documentation](https://docs.gluster.org/en/v3/Administrator%20Guide/Geo%20Replication/)_
 
 * _Additional information on GlusterFS test can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
 
