@@ -1,9 +1,9 @@
 ## Building Magento
 
-The instructions provided below specify the steps to build Magento 2.2.3 on on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.3, 7.4)
+The instructions provided below specify the steps to build Magento 2.2.4 on on Linux on IBM Z for following distributions:
+*    RHEL (6.9, 7.3, 7.4, 7.5)
 *    SLES (11 SP4, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10, 18.04)
+*    Ubuntu (16.04, 18.04)
 
 
 _**General Notes:**_  
@@ -19,7 +19,7 @@ _**General Notes:**_
     ```shell
     sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel openssl-devel.s390x curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x freetype.s390x freetype-devel.s390x
     ```
- * RHEL (7.3, 7.4)
+ * RHEL (7.3, 7.4, 7.5)
 
     ```shell
     sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x openssl-devel.s390x openssl.s390x openssl-libs.s390 libcurl-devel.s390x freetype.s390x freetype-devel.s390x
@@ -27,7 +27,7 @@ _**General Notes:**_
 * SLES 11 SP4
   
     ```shell
-    sudo zypper install -y gcc47-c++ tar wget-openssl1 curl-openssl1 vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel 
+    sudo zypper install -y gcc47-c++ tar wget-openssl1 curl-openssl1 vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel automake 
 	```
 	
 	*  Build OpenSSL
@@ -68,26 +68,26 @@ _**General Notes:**_
  * SLES (12 SP2, 12 SP3) 
   
     ```shell
-    sudo zypper install -y tar wget curl libjpeg8-devel libpng-devel curl-devel cronie openssh libicu-devel pkg-config libxslt-devel gcc-c++ cmake mariadb libmysqld-devel  apache2 apache2-devel  libmcrypt libmcrypt-devel freetype2 freetype2-devel
+    sudo zypper install -y tar wget curl libjpeg8-devel libpng-devel curl-devel cronie openssh libicu-devel pkg-config libxslt-devel gcc-c++ cmake libmysqld-devel apache2 apache2-devel freetype2 freetype2-devel libxml2-devel
     ```
- * Ubuntu (16.04, 17.10)
+ * Ubuntu 16.04
   
     ```shell
     sudo apt-get update 
-    sudo apt-get install -y wget tar curl composer apache2 mysql-server php-mysql php-curl php-json php-xsl php-xml php-mcrypt php-mbstring php-intl php-zip php-gd libapache2-mod-php php-soap
+    sudo apt-get install -y wget tar curl composer apache2 mysql-server php-mysql php-curl php-json php-xsl php-xml php-mcrypt php-mbstring php-intl php-zip php-gd libapache2-mod-php php-soap php-bcmath
     ```
  * Ubuntu 18.04
   
     ```shell
     sudo apt-get update 
-    sudo apt-get install -y wget tar curl apache2 apache2-dev mysql-server openssl libxml2-dev  libjpeg-dev libpng-dev libcurl4-openssl-dev libfreetype6 libfreetype6-dev libmcrypt-dev libssl-dev
+    sudo apt-get install -y wget tar curl apache2 apache2-dev mysql-server openssl libxml2-dev libjpeg-dev libpng-dev libcurl4-openssl-dev libfreetype6 libfreetype6-dev libmcrypt-dev libssl-dev libxslt-dev
     ```
 
  * ###  Other dependencies  
          
-   * MySQL-5.7.21
+   * MySQL-5.7.22
 
-     * RHEL and SLES 11 SP4
+     * RHEL and SLES 
 
        Please refer to the [MySQL server recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL) and
        install the MySQL Server into the default location.
@@ -98,7 +98,7 @@ _**General Notes:**_
        
    * libmcrypt-2.5.8
 
-     * RHEL 
+     * RHEL, SLES (12 SP2, 12 SP3)
        
        ```shell
        cd /<source_root>/
@@ -124,17 +124,17 @@ _**General Notes:**_
 
            * RHEL 6.9
            ```shell
-           ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl  --with-freetype-dir=/usr/lib64/
+           ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl  --with-freetype-dir=/usr/lib64/ --enable-bcmath
 
            ```
            * RHEL (7.3, 7.4), SLES (12 SP2, 12 SP3) and Ubuntu 18.04
            ```shell
-           ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/
+           ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/ --enable-bcmath
 
            ```
            * SLES 11 SP4
            ```shell
-           ./configure --with-apxs2=/usr/sbin/apxs2 --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/
+           ./configure --with-apxs2=/usr/sbin/apxs2 --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/ --enable-bcmath
            
            ```
 
@@ -143,7 +143,7 @@ _**General Notes:**_
           ```shell
           make   
           sudo make install 
-          sudo cp /home/test/php-7.0.23/php.ini-development /usr/local/php/php.ini 
+          sudo cp /<source_root>/php-7.0.23/php.ini-development /usr/local/php/php.ini 
           export PATH=$PATH:/usr/local/php/bin/
           php -v
           ```
@@ -198,7 +198,7 @@ _**General Notes:**_
        + LoadModule php7_module        /usr/lib64/httpd/modules/libphp7.so
 
        ```
- * RHEL (7.3, 7.4)
+ * RHEL (7.3, 7.4, 7.5)
 
      * Edit `/etc/httpd/conf/httpd.conf`
 
@@ -345,28 +345,7 @@ _**General Notes:**_
        sudo a2enmod rewrite
        ```
 
- * Ubuntu (17.10)
-
-     * Edit `/etc/apache2/apache2.conf`
-
-       ```diff
-       @@ -225,3 +225,7 @@
-        IncludeOptional sites-enabled/*.conf
- 
-        # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-       +ServerName localhost
-       +<Directory "/var/www/html">
-       +AllowOverride  All
-       +</Directory>
-       ```
-
-     * Enable Apache rewrite module  
-     
-       ```shell
-       sudo a2enmod rewrite
-       ```
-
- * Ubuntu 18.04
+  * Ubuntu 18.04
 
      * Edit `/etc/apache2/apache2.conf`
        ```diff
@@ -408,9 +387,13 @@ _**General Notes:**_
    _**Note:**_ For reference, click [here](http://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) 
 
  * Create a database instance named `magento` with user name `magento` and grant privileges to `magento` user
-      
+ 	
+ 	For example:   
      ```shell   
+     create database magento;
+	 create user magento IDENTIFIED BY 'magento';
      GRANT ALL ON magento.* TO magento@localhost IDENTIFIED BY 'magento';
+     flush privileges;
      ```
 	 
 ## Step 4: Download and install Magento
@@ -420,7 +403,7 @@ _**General Notes:**_
    cd /srv/www/htdocs   ### For SLES 
    git clone https://github.com/magento/magento2.git
    cd magento2
-   git checkout 2.2.3
+   git checkout 2.2.4
    composer install
    ```
 	 
