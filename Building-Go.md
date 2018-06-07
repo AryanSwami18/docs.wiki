@@ -1,14 +1,14 @@
 # Building Go  
 
 Below versions of Go are available in respective distributions at the time of creation of these build instructions:   
-* RHEL (7.3, 7.4) have `1.8.3`
-* Ubuntu (16.04, 17.10) have `1.10`  
+* RHEL (7.3, 7.4, 7.5) have `1.9.4`
+* Ubuntu 16.04 has `1.10`
 * Ubuntu 18.04 has `1.10.1`
 
 The instructions provided below specify the steps to install Go version 1.10.1 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.3, 7.4)
+*    RHEL (6.9, 7.3, 7.4, 7.5)
 *    SLES (11 SP4, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu 16.04
 
  
 _**General Notes:**_   
@@ -19,7 +19,7 @@ _**General Notes:**_
 ## Step 1: Installing Go 
 #### 1.1) Install dependencies  
 
-   * RHEL (6.9, 7.3, 7.4)
+   * RHEL (6.9, 7.3, 7.4, 7.5)
 
       ```  
         sudo yum install tar wget gcc
@@ -29,7 +29,7 @@ _**General Notes:**_
       ```
         sudo zypper install tar wget gcc
       ```  
-   * Ubuntu (16.04, 17.10)  
+   * Ubuntu 16.04 
 
       ```
 	    sudo apt-get update
