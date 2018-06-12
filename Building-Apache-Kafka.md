@@ -333,13 +333,12 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
 #### 4.2) Now launch the two single node servers
 				
   ```bash
-  bin/zookeeper-server-start.sh -daemon config/zookeeper.properties
-  bin/kafka-server-start.sh -daemon config/server.properties
+  bin/zookeeper-server-start.sh config/zookeeper.properties &  
+  bin/kafka-server-start.sh config/server.properties &  
   ```
 		
-_**Note:** Both servers should start in the background, check the logs in `/<source_root>/kafka/logs/` for more information._   
- 
-_**Note:** Apache Kafka server fails to start with IBM JAVA. More details available at [KAFKA-6918](https://issues.apache.org/jira/browse/KAFKA-6918)_
+_**Note:** Logs are available in `/<source_root>/kafka/logs/` for more information._   
+  
 		
 #### 4.3) Now create and list a simple test topic and messages file
 
