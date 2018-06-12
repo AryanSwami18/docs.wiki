@@ -160,20 +160,26 @@ _**General Notes:**_
   cd  $GOPATH/src/github.com/projectcalico/docker-protobuf
   ```
 
-* Create Dockerfile named `Dockerfile-s390x` with following content
-  ```bash
-  FROM s390x/golang:1.9.2
+* Copy `Dockerfile` to `Dockerfile-s390x` and modify as shown below
+  ```diff
+  @@ -1,13 +1,13 @@
+  -FROM golang:1.9.2
+  +FROM s390x/golang:1.9.2
 
-  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+  -MAINTAINER Shaun Crampton <shaun@tigera.io>
+  +MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
 
-  ADD . /src
-  WORKDIR /src
+   RUN apt-get update && apt-get install -y git make autoconf automake libtool unzip
 
-  ENV PROTOBUF_TAG v3.4.1
+   # Clone the initial protobuf library down
+   RUN mkdir -p /src
+   WORKDIR /src
+  -ENV PROTOBUF_TAG v3.5.1
+  +ENV PROTOBUF_TAG v3.4.1
+   RUN git clone https://github.com/google/protobuf
 
-  RUN ./build.sh
+   # Switch to protobuf folder and carry out build
 
-  ENTRYPOINT ["protoc"]
   ```
 
 * Build docker image `calico/protoc-s390x`
