@@ -3,7 +3,7 @@
 Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
 *    RHEL (7.3, 7.4)
-*    Ubuntu (16.04, 17.10, 18.04)
+*    Ubuntu (16.04, 18.04)
 *    SLES (12 SP2, 12 SP3) 
 
 _**General Notes:**_
@@ -27,66 +27,11 @@ Instructions for building the basic Calico components, which includes `calicoctl
   export GOPATH=/<source_root>/
   git clone https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
   cd $GOPATH/src/github.com/projectcalico/cni-plugin
-  git checkout v2.0.3
+  git checkout v2.0.4
   mkdir dist
-  ```
-
-* Modify `Makefile` as follows
-  ```diff
-  @@ -13,6 +13,11 @@ ifeq ($(ARCH),ppc64le)
-          GO_BUILD_VER:=latest
-   endif
-  
-  +ifeq ($(ARCH),s390x)
-  +        ARCHTAG:=-s390x
-  +        GO_BUILD_VER:=latest
-  +endif
-  +
-   # Disable make's implicit rules, which are not useful for golang, and slow down the build
-   # considerably.
-   .SUFFIXES:
-  ```
-
-* Create `Dockerfile-s390x` with following content
-  ```bash
-  FROM s390x/busybox
-
-  LABEL maintainer "LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)"
-
-  ADD dist/s390x/calico /opt/cni/bin/calico
-  ADD dist/s390x/flannel /opt/cni/bin/flannel
-  ADD dist/s390x/loopback /opt/cni/bin/loopback
-  ADD dist/s390x/host-local /opt/cni/bin/host-local
-  ADD dist/s390x/portmap /opt/cni/bin/portmap
-  ADD dist/s390x/calico-ipam /opt/cni/bin/calico-ipam
-  ADD k8s-install/scripts/install-cni.sh /install-cni.sh
-  ADD k8s-install/scripts/calico.conf.default /calico.conf.tmp
-
-  ENV PATH=$PATH:/opt/cni/bin
-  VOLUME /opt/cni
-  WORKDIR /opt/cni/bin
-  CMD ["/opt/cni/bin/calico"]
-  ```
-
-* Modify `.dockerignore` as follows
-  ```diff
-  @@ -13,3 +13,9 @@
-   !dist/ppc64le/loopback
-   !dist/ppc64le/host-local
-   !dist/ppc64le/portmap
-  +!dist/s390x/calico
-  +!dist/s390x/calico-ipam
-  +!dist/s390x/flannel
-  +!dist/s390x/loopback
-  +!dist/s390x/host-local
-  +!dist/s390x/portmap
-  ```
-
-* Build CNI plugins binaries and CNI image
-  ```bash
   ARCH=s390x make docker-image
   sudo cp dist/s390x/* /opt/cni/bin
-  docker tag  calico/cni-s390x:latest quay.io/calico/cni:v2.0.3
+  docker tag  calico/cni-s390x:latest quay.io/calico/cni:v2.0.4
   ```
 
 #### 2.2. Build the Calico network policy controller
@@ -94,51 +39,9 @@ Instructions for building the basic Calico components, which includes `calicoctl
   ```bash
   git clone https://github.com/projectcalico/k8s-policy.git $GOPATH/src/github.com/projectcalico/k8s-policy
   cd $GOPATH/src/github.com/projectcalico/k8s-policy
-  git checkout v2.0.2
-  ```
-
-* Modify `Makefile` as follows
-  ```diff
-  @@ -13,6 +13,11 @@ ifeq ($(ARCH),ppc64le)
-          GO_BUILD_VER?=latest
-   endif
-  
-  +ifeq ($(ARCH),s390x)
-  +        ARCHTAG:=-s390x
-  +        GO_BUILD_VER?=latest
-  +endif
-  +
-   HYPERKUBE_IMAGE?=gcr.io/google_containers/hyperkube-$(ARCH):v1.8.0-beta.1
-   ETCD_IMAGE?=quay.io/coreos/etcd:v3.2.5$(ARCHTAG)
-   
-  ```
-
-* Create `Dockerfile-s390x` with following content
-  ```diff
-  # Copyright 2015-2017 Tigera, Inc
-  #
-  # Licensed under the Apache License, Version 2.0 (the "License");
-  # you may not use this file except in compliance with the License.
-  # You may obtain a copy of the License at
-  #
-  #     http://www.apache.org/licenses/LICENSE-2.0
-  #
-  # Unless required by applicable law or agreed to in writing, software
-  # distributed under the License is distributed on an "AS IS" BASIS,
-  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  # See the License for the specific language governing permissions and
-  # limitations under the License.
-  FROM s390x/alpine:3.6
-  LABEL maintainer "LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)"
-
-  ADD dist/kube-controllers-linux-s390x /usr/bin/kube-controllers
-  ENTRYPOINT ["/usr/bin/kube-controllers"]
-  ```
-
-* Then build the image
-  ```bash
+  git checkout v2.0.3
   ARCH=s390x make docker-image
-  docker tag calico/kube-controllers-s390x quay.io/calico/kube-controllers:v2.0.2
+  docker tag calico/kube-controllers-s390x quay.io/calico/kube-controllers:v2.0.3
   ```
 
 ### 3. Install Calico in Kubernetes environment
@@ -146,7 +49,7 @@ Once you have all necessary components built on z systems, you can
 
 * Run `calico/node` by
   ```
-  sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run --node-image=quay.io/calico/node:v3.0.4
+  sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run --node-image=quay.io/calico/node:v3.0.5
   ```
 
   This assumes you already have `calicoctl` built from the [basic calico building instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico) and its location is in your `PATH` environment variable.
