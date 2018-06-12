@@ -3,12 +3,12 @@
 Below versions of RabbitMQ is available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `3.5.7-1`
-* Ubuntu (17.10, 18.04) have `3.6.10-1`
+* Ubuntu 18.04 has `3.6.10-1`
 
-The instructions provided below specify the steps to build RabbitMQ version 3.7.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build RabbitMQ version 3.7.5 on Linux on IBM Z for the following distributions:
 *	RHEL (6.9, 7.3, 7.4, 7.5)  
 *	SLES (11 SP4, 12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.10, 18.04) 
+*	Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -37,7 +37,7 @@ _**General Notes:**_
   sudo apt-get update
   sudo apt-get install ant openjdk-8-jdk openssl wget tar xz-utils make python xsltproc rsync git zip
   ```
-* Ubuntu (17.10, 18.04)
+* Ubuntu (18.04)
   ```sh
   sudo apt-get update
   sudo apt-get install ant openjdk-8-jdk erlang openssl wget tar xz-utils make python xsltproc rsync git zip
@@ -93,17 +93,17 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   ```sh
   cd /<source_root>/
   git clone git://github.com/hexpm/hex.git
-  cd hex &&  git checkout v0.17.3
+  cd hex &&  git checkout v0.17.7
   mix install
   mix hex.info
   ```
 #### 1.5) Download the source and build RabbitMQ Server
   ```sh
   cd /<source_root>/
-  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.4/rabbitmq-server-3.7.4.tar.xz
-  tar -xf rabbitmq-server-3.7.4.tar.xz
-  cd rabbitmq-server-3.7.4 
-  sudo cp <source_root>/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.17.3/hex-0.17.3/ebin/
+  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.5/rabbitmq-server-3.7.5.tar.xz
+  tar -xf rabbitmq-server-3.7.5.tar.xz
+  cd rabbitmq-server-3.7.5 
+  sudo cp <source_root>/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.17.7/hex-0.17.7/ebin/
   make 
   sudo make install
   ```
@@ -112,7 +112,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
 #### 2.1) Test the RabbitMQ server
   ```sh
-  cd /<source_root>/rabbitmq-server-3.7.4
+  cd /<source_root>/rabbitmq-server-3.7.5
   sudo make tests
   ```
   _**Note:** Instructions to run full server tests, integration tests and unit tests can be found [here](https://github.com/rabbitmq/rabbitmq-public-umbrella/tree/v3.7.x#running-tests)._
@@ -121,7 +121,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
 #### 3.1) Running RabbitMQ from source(Optional)
   ```sh
-  cd /<source_root>/rabbitmq-server-3.7.4
+  cd /<source_root>/rabbitmq-server-3.7.5
   sudo make run-broker 
   ```
   _**Note:** RabbitMQ management UI is available at `http://localhost:15672`._
@@ -136,7 +136,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```sh
-    cd /<source_root>/rabbitmq-server-3.7.4
+    cd /<source_root>/rabbitmq-server-3.7.5
     sudo ln -s $PWD/plugins deps/rabbit/plugins
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server 
