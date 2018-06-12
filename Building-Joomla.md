@@ -1,9 +1,9 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.8.6 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4)
+The instructions provided below specify the steps to build Joomla version 3.8.8 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
 
 _**General Notes:**_
@@ -17,7 +17,7 @@ _**General Notes:**_
   sudo yum install httpd mysql mysql-server wget libjpeg-devel libpng-devel unzip tar gcc gcc-c++ make cmake httpd-devel libxml2 libxml2-devel
   ```
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```
   sudo yum install wget httpd httpd-devel.s390x mariadb mariadb-server unzip tar make libxml2 libxml2-devel libpng libpng-devel gcc-c++
   ```
@@ -29,7 +29,7 @@ _**General Notes:**_
 
 * SLES (12 SP2, 12 SP3)
   ```
-  sudo zypper install apache2 apache2-devel tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools libmcrypt libmcrypt-devel
+  sudo zypper install apache2 apache2-devel tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools
   ```
 
 * Ubuntu 16.04
@@ -37,18 +37,13 @@ _**General Notes:**_
   sudo apt-get update
   sudo apt-get install mysql-server wget apache2 php7.0 php7.0-mysql php7.0-mcrypt libapache2-mod-php7.0 libapache2-mod-perl2  php7.0-cli php7.0-common php7.0-curl php7.0-dev unzip curl
   ```
-* Ubuntu 17.10
-  ```
-  sudo apt-get update
-  sudo apt-get install mysql-server wget apache2 php7.1 php7.1-mysql php7.1-mcrypt libapache2-mod-php7.1 libapache2-mod-perl2  php7.1-cli php7.1-common php7.1-curl php7.1-dev unzip curl
-  ``` 
 * Ubuntu 18.04
   ```
   sudo apt-get update
   sudo apt-get install mysql-server wget apache2 php7.2 php7.2-mysql libapache2-mod-php7.2 libapache2-mod-perl2  php7.2-cli php7.2-common php7.2-curl php7.2-dev unzip curl
   ```  
   
-#### 1.2) Build and Install libmcrypt (For RHEL)
+#### 1.2) Build and Install libmcrypt (For RHEL, SLES (12 SP2, 12 SP3))
   ```bash
   cd /<source_root>/
   wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz                        
@@ -75,7 +70,7 @@ _**General Notes:**_
     ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/sbin/apxs
     ```
 
-  * RHEL (7.3, 7.4)
+  * RHEL (7.3, 7.4, 7.5)
     ```bash
     cd /<source_root>/php-5.6.8
     ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/bin/apxs
@@ -93,7 +88,7 @@ _**General Notes:**_
   make  
   sudo make install
   export PATH=/usr/local/php/bin/:$PATH       
-  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar   #(RHEL (7.3, 7.4))
+  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar   #(RHEL (7.3, 7.4, 7.5))
   ```
 
 #### 1.4) Make Changes in the configuration files
@@ -115,7 +110,7 @@ _(You should be root to do the below changes.)_
 	+ DirectoryIndex index.php 
 	+</Directory>
     ```
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
   * `/etc/httpd/conf/httpd.conf`
 
@@ -186,7 +181,7 @@ _(You should be root to do the below changes.)_
 	+</Directory>
     ```
 	
-* Ubuntu (17.10, 18.04)
+* Ubuntu (18.04)
 
   * `/etc/apache2/apache2.conf`
 
@@ -211,8 +206,8 @@ _(You should be root to do the below changes.)_
   cd /var/www/html
   sudo mkdir Joomla
   cd Joomla  
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.8.6/Joomla_3.8.6-Stable-Full_Package.zip
-  sudo unzip Joomla_3.8.6-Stable-Full_Package.zip  
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.8.8/Joomla_3.8.8-Stable-Full_Package.zip
+  sudo unzip Joomla_3.8.8-Stable-Full_Package.zip  
   sudo chmod a+w /var/www/html/Joomla/
   ```
 
@@ -221,8 +216,8 @@ _(You should be root to do the below changes.)_
   cd /srv/www/htdocs
   sudo mkdir Joomla
   cd Joomla
-  sudo wget -O Joomla_3.8.6-Stable-Full_Package.zip https://github.com/joomla/joomla-cms/releases/download/3.8.6/Joomla_3.8.6-Stable-Full_Package.zip
-  sudo unzip Joomla_3.8.6-Stable-Full_Package.zip
+  sudo wget -O Joomla_3.8.8-Stable-Full_Package.zip https://github.com/joomla/joomla-cms/releases/download/3.8.8/Joomla_3.8.8-Stable-Full_Package.zip
+  sudo unzip Joomla_3.8.8-Stable-Full_Package.zip
   sudo chmod a+w /srv/www/htdocs/Joomla/
   ```
 
@@ -260,7 +255,7 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   sudo /usr/sbin/apachectl -k start    #(For Ubuntu)
   ```
 
-#### 2.4) Access the Joomla 3.8.6
+#### 2.4) Access the Joomla 3.8.8
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/Joomla/installation/index.php        
@@ -280,7 +275,7 @@ Remove the ` /<source_root>/` directory to tidy up
 
 ```shell
 sudo rm -rf /<source_root>/
-sudo rm /<http_build_location>/Joomla_3.8.6-Stable-Full_Package.zip
+sudo rm /<http_build_location>/Joomla_3.8.8-Stable-Full_Package.zip
 ```
  
 ## References:  
