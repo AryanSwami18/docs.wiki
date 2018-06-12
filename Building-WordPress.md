@@ -3,14 +3,13 @@
 Below versions of WordPress are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `4.4.2`
-* Ubuntu 17.10 has `4.8.2`
 * Ubuntu 18.04 has `4.9.5`
 
-The instructions provided below specify the steps to build WordPress version 4.9.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build WordPress version 4.9.6 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -24,7 +23,7 @@ _**General Notes:**_
   sudo yum install httpd php php-mysql git mysql mysql-server 
   ```
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```sh
   sudo yum install httpd php php-mysql git mariadb mariadb-server 
   ```
@@ -39,7 +38,7 @@ _**General Notes:**_
   sudo zypper install apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
   ```
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 18.04)
   ```sh
   sudo apt-get update
   sudo apt-get install git apache2 mysql-server php php-mysql libapache2-mod-php
@@ -57,7 +56,7 @@ sudo make install
 
 #### 1.3) Make changes in the configuration file 
 _(You should be root to do the below changes.)_
-* RHEL (6.9, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4, 7.5)
   * `/etc/httpd/conf/httpd.conf`
     ```diff
     @@ -116,7 +116,7 @@
@@ -144,7 +143,7 @@ _(You should be root to do the below changes.)_
       +LoadModule php5_module /usr/lib64/apache2/libphp5.so
       ```
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 18.04)
   * `/etc/apache2/apache2.conf`
     ```diff
     @@ -219,3 +219,8 @@
@@ -174,11 +173,11 @@ _(You should be root to do the below changes.)_
 #### 1.4) Download and install WordPress
 * Download WordPress source code
   ```sh
-  cd /var/www/html   #RHEL (6.9, 7.3, 7.4)  and Ubuntu (16.04, 17.10)
+  cd /var/www/html   #RHEL (6.9, 7.3, 7.4, 7.5)  and Ubuntu (16.04, 18.04)
   cd /srv/www/htdocs #SLES (11 SP4, 12 SP2, 12 SP3)
   sudo git clone git://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 4.9.5
+  sudo git checkout 4.9.6
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
@@ -216,7 +215,7 @@ _(You should be root to do the below changes.)_
 
 *  Start httpd server 
 
-   * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
+   * RHEL (6.9, 7.3, 7.4, 7.5) and SLES (12 SP2, 12 SP3)
 
     ```shell    
      sudo /usr/sbin/httpd -D BACKGROUND  
@@ -227,7 +226,7 @@ _(You should be root to do the below changes.)_
      sudo /usr/sbin/httpd2 -D BACKGROUND 
     ```
 
-   * Ubuntu (16.04, 17.10)
+   * Ubuntu (16.04, 18.04)
 
    ```shell
     sudo service apache2 start          
