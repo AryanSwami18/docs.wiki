@@ -1,10 +1,10 @@
 # **Building Apigility**
 
-The instructions provided below specify the steps to build Apigility v1.4.2 on Linux on IBM Z  for
+The instructions provided below specify the steps to build Apigility v1.5.0 on Linux on IBM Z  for
 
-* RHEL (6.9, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10, 18.04) 
+* Ubuntu (16.04, 18.04) 
 
 _**General notes:**_ 
 
@@ -23,17 +23,17 @@ _**General notes:**_
 
 	* RHEL 6.9
 	  ```
-	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel httpd-devel
+	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 	  ```
 	
-	* RHEL (7.3, 7.4)
+	* RHEL (7.3, 7.4, 7.5)
 	  ```
 	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel  
 	  ```
 	
 	* SLES 11 SP4
 	  ```
-	  sudo zypper install -y git gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk curl-openssl1
+	  sudo zypper install -y git gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk curl-openssl1 libldapcpp-devel libopenssl-devel
 	  ```
 
 	* SLES (12 SP2, 12 SP3)
@@ -60,12 +60,12 @@ _**General notes:**_
 	
     * RHEL and SLES (12 SP2, 12 SP3)
 	  ```
-      ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl
+      ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl --enable-mbstring --enable-xml
       ```
 	
     * SLES 11 SP4
       ```
-      ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl --enable-opcache --with-ldap --with-libdir=lib64
+      ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl --enable-opcache --with-ldap --with-libdir=lib64 --enable-mbstring --enable-xml
       ```
 
   * Install PHP
@@ -80,7 +80,7 @@ _**General notes:**_
     ```
 * For Ubuntu :
     ```
-    sudo apt-get install php
+    sudo apt-get install php php-mbstring php-xml
     ```
 
 #### 1.3) Get the source for Apigility
@@ -89,7 +89,7 @@ _**General notes:**_
   git config --global url."git://github.com/".insteadOf "https://github.com/"   (SLES11 SP4 only)
   git clone https://github.com/zfcampus/zf-apigility-skeleton.git 
   cd zf-apigility-skeleton 
-  git checkout 1.4.2
+  git checkout 1.5.0
   ```
 
 #### 1.4) Install composer
@@ -106,9 +106,9 @@ _**General notes:**_
 
 ## Step 2: Start the Apigility application
   ```
-  sudo  apache2ctl start
+  sudo apache2ctl start
   export IP=$(hostname -i)
-  cd  /<source_root>/zf-apigility-skeleton
+  cd /<source_root>/zf-apigility-skeleton
   php -S $IP:8080 -t public -f public/index.php
   ```
   
