@@ -2,7 +2,7 @@
 
 Below versions of Python are available in respective distributions at the time of this recipe creation:
 *    RHEL 6.9 has `2.6.6`
-*    RHEL 7.3 and 7.4 have `2.7.5`
+*    RHEL 7.3, 7.4 and 7.5 have `2.7.5`
 *    SLES 11 SP4 has `2.6.9`
 *    SLES 12 SP2 have `2.7.9`
 *    SLES 12 SP3 has `2.7.13`
@@ -11,7 +11,7 @@ Below versions of Python are available in respective distributions at the time o
 *    Ubuntu 18.04 has `2.7.14-4`
 
 The instructions provided below specify the steps to build Python version 2.7.14 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP2, 12 SP3)
 * Ubuntu (16.04)
 
@@ -27,7 +27,7 @@ _**General Notes:**_
   sudo yum install -y gcc gcc-c++ make ncurses patch wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel db4-devel gdb
   ```
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```bash
   sudo yum install -y gcc gcc-c++ make ncurses patch wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-devel gdb
   ```
