@@ -105,8 +105,15 @@ _**General notes:**_
   ```
 
 ## Step 2: Start the Apigility application
+  
+*  Start the Http Server
   ```
-  sudo apache2ctl start
+  sudo /<build-location-of-http>/bin/apachectl -k start  # For RHEL and SLES
+  sudo apache2ctl start				 	# For Ubuntu
+  ```
+  
+*  Start Apigility Server  
+  ```
   export IP=$(hostname -i)
   cd /<source_root>/zf-apigility-skeleton
   php -S $IP:8080 -t public -f public/index.php
