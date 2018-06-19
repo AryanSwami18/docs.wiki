@@ -60,7 +60,7 @@ cd elasticsearch
 git checkout v6.2.4
 ```
 
-_**Note:** Apply below patch to resolve warning java.lang.UnsupportedOperationException: seccomp unavailable: 's390x' architecture unsupported._
+_**Note:** (Optional)Apply below patch to resolve warning java.lang.UnsupportedOperationException: seccomp unavailable: 's390x' architecture unsupported._
 ```diff
 diff a/server/src/main/java/org/elasticsearch/bootstrap/SystemCallFilter.java b/server/src/main/java/org/elasticsearch/bootstrap/SystemCallFilter.java
 --- a/server/src/main/java/org/elasticsearch/bootstrap/SystemCallFilter.java 
