@@ -3,14 +3,13 @@
 
 Below versions of CFSSL are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu 17.10 has `1.2.0`
 * Ubuntu 18.04 has `1.2.0`
 
-The instructions provided below specify the steps to build CFSSL version 1.3.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build CFSSL version 1.3.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP3)
+* Ubuntu (16.04, 18.04)
 
 ### Prerequisites
   * Go ( Only for RHEL and SLES )
@@ -23,15 +22,15 @@ _**General Notes:**_
 
 #### Step 1: Install the Dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
         sudo yum install -y git gcc
 
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3)
 
         sudo zypper install -y git gcc
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
         sudo apt-get install -y git gcc golang-1.9
         export PATH=/usr/lib/go-1.9/bin:$PATH
@@ -50,7 +49,7 @@ _**General Notes:**_
         cd /<source_root>/src/github.com/cloudflare/
         git clone https://github.com/cloudflare/cfssl.git
         cd cfssl
-        git checkout tags/1.3.1
+        git checkout tags/1.3.2
 
 
 * Build CFSSL
@@ -63,8 +62,6 @@ _**General Notes:**_
 
 * Run test cases (Optional)
 
-  Before running the tests, apply changes from this [commit](https://github.com/cloudflare/cfssl/commit/7bf99b4ecd36e862992619b6622d1557aad1fa79).   This will be fixed in a future release.
-  
   To run the test:
 
         cd /<source_root>/src/github.com/cloudflare/cfssl
@@ -72,7 +69,7 @@ _**General Notes:**_
 
 _**Note:**_
 
-* _There is a Test failure  `github.com/cloudflare/cfssl/bundler` which can be ignored as it appears on x86 also._
+* _Currently there are test failures (`TestBundleFromRemote`, `TestBundleFromRemoteFlavor`) and the work on the fix is [in progress](https://github.com/cloudflare/cfssl/pull/894)._
 
 #### References:
 https://github.com/cloudflare/cfssl
