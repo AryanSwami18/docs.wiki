@@ -1,8 +1,8 @@
 # Building Apache Solr
 
-The instructions provided below specify the steps to build Apache Solr version 7.2.1 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3) 
+The instructions provided below specify the steps to build Apache Solr version 7.3.1 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (11 SP4, 12 SP3) 
 * Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
@@ -29,7 +29,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
 	* With IBM SDK
 		```shell
@@ -41,6 +41,13 @@ _**General Notes:**_
 		sudo yum install -y wget tar java-1.8.0-openjdk-devel.s390x
 		```
 
+	* With AdoptOpenJDK 8
+
+        ```shell  
+        sudo yum install -y wget tar
+        ```
+      * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+	  
 	* With AdoptOpenJDK 9
 
         ```shell  
@@ -66,7 +73,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
 	
 	* With IBM SDK
 		```shell
@@ -78,6 +85,13 @@ _**General Notes:**_
 		sudo zypper install -y wget tar java-1_8_0-openjdk-devel
 		```
 	
+	* With AdoptOpenJDK 8
+
+        ```shell  
+        sudo zypper install -y wget tar
+        ```
+      * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+	  
 	* With AdoptOpenJDK 9
 
         ```shell  
@@ -103,6 +117,14 @@ _**General Notes:**_
 		sudo apt-get install -y wget tar openjdk-8-jdk ant
 		```
 
+	* With AdoptOpenJDK 8
+
+        ```shell  
+        sudo apt-get update
+        sudo apt-get install -y wget tar ant
+        ```
+      * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).	
+		
 	* With AdoptOpenJDK 9
 
         ```shell  
@@ -113,7 +135,7 @@ _**General Notes:**_
 
 #### 1.2) Download and Install ant 1.9.6
 
- * RHEL (6.9, 7.3, 7.4) and SLES (11 SP4, 12 SP2, 12 SP3)
+ * RHEL (6.9, 7.3, 7.4, 7.5) and SLES (11 SP4, 12 SP3)
  
     ```shell
      wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.6-bin.tar.gz
@@ -123,12 +145,12 @@ _**General Notes:**_
 	
   _**Note:** ant version available in yum and zypper is very low version. It needs to be at least at version 1.9.6._  
 
-#### 1.3) Download Apache Solr 7.2.1 source code
+#### 1.3) Download Apache Solr 7.3.1 source code
 
 ```shell
      cd /<source_root>/
-     wget http://archive.apache.org/dist/lucene/solr/7.2.1/solr-7.2.1-src.tgz
-     tar zxvf solr-7.2.1-src.tgz
+     wget http://archive.apache.org/dist/lucene/solr/7.3.1/solr-7.3.1-src.tgz
+     tar zxvf solr-7.3.1-src.tgz
 ```
   
 #### 1.4) Set Environment Variables
@@ -148,7 +170,7 @@ _**General Notes:**_
 #### 1.5) Configure and make
   
   ```shell
-  cd /<source_root>/solr-7.2.1/solr
+  cd /<source_root>/solr-7.3.1/solr
   ant ivy-bootstrap
   ant compile
   ant server
@@ -159,7 +181,7 @@ _**General Notes:**_
 #### 2.1) Start Solr and create a core
   
    ```shell
-   cd /<source_root>/solr-7.2.1/solr/bin
+   cd /<source_root>/solr-7.3.1/solr/bin
    sudo chmod a+x solr
    ./solr start
    ./solr create -c samp
