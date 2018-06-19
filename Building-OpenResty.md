@@ -1,9 +1,9 @@
 # Building OpenResty 
 
-The instructions provided below specify the steps to build OpenResty 1.13.6.1 on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3) 
-* Ubuntu (16.04, 17.10, 18.04) 
+The instructions provided below specify the steps to build OpenResty 1.13.6.2 on Linux on IBM Z for the following distributions:
+* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (11 SP4, 12 SP3) 
+* Ubuntu (16.04, 18.04) 
 
 ### Prerequisites:
   * LuaJIT 
@@ -58,7 +58,7 @@ _**General Notes:**_
 		perl -v
 		```
 		
-  * RHEL (7.3, 7.4)
+  * RHEL (7.3, 7.4, 7.5)
 
    
 	```
@@ -97,18 +97,13 @@ _**General Notes:**_
 		```
 
 
-  * SLES 12 SP2
-
-	```
-	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql94-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
-	```
   * SLES 12 SP3
  
 	```
 	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql96-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
 	```
   
-  * Ubuntu (16.04, 17.10)
+  * Ubuntu 16.04
 
 	```
 	sudo apt-get update
@@ -118,19 +113,19 @@ _**General Notes:**_
  * Ubuntu 18.04
 	```
 	sudo apt-get update
-	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3  libncursesada*-dev postgresql libpq-dev openssl1.0 libssl1.0-dev perl zlib1g zlib1g-dev
+	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libncursesada*-dev postgresql libpq-dev openssl1.0 libssl1.0-dev perl zlib1g zlib1g-dev
 	sudo ln -s make /usr/bin/gmake
 	```
-_**Note:** Set `/sbin` to your PATH environment variable if not already set._
+_**Note:** Set `/sbin` to your PATH environment variable if not already set. Example: export PATH=$PATH:/sbin_
 	
 ### Step 2: Download the source code
   ```bash
    cd /<source_root>
-   wget https://openresty.org/download/openresty-1.13.6.1.tar.gz
-   tar -xvf openresty-1.13.6.1.tar.gz
+   wget https://openresty.org/download/openresty-1.13.6.2.tar.gz
+   tar -xvf openresty-1.13.6.2.tar.gz
   ```
   
-### Step 3: Comment out the below lines in file `/<source_root>/openresty-1.13.6.1/configure` 
+### Step 3: Comment out the below lines in file `/<source_root>/openresty-1.13.6.2/configure` 
     
    ```bash
 
@@ -156,10 +151,14 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
 #            my $comp = ($cc || 'cc');
 #            my $found;
 #
-#            if (system("$comp -o $ofile -msse4.2 -c $cfile") == 0 && -s $ofile) {
+#            if (system("$comp -o $ofile -msse4.2 -c $cfile") == 0
+#                && -s $ofile)
+#            {
 #                unlink $ofile;
 #
-#                if (system("$comp -o $ofile -march=native -c $cfile") == 0 && -s $ofile) {
+#                if (system("$comp -o $ofile -march=native -c $cfile") == 0
+#                    && -s $ofile)
+#                {
 #                    print "INFO: found -msse4.2 in $comp.\n";
 #                    $found = 1;
 #                    $luajit_xcflags .= " -msse4.2";
@@ -174,15 +173,16 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
 #                print "WARNING: -msse4.2 not supported in $comp.\n";
 #            }
 #        }
+
    ```
    _**Note:** -msse4.2 compilation option is not supported on s390x._
    
 ### Step 4: Build and install OpenResty 
   ```bash
-  cd /<source_root>/openresty-1.13.6.1    
-  rm -rf /<source_root>/openresty-1.13.6.1/bundle/LuaJIT-2.1-20171103/
-  cp -r /<source_root>/LuaJIT /<source_root>/openresty-1.13.6.1/bundle/LuaJIT-2.1-20171103/ 
-  cd /<source_root>/openresty-1.13.6.1
+  cd /<source_root>/openresty-1.13.6.2    
+  rm -rf /<source_root>/openresty-1.13.6.2/bundle/LuaJIT-2.1-20180420/
+  cp -r /<source_root>/LuaJIT /<source_root>/openresty-1.13.6.2/bundle/LuaJIT-2.1-20180420/ 
+  cd /<source_root>/openresty-1.13.6.2
   ./configure --without-http_redis2_module --with-http_iconv_module --with-http_postgres_module  -j2 
   make -j2 
   sudo make install
@@ -190,7 +190,7 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set._
     
 ### Step 5: Configure Nginx module
   ```bash
-  cd /<source_root>/openresty-1.13.6.1/build/nginx-1.13.6
+  cd /<source_root>/openresty-1.13.6.2/build/nginx-1.13.6
   ./configure && make && sudo make install
   ```
 
@@ -220,14 +220,14 @@ _**Notes:**_
 ### Step 8: Download files and modify to run sanity tests 
 
   ```shell
-  mkdir /<source_root>/openresty-1.13.6.1/t
-  cd /<source_root>/openresty-1.13.6.1/t
-  wget https://raw.githubusercontent.com/openresty/openresty/v1.13.6.1/t/Config.pm
-  wget https://raw.githubusercontent.com/openresty/openresty/v1.13.6.1/t/sanity.t
+  mkdir /<source_root>/openresty-1.13.6.2/t
+  cd /<source_root>/openresty-1.13.6.2/t
+  wget https://raw.githubusercontent.com/openresty/openresty/v1.13.6.2/t/Config.pm
+  wget https://raw.githubusercontent.com/openresty/openresty/v1.13.6.2/t/sanity.t
 
   ```
 
- * Edit file `/<source_root>/openresty-1.13.6.1/t/Config.pm`
+ * Edit file `/<source_root>/openresty-1.13.6.2/t/Config.pm`
 
     ```diff
     @@ -20,10 +20,6 @@
@@ -243,9 +243,9 @@ _**Notes:**_
          $BuildRoot = File::Spec->rel2abs("./build");
     ```
 
- * Edit file `/<source_root>/openresty-1.13.6.1/t/sanity.t`
+ * Edit file `/<source_root>/openresty-1.13.6.2/t/sanity.t`
 
-   * Ubuntu (16.04, 17.10, 18.04)
+   * Ubuntu (16.04, 18.04)
 
      ```diff
      @@ -1710,8 +1710,8 @@
@@ -256,7 +256,7 @@ _**Notes:**_
      -export LIBPQ_INC='/usr/include'
      +export LIBPQ_LIB='/usr/lib/s390x-linux-gnu'
      +export LIBPQ_INC='/usr/include/postgresql'
-      cd LuaJIT-2.1-20171103
+      cd LuaJIT-2.1-20180420
       INFO: found -msse4.2 in cc.
       gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
       @@ -1741,7 +1741,7 @@
@@ -271,7 +271,7 @@ _**Notes:**_
      ```
 
 
-   * SLES (11 SP4, 12 SP2)
+   * SLES 11 SP4
  
      ```diff
      @@ -1710,8 +1710,8 @@
@@ -280,9 +280,9 @@ _**Notes:**_
       cd build
      -export LIBPQ_LIB='/usr/lib64'
      -export LIBPQ_INC='/usr/include'
-     +export LIBPQ_LIB='/usr/postgresql94/lib64'
+     +export LIBPQ_LIB='/usr/lib/postgresql94/lib64'
      +export LIBPQ_INC='/usr/include/pgsql'
-      cd LuaJIT-2.1-20171103
+      cd LuaJIT-2.1-20180420
       INFO: found -msse4.2 in cc.
       gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
       @@ -1741,7 +1741,7 @@
@@ -304,9 +304,9 @@ _**Notes:**_
       cd build
      -export LIBPQ_LIB='/usr/lib64'
      -export LIBPQ_INC='/usr/include'
-     +export LIBPQ_LIB='/usr/postgresql96/lib64'
+     +export LIBPQ_LIB='/usr/lib/postgresql96/lib64'
      +export LIBPQ_INC='/usr/include/pgsql'
-      cd LuaJIT-2.1-20171103
+      cd LuaJIT-2.1-20180420
       INFO: found -msse4.2 in cc.
       gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
       @@ -1741,7 +1741,7 @@
@@ -322,7 +322,7 @@ _**Notes:**_
 
    * All Distributions
      ```shell
-     sed -i "/configure line 663/d" sanity.t
+     sed -i "/configure line 677/d" sanity.t
      sed -i "/INFO: found -msse4.2 in cc./d" sanity.t
      sed -i "/WARNING: -msse4.2/d" sanity.t
      sed -i "s/ XCFLAGS='-msse4.2'//g" sanity.t
@@ -333,8 +333,8 @@ _**Notes:**_
 ### Step 9: Run test cases 
   ```bash
   
-  export PERL5LIB=/<source_root>/openresty-1.13.6.1         # For Ubuntu (17.10, 18.04) only
-  cd /<source_root>/openresty-1.13.6.1
+  export PERL5LIB=/<source_root>/openresty-1.13.6.2         # For Ubuntu 18.04 only
+  cd /<source_root>/openresty-1.13.6.2
   prove -r t 
   ```
 
