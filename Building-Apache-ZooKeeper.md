@@ -70,7 +70,12 @@ The instructions provided below specify the steps to build Apache ZooKeeper v3.4
   export PATH=$PATH:$ANT_HOME/bin
   ```
 
-#### 1.3) Set environment variables
+#### 1.3) Set environment variables  
+
+* SLES 11 SP4  
+  ```bash  
+  export JAVA_TOOL_OPTIONS="-Dhttps.protocols=TLSv1.2"  
+  ```  
 
 * SLES (12, 12 SP1, 12 SP2, 12 SP3)
   ```bash
