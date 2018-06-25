@@ -33,16 +33,20 @@ _**General notes:**_
   sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel 
   ```
 
-  * SLES (11 SP4, 12 SP2, 12 SP3) 
+  * SLES 11 SP4 
+  ```shell
+  sudo zypper install tar wget-openssl1 curl-openssl1 autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
+  ```
+  
+  * SLES (12 SP2, 12 SP3) 
   ```shell
   sudo zypper install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
   ```
-
+  
   * Ubuntu (16.04, 17.10, 18.04)
   ```shell
   sudo apt-get install tar wget autoconf libtool automake g++ make git bzip2 curl unzip zlib1g-dev
   ```
-
 
 #### 1.2) For RHEL 6.9 and SLES 11 SP4 you will need to build Gcc 4.8+ directly
 
@@ -89,7 +93,7 @@ _**General notes:**_
 
   ```shell
   cd /<source_root>/
-  git clone https://github.com/google/protobuf.git
+  git clone git://github.com/google/protobuf.git
   cd protobuf
   git checkout v3.5.1
   ```
