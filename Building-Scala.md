@@ -39,7 +39,7 @@ _**General Notes:**_
         ```shell  
         sudo yum install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
   * RHEL (7.3, 7.4) 
 
@@ -75,7 +75,7 @@ _**General Notes:**_
         ```shell  
         sudo zypper install -y wget tar wget-openssl1
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
   
   * SLES (12 SP2, 12 SP3) 
 
