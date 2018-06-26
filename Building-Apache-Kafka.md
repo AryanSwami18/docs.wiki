@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Apache Kafka 1.0.0 on Linux on IBM Z for following distributions:
 
 *	RHEL (6.9, 7.3, 7.4)  
-*	SLES (11 SP4, 12 SP2, 12 SP3)  
+*	SLES (11 SP4, 12 SP3)  
 *	Ubuntu (16.04, 18.04) 
 
 
@@ -41,7 +41,7 @@ _**General Notes:**_
     
      With IBM SDK
     
-        sudo zypper install git wget unzip 
+        sudo zypper install git wget unzip
 
       Install IBM Java 8
 	
@@ -49,7 +49,7 @@ _**General Notes:**_
    
      
       
-  * SLES (12 SP2, 12 SP3)
+  * SLES 12 SP3
     
      With IBM SDK
       
@@ -92,7 +92,7 @@ _**General Notes:**_
 #### 1.3) Download the source code
 
     cd /<source_root>/ 
-    git clone https://github.com/apache/kafka
+    git clone git://github.com/apache/kafka
     cd kafka
     git checkout 1.0.0
   
@@ -131,12 +131,16 @@ _**General Notes:**_
    
 #### 1.5) Set environment variables
 
-
+  ```bash
     export PATH=$PATH:/<source_root>/gradle-4.2/bin
     export JAVA_HOME=<path to java>
     export PATH=$JAVA_HOME/bin:$PATH
+  ```
   
- 
+_**Note:** set `JAVA_TOOL_OPTIONS` environment variable to resolve error `javax.net.ssl.SSLException: Received fatal alert: protocol_version` observed with IBM SDK ._
+  ```bash 
+    export JAVA_TOOL_OPTIONS="-Dcom.ibm.jsse2.overrideDefaultTLS=true" 
+  ```
 
 #### 1.6) Setup Gradle and build the jar files
 
@@ -211,7 +215,7 @@ This step is requires only for testing purpose.
   Build Snappy 1.1.1:
   ```
   cd /<source_root>/
-  git clone https://github.com/couchbasedeps/snappy.git
+  git clone git://github.com/couchbasedeps/snappy.git
   cd snappy && git checkout 1.1.1
   ./configure --prefix=/usr/local --enable-shared --disable-static --disable-dependency-tracking --disable-gtest
   make && sudo make install
@@ -219,7 +223,7 @@ This step is requires only for testing purpose.
   sudo /sbin/ldconfig
   ```
 
-  * SLES (12 SP2, 12 SP3)
+  * SLES 12 SP3
   ```
   sudo zypper install -y snappy-devel libzip2 bzip2 curl gcc-c++ make which
   ```
@@ -232,7 +236,7 @@ This step is requires only for testing purpose.
 * Build and Create Rocksdb Jar
 ```
 cd /<source_root>/
-git clone https://github.com/facebook/rocksdb.git
+git clone git://github.com/facebook/rocksdb.git
 cd rocksdb
 git checkout v5.7.3
 sed -i -e "s/-march=native/-march=z196/" build_tools/build_detect_platform
