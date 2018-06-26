@@ -327,10 +327,12 @@ _**General Notes:**_
   ```
 
 
-* Get the yaml binary if not installed, needed for building `calico/node`
+* Get the yaml processor if not installed, needed for building `calico/node`
   ```shell
-  go get github.com/mikefarah/yaml
-  export PATH=$PATH:$GOPATH/bin
+  go get gopkg.in/mikefarah/yq.v1
+  cd $GOPATH/bin
+  ln -s yq.v1 yaml
+  export PATH=$PATH:$GOPATH/bin 
   ```
 
 * Build `calico/node`
