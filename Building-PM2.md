@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build PM2 version 2.10.2 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* SLES (11 SP4, 12 SP3)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -11,59 +11,65 @@ _**General Notes:**_
 * _At the time of creation of these installation steps, latest version was `2.10.2`, you can also use `npm install pm2 -g` to install latest version of PM2._
 
 ## Step 1: Installing PM2
-#### 1.1) Build GCC 4.8.2 (RHEL 6.9 only)
+#### 1.1) Install dependencies
      
-```bash
-   cd /<source_root>/
-   sudo yum install -y wget tar make gcc gcc-c++ binutils-devel bzip2
-   wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-   bunzip2 gcc-4.8.2.tar.bz2
-   tar xvf gcc-4.8.2.tar
-   cd gcc-4.8.2/   
-   ./contrib/download_prerequisites
-   cd /<source_root>/
-   mkdir gccbuild
-   cd gccbuild/
-   ../gcc-4.8.2/configure --prefix=$HOME/install/gcc-4.8.2 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
-   make
-   sudo make install
-   export PATH=$HOME/install/gcc-4.8.2/bin:$PATH
-   export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH   
-```
-
-#### 1.2) Install Node.js
-
-* RHEL (6.9, 7.3, 7.4), SLES (11 SP4, 12 SP2, 12 SP3)
-
-  Download the IBM Node.js SDK for Linux on System Z 64-bit binary from [here](https://developer.ibm.com/node/sdk/) and use the command below to install Node.js
+  * RHEL (6.9, 7.3, 7.4)
   ```bash
-  chmod +x ibm-6.12.2.0-node-v6.12.2-linux-s390x.bin
-  ./ibm-6.12.2.0-node-v6.12.2-linux-s390x.bin
+    sudo yum install wget tar 
   ```
-  _**Note:**_
-  * _Node.js requires [Java IBM SDK](https://developer.ibm.com/javasdk/downloads/sdk8/) to be installed._
+
+  * SLES (11 SP4, 12 SP3)
+  ```bash
+    sudo zypper install wget tar 
+  ```
   
-Follow screen instruction to install `Node.js` to a folder (for example, `IBM_NODE_HOME`) and set PATH
+  * Build GCC 4.8.2 (RHEL 6.9 only)
   ```bash
-  export PATH=$PATH:<IBM_NODE_HOME>/ibm/node/bin
+    cd /<source_root>/
+    sudo yum install -y make gcc gcc-c++ binutils-devel bzip2
+    wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
+    bunzip2 gcc-4.8.2.tar.bz2
+    tar xvf gcc-4.8.2.tar
+    cd gcc-4.8.2/   
+    ./contrib/download_prerequisites
+    cd /<source_root>/
+    mkdir gccbuild
+    cd gccbuild/
+    ../gcc-4.8.2/configure --prefix=$HOME/install/gcc-4.8.2 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
+    make
+    sudo make install
+    export PATH=$HOME/install/gcc-4.8.2/bin:$PATH
+    export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH   
   ```
 
-* Ubuntu (16.04, 17.10, 18.04)
+  * Install Node.js
+
+     * RHEL (6.9, 7.3, 7.4), SLES (11 SP4, 12 SP3)
+  
+       ```bash
+       cd /<source_root>/
+       wget https://nodejs.org/dist/v8.2.0/node-v8.2.0-linux-s390x.tar.gz
+       tar xvf node-v8.2.0-linux-s390x.tar.gz
+       mv node-v8.2.0-linux-s390x nodejs
+       export PATH=$PATH:/<source_root>/nodejs/bin
+       ```
+
+     * Ubuntu (16.04, 18.04)
  
- ```bash
- sudo apt-get update
- sudo apt-get install nodejs npm
- sudo ln -s `which nodejs` /usr/local/bin/node
- ```
+       ```bash
+       sudo apt-get update
+       sudo apt-get install nodejs npm
+       sudo ln -s `which nodejs` /usr/local/bin/node
+       ```
 
-#### 1.3) Install PM2
+#### 1.2) Install PM2
 
-* RHEL (6.9, 7.3, 7.4), SLES (11 SP4, 12 SP2, 12 SP3)
+* RHEL (6.9, 7.3, 7.4), SLES (11 SP4, 12 SP3)
   ```bash
   npm install pm2@2.10.2 -g
   ```
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
   ```bash
   sudo npm install pm2@2.10.2 -g
   ```
