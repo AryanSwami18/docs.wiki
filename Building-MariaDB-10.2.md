@@ -125,7 +125,7 @@ _**Note**: On SLES 11 SP4 use the command `tar xzf mariadb-10.2.15` to extract t
 **3.4** Build and install
 
    ```
-      cd /<source_root>/server-mariadb-10.2.14
+      cd /<source_root>/server-mariadb-10.2.15
       BUILD/autorun.sh 
       ./configure 
       make 
