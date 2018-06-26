@@ -3,77 +3,71 @@
 Below versions of Zabbix server are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.4.7`
-*    Ubuntu 17.10 has `3.0.7`
 *    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix server version 3.4.8 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.3, 7.4)
-*    SLES (11 SP4, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10, 18.04)
- 
+The instructions provided below specify the steps to build Zabbix server version 3.4.10 on Linux on IBM Z for following distributions:
+*    RHEL (6.9, 7.3, 7.4, 7.5)
+*    SLES (11 SP4, 12 SP3)
+*    Ubuntu (16.04, 18.04)
+
 _**General Notes:**_                  
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Install dependencies 
-                          
+## Step 1: Install dependencies
+
  * RHEL 6.9
 
    ```shell
     sudo yum install -y tar wget curl vim gcc  pcre pcre-devel make net-snmp  net-snmp-devel httpd-devel mysql mysql-server mysql-devel mysql-libs git httpd libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel libevent-devel pcre-devel
    ```
-    
- * RHEL (7.3, 7.4)
-  
+
+ * RHEL (7.3, 7.4, 7.5)
+
    ```shell
     sudo yum install -y httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mariadb-devel php-mysql mariadb-libs git httpd php php-mysql libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap libevent-devel pcre-devel
    ```
  * SLES 11 SP4
- 
+
    ```shell
     sudo zypper install -y tar wget curl vim gcc make net-snmp net-snmp-devel mysql git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmysqlclient-devel libevent-devel pcre-devel
    ```
 
- * SLES (12 SP2, 12 SP3)
+ * SLES 12 SP3
 
    ```shell
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap libevent-devel pcre-devel
    ```
-      
+
  * Ubuntu 16.04
-  
+
    ```shell
-    sudo apt-get update 
+    sudo apt-get update
     sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.0-xml php7.0-gd php-bcmath php-mbstring php7.0-ldap libevent-dev libpcre3-dev
-   ``` 
- * Ubuntu 17.10
-  
-   ```shell
-    sudo apt-get update 
-    sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.1-xml php7.1-gd php-bcmath php-mbstring php7.1-ldap libevent-dev libpcre3-dev
-   ``` 
+   ```
+
 * Ubuntu 18.04
-  
+
    ```shell
-    sudo apt-get update 
-    sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php php7.2-xml php7.2-gd php-bcmath php-mbstring php7.2-ldap libevent-dev libpcre3-dev
-   ``` 
-   
+    sudo apt-get update
+    sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.2-xml php7.2-gd php-bcmath php-mbstring php7.2-ldap libevent-dev libpcre3-dev
+   ```
+
  * ####  Other dependencies    
-         
+
     For RHEL 6.9 and SLES 11 SP4, install following additional dependency:   
 
-    * PHP-5.6.8 
+    * PHP-5.6.8
 
-       ```shell 
+       ```shell
         cd /<source_root>/
         wget http://www.php.net/distributions/php-5.6.8.tar.gz  
-        tar xvzf php-5.6.8.tar.gz 
+        tar xvzf php-5.6.8.tar.gz
         cd php-5.6.8
-       ``` 
-     
+       ```
+
        * SLES 11 SP4
 
          ```shell
@@ -86,7 +80,7 @@ _**General Notes:**_
          ```
        ```shell
           make   
-          sudo make install 
+          sudo make install
           sudo cp /<source_root>/php-5.6.8/php.ini-development /usr/local/php/php.ini   
        ```
 
@@ -105,12 +99,12 @@ _**General Notes:**_
 		+ServerName localhost
 		+AddType application/x-httpd-php .php
 		+<Directory />
-		+DirectoryIndex index.php 
+		+DirectoryIndex index.php
 		+</Directory>
          ```
 
- * RHEL (7.3, 7.4)
- 
+ * RHEL (7.3, 7.4, 7.5)
+
      * `/etc/httpd/conf/httpd.conf`  
 
         ```diff
@@ -120,77 +114,74 @@ _**General Notes:**_
 		 IncludeOptional conf.d/*.conf
 		+ServerName localhost
 		+<Directory />
-		+DirectoryIndex index.php 
-		+</Directory>       
+		+DirectoryIndex index.php
+		+</Directory>
        ```
 
  * SLES 11 SP4
 
-     * `/etc/apache2/httpd.conf` 
-  
+     * `/etc/apache2/httpd.conf`
+
          ```diff
-		@@ -215,6 +215,11 @@
-		 AddType application/x-httpd-php .php
-		 <Directory />
-		 DirectoryIndex index.php index.html 
-		+</Directory>
-		+LoadModule php5_module /usr/lib64/apache2/libphp5.so
-		+AddType application/x-httpd-php .php
-		+<Directory />
-		+DirectoryIndex index.php index.html 
-		 </Directory>
-		 LoadModule php5_module /usr/lib64/apache2/libphp5.so
-		 AddType application/x-httpd-php .php
+         @@ -214,3 +214,8 @@
+          #       putting its name into APACHE_CONF_INCLUDE_FILES in
+          #       /etc/sysconfig/apache2 -- this will make system updates
+          #       easier :)
+         +AddType application/x-httpd-php .php
+         +<Directory />
+         + DirectoryIndex index.php
+         +</Directory>
+         +LoadModule php5_module /usr/lib64/apache2/libphp5.so
          ```
- 	
- * SLES (12 SP2, 12 SP3)
-   
-     * `/etc/apache2/httpd.conf` 
-     
+
+ * SLES 12 SP3
+
+     * `/etc/apache2/httpd.conf`
+
          ```diff
 		@@ -226,3 +226,9 @@
-		 #       putting its name into APACHE_CONF_INCLUDE_FILES in 
-		 #       /etc/sysconfig/apache2 -- this will make system updates 
-		 #       easier :) 
+		 #       putting its name into APACHE_CONF_INCLUDE_FILES in
+		 #       /etc/sysconfig/apache2 -- this will make system updates
+		 #       easier :)
 		+ServerName localhost
 		+AddType application/x-httpd-php .php
 		+<Directory />
-		+DirectoryIndex index.php 
+		+DirectoryIndex index.php
 		+</Directory>
 		+LoadModule php5_module /usr/lib64/apache2/mod_php5.so
          ```
 
  * Ubuntu 16.04
 
-     * `/etc/apache2/apache2.conf` 
+     * `/etc/apache2/apache2.conf`
 
          ```diff  	 
 		@@ -219,3 +219,8 @@
 		 IncludeOptional sites-enabled/*.conf
-		 
+
 		 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 		+ServerName localhost
 		+AddType application/x-httpd-php .php
 		+<Directory />
-		+DirectoryIndex index.php 
+		+DirectoryIndex index.php
 		+</Directory>  
          ```
-  * Ubuntu (17.10, 18.04)
+  * Ubuntu 18.04
 
-     * `/etc/apache2/apache2.conf` 
+     * `/etc/apache2/apache2.conf`
 
          ```diff  	 
 		@@ -225,3 +225,8 @@
 		 IncludeOptional sites-enabled/*.conf
-		 
+
 		 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
 		+ServerName localhost
 		+AddType application/x-httpd-php .php
 		+<Directory />
-		+DirectoryIndex index.php 
-		+</Directory> 
+		+DirectoryIndex index.php
+		+</Directory>
          ```	   
-	   
+
 
 
 ## Step 3: Download and install Zabbix server
@@ -199,14 +190,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/3.4.8/zabbix-3.4.8.tar.gz
-	  tar -xvf zabbix-3.4.8.tar.gz 
+      wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/3.4.10/zabbix-3.4.10.tar.gz
+	  tar -xvf zabbix-3.4.10.tar.gz
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-3.4.8
+    cd /<source_root>/zabbix-3.4.10
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -220,63 +211,63 @@ _**General Notes:**_
   ```
 
 *  Installing Zabbix web interface
-      
-    * RHEL (6.9, 7.3, 7.4) and Ubuntu (16.04, 17.10, 18.04)
-       
+
+    * RHEL (6.9, 7.3, 7.4, 7.5) and Ubuntu (16.04, 18.04)
+
         ```shell
-        cd /<source_root>/zabbix-3.4.8/frontends/php/
+        cd /<source_root>/zabbix-3.4.10/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
-        sudo chown -R zabbix:zabbix conf 
+        sudo chown -R zabbix:zabbix conf
         ```
-                
-    * SLES (11 SP4, 12 SP2, 12 SP3)
-       
+
+    * SLES (11 SP4, 12 SP3)
+
         ```shell
-        cd /<source_root>/zabbix-3.4.8/frontends/php/
+        cd /<source_root>/zabbix-3.4.10/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
-        sudo chown -R zabbix:zabbix conf 
-        ``` 
-   
+        sudo chown -R zabbix:zabbix conf
+        ```
+
 
 ## Step 4: Prerequisites to  start Zabbix server
 
-*  Start httpd server 
+*  Start httpd server
 
-    * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)
+    * RHEL (6.9, 7.3, 7.4, 7.5) and SLES 12 SP3
 
       ```shell    
       sudo /usr/sbin/httpd -D BACKGROUND  
       ```
-    * SLES (11 SP4)
+    * SLES 11 SP4
 
       ```shell   
-      sudo /usr/sbin/httpd2 -D BACKGROUND 
+      sudo /usr/sbin/httpd2 -D BACKGROUND
       ```
 
-    * Ubuntu (16.04, 17.10, 18.04)
+    * Ubuntu (16.04, 18.04)
 
       ```shell
-      sudo service apache2 start          
+      sudo service apache2 start
       ```
-* Start MySQL service in a directory with proper permissions.
+* Start MySQL/MariaDB service in a directory with proper permissions.
 
-   _**Note:**_ For reference, click [here](http://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) 
+   _**Note:**_ For reference, click [here](http://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) for MySQL and [here](https://mariadb.com/kb/en/library/starting-and-stopping-mariadb/) for MariaDB.
 
 * Create database and grant privileges to zabbix user
-                 
+
    _**Note:**_ First two commands will prompt for password. Press `Enter` if the password for root user is not set.  
-      
+
   ```shell   
    sudo /usr/bin/mysql -uroot -p -e "create database zabbix" && sudo /usr/bin/mysql -uroot -p -e "create user 'zabbix'@'localhost'"
    sudo /usr/bin/mysql -uroot -p -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
      ```
-      
+
    ```shell
-    cd /<source_root>/zabbix-3.4.8/database/mysql
+    cd /<source_root>/zabbix-3.4.10/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -286,7 +277,7 @@ _**General Notes:**_
 
  * Ubuntu 16.04
 
-     * `/etc/php/7.0/apache2/php.ini` 
+     * `/etc/php/7.0/apache2/php.ini`
 
        ```diff
        @@ -365,7 +365,7 @@
@@ -327,9 +318,9 @@ _**General Notes:**_
         ;date.default_latitude = 31.7667
        ```
 
- * Ubuntu (17.10,18.04)
+ * Ubuntu 18.04
 
-     * `/etc/php/7.1/apache2/php.ini` 
+     * `/etc/php/7.2/apache2/php.ini`
 
        ```diff
        @@ -380,7 +380,7 @@
@@ -338,7 +329,7 @@ _**General Notes:**_
         ; Note: This directive is hardcoded to 0 for the CLI SAPI
        -max_execution_time = 30
        +max_execution_time = 300
- 
+
         ; Maximum amount of time each script may spend parsing request data. It's a good
         ; idea to limit this time on productions servers in order to eliminate unexpectedly
        @@ -390,7 +390,7 @@
@@ -356,7 +347,7 @@ _**General Notes:**_
         ; http://php.net/post-max-size
        -post_max_size = 8M
        +post_max_size = 16M
- 
+
         ; Automatically add files before PHP document.
         ; http://php.net/auto-prepend-file
        @@ -936,7 +936,7 @@
@@ -365,12 +356,12 @@ _**General Notes:**_
         ; http://php.net/date.timezone
        -;date.timezone =
        +date.timezone = 'Asia/Kolkata'
- 
+
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
        ```
 
- * RHEL (7.3, 7.4)
+ * RHEL (7.3, 7.4, 7.5)
 
      * `/etc/php.ini`
 
@@ -413,10 +404,10 @@ _**General Notes:**_
         ;date.default_latitude = 31.7667
        ```
 
- * SLES (12 SP2, 12 SP3)
+ * SLES 12 SP3
 
      * `/etc/php5/apache2/php.ini`   
-     
+
        ```diff
        @@ -372,7 +372,7 @@
         ; Maximum execution time of each script, in seconds
@@ -455,11 +446,11 @@ _**General Notes:**_
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
          ```
-	
+
  * RHEL 6.9 and SLES 11 SP4
- 
-     * `/usr/local/php/php.ini` 
-     
+
+     * `/usr/local/php/php.ini`
+
        ```diff
        @@ -369,7 +369,7 @@
         ; Maximum execution time of each script, in seconds
@@ -507,58 +498,58 @@ _**General Notes:**_
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
        ```
-	
+
 
 ## Step 6: Start Zabbix server                
 *  Start Zabbix server and restart http service
-                
+
     ```shell
      export PATH=$PATH:/usr/local/sbin/
      zabbix_server
     ```
- 
-    * RHEL (6.9, 7.3, 7.4) and SLES (12 SP2, 12 SP3)   
-   
+
+    * RHEL (6.9, 7.3, 7.4, 7.5) and SLES 12 SP3
+
       ```shell
-       sudo httpd -k restart           
+       sudo httpd -k restart
       ```     
 
-    * SLES (11 SP4)
-     
+    * SLES 11 SP4
+
       ```shell
        sudo httpd2 -k restart        
       ```
 
-    * Ubuntu (16.04, 17.10, 18.04)
-     
+    * Ubuntu (16.04, 18.04)
+
       ```shell
        sudo service apache2 restart  
-      ``` 
-                
+      ```
+
 
 *  Verify the installed Zabbix server version with the following command:
-  
+3.
      ```shell
       zabbix_server -V
      ```
 
 *  After starting Zabbix server, direct your Web browser to the Zabbix Console by using following URL:
-  
+
      ```shell
-      http://<HOST_IP>:80/zabbix     
+      http://<HOST_IP>:80/zabbix
      ```
 *  Follow below instruction to configure Zabbix
 
-   *  Change `Database host` from `localhost` to `127.0.0.1` if you get the error "Error connecting to database: No such file or directory". 
+   *  Change `Database host` from `localhost` to `127.0.0.1` if you get the error "Error connecting to database: No such file or directory".
    *  Download configuration file manually if you get the error "Cannot create the configuration file" and save it in the path specified in Zabbix console.
    *  If you get an error 'DBType not set' after setup, click retry to reload config file. To avoid the error, wait 5 seconds before clicking 'finish' at the end.
 
    *  Login to Zabbix using below default credentials.
-  
+
       ```shell
        User     : Admin
        Password : zabbix
       ```
-        
+
 #### Reference:
 https://www.zabbix.com/documentation/3.4/manual/installation
