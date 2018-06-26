@@ -1,8 +1,8 @@
 # Apache Storm
-The instructions provided below specify the steps to build Apache Storm version 1.1.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Apache Storm version 1.2.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP3)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
@@ -12,24 +12,29 @@ _**General Notes:**_
 ## Step 1: Building and installing Apache Storm
 #### 1.1) Install Dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```bash
-  sudo yum install git tar java-1.8.0-openjdk-devel.s390x  
+  sudo yum install git tar java-1.8.0-openjdk-devel.s390x wget which unzip
   ```
 
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3)
   ```bash
-  sudo zypper install git java-1_8_0-openjdk tar  
+  sudo zypper install git java-1_8_0-openjdk-devel tar wget curl which unzip
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04)
   ```bash
-  sudo apt-get install git tar ant wget openjdk-8-jdk maven curl gpgv nodejs gnupg2 python
+  sudo apt-get install git tar ant wget openjdk-8-jdk curl gpgv nodejs gnupg2 python nodejs-legacy
   ```
 
-#### 1.2) Install Maven 3.2.5 (For RHEL and SLES only)
+* Ubuntu (18.04)
+  ```bash
+  sudo apt-get install git tar ant wget openjdk-8-jdk curl gpgv nodejs gnupg2 python
+  ```
+
+#### 1.2) Install Maven 3.2.5
 ```bash
-wget http://www.eu.apache.org/dist/maven/maven-3/3.2.5/binaries/apache-maven-3.2.5-bin.tar.gz
+wget https://archive.apache.org/dist/maven/maven-3/3.2.5/binaries/apache-maven-3.2.5-bin.tar.gz
 tar -xzf apache-maven-3.2.5-bin.tar.gz
 export PATH=$PWD/apache-maven-3.2.5/bin:$PATH
 ```
@@ -38,7 +43,7 @@ _**Note:** Maven v3.2.5 or below is required. There is a bug in later versions o
 
 #### 1.3) Install NodeJS SDK (For RHEL and SLES only)
 
-Install nodejs sdk from  https://developer.ibm.com/node/sdk/ for **Linux on System z 64-bit**
+Install nodejs sdk from  https://nodejs.org/en/download/ for **Linux on System z**
 
 
 Add the nodejs executable to the path:
@@ -49,8 +54,8 @@ export PATH=$PATH:<Nodejs-Install-Directory>/bin
 
 #### 1.4) Install rvm and nvm
 ```bash
-curl -L https://get.rvm.io | bash -s stable --autolibs=enabled && source $HOME/.profile  
-command curl -sSL https://rvm.io/mpapis.asc | gpg2 --import -  
+command curl -sSL https://rvm.io/mpapis.asc | gpg2 --import -
+curl -L https://get.rvm.io | bash -s stable --autolibs=enabled && source $HOME/.profile
 wget -qO- https://raw.githubusercontent.com/creationix/nvm/v0.26.1/install.sh | bash && source $HOME/.bashrc
 ```
 
@@ -71,7 +76,7 @@ export MAVEN_OPTS="-Xms4096m -Xmx8192m -Xss4096k"
 cd /<source_root>/
 git clone https://github.com/apache/storm.git  
 cd storm  
-git checkout tags/v1.1.1
+git checkout tags/v1.2.2
 ```
 
 #### 1.7) Build Apache Storm
@@ -91,6 +96,8 @@ cd /<source_root>/storm
 mvn test
 ```
 _**Note:**_
+
+* `storm-core` Clojure tests might fail intermittently.  Setting the environment variable `STORM_TEST_TIMEOUT_MS=150000` and re-run individual test to avoid test failures.  To re-run tests in `storm-core`, use the script `./dev-tools/test-ns.py [test name]`, for example, `./dev-tools/test-ns.py org.apache.storm.metrics-test`.
 * Integration tests require that you activate the profile integration-test and that you specify the maven-failsafe-plugin in the module pom file.
 * `JmsSpoutTest` fails intermittently.
 
@@ -107,4 +114,4 @@ _**Note:**_
 
 ## References:
 * http://storm.apache.org/releases/current/index.html
-* https://github.com/apache/storm/blob/v1.1.1/DEVELOPER.md
+* https://github.com/apache/storm/blob/v1.2.2/DEVELOPER.md
