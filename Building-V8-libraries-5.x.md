@@ -281,6 +281,7 @@ _**Note:** (For SLES 11 SP4 Only) If you get the below error while running 'fetc
   ```shell
   git checkout 5.9.223
   ```
+ _**Note:**_ If the above git checkout aborts due to file overwriting error, re-run git checkout with -f flag.
  
 
 #### 2.4) Fetch source code for dependent libraries
