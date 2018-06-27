@@ -111,15 +111,11 @@ _**General Notes:**_
 
 *   RHEL and SLES 
  
- 
-	Download the IBM Node.js SDK for Linux on System z 64-bit binary from [here](https://developer.ibm.com/node/sdk/#v4) and use the command below to install Node.js
-	
-		chmod +x ibm-6.12.0.0-node-v6.12.0-linux-s390x.bin
-		./ibm-6.12.0.0-node-v6.12.0-linux-s390x.bin
-	
-	Follow screen instruction to install `Node.js` to a folder (for example, `IBM_NODE_HOME`) and set PATH
-	
-		export PATH=$PATH:<IBM_NODE_HOME>/ibm/node/bin
+
+		cd /<source_root>/
+		wget https://nodejs.org/dist/v6.12.0/node-v6.12.0-linux-s390x.tar.gz
+		tar -xvf node-v6.12.0-linux-s390x.tar.gz
+		export PATH=$PATH:/<source_root>/node-v6.12.0-linux-s390x/bin
 
 _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 
