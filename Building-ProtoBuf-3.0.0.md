@@ -2,15 +2,14 @@
 
 Below versions of Protobuf are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.1, 7.2, 7.3, 7.4) has `2.5.0`
-*    SLES (12 SP2, 12 SP3) has `2.6.1`
+*    RHEL (7.3, 7.4) has `2.5.0`
+*    SLES 12 SP3 has `2.6.1`
 *    Ubuntu 16.04 has `2.6.1`
-*    Ubuntu 17.10 has `3.0.0`
 
 The instructions provided below specify the steps to build Google Protobuf v3.0.0 on Linux on IBM Z  for
 
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP3) 
 * Ubuntu 16.04
 
 _**General notes:**_ 
@@ -26,15 +25,20 @@ _**General notes:**_
    ```shell
    sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel bison binutils-devel patch
    ```
-
- * RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
    ```shell
    sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel patch
    ```
- * SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3) 
+   
+ * SLES 11 SP4
+   ```shell
+   sudo zypper install awk tar wget-openssl1 curl-openssl1 autoconf libtool automake gcc-c++ make git bzip2 unzip zlib zlib-devel patch
+   ```
+* SLES 12 SP3
    ```shell
    sudo zypper install awk tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel patch
    ```
+   
  * Ubuntu 16.04
    ```shell
    sudo apt-get install tar wget autoconf libtool automake g++ make git bzip2 curl unzip zlib1g-dev patch
@@ -84,7 +88,7 @@ _**General notes:**_
 
   ```shell
   cd /<source_root>/
-  git clone https://github.com/google/protobuf.git
+  git clone git://github.com/google/protobuf.git
   cd protobuf
   git checkout v3.0.0
   ```
