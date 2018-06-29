@@ -3,12 +3,11 @@
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `2.12.4`
-* Ubuntu 17.10 has `3.3.0`
 
 The instructions provided below specify the steps to build MongoDB Java Driver version 3.6.1 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* RHEL (6.9, 7.3, 7.4)
+* SLES (11 SP4, 12 SP3)
+* Ubuntu 16.04
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,7 +20,7 @@ _**General Notes:**_
   sudo yum install git java-1.8.0-ibm java-1.8.0-ibm-devel
   ```
  
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4)
   * With IBM SDK
     ```bash
     sudo yum install git java-1.8.0-ibm java-1.8.0-ibm-devel 
@@ -32,14 +31,14 @@ _**General Notes:**_
     sudo yum install git java-1.8.0-openjdk java-1.8.0-openjdk-devel
     ```
 
-* SLES (11 SP4, 12)
+* SLES 11 SP4
   * With IBM SDK
   ```bash
   sudo zypper install git
   ```
   To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
-* SLES (12 SP1, 12 SP2, 12 SP3)
+* SLES 12 SP3
   * With IBM SDK
     ```bash
     sudo zypper install git java-1_8_0-ibm java-1_8_0-ibm-devel
@@ -50,7 +49,7 @@ _**General Notes:**_
     sudo zypper install git java-1_8_0-openjdk java-1_8_0-openjdk-devel
     ```
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu 16.04
   * With IBM SDK
     ```bash
     sudo apt-get install git
@@ -67,7 +66,7 @@ _**Note:** You may required to install `wget` and `tar` to download and install 
 #### 1.2) Download the source tree and checkout the required version
 ```bash
 cd /<source_root>/
-git clone https://github.com/mongodb/mongo-java-driver.git
+git clone git://github.com/mongodb/mongo-java-driver.git
 cd /<source_root>/mongo-java-driver
 git checkout r3.6.1
 ```
@@ -78,7 +77,10 @@ git checkout r3.6.1
   export JAVA_HOME=/<path to java>/
   export PATH=$JAVA_HOME/bin:$PATH
 ```
-
+_**Note:** set `JAVA_TOOL_OPTIONS` environment variable to resolve error `Received fatal alert: protocol_version` observed with IBM SDK ._
+  ```bash 
+    export JAVA_TOOL_OPTIONS="-Dcom.ibm.jsse2.overrideDefaultTLS=true" 
+  ```
 #### 1.4) Start the build process
 ```bash
 ./gradlew assemble
