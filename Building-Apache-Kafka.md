@@ -1,8 +1,8 @@
 # Building Apache Kafka
 
-The instructions provided below specify the steps to build Apache Kafka 1.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Kafka 1.1.0 on Linux on IBM Z for following distributions:
 
-*	RHEL (6.9, 7.3, 7.4)  
+*	RHEL (6.9, 7.3, 7.4, 7.5)  
 *	SLES (11 SP4, 12 SP3)  
 *	Ubuntu (16.04, 18.04) 
 
@@ -25,7 +25,7 @@ _**General Notes:**_
 
     
 	
-  * RHEL (7.3, 7.4)
+  * RHEL (7.3, 7.4, 7.5)
 	
      With IBM SDK
       
@@ -34,8 +34,14 @@ _**General Notes:**_
 	
      With OpenJDK 
       
-        sudo yum install git wget unzip java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
+        sudo yum install git wget unzip java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x  
+		
+	
+     With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) 
       
+        sudo yum install git wget unzip  
+     	  
+       * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
     
   * SLES 11 SP4
     
@@ -43,12 +49,10 @@ _**General Notes:**_
     
         sudo zypper install git wget unzip
 
-      Install IBM Java 8
-	
-      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
+        
+	   * Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
    
-     
-      
+         
   * SLES 12 SP3
     
      With IBM SDK
@@ -58,28 +62,39 @@ _**General Notes:**_
 	
      With OpenJDK 
       
-         sudo zypper install git wget unzip java-1_8_0-openjdk-devel
+        sudo zypper install git wget unzip java-1_8_0-openjdk-devel
+		 
+     
+     With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) 
+      
+        sudo zypper install git wget unzip  
+     
+       * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).  	 
       
 
   * Ubuntu (16.04, 18.04)
     
      With IBM SDK
-	
-      
+	      
         sudo apt-get update
         sudo apt-get -y install git wget unzip
       
-		
-      Install IBM Java 8
-	
-      Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
+		 
+	   * Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
 
      With OpenJDK
       
         sudo apt-get update
         sudo apt-get -y install git wget unzip openjdk-8-jdk
+		
+	
+     With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) 
+      
+        sudo zypper install git wget unzip  
      
-     **Note**: If there is no IBM java 8 in the repositories of the above distributions, download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+	* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).  	 
+      	
+     
 
 #### 1.2) Install Gradle
 
@@ -94,7 +109,7 @@ _**General Notes:**_
     cd /<source_root>/ 
     git clone git://github.com/apache/kafka
     cd kafka
-    git checkout 1.0.0
+    git checkout 1.1.0
   
 #### 1.4) Update build parameters
 
@@ -102,7 +117,7 @@ _**General Notes:**_
   * Update file `./build.gradle`
 
 ```diff    
-   @@ -351,7 +351,7 @@ subprojects {
+   @@ -354,7 +354,7 @@ subprojects {
 
      configure(scalaCompileOptions.forkOptions) {
        memoryMaximumSize = '1g'
@@ -115,10 +130,10 @@ _**General Notes:**_
    
   * For OpenJDK only
 
-    This change is requires only for testing purpose.
+    This change is required only for testing purpose.
 
 ```diff
-@@ -372,6 +372,7 @@ subprojects {
+@@ -378,6 +378,7 @@ subprojects {
      test.dependsOn('findbugsMain')
 
      tasks.withType(FindBugs) {
@@ -198,7 +213,7 @@ This step is requires only for testing purpose.
    export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH 
    ```
 
-  * RHEL (7.3, 7.4)
+  * RHEL (7.3, 7.4, 7.5)
   ```bash
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel curl gcc-c++ make which
   ```
@@ -253,8 +268,8 @@ cp librocksdbjni-linux64.so librocksdbjni-linux32.so
 jar -ufv rocksdbjni-5.7.3-linux64.jar librocksdbjni-linux32.so
 jar -tf rocksdbjni-5.7.3-linux64.jar
 mv rocksdbjni-5.7.3-linux64.jar rocksdbjni-5.7.3.jar
-cp -vf rocksdbjni-5.7.3.jar /<source_root>/kafka/streams/examples/build/dependant-libs-2.11.11/
-cp -vf rocksdbjni-5.7.3.jar /<source_root>/kafka/streams/build/dependant-libs-2.11.11/
+cp -vf rocksdbjni-5.7.3.jar /<source_root>/kafka/streams/examples/build/dependant-libs-2.11.12/
+cp -vf rocksdbjni-5.7.3.jar /<source_root>/kafka/streams/build/dependant-libs-2.11.12/
 cp -vf rocksdbjni-5.7.3.jar $HOME/.gradle/caches/modules-2/files-2.1/org.rocksdb/rocksdbjni/5.7.3/421b44ad957a2b6cce5adedc204db551831b553d/
 ```
 _**Note:** Please make sure that you have replaced all rocksdbjni-5.7.3.jar files with updated s390x rocksdbjni-5.7.3.jar files._
@@ -267,7 +282,7 @@ _**Note:** Please make sure that you have replaced all rocksdbjni-5.7.3.jar file
 
 **Note:** 
 1. Test failures due to timeout, can be resolved by increasing timeout or by re-running particular test.
-2. Some tests are failing with OpenJDK Zero Variant on s390x and Intel x86 , can be ignored.
+2. Test kafka.utils.PasswordEncoderTest.testEncodeDecodeAlgorithms is failing with IBM SDK on s390x and Intel x86 , can be ignored.
 
 ## Step 4: Use the example scripts to run a single server (Optional)
 
@@ -280,7 +295,7 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
   * Update `/<source_root>/kafka/bin/kafka-run-class.sh`
         
     ```diff
-    @@ -256,7 +256,7 @@ if [ "x$GC_LOG_ENABLED" = "xtrue" ]; then
+    @@ -252,7 +252,7 @@ if [ "x$GC_LOG_ENABLED" = "xtrue" ]; then
     if [[ "$JAVA_MAJOR_VERSION" -ge "9" ]] ; then
     KAFKA_GC_LOG_OPTS="-Xlog:gc*:file=$LOG_DIR/$GC_LOG_FILE_NAME:time,tags:filecount=10,filesize=102400"
     else
@@ -323,7 +338,7 @@ Apache Kafka provides a quick-start guide, this has a simple example that is rep
   * Update `/<source_root>/kafka/bin/kafka-run-class.sh`
     
     ```diff
-    @@ -217,7 +217,7 @@ fi
+    @@ -213,7 +213,7 @@ fi
 
     # JVM performance options
     if [ -z "$KAFKA_JVM_PERFORMANCE_OPTS" ]; then
