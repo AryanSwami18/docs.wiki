@@ -3,18 +3,17 @@
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL   6.9 has `6.0.24`
-*    RHEL   (7.3, 7.4) have `7.0.76`
+*    RHEL   (7.3, 7.4, 7.5) have `7.0.76`
 *    SLES   11 SP4 has `6.0.53-0.56.1`
-*    SLES   (12 SP2, 12 SP3) has `8.0.43-29.5.1`
+*    SLES   12 SP3 has `8.0.43-29.5.1`
 *    Ubuntu 16.04 has `8.0.32`
-*    Ubuntu 17.10 has `8.5.21`
 *    Ubuntu 18.04 has `8.5.29`
 
-The instructions provided below specify the steps to build Apache Tomcat v8.5.29 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Tomcat v8.5.31 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (11 SP4, 12 SP3)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -32,7 +31,7 @@ _**General Notes:**_
 	sudo yum install -y wget git tar java-1.8.0-ibm-devel make gcc
 	```
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
   * With IBM SDK:
     ```shell
@@ -55,7 +54,7 @@ _**General Notes:**_
 	Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
  
  
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
 
   * With IBM SDK:
 	```shell
@@ -67,7 +66,7 @@ _**General Notes:**_
 	sudo zypper install -y wget git tar java-1_8_0-openjdk-devel make gcc
 	```
 
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04, 18.04)
 
   * With IBM SDK
 	```shell
@@ -120,7 +119,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone git://github.com/apache/tomcat85.git
   cd tomcat85
-  git checkout TOMCAT_8_5_29
+  git checkout TOMCAT_8_5_31
 ```
 
 * Create build properties file
