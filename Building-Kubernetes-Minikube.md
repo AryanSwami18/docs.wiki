@@ -121,7 +121,7 @@ _**General Notes:**_
                  ports:
                  - containerPort: 9090
         ```
-    * modify `deploy/addons/heapster/heapster-rc.yaml`
+    * Modify `deploy/addons/heapster/heapster-rc.yaml`
         ```diff
         @@ -34,7 +34,7 @@ spec:
              spec:
@@ -286,6 +286,24 @@ _**General Notes:**_
         * _The tab space should be used for allignment in `Makefile`_
 
 4. Execute test suite
+
+   Modify `pkg/util/utils_test.go`
+   ```diff
+   @@ -95,9 +95,9 @@ type getTestArgs struct {
+   func TestGetLocalkubeDownloadURL(t *testing.T) {
+        argsList := [...]getTestArgs{
+                {"v1.3.0",
+   -                       "https://storage.googleapis.com/minikube/k8sReleases/v1.3.0/localkube-linux-amd64", false},
+   +                       "https://storage.googleapis.com/minikube/k8sReleases/v1.3.0/localkube-linux-s390x", false},
+                {"v1.3.3",
+   -                       "https://storage.googleapis.com/minikube/k8sReleases/v1.3.3/localkube-linux-amd64", false},
+   +                       "https://storage.googleapis.com/minikube/k8sReleases/v1.3.3/localkube-linux-s390x", false},
+                {"http://www.example.com/my-localkube", "http://www.example.com/my-localkube", false},
+                {"abc", "", true},
+                {"1.2.3.4", "", true},
+
+   ```
+   then run the testcases
    ```shell
    cd $GOPATH/src/k8s.io/minikube
    make test
