@@ -1,11 +1,11 @@
 
 # Building service-catalog
 
-The instructions provided below specify the steps to build service-catalog version 0.1.15 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build service-catalog version 0.1.23 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP3)
+* Ubuntu (16.04, 18.04)
 
 ### Prerequisites
 * Docker -- Instructions for install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html)
@@ -17,15 +17,15 @@ _**General Notes:**_
 
 #### Step 1: Install the Dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
    ```
    sudo yum install -y git make       
    ```
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3)
    ```
    sudo zypper install -y git make  
    ```
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
    ```    
    sudo apt-get update
    sudo apt-get install -y git make 
@@ -43,7 +43,7 @@ _**General Notes:**_
    cd $GOPATH/src/github.com/kubernetes-incubator
    git clone https://github.com/kubernetes-incubator/service-catalog.git
    cd service-catalog
-   git checkout v0.1.15
+   git checkout v0.1.23
    ```
 * Make changes to `$GOPATH/src/github.com/kubernetes-incubator/service-catalog/build/build-image/Dockerfile`
 
@@ -72,21 +72,10 @@ _**General Notes:**_
    +    && rm -rf etcd \
    +    && git clone https://github.com/coreos/etcd \
    +    && cd etcd \
-   +    && git checkout v3.2.7 \
+   +    && git checkout v3.1.10 \
    +    && mkdir -p /data \
    +    && ./build \
    +    && cd bin && cp -rf etcd etcdctl /usr/bin/
-
-   
-   @@ -32,7 +39,7 @@ ENV PATH=$PATH:/vlinker/bin
-
-   # Install the azure client, used to publish svcat binaries
-   ENV AZCLI_VERSION=2.0.25
-   -RUN apt-get update && apt-get install -y python-pip && \
-   +RUN apt-get update && apt-get install -y python-pip libpq-dev python-dev libxml2-dev libxslt1-dev libldap2-dev libsasl2-dev libffi-dev libssl-dev && \
-      rm -rf /var/lib/apt/lists/*
-   RUN pip install --disable-pip-version-check --no-cache-dir --upgrade cryptography azure-cli==${AZCLI_VERSION}
-
 
    ```
 
@@ -111,7 +100,7 @@ _**General Notes:**_
 * Make changes to `$GOPATH/src/github.com/kubernetes-incubator/service-catalog/Makefile`
 
    ```diff
-   @@ -258,7 +258,7 @@ test-unit-native: check-go
+   @@ -270,7 +270,7 @@ test-unit-native: check-go
    
     test-unit: .init build
            @echo Running tests:
@@ -142,15 +131,16 @@ Use the catalog chart to deploy the service-catalog into your cluster.
      * Make changes to `$GOPATH/src/github.com/kubernetes-incubator/service-catalog/charts/catalog/templates/apiserver-deployment.yaml`
 	 
      ```diff
-	@@ -96,7 +96,7 @@ spec:
-			   timeoutSeconds: 2
-		   {{- if and (eq .Values.apiserver.storage.type "etcd") .Values.apiserver.storage.etcd.useEmbedded }}
-		   - name: etcd
-	-        image: quay.io/coreos/etcd:latest
-	+        image: gcr.io/google_containers/etcd-s390x:3.1.11
-			 imagePullPolicy: Always
-			 resources:
-			   requests:
+	@@ -102,7 +102,7 @@ spec:
+			{{- end }}
+		{{- if and (eq .Values.apiserver.storage.type "etcd") .Values.apiserver.storage.etcd.useEmbedded }}
+		- name: etcd
+	-   image: quay.io/coreos/etcd:latest
+	+   image: gcr.io/google_containers/etcd-s390x:3.1.11
+		imagePullPolicy: Always
+		resources:
+		requests:
+
 
      ```
     
@@ -158,18 +148,13 @@ Use the catalog chart to deploy the service-catalog into your cluster.
 
      ```diff
     @@ -1,6 +1,6 @@
-	
-		# Default values for Service Catalog
-		# service-catalog image to use
-	-	image: quay.io/kubernetes-service-catalog/service-catalog:v0.1.15
-	+	image: quay.io/kubernetes-service-catalog/service-catalog-s390x:v0.1.15
-		# imagePullPolicy for the service-catalog; valid values are "IfNotPresent",
-		# "Never", and "Always"
-		imagePullPolicy: Always
-		# determines whether the API server should be registered with the kube-aggregator
-		useAggregator: true
-		## If true, create & use RBAC resources
-
+	 # Default values for Service Catalog
+	 # service-catalog image to use
+	-image: quay.io/kubernetes-service-catalog/service-catalog:v0.1.23
+	+image: quay.io/kubernetes-service-catalog/service-catalog-s390x:v0.1.23
+	 # imagePullPolicy for the service-catalog; valid values are "IfNotPresent",
+	 # "Never", and "Always"
+	 imagePullPolicy: Always
 
      ```
      * Install service-catalog using Helm
