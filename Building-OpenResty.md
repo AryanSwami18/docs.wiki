@@ -248,7 +248,7 @@ _**Notes:**_
    * Ubuntu (16.04, 18.04)
 
      ```diff
-     @@ -1710,8 +1710,8 @@
+     @@ -1738,8 +1738,8 @@
       platform: linux (linux)
       cp -rp bundle/ build
       cd build
@@ -259,13 +259,13 @@ _**Notes:**_
       cd LuaJIT-2.1-20180420
       INFO: found -msse4.2 in cc.
       gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
-      @@ -1741,7 +1741,7 @@
-      --add-module=../rds-json-nginx-module-0.15 \
-      --add-module=../rds-csv-nginx-module-0.08 \
-      --add-module=../ngx_stream_lua-0.0.3 \
+     @@ -1770,7 +1770,7 @@
+        --add-module=../rds-json-nginx-module-0.15 \
+        --add-module=../rds-csv-nginx-module-0.09 \
+        --add-module=../ngx_stream_lua-0.0.5 \
      -  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
      +  --with-ld-opt='-Wl,-rpath,/usr/lib/s390x-linux-gnu:/usr/local/openresty/luajit/lib' \
-      --with-stream --with-stream_ssl_module --with-http_ssl_module
+        --with-stream --with-stream_ssl_module --with-http_ssl_module
       cd ../..
       Type the following commands to build and install:
      ```
@@ -274,7 +274,7 @@ _**Notes:**_
    * SLES 11 SP4
  
      ```diff
-     @@ -1710,8 +1710,8 @@
+     @@ -1738,8 +1738,8 @@
       platform: linux (linux)
       cp -rp bundle/ build
       cd build
@@ -285,20 +285,20 @@ _**Notes:**_
       cd LuaJIT-2.1-20180420
       INFO: found -msse4.2 in cc.
       gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
-      @@ -1741,7 +1741,7 @@
-      --add-module=../rds-json-nginx-module-0.15 \
-      --add-module=../rds-csv-nginx-module-0.08 \
-      --add-module=../ngx_stream_lua-0.0.3 \
+     @@ -1770,7 +1770,7 @@
+        --add-module=../rds-json-nginx-module-0.15 \
+        --add-module=../rds-csv-nginx-module-0.09 \
+        --add-module=../ngx_stream_lua-0.0.5 \
      -  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
      +  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql94/lib64:/usr/local/openresty/luajit/lib' \
-      --with-stream --with-stream_ssl_module --with-http_ssl_module
+        --with-stream --with-stream_ssl_module --with-http_ssl_module
       cd ../..
       Type the following commands to build and install:
      ```
    * SLES 12 SP3
  
      ```diff
-     @@ -1710,8 +1710,8 @@
+     @@ -1738,8 +1738,8 @@
       platform: linux (linux)
       cp -rp bundle/ build
       cd build
@@ -309,13 +309,13 @@ _**Notes:**_
       cd LuaJIT-2.1-20180420
       INFO: found -msse4.2 in cc.
       gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
-      @@ -1741,7 +1741,7 @@
-      --add-module=../rds-json-nginx-module-0.15 \
-      --add-module=../rds-csv-nginx-module-0.08 \
-      --add-module=../ngx_stream_lua-0.0.3 \
+     @@ -1770,7 +1770,7 @@
+        --add-module=../rds-json-nginx-module-0.15 \
+        --add-module=../rds-csv-nginx-module-0.09 \
+        --add-module=../ngx_stream_lua-0.0.5 \
      -  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
      +  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql96/lib64:/usr/local/openresty/luajit/lib' \
-      --with-stream --with-stream_ssl_module --with-http_ssl_module
+        --with-stream --with-stream_ssl_module --with-http_ssl_module
       cd ../..
       Type the following commands to build and install:
      ```
