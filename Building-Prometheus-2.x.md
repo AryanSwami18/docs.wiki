@@ -5,8 +5,8 @@ Below versions of Prometheus are available in respective distributions at the ti
 * Ubuntu 18.04 has `2.1.0`
 
 The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.3.1 on Linux on IBM Z for the following distributions:
-*	RHEL (6.9, 7.3, 7.4, 7.5)
-*	SLES (11 SP4, 12 SP3)
+*	RHEL (7.3, 7.4, 7.5)
+*	SLES 12 SP3
 *	Ubuntu (16.04, 18.04)
 
 
@@ -17,14 +17,9 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install dependencies
-* RHEL (6.9, 7.3, 7.4, 7.5)
+* RHEL (7.3, 7.4, 7.5)
 
-        sudo yum install -y make cmake gcc wget tar git
-
-* SLES 11 SP4
-
-        sudo zypper install -y make cmake gcc48 gcc48-c++ wget tar git  
-        sudo ln -sf /usr/bin/gcc-4.8 /usr/bin/gcc       
+        sudo yum install -y make cmake gcc wget tar git  
 
 * SLES 12 SP3
 
@@ -60,8 +55,7 @@ _**General Notes:**_
    ```shell
       mkdir -p $GOPATH/src/github.com/prometheus
       cd $GOPATH/src/github.com/prometheus
-	  git config --global url."git://github.com/".insteadOf "https://github.com/"
-      git clone https://github.com/prometheus/prometheus.git
+	  git clone https://github.com/prometheus/prometheus.git
       cd prometheus
       git checkout v2.3.1
       make build
