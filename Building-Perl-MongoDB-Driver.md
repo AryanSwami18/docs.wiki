@@ -2,65 +2,67 @@
 Below versions of Perl MongoDB Driver are available in respective distributions at the time of creation of these build instructions:   
 
 *  Ubuntu 16.04 has `1.2.2`
-*  Ubuntu 17.10 has `1.8.0`
 *  Ubuntu 18.04 has `1.8.1`
 
-The instructions provided below specify the steps to build Perl MongoDB Driver version 1.8.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Perl MongoDB Driver version 2.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (11 SP4, 12 SP3)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-* _At the time of writing recipe, Perl MongoDB version was 1.8.1._
+* _At the time of writing recipe, Perl MongoDB version was 2.0.0._
 
 
 ## Step 1 : Building and Installing Perl MongoDB Driver
 
 #### 1.1) Install the dependencies
 
-   * RHEL (6.9, 7.3, 7.4)
+   * RHEL (6.9, 7.3, 7.4, 7.5)
    ```shell
-   sudo yum install -y make gcc tar zip perl perl-YAML cpan
+     sudo yum install -y make gcc tar zip perl perl-YAML cpan git
    ```
 
-   * SLES (12 SP2, 12 SP3)
-  
-   (_Note : On SLES CPAN is bundled with Perl_)
-   ```shell
-   sudo zypper install -y make gcc tar zip perl perl-YAML
-   ```
    * SLES 11 SP4
-  
-   (_Note : On SLES CPAN is bundled with Perl_)
    ```shell
-   sudo zypper install -y make gcc tar zip perl-YAML awk wget libopenssl-devel
+     sudo zypper install -y make gcc tar zip perl-YAML awk wget libopenssl-devel git
    ```
-
-   * Ubuntu (16.04, 17.10)
+   
+   * SLES 12 SP3
    ```shell
-   sudo apt-get install make gcc tar zip perl-modules-5.22 libyaml-perl libtest-yaml-perl
+     sudo zypper install -y make gcc tar zip perl perl-YAML git 
    ```
-
+   
+   * Ubuntu 16.04
+   ```shell
+     sudo apt-get install build-essential make gcc tar zip perl-modules-5.22 libyaml-perl libtest-yaml-perl git
+   ```
+   
+   * Ubuntu 18.04
+   ```shell
+     sudo apt-get install build-essential make gcc tar zip perl-modules-5.26 libyaml-perl libtest-yaml-perl git
+   ```
+   
 #### 1.2) Install perl (SLES 11 SP4)
-
-	cd /<source_root>
-    wget http://www.cpan.org/src/5.0/perl-5.24.1.tar.gz
-    tar -xvzf perl-5.24.1.tar.gz
-    cd /<source_root>/perl-5.24.1
-    ./Configure -des -Dprefix=$HOME/localperl
-    make && sudo make install
-    cd /usr/bin/
-    sudo rm -rf perl
-    sudo ln -s $HOME/localperl/bin/perl5.24.1 perl
-	cd /<source_root>
-	
+   ```shell
+     cd /<source_root>
+     wget http://www.cpan.org/src/5.0/perl-5.24.1.tar.gz
+     tar -xvzf perl-5.24.1.tar.gz
+     cd /<source_root>/perl-5.24.1
+     ./Configure -des -Dprefix=$HOME/localperl
+     make && sudo make install
+     cd /usr/bin/
+     sudo rm -rf perl
+     sudo ln -s $HOME/localperl/bin/perl5.24.1 perl
+     perl -v
+   ```	
     
    _**Note:**_ If you get the warning `perl: warning: Setting locale failed.` , set LANG environment variable.
-   ``` 
-       export LANG=C
+   
+   ```shell 
+     export LANG=C
    ```
 
 #### 1.3) Dependency Build - Install latest CPAN (version 2.16)
@@ -91,36 +93,31 @@ _**General Notes:**_
       sudo cpan Config::AutoConf
       sudo cpan -fi Path::Tiny
      ```
-    * _**Note:** At the time of writing `Path::Tiny` failed a test on RHEL7.1 - The '-fi' options help force an install._
 
 #### 1.4) Product Build - Perl MongoDB Driver
 
-   * Install dependent modules 
-   
-		SLES (12 SP2, 12 SP3)
-		```shell
-		sudo cpan -fi Moo Moo::Role Authen::SCRAM::Client BSON::Decimal128 BSON::Types 
-		```
-     RHEL (7.3, 7.4)  SLES 11-SP4 and Ubuntu (16.04, 17.10)
+   * Install prerequisite modules (Respond to dialog questions as they occur by accepting the default)
 	  ```shell
-	  sudo cpan -fi BSON::Decimal128 BSON::Types   
+	  sudo cpan -fi Authen::SASL::SASLprep Authen::SCRAM::Client JSON::XS BSON
+      sudo cpan -fi Class::XSAccessor JSON::MaybeXS namespace::clean boolean UUID::URandom Moo Moo::Role Net::DNS Safe::Isa Sub::Quote Tie::IxHash Type::Library Type::Tiny::XS Type::Utils Types::Standard Encode Digest::MD5 Math::BigInt MIME::Base64  
 	  ```
-   * Install PerlMongoDB drivers (Respond to dialog questions as they occur by accepting the default)
+	 * _**Note:** The CPAN repository is subjected to continual updates which leads to occasional intermittent build, and test failures, possibly leading to a dependent module not being installed. Where a module has not been installed, it will first become apparent at run time, or in the testing (below) should a script attempt to access missing code. In such circumstances you can, try to reload the failed module with `sudo cpan <moduleName>`, or find the CPAN build directory (default=`/root/.cpan/build/`) to install it 'by hand', or try to install an older/later module version, or consult the documentation or 'the web' for further advice._
    
-      RHEL (7.3, 7.4) SLES (11 SP4, 12 SP2, 12 SP3) and Ubuntu (16.04, 17.10)
+   * Build & Install PerlMongoDB driver
 	  ```shell
-      sudo cpan MongoDB
-      ```
-	  
-      RHEL 6.9      	  
-	
+      cd /<source_root>/
+	  git clone git://github.com/mongodb/mongo-perl-driver
+      cd mongo-perl-driver/
+      git checkout v2.0.0
+      perl Makefile.PL
+      make
+      make test
+	  sudo make install
 	  ```
-	  sudo cpan -fi MongoDB      
-	  ```
-     * _**Note:** The CPAN dialog for the MongoDB module install follows the pattern described above for `Bundle::CPAN`. In the first instance to accept the default answers offered, taking note of any failures._
-
-     * _**Note:** The CPAN repository is subjected to continual updates which leads to occasional intermittent build, and test failures, possibly leading to a dependent module not being installed. Where a module has not been installed, it will first become apparent at run time, or in the testing (below) should a script attempt to access missing code. In such circumstances you can, try to reload the failed module with `sudo cpan <moduleName>`, or find the CPAN build directory (default=`/root/.cpan/build/`) to install it 'by hand', or try to install an older/later module version, or consult the documentation or 'the web' for further advice._
-     * _**Note:** On completion more than 100 Perl modules may have been loaded into the CPAN build directory and installed on the system._
+	 * _**Note:** Most tests will skip unless a MongoDB database is available either on the default localhost and port or on an alternate host:port specified by the MONGOD environment variable._
+	 ```shell
+	 export MONGOD=localhost:27017
+	 ```     
 
 ## Step 2: Testing (Optional )
 
@@ -215,10 +212,10 @@ my $users = $db->get_collection("$DBcollection" );
 
 print("\nAdd two users (Eddy and Stan) and use the Dumper module to print some Details:- \n") ;
 print("----------------------------------------------------------------------------------\n");
-my $id1 = $users->insert( $u1);
+my $id1 = $users->insert_one( $u1)->inserted_id;
 print 'Dumper id1 - $$u1{name} = '.Dumper $id1;
 
-my $id2 = $users->insert( $u2);
+my $id2 = $users->insert_one( $u2)->inserted_id;
 print 'Dumper id2 - $$u2{name} = '.Dumper $id2;
 
 print("\nGet a list of the users in the collection :- \n") ;
@@ -241,11 +238,11 @@ while (my $geek = $geeks->next) { print 'Geek:'.$geek->{'name'}."\n"; }
 
 print("\nMake user2 a geek and change the name accordingly :- \n") ;
 print("-------------------------------------------------------\n") ;
-print("update({\"_id\" => $id2}, {'push' => {'likes' => 'math'}})\n");
-print("update({\"_id\" => $id2}, {'set' => {'name' => \"$$u2{name} the Geek\"}})\n") ;
+print("update_one({\"_id\" => $id2}, {'push' => {'likes' => 'math'}})\n");
+print("update_one({\"_id\" => $id2}, {'set' => {'name' => \"$$u2{name} the Geek\"}})\n") ;
 
-$users->update({"_id" => $id2}, {'$push' => {'likes' => 'math'}});
-$users->update({"_id" => $id2}, {'$set' => {'name' => "$$u2{name}".' the Geek'}});
+$users->update_one({"_id" => $id2}, {'$push' => {'likes' => 'math'}});
+$users->update_one({"_id" => $id2}, {'$set' => {'name' => "$$u2{name}".' the Geek'}});
 
 # ... and list the Geeks again ( should now include 'Stan the geek')
 print("\nSearch again for the geeks which should now include user2 :- \n") ;
@@ -271,11 +268,11 @@ exit ;
 Add two users (Eddy and Stan) and use the Dumper module to print some Details:-
 ----------------------------------------------------------------------------------
 Dumper id1 - $$u1{name} = $VAR1 = bless( {
-                 'value' => '559cf20179e8d86f4956d611'
-               }, 'MongoDB::OID' );
+                 'oid' => '559cf20179e8d86f4956d611'
+               }, 'BSON::OID' );
 Dumper id2 - $$u2{name} = $VAR1 = bless( {
-                 'value' => '559cf20179e8d86f4956d612'
-               }, 'MongoDB::OID' );
+                 'oid' => '559cf20179e8d86f4956d612'
+               }, 'BSON::OID' );
 
 Get a list of the users in the collection :-
 -----------------------------------------------
@@ -292,8 +289,8 @@ Geek:Eddy
 
 Make user2 a geek and change the name accordingly :-
 -------------------------------------------------------
-update({"_id" => 559cf20179e8d86f4956d612}, {'push' => {'likes' => 'math'}})
-update({"_id" => 559cf20179e8d86f4956d612}, {'set' => {'name' => "Stan the Geek"}})
+update_one({"_id" => 559cf20179e8d86f4956d612}, {'push' => {'likes' => 'math'}})
+update_one({"_id" => 559cf20179e8d86f4956d612}, {'set' => {'name' => "Stan the Geek"}})
 
 Search again for the geeks which should now include user2 :-
 ---------------------------------------------------------------
@@ -308,11 +305,11 @@ Geek:Stan the Geek
 Add two users (Eddy and Stan) and use the Dumper module to print some Details:- 
 ----------------------------------------------------------------------------------
 Dumper id1 - $$u1{name} = $VAR1 = bless( {
-                 'value' => '55c46945638587752f160621'
-               }, 'MongoDB::OID' );
+                 'oid' => '55c46945638587752f160621'
+               }, 'BSON::OID' );
 Dumper id2 - $$u2{name} = $VAR1 = bless( {
-                 'value' => '55c46945638587752f160622'
-               }, 'MongoDB::OID' );
+                 'oid' => '55c46945638587752f160622'
+               }, 'BSON::OID' );
 
 Get a list of the users in the collection :- 
 -----------------------------------------------
@@ -506,8 +503,8 @@ Geek:Eddy
 
 Make user2 a geek and change the name accordingly :- 
 -------------------------------------------------------
-update({"_id" => 55c46945638587752f160622}, {'push' => {'likes' => 'math'}})
-update({"_id" => 55c46945638587752f160622}, {'set' => {'name' => "Stan the Geek"}})
+update_one({"_id" => 55c46945638587752f160622}, {'push' => {'likes' => 'math'}})
+update_one({"_id" => 55c46945638587752f160622}, {'set' => {'name' => "Stan the Geek"}})
 
 Search again for the geeks which should now include user2 :- 
 ---------------------------------------------------------------
