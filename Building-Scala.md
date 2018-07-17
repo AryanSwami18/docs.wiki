@@ -5,10 +5,10 @@ Below versions of Scala are available in respective distributions  at the time o
 *    Ubuntu 16.04 has `2.11.6`
 *    Ubuntu 18.04 has `2.11.12`
 
-The instructions provided below specify the steps to build Scala version 2.12.4 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build Scala version 2.12.6 on Linux on IBM Z Systems for following distributions:
 
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3) 
+* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (11 SP4, 12 SP3) 
 * Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
@@ -41,7 +41,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
 
-  * RHEL (7.3, 7.4) 
+  * RHEL (7.3, 7.4, 7.5) 
 
     * With IBM SDK: 
 
@@ -77,7 +77,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
   
-  * SLES (12 SP2, 12 SP3) 
+  * SLES (12 SP3) 
 
     * With IBM SDK: 
 
@@ -136,8 +136,8 @@ _**General Notes:**_
      ```shell  
       mkdir /<source_root>/
       cd /<source_root>/
-      wget http://www.scala-lang.org/files/archive/scala-2.12.4.rpm
-      sudo rpm -ivh scala-2.12.4.rpm
+      wget http://www.scala-lang.org/files/archive/scala-2.12.6.rpm
+      sudo rpm -ivh scala-2.12.6.rpm
      ```  
 
 * On Ubuntu 
@@ -145,8 +145,8 @@ _**General Notes:**_
     ```shell  
      mkdir /<source_root>/
      cd /<source_root>/
-     wget http://www.scala-lang.org/files/archive/scala-2.12.4.deb
-     sudo dpkg -i scala-2.12.4.deb
+     wget http://www.scala-lang.org/files/archive/scala-2.12.6.deb
+     sudo dpkg -i scala-2.12.6.deb
     ```  
 
   Check scala version by using the following command
@@ -156,7 +156,7 @@ _**General Notes:**_
 
   The output of scala should be
 	```shell
-	Scala code runner version 2.12.4 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
+	Scala code runner version 2.12.6 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
 	```
 
   Check scala compiler version by using following command
@@ -166,7 +166,7 @@ _**General Notes:**_
 
   The output of scala compiler version should be 
 	```shell
-	Scala compiler version 2.12.4 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
+	Scala compiler version 2.12.6 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
 	```  
 
 ## Step 2: [Optional] Testing Scala Sample Program
