@@ -5,10 +5,10 @@ Below versions of WordPress are available in respective distributions at the tim
 * Ubuntu 16.04 has `4.4.2`
 * Ubuntu 18.04 has `4.9.5`
 
-The instructions provided below specify the steps to build WordPress version 4.9.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build WordPress version 4.9.7 on Linux on IBM Z for following distributions:
 
 * RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP2, 12 SP3)
+* SLES (11 SP4, 12 SP3)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -33,7 +33,7 @@ _**General Notes:**_
   sudo zypper install apache2 apache2-devel tar wget git-core gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel mysql git wget-openssl1
   ```
 
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
   ```sh
   sudo zypper install apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
   ```
@@ -44,7 +44,7 @@ _**General Notes:**_
   sudo apt-get install git apache2 mysql-server php php-mysql libapache2-mod-php
   ```
   
-#### 1.2) Build and Install PHP for SLES ( 11 SP4, 12 SP2, 12 SP3)
+#### 1.2) Build and Install PHP for SLES ( 11 SP4, 12 SP3)
 ```sh
 cd /<source_root>/
 wget http://www.php.net/distributions/php-5.6.8.tar.gz 
@@ -87,7 +87,7 @@ _(You should be root to do the below changes.)_
     +</Directory>
     ```
 
-* SLES (11 SP4, 12 SP2, 12 SP3)
+* SLES (11 SP4, 12 SP3)
 
   * `/etc/apache2/default-server.conf` 
     ```diff
@@ -130,7 +130,7 @@ _(You should be root to do the below changes.)_
       +LoadModule php5_module /usr/lib64/apache2/libphp5.so
       ```
 
-    * SLES (12 SP2, 12 SP3)
+    * SLES 12 SP3
       ```diff
       @@ -226,3 +226,8 @@
        #       putting its name into APACHE_CONF_INCLUDE_FILES in
@@ -174,10 +174,10 @@ _(You should be root to do the below changes.)_
 * Download WordPress source code
   ```sh
   cd /var/www/html   #RHEL (6.9, 7.3, 7.4, 7.5)  and Ubuntu (16.04, 18.04)
-  cd /srv/www/htdocs #SLES (11 SP4, 12 SP2, 12 SP3)
+  cd /srv/www/htdocs #SLES (11 SP4, 12 SP3)
   sudo git clone git://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 4.9.6
+  sudo git checkout 4.9.7
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
@@ -215,7 +215,7 @@ _(You should be root to do the below changes.)_
 
 *  Start httpd server 
 
-   * RHEL (6.9, 7.3, 7.4, 7.5) and SLES (12 SP2, 12 SP3)
+   * RHEL (6.9, 7.3, 7.4, 7.5) and SLES 12 SP3
 
     ```shell    
      sudo /usr/sbin/httpd -D BACKGROUND  
