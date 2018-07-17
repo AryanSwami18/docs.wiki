@@ -3,15 +3,14 @@
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
 
-* SLES 12 SP2 has `1.6.9`
 * SLES 12 SP3 has `1.6.11`
 * Ubuntu 16.04 has `1.6.3`
-* Ubuntu 18.04 has `1.8.4`
+* Ubuntu 18.04 has `1.8.8`
 
 
-The instructions provided below specify the steps to build HAProxy version 1.8.8 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 1.8.12 on Linux on IBM Z for following distributions:
 * RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP2, 12 SP3)
+* SLES (11 SP4, 12 SP3)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -25,7 +24,7 @@ _**General Notes:**_
   sudo yum install wget tar make gcc unzip curl
   ```
 
-* SLES (11 SP4, 12 SP2, 12 SP3)
+* SLES (11 SP4, 12 SP3)
   ```bash
   sudo zypper install -y tar make gcc curl wget unzip awk
   ```
@@ -39,9 +38,9 @@ _**General Notes:**_
 #### 1.2) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
-wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.8.tar.gz
-tar xzvf haproxy-1.8.8.tar.gz
-cd haproxy-1.8.8
+wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.12.tar.gz
+tar xzvf haproxy-1.8.12.tar.gz
+cd haproxy-1.8.12
 ```
 
 #### 1.3) Build and install HAProxy 
