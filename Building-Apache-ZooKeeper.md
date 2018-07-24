@@ -3,71 +3,58 @@
 Below versions of Apache ZooKeeper are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `3.4.8`
+* Ubuntu 18.04 has `3.4.10`
 
-The instructions provided below specify the steps to build Apache ZooKeeper v3.4.11 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3, 7.4)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2, 12 SP3)
-* Ubuntu 16.04
+The instructions provided below specify the steps to build Apache ZooKeeper v3.4.13 on Linux on IBM Z for following distributions:
+* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (11 SP4, 12 SP3)
+* Ubuntu (16.04, 18.04)
 
-## Step 1: Building and installing Apache ZooKeeper 3.4.11
+## Step 1: Building and installing Apache ZooKeeper 3.4.13
 #### 1.1) Install dependencies
 
 * RHEL 6.9
   ```bash
-  sudo yum install git tar wget ant hostname ant-junit cppunit-devel cppunit-doc hamcrest-javadoc hamcrest-demo hamcrest xz libtool make gcc-c++
+  sudo yum install -y git tar wget ant hostname ant-junit cppunit-devel cppunit-doc hamcrest-javadoc hamcrest-demo hamcrest xz libtool make gcc-c++ automake autoconf java-1.8.0-ibm java-1.8.0-ibm-devel
   ```
 
-* RHEL (7.1, 7.2, 7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```bash
-  sudo yum install git tar wget ant hostname ant-junit cppunit-devel cppunit-doc hamcrest-javadoc hamcrest-demo hamcrest xz libtool make
-  sudo yum groupinstall "Development tools"
+  sudo yum install -y git tar wget ant hostname ant-junit cppunit-devel cppunit-doc hamcrest-javadoc hamcrest-demo hamcrest xz libtool make java-1.8.0-openjdk-devel java-1.8.0-openjdk
+  sudo yum groupinstall -y "Development tools"
   ```
 
 * SLES 11 SP4
   ```bash
-  sudo zypper install git gcc-c++ make tar wget-openssl1 java-1_7_0-ibm java-1_7_0-ibm-devel libcppunit-devel libtool xz awk
+  sudo zypper install -y git gcc-c++ make tar wget-openssl1 java-1_7_1-ibm java-1_7_1-ibm-devel libcppunit-devel libtool xz awk automake autoconf ant ant-junit ant-apache-regexp m4
   ```
 
-* SLES (12, 12 SP1, 12 SP2)
+* SLES 12 SP3
   ```bash
-  sudo zypper install git ant ant-junit cppunit-devel cppunit-devel-doc gcc-c++ make autoconf libtool wget tar
+  sudo zypper install -y git ant ant-junit gcc-c++ make autoconf libtool wget tar cppunit-devel-1.13.2  java-1_8_0-openjdk  java-1_8_0-openjdk-devel
   ```
 
 * Ubuntu 16.04
    ```bash
    sudo apt-get update
-   sudo apt-get install ant dh-autoreconf wget make git openjdk-8-jdk libcppunit-dev libcppunit-doc libtool
+   sudo apt-get install -y ant dh-autoreconf wget make git openjdk-8-jdk libcppunit-dev libcppunit-doc libtool
    ```
 
-#### 1.2) Install the following additional dependencies for RHEL 6.9 and SLES 11 SP4
+* Ubuntu 18.04
+   ```bash
+   sudo apt-get update
+   sudo apt-get install -y ant dh-autoreconf wget make git openjdk-8-jdk libtool m4 automake autoconf
+   ```   
 
-* RHEL 6.9 and SLES 11 SP4
+#### 1.2) Install the following additional dependency
+
+* Install cppunit 1.13.2 (**SLES 11 SP4 and Ubuntu 18.04**)
   ```bash
   cd /<source_root>/
-  wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.xz
-  tar xf autoconf-2.69.tar.xz
-  cd /<source_root>/autoconf-2.69
+  wget http://dev-www.libreoffice.org/src/cppunit-1.13.2.tar.gz
+  tar -xzvf cppunit-1.13.2.tar.gz
+  cd /<source_root>/cppunit-1.13.2
   ./configure && make && sudo make install
-
-  cd /<source_root>/
-  wget http://ftp.gnu.org/gnu/automake/automake-1.12.tar.xz
-  tar xf automake-1.12.tar.xz
-  cd /<source_root>/automake-1.12
-  ./configure && make && sudo make install && sudo cp automake /usr/bin/
-  ```
-
-* SLES 11 SP4
-  ```bash
-  cd /<source_root>/
-  wget http://ftp.gnu.org/gnu/m4/m4-1.4.17.tar.xz && tar xf m4-1.4.17.tar.xz
-  cd /<source_root>/m4-1.4.17 && ./configure &&  make && sudo make install
-
-  cd /<source_root>/
-  wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz
-  tar zxf apache-ant-1.9.4-bin.tar.gz    
-
-  export ANT_HOME=/<source_root>/apache-ant-1.9.4
-  export PATH=$PATH:$ANT_HOME/bin
   ```
 
 #### 1.3) Set environment variables  
@@ -77,10 +64,10 @@ The instructions provided below specify the steps to build Apache ZooKeeper v3.4
   export JAVA_TOOL_OPTIONS="-Dhttps.protocols=TLSv1.2"  
   ```  
 
-* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+* SLES 12 SP3
   ```bash
   export ANT_HOME=/usr/share/ant/
-  export JAVA_HOME=<path to java>
+  export JAVA_HOME=<Java Path>
   ```
   
 #### 1.4) Get the source
@@ -88,17 +75,17 @@ The instructions provided below specify the steps to build Apache ZooKeeper v3.4
 cd /<source_root>/
 git clone git://github.com/apache/zookeeper
 cd zookeeper
-git checkout tags/release-3.4.11
+git checkout tags/release-3.4.13
 ```		
 
-#### 1.5) Install requirements for Build
+#### 1.5) Install requirements for the build
 ```bash
-
 cd /<source_root>/zookeeper/
 ant compile
 
 cd /<source_root>/zookeeper/src/c
 ACLOCAL="aclocal -I /usr/share/aclocal" autoreconf -if 
+ACLOCAL="aclocal -I /usr/local/share/aclocal" autoreconf -if	#For SLES11 SP4 and Ubuntu 18.04 only
 
 ./configure && make && sudo make install
 sudo make distclean
