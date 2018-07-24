@@ -1,28 +1,27 @@
-
 # Building Docker Swarm
-The instructions provided below specify the steps to build Docker Swarm 1.2.8 on Linux on IBM Z for the following distributions:
-*    RHEL (7.3, 7.4)
-*    SLES (12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10, 18.04)
+The instructions provided below specify the steps to build Docker Swarm 1.2.9 on Linux on IBM Z for the following distributions:
+*    RHEL (7.3, 7.4, 7.5)
+*    SLES (12 SP3)
+*    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._  
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-* _Docker version 1.12 has inbuilt swarm and it can be installed from repository on SLES (12 SP1, 12 SP2)._   
+* _Docker version 1.12 and above has inbuilt swarm._   
 
 ## Step 1: Install dependencies 
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
    ```shell
     sudo yum install git tar wget
    ```
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3)
    ```shell
     sudo zypper install git tar wget
    ```
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
    ```shell
     sudo apt-get update
     sudo apt-get install git tar wget
@@ -100,7 +99,7 @@ _**General Notes:**_
       cd /<source_root>/src/github.com/docker
       git clone https://github.com/docker/swarm.git
       cd swarm 
-      git checkout v1.2.8
+      git checkout v1.2.9
      ```
 
 3.  Install Docker Swarm
