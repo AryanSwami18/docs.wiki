@@ -39,7 +39,7 @@ _**General Notes:**_
    
 * SLES (12 SP2, 12 SP3)
    ```
-     sudo zypper install autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config postgresql94-devel readline-devel unixODBC-devel vim wget
+     sudo zypper install autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config postgresql96-devel readline-devel unixODBC-devel vim wget
     ```
 
 * Ubuntu (16.04, 17.10)
@@ -436,10 +436,10 @@ Update `main/php_globals.h`
    
    	```
 	cd /<source_root>
-   	wget ftp://rpmfind.net/linux/fedora-secondary/releases/25/Everything/s390x/os/Packages/l/libmcrypt-2.5.8-18.fc24.s390x.rpm
-   	wget ftp://rpmfind.net/linux/fedora-secondary/releases/25/Everything/s390x/os/Packages/l/libmcrypt-devel-2.5.8-18.fc24.s390x.rpm
-   	sudo rpm -ivh libmcrypt-2.5.8-18.fc24.s390x.rpm
-   	sudo rpm -ivh libmcrypt-devel-2.5.8-18.fc24.s390x.rpm
+    wget ftp://rpmfind.net/linux/fedora-secondary/releases/28/Everything/s390x/os/Packages/l/libmcrypt-2.5.8-22.fc28.s390x.rpm
+    wget ftp://rpmfind.net/linux/fedora-secondary/releases/28/Everything/s390x/os/Packages/l/libmcrypt-devel-2.5.8-22.fc28.s390x.rpm
+    sudo rpm -ivh libmcrypt-2.5.8-22.fc28.s390x.rpm
+    sudo rpm -ivh libmcrypt-devel-2.5.8-22.fc28.s390x.rpm
    	```
 		
 * Build ICU (RHEL 6.9 and SLES 11 SP4 only)
