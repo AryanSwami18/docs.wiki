@@ -108,11 +108,18 @@ _**General Notes:**_
 
 #### 2.1) Run this command
 
-* RHEL and SLES
+* RHEL 
 
    ```shell 
       sudo env PATH=$PATH pip install ansible
    ```
+   
+* SLES 
+
+   ```shell 
+	  sudo pip install -U cffi>=1.7 # SLES 11 SP4 	
+      sudo python -m pip install ansible
+   ```   
 
 
 ## References
