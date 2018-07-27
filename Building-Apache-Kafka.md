@@ -6,7 +6,7 @@ The instructions provided below specify the steps to build Apache Kafka 1.1.0 on
 *	SLES (11 SP4, 12 SP3)  
 *	Ubuntu (16.04, 18.04) 
 
-The binary for Apache Kafka version 1.1.0 can be downloaded from [here](https://kafka.apache.org/downloads). Please note that we have not fully verified this binary. Starting of Kafka server as mentioned in Step 4 below is the only verification performed on the binary.
+The binary for Apache Kafka version 1.1.0 can be downloaded from [here](https://kafka.apache.org/downloads). Please note that, starting of Apache Kafka server as mentioned in Step 4 below is the only verification performed on the binary.
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
