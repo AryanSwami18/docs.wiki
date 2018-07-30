@@ -1,4 +1,4 @@
-# Host protection <DRAFT>
+# Host protection
 Calico is able to secure the network interfaces of the host itself with the security policy model.
 
 
@@ -9,7 +9,7 @@ Calico is able to secure the network interfaces of the host itself with the secu
 
 ### 1. Build Calico basic components
 
-Instructions for building the basic Calico components, which include `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico)
+DRAFT instructions for building the basic Calico components, which include `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico)
 
 ### 2. Install the dependencies
 
