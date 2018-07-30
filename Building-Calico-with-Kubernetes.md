@@ -1,6 +1,6 @@
 # Integrating Calico with Kubernetes
 
-Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
+Calico enables networking and network policy in Kubernetes clusters across the cloud. The DRAFT instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
 *    RHEL (7.3, 7.4)
 *    Ubuntu (16.04, 18.04)
