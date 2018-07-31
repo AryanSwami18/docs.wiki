@@ -6,7 +6,7 @@ Below versions of etcd are available in respective distributions at the time of 
 *    Ubuntu 18.04 has `3.2.17`
 *	 RHEL (7.3, 7.4, 7.5) have `3.2.15`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.8 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.3, 7.4, 7.5)  
 *	SLES 12 SP3 
@@ -23,7 +23,7 @@ _**General Notes:**_
 
     * RHEL (7.3, 7.4, 7.5) 
     ```shell
-    sudo yum install curl git wget tar gcc which
+    sudo yum install curl git wget tar gcc which golang
     ```
 
     * SLES 12 SP3
@@ -38,7 +38,7 @@ _**General Notes:**_
     export PATH=/usr/lib/go-1.9/bin:$PATH
     ```
 
-2. Install GO 1.9+ locally and Set Environment Variables (For RHEL/SLES)
+2. Install GO 1.9+ locally and Set Environment Variables (For SLES)
 
 	```
 	cd /<source_root>/
@@ -48,7 +48,7 @@ _**General Notes:**_
 	export PATH=$PATH:/usr/local/go/bin
 	sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 	```
-   _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory.
+   _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory. 
  
 3. Get etcd source code from github
 
@@ -58,7 +58,7 @@ _**General Notes:**_
     cd /<source_root>/src/github.com/coreos
     git clone git://github.com/coreos/etcd
     cd etcd
-    git checkout v3.3.7
+    git checkout v3.3.8
     ```
 4. Set GOPATH and ETCD_DATA_DIR
    
