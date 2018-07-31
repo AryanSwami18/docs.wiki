@@ -15,6 +15,7 @@ _**General Notes:**_
   * Go
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
   * etcd  -- Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd)
+  * Docker  -- Install from distro
 ### Building Calico
 ### 1. Install the system dependencies
 
