@@ -12,10 +12,9 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Prerequisites
-  * Go
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
-  * etcd  -- Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd)
-  * Docker  -- Install from distro
+  * Go  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+  * etcd  -- Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd).
+  
 ### Building Calico
 ### 1. Install the system dependencies
 
@@ -23,10 +22,11 @@ _**General Notes:**_
   ```shell
   sudo yum install curl git wget tar gcc glibc-static.s390x make
   ```
+  * Docker -- Instructions for installation of Docker for Rhel (7.3, 7.4) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).
  
 * SLES 12 SP3
   ```shell
-  sudo zypper install curl git wget tar gcc glibc-static.s390x make
+  sudo zypper install curl git wget tar gcc glibc-static.s390x make docker
   ```
  
 * Ubuntu (16.04, 18.04)
@@ -34,6 +34,10 @@ _**General Notes:**_
   sudo apt-get update
   sudo apt-get install git curl tar gcc wget make
   ```
+  * Docker -- Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
+  
+_**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
+
 
 ### 2. Build `calicoctl` and  `calico/node` image
 
@@ -80,7 +84,7 @@ _**General Notes:**_
 * Create `Dockerfile-s390x` with following content
   ```bash
   FROM s390x/alpine:3.6
-  MAINTAINER Tom Denham <tom@projectcalico.org>
+  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
 
   RUN apk update
   RUN apk add alpine-sdk linux-headers autoconf flex bison ncurses-dev readline-dev
