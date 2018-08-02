@@ -11,22 +11,18 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Prerequisites
-  * Go  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
-  * etcd  -- Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd).
-  
 ### Building Calico
 ### 1. Install the system dependencies
 
 * RHEL (7.3, 7.4)
   ```shell
-  sudo yum install curl git wget tar gcc glibc-static.s390x make
+  sudo yum install curl git wget tar gcc glibc-static.s390x make which
   ```
   * Docker -- Instructions for installation of Docker for Rhel (7.3, 7.4) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).
  
 * SLES 12 SP3
   ```shell
-  sudo zypper install curl git wget tar gcc glibc-static.s390x make docker
+  sudo zypper install curl git wget tar gcc glibc-static.s390x make docker which
   ```
  
 * Ubuntu (16.04, 18.04)
@@ -38,14 +34,51 @@ _**General Notes:**_
   
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
+### 2. Install `Go` and  `etcd` as prerequisites
+#### 2.1 Install `Go 1.10.1`
+  ```shell
+  cd /<source_root>/
+  wget https://storage.googleapis.com/golang/go1.10.1.linux-s390x.tar.gz
+  tar -xzf go1.10.1.linux-s390x.tar.gz
+  ```
+  Add ``/<source_root>/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile file:
+  ```shell
+  export PATH=$PATH:/<source_root>/go/bin
+  ```
+  Redirect the ``GOROOT`` environment variable to ``/<source_root>/go`` by doing this:
+  ```shell
+  export GOROOT=/<source_root>/go
+  ```
+  
+#### 2.2 Install `etcd 3.3.3`
+  ```shell
+  cd /<source_root>/
+  mkdir -p /<source_root>/src/github.com/coreos
+  cd /<source_root>/src/github.com/coreos
+  git clone git://github.com/coreos/etcd
+  cd etcd
+  git checkout v3.3.3
+  ```
+  Set ``GOPATH`` and ``ETCD_DATA_DIR``:
+  ```shell
+  cd /<source_root>/
+  export GOPATH=/<source_root>/
+  mkdir -p /<source_root>/etcd_temp
+  export ETCD_DATA_DIR=/<source_root>/etcd_temp
+  export ETCD_UNSUPPORTED_ARCH=s390x
+  ```
+  Build etcd using following commands:
+  ```shell
+  cd /<source_root>/src/github.com/coreos/etcd
+  ./build
+  ```
 
-### 2. Build `calicoctl` and  `calico/node` image
+### 3. Build `calicoctl` and  `calico/node` image
 
-#### 2.1 Build `go-build`
+#### 3.1 Build `go-build`
 * This builds a docker image `calico/go-build` that is used to build other components
   ```shell
   cd /<source_root>/
-  export GOPATH=`pwd`
   git clone https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
   cd $GOPATH/src/github.com/projectcalico/go-build
   git checkout v0.16
@@ -58,7 +91,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   docker tag calico/go-build:latest-s390x calico/go-build:latest
   ```
 
-#### 2.2 Build `calicoctl` binary and `calico/ctl` image
+#### 3.2 Build `calicoctl` binary and `calico/ctl` image
 * Download the source code
   ```bash
   git clone https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
@@ -73,7 +106,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   docker tag calico/ctl-s390x calico/ctl-s390x:v3.1.3
   ```
 
-#### 2.3 Build `bird`
+#### 3.3 Build `bird`
 * Download the source code
   ```shell
   git clone https://github.com/projectcalico/bird $GOPATH/src/github.com/projectcalico/bird
@@ -112,7 +145,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ARCH=s390x ./build.sh
   ```
 
-#### 2.4 Build `confd`
+#### 3.4 Build `confd`
 * Download the source code
   ```shell
   git clone https://github.com/projectcalico/confd $GOPATH/src/github.com/projectcalico/confd
@@ -133,7 +166,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ARCH=s390x make container
   ```
 
-#### 2.5 Build `libnetwork-plugin`
+#### 3.5 Build `libnetwork-plugin`
 * Download the source code
   ```shell
   git clone https://github.com/projectcalico/libnetwork-plugin $GOPATH/src/github.com/projectcalico/libnetwork-plugin
@@ -147,8 +180,9 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ```shell
   make calico/libnetwork-plugin
   ```
+_**Note:**_ In case `make calico/libnetwork-plugin` step fails with error `signal SIGSEGV: segmentation violation code`, run the same command again. 
 
-#### 2.6 Build `Typha`
+#### 3.6 Build `Typha`
 * Download the source code
   ```bash
   git clone https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
@@ -162,7 +196,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ARCH=s390x make calico/typha
   ```
 
-#### 2.7 Build `felix`
+#### 3.7 Build `felix`
 
 * To build `felix` it  needs `felixbackend.pb.go` that is generated by a docker image `calico/protoc`. Let's first built this image.
   ```shell
@@ -218,7 +252,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ARCH=s390x make calico/felix
   ```
 
-#### 2.8 Build `calico-bgp-daemon`
+#### 3.8 Build `calico-bgp-daemon`
 * Download the source code
   ```shell
   git clone https://github.com/projectcalico/calico-bgp-daemon $GOPATH/src/github.com/projectcalico/calico-bgp-daemon
@@ -249,13 +283,15 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    dist/calico-bgp-daemon: $(SRC_FILES) vendor
           mkdir -p $(@D)
   ```
+_**Note:**_ While using above `diff` to modify `Makefile`, make sure to remove all white-spaces before the text to be added and add a single TAB instead. Otherwise, the `make` command might give error as `missing separator (did you mean TAB instead of 8 spaces?)`.
+  
 * Modify `Dockerfile` to change `FROM alpine:3.4` to `FROM s390x/alpine:3.6` and run  
 
   ```shell
   make build-containerized
   ```
 
-#### 2.9 Build image `calico/node`
+#### 3.9 Build image `calico/node`
 * Download the source
   ```shell
   git clone https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
@@ -328,7 +364,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   RELEASE_STREAM=v3.1 ARCH=s390x make calico/node
   ```
 
-#### 2.10 Start `calico/node`
+#### 3.10 Start `calico/node`
 
 * First start `etcd` that is required by running `calico/node`
   ```shell
@@ -350,7 +386,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 
 Check the output and confirm  that `calico/node` is  successfully started.
 
-### 2.11 Calico testcases (Optional)
+### 3.11 Calico testcases (Optional)
 
 * Build `etcd`
 
@@ -466,18 +502,6 @@ Check the output and confirm  that `calico/node` is  successfully started.
   git clone https://github.com/projectcalico/dind $GOPATH/src/github.com/projectcalico/dind
   cd $GOPATH/src/github.com/projectcalico/dind
   ```
-  
-  Create `Dockerfile-s390x` with following content 
-  
-  ```
-  FROM s390x/docker:18.03.0-dind
-  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
-
-  RUN apk add --update iptables ip6tables ipset iproute2 curl busybox-extras && \
-  echo 'hosts: files mdns4_minimal [NOTFOUND=return] dns mdns4' >> /etc/nsswitch.conf && \
-  rm -rf /var/cache/apk/*
-  ```
-  
   Build the dind
   
   ```
@@ -517,7 +541,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   -    tar -xzf etcd-v2.3.3-linux-amd64.tar.gz && \
   -    cd etcd-v2.3.3-linux-amd64 && \
   -    ln -s etcdctl /usr/local/bin/
-  +COPY pkg /pkg/
+  +COPY pkg /pkg/A
   +RUN tar -xzf pkg/etcd-v3.3.1-linux-s390x.tar.gz -C /usr/local/bin/
 
   # The container is used by mounting the code-under-test to /code
@@ -551,15 +575,16 @@ Check the output and confirm  that `calico/node` is  successfully started.
   ```
   
   Run test cases
+_**Note:**_ While running below command for running tests, make sure `etcd` and `calico/node` are not running already.
   
   ```
   RELEASE_STREAM=v3.1 ARCH=s390x make st
   ```
 
-### 3. Calico Integration
+### 4. Calico Integration
 
-#### 3. 1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-#### 3. 2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
+#### 4.1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
+#### 4.2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
 
 
 ### References:
