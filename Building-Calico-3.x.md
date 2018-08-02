@@ -369,7 +369,7 @@ _**Note:**_ While using above `diff` to modify `Makefile`, make sure to remove a
 * First start `etcd` that is required by running `calico/node`
   ```shell
   cd $GOPATH/src/github.com/coreos/etcd
-  ./bin/etcd --listen-client-urls=http://<host-ip>:2379 --advertise-client-urls=http://<host-ip>:2379
+  ./bin/etcd --listen-client-urls=http://<host-ip>:2379 --advertise-client-urls=http://<host-ip>:2379 &
   ```
 
 * Tag image `calico/node` to `quay.io/calico/node`
