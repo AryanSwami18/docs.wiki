@@ -5,6 +5,9 @@ The instructions provided below specify the steps to build [Apache Cassandra](ht
 *	SLES (12 SP2, 12 SP3)  
 *	Ubuntu (16.04, 17.10, 18.04)  
 
+The binary for Apache Cassandra version 3.11.2 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2.   
+Please note that, starting of server as mentioned in Step 4 below is the only verification performed on the binary.  
+
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
