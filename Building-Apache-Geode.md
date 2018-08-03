@@ -5,6 +5,8 @@ The instructions provided below specify the steps to build Apache Geode 1.6.0 on
 *	SLES 12 SP3
 *	Ubuntu (16.04, 18.04)  
 
+The binary for Apache Geode version 1.6.0 can be downloaded from [here](http://geode.apache.org/releases/). Please note that, starting of server is the only verification performed on the binary.  
+
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
