@@ -1,12 +1,8 @@
 ## Building Ansible
 
-Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
-
-*    Ubuntu (16.04, 18.04) has ` 2.6.1`
-
 Latest Ubuntu(16.04, 18.04) builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 2.6.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
 * RHEL (6.9, 7.3, 7.4, 7.5)
 * SLES (11 SP4, 12 SP3)
 
