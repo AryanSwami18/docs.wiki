@@ -35,7 +35,7 @@ _**General notes:**_
 
   * SLES 11 SP4
   ```shell
-  sudo zypper install tar wget autoconf automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel gawk
+  sudo zypper install tar wget wget-openssl1 curl-openssl1 autoconf automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel gawk
   ```
 
   * SLES 12 SP3
