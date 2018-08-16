@@ -1,3 +1,5 @@
+
+
 # Building k8s-prometheus-adapter
 
 The instructions provided below specify the steps to build [k8s-prometheus-adapter](https://github.com/DirectXMan12/k8s-prometheus-adapter) version 0.2.0 on Linux on IBM Z for the following distributions:
@@ -58,8 +60,7 @@ _**General Notes:**_
 * Build k8s-prometheus-adapter
    ```
    cd $GOPATH/src/github.com/directxman12/k8s-prometheus-adapter
-   make build ARCH=s390x 
-   export PATH=$GOPATH/src/github.com/directxman12/k8s-prometheus-adapter/bin:$PATH
+   make build ARCH=s390x    
    ```		
 
 
