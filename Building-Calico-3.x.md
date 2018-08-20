@@ -1,8 +1,8 @@
 # Building Calico
 
-This DRAFT instructions specify the steps to build `Calico` version [v3.1.3](https://docs.projectcalico.org/v3.1/releases/) on Linux on IBM Z  for following distributions:
+The instructions specify the steps to build `Calico` version [v3.1.3](https://docs.projectcalico.org/v3.1/releases/) on Linux on IBM Z  for following distributions:
 
-*    RHEL (7.3, 7.4)
+*    RHEL (7.3, 7.4, 7.5)
 *    SLES 12 SP3
 *    Ubuntu (16.04, 18.04)
 
@@ -11,19 +11,27 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
+* _`<host_run_etcd_ip>` and `<host-ip>` will be referred to the IP address of the host where etcd service is run._
+
+* _Please note that in case if any calico module build gets failed, make sure to run `make clean` before rerunning the build command._
+
+* _While running build or tests, errors like `Error: No such container: calico-etcd-ssl   Makefile:369: recipe for target 'stop-etcd' failed   make[1]: [stop-etcd] Error 1 (ignored)` might be seen and can be simply ignored. These are some extra checks for checking previously running containers and tries to stop and remove them in case they are already running._
+
+
 ### Building Calico
 ### 1. Install the system dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```shell
   sudo yum install curl git wget tar gcc glibc-static.s390x make which
   ```
-  * Docker -- Instructions for installation of Docker for Rhel (7.3, 7.4) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).
+  * Docker -- Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
  
 * SLES 12 SP3
   ```shell
-  sudo zypper install curl git wget tar gcc glibc-static.s390x make docker which
+  sudo zypper install curl git wget tar gcc glibc-static.s390x make which
   ```
+  * Docker -- Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
  
 * Ubuntu (16.04, 18.04)
   ```shell
@@ -366,7 +374,7 @@ _**Note:**_ While using above `diff` to modify `Makefile`, make sure to remove a
 
 #### 3.10 Start `calico/node`
 
-* First start `etcd` that is required by running `calico/node`
+* First start `etcd` in background that is required by running `calico/node`
   ```shell
   cd $GOPATH/src/github.com/coreos/etcd
   ./bin/etcd --listen-client-urls=http://<host-ip>:2379 --advertise-client-urls=http://<host-ip>:2379 &
@@ -386,7 +394,7 @@ _**Note:**_ While using above `diff` to modify `Makefile`, make sure to remove a
 
 Check the output and confirm  that `calico/node` is  successfully started.
 
-### 3.11 Calico testcases (Optional)
+### 4. Calico testcases (Optional)
 
 * Build `etcd`
 
@@ -541,7 +549,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   -    tar -xzf etcd-v2.3.3-linux-amd64.tar.gz && \
   -    cd etcd-v2.3.3-linux-amd64 && \
   -    ln -s etcdctl /usr/local/bin/
-  +COPY pkg /pkg/A
+  +COPY pkg /pkg/
   +RUN tar -xzf pkg/etcd-v3.3.1-linux-s390x.tar.gz -C /usr/local/bin/
 
   # The container is used by mounting the code-under-test to /code
@@ -574,17 +582,56 @@ Check the output and confirm  that `calico/node` is  successfully started.
      netcat-openbsd
   ```
   
-  Run test cases
-_**Note:**_ While running below command for running tests, make sure `etcd` and `calico/node` are not running already.
-  
+  _**Note:**_ While running below command for running tests, make sure `etcd` and `calico-node` are not running already. Kill `etcd` process and Stop `calico-node` container using following commands:
+  ```
+  sudo pkill etcd
+  docker rm -f calico-node
+  ```
+  Execute test cases
   ```
   RELEASE_STREAM=v3.1 ARCH=s390x make st
   ```
+  Expected output for successful test case results:
+  ```
+  XML: /code/nosetests.xml
+  [success] 6.51% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_1: 159.6887s
+  [success] 6.42% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_0: 157.5574s
+  [success] 4.09% tests.st.bgp.test_ipip.TestIPIP.test_gce_rr_0: 100.2997s
+  .
+  .
+  .
+  [success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.3290s
+  [success] 0.01% tests.st.calicoctl.test_node_checksystem.TestNodeCheckSystem.test_node_checksystem: 0.3167s
+  [success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.3161s
+  ----------------------------------------------------------------------
+  Ran 88 tests in 2596.586s
+  
+  OK (SKIP=9)
+  make stop-etcd
+  make[1]: Entering directory '/src/github.com/projectcalico/calico/calico_node'
+  CALICO_VER            = v3.1.3
+  CALICO_GIT_VER        = v3.1.3-dirty
+  BIRD_VER              = v0.3.2
+  CONFD_VER             = v3.1.3
+  CALICOCTL_VER         = v3.1.3
+  CNI_VER               = v3.1.3
+  FELIX_VER             = 3.1.3
+  GOBGPD_VER            = v0.2.1
+  KUBE_CONTROLLERS_VER  = v3.1.3
+  TYPHA_VER             = v0.7.4
+  RR_VER                = v0.6.1
+  calico-etcd
+  Error: No such container: calico-etcd-ssl
+  Makefile:369: recipe for target 'stop-etcd' failed
+  make[1]: [stop-etcd] Error 1 (ignored)
+  make[1]: Leaving directory '/src/github.com/projectcalico/calico/calico_node'
+  ```
+  _**Note:**_ If `test_felix_gateway` tests fail for Rhel(7.3, 7.4, 7.5), this might be due to `firewalld` service being active. Stop the same, restart docker and then rerun the tests.
 
-### 4. Calico Integration
+### 5. Calico Integration
 
-#### 4.1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-#### 4.2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
+#### 5.1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
+#### 5.2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
 
 
 ### References:
