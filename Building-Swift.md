@@ -13,7 +13,7 @@ Swift 4.1.2 has been built and tested on Linux on IBM Z on Ubuntu 16.04 distribu
 ### Step 1: Install prerequisites 
 
 ```
-    sudo apt-get install autoconf libtool git cmake ninja-build python \
+    sudo apt-get install autoconf libtool git cmake ninja-build python wget \
         python-dev python3-dev uuid-dev libicu-dev \
         icu-devtools libbsd-dev libedit-dev libxml2-dev \
         libsqlite3-dev swig libpython-dev libncurses5-dev \
@@ -113,7 +113,7 @@ LLVM 4.0 or above is needed for building Swift and its components.
        mkdir swift4 && cd swift4
        git clone https://github.com/linux-on-ibm-z/swift.git
        cd swift
-       git checkout swift-4.1.2-s390x-branch
+       git checkout swift-4.1.2-s390x
        ./utils/update-checkout --clone --scheme swift-4.1.2-s390x --config $PWD/utils/update-checkout-config-s390x.json
 ```
 
