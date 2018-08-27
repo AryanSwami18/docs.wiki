@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.2.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.2.4 on Linux on IBM Z for the following distributions:
 
 *	RHEL (6.9, 7.3, 7.4, 7.5)
 *	SLES (11 SP4, 12 SP3)
@@ -40,12 +40,12 @@ _**General Notes:**_
 * RHEL and SLES	
 
   ```shell
-  gem install fluentd -v 1.2.3
+  gem install fluentd -v 1.2.4
   ```
 * Ubuntu
 	
   ```shell
-  sudo gem install fluentd -v 1.2.3
+  sudo gem install fluentd -v 1.2.4
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
