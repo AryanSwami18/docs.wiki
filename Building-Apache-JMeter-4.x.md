@@ -13,7 +13,7 @@ Apache Jmeter binaries are available and can be downloaded from [here](http://ap
 
 #### 1. Install Java   
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```bash
   sudo yum install -y java-1.8.0-openjdk
   ```
