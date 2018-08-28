@@ -1,7 +1,6 @@
 # Building Marathon
 
-[Marathon](https://mesosphere.github.io/marathon) is a container orchestration platform for Mesos and DC/OS.   
-The binaries for Marathon version 1.6.352 release can be downloaded from [here](https://github.com/mesosphere/marathon/releases/download/v1.6.352/marathon-1.6.352-044939181.tgz). Please note that we have not fully verified this binary. Starting of Marathon server as mentioned in Step 3 below is the only verification performed on the binary.
+[Marathon](https://mesosphere.github.io/marathon) is a container orchestration platform for Mesos and DC/OS.
 
 The instructions provided below specify the steps to build Marathon version 1.6.352 on Linux on IBM Z for the following distributions:
 *	RHEL (7.3, 7.4, 7.5)
@@ -89,17 +88,22 @@ sed -i -e 's/2.12.4/2.12.6/g' build.sbt # for OpenJDK only
 sbt stage
 ```
 Launcher script and libs will be available at `/<source_root>/marathon/target/universal/stage`.
-
 _**NOTE:** If build fails with error `Cannot allocate memory` or `Failed to allocate default memory space` set the below sbt parameter and build again._
 ```bash
 export SBT_OPTS="-Xmx2g"
 ```
+
+Alternatively, you can use the **binaries for Marathon** available [here](https://github.com/mesosphere/marathon/releases/download/v1.6.352/marathon-1.6.352-044939181.tgz). Please note that we have not fully verified this binary.     
+Starting of Marathon server as mentioned in Step 3 below is the only verification performed on the binary.  
+
+
 #### 2.2) Package Marathon into a tarball (optional)
 
 ```bash
 sbt universal:packageZipTarball
 ```
-The packaged Marathon tarball will be available at `/<source_root>/marathon/target/universal/marathon-1.6.352.tgz`.
+The packaged Marathon tarball will be available at `/<source_root>/marathon/target/universal/marathon-1.6.352.tgz`.  
+
 
 ## Step 3: Start Marathon
 #### 3.1) Start Zookeeper service using following commands
