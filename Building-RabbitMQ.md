@@ -84,7 +84,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   ```sh
   cd /<source_root>/
   git clone git://github.com/elixir-lang/elixir
-  cd elixir && git checkout v1.6.1
+  cd elixir && git checkout v1.6.6
   make
   sudo make install
   elixir --version
@@ -108,16 +108,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   sudo make install
   ```
   
-## Step 2: Testing(Optional)
-
-#### 2.1) Test the RabbitMQ server
-  ```sh
-  cd /<source_root>/rabbitmq-server-3.7.7
-  sudo make tests
-  ```
-  _**Note:** Instructions to run full server tests, integration tests and unit tests can be found [here](https://github.com/rabbitmq/rabbitmq-public-umbrella/tree/v3.7.x#running-tests)._
-
-## Step 3: Start RabbitMQ server(Optional)
+## Step 2: Start RabbitMQ server(Optional)
 
 #### 3.1) Running RabbitMQ from source(Optional)
   ```sh
