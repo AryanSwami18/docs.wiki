@@ -61,7 +61,7 @@ _**General Notes:**_
     *  Generate ca-bundle.crt for curl
        ```bash	
 		echo insecure >> $HOME/.curlrc
-		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+		wget --no-check-certificate https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
 		perl mk-ca-bundle.pl -k
 		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
 		rm  $HOME/.curlrc
