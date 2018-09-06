@@ -3,9 +3,9 @@
 
 The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.19 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* RHEL (7.3, 7.4, 7.5)
+* SLES 12 SP3
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -14,15 +14,15 @@ _**General Notes:**_
 
 ## Step 1: Install the Dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
         sudo yum install -y gcc gcc-c++ make wget tar      
 
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
 
         sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel 
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
     
         sudo apt-get update
         sudo apt-get install -y gcc g++ tar wget make cmake bzip2 zlib1g-dev g++-multilib
@@ -35,7 +35,7 @@ _**General Notes:**_
   wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.1.19.tar.gz
   tar -xvf musl-1.1.19.tar.gz
   ```
-* Build and install gcc 6.3.0 (Only for Ubuntu 16.04, 17.10, 18.04)
+* Build and install gcc 6.3.0 (Only for Ubuntu 16.04, 18.04)
   * Get gcc source code  
     ```shell
     cd /<source_root>/
@@ -52,7 +52,7 @@ _**General Notes:**_
     ```
     _**Note:** By changing the prefix, you can specify a different installation directory. Make sure to use the same directory in below commands_
  
-    _**Note:** Modify `//gcc-6.3.0/gcc/ubsan.c` file as per below patch `only on Ubuntu 17.10 and 18.04` before building:_  
+    _**Note:** Modify `/<source_root>/gcc-6.3.0/gcc/ubsan.c` file as per below patch `only on Ubuntu 18.04` before building:_  
     ```diff
     --- a/gcc/ubsan.c
     +++ b/gcc/ubsan.c
