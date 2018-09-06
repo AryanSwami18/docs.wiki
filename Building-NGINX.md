@@ -3,14 +3,13 @@
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `1.10.3`
-*    Ubuntu 17.10 has `1.12.1`
 *    Ubuntu 18.04 has `1.14.0`
 
 The instructions provided below specify the steps to build NGINX version 1.14.0 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10)
+* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (11 SP4, 12 SP3)
+* Ubuntu (16.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -20,19 +19,19 @@ _**General Notes:**_
 ## Step 1 : Building and Installing NGINX
 
 #### 1.1)  Install dependencies
-* RHEL (6.9, 7.3, 7.4)
+* RHEL (6.9, 7.3, 7.4, 7.5)
 
     ```source-shell
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel
     ```
 
-* SLES (11 SP4, 12 SP2, 12 SP3)
+* SLES (11 SP4, 12 SP3)
 
     ```source-shell
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel
     ```
 	
-* Ubuntu (16.04, 17.10)
+* Ubuntu (16.04)
 
     ```source-shell
     sudo apt-get update
