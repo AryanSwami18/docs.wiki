@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.2.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.2.5 on Linux on IBM Z for the following distributions:
 
 *	RHEL (6.9, 7.3, 7.4, 7.5)
 *	SLES (11 SP4, 12 SP3)
@@ -40,12 +40,12 @@ _**General Notes:**_
 * RHEL and SLES	
 
   ```shell
-  gem install fluentd -v 1.2.4
+  gem install fluentd -v 1.2.5
   ```
 * Ubuntu
 	
   ```shell
-  sudo gem install fluentd -v 1.2.4
+  sudo gem install fluentd -v 1.2.5
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
@@ -61,12 +61,13 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2017-12-26 13:39:25 +0000 [info]: #0 [forward_input] listening port port=24224 bind="0.0.0.0" 
-  2017-12-26 13:40:24.743208056 +0000 debug.test: {"json":"message"}  
+  2018-09-04 20:48:49 +0000 [info]: #0 [forward_input] listening port port=24224 bind="0.0.0.0"
+  2018-09-04 20:48:49 +0000 [info]: #0 fluentd worker is now running worker=0
+  2018-09-04 20:48:54.967502596 +0000 debug.test: {"json":"message"} 
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
-  "connect failed: Connection refused - connect(2) for "127.0.0.1" port 24224"  
+  connect failed: Connection refused - connect(2) for "127.0.0.1" port 24224  
   ```
   
 
