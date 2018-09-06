@@ -5,7 +5,7 @@ The DRAFT instructions provided below specify the steps to build [Kube-Router](h
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
-* _When following the steps below please use a standard permission user unless otherwise specified._
+* _Below steps should be performed as root user._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
@@ -16,7 +16,7 @@ _**General Notes:**_
 
 * Ubuntu (16.04, 18.04)
   ```
-  sudo apt-get update && sudo apt-get install vim git wget tar gcc
+  apt-get update && apt-get install vim git wget tar gcc
   ```
   * Docker -- Instructions for installation of Docker can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
