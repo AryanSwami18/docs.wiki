@@ -2,17 +2,16 @@
 
 Below versions of Xerces-C are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.3, 7.4) have `3.1.1`
+*    RHEL (7.3, 7.4, 7.5) have `3.1.1`
 *    SLES 11 SP4  has `2.8.0`
-*    SLES (12 SP2, 12SP3) have `3.1.1`
+*    SLES 12 SP3 have `3.1.1`
 *    Ubuntu 16.04 have `3.1.3`
-*    Ubuntu 17.10 has `3.1.4`
 *    Ubuntu 18.04 has `3.2.0`
 
 The instructions provided below specify the steps to build Xerces-C 3.2.1 on Linux on IBM Z for the following distributions:
-*   RHEL (6.9, 7.3, 7.4) 
-*   SLES (11 SP4, 12 SP2, 12 SP3)
-*   Ubuntu (16.04, 17.10, 18.04) 
+*   RHEL (6.9, 7.3, 7.4, 7.5) 
+*   SLES (11 SP4, 12 SP3)
+*   Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
 
@@ -24,7 +23,7 @@ _**General Notes:**_
 
 ### 1.1) Install dependencies
 	
-*   RHEL (6.9, 7.3, 7.4)
+*   RHEL (6.9, 7.3, 7.4, 7.5)
 
     ```shell
     sudo yum install git automake libtool make gcc-c++ tar
@@ -36,13 +35,13 @@ _**General Notes:**_
     sudo zypper install gcc-c++ make git wget m4 awk tar
     ```
 	
-*   SLES (12 SP2, 12 SP3)
+*   SLES 12 SP3
 	
     ```shell
     sudo zypper install libtool automake gcc-c++ make git tar
     ```
 	
-*   Ubuntu (16.04, 17.10, 18.04)
+*   Ubuntu (16.04, 18.04)
 	
     ```shell
     sudo apt-get update
@@ -50,7 +49,7 @@ _**General Notes:**_
     ```	
     
    
-### 1.2) Dependency Builds: libtool, autoconf, and automake - For SLES11 SP4 only 
+### 1.2) Dependency Builds: libtool, autoconf, and automake - For SLES 11 SP4 only 
 _**Note:** These Dependency Builds for later/latest versions must be carried out in the order given in this recipe._
 
 #### libtool 2.4.6
@@ -99,7 +98,7 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
         git checkout Xerces-C_3_2_1
    ```
 ### 1.4) Set Environment variables
-  * RHEL (6.9, 7.3, 7.4)
+  * RHEL (6.9, 7.3, 7.4, 7.5)
 	
    ```shell
         export LANG='en_US.UTF-8'
@@ -107,14 +106,14 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
    ``` 
 	
 
-  * SLES (11 SP4, 12 SP2, 12 SP3)
+  * SLES (11 SP4, 12 SP3)
 
    ```shell
         export LANG='en_US.UTF-8'
         export LANGUAGE='en_US.UTF-8'
    ```
 	
-  * Ubuntu (16.04, 17.10, 18.04)
+  * Ubuntu (16.04, 18.04)
 
    ```shell
         sudo locale-gen en_US en_US.UTF-8
