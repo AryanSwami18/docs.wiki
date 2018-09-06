@@ -2,6 +2,8 @@
 
 Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The DRAFT instructions provided below specify the steps to integrate Istio(v1.0.0) with Kubernetes on Linux on IBM Z for following distribution:
 
+*    RHEL (7.3, 7.4, 7.5)
+*    SLES 12 SP3
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -10,7 +12,13 @@ _**General Notes:**_
 
 ### Prerequisites:
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
-* Docker -- Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
+* Docker
+  * RHEL (7.3, 7.4, 7.5)
+    * Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+  * SLES 12 SP3
+    * Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+  * Ubuntu (16.04, 18.04)
+    * Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
@@ -228,7 +236,7 @@ Dockerfiles to Modify:
   +FROM s390x/ubuntu:16.04
   ```
  
-  * On Ubuntu 18.04
+  * On RHEL, SLES and Ubuntu 18.04
   ```diff
   -FROM ubuntu:xenial
   +FROM s390x/ubuntu:18.04
