@@ -5,7 +5,7 @@
 The instructions provided below specify the steps to run SonarQube 7.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -32,7 +32,7 @@ _**General Notes:**_
        *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html)
 
 
- *	SLES 12 SP2, 12 SP3
+ *	SLES 12 SP3
 
     With IBM SDK:
 
