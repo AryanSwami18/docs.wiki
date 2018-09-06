@@ -68,13 +68,14 @@ _**General Notes:**_
 #### 4) Replace the Protoc binary 
 
   ```shell
-mkdir -p /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.5.1
-cp /usr/local/bin/protoc /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.5.1/protoc-3.5.1-linux-s390x_64.exe
+sed -i "s/3.5.1/3.6.1/g" /<source_root>/incubator-geode/gradle/dependency-versions.properties
+mkdir -p /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.6.1
+cp /usr/local/bin/protoc /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.6.1/protoc-3.6.1-linux-s390x_64.exe
   ```
 
 #### 5) Edit the following file
 
-*	Modify `/<source_root>/incubator-geode/geode-protobuf-messages/build.gradle` as protoc-3.5.1 binary not available for s390x. 
+*	Modify `/<source_root>/incubator-geode/geode-protobuf-messages/build.gradle`. 
 
      ```diff  
      @@ -34,7 +34,6 @@ dependencies {
