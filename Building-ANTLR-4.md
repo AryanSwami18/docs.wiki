@@ -1,12 +1,11 @@
 # Building ANTLR v4
 Below versions of ANTLR (ANother Tool for Language Recognition) v4 are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 has `4.5.1`
-* Ubuntu 17.04 have `4.5.3`
 
 The instructions provided below specify the steps to build ANTLR v4 version 4.7.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04)
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP3)
+* Ubuntu 16.04
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -15,7 +14,7 @@ _**General Notes:**_
 ## Step 1: Obtain dependencies 
 #### 1.1) Install the dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   * With IBM-SDK
     ```bash
     sudo yum install tar python wget git java-1.8.0-ibm-devel ant
@@ -26,7 +25,7 @@ _**General Notes:**_
 	sudo yum install tar python wget git java-1.8.0-openjdk-devel ant
 	```
 
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
   * With IBM-SDK
     ```bash
     sudo zypper install tar python wget git java-1_8_0-ibm-devel ant
@@ -37,7 +36,7 @@ _**General Notes:**_
     sudo zypper install tar python wget git java-1_8_0-openjdk-devel ant
     ```
 
-* Ubuntu (16.04)
+* Ubuntu 16.04
   * With IBM-SDK
     ```bash
     sudo apt-get update
@@ -60,12 +59,12 @@ _**General Notes:**_
 #### 1.2) Build Mono 4.8.0
 * Install dependencies
 
-  * RHEL (7.3, 7.4)
+  * RHEL (7.3, 7.4, 7.5)
     ```bash
     sudo yum install autoconf automake libtool which gcc-c++ make ncurses patch
 	```
 
-  * SLES (12 SP2, 12 SP3)
+  * SLES 12 SP3
     ```bash
     sudo zypper install autoconf automake libtool which gcc-c++ make ncurses patch timezone
 	```
