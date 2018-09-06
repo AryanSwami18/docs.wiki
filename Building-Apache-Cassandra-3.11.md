@@ -1,9 +1,9 @@
 # Building Apache Cassandra
 
 The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.2  on Linux on IBM Z for the following distributions:  
-*	RHEL (7.3, 7.4)  
-*	SLES (12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.10, 18.04)  
+*	RHEL (7.3, 7.4, 7.5)  
+*	SLES 12 SP3 
+*	Ubuntu (16.04, 18.04)  
 
 The binary for Apache Cassandra version 3.11.2 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2.   
 Please note that, starting of server as mentioned in Step 4 below is the only verification performed on the binary.  
@@ -15,17 +15,17 @@ _**General Notes:**_
 ## Step 1: Building and installing Apache Cassandra
 
 #### 1.1) Install dependencies
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
   ```bash
   sudo yum install git which java-1.8.0-openjdk-devel.s390x gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
   ```
   
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
   ```bash
   sudo zypper install git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo unzip python
   ```
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
   ```bash
   sudo apt-get update
   sudo apt-get install git tar g++ make automake autoconf libtool  wget patch libx11-dev libxt-dev openjdk-8-jre openjdk-8-jdk pkg-config texinfo locales-all unzip python
