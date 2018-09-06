@@ -2,6 +2,8 @@
 
 The DRAFT instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.0.0 on Linux on IBM Z for following distributions:
 
+* RHEL (7.3, 7.4, 7.5)
+* SLES 12 SP3
 * Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
@@ -13,27 +15,52 @@ The DRAFT instructions provided below specify the steps to build [Istio](https:/
 * Helm -- Instructions for building Helm can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Helm)
 
 ## Step 1: Install the dependencies
- 
+* RHEL (7.3, 7.4, 7.5)
+  ```bash
+  sudo yum install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 which java-1.8.0-openjdk java-1.8.0-openjdk-devel automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel
+  ```
+  * Docker -- Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+
+* SLES 12 SP3  
+  ```bash  
+   zypper install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 glibc-devel makeinfo zlib-devel curl which java-1_8_0-openjdk-devel automake autoconf libtool zlib pkg-config libcurl-devel   
+   ```
+  * Docker -- Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries). 
+
 * Ubuntu 16.04  
   ```bash
    apt-get update  
-   apt-get install -y pkg-config zip gcc g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2  
+   apt-get install -y pkg-config zip gcc g++ tar zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2  
   
-  ```
-  * Install Go: Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).		
+  ```	
+  * Docker -- Instructions for installation of Docker for Ubuntu 16.04 can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
   
 * Ubuntu 18.04
   ```bash
    apt-get update  
    apt-get install -y pkg-config zip gcc g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2  
   ```
-  
-  * Install Go: 
-  ```  
-   apt-get install -y golang-1.10
-   export PATH=/usr/lib/go-1.10/bin:$PATH	
-  ```   
+  * Docker -- Instructions for installation of Docker for Ubuntu 18.04 can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
+
+_**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
  
+ 
+* Install Go - v1.10.1 
+    * Ubuntu 18.04
+      ```  
+      sudo apt-get install -y golang-1.10
+      export PATH=/usr/lib/go-1.10/bin:$PATH	
+      ```   
+	
+    * RHEL, SLES and Ubuntu 16.04
+      ```  
+      cd /<source_root>/
+      wget https://storage.googleapis.com/golang/go1.10.1.linux-s390x.tar.gz
+      tar -xzf go1.10.1.linux-s390x.tar.gz
+      export PATH=/<source_root>/go/bin:$PATH
+      export GOROOT=/<source_root>/go
+      go version
+      ``` 
 
 ## Step 2: Download, configure and build Istio
 
@@ -180,14 +207,14 @@ The DRAFT instructions provided below specify the steps to build [Istio](https:/
 
  _**Note:**_ 
 
-* Below Test Case is currently failing 
-   *   mixer/test/spybackend
-
-* Below Test Cases fail on x86 too:
-    *   mixer/pkg/config/store   
+* Below Test Cases are currently failing: 
+    *   mixer/test/spybackend
     *   mixer/test/client/istio_authn_origin_jwt_bound_origin  
     *   mixer/test/client/istio_authn_origin_jwt_bound_peer  
     *   mixer/test/client/istio_authn_peer_jwt_bound_peer  
+
+* Below Test Cases fails on x86 too:
+    *   mixer/pkg/config/store   
 
 ## Step 4: Istio Integration 
       
