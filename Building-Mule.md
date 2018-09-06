@@ -1,9 +1,9 @@
 # Building Mule ESB Standalone
 
-The instructions provided below specify the steps to build Mule ESB Standalone version 3.8.4-s390x on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.1, 7.2, 7.3)
-* SLES (11 SP4, 12, 12 SP1, 12 SP2)
-* Ubuntu (16.04, 16.10, 17.04)
+The instructions provided below specify the steps to build Mule ESB Standalone version 3.9.1 on Linux on IBM Z for the following distributions:
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP2)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 
@@ -12,41 +12,19 @@ _**General Notes:**_
 
 ### 1. Install dependencies
 
-* RHEL 6.9
-  ```bash
-  sudo yum install wget tar unzip git make gcc java-1.7.1-ibm java-1.7.1-ibm-devel
-  ```
-
-* RHEL (7.1, 7.2, 7.3)
+* RHEL (7.3, 7.4, 7.5)
 
   * Using IBM SDK  
     ```bash
-    sudo yum install wget tar unzip git make gcc java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x maven
+    sudo yum install wget tar unzip git make gcc java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x
     ```
 
   * Using OpenJDK
     ```bash
-    sudo yum install wget tar unzip git make gcc java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x maven
+    sudo yum install wget tar unzip git make gcc java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
     ```
 
-* SLES 11 SP4
-  ```bash
-  sudo zypper install wget tar unzip git make gcc java-1_7_0-ibm-devel
-  ```
-
-* SLES 12
-
-  * Using IBM SDK
-    ```bash
-    sudo zypper install wget tar unzip git make gcc java-1_7_1-ibm-devel
-    ```
-
-  * Using OpenJDK
-    ```bash
-	sudo zypper install wget tar unzip git make gcc java-1_7_0-openjdk-devel
-	```
-
-* SLES (12 SP1, 12 SP2)
+* SLES (12 SP3)
 
   * Using IBM SDK
     ```bash
@@ -58,7 +36,7 @@ _**General Notes:**_
     sudo zypper install wget tar unzip git make gcc java-1_8_0-openjdk java-1_8_0-openjdk-devel
     ```
 
-* Ubuntu (16.04, 16.10, 17.04)
+* Ubuntu (16.04, 18.04)
 
   * Using IBM SDK
     ```bash
@@ -76,7 +54,7 @@ _**General Notes:**_
     sudo apt-get install wget tar unzip git openjdk-8-jdk openjdk-8-jre make gcc maven
     ```
 
-### 2. Install Maven (RHEL 6.9, SLES (11 SP4, 12, 12 SP1, 12 SP2))
+### 2. Install Maven (RHEL , SLES)
   ```bash
     cd /<source_root>/
     wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -91,14 +69,70 @@ _**General Notes:**_
     export PATH=$JAVA_HOME/bin:$PATH
   ```
 
-### 4. Checkout the Mule ESB Standalone mule-3.8.4 for s390x source
-  ```bash
+### 4. Prepare the mule source
+* Checkout the Mule ESB Standalone mule-3.9.1
+ ```bash
     cd /<source_root>/
-    git clone https://github.com/linux-on-ibm-z/mule
+    git clone https://github.com/mulesoft/mule.git
     cd mule
-    git checkout mule-3.8.4-s390x
+    git checkout mule-3.9.1
+```
+    
+* Modify `core/pom.xml`
+  ```diff
+  @@ -191,7 +191,7 @@
+    <dependency>
+             <groupId>org.mule.common</groupId>
+             <artifactId>mule-common</artifactId>
+  -            <version>3.9.1</version>
+  +            <version>3.9.0</version>
+             <exclusions>
+                 <exclusion>
+                     <groupId>com.fasterxml.jackson.core</groupId>
+  ```
+    
+* Modify `distributions/standalone/assembly-whitelist.txt`
+  ```diff
+  @@ -111,7 +111,7 @@
+    # /lib/mule
+    #
+     /mule-standalone-${productVersion}/lib/mule
+  -  /mule-standalone-${productVersion}/lib/mule/mule-common-3.9.1.jar
+  +  /mule-standalone-${productVersion}/lib/mule/mule-common-3.9.0.jar
+     /mule-standalone-${productVersion}/lib/mule/mule-core-${productVersion}-tests.jar
+     /mule-standalone-${productVersion}/lib/mule/mule-core-${productVersion}.jar
+     /mule-standalone-${productVersion}/lib/mule/mule-extensions-annotations-1.0.0-alpha-1.jar
+  ```
+  
+* Modify `distributions/standalone/src/main/resources/bin/mule`
+  ```diff
+  @@ -269,6 +269,9 @@ do
+         '9000/800')
+             DIST_ARCH="parisc"
+             break;;
+  +       's390x')
+  +            DIST_ARCH="s390x"
+  +            break;;
+         *)
+             echo "Your machine's hardware type (uname $UNAME_PROC_OPTION) was not recognized by the Service Wrapper as a supported platform."
+             echo "Please report this message along with your machine's processor/architecture."
+
   ```
 
+* Modify `modules/db/pom.xml`
+  ```diff
+  @@ -77,7 +77,7 @@
+         <dependency>
+             <groupId>org.mule.common</groupId>
+             <artifactId>mule-common</artifactId>
+  -            <version>3.9.1</version>
+  +            <version>3.9.0</version>
+         </dependency>
+
+         <dependency>
+
+  ```
+  
 ### 5. Add the location of tls-default.conf to PATH
   ```bash
     export PATH=$PATH:/<source_root>/mule/distributions/standalone/src/main/resources/conf
@@ -128,13 +162,13 @@ _**Note:** The above command will prompt for keystore password of your choice an
   ```
 
 _**Note:**_ 
-* _On successfull build `mule-standalone-3.8.4.tar.gz` file will be created in the path `<source_root>/mule/distributions/standalone/target/`._
+* _On successfull build `mule-standalone-3.9.1.tar.gz` file will be created in the path `<source_root>/mule/distributions/standalone/target/`._
 * _There are some intermittent test cases failutes, for timeout related testcases append `-Dmule.test.timeoutSecs=180` to increase timeout to 180 seconds._
 
-### 8. Extract the mule-standalone-3.8.4 tar file and add to the path
+### 8. Extract the mule-standalone-3.9.1 tar file and add to the path
   ```bash
-    tar xzvf /<source_root>/mule/distributions/standalone/target/mule-standalone-3.8.4.tar.gz -C /<source_root>/
-    export PATH=$PATH:/<source_root>/mule-standalone-3.8.4/bin
+    tar xzvf /<source_root>/mule/distributions/standalone/target/mule-standalone-3.9.1.tar.gz -C /<source_root>/
+    export PATH=$PATH:/<source_root>/mule-standalone-3.9.1/bin
   ```
 
 ### 9. Mule requires Java Service Wrapper.
@@ -144,9 +178,9 @@ The Wrapper is available at http://wrapper.tanukisoftware.com/doc/english/downlo
 Copy the wrapper binary to mule
   ```bash
     cd /<source_root>/
-    wget http://wrapper.tanukisoftware.com/download/3.5.30/wrapper-linux-390-64-3.5.30-*.tar.gz
-    tar -zxvf wrapper-linux-390-64-3.5.30-*.tar.gz
-    cp /<source_root>/wrapper-linux-390-64-3.5.30-*/bin/wrapper /<source_root>/mule-standalone-3.8.4/lib/boot/exec
+    wget http://wrapper.tanukisoftware.com/download/3.5.35/wrapper-linux-390-64-3.5.35-*.tar.gz
+    tar -zxvf wrapper-linux-390-64-3.5.35-*.tar.gz
+    cp /<source_root>/wrapper-linux-390-64-3.5.35-*/bin/wrapper /<source_root>/mule-standalone-3.9.1/lib/boot/exec
   ```
 
 _**Note:** The `*` in the above links refer to Standard/Professional editions of the Java Service Wrapper_
@@ -165,4 +199,4 @@ _**Note:** The server starts with the below output_
   ```
 
 ## Reference:
-[How to deploy Mule Applications](https://docs.mulesoft.com/mule-fundamentals/v/3.8/deploying-mule-applications)
+[How to deploy Mule Applications](https://docs.mulesoft.com/mule-fundamentals/v/3.9/deploying-mule-applications)
