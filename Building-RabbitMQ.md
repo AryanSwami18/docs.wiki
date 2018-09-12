@@ -59,9 +59,9 @@ _**General Notes:**_
     Follow below steps if your system has `make` version lower than 4.0
     ```sh
     cd /<source_root>/ 
-    wget http://infinity.kmeacollege.ac.in/gnu/make/make-4.1.tar.gz
-    tar -xvf make-4.1.tar.gz
-    cd make-4.1
+    wget https://ftp.gnu.org/gnu/make/make-4.2.tar.gz
+    tar -xvf make-4.2.tar.gz
+    cd make-4.2
     ./configure 
     make && sudo make install
     export PATH=/usr/local/bin/:$PATH
