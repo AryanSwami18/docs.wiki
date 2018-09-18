@@ -6,8 +6,8 @@ Below versions of Go are available in respective distributions at the time of cr
 * Ubuntu 18.04 has `1.10.1`
 
 The instructions provided below specify the steps to install Go version 1.10.1 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.3, 7.4, 7.5)
-*    SLES (11 SP4, 12 SP2, 12 SP3)
+*    RHEL (6.10, 7.3, 7.4, 7.5)
+*    SLES (12 SP3, 15)
 *    Ubuntu 16.04
 
  
@@ -19,12 +19,12 @@ _**General Notes:**_
 ## Step 1: Installing Go 
 #### 1.1) Install dependencies  
 
-   * RHEL (6.9, 7.3, 7.4, 7.5)
+   * RHEL (6.10, 7.3, 7.4, 7.5)
 
       ```  
         sudo yum install tar wget gcc
       ```
-   * SLES (11 SP4, 12 SP2, 12 SP3)  
+   * SLES (12 SP3, 15)  
 
       ```
         sudo zypper install tar wget gcc
