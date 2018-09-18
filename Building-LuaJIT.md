@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build LuaJIT version 2.1 on Linux on IBM Z for following distributions:
 
-* SLES (11 SP4, 12 SP3)
-* RHEL (6.9, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
+* RHEL (6.10, 7.3, 7.4, 7.5)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -14,13 +14,13 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies
 
-* SLES (11 SP4, 12 SP3)
+* SLES (12 SP3, 15)
     ```bash
 	sudo zypper update
     sudo zypper install git gcc make
     ```
 	
-* RHEL (6.9, 7.3, 7.4, 7.5)	
+* RHEL (6.10, 7.3, 7.4, 7.5)	
     ```bash
     sudo yum install gcc make git
 	```
