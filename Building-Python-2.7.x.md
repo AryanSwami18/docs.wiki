@@ -1,16 +1,15 @@
 # Building Python 2.7.x
 
 Below versions of Python are available in respective distributions at the time of this recipe creation:
-*    RHEL 6.9 has `2.6.6`
+*    RHEL 6.10 has `2.6.6`
 *    RHEL 7.3 ,7.4 and 7.5 have `2.7.5`
-*    SLES 11 SP4 has `2.6.9`
 *    SLES 12 SP3 has `2.7.9`
 *    Ubuntu 16.04 has `2.7.12`
 *    Ubuntu 18.04 has `2.7.15`
 
 The instructions provided below specify the steps to build Python version 2.7.15 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP3)
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES 12 SP3
 * Ubuntu 16.04
 
 _**General Notes:**_  
@@ -20,7 +19,7 @@ _**General Notes:**_
 ## Step 1: Building and installing Python 2.7.x
 #### 1.1) Install dependencies
 
-* RHEL (6.9)
+* RHEL 6.10
   ```bash
   sudo yum install -y gcc gcc-c++ make ncurses wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel db4-devel gdb bzip2
   ```
@@ -30,10 +29,6 @@ _**General Notes:**_
   sudo yum install -y gcc gcc-c++ make ncurses wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-devel gdb bzip2
   ```
 
-* SLES 11 SP4
-  ```bash
-  sudo zypper install -y gcc gcc-c++ make ncurses wget tar bzip2 zlib-devel xz readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-4_5-devel gdb awk glibc-debuginfo glibc glibc-devel glibc-debugsource netcfg libbz2-devel wget-openssl1 curl-openssl1
-  ```
 
 * SLES  12 SP3
   ```bash
@@ -77,19 +72,14 @@ tar -xvf Python-2.7.15.tar.xz
              shutil.copy(DHFILE, fname)
 ```
 
-#### 1.4) Set the enviroment variable (for SLES 11 SP4 only)
 
-```bash
-	export LC_ALL=C
-```
-
-#### 1.5) Create symlinks for ncurses header files in /usr/include/ (Only for SLES distros)
+#### 1.4) Create symlinks for ncurses header files in /usr/include/ (Only for SLES distros)
 
 ```bash
 sudo ln -sfv /usr/include/ncurses/* /usr/include/
 ```
 
-#### 1.6) Configure the build
+#### 1.5) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
 cd /<source_root>/Python-2.7.15
@@ -101,13 +91,13 @@ cd /<source_root>/Python-2.7.15
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
-#### 1.7) Build the source
+#### 1.6) Build the source
 ```bash
 cd /<source_root>/Python-2.7.15
 make
 ```
 
-#### 1.8) Install the binaries
+#### 1.7) Install the binaries
 ```bash
 cd /<source_root>/Python-2.7.15
 sudo make install
@@ -120,7 +110,7 @@ cd /<source_root>/Python-2.7.15
 make test
 ```
 
-_**Note:**_ There will be 'unexpected skip' of `test_gdb` on RHEL 6.9. This is because of older version of gdb present in repo and is not related to IBM Z.
+_**Note:**_ There will be 'unexpected skip' of `test_gdb` on RHEL 6.10. This is because of older version of gdb present in repo and is not related to IBM Z.
 
 #### 2.2) Make verbose test suite
 ```bash
