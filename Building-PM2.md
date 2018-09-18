@@ -1,29 +1,35 @@
 # Building PM2
 
-The instructions provided below specify the steps to build PM2 version 2.10.2 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP3)
+The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-* _At the time of creation of these installation steps, latest version was `2.10.2`, you can also use `npm install pm2 -g` to install latest version of PM2._
+
 
 ## Step 1: Installing PM2
 #### 1.1) Install dependencies
      
-  * RHEL (6.9, 7.3, 7.4)
+  * RHEL (6.10, 7.3, 7.4, 7.5)
   ```bash
     sudo yum install wget tar 
   ```
 
-  * SLES (11 SP4, 12 SP3)
+  * SLES (12 SP3, 15)
   ```bash
     sudo zypper install wget tar 
   ```
   
-  * Build GCC 4.8.2 (RHEL 6.9 only)
+  * Ubuntu(16.04, 18.04)
+  ```bash
+    sudo apt-get update
+    sudo apt-get install wget tar 
+  ```
+
+  * Build GCC 4.8.2 (RHEL 6.10 only)
   ```bash
     cd /<source_root>/
     sudo yum install -y make gcc gcc-c++ binutils-devel bzip2
@@ -42,36 +48,31 @@ _**General Notes:**_
     export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH   
   ```
 
-  * Install Node.js
+  * Install Node.js 
 
-     * RHEL (6.9, 7.3, 7.4), SLES (11 SP4, 12 SP3)
+     * RHEL(6.10) 
   
        ```bash
        cd /<source_root>/
-       wget https://nodejs.org/dist/v8.2.0/node-v8.2.0-linux-s390x.tar.gz
-       tar xvf node-v8.2.0-linux-s390x.tar.gz
-       mv node-v8.2.0-linux-s390x nodejs
+	   wget https://nodejs.org/dist/v6.6.0/node-v6.6.0-linux-s390x.tar.gz 
+	   tar -xvf node-v6.6.0-linux-s390x.tar.gz
+       mv node-v6.6.0-linux-s390x nodejs
        export PATH=$PATH:/<source_root>/nodejs/bin
        ```
 
-     * Ubuntu (16.04, 18.04)
+     * RHEL(7.3, 7.4, 7.5), Ubuntu(16.04, 18.04) and SLES(12 SP3, 15)
  
        ```bash
-       sudo apt-get update
-       sudo apt-get install nodejs npm
-       sudo ln -s `which nodejs` /usr/local/bin/node
+       wget https://nodejs.org/dist/v8.11.3/node-v8.11.3-linux-s390x.tar.gz
+	   tar -xvf node-v8.11.3-linux-s390x.tar.gz
+	   mv node-v8.11.3-linux-s390x nodejs
+	   export PATH=/<source_root>/nodejs/bin:$PATH
        ```
 
 #### 1.2) Install PM2
 
-* RHEL (6.9, 7.3, 7.4), SLES (11 SP4, 12 SP3)
   ```bash
-  npm install pm2@2.10.2 -g
-  ```
-
-* Ubuntu (16.04, 18.04)
-  ```bash
-  sudo npm install pm2@2.10.2 -g
+  npm install pm2 -g
   ```
 
 ## Step 2: Verification(Optional)
