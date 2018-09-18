@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Helm version 2.9.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -17,7 +17,7 @@ _**General Notes:**_
 
         sudo yum install -y git make mercurial wget tar      
 
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 
         sudo zypper install -y git make mercurial wget tar
 
