@@ -1,10 +1,10 @@
 ### Building Terraform
 
-The instructions provided below specify the steps to build Terraform 0.11.7 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Terraform 0.11.8 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.3, 7.4, 7.5)
-*    SLES (12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10, 18.04)
+*    SLES (12 SP3, 15)
+*    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 
@@ -15,31 +15,27 @@ _**General Notes:**_
 #### 1) Install dependencies
 
 *    RHEL (7.3, 7.4, 7.5)
-
      ```
      sudo yum install -y git wget make zip which
      ```
 
-*    SLES (12 SP2, 12 SP3)
-
+*    SLES (12 SP3, 15)
      ```
      sudo zypper install -y git wget make zip which
      ```
     
-*    Ubuntu (16.04, 17.10, 18.04)
-
+*    Ubuntu (16.04, 18.04)
      ```
      sudo apt-get update
      sudo apt-get install -y git wget make zip golang-1.10
      export PATH=/usr/lib/go-1.10/bin:$PATH 
      ```
 
-* Go ( Only for RHEL and SLES )
+* Install Go (Only for RHEL and SLES)
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 
 #### 2) Compile Terraform and Execute Test Cases
-
 ```
 export GOPATH=/<source_root>/
 export PATH=$GOPATH/bin:$PATH
@@ -47,9 +43,9 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
 cd terraform/
-git checkout v0.11.7
+git checkout v0.11.8
+make tools
 make
-
 ```
 The `make` command will compile the code and then run the tests.
 
