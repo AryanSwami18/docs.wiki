@@ -2,14 +2,14 @@
 
 Below versions of XMLSec are available in respective distributions:
 
-*    RHEL (6.9, 7.3, 7.4, 7.5) has `1.2.20`
+*    RHEL (6.10, 7.3, 7.4, 7.5) has `1.2.20`
 *    Ubuntu 16.04 has `1.2.20`
 *    Ubuntu 18.04 has `1.2.25`
 
 The instructions provided below specify the steps to build XMLSec 1.2.26 on Linux on IBM Z for following distributions:  
 
-*	RHEL (6.9, 7.3, 7.4, 7.5)  
-*	SLES (11 SP4, 12 SP3)  
+*	RHEL (6.10, 7.3, 7.4, 7.5)  
+*	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04)
 
 
@@ -23,7 +23,7 @@ _**General Notes:**_
 
 #### 1) Install dependencies
 
-*	RHEL 6.9
+*	RHEL 6.10
   
     ```shell
     sudo yum install tar wget git make libtool libtool-ltdl-devel python-devel bzip2
@@ -35,13 +35,7 @@ _**General Notes:**_
     sudo yum install git make libtool libxslt-devel libtool-ltdl-devel    
     ```
     
-*    SLES 11 SP4 
-    
-     ```shell
-     sudo zypper install tar pkg-config autoconf automake git-core gcc make libtool awk wget python-devel 
-     ```
-
-*   SLES (12 SP3)
+*   SLES (12 SP3, 15)
     ```shell
     sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel
     ```
@@ -52,9 +46,9 @@ _**General Notes:**_
    sudo apt-get install git make libtool libtool-bin libxslt1-dev autoconf libxmlsec1-dev
     ```
 
-#### 2) Higher versions of libraries 'libgpg-error', 'libgcrypt', 'libxml2' and 'libxslt' are required. Hence, build them from source
+#### 2) Higher versions of libraries 'libgpg-error', 'libgcrypt', 'libxml2' and 'libxslt' are required. (RHEL 6.10 Only)
 
-   * For RHEL 6.9 and SLES 11 SP4
+   *  libgpg-error
    
    ```shell
    cd /<source_root>/
@@ -63,7 +57,7 @@ _**General Notes:**_
    cd libgpg-error-1.31
    ./configure --prefix=/usr && make && sudo make install
    ```
-   * For RHEL 6.9 and SLES 11 SP4
+   *  libgcrypt
    
    ```shell
    cd /<source_root>/
@@ -74,7 +68,7 @@ _**General Notes:**_
    export LD_LIBRARY_PATH=/usr/lib
    ```
    
-   * For RHEL 6.9 and SLES 11 SP4
+   * libxml2
     
    ```shell
     cd /<source_root>/
@@ -84,7 +78,7 @@ _**General Notes:**_
     ./configure && make && sudo make install
    ```
     
-   * For RHEL 6.9 
+   * libxslt 
 	
    ```shell
 	cd /<source_root>/
@@ -105,21 +99,17 @@ _**General Notes:**_
   
 #### 4) Generate and then run the configuration
 
-   RHEL 6.9
+   RHEL 6.10
     
    ```
      ./autogen.sh --with-libxml=/usr/local/ --with-libxslt=/usr/local/
    ```
       
-   RHEL (7.3, 7.4, 7.5), SLES (12 SP3) and Ubuntu (16.04, 18.04)
+   RHEL (7.3, 7.4, 7.5), SLES (12 SP3, 15) and Ubuntu (16.04, 18.04)
    ```  
      ./autogen.sh
    ```
-   SLES 11 SP4
    
-   ```
-	 ./autogen.sh --with-libxml=/usr/local
-   ```   
   
 #### 5) Build and (_optionally_) test
 
