@@ -1,6 +1,6 @@
 # Building Doxygen
 
-Below versions of Doxygen are available in respective distributions at the time of this recipe creation:
+Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 6.10 has  `1.6.1` 
 * RHEL(7.3, 7.4, 7.5) have  `1.8.5` 
