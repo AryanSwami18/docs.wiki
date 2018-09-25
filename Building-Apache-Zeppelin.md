@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Apache Zeppelin version 0.8.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.3, 7.4, 7.5)
-* SLES 12 SP3 
+* SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -20,7 +20,7 @@ _**General Notes:**_
   sudo yum install git tar wget java-1.8.0-openjdk-headless java-1.8.0-openjdk-devel
   ```
 
-* SLES 12 SP3
+* SLES (12 SP3, 15)
   ```
   sudo zypper install git tar wget java-1_8_0-openjdk java-1_8_0-openjdk-devel
   ```
@@ -42,11 +42,11 @@ _**General Notes:**_
 
 	export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=1024m"
 	export JAVA_HOME=/usr/lib/jvm/java                   # RHEL (7.3, 7.4, 7.5)
-	export JAVA_HOME=/usr/lib64/jvm/java                 # SLES 12 SP3
+	export JAVA_HOME=/usr/lib64/jvm/java                 # SLES (12 SP3, 15)
 	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x   # Ubuntu (16.04, 18.04)
 	export PATH=$JAVA_HOME/bin:$PATH
       	
-#### 1.4) Install PhantomJS
+#### 1.4) Install PhantomJS 2.1.1
 
 * Follow the [PhantomJS](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS) recipe. For Ubuntu, install using  `sudo apt-get install phantomjs`. 
 Make sure `PhantomJS` is available in `PATH` environment variable. 
@@ -98,11 +98,8 @@ Make sure `PhantomJS` is available in `PATH` environment variable.
 
   ```shell
   cd /<source_root>/grpc-java  --incompatible_load_argument_is_label=false 
-  sudo ./gradlew install -Pprotoc=/usr/local/bin/protoc  
-  
+  ./gradlew install -Pprotoc=/usr/local/bin/protoc  
   ```    
-
-
  _**Note:** While building gRPC-Java, if the build fails with an error `grpc-compiler:linkJava_pluginExecutable/bin/ld: cannot find -lstdc++`, install libstdc++_  
     	
 ### Step 2 : Build and Install Apache Zeppelin  
