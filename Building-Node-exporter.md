@@ -7,7 +7,7 @@ Below versions of Node exporter are available in respective distributions at the
 
 The instructions provided below specify the steps to build [Node exporter](https://github.com/prometheus/node_exporter) version 0.16.0 on Linux on IBM Z for the following distributions:
 *	RHEL (7.3, 7.4, 7.5)
-*	SLES 12 SP3
+*	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04)
 
 
@@ -22,7 +22,7 @@ _**General Notes:**_
 
         sudo yum install -y make cmake gcc wget tar git glibc-static
 
-* SLES 12 SP3
+* SLES (12 SP3, 15)
 
         sudo zypper install -y make cmake gcc gcc-c++ wget tar git glibc-static    
 
