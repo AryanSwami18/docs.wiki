@@ -6,8 +6,8 @@ Below versions of htop are available in respective distributions at the time of 
 *    Ubuntu 18.04 has `2.1.0`
 
 The instructions provided below specify the steps to build htop v2.2.0 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.3, 7.4, 7.5)
-*    SLES (11 SP4, 12 SP3)
+*    RHEL (6.10, 7.3, 7.4, 7.5)
+*    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -18,13 +18,13 @@ _**General Notes:**_
 
 ### 1.   Install the dependencies 
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.3, 7.4, 7.5)
     
   ```sh
    sudo yum install ncurses ncurses-devel gcc make wget tar python
   ```
 
-* SLES (11 SP4, 12 SP3)
+* SLES (12 SP3, 15)
     
   ```sh
    sudo zypper install ncurses ncurses-devel gcc make wget tar python awk
