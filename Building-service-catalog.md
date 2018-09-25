@@ -4,7 +4,7 @@
 The instructions provided below specify the steps to build service-catalog version 0.1.23 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP3)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 ### Prerequisites
@@ -21,7 +21,7 @@ _**General Notes:**_
    ```
    sudo yum install -y git make       
    ```
-* SLES (12 SP3)
+* SLES (12 SP3, 15)
    ```
    sudo zypper install -y git make  
    ```
