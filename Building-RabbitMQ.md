@@ -6,8 +6,8 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 18.04 has `3.6.10-1`
 
 The instructions provided below specify the steps to build RabbitMQ version 3.7.7 on Linux on IBM Z for the following distributions:
-*	RHEL (6.9, 7.3, 7.4, 7.5)  
-*	SLES (11 SP4, 12 SP3)  
+*	RHEL (6.10, 7.3, 7.4, 7.5)  
+*	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_  
@@ -17,19 +17,19 @@ _**General Notes:**_
 ## Step 1: Building and installing RabbitMQ
 #### 1.1) Install dependencies
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.3, 7.4, 7.5)
   ```sh
   sudo yum install -y c gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit  xz xz-devel git wget tar make curl
   ```
 
-* SLES 11 SP4
-  ```sh
-  sudo zypper install -y zip unzip libxslt xmlto patch subversion procps ant ant-junit python-devel python-xml  git-core xz wget-openssl1 tar make gcc gcc-c++
-  ```
-
-* SLES (12 SP3)
+* SLES 12 SP3
   ```sh
   sudo zypper install -y curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core  
+  ```
+
+* SLES 15
+  ```sh
+  sudo zypper install -y curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python-devel python-xml
   ```
   
 * Ubuntu (16.04)
