@@ -2,16 +2,16 @@
 
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL 6.9 has `1.8.7.374`
+*    RHEL 6.10 has `1.8.7.374`
 *    RHEL (7.3, 7.4, 7.5) has `2.0.0.648`
-*    SLES 11 SP4 has `1.8.7.p357-0.9.19.1`
 *    SLES 12 SP3 has `2.1-1.6`  
+*    SLES 15 has `2.5-1.21`  
 *    Ubuntu 16.04 has `2.3.0+1`
 *    Ubuntu 18.04 has `2.5.1`
 
 The instructions provided below specify the steps to build Ruby version 2.5.1 on Linux on IBM Z following distributions:
-*    RHEL (6.9, 7.3, 7.4, 7.5)
-*    SLES (11 SP4, 12 SP3)
+*    RHEL (6.10, 7.3, 7.4, 7.5)
+*    SLES (12 SP3, 15)
 *    Ubuntu 16.04
 
 
@@ -24,7 +24,7 @@ _**General Notes:**_
 
 ### 1.   Install dependencies
 
-* RHEL 6.9
+* RHEL 6.10
     
   ```sh
   sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar bzip2 svn
@@ -37,34 +37,25 @@ _**General Notes:**_
   sudo yum install bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
   ```
 
-* SLES 11 SP4 
-
-  ```sh
-  sudo zypper install -y bison flex libopenssl-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make awk wget tar bzip2 subversion
-  ```
 * SLES 12 SP3
     
   ```sh
   sudo zypper install bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
-  ```
+  ```  
+
+* SLES 15
+
+  ```sh
+  sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
+  ```  
+  
 * Ubuntu 16.04
 
   ```sh
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
   ``` 
  
- * Build openssl (For SLES11-SP4)
-   ```sh
-   cd /<source_root>/
-   git clone git://github.com/openssl/openssl.git
-   cd openssl
-   git checkout OpenSSL_1_1_0
-   ./config --prefix=/usr --openssldir=/usr/local/openssl shared
-   make
-   sudo make install
-   openssl version
-   ```
-   
+
 	
 ### 2. Download Ruby 2.5.1 source code 
 
