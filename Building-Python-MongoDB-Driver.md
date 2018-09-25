@@ -2,12 +2,12 @@
 Below versions of Python MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `3.2`
-*    Ubuntu (17.10, 18.04) has `3.4.0`
+*    Ubuntu (18.04) has `3.4.0`
 
 The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.6.1 on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	
 
@@ -18,69 +18,27 @@ _**General Notes:**_
 ## Step 1: Building and Installing PyMongo
 #### 1.1) Install dependencies
 
- * RHEL 6.9
+ * RHEL 6.10
 
    ```shell
    sudo yum install -y git python-devel python-setuptools python-setuptools-devel python-virtualenv curl gcc python-argparse.noarch
 
    ``` 
 
- * RHEL (7.3, 7.4)
+ * RHEL (7.3, 7.4, 7.5)
 
    ```shell
    sudo yum install -y git openssl openssl-devel pyOpenSSL  python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel gcc
 
    ``` 
- * SLES 11 SP4
-
-   ```shell
-   sudo zypper install -y git curl  python-xml python-openssl  python-setuptools openssl-devel openssl tar python-devel gcc wget-openssl1 curl-openssl1 libtool make awk automake autoconf
-   ```
-   *  Build OpenSSL
-       ```bash	
-		cd /source_root/
-		git clone git://github.com/openssl/openssl.git
-		cd openssl
-		git checkout OpenSSL_1_0_2l	 
-		./config --prefix=/usr --openssldir=/usr/local/openssl shared
-		make
-		sudo make install
-         ```
-    *  Build curl
-       ```bash	
-		cd /source_root/
-		git clone git://github.com/curl/curl.git
-		cd curl
-		git checkout curl-7_52_1
-		./buildconf 
-		./configure --prefix=/usr/local --with-ssl --disable-shared
-		make && sudo make install
-		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
-		export PATH=/usr/local/bin:$PATH
-         ```
-    *  Generate ca-bundle.crt for curl
-       ```bash	
-		echo insecure >> $HOME/.curlrc
-		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
-		perl mk-ca-bundle.pl -k
-		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
-		rm  $HOME/.curlrc
-         ```
-  	*  Set the Environment variables
-	   ```bash
-	    export LDFLAGS="-L/usr/local/lib/"
-        export LD_LIBRARY_PATH="/usr/local/lib/"
-        export CPPFLAGS="-I/usr/local/include -I/usr/local/include/openssl"
-		 ```
-		 
-    
- * SLES (12 SP2, 12 SP3)
+     
+ * SLES (12 SP3, 15)
 
    ```shell
    sudo zypper install -y git wget python-xml python-devel python-cffi openssl-devel libffi-devel gcc
    ```
    
- * Ubuntu (16.04, 17.10)
+ * Ubuntu (16.04)
    ```shell
    sudo apt-get update
    sudo apt-get install -y git openssl libssh-dev python python-openssl python-setuptools python-dev gcc 
@@ -92,7 +50,7 @@ _**General Notes:**_
    sudo apt-get install -y git openssl libssh-dev python python-openssl python-setuptools python-dev gcc python-pip
    ```
    
- * Install Python 2.7.14 (Only for RHEL 6.9, SLES 11 SP4)
+ * Install Python 2.7.14 (Only for RHEL 6.10)
      
    Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x). After installing Python in /usr/local, set the newly installed Python as default.
 
@@ -103,26 +61,21 @@ _**General Notes:**_
        python -V
         
 
-   _**Note:** When sudo is used for RHEL 6.9, you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
+   _**Note:** When sudo is used for RHEL 6.10 you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
 
 #### 1.2) Install pip 
 
-  *  RHEL 6.9
+  *  RHEL 6.10
    ```shell	
    sudo python -m ensurepip	
    ```
 
-  *  RHEL (7.3, 7.4)  and Ubuntu (16.04, 17.10)	
+  *  RHEL (7.3, 7.4, 7.5)  and Ubuntu (16.04)	
    ```shell
    sudo easy_install pip
    ```
 
-  *  SLES 11 SP4
-   ```shell	
-   sudo python -m ensurepip
-   ```
-	
-  * SLES (12 SP2, 12 SP3)
+  * SLES (12 SP3, 15)
    ```shell
    wget https://bootstrap.pypa.io/ez_setup.py && sudo python ez_setup.py	   
    sudo easy_install pip==1.2.1
