@@ -3,14 +3,14 @@
 Below versions of Xerces-C are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.3, 7.4, 7.5) have `3.1.1`
-*    SLES 11 SP4  has `2.8.0`
 *    SLES 12 SP3 have `3.1.1`
+*    SLES 15  has `3.1.4`
 *    Ubuntu 16.04 have `3.1.3`
 *    Ubuntu 18.04 has `3.2.0`
 
 The instructions provided below specify the steps to build Xerces-C 3.2.1 on Linux on IBM Z for the following distributions:
-*   RHEL (6.9, 7.3, 7.4, 7.5) 
-*   SLES (11 SP4, 12 SP3)
+*   RHEL (6.10, 7.3, 7.4, 7.5) 
+*   SLES (12 SP3, 15)
 *   Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
@@ -23,19 +23,13 @@ _**General Notes:**_
 
 ### 1.1) Install dependencies
 	
-*   RHEL (6.9, 7.3, 7.4, 7.5)
+*   RHEL (6.10, 7.3, 7.4, 7.5)
 
     ```shell
     sudo yum install git automake libtool make gcc-c++ tar
     ```
 	
-*   SLES 11 SP4
-	
-    ```shell
-    sudo zypper install gcc-c++ make git wget m4 awk tar
-    ```
-	
-*   SLES 12 SP3
+*   SLES (12 SP3, 15)
 	
     ```shell
     sudo zypper install libtool automake gcc-c++ make git tar
@@ -47,47 +41,6 @@ _**General Notes:**_
     sudo apt-get update
     sudo apt-get install libtool automake g++ make git locales tar
     ```	
-    
-   
-### 1.2) Dependency Builds: libtool, autoconf, and automake - For SLES 11 SP4 only 
-_**Note:** These Dependency Builds for later/latest versions must be carried out in the order given in this recipe._
-
-#### libtool 2.4.6
-	 
-   ```shell
-        cd /<source_root>/
-        wget http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz
-        tar -xvf libtool-2.4.6.tar.gz
-        cd libtool-2.4.6
-        ./configure
-        make
-        sudo make install
-   ```
-	
-#### autoconf 2.69 
-
-   ```shell
-        cd /<source_root>/
-        wget http://ftpmirror.gnu.org/autoconf/autoconf-2.69.tar.gz  
-        tar -xvf autoconf-2.69.tar.gz  
-        cd autoconf-2.69
-        ./configure
-        make
-        sudo make install
-        export PATH=/usr/local/bin/:$PATH
-   ```
-
-#### automake 1.15.1 
-
-   ```shell
-        cd /<source_root>/
-        wget http://ftpmirror.gnu.org/automake/automake-1.15.1.tar.gz   
-        tar -xvf automake-1.15.1.tar.gz   
-        cd automake-1.15.1
-        ./configure
-        make
-        sudo make install
-   ```
 
 ### 1.3) Download Xerces-C 3.2.1 source code
 
@@ -98,7 +51,7 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
         git checkout Xerces-C_3_2_1
    ```
 ### 1.4) Set Environment variables
-  * RHEL (6.9, 7.3, 7.4, 7.5)
+  * RHEL (6.10, 7.3, 7.4, 7.5)
 	
    ```shell
         export LANG='en_US.UTF-8'
@@ -106,7 +59,7 @@ _**Note:** These Dependency Builds for later/latest versions must be carried out
    ``` 
 	
 
-  * SLES (11 SP4, 12 SP3)
+  * SLES (12 SP3, 15)
 
    ```shell
         export LANG='en_US.UTF-8'
