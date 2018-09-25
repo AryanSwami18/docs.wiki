@@ -1,8 +1,8 @@
 # Building OpenResty 
 
 The instructions provided below specify the steps to build OpenResty 1.13.6.2 on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP3) 
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04) 
 
 ### Prerequisites:
@@ -18,7 +18,7 @@ _**General Notes:**_
 ### Step 1: Install the dependencies
 
 
-  * RHEL 6.9
+  * RHEL 6.10
 
    
 	```
@@ -65,57 +65,25 @@ _**General Notes:**_
 	sudo yum install -y git tar wget make gcc gcc-c++ unix2dos hg cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel 
 	```
 
-
-  * SLES 11 SP4
-
-   
-	```
-	sudo zypper install -y git tar wget make gcc gcc-c++ mercurial patch pcre-devel readline-devel openssl libopenssl-devel aaa_base awk flex bison postgresql94-devel
-	```
-
-	* Install unix2dos 4.1
-		```bash
-  		cd /<source_root>
-		wget https://waterlan.home.xs4all.nl/unix2dos/unix2dos-4.1.tar.gz
-		tar xvf unix2dos-4.1.tar.gz
-		cd unix2dos-4.1
-		make
-		sudo make install
-		```  
- 
-	* Install Perl 5.24.1
- 		```bash
-		cd /<source_root>
-		wget http://www.cpan.org/src/5.0/perl-5.24.1.tar.gz
-		tar xvf perl-5.24.1.tar.gz
-		cd perl-5.24.1
-		./Configure -des -Dprefix=/usr/local/perl -Dnoextensions=ODBM_File
-		make
-		sudo make install
-		export PATH=/usr/local/perl/bin/:$PATH
-		perl -v
-		```
-
-
   * SLES 12 SP3
  
 	```
 	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql96-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
 	```
+  * SLES 15
+ 
+	```
+	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql10-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
+	```
   
-  * Ubuntu 16.04
+  * Ubuntu (16.04, 18.04)
 
 	```
 	sudo apt-get update
-	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev openssl libssl-dev perl
+	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev openssl libssl-dev perl zlib1g zlib1g-dev
 	sudo ln -s make /usr/bin/gmake
 	```
- * Ubuntu 18.04
-	```
-	sudo apt-get update
-	sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libncursesada*-dev postgresql libpq-dev openssl1.0 libssl1.0-dev perl zlib1g zlib1g-dev
-	sudo ln -s make /usr/bin/gmake
-	```
+ 
 _**Note:** Set `/sbin` to your PATH environment variable if not already set. Example: export PATH=$PATH:/sbin_
 	
 ### Step 2: Download the source code
@@ -209,7 +177,7 @@ _**Notes:**_
 
   _1. For options prompted please select the default option._	
   
-  _2. In RHEL 6.9 or SLES 11 SP4, if you get the error `sudo: cpan: command not found` , use the absolute path for cpan._
+  _2. In RHEL 6.10 , if you get the error `sudo: cpan: command not found` , use the absolute path for cpan._
 
   _3. If you get the warning `perl: warning: Setting locale failed.` , set LANG environment variable._
 	  
@@ -270,31 +238,6 @@ _**Notes:**_
       Type the following commands to build and install:
      ```
 
-
-   * SLES 11 SP4
- 
-     ```diff
-     @@ -1738,8 +1738,8 @@
-      platform: linux (linux)
-      cp -rp bundle/ build
-      cd build
-     -export LIBPQ_LIB='/usr/lib64'
-     -export LIBPQ_INC='/usr/include'
-     +export LIBPQ_LIB='/usr/lib/postgresql94/lib64'
-     +export LIBPQ_INC='/usr/include/pgsql'
-      cd LuaJIT-2.1-20180420
-      INFO: found -msse4.2 in cc.
-      gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
-     @@ -1770,7 +1770,7 @@
-        --add-module=../rds-json-nginx-module-0.15 \
-        --add-module=../rds-csv-nginx-module-0.09 \
-        --add-module=../ngx_stream_lua-0.0.5 \
-     -  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
-     +  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql94/lib64:/usr/local/openresty/luajit/lib' \
-        --with-stream --with-stream_ssl_module --with-http_ssl_module
-      cd ../..
-      Type the following commands to build and install:
-     ```
    * SLES 12 SP3
  
      ```diff
@@ -319,6 +262,30 @@ _**Notes:**_
       cd ../..
       Type the following commands to build and install:
      ```
+   * SLES 15
+ 
+     ```diff
+     @@ -1738,8 +1738,8 @@
+      platform: linux (linux)
+      cp -rp bundle/ build
+      cd build
+     -export LIBPQ_LIB='/usr/lib64'
+     -export LIBPQ_INC='/usr/include'
+     +export LIBPQ_LIB='/usr/lib/postgresql10/lib64'
+     +export LIBPQ_INC='/usr/include/pgsql'
+      cd LuaJIT-2.1-20180420
+      INFO: found -msse4.2 in cc.
+      gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
+     @@ -1770,7 +1770,7 @@
+        --add-module=../rds-json-nginx-module-0.15 \
+        --add-module=../rds-csv-nginx-module-0.09 \
+        --add-module=../ngx_stream_lua-0.0.5 \
+     -  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
+     +  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql10/lib64:/usr/local/openresty/luajit/lib' \
+        --with-stream --with-stream_ssl_module --with-http_ssl_module
+      cd ../..
+      Type the following commands to build and install:
+     ```
 
    * All Distributions
      ```shell
@@ -333,7 +300,7 @@ _**Notes:**_
 ### Step 9: Run test cases 
   ```bash
   
-  export PERL5LIB=/<source_root>/openresty-1.13.6.2         # For Ubuntu 18.04 only
+  export PERL5LIB=/<source_root>/openresty-1.13.6.2         # For SLES 15 and Ubuntu 18.04 only
   cd /<source_root>/openresty-1.13.6.2
   prove -r t 
   ```
