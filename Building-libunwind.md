@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build libunwind v1.3-rc1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4)
-* SLES (12 SP3)
+* RHEL (7.4. 7.5)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 General Notes:
@@ -15,11 +15,11 @@ General Notes:
 
 ### 1.1) Install dependencies
 
-* RHEL (7.4)
+* RHEL (7.4, 7.5)
 ```
 sudo yum install automake gcc git make texinfo libtool gcc-c++
 ```
-* SLES (12 SP3)
+* SLES (12 SP3, 15)
 ```
 sudo zypper install automake gcc git make texinfo libtool pkg-config gcc-c++
 ```
