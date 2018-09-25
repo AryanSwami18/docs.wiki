@@ -7,7 +7,7 @@ Below versions of PhantomJS are available in respective distributions at the tim
 The instructions provided below specify the steps to build PhantomJS version 2.1.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 
 
 ### *General Notes:*
@@ -28,65 +28,108 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 #### 1.1)  Install dependencies
 
 * RHEL (7.3, 7.4, 7.5)
- 
   ```bash
-     sudo yum -y install gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel libXfont.s390x libXfont-devel.s390x xorg-x11-utils.s390x xorg-x11-font-utils.s390x tzdata.noarch tzdata-java.noarch xorg-x11-fonts-Type1.noarch  xorg-x11-font-utils.s390x python-setuptools git wget tar 
-  ```
-  * To install Python v2.7.9 see instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.9)
-
-* SLES (12 SP2)
-   
-  ```bash
-     sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel python python-devel python-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python-pytz
+  sudo yum -y install gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel libXfont.s390x libXfont-devel.s390x xorg-x11-utils.s390x xorg-x11-font-utils.s390x tzdata.noarch tzdata-java.noarch xorg-x11-fonts-Type1.noarch xorg-x11-font-utils.s390x python python-setuptools git wget tar 
   ```
 
 * SLES 12 SP3
-   
   ```bash
-     sudo zypper install python=2.7.9
-     sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel python-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python-pytz
+  sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel python-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python python-setuptools
   ```
-
-* Install `argparse` module (RHEL, SLES)
+  
+* SLES 15 
+  ```bash
+  sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby freetype2-devel fontconfig-devel libicu-devel sqlite3-devel libpng16-compat-devel libjpeg8-devel python2 python2-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 autoconf automake libtool
+  ```
+  * Build OpenSSL 1.0.2
+  	```bash
+	cd /source_root/
+ 	git clone git://github.com/openssl/openssl.git
+ 	cd openssl
+ 	git checkout OpenSSL_1_0_2l
+ 	./config --prefix=/usr --openssldir=/usr/local/openssl shared
+ 	make
+ 	sudo make install
+ 	```
+  * Build cURL 7.52.1
     ```bash
-      sudo easy_install argparse
-    ```
-**Note:** Python version 2.7.9 is required for running test suite.
+	cd /source_root/
+ 	git clone git://github.com/curl/curl.git
+ 	cd curl
+ 	git checkout curl-7_52_1
+ 	./buildconf 
+ 	./configure --prefix=/usr/local --with-ssl --disable-shared
+ 	make && sudo make install
+ 	export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
+ 	export PATH=/usr/local/bin:$PATH
+ 	```
+
+  * Generate ca-bundle.crt for curl
+    ```bash
+	echo insecure >> $HOME/.curlrc
+ 	wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
+ 	perl mk-ca-bundle.pl -k
+ 	export SSL_CERT_FILE=`pwd`/ca-bundle.crt
+ 	rm $HOME/.curlrc
+ 	```    
+ 	**Note:** The changes from OpenSSL 1.0.x to 1.1.x has broken Qt5 which PhantomJS relies on. SLES 15 comes with OpenSSL 1.1.0 so to successfully build PhantomJS, we will need to replace with OpenSSL 1.0.x. References to the OpenSSL changes are [here](https://wiki.openssl.org/index.php/OpenSSL_1.1.0_Changes).
 
 #### 1.2) Retrieve PhantomJS source code
-    
-   ```bash
-      cd /<source_root>/     
-      git clone git://github.com/ariya/phantomjs.git
-      cd phantomjs
-      git checkout 2.1.1
-   ```
-   
-#### 1.3) Compile and Link
 
-   ```bash
-      python build.py
-   ``` 
+```bash
+cd /<source_root>/     
+git clone git://github.com/ariya/phantomjs.git
+cd phantomjs
+git checkout 2.1.1
+git submodule init
+git submodule update
+```
+
+#### 1.3) Edit /<source_root>/phantomjs/src/qt/qtwebkit/Source/JavaScriptCore/API/JSStringRef.h (Only for SLES 15)
+```diff
+@@ -27,6 +27,7 @@
+ #define JSStringRef_h
+
+ #include <JavaScriptCore/JSValueRef.h>
++#include <uchar.h>
+
+ #ifndef __cplusplus
+ #include <stdbool.h>
+@@ -43,7 +44,7 @@
+ @typedef JSChar
+ @abstract A Unicode character.
+ */
+-    typedef unsigned short JSChar;
++    typedef char16_t JSChar;
+ #else
+    typedef wchar_t JSChar;
+ #endif
+```
+**Note**: [Here](https://bugs.webkit.org/show_bug.cgi?id=101179) is an explanation of the bug that happens with SLES 15. References for the patch are [here](https://bugs.gentoo.org/621532#c37).
+
    
-   **Note:** Building process will take some time. Once it is completed, the executable will be available under the `<source_root>/phantomjs/bin` subdirectory
+#### 1.4) Compile and Link
+```bash
+python build.py
+``` 
+   
+   **Note:** Building process will take some time. Once it is completed, the executable will be available under the `<source_root>/phantomjs/bin` subdirectory.
 
 ## Step 2: Testing (Optional)
 
 #### 2.1) Run built-in test suite
-
-   ```bash
-      cd <source_root>/phantomjs/test
-      python run-tests.py
-   ```
+```bash
+cd <source_root>/phantomjs/test
+python run-tests.py
+```
 
 #### 2.2) Test result
-
-   ```bash
-      203 passed
-      4 passed unexpectedly
-      12 failed as expected
-      2 skipped
-   ```
+```bash
+203 passed
+4 passed unexpectedly
+12 failed as expected
+2 skipped
+```
 
 **Note**:The built-in test suite was run in a x86 machine as comparison, which shows the same test result.
 
