@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build CXX MongoDB Driver r3.2.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 
  
@@ -16,23 +16,27 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies	
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 	```shell
 	sudo yum install -y openssl-devel cyrus-sasl-devel pkgconfig wget curl tar git automake boost-devel libtool gcc-c++ make which autoconf
 	```
   
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3)
 	```shell
-	sudo zypper install -y automake boost-devel libtool gcc-c++ git make openssl-devel cyrus-sasl-devel pkgconfig wget which curl
+	sudo zypper install -y automake boost-devel libtool gcc-c++ git make openssl-devel cyrus-sasl-devel pkgconfig wget which curl 
 	```
-  
+* SLES (15)
+	```shell
+	sudo zypper install -y automake boost-devel libtool gcc-c++ git make openssl-devel cyrus-sasl-devel pkgconfig wget which curl cmake
+	```  
+	
 * Ubuntu 16.04 
 	```shell
 	sudo apt-get update
 	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-4.0 git libtool wget tar  dh-autoreconf pkg-config curl
 	```
 	
-* Ubuntu (17.10, 18.04)
+* Ubuntu (18.04)
 	```shell
 	sudo apt-get update
 	sudo apt-get install -y libboost-dev openssl libpkgconfig-perl libclang1-4.0 git libtool wget tar  dh-autoreconf pkg-config curl cmake
@@ -47,7 +51,7 @@ _**General Notes:**_
      wget https://cmake.org/files/v3.7/cmake-3.7.1.tar.gz
      tar xzf cmake-3.7.1.tar.gz && cd cmake-3.7.1
      ./bootstrap --prefix=/usr
-     gmake && sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/       ### For RHEL and SLES
+     gmake && sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/       ### For RHEL and SLES 12SP3
      make && sudo make install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/         ### For Ubuntu 16.04 
      cmake --version
 ```
