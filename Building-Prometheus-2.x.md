@@ -4,9 +4,9 @@ Below versions of Prometheus are available in respective distributions at the ti
 
 * Ubuntu 18.04 has `2.1.0`
 
-The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.3.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Prometheus](https://prometheus.io/) version 2.4.2 on Linux on IBM Z for the following distributions:
 *	RHEL (7.3, 7.4, 7.5)
-*	SLES 12 SP3, 15
+*	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
 
@@ -18,35 +18,28 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies
 * RHEL (7.3, 7.4, 7.5)
-
+   ```
         sudo yum install -y make cmake gcc wget tar git  
+   ```
 
-* SLES 12 SP3, 15
-
+* SLES (12 SP3, 15)
+   ```
         sudo zypper install -y make cmake gcc gcc-c++ wget tar git    
-
+   ```
 * Ubuntu (16.04, 18.04)
+   ```
+        sudo apt-get update
+        sudo apt-get install -y make cmake gcc g++ wget tar git curl golang-1.10
+        export PATH=/usr/lib/go-1.10/bin:$PATH 
+   ```
 
-        sudo apt-get install -y make cmake gcc g++ wget tar git curl
+* Install Go (Only for RHEL and SLES) -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go). 
 
-#### 1.2) Other dependencies  
-* Go
-
-   * RHEL and SLES
-
-      * Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
-
-   * Ubuntu
-      ```shell
-        sudo apt-get install -y golang-1.10
-      ```
-
-#### 1.3) Set environment variables   
+#### 1.2) Set environment variables   
 
    ```shell
       export GOPATH=/<source_root>/
-      export PATH=$PATH:$GOPATH/bin                      ### for RHEL and SLES only
-      export PATH=$PATH:$GOPATH/bin:/usr/lib/go-1.10/bin  ### for Ubuntu only
+      export PATH=$PATH:$GOPATH/bin 
    ```
 ## Step 2: Download, build and configure
 
@@ -55,24 +48,24 @@ _**General Notes:**_
    ```shell
       mkdir -p $GOPATH/src/github.com/prometheus
       cd $GOPATH/src/github.com/prometheus
-	  git clone https://github.com/prometheus/prometheus.git
+      git clone https://github.com/prometheus/prometheus.git
       cd prometheus
-      git checkout v2.3.2
+      git checkout v2.4.2
       make build
    ```
 #### 2.2) Run tests (Optional)
 
 Make below changes to the `Makefile.common`:
    ```diff
-   @@ -59,7 +59,7 @@ test-short:
-
-    test:
+   @@ -75,7 +75,7 @@ common-test-short:
+   .PHONY: common-test
+   common-test:
            @echo ">> running all tests"
    -       $(GO) test -race $(pkgs)
    +       $(GO) test $(pkgs)
-
-    format:
-           @echo ">> formatting code"
+   
+   .PHONY: common-format
+   common-format:
    ```
    ```shell
       make test 
@@ -116,4 +109,4 @@ scrape_configs:
 
 ### References
 * https://prometheus.io/docs/introduction/getting_started/
-* https://github.com/prometheus/prometheus/tree/v2.3.2
+* https://github.com/prometheus/prometheus/
