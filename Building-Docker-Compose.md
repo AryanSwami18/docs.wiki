@@ -6,7 +6,7 @@ Below versions of Docker Compose are available in respective distributions at th
 
 The instructions provided below specify the steps to build Docker Compose version  1.22.0 on Linux on IBM Z for following distributions:
 *   RHEL (7.3, 7.4, 7.5) 
-*   SLES (12 SP3) 
+*   SLES (12 SP3, 15) 
 *   Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_   
@@ -20,7 +20,7 @@ _**General Notes:**_
 ```
 sudo yum install -y python-setuptools
 ```
-*	SLES (12 SP3)
+*	SLES (12 SP3, 15)
 ```
 sudo zypper install -y python-pyOpenSSL python-setuptools  
 ```
@@ -31,7 +31,7 @@ sudo apt-get install -y python-pip
 ```
 	
 #### 1.2) Install pip with easy_install 
-*   For RHEL (7.3, 7.4, 7.5) & SLES (12 SP3)
+*   For RHEL (7.3, 7.4, 7.5) & SLES (12 SP3, 15)
 ```
 sudo easy_install pip
 ```
