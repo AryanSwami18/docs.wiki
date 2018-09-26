@@ -4,13 +4,14 @@ Below versions of Protobuf are available in respective distributions at the time
 
 *    RHEL (7.3, 7.4, 7.5) has `2.5.0`
 *    SLES 12 SP3 has `2.6.1`
+* 	 SLES 15 has `3.5.0`
 *    Ubuntu 16.04 has `2.6.1`
 *    Ubuntu 18.04 has `3.0.0`
 
 The instructions provided below specify the steps to build Google Protobuf v3.3.0 on Linux on IBM Z for
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP3)
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General notes:**_
@@ -23,7 +24,7 @@ _**General notes:**_
 #### 1.1) Install the build time dependencies
 
 
- * RHEL 6.9
+ * RHEL 6.10
   ```shell
   sudo yum install tar wget gcc-c++ make git bzip2 curl unzip zlib zlib-devel bison binutils-devel autoconf automake libtool
   ```
@@ -33,12 +34,7 @@ _**General notes:**_
   sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
   ```
 
-  * SLES 11 SP4
-  ```shell
-  sudo zypper install tar wget autoconf automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel gawk libtool
-  ```
-
-  * SLES 12 SP3
+  * SLES (12 SP3, 15)
   ```shell
   sudo zypper install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
   ```
@@ -48,9 +44,9 @@ _**General notes:**_
   sudo apt-get install tar wget autoconf libtool automake g++ make git bzip2 curl unzip zlib1g-dev
   ```
 
-#### 1.2) Build and Install GCC (RHEL 6.9 and SLES 11 SP4)
+#### 1.2) Build and Install GCC (RHEL 6.10 only)
 
-_**Note:** The gcc version available on the RHEL 6.9 and SLES 11 SP4 package repositories is too low level. It needs to be at least at version 4.8, so build and install gcc yourself by following these steps._
+_**Note:** The gcc version available on the RHEL 6.10 package repositories is too low level. It needs to be at least at version 4.8, so build and install gcc yourself by following these steps._
 
 * GCC 
 
@@ -89,7 +85,7 @@ _**Note:** The gcc version available on the RHEL 6.9 and SLES 11 SP4 package rep
   ```
   _**Note:** If you changed the directory in `configure`, ensure it matches above._
 
-#### 1.3) Clone the protobuf repository 
+#### 1.3) Clone the protobuf repository
   ```shell
   cd /<source_root>/
   git clone git://github.com/google/protobuf.git
