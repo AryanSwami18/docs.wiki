@@ -219,7 +219,9 @@ Error: Failed to find Electron v1.8.2-beta.5 for linux-s390x at https://github.c
 cd /<source_root>/theia
 yarn test
 ```
-_**Note:** Some tests are failing with timeout issue, can be resolved by re-running particular test._ 
+**Note:** 
+1. Test failures due to timeout, can be resolved by re-running particular test.
+2. Tests `@theia/git` and `@theia/extension-manager` are failing on s390x and Intel x86.
 
 ### Step 6: Verification      
 
