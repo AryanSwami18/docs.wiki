@@ -21,20 +21,20 @@ _**General Notes:**_
 *    RHEL (7.3, 7.4, 7.5)
 
      ```
-     sudo yum install -y python-devel python-cffi pycairo libffi-devel wget gcc
+     sudo yum install -y python-devel python-cffi pycairo libffi-devel wget gcc curl
      ```
 
 *    SLES 12 SP3
 
      ```
-     sudo zypper install -y python-devel gcc
+     sudo zypper install -y python-devel gcc curl libffi-devel python-xml
      ```
     
 *    Ubuntu (16.04, 18.04)
 
      ```
      sudo apt-get update
-     sudo apt-get install python-dev python-pip python-cairocffi python-cairo gcc
+     sudo apt-get install -y python-dev python-pip python-cairocffi python-cairo gcc
      ```
 
 * Install pip (For RHEL and SLES 12 SP3)
