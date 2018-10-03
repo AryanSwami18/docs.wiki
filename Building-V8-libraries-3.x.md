@@ -65,7 +65,7 @@ _**General Notes:**_
      export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
      ``` 
 
-    * Install OpenSSL 1.0.2 **(SLES 11 SP4 only)**
+   * Install OpenSSL 1.0.2 **(SLES 11 SP4 only)**
        1. Download the OpenSSL source code
           ```shell
           cd /<source_root>/
@@ -89,7 +89,7 @@ _**General Notes:**_
           openssl version
           ```
 
-     * Install Python 2.7.11 **(RHEL 6.9 and SLES 11 SP4 only)** 
+   * Install Python 2.7.11 **(RHEL 6.9 and SLES 11 SP4 only)** 
        1. Issue the following commands to obtain pre-built dependencies
 
           **(For RHEL 6.9)**
@@ -143,14 +143,14 @@ _**General Notes:**_
 
            Note that the indented lines 3, 4, 7 and 8 must begin with a single tab character (not spaces).
 
-         5. Build and install Python
+        5. Build and install Python
 
             ```shell
             make
             sudo make install
             ```
 
-         6. **(Optional)** Verify the Python installation.
+        6. **(Optional)** Verify the Python installation.
 
             The below command should display the version of Python that has been built, i.e. "Python 2.7.11"
 
