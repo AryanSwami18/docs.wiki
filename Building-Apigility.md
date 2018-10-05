@@ -1,9 +1,9 @@
 # **Building Apigility**
 
-The instructions provided below specify the steps to build Apigility v1.5.0 on Linux on IBM Z  for
+The instructions provided below specify the steps to build Apigility v1.5.1 on Linux on IBM Z  for
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP2, 12 SP3) 
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04) 
 
 _**General notes:**_ 
@@ -20,35 +20,48 @@ _**General notes:**_
     Install Apache Http Server from [here.](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-Server)
     
 * Other dependencies
-
-	* RHEL 6.9
+	
+	* RHEL (6.10, 7.3, 7.4, 7.5)
 	  ```
 	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 	  ```
-	
-	* RHEL (7.3, 7.4, 7.5)
-	  ```
-	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel  
-	  ```
-	
-	* SLES 11 SP4
-	  ```
-	  sudo zypper install -y git gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk curl-openssl1 libldapcpp-devel libopenssl-devel
-	  ```
 
-	* SLES (12 SP2, 12 SP3)
+	* SLES 12 SP3
 	  ```
 	  sudo zypper install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
-	  ```
+	  ```  
+	  
+	* SLES 15
+      ```sh
+      sudo zypper install -y curl openssl libopenssl-devel git wget gcc tar libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel  
+      ```   
     
 	* Ubuntu
 	  ```
 	  sudo apt-get update
 	  sudo apt-get install git apache2 curl openssl make wget tar gcc libssl-dev libxml2 libxml2-dev libxml-parser-perl pkg-config
 	  ```
-#### 1.2) Install PHP
+#### 1.2) Install PHP (For RHEL and SLES)
 
-* For RHEL and SLES :
+  * For SLES 15 :
+  
+    * Uninstall the built-in PHP 7
+      ```
+      sudo zypper rm php
+      ```
+
+    * Intall OpenSSL 1.0.2
+      ```
+      cd /source_root/
+      git clone git://github.com/openssl/openssl.git
+      cd openssl
+      git checkout OpenSSL_1_0_2l
+      ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+      make
+      sudo make install
+      ```
+      _**Note:** The built-in OpenSSL in SLES 15 is 1.1.0, which is not supported by PHP 5.6.8. A lower version (1.0.2) of OpenSSL needs to be installed manually._
+
   * Download PHP
     ```
     cd /<source_root>/
@@ -57,16 +70,9 @@ _**General notes:**_
     ```
 
   * Configure PHP with Openssl
-	
-    * RHEL and SLES (12 SP2, 12 SP3)
 	  ```
-      ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl --enable-mbstring --enable-xml
-      ```
-	
-    * SLES 11 SP4
-      ```
-      ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl --enable-opcache --with-ldap --with-libdir=lib64 --enable-mbstring --enable-xml
-      ```
+    ./configure --prefix=/usr/local/php --with-apxs2=/usr/local/apache2/bin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-openssl --enable-mbstring --enable-xml
+    ```
 
   * Install PHP
     ```
@@ -86,10 +92,9 @@ _**General notes:**_
 #### 1.3) Get the source for Apigility
   ```
   cd /<source_root>/
-  git config --global url."git://github.com/".insteadOf "https://github.com/"   (SLES11 SP4 only)
   git clone https://github.com/zfcampus/zf-apigility-skeleton.git 
   cd zf-apigility-skeleton 
-  git checkout 1.5.0
+  git checkout 1.5.1
   ```
 
 #### 1.4) Install composer
