@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Mule ESB Standalone version 3.9.1 on Linux on IBM Z for the following distributions:
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP3)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -24,7 +24,7 @@ _**General Notes:**_
     sudo yum install wget tar unzip git make gcc java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
     ```
 
-* SLES (12 SP3)
+* SLES (12 SP3, 15)
 
   * Using IBM SDK
     ```bash
@@ -73,65 +73,10 @@ _**General Notes:**_
 * Checkout the Mule ESB Standalone mule-3.9.1
  ```bash
     cd /<source_root>/
-    git clone https://github.com/mulesoft/mule.git
+    git clone https://github.com/linux-on-ibm-z/mule
     cd mule
-    git checkout mule-3.9.1
+    git checkout mule-3.9.1-s390x
 ```
-    
-* Modify `core/pom.xml`
-  ```diff
-  @@ -191,7 +191,7 @@
-    <dependency>
-             <groupId>org.mule.common</groupId>
-             <artifactId>mule-common</artifactId>
-  -            <version>3.9.1</version>
-  +            <version>3.9.0</version>
-             <exclusions>
-                 <exclusion>
-                     <groupId>com.fasterxml.jackson.core</groupId>
-  ```
-    
-* Modify `distributions/standalone/assembly-whitelist.txt`
-  ```diff
-  @@ -111,7 +111,7 @@
-    # /lib/mule
-    #
-     /mule-standalone-${productVersion}/lib/mule
-  -  /mule-standalone-${productVersion}/lib/mule/mule-common-3.9.1.jar
-  +  /mule-standalone-${productVersion}/lib/mule/mule-common-3.9.0.jar
-     /mule-standalone-${productVersion}/lib/mule/mule-core-${productVersion}-tests.jar
-     /mule-standalone-${productVersion}/lib/mule/mule-core-${productVersion}.jar
-     /mule-standalone-${productVersion}/lib/mule/mule-extensions-annotations-1.0.0-alpha-1.jar
-  ```
-  
-* Modify `distributions/standalone/src/main/resources/bin/mule`
-  ```diff
-  @@ -269,6 +269,9 @@ do
-         '9000/800')
-             DIST_ARCH="parisc"
-             break;;
-  +       's390x')
-  +            DIST_ARCH="s390x"
-  +            break;;
-         *)
-             echo "Your machine's hardware type (uname $UNAME_PROC_OPTION) was not recognized by the Service Wrapper as a supported platform."
-             echo "Please report this message along with your machine's processor/architecture."
-
-  ```
-
-* Modify `modules/db/pom.xml`
-  ```diff
-  @@ -77,7 +77,7 @@
-         <dependency>
-             <groupId>org.mule.common</groupId>
-             <artifactId>mule-common</artifactId>
-  -            <version>3.9.1</version>
-  +            <version>3.9.0</version>
-         </dependency>
-
-         <dependency>
-
-  ```
   
 ### 5. Add the location of tls-default.conf to PATH
   ```bash
