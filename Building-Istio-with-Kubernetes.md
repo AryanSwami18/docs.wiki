@@ -1,9 +1,7 @@
 # Integrating Istio with Kubernetes
 
-Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The DRAFT instructions provided below specify the steps to integrate Istio(v1.0.0) with Kubernetes on Linux on IBM Z for following distribution:
+Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The DRAFT instructions provided below specify the steps to integrate Istio(v1.0.2) with Kubernetes on Linux on IBM Z for following distribution:
 
-*    RHEL (7.3, 7.4, 7.5)
-*    SLES 12 SP3
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -13,10 +11,6 @@ _**General Notes:**_
 ### Prerequisites:
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
 * Docker
-  * RHEL (7.3, 7.4, 7.5)
-    * Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
-  * SLES 12 SP3
-    * Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
   * Ubuntu (16.04, 18.04)
     * Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
@@ -31,7 +25,7 @@ export PATH=$PATH:$GOPATH/bin
 ```
 #### 1.2) Build prometheus/statsd-exporter image
 
-  * Build `quay.io/prometheus/s390x/busybox` image which is referred while building `prom/statsd-exporter`
+  * Build `quay.io/prometheus/busybox` image which is referred while building `prom/statsd-exporter`
   ```bash
   cd $GOPATH
   git clone https://github.com/prometheus/busybox $GOPATH/src/github.com/prometheus/busybox
@@ -42,37 +36,14 @@ export PATH=$PATH:$GOPATH/bin
  * Modify `Makefile`
 
   ```diff
-  @@ -12,10 +12,10 @@
-   # limitations under the License.
-
-  REPOSITORY := quay.io/prometheus
-  -NAME       := busybox
-  +NAME       := s390x/busybox
+  @@ -15,7 +15,7 @@ REPOSITORY := quay.io/prometheus
+  NAME       := busybox
   BRANCH     := $(shell git rev-parse --abbrev-ref HEAD)
   SUFFIX     ?= -$(subst /,-,$(BRANCH))
   -VERSIONS   ?= uclibc glibc
   +VERSIONS   ?= glibc
+ 
   all: build
-  ```
-
- * Modify `glibc/Dockerfile`
-
-  ```diff
-  @@ -1,4 +1,4 @@
-  -FROM debian:stretch
-  +FROM s390x/debian:stretch
-  
-   RUN \
-       apt-get update && apt-get install -y --no-install-recommends \
-  @@ -27,7 +27,7 @@ RUN set -x \
-           fi; \
-       done
-  
-  -FROM        busybox:glibc
-  +FROM        s390x/busybox:glibc
-   MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
-  
-   COPY --from=0 /rootfs /
   ```
 
  * Build image 
@@ -94,7 +65,7 @@ export PATH=$PATH:$GOPATH/bin
   ```diff
   @@ -1,4 +1,4 @@
   -FROM        quay.io/prometheus/busybox:latest
-  +FROM        quay.io/prometheus/s390x/busybox:glibc-HEAD
+  +FROM        quay.io/prometheus/busybox:glibc-HEAD
   MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
   ```
 
@@ -104,6 +75,7 @@ export PATH=$PATH:$GOPATH/bin
   docker tag statsd-exporter:HEAD prom/statsd-exporter:v0.6.0
   docker tag statsd-exporter:HEAD prom/statsd-exporter:latest
   ```
+  
 #### 1.3) Build prometheus image
 
   ```bash
@@ -181,7 +153,7 @@ export PATH=$PATH:$GOPATH/bin
 		 && tar -C /usr/local -xf node-v8.11.3-linux-s390x.tar.xz \
 		 && export PATH=$PATH:/usr/local/node-v8.11.3-linux-s390x/bin \
 		 && cd / && git clone https://github.com/grafana/grafana.git $GOPATH/src/github.com/grafana/grafana \
-		 && cd $GOPATH/src/github.com/grafana/grafana && git checkout v5.2.0 \
+		 && cd $GOPATH/src/github.com/grafana/grafana && git checkout v5.2.2 \
 		 && make deps-go \
 		 && make build-go \
 		 && cd / && wget https://github.com/yarnpkg/yarn/releases/download/v1.3.2/yarn-v1.3.2.tar.gz \
@@ -209,17 +181,19 @@ export PATH=$PATH:$GOPATH/bin
 		ENTRYPOINT grafana-server start
 	```
 	  Build docker image:
-	 `docker build -t grafana/grafana:5.0.4 -f Dockerfile.grafana .`
+	 `docker build -t grafana/grafana:5.2.2 -f Dockerfile.grafana .`
 	 
 #### 1.5) Build Hyperkube image 
   ```shell
   docker pull k8s.gcr.io/hyperkube-s390x:v1.10.5
   docker tag k8s.gcr.io/hyperkube-s390x:v1.10.5 quay.io/coreos/hyperkube:v1.7.6_coreos.0
   ```
+  
 #### 1.6) Modify Dockerfiles to use s390x base image:
   ```bash
   cd $GOPATH/src/istio.io/istio
   ```
+  
 Dockerfiles to Modify:
   ```bash
      addons/servicegraph/docker/Dockerfile.servicegraph_debug
@@ -236,7 +210,7 @@ Dockerfiles to Modify:
   +FROM s390x/ubuntu:16.04
   ```
  
-  * On RHEL, SLES and Ubuntu 18.04
+  * On Ubuntu 18.04
   ```diff
   -FROM ubuntu:xenial
   +FROM s390x/ubuntu:18.04
@@ -259,7 +233,7 @@ Dockerfiles to Modify:
 
 #### 2.1) Setup local kubernetes cluster
 _**Note:** Perform below steps as `root` user_
-* You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using Kubeadm v1.9.9.
+* You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using Kubeadm v1.9.11.
 * Start kubernetes cluster using `kubeadm init --pod-network-cidr=10.244.0.0/16`
 
 #### 2.2) Istio integration with Kubernetes
@@ -288,11 +262,5 @@ _**Note:** Perform below steps as `root` user_
 	istio-statsd-prom-bridge-55965ff9c8-qbfgk   1/1       Running     0          3d
 	istio-telemetry-5df95c6d57-fwnhm            2/2       Running     0          3d
 	prometheus-7456f56c96-5rqdk                 1/1       Running     0          3d
-  ```
+  ```    
 
-### 3. Usage samples
-
-The demos of the simple usage of Istio with Kubernetes can be found at
-* [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress/)
-
-So far the Istio Ingress demo has been verified on s390x with Kubernetes v1.9.9 version when the porting was conducted. Also note that all images used in the demo should be s390x compatible. Images pulled directly from the Internet cannot be used for s390x, using them on Linux on IBM Z will lead to errors.    
