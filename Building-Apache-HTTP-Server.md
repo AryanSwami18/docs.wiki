@@ -1,18 +1,17 @@
 # Building Apache HTTP Server
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
-*    RHEL 6.9 has `2.2.15`
+*    RHEL 6.10 has `2.2.15`
 *    RHEL (7.3, 7.4, 7.5) has `2.4.6`
-*    SLES 11 SP4 has `2.2.12`
-*    SLES (12 SP2, 12 SP3) has `2.4.23`
+*    SLES 12 SP3 has `2.4.23`
+*	 SLES 15 has `2.4.33`
 *    Ubuntu 16.04 has `2.4.18`
-*    Ubuntu 17.10 has `2.4.27`
 *	 Ubuntu 18.04 has `2.4.29`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.33 on Linux on IBM Z for following distributions:
-*	RHEL (6.9, 7.3, 7.4, 7.5)  
-*	SLES (11 SP4, 12 SP2, 12 SP3)  
-*	Ubuntu (16.04, 17.10, 18.04)  
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.35 on Linux on IBM Z for following distributions:
+*	RHEL (6.10, 7.3, 7.4, 7.5)  
+*	SLES (12 SP3, 15)  
+*	Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
@@ -20,68 +19,38 @@ _**General Notes:**_
 
 ## Step 1: Building Apache HTTP Server
 #### 1.1) Install dependencies
-* RHEL 6.9 
-  ```sh
-  sudo yum install git openssl openssl-devel gcc autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
-  ```
-
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (6,10, 7.3, 7.4, 7.5)
   ```sh
   sudo yum install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
 
-* SLES 11 SP4
-  ```sh
-  sudo zypper install git gcc autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar awk
-  ```
-
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
   ```sh
   sudo zypper install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar
   ```
+  
+* SLES 15
+  ```sh
+  sudo zypper install git openssl libopenssl-devel gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel wget tar
+  ```
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
   ```sh
   sudo apt-get update
   sudo apt-get install git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
   ```
-  
-#### 1.2) Build Openssl 1.0.2 (SLES 11 SP4 Only)
-```sh
-cd /<source_root>/
-wget ftp https://www.openssl.org/source/old/1.0.2/openssl-1.0.2l.tar.gz
-tar zxf openssl-1.0.2l.tar.gz
-cd openssl-1.0.2l
-./config --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared zlib-dynamic
-make
-sudo make install		
-export PATH=/usr/local/ssl/bin:$PATH
-```
 
-#### 1.3) Build Libtool (RHEL 6.9 and SLES 11 SP4 Only)
-```sh
-cd /<source_root>/
-wget http://ftpmirror.gnu.org/libtool/libtool-2.4.6.tar.gz
-tar -xvf libtool-2.4.6.tar.gz
-cd libtool-2.4.6
-./configure
-make
-sudo make install
-```
-
-_**Note:** RHEL 6.9 and SLES 11 SP4 has an older version of libtool available. Apache HTTP Server needs a later version of libtool._
-
-#### 1.4) Extract Apache HTTP source code (and supporting packages)
+#### 1.2) Extract Apache HTTP source code (and supporting packages)
 ```sh
 cd /<source_root>/
 git clone git://github.com/apache/httpd.git 
 cd /<source_root>/httpd
-git checkout 2.4.33
+git checkout 2.4.35
 
 cd /<source_root>/httpd/srclib
 git clone git://github.com/apache/apr.git
 cd /<source_root>/httpd/srclib/apr 
-git checkout 1.6.3
+git checkout 1.6.5
 
 cd /<source_root>/httpd/srclib
 git clone git://github.com/apache/apr-util.git
@@ -89,7 +58,7 @@ cd /<source_root>/httpd/srclib/apr-util
 git checkout 1.6.1
 ```
 
-#### 1.5) Build and Install Apache HTTP Server
+#### 1.3) Build and Install Apache HTTP Server
 ```sh
 cd /<source_root>/httpd
 ./buildconf
