@@ -9,16 +9,21 @@ Below versions of Apache JMeter are available in respective distributions at the
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._   
 
-Apache Jmeter binaries are available and can be downloaded from [here](http://apache.mirror.colo-serv.net/jmeter/binaries). To use these binaries, Java needs to be installed on mentioned distributions.
+Apache Jmeter binaries are available and can be downloaded from [here](https://archive.apache.org/dist/jmeter/binaries/). To use these binaries, Java needs to be installed on mentioned distributions.
 
 #### 1. Install Java   
+
+* RHEL 6.10
+  ```bash
+  sudo yum install -y  java-1.8.0-ibm java-1.8.0-ibm-devel
+  ```
 
 * RHEL (7.3, 7.4, 7.5)
   ```bash
   sudo yum install -y java-1.8.0-openjdk
   ```
 
-* SLES 12 SP3
+* SLES (12 SP3, 15)
   ```bash
   sudo zypper install -y java-1_8_0-openjdk
   ```
