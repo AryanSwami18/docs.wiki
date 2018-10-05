@@ -6,8 +6,8 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 18.04 has `3.4.4-1`
 
 The instructions provided below specify the steps to build R version 3.5.0 on Linux on IBM Z for following distributions:
-*	RHEL (6.9, 7.3, 7.4, 7.5)
-*	SLES (11 SP4, 12 SP3)
+*	RHEL (6.10, 7.3, 7.4, 7.5)
+*	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies
 
-  * RHEL 6.9
+  * RHEL 6.10
 
     * With IBM JDK: 
 
@@ -55,32 +55,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk9).
 
-  * SLES 11 SP4
-
-    * With IBM JDK:
-
-      ```shell
-      sudo zypper install wget tar help2man ncurses-devel zlib-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource git php53-posix man-pages-posix glibc-locale
-      sudo zypper install gcc5-fortran
-      sudo ln -fs /usr/bin/gfortran-5 /usr/bin/gfortran
-      sudo mkdir -p $HOME/packages/lib
-      sudo cp /usr/lib64/gcc/s390x-suse-linux/5/libgfortran* $HOME/packages/lib/ 
-      ````
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
-
-    * With AdoptOpenJDK 9: 
-
-      ```shell
-      sudo zypper install wget tar help2man ncurses-devel zlib-devel make cairo-devel gcc-c++ libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel texinfo posix_cc posix_cc-debuginfo posix_cc-debugsource git php53-posix man-pages-posix glibc-locale wget-openssl1 curl-openssl1
-      sudo zypper install gcc5-fortran
-      sudo ln -fs /usr/bin/gfortran-5 /usr/bin/gfortran
-      sudo mkdir -p $HOME/packages/lib
-      sudo cp /usr/lib64/gcc/s390x-suse-linux/5/libgfortran* $HOME/packages/lib/ 
-      ````
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk9).
-
-
-  * SLES 12 SP3  
+  * SLES (12 SP3, 15)
 
     * With IBM JDK:
 
@@ -132,7 +107,7 @@ _**General Notes:**_
    export PATH=$JAVA_HOME/bin:$PATH
    ``` 
 
-  * Set other variables (for RHEL 6.9 and SLES 11 SP4)
+  * Set other variables (for RHEL 6.10)
     ```bash
     export PATH=$HOME/packages/bin:$PATH
     export LD_LIBRARY_PATH=$HOME/packages/lib:$LD_LIBRARY_PATH
@@ -141,9 +116,9 @@ _**General Notes:**_
     ```
     _**Note:** Make sure `/usr/local/bin` and `/sbin` are available in `PATH` environment variable._
 
-#### 1.3) Install other dependencies (for RHEL 6.9 and SLES 11 SP4)
+#### 1.3) Install other dependencies (for RHEL 6.10)
 
-  * Build and install zlib   (Only for RHEL 6.9)
+  * Build and install zlib
     ```bash
     cd /<source_root>/
     wget https://sourceforge.net/projects/libpng/files/zlib/1.2.11/zlib-1.2.11.tar.gz/download
@@ -226,13 +201,13 @@ _**General Notes:**_
 
 #### 2.1) Execute test cases
 
-  * For RHEL (7.3, 7.4, 7.5) and SLES 12 SP3
+  * For RHEL (7.3, 7.4, 7.5) and SLES (12 SP3, 15)
     ```bash
     export LANG="en_US.UTF-8"
     make check
     ```
 
-  * For RHEL 6.9 and SLES 11 SP4
+  * For RHEL 6.10
 	```bash
 	export LANG="en_US.UTF-8"
 	export TZ=CET
