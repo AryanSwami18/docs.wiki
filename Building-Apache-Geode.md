@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Apache Geode 1.6.0 on Linux on IBM Z for following distributions:  
 *	RHEL (7.3, 7.4, 7.5)  
-*	SLES 12 SP3
+*	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)  
 
 The binary for Apache Geode version 1.6.0 can be downloaded from [here](http://geode.apache.org/releases/). Please note that, starting of server is the only verification performed on the binary.  
@@ -16,27 +16,27 @@ _**General Notes:**_
 
   * RHEL (7.3, 7.4, 7.5)
   
-    * With Open JDK:
-
-        ```shell		
+       ```shell		
         sudo yum install -y git which java-1.8.0-openjdk java-1.8.0-openjdk-devel
-        ```
+       ```
 
   * SLES 12 SP3
 		
-    * With Open JDK:
-
-        ```shell		
+       ```shell		
         sudo zypper install -y git which java-1_8_0-openjdk-1.8.0.144-27.5.3.s390x java-1_8_0-openjdk-devel-1.8.0.144-27.5.3.s390x
-        ```
+       ```
+  * SLES 15
+		
+       ```shell		
+        sudo zypper install -y git which java-1_8_0-openjdk java-1_8_0-openjdk-devel
+       ```
 		
   * Ubuntu (16.04, 18.04)
   
-    * With Open JDK:
-        ```shell		
+       ```shell		
         sudo apt-get update
         sudo apt-get install -y git openjdk-8-jdk
-        ```			
+       ```			
 * #### Other dependencies  
 
   * ProtoBuf 
@@ -46,16 +46,14 @@ _**General Notes:**_
 	  
 #### 2) Set Environment Variables
 
- * For Open JDK 
-
-    ```shell
-    export JAVA_HOME=<path to java>
-    export PATH=$JAVA_HOME/bin:$PATH
-    export LANG="en_US.UTF-8"
-    export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-    export _JAVA_OPTIONS=-Xmx2048m
-    export JVM_ARGS="-Xms2048m -Xmx2048m"
-    ```  
+  ```shell
+  export JAVA_HOME=<path to java>
+  export PATH=$JAVA_HOME/bin:$PATH
+  export LANG="en_US.UTF-8"
+  export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
+  export _JAVA_OPTIONS=-Xmx2048m
+  export JVM_ARGS="-Xms2048m -Xmx2048m"
+  ```  
  
 #### 3) Get the source
   ```shell
