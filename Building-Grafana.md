@@ -2,13 +2,13 @@
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
-The instructions provided below specify the steps to build Grafana v5.2.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v5.2.4 on Linux on IBM Z for following distributions:
 *    RHEL (7.3, 7.4, 7.5)
-*    SLES 12 SP3
+*    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
-* _When following the steps below please use a super permission user unless otherwise specified_
+* _When following the steps below please use a standard permission user unless otherwise specified_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ## Building and Installing Grafana
@@ -16,19 +16,19 @@ The instructions provided below specify the steps to build Grafana v5.2.1 on Lin
 ### Step 1: Install the dependencies
 * Ubuntu (16.04, 18.04)
   ```
-  apt-get update
-  apt-get install -y python build-essential gcc tar wget git make unzip golang-1.10
+  sudo apt-get update
+  sudo apt-get install -y python build-essential gcc tar wget git make unzip golang-1.10
   export PATH=/usr/lib/go-1.10/bin:$PATH
   ```
 
 * RHEL (7.3, 7.4, 7.5)
   ```
-  yum install -y make gcc tar wget git unzip
+  sudo yum install -y make gcc tar wget git unzip
   ```
 
-* SLES 12 SP3
+* SLES (12 SP3, 15)
   ```
-  zypper install -y make gcc wget tar git unzip
+  sudo zypper install -y make gcc wget tar git unzip
   ```
 
 * Install Nodejs  
@@ -51,7 +51,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v5.2.1
+git checkout v5.2.4
 ```
 
 Then
@@ -67,7 +67,7 @@ Then the binary `grafana-server` and `grafana-cli` will be created in folder `$G
 
    	* Ubuntu (16.04, 18.04)
    	  ```
-   	  apt-get install -y phantomjs
+   	  sudo apt-get install -y phantomjs
 	  export QT_QPA_PLATFORM=offscreen
    	  ```
 
@@ -80,10 +80,10 @@ Then the binary `grafana-server` and `grafana-cli` will be created in folder `$G
 
    	  ```
    	  wget http://archives.fedoraproject.org/pub/archive/fedora-secondary/releases/23/Everything/s390x/os/Packages/g/gperf-3.0.4-11.fc23.s390x.rpm
-   	  rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
+   	  sudo rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
    	  ```
 
-   	* SLES 12 SP3
+   	* SLES (12 SP3, 15)
    	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
    	  ```
 	  export PATH=$PATH:/<source_root>/phantomjs/bin/
@@ -92,8 +92,8 @@ Then the binary `grafana-server` and `grafana-cli` will be created in folder `$G
 * Install `yarn`
 ```
 cd /opt
-wget https://github.com/yarnpkg/yarn/releases/download/v1.3.2/yarn-v1.3.2.tar.gz
-tar zxf yarn-v1.3.2.tar.gz
+sudo wget https://github.com/yarnpkg/yarn/releases/download/v1.3.2/yarn-v1.3.2.tar.gz
+sudo tar zxf yarn-v1.3.2.tar.gz
 export PATH=$PATH:/opt/yarn-v1.3.2/bin
 ```
 
