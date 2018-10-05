@@ -1,8 +1,8 @@
 ## Building Magento
 
 The instructions provided below specify the steps to build Magento 2.2.4 on on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.3, 7.4, 7.5)
-*    SLES (11 SP4, 12 SP2, 12 SP3)
+*    RHEL (6.10, 7.3, 7.4, 7.5)
+*    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
 
@@ -14,7 +14,7 @@ _**General Notes:**_
 
 ## Step 1: Install dependencies 
 
- * RHEL 6.9
+ * RHEL 6.10
 
     ```shell
     sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel openssl-devel.s390x curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x freetype.s390x freetype-devel.s390x
@@ -24,48 +24,7 @@ _**General Notes:**_
     ```shell
     sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x openssl-devel.s390x openssl.s390x openssl-libs.s390 libcurl-devel.s390x freetype.s390x freetype-devel.s390x
     ```
-* SLES 11 SP4
-  
-    ```shell
-    sudo zypper install -y gcc47-c++ tar wget-openssl1 curl-openssl1 vim gcc make net-snmp net-snmp-devel git apache2 apache2-devel libcurl-devel libxml2 libxml2-devel freetype2 freetype2-devel libtool pcre pcre-devel git-core autoconf libexpat-devel libjpeg-devel libpng-devel libmcrypt libmcrypt-devel curl-devel cron openssh libmcrypt-devel libicu-devel pkg-config libxslt-devel automake 
-	```
-	
-	*  Build OpenSSL
-       ```bash	
-		cd /source_root/
-		git clone git://github.com/openssl/openssl.git
-		cd openssl
-		git checkout OpenSSL_1_0_2l	 
-		./config --prefix=/usr --openssldir=/usr/local/openssl shared
-		make
-		sudo make install
-         ```
-    *  Build curl
-       ```bash	
-		cd /source_root/
-		git clone git://github.com/curl/curl.git
-		cd curl
-		git checkout curl-7_52_1
-		./buildconf 
-		./configure --prefix=/usr/local --with-ssl --disable-shared
-		make && sudo make install
-		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
-		export PATH=/usr/local/bin:$PATH
-         ```
-    *  Generate ca-bundle.crt for curl
-       ```bash	
-		echo insecure >> $HOME/.curlrc
-		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
-		perl mk-ca-bundle.pl -k
-		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
-		rm  $HOME/.curlrc
-         ```
-    
-    Perform following step to resolve git connectivity issue:
-    ```
-    git config --global url."git://github.com/".insteadOf "https://github.com/"
-    ```
- * SLES (12 SP2, 12 SP3) 
+ * SLES (12 SP3, 15) 
   
     ```shell
     sudo zypper install -y tar wget curl libjpeg8-devel libpng-devel curl-devel cronie openssh libicu-devel pkg-config libxslt-devel gcc-c++ cmake libmysqld-devel apache2 apache2-devel freetype2 freetype2-devel libxml2-devel
@@ -98,7 +57,7 @@ _**General Notes:**_
        
    * libmcrypt-2.5.8
 
-     * RHEL, SLES (12 SP2, 12 SP3)
+     * RHEL, SLES 
        
        ```shell
        cd /<source_root>/
@@ -122,20 +81,15 @@ _**General Notes:**_
        ```
         * Configuration
 
-           * RHEL 6.9
+           * RHEL 6.10
            ```shell
            ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl  --with-freetype-dir=/usr/lib64/ --enable-bcmath
 
            ```
-           * RHEL (7.3, 7.4), SLES (12 SP2, 12 SP3) and Ubuntu 18.04
+           * RHEL (7.3, 7.4, 7.5), SLES and Ubuntu 18.04
            ```shell
            ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/ --enable-bcmath
 
-           ```
-           * SLES 11 SP4
-           ```shell
-           ./configure --with-apxs2=/usr/sbin/apxs2 --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/ --enable-bcmath
-           
            ```
 
         * Installation
@@ -163,7 +117,7 @@ _**General Notes:**_
 
 ## Step 2: Update the configuration
 
- * RHEL 6.9
+ * RHEL 6.10
 
      * Edit ` /etc/httpd/conf/httpd.conf`
        ```diff
@@ -223,33 +177,7 @@ _**General Notes:**_
        + </Directory>
        + LoadModule php7_module        /usr/lib64/httpd/modules/libphp7.so
        ```
-* SLES 11 SP4
 
-     * Edit `/etc/apache2/httpd.conf`
-
-       ```diff
-       @@ -189,7 +189,6 @@
-        # The file below is generated from /etc/sysconfig/apache2,
-        # include arbitrary files as named in APACHE_CONF_INCLUDE_FILES and
-        # APACHE_CONF_INCLUDE_DIRS
-       -Include /etc/apache2/sysconfig.d/include.conf
- 
- 
-        ### Virtual server configuration ############################################
-       @@ -214,3 +213,12 @@
-        #       putting its name into APACHE_CONF_INCLUDE_FILES in 
-        #       /etc/sysconfig/apache2 -- this will make system updates 
-        #       easier :) 
-       +ServerName localhost
-       +AddType application/x-httpd-php .php
-       +AddHandler cgi-script .cgi
-       +<Directory />
-       +DirectoryIndex index.php index.html index.var
-       +</Directory>
-       +LoadModule php7_module /usr/lib64/apache2/libphp7.so
-       +LoadModule rewrite_module /usr/lib64/apache2/mod_rewrite.so
-       +LoadModule version_module /usr/lib64/apache2/mod_version.so
-       ```
      * Edit `/etc/apache2/default-server.conf`  
        
        ```diff
@@ -274,7 +202,7 @@ _**General Notes:**_
        sudo a2enmod rewrite
        sudo a2enmod php
        ```
- * SLES (12 SP2, 12 SP3)
+ * SLES (12 SP3, 15)
 
      * Edit `/etc/apache2/httpd.conf`
 
