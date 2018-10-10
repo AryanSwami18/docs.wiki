@@ -1,9 +1,9 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Apache Logstash v6.2.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Logstash v6.4.2 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP2, 12 SP3)
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -16,9 +16,9 @@ _**General Notes:**_
 #### 1.1) Install dependencies
 
 
- *	RHEL 6.9
+ *	RHEL 6.10
 	```
-	sudo yum install -y java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x wget unzip tar gcc make
+	sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel wget unzip tar gcc make
 	```
 
  *	RHEL (7.3, 7.4, 7.5)
@@ -26,34 +26,27 @@ _**General Notes:**_
 	With IBM SDK:
 
 	```
-	sudo yum install -y java-1.8.0-ibm-devel.s390x ant wget unzip make gcc unzip tar
+	sudo yum install -y java-1.8.0-ibm-devel ant wget unzip make gcc tar
 	```  
 
 	With OpenJDK:  
 	```
-	sudo yum install -y java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant wget unzip make gcc tar
+	sudo yum install -y java-1.8.0-openjdk java-1.8.0-openjdk-devel ant wget unzip make gcc tar
 	```
 	
-	With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	With AdoptOpenJDK 
     ```bash
     sudo yum install ant wget unzip make gcc tar 
     ```
-    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
-
- *	SLES 11 SP4  
-	```
-	sudo zypper install -y wget tar gcc make unzip wget-openssl1
-	```
-
-	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
+    * Download and install AdoptOpenJDK 8 (with hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
 
  
- *	SLES (12 SP2, 12 SP3)
+ *	SLES (12 SP3, 15)
 
 	With IBM SDK:
 
 	```
-	sudo zypper install -y --type pattern Basis-Devel
+	sudo zypper install -y --type pattern Basis-Devel      # for SLES 12 SP3
 	sudo zypper install -y java-1_8_0-ibm-devel ant wget unzip make gcc tar
 	```
 
@@ -62,11 +55,11 @@ _**General Notes:**_
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget unzip make gcc tar
 	```
 	
-	With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	With AdoptOpenJDK
     ```bash
     sudo zypper install ant wget unzip make gcc tar
     ```
-    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk8&jvmVariant=openj9).
 
  *  Ubuntu (16.04, 18.04)
 
@@ -81,14 +74,14 @@ _**General Notes:**_
 	sudo apt-get install -y ant make wget unzip tar gcc openjdk-8-jdk
 	```
 	
-	With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	With AdoptOpenJDK 
     ```bash
     sudo apt-get update
     sudo apt-get install ant make wget unzip tar gcc
     ```
-    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+    * Download and install AdoptOpenJDK 8 (with hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
 	
- * Install other dependency for RHEL 6.9 and SLES 11 SP4 i.e. **Ant**:
+ * Install Ant (for RHEL 6.10):
     ```bash
 	cd /<source_root>/
 	wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.10-bin.tar.gz
@@ -101,14 +94,14 @@ _**General Notes:**_
 ```bash  
     export JAVA_HOME=<path to java>
     export PATH=$JAVA_HOME/bin:$PATH
-    export PATH=$ANT_HOME/bin:$PATH  # for RHEL 6.9 and SLES 11 SP4
+    export PATH=$ANT_HOME/bin:$PATH  # for RHEL 6.10
 ``` 
 #### 1.3) Download source code of Logstash
 
 ```bash
     cd /<source_root>/
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-6.2.4.zip
-    unzip -u logstash-6.2.4.zip
+    wget https://artifacts.elastic.co/downloads/logstash/logstash-6.4.2.zip
+    unzip -u logstash-6.4.2.zip
 ```
 
  Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
@@ -125,11 +118,11 @@ _**General Notes:**_
 ```
 ## Step 2: Run Logstash
 ```bash
-cd /<source_root>/logstash-6.2.4
+cd /<source_root>/logstash-6.4.2
 bin/logstash -V
 ```
 
-_**NOTE :**_ AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)  yields better performance as compare to OpenJDK 8.
+_**NOTE :**_ AdoptOpenJDK yields better performance as compare to OpenJDK 8.
 
 ## References:
 
