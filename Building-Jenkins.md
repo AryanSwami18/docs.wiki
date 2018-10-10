@@ -1,14 +1,14 @@
 # Building Jenkins
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
-* Ubuntu (16.04, 18.04) have `2.121.2`
+* Ubuntu (16.04, 18.04) have `2.138.1`
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-Download binary for Jenkins version 2.136 (or above) from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
+Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL 6.9
+*	RHEL 6.10
 	
 	* With IBM SDK 
 		```
@@ -34,17 +34,7 @@ Download binary for Jenkins version 2.136 (or above) from [here](https://jenkins
 		
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 		
-*	SLES 11 SP4
-	
-	* With IBM SDK 
-		``` 
-		sudo zypper install -y tar wget dejavu wget-openssl1 awk
-		```
-        
-        * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
-
-	
-*	SLES (12 SP3)
+*	SLES (12 SP3, 15)
 	
 	* With IBM SDK 
 	
