@@ -2,7 +2,7 @@
 
 [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) is an open source quality management platform, dedicated to continuously analyse and measure technical quality, from project portfolio to method.
 
-The instructions provided below specify the steps to run SonarQube 7.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run SonarQube 7.3 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
 * SLES (12 SP3, 15)
@@ -69,26 +69,26 @@ _**General Notes:**_
 
        *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html)
 
-### Step 2: Download and extract SonarQube 7.1 and sonar-scanner-cli 3.0.3
+### Step 2: Download and extract SonarQube 7.3 and sonar-scanner-cli 3.2.0
 
   ```bash
 	cd /<source_root>/
-	wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-7.1.zip
-	unzip sonarqube-7.1.zip
-	wget https://sonarsource.bintray.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.0.3.778-linux.zip
-	unzip sonar-scanner-cli-3.0.3.778-linux.zip
+	wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-7.3.zip
+	unzip sonarqube-7.3.zip
+	wget https://sonarsource.bintray.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.2.0.1227-linux.zip
+	unzip sonar-scanner-cli-3.2.0.1227-linux.zip
   ```
 
 ### Step 3: Running SonarQube
 
   ```bash
-	cd /<source_root>/sonarqube-7.1/lib/
-	java -jar sonar-application-7.1.jar
+	cd /<source_root>/sonarqube-7.3/lib/
+	java -jar sonar-application-7.3.jar
   ```
 
 ### Step 4: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
 
-Modify `/<source_root>/sonar-scanner-3.0.3.778-linux/bin/sonar-scanner` to use system JVM
+Modify `/<source_root>/sonar-scanner-3.2.0.1227-linux/bin/sonar-scanner` to use system JVM
   ```bash
 	use_embedded_jre=false
   ```
@@ -100,7 +100,7 @@ Clone sample test cases
 Run scanner for Java
   ```bash
 	cd /<source_root>/sonar-examples/projects/languages/java/sonar-runner/java-sonar-runner-simple/
-	/<source_root>/sonar-scanner-3.0.3.778-linux/bin/sonar-scanner
+	/<source_root>/sonar-scanner-3.2.0.1227-linux/bin/sonar-scanner
   ```
 Once the scanner completes its analysis results will be posted to SonarQube server for viewing. Results can be accessed by pointing a supported browser to http://your.sonarqube.server:9000/
 
