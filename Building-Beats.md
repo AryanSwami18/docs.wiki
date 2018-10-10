@@ -213,8 +213,128 @@ export PATH=$PATH:/usr/lib/go-1.9/bin/
     		_, err := parseConfig(t, data)
     		if err == nil {
     ```
+##### Step 3.4 : Do following changes to fix error `failed to get audit status: failed to get audit status ack` with auditbeat service
 	 
-##### Step 3.4 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
+* Edit file  `$GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/go-libaudit/audit.go`
+	
+    ```diff
+    @@ -29,7 +29,9 @@ import (
+    
+            "github.com/elastic/go-libaudit/auparse"
+     )
+    -
+    +var (
+    +       byteOrder = GetEndian()
+    +)
+     const (
+            // AuditMessageMaxLength is the maximum length of an audit message (data
+            // portion of a NetlinkMessage).
+    @@ -488,7 +490,7 @@ func parseNetlinkAuditMessage(buf []byte) ([]syscall.NetlinkMessage, error) {
+    
+            r := bytes.NewReader(buf)
+            m := syscall.NetlinkMessage{}
+    -       if err := binary.Read(r, binary.LittleEndian, &m.Header); err != nil {
+    +       if err := binary.Read(r, byteOrder, &m.Header); err != nil {
+                    return nil, err
+            }
+            m.Data = buf[syscall.NLMSG_HDRLEN:]
+    @@ -533,7 +535,7 @@ type AuditStatus struct {
+     func (s AuditStatus) toWireFormat() []byte {
+            buf := bytes.NewBuffer(make([]byte, sizeofAuditStatus))
+            buf.Reset()
+    -       if err := binary.Write(buf, binary.LittleEndian, s); err != nil {
+    +       if err := binary.Write(buf, byteOrder , s); err != nil {
+                    // This never returns an error.
+                    panic(err)
+            }
+    @@ -568,7 +570,7 @@ func (s *AuditStatus) fromWireFormat(buf []byte) error {
+                            return nil
+                    }
+    
+    -               if err := binary.Read(r, binary.LittleEndian, f); err != nil {
+    +               if err := binary.Read(r, byteOrder, f); err != nil {
+                            return err
+                    }
+            }
+    ```
+* Edit file  `$GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/go-libaudit/netlink.go`
+	
+    ```diff
+    @@ -17,7 +17,6 @@
+     package libaudit
+    
+     import (
+    -       "encoding/binary"
+            "fmt"
+            "io"
+            "os"
+    @@ -139,11 +138,11 @@ func (c *NetlinkClient) Send(msg syscall.NetlinkMessage) (uint32, error) {
+     func serialize(msg syscall.NetlinkMessage) []byte {
+            msg.Header.Len = uint32(syscall.SizeofNlMsghdr + len(msg.Data))
+            b := make([]byte, msg.Header.Len)
+    -       binary.LittleEndian.PutUint32(b[0:4], msg.Header.Len)
+    -       binary.LittleEndian.PutUint16(b[4:6], msg.Header.Type)
+    -       binary.LittleEndian.PutUint16(b[6:8], msg.Header.Flags)
+    -       binary.LittleEndian.PutUint32(b[8:12], msg.Header.Seq)
+    -       binary.LittleEndian.PutUint32(b[12:16], msg.Header.Pid)
+    +        byteOrder.PutUint32(b[0:4], msg.Header.Len)
+    +        byteOrder.PutUint16(b[4:6], msg.Header.Type)
+    +        byteOrder.PutUint16(b[6:8], msg.Header.Flags)
+    +        byteOrder.PutUint32(b[8:12], msg.Header.Seq)
+    +        byteOrder.PutUint32(b[12:16], msg.Header.Pid)
+            copy(b[16:], msg.Data)
+            return b
+     }
+    @@ -202,7 +201,7 @@ func (c *NetlinkClient) Close() error {
+     // describing the problem will be returned.
+     func ParseNetlinkError(netlinkData []byte) error {
+            if len(netlinkData) >= 4 {
+    -               errno := -binary.LittleEndian.Uint32(netlinkData[:4])
+    +               errno := -GetEndian().Uint32(netlinkData[:4])
+                    if errno == 0 {
+                            return nil
+                    }
+    ```
+* Edit file  `$GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/go-libaudit/rule/binary.go`
+	
+    ```diff
+    @@ -4,7 +4,7 @@ import (
+        "bytes"
+        "encoding/binary"
+        "io"
+    -
+    +        "github.com/elastic/go-libaudit"
+            "github.com/pkg/errors"
+     )
+    
+    @@ -13,7 +13,7 @@ const (
+            maxFields          = 64 // AUDIT_MAX_FIELDS
+     )
+    
+    -var endianness = binary.LittleEndian
+    +var endianness = libaudit.GetEndian()
+    ```
+* create new file `$GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/go-libaudit/endian.go` with below code
+	
+    ```
+    package libaudit
+    
+     import (
+            "encoding/binary"
+            "unsafe"
+    )
+     func GetEndian() binary.ByteOrder {
+            var i int32 = 0x1
+            v := (*[4]byte)(unsafe.Pointer(&i))
+            if v[0] == 0 {
+                    return binary.BigEndian
+            } else {
+                    return binary.LittleEndian
+            }
+    }
+    ```
+	
+##### Step 3.5 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
   ```
   cd $GOPATH/src/github.com/elastic/beats/<beat_name>
@@ -242,7 +362,7 @@ _**Note:**_
   The above failures are also observed on Intel x86 and can be ignored.
 
 
-##### Step 3.5 : Revert to system python and check if yum is working (RHEL (7.3,7.4,7.5))
+##### Step 3.6 : Revert to system python and check if yum is working (RHEL (7.3,7.4,7.5))
 
  ```
 sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
