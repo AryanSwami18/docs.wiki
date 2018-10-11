@@ -9,6 +9,8 @@ The instructions provided below specify the steps to build [Elasticsearch](https
 * SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04)
 
+The binary for Elasticsearch version 6.4.2 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 3 below is the only verification performed on the binary.
+
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
@@ -56,7 +58,6 @@ git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
 git checkout v6.4.2
 ```
-
 _**Note:** Apply below patch to resolve `Error: Could not create the Java Virtual Machine`_
 ```diff
 diff --git a/distribution/src/config/jvm.options b/distribution/src/config/jvm.options
