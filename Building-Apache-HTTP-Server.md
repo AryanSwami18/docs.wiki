@@ -21,17 +21,17 @@ _**General Notes:**_
 #### 1.1) Install dependencies
 * RHEL (6,10, 7.3, 7.4, 7.5)
   ```sh
-  sudo yum install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
+  sudo yum install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
 
 * SLES 12 SP3
   ```sh
-  sudo zypper install git openssl openssl-devel gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget tar
+  sudo zypper install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel which wget tar
   ```
   
 * SLES 15
   ```sh
-  sudo zypper install git openssl libopenssl-devel gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel wget tar
+  sudo zypper install git openssl libopenssl-devel python gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar
   ```
 
 * Ubuntu (16.04, 18.04)
