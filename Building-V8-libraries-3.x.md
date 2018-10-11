@@ -5,8 +5,6 @@ The instructions provided below specify the steps to build V8 JavaScript engine 
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
-(_**Note**_: If you are building V8 for use with [MongoDB](https://github.com/linux-on-ibm-z/docs/wiki/Building-MongoDB), you need V8 3.14.)
-
 More information on the V8 JavaScript engine is available at [the V8 website](https://developers.google.com/v8/intro) and the source code for the Z Systems port can be obtained from [GitHub](https://github.com/andrewlow/v8z).
 
 _**General Notes:**_
