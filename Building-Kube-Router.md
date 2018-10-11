@@ -17,17 +17,17 @@ _**General Notes:**_
 
 * RHEL (7.3, 7.4, 7.5)
   ```
-  sudo yum install vim git
+  sudo yum install vim git make
   ```
 
 * SLES (12 SP3, 15) 
   ```
-  sudo zypper install vim git
+  sudo zypper install vim git make
   ```
 
 * Ubuntu (16.04, 18.04)
   ```
-  sudo apt-get update && sudo apt-get install vim git
+  sudo apt-get update && sudo apt-get install vim git make
   ```
   * Docker -- Instructions for installation of Docker can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
