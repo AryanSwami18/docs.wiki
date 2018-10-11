@@ -42,8 +42,12 @@ _**General Notes:**_
     export GOPATH=/<source_root>/
     export PATH=$GOPATH/bin:$PATH
     mkdir $GOPATH/bin
-    wget https://glide.sh/get
-    sh get
+	cd $GOPATH
+	wget https://github.com/Masterminds/glide/releases/download/v0.13.1/glide-v0.13.1-linux-s390x.tar.gz
+	tar -xzf glide-v0.13.1-linux-s390x.tar.gz
+	export PATH=$GOPATH/linux-s390x:$PATH
+	glide --version
+
 	```
 
 3. Build Heketi
