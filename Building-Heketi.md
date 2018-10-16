@@ -2,7 +2,7 @@
 
 Below versions of Heketi are available in respective distributions at the time of creation of these build instructions:
 
-The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 7.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 8.0.0 on Linux on IBM Z for following distributions:
 
 *   RHEL (7.3, 7.4, 7.5)
 *   SLES (12 SP3, 15)
@@ -55,7 +55,7 @@ _**General Notes:**_
     ```shell
     git clone https://github.com/heketi/heketi.git $GOPATH/src/github.com/heketi/heketi
     cd $GOPATH/src/github.com/heketi/heketi
-    git checkout v7.0.0
+    git checkout v8.0.0
     make
     ```
 
@@ -71,7 +71,7 @@ _**General Notes:**_
 
     ```shell
     cd $GOPATH/src/github.com/heketi/heketi
-    ./heketi --config=heketi.json
+    ./heketi --config=./etc/heketi.json
     ```
 
     _**Note:** The `heketi.json` config file has information required to run the Heketi server. Check [document](https://github.com/heketi/heketi/blob/master/docs/admin/server.md) for more information._
