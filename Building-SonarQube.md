@@ -73,9 +73,9 @@ _**General Notes:**_
 
   ```bash
 	cd /<source_root>/
-	wget https://sonarsource.bintray.com/Distribution/sonarqube/sonarqube-7.3.zip
+	wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-7.3.zip
 	unzip sonarqube-7.3.zip
-	wget https://sonarsource.bintray.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.2.0.1227-linux.zip
+	wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.2.0.1227-linux.zip
 	unzip sonar-scanner-cli-3.2.0.1227-linux.zip
   ```
 
