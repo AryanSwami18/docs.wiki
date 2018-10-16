@@ -1,4 +1,4 @@
-# Building Xerces-C 3.2.1
+# Building Xerces-C 3.2.2
 
 Below versions of Xerces-C are available in respective distributions at the time of creation of these build instructions:
 
@@ -8,7 +8,7 @@ Below versions of Xerces-C are available in respective distributions at the time
 *    Ubuntu 16.04 have `3.1.3`
 *    Ubuntu 18.04 has `3.2.0`
 
-The instructions provided below specify the steps to build Xerces-C 3.2.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Xerces-C 3.2.2 on Linux on IBM Z for the following distributions:
 *   RHEL (6.10, 7.3, 7.4, 7.5) 
 *   SLES (12 SP3, 15)
 *   Ubuntu (16.04, 18.04) 
@@ -42,13 +42,13 @@ _**General Notes:**_
     sudo apt-get install libtool automake g++ make git locales tar
     ```	
 
-### 1.3) Download Xerces-C 3.2.1 source code
+### 1.3) Download Xerces-C 3.2.2 source code
 
    ```shell
         cd /<source_root>/
         git clone git://github.com/apache/xerces-c.git 
         cd xerces-c
-        git checkout Xerces-C_3_2_1
+        git checkout Xerces-C_3_2_2
    ```
 ### 1.4) Set Environment variables
   * RHEL (6.10, 7.3, 7.4, 7.5)
