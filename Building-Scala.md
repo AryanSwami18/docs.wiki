@@ -5,10 +5,10 @@ Below versions of Scala are available in respective distributions  at the time o
 *    Ubuntu 16.04 has `2.11.6`
 *    Ubuntu 18.04 has `2.11.12`
 
-The instructions provided below specify the steps to build Scala version 2.12.6 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build Scala version 2.12.7 on Linux on IBM Z Systems for following distributions:
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP3) 
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
@@ -17,7 +17,7 @@ _**General Notes:**_
 	 
 * _For convenience 'vi' has been used in the instructions below when editing files.  Replace with your desired editing program, if required._
 
-* _A directory `/<source_root>/` will be referred to in these instructions.  This is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions.  This is a temporary writable directory anywhere you'd like to place it._
 
 
 ## Step 1: Building and Installing Scala    
@@ -25,7 +25,7 @@ _**General Notes:**_
 
 #### 1.1) Install the dependencies
 
-  * RHEL 6.9
+  * RHEL 6.10
 
     * With IBM SDK: 
 
@@ -39,7 +39,7 @@ _**General Notes:**_
         ```shell  
         sudo yum install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
 
   * RHEL (7.3, 7.4, 7.5) 
 
@@ -60,24 +60,9 @@ _**General Notes:**_
         ```shell  
         sudo yum install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
+      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
 
-  * SLES 11 SP4 
-
-    * With IBM SDK: 
-        ```shell  
-        sudo zypper install -y wget tar wget-openssl1
-        ```
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).  
-
-    * With AdoptOpenJDK 9: 
-
-        ```shell  
-        sudo zypper install -y wget tar wget-openssl1
-        ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
-  
-  * SLES (12 SP3) 
+  * SLES (12 SP3, 15) 
 
     * With IBM SDK: 
 
@@ -96,7 +81,7 @@ _**General Notes:**_
         ```shell  
         sudo zypper install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
+      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
  
   * Ubuntu (16.04, 18.04)
 
@@ -120,7 +105,7 @@ _**General Notes:**_
         sudo apt-get update
         sudo apt-get install -y wget tar
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
+      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
 
 #### 1.2) Set Environment Variables
       
@@ -136,8 +121,8 @@ _**General Notes:**_
      ```shell  
       mkdir /<source_root>/
       cd /<source_root>/
-      wget http://www.scala-lang.org/files/archive/scala-2.12.6.rpm
-      sudo rpm -ivh scala-2.12.6.rpm
+      wget http://www.scala-lang.org/files/archive/scala-2.12.7.rpm
+      sudo rpm -ivh scala-2.12.7.rpm
      ```  
 
 * On Ubuntu 
@@ -145,8 +130,8 @@ _**General Notes:**_
     ```shell  
      mkdir /<source_root>/
      cd /<source_root>/
-     wget http://www.scala-lang.org/files/archive/scala-2.12.6.deb
-     sudo dpkg -i scala-2.12.6.deb
+     wget http://www.scala-lang.org/files/archive/scala-2.12.7.deb
+     sudo dpkg -i scala-2.12.7.deb
     ```  
 
   Check scala version by using the following command
@@ -156,7 +141,7 @@ _**General Notes:**_
 
   The output of scala should be
 	```shell
-	Scala code runner version 2.12.6 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
+	Scala code runner version 2.12.7 -- Copyright 2002-2018, LAMP/EPFL and Lightbend, Inc.
 	```
 
   Check scala compiler version by using following command
@@ -166,7 +151,7 @@ _**General Notes:**_
 
   The output of scala compiler version should be 
 	```shell
-	Scala compiler version 2.12.6 -- Copyright 2002-2017, LAMP/EPFL and Lightbend, Inc.
+	Scala compiler version 2.12.7 -- Copyright 2002-2018, LAMP/EPFL and Lightbend, Inc.
 	```  
 
 ## Step 2: [Optional] Testing Scala Sample Program
