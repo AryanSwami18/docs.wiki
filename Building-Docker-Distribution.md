@@ -3,10 +3,10 @@ Below versions of Docker Distribution are available in respective distributions 
 
 *    Ubuntu 16.04 has `2.3.0`
 *    Ubuntu 18.04 has `2.6.2`
+*    Rhel (7.3, 7.4, 7.5) has `2.6.2`
 
 The instructions provided below specify the steps to build Docker Distribution version v2.6.2 on Linux on IBM Z for following distributions:
-* RHEL (7.3, 7.4, 7.5)
-* SLES 12 SP3
+* SLES (12 SP3, 15)
 * Ubuntu 16.04
 
 _**General Notes:**_  
@@ -18,16 +18,10 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies
 
-*	SLES 12 SP3
+*	SLES (12 SP3, 15)
      
        ```bash
             sudo zypper install -y git-core make wget tar gcc
-       ```
-
-*	RHEL (7.3, 7.4, 7.5)
-        
-       ```bash
-            sudo yum install -y git make wget tar gcc
        ```
 
 *	Ubuntu 16.04
@@ -36,7 +30,7 @@ _**General Notes:**_
             sudo apt-get install -y git make golang
        ```   
 
-*	For RHEL (7.3, 7.4, 7.5) and  SLES 12 SP3: To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe.
+*	For SLES (12 SP3, 15): To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe.
 
 #### 1.2) Get the source (checkout v2.6.2 release)
 *	Create a distribution directory and clone the source code there.
