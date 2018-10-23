@@ -2,6 +2,8 @@
 
 The DRAFT instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.0.2 on Linux on IBM Z for following distributions:
 
+* RHEL (7.3, 7.4, 7.5)    
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -9,7 +11,58 @@ _**General Notes:**_
   * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Install dependencies
+## Step 1: Install dependencies  
+
+* RHEL (7.3, 7.4, 7.5)  
+    ```
+    sudo yum install -y git tar java-1.8.0-openjdk java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel bzip2 make
+	```
+
+    * Build GCC 6.3.0:  
+
+      ```bash
+      cd /<source_root>/
+      wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
+      tar -xvzf gcc-6.3.0.tar.gz  
+      cd gcc-6.3.0/  
+      ./contrib/download_prerequisites  
+      cd /<source_root>/  
+      mkdir gcc_build  
+      cd gcc_build/  
+      ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
+      make  
+      sudo make install  
+      export PATH=/opt/gcc/bin:$PATH  
+      sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+      export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
+      export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
+      sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /lib64/libstdc++.so.6
+      export LD_LIBRARY_PATH='/opt/gcc/$LIB'
+      ```	
+
+    * Build Cmake 3.7.2:  
+
+      ```bash
+      cd /<source_root>
+      wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
+      tar xzf cmake-3.7.2.tar.gz
+      cd cmake-3.7.2
+      ./configure --prefix=/usr/local
+      make && sudo make install
+      ```  
+	  
+* SLES 12 SP3  
+    ```
+	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git tar pkg-config zip unzip python libtool automake cmake zlib-devel gcc6 gcc6-c++ binutils-devel patch which curl   
+	sudo ln -sf /usr/bin/gcc-6 /usr/bin/gcc
+	sudo ln -sf /usr/bin/g++-6 /usr/bin/g++
+	sudo ln -sf /usr/bin/gcc /usr/bin/cc
+	```   	
+
+* SLES 15 
+    ```
+	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel wget git tar pkg-config zip unzip python libtool automake cmake zlib-devel gcc gcc-c++ binutils-devel patch which curl python-xml libxml2-devel ninja
+	```   		
 
 * Ubuntu 16.04  
 	```
@@ -50,15 +103,14 @@ _**General Notes:**_
 		
 * Install Go - v1.10.2 
   
-    * Ubuntu 
-      ```  
-      cd /<source_root>/
-      wget https://storage.googleapis.com/golang/go1.10.2.linux-s390x.tar.gz
-      tar -xzf go1.10.2.linux-s390x.tar.gz
-      export PATH=/<source_root>/go/bin:$PATH
-      export GOROOT=/<source_root>/go
-      go version
-      ```   
+    ```  
+    cd /<source_root>/
+    wget https://storage.googleapis.com/golang/go1.10.2.linux-s390x.tar.gz
+    tar -xzf go1.10.2.linux-s390x.tar.gz
+    export PATH=/<source_root>/go/bin:$PATH
+    export GOROOT=/<source_root>/go
+    go version
+    ```   
       
 ## Step 2: Build dependencies
 #### 2.1)  Build Bazel version 0.15.2
@@ -92,7 +144,18 @@ _**General Notes:**_
          -encoding UTF-8 "@${paramfile}"  
   ```  	
 
-#### 2.2) Download Envoy  
+#### 2.2) Build Ninja (Only on RHEL and SLES 12 SP3)    
+
+   ```bash   
+    cd /<source_root>/  
+    git clone git://github.com/ninja-build/ninja.git && cd ninja
+    git checkout v1.8.2
+    ./configure.py --bootstrap
+    export PATH=$PATH:/<source_root>/ninja/
+    ninja --version       
+   ```
+  
+#### 2.3) Download Envoy  
 
    ```bash   
     cd /<source_root>/  
@@ -266,17 +329,33 @@ _**General Notes:**_
 Proxy binaries should be built in both `debug` and `release` mode. Once the build completes, the binary file named `envoy` will be created under `/<source_root>/proxy/bazel-bin/src/envoy/`. Take backup of the debug binary before proceeding with release mode.
 
 * In DEBUG mode
-	* On Ubuntu   
+	* On Ubuntu and RHEL     
       ```bash
       cd /<source_root>/proxy
       make build
       ```
+	  
+	  * On SLES
+	
+		* Edit file `/<source_root>/proxy/Makefile` as:  
+		   
+        ```diff     
+        @@ -24,7 +24,7 @@ HUB ?=  
+        TAG ?=  
+
+        build:  
+        -       @bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) //...  
+        +       @bazel $(BAZEL_STARTUP_ARGS) build --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) //...  
+
+        # Build only envoy - fast  
+        build_envoy:    
+        ```  
 
 * In RELEASE mode
 
     * Edit file `/<source_root>/proxy/Makefile` as:  
   
-        * On Ubuntu 16.04     
+        * On Ubuntu 16.04 and RHEL       
     
         ```diff    
         @@ -24,7 +24,7 @@    
@@ -303,6 +382,21 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
         # Build only envoy - fast  
         build_envoy:	 
         ```    
+		
+		* On SLES
+	   
+        ```diff     
+        @@ -24,7 +24,7 @@ HUB ?=  
+        TAG ?=  
+
+        build:  
+        -       @bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) //...  
+        +       @bazel $(BAZEL_STARTUP_ARGS) build -c opt  --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) //...   
+			
+
+        # Build only envoy - fast  
+        build_envoy:    
+        ```  
       	
     * Build Proxy   
 	
@@ -323,7 +417,7 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
 
 * Edit file `/<source_root>/proxy/Makefile` to run only ipv4 test cases as ipv6 ones are not supported:
 
-
+  * On Ubuntu and RHEL   
    ```diff 	
    @@ -34,7 +34,7 @@ clean:
            @bazel clean
@@ -331,6 +425,20 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
     test:
    -       bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
    +       bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only
+
+    test_asan:
+           CC=clang-5.0 CXX=clang++-5.0 bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) --config=clang-asan //...
+   ```
+   
+  * On SLES
+
+   ```diff 	
+   @@ -34,7 +34,7 @@ clean:
+           @bazel clean
+
+    test:
+   -       bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) //...
+   +       bazel $(BAZEL_STARTUP_ARGS) test --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_TEST_ARGS) //... --test_env=ENVOY_IP_TEST_VERSIONS=v4only
 
     test_asan:
            CC=clang-5.0 CXX=clang++-5.0 bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) --config=clang-asan //...
