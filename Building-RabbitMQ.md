@@ -5,7 +5,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 16.04 has `3.5.7-1`
 * Ubuntu 18.04 has `3.6.10-1`
 
-The instructions provided below specify the steps to build RabbitMQ version 3.7.7 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build RabbitMQ version 3.7.8 on Linux on IBM Z for the following distributions:
 *	RHEL (6.10, 7.3, 7.4, 7.5)  
 *	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04) 
@@ -93,17 +93,17 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   ```sh
   cd /<source_root>/
   git clone git://github.com/hexpm/hex.git
-  cd hex &&  git checkout v0.17.8
+  cd hex &&  git checkout v0.18.1
   mix install
   mix hex.info
   ```
 #### 1.5) Download the source and build RabbitMQ Server
   ```sh
   cd /<source_root>/
-  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.7/rabbitmq-server-3.7.7.tar.xz
-  tar -xf rabbitmq-server-3.7.7.tar.xz
-  cd rabbitmq-server-3.7.7 
-  sudo cp <source_root>/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.17.8/hex-0.17.8/ebin/
+  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.8/rabbitmq-server-3.7.8.tar.xz
+  tar -xf rabbitmq-server-3.7.8.tar.xz
+  cd rabbitmq-server-3.7.8 
+  sudo cp <source_root>/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.18.1/hex-0.18.1/ebin/
   make 
   sudo make install
   ```
@@ -112,7 +112,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
 #### 3.1) Running RabbitMQ from source(Optional)
   ```sh
-  cd /<source_root>/rabbitmq-server-3.7.7
+  cd /<source_root>/rabbitmq-server-3.7.8
   sudo make run-broker 
   ```
   _**Note:** RabbitMQ management UI is available at `http://localhost:15672`._
@@ -127,7 +127,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```sh
-    cd /<source_root>/rabbitmq-server-3.7.7
+    cd /<source_root>/rabbitmq-server-3.7.8
     sudo ln -s $PWD/plugins deps/rabbit/plugins
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server 
