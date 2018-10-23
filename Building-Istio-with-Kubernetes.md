@@ -2,6 +2,8 @@
 
 Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The DRAFT instructions provided below specify the steps to integrate Istio(v1.0.2) with Kubernetes on Linux on IBM Z for following distribution:
 
+*    RHEL (7.3, 7.4, 7.5)
+*    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -10,7 +12,11 @@ _**General Notes:**_
 
 ### Prerequisites:
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
-* Docker
+* Docker  
+  * RHEL (7.3, 7.4, 7.5)
+    * Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+  * SLES (12 SP3, 15)
+    * Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
   * Ubuntu (16.04, 18.04)
     * Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
@@ -109,7 +115,7 @@ export PATH=$PATH:$GOPATH/bin
 	 && chmod +x /etc/prometheus/prometheus.yml \
 	 && cp -Rf console_libraries /etc/prometheus/ \
 	 && cp -Rf consoles /etc/prometheus/ \
-	 && rm -rf /go/src/github.com \
+	 && rm -rf /go/src/github.com  
 	#Export port 9090
 	EXPOSE 9090
 	VOLUME     [ "/prometheus" ]
@@ -210,7 +216,7 @@ Dockerfiles to Modify:
   +FROM s390x/ubuntu:16.04
   ```
  
-  * On Ubuntu 18.04
+  * On RHEL, SLES and Ubuntu 18.04
   ```diff
   -FROM ubuntu:xenial
   +FROM s390x/ubuntu:18.04
@@ -233,7 +239,7 @@ Dockerfiles to Modify:
 
 #### 2.1) Setup local kubernetes cluster
 _**Note:** Perform below steps as `root` user_
-* You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using Kubeadm v1.9.11.
+* You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using Kubeadm v1.11.0.
 * Start kubernetes cluster using `kubeadm init --pod-network-cidr=10.244.0.0/16`
 
 #### 2.2) Istio integration with Kubernetes
@@ -264,3 +270,9 @@ _**Note:** Perform below steps as `root` user_
 	prometheus-7456f56c96-5rqdk                 1/1       Running     0          3d
   ```    
 
+  ### 3. Usage samples
+
+The demos of the simple usage of Istio with Kubernetes can be found at
+* [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress/)
+
+Istio Ingress demo has been verified on s390x with Kubernetes v1.11.0 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.   
