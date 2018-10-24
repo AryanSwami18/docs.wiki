@@ -16,7 +16,7 @@ _**General Notes:**_
 
 *	RHEL 6.9  
  
-		sudo yum install autoconf automake bzip2 bzip2-devel check-devel cmake curl expat-devel gcc gcc-c++ gettext-devel git java-1.7.1-ibm java-1.7.1-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel openssl-devel patch perl-devel pkgconfig openssl ruby-devel snappy-devel sqlite-devel subversion tar unixODBC unixODBC-devel vim wget xz xz-devel zlib-devel xinetd flex
+		sudo yum install autoconf automake bzip2 bzip2-devel check-devel cmake curl expat-devel gcc gcc-c++ gettext-devel git java-1.7.1-ibm java-1.7.1-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel openssl-devel patch perl-devel pkgconfig openssl ruby-devel snappy-devel sqlite-devel subversion tar unixODBC unixODBC-devel vim wget xz xz-devel zlib-devel xinetd
 
 
 *	RHEL (7.3, 7.4, 7.5) 
@@ -93,6 +93,12 @@ _**General Notes:**_
 		git --version
 		```
 		
+	* **flex** - RHEL 6.9 
+		
+		```bash
+		sudo yum install -y flex
+		```
+		
 	* **snappy**(1.1.1) - SLES 11 SP4 
 		
 		```bash
@@ -149,10 +155,7 @@ _**General Notes:**_
    
 	```bash
 	sudo ln -sf /usr/local/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6  (For RHEL 6.9 only)
-	export PATH=$PATH:/usr/lib64	(For RHEL 6.9 only)
-	export CC=/usr/bin/gcc  (For RHEL 6.9 only)
-	export CXX=/usr/bin/g++  (For RHEL 6.9 only)
-	
+
 	cd /<source_root>/
 	wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz
 	tar -xzf cmake-3.5.2.tar.gz
@@ -624,7 +627,8 @@ _**General Notes:**_
 	cd /<source_root>/
 	git clone https://github.com/linux-on-ibm-z/crc32-s390x
 	cd crc32-s390x
-	export CC=/usr/bin/gcc (For RHEL 6.9, Ubuntu 16.04, 18.04 only)
+	export CC=/usr/local/bin/s390x-ibm-linux-gnu-gcc (For RHEL 6.9)
+	export CC=/usr/bin/gcc-5 (Ubuntu 16.04, 18.04)
 	make && sudo cp crc32-s390x.h /usr/local/include/
 	```
     
