@@ -29,7 +29,7 @@ _**General Notes:**_
 
 	    sudo yum install -y wget git unzip which tar
 
-       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html)
+       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux)
 
 
  *	SLES (12 SP3, 15)
@@ -46,7 +46,7 @@ _**General Notes:**_
 
         sudo zypper install -y perl git wget unzip tar which
 
-       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html)
+       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux)
 
 *	Ubuntu (16.04, 18.04)
 
@@ -67,7 +67,7 @@ _**General Notes:**_
         sudo apt-get update
         sudo apt-get install -y wget git unzip tar
 
-       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html)
+       *  Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux)
 
 ### Step 2: Download and extract SonarQube 7.3 and sonar-scanner-cli 3.2.0
 
