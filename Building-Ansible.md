@@ -34,7 +34,7 @@ _**General Notes:**_
 
 * SLES 15
    ```shell
-    sudo zypper install -y git bzip2 unzip python-devel autoconf net-tools wget python-setuptools python-lxml libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml patch
+    sudo zypper install -y git bzip2 unzip python-devel autoconf net-tools wget python-setuptools python-lxml libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml patch make
    ```
 
 		 
