@@ -16,7 +16,7 @@ _**General Notes:**_
   * RHEL (7.3, 7.4, 7.5)
     * Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
   * SLES (12 SP3, 15)
-    * Instructions for installation of Docker for SLES 12 SP3 can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
+    * Instructions for installation of Docker for SLES can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
   * Ubuntu (16.04, 18.04)
     * Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
@@ -235,6 +235,36 @@ Dockerfiles to Modify:
   cd $GOPATH/src/istio.io/istio/ 
   make docker
   ```
+  
+ After execution of above steps, below images will be created:  
+* istio/galley
+* istio/grafana
+* istio/node-agent-test
+* istio/node-agent
+* istio/citadel-test
+* istio/citadel
+* istio/mixer_debug
+* istio/mixer
+* istio/servicegraph_debug
+* istio/servicegraph
+* istio/sidecar_injector
+* istio/proxy_init
+* istio/test_policybackend
+* istio/app
+* istio/proxyv2
+* istio/proxy_debug
+* istio/pilot
+* istionightly/base_debug:latest                                  
+* grafana/grafana:5.2.2                                   
+* prom/prometheus:latest                                  
+* prom/prometheus:v2.3.1                                                                  
+* statsd-exporter:HEAD                                    
+* prom/statsd-exporter:latest                                  
+* prom/statsd-exporter:v0.6.0                                  
+* quay.io/prometheus/busybox:glibc-HEAD  
+* quay.io/coreos/hyperkube:v1.7.6_coreos.0      
+
+
 ### 2. Kubernetes local cluster setup with Istio
 
 #### 2.1) Setup local kubernetes cluster
@@ -275,4 +305,4 @@ _**Note:** Perform below steps as `root` user_
 The demos of the simple usage of Istio with Kubernetes can be found at
 * [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress/)
 
-Istio Ingress demo has been verified on s390x with Kubernetes v1.11.0 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.   
+Istio Ingress demo has been verified on s390x with Kubernetes v1.11.0 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.    
