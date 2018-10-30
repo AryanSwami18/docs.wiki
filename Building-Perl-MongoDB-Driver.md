@@ -6,8 +6,8 @@ Below versions of Perl MongoDB Driver are available in respective distributions 
 
 The instructions provided below specify the steps to build Perl MongoDB Driver version 2.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP3)
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
@@ -20,17 +20,12 @@ _**General Notes:**_
 
 #### 1.1) Install the dependencies
 
-   * RHEL (6.9, 7.3, 7.4, 7.5)
+   * RHEL (6.10, 7.3, 7.4, 7.5)
    ```shell
      sudo yum install -y make gcc tar zip perl perl-YAML cpan git
    ```
 
-   * SLES 11 SP4
-   ```shell
-     sudo zypper install -y make gcc tar zip perl-YAML awk wget libopenssl-devel git
-   ```
-   
-   * SLES 12 SP3
+   * SLES (12 SP3, 15)
    ```shell
      sudo zypper install -y make gcc tar zip perl perl-YAML git 
    ```
@@ -44,34 +39,18 @@ _**General Notes:**_
    ```shell
      sudo apt-get install build-essential make gcc tar zip perl-modules-5.26 libyaml-perl libtest-yaml-perl git
    ```
-   
-#### 1.2) Install perl (SLES 11 SP4)
-   ```shell
-     cd /<source_root>
-     wget http://www.cpan.org/src/5.0/perl-5.24.1.tar.gz
-     tar -xvzf perl-5.24.1.tar.gz
-     cd /<source_root>/perl-5.24.1
-     ./Configure -des -Dprefix=$HOME/localperl
-     make && sudo make install
-     cd /usr/bin/
-     sudo rm -rf perl
-     sudo ln -s $HOME/localperl/bin/perl5.24.1 perl
-     perl -v
-   ```	
-    
-   _**Note:**_ If you get the warning `perl: warning: Setting locale failed.` , set LANG environment variable.
-   
-   ```shell 
-     export LANG=C
-   ```
-
+   	   
 #### 1.3) Dependency Build - Install latest CPAN (version 2.16)
 
    * Check the version of CPAN that is installed.
       ```shell
       perl -MCPAN -le 'print "CPAN Version -> $CPAN::VERSION"'
       ```
-
+   _**Note:**_ If you get the warning `perl: warning: Setting locale failed.` , set LANG environment variable.
+   
+   ```shell 
+     export LANG=C
+   ```
    * Install the latest CPAN version - (The -fi flags force install to over-ride some failures).
       ```shell
       sudo cpan -fi Bundle::CPAN
@@ -99,7 +78,8 @@ _**General Notes:**_
    * Install prerequisite modules (Respond to dialog questions as they occur by accepting the default)
 	  ```shell
 	  sudo cpan -fi Authen::SASL::SASLprep Authen::SCRAM::Client JSON::XS BSON
-      sudo cpan -fi Class::XSAccessor JSON::MaybeXS namespace::clean boolean UUID::URandom Moo Moo::Role Net::DNS Safe::Isa Sub::Quote Tie::IxHash Type::Library Type::Tiny::XS Type::Utils Types::Standard Encode Digest::MD5 Math::BigInt MIME::Base64  
+      sudo cpan -fi Class::XSAccessor JSON::MaybeXS namespace::clean boolean UUID::URandom Moo Moo::Role Net::DNS Safe::Isa Sub::Quote Tie::IxHash Type::Library Type::Tiny::XS Type::Utils Types::Standard Encode Digest::MD5 Math::BigInt MIME::Base64  (Ubuntu, RHEL and SLES 12.3)
+      sudo cpan -fi  Safe::Isa UUID::URandom (Only SLES 15)
 	  ```
 	 * _**Note:** The CPAN repository is subjected to continual updates which leads to occasional intermittent build, and test failures, possibly leading to a dependent module not being installed. Where a module has not been installed, it will first become apparent at run time, or in the testing (below) should a script attempt to access missing code. In such circumstances you can, try to reload the failed module with `sudo cpan <moduleName>`, or find the CPAN build directory (default=`/root/.cpan/build/`) to install it 'by hand', or try to install an older/later module version, or consult the documentation or 'the web' for further advice._
    
