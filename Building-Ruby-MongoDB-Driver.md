@@ -1,8 +1,8 @@
 The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.5.1 on Linux on IBM Z for following distributions:
 
-*    RHEL (6.9, 7.3, 7.4)
-*    SLES (11 SP4, 12 SP2, 12 SP3)
-*    Ubuntu (16.04, 17.10, 18.04)
+*    RHEL (6.10, 7.3, 7.4, 7.5)
+*    SLES (12 SP3, 15)
+*    Ubuntu (16.04, 18.04)
 
 
 _**General Notes:**_ 	
@@ -13,19 +13,19 @@ _**General Notes:**_
 
 1. Install the build dependencies 
 
-    * RHEL (6.9, 7.3, 7.4)
+    * RHEL (6.10, 7.3, 7.4, 7.5)
     
       ```
       sudo yum install ruby ruby-devel make gcc gcc-c++
       ```
 
-    * SLES (11 SP4, 12 SP2, 12 SP3) 
+    * SLES (12 SP3, 15) 
 
       ```
       sudo zypper install ruby ruby-devel make gcc gcc-c++
       ```
 
-    * Ubuntu (16.04, 17.10, 18.04) 
+    * Ubuntu (16.04, 18.04) 
 
       ```
       sudo apt-get update
@@ -33,11 +33,11 @@ _**General Notes:**_
       ```
   You may already have some of these packages installed - just install any that are missing.
 
-2. Build Ruby from source (**only for RHEL 6.9 / SLES 11 SP4**)
+2. Build Ruby from source (**only for RHEL 6.10**)
 	
-	Ruby MongoDB Driver 2.x requires Ruby version >= 1.9.3 and the RPM packages available for RHEL 6.9 and SLES 11 SP4 are too low level. Instructions for building Ruby 2.5.0 are available  [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+	Ruby MongoDB Driver 2.x requires Ruby version >= 1.9.3. Instructions for building Ruby 2.5.1 are available  [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 	  
-3. Correct the gem environment for a standard user (skip if on RHEL 7.3/7.4)
+3. Correct the gem environment for a standard user
 
     ```shell
     export GEM_HOME=/home/<USER>/.gem/ruby
@@ -60,7 +60,7 @@ The example code section given below is used to perform a basic test to ensure t
 
 1. ***Prerequisites***
 
-    The MongoDB Driver obviously needs access to a running MongoDB Server, either on your local server or a remote system. The following commands are an example of how to start up a MongodDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
+    The MongoDB Driver needs access to a running MongoDB Server, either on your local server or a remote system. The following commands are an example of how to start up a MongodDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
 
     ```shell
     mongod > /tmp/mongodb.log &
@@ -75,7 +75,7 @@ The example code section given below is used to perform a basic test to ensure t
     
 2. ***The Test Code***
     
-    Create a file named test.rb with the content shown below.  This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
+    Create a file named `test.rb` with the content shown below.  This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
 	
 	_**Remember**_, if you are connecting to a remote server then you need to substitute the **`localhost`** with the hostname or IP address of the MongoDB server.
    
