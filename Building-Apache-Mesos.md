@@ -1,7 +1,7 @@
 # Building Apache Mesos
-The instructions provided below specify the steps to build Apache Mesos version 1.5.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
+The instructions provided below specify the steps to build Apache Mesos version 1.7.0 on Linux on IBM Z for the following distributions:
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 
@@ -13,16 +13,11 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing Apache Mesos
 ##### 1.1) Install dependencies
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
   * With IBM SDK
     ```bash
-    sudo yum install make git tar wget java-1.8.0-ibm-devel.s390x gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2 unzip
-    ```
-    ##### Set environment variables
-    ```bash
-    export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm
-    export PATH=$JAVA_HOME/bin:$PATH
+    sudo yum install make git tar wget java-1.8.0-ibm-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2 unzip
     ```
 
   * With OpenJDK
@@ -30,71 +25,75 @@ _**General Notes:**_
     sudo yum install make git tar wget java-1.8.0-openjdk-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 cyrus-sasl-devel python-devel which autoconf automake libtool bzip2 unzip
     ```
 
-    ##### Set environment variables
-    ```bash
-    export JAVA_HOME=/usr/lib/jvm/java-1.8.0
-    export PATH=$JAVA_HOME/bin:$PATH
-    ```
-
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
 
   * With IBM SDK
     ```bash
     sudo zypper install wget tar gcc gcc-c++ git patch java-1_8_0-ibm java-1_8_0-ibm-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2 unzip
-    ```
-    ##### Set environment variables
-    ```bash
-    export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm
-    export PATH=$JAVA_HOME/bin:$PATH
     ```
 
   * With OpenJDK
     ```bash
     sudo zypper install wget tar gcc gcc-c++ git patch java-1_8_0-openjdk-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2 unzip
     ```
-    ##### Set environment variables
+    
+* SLES 15  
+ 
+  * With IBM SDK
     ```bash
-    export JAVA_HOME=/usr/lib64/jvm/java-1.8.0
-    export PATH=$JAVA_HOME/bin:$PATH
+    sudo zypper install wget tar gcc gcc-c++ git patch java-1_8_0-ibm java-1_8_0-ibm-devel libzypp-devel apr-devel libapr1 subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang5 autoconf automake libtool bzip2 unzip
     ```
+
+  * With OpenJDK
+    ```bash
+    sudo zypper install wget tar gcc gcc-c++ git patch java-1_8_0-openjdk-devel libzypp-devel apr-devel libapr1 subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang5 autoconf automake libtool bzip2 unzip
+    ```
+    
 * Ubuntu (16.04, 18.04)
 
   * With IBM SDK
     ```bash
     sudo apt-get update
-    sudo apt-get install tar wget git build-essential python-dev python-six python-virtualenv libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2 unzip
+    sudo apt-get install tar wget git build-essential python-dev python-six python-virtualenv libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2 unzip libgflags-dev libgtest-dev pkg-config clang libc++-dev
     ```
 
-    Download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link. Update JAVA_HOME and PATH accordingly.
+    Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link. Update `JAVA_HOME` and `PATH` accordingly.
 
   * With OpenJDK
     ```bash
     sudo apt-get update
-    sudo apt-get install tar wget git build-essential python-dev python-six python-virtualenv openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2 unzip
+    sudo apt-get install tar wget git build-essential python-dev python-six python-virtualenv openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2 unzip libgflags-dev libgtest-dev pkg-config clang libc++-dev
     ```
 
-    ##### Set environment variables
-    ```bash
-    export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x/
-    export PATH=$JAVA_HOME/bin:$PATH
-	export JAVA_TOOL_OPTIONS='-Xmx2048M'	#Only for OpenJDK
-    ```
-
-*  Install Maven using the following steps (on RHEL and SLES only)
-
+* Install Maven 3.3.9 (on RHEL and SLES only)
     ```bash
     cd /<source_root>/
     wget http://www-us.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
     tar zxvf apache-maven-3.3.9-bin.tar.gz
+    export M2_HOME=/<source_root>/apache-maven-3.3.9
     export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH
     ```
-*  Docker is a prerequisite for Apache Mesos test cases. Instructions for installing Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).
 
-*   Set environment variables only for IBM SDK:
-    ```bash
+* Docker is a prerequisite for running the Apache Mesos test cases. Docker packages are provided for SLES and Ubuntu in there respective repositories. Instructions for installing Docker on RHEL can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
+    
+
+* Set environment variables only for OpenJDK:
+	```bash
+	export JAVA_HOME=/usr/lib/jvm/java-1.8.0					# Only for RHEL
+	export JAVA_HOME=/usr/lib64/jvm/java-1.8.0					# Only for SLES
+	export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x				# Only for Ubuntu
+	export JAVA_TOOL_OPTIONS='-Xmx2048M'
+	export PATH=$JAVA_HOME/bin:$PATH
+	```
+
+* Set environment variables only for IBM SDK:
+	```bash
+	export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm					# Only for RHEL
+    export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm					# Only for SLES
     export JVM_DIR=$JAVA_HOME/jre/lib/s390x/default
     export JAVA_TEST_LDFLAGS="-L$JVM_DIR -R$JVM_DIR -Wl,-ljvm -ldl"
     export JAVA_JVM_LIBRARY=$JAVA_HOME/jre/lib/s390x/default/libjvm.so
+    export PATH=$JAVA_HOME/bin:$PATH
     ```  
 
 ##### 1.2) Download source code and apply patch as given below
@@ -102,11 +101,44 @@ _**General Notes:**_
 cd /<source_root>/
 git clone https://github.com/apache/mesos
 cd mesos/
-git checkout 1.5.0
+git checkout 1.7.0
+```
+Bundling gRPC 1.11.0
+```bash
+cd /<source_root/mesos/3rdparty/
+git clone -b v1.11.0 https://github.com/grpc/grpc.git grpc-1.11.0
+cd grpc-1.11.0/
+git submodule update --init third_party/cares
+cd ../
+tar zcvf grpc-1.11.0.tar.gz --exclude .git grpc-1.11.0
+rm -rf grpc-1.11.0
+```
+Modify `/<source_root>/mesos/3rdparty/versions.am`:
+```diff
+@@ -26,7 +26,7 @@
+ GLOG_VERSION = 0.3.3
+ GOOGLETEST_VERSION = 1.8.0
+ GPERFTOOLS_VERSION = 2.5
+-GRPC_VERSION = 1.10.0
++GRPC_VERSION = 1.11.0
+ HTTP_PARSER_VERSION = 2.6.2
+ JEMALLOC_VERSION = 5.0.1
+ LEVELDB_VERSION = 1.19
+```
+Modify `/<source_root>/mesos/src/python/native_common/ext_modules.py.in`:
+```diff
+@@ -126,7 +126,7 @@
+
+
+     # We link different grpc library variants based on whether SSL is enabled.
+-    grpc = os.path.join('3rdparty', 'grpc-1.10.0')
++    grpc = os.path.join('3rdparty', 'grpc-1.11.0')
+     grpc_variant = '_unsecure' if '@ENABLE_SSL_TRUE@' == '#' else ''
+     libgrpcpp = os.path.join(abs_top_builddir, grpc, 'libs', 'opt', 'libgrpc++%s.a' % grpc_variant)
+     libgrpc = os.path.join(abs_top_builddir, grpc, 'libs', 'opt', 'libgrpc%s.a' % grpc_variant)
 ```
 
 Append the following lines to file `/<source_root>/mesos/3rdparty/protobuf-3.5.0.patch`:
-
 ```diff
 diff --git a/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h b/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
 index 0b0b06c..075c406 100644
@@ -143,13 +175,14 @@ sudo make install
 
 _**NOTE:** In case of Java out of Memory issue while building, do the following modification to file `/<source_root>/mesos/src/java/mesos.pom.in` and run make command again._
 ```diff
-@@ -131,6 +131,7 @@
+@@ -84,6 +84,7 @@
        <plugin>
          <artifactId>maven-javadoc-plugin</artifactId>
          <configuration>
 +          <maxmemory>512m</maxmemory>
            <sourcepath>@abs_top_srcdir@/src/java/src:@abs_top_builddir@/src/java/generated</sourcepath>
            <subpackages>org.apache.mesos</subpackages>
+         </configuration>
 ```
 
 ## Step 2: Testing (Optional)
@@ -158,7 +191,7 @@ _Test cases need to be executed as root user._
 
 ##### 2.1)  Steps to prepare images required for Apache Mesos test cases
 
-Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-expect, mesosphere/inky, mesosphere/test-executor, tnachen/test-executor, haosdent/https-server, zhq527725/https-server, and zhq527725/whiteout. Dockerfiles for each of these images is given below. Make sure all the images are present on your machine before you start testing.
+Test cases of Apache Mesos uses the following images: `alpine`, `mesosphere/alpine-expect`, `mesosphere/inky`, `mesosphere/test-executor`, `tnachen/test-executor`, `haosdent/https-server`, `zhq527725/https-server`, and `zhq527725/whiteout`. Dockerfiles for each of these images is given below. Make sure all the images are present on your machine before you start testing.
 
 * Dockerfile for image **mesosphere/alpine-expect**
     ```Dockerfile
@@ -254,7 +287,7 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
     docker pull s390x/hello-world
     docker tag s390x/hello-world hello-world
     docker save hello-world >> /opt/docker/images/hello-world.tar
-    # Save the mesosphere/inky image created in previous step
+	# Save the mesosphere/inky image created in previous step
     mkdir -p /opt/docker/images/mesosphere
     docker save mesosphere/inky >> /opt/docker/images/mesosphere/inky.tar
     mkdir -p /opt/docker/images/haosdent/
@@ -268,91 +301,72 @@ Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-
 
 * Modify `/<source_root>/mesos/src/slave/flags.cpp`
     ```diff
-    @@ -205,7 +205,7 @@ mesos::internal::slave::Flags::Flags()
-         "or a local path (i.e: `/tmp/docker/images`) in which Docker image\n"
-         "archives (result of `docker save`) are stored. Note that this option\n"
-         "won't change the default registry server for Docker containerizer.",
-    -      "https://registry-1.docker.io");
-    +      "/opt/docker/images");
+	@@ -208,7 +208,7 @@
+       	"path (e.g., `/tmp/docker/images`), or as an HDFS URI (*experimental*)\n"
+       	"(e.g., `hdfs://localhost:8020/archives/`). Note that this option won't\n"
+       	"change the default registry server for Docker containerizer.",
+	-  	"https://registry-1.docker.io");
+	+  	"/opt/docker/images");
 
-     add(&Flags::docker_store_dir,
-         "docker_store_dir",
-
+   	   add(&Flags::docker_store_dir,
+   	    	"docker_store_dir",
     ```
 * Modify `/<source_root>/mesos/src/tests/containerizer/provisioner_docker_tests.cpp`
     ```diff
-    @@ -920,7 +920,7 @@ TEST_F(ProvisionerDockerTest, ROOT_INTERNET_CURL_ImageDigest)
-
-     Image image;
-     image.set_type(Image::DOCKER);
-    -  image.mutable_docker()->set_name("library/alpine@" + digest);
-    +  image.mutable_docker()->set_name("debian" + digest);
-
-     ContainerInfo* container = task.mutable_container();
-     container->set_type(ContainerInfo::MESOS);
+	@@ -1083,7 +1083,7 @@
+	
+	   Image image;
+	   image.set_type(Image::DOCKER);
+	-  image.mutable_docker()->set_name("library/alpine@" + digest);
+	+  image.mutable_docker()->set_name("debian" + digest);
+	
+	   ContainerInfo* container = task.mutable_container();
+	   container->set_type(ContainerInfo::MESOS);
     ```
 * Modify `/<source_root>/mesos/src/tests/containerizer/runtime_isolator_tests.cpp`
     ```diff
-    @@ -411,7 +411,7 @@ TEST_F(DockerRuntimeIsolatorTest, ROOT_INTERNET_CURL_NestedSimpleCommand)
-          v1::createCommandInfo("/bin/ls", {"ls", "-al", "/"}));
-
-      taskInfo.mutable_container()->CopyFrom(
-    -      v1::createContainerInfo("library/alpine"));
-    +      v1::createContainerInfo("debian"));
-
-      Future<Event::Update> updateStarting;
-      Future<Event::Update> updateRunning;
+	@@ -411,7 +411,7 @@
+	       v1::createCommandInfo("/bin/ls", {"ls", "-al", "/"}));
+	
+	   taskInfo.mutable_container()->CopyFrom(
+	-      v1::createContainerInfo("library/alpine"));
+	+      v1::createContainerInfo("debian"));
+	
+	   Future<Event::Update> updateStarting;
+	   Future<Event::Update> updateRunning;
     ```
 * Modify `/<source_root>/mesos/src/tests/health_check_tests.cpp`
     ```diff
-    @@ -1686,7 +1686,7 @@ TEST_F(HealthCheckTest, ROOT_INTERNET_CURL_HealthyTaskViaHTTPWithContainerImage)
-
-       // Use Netcat to launch a HTTP server.
-       const string command = strings::format(
-    -      "nc -lk -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
-    +      "nc -ll -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
-           testPort).get();
-
-       TaskInfo task = createTask(offers.get()[0], command);
-    @@ -1879,7 +1879,7 @@ TEST_F(HealthCheckTest, ROOT_INTERNET_CURL_HealthyTaskViaTCPWithContainerImage)
-
-       // Use Netcat to launch a HTTP server.
-       const string command = strings::format(
-    -      "nc -lk -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
-    +      "nc -ll -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
-           testPort).get();
-
-       TaskInfo task = createTask(offers.get()[0], command);
-    @@ -2290,7 +2290,7 @@ TEST_P_TEMP_DISABLED_ON_WINDOWS(
-       // Use Netcat to launch a HTTP server.
-       TaskInfo task = createTask(
-           offers.get()[0],
-    -      "nc -lk -p 80 -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"");
-    +      "nc -ll -p 80 -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"");
-
-       // TODO(tnachen): Use local image to test if possible.
-       ContainerInfo containerInfo;
-    @@ -2544,7 +2544,7 @@ TEST_P_TEMP_DISABLED_ON_WINDOWS(
-       // Use Netcat to launch a HTTP server.
-       TaskInfo task = createTask(
-           offers.get()[0],
-    -      "nc -lk -p 80 -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"");
-    +      "nc -ll -p 80 -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"");
-
-       // TODO(tnachen): Use local image to test if possible.
-       ContainerInfo containerInfo;
+	@@ -1393,7 +1393,7 @@
+	
+ 	  // Use Netcat to launch a HTTP server.
+ 	  const string command = strings::format(
+	-      "nc -lk -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+	+      "nc -ll -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+	       testPort).get();
+	
+	   TaskInfo task = createTask(offers.get()[0], command);
+	@@ -1586,7 +1586,7 @@
+	
+	   // Use Netcat to launch a HTTP server.
+	   const string command = strings::format(
+	-      "nc -lk -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+	+      "nc -ll -p %u -e echo -e \"HTTP/1.1 200 OK\r\nContent-Length: 0\r\n\"",
+	       testPort).get();
+	
+	   TaskInfo task = createTask(offers.get()[0], command);
     ```
 * Modify `/<source_root>/mesos/src/tests/containerizer/docker_containerizer_tests.cpp`
     ```diff
-    @@ -4049,7 +4049,7 @@ TEST_F(DockerContainerizerTest, ROOT_DOCKER_NoTransitionFromKillingToRunning)
-       // Launch a HTTP server until SIGTERM is received, then sleep for
-       // 15 seconds to let the health check fail.
-       const string command = strings::format(
-    -      "trap \"sleep 15\" SIGTERM && nc -lk -p %u -e echo",
-    +      "trap \"sleep 15\" SIGTERM && nc -ll -p %u -e echo",
-           testPort).get();
-
-       TaskInfo task = createTask(offers->front(), command);
+	@@ -3961,7 +3961,7 @@
+	   // Launch a HTTP server until SIGTERM is received, then sleep for
+	   // 15 seconds to let the health check fail.
+	   const string command = strings::format(
+	-      "trap \"sleep 15\" SIGTERM && nc -lk -p %u -e echo",
+	+      "trap \"sleep 15\" SIGTERM && nc -ll -p %u -e echo",
+	       testPort).get();
+	 #endif // __WINDOWS__
+	
     ```
 
 ##### 2.3) Run test cases
@@ -372,31 +386,15 @@ cd /<source_root>/mesos/build
 
 _2. If the docker containers on your machine takes longer time to release the resources after exiting, there are chances of following 2 test case failures: ```DockerContainerizerTest.ROOT_DOCKER_NC_PortMapping, DockerTest.ROOT_DOCKER_CheckPortResource```_
 
-_3. In case of the following test case failures: ```CgroupsAnyHierarchyWithCpuMemoryTest.ROOT_CGROUPS_Listen, CgroupsAnyHierarchyMemoryPressureTest.ROOT_IncreaseRSS``` execute ```swapoff -a``` command on your machine._
+_3. In case of the following test case failures: ```CgroupsAnyHierarchyWithCpuMemoryTest.ROOT_CGROUPS_Listen```, execute ```swapoff -a``` command on your machine._
 
-_4. If many test case failures related to ```LinuxFilesystemIsolatorTest``` occurs, there will be folders with patterns like ```dRmDeG```, ```p2Bc9U```, ```mesos-ALxExf``` accumulated in ```/tmp``` folder. Please delete such folders and execute the failed test cases individually._
-
-_5. If you find test case failure related to slave showing following error message, this could be because of slow response of docker, try to restart docker service and try executing these test case individually._
-```bash
-    Value of: (response).get().status
-    Actual: "503 Service Unavailable"
-    Expected: OK().status
-    Which is: "200 OK"
-    Agent has not finished recovery
-```
-
-_6. Make sure ```/etc/hosts``` file have entry with following details:
+_4. Make sure ```/etc/hosts``` file have entry with following details:
 ```<ipaddress> <Fully Qualified Domain Name> <hostname>```_
 
-_7.```ContainerizerTest.ROOT_CGROUPS_BalloonFramework``` test case fails if 5432 port is already in use. Port can be changed in file ```/<source_root>/mesos/src/tests/balloon_framework_test.sh```_
+_5.```ContainerizerTest.ROOT_CGROUPS_BalloonFramework``` test case fails if 5432 port is already in use. Port can be changed in file ```/<source_root>/mesos/src/tests/balloon_framework_test.sh```_
 
-_8. There are chances that ```CgroupsAnyHierarchyMemoryPressureTest.ROOT_IncreaseRSS``` test case might fail.
-https://issues.apache.org/jira/browse/MESOS-3160_
-
-_9. There are chances that ```FaultToleranceTest.FrameworkReregister``` test case might fail. Use patch from
-https://issues.apache.org/jira/browse/MESOS-7029_
-
-_10. Test case ```bool/UserContainerLoggerTest.ROOT_LOGROTATE_RotateWithSwitchUserTrueOrFalse/0``` might failed.  This is a known issue: https://issues.apache.org/jira/browse/MESOS-6823_
+_6. Test cases ```CniIsolatorTest.ROOT_*```, ```CniIsolatorPortMapperTest.ROOT_IPTABLES_NC_PortMapper```, ```NetworkParam/DefaultExecutorCniTest.ROOT_VerifyContainerIP``` and ```DefaultContainerDNSInfo/DefaultContainerDNSCniTest.ROOT_VerifyDefaultDNS```
+has been known to fail in SLES for both s390x and x86. [https://issues.apache.org/jira/browse/MESOS-8364](https://issues.apache.org/jira/browse/MESOS-8364)_
 
 ## Step 3: Run Apache Mesos
 ##### 3.1) Start master
