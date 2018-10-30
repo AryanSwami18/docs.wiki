@@ -84,29 +84,13 @@ _**General Notes:**_
       * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
  
   * Ubuntu (16.04, 18.04)
-
-    * With IBM SDK: 
-
-        ```shell
-        sudo apt-get update  
-        sudo apt-get install -y wget tar
-        ```
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).  
-  
+ 
     * With OpenJDK:
 
         ```shell  
         sudo apt-get update
         sudo apt-get install -y wget openjdk-8-jdk
         ```
-    * With AdoptOpenJDK 9: 
-
-        ```shell  
-        sudo apt-get update
-        sudo apt-get install -y wget tar
-        ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
-
 #### 1.2) Set Environment Variables
       
   ```shell  
