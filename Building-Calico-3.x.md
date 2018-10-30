@@ -1,6 +1,6 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v3.2.1](https://docs.projectcalico.org/v3.2/releases/) on Linux on IBM Z  for following distributions:
+The instructions specify the steps to build `Calico` version [v3.2.3](https://docs.projectcalico.org/v3.2/releases/) on Linux on IBM Z  for following distributions:
 
 *    RHEL (7.3, 7.4, 7.5)
 *    SLES (12 SP3, 15)
@@ -17,6 +17,7 @@ _**General Notes:**_
 
 * _While running build or tests, errors like `Error: No such container: calico-etcd-ssl   Makefile:369: recipe for target 'stop-etcd' failed   make[1]: [stop-etcd] Error 1 (ignored)` might be seen and can be simply ignored. These are some extra checks for checking previously running containers and tries to stop and remove them in case they are already running._
 
+* _Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix._
 
 ### Building Calico
 ### 1. Install the system dependencies
@@ -40,8 +41,6 @@ _**General Notes:**_
   ```
   * Docker -- Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
   
-_**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
-
 ### 2. Install `Go` and  `etcd` as prerequisites
 #### 2.1 Install `Go 1.10.1`
   ```shell
@@ -71,7 +70,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   cd etcd
   git checkout v3.3.7
   ```
-  Set ``GOPATH`` and ``ETCD_DATA_DIR``:
+  Set ``GOPATH`` and ``ETCD_DATA_DIR``
   ```shell
   cd /<source_root>/
   export GOPATH=/<source_root>/
@@ -109,7 +108,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ```bash
   git clone https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
   cd $GOPATH/src/github.com/projectcalico/calicoctl
-  git checkout v3.2.1
+  git checkout v3.2.3
   ```
 
 * Build the `calicoctl` binary and `calico/ctl` image
@@ -126,7 +125,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   git checkout v0.3.2
   ```
   
-* Create `Dockerfile-s390x` with following content
+* Create `Dockerfile-s390x` with following content.
   ```bash
   FROM s390x/alpine:3.8
   MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
@@ -137,7 +136,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   WORKDIR /code
   ```
   
-* Modify `build.sh` as follows
+* Modify `build.sh` as follows.
    ```diff
    @@ -14,6 +14,10 @@ if [ $ARCH = ppc64le ]; then
         ARCHTAG=-ppc64le
@@ -168,23 +167,23 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ```bash
   git clone https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
   cd $GOPATH/src/github.com/projectcalico/typha
-  git checkout v3.2.1
+  git checkout v3.2.3
   ```
 
-* Modify `Makefile` as follows
+* Modify `Makefile` as follows.
    ```diff
-   @@ -217,7 +217,7 @@ $(CONTAINER_NAME): bin/calico-typha-$(ARCH) register
+   @@ -251,7 +251,7 @@ $(BUILD_IMAGE): bin/calico-typha-$(ARCH) register
            rm -rf docker-image/bin
            mkdir -p docker-image/bin
            cp bin/calico-typha-$(ARCH) docker-image/bin/
-   -       docker build --pull -t $(CONTAINER_NAME):latest-$(ARCH) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --file ./docker-image/Dockerfile.$(ARCH) docker-image
-   +       docker build -t $(CONTAINER_NAME):latest-$(ARCH) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --file ./docker-image/Dockerfile.$(ARCH) docker-image
+   -       docker build --pull -t $(BUILD_IMAGE):latest-$(ARCH) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --file ./docker-image/Dockerfile.$(ARCH) docker-image
+   +       docker build  -t $(BUILD_IMAGE):latest-$(ARCH) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --file ./docker-image/Dockerfile.$(ARCH) docker-image
     ifeq ($(ARCH),amd64)
-           docker tag $(CONTAINER_NAME):latest-$(ARCH) $(CONTAINER_NAME):latest
+           docker tag $(BUILD_IMAGE):latest-$(ARCH) $(BUILD_IMAGE):latest
     endif
    ```
 
-* Modify `docker-image/Dockerfile.s390x` as follows
+* Modify `docker-image/Dockerfile.s390x` as follows.
    ```diff
    @@ -1,7 +1,7 @@
     ARG QEMU_IMAGE=calico/go-build:latest
@@ -262,33 +261,33 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ```shell
   git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
   cd $GOPATH/src/github.com/projectcalico/felix
-  git checkout v3.2.1
+  git checkout v3.2.3
   ```
 
-* Modify `Makefile` as follows
+* Modify `Makefile` as follows.
 
   ```diff
-  @@ -114,7 +114,7 @@ GO_BUILD_VER?=v0.17
+  @@ -143,7 +143,7 @@ GO_BUILD_VER?=v0.17
    CALICO_BUILD=calico/go-build:$(GO_BUILD_VER)
    ETCD_VERSION?=v3.3.7
    K8S_VERSION?=v1.10.4
   -PROTOC_VER?=v0.1
   +PROTOC_VER?=latest
    PROTOC_CONTAINER ?=calico/protoc:$(PROTOC_VER)-$(BUILDARCH)
-  
+
    FV_ETCDIMAGE?=quay.io/coreos/etcd:$(ETCD_VERSION)-$(BUILDARCH)
-  @@ -306,7 +306,7 @@ calico/felix-$(ARCH): bin/calico-felix-$(ARCH) register
+  @@ -335,7 +335,7 @@ $(BUILD_IMAGE)-$(ARCH): bin/calico-felix-$(ARCH) register
           rm -rf docker-image/bin
           mkdir -p docker-image/bin
           cp bin/calico-felix-$(ARCH) docker-image/bin/
-  -       docker build --pull -t calico/felix:latest-$(ARCH) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --file ./docker-image/Dockerfile.$(ARCH) docker-image
-  +       docker build -t calico/felix:latest-$(ARCH) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --file ./docker-image/Dockerfile.$(ARCH) docker-image
+  -       docker build --pull -t $(BUILD_IMAGE):latest-$(ARCH) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --file ./docker-image/Dockerfile.$(ARCH) docker-image
+  +       docker build  -t $(BUILD_IMAGE):latest-$(ARCH) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --file ./docker-image/Dockerfile.$(ARCH) docker-image
    ifeq ($(ARCH),amd64)
-          docker tag calico/felix:latest-$(ARCH) calico/felix:latest
+          docker tag $(BUILD_IMAGE):latest-$(ARCH) $(BUILD_IMAGE):latest
    endif
   ```    
 
-* Modify `docker-image/Dockerfile.s390x` as follows
+* Modify `docker-image/Dockerfile.s390x` as follows.
   ```diff
   @@ -1,7 +1,7 @@
    ARG QEMU_IMAGE=calico/go-build:latest
@@ -350,7 +349,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   sudo mkdir -p /opt/cni/bin
   git clone https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
   cd $GOPATH/src/github.com/projectcalico/cni-plugin
-  git checkout v3.2.1
+  git checkout v3.2.3
   ```
 
 * Build binaries and image
@@ -358,7 +357,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ARCH=s390x make image
   sudo cp bin/s390x/* /opt/cni/bin
   docker tag calico/cni:latest-s390x calico/cni:latest
-  docker tag calico/cni:latest quay.io/calico/cni-s390x:v3.2.1
+  docker tag calico/cni:latest quay.io/calico/cni-s390x:v3.2.3
   ```
 
 #### 3.7 Build image `calico/node`
@@ -366,19 +365,19 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   ```shell
   git clone https://github.com/projectcalico/node $GOPATH/src/github.com/projectcalico/node
   cd $GOPATH/src/github.com/projectcalico/node
-  git checkout v3.2.1
+  git checkout v3.2.3
   ```
 
 * Modify `Makefile` as follows
   ```diff
-  @@ -78,13 +78,13 @@ CALICO_BUILD?=calico/go-build:$(GO_BUILD_VER)
+  @@ -93,13 +93,13 @@ DOCKER_CONFIG ?= $(HOME)/.docker/config.json
    CALICO_GIT_VER := $(shell git describe --tags --dirty --always)
-  
+
    # Versions and location of dependencies used in the build.
   -BIRD_VER?=v0.3.2-13-g17d14e60
   +BIRD_VER?=v0.3.2
    BIRD_IMAGE ?= calico/bird:$(BIRD_VER)-$(ARCH)
-  
+
    # Versions and locations of dependencies used in tests.
   -CALICOCTL_VER?=master
   -CNI_VER?=master
@@ -389,25 +388,25 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    TEST_CONTAINER_NAME_VER?=latest
    CTL_CONTAINER_NAME?=calico/ctl:$(CALICOCTL_VER)-$(ARCH)
    RR_CONTAINER_NAME ?= calico/routereflector:$(RR_VER)
-  @@ -93,7 +93,7 @@ ETCD_VERSION?=v3.3.7
+  @@ -108,7 +108,7 @@ ETCD_VERSION?=v3.3.7
    # If building on amd64 omit the arch in the container name.  Fixme!
    ETCD_IMAGE?=quay.io/coreos/etcd:$(ETCD_VERSION)
    ifneq ($(BUILDARCH),amd64)
   -        ETCD_IMAGE=$(ETCD_IMAGE)-$(ARCH)
-  +       ETCD_IMAGE=quay.io/coreos/etcd:v3.3.7-$(ARCH)
+  +        ETCD_IMAGE=quay.io/coreos/etcd:v3.3.7-$(ARCH)
    endif
-  
+
    K8S_VERSION?=v1.10.4
-  @@ -221,7 +221,7 @@ $(NODE_CONTAINER_CREATED): register ./Dockerfile.$(ARCH) $(NODE_CONTAINER_FILES)
+  @@ -235,7 +235,7 @@ $(NODE_CONTAINER_CREATED): register ./Dockerfile.$(ARCH) $(NODE_CONTAINER_FILES)
           docker run --rm -v $(CURDIR)/dist/bin:/go/bin:rw $(CALICO_BUILD) /bin/sh -c "\
             echo; echo calico-node-$(ARCH) -v;         /go/bin/calico-node-$(ARCH) -v; \
           "
   -       docker build --pull -t $(BUILD_IMAGE):latest-$(ARCH) . --build-arg BIRD_IMAGE=$(BIRD_IMAGE) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --build-arg ver=$(CALICO_GIT_VER) -f ./Dockerfile.$(ARCH)
-  +       docker build -t $(BUILD_IMAGE):latest-$(ARCH) . --build-arg BIRD_IMAGE=$(BIRD_IMAGE) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --build-arg ver=$(CALICO_GIT_VER) -f ./Dockerfile.$(ARCH)
-   ifeq ($(ARCH),amd64)
-          docker tag $(BUILD_IMAGE):latest-$(ARCH) $(BUILD_IMAGE):latest
-   endif
-  @@ -348,7 +348,6 @@ stop-k8s-apiserver:
+  +       docker build  -t $(BUILD_IMAGE):latest-$(ARCH) . --build-arg BIRD_IMAGE=$(BIRD_IMAGE) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --build-arg ver=$(CALICO_GIT_VER) -f ./Dockerfile.$(ARCH)
+          touch $@
+
+   # ensure we have a real imagetag
+  @@ -377,7 +377,6 @@ stop-k8s-apiserver:
    # variables.  These are used for the STs.
    dist/calicoctl:
           -docker rm -f calicoctl
@@ -415,21 +414,21 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
           docker create --name calicoctl $(CTL_CONTAINER_NAME)
           docker cp calicoctl:calicoctl dist/calicoctl && \
             test -e dist/calicoctl && \
-  @@ -357,7 +356,6 @@ dist/calicoctl:
-  
+  @@ -386,7 +385,6 @@ dist/calicoctl:
+
    dist/calico-cni-plugin dist/calico-ipam-plugin:
           -docker rm -f calico-cni
   -       docker pull calico/cni:$(CNI_VER)
           docker create --name calico-cni calico/cni:$(CNI_VER)
           docker cp calico-cni:/opt/cni/bin/calico dist/calico-cni-plugin && \
             test -e dist/calico-cni-plugin && \
-  @@ -373,7 +371,6 @@ busybox.tar:
+  @@ -402,7 +400,6 @@ busybox.tar:
           docker save --output busybox.tar $(ARCH)/busybox:latest
-  
+
    routereflector.tar:
   -       -docker pull $(RR_CONTAINER_NAME)
           docker save --output routereflector.tar $(RR_CONTAINER_NAME)
-  
+
    workload.tar:
   ```
 
@@ -460,8 +459,8 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   mkdir -p dist
   cp $GOPATH/src/github.com/projectcalico/bird/dist/s390x/* $GOPATH/src/github.com/projectcalico/node/filesystem/bin
   cp $GOPATH/src/github.com/projectcalico/felix/bin/calico-felix-s390x $GOPATH/src/github.com/projectcalico/node/filesystem/bin/calico-felix
-  ARCH=s390x make calico/node
   cp $GOPATH/src/github.com/projectcalico/calicoctl/bin/calicoctl-linux-s390x $GOPATH/src/github.com/projectcalico/node/dist/calicoctl
+  ARCH=s390x make calico/node
   ```
 
 #### 3.8 Start `calico/node`
@@ -474,21 +473,21 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 
 * Tag image `calico/node` to `quay.io/calico/node`
   ```shell
-  docker tag calico/node:latest-s390x quay.io/calico/node-s390x:v3.2.1
+  docker tag calico/node:latest-s390x quay.io/calico/node-s390x:v3.2.3
   docker tag calico/node:latest-s390x calico/node
   ```
 
 * Start `calico/node`
   ```shell
   cd  $GOPATH/src/github.com/projectcalico/node
-  sudo ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node-s390x:v3.2.1
+  sudo ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node-s390x:v3.2.3
   ```
 
 Check the output and confirm  that `calico/node` is  successfully started.
 
 ### 4. Calico testcases (Optional)
 
-* Build `etcd`
+#### 4.1 Build `etcd`
 
   ```
   cd $GOPATH/src/github.com/projectcalico/
@@ -524,7 +523,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   docker tag quay.io/coreos/etcd:latest quay.io/coreos/etcd:v3.3.7-s390x
   ```
 
-* Build `Confd` Image
+#### 4.2 Build `Confd` Image
     ```
 	git clone https://github.com/projectcalico/confd $GOPATH/src/github.com/projectcalico/confd-v3.1.3
 	cd $GOPATH/src/github.com/projectcalico/confd-v3.1.3
@@ -547,7 +546,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
 	docker tag calico/confd-s390x:latest calico/confd:v3.1.1-s390x
     ```
 
-* Build `calico/routereflector`
+#### 4.3 Build `calico/routereflector`
 
   ```shell
   git clone https://github.com/projectcalico/routereflector.git $GOPATH/src/github.com/projectcalico/routereflector
@@ -585,7 +584,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   docker tag calico/routereflector:latest-s390x calico/routereflector:latest
   ```
   
-* Build `calico/dind`
+#### 4.4 Build `calico/dind`
 
   ```
   git clone https://github.com/projectcalico/dind $GOPATH/src/github.com/projectcalico/dind
@@ -597,7 +596,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   docker build -t calico/dind -f Dockerfile-s390x .
   ```
   
-* Build `calico/test`
+#### 4.5 Build `calico/test`
 
   ```
   cd $GOPATH/src/github.com/projectcalico/node/calico_test/
@@ -630,7 +629,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   WORKDIR /code/
   ``` 
 
-* Run the test cases
+#### 4.6 Run the test cases
 
   ```shell
   cd $GOPATH/src/github.com/projectcalico/node/workload
@@ -664,32 +663,67 @@ Check the output and confirm  that `calico/node` is  successfully started.
   cd $GOPATH/src/github.com/projectcalico/node
   ARCH=s390x make st
   ```
-  Expected output for successful test case results:
+  
+* Verify that following docker images with respective tags are created:
+  ```
+  REPOSITORY                  TAG
+  calico/test                 latest-s390x 
+  workload                    latest
+  calico/dind                 latest 
+  calico/routereflector       latest
+  calico/routereflector       latest-s390x
+  calico/confd-s390x          latest
+  calico/confd                v3.1.1-s390x
+  quay.io/coreos/etcd         latest
+  quay.io/coreos/etcd         v3.3.7
+  quay.io/coreos/etcd         v3.3.7-s390x
+  calico/node                 latest
+  calico/node                 latest-s390x
+  quay.io/calico/node-s390x   v3.2.3
+  calico/cni                  latest
+  calico/cni                  latest-s390x
+  quay.io/calico/cni-s390x    v3.2.3
+  calico/felix                latest-s390x
+  calico/protoc-s390x         latest
+  calico/protoc               latest-s390x
+  calico/typha                latest-s390x
+  calico/bird                 latest
+  calico/bird                 v0.3.2-s390x
+  birdbuild-s390x             latest
+  calico/ctl                  latest-s390x
+  calico/go-build-s390x       latest
+  calico/go-build             latest
+  calico/go-build             latest-s390x
+  calico/go-build             v0.17
+  ```
+  
+ 
+* Expected output for successful test case results:
   ```
   XML: /code/nosetests.xml
-  [success] 6.70% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_nets_2: 296.7486s
-  [success] 6.47% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_sets: 286.6304s
-  [success] 5.85% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_0: 259.0550s
+  [success] 5.82% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_1: 179.8591s
+  [success] 5.64% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_0: 174.4566s
+  [success] 4.18% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_sets: 129.4146s
   .
   .
   .
-  [success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.5964s
-  [success] 0.01% tests.st.calicoctl.test_node_checksystem.TestNodeCheckSystem.test_node_checksystem: 0.5837s
-  [success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.5371s
+  [success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.3949s
+  [success] 0.01% tests.st.calicoctl.test_node_checksystem.TestNodeCheckSystem.test_node_checksystem: 0.3655s
+  [success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.3535s
   ----------------------------------------------------------------------
   Ran 93 tests in 4653.026s
   OK (SKIP=9)
   make stop-etcd
-  make[1]: Entering directory '/src/github.com/projectcalico/node'
   "Build dependency versions"
   BIRD_VER              = v0.3.2    
   "Test dependency versions"
   CNI_VER               = latest    
   RR_VER                = latest    
   "Calico git version"
-  CALICO_GIT_VER        = v3.2.1-dirty
+  CALICO_GIT_VER        = v3.2.3-dirty
+  make[1]: Entering directory `/src/github.com/projectcalico/node'
   calico-etcd
-  make[1]: Leaving directory '/src/github.com/projectcalico/node'
+  make[1]: Leaving directory `/src/github.com/projectcalico/node'
   ```
   _**Note:**_ If `test_felix_gateway` tests fail for Rhel(7.3, 7.4, 7.5), this might be due to `firewalld` service being active. Stop the same, restart docker and then rerun the tests.
 
