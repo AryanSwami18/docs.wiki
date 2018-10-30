@@ -2,9 +2,9 @@
 
 [Marathon](https://mesosphere.github.io/marathon) is a container orchestration platform for Mesos and DC/OS.
 
-The instructions provided below specify the steps to build Marathon version 1.6.352 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Marathon version 1.7.50 on Linux on IBM Z for the following distributions:
 *	RHEL (7.3, 7.4, 7.5)
-*	SLES (12 SP2, 12 SP3)
+*	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
 
@@ -19,24 +19,20 @@ _**General Notes:**_
 
   * With IBM-SDK
     ```bash
-    sudo yum install git tar wget patch which
+    sudo yum install git tar wget java-1.8.0-ibm-devel patch which 
 	```
-
-    * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
-
+	
   * With OpenJDK
     ```bash
     sudo yum install git tar wget java-1.8.0-openjdk-devel patch which
     ```
 
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 
   * With IBM-SDK
     ```bash
-    sudo zypper install git wget tar patch which
+    sudo zypper install git wget tar java-1_8_0-ibm-devel patch which 
 	```
-
-    * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
   * With OpenJDK
     ```bash
@@ -49,8 +45,7 @@ _**General Notes:**_
     ```bash
     sudo apt-get install git tar wget patch
     ```
-
-    * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+    * To install IBM Java 8, download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
   * With OpenJDK
     ```bash
@@ -60,6 +55,7 @@ _**General Notes:**_
 #### 1.2) Set environment variables:
 ```bash
 export JAVA_HOME=<path to java>
+export JAVA_TOOL_OPTIONS='-Xmx2048M'
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
@@ -73,7 +69,7 @@ export PATH=$PWD/sbt/bin:$PATH
 
 #### 1.4) Install Apache Mesos
 
-Apache Mesos v1.5.0 installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos).  Be sure to use the latest IBM Java 8 from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/).
+Apache Mesos v1.7.0 installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos). 
 
 ## Step 2: Build Marathon
 
@@ -82,27 +78,24 @@ Apache Mesos v1.5.0 installation instructions can be found from [here](https://g
 cd /<source_root>/
 git clone https://github.com/mesosphere/marathon.git
 cd marathon
-git checkout v1.6.352
-sed -i -e 's/1.1.0/1.1.1/g' project/build.properties # Due to https://github.com/sbt/sbt/issues/3894
-sed -i -e 's/2.12.4/2.12.6/g' build.sbt # for OpenJDK only
+git checkout v1.7.50
+sed -i -e 's/1.1.0/1.1.1/g' project/build.properties		# Due to https://github.com/sbt/sbt/issues/3894
+sed -i -e 's/2.12.4/2.12.6/g' build.sbt				# Only for OpenJDK
 sbt stage
 ```
 Launcher script and libs will be available at `/<source_root>/marathon/target/universal/stage`.
+
 _**NOTE:** If build fails with error `Cannot allocate memory` or `Failed to allocate default memory space` set the below sbt parameter and build again._
 ```bash
 export SBT_OPTS="-Xmx2g"
 ```
-
-Alternatively, you can use the **binaries for Marathon** available [here](https://github.com/mesosphere/marathon/releases/download/v1.6.352/marathon-1.6.352-044939181.tgz). Please note that we have not fully verified this binary.     
-Starting of Marathon server as mentioned in Step 3 below is the only verification performed on the binary.  
-
 
 #### 2.2) Package Marathon into a tarball (optional)
 
 ```bash
 sbt universal:packageZipTarball
 ```
-The packaged Marathon tarball will be available at `/<source_root>/marathon/target/universal/marathon-1.6.352.tgz`.  
+The packaged Marathon tarball will be available at `/<source_root>/marathon/target/universal/marathon-1.7.50.tgz`.  
 
 
 ## Step 3: Start Marathon
@@ -119,7 +112,7 @@ sudo env PATH=$PATH ./bin/zkServer.sh start
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
 mesos-local
 cd /<source_root>/marathon
-sbt 'run --master localhost:5050 --zk zk://localhost:2181/marathon'
+sbt 'run --master <ip_address>:5050 --zk zk://<ip_address>:2181/marathon'
 ```
 
 #### 3.3) Open ```http://<ip_address>:8080``` in your browser to access Web UI.
