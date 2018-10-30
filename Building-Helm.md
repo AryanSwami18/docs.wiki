@@ -141,6 +141,9 @@ Tiller, the server portion of Helm, typically runs inside of your Kubernetes clu
 	 cd $GOPATH/src/k8s.io/helm
 	 make docker-build
 	 ```
+	 
+	 After execution of above steps, below images will be created:  
+     * gcr.io/kubernetes-helm/tiller:canary
  
 	 * Configure Tiller with cluster-admin access
 	 ```
