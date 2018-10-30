@@ -1,9 +1,9 @@
 # Building collectd exporter  
 
 The instructions provided below specify the steps to build [collectd exporter](https://github.com/prometheus/collectd_exporter) version 0.4.0 on Linux on IBM Z for the following distributions:
-*	RHEL (7.3, 7.4)   
-*	SLES (12 SP2, 12 SP3) 
-*	Ubuntu (16.04, 17.10, 18.04)  
+*	RHEL (7.3, 7.4, 7.5)   
+*	SLES (12 SP3, 15) 
+*	Ubuntu (16.04, 18.04)  
 
 
 _**General Notes:**_   
@@ -13,15 +13,15 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install dependencies 
-* RHEL (7.3, 7.4)   
+* RHEL (7.3, 7.4, 7.5)   
 
-        sudo yum install -y make cmake gcc wget tar git  
+        sudo yum install -y make cmake gcc wget tar git bzip2
 
-* SLES (12 SP2, 12 SP3)   
+* SLES (12 SP3, 15)   
         
-        sudo zypper install -y make cmake gcc gcc-c++ wget tar git    
+        sudo zypper install -y make cmake gcc gcc-c++ wget tar git bzip2
 
-* Ubuntu (16.04, 17.10, 18.04)   
+* Ubuntu (16.04, 18.04)   
 
         sudo apt-get install -y make cmake gcc g++ wget tar git  
 
@@ -92,9 +92,9 @@ _**General Notes:**_
       ```shell
       sudo yum install -y perl-devel libcurl-devel      
       cd /<source_root>/
-      wget http://collectd.org/files/collectd-5.5.1.tar.gz   
-      tar -xvf collectd-5.5.1.tar.gz  
-      cd collectd-5.5.1  
+      wget http://collectd.org/files/collectd-5.8.1.tar.bz2  
+      tar -xvf collectd-5.8.1.tar.bz2 
+      cd collectd-5.8.1  
       ./configure
       make  
       sudo make install  
@@ -104,9 +104,9 @@ _**General Notes:**_
       ```shell
       sudo zypper install -y perl libcurl-devel                
       cd /<source_root>/
-      wget http://collectd.org/files/collectd-5.5.1.tar.gz   
-      tar -xvf collectd-5.5.1.tar.gz  
-      cd collectd-5.5.1  
+      wget http://collectd.org/files/collectd-5.8.1.tar.bz2  
+      tar -xvf collectd-5.8.1.tar.bz2
+      cd collectd-5.8.1  
       ./configure
       make  
       sudo make install  
