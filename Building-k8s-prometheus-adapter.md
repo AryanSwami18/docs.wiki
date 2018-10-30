@@ -2,7 +2,7 @@
 
 # Building k8s-prometheus-adapter
 
-The instructions provided below specify the steps to build [k8s-prometheus-adapter](https://github.com/DirectXMan12/k8s-prometheus-adapter) version 0.2.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [k8s-prometheus-adapter](https://github.com/DirectXMan12/k8s-prometheus-adapter) version 0.2.2 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
 * SLES (12 SP3, 15)
@@ -56,7 +56,7 @@ _**General Notes:**_
    cd $GOPATH/src/github.com/directxman12
    git clone https://github.com/directxman12/k8s-prometheus-adapter.git
    cd k8s-prometheus-adapter
-   git checkout v0.2.1
+   git checkout v0.2.2
    ```
 * Build k8s-prometheus-adapter
    ```
@@ -91,7 +91,7 @@ _**General Notes:**_
   cd $GOPATH/src/github.com/directxman12/k8s-prometheus-adapter
   make docker-build ARCH=s390x
   ```
-  _**Note:** `make docker-build ARCH=s390x` will create `directxman12/k8s-prometheus-adapter-s390x:latest` which should be tagged `directxman12/k8s-prometheus-adapter:0.2.1`. The image is tagged 0.2.1 because it fails with a imagePullError issue with tag latest as it always tries to download from the repository instead of checking locally for the image._
+  _**Note:** `make docker-build ARCH=s390x` will create `directxman12/k8s-prometheus-adapter-s390x:latest` which should be tagged `directxman12/k8s-prometheus-adapter:0.2.2`. The image is tagged 0.2.2 because it fails with a imagePullError issue with tag latest as it always tries to download from the repository instead of checking locally for the image._
  
 
 * Create namespace custom-metrics to ensure the namespace we choose to install the custom metrics adapter in.
