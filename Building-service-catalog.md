@@ -165,6 +165,12 @@ Use the catalog chart to deploy the service-catalog into your cluster.
      ```
 
      _**Note:** The helm chart will launch service-catalog controller-manager and an etcd server in the same pod as the service-catalog API server._
+	 
+
+After execution of above steps, below images will be created:  
+* quay.io/kubernetes-service-catalog/service-catalog-s390x
+* gcr.io/google_containers/etcd-s390x
+* scbuildimage
 	
 #### References: 
 https://github.com/kubernetes-incubator/service-catalog/
