@@ -186,5 +186,10 @@ POD_NAME=$(kubectl get pods -n $POD_NAMESPACE -l app=ingress-nginx -o jsonpath={
 kubectl exec -it $POD_NAME -n $POD_NAMESPACE -- /nginx-ingress-controller --version
 ```
 
+After execution of above steps, below images will be created:  
+* quay.io/kubernetes-ingress-controller/e2e
+* gcr.io/google_containers/defaultbackend-s390x
+* quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x
+
 ### References:
   [NGINX Ingress Controller source code](https://github.com/kubernetes/ingress-nginx)
