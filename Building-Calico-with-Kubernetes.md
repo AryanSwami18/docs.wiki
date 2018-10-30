@@ -27,11 +27,11 @@ Instructions for building the basic Calico components, which includes `calicoctl
   sudo mkdir -p /opt/cni/bin
   git clone https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
   cd $GOPATH/src/github.com/projectcalico/cni-plugin
-  git checkout v3.2.1
+  git checkout v3.2.3
   ARCH=s390x make image
   sudo cp bin/s390x/* /opt/cni/bin
   docker tag calico/cni:latest-s390x calico/cni:latest
-  docker tag calico/cni:latest quay.io/calico/cni-s390x:v3.2.1
+  docker tag calico/cni:latest quay.io/calico/cni-s390x:v3.2.3
   ```
 
 #### 2.2. Build the Calico network policy controller
@@ -39,10 +39,10 @@ Instructions for building the basic Calico components, which includes `calicoctl
   ```bash
   git clone https://github.com/projectcalico/k8s-policy.git $GOPATH/src/github.com/projectcalico/k8s-policy
   cd $GOPATH/src/github.com/projectcalico/k8s-policy
-  git checkout v3.2.1
+  git checkout v3.2.3
   ARCH=s390x make image
-  docker tag calico/kube-controllers:latest-s390x quay.io/calico/kube-controllers-s390x:v3.2.1
-  docker tag calico/kube-controllers:latest-s390x quay.io/calico/kube-controllers:v3.2.1
+  docker tag calico/kube-controllers:latest-s390x quay.io/calico/kube-controllers-s390x:v3.2.3
+  docker tag calico/kube-controllers:latest-s390x quay.io/calico/kube-controllers:v3.2.3
   ```
 
 ### 3. Install Calico in Kubernetes environment
@@ -50,7 +50,7 @@ Once you have all necessary components built on z systems, you can
 
 * Run `calico/node` by
   ```
-  sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run --node-image=quay.io/calico/node-s390x:v3.2.1
+  sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run --node-image=quay.io/calico/node-s390x:v3.2.3
   ```
 
   This assumes you already have `calicoctl` built from the [basic calico building instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico) and its location is in your `PATH` environment variable.
@@ -67,5 +67,4 @@ The demos of the simple usage of calico with Kubernetes can be found at
 * [Star policy demo](https://docs.projectcalico.org/v3.2/getting-started/kubernetes/tutorials/stars-policy/)
 * [Advanced policy demo](https://docs.projectcalico.org/v3.2/getting-started/kubernetes/tutorials/advanced-policy)
 
-Note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible.
  
