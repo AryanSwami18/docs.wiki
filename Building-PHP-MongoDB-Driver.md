@@ -3,14 +3,13 @@
 Below versions of PHP Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `1.1.5-1`
-* Ubuntu 17.10 has `1.2.3-1`
 * Ubuntu 18.04 has `1.3.4-1`
 
 The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.4.2 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3, 7.4)
-* SLES (11 SP4, 12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified ._
@@ -21,22 +20,22 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies  
 
-* RHEL (6.9, 7.3, 7.4)  
+* RHEL (6.10, 7.3, 7.4, 7.5)  
 
 ```bash
     sudo yum install -y  gcc make openssl-devel wget tar autoconf libxml2 libxml2-devel 
 ```
 
-* SLES 11 SP4
-
-```bash
-    sudo zypper install -y gcc make tar wget libxml2 libxml2-devel awk autoconf  pkg-config openssl-devel timezone
-```
-
-* SLES (12 SP2, 12 SP3) 
+* SLES 12 SP3 
 
 ```bash
     sudo zypper install -y  gcc make openssl-devel php5-devel php5-pear php5-json tar wget 
+```
+
+* SLES 15
+
+```bash
+    sudo zypper install -y  gcc make openssl-devel php7-devel php7-pear php7-json tar wget 
 ```
 
 * Ubuntu (16.04) 
@@ -44,13 +43,6 @@ _**General Notes:**_
 ```bash
     sudo apt-get update -y
     sudo apt-get install -y gcc make autoconf pkg-config openssl php7.0 php7.0-json php7.0-dev 
-```
-
-* Ubuntu (17.10) 
-
-```bash
-    sudo apt-get update -y
-    sudo apt-get install -y gcc make autoconf pkg-config openssl php7.1 php7.1-json php7.1-dev 
 ```
 
 * Ubuntu (18.04) 
@@ -61,8 +53,9 @@ _**General Notes:**_
 ```
 
 
-#### 1.2) Build and Install PHP (RHEL and SLES 11 SP4)
+#### 1.2) Build and Install PHP (only RHEL)
 ```bash
+cd /<source_root>/
 wget http://www.php.net/distributions/php-5.6.8.tar.gz
 tar xvzf php-5.6.8.tar.gz
 cd /<source_root>/php-5.6.8 
@@ -83,7 +76,7 @@ sudo env PATH=$PATH pecl install mongodb-1.4.2
 
 #### 1.4) Enable PHP extension
 
-* RHEL and SLES 11 SP4
+* RHEL
 
 ```bash
 
@@ -91,24 +84,25 @@ sudo env PATH=$PATH pecl install mongodb-1.4.2
 
 ```
 
-* SLES (12 SP2, 12 SP3) 
+* SLES 12 SP3
 
 ```bash
 
      echo -e "\n; PHP driver for MongoDB\nextension=json.so" | sudo tee -a /etc/php5/cli/php.ini
      echo -e "\n; PHP driver for MongoDB\nextension=mongodb.so" | sudo tee -a /etc/php5/cli/php.ini
 ```
+* SLES 15
+
+```bash
+
+     echo -e "\n; PHP driver for MongoDB\nextension=json.so" | sudo tee -a /etc/php7/cli/php.ini
+     echo -e "\n; PHP driver for MongoDB\nextension=mongodb.so" | sudo tee -a /etc/php7/cli/php.ini
+```
 
 * Ubuntu (16.04) 
 
 ```bash
      echo -e "\n; PHP driver for MongoDB\nextension=mongodb.so" | sudo tee -a /etc/php/7.0/cli/php.ini
-```
-
-* Ubuntu (17.10) 
-
-```bash
-     echo -e "\n; PHP driver for MongoDB\nextension=mongodb.so" | sudo tee -a /etc/php/7.1/cli/php.ini
 ```
 
 * Ubuntu (18.04) 
@@ -120,7 +114,7 @@ sudo env PATH=$PATH pecl install mongodb-1.4.2
 
 ## Step 2: Testing 
 
-The example code section given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected, and can connect and query a MongoDB server.
+The example code section given below is used to perform a basic test to ensure that the MongoDB PHP Driver is working as expected, and can connect and query a MongoDB server.
 
 #### 2.1) Prerequisites
 
@@ -135,7 +129,7 @@ The MongoDB Driver needs access to a running MongoDB server, either on your loca
 
 #### 2.2) The test code
 
-Create a file named 'test.php' in `/<source_root>/` with the content shown below.
+Create a file named `test.php` in `/<source_root>/` with the content shown below.
 
 ```bash
 
