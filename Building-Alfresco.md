@@ -1,8 +1,8 @@
 ### Building Alfresco
 
-The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 5.2  on Linux on IBM Z for following distributions:  
-*	RHEL (6.9, 7.3, 7.4)  
-*	SLES (11 SP4, 12 SP2, 12 SP3)  
+The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 5.2 on Linux on IBM Z for following distributions:  
+*	RHEL (6.10, 7.3, 7.4, 7.5)  
+*	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_  
@@ -13,13 +13,13 @@ _**General Notes:**_
 ## Step 1: Building and Installing Alfresco
 #### 1) Install dependencies  
 
-  * RHEL 6.9
+  * RHEL 6.10
   
 	With IBM SDK:
 		
 		sudo yum install -y wget tar subversion  java-1.8.0-ibm.s390x  java-1.8.0-ibm-devel.s390x
 
-  * RHEL (7.3, 7.4)
+  * RHEL (7.3, 7.4, 7.5)
   
     With IBM SDK:
 		
@@ -28,17 +28,8 @@ _**General Notes:**_
     With Open JDK:
 		
 		sudo yum install -y wget tar subversion java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x java-1.8.0-openjdk-headless.s390x	
-  
-  * SLES 11 SP4
-  
-	With IBM SDK:
-			
-		sudo zypper install -y wget tar subversion
-			
-	*  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
-	
- 
-  * SLES (12 SP2, 12 SP3)
+
+  * SLES (12 SP3, 15)
   
 	With IBM SDK:
 			
@@ -63,8 +54,6 @@ _**General Notes:**_
 		sudo apt-get update
 		sudo apt-get install -y wget tar subversion openjdk-8-jdk
 			
-
-   
 #### 2)  Install Maven
 
 	wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
