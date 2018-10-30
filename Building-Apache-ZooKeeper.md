@@ -13,7 +13,7 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](http:/
 
 #### 1. Install Java  
 
-* RHEL 6.9
+* RHEL 6.10
   ```bash
   sudo yum install -y java-1.8.0-ibm
   ```
@@ -23,14 +23,9 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](http:/
   sudo yum install -y java-1.8.0-openjdk
   ```
 
-* SLES 11 SP4
+* SLES (12 SP3, 15)
   ```bash
-  sudo zypper install -y java-1_7_1-ibm
-  ```
-
-* SLES 12 SP3
-  ```bash
-  sudo zypper install -y java-1_8_0-openjdk
+  sudo zypper install -y java-1_8_0-openjdk 
   ```
 
 * Ubuntu (16.04, 18.04)
