@@ -64,6 +64,9 @@ cd $GOPATH/src/github.com/cloudnativelabs/kube-router
 make container
 ```
 
+After execution of above steps, below images will be created:  
+* cloudnativelabs/kube-router-git:s390x-HEAD
+
 ### 1.3) Run Tests (Optional)
 ```
 cd $GOPATH/src/github.com/cloudnativelabs/kube-router
