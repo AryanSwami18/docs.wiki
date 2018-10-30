@@ -5,9 +5,9 @@ Below versions of Zabbix agent are available in respective distributions at the 
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix agent version 3.4.10 on Linux on IBM Z for following distributions:
-*    RHEL (6.9, 7.3, 7.4, 7.5)
-*    SLES (11 SP4, 12 SP3)
+The instructions provided below specify the steps to build Zabbix agent version 4.0.0 on Linux on IBM Z for following distributions:
+*    RHEL (6.10, 7.3, 7.4, 7.5)
+*    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
 
@@ -21,12 +21,12 @@ _**General Notes:**_
 ## Step 1: Install dependencies  
 
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.3, 7.4, 7.5)
   ```shell
   sudo yum install -y tar wget make gcc pcre-devel
   ```
 
-* SLES (11 SP4, 12 SP3)
+* SLES (12 SP3, 15)
 
   ```shell   
   sudo zypper install -y tar wget make gcc awk pcre-devel
@@ -45,14 +45,14 @@ _**General Notes:**_
 
     ```shell
      cd /<source_root>/
-     wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/3.4.10/zabbix-3.4.10.tar.gz
-	 tar -xvf zabbix-3.4.10.tar.gz
+     wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.0/zabbix-4.0.0.tar.gz 
+     tar -xvf zabbix-4.0.0.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```shell
-     cd /<source_root>/zabbix-3.4.10
+     cd /<source_root>/zabbix-4.0.0
      ./configure --enable-agent
      make
      sudo make install
@@ -86,4 +86,4 @@ _**Note:**_  If you get an error " cannot open "/tmp/zabbix_agentd.log" ", chang
     ```
 
 #### Reference:
-https://www.zabbix.com/documentation/3.4/manual/installation
+https://www.zabbix.com/documentation/4.0/manual/installation
