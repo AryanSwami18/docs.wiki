@@ -1,8 +1,8 @@
 # Building Apache Solr
 
 The instructions provided below specify the steps to build Apache Solr version 7.3.1 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP3) 
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
@@ -15,7 +15,7 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies  
 
-* RHEL 6.9
+* RHEL 6.10
 
 	* With IBM SDK
 		```shell
@@ -55,29 +55,11 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
 
-* SLES 11 SP4
-	
-	* With IBM SDK
-	
-	   Install IBM Java 8 :
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
-	   
-	   ```shell
-	   sudo zypper install -y wget tar awk wget-openssl1
-	   ```
-
-	* With AdoptOpenJDK 9
-
-        ```shell  
-        sudo zypper install -y wget tar awk wget-openssl1
-        ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
-
-* SLES 12 SP3
+* SLES (12 SP3, 15)
 	
 	* With IBM SDK
 		```shell
-		sudo zypper install -y wget tar java-1_8_0-ibm-devel
+		sudo zypper install -y --auto-agree-with-licenses wget tar java-1_8_0-ibm-devel
 		```
 	
 	* With Open JDK
@@ -135,7 +117,7 @@ _**General Notes:**_
 
 #### 1.2) Download and Install ant 1.9.6
 
- * RHEL (6.9, 7.3, 7.4, 7.5) and SLES (11 SP4, 12 SP3)
+ * RHEL (6.10, 7.3, 7.4, 7.5) and SLES (12 SP3, 15)
  
     ```shell
      wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.6-bin.tar.gz
