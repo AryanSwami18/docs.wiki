@@ -8,9 +8,9 @@ Below versions of HAProxy are available in respective distributions at the time 
 * Ubuntu 18.04 has `1.8.8`
 
 
-The instructions provided below specify the steps to build HAProxy version 1.8.13 on Linux on IBM Z for following distributions:
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP3)
+The instructions provided below specify the steps to build HAProxy version 1.8.14 on Linux on IBM Z for following distributions:
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -19,12 +19,12 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing HAProxy
 #### 1.1) Install the build dependencies
-* RHEL (6.9, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.3, 7.4, 7.5)
   ```bash
   sudo yum install wget tar make gcc unzip curl
   ```
 
-* SLES (11 SP4, 12 SP3)
+* SLES (12 SP3, 15)
   ```bash
   sudo zypper install -y tar make gcc curl wget unzip awk
   ```
@@ -38,9 +38,9 @@ _**General Notes:**_
 #### 1.2) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
-wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.13.tar.gz
-tar xzvf haproxy-1.8.13.tar.gz
-cd haproxy-1.8.13
+wget http://www.haproxy.org/download/1.8/src/haproxy-1.8.14.tar.gz
+tar xzvf haproxy-1.8.14.tar.gz
+cd haproxy-1.8.14
 ```
 
 #### 1.3) Build and install HAProxy 
@@ -50,6 +50,8 @@ sudo make install
 ```
 
 _**Note:** HAProxy will be installed in `/usr/local/sbin`. Depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
+
+_**Note:** Use TARGET linux2628 for Linux 2.6.28, 3.x, and above (enables splice and tproxy)_ 
 
 ## Step 2: Testing - Simple Round-Robin Load Balancing Test
 
@@ -78,11 +80,11 @@ serve('0.0.0.0', 9001);
 serve('0.0.0.0', 9002);
 ```
 
-_**Note:** For RHEL and SLES, download Node.js v6.12.2 from [here](https://nodejs.org/dist/v6.12.2/), for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
+_**Note:** For RHEL and SLES, download Node.js v8.2.0 from [here](https://nodejs.org/dist/v8.2.0/) for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
 
-_**Note:** For RHEL6.9, Node.js requires GCC 4.8 or newer. So it is necessary to build and install a newer GCC._
+_**Note:** For RHEL6.10, Node.js requires GCC 4.8 or newer. So it is necessary to build and install a newer GCC._
 	
-* Install GCC 4.8.2 (For RHEL 6.9)
+* Install GCC 4.8.2 (For RHEL 6.10)
  ```bash 
  cd /<source_root>/
  sudo yum install -y subversion gcc-c++ binutils-devel bzip2
