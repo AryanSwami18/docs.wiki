@@ -1,11 +1,11 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.2  on Linux on IBM Z for the following distributions:  
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.3  on Linux on IBM Z for the following distributions:  
 *	RHEL (7.3, 7.4, 7.5)  
-*	SLES 12 SP3 
+*	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)  
 
-The binary for Apache Cassandra version 3.11.2 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2.   
+The binary for Apache Cassandra version 3.11.3 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2.
 Please note that, starting of server as mentioned in Step 4 below is the only verification performed on the binary.  
 
 _**General Notes:**_  
@@ -53,7 +53,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/apache/cassandra.git
   cd cassandra
-  git checkout cassandra-3.11.2
+  git checkout cassandra-3.11.3
   ```
 #### 1.5) Update build parameters to solve the "StackOverflow" error in execution
   ```bash
@@ -102,7 +102,8 @@ _**General Notes:**_
   testVersions
   testSSTableExport_WithArgs  
   TTLTest  
-  LegacyLayoutTest    
+  LegacyLayoutTest
+  LegacySSTableTest    
   ```
 
 * The test `testTableRebuild` fails with OpenJDK zero variant.
@@ -114,7 +115,7 @@ _**Note:** You may resolve other testcase failures by applying the following cha
     <property name="maven-repository-url" value="https://repository.apache.org/content/repositories/snapshots"/>
     <property name="maven-repository-id" value="apache.snapshots.https"/>
   - <property name="test.timeout" value="240000" />
-  + <property name="test.timeout" value="600000" />
+  + <property name="test.timeout" value="900000" />
     <property name="test.long.timeout" value="600000" />
     <property name="test.burn.timeout" value="600000" />
   ```
@@ -137,7 +138,7 @@ Start an interactive client as follows in another session after the server is re
     cd /<source_root>/cassandra
     bin/cqlsh
     Connected to Test Cluster at 127.0.0.1:9042.
-    [cqlsh 5.0.1 | Cassandra 3.11.1-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
+    [cqlsh 5.0.1 | Cassandra 3.11.3-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
     Use HELP for help.
     cqlsh>
 
