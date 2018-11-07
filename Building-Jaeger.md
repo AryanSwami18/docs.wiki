@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.6.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP3)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -20,23 +20,18 @@ _**General Notes:**_
     sudo yum install -y git make wget python
    ```
    
-* SLES (12 SP3)
+* SLES (12 SP3, 15)
    ```shell
     sudo zypper install -y git make wget python
    ```
 
-* Ubuntu (16.04)
-   ```shell
-    sudo apt-get update 
-    sudo apt-get install -y git make wget python
-   ```
-* Ubuntu (18.04)
+* Ubuntu (16.04, 18.04)
    ```shell
     sudo apt-get update 
     sudo apt-get install -y git make wget golang-1.10 python
    ```
 
-* Install Go (RHEL, SLES, Ubuntu 16.04 Only)
+* Install Go (RHEL, SLES)
 
   Follow the [Go build instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. 
 
@@ -61,7 +56,7 @@ _**General Notes:**_
       cd /<source_root>/
       export GOPATH=/<source_root>/
       export PATH=$GOPATH/bin:$PATH                     
-      export PATH=/usr/lib/go-1.10/bin:$PATH:  ### for Ubuntu 18.04 only
+      export PATH=/usr/lib/go-1.10/bin:$PATH:  ### for Ubuntu only
   ```
  
 ## Step 2: Download, build and configure
@@ -110,7 +105,7 @@ _**General Notes:**_
    ```
 #### 3.2) Run Tests
  ```shell                
-       make tests 
+       make test
  ```
 ## Step 4: Verification
 
