@@ -4,9 +4,10 @@ Below versions of GlusterFS are available in respective distributions at the tim
 * Ubuntu 16.04 - `3.7.6`
 * Ubuntu 18.04 - `3.13.2`
 
-The instructions provided below specify the steps to build GlusterFS 4.0.2 on Linux on IBM Z for following distributions:
+
+The instructions provided below specify the steps to build GlusterFS 4.1.5 on Linux on IBM Z for following distributions:
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
@@ -19,23 +20,24 @@ The instructions provided below specify the steps to build GlusterFS 4.0.2 on Li
 
 * RHEL (7.3, 7.4, 7.5)
   ```bash
-  yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc libibverbs-devel librdmacm-devel readline-devel lvm2-devel glib2-devel fuse-devel bc
+  yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc libibverbs-devel librdmacm-devel readline-devel lvm2-devel glib2-devel fuse-devel bc uuid-devel
   ```
 
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
   ```bash
-  zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel libxml2-devel sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools
+  zypper install wget which git make gcc-c++ libaio-devel boost-devel autoconf automake cmake libtool flex bison lvm2-devel libacl-devel python-devel python attr xfsprogs sysvinit-tools psmisc bc libopenssl-devel libxml2-devel sqlite3 sqlite3-devel popt-devel nfs-utils libyajl2 python-xml net-tools libuuid-devel
   ```
+  
 * Ubuntu (16.04)
   ```bash
   apt-get update
-  apt-get install make automake autoconf libtool flex bison pkg-config libssl-dev libxml2-dev python-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev wget tar dbench git xfsprogs attr nfs-common yajl-tools sqlite3 libxml2-utils thin-provisioning-tools bc
+  apt-get install make automake autoconf libtool flex bison pkg-config libssl-dev libxml2-dev python-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev wget tar dbench git xfsprogs attr nfs-common yajl-tools sqlite3 libxml2-utils thin-provisioning-tools bc uuid-dev
   ```
 
 * Ubuntu (18.04)
   ```bash
   apt-get update
-  apt-get install make automake autoconf libtool flex bison pkg-config libssl1.0-dev libxml2-dev python-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev wget tar dbench git xfsprogs attr nfs-common yajl-tools sqlite3 libxml2-utils thin-provisioning-tools bc
+  apt-get install make automake autoconf libtool flex bison pkg-config libssl1.0-dev libxml2-dev python-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev wget tar dbench git xfsprogs attr nfs-common yajl-tools sqlite3 libxml2-utils thin-provisioning-tools bc uuid-dev
   ```
 
 * Install other dependencies 
@@ -69,7 +71,7 @@ The instructions provided below specify the steps to build GlusterFS 4.0.2 on Li
   cd /<source_root>/
   git clone https://github.com/gluster/glusterfs
   cd glusterfs
-  git checkout v4.0.2
+  git checkout v4.1.5
   ./autogen.sh
   ./configure --enable-gnfs			# for RHEL and Ubuntu
   ./configure --enable-gnfs --disable-events	# for SLES
@@ -83,15 +85,20 @@ The instructions provided below specify the steps to build GlusterFS 4.0.2 on Li
   
 * Make Changes to the file `/<source_root>/glusterfs/xlators/performance/io-threads/src/io-threads.h` (**Only for Ubuntu & SLES**)
   ```diff
-  @@ -37,7 +37,7 @@ struct iot_conf;
-  #define IOT_MAX_THREADS         64
-
+  diff --git a/xlators/performance/io-threads/src/io-threads.h b/xlators/performance/io-threads/src/io-threads.h
+  index 7124169b7..f9f87c29b 100644
+  --- a/xlators/performance/io-threads/src/io-threads.h
+  +++ b/xlators/performance/io-threads/src/io-threads.h
+  @@ -36,7 +36,7 @@ struct iot_conf;
+   #define IOT_DEFAULT_THREADS     16
+   #define IOT_MAX_THREADS         64
 
   -#define IOT_THREAD_STACK_SIZE   ((size_t)(256*1024))
   +#define IOT_THREAD_STACK_SIZE   ((size_t)(512*1024))
 
+   typedef struct {
+  		 struct list_head        clients;
 
-  typedef enum {
   ```
 
 * Build and install
@@ -112,15 +119,15 @@ The instructions provided below specify the steps to build GlusterFS 4.0.2 on Li
   * Install Dependencies
     * For Ubuntu
       ```bash
-      apt-get install gettext libblkid-dev uuid-dev
+      apt-get install gettext libblkid-dev 
       ```
     * For RHEL 
       ```bash
-      yum install gettext libblkid-devel uuid-devel
+      yum install gettext libblkid-devel 
       ```
     * For SLES
       ```bash
-      zypper install libblkid-devel uuid-devel gettext-tools
+      zypper install libblkid-devel gettext-tools
       ```
   * Build xfsprogs 
     ```bash
@@ -154,8 +161,13 @@ The instructions provided below specify the steps to build GlusterFS 4.0.2 on Li
   make
   export PATH=$PATH:$PWD/yajl-2.1.0/bin
   ```
-* Make Changes to the file /<source_root>/glusterfs/tests/basic/distribute/throttle-rebal.t
+  
+* Make Changes to the file `/<source_root>/glusterfs/tests/basic/distribute/throttle-rebal.t`
   ```diff
+  diff --git a/tests/basic/distribute/throttle-rebal.t b/tests/basic/distribute/throttle-rebal.t
+  index f4823cf4f..1cc3cac5d 100644
+  --- a/tests/basic/distribute/throttle-rebal.t
+  +++ b/tests/basic/distribute/throttle-rebal.t
   @@ -17,7 +17,7 @@ function set_throttle {
   }
 	
@@ -166,8 +178,12 @@ The instructions provided below specify the steps to build GlusterFS 4.0.2 on Li
 	echo "Could not get number of cores available"
   fi
     ```
-* Make Changes to the file /<source_root>/glusterfs/tests/basic/mount-nfs-auth.t
+* Make Changes to the file `/<source_root>/glusterfs/tests/basic/mount-nfs-auth.t`
   ```diff
+  diff --git a/tests/basic/mount-nfs-auth.t b/tests/basic/mount-nfs-auth.t
+  index 0d4e01abb..fd13bbcf8 100755
+  --- a/tests/basic/mount-nfs-auth.t
+  +++ b/tests/basic/mount-nfs-auth.t
   @@ -15,16 +15,17 @@ TEST glusterd
   TEST pidof glusterd
   TEST $CLI volume info
@@ -203,8 +219,12 @@ The instructions provided below specify the steps to build GlusterFS 4.0.2 on Li
   function build_dirs () {
   ```
 
-* Make Changes to the file /<source_root>/glusterfs/tests/basic/tier/frequency-counters.t 
+* Make Changes to the file `/<source_root>/glusterfs/tests/basic/tier/frequency-counters.t`
   ```diff
+  diff --git a/tests/basic/tier/frequency-counters.t b/tests/basic/tier/frequency-counters.t
+  index 08e05df12..d12b79c37 100644
+  --- a/tests/basic/tier/frequency-counters.t
+  +++ b/tests/basic/tier/frequency-counters.t
   @@ -6,8 +6,8 @@
   NUM_BRICKS=3
   -DEMOTE_FREQ=10
@@ -215,6 +235,64 @@ The instructions provided below specify the steps to build GlusterFS 4.0.2 on Li
   NUM_FILES=5
   TEST_DIR=test
   ```
+  
+* Make Changes to the file `/<source_root>/glusterfs/tests/basic/namespace.t`
+  ```diff
+  diff --git a/tests/basic/namespace.t b/tests/basic/namespace.t
+  index 25a6b98b4..06dc6dda6 100644
+  --- a/tests/basic/namespace.t
+  +++ b/tests/basic/namespace.t
+  @@ -6,9 +6,9 @@
+  # These hashes are a result of calling SuperFastHash
+  # on the corresponding folder names.
+  -NAMESPACE_HASH=28153613
+  -NAMESPACE2_HASH=3926991974
+  -NAMESPACE3_HASH=3493960770
+  +NAMESPACE_HASH=3253352021
+  +NAMESPACE2_HASH=458775276
+  +NAMESPACE3_HASH=1268089390
+
+  function check_brick_multiplex() {
+  		 local ret=$($CLI volume info|grep "cluster.brick-multiplex"|cut -d" " -f2)
+  @@ -110,12 +110,12 @@ EXPECT_WITHIN 10 "Y" check_samples LOOKUP $NAMESPACE_HASH /namespace patchy0
+
+  mkdir -p $N0/namespace{2,3}
+  EXPECT_WITHIN 10 "Y" check_samples MKDIR $NAMESPACE2_HASH /namespace2 patchy0
+  -EXPECT_WITHIN 10 "Y" check_samples MKDIR $NAMESPACE3_HASH /namespace3 patchy0
+  +EXPECT_WITHIN 10 "Y" check_samples MKDIR $NAMESPACE3_HASH /namespace3 patchy6
+
+  touch $N0/namespace2/file
+  touch $N0/namespace3/file
+  EXPECT_WITHIN 10 "Y" check_samples CREATE $NAMESPACE2_HASH /namespace2/file patchy0
+  -EXPECT_WITHIN 10 "Y" check_samples CREATE $NAMESPACE3_HASH /namespace3/file patchy0
+  +EXPECT_WITHIN 10 "Y" check_samples CREATE $NAMESPACE3_HASH /namespace3/file patchy6
+
+  truncate -s 0 $N0/namespace/bar
+  EXPECT_WITHIN 10 "Y" check_samples TRUNCATE $NAMESPACE_HASH /namespace/bar patchy0
+  ```  
+ 
+* Make Changes to the file `/<source_root>/glusterfs/run-tests.sh`(Only for Ubuntu and SLES, Refer to the [issue](https://github.com/gluster/glusterfs/issues/531))
+  ```diff
+  diff --git a/run-tests.sh b/run-tests.sh
+  index 8c55972dc..ded762676 100755
+  --- a/run-tests.sh
+  +++ b/run-tests.sh
+  @@ -42,10 +42,10 @@ function check_dependencies()
+   fi
+
+       # Check for netstat
+  -    env netstat --version > /dev/null 2>&1
+  -    if [ $? -ne 0 ]; then
+  -        MISSING="$MISSING netstat"
+  -    fi
+  + #    env netstat --version > /dev/null 2>&1
+  + #   if [ $? -ne 0 ]; then
+  + #       MISSING="$MISSING netstat"
+  + #   fi
+  
+  ```  
+
+ 
 * Run the test cases
   ```bash
   cd /<source_root>/glusterfs
@@ -232,6 +310,10 @@ _**Note:**_
   gluster volume set <VOLUME> nfs.disable true
   ```
 * _For geo-replication test case : Password-less SSH login has to be set up. Refer the `Setting Up the Environment for Geo-replication` in the [Documentation](https://docs.gluster.org/en/v3/Administrator%20Guide/Geo%20Replication/)_
+
+* _For trash.t test case :  The test case trash is not enabled by default and is considered an experimental feature in Gluster. Hence, the test failure can be ignored. Refer [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1627060) for details_
+
+* _For ssl-ciphers.t test case(Only for Sles 15) :  The test case is failing on s390x as well as on Intel x86. Refer [issue](https://github.com/gluster/glusterfs/issues/537) for details_
 
 * _Additional information on GlusterFS test can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
 
