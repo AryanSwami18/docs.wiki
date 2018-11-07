@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Minio version RELEASE.2018-07-31T02-11-47Z and Minio-Client (mc) version RELEASE.2018-07-31T02-28-53Z on Linux on IBM Z for the following distributions:
 *	RHEL (7.3, 7.4, 7.5)
-*	SLES (12 SP3)
+*	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
 
@@ -13,15 +13,12 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install dependencies
-* RHEL (6.9,7.3, 7.4, 7.5)
+* RHEL (7.3, 7.4, 7.5)
 
-        sudo yum install -y git make wget tar gcc curl
+        sudo yum install -y git make wget tar gcc curl which
 
-* SLES 11 SP4
 
-        sudo zypper install -y git make wget tar gcc curl
-
-* SLES 12 SP3
+* SLES (12 SP3, 15)
 
         sudo zypper install -y git make wget tar gcc which curl  
 
@@ -69,6 +66,24 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/buildscripts/check
                 ;;
             *)
    ```
+   
+Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
+   ```diff
+	diff --git a/Makefile b/Makefile
+	index a29b7b2..b88f5e6 100644
+	--- a/Makefile
+	+++ b/Makefile
+	@@ -13,7 +13,7 @@ checks:
+			@(env bash $(PWD)/buildscripts/checkgopath.sh)
+
+	 getdeps:
+	-       @echo "Installing golint" && go get -u github.com/golang/lint/golint
+	+       @echo "Installing golint" && go get -u golang.org/x/lint/golint
+			@echo "Installing gocyclo" && go get -u github.com/fzipp/gocyclo
+			@echo "Installing deadcode" && go get -u github.com/remyoudompheng/go-misc/deadcode
+			@echo "Installing misspell" && go get -u github.com/client9/misspell/cmd/misspell
+   ```
+	
    ```shell
       cd $GOPATH/src/github.com/minio/minio
       make
@@ -131,6 +146,24 @@ Make below changes to the `$GOPATH/src/github.com/minio/mc/buildscripts/checkdep
                 ;;
             *)
    ```
+   
+Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
+   ```diff
+	diff --git a/Makefile b/Makefile
+	index 5f2c774..5e9cba9 100644
+	--- a/Makefile
+	+++ b/Makefile
+	@@ -13,7 +13,7 @@ checks:
+			@(env bash $(PWD)/buildscripts/checkgopath.sh)
+
+	 getdeps:
+	-       @echo "Installing golint" && go get -u github.com/golang/lint/golint
+	+       @echo "Installing golint" && go get -u golang.org/x/lint/golint
+			@echo "Installing gocyclo" && go get -u github.com/fzipp/gocyclo
+			@echo "Installing deadcode" && go get -u github.com/remyoudompheng/go-misc/deadcode
+			@echo "Installing misspell" && go get -u github.com/client9/misspell/cmd/misspell
+   ```  
+
    ```shell
       cd $GOPATH/src/github.com/minio/mc
       make
