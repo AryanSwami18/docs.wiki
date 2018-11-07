@@ -9,7 +9,7 @@ Below versions of etcd are available in respective distributions at the time of 
 The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.8 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.3, 7.4, 7.5)  
-*	SLES 12 SP3 
+*	SLES 12 SP3, 15
 *	Ubuntu (16.04, 18.04)  
 
 
@@ -26,7 +26,7 @@ _**General Notes:**_
     sudo yum install curl git wget tar gcc which golang
     ```
 
-    * SLES 12 SP3
+    * SLES (12 SP3 , 15)
     ```shell
     sudo zypper install curl git wget tar gcc which
     
@@ -73,6 +73,7 @@ _**General Notes:**_
     ```shell
     cd /<source_root>/src/github.com/coreos/etcd
     ./build
+	cp /<source_root>/src/github.com/coreos/etcd/bin/etcd" /usr/bin/
     ```
 6. Execute test suite
    ```shell
@@ -83,8 +84,7 @@ _**General Notes:**_
 7. Test etcd service
 
     ```shell
-    cd /<source_root>/src/github.com/coreos/etcd
-    ./bin/etcd &
+	etcd &
     ```
 
     _**Note:** In case of error `etcdmain: etcd on unsupported platform without ETCD_UNSUPPORTED_ARCH=s390x set"`, set following environment variable and rerun the command:_
