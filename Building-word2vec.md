@@ -1,9 +1,9 @@
 # Building word2vec
 
 The instructions provided below specify the steps to build word2vec version 0.1c on Linux on IBM Z for following distributions:
-*	RHEL (6.9, 7.3, 7.4, 7.5)
-*	SLES (11 SP4, 12 SP2, 12 SP3)
-*	Ubuntu (16.04, 17.10, 18.04)
+*	RHEL (6.10, 7.3, 7.4, 7.5)
+*	SLES (12 SP3, 15)
+*	Ubuntu (16.04, 18.04)
 
 _**General notes:**_ 
       
@@ -15,19 +15,19 @@ _**General notes:**_
 
 1. Install standard utilities, packages and platform specific dependencies
 
-* RHEL (6.9, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.3, 7.4, 7.5)
 
    ```shell
     sudo yum install -y git gcc make wget tar unzip
    ```
 
-* SLES (11 SP4, 12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 
    ```shell
     sudo zypper install -y git gcc make wget tar unzip
    ```
    
-* Ubuntu (16.04, 17.10, 18.04)   
+* Ubuntu (16.04, 18.04)   
     
    ```shell
     sudo apt-get update
