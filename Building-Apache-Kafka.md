@@ -1,12 +1,12 @@
-# Building Apache Kafka
+# Building Apache Kafka  
 
 The instructions provided below specify the steps to build Apache Kafka 1.1.0 on Linux on IBM Z for following distributions:
 
-*	RHEL (6.9, 7.3, 7.4, 7.5)  
-*	SLES (11 SP4, 12 SP3)  
-*	Ubuntu (16.04, 18.04) 
+*	RHEL (6.10, 7.3, 7.4, 7.5)  
+*	SLES (12 SP3, 15)  
+*	Ubuntu (16.04, 18.04)   
 
-The binary for Apache Kafka version 1.1.0 can be downloaded from [here](https://kafka.apache.org/downloads). Please note that, starting of Apache Kafka server as mentioned in Step 4 below is the only verification performed on the binary.
+The binary for Apache Kafka version 1.1.0 can be downloaded from [here](https://kafka.apache.org/downloads). Please note that, starting of Apache Kafka server as mentioned in Step 4 below is the only verification performed on the binary.  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,7 +18,7 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies
 
-  * RHEL 6.9
+  * RHEL 6.10
 
     With IBM SDK
 		
@@ -44,17 +44,8 @@ _**General Notes:**_
      	  
        * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
     
-  * SLES 11 SP4
-    
-     With IBM SDK
-    
-        sudo zypper install git wget unzip
-
-        
-	   * Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
-   
-         
-  * SLES 12 SP3
+  
+  * SLES (12 SP3, 15)
     
      With IBM SDK
       
@@ -118,15 +109,18 @@ _**General Notes:**_
   * Update file `./build.gradle`
 
 ```diff    
-   @@ -354,7 +354,7 @@ subprojects {
-
-     configure(scalaCompileOptions.forkOptions) {
-       memoryMaximumSize = '1g'
+diff --git a/build.gradle b/build.gradle
+index 5e4c35643..3c1a1dd03 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -354,7 +354,7 @@ subprojects {
+ 
+	configure(scalaCompileOptions.forkOptions) {
+		memoryMaximumSize = '1g'
 -      jvmArgs = ['-Xss2m'] + maxPermSizeArgs
 +      jvmArgs = ['-Xss256m'] + maxPermSizeArgs
-     }
-   }
-
+		}
+    }
 ```
    
   * For OpenJDK only
@@ -166,6 +160,10 @@ _**Note:** set `JAVA_TOOL_OPTIONS` environment variable to resolve error `javax.
 #### 1.7) Edit /<source_root>/kafka/checkstyle/checkstyle.xml file
 This change is requires only for testing purpose.
 ```diff
+diff --git a/checkstyle/checkstyle.xml b/checkstyle/checkstyle.xml
+index ccab85ce4..0d1f9c0be 100644
+--- a/checkstyle/checkstyle.xml
++++ b/checkstyle/checkstyle.xml
 @@ -25,7 +25,7 @@
  
    <!-- header -->
@@ -177,7 +175,7 @@ This change is requires only for testing purpose.
    <module name="TreeWalker">
 @@ -131,6 +131,6 @@
    </module>
- 
+  
    <module name="SuppressionFilter">
 -    <property name="file" value="checkstyle/suppressions.xml"/>
 +    <property name="file" value="/<source root>/kafka/checkstyle/suppressions.xml"/>
@@ -189,7 +187,7 @@ This step is requires only for testing purpose.
 
 
 * Install the dependencies
-  * RHEL 6.9
+  * RHEL 6.10
    
    ```bash
    sudo yum install -y snappy snappy-devel bzip2 bzip2-devel curl gcc-c++ make which
@@ -219,31 +217,16 @@ This step is requires only for testing purpose.
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel curl gcc-c++ make which
   ```
 
-  * SLES 11 SP 4
-  ```bash
-  sudo zypper install -y bzip2 curl gcc-c++ make 
-  sudo zypper install -y gcc5 gcc5-c++
-  sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
-  sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
-  sudo ln -s /usr/bin/g++-5 /usr/bin/g++
-  sudo ln -s /usr/bin/gcc /usr/bin/cc
-  ```
-  Build Snappy 1.1.1:
-  ```
-  cd /<source_root>/
-  git clone git://github.com/couchbasedeps/snappy.git
-  cd snappy && git checkout 1.1.1
-  ./configure --prefix=/usr/local --enable-shared --disable-static --disable-dependency-tracking --disable-gtest
-  make && sudo make install
-  export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
-  sudo /sbin/ldconfig
-  ```
-
   * SLES 12 SP3
   ```
   sudo zypper install -y snappy-devel libzip2 bzip2 curl gcc-c++ make which
   ```
 
+  * SLES 15
+  ```
+  sudo zypper install -y snappy-devel libzip5 bzip2 curl gcc-c++ make which
+  ```
+  
   * Ubuntu (16.04, 18.04)
   ```bash
   sudo apt-get install -y libsnappy-dev libbz2-dev curl gcc g++ make
