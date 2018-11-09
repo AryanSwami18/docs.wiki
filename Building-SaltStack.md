@@ -6,8 +6,8 @@ Below versions of SaltStack(Salt) are available in respective distributions at t
 * Ubuntu 18.04 has `2017.7.4`
 
 The instructions provided below specify the steps to build SaltStack v2018.3.2 on Linux on IBM Z for the following distributions:
-* RHEL (6.9, 7.3, 7.4, 7.5)
-* SLES (11 SP4, 12 SP3)
+* RHEL (6.10, 7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
            
 _**General notes:**_ 
@@ -18,69 +18,62 @@ _**General notes:**_
 ### Step 1: Install the dependencies
 
 
-* RHEL 6.9
+* RHEL 6.10
   ```bash
-  sudo yum install -y git wget tar make man bzip2 unzip gcc gcc-c++ make autoconf net-tools ssh sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl  libtool libbz2-devel bzip2-devel.s390x
+  sudo yum install -y git wget tar make man bzip2 unzip gcc gcc-c++ make autoconf net-tools ssh sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl  libtool libbz2-devel bzip2-devel.s390x yum-utils
   ```
- 
+
 * RHEL (7.3, 7.4, 7.5)
   ```bash
-  sudo yum install -y git wget tar make man bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel
+  sudo yum install -y git wget tar make man bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel yum-utils
   ```
-  
-* SLES 11 SP4
-  ```bash
-  sudo zypper install -y ncurses patch zlib zlib-devel git awk tar bzip2 man unzip openssl-devel make automake autoconf libtool net-tools wget libxslt-devel gcc libffi-devel  gcc-c++ libbz2-devel xz
-  ```
-   *  Build OpenSSL
-       ```bash	
-		cd /source_root/
-		git clone git://github.com/openssl/openssl.git
-		cd openssl
-		git checkout OpenSSL_1_0_2l	 
-		./config --prefix=/usr --openssldir=/usr/local/openssl shared
-		make
-		sudo make install
-         ```
-    *  Build curl
-       ```bash	
-		cd /source_root/
-		git clone git://github.com/curl/curl.git
-		cd curl
-		git checkout curl-7_52_1
-		./buildconf 
-		./configure --prefix=/usr/local --with-ssl --disable-shared
-		make && sudo make install
-		export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib64
-		export PATH=/usr/local/bin:$PATH
-         ```
-         
-    *  Generate ca-bundle.crt for curl
-       ```bash	
-		echo insecure >> $HOME/.curlrc
-		wget https://raw.githubusercontent.com/curl/curl/curl-7_53_0/lib/mk-ca-bundle.pl
-		perl mk-ca-bundle.pl -k
-		export SSL_CERT_FILE=`pwd`/ca-bundle.crt
-		rm $HOME/.curlrc
-         ```
   
 * SLES 12 SP3
   ```bash
-  sudo zypper install -y git tar bzip2 unzip python-devel make man autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel
+  sudo zypper install -y git tar bzip2 unzip python-devel make man autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel libzmq3 zeromq-devel
   ```
-
-* Ubuntu 16.04
+* SLES 15
+  ```bash
+  sudo zypper install -y git tar bzip2 unzip python-devel make man autoconf net-tools wget python2-setuptools python2-lxml libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel libzmq5 zeromq-devel
+  ```
+  
+* Ubuntu (16.04, 18.04)
   ```bash
   sudo apt-get update 
-  sudo apt-get install git wget tar make bzip2 unzip gcc python python-dev python-setuptools python-lxml python-ldap libxslt1-dev libffi-dev openssl libtool g++ libssl-dev
-  ```
-* Ubuntu 18.04
-  ```bash
-  sudo apt-get update 
-  sudo apt-get install git wget tar make bzip2 unzip gcc python python-dev python-setuptools python-lxml python-ldap libxslt1-dev libffi-dev openssl libtool g++ libssl-dev 
+  sudo apt-get install -y git wget tar make bzip2 unzip gcc python python-dev python-setuptools python-lxml python-ldap libxslt1-dev libffi-dev openssl libtool g++ libssl-dev libzmq3-dev
   ```
 
-* Install Python 2.7.x (For RHEL 6.9 and SLES 11 SP4)
+* Build GCC 4.9.4 (For Rhel 6.10)
+    ```
+	cd /<source_root>/
+	wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-4.9.4/gcc-4.9.4.tar.gz
+	tar -xzf gcc-4.9.4.tar.gz && cd gcc-4.9.4/
+	./contrib/download_prerequisites && cd ..
+	mkdir gccbuild && cd gccbuild
+	../gcc-4.9.4/configure --prefix=$HOME/install/gcc-4.9.4 --enable-checking=release --enable-languages=c,c++ --disable-multilib
+	make && sudo make install
+	export PATH=$HOME/install/gcc-4.9.4/bin:$PATH
+	export LD_LIBRARY_PATH=$HOME/install/gcc-4.9.4/lib64/
+	gcc --version
+	```
+* Build Autoconf 2.65 (For Rhel 6.10)
+    ```
+	cd /<source_root>/
+	wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.65.tar.gz
+	tar -xzf autoconf-2.65.tar.gz && cd autoconf-2.65
+	./configure --prefix=/usr --program-suffix=2.65
+	make && sudo make install
+	```
+* Build libzmq (For RHEL 6.10,7.x)
+	```
+	cd /<source_root>/
+	git clone https://github.com/zeromq/libzmq.git  && cd libzmq/
+	git checkout v4.2.5
+	./autogen.sh && ./configure && make && sudo make install && sudo ldconfig
+
+	```
+	
+* Install Python 2.7.x (For RHEL 6.10)
  
    Python >=2.7. is required for Salt Stack. So we will install Python 2.7.14 from source in `/usr/local` and switch back to old python after running tests. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
    
@@ -95,39 +88,34 @@ _**General notes:**_
 	
 * Install pip
 
-	* RHEL 6.9 and SLES 11 SP4
+	* RHEL 6.10
 	``` 
     curl -o /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py
     sudo /usr/local/bin/python2.7 /tmp/get-pip.py
-    sudo ln -s /usr/local/bin/pip /usr/bin/pip       (Only for RHEL 6.9)
+    sudo ln -fs /usr/local/bin/pip /usr/bin/pip       (Only for RHEL 6.10)
 	```` 	
 	
-	* RHEL (7.3, 7.4, 7.5), SLES 12 SP3 and Ubuntu 16.04
+	* RHEL (7.3, 7.4, 7.5), SLES (12 SP3, 15) and Ubuntu 16.04
 	```
-	easy_install pip
-  	pip install -U setuptools
+	sudo easy_install pip
+  	sudo pip install -U setuptools
 	```
 
 	* Ubuntu 18.04
 	```
 	sudo apt-get install python-pip
-	pip install -U setuptools
+	sudo pip install -U setuptools
 	```
 
 * Install required packages using pip  
   
-  * SLES 11 SP4
-  ```
-  pip install cffi
-  pip install paramiko httplib2 passlib six patch django call coverage coveralls funcsigs pyzmq PyYAML pycrypto cryptography msgpack-python jinja2 psutil futures 'tornado<5.0'
-  ```
-  * RHEL (6.9, 7.3, 7.4, 7.5) and SLES 12 SP3
+  * RHEL (6.10, 7.3, 7.4, 7.5) and SLES (12 SP3, 15)
    ```
-  pip install paramiko httplib2 passlib six patch django call coverage coveralls funcsigs pyzmq PyYAML pycrypto cryptography msgpack-python jinja2 psutil futures 'tornado<5.0'
+   sudo pip install paramiko httplib2 passlib six patch django call coverage coveralls funcsigs pyzmq PyYAML pycrypto cryptography msgpack-python jinja2 psutil futures 'tornado<5.0'
    ```
   * Ubuntu (16.04, 18.04)
   ```
-  pip install paramiko httplib2 passlib six patch 'django<2.0' call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures 'tornado<5.0'
+  sudo pip install paramiko httplib2 passlib six patch 'django<2.0' call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures 'tornado<5.0'
   ```
  
 ### Step 2: Clone the repository and install SaltStack 
@@ -135,8 +123,10 @@ _**General notes:**_
 cd /<source_root>/
 git clone git://github.com/saltstack/salt
 cd salt        
-git checkout v2018.3.2 
-pip install -e . 
+git checkout v2018.3.2
+wget https://github.com/cro/salt/commit/e032bd315dd11c8a57c45081143e060f320f0220.patch --no-check-certificate (For SLES 15 only)
+git apply e032bd315dd11c8a57c45081143e060f320f0220.patch (For SLES 15 only)
+sudo pip install -e . 
 ```  
 _**Note:** Make sure that you have proper python installation directory added in the PATH variable.You may also use `sudo env PATH=$PATH <command>` if proper python is not getting selected_
 
@@ -188,16 +178,14 @@ You may also use `sudo env PATH=$PATH <command>` if proper python is not getting
 ### Step 4: Test SaltStack
   ```bash
   cd /<source_root>/salt
-  pip install -r requirements/dev_python27.txt
-  pip install -r requirements/zeromq.txt
-  python tests/runtests.py
+  sudo pip install -r requirements/dev_python27.txt
+  sudo pip install -r requirements/zeromq.txt
+  sudo python tests/runtests.py
   ```
 
-  _**Note:** Test failures seen in the following modules can be ignored as those are not related to IBM z Systems: Module Tests, NetAPI Tests, State Tests, Shell Tests, External Pillar Tests, Unit Tests._
+  _**Note:** Test failures seen in the following modules can be ignored as those are not related to IBM Z Systems: Module Tests, NetAPI Tests, State Tests, Shell Tests, External Pillar Tests, Unit Tests._
 
 ### References: 
 https://docs.saltstack.com/en/latest/topics/installation/index.html
-
 https://docs.saltstack.com/en/latest/topics/development/hacking.html
-
 https://docs.saltstack.com/en/latest/topics/development/tests/index.html
