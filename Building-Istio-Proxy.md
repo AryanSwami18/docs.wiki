@@ -335,9 +335,9 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
       make build
       ```
 	  
-	  * On SLES
+	* On SLES
 	
-		* Edit file `/<source_root>/proxy/Makefile` as:  
+	  * Edit file `/<source_root>/proxy/Makefile` as:  
 		   
         ```diff     
         @@ -24,7 +24,7 @@ HUB ?=  
@@ -350,7 +350,13 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
         # Build only envoy - fast  
         build_envoy:    
         ```  
-
+      
+	  * Build Proxy  
+	    ```bash
+		cd /<source_root>/proxy
+		make build
+		```  
+		
 * In RELEASE mode
 
     * Edit file `/<source_root>/proxy/Makefile` as:  
