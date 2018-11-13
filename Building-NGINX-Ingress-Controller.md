@@ -1,15 +1,15 @@
 # Building NGINX Ingress Controller
 
-The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 0.19.0 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 0.20.0 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.3, 7.4, 7.5)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
 ### Prerequisites:
-  * For testing and deploying NGINX Ingress Controller, you must have Kubernetes installed. At the time of creation of these build instructions NGINX Ingress Controller was verified using Kubernetes version 1.10.0.
+  * For testing and deploying NGINX Ingress Controller, you must have Kubernetes installed. At the time of creation of these build instructions NGINX Ingress Controller was verified using Kubernetes version 1.12.2.
   * You should also have a local configured copy of kubectl.
- Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.10.md#downloads-for-v1100).
+ Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.12.md).
 
 _**General Notes:**_
 
@@ -20,19 +20,16 @@ _**General Notes:**_
 ### Step 1: Install dependencies
 
 *    RHEL (7.3, 7.4, 7.5)
-
      ```
      sudo yum install -y git make 
      ```
 
 *    SLES (12 SP3, 15)
-
      ```
      sudo zypper install -y git make 
      ```
     
 *    Ubuntu (16.04, 18.04)
-
      ```
      sudo apt-get update
      sudo apt-get install git make golang-1.10
@@ -44,7 +41,6 @@ _**General Notes:**_
 
 
 ### Step 2: Build NGINX Ingress Controller
-
 ```
 export GOPATH=/<source_root>/
 export DOCKER=docker
@@ -52,23 +48,21 @@ mkdir -p $GOPATH/src/k8s.io/
 cd $GOPATH/src/k8s.io/
 git clone https://github.com/kubernetes/ingress-nginx.git
 cd ingress-nginx/
-git checkout nginx-0.19.0
-cd $GOPATH/src/k8s.io/ingress-nginx/images/e2e/
+git checkout nginx-0.20.0
 ```
 
 * Make changes to `$GOPATH/src/k8s.io/ingress-nginx/images/e2e/Dockerfile`
-
 ```diff
 @@ -12,7 +12,7 @@
  # See the License for the specific language governing permissions and
  # limitations under the License.
 
--FROM quay.io/kubernetes-ingress-controller/nginx-amd64:0.61
-+FROM quay.io/kubernetes-ingress-controller/nginx-s390x:0.61
+-FROM quay.io/kubernetes-ingress-controller/nginx-amd64:0.63
++FROM quay.io/kubernetes-ingress-controller/nginx-s390x:0.63
 
  RUN clean-install \
    g++ \
-@@ -26,8 +26,8 @@ RUN clean-install \
+@@ -26,8 +26,8 @@
    pkg-config
 
  ENV GOLANG_VERSION 1.11
@@ -79,7 +73,6 @@ cd $GOPATH/src/k8s.io/ingress-nginx/images/e2e/
 
  RUN set -eux; \
    url="https://golang.org/dl/go${GOLANG_VERSION}.${GO_ARCH}.tar.gz"; \
-
 ```
 
 * Build e2e image for s390x
@@ -89,13 +82,12 @@ make docker-build
 ```
 
 * Make changes to `$GOPATH/src/k8s.io/ingress-nginx/build/go-in-docker.sh`
-
 ```diff
-@@ -40,7 +40,9 @@ if [ "$missing" = true ];then
+@@ -40,7 +40,8 @@
    exit 1
  fi
 
--E2E_IMAGE=quay.io/kubernetes-ingress-controller/e2e:v08292018-91eecde
+-E2E_IMAGE=quay.io/kubernetes-ingress-controller/e2e:v10042018-c8abff1
 +IMAGE_TAG=$(sudo docker images | grep e2e | awk '{print $2}')
 +E2E_IMAGE=quay.io/kubernetes-ingress-controller/e2e:$IMAGE_TAG
 
@@ -112,16 +104,14 @@ make build ARCH=s390x
 ### Step 3: Testing (Optional)
 
 * Make changes to `$GOPATH/src/k8s.io/ingress-nginx/build/test.sh`
-
 ```diff
-@@ -23,5 +23,5 @@ if [ -z "${PKG}" ]; then
+@@ -23,5 +23,5 @@
      exit 1
  fi
 
 -go test -v -race -tags "cgo" \
 +go test -v -tags "cgo" \
      $(go list ${PKG}/... | grep -v vendor | grep -v '/test/e2e' | grep -v images | grep -v "docs/examples")
-
 ```
 
 * Run test cases
@@ -135,61 +125,69 @@ make test ARCH=s390x
 The following resources are required to deploy the ingress controller onto a cluster.
 * Make changes to `$GOPATH/src/k8s.io/ingress-nginx/deploy/default-backend.yaml`
 ```diff
-@@ -24,7 +24,7 @@ spec:
-         # Any image is permissible as long as:
-         # 1. It serves a 404 page at /
-         # 2. It serves 200 on a /healthz endpoint
--        image: gcr.io/google_containers/defaultbackend:1.4
-+        image: gcr.io/google_containers/defaultbackend-s390x:1.4
-         livenessProbe:
-           httpGet:
-             path: /healthz
-
+@@ -24,7 +24,7 @@
+           # Any image is permissible as long as:
+           # 1. It serves a 404 page at /
+           # 2. It serves 200 on a /healthz endpoint
+-          image: k8s.gcr.io/defaultbackend-amd64:1.5
++          image: k8s.gcr.io/defaultbackend-s390x:1.4
+           livenessProbe:
+             httpGet:
+               path: /healthz
 ```
 
 * Make changes to `$GOPATH/src/k8s.io/ingress-nginx/deploy/with-rbac.yaml`
 ```diff
-@@ -26,7 +26,7 @@ spec:
+@@ -24,7 +24,7 @@
        serviceAccountName: nginx-ingress-serviceaccount
        containers:
          - name: nginx-ingress-controller
--          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.19.0
-+          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x:0.19.0
+-          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.20.0
++          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x:0.20.0
            args:
              - /nginx-ingress-controller
              - --default-backend-service=$(POD_NAMESPACE)/default-http-backend
-
 ```
 
 * Deployment
-   ```
-   cd $GOPATH/src/k8s.io/ingress-nginx/deploy/
-   kubectl apply -f namespace.yaml
-   kubectl apply -f default-backend.yaml
-   kubectl apply -f configmap.yaml
-   kubectl apply -f tcp-services-configmap.yaml
-   kubectl apply -f udp-services-configmap.yaml
-   ```
+```
+cd $GOPATH/src/k8s.io/ingress-nginx/deploy/
+kubectl apply -f namespace.yaml
+kubectl apply -f default-backend.yaml
+kubectl apply -f configmap.yaml
+kubectl apply -f tcp-services-configmap.yaml
+kubectl apply -f udp-services-configmap.yaml
+```
 
-   * Install with RBAC roles
-	 ```
-	 cd $GOPATH/src/k8s.io/ingress-nginx/deploy/
-	 kubectl apply -f rbac.yaml
-	 kubectl apply -f with-rbac.yaml
-	 ```
+* Install with RBAC roles
+```
+cd $GOPATH/src/k8s.io/ingress-nginx/deploy/
+kubectl apply -f rbac.yaml
+kubectl apply -f with-rbac.yaml
+```
 
 ### Step 5: Verify installed version
-
 ```
 POD_NAMESPACE=ingress-nginx
-POD_NAME=$(kubectl get pods -n $POD_NAMESPACE -l app=ingress-nginx -o jsonpath={.items[0].metadata.name})
+POD_NAME=$(kubectl get pods --all-namespaces | grep nginx-ingress-controller | awk '{print $2}')
 kubectl exec -it $POD_NAME -n $POD_NAMESPACE -- /nginx-ingress-controller --version
 ```
 
-After execution of above steps, below images will be created:  
-* quay.io/kubernetes-ingress-controller/e2e
-* gcr.io/google_containers/defaultbackend-s390x
-* quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x
+Output should be:
+```
+-------------------------------------------------------------------------------
+NGINX Ingress controller
+  Release:    0.20.0
+  Build:      git-e8d8103
+  Repository: https://github.com/kubernetes/ingress-nginx.git
+-------------------------------------------------------------------------------
+```
+After execution of above steps, below images will be created:
+``` 
+quay.io/kubernetes-ingress-controller/e2e
+k8s.gcr.io/defaultbackend-s390x
+quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x
+```
 
 ### References:
   [NGINX Ingress Controller source code](https://github.com/kubernetes/ingress-nginx)
