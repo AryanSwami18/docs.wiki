@@ -2,7 +2,7 @@
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
-The instructions provided below specify the steps to build Grafana v5.2.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v5.3.2 on Linux on IBM Z for following distributions:
 *    RHEL (7.3, 7.4, 7.5)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
@@ -10,6 +10,7 @@ The instructions provided below specify the steps to build Grafana v5.2.4 on Lin
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+
 
 ## Building and Installing Grafana
 
@@ -51,7 +52,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v5.2.4
+git checkout v5.3.2
 ```
 
 Then
@@ -62,28 +63,23 @@ make build-go
 
 Then the binary `grafana-server` and `grafana-cli` will be created in folder `$GOPATH/src/github.com/grafana/grafana/bin/linux-s390x`
 
+Add grafana to /usr/bin
+```
+sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-server /usr/bin/
+sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/bin/
+```
+
+
 ### Step 3: Build Grafana frontend assets
 * Install `PhantomJS`
 
-   	* Ubuntu (16.04, 18.04)
+   	* Ubuntu  
    	  ```
    	  sudo apt-get install -y phantomjs
 	  export QT_QPA_PLATFORM=offscreen
    	  ```
 
-   	* RHEL (7.3, 7.4, 7.5)
-   	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
-	  ```
-	  export PATH=$PATH:/<source_root>/phantomjs/bin/
-	  ```
-	  Install  `gperf` from rpm as follows
-
-   	  ```
-   	  wget http://archives.fedoraproject.org/pub/archive/fedora-secondary/releases/23/Everything/s390x/os/Packages/g/gperf-3.0.4-11.fc23.s390x.rpm
-   	  sudo rpm -Uvh gperf-3.0.4-11.fc23.s390x.rpm
-   	  ```
-
-   	* SLES (12 SP3, 15)
+   	* RHEL and SLES  
    	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
    	  ```
 	  export PATH=$PATH:/<source_root>/phantomjs/bin/
@@ -107,6 +103,7 @@ Then
 ```
 make deps-js
 make build-js
+
 ```
 
 * Start Grafana server
@@ -120,6 +117,7 @@ _**Note:** After starting Grafana server, direct your web browser to the Grafana
 ### Step 4: Testing (Optional)
 #### Test backend
 ```
+cd $GOPATH/src/github.com/grafana/grafana
 make test-go
 ```
 Backend tests should all pass
@@ -128,7 +126,7 @@ Backend tests should all pass
 ```
 make test-js
 ```
-There would be a failure on "karma:test", but this failure can be neglected since it happens between the javascript test runner and the browser chosen, which are both independent from Grafana itself. Therefore, it won't affect the installation and use of Grafana.
+Frontend tests should all pass
 
 ## Reference
 http://grafana.org
