@@ -34,13 +34,7 @@ _**General Notes:**_
   sudo zypper install git gcc  gcc-c++ make readline-devel  zlib-devel bison flex
   ```
 
-* Ubuntu (16.04)
-  ```bash
-  sudo apt-get update
-  sudo apt-get install bison flex wget build-essential git gcc make zlib1g-dev libreadline6 libreadline6-dev
-  ```
-
-* Ubuntu (18.04)
+* Ubuntu (16.04, 18.04)
   ```bash
   sudo apt-get update
   sudo apt-get install bison flex wget build-essential git gcc make zlib1g-dev libreadline-dev
