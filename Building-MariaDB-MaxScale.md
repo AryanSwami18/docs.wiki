@@ -26,7 +26,17 @@ _**General Notes:**_
    sudo apt-get update
    sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc mariadb-client libmariadb2 libmariadbd-dev librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules
    ```
-
+### 2. Install CMake 3.3.0 (Only for RHEL 7.3, 7.4)	
+   ```shell	
+	 cd /<source_root>/	
+	 wget http://www.cmake.org/files/v3.3/cmake-3.3.0.tar.gz	
+	 tar xzf cmake-3.3.0.tar.gz	
+	 cd cmake-3.3.0	
+	 export CXX=/usr/bin/g++	
+	 ./bootstrap --prefix=/usr	
+	 gmake	
+	 sudo gmake install	
+   ```
 ### 3. Build and install MariaDB MaxScale
 
  * Download MariaDB MaxScale source code
