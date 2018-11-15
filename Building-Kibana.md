@@ -12,10 +12,24 @@ _**General Notes:**_
    - Node.js 
    - Elasticsearch (6.4.2 or later). Refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) for Elasticsearch 
 
+#### 1. Build using script
 
-## Building Kibana
+If you want to build Kibana using manual steps, go to STEP 2.
 
-#### 1. Use the following commands to obtain dependencies
+Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/build_kibana.sh
+
+# Build Kibana
+bash build_kibana.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 7. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+
+#### 2. Use the following commands to obtain dependencies
 
 * RHEL (7.3, 7.4, 7.5)
   ```sh
@@ -33,7 +47,7 @@ _**General Notes:**_
   sudo apt-get install wget tar   
   ```
 
-#### 2. Install Node.js 
+#### 3. Install Node.js 
 
 Download Node.js Version `8.11.4` from [here](https://nodejs.org/dist/v8.11.4/), follow the instruction to download Node.js and run the following commands.
 
@@ -44,14 +58,14 @@ tar xvf node-v8.11.4-linux-s390x.tar.gz
 mv node-v8.11.4-linux-s390x nodejs
 ```
 
-#### 3. Get Kibana release package and extract
+#### 4. Get Kibana release package and extract
 ```bash
 cd /<source_root>/
 wget https://artifacts.elastic.co/downloads/kibana/kibana-6.4.2-linux-x86_64.tar.gz
 tar xvf kibana-6.4.2-linux-x86_64.tar.gz
 ```
 
-#### 4. Replace Node.js in the package with the installed Node.js.
+#### 5. Replace Node.js in the package with the installed Node.js.
 ```bash
 cd /<source_root>/kibana-6.4.2-linux-x86_64
 mv node node_old         # rename the node
@@ -60,11 +74,15 @@ ln -s /<source_root>/nodejs node
 
 This creates a new folder `node` that links to installed node.js.
 
-#### 5. Start Kibana
+#### 6. Add kibana to /usr/bin
+```
+sudo ln -sf <source_root>/kibana-6.4.2-linux-x86_64/bin/kibana /usr/bin/
+```
+
+#### 7. Start Kibana
 Now Kibana is ready to execute, make sure an Elasticsearch instance is running, and update the Kibana configuration file `config/kibana.yml`  to set `elasticsearch.url` to the Elasticsearch host.
 ```bash
-cd /<source_root>/kibana-6.4.2-linux-x86_64
-bin/kibana     # start Kibana
+kibana  & (Run in background)
 ```
 
 Open your browser and go to http://localhost:5601 to make sure Kibana works.
