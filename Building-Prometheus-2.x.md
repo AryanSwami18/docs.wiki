@@ -14,9 +14,22 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Install dependencies
+#### 1) Build using script
 
-#### 1.1) Install dependencies
+If you want to build Prometheus using manual steps, go to STEP 2.
+    
+Use the following commands to build Prometheus using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Prometheus). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Prometheus/build_prometheus.sh
+
+# Build Prometheus, skipping test cases
+bash build_prometheus.sh    [Provide -t option for executing build with tests]
+```
+If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+	
+
+#### 2) Install dependencies
 * RHEL (7.3, 7.4, 7.5)
    ```
         sudo yum install -y make cmake gcc wget tar git  
@@ -35,15 +48,14 @@ _**General Notes:**_
 
 * Install Go (Only for RHEL and SLES) -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go). 
 
-#### 1.2) Set environment variables   
+#### 3) Set environment variables   
 
    ```shell
       export GOPATH=/<source_root>/
       export PATH=$PATH:$GOPATH/bin 
    ```
-## Step 2: Download, build and configure
 
-#### 2.1) Download Prometheus code and build
+#### 4) Download Prometheus code and build
 
    ```shell
       mkdir -p $GOPATH/src/github.com/prometheus
@@ -52,8 +64,9 @@ _**General Notes:**_
       cd prometheus
       git checkout v2.4.3
       make build
+      sudo cp $GOPATH/src/github.com/prometheus/prometheus/prometheus /usr/bin/
    ```
-#### 2.2) Run tests (Optional)
+#### 5) Run tests (Optional)
 
 Make below changes to the `Makefile.common`:
    ```diff
@@ -71,7 +84,7 @@ Make below changes to the `Makefile.common`:
       make test 
    ```   
 		
-#### 2.3) Configure and run Prometheus  
+#### 6) Configure and run Prometheus  
 
 * Create a `prometheus.yml` config file with below content:
 
@@ -101,10 +114,9 @@ scrape_configs:
 
         ./prometheus --config.file=prometheus.yml
 
+* Access Prometheus on browser
 
-#### 2.4) Access Prometheus on browser
-
-* Open ```http://<ip_address>:9090``` in your browser to access Web UI.  
+        http://<ip_address>:9090
 
 
 ### References
