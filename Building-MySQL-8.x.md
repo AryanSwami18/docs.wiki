@@ -3,9 +3,9 @@
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *   RHEL 6.10 has `5.1.73`
-*	Ubuntu (16.04, 18.04) has `5.7.23` 
+*	Ubuntu (16.04, 18.04) has `5.7.24` 
 
-The instructions provided below specify the steps to build MySQL version 8.0.12 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MySQL version 8.0.13 on Linux on IBM Z for the following distributions:
 *	RHEL (6.10, 7.3, 7.4, 7.5)
 *	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
@@ -42,7 +42,7 @@ _**General Notes:**_
   sudo apt-get install -y git make cmake gcc g++ libncurses5-dev bison openssl libssl-dev
   ```  
   
-  
+
 ### Dependency Build - GCC 4.8.3 and OpenSSL (For RHEL 6.10 only)
 
 #### Install GCC 4.8.3 by building from source.
@@ -51,8 +51,7 @@ _**General Notes:**_
   ```shell
   cd /<source_root>/
   wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.3/gcc-4.8.3.tar.bz2
-  bunzip2  gcc-4.8.3.tar.bz2
-  tar xvf gcc-4.8.3.tar
+  tar -xvjf gcc-4.8.3.tar.bz2
   ```
 
 * Download the prerequisites needed for GCC.
@@ -83,32 +82,29 @@ _**General Notes:**_
 
   
 ####  Build OpenSSL
-
   ```shell
-	cd /source_root/
-	git clone git://github.com/openssl/openssl.git
-	cd openssl
-	git checkout OpenSSL_1_0_2l	 
-	./config --prefix=/usr --openssldir=/usr/local/openssl shared
-	make
-	sudo make install
+  cd /source_root/
+  git clone git://github.com/openssl/openssl.git
+  cd openssl
+  git checkout OpenSSL_1_0_2l
+  ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+  make
+  sudo make install
   ```
 
 ### Product Build - MySQL
 
 #### 1. Download the MySQL source code from Github
-
 ```shell
 cd /<source_root>/
 git clone git://github.com/mysql/mysql-server.git
 ```
 
-#### 2. Move into the ` mysql-server` sub-directory, and checkout `8.0.12`
-
+#### 2. Move into the ` mysql-server` sub-directory, and checkout `8.0.13`
 ```shell
 cd mysql-server
 git branch
-git checkout tags/mysql-8.0.12
+git checkout tags/mysql-8.0.13
 ```
 
 #### 3. Configure and Build the MySQL
@@ -131,7 +127,6 @@ git checkout tags/mysql-8.0.12
   make 
   ```  
   
-
 #### 4. _[Optional]_ Run unit tests
 
 The testing should take only a few seconds.
@@ -145,7 +140,6 @@ The testing should take only a few seconds.
   ```shell
   make test
   ```
-  
   
 #### 5. Install MySQL into the standard location
 
@@ -164,7 +158,6 @@ The testing should take only a few seconds.
   ```shell
   sudo make install
   ```  
-  
   
 ###  Post installation Setup and Testing (Optional)
 
