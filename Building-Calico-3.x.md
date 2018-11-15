@@ -26,21 +26,20 @@ _**General Notes:**_
   ```shell
   sudo yum install curl git wget tar gcc glibc-static.s390x make which
   ```
-  * Docker -- Instructions for installation of Docker for Rhel (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
- 
+
 * SLES (12 SP3, 15)
   ```shell
   sudo zypper install curl git wget tar gcc glibc-static.s390x make which
   ```
-  * Docker -- Instructions for installation of Docker for SLES (12 SP3, 15) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
  
 * Ubuntu (16.04, 18.04)
   ```shell
   sudo apt-get update
   sudo apt-get install git curl tar gcc wget make
   ```
-  * Docker -- Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
-  
+
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). More information about Docker CE can be found [here](https://docs.docker.com/install/).
+
 ### 2. Install `Go` and  `etcd` as prerequisites
 #### 2.1 Install `Go 1.10.1`
   ```shell
