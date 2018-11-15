@@ -18,9 +18,24 @@ _**General notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.  
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
-## Step 1: Building Protobuf  
 
-#### 1.1) Install the build time dependencies
+#### 1) Build using script
+
+If you want to build Protobuf using manual steps, go to STEP 2.
+
+Use the following commands to build Protobuf using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Protobuf). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/build_protobuf.sh
+
+# Build Protobuf
+bash build_protobuf.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+#### 2) Install the build dependencies
 
   * RHEL 6.10
   ```shell
@@ -42,7 +57,7 @@ _**General notes:**_
   sudo apt-get install tar wget autoconf libtool automake g++ make git bzip2 curl unzip zlib1g-dev
   ```
 
-#### 1.2) Build and Install GCC (RHEL 6.10)
+#### 3) Build and Install GCC (RHEL 6.10)
 
 _**Note:** The gcc version available on the RHEL 6.10 package repository is too low level. It needs to be at least at version 4.8, so build and install gcc yourself by following these steps._
 
@@ -83,7 +98,7 @@ _**Note:** The gcc version available on the RHEL 6.10 package repository is too 
   ```
   _**Note:** If you changed the directory in `configure`, ensure it matches above._
 
-#### 1.3) Clone the protobuf repository and checkout the correct version
+#### 4) Clone the protobuf repository and checkout the correct version
   ```shell
   cd /<source_root>/
   git clone git://github.com/google/protobuf.git
@@ -93,25 +108,31 @@ _**Note:** The gcc version available on the RHEL 6.10 package repository is too 
   git submodule update --init --recursive
   ```
 
-#### 1.4) Generate and then run the configuration
+#### 5) Generate and then run the configuration
   ```shell
   ./autogen.sh
   ./configure
   ```
 
-#### 1.5) Build and test
+#### 6) Build and test
   ```shell
   make
   make check
   ```
 
-#### 1.6) Install Protobuf and verify the installation
+#### 7) Install Protobuf
   ```shell
   sudo make install
   sudo ldconfig 
+  
+  ```
+
+#### 8) Verify Installation
+  ```shell
   export LD_LIBRARY_PATH=/usr/local/lib
   protoc --version
   ```
+
   
 ## References:
   https://developers.google.com/protocol-buffers/  
