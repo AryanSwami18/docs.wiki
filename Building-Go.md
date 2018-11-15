@@ -14,41 +14,58 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
+### 1) Build using script
+
+If you want to build Go using manual steps, go to STEP 2.
+    
+Use the following commands to build Go using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Go). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/build_go.sh
+
+# Build Go
+bash build_go.sh
+```	
+
+If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### 2) Install Go 
+
 Latest version of Go can be installed by following the instructions outlined at https://golang.org/doc/install
    
-#### To install Go for everyone's use on a system
-For SLES or RHEL perform below mentioned step. ``cd`` to the directory where gcc is installed, usually ``/usr/bin``, then execute
+* **For everyone's use**
 
+  For SLES or RHEL perform below mentioned step. ``cd`` to the directory where gcc is installed, usually ``/usr/bin``, then execute
+
+   ```shell
+   sudo ln gcc s390x-linux-gnu-gcc
    ```
-sudo ln gcc s390x-linux-gnu-gcc
+  This step is not necessary on Ubuntu as the link is already created.
 
-   ```
-This step is not necessary on Ubuntu as the link is already created.
+* **For private use**
 
-#### To install Go for your private use
+  Download the archive and extract it into `/<source_root>/`
 
-Download the archive and extract it into `/<source_root>/`
-
-Add ``/<source_root>/go/bin`` to the ``PATH`` environment variable. 
-
-   ```
-export PATH=$PATH:/<source_root>/go/bin
-   ```
-
-Redirect the ``GOROOT`` environment variable to ``/<source_root>/go`` .
-
-   ```
-export GOROOT=/<source_root>/go
-export CC=gcc
+  Add Go to `/usr/bin/`
+   ```shell
+   sudo cp <source_root>/go/bin/go /usr/bin/ 
+   sudo cp <source_root>/go/bin/godoc /usr/bin/
+   sudo cp <source_root>/go/bin/gofmt /usr/bin/
+   export CC=gcc
    ```
 
-#### Docker image:
+* **Docker image**
 
-A docker image of the latest version of Go for Linux on IBM Z can be obtained by executing this docker command:
-   ```
-docker pull golang
+  A docker image of the latest version of Go for Linux on IBM Z can be obtained by executing this docker command:
+   ```shell
+   docker pull golang
    ```   
 
+### 3) Verify installation
+
+   ```shell
+   go version
+   ```
 
 ### References:
 https://golang.org/  
