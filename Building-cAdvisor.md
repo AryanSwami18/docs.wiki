@@ -15,7 +15,23 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 * _It is recommended to use cadvisor >= 0.23.9 on Kernel version >= 4.4 for SLES & Ubuntu, Kernel version >= 3.10.0-366 for RHEL in order to avoid inconsistent fs usage data from device thin pool.  Click [here](https://github.com/google/cadvisor/issues/1409) for details._
 
-### Step 1: Install the dependencies
+### Step 1: Build using script
+
+If you want to build cAdvisor using manual steps, go to STEP 2.
+
+Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/build_cadvisor.sh
+
+# Build cAdvisor
+bash build_cadvisor.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 9. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+	 
+### Step 2: Install the dependencies
 
   * RHEL (7.3, 7.4, 7.5) 
     ```sh
@@ -40,17 +56,17 @@ _**General Notes:**_
     export PATH=/usr/lib/go-1.9/bin/:$PATH
     ```
 
-### Step 2: Export go path
+### Step 3: Export go path
   ```sh
   export GOPATH=/<source_root>/ 
   export PATH=$PATH:$GOPATH/bin
   ```
-### Step 3: Install godep tool 
+### Step 4: Install godep tool 
   ```sh
   cd /<source_root>/
   go get github.com/tools/godep
   ```
-### Step 4: Checkout the code from repository
+### Step 5: Checkout the code from repository
   ```sh
   mkdir -p $GOPATH/src/github.com/google
   cd $GOPATH/src/github.com/google
@@ -58,7 +74,7 @@ _**General Notes:**_
   cd cadvisor
   git checkout v0.27.4
   ```
-### Step 5: Add below code at the end of the file `$GOPATH/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go` 
+### Step 6: Add below code at the end of the file `$GOPATH/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go` 
   ```diff
   @@ -180,3 +180,21 @@
   // ChecksumIEEE returns the CRC-32 checksum of data
@@ -87,13 +103,14 @@ _**General Notes:**_
   _**Note:**_ 
   cAdvisor uses 'klauspost/crc32' over standard crc32 library of golang which is optimized for x64 platform. We add the above code to align it with Go standard library hash/crc32.
 	
-### Step 6: Build cAdvisor
+### Step 7: Build cAdvisor
   ```sh
   cd $GOPATH/src/github.com/google/cadvisor
   godep go build .
+  sudo cp ${GOPATH}/src/github.com/google/cadvisor/cadvisor /usr/bin/
   ```
 
-### Step 7: Run unit tests (Optional)  
+### Step 8: Run unit tests (Optional)  
   ```sh
   cd $GOPATH/src/github.com/google/cadvisor 
   go test -short `go list ./... | grep -v Microsoft`
@@ -105,12 +122,12 @@ _**General Notes:**_
      
 
 
-### Step 8: Run cAdvisor
+### Step 9: Run cAdvisor
   ```sh
-  sudo ./cadvisor
+  sudo cadvisor
   ```
 	
-### Step 9: Access cAdvisor web user interface from browser
+### Step 10: Access cAdvisor web user interface from browser
   ```sh
   http://<host-ip>:<http-port>/
   ```
