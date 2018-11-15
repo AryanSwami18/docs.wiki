@@ -3,9 +3,9 @@
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *   RHEL 6.10 has `5.1.73`
-*	Ubuntu (16.04, 18.04) has `5.7.23` 
+*	Ubuntu (16.04, 18.04) has `5.7.24` 
 
-The instructions provided below specify the steps to build MySQL version 5.7.23 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MySQL version 5.7.24 on Linux on IBM Z for the following distributions:
 *	RHEL (6.10, 7.3, 7.4, 7.5)
 *	SLES (12 SP3, 15)
 
@@ -23,7 +23,7 @@ _**General Notes:**_
 
 * RHEL 6.10
   ```shell
-  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel util-linux tar zip wget zlib-devel bzip2.s390x libtool.s390x
+  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel util-linux tar zip wget zlib-devel bzip2 libtool
   ```
 
 * RHEL (7.3, 7.4, 7.5)
@@ -44,8 +44,7 @@ _**General Notes:**_
   ```shell
   cd /<source_root>/
   wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-  bunzip2  gcc-4.8.2.tar.bz2
-  tar xvf gcc-4.8.2.tar
+  tar -xvjf gcc-4.8.2.tar.bz2
   ```
 
 * Download the prerequisites needed for GCC.
@@ -77,13 +76,13 @@ _**General Notes:**_
   
 ####  Build OpenSSL
   ```shell
-	cd /source_root/
-	git clone git://github.com/openssl/openssl.git
-	cd openssl
-	git checkout OpenSSL_1_0_2l	 
-	./config --prefix=/usr --openssldir=/usr/local/openssl shared
-	make
-	sudo make install
+  cd /source_root/
+  git clone git://github.com/openssl/openssl.git
+  cd openssl
+  git checkout OpenSSL_1_0_2l
+  ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+  make
+  sudo make install
   ```  
 
 ### Product Build - MySQL
@@ -95,12 +94,12 @@ cd /<source_root>/
 git clone git://github.com/mysql/mysql-server.git
 ```
 
-#### 2. Move into the ` mysql-server` sub-directory, and checkout 5.7.23
+#### 2. Move into the ` mysql-server` sub-directory, and checkout 5.7.24
 
 ```shell
 cd mysql-server
 git branch
-git checkout tags/mysql-5.7.23
+git checkout tags/mysql-5.7.24
 ```
 
 #### 3. Configure and Build the MySQL
@@ -138,7 +137,6 @@ The testing should take only a few seconds.
   ```shell
   sudo gmake install
   ```
-
 
 ### _[Optional]_ Post installation Setup and Testing
 
