@@ -18,8 +18,24 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-### Building etcd
-1. Install the build dependencies
+1. Build using script
+
+If you want to build etcd using manual steps, go to STEP 2.
+
+Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/build_etcd.sh
+
+# Build etcd
+bash build_etcd.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+ 
+2. Install the build dependencies
 
     * RHEL (7.3, 7.4, 7.5) 
     ```shell
@@ -38,7 +54,7 @@ _**General Notes:**_
     export PATH=/usr/lib/go-1.9/bin:$PATH
     ```
 
-2. Install GO 1.9+ locally and Set Environment Variables (For SLES)
+3. Install GO 1.9+ locally and Set Environment Variables (For SLES)
 
 	```
 	cd /<source_root>/
@@ -50,7 +66,7 @@ _**General Notes:**_
 	```
    _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory. 
  
-3. Get etcd source code from github
+4. Get etcd source code from github
 
     ```shell
     cd /<source_root>/
@@ -60,7 +76,7 @@ _**General Notes:**_
     cd etcd
     git checkout v3.3.8
     ```
-4. Set GOPATH and ETCD_DATA_DIR
+5. Set GOPATH and ETCD_DATA_DIR
    
     ```shell
 	export GOPATH=/<source_root>/
@@ -68,20 +84,20 @@ _**General Notes:**_
 	export ETCD_DATA_DIR=/<source_root>/etcd_temp
 	```
     
-5. Build etcd
+6. Build etcd
 
     ```shell
     cd /<source_root>/src/github.com/coreos/etcd
     ./build
-	cp /<source_root>/src/github.com/coreos/etcd/bin/etcd" /usr/bin/
+	sudo cp $GOPATH/src/github.com/coreos/etcd/bin/etcd /usr/bin/
     ```
-6. Execute test suite
+7. Execute test suite
    ```shell
     cd /<source_root>/src/github.com/coreos/etcd
     ./test
    ```
 
-7. Test etcd service
+8. Test etcd service
 
     ```shell
 	etcd &
