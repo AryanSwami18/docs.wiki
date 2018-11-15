@@ -4,7 +4,7 @@ Below versions of Docker Compose are available in respective distributions at th
 *    Ubuntu 16.04  have `1.8.0`
 *    Ubuntu 18.04  have `1.17.1`
 
-The instructions provided below specify the steps to build Docker Compose version  1.22.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Docker Compose version  1.23.1 on Linux on IBM Z for following distributions:
 *   RHEL (7.3, 7.4, 7.5) 
 *   SLES (12 SP3, 15) 
 *   Ubuntu (16.04, 18.04)  
@@ -38,7 +38,7 @@ sudo easy_install pip
    
 #### 1.3) Install docker-compose	
 ```
-sudo pip install docker-compose==1.22.0
+sudo pip install docker-compose==1.23.1
 ```
 _**Note:** Add --ignore-installed flag to the above command for SLES 12-SP3_  
 		
