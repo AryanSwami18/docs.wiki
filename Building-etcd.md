@@ -20,19 +20,19 @@ _**General Notes:**_
 
 1. Build using script
 
-If you want to build etcd using manual steps, go to STEP 2.
+    If you want to build etcd using manual steps, go to STEP 2.
 
-Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
+    Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
     
-```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/build_etcd.sh
+    ```
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/build_etcd.sh
 
-# Build etcd
-bash build_etcd.sh   [Provide -t option for executing build with tests]
+    # Build etcd
+    bash build_etcd.sh   [Provide -t option for executing build with tests]
 
-```	
+    ```	
 	
-If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+    If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
  
 2. Install the build dependencies
