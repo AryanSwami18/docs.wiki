@@ -1,6 +1,7 @@
 # Building Jenkins
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
+
 * Ubuntu (16.04, 18.04) have `2.138.1`
 
 _**General Notes:**_  
@@ -52,25 +53,42 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 	
 		```
 		sudo zypper install -y curl tar wget dejavu-fonts awk
-
 		```	
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
 *	Ubuntu (16.04, 18.04)
 	
-	```
-    sudo apt-get update && sudo apt-get install -y wget openjdk-8-jdk 
-	```
-
+	* With IBM SDK 
+	
+		```
+		sudo apt-get update 
+		sudo apt-get install -y wget 
+		```
+		* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+		
+	* WIth OpenJDK 
+	
+		```
+		sudo apt-get update 
+		sudo apt-get install -y wget openjdk-8-jdk
+		```
+		
+	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	
+		```
+		sudo apt-get update
+		sudo apt-get install -y tar wget libfontconfig1
+		```	
+		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 		
 * #### Set environment variables
-	```
+	```bash
     export JAVA_HOME=<path to Java installation directory> 
     export PATH=$JAVA_HOME/bin:$PATH
 	```
 
 * #### Start Jenkins server
-	```
+	```bash
     java -jar jenkins.war	
 	```
 	
