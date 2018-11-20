@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build Hibernate 5.2.15 on the Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
+* Ubuntu (16.04, 18.04)
 
 
 _**General Notes:**_  
@@ -14,19 +14,25 @@ _**General Notes:**_
 
 ### Step 1: Install the Dependencies
 		     	
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 	
    ```bash	
    sudo yum install -y git java-1.8.0-openjdk java-1.8.0-openjdk-devel boost-locale glibc-common
    ```
 
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
 
    ```bash	 
    sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale   
    ``` 
+   
+* SLES 15
+
+   ```bash	 
+   sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_66_0 perl-Encode-Locale  gcc-locale glibc-locale
+   ``` 
 	
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
   ```bash
   sudo apt-get update
