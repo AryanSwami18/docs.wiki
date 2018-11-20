@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to run Akka sample projects on Linux on IBM Z for the following distributions:
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ _**General Notes:**_
     sudo yum install git wget tar curl java-1.8.0-openjdk-devel.s390x java-1.8.0-openjdk.s390x
     ```
 
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 
     ```bash
     sudo zypper install git wget tar curl java-1_8_0-openjdk-devel java-1_8_0-openjdk
