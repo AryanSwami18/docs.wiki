@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Beats 6.2.4 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP2, 12 SP3) 
+* SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -43,7 +43,7 @@ _**General Notes:**_
 	rm get-pip.py
    ```` 	
    
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 
     ```
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl patch
@@ -124,7 +124,7 @@ Currently there are 6 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
 export PATH=$PATH:/usr/lib/go-1.9/bin/
 ```
 
-##### Step 3.2 : Apply below patch to fix socket test of metricbeat
+##### Step 3.2 : Create a patch file `patch_inetdiag.go.diff` with the following contents to fix socket test of metricbeat
           
 ```diff
 --- vendor/github.com/elastic/gosigar/sys/linux/inetdiag.go.ori 2018-10-24 12:16:15.100616000 +0000
@@ -177,8 +177,12 @@ export PATH=$PATH:/usr/lib/go-1.9/bin/
                 return nil, errors.Wrap(err, "failed to unmarshal inet_diag_msg")
         }
 ```
+Apply patch using below command:
+```
+patch --ignore-whitespace vendor/github.com/elastic/gosigar/sys/linux/inetdiag.go < patch_inetdiag.go.diff
+``` 
 
-##### Step 3.3 : Apply below patch to fix test failure of auditbeat
+##### Step 3.3 : Create a patch file `patch_config_linux_test.go.diff` to fix test failure of auditbeat
 	
 ```diff
 --- auditbeat/module/auditd/config_linux_test.go.ori    2018-10-24 10:50:39.653459000 +0000
@@ -211,8 +215,14 @@ export PATH=$PATH:/usr/lib/go-1.9/bin/
         _, err := parseConfig(t, data)
         if err == nil {
 ```
-##### Step 3.4 : Apply below patch to fix error `failed to get audit status: failed to get audit status ack` with auditbeat service
+Apply patch using below command:
+```
+patch --ignore-whitespace auditbeat/module/auditd/config_linux_test.go < patch_config_linux_test.go.diff
+``` 
+
+##### Step 3.4 : Apply below patches to fix error `failed to get audit status: failed to get audit status ack` with auditbeat service
 	
+* Create a patch file `patch_audit.go.diff` with the following contents:
 ```diff
 --- vendor/github.com/elastic/go-libaudit/audit.go.ori  2018-10-24 10:59:16.873149000 +0000
 +++ vendor/github.com/elastic/go-libaudit/audit.go      2018-10-24 11:06:55.819291000 +0000
@@ -254,7 +264,14 @@ export PATH=$PATH:/usr/lib/go-1.9/bin/
                         return err
                 }
         }
+```
+Apply patch using below command:
+```
+patch --ignore-whitespace vendor/github.com/elastic/go-libaudit/audit.go < patch_audit.go.diff
+```
 
+* Create a patch file `patch_netlink.go.diff` with the following contents:
+```diff
 --- vendor/github.com/elastic/go-libaudit/netlink.go.ori        2018-10-24 12:04:55.223093000 +0000
 +++ vendor/github.com/elastic/go-libaudit/netlink.go    2018-10-24 12:07:14.721158000 +0000
 @@ -17,7 +17,6 @@
@@ -291,7 +308,13 @@ export PATH=$PATH:/usr/lib/go-1.9/bin/
                 if errno == 0 {
                         return nil
                 }
-
+```
+Apply patch using below command:
+```
+patch --ignore-whitespace vendor/github.com/elastic/go-libaudit/netlink.go < patch_netlink.go.diff
+```
+* Create a patch file `patch_binary.go.diff` with the following contents:
+```diff
 --- vendor/github.com/elastic/go-libaudit/rule/binary.go.ori    2018-10-24 12:12:53.813738000 +0000
 +++ vendor/github.com/elastic/go-libaudit/rule/binary.go        2018-10-24 12:14:17.858406000 +0000
 @@ -5,6 +5,7 @@
@@ -311,28 +334,29 @@ export PATH=$PATH:/usr/lib/go-1.9/bin/
 
  // WireFormat is the binary representation of a rule as used to exchange rules
  // (commands) with the kernel.
-
---- vendor/github.com/elastic/go-libaudit/endian.go.ori 2018-10-24 11:10:00.774551557 +0000
-+++ vendor/github.com/elastic/go-libaudit/endian.go     2018-10-24 11:12:28.421583000 +0000
-@@ -0,0 +1,16 @@
-+package libaudit
-+
-+import (
-+       "encoding/binary"
-+       "unsafe"
-+)
-+
-+func GetEndian() binary.ByteOrder {
-+       var i int32 = 0x1
-+       v := (*[4]byte)(unsafe.Pointer(&i))
-+       if v[0] == 0 {
-+               return binary.BigEndian
-+       } else {
-+               return binary.LittleEndian
-+       }
-+}
 ```
-_**Note:**_ Apply above patches using command `patch --ignore-whitespace <file_name_to_apply_patch> < <patch.diff>`	
+Apply patch using below command:
+```
+patch --ignore-whitespace vendor/github.com/elastic/go-libaudit/rule/binary.go < patch_binary.go.diff
+```
+* Create new file `$GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/go-libaudit/endian.go` with below code:
+```
+package libaudit
+
+ import (
+        "encoding/binary"
+        "unsafe"
+)
+ func GetEndian() binary.ByteOrder {
+        var i int32 = 0x1
+        v := (*[4]byte)(unsafe.Pointer(&i))
+        if v[0] == 0 {
+                return binary.BigEndian
+        } else {
+                return binary.LittleEndian
+        }
+}
+```
 
 ##### Step 3.5 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
