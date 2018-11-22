@@ -37,7 +37,7 @@ _**General Notes**_
   sudo apt-get install tar wget unzip curl maven git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
   ```
 
-#### 1.2) Download and install AdoptOpenJDK 10 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk10&jvmVariant=hotspot#s390x_linux)
+#### 1.2) Download and install AdoptOpenJDK (OpenJDK10 with HotSpot) [here](https://adoptopenjdk.net/releases.html?variant=openjdk10&jvmVariant=hotspot#s390x_linux)
 
 #### 1.3) Set the environment variables 
 ```bash
@@ -144,6 +144,11 @@ sudo tar -C /usr/share/ -xf distribution/archives/tar/build/distributions/elasti
 sudo mv /usr/share/elasticsearch-6.4.2-SNAPSHOT /usr/share/elasticsearch
 sudo /usr/sbin/groupadd [username]                                # If group is not already created
 sudo chown [username]:[username] -R /usr/share/elasticsearch
+
+sudo ln -sf /usr/share/elasticsearch/bin/elasticsearch /usr/bin/  #To access elastic search from anywhere
+
+sudo ln -sf /usr/share/elasticsearch/bin/elasticsearch-env /usr/bin/ # elasticsearch calls this file internally
+
 /usr/share/elasticsearch/bin/elasticsearch --version 
 /usr/share/elasticsearch/bin/elasticsearch 
 ```
