@@ -14,13 +14,33 @@ The instructions provided below specify the steps to build GlusterFS 4.1.5 on Li
 * _When following the steps below please use a super user unless otherwise specified_
 * _A directory `/<source root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
+
+
+
 ## Building and Installing GlusterFS
 
-### Step 1: Install the dependencies
+### Step 1: Build using script
+
+If you want to build GlusterFS using manual steps, go to STEP 2.
+
+Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/build_glusterfs.sh
+
+# Build GlusterFS
+bash build_glusterfs.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+
+### Step 2: Install the dependencies
 
 * RHEL (7.3, 7.4, 7.5)
   ```bash
-  yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc libibverbs-devel librdmacm-devel readline-devel lvm2-devel glib2-devel fuse-devel bc uuid-devel
+  yum install wget git make gcc-c++ libaio-devel boost-devel expat-devel autoconf autoheader automake libtool flex bison openssl-devel libacl-devel sqlite-devel libxml2-devel python-devel python attr yajl nfs-utils xfsprogs popt-static sysvinit-tools psmisc libibverbs-devel librdmacm-devel readline-devel lvm2-devel glib2-devel fuse-devel bc libuuid-devel
   ```
 
 * SLES (12 SP3, 15)
@@ -65,7 +85,7 @@ The instructions provided below specify the steps to build GlusterFS 4.1.5 on Li
     ```
 	
 
-### Step 2: Download , Configure and Build GlusterFS
+### Step 3: Download , Configure and Build GlusterFS
 * Download and configure source
   ```bash
   cd /<source_root>/
@@ -113,7 +133,7 @@ The instructions provided below specify the steps to build GlusterFS 4.1.5 on Li
   ldconfig
   ```
 
-### Step 3: Run the test cases (optional)
+### Step 4: Run the test cases (optional)
 
 * Building xfsprogs 
   * Install Dependencies
@@ -317,12 +337,12 @@ _**Note:**_
 
 * _Additional information on GlusterFS test can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
 
-### Step 4: Run the GlusterFS Daemon (Optional)
+### Step 5: Run the GlusterFS Daemon (Optional)
 ```bash
 glusterd
 ```
 
-### Step 5: Testing the GlusterFS volume (Optional)
+### Step 6: Testing the GlusterFS volume (Optional)
 
 Refer [Documentation](http://docs.gluster.org/en/latest/Quick-Start-Guide/Quickstart/#automatically-deploying-glusterfs-with-puppet-glustervagrant) for instructions.
 
