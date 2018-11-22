@@ -29,6 +29,7 @@ _**General Notes:**_
     sudo apt-get install tar wget gcc git make python golang-1.10
     export PATH=/usr/lib/go-1.10/bin:$PATH
     ```
+    * Docker packages are provided for SLES, Ubuntu and RHEL(7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 2. Install Go (SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
   
