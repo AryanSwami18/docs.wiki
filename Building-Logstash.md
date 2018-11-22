@@ -11,10 +11,24 @@ _**General Notes:**_
 
   * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
+#### 1. Build using script
 
-## Step 1: Building and installing Logstash  
-#### 1.1) Install dependencies
+If you want to build Logstash using manual steps, go to STEP 2.
 
+Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/build_logstash.sh
+
+# Build Logstash
+bash build_logstash.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+
+#### 2) Install dependencies
 
  *	RHEL 6.10
 	```
@@ -89,37 +103,45 @@ _**General Notes:**_
 	export ANT_HOME=`pwd`/apache-ant-1.9.10
     ```
     
-#### 1.2) Set Environment Variables
+#### 3) Set Environment Variables
       
 ```bash  
     export JAVA_HOME=<path to java>
     export PATH=$JAVA_HOME/bin:$PATH
     export PATH=$ANT_HOME/bin:$PATH  # for RHEL 6.10
 ``` 
-#### 1.3) Download source code of Logstash
 
-```bash
-    cd /<source_root>/
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-6.4.2.zip
-    unzip -u logstash-6.4.2.zip
-```
+#### 4) Build jffi
 
- Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
+Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build with `ant`
+
 ```bash
     cd /<source_root>/
     wget https://github.com/jnr/jffi/archive/jffi-1.2.16.zip
     unzip -u jffi-1.2.16.zip 
     cd jffi-jffi-1.2.16
     ant
-```
-#### 1.4) Add libjffi-1.2.so to `LD_LIBRARY_PATH`
-```bash
+
+    #### Add libjffi-1.2.so to `LD_LIBRARY_PATH`
     export LD_LIBRARY_PATH=/<source_root>/jffi-jffi-1.2.16/build/jni/:$LD_LIBRARY_PATH
 ```
-## Step 2: Run Logstash
+
+
+#### 5) Install Logstash
+
 ```bash
-cd /<source_root>/logstash-6.4.2
-bin/logstash -V
+    cd /<source_root>/
+    wget https://artifacts.elastic.co/downloads/logstash/logstash-6.4.2.zip
+    unzip -u logstash-6.4.2.zip
+    sudo mkdir -p /usr/local/logstash/
+    sudo cp -Rf <source_root>/logstash-6.4.2 /usr/local/logstash
+    sudo ln -s /usr/local/logstash/bin/logstash /usr/bin/
+```
+
+
+#### 6) Verify installation
+```bash
+logstash -V
 ```
 
 _**NOTE :**_ AdoptOpenJDK yields better performance as compare to OpenJDK 8.
