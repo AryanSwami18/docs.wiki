@@ -20,13 +20,11 @@ The DRAFT instructions provided below specify the steps to build [Istio](https:/
   ```bash
   sudo yum install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 which java-1.8.0-openjdk java-1.8.0-openjdk-devel automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel
   ```
-  * Docker -- Instructions for installation of Docker for RHEL (7.3, 7.4, 7.5) can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
 
 * SLES (12 SP3, 15)
   ```bash  
    zypper install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 glibc-devel makeinfo zlib-devel curl which java-1_8_0-openjdk-devel automake autoconf libtool zlib pkg-config libcurl-devel   
    ```
-  * Docker -- Instructions for installation of Docker for SLES can be found [here](https://docs.docker.com/install/linux/docker-ce/binaries/#install-static-binaries).
 
 * Ubuntu 16.04  
   ```bash
@@ -34,14 +32,14 @@ The DRAFT instructions provided below specify the steps to build [Istio](https:/
    apt-get install -y pkg-config zip gcc g++ tar zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2  
   
   ```	
-  * Docker -- Instructions for installation of Docker for Ubuntu 16.04 can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
   
 * Ubuntu 18.04
   ```bash
    apt-get update  
    apt-get install -y pkg-config zip gcc g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2  
   ```
-  * Docker -- Instructions for installation of Docker for Ubuntu 18.04 can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
+  
+* Docker packages are provided for SLES, Ubuntu and RHEL(7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
  
