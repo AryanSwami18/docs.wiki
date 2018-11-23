@@ -25,7 +25,7 @@ _**General Notes:**_
 If you want to build Calico using manual steps, go to STEP 2.
 
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget and Docker installed.
-When following the steps below please use a standard permission user with No Password Sudo access.
+When following the steps below please use a standard permission user with No Password sudo access.
     
 ```
 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/build_Calico.sh
@@ -56,7 +56,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
   sudo apt-get install git curl tar gcc wget make
   ```
 
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 ### 3. Install `Go` and  `etcd` as prerequisites
 #### 3.1 Install `Go 1.10.1`
