@@ -12,7 +12,7 @@ _**General Notes:**_
 
 ### Prerequisites:
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
-* Docker packages are provided for SLES, Ubuntu and RHEL(7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
@@ -299,4 +299,4 @@ _**Note:** Perform below steps as `root` user_
 The demos of the simple usage of Istio with Kubernetes can be found at
 * [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress/)
 
-Istio Ingress demo has been verified on s390x with Kubernetes v1.11.0 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.    
+Istio Ingress demo has been verified on s390x with Kubernetes v1.11.0 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.
