@@ -8,8 +8,6 @@ The instructions provided below specify the steps to build [k8s-prometheus-adapt
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
-### Prerequisites
-* Docker -- Instructions for install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -34,6 +32,9 @@ _**General Notes:**_
    sudo rm -v /usr/bin/go
    sudo ln -s /usr/lib/go-1.10/bin/go /usr/bin/go
    ```
+   
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+   
 
 * Install glide
    ```
