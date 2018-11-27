@@ -5,8 +5,8 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 16.04 has `3.2.3`
 * Ubuntu 18.04 has `3.4.4-1`
 
-The instructions provided below specify the steps to build R version 3.5.0 on Linux on IBM Z for following distributions:
-*	RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build R version 3.5.1 on Linux on IBM Z for following distributions:
+*	RHEL (6.10, 7.4, 7.5, 7.6)
 *	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
@@ -34,7 +34,7 @@ _**General Notes:**_
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk9).
 
 
-  * RHEL (7.3, 7.4, 7.5)  
+  * RHEL (7.4, 7.5, 7.6)  
 
     * With IBM JDK:
 
@@ -45,13 +45,13 @@ _**General Notes:**_
     * With OpenJDK:
 
       ```shell
-      sudo yum install wget tar make rpm-build.s390x help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo gcc-gfortran libXt-devel java-1.8.0-openjdk-devel perl-Text-Unidecode.noarch bzip2-devel pcre-devel
+      sudo yum install wget tar make rpm-build.s390x help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros texinfo gcc-gfortran libXt-devel java-1.8.0-openjdk-devel perl-Text-Unidecode.noarch bzip2-devel pcre-devel
       ```
 
     * With AdoptOpenJDK 9: 
 
         ```shell  
-        sudo yum install wget tar make rpm-build help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel
+        sudo yum install wget tar make rpm-build help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk9).
 
@@ -130,8 +130,9 @@ _**General Notes:**_
   * Build and install bzip
     ```bash
     cd /<source_root>/
-    wget http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
-    tar xzvf bzip2-1.0.6.tar.gz
+	rm -rf download
+	wget https://sourceforge.net/projects/bzip2/files/bzip2-1.0.6.tar.gz/download
+	tar xvf download
     cd bzip2-1.0.6
     make && sudo make install
     ```
@@ -184,14 +185,14 @@ _**General Notes:**_
 
   ```bash
   cd /<source_root>/
-  wget https://cran.r-project.org/src/base/R-3/R-3.5.0.tar.gz
-  tar zxvf R-3.5.0.tar.gz
+  wget https://cran.r-project.org/src/base/R-3/R-3.5.1.tar.gz
+  tar zxvf R-3.5.1.tar.gz
   ```
 
 #### 1.5) Build and Install R
 
   ```bash
-  cd /<source_root>/R-3.5.0
+  cd /<source_root>/R-3.5.1
   ./configure --with-x=no
   make
   sudo make install
@@ -201,7 +202,7 @@ _**General Notes:**_
 
 #### 2.1) Execute test cases
 
-  * For RHEL (7.3, 7.4, 7.5) and SLES (12 SP3, 15)
+  * For RHEL (7.4, 7.5, 7.6) and SLES (12 SP3, 15)
     ```bash
     export LANG="en_US.UTF-8"
     make check
