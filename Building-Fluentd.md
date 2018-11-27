@@ -1,8 +1,8 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.2.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.3.0 on Linux on IBM Z for the following distributions:
 
-*	RHEL (6.10, 7.3, 7.4, 7.5)
+*	RHEL (6.10, 7.4, 7.5, 7.6)
 *	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
@@ -14,8 +14,8 @@ _**General Notes:**_
 ## Step 1: Building and Installing Fluentd
 #### 1.1) Install dependencies 
 
-  * RHEL (6.10, 7.3, 7.4, 7.5) and  SLES (12 SP3, 15) build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
-  
+  * RHEL (6.10, 7.4, 7.5, 7.6) and  SLES (12 SP3, 15) build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
+
   * Ubuntu (16.04, 18.04) 
   
 	```shell
@@ -40,12 +40,13 @@ _**General Notes:**_
 * RHEL and SLES	
 
   ```shell
-  gem install fluentd -v 1.2.6
+  gem install fluentd -v 1.3.0
   ```
+
 * Ubuntu
 	
   ```shell
-  sudo gem install fluentd -v 1.2.6
+  sudo gem install fluentd -v 1.3.0
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
@@ -61,13 +62,11 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2018-09-04 20:48:49 +0000 [info]: #0 [forward_input] listening port port=24224 bind="0.0.0.0"
-  2018-09-04 20:48:49 +0000 [info]: #0 fluentd worker is now running worker=0
-  2018-09-04 20:48:54.967502596 +0000 debug.test: {"json":"message"} 
+  2018-11-15 21:15:03.768985896 +0000 debug.test: {"json":"message"}
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
-  connect failed: Connection refused - connect(2) for "127.0.0.1" port 24224  
+  connect failed: Connection refused - connect(2) for "127.0.0.1" port 24224
   ```
   
 
