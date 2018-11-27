@@ -1,9 +1,9 @@
 # Building Apache Flume
 
 The instructions provided below specify the steps to build Apache Flume 1.8 on Linux on IBM Z for the following distributions:
-* RHEL (7.3, 7.4)
-* SLES (12 SP2, 12 SP3)
-* Ubuntu (16.04, 17.10, 18.04)
+* RHEL (7.3, 7.4, 7.5)
+* SLES (12 SP3, 15)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified. 90MB of local disk space is required._
@@ -12,7 +12,7 @@ _**General Notes:**_
 ## Step 1: Building Apache Flume
 #### 1.1. Install Dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
 
   With IBM SDK:
   ```bash
@@ -28,7 +28,7 @@ _**General Notes:**_
   ```
   * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
-* SLES (12 SP2, 12 SP3)
+* SLES (12 SP3, 15)
 
   With IBM SDK:
   ```bash
@@ -44,7 +44,7 @@ _**General Notes:**_
   ```
   * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
 
   With IBM SDK:
   ```bash
@@ -127,7 +127,7 @@ _**General Notes:**_
 
 ## Step 3: Verify the build
 
-#### 3.11. Create example.conf to set up a single node data streaming server
+#### 3.1. Create example.conf to set up a single node data streaming server
 
 ```bash
 cd /<source_root>/flume/flume-ng-dist/target/apache-flume-1.8.0-bin/apache-flume-1.8.0-bin
