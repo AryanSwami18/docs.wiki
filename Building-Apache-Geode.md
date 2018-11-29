@@ -58,22 +58,22 @@ _**General Notes:**_
 #### 3) Get the source
   ```shell
   cd /<source_root>/
-  git clone https://github.com/apache/incubator-geode.git
-  cd /<source_root>/incubator-geode/
+  git clone https://github.com/apache/geode.git
+  cd /<source_root>/geode/
   git checkout rel/v1.6.0
   ```
 
 #### 4) Replace the Protoc binary 
 
   ```shell
-sed -i "s/3.5.1/3.6.1/g" /<source_root>/incubator-geode/gradle/dependency-versions.properties
+sed -i "s/3.5.1/3.6.1/g" /<source_root>/geode/gradle/dependency-versions.properties
 mkdir -p /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.6.1
 cp /usr/local/bin/protoc /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.6.1/protoc-3.6.1-linux-s390x_64.exe
   ```
 
 #### 5) Edit the following file
 
-*	Modify `/<source_root>/incubator-geode/geode-protobuf-messages/build.gradle`. 
+*	Modify `/<source_root>/geode/geode-protobuf-messages/build.gradle`. 
 
      ```diff  
      @@ -34,7 +34,6 @@ dependencies {
@@ -88,7 +88,7 @@ cp /usr/local/bin/protoc /home/test/.gradle/caches/modules-2/files-2.1/com.googl
 
 #### 6) Build Apache Geode source without test cases  
   ```shell
-  cd /<source_root>/incubator-geode/
+  cd /<source_root>/geode/
   ./gradlew build installDist -x test 
   ```
   
@@ -108,7 +108,7 @@ _**Note:** If build fails with `java.lang.StackOverflowError` error, set -Xss fl
 	
 #### 7) Run test cases(Optional)  
   ```
-  cd /<source_root>/incubator-geode/
+  cd /<source_root>/geode/
   ./gradlew test
   ```  
 
@@ -122,12 +122,12 @@ _**Notes:**_
   * _Click [here](https://github.com/apache/geode/blob/rel/v1.6.0/README.md) to know more about how to start a locator and server. In case of "gfsh: command not found" error, set below path to PATH variable:_ 
 
      ```shell
-     export PATH=$PATH:/<source_root>/incubator-geode/geode-assembly/build/install/apache-geode/bin
+     export PATH=$PATH:/<source_root>/geode/geode-assembly/build/install/apache-geode/bin
      ```
 
 ### References  
-https://github.com/apache/incubator-geode
+https://github.com/apache/geode
 
 https://cwiki.apache.org/confluence/display/GEODE/Index
 
-http://geode.incubator.apache.org/
+http://geode.apache.org/
