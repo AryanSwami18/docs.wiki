@@ -34,7 +34,7 @@ _**General Notes:**_
 
 * SLES (12 SP3, 15)
   ```shell
-  sudo zypper install git gcc gcc-c++ make cmake bison ncurses-devel wget tar net-tools
+  sudo zypper install git gcc gcc-c++ make cmake bison ncurses-devel wget tar net-tools openssl openssl-devel
   ```
 
 * Ubuntu (16.04, 18.04)
