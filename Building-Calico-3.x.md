@@ -25,7 +25,6 @@ _**General Notes:**_
 If you want to build Calico using manual steps, go to STEP 2.
 
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget and Docker installed.
-When following the steps below please use a standard permission user with No Password sudo access.
     
 ```
 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/build_Calico.sh
