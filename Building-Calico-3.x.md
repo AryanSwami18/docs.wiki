@@ -35,14 +35,13 @@ bash build_Calico.sh   [Provide -t option for executing build with tests]
 
 ```	
 	
-If the build and tests complete successfully, go to STEP 6. In case of error, check module wise logs in path `$HOME/Calico_v3.2.3/logs/` for more details or go to STEP 2 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 6. In case of error, check logs in path `$HOME/Calico_v3.2.3/logs/` for more details or go to STEP 2 to follow manual build steps.
 
-If the build is successful, however the tests fail, run the following command to set Calico environment which is needed to run Calico tests.
+If the build is successful, however the tests fail, run the following command to set Calico environment and go to STEP 4.8
 ```
 #Source environment file
 source $HOME/setenv.sh
 ```
-Now go to STEP 5.7 to run Calico tests.
 
 ### 2. Install the system dependencies
 
@@ -485,19 +484,42 @@ Now go to STEP 5.7 to run Calico tests.
   cp $GOPATH/src/github.com/projectcalico/calicoctl/bin/calicoctl-linux-s390x $GOPATH/src/github.com/projectcalico/node/dist/calicoctl
   ARCH=s390x make calico/node
   ```
+* Tag image `calico/node` to `quay.io/calico/node`
+  ```shell
+  docker tag calico/node:latest-s390x quay.io/calico/node-s390x:v3.2.3
+  docker tag calico/node:latest-s390x calico/node
+  ```
 
-#### 4.8 Start `calico/node`
+#### 4.8 Verify Calico Images
+Verify that following docker images with respective tags are created:
+  ```
+  REPOSITORY                  TAG
+  calico/node                 latest
+  calico/node                 latest-s390x
+  quay.io/calico/node-s390x   v3.2.3
+  calico/cni                  latest
+  calico/cni                  latest-s390x
+  quay.io/calico/cni-s390x    v3.2.3
+  calico/felix                latest-s390x
+  calico/protoc-s390x         latest
+  calico/protoc               latest-s390x
+  calico/typha                latest-s390x
+  calico/bird                 latest
+  calico/bird                 v0.3.2-s390x
+  birdbuild-s390x             latest
+  calico/ctl                  latest-s390x
+  calico/go-build-s390x       latest
+  calico/go-build             latest
+  calico/go-build             latest-s390x
+  calico/go-build             v0.17
+  ```
+
+#### 4.9 Start `calico/node`
 
 * First start `etcd` in background that is required for running `calico/node`
   ```shell
   cd $GOPATH/src/github.com/coreos/etcd
   ./bin/etcd --listen-client-urls=http://<host-ip>:2379 --advertise-client-urls=http://<host-ip>:2379 &
-  ```
-
-* Tag image `calico/node` to `quay.io/calico/node`
-  ```shell
-  docker tag calico/node:latest-s390x quay.io/calico/node-s390x:v3.2.3
-  docker tag calico/node:latest-s390x calico/node
   ```
 
 * Start `calico/node`
@@ -690,43 +712,8 @@ Check the output and confirm  that `calico/node` is  successfully started.
   ARCH=s390x make st
   ```
   
-### 6. Verify docker images and test results
-
-* Verify that following docker images with respective tags are created:
-  ```
-  REPOSITORY                  TAG
-  calico/test                 latest-s390x 
-  workload                    latest
-  calico/dind                 latest 
-  calico/routereflector       latest
-  calico/routereflector       latest-s390x
-  calico/confd-s390x          latest
-  calico/confd                v3.1.1-s390x
-  quay.io/coreos/etcd         latest
-  quay.io/coreos/etcd         v3.3.7
-  quay.io/coreos/etcd         v3.3.7-s390x
-  calico/node                 latest
-  calico/node                 latest-s390x
-  quay.io/calico/node-s390x   v3.2.3
-  calico/cni                  latest
-  calico/cni                  latest-s390x
-  quay.io/calico/cni-s390x    v3.2.3
-  calico/felix                latest-s390x
-  calico/protoc-s390x         latest
-  calico/protoc               latest-s390x
-  calico/typha                latest-s390x
-  calico/bird                 latest
-  calico/bird                 v0.3.2-s390x
-  birdbuild-s390x             latest
-  calico/ctl                  latest-s390x
-  calico/go-build-s390x       latest
-  calico/go-build             latest
-  calico/go-build             latest-s390x
-  calico/go-build             v0.17
-  ```
-  
- 
-* Expected output for successful test case results:
+#### 5.8 Verify test results
+Expected output for successful test case results:
   ```
   XML: /code/nosetests.xml
   [success] 5.82% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_1: 179.8591s
@@ -755,10 +742,10 @@ Check the output and confirm  that `calico/node` is  successfully started.
   ```
   _**Note:**_ If `test_felix_gateway` tests fail for Rhel(7.3, 7.4, 7.5), this might be due to `firewalld` service being active. Stop the same, restart docker and then rerun the tests.
 
-### 7. Calico Integration
+### 6. Calico Integration
 
-#### 7.1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-#### 7.2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
+#### 6.1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
+#### 6.2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
 
 
 ### References:
