@@ -35,8 +35,14 @@ bash build_Calico.sh   [Provide -t option for executing build with tests]
 
 ```	
 	
-If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 6. In case of error, check module wise logs in path `$HOME/Calico_v3.2.3/logs/` for more details or go to STEP 2 to follow manual build steps.
 
+If the build is successful, however the tests fail, run the following command to set Calico environment which is needed to run Calico tests.
+```
+#Source environment file
+source $HOME/setenv.sh
+```
+Now go to STEP 5.7 to run Calico tests.
 
 ### 2. Install the system dependencies
 
@@ -647,7 +653,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   WORKDIR /code/
   ``` 
 
-#### 5.6 Run the test cases
+#### 5.6 Pull workload images
 
   ```shell
   cd $GOPATH/src/github.com/projectcalico/node/workload
@@ -670,7 +676,9 @@ Check the output and confirm  that `calico/node` is  successfully started.
   RUN chmod +x udpping.sh && chmod +x tcpping.sh
   CMD ["python", "responder.py"]
   ```
-  
+
+#### 5.7 Execute Calico Tests
+
   _**Note:**_ While running below command for running tests, make sure `etcd` and `calico-node` are not running already. Kill `etcd` process and Stop `calico-node` container using following commands:
   ```
   sudo pkill etcd
@@ -682,6 +690,8 @@ Check the output and confirm  that `calico/node` is  successfully started.
   ARCH=s390x make st
   ```
   
+### 6. Verify docker images and test results
+
 * Verify that following docker images with respective tags are created:
   ```
   REPOSITORY                  TAG
@@ -745,10 +755,10 @@ Check the output and confirm  that `calico/node` is  successfully started.
   ```
   _**Note:**_ If `test_felix_gateway` tests fail for Rhel(7.3, 7.4, 7.5), this might be due to `firewalld` service being active. Stop the same, restart docker and then rerun the tests.
 
-### 6. Calico Integration
+### 7. Calico Integration
 
-#### 6.1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-#### 6.2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
+#### 7.1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
+#### 7.2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
 
 
 ### References:
