@@ -24,7 +24,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch ). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch /build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh   [Provide -t option for executing build with tests]
@@ -55,7 +55,8 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
   sudo apt-get install tar wget unzip curl maven git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
   ```
 
-#### 3) Download and install AdoptOpenJDK (OpenJDK10 with HotSpot) [here](https://adoptopenjdk.net/releases.html?variant=openjdk10&jvmVariant=hotspot#s390x_linux)
+#### 3) Download and install AdoptOpenJDK (OpenJDK10 with HotSpot) [here](https://adoptopenjdk.net/nightly.html?variant=openjdk10&jvmVariant=hotspot)
+_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with  AdoptOpenJDK version (build 10.0.2+13-201809271310) ._  
 
 #### 4) Set the environment variables 
 ```bash
@@ -159,7 +160,7 @@ You may resolve some test case failures by increasing the timeout through comman
 
    ```bash 
    ./gradlew :core:test -Dtests.seed=EA6105E71255C23E  -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.cluster.routing.allocation.BalanceUnbalancedClusterTests -Dtests.method="testRun" -Dtests.security.manager=true -Dtests.locale=ar-BH -Dtests.timezone=America/Cordoba
-    ```
+   ```
    ```bash 
    ./gradlew :core:test -Dtests.seed=EA6105E71255C23E -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.search.geo.GeoShapeQueryTests -Dtests.method="testContainsShapeQuery" -Dtests.security.manager=true -Dtests.locale=sq -Dtests.timezone=Europe/Sarajevo	
    ```
