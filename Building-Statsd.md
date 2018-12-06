@@ -20,7 +20,7 @@ _**General Notes:**_
 		
 * SLES (12 SP3, 15) 
 
-        sudo zypper install -y git wget tar unzip make gcc-c++
+        sudo zypper install -y git wget tar unzip python make gcc-c++
 
 * Ubuntu (16.04, 18.04)
 
@@ -31,7 +31,7 @@ _**General Notes:**_
 	cd /<source_root>/
 	wget https://nodejs.org/dist/v6.12.2/node-v6.12.2-linux-s390x.tar.gz
 	tar -xvf node-v6.12.2-linux-s390x.tar.gz
-	export PATH=$PATH:$work_dir/node-v6.12.2-linux-s390x/bin
+	export PATH=$PATH:/<source_root>/node-v6.12.2-linux-s390x/bin
 	node -v
    ```
 
