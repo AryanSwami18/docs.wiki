@@ -42,8 +42,8 @@ _**General Notes:**_
   * SLES 15
   ```bash
   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch which curl net-tools cmake
+  sudo zypper install java-1_8_0-ibm-devel
   ```
-   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
   * Ubuntu (16.04, 18.04)
   ```bash    
@@ -77,7 +77,8 @@ _**General Notes:**_
 #### 1.3) Set the JAVA_HOME environment variable
         
    ```bash
-   export JAVA_HOME=/<path where IBM Java SDK is installed>/   # RHEL / SLES
+   export JAVA_HOME=/<path where IBM Java SDK is installed>/   # RHEL / SLES 12 SP3
+   export JAVA_HOME=/usr/lib64/jvm/java-1_8_0-ibm-1.8.0        # SLES 15
    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x          # Ubuntu
    export PATH=$JAVA_HOME/bin:$PATH
    ```     
