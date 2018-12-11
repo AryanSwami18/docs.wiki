@@ -22,10 +22,17 @@ _**General Notes:**_
         sudo yum install git wget gcc make tar which mercurial
     ```  
 
-    * SLES (12 SP3, 15)
+    * SLES 12 SP3
+    ```shell
+        sudo zypper install git wget gcc make tar which python python-setuptools python-devel
+        sudo easy_install pip
+        sudo pip install mercurial	
+    ```  
+	
+    * SLES 15
     ```shell
         sudo zypper install git wget gcc make tar which python mercurial
-    ```  
+    ``` 
 
     * Ubuntu (16.04, 18.04)
     ```shell
@@ -34,7 +41,18 @@ _**General Notes:**_
         export PATH=/usr/lib/go-1.10/bin:$PATH
     ```
 
-    * Install Go (RHEL/SLES)- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+    * Install Go 1.10.5 (RHEL/SLES)
+	```shell
+	sudo yum install wget tar gcc        (for RHEL)
+	sudo zypper install wget tar gcc	 (for SLES)
+	cd /<source_root>/
+	wget https://dl.google.com/go/go1.10.5.linux-s390x.tar.gz
+	chmod ugo+r go1.10.5.linux-s390x.tar.gz
+	sudo tar -C /usr/local -xzf go1.10.5.linux-s390x.tar.gz
+	export PATH=$PATH:/usr/local/go/bin
+	cd /usr/bin
+	sudo ln gcc s390x-linux-gnu-gcc
+	```
 
 2. Set GOPATH and Install glide
 
@@ -71,10 +89,12 @@ _**General Notes:**_
 
     ```shell
     cd $GOPATH/src/github.com/heketi/heketi
-    ./heketi --config=./etc/heketi.json
+    sudo ./heketi --config=./etc/heketi.json
     ```
 
-    _**Note:** The `heketi.json` config file has information required to run the Heketi server. Check [document](https://github.com/heketi/heketi/blob/master/docs/admin/server.md) for more information._
+    _**Note:**_
+	* Create `/var/lib/heketi/` directory if not already present.
+	* The `heketi.json` config file has information required to run the Heketi server. Check [document](https://github.com/heketi/heketi/blob/master/docs/admin/server.md) for more information.
 
     This will bring up Heketi listening on port 8080.
 
