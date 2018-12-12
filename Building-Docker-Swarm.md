@@ -1,6 +1,6 @@
 # Building Docker Swarm
 The instructions provided below specify the steps to build Docker Swarm 1.2.9 on Linux on IBM Z for the following distributions:
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -11,7 +11,7 @@ _**General Notes:**_
 
 ## Step 1: Install dependencies 
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 
    ```shell
     sudo yum install git tar wget
@@ -31,16 +31,20 @@ _**General Notes:**_
 
   * Go
 
-    * RHEL and SLES 
+    * SLES 
 
       * Go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe) 
+    * RHEL
 
+       ```shell
+        sudo yum install gcc golang
+        sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+       ```
     * Ubuntu
 
        ```shell
         sudo apt-get install golang-1.10
        ```
- 
   * git
 
      1. Check the version of existing git executable.
@@ -80,7 +84,8 @@ _**General Notes:**_
 
    ```shell
     export GOPATH=/<source_root>/
-    export PATH=$HOME/go/bin:$PATH:$GOPATH/bin                  ### for RHEL and SLES only
+    export PATH=$HOME/go/bin:$PATH:$GOPATH/bin                  ### for SLES only
+    export PATH=$PATH:$GOPATH/bin                               ### for RHEL only
     export PATH=/usr/lib/go-1.10/bin:$PATH:$GOPATH/bin          ### for Ubuntu only
     export GOPATH=$GOPATH:$GOPATH/src/github.com/docker/swarm/Godeps/_workspace/
    ```
