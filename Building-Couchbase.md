@@ -58,8 +58,8 @@ _**General Notes:**_
 		cd /<source_root>/
 	    Download the Java SDK 8 Installable package for Linux on z Systems 64-bit from [here](https://developer.ibm.com/javasdk/downloads/#tab_sdk8) and use the command below to install java  
 		
- 	    chmod +x ibm-java-s390x-sdk-8.0-5.17.bin 
-		sudo ./ibm-java-s390x-sdk-8.0-5.17.bin	
+ 	    chmod +x ibm-java-s390x-sdk-8.0-5.26.bin 
+		sudo ./ibm-java-s390x-sdk-8.0-5.26.bin	
 		export JAVA_HOME=<path_to_java_installation_directory>
 		export PATH=$JAVA_HOME/bin:$PATH  
 		
@@ -191,7 +191,7 @@ _**General Notes:**_
 	cd /<source_root>/
 	wget https://dl.bintray.com/boostorg/release/1.66.0/source/boost_1_66_0.tar.gz
 	tar -xvzf boost_1_66_0.tar.gz 
-	ln -s <source_root>/boost_1_66_0/boost /usr/include/boost
+	sudo ln -s <source_root>/boost_1_66_0/boost /usr/include/boost
  	```
 
 *	Erlang couchbase-watson  
