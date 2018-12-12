@@ -35,12 +35,12 @@ _**General Notes**_
 
   * With IBM SDK
     ```bash
-    sudo zypper install git java-1_8_0-ibm java-1_8_0-ibm-devel
+    sudo zypper install git java-1_8_0-ibm java-1_8_0-ibm-devel which
     ```
  
   * With OpenJDK
     ```bash
-    sudo zypper install git java-1_8_0-openjdk-devel
+    sudo zypper install git java-1_8_0-openjdk-devel which
     ```
 	
 * Ubuntu (16.04, 18.04)
@@ -75,7 +75,7 @@ cd xml-language-server
 #### 1.4) Build the package
 ```bash
 cd /<source_root>/xml-language-server/server/xml-server
-sudo ./mvnw clean package
+./mvnw clean package
 ```
 
 ## References:
