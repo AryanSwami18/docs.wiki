@@ -29,7 +29,7 @@ _**General Notes:**_
 
 * RHEL (7.3, 7.4, 7.5)
   ```shell
-  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget hostname
+  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget hostname openssl-devel openssl
   ```
 
 * SLES (12 SP3, 15)
