@@ -20,7 +20,7 @@ Apache Camel binaries are available and can be downloaded from [here](https://re
     sudo yum install java-1.8.0-openjdk
     ```
 
-* SLES (12 SP3)
+* SLES (12 SP3, 15)
    
   * With IBM SDK:
     ```
