@@ -3,9 +3,9 @@
 Below versions of Alertmanager are available in respective distributions at the time of creation of these build instructions:
 *    Ubuntu 18.04 has `0.6.2`
 
-The instructions provided below specify the steps to build [Alertmanager](https://github.com/prometheus/alertmanager) version 0.15.2 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build [Alertmanager](https://github.com/prometheus/alertmanager) version 0.15.3 on Linux on IBM Z for following distributions:  
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -17,7 +17,7 @@ _**General Notes:**_
 
 ### Step 1: Install dependencies
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 
      ```shell
      sudo yum install -y git make curl glibc-static
@@ -49,7 +49,7 @@ mkdir -p $GOPATH/src/github.com/prometheus
 cd $GOPATH/src/github.com/prometheus
 git clone https://github.com/prometheus/alertmanager.git
 cd alertmanager/
-git checkout v0.15.2
+git checkout v0.15.3
 make build
 ```
 The `make build` command will create binaries for `alertmanager` and `amtool` in folder `$GOPATH/src/github.com/prometheus/alertmanager`.
