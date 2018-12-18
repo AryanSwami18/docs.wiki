@@ -4,8 +4,8 @@ Below versions of CouchDB are available in respective distributions at the time 
 
 * Ubuntu 16.04 have  `1.6.0`
 
-The instructions provided below specify the steps to build CouchDB version 2.2.0 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build CouchDB version 2.3.0 on Linux on IBM Z for following distributions:
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -16,39 +16,28 @@ The instructions provided below specify the steps to build CouchDB version 2.2.0
 ## Step 1 : Building CouchDB
 #### 1.1) Install dependencies
 * RHEL 6.10
-  ```
-  sudo yum install -y python-setuptools libicu-devel libcurl libcurl-devel wget zip bzip2 tar nspr nspr-devel autoconf213 fontconfig fontconfig-devel pkgconfig make gtk2-devel libXt-devel libIDL libIDL-devel freetype freetype-devel gstreamer1 gstreamer1-devel dbus dbus-devel dbus-glib dbus-glib-devel libnotify libnotify-devel python perl xz libtool which gcc-c++ curl java-1.8.0-ibm java-1.8.0-ibm-devel openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel libxslt libatomic_ops-devel perl-devel zlib-devel curl-devel expat-devel gettext-devel patch 
-  ```
-	* Install Python 2.7.x : Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x). After installing Python in `/usr/local`, set the newly installed Python as default.
-
-  ```bash 
-  export PATH=/usr/local/bin:$PATH
-  sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/local/bin/python 10
-  sudo /usr/sbin/update-alternatives --display python
-  python -V
-  sudo env PATH=$PATH python -m ensurepip		
-  sudo env PATH=$PATH pip install nose requests hypothesis
-	```
-* RHEL (7.3, 7.4, 7.5)
   ```bash
-  sudo yum install -y python-setuptools libicu-devel libcurl libcurl-devel wget zip bzip2 tar nspr nspr-devel autoconf213 fontconfig fontconfig-devel pkgconfig make gtk2-devel libXt-devel libIDL libIDL-devel freetype freetype-devel gstreamer1 gstreamer1-devel dbus dbus-devel dbus-glib dbus-glib-devel libnotify libnotify-devel python perl xz libtool which gcc-c++ curl java-1.8.0-openjdk-devel gcc openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel patch perl-devel zlib-devel curl-devel expat-devel gettext-devel
-  sudo easy_install pip
-  sudo pip install nose requests hypothesis
+  sudo yum install -y libicu-devel wget tar m4 make patch perl-devel xz libtool which curl java-1.8.0-ibm-devel openssl-devel ncurses-devel unixODBC-devel gettext-devel cvs zip gcc-c++ glib2-devel gtk2-devel fontconfig-devel libnotify-devel libIDL-devel alsa-lib-devel libXt-devel freetype-devel pkgconfig dbus-glib-devel curl-devel autoconf213 xorg-x11-proto-devel libX11-devel libXau-devel libXext-devel wireless-tools-devel glibc-static libstdc++ libatomic_ops-devel
   ```
+	* Install Python 3.x : Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
+	
+* RHEL (7.4, 7.5, 7.6)
+  ```bash
+  sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel
+  ```
+  	* Install Python 3.x : Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
 
 * SLES 12 SP3
   ```bash
-  sudo zypper install -y java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel libicu-devel libcurl4 libcurl-devel git wget mozilla-nspr mozilla-nspr-devel autoconf213 zip fontconfig fontconfig-devel pkg-config libasound2 yasm gtk2-devel libXt-devel libIDL-2-0 libidl-devel libfreetype6 libgstreamer-1_0-0 dbus-1-devel dbus-1-glib-devel libnotify4 libnotify-devel python perl-base libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel libtool curl python-setuptools patch
+  sudo zypper install -y java-1_8_0-openjdk-devel autoconf213 curl wget git tar make patch perl m4 which python python3 gcc gcc gcc-c++ libopenssl-devel ncurses-devel libicu-devel unixODBC-devel libtool cvs mercurial zip gtk2-devel libXt-devel libidl-devel freetype2-devel fontconfig-devel pkg-config dbus-1-glib-devel Mesa-devel libcurl-devel libnotify-devel alsa-devel libiw-devel  yasm
   sudo easy_install pip
-  sudo pip install nose requests hypothesis
   ```
+  
 * SLES 15
   ```bash
-  sudo zypper install -y java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel patch which libicu-devel libcurl4 libcurl-devel git wget mozilla-nspr mozilla-nspr-devel zip fontconfig fontconfig-devel pkg-config libasound2 yasm tar make gtk2-devel libXt-devel libIDL-2-0 libidl-devel libfreetype6 libgstreamer-1_0-0 dbus-1-devel dbus-1-glib-devel libnotify4 libnotify-devel python wget perl perl-base libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel libtool pkg-config gcc-c++ curl python-setuptools bzip2 zlib zlib-devel tar 
-  sudo easy_install pip
-  sudo pip install nose requests hypothesis
+  sudo zypper install -y java-1_8_0-openjdk-devel curl wget git tar make patch perl m4 which python2 python3 python3-pip gcc gcc-c++ libopenssl-devel ncurses-devel libicu-devel unixODBC-devel libtool cvs mercurial zip gtk2-devel libXt-devel libidl-devel freetype2-devel fontconfig-devel pkg-config dbus-1-glib-devel Mesa-devel libcurl-devel libnotify-devel alsa-devel libiw-devel yasm
   ```
-	* Install gcc 
+  * Install gcc 4.9.4
 	```bash
 	cd /<source_root>/
 	wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-4.9.4/gcc-4.9.4.tar.gz  
@@ -64,7 +53,7 @@ The instructions provided below specify the steps to build CouchDB version 2.2.0
 	export PATH=$HOME/install/gcc-4.9.4/bin:$PATH
 	gcc --version
 	```
-	* Install autoconf 
+  * Install autoconf 2.13
 	```bash
 	cd /<source_root>/
 	wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.13.tar.gz
@@ -78,22 +67,20 @@ The instructions provided below specify the steps to build CouchDB version 2.2.0
 * Ubuntu 16.04
   ```bash
   sudo apt-get update
-  sudo apt-get install -y libicu55 erlang erlang-dev rebar ncurses-base gcc python git wget tar make autoconf2.13 automake autoconf g++ libmozjs185-1.0 libmozjs185-dev openssl libicu-dev libcurl4-openssl-dev  build-essential unixodbc libncurses5-dev libncursesw5-dev fop libncurses5-dev unixodbc-dev patch libssl-dev pkg-config curl python-pip
-  sudo pip install nose requests hypothesis
+  sudo apt-get install -y build-essential pkg-config erlang erlang-dev erlang-reltool gcc python3 python3-pip python3-venv curl git patch wget tar make autoconf automake autoconf g++ libmozjs185-dev libicu-dev libcurl4-openssl-dev
   ```
 
 * Ubuntu 18.04
   ```bash
   sudo apt-get update
-  sudo apt-get install -y zip libicu60 erlang erlang-dev rebar ncurses-base g++-5 gcc-5 python git wget tar make autoconf2.13 automake autoconf  openssl libicu-dev libcurl4-openssl-dev build-essential unixodbc libncurses5-dev libncursesw5-dev fop libncurses5-dev unixodbc-dev libssl-dev pkg-config curl python-pip patch
-
+  sudo apt-get install -y build-essential pkg-config erlang erlang-dev erlang-reltool ncurses-base g++-5 gcc-5 python python3 python3-pip python3-venv curl git patch wget tar make zip autoconf2.13 automake libicu-dev libcurl4-openssl-dev libncurses5-dev
+  
   sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
   sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
   sudo ln -s /usr/bin/g++-5 /usr/bin/g++
   sudo ln -s /usr/bin/gcc /usr/bin/cc
-  sudo pip install nose requests hypothesis
   ```
-  
+
 #### 1.2) Install git 2.16.0 (Only for RHEL)
   ```bash
   cd /<source_root>/
@@ -105,21 +92,20 @@ The instructions provided below specify the steps to build CouchDB version 2.2.0
   make
   sudo make install
   ```
-
-#### 1.3) Install Erlang  (Only for RHEL and SLES)
+  
+#### 1.3) Install Erlang 21.0 (Only for RHEL and SLES)
   ```bash
   cd /<source_root>/
-  wget http://www.erlang.org/download/otp_src_20.0.tar.gz
-  tar zxf otp_src_20.0.tar.gz
-  cd otp_src_20.0
-  export ERL_TOP=/<source_root>/otp_src_20.0
+  wget http://www.erlang.org/download/otp_src_21.0.tar.gz
+  tar zxf otp_src_21.0.tar.gz
+  cd otp_src_21.0
+  export ERL_TOP=/<source_root>/otp_src_21.0
   ./configure --prefix=/usr
   make
   sudo make install
   ```
-
-
-#### 1.4) Install SpiderMonkey (Only for RHEL, SLES and Ubuntu 18.04)
+  
+#### 1.4) Install SpiderMonkey 1.8.5 (Only for RHEL 6.10, SLES and Ubuntu 18.04)
 
 * Obtain the [SpiderMonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/Releases/1.8.5) and extract the source
   ```bash
@@ -229,7 +215,7 @@ patch js/src/Makefile.in < patch_makein.diff
 * Prepare the source code
   ```bash
   cd /<source_root>/js-1.8.5/js/src
-  autoconf-2.13                 # For RHEL and SLES 12 SP3
+  autoconf-2.13                 # For RHEL 6.10 and SLES 12 SP3
   autoconf2.13                  # For SLES 15 and Ubuntu 18.04
   ```
 
@@ -242,27 +228,12 @@ patch js/src/Makefile.in < patch_makein.diff
   sudo make install
   ```
 
-#### 1.5) Build and install Rebar (Only for RHEL and SLES)
-
-* Build rebar
-  ```bash
-  cd /<source_root>/
-  git clone git://github.com/rebar/rebar.git
-  cd rebar
-  ./bootstrap
-  ```
-
-* The bootstrap command produces an Erlang escript named rebar. Copy it into a directory in your `$PATH`:
-  ```bash
-  sudo cp /<source_root>/rebar/rebar /usr/local/bin/
-  ```
-
 #### 1.6) Download the CouchDB source code
 ```bash
 cd /<source_root>/
 git clone https://github.com/apache/couchdb.git
 cd couchdb
-git checkout 2.2.0
+git checkout 2.3.0
 ```
 
 #### 1.7) Configure and build CouchDB
@@ -302,15 +273,6 @@ _**Notes:**_
   patch src/couch/test/couch_compress_tests.erl < patch_couch.diff
   ``` 
 
-* _For RHEL 6.10 and SLES distributions, if test case fails with error `libmozjs185.so.1.0 not found`, copy libmozjs185.so.1.0 to /lib64 as follows:_
-  ```bash
-  sudo cp /usr/lib/libmozjs185.so.1.0 /usr/lib64/libmozjs185.so.1.0
-  ```
-
-* _For RHEL 7 distributions, if test case fails with error `libmozjs185.so.1.0 not found`, copy libmozjs185.so.1.0 to /lib as follows:_
-  ```bash
-  sudo cp /usr/lib64/libmozjs185.so.1.0 /usr/lib/libmozjs185.so.1.0
-  ```
 
 #### 2.2) Start the CouchDB server
 ```bash
@@ -319,8 +281,8 @@ sudo /<source_root>/couchdb/dev/run &
 
 #### 2.3) Verify the output of CouchDB server by using `curl http://127.0.0.1:15984/` command. The output should be similar to the following:
 ```bash
-{"couchdb":"Welcome","version":"2.2.0","git_sha":"2a16ec4a8","features":["pluggable-storage-engines","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
+{"couchdb":"Welcome","version":"2.3.0","git_sha":"07ea0c7","uuid":"fake_uuid_for_dev","features":["pluggable-storage-engines","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
 ```
 
 ### References:
-[CouchDB](http://couchdb.apache.org/)   
+[CouchDB 2.3.0 Documentation](http://docs.couchdb.org/en/2.3.0/index.html) 
