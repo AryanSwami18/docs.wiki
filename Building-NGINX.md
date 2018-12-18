@@ -37,7 +37,7 @@ _**General Notes:**_
 
     ```source-shell
     sudo apt-get update
-    sudo apt-get install -y  wget tar gcc make libpcre3-dev openssl libssl-dev
+    sudo apt-get install -y wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
     ``` 
 
 #### 1.2)  Download and unpack the NGINX 1.14.1 source package
