@@ -63,7 +63,7 @@ Make sure `PhantomJS` is available in `PATH` environment variable.
   git checkout v1.4.0
   ```
   
-* Apply patch to `/<source_root>/grpc-java/compiler/build.gradle`
+* Edit `/<source_root>/grpc-java/compiler/build.gradle`
 
     ```diff
 	@@ -49,6 +49,9 @@
@@ -100,7 +100,7 @@ Make sure `PhantomJS` is available in `PATH` environment variable.
   cd /<source_root>/grpc-java  --incompatible_load_argument_is_label=false 
   ./gradlew install -Pprotoc=/usr/local/bin/protoc  
   ```    
- _**Note:** While building gRPC-Java, if the build fails with an error `grpc-compiler:linkJava_pluginExecutable/bin/ld: cannot find -lstdc++`, install libstdc++_  
+ _**Note:** While building gRPC-Java, if the build fails with an error `grpc-compiler:linkJava_pluginExecutable/bin/ld: cannot find -lstdc++`, install  `libstdc++-static`_  
     	
 ### Step 2 : Build and Install Apache Zeppelin  
 
@@ -126,7 +126,7 @@ git checkout v0.8.0
 
   ```
   
-#### 2.2) Build Apache Zeppelin
+#### 2.3) Build Apache Zeppelin
   ```
 cd <source_root>/zeppelin/
 mvn install:install-file -DgroupId=com.google.protobuf -DartifactId=protoc -Dversion=3.3.0 -Dclassifier=linux-s390_64 -Dpackaging=exe -Dfile=/<source_root>/protobuf/src/.libs/protoc
@@ -161,4 +161,4 @@ mvn clean package -fn
   
   
 ### References
-* https://zeppelin.apache.org/  
+* https://zeppelin.apache.org/ 
