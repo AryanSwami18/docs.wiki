@@ -5,9 +5,9 @@ The following version of Consul are available in the respective distribution at 
 
 * Ubuntu 18.04 has `0.6.4`
 
-The instructions provided below specify the steps to build Consul v1.0.6 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Consul v1.4.0 on Linux on IBM Z for following distributions:  
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -21,7 +21,7 @@ _**General Notes:**_
 
 #### 1) Install dependencies
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 
      ```
      sudo yum install -y gcc git make tar unzip vim wget zip curl
@@ -37,64 +37,46 @@ _**General Notes:**_
 
      ```
      sudo apt-get update
-     sudo apt-get install -y gcc git make tar unzip vim wget zip curl golang-1.9
+     sudo apt-get install -y gcc git make tar unzip vim wget zip curl
      ```
 
-#### 2) Install GO 1.9+ locally and Set GOPATH Environment Variables (For RHEL/SLES)
+* Install Go 
 
-```
-cd /<source_root>/
-wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
-tar -xzf go1.9.2.linux-s390x.tar.gz
-export GOPATH=/<source_root>
-export PATH=$PATH:$GOPATH/bin:$GOPATH/go/bin
-export GOROOT=/<source_root>/go
-export CC=gcc
-```
+     ```shell
+	 cd /<source_root>/
+     wget https://storage.googleapis.com/golang/go1.11.1.linux-s390x.tar.gz
+     tar -xzf go1.11.1.linux-s390x.tar.gz
+	 export PATH=/<source_root>/go/bin:$PATH 
+	 sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc # (For RHEL/SLES only)
+     go version
+     ```
        
-#### 3) Get the source code
+#### 2) Get the source code
 
-```
-export GOPATH=/<source_root>/                        # (For Ubuntu only)
-export PATH=/usr/lib/go-1.9/bin:$GOPATH/bin:$PATH    # (For Ubuntu only)
+```shell
+export GOPATH=/<source_root>/                        
+export PATH=$GOPATH/bin:$PATH    
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
-cd consul && git checkout tags/v1.0.6
-go get github.com/mitchellh/gox
+cd consul && git checkout tags/v1.4.0
+go get -u github.com/SAP/go-hdb/...
+mv $GOPATH/src/github.com/hashicorp/consul/vendor/github.com/SAP/go-hdb $GOPATH/src/github.com/hashicorp/consul/vendor/github.com/SAP/go-hdb_bkp
+cp -r $GOPATH/src/github.com/SAP/go-hdb $GOPATH/src/github.com/hashicorp/consul/vendor/github.com/SAP/
 ```
 
-#### 4) Apply below git patch to add `s390x` support to `$GOPATH/src/github.com/mitchellh/gox` tool:
-
-```
-cd $GOPATH/src/github.com/mitchellh/gox
-git checkout v0.4.0
-wget https://github.com/mitchellh/gox/pull/85.patch
-git am 85.patch
-```
-
-_**Note**: A PR is already created which includes changes mentioned in above patch and expected to get merged in later versions of Consul._
-
-#### 5) Reinstall `gox` tool
-
-```
-cd $GOPATH/src/github.com/mitchellh/
-go get github.com/mitchellh/iochan
-go install ./... 
-```
-
-#### 6) Build consul
+#### 3) Build consul
 
 ```
 cd $GOPATH/src/github.com/hashicorp/consul
-gox -os=linux -arch=s390x -output=s390x/consul
+make dev
 ```
 
-#### 7) Verify build success
+#### 4) Verify build success
 
 ```
-cd $GOPATH/src/github.com/hashicorp/consul/s390x/
-./consul
+cd $GOPATH/src/github.com/hashicorp/consul
+consul
 ```
 
 ## Step 2: Testing
@@ -112,20 +94,20 @@ _**Note:** There are few test case failures which are intermittent and may pass 
 
 * Start the Consul agent in development mode
 ```
-cd $GOPATH/src/github.com/hashicorp/consul/s390x/
-nohup ./consul agent -dev &
+cd $GOPATH/src/github.com/hashicorp/consul/
+nohup consul agent -dev &
 ```
 
 * Check the members of the Consul cluster
 ```
-cd $GOPATH/src/github.com/hashicorp/consul/s390x/
-./consul members
+cd $GOPATH/src/github.com/hashicorp/consul/
+consul members
 ```
 #### 2) Defining and Querying the service through Consul 
 
 * Define a service named "web" running on port 80. Additionally, we'll give it a tag we can use as an additional way to query the service:
 ```
-cd $GOPATH/src/github.com/hashicorp/consul/s390x/
+cd $GOPATH/src/github.com/hashicorp/consul/
 sudo mkdir /etc/consul.d
 echo '{"service": {"name": "web", "tags": ["web_service"], "port": 80}}' \
     | sudo tee /etc/consul.d/web.json
@@ -134,8 +116,8 @@ echo '{"service": {"name": "web", "tags": ["web_service"], "port": 80}}' \
 * Restart the agent, providng the configuration directory
 
 ```
-cd $GOPATH/src/github.com/hashicorp/consul/s390x/
-nohup ./consul agent -dev -config-dir=/etc/consul.d &
+cd $GOPATH/src/github.com/hashicorp/consul/
+nohup consul agent -dev -config-dir=/etc/consul.d &
 ```
 
 * Use HTTP API to query services
@@ -149,25 +131,36 @@ curl http://localhost:8500/v1/catalog/service/web
 ```JSON
 [
     {
-        "ID": "4bec0f38-0845-b071-1f50-ba41ebd4fe90",
-        "Node": "096395b9eee8",
+        "ID": "e6a4318b-a075-2e8a-080b-0439c7c28d8b",
+        "Node": "nodename",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
             "lan": "127.0.0.1",
             "wan": "127.0.0.1"
         },
-        "NodeMeta": {},
+        "NodeMeta": {
+            "consul-network-segment": ""
+        },
+        "ServiceKind": "",
         "ServiceID": "web",
         "ServiceName": "web",
         "ServiceTags": [
-            "rails"
+            "web_service"
         ],
         "ServiceAddress": "",
+        "ServiceWeights": {
+            "Passing": 1,
+            "Warning": 1
+        },
+        "ServiceMeta": {},
         "ServicePort": 80,
         "ServiceEnableTagOverride": false,
-        "CreateIndex": 5,
-        "ModifyIndex": 5
+        "ServiceProxyDestination": "",
+        "ServiceProxy": {},
+        "ServiceConnect": {},
+        "CreateIndex": 10,
+        "ModifyIndex": 10
     }
 ]
 ```
@@ -178,6 +171,4 @@ curl http://localhost:8500/v1/catalog/service/web
   [How to write go code](https://golang.org/doc/code.html)  
   [Building Go for z System](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)  
   [Consul Source Code](https://github.com/hashicorp/consul)  
-  [Godeps](https://github.com/tools/godep)  
-  [gox](https://github.com/mitchellh/gox)  
   [Consul Website](https://www.consul.io/)
