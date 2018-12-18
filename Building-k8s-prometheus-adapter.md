@@ -2,9 +2,9 @@
 
 # Building k8s-prometheus-adapter
 
-The instructions provided below specify the steps to build [k8s-prometheus-adapter](https://github.com/DirectXMan12/k8s-prometheus-adapter) version 0.2.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [k8s-prometheus-adapter](https://github.com/DirectXMan12/k8s-prometheus-adapter) version 0.4.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -16,7 +16,7 @@ _**General Notes:**_
 
 ## Step 1: Install the Dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
    ```
    sudo yum install -y tar wget gcc git make curl mercurial       
    ```
@@ -33,7 +33,7 @@ _**General Notes:**_
    sudo ln -s /usr/lib/go-1.10/bin/go /usr/bin/go
    ```
    
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
    
 
 * Install glide
@@ -57,7 +57,7 @@ _**General Notes:**_
    cd $GOPATH/src/github.com/directxman12
    git clone https://github.com/directxman12/k8s-prometheus-adapter.git
    cd k8s-prometheus-adapter
-   git checkout v0.2.2
+   git checkout v0.4.1
    ```
 * Build k8s-prometheus-adapter
    ```
@@ -92,7 +92,7 @@ _**General Notes:**_
   cd $GOPATH/src/github.com/directxman12/k8s-prometheus-adapter
   make docker-build ARCH=s390x
   ```
-  _**Note:** `make docker-build ARCH=s390x` will create `directxman12/k8s-prometheus-adapter-s390x:latest` which should be tagged `directxman12/k8s-prometheus-adapter:0.2.2`. The image is tagged 0.2.2 because it fails with a imagePullError issue with tag latest as it always tries to download from the repository instead of checking locally for the image._
+  _**Note:** `make docker-build ARCH=s390x` will create `directxman12/k8s-prometheus-adapter-s390x:latest` which should be tagged `directxman12/k8s-prometheus-adapter:0.4.1`. The image is tagged 0.4.1 because it fails with a imagePullError issue with tag latest as it always tries to download from the repository instead of checking locally for the image._
  
 
 * Create namespace custom-metrics to ensure the namespace we choose to install the custom metrics adapter in.
@@ -115,29 +115,24 @@ _**General Notes:**_
 * Make changes to `$GOPATH/src/github.com/directxman12/k8s-prometheus-adapter/deploy/manifests/custom-metrics-apiserver-deployment.yaml`, to point to your prometheus server and k8s-prometheus-adapter docker image.
 
   ```diff
-  @@ -19,17 +19,17 @@ spec:
-         serviceAccountName: custom-metrics-apiserver
-         containers:
-         - name: custom-metrics-apiserver
-  -        image: directxman12/k8s-prometheus-adapter-amd64
-  +        image: directxman12/k8s-prometheus-adapter-s390x:0.2.1
-           args:
-           - /adapter
-           - --secure-port=6443
-  -        - --tls-cert-file=/var/run/serving-cert/serving.crt
-  -        - --tls-private-key-file=/var/run/serving-cert/serving.key
-  +        - --tls-cert-file=/var/run/serving-cert/tls.crt
-  +        - --tls-private-key-file=/var/run/serving-cert/tls.key
-           - --logtostderr=true
-  -        - --prometheus-url=http://prometheus.prom.svc:9090/
-  +        - --prometheus-url=http://localhost:9090/
-           - --metrics-relist-interval=1m
-           - --v=10
-  -        - --config=/default-config.yaml
-  +        - --config=/etc/adapter/config.yaml
-           ports:
-           - containerPort: 6443
-           volumeMounts:
+  @@ -19,13 +19,13 @@ spec:
+       serviceAccountName: custom-metrics-apiserver
+       containers:
+       - name: custom-metrics-apiserver
+-        image: directxman12/k8s-prometheus-adapter-amd64
++        image: directxman12/k8s-prometheus-adapter-s390x:0.4.1
+         args:
+         - --secure-port=6443
+-        - --tls-cert-file=/var/run/serving-cert/serving.crt
+-        - --tls-private-key-file=/var/run/serving-cert/serving.key
++        - --tls-cert-file=/var/run/serving-cert/tls.crt
++        - --tls-private-key-file=/var/run/serving-cert/tls.key
+         - --logtostderr=true
+-        - --prometheus-url=http://prometheus.prom.svc:9090/
++        - --prometheus-url=http://localhost:9090/
+         - --metrics-relist-interval=1m
+         - --v=10
+         - --config=/etc/adapter/config.yaml
   ```   
   _**Notes:**_  
   _1. The `--tls-private-key-file` and `--tls-cert-file` values are obtained from the values stored in secret `cm-adapter-serving-certs`. Execute `kubectl describe -n custom-metrics secret cm-adapter-serving-certs` to view the data._  
