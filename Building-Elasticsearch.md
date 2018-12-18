@@ -4,12 +4,12 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 * Ubuntu 16.04 has `1.7.3`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 6.4.2 on Linux on IBM Z for following distributions:
-* RHEL (7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 6.5.0 on Linux on IBM Z for following distributions:
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04)
 
-The binary for Elasticsearch version 6.4.2 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 3 below is the only verification performed on the binary.
+The binary for Elasticsearch version 6.5.0 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 3 below is the only verification performed on the binary.
 
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ _**General Notes**_
 
 ## Building and installing Elasticsearch
 
-#### 1) Build using script
+### 1) Build using script
 
 If you want to build Elasticsearch using manual steps, go to STEP 2.
 
@@ -34,9 +34,9 @@ bash build_elasticsearch.sh   [Provide -t option for executing build with tests]
 If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 
-#### 2) Install Build Dependencies
+### 2) Install Build Dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 
   ```bash
   sudo yum install unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch libXt-devel libX11-devel texinfo ant ant-junit.noarch hostname
@@ -55,27 +55,26 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
   sudo apt-get install tar wget unzip curl maven git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname 
   ```
 
-#### 3) Download and install AdoptOpenJDK (OpenJDK10 with HotSpot) [here](https://adoptopenjdk.net/nightly.html?variant=openjdk10&jvmVariant=hotspot)
-_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with  AdoptOpenJDK version (build 10.0.2+13-201809271310) ._  
+### 3) Download and install AdoptOpenJDK (OpenJDK11 with HotSpot) [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux)
+_**Note:** At the time of creation of these build instructions Elasticsearch was verified with AdoptOpenJDK version (build 11+28) ._
 
-#### 4) Set the environment variables 
+### 4) Set the environment variables 
 ```bash
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-export JAVA_HOME=/<path to AdoptOpenJDK 10>/        
+export JAVA_HOME=/<path to AdoptOpenJDK 11>/        
 export PATH=$JAVA_HOME/bin:$PATH
-export _JAVA_OPTIONS="-Xmx10g"                        
-export ANT_HOME=/usr/share/ant/                    #  for SLES
-export PATH=$ANT_HOME/bin:$PATH                    #  for SLES 
+export _JAVA_OPTIONS="-Xmx10g"    
+export JAVA11_HOME=/<path to AdoptOpenJDK 11>/                    
 ```
 	
-#### 5) Download Elasticsearch source code and apply patch
+### 5) Download Elasticsearch source code and apply patch
 ```bash
 cd /<source_root>/
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v6.4.2
+git checkout v6.5.0
 ```
 Apply below patch to resolve `Error: Could not create the Java Virtual Machine`
 ```diff
@@ -104,13 +103,13 @@ index 445c6f5..dbd20ee 100644
 +xpack.ml.enabled: false
 ```
 	
-#### 6) Build and Install
+### 6) Build and Install
 ```bash
 cd /<source_root>/elasticsearch
 ./gradlew assemble
 
-sudo tar -C /usr/share/ -xf distribution/archives/tar/build/distributions/elasticsearch-6.4.2-SNAPSHOT.tar.gz
-sudo mv /usr/share/elasticsearch-6.4.2-SNAPSHOT /usr/share/elasticsearch
+sudo tar -C /usr/share/ -xf distribution/archives/tar/build/distributions/elasticsearch-6.5.0-SNAPSHOT.tar.gz
+sudo mv /usr/share/elasticsearch-6.5.0-SNAPSHOT /usr/share/elasticsearch
 sudo /usr/sbin/groupadd [username]        # If group is not already created
 sudo chown [username]:[username] -R /usr/share/elasticsearch
 sudo ln -sf /usr/share/elasticsearch/bin/elasticsearch /usr/bin/  #to access elasticsearch from anywhere
@@ -118,56 +117,42 @@ sudo ln -sf /usr/share/elasticsearch/bin/elasticsearch-env /usr/bin/ # elasticse
 ```
 
 
-#### 7) Testing(Optional)
-To execute tests, `JDK7` and `JDK8` are also required. Install and set `JAVA_HOME` as shown below._
+### 7) Testing(Optional)
 
-* Download and install JAVA 7 from [here](http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/)
 
-* Install JAVA 8
+_**7.1)** Run Network test cases_
 
-   * RHEL
-  ```bash
-  sudo yum install java-1.8.0-openjdk java-1.8.0-openjdk-devel java-1.8.0-openjdk-headless
-  ```
-
-   * SLES 
-  ```bash
-  sudo zypper install java-1_8_0-openjdk-devel java-1_8_0-openjdk 
-  ```
-
-  * Ubuntu
-  ```bash
-  sudo apt-get install openjdk-8-jdk
-  ```
-
-* Set the environment variables
-```bash
-export JAVA7_HOME=/<path to JAVA 7>/  
-export JAVA8_HOME=/<path to JAVA 8>/  
-export JAVA10_HOME=/<path to AdoptOpenJDK 10>/ 
-export PATH=$JAVA10_HOME/bin:$JAVA8_HOME/bin:$JAVA7_HOME/bin:$PATH      
-```
-	
-* Run test cases
 ```bash
 cd /<source_root>/elasticsearch
-./gradlew check --continue -Dtests.haltonfailure=false
+./gradlew test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=network
 ```	
 
-If some test case fails with stack overflow error, export `_JAVA_OPTIONS="-Xss1g -Xmx10g"`
+_**7.2)** Run Local test cases_
 
-You may resolve some test case failures by increasing the timeout through command prompt as follows:
+```bash
+cd /<source_root>/elasticsearch
+./gradlew test --continue -Dtests.haltonfailure=false -Dtests.es.node.mode=local
+```	
+
+* _If some test case fails with stack overflow error, export `_JAVA_OPTIONS="-Xss1g -Xmx10g"`_
+
+* _You may resolve some test case failures by running them individually or increasing the timeout through command prompt as follows:_
 
    ```bash 
    ./gradlew :core:test -Dtests.seed=EA6105E71255C23E  -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.cluster.routing.allocation.BalanceUnbalancedClusterTests -Dtests.method="testRun" -Dtests.security.manager=true -Dtests.locale=ar-BH -Dtests.timezone=America/Cordoba
-   ```
+    ```
    ```bash 
    ./gradlew :core:test -Dtests.seed=EA6105E71255C23E -Dtests.timeoutSuite=5000000! -Dtests.class=org.elasticsearch.search.geo.GeoShapeQueryTests -Dtests.method="testContainsShapeQuery" -Dtests.security.manager=true -Dtests.locale=sq -Dtests.timezone=Europe/Sarajevo	
    ```
-_**Note:** Few extra unit test case failures are observed on s390x as X-Pack plugin is not supported and Machine Learning is not available for s390x._
+   
+_**Note:**_ 
+* _Few extra unit test case failures are observed on s390x as X-Pack plugin is not supported and Machine Learning is not available for s390x._
+* _To execute tests with with `JDK8`, Install `OpenJDK8` & set `RUNTIME_JAVA_HOME`. Then execute commands mentioned in `Step 7: Testing`._
 
 
-#### 8) Starting Elasticsearch Server
+
+
+### 8) Starting Elasticsearch Server
 
 ```bash
 elasticsearch --version 
@@ -180,9 +165,9 @@ _**Note:**  Elasticsearch needs to be run by a non-root user which has standard 
 
 Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices and snapshots. It can be installed using below steps:
 
-#### 1) Install dependencies
+### 1) Install dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
    ```bash
    sudo yum install -y python-setuptools  
    sudo easy_install pip  
@@ -196,7 +181,7 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
    sudo apt-get update
    sudo apt-get install -y python-pip 
    ```
-#### 2) Install Elasticsearch Curator  
+### 2) Install Elasticsearch Curator  
 
 ```bash  
   sudo pip install elasticsearch-curator
