@@ -1,7 +1,7 @@
 ## Building Jaeger
 
-The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.7.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.8.2 on Linux on IBM Z for the following distributions:
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -14,26 +14,33 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies  
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 
    ```shell
-    sudo yum install -y git make wget python
+    sudo yum install -y git make wget python tar gcc
    ```
    
 * SLES (12 SP3, 15)
    ```shell
-    sudo zypper install -y git make wget python
+    sudo zypper install -y git make wget python tar gcc 
    ```
 
 * Ubuntu (16.04, 18.04)
    ```shell
     sudo apt-get update 
-    sudo apt-get install -y git make wget golang-1.10 python
+    sudo apt-get install -y git make wget python tar gcc
    ```
 
-* Install Go (RHEL, SLES)
-
-  Follow the [Go build instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. 
+* Install Go 
+   ```
+	wget https://dl.google.com/go/go1.11.1.linux-s390x.tar.gz
+	chmod ugo+r go1.11.1.linux-s390x.tar.gz
+	sudo tar -C /usr/local -xzf go1.11.1.linux-s390x.tar.gz
+	export PATH=$PATH:/usr/local/go/bin
+	cd /usr/bin
+	sudo ln gcc s390x-linux-gnu-gcc   (Only for RHEL and SLES) 
+    
+	```
 
 * Install nodejs
 
@@ -71,7 +78,6 @@ _**General Notes:**_
       cd /<source_root>/
       export GOPATH=/<source_root>/
       export PATH=$GOPATH/bin:$PATH                     
-      export PATH=/usr/lib/go-1.10/bin:$PATH:  ### for Ubuntu only
   ```
  
 ## Step 2: Download, build and configure
@@ -84,7 +90,7 @@ _**General Notes:**_
        cd $GOPATH/src/github.com/jaegertracing
        git clone https://github.com/jaegertracing/jaeger.git
        cd jaeger/
-       git checkout v1.7.0
+       git checkout v1.8.2
 
  ```
 #### 2.2) Install glide and get Jaeger modules:
