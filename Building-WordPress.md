@@ -5,9 +5,9 @@ Below versions of WordPress are available in respective distributions at the tim
 * Ubuntu 16.04 has `4.4.2`
 * Ubuntu 18.04 has `4.9.5`
 
-The instructions provided below specify the steps to build WordPress version 4.9.8 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build WordPress version 5.0.1 on Linux on IBM Z for following distributions:
 
-* RHEL (6.10, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -23,14 +23,14 @@ _**General Notes:**_
   sudo yum install httpd php php-mysql git mysql mysql-server 
   ```
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   ```sh
   sudo yum install httpd php php-mysql git mariadb mariadb-server 
   ```
 
 * SLES (12 SP3, 15)
   ```sh
-  sudo zypper install apache2 apache2-devel tar wget git-core mariadb gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
+  sudo zypper install apache2 apache2-devel tar wget git-core mariadb  php7 php7-devel php7-mysql apache2-mod_php7 curl
   ```
 
 * Ubuntu (16.04, 18.04)
@@ -39,19 +39,9 @@ _**General Notes:**_
   sudo apt-get install git apache2 mysql-server php php-mysql libapache2-mod-php
   ```
   
-#### 1.2) Build and Install PHP for SLES (12 SP3, 15)
-```sh
-cd /<source_root>/
-wget http://www.php.net/distributions/php-5.6.8.tar.gz 
-tar xvzf php-5.6.8.tar.gz && cd php-5.6.8
-./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs2 --with-config-file-path=/usr/local/php --with-mysql --with-zlib
-make  
-sudo make install
-```
-
 #### 1.3) Make changes in the configuration file 
 _(You should be root to do the below changes.)_
-* RHEL (6.10, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.4, 7.5, 7.6)
   * `/etc/httpd/conf/httpd.conf`
     ```diff
     @@ -116,7 +116,7 @@
@@ -115,7 +105,7 @@ _(You should be root to do the below changes.)_
       +<Directory />
       + DirectoryIndex index.php
       +</Directory>
-      +LoadModule php5_module /usr/lib64/apache2/libphp5.so
+      +LoadModule php7_module /usr/lib64/apache2/mod_php7.so
       ```
 
 * Ubuntu (16.04, 18.04)
@@ -148,11 +138,11 @@ _(You should be root to do the below changes.)_
 #### 1.4) Download and install WordPress
 * Download WordPress source code
   ```sh
-  cd /var/www/html   #RHEL (6.10, 7.3, 7.4, 7.5)  and Ubuntu (16.04, 18.04)
+  cd /var/www/html   #RHEL (6.10, 7.4, 7.5, 7.6)  and Ubuntu (16.04, 18.04)
   cd /srv/www/htdocs #SLES (12 SP3, 15)
   sudo git clone git://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 4.9.8
+  sudo git checkout 5.0.1
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
@@ -190,7 +180,7 @@ _(You should be root to do the below changes.)_
 
 *  Start httpd server 
 
-   * RHEL (6.10, 7.3, 7.4, 7.5) and SLES (12 SP3, 15)
+   * RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP3, 15)
 
     ```shell    
      sudo /usr/sbin/httpd -D BACKGROUND  
