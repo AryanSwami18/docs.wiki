@@ -5,6 +5,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 *    RHEL   6.10 has `6.0.24`
 *    RHEL   (7.3, 7.4, 7.5) have `7.0.76`
 *    SLES   12 SP3 has `8.0.43-29.5.1`
+*    SLES   15 has `9.0.5.0`
 *    Ubuntu 16.04 has `8.0.32`
 *    Ubuntu 18.04 has `8.5.29`
 
