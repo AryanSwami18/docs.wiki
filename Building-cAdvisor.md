@@ -5,8 +5,8 @@ Below versions of cAdvisor are available in respective distributions at the time
 *    Ubuntu 16.04 has `0.20.5`
 *    Ubuntu 18.04 has `0.27.1`
 
-The instructions provided below specify the steps to build cAdvisor version 0.27.4 on Linux on IBM Z for the following distributions:
-* RHEL (7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build cAdvisor version 0.31.0 on Linux on IBM Z for the following distributions:
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -33,7 +33,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 	 
 ### Step 2: Install the dependencies
 
-  * RHEL (7.3, 7.4, 7.5) 
+  * RHEL (7.4, 7.5, 7.6) 
     ```sh
     sudo yum install -y git libseccomp-devel golang
     ```
@@ -43,17 +43,27 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
     sudo zypper install -y git libseccomp-devel wget tar curl gcc
     ```
  
-	* Install Go from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+	* Install Go 1.10.5
+	```sh
+	cd /<source_root>/
+	sudo zypper install -y wget tar gcc
+	wget https://dl.google.com/go/go1.10.5.linux-s390x.tar.gz
+	chmod ugo+r go1.10.5.linux-s390x.tar.gz
+	sudo tar -C /usr/local -xzf go1.10.5.linux-s390x.tar.gz
+	export PATH=$PATH:/usr/local/go/bin
+	cd /usr/bin
+	sudo ln gcc s390x-linux-gnu-gcc
+	```
     
   * Ubuntu (16.04, 18.04)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y git golang-1.9 libseccomp-dev curl
+    sudo apt-get install -y git golang-1.10 libseccomp-dev curl
     ```
  
 	* Set path to Go binary
     ```sh
-    export PATH=/usr/lib/go-1.9/bin/:$PATH
+    export PATH=/usr/lib/go-1.10/bin/:$PATH
     ```
 
 ### Step 3: Export go path
@@ -72,7 +82,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
   cd $GOPATH/src/github.com/google
   git clone https://github.com/google/cadvisor.git
   cd cadvisor
-  git checkout v0.27.4
+  git checkout v0.31.0
   ```
 ### Step 6: Add below code at the end of the file `$GOPATH/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go` 
   ```diff
