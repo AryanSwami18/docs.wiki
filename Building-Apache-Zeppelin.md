@@ -97,7 +97,7 @@ Make sure `PhantomJS` is available in `PATH` environment variable.
  * Build gRPC-java  
 
   ```shell
-  cd /<source_root>/grpc-java  --incompatible_load_argument_is_label=false 
+  cd /<source_root>/grpc-java
   ./gradlew install -Pprotoc=/usr/local/bin/protoc  
   ```    
  _**Note:** While building gRPC-Java, if the build fails with an error `grpc-compiler:linkJava_pluginExecutable/bin/ld: cannot find -lstdc++`, install  `libstdc++-static`_  
