@@ -14,12 +14,12 @@ _**General Notes:**_
 
 * RHEL (7.3, 7.4, 7.5)
 	```
-	sudo yum install -y wget tar git make patch
+	sudo yum install -y wget tar git make patch gcc
 	```         
 
 * SLES (12 SP3, 15)
 	```
-	sudo zypper install -y wget tar git make patch
+	sudo zypper install -y wget tar git make patch gcc
 	```
 	
 * Ubuntu (16.04, 18.04)
@@ -112,13 +112,13 @@ Tiller can be installed either from source, or from pre-built binary releases.
 
  * Running Tiller Locally (Using Binary)
 	```
-	cd /<source_root>/
+	mkdir -p /<source_root>/helm-bin && cd /<source_root>/helm-bin
 	wget https://storage.googleapis.com/kubernetes-helm/helm-v2.11.0-linux-s390x.tar.gz
 	tar -xzvf helm-v2.11.0-linux-s390x.tar.gz 
-	export PATH=/<source_root>/linux-s390x/:$PATH
-	bin/tiller
+	cd /<source_root>/helm-bin/linux-s390x
+	./tiller &
 	export HELM_HOST=localhost:44134
-	helm version
+	./helm version
 	```
  * In-Cluster Installation
 
@@ -142,6 +142,7 @@ Tiller can be installed either from source, or from pre-built binary releases.
 		
 	* Initialize Helm
 	```
+ 	export PATH=$GOPATH/src/k8s.io/helm/bin:$PATH
  	helm init --tiller-image gcr.io/kubernetes-helm/tiller:canary
  	```
  _**Note:** Once you have the Helm Client and Tiller successfully installed, you can move on to using Helm to manage charts._
