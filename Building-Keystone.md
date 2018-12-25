@@ -3,12 +3,12 @@
 Below versions of Keystone are available in respective distributions at the time of creation of these build instructions:  
 
   * Ubuntu 16.04 has `9.3.0`
-  * Ubuntu 18.04 has `13.0.0`
+  * Ubuntu 18.04 has `13.0.1`
   
-The instructions provided below specify the steps to build Keystone stable/Ocata version 13.0.0 on Linux on IBM Z for following distributions:
-*	RHEL (7.3, 7.4, 7.5)
-*	SLES 12 SP3
-*	Ubuntu 16.04
+The instructions provided below specify the steps to build Keystone stable/Rocky version 14.0.1 on Linux on IBM Z for following distributions:
+*	RHEL (7.4, 7.5, 7.6)
+*	SLES (12 SP3, 15)
+*	Ubuntu (16.04, 18.04)
 
 _**General notes:**_ 
 
@@ -17,49 +17,73 @@ _**General notes:**_
 
 ### Step 1: Install the dependencies
 
-* RHEL (7.3, 7.4, 7.5)  
+* RHEL (7.4, 7.5, 7.6)
 
 	```
 	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mod_wsgi mariadb mariadb-server postgresql-devel
     sudo easy_install pip
 	sudo pip install --upgrade setuptools
-	sudo pip install cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
+	sudo pip install tox cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
 	```
+	* Install Python3 
+  -- Instructions for installing Python3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
+
 * SLES 12 SP3  
 
 	```
-	sudo zypper install -y gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb postgresql-devel make   
+	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb postgresql-devel make python3 python3-devel cyrus-sasl-devel
 	sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
 	sudo ln -fs /usr/lib64/libpq.so.5 /usr/lib64/libpq.so
 	sudo easy_install pip   
 	sudo pip install --upgrade setuptools
-	sudo pip install cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
+	sudo pip install tox cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
 	```
+
+* SLES 15
+
+	```
+	sudo zypper install -y gcc git-core curl openldap2-devel libffi-devel python-devel libxslt-devel which apache2 apache2-devel python-xml mariadb postgresql-devel make python3 python3-devel cyrus-sasl-devel python-setuptools python-lxml openssl-devel libmariadb-devel
+	sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
+	sudo ln -fs /usr/lib64/libpq.so.5 /usr/lib64/libpq.so
+	sudo easy_install pip
+	sudo pip install --upgrade setuptools
+	sudo pip install python-ldap mysqlclient tox cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
+	```
+
 * Ubuntu 16.04
 
 	```
 	sudo apt-get update 
-	sudo apt-get install libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi mysql-server python-pkgconfig 
+	sudo apt-get install libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi mysql-server python-pkgconfig python3-dev libsasl2-dev
     sudo easy_install pip  
 	sudo pip install --upgrade setuptools
-    sudo pip install cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
+    sudo pip install tox cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
+	```
+
+* Ubuntu 18.04
+
+	```
+	sudo apt-get update
+	sudo apt-get install libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 libapache2-mod-wsgi mysql-server python-pkgconfig python-pip python3-dev libsasl2-dev
+	sudo pip install --upgrade setuptools
+    sudo pip install tox cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
 	```
 
 ### Step 2: Configure and start MariaDB server
 
 * Initialize MariaDB server
 
-  * RHEL (7.3, 7.4, 7.5) and SLES 12 SP3   
+  * RHEL (7.4, 7.5, 7.6) and SLES (12 SP3, 15)
       ```
       sudo /usr/bin/mysql_install_db --user=mysql
       ```
 
-  * Ubuntu 16.04
+  * Ubuntu (16.04, 18.04)
       ```
       sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
       ```
 
-* Configure Log folder SLES 12 SP3 and Ubuntu 16.04
+* Configure Log folder SLES (12 SP3, 15) and Ubuntu (16.04, 18.04)
   ```
   sudo mkdir -p  /var/log/mysql 
   sudo mkdir /var/run/mysqld      #(For Ubuntu only)
@@ -99,10 +123,11 @@ Follow below instruction to create Keystone database and grant required privileg
     cd /<source_root>/
     git clone https://github.com/openstack/keystone.git
     cd keystone/
-    git checkout 13.0.0
+    git checkout 14.0.1
     sudo pip install --ignore-installed -r requirements.txt
     sudo pip install --ignore-installed -r test-requirements.txt 
     sudo python setup.py install
+    tox -egenconfig
 	
 ## Step 5: Configure Keystone  
 
@@ -115,24 +140,24 @@ Follow below instruction to create Keystone database and grant required privileg
 * Edit `keystone.conf` file as shown below
 
   ```diff
-  @@ -702,7 +702,7 @@
-   # Deprecated group/name - [DATABASE]/sql_connection
-   # Deprecated group/name - [sql]/connection
-   #connection = <None>
-  -
-  +connection = mysql://keystone:<KEYSTONE_DBPASS>@<DB_HOST>/keystone
-   # The SQLAlchemy connection string to use to connect to the slave database.
-   # (string value)
-   #slave_connection = <None>
-  @@ -2789,7 +2789,7 @@
-   # setup. `fernet` tokens do not need to be persisted at all, but require that
-   # you run `keystone-manage fernet_setup` (also see the `keystone-manage
-   # fernet_rotate` command). (string value)
-  -#provider = fernet
-  +provider = fernet
+	@@ -739,7 +739,7 @@
+	 # Deprecated group/name - [DATABASE]/sql_connection
+	 # Deprecated group/name - [sql]/connection
+	 #connection = <None>
+	-
+	+connection = mysql://keystone:<KEYSTONE_DBPASS>@<DB_HOST>/keystone
+	 # The SQLAlchemy connection string to use to connect to the slave database.
+	 # (string value)
+	 #slave_connection = <None>
+	@@ -2825,7 +2825,7 @@
+	 # `fernet` tokens do not need to be persisted at all, but require that you run
+	 # `keystone-manage fernet_setup` (also see the `keystone-manage fernet_rotate`
+	 # command). (string value)
+	-#provider = fernet
+	+provider = fernet
 
-   # DEPRECATED: Entry point for the token persistence backend driver in the
-   # `keystone.token.persistence` namespace. Keystone provides the `sql` driver.
+	 # Toggle for caching token creation and validation data. This has no effect
+	 # unless global caching is enabled. (boolean value)
   ```         
 
 * Populate Keystone database  
@@ -164,7 +189,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * #### Edit httpd.conf
 
-  * RHEL (7.3, 7.4, 7.5) 
+  * RHEL (7.4, 7.5, 7.6)
 
 	* Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 	
@@ -173,7 +198,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
         Include /etc/httpd/sites-enabled/	
         ```                
 
-  * SLES 12 SP3
+  * SLES (12 SP3, 15)
 
 	* Add below content at end of **/etc/apache2/httpd.conf** file:
 	
@@ -187,7 +212,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 		Include /etc/apache2/sysconfig.d/include.conf
 
-  * Ubuntu 16.04
+  * Ubuntu (16.04, 18.04)
 
     * Add below content at end of **/etc/apache2/apache2.conf** file:
     
@@ -197,7 +222,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * #### Add wsgi-keystone.conf
 
-  * RHEL (7.3, 7.4, 7.5) 
+  * RHEL (7.4, 7.5, 7.6)
 
 	```
 	cd /etc/httpd/
@@ -278,7 +303,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	  WSGIPassAuthorization On
 	</Location>		
 	```
-  * SLES 12 SP3
+  * SLES (12 SP3, 15)
 
 	```
 	cd /etc/apache2/
@@ -361,7 +386,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	</Location>
 	```
 
-  * Ubuntu 16.04
+  * Ubuntu (16.04, 18.04)
 
 	```
 	cd /etc/apache2/
@@ -447,13 +472,13 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	
 * #### Enable the Identity service virtual host
 
-  * RHEL (7.3, 7.4, 7.5) 
+  * RHEL (7.4, 7.5, 7.6)
 
 	```
 	sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled 
 	```
 
-  * SLES 12 SP3 and Ubuntu 16.04
+  * SLES (12 SP3, 15) and Ubuntu (16.04, 18.04)
 
 	```
 	sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
@@ -461,13 +486,13 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	
 * #### Start apache service 
 
-  * RHEL (7.3, 7.4, 7.5) and SLES 12 SP3 
+  * RHEL (7.4, 7.5, 7.6) and SLES (12 SP3, 15)
 
 	```
 	sudo /usr/sbin/httpd 
 	```
   	
-  * Ubuntu 16.04
+  * Ubuntu (16.04, 18.04)
 
 	```
 	sudo service apache2 start 
