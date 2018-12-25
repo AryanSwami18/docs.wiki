@@ -2,8 +2,8 @@
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
-The instructions provided below specify the steps to build Grafana v5.3.2 on Linux on IBM Z for following distributions:
-*    RHEL (7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build Grafana v5.4.2 on Linux on IBM Z for following distributions:
+*    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -22,7 +22,7 @@ The instructions provided below specify the steps to build Grafana v5.3.2 on Lin
   export PATH=/usr/lib/go-1.10/bin:$PATH
   ```
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   ```
   sudo yum install -y make gcc tar wget git unzip
   ```
@@ -52,7 +52,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v5.3.2
+git checkout v5.4.2
 ```
 
 Then
