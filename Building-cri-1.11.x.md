@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build [cri](https://github.com/containerd/cri) (container runtime interface) version 1.11.1, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
-* SLES 12 SP3
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -23,7 +23,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
      sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
-   * SLES 12 SP3
+   * SLES (12 SP3, 15)
    ```sh  
      sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config glibc-devel-static iptables libtool
      sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
@@ -35,8 +35,16 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
      sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc iptables pkg-config
    ```
 
-   * Go
-     -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+* Install Go - v1.10.1 
+ 
+    ```  
+    cd /<source_root>/
+    wget https://storage.googleapis.com/golang/go1.10.1.linux-s390x.tar.gz
+    tar -xzf go1.10.1.linux-s390x.tar.gz
+    export PATH=/<source_root>/go/bin:$PATH
+    export GOROOT=/<source_root>/go
+    go version
+    ``` 
 
 ### Step 2: Build and install cri
 
@@ -44,7 +52,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    ```sh
      export GOPATH=/<source_root>/
      export PATH=$PATH:$GOPATH/bin
-     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/ ## For SLES 12 SP3
+     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/ ## For SLES (12 SP3, 15)
    ```
 
    * Build libseccomp dependency **(RHEL and SLES)**
@@ -138,7 +146,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    * Install Kubeadm, Kubelet and Kubectl
 	 * RHEL (7.3, 7.4, 7.5)
        * Download Kubernetes binary of version 1.11.2 from [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
-     * SLES 12 SP3
+     * SLES (12 SP3, 15)
        * Download Kubernetes binary of version 1.11.2 from [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
      * Ubuntu (16.04, 18.04)
        * Instructions for installation can be found [here](https://kubernetes.io/docs/setup/independent/install-kubeadm/#installing-kubeadm-kubelet-and-kubectl).
