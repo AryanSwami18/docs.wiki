@@ -5,8 +5,8 @@ Below versions of Zabbix server are available in respective distributions at the
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix server version 4.0.0 on Linux on IBM Z for following distributions:
-*    RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build Zabbix server version 4.0.2 on Linux on IBM Z for following distributions:
+*    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -24,7 +24,7 @@ _**General Notes:**_
     sudo yum install -y tar wget curl vim gcc  pcre pcre-devel make net-snmp  net-snmp-devel httpd-devel mysql mysql-server mysql-devel mysql-libs git httpd libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel libevent-devel pcre-devel
    ```
 
- * RHEL (7.3, 7.4, 7.5)
+ * RHEL (7.4, 7.5, 7.6)
 
    ```shell
     sudo yum install -y httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mariadb-devel php-mysql mariadb-libs git httpd php php-mysql libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap libevent-devel pcre-devel
@@ -68,9 +68,9 @@ _**General Notes:**_
         tar xvzf php-5.6.8.tar.gz
         cd php-5.6.8
         ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-gettext --enable-bcmath --enable-mbstring --enable-sockets --with-jpeg-dir --with-png-dir --with-jpeg-dir=/usr/include/jpeglib.h --enable-gd-native-ttf --enable-ctype --with-mysqli --with-freetype-dir=/usr/lib --with-ldap --with-libdir=lib64      
-          make   
-          sudo make install
-          sudo cp /<source_root>/php-5.6.8/php.ini-development /usr/local/php/php.ini   
+        make   
+        sudo make install
+        sudo cp /<source_root>/php-5.6.8/php.ini-development /usr/local/php/php.ini   
        ```
 
 ## Step 2: Enable PHP support by modifying Apache configuration file
@@ -92,7 +92,7 @@ _**General Notes:**_
 		+</Directory>
          ```
 
- * RHEL (7.3, 7.4, 7.5)
+ * RHEL (7.4, 7.5, 7.6)
 
      * `/etc/httpd/conf/httpd.conf`  
 
@@ -163,14 +163,14 @@ _**General Notes:**_
 
    ```shell
       cd /<source_root>/
-      wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.0/zabbix-4.0.0.tar.gz 
-      tar -xvf zabbix-4.0.0.tar.gz
+      wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.2/zabbix-4.0.2.tar.gz 
+      tar -xvf zabbix-4.0.2.tar.gz
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-4.0.0
+    cd /<source_root>/zabbix-4.0.2
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -188,7 +188,7 @@ _**General Notes:**_
     * RHEL and Ubuntu 
 
         ```shell
-        cd /<source_root>/zabbix-4.0.0/frontends/php/
+        cd /<source_root>/zabbix-4.0.2/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -198,7 +198,7 @@ _**General Notes:**_
     * SLES 
 
         ```shell
-        cd /<source_root>/zabbix-4.0.0/frontends/php/
+        cd /<source_root>/zabbix-4.0.2/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -234,7 +234,7 @@ _**General Notes:**_
      ```
 
    ```shell
-    cd /<source_root>/zabbix-4.0.0/database/mysql
+    cd /<source_root>/zabbix-4.0.2/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -328,7 +328,7 @@ _**General Notes:**_
         ;date.default_latitude = 31.7667
        ```
 
- * RHEL (7.3, 7.4, 7.5)
+ * RHEL (7.4, 7.5, 7.6)
 
      * `/etc/php.ini`
 
