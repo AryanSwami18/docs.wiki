@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build [cri](https://github.com/containerd/cri) (container runtime interface) version 1.0.5, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
-* SLES 12 SP3
+* SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -19,7 +19,7 @@ _**General Notes:**_
      sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
-   * SLES 12 SP3
+   * SLES (12 SP3, 15)
    ```sh  
      sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config glibc-devel-static iptables libtool
      sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
@@ -31,8 +31,16 @@ _**General Notes:**_
      sudo apt-get install libseccomp-dev btrfs-tools socat git make gcc iptables pkg-config
    ```
 
-   * Go
-     -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+* Install Go - v1.10.1 
+ 
+    ```  
+    cd /<source_root>/
+    wget https://storage.googleapis.com/golang/go1.10.1.linux-s390x.tar.gz
+    tar -xzf go1.10.1.linux-s390x.tar.gz
+    export PATH=/<source_root>/go/bin:$PATH
+    export GOROOT=/<source_root>/go
+    go version
+    ``` 
 	 
    * Docker packages are provided for SLES, Ubuntu and RHEL(7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
@@ -42,7 +50,7 @@ _**General Notes:**_
    ```sh
      export GOPATH=/<source_root>/
      export PATH=$PATH:$GOPATH/bin
-     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/:/sbin ## For SLES 12 SP3
+     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/:/sbin ## For SLES (12 SP3, 15)
    ```
 
    * Build libseccomp dependency **(RHEL and SLES)**
@@ -136,7 +144,7 @@ _**General Notes:**_
    * Install Kubeadm, Kubelet and Kubectl
 	 * RHEL (7.3, 7.4, 7.5)
        * Download Kubernetes binary of version 1.11.2 from [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
-     * SLES 12 SP3
+     * SLES (12 SP3, 15)
        * Download Kubernetes binary of version 1.11.2 from [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
      * Ubuntu (16.04, 18.04)
        * Instructions for installation can be found [here](https://kubernetes.io/docs/setup/independent/install-kubeadm/#installing-kubeadm-kubelet-and-kubectl).
