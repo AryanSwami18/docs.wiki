@@ -1,7 +1,7 @@
 # Building Minio
 
 The instructions provided below specify the steps to build Minio version RELEASE.2018-07-31T02-11-47Z and Minio-Client (mc) version RELEASE.2018-07-31T02-28-53Z on Linux on IBM Z for the following distributions:
-*	RHEL (7.3, 7.4, 7.5)
+*	RHEL (7.4, 7.5, 7.6)
 *	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
@@ -13,7 +13,7 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install dependencies
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 
         sudo yum install -y git make wget tar gcc curl which
 
@@ -38,8 +38,7 @@ _**General Notes:**_
 
    ```shell
       export GOPATH=/<source_root>/
-      export PATH=$PATH:$GOPATH/bin                       ### for RHEL, SLES and Ubuntu 16.04 only
-      export PATH=$PATH:$GOPATH/bin:/usr/lib/go-1.10/bin  ### for Ubuntu 18.04 only
+      export PATH=$PATH:$GOPATH/bin                       
    ```
 ## Step 2: Download, build and configure Minio
 
