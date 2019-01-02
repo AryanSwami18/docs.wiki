@@ -4,10 +4,9 @@ Below versions of NGINX are available in respective distributions at the time of
 
 *    Ubuntu 16.04 has `1.10.3`
 *    Ubuntu 18.04 has `1.14.0`
-*	 SLES 15 has `1.14.0`
-*    SLES 12 SP3 has `1.13.9`
+*    SLES 15 has `1.14.0`
 
-The instructions provided below specify the steps to build NGINX version 1.14.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build NGINX version 1.14.2 on Linux on IBM Z for following distributions:
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
@@ -40,14 +39,14 @@ _**General Notes:**_
     sudo apt-get install -y wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
     ``` 
 
-#### 1.2)  Download and unpack the NGINX 1.14.1 source package
+#### 1.2)  Download and unpack the NGINX 1.14.2 source package
 
 ```source-shell
 mkdir /<source_root>/
 cd /<source_root>/
-wget http://nginx.org/download/nginx-1.14.1.tar.gz
-tar xvf nginx-1.14.1.tar.gz
-cd nginx-1.14.1
+wget http://nginx.org/download/nginx-1.14.2.tar.gz
+tar xvf nginx-1.14.2.tar.gz
+cd nginx-1.14.2
 ```
 
 #### 1.3)  Build and install NGINX
