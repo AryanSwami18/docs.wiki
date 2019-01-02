@@ -1,8 +1,8 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v3.2.3](https://docs.projectcalico.org/v3.2/releases/) on Linux on IBM Z  for following distributions:
+The instructions specify the steps to build `Calico` version [v3.3.1](https://docs.projectcalico.org/v3.3/releases/) on Linux on IBM Z  for following distributions:
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -34,7 +34,7 @@ bash build_Calico.sh   [Provide -t option for executing build with tests]
 
 ```	
 	
-If the build and tests complete successfully, go to STEP 6. In case of error, check logs in path `$HOME/Calico_v3.2.3/logs/` for more details or go to STEP 2 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 6. In case of error, check logs in path `$HOME/Calico_v3.3.1/logs/` for more details or go to STEP 2 to follow manual build steps.
 
 If the build is successful, however the tests fail, run the following command to set Calico environment and go to STEP 4.8
 ```
@@ -44,7 +44,7 @@ source $HOME/setenv.sh
 
 ### 2. Install the system dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   ```shell
   sudo yum install curl git wget tar gcc glibc-static.s390x make which
   ```
@@ -72,10 +72,6 @@ source $HOME/setenv.sh
   Add ``/<source_root>/go/bin`` to the ``PATH`` environment variable. You can do this by adding this line to your .profile file:
   ```shell
   export PATH=$PATH:/<source_root>/go/bin
-  ```
-  Redirect the ``GOROOT`` environment variable to ``/<source_root>/go`` by doing this:
-  ```shell
-  export GOROOT=/<source_root>/go
   ```
   For RHEL and SLES, export CC as
   ```shell
@@ -110,7 +106,6 @@ source $HOME/setenv.sh
 #### 4.1 Build `go-build`
 * This builds a docker image `calico/go-build` that is used to build other components
   ```shell
-  cd /<source_root>/
   git clone https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
   cd $GOPATH/src/github.com/projectcalico/go-build
   git checkout v0.17
@@ -129,7 +124,7 @@ source $HOME/setenv.sh
   ```bash
   git clone https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
   cd $GOPATH/src/github.com/projectcalico/calicoctl
-  git checkout v3.2.3
+  git checkout v3.3.1
   ```
 
 * Build the `calicoctl` binary and `calico/ctl` image
@@ -188,12 +183,12 @@ source $HOME/setenv.sh
   ```bash
   git clone https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
   cd $GOPATH/src/github.com/projectcalico/typha
-  git checkout v3.2.3
+  git checkout v3.3.1
   ```
 
 * Modify `Makefile` as follows.
    ```diff
-   @@ -251,7 +251,7 @@ $(BUILD_IMAGE): bin/calico-typha-$(ARCH) register
+   @@ -255,7 +255,7 @@ $(BUILD_IMAGE): bin/calico-typha-$(ARCH) register
            rm -rf docker-image/bin
            mkdir -p docker-image/bin
            cp bin/calico-typha-$(ARCH) docker-image/bin/
@@ -282,22 +277,22 @@ source $HOME/setenv.sh
   ```shell
   git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
   cd $GOPATH/src/github.com/projectcalico/felix
-  git checkout v3.2.3
+  git checkout v3.3.1
   ```
 
 * Modify `Makefile` as follows.
 
   ```diff
-  @@ -143,7 +143,7 @@ GO_BUILD_VER?=v0.17
+  @@ -154,7 +154,7 @@ GO_BUILD_VER?=v0.17
    CALICO_BUILD=calico/go-build:$(GO_BUILD_VER)
    ETCD_VERSION?=v3.3.7
-   K8S_VERSION?=v1.10.4
+   K8S_VERSION?=v1.11.3
   -PROTOC_VER?=v0.1
   +PROTOC_VER?=latest
    PROTOC_CONTAINER ?=calico/protoc:$(PROTOC_VER)-$(BUILDARCH)
-
+  
    FV_ETCDIMAGE?=quay.io/coreos/etcd:$(ETCD_VERSION)-$(BUILDARCH)
-  @@ -335,7 +335,7 @@ $(BUILD_IMAGE)-$(ARCH): bin/calico-felix-$(ARCH) register
+  @@ -348,7 +348,7 @@ $(BUILD_IMAGE)-$(ARCH): bin/calico-felix-$(ARCH) register
           rm -rf docker-image/bin
           mkdir -p docker-image/bin
           cp bin/calico-felix-$(ARCH) docker-image/bin/
@@ -307,56 +302,6 @@ source $HOME/setenv.sh
           docker tag $(BUILD_IMAGE):latest-$(ARCH) $(BUILD_IMAGE):latest
    endif
   ```    
-
-* Modify `docker-image/Dockerfile.s390x` as follows.
-  ```diff
-  @@ -1,7 +1,7 @@
-   ARG QEMU_IMAGE=calico/go-build:latest
-   FROM ${QEMU_IMAGE} as qemu
-  
-  -FROM s390x/alpine:3.6
-  +FROM s390x/alpine:3.8 as base
-   MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
-  
-   # Enable non-native builds of this image on an amd64 hosts.
-  @@ -10,13 +10,10 @@ MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/communi
-   # when running on a kernel >= 4.8, this will become less relevant
-   COPY --from=qemu /usr/bin/qemu-s390x-static /usr/bin/
-  
-  -
-  -# Since our binary isn't designed to run as PID 1, run it via the tini init daemon.
-   RUN apk --no-cache add --update tini
-  -ENTRYPOINT ["/sbin/tini", "--"]
-  
-   # Install Felix's dependencies.
-  -RUN apk --no-cache add ip6tables ipset iputils iproute2 conntrack-tools
-  +RUN apk --no-cache add ip6tables ipset iputils iproute2 conntrack-tools file
-  
-   ADD felix.cfg /etc/calico/felix.cfg
-   ADD calico-felix-wrapper usr/bin
-  @@ -24,9 +21,19 @@ ADD calico-felix-wrapper usr/bin
-   # Put out binary in /code rather than directly in /usr/bin.  This allows the downstream builds
-   # to more easily extract the Felix build artefacts from the container.
-   RUN mkdir /code
-  -ADD bin/calico-felix /code
-  -WORKDIR /code
-  +ADD bin/calico-felix-s390x /code/calico-felix
-   RUN ln -s /code/calico-felix /usr/bin
-  
-  +# final image just copies everything over
-  +# do NOT do any RUN commands in the final image
-  +FROM scratch
-  +
-  +COPY --from=base / /
-  +
-  +WORKDIR /code
-  +
-  +# Since our binary isn't designed to run as PID 1, run it via the tini init daemon.
-  +ENTRYPOINT ["/sbin/tini", "--"]
-  +
-   # Run felix by default
-   CMD ["calico-felix-wrapper"]
-  ```
 
 * Build the felix binaries
   ```bash
@@ -370,7 +315,7 @@ source $HOME/setenv.sh
   sudo mkdir -p /opt/cni/bin
   git clone https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
   cd $GOPATH/src/github.com/projectcalico/cni-plugin
-  git checkout v3.2.3
+  git checkout v3.3.1
   ```
 
 * Build binaries and image
@@ -378,7 +323,7 @@ source $HOME/setenv.sh
   ARCH=s390x make image
   sudo cp bin/s390x/* /opt/cni/bin
   docker tag calico/cni:latest-s390x calico/cni:latest
-  docker tag calico/cni:latest quay.io/calico/cni-s390x:v3.2.3
+  docker tag calico/cni:latest quay.io/calico/cni-s390x:v3.3.1
   ```
 
 #### 4.7 Build image `calico/node`
@@ -386,48 +331,46 @@ source $HOME/setenv.sh
   ```shell
   git clone https://github.com/projectcalico/node $GOPATH/src/github.com/projectcalico/node
   cd $GOPATH/src/github.com/projectcalico/node
-  git checkout v3.2.3
+  git checkout v3.3.1
   ```
 
 * Modify `Makefile` as follows
   ```diff
-  @@ -93,13 +93,13 @@ DOCKER_CONFIG ?= $(HOME)/.docker/config.json
-   CALICO_GIT_VER := $(shell git describe --tags --dirty --always)
-
+  @@ -109,12 +109,12 @@ ifeq ($(LOCAL_BUILD),true)
+   endif
+  
    # Versions and location of dependencies used in the build.
   -BIRD_VER?=v0.3.2-13-g17d14e60
   +BIRD_VER?=v0.3.2
    BIRD_IMAGE ?= calico/bird:$(BIRD_VER)-$(ARCH)
-
+  
    # Versions and locations of dependencies used in tests.
   -CALICOCTL_VER?=master
   -CNI_VER?=master
-  -RR_VER?=master
   +CALICOCTL_VER?=latest
   +CNI_VER?=latest
-  +RR_VER?=latest
    TEST_CONTAINER_NAME_VER?=latest
    CTL_CONTAINER_NAME?=calico/ctl:$(CALICOCTL_VER)-$(ARCH)
-   RR_CONTAINER_NAME ?= calico/routereflector:$(RR_VER)
-  @@ -108,7 +108,7 @@ ETCD_VERSION?=v3.3.7
+   TEST_CONTAINER_NAME?=calico/test:$(TEST_CONTAINER_NAME_VER)-$(ARCH)
+  @@ -122,7 +122,7 @@ ETCD_VERSION?=v3.3.7
    # If building on amd64 omit the arch in the container name.  Fixme!
    ETCD_IMAGE?=quay.io/coreos/etcd:$(ETCD_VERSION)
    ifneq ($(BUILDARCH),amd64)
   -        ETCD_IMAGE=$(ETCD_IMAGE)-$(ARCH)
   +        ETCD_IMAGE=quay.io/coreos/etcd:v3.3.7-$(ARCH)
    endif
-
-   K8S_VERSION?=v1.10.4
-  @@ -235,7 +235,7 @@ $(NODE_CONTAINER_CREATED): register ./Dockerfile.$(ARCH) $(NODE_CONTAINER_FILES)
+  
+   K8S_VERSION?=v1.11.3
+  @@ -250,7 +250,7 @@ $(NODE_CONTAINER_CREATED): register ./Dockerfile.$(ARCH) $(NODE_CONTAINER_FILES)
           docker run --rm -v $(CURDIR)/dist/bin:/go/bin:rw $(CALICO_BUILD) /bin/sh -c "\
             echo; echo calico-node-$(ARCH) -v;         /go/bin/calico-node-$(ARCH) -v; \
           "
   -       docker build --pull -t $(BUILD_IMAGE):latest-$(ARCH) . --build-arg BIRD_IMAGE=$(BIRD_IMAGE) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --build-arg ver=$(CALICO_GIT_VER) -f ./Dockerfile.$(ARCH)
   +       docker build  -t $(BUILD_IMAGE):latest-$(ARCH) . --build-arg BIRD_IMAGE=$(BIRD_IMAGE) --build-arg QEMU_IMAGE=$(CALICO_BUILD) --build-arg ver=$(CALICO_GIT_VER) -f ./Dockerfile.$(ARCH)
           touch $@
-
+  
    # ensure we have a real imagetag
-  @@ -377,7 +377,6 @@ stop-k8s-apiserver:
+  @@ -393,7 +393,6 @@ stop-k8s-apiserver:
    # variables.  These are used for the STs.
    dist/calicoctl:
           -docker rm -f calicoctl
@@ -435,28 +378,20 @@ source $HOME/setenv.sh
           docker create --name calicoctl $(CTL_CONTAINER_NAME)
           docker cp calicoctl:calicoctl dist/calicoctl && \
             test -e dist/calicoctl && \
-  @@ -386,7 +385,6 @@ dist/calicoctl:
-
+  @@ -402,7 +401,6 @@ dist/calicoctl:
+  
    dist/calico-cni-plugin dist/calico-ipam-plugin:
           -docker rm -f calico-cni
   -       docker pull calico/cni:$(CNI_VER)
           docker create --name calico-cni calico/cni:$(CNI_VER)
           docker cp calico-cni:/opt/cni/bin/calico dist/calico-cni-plugin && \
             test -e dist/calico-cni-plugin && \
-  @@ -402,7 +400,6 @@ busybox.tar:
-          docker save --output busybox.tar $(ARCH)/busybox:latest
-
-   routereflector.tar:
-  -       -docker pull $(RR_CONTAINER_NAME)
-          docker save --output routereflector.tar $(RR_CONTAINER_NAME)
-
-   workload.tar:
   ```
 
 * Modify `Dockerfile.s390x` as follows
   ```diff
   @@ -35,7 +35,6 @@ COPY --from=qemu /usr/bin/qemu-${ARCH}-static /usr/bin/
-   RUN apk add --no-cache ip6tables ipset iputils iproute2 conntrack-tools runit file
+   RUN apk add --no-cache ip6tables ipset iputils iproute2 conntrack-tools runit file ca-certificates
   
    # Copy our bird binaries in
   -COPY --from=bird /bird* /bin/
@@ -485,7 +420,7 @@ source $HOME/setenv.sh
   ```
 * Tag image `calico/node` to `quay.io/calico/node`
   ```shell
-  docker tag calico/node:latest-s390x quay.io/calico/node-s390x:v3.2.3
+  docker tag calico/node:latest-s390x quay.io/calico/node-s390x:v3.3.1
   docker tag calico/node:latest-s390x calico/node
   ```
 
@@ -495,10 +430,10 @@ Verify that following docker images with respective tags are created:
   REPOSITORY                  TAG
   calico/node                 latest
   calico/node                 latest-s390x
-  quay.io/calico/node-s390x   v3.2.3
+  quay.io/calico/node-s390x   v3.3.1
   calico/cni                  latest
   calico/cni                  latest-s390x
-  quay.io/calico/cni-s390x    v3.2.3
+  quay.io/calico/cni-s390x    v3.3.1
   calico/felix                latest-s390x
   calico/protoc-s390x         latest
   calico/protoc               latest-s390x
@@ -524,7 +459,7 @@ Verify that following docker images with respective tags are created:
 * Start `calico/node`
   ```shell
   cd  $GOPATH/src/github.com/projectcalico/node
-  sudo ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node-s390x:v3.2.3
+  sudo ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node-s390x:v3.3.1
   ```
 
 Check the output and confirm  that `calico/node` is  successfully started.
@@ -565,71 +500,10 @@ Check the output and confirm  that `calico/node` is  successfully started.
   tar cvf etcd-v3.3.7-linux-s390x.tar etcd etcdctl
   gzip etcd-v3.3.7-linux-s390x.tar
   docker tag quay.io/coreos/etcd:latest quay.io/coreos/etcd:v3.3.7-s390x
+  docker tag quay.io/coreos/etcd quay.io/coreos/etcd:v3.3.7
   ```
 
-#### 5.2 Build `Confd` Image
-
-  ```
-  git clone https://github.com/projectcalico/confd $GOPATH/src/github.com/projectcalico/confd-v3.1.3
-  cd $GOPATH/src/github.com/projectcalico/confd-v3.1.3
-  git checkout v3.1.3
-  ```
-  
-  Create `Dockerfile-s390x` with following content
-  ```diff
-  FROM s390x/alpine:3.6
-  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
-
-  # Copy in the binary.
-  ADD bin/confd /bin/confd
-  ```
-
-  Build confd image
-  ```
-  cd $GOPATH/src/github.com/projectcalico/confd-v3.1.3
-  ARCH=s390x make container
-  docker tag calico/confd-s390x:latest calico/confd:v3.1.1-s390x
-  ```
-
-#### 5.3 Build `calico/routereflector`
-
-  ```shell
-  git clone https://github.com/projectcalico/routereflector.git $GOPATH/src/github.com/projectcalico/routereflector
-  cd $GOPATH/src/github.com/projectcalico/routereflector
-  git checkout v0.6.3
-  cp $GOPATH/src/github.com/projectcalico/bird/dist/s390x/* image/
-  ```
-  
-  Modify `Makefile` as follows
-  ```diff
-  @@ -35,7 +35,7 @@ ifeq ($(ARCH),x86_64)
-   endif
-  
-   CONTAINER_NAME=calico/routereflector
-  -GO_BUILD_VER ?= v0.16
-  +GO_BUILD_VER ?= v0.17
-  
-  
-   .PHONY: clean image
-  @@ -100,7 +100,6 @@ dist/confd-$(ARCH): dist
-          -docker rm -f calico-confd
-          # Latest confd binaries are stored in automated builds of calico/confd.
-          # To get them, we create (but don't start) a container from that image.
-  -       docker pull $(CONFD_CONTAINER_NAME)
-          docker create --name calico-confd $(CONFD_CONTAINER_NAME)
-          # Then we copy the files out of the container.  Since docker preserves
-          # mtimes on its copy, check the file really did appear, then touch it
-  ```
-
-  Build the routereflector 
-  
-  ```
-  cd $GOPATH/src/github.com/projectcalico/routereflector
-  ARCH=s390x make image
-  docker tag calico/routereflector:latest-s390x calico/routereflector:latest
-  ```
-  
-#### 5.4 Build `calico/dind`
+#### 5.2 Build `calico/dind`
 
   ```
   git clone https://github.com/projectcalico/dind $GOPATH/src/github.com/projectcalico/dind
@@ -641,7 +515,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   docker build -t calico/dind -f Dockerfile-s390x .
   ```
   
-#### 5.5 Build `calico/test`
+#### 5.3 Build `calico/test`
 
   ```
   cd $GOPATH/src/github.com/projectcalico/node/calico_test/
@@ -649,32 +523,20 @@ Check the output and confirm  that `calico/node` is  successfully started.
   cp $GOPATH/src/github.com/projectcalico/etcd/bin/etcd-v3.3.7-linux-s390x.tar.gz pkg
   ```
   
-  Create `Dockerfile.s390x.calico_test` with following content
+* Modify `Dockerfile.s390x.calico_test` as follows
   ```
-  FROM s390x/docker:18.03.0
-  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+  @@ -59,7 +59,7 @@ RUN apk update \
   
-  RUN apk add --update python python-dev py2-pip py-setuptools openssl-dev libffi-dev tshark \
-          netcat-openbsd iptables ip6tables iproute2 iputils ipset curl && \
-          echo 'hosts: files mdns4_minimal [NOTFOUND=return] dns mdns4' >> /etc/nsswitch.conf && \
-          rm -rf /var/cache/apk/*
+   # Install etcdctl
+   COPY pkg /pkg/
+  -RUN tar -xzf pkg/etcd-v3.3.1-linux-s390x.tar.gz -C /usr/local/bin/
+  +RUN tar -xzf pkg/etcd-v3.3.7-linux-s390x.tar.gz -C /usr/local/bin/
   
-  COPY requirements.txt /requirements.txt
-  RUN pip install -r /requirements.txt
-  
-  RUN apk update \
-  &&   apk add ca-certificates wget \
-  &&   update-ca-certificates
-  
-  # Install etcdctl
-  COPY pkg /pkg/
-  RUN tar -xzf pkg/etcd-v3.3.7-linux-s390x.tar.gz -C /usr/local/bin/
-  
-  # The container is used by mounting the code-under-test to /code
-  WORKDIR /code/
+   # The container is used by mounting the code-under-test to /code
+   WORKDIR /code/
   ``` 
 
-#### 5.6 Pull workload images
+#### 5.4 Pull workload images
 
   ```shell
   cd $GOPATH/src/github.com/projectcalico/node/workload
@@ -682,23 +544,22 @@ Check the output and confirm  that `calico/node` is  successfully started.
   docker tag s390x/busybox busybox
   docker pull s390x/nginx
   docker tag s390x/nginx nginx
-  docker tag quay.io/coreos/etcd quay.io/coreos/etcd:v3.3.7
   ```
   
-  Create `Dockerfile.s390x` with following content
+* Modify `Dockerfile.s390x` as follows
   ```shell
-  FROM s390x/alpine:3.8
-  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
-  RUN apk add --no-cache \
-      python \
-      netcat-openbsd
-  COPY udpping.sh tcpping.sh responder.py /code/
-  WORKDIR /code/
-  RUN chmod +x udpping.sh && chmod +x tcpping.sh
-  CMD ["python", "responder.py"]
+  @@ -3,7 +3,7 @@
+   # 1) Base image has been changed FROM alpine:3.8 to FROM s390x/alpine:3.6
+   # 2) Maintainer is changed
+  
+  -FROM s390x/alpine:3.6
+  +FROM s390x/alpine:3.8
+   MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+  
+   RUN apk add --no-cache \
   ```
 
-#### 5.7 Execute Calico Tests
+#### 5.5 Execute Calico Tests
 
   _**Note:**_ While running below command for running tests, make sure `etcd` and `calico-node` are not running already. Kill `etcd` process and Stop `calico-node` container using following commands:
   ```
@@ -711,35 +572,35 @@ Check the output and confirm  that `calico/node` is  successfully started.
   ARCH=s390x make st
   ```
   
-#### 5.8 Verify test results
+#### 5.6 Verify test results
 Expected output for successful test case results:
   ```
-  XML: /code/nosetests.xml
-  [success] 5.82% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_1: 179.8591s
-  [success] 5.64% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_0: 174.4566s
-  [success] 4.18% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_sets: 129.4146s
+  XML: /code/report/nosetests.xml
+  [success] 5.21% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_1: 131.8961s
+  [success] 5.16% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_0: 130.5305s
+  [success] 3.78% tests.st.bgp.test_route_reflector_cluster.TestRouteReflectorCluster.test_bird_route_reflector_cluster: 95.5321s
   .
   .
   .
-  [success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.3949s
-  [success] 0.01% tests.st.calicoctl.test_node_checksystem.TestNodeCheckSystem.test_node_checksystem: 0.3655s
-  [success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.3535s
+  [success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.2409s
+  [success] 0.01% tests.st.calicoctl.test_node_checksystem.TestNodeCheckSystem.test_node_checksystem: 0.2268s
+  [success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.2111s
   ----------------------------------------------------------------------
-  Ran 93 tests in 4653.026s
+  Ran 96 tests in 2648.973s
+  
   OK (SKIP=9)
   make stop-etcd
   "Build dependency versions"
   BIRD_VER              = v0.3.2    
   "Test dependency versions"
   CNI_VER               = latest    
-  RR_VER                = latest    
   "Calico git version"
-  CALICO_GIT_VER        = v3.2.3-dirty
-  make[1]: Entering directory `/src/github.com/projectcalico/node'
+  CALICO_GIT_VER        = v3.3.1-dirty
+  make[1]: Entering directory `src/github.com/projectcalico/node'
   calico-etcd
-  make[1]: Leaving directory `/src/github.com/projectcalico/node'
+  make[1]: Leaving directory `src/github.com/projectcalico/node'
   ```
-  _**Note:**_ If `test_felix_gateway` tests fail for Rhel(7.3, 7.4, 7.5), this might be due to `firewalld` service being active. Stop the same, restart docker and then rerun the tests.
+  _**Note:**_ If `test_felix_gateway` tests fail for Rhel(7.4, 7.5, 7.6), this might be due to `firewalld` service being active. Stop the same, restart docker and then rerun the tests.
 
 ### 6. Calico Integration
 
