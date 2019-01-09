@@ -69,7 +69,7 @@ _**General Notes:**_
    git submodule update
    ```
 
-* Make changes to `/<source_root>/libmariadb/libmariadb/mariadb_stmt.c`.
+* Make changes to `/<source_root>/mariadb-connector-odbc/libmariadb/libmariadb/mariadb_stmt.c`.
 ```diff
 @@ -1083,7 +1083,7 @@
 	   stmt->state= MYSQL_STMT_INITTED;
