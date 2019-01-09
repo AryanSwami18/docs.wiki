@@ -5,7 +5,7 @@ Below versions of Zabbix agent are available in respective distributions at the 
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix agent version 4.0.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix agent version 4.0.3 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
@@ -45,14 +45,14 @@ _**General Notes:**_
 
     ```shell
      cd /<source_root>/
-     wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.2/zabbix-4.0.2.tar.gz 
-     tar -xvf zabbix-4.0.2.tar.gz
+     wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.3/zabbix-4.0.3.tar.gz
+     tar -xvf zabbix-4.0.3.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```shell
-     cd /<source_root>/zabbix-4.0.2
+     cd /<source_root>/zabbix-4.0.3
      ./configure --enable-agent
      make
      sudo make install
