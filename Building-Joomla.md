@@ -1,7 +1,7 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.9.0 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build Joomla version 3.9.1 on Linux on IBM Z for following distributions:
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -70,7 +70,7 @@ _**General Notes:**_
     ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/sbin/apxs
     ```
 
-  * RHEL (7.3, 7.4, 7.5)
+  * RHEL (7.4, 7.5, 7.6)
     ```bash
     cd /<source_root>/php-5.6.8
     ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/bin/apxs
@@ -88,7 +88,7 @@ _**General Notes:**_
   make  
   sudo make install
   export PATH=/usr/local/php/bin/:$PATH       
-  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar   # RHEL (7.3, 7.4, 7.5)
+  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar   # RHEL (7.4, 7.5, 7.6)
   ```
 
 #### 1.4) Make Changes in the configuration files
@@ -114,7 +114,7 @@ _**General Notes:**_
        ```
        sudo patch /etc/httpd/conf/httpd.conf < patch_rhel6.diff
        ``` 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 
   * Create a patch file `patch_rhel7.diff` with the following contents: 
 
@@ -202,8 +202,8 @@ _**General Notes:**_
   cd /var/www/html
   sudo mkdir Joomla
   cd Joomla  
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.9.0/Joomla_3.9.0-Stable-Full_Package.zip
-  sudo unzip Joomla_3.9.0-Stable-Full_Package.zip 
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.9.1/Joomla_3.9.1-Stable-Full_Package.zip
+  sudo unzip Joomla_3.9.1-Stable-Full_Package.zip 
   sudo chmod a+w /var/www/html/Joomla/
   ```
 
@@ -212,9 +212,9 @@ _**General Notes:**_
   cd /srv/www/htdocs
   sudo mkdir Joomla
   cd Joomla
-  sudo wget -O Joomla_3.9.0-Stable-Full_Package.zip
-  https://github.com/joomla/joomla-cms/releases/download/3.9.0/Joomla_3.9.0-Stable-Full_Package.zip
-  sudo unzip Joomla_3.9.0-Stable-Full_Package.zip
+  sudo wget -O Joomla_3.9.1-Stable-Full_Package.zip
+  https://github.com/joomla/joomla-cms/releases/download/3.9.1/Joomla_3.9.1-Stable-Full_Package.zip
+  sudo unzip Joomla_3.9.1-Stable-Full_Package.zip
   sudo chmod a+w /srv/www/htdocs/Joomla/
   ```
 
@@ -250,7 +250,7 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   sudo /usr/sbin/apachectl -k start    # For Ubuntu
   ```
 
-#### 2.4) Access the Joomla 3.9.0
+#### 2.4) Access the Joomla 3.9.1
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/Joomla/installation/index.php        
@@ -270,7 +270,7 @@ Remove the ` /<source_root>/` directory to tidy up
 
 ```shell
 sudo rm -rf /<source_root>/
-sudo rm /<http_build_location>/Joomla_3.9.0-Stable-Full_Package.zip
+sudo rm /<http_build_location>/Joomla_3.9.1-Stable-Full_Package.zip
 ```
  
 ## References:  
