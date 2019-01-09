@@ -5,7 +5,7 @@ Below versions of Zabbix server are available in respective distributions at the
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix server version 4.0.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 4.0.3 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
@@ -81,15 +81,15 @@ _**General Notes:**_
      * `/etc/httpd/conf/httpd.conf`
 
          ```diff
-		@@ -1008,3 +1008,8 @@
-		#    ErrorLog logs/dummy-host.example.com-error_log
-		#    CustomLog logs/dummy-host.example.com-access_log common
-		#</VirtualHost>
-		+ServerName localhost
-		+AddType application/x-httpd-php .php
-		+<Directory />
-		+DirectoryIndex index.php
-		+</Directory>
+        @@ -1008,3 +1008,8 @@
+        #    ErrorLog logs/dummy-host.example.com-error_log
+        #    CustomLog logs/dummy-host.example.com-access_log common
+        #</VirtualHost>
+        +ServerName localhost
+        +AddType application/x-httpd-php .php
+        +<Directory />
+        +DirectoryIndex index.php
+        +</Directory>
          ```
 
  * RHEL (7.4, 7.5, 7.6)
@@ -97,63 +97,82 @@ _**General Notes:**_
      * `/etc/httpd/conf/httpd.conf`  
 
         ```diff
-		@@ -351,3 +351,7 @@
-		 #
-		 # Load config files in the "/etc/httpd/conf.d" directory, if any.
-		 IncludeOptional conf.d/*.conf
-		+ServerName localhost
-		+<Directory />
-		+DirectoryIndex index.php
-		+</Directory>
+        @@ -351,3 +351,7 @@
+         #
+         # Load config files in the "/etc/httpd/conf.d" directory, if any.
+         IncludeOptional conf.d/*.conf
+        +ServerName localhost
+        +<Directory />
+        +DirectoryIndex index.php
+        +</Directory>
        ```
 
- * SLES 
+ * SLES 12 SP3
 
      * `/etc/apache2/httpd.conf`
 
          ```diff
-		@@ -226,3 +226,9 @@
-		 #       putting its name into APACHE_CONF_INCLUDE_FILES in
-		 #       /etc/sysconfig/apache2 -- this will make system updates
-		 #       easier :)
-		+ServerName localhost
-		+AddType application/x-httpd-php .php
-		+<Directory />
-		+DirectoryIndex index.php
-		+</Directory>
-		+LoadModule php5_module /usr/lib64/apache2/mod_php5.so
+        @@ -226,3 +226,9 @@
+         #       putting its name into APACHE_CONF_INCLUDE_FILES in
+         #       /etc/sysconfig/apache2 -- this will make system updates
+         #       easier :)
+        +ServerName localhost
+        +AddType application/x-httpd-php .php
+        +<Directory />
+        +DirectoryIndex index.php
+        +</Directory>
+        +LoadModule php5_module /usr/lib64/apache2/mod_php5.so
          ```
+
+
+ * SLES 15
+
+     * `/etc/apache2/httpd.conf`
+
+         ```diff
+        @@ -226,3 +226,9 @@
+         #       putting its name into APACHE_CONF_INCLUDE_FILES in
+         #       /etc/sysconfig/apache2 -- this will make system updates
+         #       easier :)
+        +ServerName localhost
+        +AddType application/x-httpd-php .php
+        +<Directory />
+        +DirectoryIndex index.php
+        +</Directory>
+        +LoadModule php7_module /usr/lib64/apache2/mod_php7.so
+         ```
+
 
  * Ubuntu 16.04
 
      * `/etc/apache2/apache2.conf`
 
-         ```diff  	 
-		@@ -219,3 +219,8 @@
-		 IncludeOptional sites-enabled/*.conf
+         ```diff
+        @@ -219,3 +219,8 @@
+         IncludeOptional sites-enabled/*.conf
 
-		 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-		+ServerName localhost
-		+AddType application/x-httpd-php .php
-		+<Directory />
-		+DirectoryIndex index.php
-		+</Directory>  
+         # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+        +ServerName localhost
+        +AddType application/x-httpd-php .php
+        +<Directory />
+        +DirectoryIndex index.php
+        +</Directory>
          ```
   * Ubuntu 18.04
 
      * `/etc/apache2/apache2.conf`
 
-         ```diff  	 
-		@@ -225,3 +225,8 @@
-		 IncludeOptional sites-enabled/*.conf
+         ```diff
+        @@ -225,3 +225,8 @@
+         IncludeOptional sites-enabled/*.conf
 
-		 # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-		+ServerName localhost
-		+AddType application/x-httpd-php .php
-		+<Directory />
-		+DirectoryIndex index.php
-		+</Directory>
-         ```	   
+         # vim: syntax=apache ts=4 sw=4 sts=4 sr noet
+        +ServerName localhost
+        +AddType application/x-httpd-php .php
+        +<Directory />
+        +DirectoryIndex index.php
+        +</Directory>
+         ```
 
 
 
@@ -162,15 +181,15 @@ _**General Notes:**_
  * Download Zabbix server
 
    ```shell
-      cd /<source_root>/
-      wget https://excellmedia.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.2/zabbix-4.0.2.tar.gz 
-      tar -xvf zabbix-4.0.2.tar.gz
+    cd /<source_root>/
+    wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.3/zabbix-4.0.3.tar.gz
+    tar -xvf zabbix-4.0.3.tar.gz
    ```
 
  * Install Zabbix server
 
    ```shell
-    cd /<source_root>/zabbix-4.0.2
+    cd /<source_root>/zabbix-4.0.3
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -179,8 +198,8 @@ _**General Notes:**_
 * Create a 'zabbix' user required to start Zabbix server daemon
 
   ```shell
-    sudo /usr/sbin/groupadd zabbix
-    sudo /usr/sbin/useradd -g zabbix zabbix
+  sudo /usr/sbin/groupadd zabbix
+  sudo /usr/sbin/useradd -g zabbix zabbix
   ```
 
 *  Installing Zabbix web interface
@@ -188,7 +207,7 @@ _**General Notes:**_
     * RHEL and Ubuntu 
 
         ```shell
-        cd /<source_root>/zabbix-4.0.2/frontends/php/
+        cd /<source_root>/zabbix-4.0.3/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -198,7 +217,7 @@ _**General Notes:**_
     * SLES 
 
         ```shell
-        cd /<source_root>/zabbix-4.0.2/frontends/php/
+        cd /<source_root>/zabbix-4.0.3/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -234,7 +253,7 @@ _**General Notes:**_
      ```
 
    ```shell
-    cd /<source_root>/zabbix-4.0.2/database/mysql
+    cd /<source_root>/zabbix-4.0.3/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -417,43 +436,43 @@ _**General Notes:**_
 
      * `/etc/php7/apache2/php.ini`   
 
-       ```diff
-       @@ -372,7 +372,7 @@
-        ; Maximum execution time of each script, in seconds
-        ; http://php.net/max-execution-time
-        ; Note: This directive is hardcoded to 0 for the CLI SAPI
-       -max_execution_time = 30
-       +max_execution_time = 300
+        ```diff
+        @@ -380,7 +380,7 @@ expose_php = On
+         ; Maximum execution time of each script, in seconds
+         ; http://php.net/max-execution-time
+         ; Note: This directive is hardcoded to 0 for the CLI SAPI
+        -max_execution_time = 30
+        +max_execution_time = 300
 
-        ; Maximum amount of time each script may spend parsing request data. It's a good
-        ; idea to limit this time on productions servers in order to eliminate unexpectedly
-       @@ -382,7 +382,7 @@
-        ; Development Value: 60 (60 seconds)
-        ; Production Value: 60 (60 seconds)
-        ; http://php.net/max-input-time
-       -max_input_time = 60
-       +max_input_time = 300
+         ; Maximum amount of time each script may spend parsing request data. It's a good
+         ; idea to limit this time on productions servers in order to eliminate unexpectedly
+        @@ -390,7 +390,7 @@ max_execution_time = 30
+         ; Development Value: 60 (60 seconds)
+         ; Production Value: 60 (60 seconds)
+         ; http://php.net/max-input-time
+        -max_input_time = 60
+        +max_input_time = 300
 
-        ; Maximum input variable nesting level
-        ; http://php.net/max-input-nesting-level
-       @@ -660,7 +660,7 @@
-        ; Its value may be 0 to disable the limit. It is ignored if POST data reading
-        ; is disabled through enable_post_data_reading.
-        ; http://php.net/post-max-size
-       -post_max_size = 8M
-       +post_max_size = 16M
+         ; Maximum input variable nesting level
+         ; http://php.net/max-input-nesting-level
+        @@ -669,7 +669,7 @@ auto_globals_jit = On
+         ; Its value may be 0 to disable the limit. It is ignored if POST data reading
+         ; is disabled through enable_post_data_reading.
+         ; http://php.net/post-max-size
+        -post_max_size = 8M
+        +post_max_size = 16M
 
-        ; Automatically add files before PHP document.
-        ; http://php.net/auto-prepend-file
-       @@ -910,7 +910,7 @@
-        [Date]
-        ; Defines the default timezone used by the date functions
-        ; http://php.net/date.timezone
-       -date.timezone = 'UTC'
-       +date.timezone = 'Asia/Kolkata'
+         ; Automatically add files before PHP document.
+         ; http://php.net/auto-prepend-file
+        @@ -936,7 +936,7 @@ cli_server.color = On
+         [Date]
+         ; Defines the default timezone used by the date functions
+         ; http://php.net/date.timezone
+        -date.timezone = 'UTC'
+        +date.timezone = 'Asia/Kolkata'
 
-        ; http://php.net/date.default-latitude
-        ;date.default_latitude = 31.7667
+         ; http://php.net/date.default-latitude
+         ;date.default_latitude = 31.7667
          ```
 
  * RHEL 6.10
