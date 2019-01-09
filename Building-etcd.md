@@ -9,7 +9,7 @@ Below versions of etcd are available in respective distributions at the time of 
 The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.8 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.3, 7.4, 7.5)  
-*	SLES (12 SP3, 15)
+*	SLES 12 SP3, 15
 *	Ubuntu (16.04, 18.04)  
 
 
@@ -20,19 +20,18 @@ _**General Notes:**_
 
 1. Build using script
 
-    If you want to build etcd using manual steps, go to STEP 2.
+   If you want to build etcd using manual steps, go to STEP 2.
 
-    Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
+   Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
     
-    ```
-    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/build_etcd.sh
+   ```shell
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/build_etcd.sh
 
-    # Build etcd
-    bash build_etcd.sh   [Provide -t option for executing build with tests]
-
-    ```	
+   # Build etcd
+   bash build_etcd.sh   [Provide -t option for executing build with tests]
+   ```	
 	
-    If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
  
 2. Install the build dependencies
@@ -72,7 +71,7 @@ _**General Notes:**_
     cd /<source_root>/
 	mkdir -p /<source_root>/src/github.com/coreos
     cd /<source_root>/src/github.com/coreos
-    git clone git://github.com/coreos/etcd
+    git clone http://github.com/coreos/etcd
     cd etcd
     git checkout v3.3.8
     ```
