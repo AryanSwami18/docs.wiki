@@ -3,7 +3,8 @@
 Below versions of Protobuf are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.3, 7.4, 7.5) has `2.5.0`
-*    SLES (12 SP3, 15) has `2.6.1`
+*    SLES 12 SP3 has `2.6.1`
+*    SLES 15 has `3.5.0`
 *    Ubuntu 16.04 has `2.6.1`
 *    Ubuntu 18.04 has `3.0.0`
 
