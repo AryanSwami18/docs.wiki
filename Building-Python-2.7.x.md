@@ -3,7 +3,7 @@
 Below versions of Python are available in respective distributions at the time of this recipe creation:
 *    RHEL 6.10 has `2.6.6`
 *    RHEL 7.3 ,7.4 and 7.5 have `2.7.5`
-*    SLES 12 SP3 has `2.7.9`
+*    SLES 12 SP3 has `2.7.13`
 *    SLES 15 has `2.7.14`
 *    Ubuntu 16.04 has `2.7.12`
 *    Ubuntu 18.04 has `2.7.15`
@@ -51,7 +51,7 @@ tar -xvf Python-2.7.15.tar.xz
 
 #### 1.3) Apply patch to fix test_ssl failure
 
-* Create patch /<source_root>/Python-2.7.15/Lib/test/test_ssl.diff:
+* Create patch /<source_root>/Python-2.7.15/Lib/test/test_ssl.diff :
 
 ```diff
 @@ -989,6 +989,13 @@ class ContextTests(unittest.TestCase):
