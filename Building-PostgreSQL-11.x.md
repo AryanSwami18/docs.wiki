@@ -3,15 +3,15 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 6.10 has `8.4.20`
-* RHEL (7.3, 7.4, 7.5) has `9.2.24`
-* SLES 12 SP3 has `10.5`
+* RHEL (7.4, 7.5, 7.6) has `9.2.24`
+* SLES 12 SP3 has `10.6`
 * SLES 15 has `10.3`
 * Ubuntu 16.04 has `9.5.14`
-* Ubuntu 18.04 has `10.5`
+* Ubuntu 18.04 has `10.6`
 
 
-The instructions provided below specify the steps to build PostgreSQL version 11.0 on Linux on IBM Z for
-* RHEL(6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build PostgreSQL version 11.1 on Linux on IBM Z for
+* RHEL(6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -24,7 +24,7 @@ _**General Notes:**_
 ## Step 1: Building and installing PostgreSQL
 #### 1.1) Install dependencies
 
-* RHEL (6.10, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.4, 7.5, 7.6)
   ```bash
   sudo yum install git wget build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex 
   ```
@@ -57,7 +57,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone git://github.com/postgres/postgres.git
   cd postgres/
-  git checkout REL_11_0
+  git checkout REL_11_1
   ```
 
   _**Note:** Login as postgres user and download the source in postgres home directory._
