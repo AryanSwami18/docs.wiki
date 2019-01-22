@@ -3,11 +3,12 @@ Below versions of Docker Distribution are available in respective distributions 
 
 *    Ubuntu 16.04 has `2.3.0`
 *    Ubuntu 18.04 has `2.6.2`
-*    Rhel (7.3, 7.4, 7.5) has `2.6.2`
+*    Rhel (7.4, 7.5, 7.6) has `2.6.2`
 
-The instructions provided below specify the steps to build Docker Distribution version v2.6.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Docker Distribution version v2.7.0 on Linux on IBM Z for following distributions:
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
-* Ubuntu 16.04
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,28 +19,35 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies
 
+*	RHEL (7.4, 7.5, 7.6)
+     
+       ```bash
+            sudo yum install -y git make wget tar gcc
+       ```
+
 *	SLES (12 SP3, 15)
      
        ```bash
             sudo zypper install -y git-core make wget tar gcc
        ```
 
-*	Ubuntu 16.04
+*	Ubuntu (16.04, 18.04)
 
        ```bash
-            sudo apt-get install -y git make golang
+            sudo apt-get install -y git make golang-1.10
+            export PATH=/usr/lib/go-1.10/bin:$PATH
        ```   
 
-*	For SLES (12 SP3, 15): To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe.
+*	For RHEL and SLES : To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe.
 
-#### 1.2) Get the source (checkout v2.6.2 release)
+#### 1.2) Get the source (checkout v2.7.0 release)
 *	Create a distribution directory and clone the source code there.
 			
 			mkdir -p /<source_root>/src/github.com/docker
 			cd /<source_root>/src/github.com/docker
 			git clone https://github.com/docker/distribution.git
 			cd /<source_root>/src/github.com/docker/distribution
-			git checkout v2.6.2
+			git checkout v2.7.0
             
 #### 1.3) Set environment variable
 *	Set DISTRIBUTION_DIR environment variable. 
@@ -53,13 +61,13 @@ _**General Notes:**_
 #### 1.4)  Build the Binaries
 *	Run the below command to build the distribution binaries.
 
-			make PREFIX=/<source_root>/ clean binaries
+			make clean binaries
             
 ### Step 2: Testing
 
 *	Issue below command for running testcases.
 
-            make PREFIX=/<source_root>/ test
+            make test
             
 ### Step 3: Start the registry 
 
@@ -76,7 +84,7 @@ The filesystem location at which docker registry stores the images is by default
 			
 *	Use the below command to start docker registry
 
-			/<source_root>/bin/registry serve $DISTRIBUTION_DIR/cmd/registry/config.yml
+			$DISTRIBUTION_DIR/bin/registry serve $DISTRIBUTION_DIR/cmd/registry/config.yml
 
 ##### References:
 https://github.com/docker/distribution
