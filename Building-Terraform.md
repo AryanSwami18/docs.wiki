@@ -1,6 +1,6 @@
 ### Building Terraform
 
-The instructions provided below specify the steps to build Terraform 0.11.10 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Terraform 0.11.11 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
@@ -10,7 +10,6 @@ _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-
 
 #### 1) Install dependencies
 
@@ -42,7 +41,7 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
 cd terraform/
-git checkout v0.11.10
+git checkout v0.11.11
 make tools
 make
 ```
