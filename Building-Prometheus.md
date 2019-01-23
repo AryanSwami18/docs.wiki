@@ -3,5 +3,5 @@ Following is the list of packages that have been ported to Linux on IBM Z, and t
 - [[Building collectd exporter]] 
 - [[Building k8s prometheus adapter]]
 - [[Building Node exporter]] 
-- [[Building Prometheus 2.x]] 
+- [Building Prometheus](https://github.com/linux-on-ibm-z/docs/wiki/Building-Prometheus-2.x) 
 
