@@ -2,15 +2,15 @@
 
 Below versions of MariaDB are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL   (7.3, 7.4, 7.5)				has `5.5.60`
+*    RHEL   (7.4, 7.5, 7.6)				has `5.5.60`
 *    SLES   12 SP3		    			has `10.0.35`
 *	 SLES	15							has `10.2.15`
 *    Ubuntu 16.04     	    			has `10.0.36`
 *    Ubuntu 18.04   					has `10.1.34`
 
 
-The instructions provided below specify the steps to build MariaDB v10.3.10 on Linux on IBM Z for the following distributions:
-* RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build MariaDB v10.3.12 on Linux on IBM Z for the following distributions:
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04)
 
@@ -21,7 +21,7 @@ _**General Notes:**_
 
 ### Section 1: Install following dependencies
 
-*   RHEL (6.10, 7.3, 7.4, 7.5)
+*   RHEL (6.10, 7.4, 7.5, 7.6)
     ```
     sudo yum install -y git wget cmake gcc gcc-c++ make ncurses-devel bison hostname tar boost-devel check-devel openssl-devel perl-CPAN 'perl(Test::More)' python
     ```
@@ -46,8 +46,8 @@ _**General Notes:**_
 **3.1** Get MariaDB source
    ```
    cd /<source_root>/
-   wget https://github.com/MariaDB/server/archive/mariadb-10.3.10.tar.gz
-   tar xzf mariadb-10.3.10.tar.gz
+   wget https://github.com/MariaDB/server/archive/mariadb-10.3.12.tar.gz
+   tar xzf mariadb-10.3.12.tar.gz
    ```
 
 **3.2** Get MariaDB Connector/C source into `libmariadb` folder 
@@ -56,10 +56,10 @@ _**General Notes:**_
    git clone git://github.com/MariaDB/mariadb-connector-c.git
    cd mariadb-connector-c
    git checkout v3.0.2
-   cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.3.10/libmariadb/
+   cp -r /<source_root>/mariadb-connector-c/* /<source_root>/server-mariadb-10.3.12/libmariadb/
    ```
 
-**3.3** Edit the file `/<source_root>/server-mariadb-10.3.10/libmariadb/include/mariadb_com.h` as shown below
+**3.3** Edit the file `/<source_root>/server-mariadb-10.3.12/libmariadb/include/mariadb_com.h` as shown below
 ```diff
 @@ -228,7 +228,9 @@
  #define SERVER_STATUS_METADATA_CHANGED    1024
@@ -76,7 +76,7 @@ _**General Notes:**_
 
 **3.4** Build and install
    ```
-   cd /<source_root>/server-mariadb-10.3.10
+   cd /<source_root>/server-mariadb-10.3.12
    BUILD/autorun.sh 
    ./configure 
    make 
@@ -118,7 +118,7 @@ _**General Notes:**_
    ```
 Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
-Server version		10.3.10-MariaDB
+Server version		10.3.12-MariaDB
 Protocol version	10
 Connection		Localhost via UNIX socket
 UNIX socket		/tmp/mysql.sock
@@ -129,7 +129,7 @@ Threads: 7  Questions: 1  Slow queries: 0  Opens: 17  Flush tables: 1  Open tabl
    
 ### Section 4: Execute MariaDB test cases(Optional)
    ```
-   cd /<source_root>/server-mariadb-10.3.10
+   cd /<source_root>/server-mariadb-10.3.12
    make test
    ```
 _**Note:** All test cases should pass successfully._
@@ -146,12 +146,12 @@ _**Note:** All test cases should pass successfully._
    ```
    _**Note:** python >= 2.4 is needed by scons-2.3.4-1.noarch_
 
-**5.2** Clone the Galera source code from the official GitHub repository, then check out 25.3.24 release:
+**5.2** Clone the Galera source code from the official GitHub repository, then check out 25.3.25 release:
    ```
    cd /<source_root>/
    git clone git://github.com/codership/galera.git
    cd galera
-   git checkout release_25.3.24
+   git checkout release_25.3.25
    git submodule init
    git submodule update
    ```
@@ -169,7 +169,7 @@ _**Note:** All test cases should pass successfully._
    ```
  _**Note:** For Ubuntu, if `/usr/local/lib64/` path does not exist, then we can create `sudo mkdir -p /usr/local/lib64/` path and copy `libgalera_smm.so`._
 
-The MariaDB configuration file  `/server-mariadb-10.3.10/support-files/my-innodb-heavy-4G.cnf` needs to be updated as well. The exact configuration values will be different for each installation. The following is an example for a two-node cluster:
+The MariaDB configuration file  `/server-mariadb-10.3.12/support-files/my-innodb-heavy-4G.cnf` needs to be updated as well. The exact configuration values will be different for each installation. The following is an example for a two-node cluster:
    ```
    [mysqld]
    binlog_format=row
@@ -186,11 +186,11 @@ The MariaDB configuration file  `/server-mariadb-10.3.10/support-files/my-innodb
     
  MariaDB is now ready for clustering. Refer to following tutorials and documentation for more information on setting up and configuring a Galera cluster:
     
+
 * [MariaDB documentation ](https://mariadb.com/kb/en/mariadb/getting-started-with-mariadb-galera-cluster/)
 * [Galera documentation](http://galeracluster.com/documentation-webpages/dbconfiguration.html)
 
 
 ## References:
 https://mariadb.com
-
 https://galeracluster.com
