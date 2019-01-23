@@ -29,15 +29,23 @@ _**General Notes:**_
 	export PATH=/usr/lib/go-1.10/bin:$PATH
 	```
 
-* Go (Only for RHEL and SLES) -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).   
-    
+* Go 1.10.4 (Only for RHEL and SLES)    
+    ```
+       cd /<source_root>/
+       wget https://dl.google.com/go/go1.10.4.linux-s390x.tar.gz
+       chmod ugo+r go1.10.4.linux-s390x.tar.gz
+       sudo tar -C /usr/local -xzf go1.10.4.linux-s390x.tar.gz
+       export PATH=/usr/local/go/bin:$PATH
+       cd /usr/bin
+       sudo ln gcc s390x-linux-gnu-gcc
+    ```
 * Install glide 
 	```
 	export GOPATH=/<source_root>/
 	cd $GOPATH
 	wget https://github.com/Masterminds/glide/releases/download/v0.13.1/glide-v0.13.1-linux-s390x.tar.gz
 	tar -xzf glide-v0.13.1-linux-s390x.tar.gz
-	export PATH=$GOPATH/linux-s390x:$PATH
+	export PATH=$GOPATH/linux-s390x:$PATH:$GOPATH/bin
 	```
 
 #### Step 2: Building Helm
