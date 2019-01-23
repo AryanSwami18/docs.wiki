@@ -2,53 +2,26 @@
 
 The instructions provided below specify the steps to build HBase version 1.2.6 on Linux on IBM Z for following distributions:
 
-* RHEL (6.9, 7.3)
-* SLES (11 SP4, 12 SP2)
+* RHEL 7.3
+* SLES 12 SP2
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Prerequisites(For IBM SDK only):
-
-  * To build HBase with IBM SDK, Hadoop (2.5.1) should be built first with IBM SDK. If not compiled then while starting the HBase shell, it will throw an error message saying `Unable to find JAAS classes:com.ibm.security.auth.LinuxPrincipal`.
-
-
 ## Step 1: Building and Installing HBase
 
 #### 1.1) Install dependencies
 
-* RHEL 6.9 
-  * With IBM SDK
-
-    ```bash
-    sudo yum install -y git wget tar make gcc java-1.8.0-ibm java-1.8.0-ibm-devel ant ant-junit.s390x ant-nodeps.s390x
-    ```
 * RHEL 7.3
-  * With IBM SDK
-    ```bash
-    sudo yum install -y git wget tar make gcc maven java-1.8.0-ibm java-1.8.0-ibm-devel ant ant-junit.noarch
-    ```
 
   * With OpenJDK
     ```bash
     sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant ant-junit.noarch
     ```
 
-* SLES 11 SP4
-  * With IBM SDK
-    ```bash
-    sudo zypper install git wget tar make gcc ant ant-junit ant-nodeps awk net-tools wget-openssl1 curl-openssl1
-    ```
-
-    Download [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/sdk8/) binary and follow the instructions mentioned in the link.  
-
 * SLES 12 SP2
-  * With IBM SDK
-    ```bash
-    sudo zypper install git wget tar make gcc java-1_8_0-ibm java-1_8_0-ibm-devel ant ant-junit ant-nodeps net-tools
-    ```
 
   * With OpenJDK
     ```bash
@@ -56,13 +29,6 @@ _**General Notes:**_
     ```
 
 * Ubuntu (16.04, 18.04)	
-  * With IBM SDK   
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y git wget maven tar make gcc ant
-    ```
-
-    Download [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/sdk8/) binary and follow the instructions mentioned in the link. 
 
   * With OpenJDK
     ```bash
@@ -70,7 +36,7 @@ _**General Notes:**_
     sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
     ```
 
-#### 1.2) Download and install maven (for SLES and RHEL 6.9)
+#### 1.2) Download and install maven (for SLES)
   ```bash
   cd /<source_root>/
   wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -82,9 +48,7 @@ _**General Notes:**_
   ```bash
   export JAVA_HOME=<path to java>
   export PATH=$JAVA_HOME/bin:$PATH 
-  export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 6.9)
-  export HADOOP_USER_NAME="hadoop" #(Only with IBM SDK)
-  export ANT_HOME=/usr/share/ant/ #(for SLES11 SP4 and RHEL 6.9)
+  export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES)
   ```
 
 #### 1.4) Get the HBase source
@@ -133,10 +97,8 @@ _**General Notes:**_
   * Tests which fails with the error `SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError" ` can be resolved by increasing the stack size using
   
        ` ulimit -s 9999999 `
-   
-  * The test `org.apache.hadoop.hbase.rest.client.TestXmlParsing` fails with IBM SDK and can be ignored.
 
-  * Tests which are failing with OpenJDK 8 and IBM SDK intermittently 
+  * Tests which are failing with OpenJDK 8 intermittently 
 
       _**Note:** The following is a list of tests which are passed after either increasing the timeout value or rerunning individual test._ 
 
@@ -167,7 +129,6 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
   cd /<source_root>/
   wget https://github.com/jnr/jffi/archive/1.0.0.tar.gz
   tar -xvf 1.0.0.tar.gz
-  tar -xvf 1.0.0 #(for SLES11 SP4)
   cd jffi-1.0.0/
   ```
 
@@ -214,17 +175,6 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
 
  IFLAGS = -I"$(BUILD_DIR)"
 
-```
-
-* `/<source_root>/jffi-1.0.0/custom-build.xml` (for SLES11 SP4 and RHEL 6.9)
-
-```diff
---- a/custom-build.xml
-+++ b/custom-build.xml
-    <target name="-generate-version" depends="init,-init-vars,-generate-version-source">
--       <javac target="1.5" destdir="${build.classes.dir}" srcdir="${build.dir}/java"/>
-+       <javac target="1.8" destdir="${build.classes.dir}" srcdir="${build.dir}/java"/>
-    </target>
 ```
 
 #### 2.3) Build with ant 
