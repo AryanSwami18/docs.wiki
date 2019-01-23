@@ -6,8 +6,8 @@ Below versions of Erlang are available in respective distributions at the time o
 *    Ubuntu 18.04 has `20.2`
 
 The instructions provided below specify the steps to build Erlang version 21.0 on Linux on IBM Z for following distributions:
-*	RHEL (6.9, 7.3, 7.4, 7.5)
-*	SLES (11 SP4, 12 SP3)
+*	RHEL (6.10, 7.3, 7.4, 7.5)
+*	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
 
@@ -20,7 +20,7 @@ _**General Notes:**_
                   
 #### 1.1) Install the build dependencies
   
-  * RHEL 6.9
+  * RHEL 6.10
   ```
   sudo yum install java-1.8.0-ibm java-1.8.0-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel libxslt libatomic_ops-devel
   ```
@@ -36,14 +36,6 @@ _**General Notes:**_
       ```
       sudo yum install java-1.8.0-openjdk-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel fop 
       ```
-
-  * SLES 11 SP4
-  ```
-  sudo zypper install wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel gawk fop libxslt libatomic-ops-devel
-  ```
-  
-  * To install IBM Java 8, download IBM Java 8 SDK binary from  [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
-
   
   * SLES 12 SP3
     
@@ -55,6 +47,18 @@ _**General Notes:**_
     * With OpenJDK 
       ```bash
       sudo zypper install java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xmlgraphics-fop 
+      ```
+	  
+  * SLES 15
+    
+    * With IBM JDK
+      ```bash
+      sudo zypper install java-1_8_0-ibm java-1_8_0-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel 
+      ```
+	
+    * With OpenJDK 
+      ```bash
+      sudo zypper install java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel  
       ```
 
   * Ubuntu (16.04, 18.04)
@@ -161,7 +165,9 @@ _**Note:**_ *Based on your timezone, Smoke tests could fail 2 test cases in `tim
   ts:run().
   ```
 
-  _**Note:**_ *ts:install(). installs the framework, and then ts:run(). runs all the test suites. A "low_entropy" exception has been observed in crypto module tests when using latest version of OpenSSL in SLES 12 SP2. Try downgrading the OpenSSL version if such exception occurs.*
+  _**Note:**_ *ts:install(). installs the framework, and then ts:run(). runs all the test suites. A "low_entropy" exception has been observed in crypto module tests when using latest version of OpenSSL in SLES 12 SP2. Try downgrading the OpenSSL version if such exception occurs.*  
+  
+ 
 
 ## References:
 https://www.erlang.org/
