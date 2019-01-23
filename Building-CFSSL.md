@@ -1,10 +1,6 @@
 
 # Building CFSSL
 
-Below versions of CFSSL are available in respective distributions at the time of creation of these build instructions:
-
-* Ubuntu 18.04 has `1.2.0`
-
 The instructions provided below specify the steps to build CFSSL version 1.3.2 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
