@@ -3,14 +3,14 @@
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL 6.10 has `1.8.7.374`
-*    RHEL (7.3, 7.4, 7.5) has `2.0.0.648`
+*    RHEL (7.4, 7.5, 7.6) has `2.0.0.648`
 *    SLES 12 SP3 has `2.1-1.6`  
 *    SLES 15 has `2.5-1.21`  
-*    Ubuntu 16.04 has `2.3.0+1`
+*    Ubuntu 16.04 has `2.3.1`
 *    Ubuntu 18.04 has `2.5.1`
 
-The instructions provided below specify the steps to build Ruby version 2.5.3 on Linux on IBM Z following distributions:
-*    RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build Ruby version 2.6.0 on Linux on IBM Z following distributions:
+*    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -31,7 +31,7 @@ _**General Notes:**_
   ```
 
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
     
   ```sh
   sudo yum install bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
@@ -57,22 +57,22 @@ _**General Notes:**_
  
 
 	
-### 2. Download Ruby 2.5.3 source code 
+### 2. Download Ruby 2.6.0 source code 
 
  ```sh
  cd /<source_root>/
- wget http://cache.ruby-lang.org/pub/ruby/2.5/ruby-2.5.3.tar.gz
- tar zxf ruby-2.5.3.tar.gz
- cd ruby-2.5.3
+ wget http://cache.ruby-lang.org/pub/ruby/2.6/ruby-2.6.0.tar.gz
+ tar zxf ruby-2.6.0.tar.gz
+ cd ruby-2.6.0
  ```
 
-### 3. Configure and build Ruby 2.5.3
+### 3. Configure and build Ruby 2.6.0
  ```sh
  ./configure
  make
  ```
 
-### 4. Install Ruby 2.5.3
+### 4. Install Ruby 2.6.0
  ```sh
  sudo -E make install
  ```
@@ -85,7 +85,7 @@ _**General Notes:**_
    _**Note:** The tests should not report any failures_
 
 
-### 6. Verify Ruby 2.5.3
+### 6. Verify Ruby 2.6.0
  ```sh
  ruby -v
  gem env
