@@ -2,7 +2,7 @@
 
 The DRAFT instructions provided below specify the steps to build [Theia](https://github.com/theia-ide/theia) version 0.3.10 on Linux on IBM Z for following distributions:  
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5)
 *    SLES (12 SP3)
 *    Ubuntu (16.04, 18.04)
 
@@ -14,7 +14,7 @@ _**General Notes:**_
 
 ### Step 1: Install dependencies
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5)
 
      ```
      sudo yum install -y make tar wget git unzip curl expat-devel zlib-devel libcurl-devel file hostname perl-Digest-SHA.s390x xz-lzma-compat
@@ -86,7 +86,7 @@ Error: Failed to find Electron v1.8.2-beta.5 for linux-s390x at https://github.c
    tar -xzf rust-1.29.0-s390x-unknown-linux-gnu.tar.gz
    cd rust-1.29.0-s390x-unknown-linux-gnu
    sudo ./install.sh
-   cargo install ripgrep
+   cargo install ripgrep --version 0.9.0
    export PATH=$HOME/.cargo/bin:$PATH
    cp -a $HOME/.cargo/bin /<sorce_root>/theia/node_modules/vscode-ripgrep/
    ```
