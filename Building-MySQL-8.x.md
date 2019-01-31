@@ -3,7 +3,7 @@
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *   RHEL 6.10 has `5.1.73`
-*	Ubuntu (16.04, 18.04) has `5.7.24` 
+*   Ubuntu (16.04, 18.04) has `5.7.25` 
 
 The instructions provided below specify the steps to build MySQL version 8.0.13 on Linux on IBM Z for the following distributions:
 *	RHEL (6.10, 7.3, 7.4, 7.5)
