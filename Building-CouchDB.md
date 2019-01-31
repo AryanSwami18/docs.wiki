@@ -30,7 +30,6 @@ The instructions provided below specify the steps to build CouchDB version 2.3.0
 * SLES 12 SP3
   ```bash
   sudo zypper install -y java-1_8_0-openjdk-devel autoconf213 curl wget git tar make patch perl m4 which python python3 gcc gcc gcc-c++ libopenssl-devel ncurses-devel libicu-devel unixODBC-devel libtool cvs mercurial zip gtk2-devel libXt-devel libidl-devel freetype2-devel fontconfig-devel pkg-config dbus-1-glib-devel Mesa-devel libcurl-devel libnotify-devel alsa-devel libiw-devel  yasm
-  sudo easy_install pip
   ```
   
 * SLES 15
@@ -278,6 +277,8 @@ _**Notes:**_
 ```bash
 sudo /<source_root>/couchdb/dev/run &
 ```
+   _**Note:**_
+        _In case of an error `/usr/bin/env: python3: No such file or directory` on RHEL run command as `sudo env PATH=$PATH /<source_root>/couchdb/dev/run &`_
 
 #### 2.3) Verify the output of CouchDB server by using `curl http://127.0.0.1:15984/` command. The output should be similar to the following:
 ```bash
