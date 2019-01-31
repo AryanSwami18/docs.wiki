@@ -17,35 +17,52 @@ _**General Notes:**_
 #### 1.1) Install dependencies  
 
 *	RHEL (7.4, 7.5, 7.6)
-```
-sudo yum install -y python-setuptools
-```
-*	SLES (12 SP3, 15)
-```
-sudo zypper install -y python-pyOpenSSL python-setuptools  
-```
+    ```
+    sudo yum install -y python-setuptools
+    ```
+
+*   SLES 12 SP3
+    ```
+    sudo zypper install -y python-pyOpenSSL curl
+    ```           
+
+    *   **Python 2.7.15**: Instructions for installing Python 2.7.15 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
+
+*	SLES 15
+    ```
+    sudo zypper install -y python-pyOpenSSL python-setuptools  
+    ```
 *	Ubuntu (16.04, 18.04) 
-```
-sudo apt-get update
-sudo apt-get install -y python-pip
-```
+    ```
+    sudo apt-get update
+    sudo apt-get install -y python-pip
+    ```
 	
-#### 1.2) Install pip with easy_install 
-*   For RHEL (7.4, 7.5, 7.6) & SLES (12 SP3, 15)
-```
-sudo easy_install pip
-```
+#### 1.2) Install pip
+*   For RHEL (7.4, 7.5, 7.6) & SLES 15
+    ```
+    sudo easy_install pip
+    ```
+
+*   For SLES 12 SP3
+    ```
+    curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+    sudo python get-pip.py --prefix=/usr/local
+    sudo python -m pip install --upgrade pip setuptools
+    ```
    
-#### 1.3) Install docker-compose	
-```
-sudo pip install docker-compose==1.23.2
-``` 
+#### 1.3) Install docker-compose 
+   ```
+     sudo pip install docker-compose==1.23.2
+   ``` 
+   _**Note:**_
+        _In case of an error `sudo: pip: command not found` on SLES 12 SP3 run command as `sudo env PATH=$PATH pip install docker-compose==1.23.2`_
 		
 #### 1.4) To verify the Docker Compose installation
-```
-docker-compose version
-```
-        
+   ```
+     docker-compose version
+   ```
+       
 ## References:  
   https://github.com/docker/compose  
   https://docs.docker.com/compose/
