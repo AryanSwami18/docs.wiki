@@ -21,7 +21,7 @@ _**General Notes:**_
 		```bash
 		cd /<source_root>/
 		wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-		tar -xvjf gcc-4.8.2.tar
+		tar -xvjf gcc-4.8.2.tar.bz2
 		cd gcc-4.8.2/
 		./contrib/download_prerequisites
 		cd /<source_root>/
