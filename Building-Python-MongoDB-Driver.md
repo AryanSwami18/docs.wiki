@@ -2,10 +2,10 @@
 Below versions of Python MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `3.2`
-*    Ubuntu (18.04) has `3.4.0`
+*    Ubuntu 18.04 has `3.6.1`
 
-The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.6.1 on Linux on IBM Z for the following distributions:
-* RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.7.2 on Linux on IBM Z for the following distributions:
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -25,7 +25,7 @@ _**General Notes:**_
 
    ``` 
 
- * RHEL (7.3, 7.4, 7.5)
+ * RHEL (7.4, 7.5, 7.6)
 
    ```shell
    sudo yum install -y git openssl openssl-devel pyOpenSSL  python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel gcc
@@ -50,7 +50,7 @@ _**General Notes:**_
    sudo apt-get install -y git openssl libssh-dev python python-openssl python-setuptools python-dev gcc python-pip
    ```
    
- * Install Python 2.7.14 (Only for RHEL 6.10)
+ * Install Python 2.7.15 (Only for RHEL 6.10)
      
    Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x). After installing Python in /usr/local, set the newly installed Python as default.
 
@@ -61,33 +61,16 @@ _**General Notes:**_
        python -V
         
 
-   _**Note:** When sudo is used for RHEL 6.10 you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.14_ 
+   _**Note:** When sudo is used for RHEL 6.10 you may need to use `sudo env PATH=$PATH /<command>/` in order to use higher version Python 2.7.15_ 
 
-#### 1.2) Install pip 
 
-  *  RHEL 6.10
-   ```shell	
-   sudo python -m ensurepip	
-   ```
-
-  *  RHEL (7.3, 7.4, 7.5)  and Ubuntu (16.04)	
-   ```shell
-   sudo easy_install pip
-   ```
-
-  * SLES (12 SP3, 15)
-   ```shell
-   wget https://bootstrap.pypa.io/ez_setup.py && sudo python ez_setup.py	   
-   sudo easy_install pip==1.2.1
-   ```
-
-#### 1.3) Download Pymongo source and Install
+#### 1.2) Download Pymongo source and Install
 
    ```shell
    cd /<source_root>/
    git clone git://github.com/mongodb/mongo-python-driver.git pymongo
    cd pymongo
-   git checkout 3.6.1
+   git checkout 3.7.2
    sudo python setup.py install
    ```
    
@@ -154,7 +137,7 @@ The example code section given below is used to perform a basic test to ensure t
   header = {"company": "IBM",
         "project": "MongoDB Driver",
         "language": "python",
-        "version": "3.6.1"};
+        "version": "3.7.2"};
 
   db[collection].insert_one(header);
 
@@ -180,7 +163,7 @@ The example code section given below is used to perform a basic test to ensure t
   u'company': u'IBM',
   u'language': u'python',
   u'project': u'MongoDB Driver',
-  u'version': u'3.6.1'}
+  u'version': u'3.7.2'}
   {u'_id': ObjectId('560eb1ff051ba90001d927a1'), u'line': 0}
   {u'_id': ObjectId('560eb1ff051ba90001d927a2'), u'line': 1}
   {u'_id': ObjectId('560eb1ff051ba90001d927a3'), u'line': 2}
