@@ -4,11 +4,11 @@ Below versions of etcd are available in respective distributions at the time of 
 
 *    Ubuntu 16.04 has `2.2.5`
 *    Ubuntu 18.04 has `3.2.17`
-*    RHEL (7.3, 7.4, 7.5) have `3.2.22`
+*	 RHEL (7.4, 7.5, 7.6) have `3.2.22`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.8 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.11 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.3, 7.4, 7.5)  
+*	RHEL (7.4, 7.5, 7.6)  
 *	SLES 12 SP3, 15
 *	Ubuntu (16.04, 18.04)  
 
@@ -36,7 +36,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
  
 2. Install the build dependencies
 
-    * RHEL (7.3, 7.4, 7.5) 
+    * RHEL (7.4, 7.5, 7.6) 
     ```shell
     sudo yum install curl git wget tar gcc which golang
     ```
@@ -53,7 +53,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     export PATH=/usr/lib/go-1.9/bin:$PATH
     ```
 
-3. Install GO 1.9+ locally and Set Environment Variables (For SLES)
+3. Install GO 1.9+ locally and Set Environment Variables (For SLES only)
 
 	```
 	cd /<source_root>/
@@ -73,7 +73,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd /<source_root>/src/github.com/coreos
     git clone http://github.com/coreos/etcd
     cd etcd
-    git checkout v3.3.8
+    git checkout v3.3.11
     ```
 5. Set GOPATH and ETCD_DATA_DIR
    
@@ -95,18 +95,18 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd /<source_root>/src/github.com/coreos/etcd
     ./test
    ```
+   
+  	_**Note:**_ The `gofmt` test will fail due to an extra tab added in the source code. You can remove the extra tab at line 295 in `mvcc/backend/backend.go`
+	to pass the `gofmt` test. For more information, the issue is being tracked [here](https://github.com/etcd-io/etcd/issues/10130).
+
 
 8. Test etcd service
 
     ```shell
+	export ETCD_UNSUPPORTED_ARCH=s390x
 	etcd &
-    ```
-
-    _**Note:** In case of error `etcdmain: etcd on unsupported platform without ETCD_UNSUPPORTED_ARCH=s390x set"`, set following environment variable and rerun the command:_
+    ```  
     
-    ```shell
-    export ETCD_UNSUPPORTED_ARCH=s390x
-    ```
     This will bring up `etcd` listening on port 2379 for client communication and on port 2380 for server-to-server communication.
  
     Next, let's set a single key, and then retrieve it:
