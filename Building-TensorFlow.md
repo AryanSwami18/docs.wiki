@@ -35,7 +35,7 @@ The instructions provided below specify the steps to build TensorFlow version 1.
   * Install grpcio   
  ```shell  
   export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
-  sudo pip install grpcio  
+  sudo -E pip install grpcio  
  ```  
   
 #### 1.2)  Build Bazel
