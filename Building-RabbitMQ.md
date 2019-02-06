@@ -15,7 +15,24 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ## Step 1: Building and installing RabbitMQ
-#### 1.1) Install dependencies
+
+#### 1.1) Build using script
+
+If you want to build RabbitMQ using manual steps, go to STEP 1.2).
+
+Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/build_rabbitmq.sh
+
+# Build RabbitMQ
+bash build_rabbitmq.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2) to follow manual build steps.
+
+#### 1.2) Install dependencies
 
 * RHEL (6.10, 7.3, 7.4, 7.5)
   ```sh
@@ -70,7 +87,7 @@ _**General Notes:**_
 	
   See this article for complete build/install instructions: [Building Erlang on Z](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang).
 
-#### 1.2) Set environment variables (for RHEL and SLES distributions only)
+#### 1.3) Set environment variables (for RHEL and SLES distributions only)
 
   ```sh
   export JAVA_HOME=/usr/lib/jvm/java   ### only for RHEL distributions
@@ -80,7 +97,7 @@ _**General Notes:**_
   ```
 _**Note:** `ERL_TOP` is defined when installing Erlang._
 
-#### 1.3) Install Elixir
+#### 1.4) Install Elixir
   ```sh
   cd /<source_root>/
   git clone git://github.com/elixir-lang/elixir
@@ -89,7 +106,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   sudo make install
   elixir --version
   ```
-#### 1.4) Install Hex
+#### 1.5) Install Hex
   ```sh
   cd /<source_root>/
   git clone git://github.com/hexpm/hex.git
@@ -97,7 +114,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   mix install
   mix hex.info
   ```
-#### 1.5) Download the source and build RabbitMQ Server
+#### 1.6) Download the source and build RabbitMQ Server
   ```sh
   cd /<source_root>/
   wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.8/rabbitmq-server-3.7.8.tar.xz
@@ -110,14 +127,14 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   
 ## Step 2: Start RabbitMQ server(Optional)
 
-#### 3.1) Running RabbitMQ from source(Optional)
+#### 2.1) Running RabbitMQ from source(Optional)
   ```sh
   cd /<source_root>/rabbitmq-server-3.7.8
   sudo make run-broker 
   ```
   _**Note:** RabbitMQ management UI is available at `http://localhost:15672`._
 
-#### 3.2) Running RabbitMQ from script(Optional)
+#### 2.2) Running RabbitMQ from script(Optional)
   * Create directory for RabbitMQ
     ```sh
     sudo mkdir /etc/rabbitmq
