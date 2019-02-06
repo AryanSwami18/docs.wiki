@@ -10,7 +10,23 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-#### Step 1: Install the Dependencies
+#### Step 1: Build using script
+
+If you want to build Helm using manual steps, go to STEP 2.
+
+Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Helm). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/build_helm.sh
+
+# Build Helm
+bash build_helm.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+#### Step 2: Install the Dependencies
 
 * RHEL (7.3, 7.4, 7.5)
 	```
@@ -48,7 +64,7 @@ _**General Notes:**_
 	export PATH=$GOPATH/linux-s390x:$PATH:$GOPATH/bin
 	```
 
-#### Step 2: Building Helm
+#### Step 3: Building Helm
 
  * Download Helm source code
 	```
@@ -85,9 +101,13 @@ _**General Notes:**_
 	make bootstrap build
 	make docker-build
 	```
+ * Copy binaries to /usr/bin
+	```
+	sudo cp $GOPATH/src/k8s.io/helm/bin/* /usr/bin
+	```
 	After execution of above steps, `gcr.io/kubernetes-helm/tiller:canary` image will be created.
 
-#### Step 3: Testing (Optional)
+#### Step 4: Testing (Optional)
 
  * Create a patch file `patch_test.diff` with the following contents:
 	```diff
@@ -112,7 +132,7 @@ _**General Notes:**_
 	make test
 	```
 
-#### Step 4: Tiller Installation
+#### Step 5: Tiller Installation
 
 Tiller, the server portion of Helm, typically runs inside of your Kubernetes cluster. But for development, it can also be run locally, and configured to talk to a remote Kubernetes cluster.
 
