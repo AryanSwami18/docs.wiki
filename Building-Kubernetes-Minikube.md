@@ -11,7 +11,24 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ### Building Minikube
-1. Install the build dependencies
+
+1. Build using script
+
+If you want to build Minikube using manual steps, go to STEP 2.
+
+Use the following commands to build Minikube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Minikube). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/build_minikube.sh
+
+# Build Minikube
+bash build_minikube.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+2. Install the build dependencies
 
     * RHEL (7.3, 7.4, 7.5) 
     ```shell
@@ -31,9 +48,9 @@ _**General Notes:**_
     ```
     * Docker packages are provided for SLES, Ubuntu and RHEL(7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
-2. Install Go (SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+3. Install Go (SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
   
-3. Build the Minikube
+4. Build the Minikube
 
     * Get Minikube source code
     	 ```shell
@@ -210,10 +227,15 @@ _**General Notes:**_
         cd $GOPATH/src/k8s.io/minikube
         make out/minikube-linux-s390x
         ```
+    * Add minikube to /usr/bin
+		```
+		sudo cp ./out/minikube-linux-s390x /usr/bin/minikube
+		```
+
         _**Note:**_
         * _The tab space should be used for alignment in `Makefile`_
 
-4. Execute test suite
+5. Execute test suite
    ```shell
    cd $GOPATH/src/k8s.io/minikube
    make test
@@ -221,7 +243,7 @@ _**General Notes:**_
    _**Note:**_
    * _If you are using go v1.11, ignore the `Gofmt errors in files: cmd/minikube/cmd/config/config_test.go` error as that doesn't affect functionality.[(Reference)](https://github.com/kubernetes/minikube/commit/118e9cc01669d9dedda5c55db70ab06af6a65a81#diff-eedb2d2cd502e9260896f9ee87acacfd)_
 
-5. Test Minikube service
+6. Test Minikube service
     ```shell
     cd $GOPATH/src/k8s.io/minikube
     make storage-provisioner-image
