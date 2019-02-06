@@ -5,7 +5,7 @@ The instructions provided below specify the steps to build [Apache Cassandra](ht
 *	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)  
 
-The binary for Apache Cassandra version 3.11.3 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2.
+The binary for Apache Cassandra version 3.11.3 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.5).
 Please note that, starting of server as mentioned in Step 4 below is the only verification performed on the binary.  
 
 _**General Notes:**_  
@@ -14,7 +14,23 @@ _**General Notes:**_
 
 ## Step 1: Building and installing Apache Cassandra
 
-#### 1.1) Install dependencies
+#### 1.1)  Build using script
+
+If you want to build Apache Cassandra using manual steps, go to STEP 1.2).
+
+Use the following commands to build Apache Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/build_cassandra.sh
+
+# Build Cassandra
+bash build_cassandra.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 1.2) to follow manual build steps.
+
+#### 1.2) Install dependencies
 * RHEL (7.3, 7.4, 7.5)
   ```bash
   sudo yum install git which java-1.8.0-openjdk-devel.s390x gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
@@ -31,14 +47,14 @@ _**General Notes:**_
   sudo apt-get install git tar g++ make automake autoconf libtool  wget patch libx11-dev libxt-dev openjdk-8-jre openjdk-8-jdk pkg-config texinfo locales-all unzip python
   ```
 
-#### 1.2) Install Ant
+#### 1.3) Install Ant
   ```bash
   cd /<source_root>/
   wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz
   tar -xvf apache-ant-1.9.4-bin.tar.gz
   ```
 
-#### 1.3) Set environment variables
+#### 1.4) Set environment variables
   ```bash
   export LANG="en_US.UTF-8"
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
@@ -48,22 +64,27 @@ _**General Notes:**_
   export PATH=$PATH:$ANT_HOME/bin
   ```
 
-#### 1.4) Download source code
+#### 1.5) Download source code
   ```bash
   cd /<source_root>/
   git clone https://github.com/apache/cassandra.git
   cd cassandra
   git checkout cassandra-3.11.3
   ```
-#### 1.5) Update build parameters to solve the "StackOverflow" error in execution
+#### 1.6) Update build parameters to solve the "StackOverflow" error in execution
   ```bash
   sed  -i 's/Xss256k/Xss32m/g' build.xml conf/jvm.options
   ``` 
-#### 1.6) Build Apache Cassandra:
+#### 1.7) Build Apache Cassandra:
   ```bash
   cd /<source_root>/cassandra
   ant
-  ``` 
+  ```
+
+  * Copy cassandra to /usr/local/
+  ```
+    sudo cp -r "$CURDIR/cassandra" "/usr/local/" 
+  ```
   
 ## Step 2: Replace x86 specific jar files
 * Replace Snappy-Java
