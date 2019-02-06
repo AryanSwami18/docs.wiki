@@ -21,8 +21,23 @@ _**General Notes:**_
 
 *  _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
+### 1.  Build using script
 
-### 1.   Install dependencies
+If you want to build Ruby using manual steps, go to STEP 2.
+
+Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/build_ruby.sh
+
+# Build Ruby
+bash build_ruby.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 7. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### 2.   Install dependencies
 
 * RHEL 6.10
     
@@ -57,7 +72,7 @@ _**General Notes:**_
  
 
 	
-### 2. Download Ruby 2.6.0 source code 
+### 3. Download Ruby 2.6.0 source code 
 
  ```sh
  cd /<source_root>/
@@ -66,26 +81,26 @@ _**General Notes:**_
  cd ruby-2.6.0
  ```
 
-### 3. Configure and build Ruby 2.6.0
+### 4. Configure and build Ruby 2.6.0
  ```sh
  ./configure
  make
  ```
 
-### 4. Install Ruby 2.6.0
+### 5. Install Ruby 2.6.0
  ```sh
  sudo -E make install
  ```
    _**Note:** Add `/usr/local/bin` to PATH environment variable if not already present_
 
-### 5. Test the results (optional) 
+### 6. Test the results (optional) 
  ```sh
  make test
  ```
    _**Note:** The tests should not report any failures_
 
 
-### 6. Verify Ruby 2.6.0
+### 7. Verify Ruby 2.6.0
  ```sh
  ruby -v
  gem env
