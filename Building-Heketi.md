@@ -15,7 +15,23 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 
-1. Install the build dependencies
+1. Build using script
+
+   If you want to build Heketi using manual steps, go to STEP 2.
+
+   Use the following commands to build Heketi using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Heketi). Please make sure you have wget installed.
+    
+   ```shell
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Heketi/build_heketi.sh
+
+   # Build Heketi
+   bash build_heketi.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+
+2. Install the build dependencies
 
     * RHEL (7.3, 7.4, 7.5)
     ```shell
@@ -54,7 +70,7 @@ _**General Notes:**_
 	sudo ln gcc s390x-linux-gnu-gcc
 	```
 
-2. Set GOPATH and Install glide
+3. Set GOPATH and Install glide
 
     ```shell
     export GOPATH=/<source_root>/
@@ -68,7 +84,7 @@ _**General Notes:**_
 
 	```
 
-3. Build Heketi
+4. Build Heketi
 
     ```shell
     git clone https://github.com/heketi/heketi.git $GOPATH/src/github.com/heketi/heketi
@@ -76,15 +92,18 @@ _**General Notes:**_
     git checkout v8.0.0
     make
     ```
-
-4. Basic test cases (optional)
+    * Add heketi to /usr/bin
+	```
+    sudo cp "$GOPATH/src/github.com/heketi/heketi/heketi" /usr/bin/
+    ```
+5. Basic test cases (optional)
 
    ```shell
     cd $GOPATH/src/github.com/heketi/heketi
     make test
    ```
 
-5. Starting Heketi service
+6. Starting Heketi service
 
 
     ```shell
