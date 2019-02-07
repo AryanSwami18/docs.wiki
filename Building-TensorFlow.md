@@ -56,25 +56,31 @@ The instructions provided below specify the steps to build TensorFlow version 1.
   export PATH=$PATH:/<source_root>/bazel/output/  
   ```  
   
-  _**Note:** While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space`, apply below patch._  
+  _**Note:** While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space`, apply below patch and rebuild Bazel._  
   
   * Create a patch file `/<source_root>/bazel/scripts/bootstrap/patch_compile.diff` with the following contents:
-  ```diff  
-  @@ -114,7 +114,7 @@ function java_compilation() {
-       cat "$paramfile" >&2
-     fi
+     ```diff  
+     @@ -114,7 +114,7 @@ function java_compilation() {
+          cat "$paramfile" >&2
+        fi
   
-  -  run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
-  +  run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
-         -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
-         -encoding UTF-8 "@${paramfile}"
-  ```  
+     -  run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
+     +  run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
+            -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
+            -encoding UTF-8 "@${paramfile}"
+     ```  
 
   * Apply the patch file  
-  ```shell  
-  cd /<source_root>/bazel/scripts/bootstrap/
-  patch compile.sh < patch_compile.diff
-  ```  
+     ```shell  
+     cd /<source_root>/bazel/scripts/bootstrap/
+     patch compile.sh < patch_compile.diff 
+     ```  
+
+  * Rebuild 
+     ```shell  
+     cd /<source_root>/bazel/
+     bash ./compile.sh 
+     ```   
 
 #### 1.3)  Build TensorFlow
 
