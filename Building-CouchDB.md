@@ -14,7 +14,23 @@ The instructions provided below specify the steps to build CouchDB version 2.3.0
  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1 : Building CouchDB
-#### 1.1) Install dependencies
+
+#### 1.1) Build using script
+
+   If you want to build CouchDB using manual steps, go to STEP 1.2.
+
+   Use the following commands to build CouchDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CouchDB). Please make sure you have wget installed.
+    
+   ```shell
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/build_couchdb.sh
+
+   # Build CouchDB
+   bash build_couchdb.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+If the build completes successfully, go to STEP 2.2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install dependencies
 * RHEL 6.10
   ```bash
   sudo yum install -y libicu-devel wget tar m4 make patch perl-devel xz libtool which curl java-1.8.0-ibm-devel openssl-devel ncurses-devel unixODBC-devel gettext-devel cvs zip gcc-c++ glib2-devel gtk2-devel fontconfig-devel libnotify-devel libIDL-devel alsa-lib-devel libXt-devel freetype-devel pkgconfig dbus-glib-devel curl-devel autoconf213 xorg-x11-proto-devel libX11-devel libXau-devel libXext-devel wireless-tools-devel glibc-static libstdc++ libatomic_ops-devel
@@ -80,7 +96,7 @@ The instructions provided below specify the steps to build CouchDB version 2.3.0
   sudo ln -s /usr/bin/gcc /usr/bin/cc
   ```
 
-#### 1.2) Install git 2.16.0 (Only for RHEL)
+#### 1.3) Install git 2.16.0 (Only for RHEL)
   ```bash
   cd /<source_root>/
   wget https://github.com/git/git/archive/v2.16.0.tar.gz
@@ -92,7 +108,7 @@ The instructions provided below specify the steps to build CouchDB version 2.3.0
   sudo make install
   ```
   
-#### 1.3) Install Erlang 21.0 (Only for RHEL and SLES)
+#### 1.4) Install Erlang 21.0 (Only for RHEL and SLES)
   ```bash
   cd /<source_root>/
   wget http://www.erlang.org/download/otp_src_21.0.tar.gz
@@ -104,7 +120,7 @@ The instructions provided below specify the steps to build CouchDB version 2.3.0
   sudo make install
   ```
   
-#### 1.4) Install SpiderMonkey 1.8.5 (Only for RHEL 6.10, SLES and Ubuntu 18.04)
+#### 1.5) Install SpiderMonkey 1.8.5 (Only for RHEL 6.10, SLES and Ubuntu 18.04)
 
 * Obtain the [SpiderMonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/Releases/1.8.5) and extract the source
   ```bash
