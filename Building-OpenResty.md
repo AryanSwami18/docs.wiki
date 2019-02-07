@@ -179,11 +179,12 @@ _**Notes:**_
   
   _2. In RHEL 6.10 , if you get the error `sudo: cpan: command not found` , use the absolute path for cpan._
 
-  _3. If you get the warning `perl: warning: Setting locale failed.` , set LANG environment variable._
-	  
-
-	  export LANG=C
-
+  _3. If you get the warning `perl: warning: Setting locale failed.` on SLES 15, run below commands._
+  ```bash
+	 sudo zypper install -y glibc-i18ndata glibc-locale
+	 sudo localedef -i en_US -f UTF-8 en_US.UTF-8
+  ```
+      
 
 ### Step 8: Download files and modify to run sanity tests 
 
