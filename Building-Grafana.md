@@ -14,7 +14,22 @@ The instructions provided below specify the steps to build Grafana v5.4.2 on Lin
 
 ## Building and Installing Grafana
 
-### Step 1: Install the dependencies
+### Step 1: Build using script
+
+   If you want to build Grafana using manual steps, go to STEP 2.
+
+   Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
+    
+   ```shell
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/build_grafana.sh
+
+   # Build Grafana
+   bash build_grafana.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### Step 2: Install the dependencies
 * Ubuntu (16.04, 18.04)
   ```
   sudo apt-get update
@@ -45,7 +60,7 @@ The instructions provided below specify the steps to build Grafana v5.4.2 on Lin
 
   Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. Ensure that step 1.2 is followed to install Go for everyone's use.
 
-### Step 2: Build Grafana backend
+### Step 3: Build Grafana backend
 ```
 export GOPATH=/<source_root>/
 mkdir -p $GOPATH/src/github.com/grafana
@@ -60,6 +75,11 @@ Then
 make deps-go
 make build-go
 ```
+* Add grafana to /usr/bin
+```	
+   sudo cp "$GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-server" /usr/bin/
+	sudo cp "$GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli" /usr/bin/
+```
 
 Then the binary `grafana-server` and `grafana-cli` will be created in folder `$GOPATH/src/github.com/grafana/grafana/bin/linux-s390x`
 
@@ -70,7 +90,7 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 ```
 
 
-### Step 3: Build Grafana frontend assets
+### Step 4: Build Grafana frontend assets
 * Install `PhantomJS`
 
    	* Ubuntu  
@@ -106,7 +126,7 @@ make build-js
 
 ```
 
-* Start Grafana server
+### Step 5: Start Grafana server
 ```
 cd $GOPATH/src/github.com/grafana/grafana
 ./bin/linux-s390x/grafana-server
@@ -114,7 +134,7 @@ cd $GOPATH/src/github.com/grafana/grafana
 
 _**Note:** After starting Grafana server, direct your web browser to the Grafana Console at `http://<HOST_IP>:<PORT>/`._
 
-### Step 4: Testing (Optional)
+### Step 6: Testing (Optional)
 #### Test backend
 ```
 cd $GOPATH/src/github.com/grafana/grafana
