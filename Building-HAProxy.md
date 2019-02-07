@@ -19,7 +19,22 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Building and Installing HAProxy
-#### 1.1) Install the build dependencies
+
+#### 1.1) Build using script
+
+If you want to build haproxy using manual steps, go to STEP 1.2.
+
+Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/build_haproxy.sh
+
+# Build haproxy, skipping test cases
+bash build_haproxy.sh 
+```
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2, to follow manual build steps.
+
+#### 1.2) Install the build dependencies
 * RHEL (6.10, 7.4, 7.5, 7.6)
   ```bash
   sudo yum install wget tar make gcc unzip curl
@@ -36,7 +51,7 @@ _**General Notes:**_
   sudo apt-get install wget tar make gcc curl
   ```
   
-#### 1.2) Download and unpack the required HAProxy source package
+#### 1.3) Download and unpack the required HAProxy source package
 ```bash
 cd /<source_root>/
 wget http://www.haproxy.org/download/1.9/src/haproxy-1.9.2.tar.gz
@@ -44,11 +59,16 @@ tar xzvf haproxy-1.9.2.tar.gz
 cd haproxy-1.9.2
 ```
 
-#### 1.3) Build and install HAProxy 
+#### 1.4) Build and install HAProxy 
 ```bash
 make TARGET=linux26
 sudo make install
 ```
+
+*Add haproxy to /usr/bin
+```
+    sudo cp haproxy /usr/bin/
+``` 	
 
 _**Note:** HAProxy will be installed in `/usr/local/sbin`. Depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
 
