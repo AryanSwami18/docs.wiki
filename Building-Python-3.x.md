@@ -17,7 +17,23 @@ _**General Notes:**_
 
 ## Step 1: Building and installing Python 3.7.x
 
-#### 1.1) Install dependencies
+
+#### 1.1) Build using script
+
+   If you want to build Python using manual steps, go to STEP 1.2.
+
+   Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
+    
+   ```shell
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/build_python3.sh
+
+   # Build Python
+   bash build_python3.sh   
+   ```	
+	
+If the build completes successfully, go to STEP 1.7. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install dependencies
 
 * RHEL 6.10
   ```bash
@@ -50,14 +66,14 @@ _**General Notes:**_
   sudo apt-get install gcc g++ make libncurses5-dev libreadline6-dev libssl-dev libgdbm-dev libc6-dev libsqlite3-dev libbz2-dev xz-utils patch wget tar zlib1g-dev libffi-dev
   ```
 
-#### 1.2) Download source code
+#### 1.3) Download source code
 ```bash
 cd /<source_root>/
 wget https://www.python.org/ftp/python/3.7.1/Python-3.7.1.tar.xz
 tar -xvf Python-3.7.1.tar.xz
 ```
 
-#### 1.3) Configure the build
+#### 1.4) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
 cd /<source_root>/Python-3.7.1
@@ -69,16 +85,21 @@ cd /<source_root>/Python-3.7.1
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
-#### 1.4) Build the source
+#### 1.5) Build the source
 ```bash
 cd /<source_root>/Python-3.7.1
 make
 ```
 
-#### 1.5) Install the binaries
+#### 1.6) Install the binaries
 ```bash
 cd /<source_root>/Python-3.7.1
 sudo make install
+```
+
+#### 1.7) Verify Python3
+```
+python3 -V
 ```
 
 ## Step 2: Testing (Optional)
