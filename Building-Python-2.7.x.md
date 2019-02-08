@@ -18,7 +18,23 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
 ## Step 1: Building and installing Python 2.7.x
-#### 1.1) Install dependencies
+
+#### 1.1) Build using script
+
+   If you want to build Python using manual steps, go to STEP 1.2.
+
+   Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python2). Please make sure you have wget installed.
+    
+   ```shell
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python2/build_python2.sh
+
+   # Build Python
+   bash build_python2.sh  
+   ```	
+	
+If the build completes successfully, go to STEP 1.9. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install dependencies
 
 * RHEL 6.10
   ```bash
@@ -42,14 +58,14 @@ _**General Notes:**_
   sudo apt-get install -y gcc g++ make libncurses5-dev libreadline6-dev libssl-dev libgdbm-dev libc6-dev libsqlite3-dev libbz2-dev xz-utils wget tar curl bzip2 zlib1g-dev libdb1-compat libdb-dev tk8.5-dev gdb patch
   ```
 
-#### 1.2) Download source code
+#### 1.3) Download source code
 ```bash
 cd /<source_root>/
 wget https://www.python.org/ftp/python/2.7.15/Python-2.7.15.tar.xz
 tar -xvf Python-2.7.15.tar.xz
 ```
 
-#### 1.3) Apply patch to fix test_ssl failure
+#### 1.4) Apply patch to fix test_ssl failure
 
 * Create patch /<source_root>/Python-2.7.15/Lib/test/test_ssl.diff :
 
@@ -72,7 +88,7 @@ tar -xvf Python-2.7.15.tar.xz
          with self.assertRaises(ssl.SSLError) as cm:
              ctx.load_dh_params(CERTFILE)
          with support.temp_dir() as d:
--            fname = os.path.join(d, u'dhpäräm.pem')
+-            fname = os.path.join(d, u'dhp?r?m.pem')
 +            fname = os.path.join(d, filename)
              shutil.copy(DHFILE, fname)
              ctx.load_dh_params(fname)
@@ -85,13 +101,13 @@ cd /<source_root>/Python-2.7.15/Lib/test/
 patch test_ssl.py < test_ssl.diff
 ```
 
-#### 1.4) Create symlinks for ncurses header files in /usr/include/ (Only for SLES distros)
+#### 1.5) Create symlinks for ncurses header files in /usr/include/ (Only for SLES distros)
 
 ```bash
 sudo ln -sfv /usr/include/ncurses/* /usr/include/
 ```
 
-#### 1.5) Configure the build
+#### 1.6) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
 cd /<source_root>/Python-2.7.15
@@ -103,16 +119,21 @@ cd /<source_root>/Python-2.7.15
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
-#### 1.6) Build the source
+#### 1.7) Build the source
 ```bash
 cd /<source_root>/Python-2.7.15
 make
 ```
 
-#### 1.7) Install the binaries
+#### 1.8) Install the binaries
 ```bash
 cd /<source_root>/Python-2.7.15
 sudo make install
+```
+
+#### 1.9) Verify Python
+```
+python -V (To Check the version)
 ```
 
 ## Step 2: Testing (Optional)
