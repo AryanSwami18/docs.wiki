@@ -15,6 +15,8 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 
 * A directory `<source_root>` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it.
 
+
+
 ## Requirements 
 
 ### Hardware requirements
@@ -25,7 +27,23 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
 **Note:** Building PhantomJS from source takes a long time (mainly due to thousands of files in the WebKit module). Estimated build time for a 4-core system is 30 minutes.
 
 ## Step 1: Building and Installing PhantomJS 
-#### 1.1)  Install dependencies
+
+#### 1.1) Build using script
+
+   If you want to build PhantomJS using manual steps, go to STEP 1.2.
+
+   Use the following commands to build PhantomJS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PhantomJS). Please make sure you have wget installed.
+    
+   ```shell
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PhantomJS/build_phantomjs.sh
+
+   # Build PhantomJS
+   bash build_phantomjs.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+If the build completes successfully, go to STEP 1.6. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2)  Install dependencies
 
 * RHEL (7.3, 7.4, 7.5)
   ```bash
@@ -74,7 +92,7 @@ The instructions provided below specify the steps to build PhantomJS version 2.1
  	```    
  	**Note:** The changes from OpenSSL 1.0.x to 1.1.x has broken Qt5 which PhantomJS relies on. SLES 15 comes with OpenSSL 1.1.0 so to successfully build PhantomJS, we will need to replace with OpenSSL 1.0.x. References to the OpenSSL changes are [here](https://wiki.openssl.org/index.php/OpenSSL_1.1.0_Changes).
 
-#### 1.2) Retrieve PhantomJS source code
+#### 1.3) Retrieve PhantomJS source code
 
 ```bash
 cd /<source_root>/     
@@ -85,7 +103,12 @@ git submodule init
 git submodule update
 ```
 
-#### 1.3) Edit /<source_root>/phantomjs/src/qt/qtwebkit/Source/JavaScriptCore/API/JSStringRef.h (Only for SLES 15)
+* Add Phantomjs to /usr/bin
+```
+	sudo cp "<source_root>/phantomjs/bin/phantomjs" /usr/bin/
+```
+
+#### 1.4) Edit /<source_root>/phantomjs/src/qt/qtwebkit/Source/JavaScriptCore/API/JSStringRef.h (Only for SLES 15)
 ```diff
 @@ -27,6 +27,7 @@
  #define JSStringRef_h
@@ -108,12 +131,27 @@ git submodule update
 **Note**: [Here](https://bugs.webkit.org/show_bug.cgi?id=101179) is an explanation of the bug that happens with SLES 15. References for the patch are [here](https://bugs.gentoo.org/621532#c37).
 
    
-#### 1.4) Compile and Link
+#### 1.5) Compile and Link
 ```bash
 python build.py
+```
+* Include phantomjs in the PATH
+```
+sudo cp <source_root>/phantomjs/bin/phantomjs /usr/bin/
 ``` 
    
+
+   
    **Note:** Building process will take some time. Once it is completed, the executable will be available under the `<source_root>/phantomjs/bin` subdirectory.
+
+#### 1.6) Run phantom js
+
+```
+phantomjs & 
+```
+
+
+
 
 ## Step 2: Testing (Optional)
 
