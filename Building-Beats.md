@@ -12,9 +12,23 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
+### Step 1 : Build using script
 
+If you want to build Beats using manual steps, go to STEP 2.
 
-### Step 1 : Install the Dependencies 
+Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
+    
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/build_beats.sh
+
+# Build Beats
+bash build_Beats.sh   [Provide -t option for executing build with tests]
+
+```	
+	
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### Step 2 : Install the Dependencies 
 
 * RHEL (7.3, 7.4, 7.5)
 
@@ -76,9 +90,9 @@ _**General Notes:**_
    go version
    ```	
 
-### Step 2 : Get Beats source
+### Step 3 : Get Beats source
 
-#### Step 2.1 : Set default permissions
+#### Step 3.1 : Set default permissions
   ```
     export GOPATH=/<source_root>/
   ```
@@ -107,7 +121,7 @@ _**General Notes:**_
   
   Please note that ACL cannot be enabled or modified from NFS client.
   
-#### Step 2.2 : Download Beats Source 
+#### Step 3.2 : Download Beats Source 
   ```
     mkdir -p $GOPATH/src/github.com/elastic
     cd $GOPATH/src/github.com/elastic
@@ -116,15 +130,15 @@ _**General Notes:**_
     git checkout v6.2.4
   ```
 
-### Step 3 : Compile, test and generate configuration files for Beats
+### Step 4 : Compile, test and generate configuration files for Beats
 Currently there are 6 Beats for linux: filebeat, packetbeat, metricbeat, libbeat, heartbeat and auditbeat.
 
-##### Step 3.1 : Set environment variable (For Ubuntu only)
+##### Step 4.1 : Set environment variable (For Ubuntu only)
 ```bash
 export PATH=$PATH:/usr/lib/go-1.9/bin/
 ```
 
-##### Step 3.2 : Create a patch file `patch_inetdiag.go.diff` with the following contents to fix socket test of metricbeat
+##### Step 4.2 : Create a patch file `patch_inetdiag.go.diff` with the following contents to fix socket test of metricbeat
           
 ```diff
 --- vendor/github.com/elastic/gosigar/sys/linux/inetdiag.go.ori 2018-10-24 12:16:15.100616000 +0000
@@ -182,7 +196,7 @@ Apply patch using below command:
 patch --ignore-whitespace vendor/github.com/elastic/gosigar/sys/linux/inetdiag.go < patch_inetdiag.go.diff
 ``` 
 
-##### Step 3.3 : Create a patch file `patch_config_linux_test.go.diff` to fix test failure of auditbeat
+##### Step 4.3 : Create a patch file `patch_config_linux_test.go.diff` to fix test failure of auditbeat
 	
 ```diff
 --- auditbeat/module/auditd/config_linux_test.go.ori    2018-10-24 10:50:39.653459000 +0000
@@ -220,7 +234,7 @@ Apply patch using below command:
 patch --ignore-whitespace auditbeat/module/auditd/config_linux_test.go < patch_config_linux_test.go.diff
 ``` 
 
-##### Step 3.4 : Apply below patches to fix error `failed to get audit status: failed to get audit status ack` with auditbeat service
+##### Step 4.4 : Apply below patches to fix error `failed to get audit status: failed to get audit status ack` with auditbeat service
 	
 * Create a patch file `patch_audit.go.diff` with the following contents:
 ```diff
@@ -358,7 +372,7 @@ package libaudit
 }
 ```
 
-##### Step 3.5 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
+##### Step 4.5 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
   ```
   cd $GOPATH/src/github.com/elastic/beats/<beat_name>
@@ -367,6 +381,11 @@ package libaudit
   make unit
   make system-tests
   ```
+  * adding to usr/bin
+  ```
+    sudo cp "./<beat_name>" /usr/bin/
+  ```
+
 For example, for Packetbeat:
    ```
    cd $GOPATH/src/github.com/elastic/beats/packetbeat
@@ -375,7 +394,10 @@ For example, for Packetbeat:
    make unit
    make system-tests
    ```
-   
+   * adding Packetbeat to usr/bin
+   ```
+    sudo cp "./packetbeat" /usr/bin/
+   ```
 _**Note:**_ 
 
   * We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
@@ -386,7 +408,7 @@ _**Note:**_
   The above failures are also observed on Intel x86 and can be ignored.
 
 
-##### Step 3.6 : Revert to system python and check if yum is working (RHEL (7.3,7.4,7.5))
+##### Step 4.6 : Revert to system python and check if yum is working (RHEL (7.3,7.4,7.5))
 
  ```
 sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
@@ -394,7 +416,7 @@ sudo /usr/sbin/update-alternatives --display python
 yum info python
 ```
 
-### Step 4 : To start individual Beats
+### Step 5 : To start individual Beats
 To run a Beat use the command as shown below. 
   ```
   cd $GOPATH/src/github.com/elastic/beats/<beat_name>
