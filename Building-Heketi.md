@@ -4,7 +4,7 @@ Below versions of Heketi are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 8.0.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.3, 7.4, 7.5)
+*   RHEL (7.4, 7.5, 7.6)
 *   SLES (12 SP3, 15)
 *   Ubuntu (16.04, 18.04)
 
@@ -33,7 +33,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 
 2. Install the build dependencies
 
-    * RHEL (7.3, 7.4, 7.5)
+    * RHEL (7.4, 7.5, 7.6)
     ```shell
         sudo yum install git wget gcc make tar which mercurial
     ```  
