@@ -9,7 +9,7 @@ Below versions of Python Ceilometer Client are available in respective distribut
 The instructions provided below specify the steps to build Python Ceilometer Client version 2.9.0 on Linux on IBM Z for following distributions:
 
 
-* RHEL (6.10, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu 16.04
 
@@ -25,9 +25,9 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
 
 *  For RHEL 6.10 
 ```shell 
-     sudo yum install -y git python-devel python-setuptools python-setuptools-devel python-virtualenv findutils gcc openssl-devel xz curl wget tar libffi-devel python-devel openssl-devel libffi python-cffi
+     sudo yum install -y git python-setuptools python-setuptools-devel python-virtualenv findutils gcc openssl-devel xz curl wget tar libffi-devel openssl-devel libffi python-cffi
 ``` 
-*  For RHEL (7.3, 7.4, 7.5)
+*  For RHEL (7.4, 7.5, 7.6)
 ```shell
      sudo yum install -y make git python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel python-devel openssl-devel libffi python-cffi findutils gcc  libffi
 ```		          
@@ -45,7 +45,7 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
      sudo apt-get install git python-dev findutils gcc python-setuptools python-dev build-essential libssl-dev libffi-dev
 ```
 
-**1.2) Python 2.7.14(for RHEL 6.10, SLES 12 SP3)**: Instructions for installing Python 2.7.14 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
+**1.2) Python 2.7.15(for RHEL 6.10, SLES 12 SP3)**: Instructions for installing Python 2.7.15 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
 
 _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 
@@ -61,10 +61,10 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
      sudo rm -f /usr/bin/pip
      sudo ln -s /usr/local/bin/pip /usr/bin/pip		
 ```
-*  RHEL (7.3, 7.4, 7.5), SLES 15 and Ubuntu 16.04
+*  RHEL (7.4, 7.5, 7.6), SLES 15 and Ubuntu 16.04
 ```shell		
      sudo easy_install pip
-     sudo pip install --upgrade setuptools      # For RHEL 7.x only
+     sudo pip install --upgrade setuptools      # For RHEL (7.4, 7.5, 7.6) only
 ```
 		         
 *  SLES 12 SP3
@@ -78,7 +78,7 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 
 1.3.2) Use pip to install other dependencies 
 	  
-* RHEL 6.10, RHEL (7.3, 7.4, 7.5) and Ubuntu 16.04
+* RHEL 6.10, RHEL (7.4, 7.5, 7.6) and Ubuntu 16.04
 ```shell		
      sudo pip install pbr virtualenv cryptography 
 ```			
@@ -111,7 +111,7 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 ```shell		
      sudo pip install -r test-requirements.txt
 ```
-_**Note:** Use `sudo pip install -r test-requirements.txt --ignore-installed <Package_name>` on RHEL 7.5 to overcome error like Cannot uninstall `<Package_name>`._
+_**Note:** Use `sudo pip install -r test-requirements.txt --ignore-installed <Package_name>` on RHEL (7.5, 7.6) to overcome error like Cannot uninstall `<Package_name>`._
 * For all Platforms 
 ```shell		
      python setup.py test
@@ -123,7 +123,7 @@ _**Note:** Use `sudo pip install -r test-requirements.txt --ignore-installed <Pa
 ```shell
      sudo /usr/local/bin/python2.7 setup.py install
 ```        
-* RHEL (7.3, 7.4, 7.5), SLES 15 and Ubuntu 16.04
+* RHEL (7.4, 7.5, 7.6), SLES 15 and Ubuntu 16.04
 ```shell       
      sudo python setup.py install
 ```        
