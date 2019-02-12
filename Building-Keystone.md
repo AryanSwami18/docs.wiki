@@ -20,13 +20,33 @@ _**General notes:**_
 * RHEL (7.4, 7.5, 7.6)
 
 	```
-	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mod_wsgi mariadb mariadb-server postgresql-devel
-    sudo easy_install pip
-	sudo pip install --upgrade setuptools
-	sudo pip install tox cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
-	```
-	* Install Python3 
+	sudo yum install gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mariadb mariadb-server postgresql-devel mariadb-devel bzip2-devel
+    ```
+	
+    * Install Python3 
   -- Instructions for installing Python3 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
+   After installing Python in /usr/local, set the newly installed Python as default.
+   
+    ```
+	sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/local/bin/python3 10
+	sudo /usr/sbin/update-alternatives --display python
+	python -V
+    ```
+	
+    * Install required packages from Pip
+    ```
+    sudo ln -fs /usr/local/bin/pip3.7 /usr/bin/pip
+	sudo pip install --upgrade pip setuptools
+	sudo pip install tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient
+	```
+        
+	* Build mod_wsgi for Python3 
+    ```
+       cd /home/test
+       git clone https://github.com/GrahamDumpleton/mod_wsgi.git
+       cd mod_wsgi/ && git checkout 4.6.5
+       ./configure && make && sudo make install
+    ```
 
 * SLES 12 SP3  
 
@@ -127,8 +147,10 @@ Follow below instruction to create Keystone database and grant required privileg
     sudo pip install --ignore-installed -r requirements.txt
     sudo pip install --ignore-installed -r test-requirements.txt 
     sudo python setup.py install
-    tox -egenconfig
+    sudo tox -egenconfig
 	
+_**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
+
 ## Step 5: Configure Keystone  
 
     sudo cp -r etc/ /etc/keystone
@@ -139,7 +161,7 @@ Follow below instruction to create Keystone database and grant required privileg
 
 * Edit `keystone.conf` file as shown below
 
-  ```diff
+    ```diff
 	@@ -739,7 +739,7 @@
 	 # Deprecated group/name - [DATABASE]/sql_connection
 	 # Deprecated group/name - [sql]/connection
@@ -158,7 +180,7 @@ Follow below instruction to create Keystone database and grant required privileg
 
 	 # Toggle for caching token creation and validation data. This has no effect
 	 # unless global caching is enabled. (boolean value)
-  ```         
+    ```         
 
 * Populate Keystone database  
 
@@ -238,7 +260,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	<VirtualHost *:5000>
 	  WSGIDaemonProcess keystone-public processes=5 threads=1 user=keystone group=keystone display-name=%{GROUP}
 	  WSGIProcessGroup keystone-public
-	  WSGIScriptAlias / /usr/bin/keystone-wsgi-public
+	  WSGIScriptAlias / /usr/local/bin/keystone-wsgi-public
 	  WSGIApplicationGroup %{GLOBAL}
 	  WSGIPassAuthorization On
 	  LimitRequestBody 114688
@@ -248,7 +270,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	  ErrorLog /var/log/httpd/keystone.log
 	  CustomLog /var/log/httpd/keystone_access.log combined
 
-	  <Directory /usr/bin>
+	  <Directory /usr/local/bin>
 		  <IfVersion >= 2.4>
 			  Require all granted
 		  </IfVersion>
@@ -262,7 +284,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	<VirtualHost *:35357>
 	  WSGIDaemonProcess keystone-admin processes=5 threads=1 user=keystone group=keystone display-name=%{GROUP}
 	  WSGIProcessGroup keystone-admin
-	  WSGIScriptAlias / /usr/bin/keystone-wsgi-admin
+	  WSGIScriptAlias / /usr/local/bin/keystone-wsgi-admin
 	  WSGIApplicationGroup %{GLOBAL}
 	  WSGIPassAuthorization On
 	  LimitRequestBody 114688
@@ -272,7 +294,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	  ErrorLog /var/log/httpd/keystone.log
 	  CustomLog /var/log/httpd/keystone_access.log combined
 
-	  <Directory /usr/bin>
+	  <Directory /usr/local/bin>
 		  <IfVersion >= 2.4>
 			  Require all granted
 		  </IfVersion>
@@ -283,7 +305,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	  </Directory>
 	</VirtualHost>
 
-	Alias /identity /usr/bin/keystone-wsgi-public
+	Alias /identity /usr/local/bin/keystone-wsgi-public
 	<Location /identity>
 	  SetHandler wsgi-script
 	  Options +ExecCGI
@@ -293,7 +315,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	  WSGIPassAuthorization On
 	</Location>
 
-	Alias /identity_admin /usr/bin/keystone-wsgi-admin
+	Alias /identity_admin /usr/local/bin/keystone-wsgi-admin
 	<Location /identity_admin>
 	  SetHandler wsgi-script
 	  Options +ExecCGI
