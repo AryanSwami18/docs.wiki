@@ -18,7 +18,7 @@ Apache Jmeter binaries are available and can be downloaded from [here](https://a
   sudo yum install -y  java-1.8.0-ibm java-1.8.0-ibm-devel
   ```
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   ```bash
   sudo yum install -y java-1.8.0-openjdk
   ```
