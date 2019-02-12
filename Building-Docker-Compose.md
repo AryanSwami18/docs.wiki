@@ -46,9 +46,11 @@ _**General Notes:**_
 
 *   For SLES 12 SP3
     ```
-    curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-    sudo python get-pip.py --prefix=/usr/local
-    sudo python -m pip install --upgrade pip setuptools
+    curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
+    sudo /usr/local/bin/python2.7 /tmp/ez_setup.py
+    sudo /usr/local/bin/easy_install pip
+	sudo rm -f /usr/bin/pip
+	sudo ln -s /usr/local/bin/pip /usr/bin/pip
     ```
    
 #### 1.3) Install docker-compose 
