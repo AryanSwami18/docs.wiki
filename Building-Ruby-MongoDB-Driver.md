@@ -1,6 +1,6 @@
 The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.5.1 on Linux on IBM Z for following distributions:
 
-*    RHEL (6.10, 7.3, 7.4, 7.5)
+*    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -13,7 +13,7 @@ _**General Notes:**_
 
 1. Install the build dependencies 
 
-    * RHEL (6.10, 7.3, 7.4, 7.5)
+    * RHEL (6.10, 7.4, 7.5, 7.6)
     
       ```
       sudo yum install ruby ruby-devel make gcc gcc-c++
