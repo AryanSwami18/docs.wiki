@@ -1,7 +1,7 @@
 # Building OpenResty 
 
 The instructions provided below specify the steps to build OpenResty 1.13.6.2 on Linux on IBM Z for the following distributions:
-* RHEL (6.10, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04) 
 
@@ -58,7 +58,7 @@ _**General Notes:**_
 		perl -v
 		```
 		
-  * RHEL (7.3, 7.4, 7.5)
+  * RHEL (7.4, 7.5, 7.6)
 
    
 	```
