@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Apigility v1.5.1 on Linux on IBM Z  for
 
-* RHEL (6.10, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15) 
 * Ubuntu (16.04, 18.04) 
 
@@ -21,7 +21,7 @@ _**General notes:**_
     
 * Other dependencies
 	
-	* RHEL (6.10, 7.3, 7.4, 7.5)
+	* RHEL (6.10, 7.4, 7.5, 7.6)
 	  ```
 	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 	  ```
