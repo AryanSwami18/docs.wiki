@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Apache Kafka 1.1.0 on Linux on IBM Z for following distributions:
 
-*	RHEL (6.10, 7.3, 7.4, 7.5)  
+*	RHEL (6.10, 7.4, 7.5, 7.6)  
 *	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04)   
 
@@ -26,7 +26,7 @@ _**General Notes:**_
 
     
 	
-  * RHEL (7.3, 7.4, 7.5)
+  * RHEL (7.4, 7.5, 7.6)
 	
      With IBM SDK
       
@@ -212,7 +212,7 @@ This step is requires only for testing purpose.
    export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH 
    ```
 
-  * RHEL (7.3, 7.4, 7.5)
+  * RHEL (7.4, 7.5, 7.6)
   ```bash
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel curl gcc-c++ make which
   ```
