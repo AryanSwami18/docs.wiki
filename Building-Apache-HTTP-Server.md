@@ -2,14 +2,14 @@
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL 6.10 has `2.2.15`
-*    RHEL (7.3, 7.4, 7.5) has `2.4.6`
+*    RHEL (7.4, 7.5, 7.6) has `2.4.6`
 *    SLES 12 SP3 has `2.4.23`
 *	 SLES 15 has `2.4.33`
 *    Ubuntu 16.04 has `2.4.18`
 *	 Ubuntu 18.04 has `2.4.29`
 
 The instructions provided below specify the steps to build Apache HTTP Server version 2.4.35 on Linux on IBM Z for following distributions:
-*	RHEL (6.10, 7.3, 7.4, 7.5)  
+*	RHEL (6.10, 7.4, 7.5, 7.6)  
 *	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04)  
 
@@ -19,7 +19,7 @@ _**General Notes:**_
 
 ## Step 1: Building Apache HTTP Server
 #### 1.1) Install dependencies
-* RHEL (6,10, 7.3, 7.4, 7.5)
+* RHEL (6,10, 7.4, 7.5, 7.6)
   ```sh
   sudo yum install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
