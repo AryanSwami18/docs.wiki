@@ -1,7 +1,7 @@
 # Building v8 3.14/3.28
 
 The instructions provided below specify the steps to build V8 JavaScript engine Versions 3.14 and 3.28 on on Linux on IBM Z for following distributions:
-*    RHEL (6.10, 7.3, 7.4, 7.5)
+*    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3)
 *    Ubuntu (16.04, 18.04)
 
@@ -17,12 +17,12 @@ _**General Notes:**_
 
 #### 1.1) Issue the following commands to install pre-built dependencies
 
-  * RHEL (6.10, 7.3, 7.4, 7.5)
+  * RHEL (6.10, 7.4, 7.5, 7.6)
     ```shell
     sudo yum install git subversion make gcc-c++ tar wget
     ```
 
-  * SLES (12 SP3)
+  * SLES 12 SP3
     ```shell
     sudo zypper install git subversion make gcc-c++ tar wget python-xml python-pyOpenSSL
     ```
@@ -186,7 +186,7 @@ _**General Notes:**_
 
     * /usr/include/v8*h
 
-7. Install the V8 libraries into /usr/local/lib64/ (or /usr/lib64/ if you prefer) for RHEL 6.10/7.3/7.4/7.5 and SLES 12-SP3
+7. Install the V8 libraries into /usr/local/lib64/ (or /usr/lib64/ if you prefer) for RHEL 6.10/7.4/7.5/7.6 and SLES 12-SP3
 
     ```shell
     cd /<source_root>/v8z
