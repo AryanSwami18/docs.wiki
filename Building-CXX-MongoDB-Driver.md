@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build CXX MongoDB Driver r3.2.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -16,7 +16,7 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies	
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 	```shell
 	sudo yum install -y openssl-devel cyrus-sasl-devel pkgconfig wget curl tar git automake boost-devel libtool gcc-c++ make which autoconf
 	```
