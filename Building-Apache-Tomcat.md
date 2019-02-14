@@ -3,11 +3,11 @@
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL   6.10 has `6.0.24`
-*    RHEL   (7.3, 7.4, 7.5) have `7.0.76`
-*    SLES   12 SP3 has `8.0.43-29.5.1`
-*    SLES   15 has `9.0.5.0`
-*    Ubuntu 16.04 has `8.0.32`
-*    Ubuntu 18.04 has `8.5.29`
+*    RHEL   (7.4, 7.5, 7.6) have `7.0.76`
+*    SLES   12 SP3 has `8.0.53-29.16.2`
+*    SLES   15 has `9.0.12-3.15.1`
+*    Ubuntu 16.04 has `8.0.32-1ubuntu1.9`
+*    Ubuntu 18.04 has `8.5.30-1ubuntu1.4`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,10 +21,10 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 
   * With IBM SDK
     ```shell
-	sudo yum install -y java-1.8.0-ibm-devel
+	sudo yum install -y java-1.8.0-ibm
 	```
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 
   * With IBM SDK:
     ```shell
@@ -73,6 +73,8 @@ To start the server, extract binary tar to `/<source_root>/` and follow steps gi
   cd /<source_root>/<apache_tomcat_binary_folder>/
   bin/startup.sh
 ```
+
+Open ```http://<ip_address>:8080/``` in your browser to access Web UI.
 
 #### References:
 * http://tomcat.apache.org/
