@@ -3,10 +3,10 @@
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *   RHEL 6.10 has `5.1.73`
-*   Ubuntu (16.04, 18.04) has `5.7.25` 
+*	Ubuntu (16.04, 18.04) has `5.7.25` 
 
-The instructions provided below specify the steps to build MySQL version 8.0.13 on Linux on IBM Z for the following distributions:
-*	RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build MySQL version 8.0.15 on Linux on IBM Z for the following distributions:
+*	RHEL (6.10, 7.4, 7.5, 7.6)
 *	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
@@ -27,15 +27,24 @@ _**General Notes:**_
   sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel util-linux tar zip wget zlib-devel bzip2 libtool
   ```
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   ```shell
-  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget hostname openssl-devel openssl
+  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget hostname openssl-devel openssl bzip2
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP3)
   ```shell
-  sudo zypper install git gcc gcc-c++ make cmake bison ncurses-devel wget tar net-tools openssl openssl-devel
+  sudo zypper install git gcc gcc5 gcc-c++ gcc5-c++ make cmake bison ncurses-devel wget tar net-tools openssl openssl-devel
+  sudo ln -sf /usr/bin/gcc-5 /usr/bin/gcc
+  sudo ln -sf /usr/bin/g++-5 /usr/bin/g++
+  sudo ln -sf /usr/bin/gcc /usr/bin/cc
+  sudo ln -sf /usr/bin/g++-5 /usr/bin/c++
   ```
+  
+* SLES 15  
+  ```  
+  sudo zypper install -y git gcc gcc-c++ make cmake bison ncurses-devel wget tar net-tools openssl openssl-devel
+  ```  
 
 * Ubuntu (16.04, 18.04)
   ```shell
@@ -43,20 +52,20 @@ _**General Notes:**_
   ```  
   
 
-### Dependency Build - GCC 4.8.3 and OpenSSL (For RHEL 6.10 only)
+### Dependency Build
 
-#### Install GCC 4.8.3 by building from source.
+#### GCC 5.4.0 (For RHEL only).
 
 * Download the GCC source code, then extract it.
   ```shell
   cd /<source_root>/
-  wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.3/gcc-4.8.3.tar.bz2
-  tar -xvjf gcc-4.8.3.tar.bz2
+  wget http://ftp.gnu.org/gnu/gcc/gcc-5.4.0/gcc-5.4.0.tar.bz2
+  tar -xvjf gcc-5.4.0.tar.bz2
   ```
 
 * Download the prerequisites needed for GCC.
     ```shell
-    cd gcc-4.8.3/
+    cd gcc-5.4.0/
     ./contrib/download_prerequisites
     mkdir build
     cd build
@@ -64,15 +73,16 @@ _**General Notes:**_
 
 * Configure the Makefile. Then Make and Install the utility.
   ```shell
-  ../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/opt/gcc4.8
+  ../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/opt/gcc5.4
   make
   sudo make install
+  sudo cp /opt/gcc5.4/lib64/libstdc++.so.6 /usr/lib64/
   ```
 
 * Set the environment variable.
   ```shell
-  export PATH=/opt/gcc4.8/bin:$PATH
-  export LD_LIBRARY_PATH=/opt/gcc4.8/lib64/
+  export PATH=/opt/gcc5.4/bin:$PATH
+  export LD_LIBRARY_PATH=/opt/gcc5.4/lib64/
   ```
 
 * Confirm the version of `GCC`
@@ -81,7 +91,7 @@ _**General Notes:**_
   ```
 
   
-####  Build OpenSSL
+####  Build OpenSSL (For RHEL 6.10 only)
   ```shell
   cd /source_root/
   git clone git://github.com/openssl/openssl.git
@@ -100,30 +110,30 @@ cd /<source_root>/
 git clone git://github.com/mysql/mysql-server.git
 ```
 
-#### 2. Move into the ` mysql-server` sub-directory, and checkout `8.0.13`
+#### 2. Move into the ` mysql-server` sub-directory, and checkout `8.0.15`
 ```shell
 cd mysql-server
 git branch
-git checkout tags/mysql-8.0.13
+git checkout tags/mysql-8.0.15
 ```
 
 #### 3. Configure and Build the MySQL
 
-* RHEL 6.10
+* RHEL (6.10, 7.4, 7.5, 7.6)
   ```shell
-  cmake -DCMAKE_C_COMPILER=/opt/gcc4.8/bin/gcc -DCMAKE_CXX_COMPILER=/opt/gcc4.8/bin/g++ -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
+  cmake -DCMAKE_C_COMPILER=/opt/gcc5.4/bin/gcc -DCMAKE_CXX_COMPILER=/opt/gcc5.4/bin/g++ -DFORCE_INSOURCE_BUILD=1 -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
   gmake
   ```
 
-* RHEL (7.3, 7.4, 7.5) and SLES (12 SP3, 15)
+* SLES (12 SP3, 15)
   ```shell
-  cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
+  cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DFORCE_INSOURCE_BUILD=1
   gmake
   ```
   
 * Ubuntu (16.04, 18.04)
   ```shell
-  cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
+  cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DFORCE_INSOURCE_BUILD=1
   make 
   ```  
   
@@ -131,7 +141,7 @@ git checkout tags/mysql-8.0.13
 
 The testing should take only a few seconds.
 
-* RHEL (6.10, 7.3, 7.4, 7.5) and SLES (12 SP3, 15)
+* RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP3, 15)
   ```shell
   gmake test
   ```
@@ -143,13 +153,12 @@ The testing should take only a few seconds.
   
 #### 5. Install MySQL into the standard location
 
-* RHEL 6.10
+* RHEL (6.10, 7.4, 7.5, 7.6)
   ```shell
-  sudo cp /opt/gcc4.8/lib64/libstdc++.so.6 /usr/lib64/
-  sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/
+  sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc5.4/lib64/
   ```
 
-* RHEL (7.3, 7.4, 7.5) and SLES (12 SP3, 15)
+* SLES (12 SP3, 15)
   ```shell
   sudo gmake install
   ```
