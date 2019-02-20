@@ -1,7 +1,7 @@
 # Building Helm
 The instructions provided below specify the steps to build Helm version 2.11.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -28,7 +28,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 #### Step 2: Install the Dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 	```
 	sudo yum install -y wget tar git make patch gcc
 	```         
