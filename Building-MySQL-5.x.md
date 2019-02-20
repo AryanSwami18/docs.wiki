@@ -3,10 +3,10 @@
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *   RHEL 6.10 has `5.1.73`
-*	Ubuntu (16.04, 18.04) has `5.7.24` 
+*	Ubuntu (16.04, 18.04) has `5.7.25` 
 
-The instructions provided below specify the steps to build MySQL version 5.7.24 on Linux on IBM Z for the following distributions:
-*	RHEL (6.10, 7.3, 7.4, 7.5)
+The instructions provided below specify the steps to build MySQL version 5.7.25 on Linux on IBM Z for the following distributions:
+*	RHEL (6.10, 7.4, 7.5, 7.6)
 *	SLES (12 SP3, 15)
 
 More information on MySQL is available at https://www.mysql.com and the source code can be downloaded from https://github.com/mysql/mysql-server.git.
@@ -26,7 +26,7 @@ _**General Notes:**_
   sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel util-linux tar zip wget zlib-devel bzip2 libtool
   ```
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   ```shell
   sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget hostname
   ```
@@ -94,12 +94,12 @@ cd /<source_root>/
 git clone git://github.com/mysql/mysql-server.git
 ```
 
-#### 2. Move into the ` mysql-server` sub-directory, and checkout 5.7.24
+#### 2. Move into the ` mysql-server` sub-directory, and checkout 5.7.25
 
 ```shell
 cd mysql-server
 git branch
-git checkout tags/mysql-5.7.24
+git checkout tags/mysql-5.7.25
 ```
 
 #### 3. Configure and Build the MySQL
@@ -111,7 +111,7 @@ git checkout tags/mysql-5.7.24
   gmake
   ```
 
-* RHEL (7.3, 7.4, 7.5) and SLES (12 SP3, 15)
+* RHEL (7.4, 7.5, 7.6) and SLES (12 SP3, 15)
   ```shell
   cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
   gmake
@@ -121,7 +121,7 @@ git checkout tags/mysql-5.7.24
 
 The testing should take only a few seconds.
 
-* RHEL (6.10, 7.3, 7.4, 7.5) and SLES (12 SP3, 15)
+* RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP3, 15)
   ```shell
   gmake test
   ```
@@ -133,7 +133,7 @@ The testing should take only a few seconds.
   sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/
   ```
 
-* RHEL (7.3, 7.4, 7.5) and SLES (12 SP3, 15)
+* RHEL (7.4, 7.5, 7.6) and SLES (12 SP3, 15)
   ```shell
   sudo gmake install
   ```
