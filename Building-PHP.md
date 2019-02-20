@@ -5,7 +5,7 @@ Below versions of PHP are available in respective distributions at the time of c
 *  RHEL 6.9 has `5.3.3-49`
 *  RHEL (7.3, 7.4) has `5.4.16-42`
 *  SLES 11 SP4 has `5.3.17`
-*  Ubuntu (16.04) has `v7.0.22`
+*  Ubuntu (16.04) has `v7.0.35`
 *  Ubuntu (17.10) has `v7.1.11`
 
 The instructions provided below specify the steps to build PHP v7.2.1 on Linux on IBM Z for the following distributions: 
