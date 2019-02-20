@@ -1,8 +1,8 @@
 # Integrating Istio with Kubernetes
 
-Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The DRAFT instructions provided below specify the steps to integrate Istio(v1.0.2) with Kubernetes on Linux on IBM Z for following distribution:
+Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The DRAFT instructions provided below specify the steps to integrate Istio(v1.0.5) with Kubernetes on Linux on IBM Z for following distribution:
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
@@ -12,7 +12,7 @@ _**General Notes:**_
 
 ### Prerequisites:
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
@@ -123,8 +123,7 @@ export PATH=$PATH:$GOPATH/bin
 	```
 	 Build docker image:
 	 ```shell
-	 docker build -t prom/prometheus:latest -f Dockerfile.prometheus .
-	 docker tag prom/prometheus prom/prometheus:v2.3.1
+	 docker build -t prom/prometheus:v2.3.1 -f Dockerfile.prometheus .
 	 ```
 	 
 #### 1.4) Build Grafana image
@@ -153,7 +152,7 @@ export PATH=$PATH:$GOPATH/bin
 		 && tar -C /usr/local -xf node-v8.11.3-linux-s390x.tar.xz \
 		 && export PATH=$PATH:/usr/local/node-v8.11.3-linux-s390x/bin \
 		 && cd / && git clone https://github.com/grafana/grafana.git $GOPATH/src/github.com/grafana/grafana \
-		 && cd $GOPATH/src/github.com/grafana/grafana && git checkout v5.2.2 \
+		 && cd $GOPATH/src/github.com/grafana/grafana && git checkout v5.2.3 \
 		 && make deps-go \
 		 && make build-go \
 		 && cd / && wget https://github.com/yarnpkg/yarn/releases/download/v1.3.2/yarn-v1.3.2.tar.gz \
@@ -181,7 +180,7 @@ export PATH=$PATH:$GOPATH/bin
 		ENTRYPOINT grafana-server start
 	```
 	  Build docker image:
-	 `docker build -t grafana/grafana:5.2.2 -f Dockerfile.grafana .`
+	 `docker build -t grafana/grafana:5.2.3 -f Dockerfile.grafana .`
 	 
 #### 1.5) Build Hyperkube image 
   ```shell
@@ -189,33 +188,11 @@ export PATH=$PATH:$GOPATH/bin
   docker tag k8s.gcr.io/hyperkube-s390x:v1.10.5 quay.io/coreos/hyperkube:v1.7.6_coreos.0
   ```
   
-#### 1.6) Modify Dockerfiles to use s390x base image:
-  ```bash
-  cd $GOPATH/src/istio.io/istio
+#### 1.6) Build ubuntu:xenial image 
+  ```shell
+  docker pull s390x/ubuntu:16.04
+  docker tag s390x/ubuntu:16.04 ubuntu:xenial
   ```
-  
-Dockerfiles to Modify:
-  ```bash
-     addons/servicegraph/docker/Dockerfile.servicegraph_debug
-     docker/Dockerfile.xenial_debug
-     mixer/docker/Dockerfile.mixer_debug
-     pilot/docker/Dockerfile.proxy_init
-     security/docker/Dockerfile.node-agent-test
-     security/docker/Dockerfile.citadel-test
-  ```
-
-  * On Ubuntu 16.04
-  ```diff
-  -FROM ubuntu:xenial
-  +FROM s390x/ubuntu:16.04
-  ```
- 
-  * On RHEL, SLES and Ubuntu 18.04
-  ```diff
-  -FROM ubuntu:xenial
-  +FROM s390x/ubuntu:18.04
-  ```
-
  
 #### 1.7) Build istionightly/base_debug image
  
@@ -232,7 +209,6 @@ Dockerfiles to Modify:
   
  After execution of above steps, below images will be created:  
 * istio/galley
-* istio/grafana
 * istio/node-agent-test
 * istio/node-agent
 * istio/citadel-test
@@ -249,8 +225,8 @@ Dockerfiles to Modify:
 * istio/proxy_debug
 * istio/pilot
 * istionightly/base_debug:latest                                  
-* grafana/grafana:5.2.2                                   
-* prom/prometheus:latest                                  
+* grafana/grafana:5.2.3                                
+* prom/prometheus:latest                        
 * prom/prometheus:v2.3.1                                                                  
 * statsd-exporter:HEAD                                    
 * prom/statsd-exporter:latest                                  
@@ -263,7 +239,7 @@ Dockerfiles to Modify:
 
 #### 2.1) Setup local kubernetes cluster
 _**Note:** Perform below steps as `root` user_
-* You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using Kubeadm v1.11.0.
+* You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using Kubeadm v1.11.6.
 * Start kubernetes cluster using `kubeadm init --pod-network-cidr=10.244.0.0/16`
 
 #### 2.2) Istio integration with Kubernetes
@@ -280,18 +256,19 @@ _**Note:** Perform below steps as `root` user_
   * You should get output in following form
   
   ```bash
-	NAME                                        READY     STATUS      RESTARTS   AGE
-	istio-citadel-7ddb54dfbc-q7bhx              1/1       Running     0          3d
-	istio-cleanup-secrets-qk5mq                 0/1       Completed   0          3d
-	istio-egressgateway-76f784dd5c-frlzw        1/1       Running     0          3d
-	istio-galley-55566b4f94-r8vsd               1/1       Running     0          3d
-	istio-ingressgateway-7869d4b548-bl5s4       1/1       Running     0          3d
-	istio-pilot-df54f4986-9674s                 2/2       Running     0          3d
-	istio-policy-6779c65444-gmc5j               2/2       Running     0          3d
-	istio-sidecar-injector-9469b45f7-2548c      1/1       Running     0          3d
-	istio-statsd-prom-bridge-55965ff9c8-qbfgk   1/1       Running     0          3d
-	istio-telemetry-5df95c6d57-fwnhm            2/2       Running     0          3d
-	prometheus-7456f56c96-5rqdk                 1/1       Running     0          3d
+	    NAME                                      READY     STATUS      RESTARTS   AGE
+       istio-citadel-69fd69b56c-dl24f            1/1       Running     0          2d
+       istio-cleanup-secrets-vfcmz               0/1       Completed   0          2d
+       istio-egressgateway-678bb7c9cd-2xrtg      1/1       Running     0          2d
+       istio-galley-86c66dbc88-8qqdt             1/1       Running     0          2d
+       istio-ingressgateway-b79f794c9-d9c8f      1/1       Running     0          2d
+       istio-pilot-6b4f648fbf-sppdf              2/2       Running     0          2d
+       istio-policy-77984b446c-2pl4s             2/2       Running     0          2d
+       istio-security-post-install-k4bv2         0/1       Completed   0          2d
+       istio-sidecar-injector-85f8cd9cbd-q5nbk   1/1       Running     0          2d
+       istio-telemetry-857f6ffb78-92cgf          2/2       Running     0          2d
+       prometheus-76db5fddd5-nkj6c               1/1       Running     0          2d
+
   ```    
 
   ### 3. Usage samples
@@ -299,4 +276,4 @@ _**Note:** Perform below steps as `root` user_
 The demos of the simple usage of Istio with Kubernetes can be found at
 * [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress/)
 
-Istio Ingress demo has been verified on s390x with Kubernetes v1.11.0 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.
+Istio Ingress demo has been verified on s390x with Kubernetes v1.11.6 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.
