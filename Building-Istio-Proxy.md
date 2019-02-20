@@ -1,8 +1,8 @@
 # Building Istio Proxy
 
-The DRAFT instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.0.2 on Linux on IBM Z for following distributions:
+The DRAFT instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.0.5 on Linux on IBM Z for following distributions:
 
-* RHEL (7.3, 7.4, 7.5)    
+* RHEL (7.4, 7.5, 7.6)    
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -13,7 +13,7 @@ _**General Notes:**_
 
 ## Step 1: Install dependencies  
 
-* RHEL (7.3, 7.4, 7.5)  
+* RHEL (7.4, 7.5, 7.6)  
     ```
     sudo yum install -y git tar java-1.8.0-openjdk java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel bzip2 make
 	```
@@ -67,9 +67,9 @@ _**General Notes:**_
 * Ubuntu 16.04  
 	```
 	sudo apt-get update
-	sudo apt-get install -y git tar openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0  
+	sudo apt-get install -y git tar openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0 
 	```  
-	
+        
     * Build GCC 6.3.0:  
       ```bash
       cd /<source_root>/
@@ -90,6 +90,7 @@ _**General Notes:**_
       sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /usr/lib/s390x-linux-gnu/libstdc++.so.6
       export LD_LIBRARY_PATH='/opt/gcc/$LIB'
       ```	
+
 	
 * Ubuntu 18.04  
 	```
@@ -101,12 +102,12 @@ _**General Notes:**_
 	sudo ln -sf /usr/bin/gcc /usr/bin/cc		
 	```
 		
-* Install Go - v1.10.2 
+* Install Go - v1.10.5
   
     ```  
     cd /<source_root>/
-    wget https://storage.googleapis.com/golang/go1.10.2.linux-s390x.tar.gz
-    tar -xzf go1.10.2.linux-s390x.tar.gz
+    wget https://storage.googleapis.com/golang/go1.10.5.linux-s390x.tar.gz
+    tar -xzf go1.10.5.linux-s390x.tar.gz
     export PATH=/<source_root>/go/bin:$PATH
     export GOROOT=/<source_root>/go
     go version
@@ -151,7 +152,9 @@ _**General Notes:**_
     git clone git://github.com/ninja-build/ninja.git && cd ninja
     git checkout v1.8.2
     ./configure.py --bootstrap
-    export PATH=$PATH:/<source_root>/ninja/
+    export PATH=/usr/local/bin:$PATH                                # for RHEL only
+	sudo ln -sf /<source_root>/ninja/ninja /usr/local/bin/ninja     # for RHEL only
+    sudo ln -sf /<source_root>/ninja/ninja /usr/bin/ninja           # for SLES 12 SP3 only
     ninja --version       
    ```
   
@@ -283,12 +286,12 @@ _**General Notes:**_
    ```	    
 	
 ## Step 3: Building Istio-proxy	
-#### 3.1) Download source code of Istio Proxy version 1.0.2  
+#### 3.1) Download source code of Istio Proxy version 1.0.5
 
    ```bash
     cd /<source_root>/
     git clone https://github.com/istio/proxy.git
-    cd proxy && git checkout 1.0.2  
+    cd proxy && git checkout 1.0.5
    ```
 
 * Edit file `/<source_root>/proxy/WORKSPACE`:
@@ -450,6 +453,69 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
            CC=clang-5.0 CXX=clang++-5.0 bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) --config=clang-asan //...
    ```
 
+* Edit file `/<source_root>/proxy/src/istio/mixerclient/referenced.cc` to fix test //src/istio/mixerclient:referenced_test:
+   ```diff
+   @@ -220,28 +220,53 @@ void Referenced::CalculateSignature(const Attributes &attributes,
+            hasher.Update(value.bytes_value());
+           break;
+          case Attributes_AttributeValue::kInt64Value: {
+   +       #if __BYTE_ORDER == __LITTLE_ENDIAN
+            auto data = value.int64_value();
+   -        hasher.Update(&data, sizeof(data));
+   +       #elif __BYTE_ORDER == __BIG_ENDIAN
+   +        auto data = le64toh(value.int64_value());
+   +       #endif
+   +       hasher.Update(&data, sizeof(data));
+          } break;
+          case Attributes_AttributeValue::kDoubleValue: {
+   +       #if __BYTE_ORDER == __LITTLE_ENDIAN
+            auto data = value.double_value();
+            hasher.Update(&data, sizeof(data));
+   +       #elif __BYTE_ORDER == __BIG_ENDIAN
+   +        auto data = value.double_value();
+   +        char val[sizeof(data)];
+   +        memcpy(val, &data, sizeof(data));
+   +        double result;
+   +        char *dest = (char *)&result;
+   +        for(int i=0; i<(int)sizeof(double); i++)
+   +        {
+   +                dest[i] = val[sizeof(double)-i-1];
+   +        }
+   +        hasher.Update(&result, sizeof(result));
+   +       #endif
+          } break;
+          case Attributes_AttributeValue::kBoolValue: {
+            auto data = value.bool_value();
+           hasher.Update(&data, sizeof(data));
+          } break;
+         case Attributes_AttributeValue::kTimestampValue: {
+   +        #if __BYTE_ORDER == __LITTLE_ENDIAN
+            auto seconds = value.timestamp_value().seconds();
+   -        auto nanos = value.timestamp_value().nanos();
+   -        hasher.Update(&seconds, sizeof(seconds));
+   +       #elif __BYTE_ORDER == __BIG_ENDIAN
+   +        auto seconds = le64toh(value.timestamp_value().seconds());
+   +       #endif
+   +       auto nanos = value.timestamp_value().nanos();
+   +       hasher.Update(&seconds, sizeof(seconds));
+            hasher.Update(kDelimiter, kDelimiterLength);
+            hasher.Update(&nanos, sizeof(nanos));
+         } break;
+          case Attributes_AttributeValue::kDurationValue: {
+   +        #if __BYTE_ORDER == __LITTLE_ENDIAN
+            auto seconds = value.duration_value().seconds();
+   -        auto nanos = value.duration_value().nanos();
+   -        hasher.Update(&seconds, sizeof(seconds));
+   +       #elif __BYTE_ORDER == __BIG_ENDIAN
+   +        auto seconds = le64toh(value.duration_value().seconds());
+   +       #endif
+   +       auto nanos = value.duration_value().nanos();
+   +       hasher.Update(&seconds, sizeof(seconds));
+            hasher.Update(kDelimiter, kDelimiterLength);
+           hasher.Update(&nanos, sizeof(nanos));
+          } break;
+   ```
+
 * Run the test suite
    ```bash
    cd /<source_root>/proxy
@@ -461,7 +527,6 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
    //src/envoy/http/authn:authenticator_base_test  
    //src/envoy/http/authn:authn_utils_test 
    //src/envoy/http/authn:http_filter_integration_test
-   //src/istio/mixerclient:referenced_test  
    ```  
    
 ## References:
