@@ -2,7 +2,7 @@
 
 Below versions of Protobuf are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.3, 7.4, 7.5) has `2.5.0`
+*    RHEL (7.4, 7.5, 7.6) has `2.5.0`
 *    SLES 12 SP3 has `2.6.1`
 *    SLES 15 has `3.5.0`
 *    Ubuntu 16.04 has `2.6.1`
@@ -10,7 +10,7 @@ Below versions of Protobuf are available in respective distributions at the time
 
 The instructions provided below specify the steps to build Google Protobuf v3.6.1 on Linux on IBM Z for
 
-* RHEL (6.10, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -43,7 +43,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
   sudo yum install tar wget gcc-c++ make git bzip2 curl unzip zlib zlib-devel bison binutils-devel autoconf automake libtool
   ```
 
-  * RHEL (7.3, 7.4, 7.5)
+  * RHEL (7.4, 7.5, 7.6)
   ```shell
   sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
   ```
