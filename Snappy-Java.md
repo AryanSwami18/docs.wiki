@@ -2,7 +2,7 @@
 
 Below versions of Snappy-Java are available in respective distributions at the time of this recipe creation:
 
-*    RHEL (6.10, 7.3, 7.4, 7.5) have `1.1.0`
+*    RHEL (6.10, 7.4, 7.5, 7.6) have `1.1.0`
 *    SLES 12 SP3 has `1.1.3-1.2`
 *    SLES 15 has `1.1.3-1.24`   
 *    Ubuntu 16.04 has `1.1.2.1-2`
@@ -14,7 +14,7 @@ If you are running a Java application on Linux on z Systems that already bundles
 
 The instructions provided below specify the steps to build Snappy Java 1.1.7 on Linux on IBM Z for following distributions:
 
- * RHEL (6.10, 7.3, 7.4, 7.5)
+ * RHEL (6.10, 7.4, 7.5, 7.6)
  * SLES (12 SP3, 15) 
  * Ubuntu (16.04, 18.04)
 
@@ -28,31 +28,31 @@ _**General Notes:**_
 
 #### 1.1) Install the prerequisites:
 
-  * RHEL (6.10, 7.3, 7.4, 7.5)
-  ```bash
+  * RHEL (6.10, 7.4, 7.5, 7.6)
+  ```
   sudo yum install -y  automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static git wget tar make patch curl java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x
   ```
 
   * SLES 12 SP3
-  ```bash
+  ```
   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch which curl net-tools
   ```
    Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
    
   * SLES 15
-  ```bash
+  ```
   sudo zypper install -y automake autoconf libtool pkg-config gcc-c++ git-core wget tar make patch which curl net-tools cmake
-  sudo zypper install java-1_8_0-ibm-devel
+  sudo zypper install -y java-1_8_0-ibm-devel
   ```
 
   * Ubuntu (16.04, 18.04)
-  ```bash    
+  ```    
   sudo apt-get update
   sudo apt-get install -y openjdk-8-jdk automake autoconf libtool pkg-config git wget tar make patch cmake curl
   ```
 
   * Install Cmake 3.1.0 (RHEL & SLES 12 SP3)
-  ```bash
+  ```
   cd /<source_root>/
   wget http://www.cmake.org/files/v3.1/cmake-3.1.0.tar.gz
   gzip -d cmake-3.1.0.tar.gz
@@ -67,7 +67,7 @@ _**General Notes:**_
    
 #### 1.2) Check out the Snappy-Java source code:
     
-   ```bash
+   ```
     cd /<source_root>/ 
     git clone https://github.com/xerial/snappy-java.git
     cd snappy-java
@@ -76,7 +76,7 @@ _**General Notes:**_
 
 #### 1.3) Set the JAVA_HOME environment variable
         
-   ```bash
+   ```
    export JAVA_HOME=/<path where IBM Java SDK is installed>/   # RHEL / SLES 12 SP3
    export JAVA_HOME=/usr/lib64/jvm/java-1_8_0-ibm-1.8.0        # SLES 15
    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x          # Ubuntu
@@ -84,7 +84,7 @@ _**General Notes:**_
    ```     
 
 #### 1.4) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
-   ```bash
+   ```
    make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=1.1.7 GIT_REPO_URL=https://github.com/google/snappy.git 
    ``` 
 
@@ -98,19 +98,19 @@ In such case you will need to set additional parameter using
 `export JDK_HOME=/<path where IBM Java SDK is installed>/`
 
 #### 1.5) Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
-   ```bash
+   ```
     ldd target/snappy-1.1.7-Linux-s390x/libsnappyjava.so
    ```
    * Check dynamic library links as a results of above ldd command 
 
-        ```bash
+        ```
         libm.so.6 => /lib64/libm.so.6 
         libc.so.6 => /lib64/libc.so.6 
         /lib/ld64.so.1 
         ```
-    * In case of RHEL 6.10 another two libraries will be linked  
+   * In case of RHEL 6.10 another two libraries will be linked  
 
-        ```bash
+        ```
         libstdc++.so.6 => /usr/lib64/libstdc++.so.6 
         libgcc_s.so.1 => /lib64/libgcc_s.so.1 
         ```        
@@ -123,7 +123,7 @@ In such case you will need to set additional parameter using
 
    Create Test.java in target folder, compile and run Test.java as shown below :
 
-   ```bash
+   ```
         import org.xerial.snappy.*;
         public class Test {
             public static void main(String[] args) {
@@ -148,5 +148,4 @@ In such case you will need to set additional parameter using
    Following ouput should be observed:
 
    ```Hello snappy-java! Snappy-java is a JNI-based wrapper of Snappy, a fast compresser/decompresser.```
-    
     
