@@ -1,7 +1,7 @@
 ### Building Alfresco
 
 The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 5.2 on Linux on IBM Z for following distributions:  
-*	RHEL (6.10, 7.3, 7.4, 7.5)  
+*	RHEL (6.10, 7.4, 7.5, 7.6)  
 *	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04)  
 
@@ -85,7 +85,7 @@ _**General Notes:**_
 #### 6) Build and Install Alfresco (Skipping Test cases)
 		
 	cd /<source_root>/5.2.g/root/
-	mvn clean install -DskipTests -fn		
+	mvn clean install -DskipTests	
         
    On successful build following wars will be created on the below mentioned paths
 
