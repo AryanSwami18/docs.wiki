@@ -1,7 +1,7 @@
 ## Building Kube-Router
 
 The instructions provided below specify the steps to build [Kube-Router](https://github.com/cloudnativelabs/kube-router) version v0.2.0 on Linux on IBM Z for the following distributions:
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15) 
 *    Ubuntu (16.04, 18.04)
 
@@ -17,7 +17,7 @@ _**General Notes:**_
 
 ### 1.1) Install dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   ```
   sudo yum install vim git make
   ```
