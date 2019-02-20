@@ -30,9 +30,17 @@ _**General Notes:**_
 * SLES (12 SP3, 15)
 
   * With IBM-SDK
-    ```bash
-    sudo zypper install git wget tar java-1_8_0-ibm-devel patch which 
-	```
+		
+	* For SLES 12 SP3 :
+		```bash
+		sudo zypper install git wget tar patch which 
+		```
+		* To install IBM Java 8.0.5.25, download IBM Java 8.0.5.25 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+	
+	* For SLES 15 :
+		```bash
+		sudo zypper install git wget tar java-1_8_0-ibm-devel patch which 
+		```
 
   * With OpenJDK
     ```bash
