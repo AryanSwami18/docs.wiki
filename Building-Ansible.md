@@ -54,7 +54,7 @@ _**General Notes:**_
     sudo env PATH=$PATH python -m ensurepip
    ``` 
 		
-* RHEL (7.3, 7.4, 7.5) / SLES (12 SP3, 15)
+* RHEL (7.4, 7.5, 7.6) / SLES (12 SP3, 15)
 
    ```bash
     sudo easy_install pip
