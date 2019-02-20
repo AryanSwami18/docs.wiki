@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [cri](https://github.com/containerd/cri) (container runtime interface) version 1.0.5, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -13,7 +13,7 @@ _**General Notes:**_
 
 ### Step 1: Install the Dependencies
 
-   * RHEL (7.3, 7.4, 7.5)
+   * RHEL (7.4, 7.5, 7.6)
    ```sh  
      sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig glibc-static iptables libtool
      sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
@@ -142,7 +142,7 @@ _**General Notes:**_
    ```
    
    * Install Kubeadm, Kubelet and Kubectl
-	 * RHEL (7.3, 7.4, 7.5)
+	 * RHEL (7.4, 7.5, 7.6)
        * Download Kubernetes binary of version 1.11.2 from [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
      * SLES (12 SP3, 15)
        * Download Kubernetes binary of version 1.11.2 from [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
