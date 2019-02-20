@@ -9,7 +9,7 @@ Neo4j binaries are available and can be downloaded from [here](https://neo4j.com
 
 ##  Step 1: Install Java
 
-* RHEL (6.10, 7.3, 7.4, 7.5)
+* RHEL (6.10, 7.4, 7.5, 7.6)
 
    * With IBM SDK    
      ```shell
