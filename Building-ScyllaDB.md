@@ -197,6 +197,9 @@ cd objdir
              --enable-threads=posix --with-system-zlib --disable-multilib
 make -j 8
 make install
+ln -sf /opt/gcc-7.2.0/bin/gcc /usr/bin/gcc
+ln -sf /opt/gcc-7.2.0/bin/g++ /usr/bin/g++
+ln -sf /opt/gcc-7.2.0/lib64/libstdc++.so.6 /usr/lib64/libstdc++.so.6 #(Only for RHEL)
 ```
 
 Once GCC 7.2 has been installed we need to set up our environment to use it. You may find it useful to put this into a script and use the `source` command to update your environment with it.
@@ -316,6 +319,7 @@ cd protobuf-3.3.0
 make -j 8
 make check
 make install
+ldconfig
 ```
 
 ## 2) Build ScyllaDB
