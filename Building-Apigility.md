@@ -1,6 +1,6 @@
 # **Building Apigility**
 
-The instructions provided below specify the steps to build Apigility v1.5.1 on Linux on IBM Z  for
+The instructions provided below specify the steps to build Apigility v1.5.2 on Linux on IBM Z  for
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15) 
@@ -94,7 +94,7 @@ _**General notes:**_
   cd /<source_root>/
   git clone https://github.com/zfcampus/zf-apigility-skeleton.git 
   cd zf-apigility-skeleton 
-  git checkout 1.5.1
+  git checkout 1.5.2
   ```
 
 #### 1.4) Install composer
