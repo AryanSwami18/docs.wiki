@@ -22,7 +22,7 @@ _**General Notes:**_
   
 * SLES (12 SP3, 15)
     ```shell
-    sudo zypper install docker tar gcc git wget make flex glibc-devel-static patch
+    sudo zypper install docker tar gcc git wget make flex glibc-devel-static patch bison
     ```
       
 * Ubuntu (16.04, 18.04)
@@ -53,6 +53,7 @@ cd libpcap-1.5.3
 ./configure
 make
 sudo make install
+sudo ln -s /usr/local/lib/libpcap.so /usr/lib64/libpcap.so.1
 ```
 
 * Edit file `$GOPATH/src/github.com/weaveworks/weave/Makefile`
