@@ -1,9 +1,9 @@
 
 # Building libc6-compat
 
-The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.19 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.21 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -14,7 +14,7 @@ _**General Notes:**_
 
 ## Step 1: Install the Dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 
         sudo yum install -y gcc gcc-c++ make wget tar      
 
@@ -32,8 +32,8 @@ _**General Notes:**_
 * Download source code
   ```
   cd /<source_root>/
-  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.1.19.tar.gz
-  tar -xvf musl-1.1.19.tar.gz
+  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.1.21.tar.gz
+  tar -xvf musl-1.1.21.tar.gz
   ```
 * Build and install gcc 6.3.0 (Only for Ubuntu 16.04, 18.04)
   * Get gcc source code  
@@ -75,7 +75,7 @@ _**General Notes:**_
 
 * Build and Install libc6-compat
   ```
-  cd /<source_root>/musl-1.1.19
+  cd /<source_root>/musl-1.1.21
   ./configure 
   make 
   sudo make install
