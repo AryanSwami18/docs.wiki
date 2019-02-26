@@ -1,6 +1,6 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.9.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Joomla version 3.9.3 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
@@ -13,22 +13,43 @@ _**General Notes:**_
 #### 1.1) Install dependencies
 * RHEL 6.10
   ```
-  sudo yum install httpd mysql mysql-server wget libjpeg-devel libpng-devel unzip tar gcc gcc-c++ make cmake httpd-devel libxml2 libxml2-devel patch
+  sudo yum install wget httpd httpd-devel mysql mysql-server wget libjpeg-devel libpng-devel unzip tar gcc gcc-c++ make cmake libxml2 libxml2-devel patch
   ```
-
-* RHEL (7.3, 7.4, 7.5)
+  	 * Build and install libmcrypt
+	  	```
+		cd /<source_root>/
+  		wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz                        
+  		tar -xvzf libmcrypt-2.5.8.tar.gz
+  		cd libmcrypt-2.5.8
+  		./configure
+  		make
+  		sudo make install
+		```
+		
+	* Build and install PHP
+	   ```
+	   cd /<source_root>/
+  	   wget http://www.php.net/distributions/php-5.6.8.tar.gz 
+  	   tar xvzf php-5.6.8.tar.gz
+  	   ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/sbin/apxs
+	   make
+  	   sudo make install
+  	   export PATH=/usr/local/php/bin/:$PATH
+	   ```
+	
+* RHEL (7.4, 7.5, 7.6)
   ```
-  sudo yum install wget httpd httpd-devel.s390x mariadb mariadb-server unzip tar make libxml2 libxml2-devel libpng libpng-devel gcc-c++ patch
+  sudo yum install wget httpd httpd-devel php php-devel php-mysql mariadb mariadb-server unzip tar make libxml2 libxml2-devel libpng libpng-devel gcc-c++ patch
   ```
 
 * SLES 12 SP3
   ```
-  sudo zypper install apache2 apache2-devel tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools patch
+  sudo zypper install apache2 apache2-devel php7 php7-devel php7-mcrypt php7-mysql tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools patch
   ```
   
 * SLES 15
   ```
-  sudo zypper install apache2 apache2-devel tar wget mariadb gcc gcc-c++ libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel wget libpng16-compat-devel unzip net-tools patch
+  sudo zypper install apache2 apache2-devel php7 php7-devel php7-mysql tar wget mariadb gcc gcc-c++ libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel wget libpng16-compat-devel unzip net-tools patch
   ```
   
 * Ubuntu 16.04
@@ -42,71 +63,22 @@ _**General Notes:**_
   sudo apt-get update
   sudo apt-get install mysql-server wget apache2 php7.2 php7.2-mysql libapache2-mod-php7.2 libapache2-mod-perl2  php7.2-cli php7.2-common php7.2-curl php7.2-dev unzip curl patch
   ```  
-  
-#### 1.2) Build and Install libmcrypt   (For RHEL, SLES)
+
+#### 1.2) Make Changes in the configuration files
   ```bash
   cd /<source_root>/
-  wget http://sourceforge.net/projects/mcrypt/files/Libmcrypt/2.5.8/libmcrypt-2.5.8.tar.gz                        
-  tar -xvzf libmcrypt-2.5.8.tar.gz
-  cd libmcrypt-2.5.8
-  ./configure
-  make
-  sudo make install
-  ```
-
-#### 1.3) Build and Install PHP (For RHEL and SLES)
-
-* Download PHP source code
-  ```bash
-  cd /<source_root>/
-  wget http://www.php.net/distributions/php-5.6.8.tar.gz 
-  tar xvzf php-5.6.8.tar.gz
-  ```
-
-* Configure the source
-  * RHEL 6.10
-    ```bash
-    cd /<source_root>/php-5.6.8
-    ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/sbin/apxs
-    ```
-
-  * RHEL (7.4, 7.5, 7.6)
-    ```bash
-    cd /<source_root>/php-5.6.8
-    ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/bin/apxs
-    ```
-
-  * SLES 
-    ```bash
-    cd /<source_root>/php-5.6.8
-    ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs2 --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib  --with-mcrypt 
-    ```
-
-* Build PHP
-  ```bash
-  cd /<source_root>/php-5.6.8
-  make  
-  sudo make install
-  export PATH=/usr/local/php/bin/:$PATH       
-  sudo ln -s -f /usr/local/php/bin/phar.phar /usr/local/php/bin/phar   # RHEL (7.4, 7.5, 7.6)
-  ```
-
-#### 1.4) Make Changes in the configuration files
-  ```bash
-  cd /<source_root>
   ```
 * RHEL 6.10
 
   * Create a patch file `patch_rhel6.diff` with the following contents: 
-
      ```diff
 	@@ -1008,3 +1008,7 @@
-	 #    ErrorLog logs/dummy-host.example.com-error_log
-	 #    CustomLog logs/dummy-host.example.com-access_log common
-	 #</VirtualHost>
+	  #    ErrorLog logs/dummy-host.example.com-error_log
+	  #    CustomLog logs/dummy-host.example.com-access_log common
+	  #</VirtualHost>
 	+AddType application/x-httpd-php .php
 	+<Directory />
-	+ DirectoryIndex index.php 
+	+ DirectoryIndex index.php
 	+</Directory>
     ```
 
@@ -117,15 +89,14 @@ _**General Notes:**_
 * RHEL (7.4, 7.5, 7.6)
 
   * Create a patch file `patch_rhel7.diff` with the following contents: 
-
      ```diff
 	@@ -352,3 +352,7 @@
-	 #
- 	# Load config files in the "/etc/httpd/conf.d" directory, if any.
-	 IncludeOptional conf.d/*.conf
+	  #
+	  # Load config files in the "/etc/httpd/conf.d" directory, if any.
+	  IncludeOptional conf.d/*.conf
 	+AddType application/x-httpd-php .php
 	+<Directory />
-	+ DirectoryIndex index.php 
+	+ DirectoryIndex index.php
 	+</Directory>
     ```
 
@@ -137,7 +108,6 @@ _**General Notes:**_
 * SLES (12 SP3, 15)
 
   * Create a patch file `patch_sles.diff` with the following contents:
-
     ```diff
 	@@ -226,3 +226,8 @@
 	 #       putting its name into APACHE_CONF_INCLUDE_FILES in 
@@ -147,7 +117,7 @@ _**General Notes:**_
 	+<Directory />
 	+ DirectoryIndex index.php 
 	+</Directory>
-	+LoadModule php5_module /usr/lib64/apache2/libphp5.so
+	+LoadModule php7_module /usr/lib64/apache2/mod_php7.so
     ```
        Apply patch using command mentioned below:
        ```
@@ -157,7 +127,6 @@ _**General Notes:**_
 * Ubuntu 16.04
 
   * Create a patch file `patch_ub16.diff` with the following contents:
-
     ```diff
 	@@ -219,3 +219,8 @@
 	 IncludeOptional sites-enabled/*.conf
@@ -177,7 +146,6 @@ _**General Notes:**_
 * Ubuntu 18.04
 
   * Create a patch file `patch_ub18.diff ` with the following contents:
-
     ```diff
 	@@ -225,3 +225,8 @@
 	 IncludeOptional sites-enabled/*.conf
@@ -197,30 +165,19 @@ _**General Notes:**_
 
 #### 2.1) Download and install Joomla
 
-* RHEL and Ubuntu 
   ```bash
-  cd /var/www/html
+  cd /var/www/html		# For RHEL and Ubuntu
+  cd /srv/www/htdocs		# For SLES
   sudo mkdir Joomla
   cd Joomla  
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.9.1/Joomla_3.9.1-Stable-Full_Package.zip
-  sudo unzip Joomla_3.9.1-Stable-Full_Package.zip 
-  sudo chmod a+w /var/www/html/Joomla/
-  ```
-
-* SLES 
-  ```bash	
-  cd /srv/www/htdocs
-  sudo mkdir Joomla
-  cd Joomla
-  sudo wget -O Joomla_3.9.1-Stable-Full_Package.zip
-  https://github.com/joomla/joomla-cms/releases/download/3.9.1/Joomla_3.9.1-Stable-Full_Package.zip
-  sudo unzip Joomla_3.9.1-Stable-Full_Package.zip
-  sudo chmod a+w /srv/www/htdocs/Joomla/
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.9.3/Joomla_3.9.3-Stable-Full_Package.zip
+  sudo unzip Joomla_3.9.3-Stable-Full_Package.zip 
+  sudo chmod a+w .
   ```
 
 #### 2.2) Rename configuration.php-dist as configuration.php 
 ```bash
-sudo mv installation/configuration.php-dist installation/configuration.php 
+sudo mv installation/configuration.php-dist installation/configuration.php
 ```
 
 #### 2.3) Start Apache HTTP Server and MySQL Sever
@@ -250,10 +207,10 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   sudo /usr/sbin/apachectl -k start    # For Ubuntu
   ```
 
-#### 2.4) Access the Joomla 3.9.1
+#### 2.4) Access the Joomla 3.9.3
 Access the Joomla install file using a browser
   ```bash
-  http://<host-ip>:<port>/Joomla/installation/index.php        
+  http://<host-ip>:<port>/Joomla/installation/index.php
   ```
 
 _**Note:** If you get an error like "Forbidden You don't have permission to access / on this server" you may need to update the permissions of the parent directory where you installed Apache HTTP Server, for example `sudo chmod o+x <user parent directory>`_
@@ -270,9 +227,10 @@ Remove the ` /<source_root>/` directory to tidy up
 
 ```shell
 sudo rm -rf /<source_root>/
-sudo rm /<http_build_location>/Joomla_3.9.1-Stable-Full_Package.zip
+sudo rm /<http_build_location>/Joomla_3.9.3-Stable-Full_Package.zip
+sudo rm -rf /<http_build_location>/Joomla/installation/
 ```
  
 ## References:  
-http://php.net/manual/en/install.unix.apache2.php    
+https://php.net/manual/en/install.unix.apache2.php    
 https://docs.joomla.org/J3.x:Installing_Joomla#cite_note-PHPFileHandler-3
