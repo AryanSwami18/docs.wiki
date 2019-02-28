@@ -44,12 +44,12 @@ _**General Notes:**_
 
 * SLES 12 SP3
   ```
-  sudo zypper install apache2 apache2-devel php7 php7-devel php7-mcrypt php7-mysql tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools patch
+  sudo zypper install apache2 apache2-devel php7 php7-devel php7-mcrypt php7-mysql apache2-mod_php7 tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools patch
   ```
   
 * SLES 15
   ```
-  sudo zypper install apache2 apache2-devel php7 php7-devel php7-mysql tar wget mariadb gcc gcc-c++ libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel wget libpng16-compat-devel unzip net-tools patch
+  sudo zypper install apache2 apache2-devel php7 php7-devel php7-mysql apache2-mod_php7 tar wget mariadb gcc gcc-c++ libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel wget libpng16-compat-devel unzip net-tools patch
   ```
   
 * Ubuntu 16.04
@@ -114,6 +114,7 @@ _**General Notes:**_
 	 #       /etc/sysconfig/apache2 -- this will make system updates 
 	 #       easier :) 
 	+AddType application/x-httpd-php .php
+	+ServerName localhost
 	+<Directory />
 	+ DirectoryIndex index.php 
 	+</Directory>
