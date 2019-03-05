@@ -58,8 +58,8 @@ _**General Notes:**_
 		cd /<source_root>/
 	    Download the Java SDK 8 Installable package for Linux on z Systems 64-bit from [here](https://developer.ibm.com/javasdk/downloads/#tab_sdk8) and use the command below to install java  
 		
- 	    chmod +x ibm-java-s390x-sdk-8.0-5.26.bin 
-		sudo ./ibm-java-s390x-sdk-8.0-5.26.bin	
+ 	    chmod +x ibm-java-s390x-sdk-8.0-5.27.bin 
+		sudo ./ibm-java-s390x-sdk-8.0-5.27.bin	
 		export JAVA_HOME=<path_to_java_installation_directory>
 		export PATH=$JAVA_HOME/bin:$PATH  
 		
