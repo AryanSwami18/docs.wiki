@@ -10,7 +10,7 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * Ubuntu 18.04 has `10.6`
 
 
-The instructions provided below specify the steps to build PostgreSQL version 11.1 on Linux on IBM Z for
+The instructions provided below specify the steps to build PostgreSQL version 11.2 on Linux on IBM Z for
 * RHEL(6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
@@ -24,25 +24,29 @@ _**General Notes:**_
 ## Step 1: Building and installing PostgreSQL
 #### 1.1) Install dependencies
 
+  ```
+  export SOURCE_ROOT=/<source_root>/
+  ```  
+  
 * RHEL (6.10, 7.4, 7.5, 7.6)
-  ```bash
+  ```
   sudo yum install git wget build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex 
   ```
 
 * SLES (12 SP3, 15)
-  ```bash
+  ```
   sudo zypper install git gcc  gcc-c++ make readline-devel  zlib-devel bison flex
   ```
 
 * Ubuntu (16.04, 18.04)
-  ```bash
+  ```
   sudo apt-get update
   sudo apt-get install bison flex wget build-essential git gcc make zlib1g-dev libreadline-dev
   ```
 
 #### 1.2) Create postgres user, group and home directory
 
-  ```bash
+  ```
   sudo groupadd -r postgres
   sudo useradd -r -m -g postgres postgres
   sudo passwd postgres
@@ -52,20 +56,20 @@ _**General Notes:**_
 
 #### 1.3) Download PostgreSQL source code from github
 
-  ```bash
+  ```
   su postgres -s /bin/bash
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   git clone git://github.com/postgres/postgres.git
   cd postgres/
-  git checkout REL_11_1
+  git checkout REL_11_2
   ```
 
   _**Note:** Login as postgres user and download the source in postgres home directory._
 
 #### 1.4) Build and install PostgreSQL
 
-  ```bash
-  cd /<source_root>/postgres
+  ```
+  cd $SOURCE_ROOT/postgres
   ./configure
   make
   make check
@@ -75,21 +79,21 @@ _**General Notes:**_
 
 #### 1.5) Update the PATH variable
 
-  ```bash
+  ```
   export PATH=$PATH:/usr/local/pgsql/bin
   ``` 
 
 ## Step 2: Set up PostgreSQL server (Optional)
 #### 2.1) Create PostgreSQL data directory to store data and make postgres user as the owner
 
-  ```bash
+  ```
   sudo mkdir /usr/local/pgsql/data
   sudo chown postgres:postgres /usr/local/pgsql/data
   ```
 
 #### 2.2) Initialize PostgreSQL data directory as postgres user
 
-  ```bash
+  ```
   su postgres -s /bin/bash
   /usr/local/pgsql/bin/initdb -D /usr/local/pgsql/data/
   ```	
@@ -98,7 +102,7 @@ _**General Notes:**_
 
 #### 2.3) Start the PostgreSQL server
 
-  ```bash
+  ```
   /usr/local/pgsql/bin/postmaster -D /usr/local/pgsql/data
   ```
 
