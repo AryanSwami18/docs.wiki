@@ -3,7 +3,7 @@
 [Marathon](https://mesosphere.github.io/marathon) is a container orchestration platform for Mesos and DC/OS.
 
 The instructions provided below specify the steps to build Marathon version 1.7.50 on Linux on IBM Z for the following distributions:
-*	RHEL (7.3, 7.4, 7.5)
+*	RHEL (7.4, 7.5, 7.6)
 *	SLES (12 SP3, 15)
 *	Ubuntu (16.04, 18.04)
 
@@ -15,7 +15,7 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install package:
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 
   * With IBM-SDK
     ```bash
@@ -35,7 +35,7 @@ _**General Notes:**_
 		```bash
 		sudo zypper install git wget tar patch which 
 		```
-		* To install IBM Java 8.0.5.25, download IBM Java 8.0.5.25 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+		* To install IBM Java 8.0.5.30, download IBM Java 8.0.5.30 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
 	* For SLES 15 :
 		```bash
