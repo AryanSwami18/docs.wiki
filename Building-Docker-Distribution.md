@@ -5,7 +5,7 @@ Below versions of Docker Distribution are available in respective distributions 
 *    Ubuntu 18.04 has `2.6.2`
 *    Rhel (7.4, 7.5, 7.6) has `2.6.2`
 
-The instructions provided below specify the steps to build Docker Distribution version v2.7.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Docker Distribution version v2.7.1 on Linux on IBM Z for following distributions:
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
@@ -34,40 +34,46 @@ _**General Notes:**_
 *	Ubuntu (16.04, 18.04)
 
        ```bash
-            sudo apt-get install -y git make golang-1.10
-            export PATH=/usr/lib/go-1.10/bin:$PATH
+            sudo apt-get install -y git make
        ```   
 
-*	For RHEL and SLES : To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe.
+*   Install Go
 
-#### 1.2) Get the source (checkout v2.7.0 release)
+    Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. Ensure that step 1.2 is followed to install Go for everyone's use.
+
+#### 1.2) Get the source (checkout v2.7.1 release)
 *	Create a distribution directory and clone the source code there.
-			
-			mkdir -p /<source_root>/src/github.com/docker
-			cd /<source_root>/src/github.com/docker
-			git clone https://github.com/docker/distribution.git
-			cd /<source_root>/src/github.com/docker/distribution
-			git checkout v2.7.0
+       ```bash
+            export SOURCE_ROOT=/<source_root>/
+            cd $SOURCE_ROOT
+            mkdir -p $SOURCE_ROOT/src/github.com/docker
+            cd $SOURCE_ROOT/src/github.com/docker
+            git clone https://github.com/docker/distribution.git
+            cd $SOURCE_ROOT/src/github.com/docker/distribution
+			git checkout v2.7.1
+       ```
             
 #### 1.3) Set environment variable
 *	Set DISTRIBUTION_DIR environment variable. 
-
-			export DISTRIBUTION_DIR=/<source_root>/src/github.com/docker/distribution
+       ```bash
+            export DISTRIBUTION_DIR=$SOURCE_ROOT/src/github.com/docker/distribution
+       ```
 
 *	Set GOPATH environment variable.
-
-			export GOPATH=/<source_root>/
+       ```bash
+            export GOPATH=$SOURCE_ROOT
+       ```
             
 #### 1.4)  Build the Binaries
 *	Run the below command to build the distribution binaries.
-
+       ```bash
 			make clean binaries
-            
+       ```            
 ### Step 2: Testing
 
 *	Issue below command for running testcases.
 
-            make test
+			make test
             
 ### Step 3: Start the registry 
 
