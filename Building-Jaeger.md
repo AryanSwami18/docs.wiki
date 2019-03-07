@@ -1,6 +1,6 @@
 ## Building Jaeger
 
-The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.8.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.10.1 on Linux on IBM Z for the following distributions:
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
@@ -17,38 +17,40 @@ _**General Notes:**_
 * RHEL (7.4, 7.5, 7.6)
 
    ```shell
-    sudo yum install -y git make wget python tar gcc
+    sudo yum install -y git make wget python tar gcc which
    ```
-   
+
 * SLES (12 SP3, 15)
    ```shell
-    sudo zypper install -y git make wget python tar gcc 
+    sudo zypper install -y git make wget python tar gcc which
    ```
 
 * Ubuntu (16.04, 18.04)
    ```shell
-    sudo apt-get update 
-    sudo apt-get install -y git make wget python tar gcc
+    sudo apt-get update
+    sudo apt-get install -y git make wget python tar gcc which
    ```
 
-* Install Go 
+* Install Go
    ```
+	export SOURCE_ROOT=/<source_root>/
+	cd $SOURCE_ROOT
 	wget https://dl.google.com/go/go1.11.1.linux-s390x.tar.gz
 	chmod ugo+r go1.11.1.linux-s390x.tar.gz
 	sudo tar -C /usr/local -xzf go1.11.1.linux-s390x.tar.gz
 	export PATH=$PATH:/usr/local/go/bin
 	cd /usr/bin
-	sudo ln gcc s390x-linux-gnu-gcc   (Only for RHEL and SLES) 
-    
+	sudo ln gcc s390x-linux-gnu-gcc   (Only for RHEL and SLES)
+
 	```
 
 * Install nodejs
 
  ```shell
-    cd /<source_root>/
+    cd $SOURCE_ROOT
     wget https://nodejs.org/dist/v8.11.3/node-v8.11.3-linux-s390x.tar.gz
     tar -xvf node-v8.11.3-linux-s390x.tar.gz
-    export PATH=/<source_root>/node-v8.11.3-linux-s390x/bin:$PATH
+    export PATH=$SOURCE_ROOT/node-v8.11.3-linux-s390x/bin:$PATH
    ```
 
 * Install yarn
@@ -67,62 +69,62 @@ _**General Notes:**_
 
   * RHEL and SLES  
     Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
-  ```
-  export PATH=$PATH:/<source_root>/phantomjs/bin/
-  ```
+    ```
+    export PATH=$PATH:$SOURCE_ROOT/phantomjs/bin/
+    ```
 
-	
+
 #### 1.2) Set Environment variables
 
   ```shell
-      cd /<source_root>/
-      export GOPATH=/<source_root>/
+      cd $SOURCE_ROOT
+      export GOPATH=$SOURCE_ROOT
       export PATH=$GOPATH/bin:$PATH                     
   ```
- 
+
 ## Step 2: Download, build and configure
 
-#### 2.1) Clone Jaeger source:
-
- ```shell
-       cd /<source_root>/
-       mkdir -p $GOPATH/src/github.com/jaegertracing
-       cd $GOPATH/src/github.com/jaegertracing
-       git clone https://github.com/jaegertracing/jaeger.git
-       cd jaeger/
-       git checkout v1.8.2
-
- ```
-#### 2.2) Install glide and get Jaeger modules:
- ```shell
-       make install-glide
-       git submodule update --init --recursive
+#### 2.1) Clone Jaeger source and get Jaeger modules:
+```shell
+    cd $SOURCE_ROOT
+    mkdir -p $GOPATH/src/github.com/jaegertracing
+    cd $GOPATH/src/github.com/jaegertracing
+    git clone https://github.com/jaegertracing/jaeger.git
+    cd jaeger/
+    git checkout v1.10.1
+    git submodule update --init --recursive
  ```
 
-#### 2.3) Build and Install Jaeger
-   
-   ```shell 
-         glide install
+#### 2.2) Install build tools
+
+   ```shell
+       go get -d -u github.com/golang/dep
+       cd $GOPATH/src/github.com/golang/dep
+       DEP_LATEST=$(git describe --abbrev=0 --tags)
+       git checkout $DEP_LATEST
+       go install -ldflags="-X main.version=$DEP_LATEST" ./cmd/dep
+       cd $GOPATH/src/github.com/jaegertracing/jaeger/
+       make install-ci     # run dep ensure, install build tools
    ```
-   
-#### 2.4) Build Jaeger Components
-   
-   ```shell 
+
+#### 2.3) Build Jaeger
+
+   ```shell
          make build-all-in-one-linux
    ```
 ## Step 3: Testing (Optional)
 
 #### 3.1) Make changes to the Makefile
   ```diff
-@@ -29,7 +29,7 @@ ALL_SRC := $(shell find . -name "*.go" | \
- # ALL_PKGS is used with 'go cover'
- ALL_PKGS := $(shell go list $(sort $(dir $(ALL_SRC))))
+  @@ -22,7 +22,7 @@ ALL_SRC := $(shell find . -name '*.go' \
+   # ALL_PKGS is used with 'go cover' and 'golint'
+   ALL_PKGS := $(shell go list $(sort $(dir $(ALL_SRC))))
 
--RACE=-race
-+RACE=
- GOTEST=go test -v $(RACE)
- GOLINT=golint
- GOVET=go vet
+  -RACE=-race
+  +RACE=
+   GOTEST=go test -v $(RACE)
+   GOLINT=golint
+   GOVET=go vet
    ```
 #### 3.2) Run Tests
  ```shell                
@@ -130,7 +132,7 @@ _**General Notes:**_
  ```
 ## Step 4: Verification
 
-#### 4.1) Run Jaeger 
+#### 4.1) Run Jaeger
  ```shell  
        cd $GOPATH/src/github.com/jaegertracing/jaeger             
        go run -tags ui ./cmd/all-in-one/main.go &
@@ -150,4 +152,4 @@ _**General Notes:**_
 
 ## References  
 https://github.com/jaegertracing/jaeger/blob/master/CONTRIBUTING.md  
-https://www.jaegertracing.io/docs/getting-started/  
+https://www.jaegertracing.io/docs/getting-started/
