@@ -9,7 +9,7 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    Ubuntu 16.04 has `2.3.1`
 *    Ubuntu 18.04 has `2.5.1`
 
-The instructions provided below specify the steps to build Ruby version 2.6.0 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build Ruby version 2.6.1 on Linux on IBM Z following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
@@ -38,70 +38,73 @@ bash build_ruby.sh   [Provide -t option for executing build with tests]
 If the build completes successfully, go to STEP 7. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ### 2.   Install dependencies
+  ```
+  export SOURCE_ROOT=/<source_root>/
+  ```  
 
 * RHEL 6.10
     
-  ```sh
+  ```
   sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar bzip2 svn
   ```
 
 
 * RHEL (7.4, 7.5, 7.6)
     
-  ```sh
+  ```
   sudo yum install bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
   ```
 
 * SLES 12 SP3
     
-  ```sh
+  ```
   sudo zypper install bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
   ```  
 
 * SLES 15
 
-  ```sh
+  ```
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
   ```  
   
 * Ubuntu (16.04, 18.04)
 
-  ```sh
+  ```
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
   ``` 
  
 
 	
-### 3. Download Ruby 2.6.0 source code 
+### 3. Download Ruby 2.6.1 source code 
 
- ```sh
- cd /<source_root>/
- wget http://cache.ruby-lang.org/pub/ruby/2.6/ruby-2.6.0.tar.gz
- tar zxf ruby-2.6.0.tar.gz
- cd ruby-2.6.0
+ ```
+ cd $SOURCE_ROOT
+ wget http://cache.ruby-lang.org/pub/ruby/2.6/ruby-2.6.1.tar.gz
+ tar zxf ruby-2.6.1.tar.gz
+ cd ruby-2.6.1
  ```
 
-### 4. Configure and build Ruby 2.6.0
- ```sh
+### 4. Configure and build Ruby 2.6.1
+ ```
  ./configure
  make
  ```
 
-### 5. Install Ruby 2.6.0
- ```sh
+### 5. Install Ruby 2.6.1
+ ```
  sudo -E make install
  ```
    _**Note:** Add `/usr/local/bin` to PATH environment variable if not already present_
 
 ### 6. Test the results (optional) 
- ```sh
+ ```
  make test
  ```
    _**Note:** The tests should not report any failures_
 
 
-### 7. Verify Ruby 2.6.0
- ```sh
+### 7. Verify Ruby 2.6.1
+ ```
  ruby -v
  gem env
  ```
@@ -112,4 +115,4 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 https://github.com/ruby/ruby  
 http://www.ruby-lang.org  
 http://www.ruby-lang.org/en/downloads  
-http://en.wikipedia.org/wikiRubyGems  
+http://en.wikipedia.org/wikiRubyGems
