@@ -16,7 +16,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 1. Install Java 
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   ```
   sudo yum install java-1.8.0-openjdk-devel
   ```
@@ -34,18 +34,18 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 2. Set JAVA_HOME
 
-* RHEL (7.3, 7.4, 7.5)
-  ```
+* RHEL (7.4, 7.5, 7.6)
+  ```bash
   export JAVA_HOME=/usr/lib/jvm/java
   ```
   
 * SLES (12 SP3, 15)
-  ```
+  ```bash
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
 
 * Ubuntu (16.04, 18.04)
-  ```
+  ```bash
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
 
@@ -53,8 +53,10 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 To start the process, extract binary tar to `/<source_root>/` and follow steps given below 
 
-```
-cd /<source_root>/<apache-activemq_binary_folder>/bin
+```bash
+export SOURCE_ROOT=/<source_root>/
+export PATH=$JAVA_HOME/bin:$PATH
+cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 ./activemq console 	# Run ActiveMQ as a foreground process
 ./activemq start	# Run ActiveMQ as a daemon process 	
 ```
@@ -74,22 +76,22 @@ cd /<source_root>/<apache-activemq_binary_folder>/bin
   
 * Logfile and console output 
 	* If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:  
-	(see stdout output or ` /<source_root>/apache-activemq_binary_folder/data/activemq.log`)	
+	(see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)	
     ```
-    2018-09-14 15:44:03,764 | INFO  | Apache ActiveMQ (localhost, ID:csz25040.canlab.ibm.com-35478-1536954243024-0:1) started | org.apache.activemq.broker.BrokerService | main
+    2019-02-28 09:22:05,708 | INFO  | Apache ActiveMQ (localhost, ID:7926fe504f9a-37717-1551345724392-0:1) started | org.apache.activemq.broker.BrokerService | main
     ```
 * Listen port
-	* ActiveMQ's default port is 61616. From another window, run netstate and search for port 616161. 
+	* ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616. 
 	```
 	netstat -nl | grep 61616
 	```    
    
-* Get more ApacheMQ status
+* Get more ActiveMQ status
     ```
     ./activemq bstat
     ```
   
-* Stopping ApacheMQ
+* Stopping ActiveMQ
     ```
     ./activemq stop
     ```
