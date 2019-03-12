@@ -58,7 +58,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 * Install Go
 
-  Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. Ensure that step 1.2 is followed to install Go for everyone's use.
+  Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
 
 ### Step 3: Build Grafana backend
 ```bash
