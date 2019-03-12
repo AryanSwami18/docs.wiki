@@ -1,120 +1,123 @@
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.5.1 on Linux on IBM Z for following distributions:
+## Building the Ruby Driver for MongoDB
+
+Below versions of Ruby Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
+
+* Ubuntu 16.04 has `1.10.0-1`
+* Ubuntu 18.04 has `2.5.1-1`
+
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.7.1 on Linux on IBM Z for following distributions:
 
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
-
 _**General Notes:**_ 	
 * _When following the steps below please use a standard permission user unless otherwise specified._  
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_  
-* _For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required_
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_ 
 
 
-1. Install the build dependencies 
+## Step 1 : Building and Installing MongoDB Ruby Driver
 
-    * RHEL (6.10, 7.4, 7.5, 7.6)
+#### 1.1) Install the build dependencies 
+ ```
+  export SOURCE_ROOT=/<source_root>/
+  ```   
+* RHEL 6.10
+   ```
+   sudo yum install make gcc
+   ```
+   * MongoDB Ruby driver requires Ruby version >= 1.9.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+
+* RHEL (7.4, 7.5, 7.6)
+  ```
+  sudo yum install make gcc ruby ruby-devel
+  ```
+      
+* SLES (12 SP3, 15) 
+  ```
+  sudo zypper install make gcc ruby ruby-devel
+  ```
+
+* Ubuntu (16.04, 18.04) 
+  ```
+  sudo apt-get update
+  sudo apt-get install make gcc ruby ruby-dev
+  ```
+
+#### 1.2) Install the mongo gem
+```shell
+sudo env PATH=$PATH gem install mongo -v 2.7.1		# RHEL 6.10
+sudo gem install mongo -v 2.7.1				# RHEL 7.x, SLES and Ubuntu
+```
+
+## Step 2 : Basic validation test
     
-      ```
-      sudo yum install ruby ruby-devel make gcc gcc-c++
-      ```
+The example code section given below is used to perform a basic test to ensure that the MongoDB Ruby Driver is working as expected, and can connect to, modify and query a MongoDB server. 
+Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
-    * SLES (12 SP3, 15) 
 
-      ```
-      sudo zypper install ruby ruby-devel make gcc gcc-c++
-      ```
+#### 2.1) Starting MongoDB
 
-    * Ubuntu (16.04, 18.04) 
-
-      ```
-      sudo apt-get update
-      sudo apt-get install ruby ruby-dev make gcc g++
-      ```
-  You may already have some of these packages installed - just install any that are missing.
-
-2. Build Ruby from source (**only for RHEL 6.10**)
-	
-	Ruby MongoDB Driver 2.x requires Ruby version >= 1.9.3. Instructions for building Ruby 2.5.1 are available  [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
-	  
-3. Correct the gem environment for a standard user
-
-    ```shell
-    export GEM_HOME=/home/<USER>/.gem/ruby
-    export PATH=/home/<USER>/.gem/ruby/bin:$PATH
-    ```
-    _Where `<USER>` is the standard user you are installing under._  
-    _**Note:** Run `gem env` to verify the state of the environment, if later on you have issues installing / running ruby gems please ensure the environment is set correctly._
-4. Install the mongo gem (and dependent bson gem)
-
-	For the 2.5.1 version install mongo gem as given below:
-	
-    ```shell
-     gem install mongo -v 2.5.1
-    ```
-    _**Note:**_ If the `-v` flag is omitted entirely the latest version will be installed
-
-### Basic validation test
+  To run this test, MongoDB must be running on the default port, 27017. 
+  The following commands are an example of how to start a MongoDB server and then connect to it with the client shell. 
+  
+  Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
+  ```shell
+  mongod > /tmp/mongodb.log &
+  mongo --host localhost --port 27017
+  ```
+  
+  ```shell
+  MongoDB shell version v4.0.6
+  connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
+  Implicit session: session { "id" : UUID("2346a634-5bd8-4047-8927-fd5a09a88878") }
+  MongoDB server version: 4.0.6
+  Welcome to the MongoDB shell.
+  ...
+  >
+  ```
     
-The example code section given below is used to perform a basic test to ensure that the MongoDB Ruby Driver is working as expected, and can connect to, modify and query a MongoDB server.
+#### 2.2) The Test Code
 
-1. ***Prerequisites***
-
-    The MongoDB Driver needs access to a running MongoDB Server, either on your local server or a remote system. The following commands are an example of how to start up a MongodDB server and then connect to it with the client shell, but note that MongoDB has not been installed as part of these instructions, and typically you would be running MongoDB on a remote server.
-
-    ```shell
-    mongod > /tmp/mongodb.log &
-    mongo --host localhost 
-    ```
-    Which would typically give a command prompt such as:
-    
-    ```shell
-    MongoDB shell version: 3.6.2 connecting to: localhost:27017/test > 
-    ```
-    The example code below will need to be modified to use your remote server hostname or IP address instead of "localhost", if you are attempting to connect to your own (remote) server.
-    
-2. ***The Test Code***
-    
-    Create a file named `test.rb` with the content shown below.  This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
-	
-	_**Remember**_, if you are connecting to a remote server then you need to substitute the **`localhost`** with the hostname or IP address of the MongoDB server.
+Create a file named `test.rb` with the content shown below.  
+If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
    
-   **Mongo Ruby Driver 2.5.1**  
-   
-   ```shell
-    require 'mongo'
+```shell
+require 'mongo'
 
-    server="localhost"
-    test_db='ibm_test_db'
-    collection='mongodb_ruby_driver_2_x'
+server="localhost"
+test_db='ibm_test_db'
+collection='mongodb_ruby_driver_2_x'
 
-    server_addr=server + ":27017"
+server_addr=server + ":27017"
 
-    Mongo::Logger.logger.level = ::Logger::FATAL   # hide DEBUG logging
+Mongo::Logger.logger.level = ::Logger::FATAL   # hide DEBUG logging
 
-    db = Mongo::Client.new([ server_addr ], :database => test_db)
+db = Mongo::Client.new([ server_addr ], :database => test_db)
 
-    db[:collection].drop
+db[:collection].drop
 
-    result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.5.1'})
+result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.7.1'})
 
-    3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
+3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
-    db[:collection].find().each do |document|
-       printf("%s\n", document) #=> Yields a BSON::Document.
-    end
-    ```
-    
-    Execute the test program by:
-    ```shell
-    export GEM_HOME=~/.gem/ruby
-    ruby test.rb
-    ```
-    Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
-    ```shell
-    {"_id"=>BSON::ObjectId('000002aafe4122006d000002'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.5.1"}
-    {"_id"=>1, "line"=>1}
-    {"_id"=>2, "line"=>2}
-    {"_id"=>3, "line"=>3}
+db[:collection].find().each do |document|
+   printf("%s\n", document) #=> Yields a BSON::Document.
+end
+```
 
-    ```
+Execute the test program by:
+```shell
+ruby test.rb
+```
+
+Executing the test program should produce a similar output to this (the Object IDs will vary):
+```shell
+{"_id"=>BSON::ObjectId('5c7ebdbe6940ce0d89ace7ee'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.7.1"}
+{"_id"=>1, "line"=>1}
+{"_id"=>2, "line"=>2}
+{"_id"=>3, "line"=>3}
+```
+
+## References:
+MongoDB Ruby Driver Overview - [https://docs.mongodb.com/ruby-driver/current/](https://docs.mongodb.com/ruby-driver/current/) 
