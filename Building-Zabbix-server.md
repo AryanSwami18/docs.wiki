@@ -5,7 +5,7 @@ Below versions of Zabbix server are available in respective distributions at the
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix server version 4.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 4.0.5 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
@@ -17,41 +17,44 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Install dependencies
+  ```
+  export SOURCE_ROOT=/<source_root>/
+  ```
 
  * RHEL 6.10
 
-   ```shell
+   ```
     sudo yum install -y tar wget curl vim gcc  pcre pcre-devel make net-snmp  net-snmp-devel httpd-devel mysql mysql-server mysql-devel mysql-libs git httpd libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel libevent-devel pcre-devel
    ```
 
  * RHEL (7.4, 7.5, 7.6)
 
-   ```shell
+   ```
     sudo yum install -y httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mariadb-devel php-mysql mariadb-libs git httpd php php-mysql libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap libevent-devel pcre-devel
    ```
 
  * SLES 12 SP3
 
-   ```shell
+   ```
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap libevent-devel pcre-devel
    ```
  * SLES 15
 
-   ```shell
+   ```
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel
    ```
 
 
  * Ubuntu 16.04
 
-   ```shell
+   ```
     sudo apt-get update
     sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.0-xml php7.0-gd php-bcmath php-mbstring php7.0-ldap libevent-dev libpcre3-dev
    ```
 
 * Ubuntu 18.04
 
-   ```shell
+   ```
     sudo apt-get update
     sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.2-xml php7.2-gd php-bcmath php-mbstring php7.2-ldap libevent-dev libpcre3-dev
    ```
@@ -62,15 +65,15 @@ _**General Notes:**_
 
     * PHP-5.6.8
 
-       ```shell
-        cd /<source_root>/
+       ```
+        cd $SOURCE_ROOT
         wget http://www.php.net/distributions/php-5.6.8.tar.gz  
         tar xvzf php-5.6.8.tar.gz
         cd php-5.6.8
         ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-gettext --enable-bcmath --enable-mbstring --enable-sockets --with-jpeg-dir --with-png-dir --with-jpeg-dir=/usr/include/jpeglib.h --enable-gd-native-ttf --enable-ctype --with-mysqli --with-freetype-dir=/usr/lib --with-ldap --with-libdir=lib64      
         make   
         sudo make install
-        sudo cp /<source_root>/php-5.6.8/php.ini-development /usr/local/php/php.ini   
+        sudo cp /$SOURCE_ROOT/php-5.6.8/php.ini-development /usr/local/php/php.ini   
        ```
 
 ## Step 2: Enable PHP support by modifying Apache configuration file
@@ -180,16 +183,16 @@ _**General Notes:**_
 
  * Download Zabbix server
 
-   ```shell
-    cd /<source_root>/
-    wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.3/zabbix-4.0.3.tar.gz
-    tar -xvf zabbix-4.0.3.tar.gz
+   ```
+    cd $SOURCE_ROOT
+    wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.5/zabbix-4.0.5.tar.gz
+    tar -xvf zabbix-4.0.5.tar.gz
    ```
 
  * Install Zabbix server
 
-   ```shell
-    cd /<source_root>/zabbix-4.0.3
+   ```
+    cd $SOURCE_ROOT/zabbix-4.0.5
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -197,7 +200,7 @@ _**General Notes:**_
 
 * Create a 'zabbix' user required to start Zabbix server daemon
 
-  ```shell
+  ```
   sudo /usr/sbin/groupadd zabbix
   sudo /usr/sbin/useradd -g zabbix zabbix
   ```
@@ -206,8 +209,8 @@ _**General Notes:**_
 
     * RHEL and Ubuntu 
 
-        ```shell
-        cd /<source_root>/zabbix-4.0.3/frontends/php/
+        ```
+        cd /$SOURCE_ROOT/zabbix-4.0.5/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -216,8 +219,8 @@ _**General Notes:**_
 
     * SLES 
 
-        ```shell
-        cd /<source_root>/zabbix-4.0.3/frontends/php/
+        ```
+        cd /$SOURCE_ROOT/zabbix-4.0.5/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -231,12 +234,12 @@ _**General Notes:**_
 
     * RHEL and SLES 
 
-      ```shell    
+      ```
       sudo /usr/sbin/httpd -D BACKGROUND  
       ```
     * Ubuntu 
 
-      ```shell
+      ```
       sudo service apache2 start
       ```
 * Start MySQL/MariaDB service in a directory with proper permissions.
@@ -247,13 +250,13 @@ _**General Notes:**_
 
    _**Note:**_ First two commands will prompt for password. Press `Enter` if the password for root user is not set.  
 
-  ```shell   
+  ``` 
    sudo /usr/bin/mysql -uroot -p -e "create database zabbix" && sudo /usr/bin/mysql -uroot -p -e "create user 'zabbix'@'localhost'"
    sudo /usr/bin/mysql -uroot -p -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
      ```
 
-   ```shell
-    cd /<source_root>/zabbix-4.0.3/database/mysql
+   ```
+    cd /$SOURCE_ROOT/zabbix-4.0.5/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -531,33 +534,33 @@ _**General Notes:**_
 ## Step 6: Start Zabbix server                
 *  Start Zabbix server and restart http service
 
-    ```shell
+    ```
      export PATH=$PATH:/usr/local/sbin/
      zabbix_server
     ```
 
     * RHEL and SLES 
 
-      ```shell
+      ```
        sudo httpd -k restart
       ```     
 
     * Ubuntu 
 
-      ```shell
+      ```
        sudo service apache2 restart  
       ```
 
 
 *  Verify the installed Zabbix server version with the following command:
 
-     ```shell
+     ```
       zabbix_server -V
      ```
 
 *  After starting Zabbix server, direct your Web browser to the Zabbix Console by using following URL:
 
-     ```shell
+     ```
       http://<HOST_IP>:80/zabbix
      ```
 *  Follow below instruction to configure Zabbix
@@ -568,7 +571,7 @@ _**General Notes:**_
 
    *  Login to Zabbix using below default credentials.
 
-      ```shell
+      ```
        User     : Admin
        Password : zabbix
       ```
