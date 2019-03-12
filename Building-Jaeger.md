@@ -28,7 +28,7 @@ _**General Notes:**_
 * Ubuntu (16.04, 18.04)
    ```shell
     sudo apt-get update
-    sudo apt-get install -y git make wget python tar gcc which
+    sudo apt-get install -y git make wget python tar gcc
    ```
 
 * Install Go
