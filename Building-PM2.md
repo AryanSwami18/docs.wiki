@@ -19,12 +19,13 @@ _**General Notes:**_
   	```
   	  * Build GCC 4.8.2
 		```bash
-		cd /<source_root>/
+		export SOURCE_ROOT=/<source_root>/
+		cd $SOURCE_ROOT
 		wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
 		tar -xvjf gcc-4.8.2.tar.bz2
 		cd gcc-4.8.2/
 		./contrib/download_prerequisites
-		cd /<source_root>/
+		cd $SOURCE_ROOT
 		mkdir gccbuild
 		cd gccbuild/
 		../gcc-4.8.2/configure --prefix=$HOME/install/gcc-4.8.2 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
@@ -55,21 +56,22 @@ _**General Notes:**_
      * RHEL(6.10) 
   
        ```bash
-       cd /<source_root>/
-	   wget https://nodejs.org/dist/v6.6.0/node-v6.6.0-linux-s390x.tar.gz 
-	   tar -xvf node-v6.6.0-linux-s390x.tar.gz
-       mv node-v6.6.0-linux-s390x nodejs
-       export PATH=$PATH:/<source_root>/nodejs/bin
+       cd $SOURCE_ROOT
+	   wget https://nodejs.org/dist/v8.2.0/node-v8.2.0-linux-s390x.tar.gz 
+	   tar -xvf node-v8.2.0-linux-s390x.tar.gz
+       mv node-v8.2.0-linux-s390x nodejs
+       export PATH=$PATH:$SOURCE_ROOT/nodejs/bin
        ```
 
      * RHEL(7.4, 7.5, 7.6), Ubuntu(16.04, 18.04) and SLES(12 SP3, 15)
  
        ```bash
-       cd /<source_root>/
-       wget https://nodejs.org/dist/v8.11.3/node-v8.11.3-linux-s390x.tar.gz
-	   tar -xvf node-v8.11.3-linux-s390x.tar.gz
-	   mv node-v8.11.3-linux-s390x nodejs
-	   export PATH=/<source_root>/nodejs/bin:$PATH
+	   export SOURCE_ROOT=/<source_root>/
+	   cd $SOURCE_ROOT
+       wget https://nodejs.org/dist/v8.15.1/node-v8.15.1-linux-s390x.tar.gz
+	   tar -xvf node-v8.15.1-linux-s390x.tar.gz
+	   mv node-v8.15.1-linux-s390x nodejs
+	   export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
        ```
 
 #### 1.2) Install PM2
