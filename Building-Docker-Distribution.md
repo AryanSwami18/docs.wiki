@@ -39,8 +39,7 @@ _**General Notes:**_
 
 *   Install Go
 
-    Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang. Ensure that step 1.2 is followed to install Go for everyone's use.
-
+    Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
 #### 1.2) Get the source (checkout v2.7.1 release)
 *	Create a distribution directory and clone the source code there.
        ```bash
@@ -50,7 +49,7 @@ _**General Notes:**_
             cd $SOURCE_ROOT/src/github.com/docker
             git clone https://github.com/docker/distribution.git
             cd $SOURCE_ROOT/src/github.com/docker/distribution
-			git checkout v2.7.1
+            git checkout v2.7.1
        ```
             
 #### 1.3) Set environment variable
