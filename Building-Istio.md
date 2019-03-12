@@ -1,3 +1,4 @@
+
  # Building Istio
 
 The DRAFT instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.0.5 on Linux on IBM Z for following distributions:
@@ -10,11 +11,23 @@ The DRAFT instructions provided below specify the steps to build [Istio](https:/
 * _Below steps should be performed as root user._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Prerequisites:
-* Istio Proxy  -- Instructions for building Istio Proxy provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy)
+## Step 1: Build using script
 
-## Step 1: Install the dependencies  
+If you want to build Istio using manual steps, go to step 2.
 
+Use the following commands to build Istio using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Istio). Please make sure you have wget and Docker installed.
+    
+```
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Istio/build_istio.sh
+
+# Build Istio
+bash build_istio.sh  
+```	
+If the build completes successfully, go to Step 4. In case of error, check logs for more details or go to Step 2 to follow manual build steps.
+
+## Step 2: Install the dependencies  
+* Istio Proxy - v1.0.5 (RHEL, SLES, Ubuntu)     
+Instructions for building Istio Proxy are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy)
 * RHEL (7.4, 7.5, 7.6)
   ```bash
   sudo yum install -y wget tar make zip unzip git vim gcc gcc-c++ binutils-devel bzip2 which java-1.8.0-openjdk java-1.8.0-openjdk-devel automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel mercurial
@@ -62,9 +75,9 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
     make bootstrap build
     ``` 
 
-## Step 2: Download, configure and build Istio
+## Step 3: Download, configure and build Istio
 
-#### 2.1)  Download Istio
+#### 3.1)  Download Istio
   ```bash
   export GOPATH=/<source_root>/
   cd $GOPATH
@@ -75,7 +88,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
   git checkout 1.0.5
   ```
 
-#### 2.2)  Edit `$GOPATH/src/istio.io/istio/bin/init.sh` file to refer to local Envoy binaries:
+#### 3.2)  Edit `$GOPATH/src/istio.io/istio/bin/init.sh` file to refer to local Envoy binaries:
 
   ```diff
 @@ -118,25 +118,25 @@ if [ ! -f "$ISTIO_ENVOY_DEBUG_PATH" ] || [ ! -f "$ISTIO_ENVOY_RELEASE_PATH" ] ;
@@ -110,7 +123,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
      popd
 ```  
 
-#### 2.3)  Edit file `$GOPATH/src/istio.io/istio/bin/init_helm.sh` to refer to local Helm binary: 
+#### 3.3)  Edit file `$GOPATH/src/istio.io/istio/bin/init_helm.sh` to refer to local Helm binary: 
 
   ```diff
 @@ -73,10 +73,7 @@ if [ ! -f ${ISTIO_OUT}/version.helm.${HELM_VER} ] ; then
@@ -127,7 +140,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
  fi
 ``` 	
 	
-#### 2.4) Edit below files as per changes mentioned:
+#### 3.4) Edit below files as per changes mentioned:
 	
 * `$GOPATH/src/istio.io/istio/vendor/go4.org/reflectutil/swapper_safe.go`   
 	
@@ -185,21 +198,21 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 ```  
 
 	
-#### 2.5) Build Istio
+#### 3.5) Build Istio
 
   ```bash
   cd $GOPATH/src/istio.io/istio
   make build
   ```
    
-## Step 3: Run the test cases (optional)
+## Step 4: Run the test cases (optional)
 
-#### 3.1) Prerequisites  
+#### 4.1) Prerequisites  
 
   * You must have Kubernetes 1.9 or newer cluster with RBAC (Role-Based Access Control) enabled. You should also have a local configured copy of kubectl. Download Kubernetes server binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.9.md#server-binaries). At the time of creation of these build instructions Istio was verified using kubeadm v1.11.6.
   * Start kubernetes cluster using `kubeadm init --pod-network-cidr=10.244.0.0/16`
 
-#### 3.2) Run the test cases
+#### 4.2) Run the test cases
   
   ```bash
   cd $GOPATH/src/istio.io/istio
@@ -218,7 +231,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
     *   mixer/pkg/config/store 
     *   security/pkg/probe
 
-## Step 4: Istio Integration 
+## Step 5: Istio Integration 
       
   *  [Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
    
