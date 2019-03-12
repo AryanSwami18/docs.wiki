@@ -5,7 +5,7 @@ Below versions of Zabbix agent are available in respective distributions at the 
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix agent version 4.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix agent version 4.0.5 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
@@ -18,23 +18,26 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Install dependencies  
-
+## Step 1: Install dependencies
+  
+  ```
+  export SOURCE_ROOT=/<source_root>/
+  ```
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
-  ```shell
+  ```
   sudo yum install -y tar wget make gcc pcre-devel
   ```
 
 * SLES (12 SP3, 15)
 
-  ```shell   
+  ```
   sudo zypper install -y tar wget make gcc awk pcre-devel
   ```    
 
 * Ubuntu (16.04, 18.04)
 
-  ```shell
+  ```
   sudo apt-get update
   sudo apt-get -y install tar wget make gcc libpcre3-dev
   ```  
@@ -43,16 +46,16 @@ _**General Notes:**_
 
  * Download Zabbix agent
 
-    ```shell
-     cd /<source_root>/
-     wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.3/zabbix-4.0.3.tar.gz
-     tar -xvf zabbix-4.0.3.tar.gz
+    ```
+     cd $SOURCE_ROOT
+     wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.5/zabbix-4.0.5.tar.gz
+     tar -xvf zabbix-4.0.5.tar.gz
     ```
 
  * Install Zabbix agent
 
-    ```shell
-     cd /<source_root>/zabbix-4.0.3
+    ```
+     cd $SOURCE_ROOT/zabbix-4.0.5
      ./configure --enable-agent
      make
      sudo make install
@@ -63,7 +66,7 @@ _**General Notes:**_
 
 * Create a 'zabbix' user required to start Zabbix agent daemon
 
-    ```shell
+    ```
      sudo /usr/sbin/groupadd zabbix
      sudo /usr/sbin/useradd -g zabbix zabbix
     ```
@@ -73,7 +76,7 @@ _**General Notes:**_
 * Add Zabbix server IP address beside `Server=` and enter server hostname beside `Hostname=`
 
 * Start Zabbix agent  
-    ```shell
+    ```
      export PATH=$PATH:/usr/local/sbin/
 	 zabbix_agentd
     ```
@@ -81,7 +84,7 @@ _**Note:**_  If you get an error " cannot open "/tmp/zabbix_agentd.log" ", chang
 
 * Verify the installed Zabbix agent version with the following command:
 
-    ```shell
+    ```
      zabbix_get -s <host_ip> -k "agent.version"
     ```
 
