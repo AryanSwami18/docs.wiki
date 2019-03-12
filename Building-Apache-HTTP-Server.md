@@ -8,7 +8,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    Ubuntu 16.04 has `2.4.18`
 *	 Ubuntu 18.04 has `2.4.29`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.35 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.38 on Linux on IBM Z for following distributions:
 *	RHEL (6.10, 7.4, 7.5, 7.6)  
 *	SLES (12 SP3, 15)  
 *	Ubuntu (16.04, 18.04)  
@@ -42,25 +42,26 @@ _**General Notes:**_
 
 #### 1.2) Extract Apache HTTP source code (and supporting packages)
 ```sh
-cd /<source_root>/
+export SOURCE_ROOT=/<source_root>/
+cd $SOURCE_ROOT
 git clone git://github.com/apache/httpd.git 
-cd /<source_root>/httpd
-git checkout 2.4.35
+cd $SOURCE_ROOT/httpd
+git checkout 2.4.38
 
-cd /<source_root>/httpd/srclib
+cd $SOURCE_ROOT/httpd/srclib
 git clone git://github.com/apache/apr.git
-cd /<source_root>/httpd/srclib/apr 
+cd $SOURCE_ROOT/httpd/srclib/apr 
 git checkout 1.6.5
 
-cd /<source_root>/httpd/srclib
+cd $SOURCE_ROOT/httpd/srclib
 git clone git://github.com/apache/apr-util.git
-cd /<source_root>/httpd/srclib/apr-util
+cd $SOURCE_ROOT/httpd/srclib/apr-util
 git checkout 1.6.1
 ```
 
 #### 1.3) Build and Install Apache HTTP Server
 ```sh
-cd /<source_root>/httpd
+cd $SOURCE_ROOT/httpd
 ./buildconf
 ./configure --with-included-apr --prefix=<build-location>
 make
