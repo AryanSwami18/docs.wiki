@@ -269,6 +269,39 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   
    TEST setfattr -n "user.test1" -v "test1" $M0/dir1/FILE1
    TEST setfattr -n "user.test2" -v "test1" $M0/dir1/FILE1
+  diff --git a/tests/basic/namespace.t b/tests/basic/namespace.t
+  index 25a6b98b4..91cd60163 100644
+  --- a/tests/basic/namespace.t
+  +++ b/tests/basic/namespace.t
+  @@ -6,9 +6,10 @@
+   
+  # These hashes are a result of calling SuperFastHash
+  # on the corresponding folder names.
+  -NAMESPACE_HASH=28153613
+  -NAMESPACE2_HASH=3926991974
+  -NAMESPACE3_HASH=3493960770
+  +NAMESPACE_HASH=3253352021
+  +NAMESPACE2_HASH=458775276
+  +NAMESPACE3_HASH=1268089390
+  +
+   
+  function check_brick_multiplex() {
+		local ret=$($CLI volume info|grep "cluster.brick-multiplex"|cut -d" " -f2)
+  @@ -110,12 +111,12 @@ EXPECT_WITHIN 10 "Y" check_samples LOOKUP $NAMESPACE_HASH /namespace patchy0
+
+  mkdir -p $N0/namespace{2,3}
+  EXPECT_WITHIN 10 "Y" check_samples MKDIR $NAMESPACE2_HASH /namespace2 patchy0
+  -EXPECT_WITHIN 10 "Y" check_samples MKDIR $NAMESPACE3_HASH /namespace3 patchy0
+  +EXPECT_WITHIN 10 "Y" check_samples MKDIR $NAMESPACE3_HASH /namespace3 patchy6
+
+  touch $N0/namespace2/file
+  touch $N0/namespace3/file
+  EXPECT_WITHIN 10 "Y" check_samples CREATE $NAMESPACE2_HASH /namespace2/file patchy0
+  -EXPECT_WITHIN 10 "Y" check_samples CREATE $NAMESPACE3_HASH /namespace3/file patchy0
+  +EXPECT_WITHIN 10 "Y" check_samples CREATE $NAMESPACE3_HASH /namespace3/file patchy6
+   
+  truncate -s 0 $N0/namespace/bar
+  EXPECT_WITHIN 10 "Y" check_samples TRUNCATE $NAMESPACE_HASH /namespace/bar patchy0
   ```
   
   Apply the patch using the command below:
@@ -342,8 +375,6 @@ _**Note:**_
 
 * _The test failures below are observed on s390x due to the little endian/big endian specific hash values calculations and can be ignored. Community is looking into it. Refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1672480) for further info._  
 	`/tests/basic/changelog/changelog-rename.t`  
-	`/tests/basic/namespace.t`  
-	`/tests/bugs/glusterfs/bug-902610.t`  
 	`/tests/bugs/posix/bug-1619720.t`  
 	`/tests/features/trash.t`
 
@@ -351,7 +382,9 @@ _**Note:**_
 
 * _For `ssl-ciphers.t` test case (Only for SLES 15) :  The test case is failing on s390x as well as on x86. Refer [issue](https://github.com/gluster/glusterfs/issues/537) for details._  
 
-* _These tests are under investigation : `/tests/bugs/glusterfs/bug-866459.t` , `/tests/bugs/posix/bug-990028.t`_  
+* _This test is under investigation : `/tests/bugs/glusterfs/bug-866459.t`.Refer [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1683317) for details._
+
+* _For `/tests/bugs/glusterfs/bug-902610.t` test case : This feature is not supported by Gluster anymore and it will be removed in the later version. Refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1672480#c57) for details._
 
 * _Additional information on the GlusterFS test framework can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
 
