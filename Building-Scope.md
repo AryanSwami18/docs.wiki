@@ -80,7 +80,7 @@ _**Note :**_ _Use tab space for allignment_
 
 *  Create patch `backend_Dockerfile.diff` with following content:
 ```diff
-@@ -1,14 +1,14 @@
+@@ -1,14 +1,15 @@
 -FROM golang:1.10.2-stretch
 +FROM s390x/golang:1.10.2-stretch
  ENV SCOPE_SKIP_UI_ASSETS true
@@ -97,12 +97,12 @@ _**Note :**_ _Use tab space for allignment_
 +       go install -tags netgo std
 +RUN git clone https://github.com/mvdan/sh.git $GOPATH/src/github.com/mvdan/sh && \
 +        cd $GOPATH/src/github.com/mvdan/sh && \
++       git checkout v1.3.0 && \
 +        go get -d -t ./... && \
 +        go install ./...
  RUN go get -tags netgo \
                 github.com/fzipp/gocyclo \
                 github.com/golang/lint/golint \
-
 ```
 Apply patch using command mention below:
 ```shell
