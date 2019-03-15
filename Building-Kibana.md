@@ -71,7 +71,7 @@ Download Node.js Version `10.14.1` from [here](https://nodejs.org/dist/v10.14.1/
 ```bash
 cd $SOURCE_ROOT
 wget https://nodejs.org/dist/v10.14.1/node-v10.14.1-linux-s390x.tar.gz
-tar xvf node-v10.14.1-linux-s390x.tar.xz
+tar xvf node-v10.14.1-linux-s390x.tar.gz
 mv node-v10.14.1-linux-s390x nodejs
 ```
 
