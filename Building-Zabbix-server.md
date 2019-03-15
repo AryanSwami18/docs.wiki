@@ -73,7 +73,7 @@ _**General Notes:**_
         ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-gettext --enable-bcmath --enable-mbstring --enable-sockets --with-jpeg-dir --with-png-dir --with-jpeg-dir=/usr/include/jpeglib.h --enable-gd-native-ttf --enable-ctype --with-mysqli --with-freetype-dir=/usr/lib --with-ldap --with-libdir=lib64      
         make   
         sudo make install
-        sudo cp /$SOURCE_ROOT/php-5.6.8/php.ini-development /usr/local/php/php.ini   
+        sudo cp $SOURCE_ROOT/php-5.6.8/php.ini-development /usr/local/php/php.ini   
        ```
 
 ## Step 2: Enable PHP support by modifying Apache configuration file
@@ -210,7 +210,7 @@ _**General Notes:**_
     * RHEL and Ubuntu 
 
         ```
-        cd /$SOURCE_ROOT/zabbix-4.0.5/frontends/php/
+        cd $SOURCE_ROOT/zabbix-4.0.5/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -220,7 +220,7 @@ _**General Notes:**_
     * SLES 
 
         ```
-        cd /$SOURCE_ROOT/zabbix-4.0.5/frontends/php/
+        cd $SOURCE_ROOT/zabbix-4.0.5/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -256,7 +256,7 @@ _**General Notes:**_
      ```
 
    ```
-    cd /$SOURCE_ROOT/zabbix-4.0.5/database/mysql
+    cd $SOURCE_ROOT/zabbix-4.0.5/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
