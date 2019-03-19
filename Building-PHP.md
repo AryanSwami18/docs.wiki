@@ -102,6 +102,35 @@ git checkout tags/php-7.3.2
  #ifdef PHAR_HAVE_OPENSSL
 ```
 
+#####  Apply following patch to file `/<source_root>/ext/bcmath/libbcmath/src/num2long.c`  
+
+```diff
+@@ -54,13 +54,19 @@ bc_num2long (num)
+   /* Extract the int value, ignore the fraction. */
+   val = 0;
+   nptr = num->n_value;
+-  for (index=num->n_len; (index>0) && (val<=(LONG_MAX/BASE)); index--)
+-    val = val*BASE + *nptr++;
++ for (index = num->n_len; index > 0; index--) {
++    char n = *nptr++;
+
+-  /* Check for overflow.  If overflow, return zero. */
+-  if (index>0) val = 0;
+-  if (val < 0) val = 0;
++    if (val > LONG_MAX/BASE) {
++      return 0;
++    }
++    val *= BASE;
+
++    if (val > LONG_MAX - n) {
++      return 0;
++    }
++    val += n;
++}
+   /* Return the value. */
+```  
+
+
 #### 3) Symlink LDAP libraries and GMP header
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
