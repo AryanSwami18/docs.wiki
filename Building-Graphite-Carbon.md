@@ -6,38 +6,60 @@ Below versions of Carbon are available in respective distributions at the time o
 *    Ubuntu 16.04 has `0.9.15-1`
 *	 Ubuntu 18.04 has `1.0.2-1`
 
-The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.3 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.5 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP3, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Step 1: Install dependencies
 
-*    RHEL (7.3, 7.4, 7.5)
+*    RHEL (7.4, 7.5, 7.6)
 
      ```
-     sudo yum install -y python-devel python-cffi pycairo libffi-devel wget gcc curl
+     sudo yum install -y pycairo libffi-devel wget gcc curl make tar bzip2-devel openssl-devel
      ```
 
-*    SLES (12 SP3, 15)
+*    SLES (12 SP3)
 
      ```
      sudo zypper install -y python-devel gcc curl libffi-devel python-xml
      ```
-    
+*    SLES (15)
+
+     ```
+     sudo zypper install -y python3-devel gcc curl libffi-devel python3-xml
+     sudo ln -s /usr/bin/python3 /usr/bin/python
+     ```
+
 *    Ubuntu (16.04, 18.04)
 
      ```
      sudo apt-get update
-     sudo apt-get install -y python-dev python-pip python-cairocffi python-cairo gcc
+     sudo apt-get install -y python3-dev python3-pip python3-cairocffi python3-cairo gcc curl
+     sudo ln -s /usr/bin/python3 /usr/bin/python
+     ```
+* Install `python 3.6.x`  (For RHEL only)
+
+     ```shell
+     export SOURCE_ROOT=`/<source_root>/`
+     cd $SOURCE_ROOT
+     wget  https://www.python.org/ftp/python/3.6.5/Python-3.6.5.tgz
+     tar xzf Python-3.6.5.tgz
+     cd Python-3.6.5
+     ./configure --enable-optimizations
+     sudo make altinstall
+     sudo mv /usr/bin/python /usr/bin/python2
+     sudo ln -s /usr/local/bin/python3.6 /usr/local/bin/python
      ```
 
-* Install pip (For RHEL, SLES 12 SP3 and SLES 15)
+
+* Install pip
 
      ```
      curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
@@ -50,9 +72,9 @@ _**General Notes:**_
 
 ```
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
-sudo pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.3
-sudo pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.3
-sudo pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.3
+sudo pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.5
+sudo pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.5
+sudo pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.5
 ```
 _**Note:** If your version of pip is < 7.0.0 then no need to use --no-binary=:all: parameter_
 
