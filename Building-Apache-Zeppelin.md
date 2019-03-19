@@ -115,7 +115,7 @@ git checkout v0.8.1
   ```
     
 #### 2.2) Create a patch file `$SOURCE_ROOT/zeppelin/zepp_patch.diff` with the following contents: 
-  ```diff
+```diff
 diff --git a/pom.xml b/pom.xml
 index 61646d6..df60339 100644
 --- a/pom.xml
@@ -129,11 +129,12 @@ index 61646d6..df60339 100644
  
      <!-- common library versions -->
      <slf4j.version>1.7.10</slf4j.version>
-  ```
-    Apply patch using command mentioned below:
-     ```
-     patch $SOURCE_ROOT/zeppelin/pom.xml < $SOURCE_ROOT/zeppelin/zepp_patch.diff
-     ```
+```
+    
+Apply patch using command mentioned below:
+```
+    patch $SOURCE_ROOT/zeppelin/pom.xml < $SOURCE_ROOT/zeppelin/zepp_patch.diff
+```
   
 #### 2.3) Build Apache Zeppelin
   ```
@@ -149,7 +150,8 @@ _**Note:** If an error of `QXchConnection: Could not connect to display` occurs,
 
 #### 3.1) For resolving Cassandra test failure, follow below mentioned steps:
 * Create a patch file `$SOURCE_ROOT/zeppelin/cassandra/cass_patch.diff` with the following contents:
-  ```diff
+
+```diff
 diff --git a/cassandra/pom.xml b/cassandra/pom.xml
 index a8f198b..3b2e27c 100644
 --- a/cassandra/pom.xml
@@ -163,15 +165,17 @@ index a8f198b..3b2e27c 100644
  
          <!-- plugin versions -->
          <plugin.scala.version>2.15.2</plugin.scala.version>
-  ```
+```
 
-  Apply patch using command mentioned below:
-     ```
-     patch $SOURCE_ROOT/zeppelin/cassandra/pom.xml < $SOURCE_ROOT/zeppelin/cassandra/cass_patch.diff
-     ```
+Apply patch using command mentioned below:
+
+```
+	patch $SOURCE_ROOT/zeppelin/cassandra/pom.xml < $SOURCE_ROOT/zeppelin/cassandra/cass_patch.diff
+```
 	 
 * Build Achilles from source to increase server wait time and replace achillles-embedded jar:
-  ```
+
+```
 cd $SOURCE_ROOT/zeppelin/
 git clone https://github.com/doanduyhai/Achilles.git
 cd Achilles/
@@ -179,13 +183,14 @@ git checkout 3.2-Zeppelin
 sed -i -e '141s/30/600/' $SOURCE_ROOT/zeppelin/Achilles/achilles-embedded/src/main/java/info/archinnov/achilles/embedded/ServerStarter.java
 mvn clean package -DskipTests 
 cp $SOURCE_ROOT/zeppelin/Achilles/achilles-embedded/target/Achilles.jar $SOURCE_ROOT/.m2/repository/info/archinnov/achilles-embedded/3.2.4-Zeppelin/achilles-embedded-3.2.4-Zeppelin.jar
-  ```
+```
   
 #### 3.2) Run the test cases :
-  ```
+
+```
 cd $SOURCE_ROOT/zeppelin/
 mvn package -fn
-  ```
+```
 
  _**Note:**_ 
 
@@ -195,8 +200,10 @@ mvn package -fn
 
 ### Step 4 : Start Apache Zeppelin 
 
-	cd $SOURCE_ROOT/zeppelin/
-	bin/zeppelin-daemon.sh start 
+```
+cd $SOURCE_ROOT/zeppelin/
+bin/zeppelin-daemon.sh start 
+```
 
  Open ```http://<ip_address>:8080/``` in your browser to access Web UI.  
   
