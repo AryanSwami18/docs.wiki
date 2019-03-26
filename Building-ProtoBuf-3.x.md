@@ -8,7 +8,7 @@ Below versions of Protobuf are available in respective distributions at the time
 *    Ubuntu 16.04 has `2.6.1`
 *    Ubuntu 18.04 has `3.0.0`
 
-The instructions provided below specify the steps to build Google Protobuf v3.6.1 on Linux on IBM Z for
+The instructions provided below specify the steps to build Google Protobuf v3.7.0 on Linux on IBM Z for
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
@@ -58,19 +58,18 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
   sudo apt-get install tar wget autoconf libtool automake g++ make git bzip2 curl unzip zlib1g-dev
   ```
 
-#### 3) Build and Install GCC (RHEL 6.10)
-
-_**Note:** The gcc version available on the RHEL 6.10 package repository is too low level. It needs to be at least at version 4.8, so build and install gcc yourself by following these steps._
+#### 3) Build and Install GCC (RHEL 6.10, Ubuntu 16.04)
+**Note:** The gcc version available on the RHEL 6.10 package repository is too low level. It needs late version, the gcc Ubuntu 16.04 has the issue when building the unit test, so build and install gcc v7.3.0 yourself by following these steps._
 
 * GCC 
 
   * Download and extract gcc
   ```shell
-  cd /<source_root>/
-  wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-  bunzip2 gcc-4.8.2.tar.bz2
-  tar xf gcc-4.8.2.tar
-  cd gcc-4.8.2/
+  export SOURCE_ROOT=`/<source_root>/`
+  cd $SOURCE_ROOT
+  wget http://ftp.gnu.org/gnu/gcc/gcc-7.3.0/gcc-7.3.0.tar.gz
+  tar xf gcc-7.3.0.tar.gz
+  cd gcc-7.3.0/
   ```
   
   * Automatically download all missing prerequisites
@@ -80,12 +79,12 @@ _**Note:** The gcc version available on the RHEL 6.10 package repository is too 
   
   * Create a build directory and configure gcc to build
   ```shell
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   mkdir gccbuild
   cd gccbuild/
-  ../gcc-4.8.2/configure --prefix=$HOME/install/gcc-4.8.2 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
+  ../gcc-7.3.0/configure --prefix=$HOME/install/gcc-7.3.0 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
   ```
-  _**Note:** You can change the `-prefix=$HOME/install/gcc-4.8.2` directory to be a different installation location if you prefer, however please note the path entry will need changing later._
+  _**Note:** You can change the `-prefix=$HOME/install/gcc-7.3.0` directory to be a different installation location if you prefer, however please note the path entry will need changing later._
 
   * Build and Install gcc
   ```shell
@@ -95,16 +94,17 @@ _**Note:** The gcc version available on the RHEL 6.10 package repository is too 
   
   * Update the path to match the new gcc version
   ```shell
-  export PATH=$HOME/install/gcc-4.8.2/bin:$PATH
+  export PATH=$HOME/install/gcc-7.3.0/bin:$PATH
   ```
   _**Note:** If you changed the directory in `configure`, ensure it matches above._
 
+
 #### 4) Clone the protobuf repository and checkout the correct version
   ```shell
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   git clone git://github.com/google/protobuf.git
   cd protobuf
-  git checkout v3.6.1
+  git checkout v3.7.0
   git config --global url."git://github.com/".insteadOf "https://github.com/" 
   git submodule update --init --recursive
   ```
@@ -138,4 +138,4 @@ _**Note:** The gcc version available on the RHEL 6.10 package repository is too 
 ## References:
   https://developers.google.com/protocol-buffers/  
   https://github.com/google/protobuf/  
-  https://github.com/google/protobuf/blob/v3.6.1/src/README.md
+  https://github.com/google/protobuf/blob/v3.7.0/src/README.md
