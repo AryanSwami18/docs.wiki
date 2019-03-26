@@ -70,7 +70,8 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 	```
   
  * Create a patch file `patch_make.diff` with the following contents:
-	```diff
+ 
+```diff
 diff --git a/Makefile b/Makefile
 index 7248bbe..4f95ca2 100644
 --- a/Makefile
@@ -86,11 +87,14 @@ index 7248bbe..4f95ca2 100644
  
  .PHONY: docker-build
  docker-build: check-docker docker-binary
-	```
-	Apply patch using command mentioned below:
-	```
-	patch Makefile < patch_make.diff
-	```
+```
+
+Apply patch using command mentioned below:
+	
+```
+patch Makefile < patch_make.diff
+```
+	
  * Build Helm and create Tiller docker image for s390x
 	```
 	cd $GOPATH/src/k8s.io/helm
@@ -106,7 +110,8 @@ index 7248bbe..4f95ca2 100644
 #### Step 4: Testing (Optional)
 
  * Create a patch file `patch_test.diff` with the following contents:
-	```diff
+ 
+```diff
 diff --git a/Makefile b/Makefile
 index 7248bbe..8562233 100644
 --- a/Makefile
@@ -119,11 +124,13 @@ index 7248bbe..8562233 100644
 +test: TESTFLAGS += -v
  test: test-style
  test: test-unit
-	```
-	Apply patch using command mentioned below:
-	```
-	patch Makefile < patch_test.diff
-	```
+```
+
+Apply patch using command mentioned below:
+```
+patch Makefile < patch_test.diff
+```
+	
  * Run test cases
 	```
 	cd $GOPATH/src/k8s.io/helm/
