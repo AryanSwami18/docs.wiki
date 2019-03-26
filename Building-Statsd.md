@@ -1,6 +1,6 @@
 # Building Statsd
 
-The instructions provided below specify the steps to build Statsd version 0.8.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Statsd version 0.8.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
@@ -42,7 +42,7 @@ _**General Notes:**_
         cd /<source_root>/
         git clone https://github.com/etsy/statsd.git
         cd statsd
-        git checkout v0.8.0
+        git checkout v0.8.1
 
 
 * Build Statsd
