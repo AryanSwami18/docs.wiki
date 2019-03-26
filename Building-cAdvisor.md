@@ -22,7 +22,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.33.0/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
