@@ -5,7 +5,7 @@ Below versions of cAdvisor are available in respective distributions at the time
 *    Ubuntu 16.04 has `0.20.5`
 *    Ubuntu 18.04 has `0.27.1`
 
-The instructions provided below specify the steps to build cAdvisor version 0.32.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build cAdvisor version 0.33.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
@@ -32,6 +32,8 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 	 
 ### Step 2: Install the dependencies
 
+	export SOURCE_ROOT=/<source_root>/
+	
   * RHEL (7.4, 7.5, 7.6) 
     ```sh
     sudo yum install -y curl git libseccomp-devel golang
@@ -43,7 +45,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
     ```
 	* Install Go 1.10.5
 	  ```sh
-	  cd /<source_root>/
+	  cd $SOURCE_ROOT
 	  wget https://dl.google.com/go/go1.10.5.linux-s390x.tar.gz
 	  sudo tar -C /usr/local -xzf go1.10.5.linux-s390x.tar.gz
 	  export PATH=$PATH:/usr/local/go/bin
@@ -60,13 +62,13 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 
 ### Step 3: Export GO path
 ```sh
-export GOPATH=/<source_root>/ 
+export GOPATH=$SOURCE_ROOT
 export PATH=$PATH:$GOPATH/bin
 ```
 
 ### Step 4: Install godep tool 
 ```sh
-cd /<source_root>/
+cd $SOURCE_ROOT
 go get github.com/tools/godep
 ```
 
@@ -76,7 +78,7 @@ mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd cadvisor
-git checkout v0.32.0
+git checkout v0.33.0
 ```
 
 ### Step 6: Add below code at the end of the file
