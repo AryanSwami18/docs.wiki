@@ -17,7 +17,22 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-### Step 1: Install dependencies
+### Step 1: Build using script
+
+   If you want to build nginx-ingress-controller using manual steps, go to STEP 2.
+
+   Use the following commands to build nginx-ingress-controller using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX-ingress-controller). Please make sure you have wget installed.
+    
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/0.20.0/build_nginx-ingress-controller.sh
+
+   # Build nginx-ingress-controller
+   bash build_nginx-ingress-controller.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### Step 2: Install dependencies
 
 *    RHEL (7.3, 7.4, 7.5)
      ```
@@ -40,7 +55,7 @@ _**General Notes:**_
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 
-### Step 2: Build NGINX Ingress Controller
+### Step 3: Build NGINX Ingress Controller
 ```
 export GOPATH=/<source_root>/
 export DOCKER=docker
@@ -101,7 +116,7 @@ cd $GOPATH/src/k8s.io/ingress-nginx/
 make build ARCH=s390x
 ```
 
-### Step 3: Testing (Optional)
+### Step 4: Testing (Optional)
 
 * Make changes to `$GOPATH/src/k8s.io/ingress-nginx/build/test.sh`
 ```diff
@@ -121,7 +136,7 @@ make test ARCH=s390x
 ```
 
 
-### Step 4: Deployment
+### Step 5: Deployment
 The following resources are required to deploy the ingress controller onto a cluster.
 * Make changes to `$GOPATH/src/k8s.io/ingress-nginx/deploy/default-backend.yaml`
 ```diff
@@ -166,7 +181,7 @@ kubectl apply -f rbac.yaml
 kubectl apply -f with-rbac.yaml
 ```
 
-### Step 5: Verify installed version
+### Step 6: Verify installed version
 ```
 POD_NAMESPACE=ingress-nginx
 POD_NAME=$(kubectl get pods --all-namespaces | grep nginx-ingress-controller | awk '{print $2}')
