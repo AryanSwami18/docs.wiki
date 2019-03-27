@@ -17,8 +17,23 @@ _**General Notes:**_
   * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._ 
 
 ## Step 1: Building and Installing Erlang 
-                  
-#### 1.1) Install the build dependencies
+
+#### 1.1) Build using script
+
+   If you want to build erlang using manual steps, go to STEP 1.2.
+
+   Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
+    
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/build_erlang.sh
+
+   # Build erlang
+   bash build_erlang.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+ If the build completes successfully, go to STEP 1.7. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install the build dependencies
   
   * RHEL 6.10
   ```
@@ -77,17 +92,17 @@ _**General Notes:**_
       sudo apt-get install wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk libwxgtk3.0-dev xsltproc fop libxml2-utils
       ```
   	  
-#### 1.2) Move to a working directory with write permission to build Erlang
+#### 1.3) Move to a working directory with write permission to build Erlang
  
   ```
   cd /<source_root>/
   ```
-#### 1.3) Download the Erlang/OTP source code from Erlang's official website
+#### 1.4) Download the Erlang/OTP source code from Erlang's official website
   ```
   wget http://www.erlang.org/download/otp_src_21.0.tar.gz
   ```
 
-#### 1.4) Untar the source code and step down into a new working directory
+#### 1.5) Untar the source code and step down into a new working directory
    ```
   tar zxf otp_src_21.0.tar.gz
   cd otp_src_21.0
@@ -95,13 +110,13 @@ _**General Notes:**_
    ```
  _**Note:**_ *The export variable ERL_TOP must be set exactly as shown to allow the tests to function correctly.*
 
-#### 1.5) Configure and make Erlang
+#### 1.6) Configure and make Erlang
 
   ```
   ./configure --prefix=/usr
   make
   ```
-#### 1.6) To verify the build, start the Erlang shell
+#### 1.7) To verify the build, start the Erlang shell
   ```
   $ERL_TOP/bin/erl
   ```
@@ -114,7 +129,7 @@ You should see a shell as shown below:
  	
 _**Note:**_ *To exit from the shell type \<CTRL\>-G, and then, once User switch command is displayed type q then return.*
 
-#### 1.7) Install Erlang
+#### 1.8) Install Erlang
   ```
   cd /<source_root>/otp_src_21.0 
   sudo make install
