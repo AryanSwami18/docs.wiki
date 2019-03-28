@@ -66,7 +66,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 	cd $GOPATH/src/k8s.io
 	git clone https://github.com/kubernetes/helm.git
 	cd helm
-	git checkout v2.11.0
+	git checkout v2.13.0
 	```
   
  * Create a patch file `patch_make.diff` with the following contents:
