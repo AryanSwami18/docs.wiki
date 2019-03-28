@@ -12,7 +12,23 @@ _**General Notes:**_
 
 
 ## Step 1: Building and Installing Apache Mesos
-##### 1.1) Install dependencies
+
+##### 1.1) Build using script
+
+   If you want to build mesos using manual steps, go to STEP 1.2.
+
+   Use the following commands to build mesos using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Mesos). Please make sure you have wget installed.
+    
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Mesos/1.7.0/build_mesos.sh
+
+   # Build mesos
+   bash build_mesos.sh   
+   ```	
+	
+If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+##### 1.2) Install dependencies
 * RHEL (7.3, 7.4, 7.5)
 
   * With IBM SDK
@@ -96,7 +112,7 @@ _**General Notes:**_
     export PATH=$JAVA_HOME/bin:$PATH
     ```  
 
-##### 1.2) Download source code and apply patch as given below
+##### 1.3) Download source code and apply patch as given below
 ```bash
 cd /<source_root>/
 git clone https://github.com/apache/mesos
@@ -161,7 +177,7 @@ index 0b0b06c..075c406 100644
  }  // namespace internal
 ```
 
-##### 1.3) Build and Install Apache Mesos
+##### 1.4) Build and Install Apache Mesos
 ```bash
 cd /<source_root>/mesos
 ./bootstrap
