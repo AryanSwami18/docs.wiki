@@ -31,7 +31,7 @@ _**General Notes:**_
 * Ubuntu (16.04, 18.04)
   ``` 
   sudo apt-get update
-  sudo apt-get install build-essential git tar wget maven openjdk-8-jdk-headless openjdk-8-jdk
+  sudo apt-get install build-essential git tar wget maven openjdk-8-jdk-headless openjdk-8-jdk python
   ```
 
 #### 1.2 ) Download Maven binary executable (Only for RHEL/SLES)
