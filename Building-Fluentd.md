@@ -12,7 +12,23 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
 ## Step 1: Building and Installing Fluentd
-#### 1.1) Install dependencies 
+
+#### 1.1) Build using script
+
+   If you want to build fluentd using manual steps, go to STEP 1.2.
+
+   Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd). Please make sure you have wget installed.
+    
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/build_fluentd.sh
+
+   # Build fluentd
+   bash build_fluentd.sh   
+   ```	
+	
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install dependencies 
 
   * RHEL (6.10, 7.4, 7.5, 7.6) and  SLES (12 SP3, 15) build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
 
@@ -25,7 +41,7 @@ _**General Notes:**_
 
   Once the Ruby build is completed and installed continue with the instructions below
 
-#### 1.2) Setup the GEM_HOME and PATH environment for a standard user (For RHEL and SLES)
+#### 1.3) Setup the GEM_HOME and PATH environment for a standard user (For RHEL and SLES)
 
   ```shell
   export GEM_HOME=/home/<USER>/.gem/ruby
@@ -33,7 +49,7 @@ _**General Notes:**_
   ```  
   Where `<USER>` is the standard user you are logged in as
 	
-#### 1.3) Build and install the latest stable fluentd gem and dependencies
+#### 1.4) Build and install the latest stable fluentd gem and dependencies
 
   Fluentd is a gem based product, so the rubygem install process will automatically build the necessary native parts
 
