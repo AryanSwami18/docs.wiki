@@ -4,7 +4,7 @@ Below versions of NGINX are available in respective distributions at the time of
 
 *    Ubuntu 16.04 has `1.10.3`
 *    Ubuntu 18.04 has `1.14.0`
-*    SLES 15 has `1.14.0`
+*	 SLES 15 has `1.14.0`
 
 The instructions provided below specify the steps to build NGINX version 1.14.2 on Linux on IBM Z for following distributions:
 
@@ -19,7 +19,22 @@ _**General Notes:**_
 
 ## Step 1 : Building and Installing NGINX
 
-#### 1.1)  Install dependencies
+#### 1.1) Build using script
+
+   If you want to build nginx using manual steps, go to STEP 1.2.
+
+   Use the following commands to build nginx using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX). Please make sure you have wget installed.
+    
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/build_nginx.sh
+
+   # Build nginx
+   bash build_nginx.sh  
+   ```	
+	
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2)  Install dependencies
 * RHEL (6.10, 7.4, 7.5, 7.6)
 
     ```source-shell
@@ -39,7 +54,7 @@ _**General Notes:**_
     sudo apt-get install -y wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
     ``` 
 
-#### 1.2)  Download and unpack the NGINX 1.14.2 source package
+#### 1.3)  Download and unpack the NGINX 1.14.2 source package
 
 ```source-shell
 mkdir /<source_root>/
@@ -49,7 +64,7 @@ tar xvf nginx-1.14.2.tar.gz
 cd nginx-1.14.2
 ```
 
-#### 1.3)  Build and install NGINX
+#### 1.4)  Build and install NGINX
 
 ```source-shell
 ./configure
@@ -57,6 +72,11 @@ make
 sudo make install
 ```
 _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
+
+Create a symlink
+```
+    sudo ln -sf /usr/local/nginx/sbin/nginx /usr/bin/nginx
+```
 
 ## Step 2: Testing 
 ### Simple Proxy Test
