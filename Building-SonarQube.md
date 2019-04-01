@@ -13,8 +13,26 @@ _**General Notes:**_
 
 *  _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
+
 ### Step 1: Building and Installing SonarQube
 
+
+#### 1.1) Build using script
+
+   If you want to build SonarQube using manual steps, go to STEP 1.2.
+
+   Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
+    
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/7.6/build_sonarqube.sh
+
+   # Build sonarqube
+   bash build_sonarqube.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install dependencies
 *	RHEL (7.4, 7.5, 7.6)
 
     With OpenJDK:
