@@ -19,7 +19,22 @@ _**General Notes:**_
 
  * _A directory  `/<source_root>/`  will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Section 1: Install following dependencies
+### Section 1: Build using script
+
+   If you want to build mariaDB using manual steps, go to STEP 2.
+
+   Use the following commands to build mariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have wget installed.
+    
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/build_mariadb.sh
+
+   # Build MariaDB
+   bash build_mariadb.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+If the build completes successfully, go to STEP 3.9. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### Section 2: Install following dependencies
 
 *   RHEL (6.10, 7.4, 7.5, 7.6)
     ```
@@ -42,7 +57,7 @@ _**General Notes:**_
     sudo apt-get install -y build-essential hostname libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev texinfo check           
     ```   
     
-### Section 2: Build and Install MariaDB
+### Section 3: Build and Install MariaDB
 **3.1** Get MariaDB source
    ```
    cd /<source_root>/
