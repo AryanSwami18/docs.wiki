@@ -18,7 +18,22 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing Consul
 
-#### 1.1) Install dependencies
+#### 1.1) Build using script
+
+   If you want to build consul using manual steps, go to STEP 1.2.
+
+   Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
+    
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.4.3/build_consul.sh
+
+   # Build consul
+   bash build_consul.sh   [Provide -t option for executing build with tests]
+   ```	
+	
+If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install dependencies
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
@@ -41,7 +56,7 @@ _**General Notes:**_
 *	Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
        
-#### 1.2) Get the source code and build Consul
+#### 1.3) Get the source code and build Consul
 ```shell
 export GOPATH=$SOURCE_ROOT
 export PATH=$GOPATH/bin:$PATH
@@ -57,7 +72,7 @@ make tools
 make dev
 ```
 
-#### 1.3) Verifying the installation
+#### 1.4) Verifying the installation
 ```
 cd $GOPATH/src/github.com/hashicorp/consul
 consul -v
