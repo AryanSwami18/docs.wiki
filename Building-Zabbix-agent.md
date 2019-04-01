@@ -17,8 +17,21 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
+## Step 1: Build using script
 
-## Step 1: Install dependencies
+If you want to build zabbix agent using manual steps, go to STEP 2.
+
+Use the following commands to build zabbix agent using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/4.0.5/build_zabbixagent.sh
+
+# Build zabbix agent
+bash build_zabbixagent.sh
+```
+If the build completes successfully, Zabbix agent is started. In case of error, check `Note` at the end of this recipe or `logs` for more details or go to STEP 2 to follow manual build steps.
+
+## Step 2: Install dependencies
   
   ```
   export SOURCE_ROOT=/<source_root>/
@@ -42,7 +55,7 @@ _**General Notes:**_
   sudo apt-get -y install tar wget make gcc libpcre3-dev
   ```  
 
-## Step 2: Download and install Zabbix agent  
+## Step 3: Download and install Zabbix agent  
 
  * Download Zabbix agent
 
@@ -62,7 +75,7 @@ _**General Notes:**_
     ```
 
 
-## Step 3: Post installation steps
+## Step 4: Post installation steps
 
 * Create a 'zabbix' user required to start Zabbix agent daemon
 
