@@ -16,7 +16,21 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Install dependencies
+## Step 1: Build using script
+
+If you want to build zabbix server using manual steps, go to STEP 2.
+
+Use the following commands to build zabbix server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/4.0.5/build_zabbixserver.sh
+
+# Build zabbix server
+bash build_zabbixserver.sh
+```
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+## Step 2: Install dependencies
   ```
   export SOURCE_ROOT=/<source_root>/
   ```
@@ -76,7 +90,7 @@ _**General Notes:**_
         sudo cp $SOURCE_ROOT/php-5.6.8/php.ini-development /usr/local/php/php.ini   
        ```
 
-## Step 2: Enable PHP support by modifying Apache configuration file
+## Step 3: Enable PHP support by modifying Apache configuration file
 
 
  * RHEL 6.10
@@ -179,7 +193,7 @@ _**General Notes:**_
 
 
 
-## Step 3: Download and install Zabbix server
+## Step 4: Download and install Zabbix server
 
  * Download Zabbix server
 
@@ -228,7 +242,7 @@ _**General Notes:**_
         ```
 
 
-## Step 4: Prerequisites to  start Zabbix server
+## Step 5: Prerequisites to  start Zabbix server
 
 *  Start httpd server
 
@@ -262,7 +276,7 @@ _**General Notes:**_
     mysql -uzabbix zabbix < data.sql
    ```
 
-## Step 5: Change php.ini file
+## Step 6: Change php.ini file
 
  * Ubuntu 16.04
 
@@ -531,7 +545,7 @@ _**General Notes:**_
        ```
 
 
-## Step 6: Start Zabbix server                
+## Step 7: Start Zabbix server                
 *  Start Zabbix server and restart http service
 
     ```
