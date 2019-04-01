@@ -3,28 +3,42 @@
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL 6.10 has `2.2.15`
 *    RHEL (7.4, 7.5, 7.6) has `2.4.6`
-*    SLES 12 SP3 has `2.4.23`
+*    SLES 12 SP4 has `2.4.23`
 *	 SLES 15 has `2.4.33`
 *    Ubuntu 16.04 has `2.4.18`
 *	 Ubuntu 18.04 has `2.4.29`
 
 The instructions provided below specify the steps to build Apache HTTP Server version 2.4.38 on Linux on IBM Z for following distributions:
 *	RHEL (6.10, 7.4, 7.5, 7.6)  
-*	SLES (12 SP3, 15)  
+*	SLES (12 SP4, 15)  
 *	Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
 
-## Step 1: Building Apache HTTP Server
-#### 1.1) Install dependencies
+## Step 1: Build using script
+
+If you want to build Apache http server using manual steps, go to STEP 2.
+
+Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/build_apachehttpserver.sh
+
+# Build Apache HTTP Server
+bash build_apachehttpserver.sh
+```
+If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+## Step 2: Building Apache HTTP Server
+#### 2.1) Install dependencies
 * RHEL (6,10, 7.4, 7.5, 7.6)
   ```sh
   sudo yum install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
 
-* SLES 12 SP3
+* SLES 12 SP4
   ```sh
   sudo zypper install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel which wget tar
   ```
@@ -40,7 +54,7 @@ _**General Notes:**_
   sudo apt-get install git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
   ```
 
-#### 1.2) Extract Apache HTTP source code (and supporting packages)
+#### 2.2) Extract Apache HTTP source code (and supporting packages)
 ```sh
 export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
@@ -59,7 +73,7 @@ cd $SOURCE_ROOT/httpd/srclib/apr-util
 git checkout 1.6.1
 ```
 
-#### 1.3) Build and Install Apache HTTP Server
+#### 2.3) Build and Install Apache HTTP Server
 ```sh
 cd $SOURCE_ROOT/httpd
 ./buildconf
@@ -70,15 +84,15 @@ sudo make install
 
 _**Note:** Skipping the `--prefix` results in Apache httpd being installed in the default location._
 
-## Step 2: Verification(Optional)
+## Step 3: Verification(Optional)
 
 _**Note:** All the following commands may require `sudo` depending on the `<build-location>` specified._
 
-#### 2.1) Update your configuration as necessary
+#### 3.1) Update your configuration as necessary
 
 To update configuration you may modify `<build-location>/conf/httpd.conf` file.
 
-#### 2.2) Verify the configuration and start the server
+#### 3.2) Verify the configuration and start the server
 ```sh
 <build-location>/bin/apachectl configtest
 <build-location>/bin/apachectl -k start
@@ -86,7 +100,7 @@ To update configuration you may modify `<build-location>/conf/httpd.conf` file.
 
 _**Note:** If `<build-location>` is the prefix you specified, ensure that in <build-location>/conf/httpd.conf file, values for `User` and `Group` fields are same as that of `<build-location>`. Else, it will display forbidden(403) error in the browser._  
     
-#### 2.3) Stop the webserver
+#### 3.3) Stop the webserver
 ```sh
 <build-location>/bin/apachectl -k stop
 ```
