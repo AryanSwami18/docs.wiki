@@ -1,15 +1,13 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.3.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.4.1 on Linux on IBM Z for the following distributions:
 
 *	RHEL (6.10, 7.4, 7.5, 7.6)
-*	SLES (12 SP3, 15)
+*	SLES (12 SP4, 15)
 *	Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
-
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
 ## Step 1: Building and Installing Fluentd
 
@@ -20,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.4.1/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh   
@@ -30,7 +28,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 #### 1.2) Install dependencies 
 
-  * RHEL (6.10, 7.4, 7.5, 7.6) and  SLES (12 SP3, 15) build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
+  * RHEL (6.10, 7.4, 7.5, 7.6) and  SLES (12 SP4, 15) build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
 
   * Ubuntu (16.04, 18.04) 
   
@@ -56,13 +54,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 * RHEL and SLES	
 
   ```shell
-  gem install fluentd -v 1.3.3
+  gem install fluentd -v 1.4.1
   ```
 
 * Ubuntu
 	
   ```shell
-  sudo gem install fluentd -v 1.3.3
+  sudo gem install fluentd -v 1.4.1
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
