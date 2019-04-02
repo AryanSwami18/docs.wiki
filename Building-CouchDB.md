@@ -6,7 +6,7 @@ Below versions of CouchDB are available in respective distributions at the time 
 
 The instructions provided below specify the steps to build CouchDB version 2.3.0 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
@@ -43,7 +43,7 @@ If the build completes successfully, go to STEP 2.2. In case of error, check `lo
   ```
   	* Install Python 3.x : Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
 
-* SLES 12 SP3
+* SLES 12 SP4
   ```bash
   sudo zypper install -y java-1_8_0-openjdk-devel autoconf213 curl wget git tar make patch perl m4 which python python3 gcc gcc gcc-c++ libopenssl-devel ncurses-devel libicu-devel unixODBC-devel libtool cvs mercurial zip gtk2-devel libXt-devel libidl-devel freetype2-devel fontconfig-devel pkg-config dbus-1-glib-devel Mesa-devel libcurl-devel libnotify-devel alsa-devel libiw-devel  yasm
   ```
@@ -230,7 +230,7 @@ patch js/src/Makefile.in < patch_makein.diff
 * Prepare the source code
   ```bash
   cd /<source_root>/js-1.8.5/js/src
-  autoconf-2.13                 # For RHEL 6.10 and SLES 12 SP3
+  autoconf-2.13                 # For RHEL 6.10 and SLES 12 SP4
   autoconf2.13                  # For SLES 15 and Ubuntu 18.04
   ```
 
