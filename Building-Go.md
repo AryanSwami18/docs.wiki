@@ -6,7 +6,7 @@ Below versions of Go are available in respective distributions at the time of cr
 
 Go can be installed on Linux on IBM Z in any of following distributions:
 *    RHEL (6.10, 7.3, 7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP3, 12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
  
 _**General Notes:**_   
