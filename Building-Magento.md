@@ -75,7 +75,7 @@ _**General Notes:**_
 
        ```shell
        cd /<source_root>/
-       wget http://www.php.net/distributions/php-7.0.23.tar.gz  
+       wget https://www.php.net/distributions/php-7.0.23.tar.gz  
        tar xvzf php-7.0.23.tar.gz 	
        cd php-7.0.23
        ```
