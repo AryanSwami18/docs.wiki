@@ -4,9 +4,9 @@ Below versions of Sysdig are available in respective distributions at the time o
 * Ubuntu 16.04 has `0.8.0`
 * Ubuntu 18.04 has `0.19.1`
 
-The instructions provided below specify the steps to build Sysdig version 0.24.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Sysdig version 0.24.2 on Linux on IBM Z for following distributions:
 *    RHEL (7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
  
 _**General Notes:**_
@@ -20,7 +20,7 @@ _**General Notes:**_
     yum install wget tar gcc cmake gcc-c++ make lua-devel.s390x kernel-devel patch elfutils-libelf-devel.s390x elfutils-libelf-devel-static.s390x
     ```
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
     ```sh
     zypper install wget tar gcc cmake make gcc-c++ lua51 lua51-devel kernel-default-devel patch libelf-devel
     ```
@@ -36,15 +36,15 @@ _**Note:** For linux headers, multiple versions might be present, user can selec
 ### 2) Download source code
 ```sh
 cd /<source_root>/
-wget https://github.com/draios/sysdig/archive/0.24.1.tar.gz
-tar -xvzf 0.24.1.tar.gz
-cd sysdig-0.24.1
+wget https://github.com/draios/sysdig/archive/0.24.2.tar.gz
+tar -xvzf 0.24.2.tar.gz
+cd sysdig-0.24.2
 mkdir build
 ```
 
 ### 3) Configure Sysdig
 ```sh
-cd /<source_root>/sysdig-0.24.1/build
+cd /<source_root>/sysdig-0.24.2/build
 cmake -DUSE_BUNDLED_LUAJIT=OFF ..
 ```
 
@@ -66,21 +66,21 @@ _**Note:**_
     ln -s /usr/src/kernels/<kernel_directory> /lib/modules/<kernel_directory>/build
     ```
 
-  * SLES (12 SP3, 15) and Ubuntu (16.04, 18.04)
+  * SLES (12 SP4, 15) and Ubuntu (16.04, 18.04)
     ```sh
     ln -s /usr/src/<kernel_directory> /lib/modules/<kernel_directory>/build
     ```
 
 ### 4) Build and Install Sysdig
 ```sh
-cd /<source_root>/sysdig-0.24.1/build/
+cd /<source_root>/sysdig-0.24.2/build/
 make
 make install
 ```
 
 ### 5) Insert Sysdig driver module
 ```sh
-cd /<source_root>/sysdig-0.24.1/build/driver/
+cd /<source_root>/sysdig-0.24.2/build/driver/
 insmod sysdig-probe.ko
 ```
 
