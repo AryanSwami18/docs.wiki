@@ -9,49 +9,79 @@ Neo4j binaries are available and can be downloaded from [here](https://neo4j.com
 
 ##  Step 1: Install Java
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL 6.10
+
+   * With IBM SDK    
+     ```shell
+     sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel 
+     ```
+   * With AdoptOpenJDK 11
+
+      * Download and install AdoptOpenJDK 11 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux). 
+
+* RHEL (7.4, 7.5, 7.6)
 
    * With IBM SDK    
      ```shell
      sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel 
      ```
 
-   * With AdoptOpenJDK 9
+   * With AdoptOpenJDK 8
+      * Download and install AdoptOpenJDK 8 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
 
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux). 
+   * With AdoptOpenJDK 11
 
-*  SLES (12 SP3, 15)
+      * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux). 
+
+*  SLES 12 SP4
    
    * With IBM SDK    
      ```shell
      sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel
      ```
+   * With AdoptOpenJDK 8
 
-   * With AdoptOpenJDK 9
+      * Download and install AdoptOpenJDK 8 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
 
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux). 
+   * With AdoptOpenJDK 11
+
+      * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux). 
+
+*  SLES 15 
+   * With IBM SDK    
+     ```shell
+     sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel
+     ```
+   * With AdoptOpenJDK 8
+
+      * Download and install AdoptOpenJDK 8 (With Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
+
+   * With AdoptOpenJDK 11
+
+      * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 	
 * Ubuntu (16.04, 18.04)
    * With IBM SDK    
-
       * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+   * With AdoptOpenJDK 8
+      * Download and install AdoptOpenJDK 8 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
 
-   * With AdoptOpenJDK 9
-
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux). 
+   * With AdoptOpenJDK 11
+      * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
 ## Step 2: Set Environment variables
 
    ```shell
+     export SOURCE_ROOT=/<source_root>/
 	 export JAVA_HOME=<path to installed java>
 	 export PATH=$JAVA_HOME/bin:$PATH
    ```
 
 ## Step 3: Start server
-To start the server, extract binary tar to `/<source_root>/` and follow steps given below.
+To start the server, extract binary tar to `$SOURCE_ROOT` and follow steps given below.
 
    ```shell
-	 cd /<source_root>/<Neo4j_binary_folder>/
+	 cd $SOURCE_ROOT/<Neo4j_binary_folder>/
 	 bin/neo4j start | status | stop
    ```
 
