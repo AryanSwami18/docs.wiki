@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Joomla version 3.9.3 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -43,7 +43,7 @@ _**General Notes:**_
   sudo yum install wget httpd httpd-devel php php-devel php-mysql mariadb mariadb-server unzip tar make libxml2 libxml2-devel libpng libpng-devel gcc-c++ patch
   ```
 
-* SLES 12 SP3
+* SLES 12 SP4
   ```
   sudo zypper install apache2 apache2-devel php7 php7-devel php7-mcrypt php7-mysql apache2-mod_php7 tar wget mariadb gcc gcc-c++ libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel wget libjpeg-devel libpng-devel unzip net-tools patch
   ```
@@ -106,7 +106,7 @@ _**General Notes:**_
        sudo patch /etc/httpd/conf/httpd.conf < patch_rhel7.diff
        ``` 
 	
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
   * Create a patch file `patch_sles.diff` with the following contents:
     ```diff
