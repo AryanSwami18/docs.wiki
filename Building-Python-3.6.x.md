@@ -78,7 +78,8 @@ cd /<source_root>/Python-3.6.5
 make test
 ```
 
-_**Note:** User can ignore intermittent test-case failures as it does not affect the functionality._
+_**Note:** User can ignore intermittent test-case failures as it does not affect the functionality._  
+_The test_zlib exepected to fail. Check this issue https://bugs.python.org/issue30017 for more information_
 
 
 #### 2.2) Make verbose test suite
