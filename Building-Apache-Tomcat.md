@@ -4,7 +4,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 *    RHEL   6.10 has `6.0.24`
 *    RHEL   (7.4, 7.5, 7.6) have `7.0.76`
-*    SLES   12 SP3 has `8.0.53-29.16.2`
+*    SLES   12 SP4 has `9.0.12-3.5.2`
 *    SLES   15 has `9.0.12-3.15.1`
 *    Ubuntu 16.04 has `8.0.32-1ubuntu1.9`
 *    Ubuntu 18.04 has `8.5.30-1ubuntu1.4`
@@ -36,7 +36,7 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 	sudo yum install -y java-1.8.0-openjdk
 	```
 	
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
   * With IBM SDK:
 	```shell
