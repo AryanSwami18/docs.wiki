@@ -1,8 +1,8 @@
 ## Building Jaeger
 
-The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.10.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.11.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -20,7 +20,7 @@ _**General Notes:**_
     sudo yum install -y git make wget python tar gcc which
    ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
    ```shell
     sudo zypper install -y git make wget python tar gcc which
    ```
@@ -91,7 +91,7 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/jaegertracing
     git clone https://github.com/jaegertracing/jaeger.git
     cd jaeger/
-    git checkout v1.10.1
+    git checkout v1.11.0
     git submodule update --init --recursive
  ```
 
