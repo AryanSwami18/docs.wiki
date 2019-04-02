@@ -7,7 +7,7 @@ Below versions of htop are available in respective distributions at the time of 
 
 The instructions provided below specify the steps to build htop v2.2.0 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -24,7 +24,7 @@ _**General Notes:**_
    sudo yum install ncurses ncurses-devel gcc make wget tar python
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
     
   ```sh
    sudo zypper install ncurses ncurses-devel gcc make wget tar python awk
