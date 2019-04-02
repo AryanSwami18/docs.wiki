@@ -7,7 +7,7 @@ Below versions of cAdvisor are available in respective distributions at the time
 
 The instructions provided below specify the steps to build cAdvisor version 0.33.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
     sudo yum install -y curl git libseccomp-devel golang
     ```
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
     ```sh
     sudo zypper install -y curl git libseccomp-devel wget tar gcc
     ```
