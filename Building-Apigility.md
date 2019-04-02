@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Apigility v1.5.2 on Linux on IBM Z  for
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15) 
+* SLES (12 SP4, 15) 
 * Ubuntu (16.04, 18.04) 
 
 _**General notes:**_ 
@@ -26,7 +26,7 @@ _**General notes:**_
 	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 	  ```
 
-	* SLES 12 SP3
+	* SLES 12 SP4
 	  ```
 	  sudo zypper install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 	  ```  
@@ -65,7 +65,7 @@ _**General notes:**_
   * Download PHP
     ```
     cd /<source_root>/
-    wget http://www.php.net/distributions/php-5.6.8.tar.gz 
+    wget https://www.php.net/distributions/php-5.6.8.tar.gz 
     tar xvzf php-5.6.8.tar.gz && cd php-5.6.8
     ```
 
