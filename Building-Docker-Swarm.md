@@ -1,7 +1,7 @@
 # Building Docker Swarm
 The instructions provided below specify the steps to build Docker Swarm 1.2.9 on Linux on IBM Z for the following distributions:
 *    RHEL (7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -10,13 +10,15 @@ _**General Notes:**_
 * _Docker version 1.12 and above has inbuilt swarm._   
 
 ## Step 1: Install dependencies 
-
+  ```bash
+  export SOURCE_ROOT=/<source_root>/
+  ```
 * RHEL (7.4, 7.5, 7.6)
 
    ```shell
     sudo yum install git tar wget
    ```
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
    ```shell
     sudo zypper install git tar wget
    ```
@@ -62,9 +64,9 @@ _**General Notes:**_
      3. Download the source from github.
 
          ```shell
-          cd /<source_root>/
+          cd $SOURCE_ROOT
           git clone https://github.com/git/git.git
-          cd /<source_root>/git/
+          cd $SOURCE_ROOT/git/
           git checkout v1.8.5
          ```
 
@@ -83,7 +85,7 @@ _**General Notes:**_
 ## Section 2:  Set GOPATH environment variable
 
    ```shell
-    export GOPATH=/<source_root>/
+    export GOPATH=$SOURCE_ROOT
     export PATH=$HOME/go/bin:$PATH:$GOPATH/bin                  ### for SLES only
     export PATH=$PATH:$GOPATH/bin                               ### for RHEL only
     export PATH=/usr/lib/go-1.10/bin:$PATH:$GOPATH/bin          ### for Ubuntu only
@@ -94,14 +96,14 @@ _**General Notes:**_
 1.  Get dependent tools
 
      ```shell 
-      cd /<source_root>/
+      cd $SOURCE_ROOT
       go get github.com/tools/godep
      ```
 2.  Download the source from github
 
      ```shell
-      mkdir -p /<source_root>/src/github.com/docker
-      cd /<source_root>/src/github.com/docker
+      mkdir -p $SOURCE_ROOT/src/github.com/docker
+      cd $SOURCE_ROOT/src/github.com/docker
       git clone https://github.com/docker/swarm.git
       cd swarm 
       git checkout v1.2.9
