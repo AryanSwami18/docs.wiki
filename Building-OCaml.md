@@ -3,14 +3,14 @@
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.4, 7.5, 7.6) have `4.05.0`
-*    SLES 12 SP3  has `4.03.0`
+*    SLES 12 SP4  has `4.03.0`
 *    SLES 15 has `4.05.0`
 *    Ubuntu 16.04 has `4.02.3`
 *    Ubuntu 18.04 has `4.05.0`
 
 [OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.07.0 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -28,7 +28,7 @@ _**General Notes:**_
   sudo yum install gcc make git
   ```
 
-* SLES (12 SP3, 15) 
+* SLES (12 SP4, 15) 
   ```shell
   sudo zypper install gcc make git awk
   ```
