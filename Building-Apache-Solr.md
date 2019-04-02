@@ -1,8 +1,11 @@
 # Building Apache Solr
 
-The instructions provided below specify the steps to build Apache Solr version 7.3.1 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.3, 7.4, 7.5)
-* SLES (12 SP3, 15) 
+Below versions of Apache Solr are available in respective distributions at the time of creation of these build instructions:
+* Ubuntu (16.04, 18.04) - `3.6.2`
+
+The instructions provided below specify the steps to build Apache Solr version 8.0.0 on Linux on IBM Z for following distributions:
+* RHEL (6.10, 7.4, 7.5, 7.6)
+* SLES (12 SP4, 15) 
 * Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
@@ -13,174 +16,168 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing Apache Solr
 
-#### 1.1) Install dependencies  
+#### 1.1) Install dependencies
+```
+export SOURCE_ROOT=/<source_root>/
+```
 
-* RHEL 6.10
+*   RHEL 6.10
 
-	* With IBM SDK
+	*   With IBM SDK
 		```shell
-		sudo yum install -y wget tar java-1.8.0-ibm-devel.s390x
+		sudo yum install -y git java-1.8.0-ibm-devel tar wget
 		```
 
-	* With AdoptOpenJDK 9
-
-        ```shell  
-        sudo yum install -y wget tar
+    *   With AdoptOpenJDK 11
+        ```shell
+        sudo yum install -y git wget tar
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html).
+        *   Download and install AdoptOpenJDK 11 (with HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-* RHEL (7.3, 7.4, 7.5)
+*   RHEL (7.4, 7.5, 7.6)
 
-	* With IBM SDK
+	*   With IBM SDK
 		```shell
-		sudo yum install -y wget tar java-1.8.0-ibm-devel.s390x
+		sudo yum install -y git java-1.8.0-ibm-devel tar wget
 		```
 
-	* With Open JDK
+	*   With OpenJDK
 		```shell
-		sudo yum install -y wget tar java-1.8.0-openjdk-devel.s390x
+		sudo yum install -y git java-1.8.0-openjdk-devel tar wget
 		```
 
-	* With AdoptOpenJDK 8
-
-        ```shell  
-        sudo yum install -y wget tar
+	*   With AdoptOpenJDK 8
+        ```shell
+        sudo yum install -y git tar wget
         ```
-      * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+        *   Download and install AdoptOpenJDK 8 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8).
 	  
-	* With AdoptOpenJDK 9
-
-        ```shell  
-        sudo yum install -y wget tar
+	*   With AdoptOpenJDK 11
+        ```shell
+        sudo yum install -y git tar wget
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
+        *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-* SLES (12 SP3, 15)
+*   SLES (12 SP4, 15)
 	
-	* With IBM SDK
+	*   With IBM SDK
 		```shell
-		sudo zypper install -y --auto-agree-with-licenses wget tar java-1_8_0-ibm-devel
+		sudo zypper install -y --auto-agree-with-licenses git java-1_8_0-ibm-devel tar wget
 		```
 	
-	* With Open JDK
-		```shell    
-		sudo zypper install -y wget tar java-1_8_0-openjdk-devel
+	*   With OpenJDK
+		```shell
+		sudo zypper install -y git java-1_8_0-openjdk-devel tar wget
 		```
 	
-	* With AdoptOpenJDK 8
-
-        ```shell  
-        sudo zypper install -y wget tar
+	*   With AdoptOpenJDK 8
+        ```shell
+        sudo zypper install -y git tar wget
         ```
-      * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+        *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 	  
-	* With AdoptOpenJDK 9
-
-        ```shell  
-        sudo zypper install -y wget tar
+	*   With AdoptOpenJDK 11
+        ```shell
+        sudo zypper install -y git tar wget
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
- 
-* Ubuntu (16.04, 18.04)
-	
-	* With IBM SDK
-	 
-	   Install IBM Java 8 :
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
+        *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-	   ```shell    
-	   sudo apt-get update	
-	   sudo apt-get -y install wget ant tar
-	   ```
-		
-	* With Open JDK	
+*   Ubuntu (16.04, 18.04)
+
+	*   With IBM SDK
+        ```shell
+        sudo apt-get update	
+        sudo apt-get -y install ant git tar wget
+        ```
+        *   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
+
+	*   With OpenJDK	
 		```shell
 		sudo apt-get update	
-		sudo apt-get install -y wget tar openjdk-8-jdk ant
+		sudo apt-get install -y ant git openjdk-8-jdk tar wget
 		```
 
-	* With AdoptOpenJDK 8
-
-        ```shell  
+	*   With AdoptOpenJDK 8
+        ```shell
         sudo apt-get update
-        sudo apt-get install -y wget tar ant
+        sudo apt-get install -y ant git tar wget
         ```
-      * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).	
+        *   Download and install AdoptOpenJDK 8 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8).	
 		
-	* With AdoptOpenJDK 9
-
-        ```shell  
+	*   With AdoptOpenJDK 11
+        ```shell
         sudo apt-get update
-        sudo apt-get install -y wget tar ant
+        sudo apt-get install -y ant git tar wget
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
+        *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-#### 1.2) Download and Install ant 1.9.6
+ _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `IBM JDK 8(build 8.0.5.30 - pxz6480sr5fp30-20190207_01(SR5 FP30))`, `AdoptOpenJDK 8 with HotSpot (build 1.8.0_202-b08)`, `AdoptOpenJDK 8 with OpenJ9 (build 1.8.0_202-b08)`, 
+`AdoptOpenJDK 11 with HotSpot (build 11.0.2+9)` and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.2+9)`._
 
- * RHEL (6.10, 7.3, 7.4, 7.5) and SLES (12 SP3, 15)
- 
+
+#### 1.2) Download and Install Ant 1.9.6
+
+ *  For RHEL and SLES
+
     ```shell
-     wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.6-bin.tar.gz
-     tar zxvf apache-ant-1.9.6-bin.tar.gz
-     export PATH=/<source_root>/apache-ant-1.9.6/bin:$PATH
-    ```
-	
-  _**Note:** ant version available in yum and zypper is very low version. It needs to be at least at version 1.9.6._  
+    cd $SOURCE_ROOT
+    wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.6-bin.tar.gz
+    tar zxvf apache-ant-1.9.6-bin.tar.gz
+    export PATH=$SOURCE_ROOT/apache-ant-1.9.6/bin:$PATH
+    ```    
 
-#### 1.3) Download Apache Solr 7.3.1 source code
+#### 1.3) Download Apache Solr 8.0.0 source code
 
 ```shell
-     cd /<source_root>/
-     wget http://archive.apache.org/dist/lucene/solr/7.3.1/solr-7.3.1-src.tgz
-     tar zxvf solr-7.3.1-src.tgz
+cd $SOURCE_ROOT
+wget http://archive.apache.org/dist/lucene/solr/8.0.0/solr-8.0.0-src.tgz
+tar zxvf solr-8.0.0-src.tgz
 ```
   
 #### 1.4) Set Environment Variables
 
-* Set JAVA_HOME and PATH
+*   Set JAVA_HOME and PATH
 
 	```shell
-  	export JAVA_HOME=<path to Java installation directory>
+  	export JAVA_HOME=<Path to Java>
   	export PATH=$JAVA_HOME/bin:$PATH
 	```
-* Set ANT Options (Only for OpenJDK)
+
+*   Set ANT_OPTS (Only for OpenJDK)
 
     ```shell
-	 export ANT_OPTS="-Xmx1024m -Xss1g"
+	export ANT_OPTS="-Xmx1024m -Xss1g"
 	```
     
 #### 1.5) Configure and make
   
-  ```shell
-  cd /<source_root>/solr-7.3.1/solr
-  ant ivy-bootstrap
-  ant compile
-  ant server
-  ```
+```shell
+cd $SOURCE_ROOT/solr-8.0.0
+ant ivy-bootstrap
+cd $SOURCE_ROOT/solr-8.0.0/solr
+ant compile
+ant server
+```
 
 ## Step 2: Verification 
 
 #### 2.1) Start Solr and create a core
   
-   ```shell
-   cd /<source_root>/solr-7.3.1/solr/bin
-   sudo chmod a+x solr
-   ./solr start
-   ./solr create -c samp
-   ```
+```shell
+cd $SOURCE_ROOT/solr-8.0.0/solr/bin
+sudo chmod a+x solr
+./solr start
+./solr create -c sample
+```
 
 #### 2.2) Expected Output 
 	
-   The solr start command will start the solr server on port 8983. `./solr create -c samp` command would create the samp as
-  
-   ```
-   Created new core 'samp'
-   ```
-
-  _**Note:** If the solr create command fails due to any reason, please stop and start the solr server and then rerun the command._ 
-
-* After starting Solr, direct your Web browser to the Solr Admin Console at: `http://HOST_IP:8983/solr/` 
+The`./solr start` command will start the Solr server on port 8983. The `./solr create -c sample` command should create a core and output:
+```
+Created new core 'sample'
+```
+Access the Solr Admin Console at: `http://HOST_IP:8983/solr/` 
 
 ### References:
 
-http://lucene.apache.org/solr - Details of Apache Solr can be found here.
+[Apache Solr Homepage](http://lucene.apache.org/solr) - Details of Apache Solr can be found here.
