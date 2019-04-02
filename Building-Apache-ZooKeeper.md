@@ -23,7 +23,7 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](http:/
   sudo yum install -y java-1.8.0-openjdk
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```bash
   sudo zypper install -y java-1_8_0-openjdk 
   ```
