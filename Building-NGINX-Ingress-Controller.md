@@ -20,7 +20,7 @@ _**General Notes:**_
 
    If you want to build nginx-ingress-controller using manual steps, go to STEP 2.
 
-   Use the following commands to build nginx-ingress-controller using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX-ingress-controller/0.23.0). Please make sure you have wget installed.
+   Use the following commands to build nginx-ingress-controller using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX-ingress-controller). Please make sure you have wget installed.
     
    ```
    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/0.23.0/build_nginx-ingress-controller.sh
