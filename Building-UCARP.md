@@ -7,7 +7,7 @@ Below versions of UCARP are available in respective distributions at the time cr
 
 The instructions provided below specify the steps to build UCARP version 1.5.2 on Linux on IBM Z for the following distributions:
 *	RHEL (7.4, 7.5, 7.6)
-*	SLES (12 SP3, 15)
+*	SLES (12 SP4, 15)
 
 More information on UCARP is available at http://ucarp.org and the source code can be downloaded from https://github.com/jedisct1/UCarp.git .
 
@@ -27,7 +27,7 @@ _**General Notes:**_
   sudo yum install -y git libpcap.s390x libpcap-devel.s390x make gcc wget tar
   ```
   
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```shell
   sudo zypper install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x
   ```
