@@ -7,7 +7,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 
 The instructions provided below specify the steps to build RabbitMQ version 3.7.12 on Linux on IBM Z for the following distributions:
 *	RHEL (6.10, 7.4, 7.5, 7.6)  
-*	SLES (12 SP3, 15)  
+*	SLES (12 SP4, 15)  
 *	Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_  
@@ -22,7 +22,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
     
-```
+```bash
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/build_rabbitmq.sh
 
 # Build RabbitMQ
@@ -33,7 +33,7 @@ bash build_rabbitmq.sh
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2) Install dependencies
-  ```
+  ```bash
   export SOURCE_ROOT=/<source_root>/
   ```  
 
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit xz xz-devel git wget tar make curl
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```
   sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python-devel python-xml
   ```
@@ -54,7 +54,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   ``` 
   
 * Install make 4 or later (For RHEL)
-    ```
+    ```bash
     cd $SOURCE_ROOT
     wget https://ftp.gnu.org/gnu/make/make-4.2.tar.gz
     tar -xvf make-4.2.tar.gz
@@ -69,7 +69,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 #### 1.3) Set environment variables 
 
-  ```
+  ```bash
   export PATH=$PATH:$ERL_TOP/bin 
   sudo localedef -c -f UTF-8 -i en_US en_US.UTF-8
   export LC_ALL=en_US.UTF-8
@@ -77,7 +77,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 _**Note:** `ERL_TOP` is defined when installing Erlang._
 
 #### 1.4) Install Elixir
-  ```
+  ```bash
   cd $SOURCE_ROOT
   git clone git://github.com/elixir-lang/elixir
   cd elixir && git checkout v1.6.6
@@ -87,7 +87,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   elixir --version
   ```
 #### 1.5) Install Hex
-  ```
+  ```bash
   cd $SOURCE_ROOT
   git clone git://github.com/hexpm/hex.git
   cd hex &&  git checkout v0.19.0
@@ -95,7 +95,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   mix hex.info
   ```
 #### 1.6) Download the source and build RabbitMQ Server
-  ```
+  ```bash
   cd $SOURCE_ROOT
   wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.12/rabbitmq-server-3.7.12.tar.xz
   tar -xf rabbitmq-server-3.7.12.tar.xz
@@ -109,7 +109,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 ## Step 2: Start RabbitMQ server(Optional)
 
 #### 2.1) Running RabbitMQ from source(Optional)
-  ```
+  ```bash
   cd $SOURCE_ROOT/rabbitmq-server-3.7.12
   sudo make run-broker 
   ```
@@ -123,7 +123,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
     _**Note:** RabbitMQ comes with default built-in settings which will be sufficient for running your RabbitMQ server effectively. In case you need to customize the settings for the RabbitMQ server, copy the `rabbitmq.config` file in `/etc/rabbitmq` directory._
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
-    ```
+    ```bash
     cd $SOURCE_ROOT/rabbitmq-server-3.7.12
     sudo ln -s $PWD/plugins deps/rabbit/plugins
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
