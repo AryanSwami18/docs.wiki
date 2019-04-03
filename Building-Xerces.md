@@ -3,14 +3,14 @@
 Below versions of Xerces-C are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.4, 7.5, 7.6) have `3.1.1`
-*    SLES 12 SP3 have `3.1.1`
+*    SLES 12 SP4 have `3.1.1`
 *    SLES 15  has `3.1.4`
 *    Ubuntu 16.04 have `3.1.3`
 *    Ubuntu 18.04 has `3.2.0`
 
 The instructions provided below specify the steps to build Xerces-C 3.2.2 on Linux on IBM Z for the following distributions:
 *   RHEL (6.10, 7.4, 7.5, 7.6) 
-*   SLES (12 SP3, 15)
+*   SLES (12 SP4, 15)
 *   Ubuntu (16.04, 18.04) 
 
 _**General Notes:**_ 	
@@ -29,7 +29,7 @@ _**General Notes:**_
     sudo yum install git automake libtool make gcc-c++ tar
     ```
 	
-*   SLES (12 SP3, 15)
+*   SLES (12 SP4, 15)
 	
     ```shell
     sudo zypper install libtool automake gcc-c++ make git tar
@@ -59,7 +59,7 @@ _**General Notes:**_
    ``` 
 	
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
 
    ```shell
         export LANG='en_US.UTF-8'
