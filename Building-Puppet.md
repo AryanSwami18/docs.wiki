@@ -12,7 +12,7 @@ Below versions of Puppet are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build Puppet 5.5.2 on Linux on IBM Z for the following distributions
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -28,7 +28,7 @@ _**General Notes:**_
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	```
 	
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
     ````
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
@@ -66,7 +66,7 @@ _**General Notes:**_
     ./configure && make && sudo -E make install
     ````
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
     ````bash
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -87,7 +87,7 @@ _**General Notes:**_
 
 #### 1.3) Install bundler
 
- * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP3, 15) and Ubuntu (18.04)
+ * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
     ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -100,7 +100,7 @@ _**General Notes:**_
     ````
 	
 #### 1.4) Install Puppet
-* RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP3, 15) and Ubuntu (18.04)
+* RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
 ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install puppet -v 5.5.2
@@ -170,7 +170,7 @@ The output gives the directory. If such directory does not exist, create one.
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	````
 	
-  * SLES (12 SP3, 15)  
+  * SLES (12 SP4, 15)  
     ````
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
@@ -207,7 +207,7 @@ The output gives the directory. If such directory does not exist, create one.
     ./configure && make && sudo -E make install
     ````
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
     ````bash
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -227,7 +227,7 @@ The output gives the directory. If such directory does not exist, create one.
     ````
 
 #### 2.3) Install bundler
- * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP3, 15) and Ubuntu (18.04)
+ * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
     ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -240,7 +240,7 @@ The output gives the directory. If such directory does not exist, create one.
     ````
 
 #### 2.4) Install Puppet
-* RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP3, 15) and Ubuntu (18.04)
+* RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
 ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install puppet -v 5.5.2
@@ -381,7 +381,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 	export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
     ```
-    * RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP3, 15)
+    * RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP4, 15)
     ```
     export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
