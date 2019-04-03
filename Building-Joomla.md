@@ -29,7 +29,7 @@ _**General Notes:**_
 	* Build and install PHP
 	   ```
 	   cd /<source_root>/
-  	   wget http://www.php.net/distributions/php-5.6.8.tar.gz 
+  	   wget https://www.php.net/distributions/php-5.6.8.tar.gz 
   	   tar xvzf php-5.6.8.tar.gz
 	   cd php-5.6.8
   	   ./configure --prefix=/usr/local/php --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-mcrypt --with-apxs2=/usr/sbin/apxs
