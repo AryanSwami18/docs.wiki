@@ -6,7 +6,7 @@ Below versions of Alertmanager are available in respective distributions at the 
 The instructions provided below specify the steps to build [Alertmanager](https://github.com/prometheus/alertmanager) version 0.16.1 on Linux on IBM Z for following distributions:  
 
 *    RHEL (7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -25,7 +25,7 @@ export SOURCE_ROOT=/<source_root>/
      sudo yum install -y gcc git make curl wget
      ```
 
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
      ```shell
      sudo zypper install -y gcc git make curl wget
      ```
