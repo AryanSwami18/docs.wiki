@@ -7,7 +7,7 @@ Below versions of PhantomJS are available in respective distributions at the tim
 The instructions provided below specify the steps to build PhantomJS version 2.1.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
 
 ### *General Notes:*
@@ -45,12 +45,16 @@ If the build completes successfully, go to STEP 1.6. In case of error, check `lo
 
 #### 1.2)  Install dependencies
 
+  ```bash
+  export SOURCE_ROOT=/<source_root>/
+  ```  
+  
 * RHEL (7.4, 7.5, 7.6)
   ```bash
   sudo yum -y install gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel libXfont.s390x libXfont-devel.s390x xorg-x11-utils.s390x xorg-x11-font-utils.s390x tzdata.noarch tzdata-java.noarch xorg-x11-fonts-Type1.noarch xorg-x11-font-utils.s390x python python-setuptools git wget tar 
   ```
 
-* SLES 12 SP3
+* SLES 12 SP4
   ```bash
   sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel python-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python python-setuptools
   ```
@@ -61,7 +65,7 @@ If the build completes successfully, go to STEP 1.6. In case of error, check `lo
   ```
   * Build OpenSSL 1.0.2
   	```bash
-	cd /source_root/
+	cd $SOURCE_ROOT
  	git clone git://github.com/openssl/openssl.git
  	cd openssl
  	git checkout OpenSSL_1_0_2l
@@ -71,7 +75,7 @@ If the build completes successfully, go to STEP 1.6. In case of error, check `lo
  	```
   * Build cURL 7.52.1
     ```bash
-	cd /source_root/
+	cd $SOURCE_ROOT
  	git clone git://github.com/curl/curl.git
  	cd curl
  	git checkout curl-7_52_1
@@ -93,9 +97,8 @@ If the build completes successfully, go to STEP 1.6. In case of error, check `lo
  	**Note:** The changes from OpenSSL 1.0.x to 1.1.x has broken Qt5 which PhantomJS relies on. SLES 15 comes with OpenSSL 1.1.0 so to successfully build PhantomJS, we will need to replace with OpenSSL 1.0.x. References to the OpenSSL changes are [here](https://wiki.openssl.org/index.php/OpenSSL_1.1.0_Changes).
 
 #### 1.3) Retrieve PhantomJS source code
-
 ```bash
-cd /<source_root>/     
+cd $SOURCE_ROOT    
 git clone git://github.com/ariya/phantomjs.git
 cd phantomjs
 git checkout 2.1.1
@@ -103,12 +106,7 @@ git submodule init
 git submodule update
 ```
 
-* Add Phantomjs to /usr/bin
-```
-	sudo cp "<source_root>/phantomjs/bin/phantomjs" /usr/bin/
-```
-
-#### 1.4) Edit /<source_root>/phantomjs/src/qt/qtwebkit/Source/JavaScriptCore/API/JSStringRef.h (Only for SLES 15)
+#### 1.4) Edit $SOURCE_ROOT/phantomjs/src/qt/qtwebkit/Source/JavaScriptCore/API/JSStringRef.h (Only for SLES 15)
 ```diff
 @@ -27,6 +27,7 @@
  #define JSStringRef_h
@@ -135,29 +133,21 @@ git submodule update
 ```bash
 python build.py
 ```
-* Include phantomjs in the PATH
+* Copy Phantomjs to /usr/bin
+```bash
+sudo cp "$SOURCE_ROOT/phantomjs/bin/phantomjs" /usr/bin/
 ```
-sudo cp <source_root>/phantomjs/bin/phantomjs /usr/bin/
-``` 
-   
 
-   
-   **Note:** Building process will take some time. Once it is completed, the executable will be available under the `<source_root>/phantomjs/bin` subdirectory.
-
-#### 1.6) Run phantom js
-
-```
+#### 1.6) Run Phantomjs 
+```bash
 phantomjs & 
 ```
-
-
-
 
 ## Step 2: Testing (Optional)
 
 #### 2.1) Run built-in test suite
 ```bash
-cd <source_root>/phantomjs/test
+cd $SOURCE_ROOT/phantomjs/test
 python run-tests.py
 ```
 
