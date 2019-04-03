@@ -7,7 +7,7 @@ Below versions of R are available in respective distributions at the time of cre
 
 The instructions provided below specify the steps to build R version 3.5.1 on Linux on IBM Z for following distributions:
 *	RHEL (6.10, 7.4, 7.5, 7.6)
-*	SLES (12 SP3, 15)
+*	SLES (12 SP4, 15)
 *	Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -55,7 +55,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk9).
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
 
     * With IBM JDK:
 
@@ -202,7 +202,7 @@ _**General Notes:**_
 
 #### 2.1) Execute test cases
 
-  * For RHEL (7.4, 7.5, 7.6) and SLES (12 SP3, 15)
+  * For RHEL (7.4, 7.5, 7.6) and SLES (12 SP4, 15)
     ```bash
     export LANG="en_US.UTF-8"
     make check
