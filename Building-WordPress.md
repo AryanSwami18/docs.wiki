@@ -8,7 +8,7 @@ Below versions of WordPress are available in respective distributions at the tim
 The instructions provided below specify the steps to build WordPress version 5.0.1 on Linux on IBM Z for following distributions:
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -28,7 +28,7 @@ _**General Notes:**_
   sudo yum install httpd php php-mysql git mariadb mariadb-server 
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```sh
   sudo zypper install apache2 apache2-devel tar wget git-core mariadb  php7 php7-devel php7-mysql apache2-mod_php7 curl
   ```
@@ -72,7 +72,7 @@ _(You should be root to do the below changes.)_
     +</Directory>
     ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
   * `/etc/apache2/default-server.conf` 
     ```diff
@@ -139,7 +139,7 @@ _(You should be root to do the below changes.)_
 * Download WordPress source code
   ```sh
   cd /var/www/html   #RHEL (6.10, 7.4, 7.5, 7.6)  and Ubuntu (16.04, 18.04)
-  cd /srv/www/htdocs #SLES (12 SP3, 15)
+  cd /srv/www/htdocs #SLES (12 SP4, 15)
   sudo git clone git://github.com/WordPress/WordPress.git
   cd WordPress
   sudo git checkout 5.0.1
@@ -180,7 +180,7 @@ _(You should be root to do the below changes.)_
 
 *  Start httpd server 
 
-   * RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP3, 15)
+   * RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP4, 15)
 
     ```shell    
      sudo /usr/sbin/httpd -D BACKGROUND  
