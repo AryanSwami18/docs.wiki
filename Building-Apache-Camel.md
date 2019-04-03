@@ -8,7 +8,7 @@ Apache Camel binaries are available and can be downloaded from [here](https://re
 
 #### 1. Install Java  
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
   
   * With IBM SDK:
     ```
@@ -20,7 +20,7 @@ Apache Camel binaries are available and can be downloaded from [here](https://re
     sudo yum install java-1.8.0-openjdk
     ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
    
   * With IBM SDK:
     ```
