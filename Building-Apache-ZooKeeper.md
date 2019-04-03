@@ -9,7 +9,7 @@ Below versions of Apache ZooKeeper are available in respective distributions at 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-Apache ZooKeeper binaries are available and can be downloaded from [here](http://www-eu.apache.org/dist/zookeeper). To use these binaries, different Java flavors can be installed on mentioned distributions.
+Apache ZooKeeper binaries are available and can be downloaded from [here](https://archive.apache.org/dist/zookeeper/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 #### 1. Install Java  
 
