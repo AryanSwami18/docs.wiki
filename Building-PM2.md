@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -40,7 +40,7 @@ _**General Notes:**_
     sudo yum install wget tar 
   ```
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
   ```bash
     sudo zypper install wget tar 
   ```
@@ -63,7 +63,7 @@ _**General Notes:**_
        export PATH=$PATH:$SOURCE_ROOT/nodejs/bin
        ```
 
-     * RHEL(7.4, 7.5, 7.6), Ubuntu(16.04, 18.04) and SLES(12 SP3, 15)
+     * RHEL(7.4, 7.5, 7.6), Ubuntu(16.04, 18.04) and SLES(12 SP4, 15)
  
        ```bash
 	   export SOURCE_ROOT=/<source_root>/
