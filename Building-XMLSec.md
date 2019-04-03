@@ -3,13 +3,14 @@
 Below versions of XMLSec are available in respective distributions:
 
 *    RHEL (6.10, 7.4, 7.5, 7.6) has `1.2.20`
+*    SLES 12 SP4 has `1.2.26`
 *    Ubuntu 16.04 has `1.2.20`
 *    Ubuntu 18.04 has `1.2.25`
 
 The instructions provided below specify the steps to build XMLSec 1.2.27 on Linux on IBM Z for following distributions:  
 
 *	RHEL (6.10, 7.4, 7.5, 7.6)  
-*	SLES (12 SP3, 15)  
+*	SLES (12 SP4, 15)  
 *	Ubuntu (16.04, 18.04)
 
 
@@ -35,7 +36,7 @@ _**General Notes:**_
     sudo yum install git make libtool libxslt-devel libtool-ltdl-devel    
     ```
     
-*   SLES (12 SP3, 15)
+*   SLES (12 SP4, 15)
     ```shell
     sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel
     ```
@@ -105,7 +106,7 @@ _**General Notes:**_
      ./autogen.sh --with-libxml=/usr/local/ --with-libxslt=/usr/local/
    ```
       
-   RHEL (7.4, 7.5, 7.6), SLES (12 SP3, 15) and Ubuntu (16.04, 18.04)
+   RHEL (7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (16.04, 18.04)
    ```  
      ./autogen.sh
    ```
