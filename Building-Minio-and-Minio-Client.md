@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Minio version RELEASE.2018-07-31T02-11-47Z and Minio-Client (mc) version RELEASE.2018-07-31T02-28-53Z on Linux on IBM Z for the following distributions:
 *	RHEL (7.4, 7.5, 7.6)
-*	SLES (12 SP3, 15)
+*	SLES (12 SP4, 15)
 *	Ubuntu (16.04, 18.04)
 
 
@@ -18,7 +18,7 @@ _**General Notes:**_
         sudo yum install -y git make wget tar gcc curl which
 
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
         sudo zypper install -y git make wget tar gcc which curl  
 
@@ -47,7 +47,7 @@ _**General Notes:**_
    ```shell
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
-      go get -u github.com/minio/minio
+      git clone https://github.com/minio/minio.git
       cd minio/
       git checkout RELEASE.2018-07-31T02-11-47Z
    ```
@@ -126,7 +126,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
    ```shell
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
-      go get -u github.com/minio/mc
+      git clone https://github.com/minio/mc.git
       cd mc/
       git checkout RELEASE.2018-07-31T02-28-53Z
    ```
