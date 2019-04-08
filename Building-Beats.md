@@ -33,7 +33,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 * RHEL (7.3, 7.4, 7.5)
 
     ```
-    sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch
+    sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch libffi-devel
     ```
 	
 	* Python 2.7.14
@@ -67,7 +67,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
     ```
     sudo apt-get update
-    sudo apt-get install -y git make wget tar gcc python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python-openssl acl rsync golang-1.9 tzdata patch
+    sudo apt-get install -y git make wget tar gcc python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python-openssl acl rsync golang-1.9 tzdata patch libssl-dev libffi-dev python-dev
     ```
 
 * Install required Python modules (RHEL, SLES and Ubuntu)
@@ -75,10 +75,12 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    ``` 
    sudo python -m easy_install pip
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
+   sudo python -m pip install cffi==1.4.1 (For RHEL/Ubuntu)
    ``` 
   
 * Install GO v1.9.2 (For RHEL/SLES)
-
+     
+     
    ```
    cd /<source_root>/
    wget https://storage.googleapis.com/golang/go1.9.2.linux-s390x.tar.gz
