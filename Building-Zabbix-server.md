@@ -7,7 +7,7 @@ Below versions of Zabbix server are available in respective distributions at the
 
 The instructions provided below specify the steps to build Zabbix server version 4.0.5 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_                  
@@ -47,7 +47,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     sudo yum install -y httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mariadb-devel php-mysql mariadb-libs git httpd php php-mysql libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap libevent-devel pcre-devel
    ```
 
- * SLES 12 SP3
+ * SLES 12 SP4
 
    ```
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap libevent-devel pcre-devel
@@ -81,7 +81,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
        ```
         cd $SOURCE_ROOT
-        wget http://www.php.net/distributions/php-5.6.8.tar.gz  
+        wget https://www.php.net/distributions/php-5.6.8.tar.gz  
         tar xvzf php-5.6.8.tar.gz
         cd php-5.6.8
         ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-gettext --enable-bcmath --enable-mbstring --enable-sockets --with-jpeg-dir --with-png-dir --with-jpeg-dir=/usr/include/jpeglib.h --enable-gd-native-ttf --enable-ctype --with-mysqli --with-freetype-dir=/usr/lib --with-ldap --with-libdir=lib64      
@@ -124,7 +124,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
         +</Directory>
        ```
 
- * SLES 12 SP3
+ * SLES 12 SP4
 
      * `/etc/apache2/httpd.conf`
 
@@ -407,7 +407,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
         ;date.default_latitude = 31.7667
        ```
 
- * SLES 12 SP3
+ * SLES 12 SP4
 
      * `/etc/php5/apache2/php.ini`   
 
