@@ -6,7 +6,7 @@ Below versions of Python are available in respective distributions at the time o
 * Ubuntu 16.04 has `3.5.1`
 * Ubuntu 18.04 has `3.7.1`
 
-The instructions provided below specify the steps to build Python version 3.7.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Python version 3.7.3 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
@@ -25,7 +25,7 @@ _**General Notes:**_
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
     
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.7.3/build_python3.sh
 
    # Build Python
    bash build_python3.sh   
@@ -33,72 +33,100 @@ _**General Notes:**_
 	
 If the build completes successfully, go to STEP 1.7. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
-#### 1.2) Install dependencies  
+#### 1.2) Install dependencies
+```bash
+export SOURCE_ROOT=/<source_root>/
+```
 
-  ```bash
-  export SOURCE_ROOT=/<source_root>/
-  ```  
+*   RHEL 6.10
+    ```
+    sudo yum install bzip2-devel db4-devel gcc gcc-c++ gdbm-devel git libtool libffi-devel libuuid-devel make ncurses-devel tar tk-devel wget xz xz-devel zlib-devel
+    ```
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
-  ```bash
-  sudo yum install curl gcc gcc-c++ make ncurses patch xz xz-devel wget tar zlib zlib-devel libffi-devel git
-  ```
+    *   Build OpenSSL 1.0.2
+        ```
+        cd $SOURCE_ROOT
+        git clone git://github.com/openssl/openssl.git
+        cd openssl
+        git checkout OpenSSL_1_0_2l
+        ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+        make
+        sudo make install
+        ```
 
-* SLES (12 SP4, 15)
-  ```bash
-  sudo zypper install gcc gcc-c++ make ncurses patch wget tar zlib-devel zlib libffi-devel git
-  ```
+    *   Build Readline 6.3
+        ```
+        cd $SOURCE_ROOT
+        wget https://ftp.gnu.org/gnu/readline/readline-6.3.tar.gz
+        tar -xzvf readline-6.3.tar.gz
+        cd readline-6.3
+        ./configure
+        make
+        sudo make install
+        export LD_LIBRARY_PATH=/usr/local/lib/
+        ```
+    
+    *   Build SQLite 3.10.2
+        ```
+        cd $SOURCE_ROOT
+        wget https://www.sqlite.org/src/tarball/17efb420/SQLite-17efb420.tar.gz
+        tar -xzvf SQLite-17efb420.tar.gz
+        cd SQLite-17efb420
+        mkdir bld && cd bld
+        ../configure
+        make
+        sudo make install
+        export LD_LIBRARY_PATH=/usr/local/lib/
+        ```
 
-* Ubuntu (16.04, 18.04)
-  ```bash
-  sudo apt-get update
-  sudo apt-get install gcc g++ make libncurses5-dev libreadline6-dev libssl-dev libgdbm-dev libc6-dev libsqlite3-dev libbz2-dev xz-utils patch wget tar zlib1g-dev libffi-dev
-  ```
-  
-* Build OpenSSL 1.0.2(Only for RHEL and SLES)
-	```
-	cd $SOURCE_ROOT
-	git clone git://github.com/openssl/openssl.git
-	cd openssl
-	git checkout OpenSSL_1_0_2l	 
-	./config --prefix=/usr --openssldir=/usr/local/openssl shared
-	make
-	sudo make install
-	export LC_ALL=C 			(Only for SLES) 
-	```
+*   RHEL (7.4, 7.5, 7.6)
+    ```bash
+    sudo yum install bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libuuid-devel make ncurses-devel openssl-devel readline-devel sqlite-devel tar tk-devel wget xz xz-devel zlib-devel
+    ```
+
+*   SLES 12 SP4
+    ```bash
+    sudo zypper install gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
+    ```
+
+*   SLES 15
+    ```bash
+    sudo zypper install gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
+    ```
+
+*   Ubuntu (16.04, 18.04)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev
+    ```
 
 #### 1.3) Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.7.2/Python-3.7.2.tar.xz
-tar -xvf Python-3.7.2.tar.xz
+wget https://www.python.org/ftp/python/3.7.3/Python-3.7.3.tgz
+tar -xzf Python-3.7.3.tgz
 ```
 
 #### 1.4) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.7.2
+cd $SOURCE_ROOT/Python-3.7.3
 ./configure --prefix=<build-location> --exec-prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.7.2
+cd $SOURCE_ROOT/Python-3.7.3
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
-#### 1.5) Build the source
+#### 1.5) Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.7.2
+cd $SOURCE_ROOT/Python-3.7.3
 make
+sudo make install 
 ```
 
-#### 1.6) Install the binaries
-```bash
-cd $SOURCE_ROOT/Python-3.7.2
-sudo make install
-```
-
-#### 1.7) Verify Python3
+#### 1.6) Verify Python3
 ```
 python3 -V
 ```
@@ -106,23 +134,21 @@ python3 -V
 ## Step 2: Testing (Optional)
 #### 2.1) Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.7.2
+cd $SOURCE_ROOT/Python-3.7.3
 make test
 ```
-
-_**Note:** User can ignore intermittent test-case failures as it does not affect the functionality._
-
+**Note:** User can ignore intermittent test-case failures as it does not affect the functionality.
 
 #### 2.2) Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.7.2
+cd $SOURCE_ROOT/Python-3.7.3
 ./python Lib/test/regrtest.py -v test_<suite_name>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.7.2
+cd $SOURCE_ROOT/Python-3.7.3
 ./python Lib/test/regrtest.py -v test_posix
 ```
 
 ## References:
-[Release notes for Python 3.7.2](https://docs.python.org/3.7/whatsnew/changelog.html#python-3-7-2-final)
+[Release notes for Python 3.7.3](https://docs.python.org/3.7/whatsnew/changelog.html#python-3-7-3-final)
