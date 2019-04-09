@@ -7,7 +7,7 @@ Below versions of Perl MongoDB Driver are available in respective distributions 
 The instructions provided below specify the steps to build Perl MongoDB Driver version 2.0.3 on Linux on IBM Z for following distributions:
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
@@ -26,7 +26,7 @@ _**General Notes:**_
      sudo yum install -y cyrus-sasl-devel gcc krb5-devel make openssl-devel perl perl-CPAN perl-YAML tar wget
      ```
 
-   * SLES (12 SP3, 15)
+   * SLES (12 SP4, 15)
      ```shell
      sudo zypper install -y cyrus-sasl-devel gcc krb5-devel libopenssl-devel make perl tar wget
      ```
