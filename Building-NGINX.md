@@ -9,7 +9,7 @@ Below versions of NGINX are available in respective distributions at the time of
 The instructions provided below specify the steps to build NGINX version 1.14.2 on Linux on IBM Z for following distributions:
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
@@ -41,7 +41,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel
     ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
     ```source-shell
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel
@@ -71,12 +71,12 @@ cd nginx-1.14.2
 make
 sudo make install
 ```
+* Add binary to /usr/sbin
+```
+sudo cp  /usr/local/nginx/sbin/nginx /usr/sbin/
+```
 _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
 
-Create a symlink
-```
-    sudo ln -sf /usr/local/nginx/sbin/nginx /usr/bin/nginx
-```
 
 ## Step 2: Testing 
 ### Simple Proxy Test
@@ -147,7 +147,7 @@ Create a symlink
 #### 2.3)  Run NGINX with the provided configuration.
 
 ```source-shell
-    /usr/local/nginx/sbin/nginx -c /tmp/nginx.conf
+    nginx -c /tmp/nginx.conf
 ```
 
    Note that this will normally need to be done as root, or NGINX will not have authority to access one or more ports, such as 80 and 8080.
