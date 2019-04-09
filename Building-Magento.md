@@ -1,8 +1,8 @@
 ## Building Magento
 
 The instructions provided below specify the steps to build Magento 2.2.4 on on Linux on IBM Z for following distributions:
-*    RHEL (6.10, 7.3, 7.4, 7.5)
-*    SLES (12 SP3, 15)
+*    RHEL (6.10, 7.4, 7.5, 7.6)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 
@@ -19,12 +19,12 @@ _**General Notes:**_
     ```shell
     sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel openssl-devel.s390x curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x freetype.s390x freetype-devel.s390x
     ```
- * RHEL (7.3, 7.4, 7.5)
+ * RHEL (7.4, 7.5, 7.6)
 
     ```shell
     sudo yum install -y wget tar curl vim gcc make httpd-devel libxml2-devel.s390x libjpeg-devel libpng-devel curl-devel cronie openssh libicu-devel libxslt-devel.s390x libicu-devel.s390x gcc-c++.s390x openssl-devel.s390x openssl.s390x openssl-libs.s390 libcurl-devel.s390x freetype.s390x freetype-devel.s390x
     ```
- * SLES (12 SP3, 15) 
+ * SLES (12 SP4, 15) 
   
     ```shell
     sudo zypper install -y tar wget curl libjpeg8-devel libpng-devel curl-devel cronie openssh libicu-devel pkg-config libxslt-devel gcc-c++ cmake libmysqld-devel apache2 apache2-devel freetype2 freetype2-devel libxml2-devel
@@ -86,7 +86,7 @@ _**General Notes:**_
            ./configure --with-apxs2=/usr/sbin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl  --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl  --with-freetype-dir=/usr/lib64/ --enable-bcmath
 
            ```
-           * RHEL (7.3, 7.4, 7.5), SLES and Ubuntu 18.04
+           * RHEL (7.4, 7.5, 7.6), SLES and Ubuntu 18.04
            ```shell
            ./configure --with-apxs2=/usr/bin/apxs --without-pcre-jit --with-openssl --enable-soap --with-libxml-dir=/usr/lib64 --with-mysqli --with-gd --with-jpeg-dir=/usr/include/jpeglib.h --with-png-dir --with-pdo_mysql --with-curl --with-mcrypt --enable-mbstring --enable-intl --enable-zip --with-xsl --with-freetype-dir=/usr/lib64/ --enable-bcmath
 
@@ -152,7 +152,7 @@ _**General Notes:**_
        + LoadModule php7_module        /usr/lib64/httpd/modules/libphp7.so
 
        ```
- * RHEL (7.3, 7.4, 7.5)
+ * RHEL (7.4, 7.5, 7.6)
 
      * Edit `/etc/httpd/conf/httpd.conf`
 
@@ -202,7 +202,7 @@ _**General Notes:**_
        sudo a2enmod rewrite
        sudo a2enmod php
        ```
- * SLES (12 SP3, 15)
+ * SLES (12 SP4, 15)
 
      * Edit `/etc/apache2/httpd.conf`
 
