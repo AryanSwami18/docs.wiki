@@ -68,9 +68,9 @@ _**General Notes:**_
        ```bash
 	   export SOURCE_ROOT=/<source_root>/
 	   cd $SOURCE_ROOT
-       wget https://nodejs.org/dist/v8.15.1/node-v8.15.1-linux-s390x.tar.gz
-	   tar -xvf node-v8.15.1-linux-s390x.tar.gz
-	   mv node-v8.15.1-linux-s390x nodejs
+       wget https://nodejs.org/dist/v9.11.2/node-v9.11.2-linux-s390x.tar.gz
+       tar -xvf node-v9.11.2-linux-s390x.tar.gz
+       mv node-v9.11.2-linux-s390x nodejs
 	   export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
        ```
 
