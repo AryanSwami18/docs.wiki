@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build OpenResty 1.13.6.2 on Linux on IBM Z for the following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15) 
+* SLES (12 SP4, 15) 
 * Ubuntu (16.04, 18.04) 
 
 ### Prerequisites:
@@ -65,10 +65,10 @@ _**General Notes:**_
 	sudo yum install -y git tar wget make gcc gcc-c++ unix2dos hg cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel 
 	```
 
-  * SLES 12 SP3
+  * SLES 12 SP4
  
 	```
-	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql96-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
+	sudo zypper install -y git tar wget make gcc gcc-c++ dos2unix  perl postgresql10-devel patch pcre-devel readline-devel openssl libopenssl-devel aaa_base
 	```
   * SLES 15
  
@@ -179,7 +179,7 @@ _**Notes:**_
   
   _2. In RHEL 6.10 , if you get the error `sudo: cpan: command not found` , use the absolute path for cpan._
 
-  _3. If you get the warning `perl: warning: Setting locale failed.` on SLES 15, run below commands._
+  _3. If you get the warning `perl: warning: Setting locale failed.`on SLES 15, run below commands._
   ```bash
 	 sudo zypper install -y glibc-i18ndata glibc-locale
 	 sudo localedef -i en_US -f UTF-8 en_US.UTF-8
@@ -239,31 +239,7 @@ _**Notes:**_
       Type the following commands to build and install:
      ```
 
-   * SLES 12 SP3
- 
-     ```diff
-     @@ -1738,8 +1738,8 @@
-      platform: linux (linux)
-      cp -rp bundle/ build
-      cd build
-     -export LIBPQ_LIB='/usr/lib64'
-     -export LIBPQ_INC='/usr/include'
-     +export LIBPQ_LIB='/usr/lib/postgresql96/lib64'
-     +export LIBPQ_INC='/usr/include/pgsql'
-      cd LuaJIT-2.1-20180420
-      INFO: found -msse4.2 in cc.
-      gmake TARGET_STRIP=@: CCDEBUG=-g XCFLAGS='-DLUAJIT_ENABLE_LUA52COMPAT -msse4.2' CC=cc PREFIX=/usr/local/openresty/luajit
-     @@ -1770,7 +1770,7 @@
-        --add-module=../rds-json-nginx-module-0.15 \
-        --add-module=../rds-csv-nginx-module-0.09 \
-        --add-module=../ngx_stream_lua-0.0.5 \
-     -  --with-ld-opt='-Wl,-rpath,/usr/lib64:/usr/local/openresty/luajit/lib' \
-     +  --with-ld-opt='-Wl,-rpath,/usr/lib/postgresql96/lib64:/usr/local/openresty/luajit/lib' \
-        --with-stream --with-stream_ssl_module --with-http_ssl_module
-      cd ../..
-      Type the following commands to build and install:
-     ```
-   * SLES 15
+   * SLES (12 SP4, 15)
  
      ```diff
      @@ -1738,8 +1738,8 @@
