@@ -6,7 +6,7 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 6.6.0 on Linux on IBM Z for following distributions:
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 The binary for Elasticsearch version 6.6.0 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 8 below is the only verification performed on the binary.
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
   sudo yum install unzip curl which git gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch libXt-devel libX11-devel texinfo ant ant-junit.noarch hostname
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
   ```bash
   sudo zypper install tar wget unzip curl which git gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo ant ant-junit.noarch make net-tools
@@ -176,7 +176,7 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
    sudo yum install -y python-setuptools  
    sudo easy_install pip  
    ```
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
    ```bash
    sudo zypper install -y python-pip python-devel  
    ```
