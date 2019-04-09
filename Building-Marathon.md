@@ -4,7 +4,7 @@
 
 The instructions provided below specify the steps to build Marathon version 1.7.50 on Linux on IBM Z for the following distributions:
 *	RHEL (7.4, 7.5, 7.6)
-*	SLES (12 SP3, 15)
+*	SLES (12 SP4, 15)
 *	Ubuntu (16.04, 18.04)
 
 
@@ -27,11 +27,11 @@ _**General Notes:**_
     sudo yum install git tar wget java-1.8.0-openjdk-devel patch which
     ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
   * With IBM-SDK
 		
-	* For SLES 12 SP3 :
+	* For SLES 12 SP4 :
 		```bash
 		sudo zypper install git wget tar patch which 
 		```
