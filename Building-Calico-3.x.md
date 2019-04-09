@@ -1,9 +1,9 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v3.5.0](https://docs.projectcalico.org/v3.5/releases/) on Linux on IBM Z  for following distributions:
+The instructions specify the steps to build `Calico` version [v3.6.1](https://docs.projectcalico.org/v3.6/release-notes/) on Linux on IBM Z  for following distributions:
 
 *    RHEL (7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -27,14 +27,14 @@ If you want to build Calico using manual steps, go to STEP 2.
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget and Docker installed.
     
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/build_Calico.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.6.1/build_Calico.sh
 
 # Build Calico
 bash build_Calico.sh   [Provide -t option for executing build with tests]
 
 ```	
 	
-If the build and tests complete successfully, go to STEP 6. In case of error, check logs in path `$HOME/Calico_v3.5.0/logs/` for more details or go to STEP 2 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 6. In case of error, check logs in path `$HOME/Calico_v3.6.1/logs/` for more details or go to STEP 2 to follow manual build steps.
 
 If the build is successful, however the tests fail, run the following command to set Calico environment and go to STEP 4.8
 ```
@@ -49,7 +49,7 @@ source $HOME/setenv.sh
   sudo yum install curl git wget tar gcc glibc-static.s390x make which
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```shell
   sudo zypper install curl git wget tar gcc glibc-devel-static make which
   ```
@@ -123,7 +123,7 @@ source $HOME/setenv.sh
   ```bash
   git clone https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
   cd $GOPATH/src/github.com/projectcalico/calicoctl
-  git checkout v3.5.0
+  git checkout v3.6.1
   ```
 
 * Build the `calicoctl` binary and `calico/ctl` image
@@ -156,7 +156,7 @@ source $HOME/setenv.sh
   ```bash
   git clone https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
   cd $GOPATH/src/github.com/projectcalico/typha
-  git checkout v3.5.0
+  git checkout v3.6.1
   ```
 
 * Modify `Makefile` as follows.
@@ -215,7 +215,7 @@ source $HOME/setenv.sh
   ```shell
   git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
   cd $GOPATH/src/github.com/projectcalico/felix
-  git checkout v3.5.0
+  git checkout v3.6.1
   ```
 
 * Modify `Makefile` as follows.
@@ -244,7 +244,7 @@ source $HOME/setenv.sh
   sudo mkdir -p /opt/cni/bin
   git clone https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
   cd $GOPATH/src/github.com/projectcalico/cni-plugin
-  git checkout v3.5.0
+  git checkout v3.6.1
   ```
 
 * Build binaries and image
@@ -252,7 +252,8 @@ source $HOME/setenv.sh
   ARCH=s390x make image
   sudo cp bin/s390x/* /opt/cni/bin
   docker tag calico/cni:latest-s390x calico/cni:latest
-  docker tag calico/cni:latest quay.io/calico/cni-s390x:v3.5.0
+  docker tag calico/cni:latest quay.io/calico/cni-s390x:v3.6.1
+  docker tag calico/cni:latest-s390x calico/cni:v3.6.1
   ```
 
 #### 4.7 Build image `calico/node`
@@ -260,7 +261,7 @@ source $HOME/setenv.sh
   ```shell
   git clone https://github.com/projectcalico/node $GOPATH/src/github.com/projectcalico/node
   cd $GOPATH/src/github.com/projectcalico/node
-  git checkout v3.5.0
+  git checkout v3.6.1
   ```
 
 * Modify `Makefile` as follows
@@ -341,8 +342,9 @@ source $HOME/setenv.sh
   ```
 * Tag image `calico/node` to `quay.io/calico/node`
   ```shell
-  docker tag calico/node:latest-s390x quay.io/calico/node-s390x:v3.5.0
+  docker tag calico/node:latest-s390x quay.io/calico/node-s390x:v3.6.1
   docker tag calico/node:latest-s390x calico/node
+  docker tag calico/node:latest-s390x calico/node:v3.6.1
   ```
 
 #### 4.8 Verify Calico Images
@@ -351,10 +353,12 @@ Verify that following docker images with respective tags are created:
   REPOSITORY                  TAG
   calico/node                 latest
   calico/node                 latest-s390x
-  quay.io/calico/node-s390x   v3.5.0
+  quay.io/calico/node-s390x   v3.6.1
+  calico/node                 v3.6.1
   calico/cni                  latest
   calico/cni                  latest-s390x
-  quay.io/calico/cni-s390x    v3.5.0
+  quay.io/calico/cni-s390x    v3.6.1
+  calico/cni                  v3.6.1
   calico/felix                latest-s390x
   calico/protoc-s390x         latest
   calico/protoc               latest-s390x
@@ -380,7 +384,7 @@ Verify that following docker images with respective tags are created:
 * Start `calico/node`
   ```shell
   cd  $GOPATH/src/github.com/projectcalico/node
-  sudo ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node-s390x:v3.5.0
+  sudo ETCD_ENDPOINTS=http://<host_run_etcd_ip>:2379 dist/calicoctl node run --node-image=quay.io/calico/node-s390x:v3.6.1
   ```
 
 Check the output and confirm  that `calico/node` is  successfully started.
@@ -500,17 +504,18 @@ Check the output and confirm  that `calico/node` is  successfully started.
 Expected output for successful test case results:
   ```
   XML: /code/report/nosetests.xml
-  [success] 4.25% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_sets: 224.0400s
-  [success] 4.21% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_nets_2: 222.2967s
-  [success] 4.15% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_nets: 218.9772s
+  [success] 6.01% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_sets: 242.5858s
+  [success] 5.14% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_nets_2: 207.3641s
+  [success] 4.93% tests.st.policy.test_profile.MultiHostMainline.test_rules_selector: 198.7348s
+
   .
   .
   .
-  [success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.5057s
-  [success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.4776s
-  [success] 0.01% tests.st.calicoctl.test_node_checksystem.TestNodeCheckSystem.test_node_checksystem: 0.4742s
+  [success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.3499s
+  [success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.3478s
+  [success] 0.01% tests.st.calicoctl.test_node_checksystem.TestNodeCheckSystem.test_node_checksystem: 0.3169s
   ----------------------------------------------------------------------
-  Ran 97 tests in 5569.498s
+  Ran 97 tests in 4192.634s
   
   OK (SKIP=9)
   make stop-etcd
@@ -520,7 +525,7 @@ Expected output for successful test case results:
   "Test dependency versions"
   CNI_VER               = latest    
   "Calico git version"
-  CALICO_GIT_VER        = v3.5.0-dirty
+  CALICO_GIT_VER        = v3.6.1-dirty
   calico-etcd
   make[1]: Leaving directory '/home/test/go/src/github.com/projectcalico/node'
   ```
