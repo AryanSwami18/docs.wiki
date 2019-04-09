@@ -1,6 +1,6 @@
 # Building Joomla
 
-The instructions provided below specify the steps to build Joomla version 3.9.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Joomla version 3.9.4 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
@@ -172,8 +172,8 @@ _**General Notes:**_
   cd /srv/www/htdocs		# For SLES
   sudo mkdir Joomla
   cd Joomla  
-  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.9.3/Joomla_3.9.3-Stable-Full_Package.zip
-  sudo unzip Joomla_3.9.3-Stable-Full_Package.zip 
+  sudo wget https://github.com/joomla/joomla-cms/releases/download/3.9.4/Joomla_3.9.4-Stable-Full_Package.zip
+  sudo unzip Joomla_3.9.4-Stable-Full_Package.zip 
   sudo chmod a+w .
   ```
 
@@ -209,7 +209,7 @@ sudo mv installation/configuration.php-dist installation/configuration.php
   sudo /usr/sbin/apachectl -k start    # For Ubuntu
   ```
 
-#### 2.4) Access the Joomla 3.9.3
+#### 2.4) Access the Joomla 3.9.4
 Access the Joomla install file using a browser
   ```bash
   http://<host-ip>:<port>/Joomla/installation/index.php
