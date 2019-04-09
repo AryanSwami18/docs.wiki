@@ -8,7 +8,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.5.3 on Linux on IBM Z for following distributions:
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
@@ -42,7 +42,7 @@ _**General Notes:**_
     **Note:** The MongoDB PHP driver requires PHP 5.5 or higher. 
     
 
-* SLES (12 SP3, 15) 
+* SLES (12 SP4, 15) 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json pkg-config
   ```
