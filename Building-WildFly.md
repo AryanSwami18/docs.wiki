@@ -1,6 +1,6 @@
 # Building WildFly
 
-The instructions provided below specify the steps to build WildFly version 14.0.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build WildFly version 16.0.0 on Linux on IBM Z for following distributions:
 *	RHEL (7.4, 7.5, 7.6)  
 *	Ubuntu (16.04, 18.04)  
 
@@ -67,7 +67,7 @@ export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH
 cd /<source_root>/
 git clone https://github.com/wildfly/wildfly.git
 cd wildfly
-git checkout 14.0.1.Final
+git checkout 16.0.0.Final
 ```
 
 #### 1.4) Set Environment Variables 
@@ -75,7 +75,7 @@ git checkout 14.0.1.Final
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm			# Only for RHEL with IBM JDK
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0			# Only for RHEL with OpenJDK
 export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x		# Only for Ubuntu with OpenJDK
-export JBOSS_HOME=/<source_root>/wildfly/build/target/wildfly-14.0.1.Final
+export JBOSS_HOME=/<source_root>/wildfly/build/target/wildfly-16.0.0.Final
 export PATH=$JAVA_HOME/bin:$JBOSS_HOME/bin:$PATH
 ```
 
@@ -95,12 +95,12 @@ Since WildFly server cannot be directly accessed with the default configuration,
 	
 * Standalone Mode
   ```bash
-  sh ./dist/target/wildfly-14.0.1.Final/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+  sh ./dist/target/wildfly-16.0.0.Final/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
   ```
 
 * Domain Mode
   ```bash
-  sh ./dist/target/wildfly-14.0.1.Final/bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+  sh ./dist/target/wildfly-16.0.0.Final/bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
   ```
 After starting WildFly, direct your web browser to the WildFly Console at: `http://<HOST_IP>:8080` and the welcome screen should display `Welcome to WildFly`.
 
