@@ -7,7 +7,7 @@ Below versions of Zabbix agent are available in respective distributions at the 
 
 The instructions provided below specify the steps to build Zabbix agent version 4.0.5 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 
@@ -42,7 +42,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo yum install -y tar wget make gcc pcre-devel
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
   ```
   sudo zypper install -y tar wget make gcc awk pcre-devel
