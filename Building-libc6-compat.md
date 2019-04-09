@@ -4,7 +4,7 @@
 The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.21 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -18,7 +18,7 @@ _**General Notes:**_
 
         sudo yum install -y gcc gcc-c++ make wget tar      
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 
         sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel 
 
