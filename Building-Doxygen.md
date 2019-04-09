@@ -3,23 +3,23 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 6.10 has  `1.6.1` 
-* RHEL(7.3, 7.4, 7.5) have  `1.8.5` 
-* SLES 12 SP3 have  `1.8.6-1.20` 
+* RHEL(7.4, 7.5, 7.6) have  `1.8.5` 
+* SLES 12 SP4 have  `1.8.6-1.20` 
 * SLES 15 have  `1.8.14`
 * Ubuntu 16.04 has `1.8.11-1`
 * Ubuntu 18.04 has `1.8.13-10` 
 
-The instructions provided below specify the steps to build Doxygen version 1.8.14 on Linux on IBM Z for
+The instructions provided below specify the steps to build Doxygen version 1.8.15 on Linux on IBM Z for
 
-* RHEL (6.10, 7.3, 7.4, 7.5)
-* SLES 12 SP3
+* RHEL (6.10, 7.4, 7.5, 7.6)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
       
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Building and installing Doxygen
 
@@ -27,17 +27,21 @@ _**General Notes:**_
 
   * RHEL 6.10
     ```sh
-    sudo yum install -y git flex bison gcc gcc-c++ texlive-latex.s390x make python-argparse.noarch openssl wget tar qt-devel-4.6.2-28.el6_5.s390x cmake
+    sudo yum install -y git flex bison gcc gcc-c++ texlive-latex.s390x make python-argparse.noarch openssl wget tar qt-devel-4.6.2-28.el6_5.s390x cmake unzip
     ```
 
-  * RHEL (7.3, 7.4, 7.5)
+  * RHEL (7.4, 7.5, 7.6)
     ```sh
     sudo yum install -y git flex bison gcc gcc-c++ texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan qt-devel latex ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python-argparse.noarch cmake
     ```
 
-  * SLES 12-SP3
+  * SLES 12 SP4
     ```sh
-    sudo zypper install -y git flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt4-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
+    sudo zypper install  git flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt4-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
+    ```
+  * SLES 15
+    ```sh
+    zypper install -y git flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
     ```
  
   * Ubuntu 16.04
@@ -54,8 +58,9 @@ _**General Notes:**_
 
 #### 1.2) Create a working directory to use as a Doxygen installation workspace  
   ```sh
-  mkdir /<source_root>/
-  cd /<source_root>/
+  export SOURCE_ROOT=/<source_root>/
+  mkdir -p $SOURCE_ROOT
+  cd $SOURCE_ROOT
   ```
  
 #### 1.3) Use CPAN to install Perl modules (Only for RHEL 7.X and SLES)
@@ -98,10 +103,10 @@ _**General Notes:**_
   wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.dtx 
   wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.ins 
   wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.pdf 
-  latex tabu.ins
+  wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.sty
   ```
 	
-  *  Perform the following steps for SLES 12-SP3
+  *  Perform the following steps for SLES 12-SP4
   ```  sh
   wget http://mirrors.ctan.org/support/epstopdf/epstopdf.pl  
   sudo mv epstopdf.pl /usr/local/bin/epstopdf  
@@ -116,33 +121,45 @@ _**General Notes:**_
   sudo mktexlsr
   ```
 
-#### 1.5) Check-out Doxygen from github, it will be placed in a sub-directory `doxygen`
+#### 1.5) Download source code  
   ```sh
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   git clone git://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_8_14
+  git checkout Release_1_8_15
   ```
 
-#### 1.6) Create a build directory where the output should be stored
+#### 1.6) Create a build directory 
   ```sh
-  cd /<source_root>/doxygen
+  cd $SOURCE_ROOT/doxygen
   mkdir build
   cd build
   ```
 
-#### 1.7) Build Doxygen using cmake
+#### 1.7) Build and install 
   ```sh
-  cd /<source_root>/doxygen/build
+  cd $SOURCE_ROOT/doxygen/build
   cmake -G "Unix Makefiles" -Dbuild_doc=ON -Dbuild_wizard=YES ..
-  make  
+  make 
+  ```    
+
+* For Ubuntu and SLES 15 only
+  ```sh
   make docs  
-  sudo make install 
+  sudo make install
+  ```  
+  
+* For RHEL and and SLES 12 SP4 only
+  ```sh
+  wget  http://doxygen.nl/files/doxygen_manual-1.8.15.pdf.zip
+  unzip  doxygen_manual-1.8.15.pdf.zip
+  mkdir -p latex
+  mv doxygen_manual-1.8.15.pdf latex/doxygen_manual.pdf
+  sudo make install
   ```
-	
 ## Step 2: Run the functional test suite (Optional)
   ```sh
-  cd /<source_root>/doxygen/build
+  cd $SOURCE_ROOT/doxygen/build
   make tests
   ```  
 
