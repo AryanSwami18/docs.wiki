@@ -6,7 +6,7 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 18.04 has `4.2.10-0`
   
   
-The instructions provided below specify the steps to build Rails version 5.2.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Rails version 5.2.3 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)  
@@ -50,12 +50,12 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 
    * RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP4, 15)
       
-          gem install rails -v 5.2.2
+          gem install rails -v 5.2.3
           
    * Ubuntu (16.04, 18.04)
   ```sh		
        sudo gem update --system      # For ubuntu 16.04 only
-       sudo gem install rails -v 5.2.2
+       sudo gem install rails -v 5.2.3
   ```	
           
     
@@ -63,7 +63,7 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
     
    * (Output)
       
-          5.2.2
+          5.2.3
      
 ## References:	 
 * http://rubyonrails.org/
