@@ -4,13 +4,13 @@ Below versions of Python Ceilometer Client are available in respective distribut
 
 *    Ubuntu 16.04 has `2.4.0-2`   
 *    Ubuntu 18.04 has `2.9.0-0`  
-*    SLES 12 SP3 have `1.0.10-1.7`  
+*    SLES 12 SP4 have `1.0.10-1.7`
 
 The instructions provided below specify the steps to build Python Ceilometer Client version 2.9.0 on Linux on IBM Z for following distributions:
 
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu 16.04
 
 **General Notes:**
@@ -31,7 +31,7 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
 ```shell
      sudo yum install -y make git python-devel python-setuptools python-setuptools-devel python-virtualenv libffi-devel python-devel openssl-devel libffi python-cffi findutils gcc  libffi
 ```		          
-*  For SLES 12 SP3
+*  For SLES 12 SP4
 ```shell 
      sudo zypper install -y git-core wget gcc python-devel zlib-devel xz openssl-devel curl tar findutils ncurses-devel libbz2-devel libffi-devel awk   
 ```
@@ -45,7 +45,7 @@ The instructions provided below specify the steps to build Python Ceilometer Cli
      sudo apt-get install git python-dev findutils gcc python-setuptools python-dev build-essential libssl-dev libffi-dev
 ```
 
-**1.2) Python 2.7.15(for RHEL 6.10, SLES 12 SP3)**: Instructions for installing Python 2.7.15 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
+**1.2) Python 2.7.15(for RHEL 6.10, SLES 12 SP4)**: Instructions for installing Python 2.7.15 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
 
 _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 
@@ -67,7 +67,7 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
      sudo pip install --upgrade setuptools      # For RHEL (7.4, 7.5, 7.6) only
 ```
 		         
-*  SLES 12 SP3
+*  SLES 12 SP4
 ```shell	
      curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
      sudo /usr/local/bin/python2.7 /tmp/ez_setup.py
@@ -82,12 +82,12 @@ _**Note:** Make sure /usr/local/bin is added to your PATH variable._
 ```shell		
      sudo pip install pbr virtualenv cryptography 
 ```			
-* SLES (12 SP3, 15)  
+* SLES (12 SP4, 15)  
 ```shell		
      sudo pip install funcsigs docutils jinja2 extras pyrsistent unittest2 testtools cryptography 
 ```			
 	 
-#### 1.4) Install Netifaces only for SLES 12 SP3
+#### 1.4) Install Netifaces only for SLES 12 SP4
 ```shell
      cd /<source_root>/
      wget -O "netifaces-0.10.4.tar.gz" "https://pypi.python.org/packages/source/n/netifaces/netifaces-0.10.4.tar.gz#md5=36da76e2cfadd24cc7510c2c0012eb1e"
@@ -119,7 +119,7 @@ _**Note:** Use `sudo pip install -r test-requirements.txt --ignore-installed <Pa
 
 ## Step 3: Install and verify
 
-* RHEL 6.10 and SLES 12 SP3
+* RHEL 6.10 and SLES 12 SP4
 ```shell
      sudo /usr/local/bin/python2.7 setup.py install
 ```        
