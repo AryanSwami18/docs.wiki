@@ -27,27 +27,14 @@ Neo4j binaries are available and can be downloaded from [here](https://neo4j.com
      ```
 
    * With AdoptOpenJDK 8
-      * Download and install AdoptOpenJDK 8 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
+      * Download and install AdoptOpenJDK 8 (With Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
 
    * With AdoptOpenJDK 11
 
       * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux). 
 
-*  SLES 12 SP4
+*  SLES (12 SP4, 15)
    
-   * With IBM SDK    
-     ```shell
-     sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel
-     ```
-   * With AdoptOpenJDK 8
-
-      * Download and install AdoptOpenJDK 8 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
-
-   * With AdoptOpenJDK 11
-
-      * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux). 
-
-*  SLES 15 
    * With IBM SDK    
      ```shell
      sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel
@@ -58,13 +45,14 @@ Neo4j binaries are available and can be downloaded from [here](https://neo4j.com
 
    * With AdoptOpenJDK 11
 
-      * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
-	
+      * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux). 
+
+
 * Ubuntu (16.04, 18.04)
    * With IBM SDK    
       * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
    * With AdoptOpenJDK 8
-      * Download and install AdoptOpenJDK 8 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
+      * Download and install AdoptOpenJDK 8 (With Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux). 
 
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (With Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
