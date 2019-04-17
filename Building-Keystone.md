@@ -7,7 +7,7 @@ Below versions of Keystone are available in respective distributions at the time
   
 The instructions provided below specify the steps to build Keystone stable/Rocky version 14.0.1 on Linux on IBM Z for following distributions:
 *	RHEL (7.4, 7.5, 7.6)
-*	SLES (12 SP3, 15)
+*	SLES (12 SP4, 15)
 *	Ubuntu (16.04, 18.04)
 
 _**General notes:**_ 
@@ -48,10 +48,10 @@ _**General notes:**_
        ./configure && make && sudo make install
     ```
 
-* SLES 12 SP3  
+* SLES 12 SP4  
 
 	```
-	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb postgresql-devel make python3 python3-devel cyrus-sasl-devel
+	sudo zypper install gcc git-core python-setuptools python-lxml curl python-ldap openldap2-devel libffi-devel openssl-devel python-devel libxslt-devel python-mysql net-tools which openssl apache2 apache2-devel python-xml mariadb postgresql-devel make python3 python3-devel cyrus-sasl-devel libpcre1
 	sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
 	sudo ln -fs /usr/lib64/libpq.so.5 /usr/lib64/libpq.so
 	sudo easy_install pip   
@@ -93,7 +93,7 @@ _**General notes:**_
 
 * Initialize MariaDB server
 
-  * RHEL (7.4, 7.5, 7.6) and SLES (12 SP3, 15)
+  * RHEL (7.4, 7.5, 7.6) and SLES (12 SP4, 15)
       ```
       sudo /usr/bin/mysql_install_db --user=mysql
       ```
@@ -103,7 +103,7 @@ _**General notes:**_
       sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
       ```
 
-* Configure Log folder SLES (12 SP3, 15) and Ubuntu (16.04, 18.04)
+* Configure Log folder SLES (12 SP4, 15) and Ubuntu (16.04, 18.04)
   ```
   sudo mkdir -p  /var/log/mysql 
   sudo mkdir /var/run/mysqld      #(For Ubuntu only)
@@ -220,7 +220,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
         Include /etc/httpd/sites-enabled/	
         ```                
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
 
 	* Add below content at end of **/etc/apache2/httpd.conf** file:
 	
@@ -325,7 +325,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	  WSGIPassAuthorization On
 	</Location>		
 	```
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
 
 	```
 	cd /etc/apache2/
@@ -500,7 +500,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled 
 	```
 
-  * SLES (12 SP3, 15) and Ubuntu (16.04, 18.04)
+  * SLES (12 SP4, 15) and Ubuntu (16.04, 18.04)
 
 	```
 	sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
@@ -508,7 +508,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 	
 * #### Start apache service 
 
-  * RHEL (7.4, 7.5, 7.6) and SLES (12 SP3, 15)
+  * RHEL (7.4, 7.5, 7.6) and SLES (12 SP4, 15)
 
 	```
 	sudo /usr/sbin/httpd 
