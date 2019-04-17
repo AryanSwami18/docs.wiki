@@ -2,9 +2,9 @@
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
-The instructions provided below specify the steps to build Grafana v5.4.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v6.1.0 on Linux on IBM Z for following distributions:
 *    RHEL (7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
@@ -21,7 +21,7 @@ The instructions provided below specify the steps to build Grafana v5.4.3 on Lin
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
     
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.1.0/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -30,6 +30,11 @@ The instructions provided below specify the steps to build Grafana v5.4.3 on Lin
 If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ### Step 2: Install the dependencies
+
+  ```bash
+  export SOURCE_ROOT=/<source_root>/
+  ```  
+  
 * Ubuntu (16.04, 18.04)
   ```
   sudo apt-get update
@@ -41,22 +46,37 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   sudo yum install -y make gcc tar wget git unzip
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```
   sudo zypper install -y make gcc wget tar git unzip
   ```
 
 * Install Nodejs  
    ```bash
-   export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT
-   wget https://nodejs.org/dist/v8.15.0/node-v8.15.0-linux-s390x.tar.xz
-   chmod ugo+r node-v8.15.0-linux-s390x.tar.xz
-   sudo tar -C /usr/local -xf node-v8.15.0-linux-s390x.tar.xz
-   export PATH=$PATH:/usr/local/node-v8.15.0-linux-s390x/bin
+   wget https://nodejs.org/dist/v10.15.3/node-v10.15.3-linux-s390x.tar.xz
+   chmod ugo+r node-v10.15.3-linux-s390x.tar.xz
+   sudo tar -C /usr/local -xf node-v10.15.3-linux-s390x.tar.xz
+   export PATH=$PATH:/usr/local/node-v10.15.3-linux-s390x/bin
+   node -v
    ```
-
-* Install Go
+   
+* Install GCC  (For RHEL only)
+   ```bash
+   sudo yum install -y wget tar make flex gcc gcc-c++ binutils-devel bzip2
+   cd $SOURCE_ROOT
+   wget https://ftpmirror.gnu.org/gcc/gcc-5.4.0/gcc-5.4.0.tar.gz
+   tar -xf gcc-5.4.0.tar.gz && cd gcc-5.4.0/
+   ./contrib/download_prerequisites && cd ..
+   mkdir gccbuild && cd gccbuild
+   ../gcc-5.4.0/configure --prefix=/opt/gcc-5.4.0 --enable-checking=release --enable-languages=c,c++ --disable-multilib
+   make && sudo make install
+   export PATH=/opt/gcc-5.4.0/bin:$PATH
+   export LD_LIBRARY_PATH=/opt/gcc-5.4.0/lib64/
+   gcc --version
+   ```
+   
+* Install Go v1.11.5
 
   Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
 
@@ -67,7 +87,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v5.4.3
+git checkout v6.1.0
 make deps-go
 make build-go
 ```
@@ -98,7 +118,8 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
 * Install `yarn` & Build Grafana frontend
 ```bash
-sudo env PATH=$PATH npm install -g yarn
+sudo env PATH=$PATH npm install -g yarn  # For Ubuntu & SLES
+sudo env PATH=$PATH LD_LIBRARY_PATH=$LD_LIBRARY_PATH npm install -g yarn    # For RHEL 
 cd $GOPATH/src/github.com/grafana/grafana
 make deps-js
 make build-js
@@ -111,11 +132,13 @@ _**Note:** In case of an error `An unexpected error occurred: "EACCES: permissio
 
 ### Step 5: Start Grafana server
 ```bash
-cd $GOPATH/src/github.com/grafana/grafana
-./bin/linux-s390x/grafana-server
+grafana-server --homepath=<path_to_installed_home_dir_of_grafana>  
 ```
 
-_**Note:** After starting Grafana server, direct your web browser to the Grafana Console at `http://<HOST_IP>:<PORT>/`._
+_**Note:**_ 
+  * After starting Grafana server, you can view the Grafana console at `http://<HOST_IP>:<PORT>/`.
+
+  * Custom configuration file is located at `$GOPATH/src/github.com/grafana/grafana/conf/custom.ini` & custom configuration file path can be overridden using the --config parameter.
 
 ### Step 6: Testing (Optional)
 #### Test backend
