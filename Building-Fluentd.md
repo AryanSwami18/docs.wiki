@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.4.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.4.2 on Linux on IBM Z for the following distributions:
 
 *	RHEL (6.10, 7.4, 7.5, 7.6)
 *	SLES (12 SP4, 15)
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.4.1/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.4.2/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh   
@@ -54,13 +54,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 * RHEL and SLES	
 
   ```shell
-  gem install fluentd -v 1.4.1
+  gem install fluentd -v 1.4.2
   ```
 
 * Ubuntu
 	
   ```shell
-  sudo gem install fluentd -v 1.4.1
+  sudo gem install fluentd -v 1.4.2
   ```
   Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
