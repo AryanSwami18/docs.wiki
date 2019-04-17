@@ -21,7 +21,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   sudo yum install java-1.8.0-openjdk-devel
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```
   sudo zypper install java-1_8_0-openjdk-devel
   ```
@@ -39,7 +39,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   export JAVA_HOME=/usr/lib/jvm/java
   ```
   
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```bash
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
