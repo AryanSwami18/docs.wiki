@@ -1,9 +1,9 @@
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate 5.2.15 on the Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Hibernate 5.4.2 on the Linux on IBM Z for the following distributions:
 
-* RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP3, 15)
+* RHEL (7.4, 7.5, 7.6)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 
@@ -14,13 +14,13 @@ _**General Notes:**_
 
 ### Step 1: Install the Dependencies
 		     	
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
 	
    ```bash	
    sudo yum install -y git java-1.8.0-openjdk java-1.8.0-openjdk-devel boost-locale glibc-common
    ```
 
-* SLES 12 SP3
+* SLES 12 SP4
 
    ```bash	 
    sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale   
@@ -53,10 +53,11 @@ _**General Notes:**_
   * Get the source
 
     ```bash
-    cd /<source_root>/
+    export SOURCE_ROOT=/<source_root>/
+    cd $SOURCE_ROOT
     git clone git://github.com/hibernate/hibernate-orm.git
     cd hibernate-orm
-    git checkout 5.2.15
+    git checkout 5.4.2
     ```
 
   * Build Hibernate  
@@ -71,23 +72,23 @@ _**General Notes:**_
      ./gradlew test -Dtests.haltonfailure=false --continue
    ```  
 
-_**Note:** If  `hibernate-core:test` module  fails due to memory issues, edit the `build.gradle` file as below_
+_**Note 1:** If  `hibernate-core:test` module  fails due to memory issues, edit the `gradle/java-module.gradle` file as below_
 
 ```diff
-@@ -251,10 +251,10 @@ subprojects { subProject ->
- 		task.jvmArgs += [
- 				'-XX:+HeapDumpOnOutOfMemoryError',
- 				"-XX:HeapDumpPath=${project.file( "${project.buildDir}/OOM-dump.hprof" ).absolutePath}",
--				'-XX:MetaspaceSize=512M'
-+				'-XX:MetaspaceSize=1024M'
- 		]
- 
--		task.maxHeapSize = '2G'
-+		task.maxHeapSize = '10G'
- 
- 		task.systemProperties['hibernate.test.validatefailureexpected'] = true
- 		task.systemProperties += System.properties.findAll { it.key.startsWith( "hibernate.") }
+@@ -170,10 +170,10 @@ tasks.withType( Test.class ).all { task ->
+        task.jvmArgs += [
+                        '-XX:+HeapDumpOnOutOfMemoryError',
+                        "-XX:HeapDumpPath=${file( "${buildDir}/OOM-dump.hprof" ).absolutePath}",
+-                       '-XX:MetaspaceSize=512M'
++                       '-XX:MetaspaceSize=1024M'
+        ]
+
+-       task.maxHeapSize = '4G'
++       task.maxHeapSize = '10G'
+
+        task.systemProperties['hibernate.test.validatefailureexpected'] = true
+
 ```
 
 ### References  
-https://github.com/hibernate/hibernate-orm/tree/5.2.15
+https://github.com/hibernate/hibernate-orm/tree/5.4.2
