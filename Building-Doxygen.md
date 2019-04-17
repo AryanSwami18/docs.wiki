@@ -32,16 +32,16 @@ _**General Notes:**_
 
   * RHEL (7.4, 7.5, 7.6)
     ```sh
-    sudo yum install -y git flex bison gcc gcc-c++ texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan qt-devel latex ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python-argparse.noarch cmake
+	sudo yum install -y git flex bison gcc gcc-c++ texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan qt-devel latex ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python-argparse.noarch cmake
     ```
 
   * SLES 12 SP4
     ```sh
-    sudo zypper install  git flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt4-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
+    sudo zypper install -y git flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt4-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
     ```
   * SLES 15
     ```sh
-    zypper install -y git flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
+    sudo zypper install -y gcc-locale  gcc7-locale  graphviz-python glibc-locale libstdc++6-locale graphviz-devel graphviz-gdgit flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
     ```
  
   * Ubuntu 16.04
@@ -143,13 +143,13 @@ _**General Notes:**_
   make 
   ```    
 
-* For Ubuntu and SLES 15 only
+* For Ubuntu only
   ```sh
   make docs  
   sudo make install
   ```  
   
-* For RHEL and and SLES 12 SP4 only
+* For RHEL and and SLES only
   ```sh
   wget  http://doxygen.nl/files/doxygen_manual-1.8.15.pdf.zip
   unzip  doxygen_manual-1.8.15.pdf.zip
@@ -162,6 +162,7 @@ _**General Notes:**_
   cd $SOURCE_ROOT/doxygen/build
   make tests
   ```  
+_**Note:** For SLES 15. set LANG="en_US.utf-8"._  
 
 ### References:
 https://github.com/doxygen/doxygen
