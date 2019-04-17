@@ -2,16 +2,13 @@
 
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
-
-* SLES 12 SP3 has `1.6.11-10.2`
 * SLES 15 has `1.8.8-1.15`
 * Ubuntu 16.04 has `1.6.3`
 * Ubuntu 18.04 has `1.8.8`
 
-
-The instructions provided below specify the steps to build HAProxy version 1.9.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 1.9.5 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -22,25 +19,28 @@ _**General Notes:**_
 
 #### 1.1) Build using script
 
-If you want to build haproxy using manual steps, go to STEP 1.2.
+If you want to build haproxy using manual steps, go to STEP 1.2)
 
-Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
+Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy/1.9.5). Please make sure you have wget installed.
 
-```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/build_haproxy.sh
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/1.9.5/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh 
 ```
-If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2, to follow manual build steps.
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2) to follow manual build steps.
 
 #### 1.2) Install the build dependencies
+  ```bash
+  export SOURCE_ROOT=/<source_root>/
+  ```
 * RHEL (6.10, 7.4, 7.5, 7.6)
   ```bash
   sudo yum install wget tar make gcc unzip curl
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```bash
   sudo zypper install -y tar make gcc curl wget unzip awk
   ```
@@ -53,10 +53,10 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   
 #### 1.3) Download and unpack the required HAProxy source package
 ```bash
-cd /<source_root>/
-wget http://www.haproxy.org/download/1.9/src/haproxy-1.9.4.tar.gz
-tar xzvf haproxy-1.9.4.tar.gz
-cd haproxy-1.9.4
+cd $SOURCE_ROOT
+wget http://www.haproxy.org/download/1.9/src/haproxy-1.9.5.tar.gz
+tar xzvf haproxy-1.9.5.tar.gz
+cd haproxy-1.9.5
 ```
 
 #### 1.4) Build and install HAProxy 
@@ -66,9 +66,9 @@ sudo make install
 ```
 
 * Add haproxy to /usr/bin
-```
-    sudo cp haproxy /usr/bin/
-``` 	
+   ```bash
+   sudo cp haproxy /usr/bin/
+   ``` 	
 
 _**Note:** HAProxy will be installed in `/usr/local/sbin`. Depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
 
@@ -107,14 +107,14 @@ _**Note:** For RHEL6.10, Node.js requires GCC 4.8 or newer. So it is necessary t
 	
 * Install GCC 4.8.2 (For RHEL 6.10)
  ```bash 
- cd /<source_root>/
+ cd $SOURCE_ROOT
  sudo yum install -y subversion gcc-c++ binutils-devel bzip2
  wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
  tar xvf gcc-4.8.2.tar.bz2
  cd gcc-4.8.2
  ./contrib/download_prerequisites
- mkdir /<source_root>/gccbuild
- cd /<source_root>/gccbuild
+ mkdir $SOURCE_ROOT/gccbuild
+ cd $SOURCE_ROOT/gccbuild
  ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-multilib
  make all
  sudo make install
@@ -163,8 +163,8 @@ _**Note:** This assumes that the node.js script from step 2.1 is being run on th
 
 #### 2.3) Run HAProxy with the provided configuration
 
-```    
-cd /<source_root>/
+```bash    
+cd $SOURCE_ROOT
 haproxy -f haproxy.config
 ```
 
