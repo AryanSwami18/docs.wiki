@@ -5,7 +5,7 @@ Below versions of Zabbix server are available in respective distributions at the
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
 
-The instructions provided below specify the steps to build Zabbix server version 4.0.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 4.2.0 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04)
@@ -22,8 +22,8 @@ If you want to build zabbix server using manual steps, go to STEP 2.
 
 Use the following commands to build zabbix server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
-```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/4.0.5/build_zabbixserver.sh
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/4.2.0/build_zabbixserver.sh
 
 # Build zabbix server
 bash build_zabbixserver.sh
@@ -31,7 +31,7 @@ bash build_zabbixserver.sh
 If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ## Step 2: Install dependencies
-  ```
+  ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
 
@@ -199,14 +199,14 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
    ```
     cd $SOURCE_ROOT
-    wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.0.5/zabbix-4.0.5.tar.gz
-    tar -xvf zabbix-4.0.5.tar.gz
+    wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.2.0/zabbix-4.2.0.tar.gz
+    tar -xvf zabbix-4.2.0.tar.gz
    ```
 
  * Install Zabbix server
 
    ```
-    cd $SOURCE_ROOT/zabbix-4.0.5
+    cd $SOURCE_ROOT/zabbix-4.2.0
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -224,7 +224,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     * RHEL and Ubuntu 
 
         ```
-        cd $SOURCE_ROOT/zabbix-4.0.5/frontends/php/
+        cd $SOURCE_ROOT/zabbix-4.2.0/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
@@ -234,7 +234,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     * SLES 
 
         ```
-        cd $SOURCE_ROOT/zabbix-4.0.5/frontends/php/
+        cd $SOURCE_ROOT/zabbix-4.2.0/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -270,7 +270,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
      ```
 
    ```
-    cd $SOURCE_ROOT/zabbix-4.0.5/database/mysql
+    cd $SOURCE_ROOT/zabbix-4.2.0/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -326,7 +326,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
      * `/etc/php/7.2/apache2/php.ini`
 
        ```diff
-       @@ -380,7 +380,7 @@
+       @@ -382,7 +382,7 @@
         ; Maximum execution time of each script, in seconds
         ; http://php.net/max-execution-time
         ; Note: This directive is hardcoded to 0 for the CLI SAPI
@@ -335,7 +335,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
         ; Maximum amount of time each script may spend parsing request data. It's a good
         ; idea to limit this time on productions servers in order to eliminate unexpectedly
-       @@ -390,7 +390,7 @@
+       @@ -392,7 +392,7 @@
         ; Development Value: 60 (60 seconds)
         ; Production Value: 60 (60 seconds)
         ; http://php.net/max-input-time
@@ -344,7 +344,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
         ; Maximum input variable nesting level
         ; http://php.net/max-input-nesting-level
-       @@ -668,7 +668,7 @@
+       @@ -671,7 +671,7 @@
         ; Its value may be 0 to disable the limit. It is ignored if POST data reading
         ; is disabled through enable_post_data_reading.
         ; http://php.net/post-max-size
@@ -353,7 +353,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
         ; Automatically add files before PHP document.
         ; http://php.net/auto-prepend-file
-       @@ -936,7 +936,7 @@
+       @@ -938,7 +938,7 @@
         [Date]
         ; Defines the default timezone used by the date functions
         ; http://php.net/date.timezone
@@ -362,7 +362,8 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
-       ```
+
+       ``` 
 
  * RHEL (7.4, 7.5, 7.6)
 
@@ -591,4 +592,4 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
       ```
 
 #### Reference:
-https://www.zabbix.com/documentation/4.0/manual/installation
+https://www.zabbix.com/documentation/4.2/manual/installation
