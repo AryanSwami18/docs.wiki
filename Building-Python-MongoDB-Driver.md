@@ -6,7 +6,7 @@ Below versions of Python MongoDB Driver are available in respective distribution
 
 The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.7.2 on Linux on IBM Z for the following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	
@@ -32,7 +32,7 @@ _**General Notes:**_
 
    ``` 
      
- * SLES (12 SP3, 15)
+ * SLES (12 SP4, 15)
 
    ```shell
    sudo zypper install -y git wget python-xml python-devel python-cffi openssl-devel libffi-devel gcc
