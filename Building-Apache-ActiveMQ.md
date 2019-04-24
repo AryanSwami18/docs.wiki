@@ -2,7 +2,7 @@
 
 Below versions of Apache ActiveMQ are available in respective distributions at the time of creation of these build instructions: 
 * 	Ubuntu 16.04 has `5.13.2`
-* 	Ubuntu 18.04 has `5.15.3`  
+* 	Ubuntu 18.04 has `5.15.8`  
 
 ### **_General Notes:_**
 
@@ -26,7 +26,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   sudo zypper install java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04)
   ```
   sudo apt-get update
   sudo apt-get install openjdk-8-jdk
@@ -44,7 +44,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
