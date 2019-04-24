@@ -3,11 +3,11 @@
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `2.12.4`
-* Ubuntu 18.04 has `3.6.2`
+* Ubuntu 18.04 has `3.6.3`
 
 The instructions provided below specify the steps to build MongoDB Java Driver version 3.10.1 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -25,7 +25,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y git tar wget
   ```
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
   ```bash
   sudo zypper install -y git tar wget
   ```
