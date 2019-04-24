@@ -4,7 +4,7 @@ Below versions of Docker Compose are available in respective distributions at th
 *    Ubuntu 16.04  have `1.8.0`
 *    Ubuntu 18.04  have `1.17.1`
 
-The instructions provided below specify the steps to build Docker Compose version  1.23.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Docker Compose version 1.24.0 on Linux on IBM Z for following distributions:
 *   RHEL (7.4, 7.5, 7.6) 
 *   SLES (12 SP4, 15) 
 *   Ubuntu (16.04, 18.04)  
@@ -18,24 +18,24 @@ _**General Notes:**_
 
 *	RHEL (7.4, 7.5, 7.6)
     ```
-    sudo yum install -y python-setuptools
+    sudo yum install -y python-devel python-setuptools libffi-devel openssl-devel gcc make
     ```
 
 *   SLES 12 SP4
     ```
-    sudo zypper install -y python-pyOpenSSL curl
+    sudo zypper install -y python-pyOpenSSL curl libffi48-devel
     ```           
 
     *   **Python 2.7.15**: Instructions for installing Python 2.7.15 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
 
 *	SLES 15
     ```
-    sudo zypper install -y python-pyOpenSSL python-setuptools  
+    sudo zypper install -y python-pyOpenSSL python-setuptools python-devel libffi-devel gcc make  
     ```
 *	Ubuntu (16.04, 18.04) 
     ```
     sudo apt-get update
-    sudo apt-get install -y python-pip
+    sudo apt-get install -y python-pip libffi-dev libssl-dev
     ```
 	
 #### 1.2) Install pip
@@ -55,10 +55,8 @@ _**General Notes:**_
    
 #### 1.3) Install docker-compose 
    ```bash
-	sudo pip install docker-compose==1.23.2
+	sudo pip install docker-compose==1.24.0
    ``` 
-   _**Note:**_
-        _In case of an error `sudo: pip: command not found` on SLES 12 SP4 run command as `sudo env PATH=$PATH pip install docker-compose==1.23.2`_
 		
 #### 1.4) To verify the Docker Compose installation
    ```bash
