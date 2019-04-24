@@ -1,8 +1,8 @@
 # Building Helm
-The instructions provided below specify the steps to build Helm version 2.13.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Helm version 2.13.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -17,7 +17,7 @@ If you want to build Helm using manual steps, go to STEP 2.
 Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Helm). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/2.13.0/build_helm.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/2.13.1/build_helm.sh
 
 # Build Helm
 bash build_helm.sh   [Provide -t option for executing build with tests]
@@ -33,7 +33,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 	sudo yum install -y wget tar git make patch gcc
 	```         
 
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 	```
 	sudo zypper install -y wget tar git make patch gcc
 	```
@@ -66,7 +66,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 	cd $GOPATH/src/k8s.io
 	git clone https://github.com/kubernetes/helm.git
 	cd helm
-	git checkout v2.13.0
+	git checkout v2.13.1
 	```
   
  * Create a patch file `patch_make.diff` with the following contents:
@@ -146,8 +146,8 @@ Tiller can be installed either from source, or from pre-built binary releases.
  * Running Tiller Locally (Using Binary)
 	```
 	mkdir -p $SOURCE_ROOT/helm-bin && cd $SOURCE_ROOT/helm-bin
-	wget https://storage.googleapis.com/kubernetes-helm/helm-v2.13.0-linux-s390x.tar.gz
-	tar -xzvf helm-v2.13.0-linux-s390x.tar.gz 
+	wget https://storage.googleapis.com/kubernetes-helm/helm-v2.13.1-linux-s390x.tar.gz
+	tar -xzvf helm-v2.13.1-linux-s390x.tar.gz 
 	cd $SOURCE_ROOT/helm-bin/linux-s390x
 	./tiller &
 	export HELM_HOST=localhost:44134
