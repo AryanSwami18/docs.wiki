@@ -5,7 +5,7 @@
 The instructions provided below specify the steps to run SonarQube 7.6 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
 	*  Download and install AdoptOpenJDK 8 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
- *	SLES (12 SP3, 15)
+ *	SLES (12 SP4, 15)
 
     With OpenJDK:
 	```
