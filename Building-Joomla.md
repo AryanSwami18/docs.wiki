@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Joomla version 3.9.4 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -59,7 +59,7 @@ _**General Notes:**_
   sudo apt-get install mysql-server wget apache2 php7.0 php7.0-mysql php7.0-mcrypt libapache2-mod-php7.0 libapache2-mod-perl2  php7.0-cli php7.0-common php7.0-curl php7.0-dev unzip curl patch
   ```
   
-* Ubuntu 18.04
+* Ubuntu (18.04, 19.04)
   ```
   sudo apt-get update
   sudo apt-get install mysql-server wget apache2 php7.2 php7.2-mysql libapache2-mod-php7.2 libapache2-mod-perl2  php7.2-cli php7.2-common php7.2-curl php7.2-dev unzip curl patch
@@ -145,7 +145,7 @@ _**General Notes:**_
        sudo patch /etc/apache2/apache2.conf < patch_ub16.diff
        ``` 
 	
-* Ubuntu 18.04
+* Ubuntu (18.04, 19.04)
 
   * Create a patch file `patch_ub18.diff ` with the following contents:
     ```diff
