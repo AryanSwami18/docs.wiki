@@ -7,6 +7,7 @@ Below versions of Xerces-C are available in respective distributions at the time
 *    SLES 15  has `3.1.4`
 *    Ubuntu 16.04 have `3.1.3`
 *    Ubuntu 18.04 has `3.2.0`
+*    Ubuntu 19.04 has `3.2.2`
 
 The instructions provided below specify the steps to build Xerces-C 3.2.2 on Linux on IBM Z for the following distributions:
 *   RHEL (6.10, 7.4, 7.5, 7.6) 
