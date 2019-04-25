@@ -8,11 +8,11 @@ Below versions of Protobuf are available in respective distributions at the time
 *    Ubuntu 16.04 has `2.6.1`
 *    Ubuntu 18.04 has `3.0.0`
 
-The instructions provided below specify the steps to build Google Protobuf v3.7.0 on Linux on IBM Z for
+The instructions provided below specify the steps to build Google Protobuf v3.7.1 on Linux on IBM Z for
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
-* Ubuntu (16.04, 18.04)
+* SLES (12 SP4, 15)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General notes:**_
 
@@ -27,7 +27,7 @@ If you want to build Protobuf using manual steps, go to STEP 2.
 Use the following commands to build Protobuf using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Protobuf). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.7.0/build_protobuf.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.7.1/build_protobuf.sh
 
 # Build Protobuf
 bash build_protobuf.sh   [Provide -t option for executing build with tests]
@@ -40,26 +40,26 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
   * RHEL 6.10
   ```shell
-  sudo yum install tar wget gcc-c++ make git bzip2 curl unzip zlib zlib-devel bison binutils-devel autoconf automake libtool
+  sudo yum install tar wget gcc-c++ make git bzip2 curl unzip zlib-devel bison binutils-devel autoconf automake libtool
   ```
 
   * RHEL (7.4, 7.5, 7.6)
   ```shell
-  sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
+  sudo yum install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip  zlib-devel
   ```
 
-  * SLES (12 SP3, 15)
+  * SLES (12 SP4, 15)
   ```shell
-  sudo zypper install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib zlib-devel
+  sudo zypper install tar wget autoconf libtool automake gcc-c++ make git bzip2 curl unzip zlib-devel
   ```
 
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (16.04, 18.04, 19.04)
   ```shell
   sudo apt-get install tar wget autoconf libtool automake g++ make git bzip2 curl unzip zlib1g-dev
   ```
 
-#### 3) Build and Install GCC (RHEL 6.10, Ubuntu 16.04)
-**Note:** The gcc version available on the RHEL 6.10 package repository is too low level. It needs late version, the gcc Ubuntu 16.04 has the issue when building the unit test, so build and install gcc v7.3.0 yourself by following these steps._
+#### 3) Build and Install GCC (RHEL 6.10)
+**Note:** The gcc version available on the RHEL 6.10 package repository is  too low level and needs late version, so build and install gcc v7.3.0 yourself by following these steps._
 
 * GCC 
 
@@ -104,7 +104,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone git://github.com/google/protobuf.git
   cd protobuf
-  git checkout v3.7.0
+  git checkout v3.7.1
   git config --global url."git://github.com/".insteadOf "https://github.com/" 
   git submodule update --init --recursive
   ```
@@ -138,4 +138,4 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 ## References:
   https://developers.google.com/protocol-buffers/  
   https://github.com/google/protobuf/  
-  https://github.com/google/protobuf/blob/v3.7.0/src/README.md
+  https://github.com/google/protobuf/blob/v3.7.1/src/README.md
