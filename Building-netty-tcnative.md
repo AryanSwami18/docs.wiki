@@ -55,27 +55,29 @@ The DRAFT(work in progress) instructions provided below specify the steps to bui
 _**Note**: Add below code patch to file `/<source_root>/netty-tcnative/boringssl-static/target/boringssl-chromium-stable/CMakeLists.txt`  when `mvn install` fails with an error: `Unknown processor`_  
 
 ```bash
-@@ -329,6 +329,8 @@
-   set(ARCH "aarch64")
- elseif (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "arm64")
+@@ -420,6 +420,8 @@
+ # Apple A12 Bionic chipset which is added in iPhone XS/XS Max/XR uses arm64e architecture.
+ elseif(${CMAKE_SYSTEM_PROCESSOR} STREQUAL "arm64e")
    set(ARCH "aarch64")
 +elseif (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "s390x")
 +  set(ARCH "s390x")
- elseif (${CMAKE_SYSTEM_PROCESSOR} MATCHES "^arm*")
+ elseif(${CMAKE_SYSTEM_PROCESSOR} MATCHES "^arm*")
    set(ARCH "arm")
- elseif (${CMAKE_SYSTEM_PROCESSOR} STREQUAL "mips")
+ elseif(${CMAKE_SYSTEM_PROCESSOR} STREQUAL "mips")
 ```  
 
 _**Note**: Add below code patch to file `/<source_root>/netty-tcnative/boringssl-static/target/boringssl-chromium-stable/include/openssl/base.h`  when `mvn install` fails with an error: `Unknown target CPU`_  
 
 ```bash                
-@@ -106,6 +106,8 @@
- #define OPENSSL_PNACL
+@@ -114,6 +114,8 @@
+ #define OPENSSL_32_BIT
  #elif defined(__myriad2__)
  #define OPENSSL_32_BIT
 +#elif defined(__s390x__)
 +#define OPENSSL_64_BIT
  #else
+ // Note BoringSSL only supports standard 32-bit and 64-bit two's-complement,
+ // little-endian architectures. Functions will not produce the correct answer
 ```  
 
 #### 1.5) Set LD_LIBRARY_PATH
