@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build [service-catalog clie
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -26,7 +26,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y git make
     ```
 
-*   Ubuntu (16.04, 18.04)
+*   Ubuntu (16.04, 18.04, 19.04)
     ```    
     sudo apt-get update
     sudo apt-get install -y git make
