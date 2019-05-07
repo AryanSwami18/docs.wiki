@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build Apache Kafka 2.2.0 on
 
 *	RHEL (6.10, 7.4, 7.5, 7.6)  
 *	SLES (12 SP4, 15)  
-*	Ubuntu (16.04, 18.04)   
+*	Ubuntu (16.04, 18.04, 19.04)   
 
 The binary for Apache Kafka version 2.2.0 can be downloaded from [here](https://kafka.apache.org/downloads). Please note that, starting of Apache Kafka server as mentioned in Step 4 below is the only verification performed on the binary.  
 
@@ -64,7 +64,7 @@ _**General Notes:**_
        * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).  	 
       
 
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (16.04, 18.04, 19.04)
     
      With IBM SDK
 	      
@@ -184,7 +184,7 @@ This step is requires only for testing purpose.
   sudo zypper install -y snappy-devel libzip5 bzip2 curl gcc-c++ make which zlib-devel 
   ```
   
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (16.04, 18.04, 19.04)
   ```bash
   sudo apt-get install -y libsnappy-dev libbz2-dev curl gcc g++ make libz-dev
   ```
