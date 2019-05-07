@@ -48,7 +48,7 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 	sudo zypper install -y java-1_8_0-openjdk
 	```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
   * With IBM SDK
  
