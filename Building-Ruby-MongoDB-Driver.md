@@ -2,14 +2,14 @@
 
 Below versions of Ruby Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu 16.04 has `1.10.0-1`
-* Ubuntu 18.04 has `2.5.1-1`
+*   Ubuntu 16.04 has `1.10.0-1`
+*   Ubuntu (18.04, 19.04) has `2.5.1-1`
 
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.7.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.8.0 on Linux on IBM Z for following distributions:
 
-*    RHEL (6.10, 7.4, 7.5, 7.6)
-*    SLES (12 SP4, 15)
-*    Ubuntu (16.04, 18.04)
+*   RHEL (6.10, 7.4, 7.5, 7.6)
+*   SLES (12 SP4, 15)
+*   Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	
 * _When following the steps below please use a standard permission user unless otherwise specified._  
@@ -18,36 +18,37 @@ _**General Notes:**_
 
 ## Step 1 : Building and Installing MongoDB Ruby Driver
 
-#### 1.1) Install the build dependencies 
- ```
-  export SOURCE_ROOT=/<source_root>/
-  ```   
-* RHEL 6.10
-   ```
-   sudo yum install make gcc
-   ```
-   * MongoDB Ruby driver requires Ruby version >= 1.9.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+#### 1.1) Install the build dependencies
+```
+export SOURCE_ROOT=/<source_root>/
+```   
 
-* RHEL (7.4, 7.5, 7.6)
-  ```
-  sudo yum install make gcc ruby ruby-devel
-  ```
+*   RHEL 6.10
+    ```
+    sudo yum install -y make gcc
+    ```
+    *   MongoDB Ruby driver requires Ruby version >= 1.9.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+
+*   RHEL (7.4, 7.5, 7.6)
+    ```
+    sudo yum install -y make gcc ruby ruby-devel
+    ```
       
-* SLES (12 SP4, 15) 
-  ```
-  sudo zypper install make gcc ruby ruby-devel
-  ```
+*   SLES (12 SP4, 15) 
+    ```
+    sudo zypper install -y make gcc ruby ruby-devel
+    ```
 
-* Ubuntu (16.04, 18.04) 
-  ```
-  sudo apt-get update
-  sudo apt-get install make gcc ruby ruby-dev
-  ```
+*   Ubuntu (16.04, 18.04, 19.04) 
+    ```
+    sudo apt-get update
+    sudo apt-get install -y make gcc ruby ruby-dev
+    ```
 
 #### 1.2) Install the mongo gem
 ```shell
-sudo env PATH=$PATH gem install mongo -v 2.7.1		# RHEL 6.10
-sudo gem install mongo -v 2.7.1				# RHEL 7.x, SLES and Ubuntu
+sudo env PATH=$PATH gem install mongo -v 2.8.0		# RHEL 6.10
+sudo gem install mongo -v 2.8.0				# RHEL 7.x, SLES and Ubuntu
 ```
 
 ## Step 2 : Basic validation test
@@ -58,24 +59,24 @@ Instructions to install MongoDB can be found on their official website [here](ht
 
 #### 2.1) Starting MongoDB
 
-  To run this test, MongoDB must be running on the default port, 27017. 
-  The following commands are an example of how to start a MongoDB server and then connect to it with the client shell. 
+To run this test, MongoDB must be running on the default port, 27017. 
+The following commands are an example of how to start a MongoDB server and then connect to it with the client shell. 
   
-  Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
-  ```shell
-  mongod > /tmp/mongodb.log &
-  mongo --host localhost --port 27017
-  ```
+Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
+```shell
+mongod > /tmp/mongodb.log &
+mongo --host localhost --port 27017
+```
   
-  ```shell
-  MongoDB shell version v4.0.6
-  connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
-  Implicit session: session { "id" : UUID("2346a634-5bd8-4047-8927-fd5a09a88878") }
-  MongoDB server version: 4.0.6
-  Welcome to the MongoDB shell.
-  ...
-  >
-  ```
+```shell
+MongoDB shell version v4.0.9
+connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
+Implicit session: session { "id" : UUID("e5975020-2ebc-4576-800e-55ec3b780ba1") }
+MongoDB server version: 4.0.9
+Welcome to the MongoDB shell.
+...
+>
+```
     
 #### 2.2) The Test Code
 
@@ -97,7 +98,7 @@ db = Mongo::Client.new([ server_addr ], :database => test_db)
 
 db[:collection].drop
 
-result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.7.1'})
+result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.8.0'})
 
 3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -113,7 +114,7 @@ ruby test.rb
 
 Executing the test program should produce a similar output to this (the Object IDs will vary):
 ```shell
-{"_id"=>BSON::ObjectId('5c7ebdbe6940ce0d89ace7ee'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.7.1"}
+{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.8.0"}
 {"_id"=>1, "line"=>1}
 {"_id"=>2, "line"=>2}
 {"_id"=>3, "line"=>3}
