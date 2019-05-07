@@ -4,11 +4,12 @@ Below versions of Zabbix agent are available in respective distributions at the 
 
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
+*    Ubuntu 19.04 has `4.0.4`
 
 The instructions provided below specify the steps to build Zabbix agent version 4.2.0 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
-*    Ubuntu (16.04, 18.04)
+*    Ubuntu (16.04, 18.04, 19.04)
 
 
 _**General Notes:**_ 	 
@@ -48,7 +49,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo zypper install -y tar wget make gcc awk pcre-devel
   ```    
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
   ```
   sudo apt-get update
