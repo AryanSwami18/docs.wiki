@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build libunwind v1.3-rc1 on
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 General Notes:
 
@@ -23,7 +23,7 @@ sudo yum install automake gcc git make texinfo libtool gcc-c++
 ```
 sudo zypper install automake gcc git make texinfo libtool pkg-config gcc-c++
 ```
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 ```
 sudo apt-get install automake gcc git make texinfo libtool libltdl-dev pkg-config
 ```
