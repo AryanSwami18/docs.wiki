@@ -6,7 +6,7 @@ The instructions provided below specify the steps to build [Heketi](https://gith
 
 *   RHEL (7.4, 7.5, 7.6)
 *   SLES (12 SP4, 15)
-*   Ubuntu (16.04, 18.04)
+*   Ubuntu (16.04, 18.04, 19.04)
 
 
 _**General Notes:**_ 	 
@@ -50,7 +50,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
         sudo zypper install git wget gcc make tar which python mercurial
     ``` 
 
-    * Ubuntu (16.04, 18.04)
+    * Ubuntu (16.04, 18.04, 19.04)
     ```shell
         sudo apt-get update
         sudo apt-get install git golang-1.10 wget python mercurial
