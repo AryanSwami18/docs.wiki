@@ -4,6 +4,7 @@ Below versions of Apache JMeter are available in respective distributions at the
 
 *    Ubuntu 16.04 has `2.11-5`
 *    Ubuntu 18.04 has `2.13-3`
+*    Ubuntu 19.04 has `2.13-4`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +29,7 @@ Apache Jmeter binaries are available and can be downloaded from [here](https://a
   sudo zypper install -y java-1_8_0-openjdk
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
    ```bash
    sudo apt-get update
    sudo apt-get install -y openjdk-8-jdk 
