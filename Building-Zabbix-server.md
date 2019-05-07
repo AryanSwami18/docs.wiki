@@ -4,11 +4,12 @@ Below versions of Zabbix server are available in respective distributions at the
 
 *    Ubuntu 16.04 has `2.4.7`
 *    Ubuntu 18.04 has `3.0.12`
+*    Ubuntu 19.04 has `4.0.4`
 
 The instructions provided below specify the steps to build Zabbix server version 4.2.0 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
-*    Ubuntu (16.04, 18.04)
+*    Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_                  
 
@@ -66,7 +67,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl3 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.0-xml php7.0-gd php-bcmath php-mbstring php7.0-ldap libevent-dev libpcre3-dev
    ```
 
-* Ubuntu 18.04
+* Ubuntu (18.04, 19.04)
 
    ```
     sudo apt-get update
@@ -175,7 +176,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
         +DirectoryIndex index.php
         +</Directory>
          ```
-  * Ubuntu 18.04
+  * Ubuntu (18.04, 19.04)
 
      * `/etc/apache2/apache2.conf`
 
@@ -321,7 +322,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
         ;date.default_latitude = 31.7667
        ```
 
- * Ubuntu 18.04
+ * Ubuntu (18.04, 19.04)
 
      * `/etc/php/7.2/apache2/php.ini`
 
