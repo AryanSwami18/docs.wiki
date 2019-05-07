@@ -4,11 +4,12 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 
 * Ubuntu 16.04 has `3.5.7-1`
 * Ubuntu 18.04 has `3.6.10-1`
+* Ubuntu 19.04 has `3.7.8-4`
 
 The instructions provided below specify the steps to build RabbitMQ version 3.7.12 on Linux on IBM Z for the following distributions:
 *	RHEL (6.10, 7.4, 7.5, 7.6)  
 *	SLES (12 SP4, 15)  
-*	Ubuntu (16.04, 18.04) 
+*	Ubuntu (16.04, 18.04, 19.04) 
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -47,12 +48,12 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python-devel python-xml
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
   ```
   sudo apt-get update
   sudo apt-get install -y locales ant  openssl wget tar xz-utils make python xsltproc rsync git zip sed
   ``` 
-  
+
 * Install make 4 or later (For RHEL)
     ```bash
     cd $SOURCE_ROOT
@@ -102,8 +103,8 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   cd rabbitmq-server-3.7.12
   sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.19.0/hex-0.19.0/ebin/
   make 
-  sudo env PATH=$PATH make install   ( For RHEL and SLES)
-  sudo make install                  ( For Ubuntu)
+  sudo env PATH=$PATH make install   # For RHEL and SLES
+  sudo make install                  # For Ubuntu only
   ```
   
 ## Step 2: Start RabbitMQ server(Optional)
