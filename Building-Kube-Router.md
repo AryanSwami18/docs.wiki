@@ -19,32 +19,36 @@ _**General Notes:**_
 
 * RHEL (7.4, 7.5, 7.6)
   ```
-  sudo yum install vim git make
+  sudo yum install vim git make  wget tar gcc
   ```
 
 * SLES (12 SP4, 15) 
   ```
-  sudo zypper install vim git make
+  sudo zypper install vim git make  wget tar gcc
   ```
 
 * Ubuntu (16.04, 18.04, 19.04)
   ```
-  sudo apt-get update && sudo apt-get install vim git make
+  sudo apt-get update && sudo apt-get install vim git make  wget tar gcc
   ```
 * Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 * Go (v1.10.3)
   ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/build_go.sh
-  sed -i "14,14 s/1.11.4/1.10.3/g" build_go.sh   # change to version 1.10.3
-  bash build_go.sh
-  go version
+   export SOURCE_ROOT=<source_root>
+   cd $SOURCE_ROOT/
+   wget https://dl.google.com/go/go1.10.3.linux-s390x.tar.gz
+   chmod ugo+r go1.10.3.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.10.3.linux-s390x.tar.gz
+   export PATH=$PATH:/usr/local/go/bin
+   sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
+   go version
   ```
-  Check log and make sure go version is v1.10.3
+  
 
 ### 1.2) Build kube-router
 ```
-export GOPATH=/<source_path>/
+export GOPATH=$SOURCE_ROOT
 git clone https://github.com/cloudnativelabs/kube-router.git  $GOPATH/src/github.com/cloudnativelabs/kube-router
 cd $GOPATH/src/github.com/cloudnativelabs/kube-router
 git checkout v0.2.5
