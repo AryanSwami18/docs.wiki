@@ -2,7 +2,7 @@
 
 Below versions of Apache ActiveMQ are available in respective distributions at the time of creation of these build instructions: 
 * 	Ubuntu 16.04 has `5.13.2`
-* 	Ubuntu 18.04 has `5.15.8`  
+* 	Ubuntu (18.04, 19.04) has `5.15.8`  
 
 ### **_General Notes:_**
 
