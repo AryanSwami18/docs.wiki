@@ -8,6 +8,7 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * SLES 15 has `10.3`
 * Ubuntu 16.04 has `9.5.14`
 * Ubuntu 18.04 has `10.7`
+* Ubuntu 19.04 has `11.2`
 
 
 The instructions provided below specify the steps to build PostgreSQL version 11.2 on Linux on IBM Z for
