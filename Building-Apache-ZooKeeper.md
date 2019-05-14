@@ -3,7 +3,8 @@
 Below versions of Apache ZooKeeper are available in respective distributions at the time of creation of these instructions:
 
 * Ubuntu 16.04 has `3.4.8`
-* Ubuntu 18.04 has `3.4.10`  
+* Ubuntu 18.04 has `3.4.10` 
+* Ubuntu 19.04 has `3.4.13` 
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +29,7 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](https:
   sudo zypper install -y java-1_8_0-openjdk 
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
    ```bash
    sudo apt-get update
    sudo apt-get install -y openjdk-8-jdk 
