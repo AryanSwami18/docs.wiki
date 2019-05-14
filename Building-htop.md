@@ -1,6 +1,6 @@
 # Building htop
 
-Below versions of htop are available in respective distributions at the time of creation of these build instructions.
+Below versions of htop are available in respective distributions at the time of the creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.0.1`
 *    Ubuntu 18.04 has `2.1.0`
@@ -17,7 +17,21 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-### 1.   Install the dependencies 
+## Step 1: Build using script
+
+If you want to build htop using manual steps, go to STEP 2.
+
+Use the following commands to build htop using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Htop). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Htop/2.2.0/build_htop.sh
+
+# Build htop
+bash build_htop.sh
+```
+If the build completes successfully, go to STEP 7. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
+
+### 2.   Install the dependencies 
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
     
@@ -37,29 +51,29 @@ _**General Notes:**_
    sudo apt-get install gcc make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev python
   ```
 
-### 2. Download and unpack the htop 2.2.0 source code
+### 3. Download and unpack the htop 2.2.0 source code
 ```
     cd /<source_root>/
     wget http://hisham.hm/htop/releases/2.2.0/htop-2.2.0.tar.gz
     tar xvzf htop-2.2.0.tar.gz
 ```
-### 3. Configure and build htop-2.2.0
+### 4. Configure and build htop-2.2.0
 ```
     cd /<source_root>/htop-2.2.0
     ./configure
     make
 ```
-### 4. Run test cases if any(optional)
+### 5. Run test cases if any(optional)
 ```
     make check
 ```
  
-### 5. Install htop
+### 6. Install htop
 ```
     sudo  make install
 ```
 
-### 6. Launch htop to monitor system
+### 7. Launch htop to monitor system
 ```
     htop 
 ```
