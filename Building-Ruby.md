@@ -8,11 +8,12 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    SLES 15 has `2.5-1.21`  
 *    Ubuntu 16.04 has `2.3.1`
 *    Ubuntu 18.04 has `2.5.1`
+*    Ubuntu 19.04 has `2.5.1`
 
 The instructions provided below specify the steps to build Ruby version 2.6.2 on Linux on IBM Z following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
-*    Ubuntu (16.04, 18.04)
+*    Ubuntu (16.04, 18.04, 19.04)
 
 
 _**General Notes:**_
@@ -67,7 +68,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
   ```  
   
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
   ```
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
