@@ -2,7 +2,7 @@
 
 Below versions of UCARP are available in respective distributions at the time creation of these build instructions:
 
-*    Ubuntu (16.04, 18.04) has `1.5.2`
+*    Ubuntu (16.04, 18.04, 19.04) has `1.5.2`
 
 
 The instructions provided below specify the steps to build UCARP version 1.5.2 on Linux on IBM Z for the following distributions:
