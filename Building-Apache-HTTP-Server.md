@@ -7,11 +7,12 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *	 SLES 15 has `2.4.33`
 *    Ubuntu 16.04 has `2.4.18`
 *	 Ubuntu 18.04 has `2.4.29`
+*    Ubuntu 19.04 has `2.4.38`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.38 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.39 on Linux on IBM Z for following distributions:
 *	RHEL (6.10, 7.4, 7.5, 7.6)  
 *	SLES (12 SP4, 15)  
-*	Ubuntu (16.04, 18.04)  
+*	Ubuntu (16.04, 18.04, 19.04)  
 
 _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
@@ -24,7 +25,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.39/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -48,7 +49,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install git openssl libopenssl-devel python gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
   ```sh
   sudo apt-get update
   sudo apt-get install git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
@@ -60,7 +61,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.38
+git checkout 2.4.39
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone git://github.com/apache/apr.git
