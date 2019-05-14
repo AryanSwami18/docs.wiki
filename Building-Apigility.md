@@ -11,9 +11,23 @@ _**General notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.  
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
 
-## Step 1: Building Apigility  
+## Step 1: Build using script
 
-#### 1.1) Install dependencies
+If you want to build apigility using manual steps, go to STEP 2.
+
+Use the following commands to build apigility using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Apigility). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Apigility/1.5.2/build_apigility.sh
+
+# Build Apigility
+bash build_apigility.sh
+```
+If the build completes successfully, go to STEP 3. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
+
+## Step 2: Building Apigility  
+
+#### 2.1) Install dependencies
 
 * For RHEL and SLES :
 
@@ -41,7 +55,7 @@ _**General notes:**_
 	  sudo apt-get update
 	  sudo apt-get install git apache2 curl openssl make wget tar gcc libssl-dev libxml2 libxml2-dev libxml-parser-perl pkg-config
 	  ```
-#### 1.2) Install PHP (For RHEL and SLES)
+#### 2.2) Install PHP (For RHEL and SLES)
 
   * For SLES 15 :
   
@@ -89,7 +103,7 @@ _**General notes:**_
     sudo apt-get install php php-mbstring php-xml
     ```
 
-#### 1.3) Get the source for Apigility
+#### 2.3) Get the source for Apigility
   ```
   cd /<source_root>/
   git clone https://github.com/zfcampus/zf-apigility-skeleton.git 
@@ -97,19 +111,19 @@ _**General notes:**_
   git checkout 1.5.2
   ```
 
-#### 1.4) Install composer
+#### 2.4) Install composer
   ```
   curl -s https://getcomposer.org/installer | php --
   ./composer.phar -n update
   ./composer.phar -n install
   ```
 
-#### 1.5) Put the `skeleton/app` in development mode
+#### 2.5) Put the `skeleton/app` in development mode
   ```
   ./vendor/bin/zf-development-mode enable
   ```
 
-## Step 2: Start the Apigility application
+## Step 3: Start the Apigility application
   
 *  Start the Http Server
   ```
