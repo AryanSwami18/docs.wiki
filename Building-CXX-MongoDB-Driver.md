@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build CXX MongoDB Driver 3.
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 
  
@@ -40,7 +40,7 @@ _**General Notes:**_
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ git make libopenssl-devel pkg-config snappy-devel tar wget
   ```
 
-* Ubuntu (16.04, 18.04) 
+* Ubuntu (16.04, 18.04, 19.04) 
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc git libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget
