@@ -1,9 +1,9 @@
 # Building Scope
 
-The instructions provided below specify the steps to build [Scope](https://github.com/weaveworks/scope) version 1.9.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.3, 7.4, 7.5)
-*    SLES (12 SP3, 15)
-*    Ubuntu (16.04, 18.04)
+The instructions provided below specify the steps to build [Scope](https://github.com/weaveworks/scope) version 1.10.2 on Linux on IBM Z for following distributions:
+*    RHEL (7.4, 7.5, 7.6)
+*    SLES (12 SP4, 15)
+*    Ubuntu (16.04, 18.04, 19.04)
 
 
 _**General Notes:**_ 	 
@@ -14,17 +14,17 @@ _**General Notes:**_
 * _Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix._
 
 ## Step 1: Install dependencies  
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5, 7.6)
     ```shell
     sudo yum install tar gcc git wget make patch.s390x
     ```
       
-* SLES (12 SP3, 15)
+* SLES (12 SP4, 15)
     ```shell
     sudo zypper install docker tar gcc git wget make patch
     ```
   
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
     ```shell
     sudo apt-get update
     sudo apt-get install tar gcc git wget make patch
@@ -32,7 +32,7 @@ _**General Notes:**_
       
 * Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
     
 ## Step 2: Build Scope
 
@@ -41,7 +41,7 @@ _**General Notes:**_
 export GOPATH=/<source_root>/
 git clone https://github.com/weaveworks/scope.git $GOPATH/src/github.com/weaveworks/scope
 cd $GOPATH/src/github.com/weaveworks/scope
-git checkout v1.9.1
+git checkout v1.10.2
 ```
 
 * Build Weave
@@ -63,8 +63,17 @@ cp $GOPATH/src/github.com/weaveworks/weave/weave docker/weave
 _**Note :**_ _Use tab space for allignment_
 
 ```diff
-@@ -46,11 +46,10 @@
- all: $(SCOPE_EXPORT)
+@@ -12,7 +12,7 @@ SCOPE_BACKEND_BUILD_IMAGE=$(DOCKERHUB_USER)/scope-backend-build
+ SCOPE_BACKEND_BUILD_UPTODATE=.scope_backend_build.uptodate
+ SCOPE_VERSION=$(shell git rev-parse --short HEAD)
+ GIT_REVISION=$(shell git rev-parse HEAD)
+-WEAVENET_VERSION=2.1.3
++WEAVENET_VERSION=2.5.1
+ RUNSVINIT=vendor/runsvinit/runsvinit
+ CODECGEN_DIR=vendor/github.com/ugorji/go/codec/codecgen
+ CODECGEN_EXE=$(CODECGEN_DIR)/bin/codecgen_$(shell go env GOHOSTOS)_$(shell go env GOHOSTARCH)
+@@ -56,11 +56,10 @@ cri: update-cri protoc-gen-gofast
+        @cd $(GOPATH)/src;protoc --proto_path=$(GOPATH)/src --gofast_out=plugins=grpc:. github.com/weaveworks/scope/cri/runtime/api.proto
 
  docker/weave:
 -       curl -L https://github.com/weaveworks/weave/releases/download/v$(WEAVENET_VERSION)/weave -o docker/weave
@@ -76,33 +85,40 @@ _**Note :**_ _Use tab space for allignment_
         chmod +x $@
 
  docker/%: %
+
 ```
 
 *  Create patch `backend_Dockerfile.diff` with following content:
 ```diff
-@@ -1,14 +1,15 @@
--FROM golang:1.10.2-stretch
+@@ -1,4 +1,4 @@
+-FROM golang:1.10.2
 +FROM s390x/golang:1.10.2-stretch
  ENV SCOPE_SKIP_UI_ASSETS true
- RUN apt-get update && \
--       apt-get install -y libpcap-dev python-requests time file shellcheck git gcc-arm-linux-gnueabihf curl build-essential python-pip && \
-+       apt-get install -y libpcap-dev python-requests time file shellcheck git gcc curl build-essential python-pip && \
-        rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
- RUN go clean -i net && \
--       go install -tags netgo std && \
--       go install -race -tags netgo std
--RUN curl -fsSL -o shfmt https://github.com/mvdan/sh/releases/download/v1.3.0/shfmt_v1.3.0_linux_amd64 && \
--    chmod +x shfmt && \
--    mv shfmt /usr/bin
-+       go install -tags netgo std
-+RUN git clone https://github.com/mvdan/sh.git $GOPATH/src/github.com/mvdan/sh && \
+ RUN set -eux; \
+    export arch_val="$(dpkg --print-architecture)"; \
+@@ -34,6 +34,12 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
+      curl -fsSL -o shfmt https://github.com/mvdan/sh/releases/download/v1.3.0/shfmt_v1.3.0_linux_amd64 && \
+      chmod +x shfmt && \
+      mv shfmt /usr/bin; \
++   elif [ "$arch_val" = "s390x" ]; then \
++       git clone https://github.com/mvdan/sh.git $GOPATH/src/github.com/mvdan/sh && \
 +        cd $GOPATH/src/github.com/mvdan/sh && \
-+       git checkout v1.3.0 && \
++        git checkout v1.3.0 && \
 +        go get -d -t ./... && \
-+        go install ./...
- RUN go get -tags netgo \
-                github.com/fzipp/gocyclo \
-                github.com/golang/lint/golint \
++        go install ./... ;  \
+    fi;
+
+ RUN pip install yapf==0.16.2 flake8==3.3.0 requests==2.19.1
+@@ -47,6 +53,8 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
+         curl -fsSLO https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKERVERSION}.tgz; \
+     elif [ "$arch_val" = "ppc64el" ]; then \
+         curl -fsSLO https://download.docker.com/linux/static/stable/ppc64le/docker-${DOCKERVERSION}.tgz; \
++    elif [ "$arch_val" = "s390x" ]; then \
++        curl -fsSLO https://download.docker.com/linux/static/stable/s390x/docker-${DOCKERVERSION}.tgz; \
+     else \
+         echo "No Docker client found for architecture $(arch_val)." && \
+         exit 1; \
+
 ```
 Apply patch using command mention below:
 ```shell
@@ -111,14 +127,16 @@ patch --ignore-whitespace backend/Dockerfile < backend_Dockerfile.diff
 
 *  Create patch `client_Dockerfile.diff` with following content:
 ```diff
-@@ -1,4 +1,4 @@
--FROM node:8.4.0
-+FROM s390x/node:8.4.0
- WORKDIR /home/weave
- COPY package.json yarn.lock /home/weave/
- ENV NPM_CONFIG_LOGLEVEL=warn NPM_CONFIG_PROGRESS=false
+@@ -1,7 +1,7 @@
+ # Changes to this file will not take effect in CI
+ # until the image version in the CI config is updated. See
+ # https://github.com/weaveworks/scope/blob/master/.circleci/config.yml#L11
+-FROM node:8.11
++FROM s390x/node:8.11
+ ENV NPM_CONFIG_LOGLEVEL=warn
+ ENV NPM_CONFIG_PROGRESS=false
  ```
- Apply patch using command mention below:
+Apply patch using command mention below:
 ```shell
 patch --ignore-whitespace client/Dockerfile < client_Dockerfile.diff
 ```
@@ -126,13 +144,14 @@ patch --ignore-whitespace client/Dockerfile < client_Dockerfile.diff
 *  Create patch `Dockerfile.cloud-agent.diff` with following content:
 ```diff
 @@ -1,4 +1,4 @@
--FROM alpine:3.5
+-FROM alpine:3.7
 +FROM s390x/alpine:3.7
  WORKDIR /home/weave
- RUN apk add --update bash conntrack-tools iproute2 util-linux curl && \
-        rm -rf /var/cache/apk/*
+ RUN apk add --no-cache bash conntrack-tools iproute2 util-linux curl
+ COPY ./scope /home/weave/
 ```
 Apply patch using command mention below:
+
 ```shell
 patch --ignore-whitespace docker/Dockerfile.cloud-agent < Dockerfile.cloud-agent.diff
 ```
@@ -140,8 +159,8 @@ patch --ignore-whitespace docker/Dockerfile.cloud-agent < Dockerfile.cloud-agent
 *  Create patch `dns_snooper_others.go.diff` with following content:
 ```diff
 @@ -1,4 +1,4 @@
--// +build darwin arm
-+// +build darwin arm s390x
+-// +build darwin arm arm64
++// +build darwin arm arm64 s390x
 
  // Cross-compiling the snooper requires having pcap binaries,
  // let's disable it for now.
@@ -150,7 +169,6 @@ Apply patch using command mention below:
 ```shell
 patch --ignore-whitespace probe/endpoint/dns_snooper_others.go < dns_snooper_others.go.diff
 ```
-    
 * Build
 ```shell
 cd $GOPATH/src/github.com/weaveworks/scope
