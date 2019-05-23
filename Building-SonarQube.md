@@ -6,7 +6,7 @@ The instructions provided below specify the steps to run SonarQube 7.6 on Linux 
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_  
 *  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,6 +33,9 @@ _**General Notes:**_
 If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2) Install dependencies
+  ```bash
+  export SOURCE_ROOT=/<source_root>/
+  ```  
 *	RHEL (7.4, 7.5, 7.6)
 
     With OpenJDK:
@@ -69,7 +72,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
     *  Download and install AdoptOpenJDK 8 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
-*	Ubuntu (16.04, 18.04)
+*	Ubuntu (16.04, 18.04, 19.04)
 
     With OpenJDK:
 	```
@@ -98,7 +101,7 @@ IBM SDK 8 (build 8.0.5.27 - pxz6480sr5fp27-20190104_01(SR5 FP27))._
 
 ### Step 2: Download and extract SonarQube 7.6 and sonar-scanner-cli 3.2.0
 ```bash
-cd /<source_root>/
+cd $SOURCE_ROOT/
 wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-7.6.zip
 unzip sonarqube-7.6.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.2.0.1227-linux.zip
@@ -107,27 +110,27 @@ unzip sonar-scanner-cli-3.2.0.1227-linux.zip
 
 ### Step 3: Running SonarQube
 ```bash
-cd /<source_root>/sonarqube-7.6/lib/
+cd $SOURCE_ROOT/sonarqube-7.6/lib/
 java -jar sonar-application-7.6.jar
 ```
 
 ### Step 4: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
 
-Modify `/<source_root>/sonar-scanner-3.2.0.1227-linux/bin/sonar-scanner` to use system JVM.
+Modify `$SOURCE_ROOT/sonar-scanner-3.2.0.1227-linux/bin/sonar-scanner` to use system JVM.
 ```bash
 use_embedded_jre=false
 ```
 
 Clone sample test cases
 ```bash
-cd /<source_root>/
+cd $SOURCE_ROOT/
 git clone https://github.com/khatilov/sonar-examples.git
 ```
 
 Run scanner for Java
 ```bash
-cd /<source_root>/sonar-examples/projects/languages/java/sonar-runner/java-sonar-runner-simple/
-/<source_root>/sonar-scanner-3.2.0.1227-linux/bin/sonar-scanner
+cd $SOURCE_ROOT/sonar-examples/projects/languages/java/sonar-runner/java-sonar-runner-simple/
+$SOURCE_ROOT/sonar-scanner-3.2.0.1227-linux/bin/sonar-scanner
 ```
 
 Once the scanner completes, its analysis results will be posted to SonarQube server for viewing. Results can be accessed by pointing a supported browser to `http://<HOST_IP>:9000/`.
