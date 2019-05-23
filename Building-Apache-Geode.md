@@ -1,11 +1,11 @@
 ### Building Apache Geode
 
-The instructions provided below specify the steps to build Apache Geode 1.6.0 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build Apache Geode 1.8.0 on Linux on IBM Z for following distributions:  
 *	RHEL (7.4, 7.5, 7.6)  
-*	SLES (12 SP3, 15)
-*	Ubuntu (16.04, 18.04)  
+*	SLES (12 SP4, 15)
+*	Ubuntu (16.04, 18.04, 19.04)  
 
-The binary for Apache Geode version 1.6.0 can be downloaded from [here](http://geode.apache.org/releases/). Please note that, starting of server is the only verification performed on the binary.  
+The binary for Apache Geode version 1.8.0 can be downloaded from [here](http://geode.apache.org/releases/). Please note that, starting of server is the only verification performed on the binary.  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -20,18 +20,13 @@ _**General Notes:**_
         sudo yum install -y git which java-1.8.0-openjdk java-1.8.0-openjdk-devel
        ```
 
-  * SLES 12 SP3
-		
-       ```shell		
-        sudo zypper install -y git which java-1_8_0-openjdk-1.8.0.144-27.5.3.s390x java-1_8_0-openjdk-devel-1.8.0.144-27.5.3.s390x
-       ```
-  * SLES 15
+  * SLES (12 SP4, 15)
 		
        ```shell		
         sudo zypper install -y git which java-1_8_0-openjdk java-1_8_0-openjdk-devel
        ```
 		
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (16.04, 18.04, 19.04)
   
        ```shell		
         sudo apt-get update
@@ -51,7 +46,7 @@ _**General Notes:**_
   export PATH=$JAVA_HOME/bin:$PATH
   export LANG="en_US.UTF-8"
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-  export _JAVA_OPTIONS=-Xmx2048m
+  export _JAVA_OPTIONS=-Xmx5g -Xss5g
   export JVM_ARGS="-Xms2048m -Xmx2048m"
   ```  
  
@@ -60,15 +55,15 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/apache/geode.git
   cd /<source_root>/geode/
-  git checkout rel/v1.6.0
+  git checkout rel/v1.8.0
   ```
 
 #### 4) Replace the Protoc binary 
 
   ```shell
-sed -i "s/3.5.1/3.6.1/g" /<source_root>/geode/gradle/dependency-versions.properties
-mkdir -p /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.6.1
-cp /usr/local/bin/protoc /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.6.1/protoc-3.6.1-linux-s390x_64.exe
+
+mkdir -p /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.6.0
+cp /usr/local/bin/protoc /home/test/.gradle/caches/modules-2/files-2.1/com.google.protobuf/protoc/3.6.0/protoc-3.6.0-linux-s390x_64.exe
   ```
 
 #### 5) Edit the following file
@@ -92,7 +87,7 @@ cp /usr/local/bin/protoc /home/test/.gradle/caches/modules-2/files-2.1/com.googl
   ./gradlew build installDist -x test 
   ```
   
-_**Note:** If build fails with `java.lang.StackOverflowError` error, set -Xss flag in gradle.properties file as follows:_
+_**Note:** If build fails with `java.lang.StackOverflowError` error, set -Xss flag in gradle.properties file as follows: (Only for RHEL & Ubuntu)_
 
 ```diff
 @@ -41,6 +41,7 @@ productOrg = Apache Software Foundation (ASF)
@@ -119,7 +114,7 @@ _**Notes:**_
     * _org.apache.geode.internal.process.NativeProcessUtilsTest > isProcessAlive_deadPid_returnsFalse_  
 
          _These failures are known issues. Click [here](https://issues.apache.org/jira/browse/GEODE-4654) for details_    
-  * _Click [here](https://github.com/apache/geode/blob/rel/v1.6.0/README.md) to know more about how to start a locator and server. In case of "gfsh: command not found" error, set below path to PATH variable:_ 
+  * _Click [here](https://github.com/apache/geode/blob/rel/v1.8.0/README.md) to know more about how to start a locator and server. In case of "gfsh: command not found" error, set below path to PATH variable:_ 
 
      ```shell
      export PATH=$PATH:/<source_root>/geode/geode-assembly/build/install/apache-geode/bin
