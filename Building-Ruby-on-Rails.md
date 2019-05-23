@@ -4,12 +4,12 @@ Below versions of Ruby on Rails are available in respective distributions at the
 
   * Ubuntu 16.04 has `4.2.6-1`
   * Ubuntu 18.04 has `4.2.10-0`
-  
+  * Ubuntu 19.04 has `5.2.2`
   
 The instructions provided below specify the steps to build Rails version 5.2.3 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)  
+* Ubuntu (16.04, 18.04, 19.04)  
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -40,7 +40,7 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 
           sudo zypper install -y patch make gcc
         
-   * Ubuntu (16.04, 18.04)
+   * Ubuntu (16.04, 18.04, 19.04)
  
           sudo apt-get update
 		  sudo apt-get install -y ruby ruby-dev patch make gcc zlib1g-dev
@@ -52,7 +52,7 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
       
           gem install rails -v 5.2.3
           
-   * Ubuntu (16.04, 18.04)
+   * Ubuntu (16.04, 18.04, 19.04)
   ```sh		
        sudo gem update --system      # For ubuntu 16.04 only
        sudo gem install rails -v 5.2.3
