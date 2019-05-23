@@ -21,7 +21,7 @@ If you want to build GlusterFS using manual steps, go to Step 2.
 
 Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/build_glusterfs.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/6.1/build_glusterfs.sh
 # Build GlusterFS
 bash build_glusterfs.sh   [Provide -t option for executing build with tests]
 ```
