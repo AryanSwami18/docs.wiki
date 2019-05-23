@@ -4,11 +4,12 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 
 *  Ubuntu 16.04 has `1.3.1`
 *  Ubuntu 18.04 has `1.9.2`
+*  Ubuntu 18.04 has `1.13.1`
 
 The instructions provided below specify the steps to build C MongoDB Driver version 1.14.0 on Linux on IBM Z for following distributions:
 *	RHEL (6.10, 7.4, 7.5, 7.6)
 *	SLES (12 SP4, 15)
-*	Ubuntu (16.04, 18.04)
+*	Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	
 
@@ -44,7 +45,7 @@ _**General Notes:**_
     sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ make libopenssl-devel pkg-config snappy-devel tar wget
     ```
     
-  * Ubuntu (16.04, 18.04)  
+  * Ubuntu (16.04, 18.04, 19.04)  
     ```
     sudo apt-get update
     sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget
