@@ -5,11 +5,12 @@ Below versions of HAProxy are available in respective distributions at the time 
 * SLES 15 has `1.8.8-1.15`
 * Ubuntu 16.04 has `1.6.3`
 * Ubuntu 18.04 has `1.8.8`
+* Ubuntu 19.04 has `1.8.19`
 
-The instructions provided below specify the steps to build HAProxy version 1.9.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 1.9.7 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,10 +22,10 @@ _**General Notes:**_
 
 If you want to build haproxy using manual steps, go to STEP 1.2)
 
-Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy/1.9.5). Please make sure you have wget installed.
+Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/1.9.5/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/1.9.7/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh 
@@ -42,10 +43,10 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 * SLES (12 SP4, 15)
   ```bash
-  sudo zypper install -y tar make gcc curl wget unzip awk
+  sudo zypper install -y tar make gcc curl wget unzip awk gzip
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
   ```bash
   sudo apt-get update
   sudo apt-get install wget tar make gcc curl
@@ -54,9 +55,9 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 #### 1.3) Download and unpack the required HAProxy source package
 ```bash
 cd $SOURCE_ROOT
-wget http://www.haproxy.org/download/1.9/src/haproxy-1.9.5.tar.gz
-tar xzvf haproxy-1.9.5.tar.gz
-cd haproxy-1.9.5
+wget http://www.haproxy.org/download/1.9/src/haproxy-1.9.7.tar.gz
+tar xzvf haproxy-1.9.7.tar.gz
+cd haproxy-1.9.7
 ```
 
 #### 1.4) Build and install HAProxy 
