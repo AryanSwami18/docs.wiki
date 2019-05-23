@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build LuaJIT version 2.1 on
 
 * SLES (12 SP4, 15)
 * RHEL (6.10, 7.4, 7.5, 7.6)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +25,7 @@ _**General Notes:**_
     sudo yum install gcc make git
 	```
 	
-* Ubuntu (16.04, 18.04)	
+* Ubuntu (16.04, 18.04, 19.04)	
     ```bash
     sudo apt-get update
     sudo apt-get install git gcc make
