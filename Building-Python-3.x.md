@@ -5,6 +5,7 @@ Below versions of Python are available in respective distributions at the time o
 * SLES 15 has `3.6.5`
 * Ubuntu 16.04 has `3.5.1`
 * Ubuntu 18.04 has `3.7.1`
+* Ubuntu 19.04 has `3.7.3`
 
 The instructions provided below specify the steps to build Python version 3.7.3 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
