@@ -4,12 +4,12 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 * Ubuntu 16.04 has `1.7.3`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 6.6.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.0.0 on Linux on IBM Z for following distributions:
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
-The binary for Elasticsearch version 6.6.0 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 8 below is the only verification performed on the binary.
+The binary for Elasticsearch version 7.0.0 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 8 below is the only verification performed on the binary.
 
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -24,7 +24,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch ). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.0.0/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh   [Provide -t option for executing build with tests]
@@ -55,39 +55,43 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
   sudo apt-get install tar wget unzip curl maven git make automake autoconf libtool  patch libx11-dev libxt-dev pkg-config texinfo locales-all ant hostname
   ```
 
-### 3) Download and install AdoptOpenJDK (OpenJDK11 with HotSpot) [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux)
-_**Note:** At the time of creation of these build instructions Elasticsearch was verified with AdoptOpenJDK version (build 11+28) ._
+### 3) Download and install AdoptOpenJDK (OpenJDK12 with HotSpot) [here](https://adoptopenjdk.net/releases.html?variant=openjdk12&jvmVariant=hotspot#s390x_linux)
+_**Note:** At the time of creation of these build instructions Elasticsearch was verified with AdoptOpenJDK version (build 12+33) ._
 
 ### 4) Set the environment variables
 ```bash
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-export JAVA_HOME=/<path to AdoptOpenJDK 11>/        
+export JAVA_HOME=/<path to AdoptOpenJDK 12>/        
 export PATH=$JAVA_HOME/bin:$PATH
 export _JAVA_OPTIONS="-Xmx10g"    
-export JAVA11_HOME=/<path to AdoptOpenJDK 11>/                    
+export JAVA11_HOME=/<path to AdoptOpenJDK 12>/      
+export SOURCE_ROOT=/<source_root>/            
 ```
 
 ### 5) Download Elasticsearch source code and apply patch
 ```bash
-cd /<source_root>/
+cd $SOURCE_ROOT
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v6.6.0
+git checkout v7.0.0
 ```
-Apply below patch to resolve `Error: Could not create the Java Virtual Machine`
+Apply below patch to generate tar for s390x
 ```diff
-diff --git a/distribution/src/config/jvm.options b/distribution/src/config/jvm.options
-index 2b30d6a87b4..7c2be5bf284 100644
---- a/distribution/src/config/jvm.options
-+++ b/distribution/src/config/jvm.options
-@@ -119,4 +119,4 @@ ${error.file}
- 9-:-Djava.locale.providers=COMPAT
-
- # temporary workaround for C2 bug with JDK 10 on hardware with AVX-512
--10-:-XX:UseAVX=2
-+#10-:-XX:UseAVX=2
+diff --git a/distribution/archives/build.gradle b/distribution/archives/build.gradle
+index 7240ee0..0e2c72c 100644
+--- a/distribution/archives/build.gradle
++++ b/distribution/archives/build.gradle
+@@ -167,7 +167,7 @@ task buildOssNoJdkDarwinTar(type: Tar) {
+ 
+ task buildLinuxTar(type: Tar) {
+   configure(commonTarConfig)
+-  archiveClassifier = 'linux-x86_64'
++  archiveClassifier = 'linux-s390x'
+   with archiveFiles(modulesFiles(false), 'tar', 'linux', false, true)
+ }
+ 
 ```
 Apply below patch to resolve `StartupException: ElasticsearchException[X-Pack is not supported and Machine Learning is not available for [linux-s390x]`
 ```diff
@@ -104,11 +108,11 @@ index 445c6f5c07f..dbd20eecc49 100644
 
 ### 6) Build and Install
 ```bash
-cd /<source_root>/elasticsearch
+cd $SOURCE_ROOT/elasticsearch
 ./gradlew assemble
 
-sudo tar -C /usr/share/ -xf distribution/archives/tar/build/distributions/elasticsearch-6.6.0-SNAPSHOT.tar.gz
-sudo mv /usr/share/elasticsearch-6.6.0-SNAPSHOT /usr/share/elasticsearch
+sudo tar -C /usr/share/ -xf distribution/archives/linux-tar/build/distributions/elasticsearch-7.0.0-SNAPSHOT-linux-s390x.tar.gz
+sudo mv /usr/share/elasticsearch-7.0.0-SNAPSHOT /usr/share/elasticsearch
 sudo /usr/sbin/groupadd [username]        # If group is not already created
 sudo chown [username]:[username] -R /usr/share/elasticsearch
 sudo ln -sf /usr/share/elasticsearch/bin/elasticsearch /usr/bin/  #to access elasticsearch from anywhere
