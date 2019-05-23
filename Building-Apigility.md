@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build Apigility v1.5.2 on L
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15) 
-* Ubuntu (16.04, 18.04) 
+* Ubuntu (16.04, 18.04, 19.04) 
 
 _**General notes:**_ 
 
