@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build OpenResty 1.13.6.2 on Linux on IBM Z for the following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15) 
-* Ubuntu (16.04, 18.04) 
+* Ubuntu (16.04, 18.04, 19.04) 
 
 ### Prerequisites:
   * LuaJIT 
@@ -76,7 +76,7 @@ _**General Notes:**_
 	sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos hg perl postgresql10-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base
 	```
   
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (16.04, 18.04, 19.04)
 
 	```
 	sudo apt-get update
@@ -214,7 +214,7 @@ _**Notes:**_
 
  * Edit file `/<source_root>/openresty-1.13.6.2/t/sanity.t`
 
-   * Ubuntu (16.04, 18.04)
+   * Ubuntu (16.04, 18.04, 19.04)
 
      ```diff
      @@ -1738,8 +1738,8 @@
@@ -277,7 +277,7 @@ _**Notes:**_
 ### Step 9: Run test cases 
   ```bash
   
-  export PERL5LIB=/<source_root>/openresty-1.13.6.2         # For SLES 15 and Ubuntu 18.04 only
+  export PERL5LIB=/<source_root>/openresty-1.13.6.2         # For SLES 15 and Ubuntu (18.04, 19.04) only
   cd /<source_root>/openresty-1.13.6.2
   prove -r t 
   ```
