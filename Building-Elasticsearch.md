@@ -66,7 +66,7 @@ export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
 export JAVA_HOME=/<path to AdoptOpenJDK 12>/        
 export PATH=$JAVA_HOME/bin:$PATH
 export _JAVA_OPTIONS="-Xmx10g"    
-export JAVA11_HOME=/<path to AdoptOpenJDK 12>/      
+export JAVA12_HOME=/<path to AdoptOpenJDK 12>/      
 export SOURCE_ROOT=/<source_root>/            
 ```
 
