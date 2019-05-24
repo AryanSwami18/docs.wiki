@@ -1,6 +1,6 @@
 # Building DPDK
 
-The DRAFT instructions provided below specify the steps to build [DPDK](https://www.dpdk.org/) version 18.05 on Linux on IBM Z for following distributions:
+The DRAFT instructions provided below specify the steps to build [DPDK](https://www.dpdk.org/) version 19.02 on Linux on IBM Z for following distributions:
 
 *   Ubuntu 18.04
 
@@ -24,11 +24,12 @@ _**General Notes:**_
 2. Build DPDK
 
     ```shell
-    cd /<source_root>/
+    export $SOURCE_ROOT=/<source_root>
+    cd $SOURCE_ROOT
     git clone https://github.com/linux-on-ibm-z/dpdk.git
     cd dpdk
-    git checkout s390x
-    make install DESTDIR=/<source_root>/dpdk-install T=s390x-native-linuxapp-gcc
+    git checkout s390x-v19.02
+    make install DESTDIR=$SOURCE_ROOT/dpdk-install T=s390x-native-linuxapp-gcc
     ```
 
 3. Run test cases (optional)
@@ -37,10 +38,17 @@ _**General Notes:**_
     echo 1024 > /sys/devices/system/node/node0/hugepages/hugepages-1024kB/nr_hugepages
     mkdir /mnt/huge
     mount -t hugetlbfs nodev /mnt/huge
-    cd /<source_root>/dpdk/s390x-native-linuxapp-gcc
+    cd $SOURCE_ROOT/dpdk/s390x-native-linuxapp-gcc
     make test
    ```
 
+_**Note:** There are test case failures on both Intel and Linux on IBM Z. Some test cases may take longer to run on Linux on IBM Z and the test suite timed out (e.g. "Reciprocal division perf" and "Ring performance autotest").
+To run a test case individually,_
+
+```
+# $SOURCE_ROOT/dpdk19/dpdk/s390x-native-linuxapp-gcc/app/test -c f -n 1
+RTE>> ring_perf_autotest
+```
 
 ### References:
 http://doc.dpdk.org/guides/linux_gsg/sys_reqs.html
