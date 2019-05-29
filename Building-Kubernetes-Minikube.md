@@ -1,14 +1,14 @@
 # Building Kubernetes Minikube
-The instructions provided below specify the steps to build [Minikube](https://github.com/kubernetes/minikube) version v0.30.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Minikube](https://github.com/kubernetes/minikube) version v1.0.1 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.4, 7.5, 7.6)  
 *	SLES (12 SP4, 15)  
-*	Ubuntu (16.04, 18.04)  
+*	Ubuntu (16.04, 18.04, 19.04)  
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Building Minikube
 
@@ -19,7 +19,7 @@ If you want to build Minikube using manual steps, go to STEP 2.
 Use the following commands to build Minikube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Minikube). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/build_minikube.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.0.1/build_minikube.sh
 
 # Build Minikube
 bash build_minikube.sh   [Provide -t option for executing build with tests]
@@ -32,7 +32,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 
     * RHEL (7.4, 7.5, 7.6)
     ```shell
-    sudo yum install tar wget gcc git make python golang
+    sudo yum install tar wget gcc git make python
     ```
 
     * SLES (12 SP4, 15)
@@ -40,7 +40,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
     sudo zypper install tar wget gcc git make python
     ```
     
-    * Ubuntu (16.04, 18.04)
+    * Ubuntu (16.04, 18.04, 19.04)
     ```shell
     sudo apt-get update
     sudo apt-get install tar wget gcc git make python golang-1.10
@@ -48,7 +48,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
     ```
     * Docker packages are provided for SLES, Ubuntu and RHEL(7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
-3. Install Go (SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+3. Install Go (RHEL and SLES) - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
   
 4. Build the Minikube
 
@@ -57,17 +57,17 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
         export GOPATH=/<source_root>/
         git clone https://github.com/kubernetes/minikube.git $GOPATH/src/k8s.io/minikube
         cd $GOPATH/src/k8s.io/minikube
-        git checkout v0.30.0
+        git checkout v1.0.1
         ```
         
     * Modify the `Makefile`
         ```diff
-		@@ -297,7 +305,7 @@
+		@@ -337,7 +337,7 @@ out/storage-provisioner:
 
 		 .PHONY: storage-provisioner-image
 		 storage-provisioner-image: out/storage-provisioner
-		-	docker build -t $(REGISTRY)/storage-provisioner:$(STORAGE_PROVISIONER_TAG) -f deploy/storage-provisioner/Dockerfile .
-		+	docker build -t $(REGISTRY)/storage-provisioner-s390x:$(STORAGE_PROVISIONER_TAG) -f deploy/storage-provisioner/Dockerfile .
+		-       docker build -t $(REGISTRY)/storage-provisioner:$(STORAGE_PROVISIONER_TAG) -f deploy/storage-provisioner/Dockerfile .
+		+       docker build -t $(REGISTRY)/storage-provisioner-s390x:$(STORAGE_PROVISIONER_TAG) -f deploy/storage-provisioner/Dockerfile .
 
 		 .PHONY: push-storage-provisioner-image
 		 push-storage-provisioner-image: storage-provisioner-image
@@ -75,78 +75,48 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 
     * Modify `deploy/addons/addon-manager.yaml`
         ```diff
-		@@ -25,7 +25,7 @@
+		@@ -25,7 +25,7 @@ spec:
 		   hostNetwork: true
 		   containers:
 		   - name: kube-addon-manager
-		-    image: k8s.gcr.io/kube-addon-manager:v8.6
-		+    image: k8s.gcr.io/kube-addon-manager-s390x:v8.6
+		-    image: {{default "k8s.gcr.io" .ImageRepository}}/kube-addon-manager:v9.0
+		+    image: {{default "k8s.gcr.io" .ImageRepository}}/kube-addon-manager-s390x:v9.0
 			 env:
 			 - name: KUBECONFIG
-			   value: /var/lib/minikube/kubeconfig        
+			   value: /var/lib/minikube/kubeconfig      
         ```
     * Modify `deploy/addons/dashboard/dashboard-dp.yaml`
         ```diff
-		@@ -37,7 +37,7 @@
+		@@ -37,7 +37,7 @@ spec:
 			 spec:
 			   containers:
 			   - name: kubernetes-dashboard
-		-        image: k8s.gcr.io/kubernetes-dashboard-amd64:v1.10.0
-		+        image: k8s.gcr.io/kubernetes-dashboard-s390x:v1.10.0
+		-        image: {{default "k8s.gcr.io" .ImageRepository}}/kubernetes-dashboard-amd64:v1.10.1
+		+        image: {{default "k8s.gcr.io" .ImageRepository}}/kubernetes-dashboard-s390x:v1.10.1
 				 imagePullPolicy: IfNotPresent
 				 ports:
 				 - containerPort: 9090
         ```
     * Modify `deploy/addons/heapster/heapster-rc.yaml`
         ```diff
-		@@ -37,7 +37,7 @@
+		@@ -37,7 +37,7 @@ spec:
 			 spec:
 			   containers:
 			   - name: heapster
-		-        image: k8s.gcr.io/heapster-amd64:v1.5.3
-		+        image: k8s.gcr.io/heapster-s390x:v1.5.3
+		-        image: {{default "k8s.gcr.io" .ImageRepository}}/heapster-amd64:v1.5.3
+		+        image: {{default "k8s.gcr.io" .ImageRepository}}/heapster-s390x:v1.5.3
 				 imagePullPolicy: IfNotPresent
 				 command:
 				 - /heapster
         ```
-    * Modify `deploy/addons/kube-dns/kube-dns-controller.yaml`
-        ```diff
-		@@ -44,7 +44,7 @@
-				   optional: true
-			   containers:
-			   - name: kubedns
-		-        image: k8s.gcr.io/k8s-dns-kube-dns-amd64:1.14.5
-		+        image: k8s.gcr.io/k8s-dns-kube-dns-s390x:1.14.5
-				 imagePullPolicy: IfNotPresent
-				 resources:
-				   # TODO: Set memory limits when we've profiled the container for large
-		@@ -96,7 +96,7 @@
-				 - name: kube-dns-config
-				   mountPath: /kube-dns-config
-			   - name: dnsmasq
-		-        image: k8s.gcr.io/k8s-dns-dnsmasq-nanny-amd64:1.14.5
-		+        image: k8s.gcr.io/k8s-dns-dnsmasq-nanny-s390x:1.14.5
-				 imagePullPolicy: IfNotPresent
-				 livenessProbe:
-				   httpGet:
-		@@ -135,7 +135,7 @@
-				 - name: kube-dns-config
-				   mountPath: /etc/k8s/dns/dnsmasq-nanny
-			   - name: sidecar
-		-        image: k8s.gcr.io/k8s-dns-sidecar-amd64:1.14.5
-		+        image: k8s.gcr.io/k8s-dns-sidecar-s390x:1.14.5
-				 imagePullPolicy: IfNotPresent
-				 livenessProbe:
-				   httpGet:
-        ```
     * Modify `deploy/addons/storage-provisioner/storage-provisioner.yaml`
         ```diff
-		@@ -51,7 +51,7 @@
+		@@ -51,7 +51,7 @@ spec:
 		   hostNetwork: true
 		   containers:
 		   - name: storage-provisioner
-		-    image: gcr.io/k8s-minikube/storage-provisioner:v1.8.1
-		+    image: gcr.io/k8s-minikube/storage-provisioner-s390x:v1.8.1
+		-    image: {{default "gcr.io/k8s-minikube" .ImageRepository}}/storage-provisioner:v1.8.1
+		+    image: {{default "gcr.io/k8s-minikube" .ImageRepository}}/storage-provisioner-s390x:v1.8.1
 			 command: ["/storage-provisioner"]
 			 imagePullPolicy: IfNotPresent
 			 volumeMounts:
@@ -154,60 +124,44 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
     
     * Modify `pkg/minikube/constants/constants.go`
         ```diff
-		@@ -169,7 +169,7 @@
-		 )
+		@@ -282,25 +282,25 @@ func GetKubeadmCachedImages(imageRepository string, kubernetesVersionStr string)
 
-		 func GetKubernetesReleaseURL(binaryName, version string) string {
-		-	return fmt.Sprintf("https://storage.googleapis.com/kubernetes-release/release/%s/bin/linux/amd64/%s", version, binaryName)
-		+	return fmt.Sprintf("https://storage.googleapis.com/kubernetes-release/release/%s/bin/linux/s390x/%s", version, binaryName)
-		 }
+        var podInfraContainerImage string
+        if v1_14plus(kubernetesVersion) {
+		-               podInfraContainerImage = imageRepository + "pause:3.1"
+		+               podInfraContainerImage = imageRepository + "pause-s390x:3.1"
+						images = append(images, []string{
+								podInfraContainerImage,
+		-                       imageRepository + "k8s-dns-kube-dns-amd64:1.14.13",
+		-                       imageRepository + "k8s-dns-dnsmasq-nanny-amd64:1.14.13",
+		-                       imageRepository + "k8s-dns-sidecar-amd64:1.14.13",
+		-                       imageRepository + "etcd:3.3.10",
+		-                       imageRepository + "coredns:1.3.1",
+		+                       imageRepository + "k8s-dns-kube-dns-s390x:1.14.13",
+		+                       imageRepository + "k8s-dns-dnsmasq-nanny-s390x:1.14.13",
+		+                       imageRepository + "k8s-dns-sidecar-s390x:1.14.13",
+		+                       imageRepository + "etcd-s390x:3.3.10",
+		+                       imageRepository + "coredns-s390x:1.3.1",
+                }...)
 
-		 func GetKubernetesReleaseURLSha1(binaryName, version string) string {
-		@@ -183,10 +183,10 @@
-		 func GetKubeadmCachedImages(kubernetesVersionStr string) []string {
+        } else if v1_13(kubernetesVersion) {
+		-               podInfraContainerImage = imageRepository + "pause:3.1"
+		+               podInfraContainerImage = imageRepository + "pause-s390x:3.1"
+						images = append(images, []string{
+								podInfraContainerImage,
+		-                       imageRepository + "k8s-dns-kube-dns-amd64:1.14.8",
+		-                       imageRepository + "k8s-dns-dnsmasq-nanny-amd64:1.14.8",
+		-                       imageRepository + "k8s-dns-sidecar-amd64:1.14.8",
+		-                       imageRepository + "etcd:3.2.24",
+		-                       imageRepository + "coredns:1.2.6",
+		+                       imageRepository + "k8s-dns-kube-dns-s390x:1.14.8",
+		+                       imageRepository + "k8s-dns-dnsmasq-nanny-s390x:1.14.8",
+		+                       imageRepository + "k8s-dns-sidecar-s390x:1.14.8",
+		+                       imageRepository + "etcd-s390x:3.2.24",
+		+                       imageRepository + "coredns-s390x:1.2.6",
+                }...)
 
-			var images = []string{
-		-		"k8s.gcr.io/kube-proxy-amd64:" + kubernetesVersionStr,
-		-		"k8s.gcr.io/kube-scheduler-amd64:" + kubernetesVersionStr,
-		-		"k8s.gcr.io/kube-controller-manager-amd64:" + kubernetesVersionStr,
-		-		"k8s.gcr.io/kube-apiserver-amd64:" + kubernetesVersionStr,
-		+		"k8s.gcr.io/kube-proxy-s390x:" + kubernetesVersionStr,
-		+		"k8s.gcr.io/kube-scheduler-s390x:" + kubernetesVersionStr,
-		+		"k8s.gcr.io/kube-controller-manager-s390x:" + kubernetesVersionStr,
-		+		"k8s.gcr.io/kube-apiserver-s390x:" + kubernetesVersionStr,
-			}
-
-			gt_v1_10 := semver.MustParseRange(">=1.11.0")
-		@@ -201,11 +201,11 @@
-
-			if v1_10(kubernetesVersion) || gt_v1_10(kubernetesVersion) {
-				images = append(images, []string{
-		-			"k8s.gcr.io/pause-amd64:3.1",
-		-			"k8s.gcr.io/k8s-dns-kube-dns-amd64:1.14.8",
-		-			"k8s.gcr.io/k8s-dns-dnsmasq-nanny-amd64:1.14.8",
-		-			"k8s.gcr.io/k8s-dns-sidecar-amd64:1.14.8",
-		-			"k8s.gcr.io/etcd-amd64:3.1.12",
-		+			"k8s.gcr.io/pause-s390x:3.1",
-		+			"k8s.gcr.io/k8s-dns-kube-dns-s390x:1.14.8",
-		+			"k8s.gcr.io/k8s-dns-dnsmasq-nanny-s390x:1.14.8",
-		+			"k8s.gcr.io/k8s-dns-sidecar-s390x:1.14.8",
-		+			"k8s.gcr.io/etcd-s390x:3.1.12",
-				}...)
-
-			} else if v1_9(kubernetesVersion) {
-		@@ -228,9 +228,9 @@
-			}
-
-			images = append(images, []string{
-		-		"k8s.gcr.io/kubernetes-dashboard-amd64:v1.10.0",
-		-		"k8s.gcr.io/kube-addon-manager:v8.6",
-		-		"gcr.io/k8s-minikube/storage-provisioner:v1.8.1",
-		+		"k8s.gcr.io/kubernetes-dashboard-s390x:v1.10.0",
-		+		"k8s.gcr.io/kube-addon-manager-s390x:v8.6",
-		+		"gcr.io/k8s-minikube/storage-provisioner-s390x:v1.8.1",
-			}...)
-
-			return images        
+        } else if v1_12(kubernetesVersion) {
         ```
         
     * Modify `deploy/storage-provisioner/Dockerfile`
@@ -226,11 +180,8 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
         ```shell
         cd $GOPATH/src/k8s.io/minikube
         make out/minikube-linux-s390x
-        ```
-    * Add minikube to /usr/bin
-		```
 		sudo cp ./out/minikube-linux-s390x /usr/bin/minikube
-		```
+        ```
 
         _**Note:**_
         * _The tab space should be used for alignment in `Makefile`_
