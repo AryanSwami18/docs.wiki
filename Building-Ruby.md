@@ -7,10 +7,9 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    SLES 12 SP4 has `2.1-2.1.9`  
 *    SLES 15 has `2.5-1.21`  
 *    Ubuntu 16.04 has `2.3.1`
-*    Ubuntu 18.04 has `2.5.1`
-*    Ubuntu 19.04 has `2.5.1`
+*    Ubuntu (18.04, 19.04) has `2.5.1`
 
-The instructions provided below specify the steps to build Ruby version 2.6.2 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build Ruby version 2.6.3 on Linux on IBM Z following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
@@ -20,7 +19,7 @@ _**General Notes:**_
 
 *  _When following the steps below please use a standard permission user unless otherwise specified._
 
-*  _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+*  _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### 1.  Build using script
 
@@ -29,7 +28,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/2.6.2/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/2.6.3/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -76,22 +75,22 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
  
 
 	
-### 3. Download Ruby 2.6.2 source code 
+### 3. Download Ruby 2.6.3 source code 
 
  ```
  cd $SOURCE_ROOT
- wget http://cache.ruby-lang.org/pub/ruby/2.6/ruby-2.6.2.tar.gz
- tar zxf ruby-2.6.2.tar.gz
- cd ruby-2.6.2
+ wget http://cache.ruby-lang.org/pub/ruby/2.6/ruby-2.6.3.tar.gz
+ tar zxf ruby-2.6.3.tar.gz
+ cd ruby-2.6.3
  ```
 
-### 4. Configure and build Ruby 2.6.2
+### 4. Configure and build Ruby 2.6.3
  ```
  ./configure
  make
  ```
 
-### 5. Install Ruby 2.6.2
+### 5. Install Ruby 2.6.3
  ```
  sudo -E make install
  ```
@@ -104,7 +103,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
    _**Note:** The tests should not report any failures_
 
 
-### 7. Verify Ruby 2.6.2
+### 7. Verify Ruby 2.6.3
  ```
  ruby -v
  gem env
