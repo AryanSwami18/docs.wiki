@@ -41,7 +41,7 @@ _**General Notes:**_
     ```
   * SLES 15
     ```sh
-    sudo zypper install -y gcc-locale  gcc7-locale  graphviz-python glibc-locale libstdc++6-locale graphviz-devel graphviz-gdgit flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
+    sudo zypper install -y gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
     ```
  
   * Ubuntu 16.04
@@ -101,7 +101,6 @@ _**General Notes:**_
   latex appendix.ins 
 	
   wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.dtx 
-  wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.ins 
   wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.pdf 
   wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.sty
   ```
