@@ -5,12 +5,12 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * RHEL 6.10 has `8.4.20`
 * RHEL (7.4, 7.5, 7.6) has `9.2.24`
 * SLES 12 SP4 has `10.6`
-* SLES 15 has `10.3`
-* Ubuntu 16.04 has `9.5.14`
-* Ubuntu 18.04 has `10.7`
-* Ubuntu 19.04 has `11.2`
+* SLES 15 has `10.6`
+* Ubuntu 16.04 has `9.5.17`
+* Ubuntu 18.04 has `10.8`
+* Ubuntu 19.04 has `11.3`
 
-The instructions provided below specify the steps to build PostgreSQL version 11.2 on Linux on IBM Z for
+The instructions provided below specify the steps to build PostgreSQL version 11.3 on Linux on IBM Z for
 * RHEL(6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
@@ -27,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/11.2/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/11.3/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -48,7 +48,7 @@ If the build completes successfully, follow the notes at the end of the script a
 
 * SLES (12 SP4, 15)
   ```
-  sudo zypper install git gcc  gcc-c++ make readline-devel  zlib-devel bison flex
+  sudo zypper install git gcc gcc-c++ make readline-devel  zlib-devel bison flex awk
   ```
 
 * Ubuntu (16.04, 18.04)
@@ -74,7 +74,7 @@ If the build completes successfully, follow the notes at the end of the script a
   cd $SOURCE_ROOT
   git clone git://github.com/postgres/postgres.git
   cd postgres/
-  git checkout REL_11_2
+  git checkout REL_11_3
   ```
 
   _**Note:** Login as postgres user and download the source in postgres home directory._
