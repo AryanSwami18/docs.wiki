@@ -4,9 +4,9 @@ Below versions of PHP are available in respective distributions at the time of c
 
 *  RHEL 6.10 has `5.3.3-49`
 *  RHEL (7.4, 7.5, 7.6) has `5.4.16-42`
-*  SLES 12 SP3 has `5.5.14`
+*  SLES 12 SP3 has `7.0.7`
 *  SLES 15 has `7.2.5`
-*  Ubuntu (16.04) has `7.0.33`
+*  Ubuntu (16.04) has `7.0.35`
 *  Ubuntu (18.04) has `7.2.15`
 
 The instructions provided below specify the steps to build PHP v7.3.2 on Linux on IBM Z for the following distributions:
@@ -34,7 +34,12 @@ _**General Notes:**_
     ```
 
    
-* SLES (12 SP3, 15)
+* SLES 12 SP3 
+   ```
+     sudo zypper install autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config  postgresql96-devel readline-devel unixODBC-devel vim wget
+    ```
+	
+* SLES 15
    ```
      sudo zypper install autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config  postgresql-devel readline-devel unixODBC-devel vim wget
     ```
@@ -270,7 +275,7 @@ git checkout tags/php-7.3.2
 
 	 	##### Install Apache with development headers
 
-	 	* RHEL (7.4, 7.5, 7.6)
+	 	* RHEL (6.10, 7.4, 7.5, 7.6)
 	    
 	    	```
 	    	sudo yum install httpd httpd-devel
