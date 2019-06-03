@@ -1,11 +1,11 @@
 
 # Building libc6-compat
 
-The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.21 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.22 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -22,7 +22,7 @@ _**General Notes:**_
 
         sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel 
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
     
         sudo apt-get update
         sudo apt-get install -y gcc g++ tar wget make cmake bzip2 zlib1g-dev g++-multilib
@@ -32,50 +32,13 @@ _**General Notes:**_
 * Download source code
   ```
   cd /<source_root>/
-  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.1.21.tar.gz
-  tar -xvf musl-1.1.21.tar.gz
+  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.1.22.tar.gz
+  tar -xvf musl-1.1.22.tar.gz
   ```
-* Build and install gcc 6.3.0 (Only for Ubuntu 16.04, 18.04)
-  * Get gcc source code  
-    ```shell
-    cd /<source_root>/
-    wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz
-    tar -xvzf gcc-6.3.0.tar.gz  
-    cd gcc-6.3.0/  
-    ./contrib/download_prerequisites
-    
-    cd /<source_root>/
-    mkdir gcc_build  
-    cd gcc_build/  
-    ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
-
-    ```
-    _**Note:** By changing the prefix, you can specify a different installation directory. Make sure to use the same directory in below commands_
- 
-    _**Note:** Modify `/<source_root>/gcc-6.3.0/gcc/ubsan.c` file as per below patch `only on Ubuntu 18.04` before building:_  
-    ```diff
-    --- a/gcc/ubsan.c
-    +++ b/gcc/ubsan.c
-    @@ -1471,7 +1471,7 @@ ubsan_use_new_style_p (location_t loc)
-
-       expanded_location xloc = expand_location (loc);
-       if (xloc.file == NULL || strncmp (xloc.file, "\1", 2) == 0
-    -      || xloc.file == '\0' || xloc.file[0] == '\xff'
-    +      || xloc.file[0] == '\0' || xloc.file[0] == '\xff'
-           || xloc.file[1] == '\xff')
-         return false;
-    ``` 
-
-  * Build and Install 
-    ```
-    make  
-    sudo make install  
-    export PATH=/opt/gcc/bin:$PATH
-    ```
 
 * Build and Install libc6-compat
   ```
-  cd /<source_root>/musl-1.1.21
+  cd /<source_root>/musl-1.1.22
   ./configure 
   make 
   sudo make install
