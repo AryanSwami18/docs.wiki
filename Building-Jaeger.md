@@ -1,6 +1,6 @@
 ## Building Jaeger
 
-The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.11.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.12.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
@@ -8,7 +8,7 @@ The instructions provided below specify the steps to build [Jaeger](https://www.
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Install dependencies
 
@@ -32,32 +32,30 @@ _**General Notes:**_
    ```
 
 * Install Go
+   ```shell
+    export SOURCE_ROOT=/<source_root>/
+    cd $SOURCE_ROOT
+    wget https://dl.google.com/go/go1.11.4.linux-s390x.tar.gz
+    chmod ugo+r go1.11.4.linux-s390x.tar.gz
+    sudo tar -C /usr/local -xzf go1.11.4.linux-s390x.tar.gz
+    export PATH=$PATH:/usr/local/go/bin
+    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc      ### Only for RHEL and SLES
    ```
-	export SOURCE_ROOT=/<source_root>/
-	cd $SOURCE_ROOT
-	wget https://dl.google.com/go/go1.11.1.linux-s390x.tar.gz
-	chmod ugo+r go1.11.1.linux-s390x.tar.gz
-	sudo tar -C /usr/local -xzf go1.11.1.linux-s390x.tar.gz
-	export PATH=$PATH:/usr/local/go/bin
-	cd /usr/bin
-	sudo ln gcc s390x-linux-gnu-gcc   (Only for RHEL and SLES)
-
-	```
 
 * Install nodejs
 
- ```shell
+   ```shell
     cd $SOURCE_ROOT
-    wget https://nodejs.org/dist/v8.11.3/node-v8.11.3-linux-s390x.tar.gz
-    tar -xvf node-v8.11.3-linux-s390x.tar.gz
-    export PATH=$SOURCE_ROOT/node-v8.11.3-linux-s390x/bin:$PATH
+    wget https://nodejs.org/dist/v8.16.0/node-v8.16.0-linux-s390x.tar.gz
+    tar -xvf node-v8.16.0-linux-s390x.tar.gz
+    export PATH=$SOURCE_ROOT/node-v8.16.0-linux-s390x/bin:$PATH
    ```
 
 * Install yarn
 
- ```shell
-     npm install -g yarn
- ```
+   ```shell
+    npm install -g yarn
+   ```
 
 * Install `PhantomJS`
 
@@ -68,6 +66,7 @@ _**General Notes:**_
     ```
 
   * RHEL and SLES  
+
     Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
     ```
     export PATH=$PATH:$SOURCE_ROOT/phantomjs/bin/
@@ -91,7 +90,7 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/jaegertracing
     git clone https://github.com/jaegertracing/jaeger.git
     cd jaeger/
-    git checkout v1.11.0
+    git checkout v1.12.0
     git submodule update --init --recursive
  ```
 
@@ -107,7 +106,24 @@ _**General Notes:**_
        make install-ci     # run dep ensure, install build tools
    ```
 
-#### 2.3) Build Jaeger
+   
+#### 2.3) Make changes to the file `plugin/storage/badger/stats_linux.go`
+
+  ```diff
+  @@ -30,8 +30,8 @@ func (f *Factory) diskStatisticsUpdate() error {
+          _ = unix.Statfs(f.Options.GetPrimary().ValueDirectory, &valDirStatfs)
+
+          // Using Bavail instead of Bfree to get non-priviledged user space available
+  -       f.metrics.ValueLogSpaceAvailable.Update(int64(valDirStatfs.Bavail) * valDirStatfs.Bsize)
+  -       f.metrics.KeyLogSpaceAvailable.Update(int64(keyDirStatfs.Bavail) * keyDirStatfs.Bsize)
+  +       f.metrics.ValueLogSpaceAvailable.Update(int64(valDirStatfs.Bavail) * int64(valDirStatfs.Bsize))
+  +       f.metrics.KeyLogSpaceAvailable.Update(int64(keyDirStatfs.Bavail) * int64(keyDirStatfs.Bsize))
+
+          /*
+           TODO If we wanted to clean up oldest data to free up diskspace, we need at a minimum an index to the StartTime
+  ```
+   
+#### 2.4) Build Jaeger
 
    ```shell
          make build-all-in-one-linux
@@ -116,7 +132,7 @@ _**General Notes:**_
 
 #### 3.1) Make changes to the Makefile
   ```diff
-  @@ -22,7 +22,7 @@ ALL_SRC := $(shell find . -name '*.go' \
+  @@ -23,7 +23,7 @@ ALL_SRC := $(shell find . -name '*.go' \
    # ALL_PKGS is used with 'go cover' and 'golint'
    ALL_PKGS := $(shell go list $(sort $(dir $(ALL_SRC))))
 
