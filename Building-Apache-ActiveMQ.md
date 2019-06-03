@@ -1,6 +1,6 @@
 # Building Apache ActiveMQ
 
-Below versions of Apache ActiveMQ are available in respective distributions at the time of creation of these build instructions: 
+Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 * 	Ubuntu 16.04 has `5.13.2`
 * 	Ubuntu (18.04, 19.04) has `5.15.8`  
 
@@ -14,7 +14,7 @@ Below versions of Apache ActiveMQ are available in respective distributions at t
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 
-#### 1. Install Java 
+#### 1. Install Java
 
 * RHEL (7.4, 7.5, 7.6)
   ```
@@ -26,7 +26,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   sudo zypper install java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (16.04)
+* Ubuntu (16.04, 18.04, 19.04)
   ```
   sudo apt-get update
   sudo apt-get install openjdk-8-jdk
@@ -38,20 +38,20 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java
   ```
-  
+
 * SLES (12 SP4, 15)
   ```bash
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
 
-* Ubuntu (16.04)
+* Ubuntu (16.04, 18.04, 19.04)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
 
 #### 3. Starting ActiveMQ
 
-To start the process, extract binary tar to `/<source_root>/` and follow steps given below 
+To start the process, extract binary tarball to `/<source_root>/` and follow steps given below
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -64,7 +64,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 #### 4. Testing the Installation
 * Using the administrative interface
     ```
-    Open the administrative interface 
+    Open the administrative interface
     URL: http://<HOST_NAME>:8161/admin
     Login: admin
     Password: admin
@@ -72,25 +72,25 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 	* Navigate to "Queues"
 	* Add a queue name and click create
 	* Send test message by clicking on "Send to"
-     
-  
-* Logfile and console output 
+
+
+* Logfile and console output
 	* If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:  
-	(see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)	
+	(see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
     2019-02-28 09:22:05,708 | INFO  | Apache ActiveMQ (localhost, ID:7926fe504f9a-37717-1551345724392-0:1) started | org.apache.activemq.broker.BrokerService | main
     ```
 * Listen port
-	* ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616. 
+	* ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
 	```
 	netstat -nl | grep 61616
 	```    
-   
+
 * Get more ActiveMQ status
     ```
     ./activemq bstat
     ```
-  
+
 * Stopping ActiveMQ
     ```
     ./activemq stop
