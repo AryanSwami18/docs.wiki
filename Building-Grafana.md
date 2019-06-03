@@ -2,10 +2,10 @@
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
-The instructions provided below specify the steps to build Grafana v6.1.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v6.2.1 on Linux on IBM Z for following distributions:
 *    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
-*    Ubuntu (16.04, 18.04)
+*    Ubuntu (16.04, 18.04, 19.04)
 
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -21,7 +21,7 @@ The instructions provided below specify the steps to build Grafana v6.1.0 on Lin
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
     
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.1.0/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.2.1/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -35,7 +35,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```  
   
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
   ```
   sudo apt-get update
   sudo apt-get install -y python build-essential gcc tar wget git make unzip
@@ -87,7 +87,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v6.1.0
+git checkout v6.2.1
 make deps-go
 make build-go
 ```
