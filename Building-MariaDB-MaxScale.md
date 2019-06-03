@@ -1,21 +1,21 @@
-# Building MariaDB MaxScale 
+# Building MariaDB MaxScale
 
-The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.3.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.3.7 on Linux on IBM Z for following distributions:
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_      
 * _When following the steps below, please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### 1. Install dependencies
 * RHEL (7.4, 7.5, 7.6)
    ```
    sudo yum install -y flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x patch python
    ```
-   
+
 *  SLES 12 SP4
    ```
    sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
@@ -30,7 +30,7 @@ _**General Notes:**_
    sudo apt-get update
    sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc mariadb-client libmariadb2 libmariadbd-dev librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules curl patch python
    ```
-* Ubuntu 18.04
+* Ubuntu 18.04, 19.04
    ```
    sudo apt-get update
    sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 pandoc mariadb-client libmariadb3 libmariadbd-dev librabbitmq-dev valgrind libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libcurl4-gnutls-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules libmariadbclient-dev curl patch python
@@ -39,14 +39,15 @@ _**General Notes:**_
 
  * Download MariaDB MaxScale source code
      ```bash
-     cd /<source_root>/
+     export SOURCE_ROOT=/<source_root>
+     cd $SOURCE_ROOT
      git clone https://github.com/mariadb-corporation/MaxScale.git
      cd MaxScale
-     git checkout maxscale-2.3.3
+     git checkout maxscale-2.3.7
      export CFLAGS=-fsigned-char
      ```
 
- * Create a patch file `/<source_root>/MaxScale/patch_install.diff` with the following contents: _**(Only for Ubuntu and SLES)**_
+ * Create a patch file `$SOURCE_ROOT/MaxScale/patch_install.diff` with the following contents: _**(Only for Ubuntu and SLES)**_
      ```diff
      --- BUILD/install_build_deps_old.sh     2019-02-18 10:19:22.511464234 +0000
      +++ BUILD/install_build_deps.sh 2019-02-18 10:21:55.011554188 +0000
@@ -76,13 +77,13 @@ _**General Notes:**_
      +sudo cp -t /usr -r node-v6.11.2-linux-s390x/*
 
       sudo rm -rf $tmpdir
-      
+
       ```
      Apply patch using command mention below:
      ```
      patch --ignore-whitespace BUILD/install_build_deps.sh < patch_install.diff
      ```
- * Create a patch file `/<source_root>/MaxScale/patch_install_rhel.diff` with the following contents: _**(Only for RHEL)**_
+ * Create a patch file `$SOURCE_ROOT/MaxScale/patch_install_rhel.diff` with the following contents: _**(Only for RHEL)**_
      ```diff
      --- BUILD/install_build_deps_old.sh     2019-02-18 10:35:44.077054876 +0000
      +++ BUILD/install_build_deps.sh 2019-02-18 10:36:38.717054876 +0000
@@ -141,7 +142,7 @@ _**General Notes:**_
      _**Note:** Docker installation is optional. It's only required by the test_rest_api and test_maxctrl targets.Click [here](https://jira.mariadb.org/browse/MXS-2204) for details._
 
 
- * Create a patch file `/<source_root>/MaxScale/maxctrl/pkg-fetch_build.diff` with the following contents :
+ * Create a patch file `$SOURCE_ROOT/MaxScale/maxctrl/pkg-fetch_build.diff` with the following contents :
     ```diff
     --- lib-es5/build_old.js        2019-01-28 08:45:14.447920625 +0000
     +++ lib-es5/build.js    2019-01-28 08:45:43.197920625 +0000
@@ -156,7 +157,7 @@ _**General Notes:**_
                // first of all v8_inspector introduces the use
     ```
 
-* Create a patch file `/<source_root>/MaxScale/maxctrl/pkg-fetch_system.diff` with the following contents :
+* Create a patch file `$SOURCE_ROOT/MaxScale/maxctrl/pkg-fetch_system.diff` with the following contents :
     ```diff
     --- lib-es5/system_old.js       2019-01-28 08:48:19.437920625 +0000
     +++ lib-es5/system.js   2019-01-28 08:49:04.767920625 +0000
@@ -171,7 +172,7 @@ _**General Notes:**_
      var hostAbi = exports.hostAbi = getHostAbi();
     ```
 
- * Create a patch file `/<source_root>/MaxScale/patch_maxctrl_build.diff` with the following contents:
+ * Create a patch file `$SOURCE_ROOT/MaxScale/patch_maxctrl_build.diff` with the following contents:
       ```diff
       --- build_old.sh        2019-01-31 10:49:56.059810484 +0000
       +++ build.sh    2019-01-24 05:24:56.594663607 +0000
@@ -187,38 +188,55 @@ _**General Notes:**_
 
       Apply patch using command mentioned below:
       ```
-      cd /<source_root>/MaxScale
+      cd $SOURCE_ROOT/MaxScale
       patch --ignore-whitespace maxctrl/build.sh < patch_maxctrl_build.diff
       ```
+
+ * Modify `$SOURCE_ROOT/MaxScale/CMakeLists.txt` with the following changes: _**(Only for Ubuntu 19.04)**_
+    ```diff
+    diff --git a/CMakeLists.txt b/CMakeLists.txt
+    index 9b664c8a0..03665474b 100644
+    --- a/CMakeLists.txt
+    +++ b/CMakeLists.txt
+    @@ -123,7 +123,7 @@ configure_file(${CMAKE_SOURCE_DIR}/etc/upstart/maxscale.conf.in ${CMAKE_BINARY_D
+     configure_file(${CMAKE_SOURCE_DIR}/test/maxscale_test.cnf ${CMAKE_BINARY_DIR}/maxscale.cnf @ONLY)
+     configure_file(${CMAKE_SOURCE_DIR}/test/maxscale_test_secondary.cnf ${CMAKE_BINARY_DIR}/maxscale_secondary.cnf @ONLY)
+
+    -set(FLAGS "-rdynamic -fno-omit-frame-pointer -Wall -Wno-unused-variable -Wno-unused-function -Werror -fPIC" CACHE STRING "Compilation flags")
+    +set(FLAGS "-rdynamic -fno-omit-frame-pointer -Wall -Wno-unused-variable -Wno-unused-function -Werror -Wno-format-truncation -fPIC" CACHE STRING "Compilation flags")
+     set(DEBUG_FLAGS "-ggdb -pthread -pipe -Wformat -fstack-protector --param=ssp-buffer-size=4" CACHE STRING "Debug compilation flags")
+
+     if(CMAKE_VERSION VERSION_GREATER 2.6)
+    ```
 
  * Build MariaDB MaxScale  
      _**Note:** Make sure `/usr/local/bin`  is in PATH._  
      ```bash
-     cd /<source_root>/
+     cd $SOURCE_ROOT
      mkdir build && cd build	 
      ../MaxScale/BUILD/install_build_deps.sh
-     cd /<source_root>/MaxScale/pcre2
+     cd $SOURCE_ROOT/MaxScale/pcre2
      ./configure --without-pcre2-jit
-     cd /<source_root>/build
+     cd $SOURCE_ROOT/build
      cmake ../MaxScale -DBUILD_TESTS=Y
      make
      sudo make install
      ```  
-      
+
 ### 3. Run Testcases (Optional)    
 
-     cd /<source_root>/build
+     cd $SOURCE_ROOT/build
      make test
-	  
+
 ### 4. Start MariaDB MaxScale
 
   ```bash
-   cd /<source_root>/build
+   cd $SOURCE_ROOT/build
    sudo cp maxscale /usr/local/share/maxscale/
    sudo cp maxscale.conf /usr/local/share/maxscale/
    sudo ./postinst
    sudo /usr/local/bin/maxscale --user=maxscale
-  ```	
-	 
+  ```
+
 ## References:
-[MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) 
+[MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/)
