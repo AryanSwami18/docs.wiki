@@ -6,27 +6,27 @@ Below versions of WordPress are available in respective distributions at the tim
 * Ubuntu 18.04 has `4.9.5`
 * Ubuntu 19.04 has `5.1.1`
 
-The instructions provided below specify the steps to build WordPress version 5.1.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build WordPress version 5.2 on Linux on IBM Z for following distributions:
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
 ## Step 1: Building and Installing WordPress
 #### 1.1) Install dependencies
 * RHEL 6.10
   ```sh
-  sudo yum install httpd php php-mysql git mysql mysql-server 
+  sudo yum install httpd git mysql mysql-server
   ```
 
 * RHEL (7.4, 7.5, 7.6)
   ```sh
-  sudo yum install httpd php php-mysql git mariadb mariadb-server 
+  sudo yum install httpd git mariadb mariadb-server 
   ```
 
 * SLES (12 SP4, 15)
@@ -34,43 +34,49 @@ _**General Notes:**_
   sudo zypper install apache2 apache2-devel tar wget git-core mariadb  php7 php7-devel php7-mysql apache2-mod_php7 curl
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
   ```sh
   sudo apt-get update
   sudo apt-get install git apache2 mysql-server php php-mysql libapache2-mod-php
   ```
   
-#### 1.3) Make changes in the configuration file 
+* Build PHP (For RHEL only)
+ Instructions for building PHP can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-PHP). Follow instructions till step 1.7 (choose option `Without intl extensions`) 
+
+ #### 1.3) Make changes in the configuration file 
 _(You should be root to do the below changes.)_
 * RHEL (6.10, 7.4, 7.5, 7.6)
   * `/etc/httpd/conf/httpd.conf`
     ```diff
-    @@ -116,7 +116,7 @@
-     # documents. By default, all requests are taken from this directory, but
-     # symbolic links and aliases may be used to point to other locations.
-     #
-    -DocumentRoot "/var/www/html"
-    +DocumentRoot "/var/www/html/WordPress"
-
-     #
-     # Relax access to content within /var/www.
-    @@ -128,7 +128,7 @@
-     </Directory>
-
-     # Further relax access to the default document root:
-    -<Directory "/var/www/html">
-    +<Directory "/var/www/html/WordPress">
-         #
-         # Possible values for the Options directive are "None", "All",
-         # or any combination of:
-    @@ -351,3 +351,7 @@
-     #
-     # Load config files in the "/etc/httpd/conf.d" directory, if any.
-     IncludeOptional conf.d/*.conf
-    +ServerName localhost
-    +<Directory />
-    + DirectoryIndex index.php
-    +</Directory>
+	@@ -117,7 +117,7 @@
+	 # documents. By default, all requests are taken from this directory, but
+	 # symbolic links and aliases may be used to point to other locations.
+	 #
+	-DocumentRoot "/var/www/html"
+	+DocumentRoot "/var/www/html/WordPress"
+	 
+	 #
+	 # Relax access to content within /var/www.
+	@@ -129,7 +129,7 @@
+	 </Directory>
+	 
+	 # Further relax access to the default document root:
+	-<Directory "/var/www/html">
+	+<Directory "/var/www/html/WordPress">
+		 #
+		 # Possible values for the Options directive are "None", "All",
+		 # or any combination of:
+	@@ -352,3 +352,10 @@
+	 #
+	 # Load config files in the "/etc/httpd/conf.d" directory, if any.
+	 IncludeOptional conf.d/*.conf
+	+ServerName localhost
+	+<Directory />
+	+ DirectoryIndex index.php 
+	+</Directory>
+	+<FilesMatch \.php$>
+	+SetHandler application/x-httpd-php
+	+</FilesMatch>
     ```
 
 * SLES (12 SP4, 15)
@@ -109,7 +115,7 @@ _(You should be root to do the below changes.)_
       +LoadModule php7_module /usr/lib64/apache2/mod_php7.so
       ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
   * `/etc/apache2/apache2.conf`
     ```diff
     @@ -219,3 +219,8 @@
@@ -139,11 +145,11 @@ _(You should be root to do the below changes.)_
 #### 1.4) Download and install WordPress
 * Download WordPress source code
   ```sh
-  cd /var/www/html   #RHEL (6.10, 7.4, 7.5, 7.6)  and Ubuntu (16.04, 18.04)
+  cd /var/www/html   #RHEL (6.10, 7.4, 7.5, 7.6)  and Ubuntu (16.04, 18.04, 19.04)
   cd /srv/www/htdocs #SLES (12 SP4, 15)
   sudo git clone git://github.com/WordPress/WordPress.git
   cd WordPress
-  sudo git checkout 5.1.1
+  sudo git checkout 5.2
   ```
 
 * Rename `wp-config-sample.php` as `wp-config.php` 
@@ -187,7 +193,7 @@ _(You should be root to do the below changes.)_
      sudo /usr/sbin/httpd -D BACKGROUND  
     ```
 
-   * Ubuntu (16.04, 18.04)
+   * Ubuntu (16.04, 18.04, 19.04)
 
    ```shell
     sudo service apache2 start          
