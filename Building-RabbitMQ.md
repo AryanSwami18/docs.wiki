@@ -6,14 +6,14 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 18.04 has `3.6.10-1`
 * Ubuntu 19.04 has `3.7.8-4`
 
-The instructions provided below specify the steps to build RabbitMQ version 3.7.12 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build RabbitMQ version 3.7.15 on Linux on IBM Z for the following distributions:
 *	RHEL (6.10, 7.4, 7.5, 7.6)  
 *	SLES (12 SP4, 15)  
 *	Ubuntu (16.04, 18.04, 19.04) 
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Building and installing RabbitMQ
 
@@ -24,7 +24,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
     
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.7.15/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh 
@@ -98,9 +98,9 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 #### 1.6) Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.12/rabbitmq-server-3.7.12.tar.xz
-  tar -xf rabbitmq-server-3.7.12.tar.xz
-  cd rabbitmq-server-3.7.12
+  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.15/rabbitmq-server-3.7.15.tar.xz
+  tar -xf rabbitmq-server-3.7.15.tar.xz
+  cd rabbitmq-server-3.7.15
   sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.19.0/hex-0.19.0/ebin/
   make 
   sudo env PATH=$PATH make install   # For RHEL and SLES
@@ -111,7 +111,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
 #### 2.1) Running RabbitMQ from source(Optional)
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-3.7.12
+  cd $SOURCE_ROOT/rabbitmq-server-3.7.15
   sudo make run-broker 
   ```
 
@@ -125,7 +125,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-3.7.12
+    cd $SOURCE_ROOT/rabbitmq-server-3.7.15
     sudo ln -s $PWD/plugins deps/rabbit/plugins
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server 
