@@ -124,12 +124,8 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
     
     * Modify `pkg/minikube/constants/constants.go`
         ```diff
-		@@ -282,25 +282,25 @@ func GetKubeadmCachedImages(imageRepository string, kubernetesVersionStr string)
-
-        var podInfraContainerImage string
-        if v1_14plus(kubernetesVersion) {
-		-               podInfraContainerImage = imageRepository + "pause:3.1"
-		+               podInfraContainerImage = imageRepository + "pause-s390x:3.1"
+		@@ -285,22 +285,22 @@ func GetKubeadmCachedImages(imageRepository string, kubernetesVersionStr string)
+						podInfraContainerImage = imageRepository + "pause:3.1"
 						images = append(images, []string{
 								podInfraContainerImage,
 		-                       imageRepository + "k8s-dns-kube-dns-amd64:1.14.13",
@@ -142,11 +138,10 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 		+                       imageRepository + "k8s-dns-sidecar-s390x:1.14.13",
 		+                       imageRepository + "etcd-s390x:3.3.10",
 		+                       imageRepository + "coredns-s390x:1.3.1",
-                }...)
+						}...)
 
-        } else if v1_13(kubernetesVersion) {
-		-               podInfraContainerImage = imageRepository + "pause:3.1"
-		+               podInfraContainerImage = imageRepository + "pause-s390x:3.1"
+				} else if v1_13(kubernetesVersion) {
+						podInfraContainerImage = imageRepository + "pause:3.1"
 						images = append(images, []string{
 								podInfraContainerImage,
 		-                       imageRepository + "k8s-dns-kube-dns-amd64:1.14.8",
@@ -160,8 +155,6 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 		+                       imageRepository + "etcd-s390x:3.2.24",
 		+                       imageRepository + "coredns-s390x:1.2.6",
                 }...)
-
-        } else if v1_12(kubernetesVersion) {
         ```
         
     * Modify `deploy/storage-provisioner/Dockerfile`
