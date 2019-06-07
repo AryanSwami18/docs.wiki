@@ -24,11 +24,12 @@ export SOURCE_ROOT=/<source_root>/
     ```
     sudo yum install -y cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget
     ```
-    *   Install Python 3.x -- Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
-
-    *   Install M2Crypto
+   	*   Install Python 3.x -- Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
+          
+   	*   Install M2Crypto
         ```
-        sudo -H pip3 install M2Crypto
+        sudo /usr/local/bin/pip3 install --upgrade pip 
+        sudo -H /usr/local/bin/pip3 install M2Crypto
         ```
 
     *   Install ZeroMQ
