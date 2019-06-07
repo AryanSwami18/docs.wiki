@@ -22,7 +22,7 @@ _**General Notes:**_
     sudo yum install git subversion make gcc-c++ tar wget
     ```
 
-  * SLES 12 SP3
+  * SLES (12 SP3)
     ```shell
     sudo zypper install git subversion make gcc-c++ tar wget python-xml python-pyOpenSSL
     ```
@@ -157,7 +157,12 @@ _**General Notes:**_
     ```shell
     make dependencies
     ```
+    _**Note:** (For SLES 12 SP3 Only) If you get the below error for this step, Ignore it and continue with the next build instructions_
 
+    ```
+    Error: Command 'download_from_google_storage --no_resume --platform=linux* --no_auth --bucket chromium-clang-format -s  v8/buildtools/linux64/clang-format.sha1'
+    ```
+    
 4. Build V8 Library
     ```shell
     make s390x -j4
