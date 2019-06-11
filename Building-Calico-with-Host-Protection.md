@@ -30,7 +30,7 @@ Instructions for building the basic Calico components, which include `calicoctl`
 ```
 
 ### 3. Run Calico to Secure Host Interfaces
-After building `calictoctl` and `calico-felix`, it is ready to run [Using Calico to Secure Host Interfaces](https://docs.projectcalico.org/v3.6/getting-started/bare-metal/bare-metal) which contains as follows:
+After building `calictoctl` and `calico-felix`, it is ready to run [Using Calico to Secure Host Interfaces](https://docs.projectcalico.org/v3.7/security/host-endpoints/) which contains as follows:
 
 - Creating basic connectivity and Calico policy
 - Creating host endpoint objects
