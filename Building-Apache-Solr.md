@@ -1,12 +1,11 @@
 # Building Apache Solr
 
 Below versions of Apache Solr are available in respective distributions at the time of creation of these build instructions:
-* Ubuntu (16.04, 18.04) - `3.6.2`
 
-The instructions provided below specify the steps to build Apache Solr version 8.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache Solr version 8.1.1 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15) 
-* Ubuntu (16.04, 18.04) 
+* Ubuntu (16.04, 18.04, 19.04) 
 
 _**General Notes:**_ 	
 
@@ -82,7 +81,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-*   Ubuntu (16.04, 18.04)
+*   Ubuntu (16.04, 18.04, 19.04)
 
 	*   With IBM SDK
         ```shell
@@ -111,8 +110,8 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
- _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `IBM JDK 8(build 8.0.5.30 - pxz6480sr5fp30-20190207_01(SR5 FP30))`, `AdoptOpenJDK 8 with HotSpot (build 1.8.0_202-b08)`, `AdoptOpenJDK 8 with OpenJ9 (build 1.8.0_202-b08)`, 
-`AdoptOpenJDK 11 with HotSpot (build 11.0.2+9)` and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.2+9)`._
+ _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `IBM JDK 8(build 8.0.5.36)`, `AdoptOpenJDK 8 with HotSpot (build 1.8.0_212-b03)`, `AdoptOpenJDK 8 with OpenJ9 (build 1.8.0_212-b04)`, 
+`AdoptOpenJDK 11 with HotSpot (build 11.0.3+7)` and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.3+7)`._
 
 
 #### 1.2) Download and Install Ant 1.9.6
@@ -126,12 +125,12 @@ export SOURCE_ROOT=/<source_root>/
     export PATH=$SOURCE_ROOT/apache-ant-1.9.6/bin:$PATH
     ```    
 
-#### 1.3) Download Apache Solr 8.0.0 source code
+#### 1.3) Download Apache Solr 8.1.1 source code
 
 ```shell
 cd $SOURCE_ROOT
-wget http://archive.apache.org/dist/lucene/solr/8.0.0/solr-8.0.0-src.tgz
-tar zxvf solr-8.0.0-src.tgz
+wget http://archive.apache.org/dist/lucene/solr/8.1.1/solr-8.1.1-src.tgz
+tar zxvf solr-8.1.1-src.tgz
 ```
   
 #### 1.4) Set Environment Variables
@@ -152,10 +151,8 @@ tar zxvf solr-8.0.0-src.tgz
 #### 1.5) Configure and make
   
 ```shell
-cd $SOURCE_ROOT/solr-8.0.0
+cd $SOURCE_ROOT/solr-8.1.1/solr
 ant ivy-bootstrap
-cd $SOURCE_ROOT/solr-8.0.0/solr
-ant compile
 ant server
 ```
 
@@ -164,7 +161,7 @@ ant server
 #### 2.1) Start Solr and create a core
   
 ```shell
-cd $SOURCE_ROOT/solr-8.0.0/solr/bin
+cd $SOURCE_ROOT/solr-8.1.1/solr/bin
 sudo chmod a+x solr
 ./solr start
 ./solr create -c sample
