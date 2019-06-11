@@ -2,156 +2,142 @@
 
 Below versions of Erlang are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 16.04 has `18.3`
-*    Ubuntu 18.04 has `20.2`
+*   Ubuntu 16.04 has `18.3.0`
+*   Ubuntu 18.04 has `20.2.2`
+*   Ubuntu 19.04 has `21.2.6`
 
-The instructions provided below specify the steps to build Erlang version 21.0 on Linux on IBM Z for following distributions:
-*	RHEL (6.10, 7.4, 7.5, 7.6)
-*	SLES (12 SP3, 15)
-*	Ubuntu (16.04, 18.04)
-
+The instructions provided below specify the steps to build Erlang version 22.0 on Linux on IBM Z for following distributions:
+*   RHEL (6.10, 7.4, 7.5, 7.6)
+*   SLES (12 SP4, 15)
+*   Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
-  * _When following the steps below please use a standard permission user unless otherwise specified._
-
-  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._ 
+*   _When following the steps below please use a standard permission user unless otherwise specified._
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._ 
 
 ## Step 1: Building and Installing Erlang 
 
 #### 1.1) Build using script
 
-   If you want to build erlang using manual steps, go to STEP 1.2.
+If you want to build erlang using manual steps, go to STEP 1.2.
 
-   Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
-    
-   ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/build_erlang.sh
+Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
-   # Build erlang
-   bash build_erlang.sh   [Provide -t option for executing build with tests]
-   ```	
-	
- If the build completes successfully, go to STEP 1.7. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/22.0/build_erlang.sh
+
+# Build erlang
+bash build_erlang.sh   [Provide -t option for executing build with tests]
+```	
+
+If the build completes successfully, go to STEP 1.4. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2) Install the build dependencies
+```
+export SOURCE_ROOT=/<source_root>/
+```
   
-  * RHEL 6.10
-  ```
-  sudo yum install java-1.8.0-ibm java-1.8.0-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel libxslt libatomic_ops-devel
-  ```
+*   RHEL 6.10
+    ```
+    sudo yum install -y autoconf gawk gcc gcc-c++ gzip java-1.8.0-ibm-devel libatomic_ops-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
+    ```
   
-  * RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.4, 7.5, 7.6)
 	
-    * With IBM JDK  
-      ```
-      sudo yum install java-1.8.0-ibm java-1.8.0-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel fop
-      ```
+    *   With IBM JDK
+        ```
+        sudo yum install -y autoconf fop flex-devel gawk gcc gcc-c++ gzip java-1.8.0-ibm-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
+        ```
 	
-    * With OpenJDK 
-      ```
-      sudo yum install java-1.8.0-openjdk-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel fop 
-      ```
+    *   With OpenJDK 
+        ```
+        sudo yum install -y autoconf fop flex-devel gawk gcc gcc-c++ gzip java-1.8.0-openjdk-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
+        ```
   
-  * SLES 12 SP3
+*   SLES 12 SP4
     
-    * With IBM JDK
-      ```bash
-      sudo zypper install java-1_8_0-ibm java-1_8_0-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xmlgraphics-fop 
-      ```
+    *   With IBM JDK
+        ```bash
+        sudo zypper install -y --auto-agree-with-licenses autoconf flex gawk gcc gcc-c++ gzip java-1_8_0-ibm-devel libopenssl-devel libxml2-devel libxslt-tools ncurses-devel make tar unixODBC-devel wget xmlgraphics-fop
+        ```
 	
-    * With OpenJDK 
-      ```bash
-      sudo zypper install java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xmlgraphics-fop 
-      ```
+    *   With OpenJDK 
+        ```bash
+        sudo zypper install -y autoconf flex gawk gcc gcc-c++ gzip java-1_8_0-openjdk-devel libopenssl-devel libxml2-devel libxslt-tools ncurses-devel make tar unixODBC-devel wget xmlgraphics-fop
+        ```
 	  
-  * SLES 15
+*   SLES 15
     
-    * With IBM JDK
-      ```bash
-      sudo zypper install java-1_8_0-ibm java-1_8_0-ibm-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel 
-      ```
+    *   With IBM JDK
+        ```bash
+        sudo zypper install -y --auto-agree-with-licenses autoconf flex gcc gcc-c++ gzip java-1_8_0-ibm-devel libopenssl-1_1-devel libxml2-devel libxslt-tools ncurses-devel make tar unixODBC-devel wget
+        ```
 	
-    * With OpenJDK 
-      ```bash
-      sudo zypper install java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel  
-      ```
+    *   With OpenJDK 
+        ```bash
+        sudo zypper install -y autoconf flex gawk gcc gcc-c++ gzip java-1_8_0-openjdk-devel libopenssl-1_1-devel libxml2-devel libxslt-tools ncurses-devel make tar unixODBC-devel wget
+        ```
 
-  * Ubuntu (16.04, 18.04)
+*   Ubuntu (16.04, 18.04, 19.04)
     
-    * With IBM JDK
-      ```bash
-      sudo apt-get update
-      sudo apt-get install wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev libwxgtk3.0-dev xsltproc fop libxml2-utils
-      ```
-      
-      To install IBM Java 8, download IBM Java 8 SDK binary from  [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
+    *   With IBM JDK
+        ```bash
+        sudo apt-get update
+        sudo apt-get install -y autoconf fop flex gawk gcc g++ gzip libncurses-dev libssl-dev libxml2-utils make tar unixodbc-dev wget xsltproc
+        ```
+        To install IBM Java 8, download IBM Java 8 SDK binary from [here](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link. Ensure to update both `JAVA_HOME` and `PATH` 
+        environment variables after the installation.
 
-    * With OpenJDK
-      ```bash
-      sudo apt-get update
-      sudo apt-get install wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk libwxgtk3.0-dev xsltproc fop libxml2-utils
-      ```
-  	  
-#### 1.3) Move to a working directory with write permission to build Erlang
+    *   With OpenJDK
+        ```bash
+        sudo apt-get update
+        sudo apt-get install -y autoconf fop flex gawk gcc g++ gzip libncurses-dev libssl-dev libxml2-utils make openjdk-8-jdk tar unixodbc-dev wget xsltproc
+        ```
+
+#### 1.3) Download, configure and install Erlang
  
-  ```
-  cd /<source_root>/
-  ```
-#### 1.4) Download the Erlang/OTP source code from Erlang's official website
-  ```
-  wget http://www.erlang.org/download/otp_src_21.0.tar.gz
-  ```
+```
+cd $SOURCE_ROOT
+wget http://erlang.org/download/otp_src_22.0.tar.gz
+tar -xzf otp_src_22.0.tar.gz
+cd otp_src_22.0
+./configure
+make
+sudo make install
+```
 
-#### 1.5) Untar the source code and step down into a new working directory
-   ```
-  tar zxf otp_src_21.0.tar.gz
-  cd otp_src_21.0
-  export ERL_TOP=`pwd`
-   ```
- _**Note:**_ *The export variable ERL_TOP must be set exactly as shown to allow the tests to function correctly.*
+#### 1.4) To verify the build, start the Erlang shell
 
-#### 1.6) Configure and make Erlang
+```
+erl --version
+```
+You should see a shell shown below:
+```
+Erlang/OTP 22 [erts-10.4] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1]
 
-  ```
-  ./configure --prefix=/usr
-  make
-  ```
-#### 1.7) To verify the build, start the Erlang shell
-  ```
-  $ERL_TOP/bin/erl
-  ```
-You should see a shell as shown below:
- 	 
- 	 > Erlang/OTP 21 [erts-10.0] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
+Eshell V10.4  (abort with ^G)
+1>
+```
+_**Note:**_ To exit from the shell type \<CTRL\>-G, and then once User switch command is displayed, type q to exit.
 
-	 > Eshell V10.0  (abort with ^G)
-
- 	
-_**Note:**_ *To exit from the shell type \<CTRL\>-G, and then, once User switch command is displayed type q then return.*
-
-#### 1.8) Install Erlang
-  ```
-  cd /<source_root>/otp_src_21.0 
-  sudo make install
-  ```
-
-  You can now remove the <source_root> directory and invoke the Erlang shell as /usr/bin/erl and EScript as /usr/bin/escript.
 
 ## Step 2: Testing
-
 #### 2.1) Run the smoke tests
-  ```
-  cd /<source_root>/otp_src_21.0 
-  make release_tests
-  cd release/tests/test_server
-  $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
-  ```
-_**Note:**_ *Based on your timezone, Smoke tests could fail 2 test cases in `time_SUITE` test suite. The test suite checks the output of `date +%Z`, and if it starts with "SAST", the test assumes that the time zone is UTC+2 all year; otherwise it assumes UTC+1 in the winter and UTC+2 in the summer (northern hemisphere). They can be fixed by editing File `time_SUITE.erl` at location `/<source_root>/otp_src_21.0/erts/emulator/test`.*
 
-  For example: For timezone in EST following are the changes to be done in the file.
+```
+cd $SOURCE_ROOT/otp_src_22.0
+export ERL_TOP=`pwd`
+make release_tests
+cd release/tests/test_server
+$ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
+```
+_**Note:**_ *Based on your timezone, 2 test cases could fail in the `time_SUITE` test suite. The test suite checks the output of `date +%Z`, and if it starts with "SAST", the test assumes that the time zone is UTC+2 all year; otherwise it assumes UTC+1 in the winter and UTC+2 in the summer (northern hemisphere). 
+They can be fixed by editing the file `$SOURCE_ROOT/otp/erts/emulator/test/time_SUITE.erl`.*
+
+For example: If your timezone is EST, add the following changes to `time_SUITE.erl`.
   
-  ```diff
-@@ -865,8 +865,8 @@
+```diff
+@@ -865,8 +865,8 @@ test_data() ->
         case os:type() of
             {unix,_} ->
                 case os:cmd("date '+%Z'") of
@@ -162,31 +148,18 @@ _**Note:**_ *Based on your timezone, Smoke tests could fail 2 test cases in `tim
                     _ ->
                         {?timezone,?dst_timezone}
                 end;
-  ```
+```
   
-#### 2.2) OPTIONAL - Run the full functional verification test suites. This will take a long time (approximately 12 hours)
+#### 2.2) OPTIONAL - Run the full functional verification test suites. This will take a long time (~12 hours)
  
-  ```
-  cd /<source_root>/otp_src_21.0 
-  make release_tests
-  cd release/tests/test_server
-  $ERL_TOP/bin/erl
-  ```
-    
-  Then once in the Erlang shell enter
-    
-  ```
-  ts:install().
-  ts:run().
-  ```
-
-  _**Note:**_ *ts:install(). installs the framework, and then ts:run(). runs all the test suites. A "low_entropy" exception has been observed in crypto module tests when using latest version of OpenSSL in SLES 12 SP2. Try downgrading the OpenSSL version if such exception occurs.*  
-  
+```
+cd $SOURCE_ROOT/otp_src_22.0
+export ERL_TOP=`pwd`
+make release_tests
+cd release/tests/test_server
+$ERL_TOP/bin/erl -s ts install -s ts run all_tests -s init stop
+```
  
-
 ## References:
-https://www.erlang.org/
-
-https://github.com/erlang/otp/wiki/Running-testsrefer
-
-https://erlang.org/documentation/doc-10.0/doc/installation_guide/INSTALL.html
+[https://github.com/erlang/otp/wiki/Running-tests](https://github.com/erlang/otp/wiki/Running-tests)  
+[http://erlang.org/doc/installation_guide/INSTALL.html](http://erlang.org/doc/installation_guide/INSTALL.html)
