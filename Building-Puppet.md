@@ -20,9 +20,23 @@ _**General Notes:**_
 
  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-## Step 1: Puppet Master Installation
+## Step 1: Build using script
 
-#### 1.1) Install following dependencies  
+If you want to build puppet using manual steps, go to STEP 2.
+
+Use the following commands to build puppet using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Puppet). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/5.5.2/build_puppet.sh
+
+# Build Puppet
+bash build_puppet.sh -s [master/agent]
+```
+If the build completes successfully for master installation, go to STEP 2.8 and for agent installation, go to step 3.7. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
+
+## Step 2: Puppet Master Installation
+
+#### 2.1) Install following dependencies  
   * RHEL (6.10, 7.4, 7.5, 7.6)
 	```
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
@@ -56,7 +70,7 @@ _**General Notes:**_
 	````
 	
 
-#### 1.2) Download and install Ruby
+#### 2.2) Download and install Ruby
   * RHEL (6.10, 7.4, 7.5, 7.6)
     ````bash
     cd /<source_root>/
@@ -85,7 +99,7 @@ _**General Notes:**_
     ./configure && make && sudo -E make install
     ````
 
-#### 1.3) Install bundler
+#### 2.3) Install bundler
 
  * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
     ````
@@ -99,7 +113,7 @@ _**General Notes:**_
     sudo /usr/bin/gem install bundler rake-compiler	
     ````
 	
-#### 1.4) Install Puppet
+#### 2.4) Install Puppet
 * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
 ````
     cd /<source_root>/
@@ -113,7 +127,7 @@ _**General Notes:**_
 ````
 
 
-#### 1.5) Locate the  $confdir  by command  
+#### 2.5) Locate the  $confdir  by command  
 **_Note:_** *Please make sure the directory `/usr/local/lib` has sufficient read and execute permissions to run the above command. Incase it doesn't, run `sudo chmod 755 /usr/local/lib` to give the necessary permissions. Make sure that `/usr/local/bin` is available in PATH environment variable.* 
 ````bash
     confdir=`puppet master --configprint confdir`
@@ -124,7 +138,7 @@ The output gives the directory. If such directory does not exist, create one.
     mkdir -p $confdir
 ````
 
-#### 1.6) Create necessary directories and files in $confdir
+#### 2.6) Create necessary directories and files in $confdir
 ````bash
     mkdir $confdir/modules
     mkdir $confdir/manifests
@@ -135,14 +149,14 @@ The output gives the directory. If such directory does not exist, create one.
     mkdir -p $confdir/var/log/puppetlabs
 ````
 
-#### 1.7) Create "puppet" user and group
+#### 2.7) Create "puppet" user and group
 ````bash
     sudo useradd -d /home/puppet -m -s /bin/bash puppet
     sudo /usr/local/bin/puppet resource group puppet ensure=present
 ````
 **_Note:_** Set a user specified password for puppet user .Running **sudo passwd puppet** will prompt for new password
     
-#### 1.8) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com)    
+#### 2.8) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com)    
 **_Note:_** *Hostname can found by running the command `hostname -f`* 
 ````bash
     [main]
@@ -157,13 +171,13 @@ The output gives the directory. If such directory does not exist, create one.
           autosign = true
 ````
 
-#### 1.9) The Puppet master runs on TCP port 8140. This port needs to be open on your master firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the master. To do this, you need to have an appropriate firewall rule on your master, such as the following rule for the Netfilter firewall
+#### 2.9) The Puppet master runs on TCP port 8140. This port needs to be open on your master firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the master. To do this, you need to have an appropriate firewall rule on your master, such as the following rule for the Netfilter firewall
 ````
     sudo iptables -A INPUT -p tcp -m state --state NEW --dport 8140 -j ACCEPT 
 ````
 
-## Step 2: Puppet Agent Installation
-#### 2.1) Install following dependencies
+## Step 3: Puppet Agent Installation
+#### 3.1) Install following dependencies
   
   * RHEL (6.10, 7.4, 7.5, 7.6) 
     ````
@@ -197,7 +211,7 @@ The output gives the directory. If such directory does not exist, create one.
 	sudo apt-get install -y g++ libreadline7 libreadline-dev tar make git wget libsqlite3-dev libc6-dev cron locales unzip libyaml-dev zlibc zlib1g-dev zlib1g libxml2-dev libgdbm-dev openssl1.0 libssl1.0-dev
 	````	
 
-#### 2.2) Download and install Ruby
+#### 3.2) Download and install Ruby
   * RHEL (6.10, 7.4, 7.5, 7.6)
     ````bash
     cd /<source_root>/
@@ -226,7 +240,7 @@ The output gives the directory. If such directory does not exist, create one.
     ./configure && make && sudo -E make install
     ````
 
-#### 2.3) Install bundler
+#### 3.3) Install bundler
  * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
     ````
     cd /<source_root>/
@@ -239,7 +253,7 @@ The output gives the directory. If such directory does not exist, create one.
     sudo /usr/bin/gem install bundler rake-compiler	
     ````
 
-#### 2.4) Install Puppet
+#### 3.4) Install Puppet
 * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
 ````
     cd /<source_root>/
@@ -252,7 +266,7 @@ The output gives the directory. If such directory does not exist, create one.
     sudo /usr/bin/gem install puppet -v 5.5.2
 ````
 
-#### 2.5) Locate the  $confdir  by command    
+#### 3.5) Locate the  $confdir  by command    
 **_Note:_** *Please make sure the directory `/usr/local/lib` has sufficent read and execute permissions to run the above command. Incase it doesn't, run `sudo chmod 755 /usr/local/lib` to give the necessary permissions. Make sure that `/usr/local/bin` is available in PATH environment variable.* 
 ````
     confdir=`puppet agent --configprint confdir`
@@ -263,7 +277,7 @@ The output gives the directory. If such directory does not exist, create one.
     mkdir -p $confdir
 ````
 
-#### 2.6) Create necessary directories and files in  $confdir
+#### 3.6) Create necessary directories and files in  $confdir
 ````bash
     cd $confdir
     mkdir -p $confdir/opt/puppetlabs/puppet
@@ -271,7 +285,7 @@ The output gives the directory. If such directory does not exist, create one.
     touch puppet.conf
 ````
 
-#### 2.7) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com and hostname of the agent machine is agent.myhost.com)    
+#### 3.7) Add the following parameters to $confdir/puppet.conf (assuming hostname of the master machine is master.myhost.com and hostname of the agent machine is agent.myhost.com)    
 **_Note:_** *Hostname can found by running the command `hostname -f`* 
 ````bash
     [main]
@@ -287,21 +301,21 @@ The output gives the directory. If such directory does not exist, create one.
           pluginsync = false
 ````
 
-#### 2.8) Add an entry in /etc/hosts file with ipaddress and hostname of master node
+#### 3.8) Add an entry in /etc/hosts file with ipaddress and hostname of master node
 ````
      sudo vi /etc/hosts
      <master ipaddress> <master hostname>
 ````
 
-## Step 3: Connecting the Master and Agent for the first time
+## Step 4: Connecting the Master and Agent for the first time
 
-#### 3.1) Run the master application on master machine (assuming with hostname master.myhost.com)
+#### 4.1) Run the master application on master machine (assuming with hostname master.myhost.com)
 ````
     puppet master --verbose --no-daemonize 
 ````
 The --verbose option outputs verbose logging and the --no-daemonize option keeps the daemon in the foreground and redirects output to standard output. You can also add the --debug option to produce more verbose debug output from the daemon.
 
-#### 3.2) On the agent application (assuming the hostname of the agent is agent.myhost.com)
+#### 4.2) On the agent application (assuming the hostname of the agent is agent.myhost.com)
 ````
     puppet agent --test 
 ````
@@ -318,10 +332,10 @@ The --verbose option outputs verbose logging and the --no-daemonize option keeps
 
 	2) Create at least one plugin ( By running puppet module install saz-sudo  on master)
 
-## Step 4: Testing  
+## Step 5: Testing  
 For testing, run the tests from the source code on Master machine. 
  
-#### 4.1) Switch user to puppet, clone Puppet git repository in /home/puppet and execute "bundle install" to install the required gems    
+#### 5.1) Switch user to puppet, clone Puppet git repository in /home/puppet and execute "bundle install" to install the required gems    
 ````bash
     su puppet
     cd /home/puppet
@@ -331,10 +345,10 @@ For testing, run the tests from the source code on Master machine.
     bundle install --path .bundle/gems/
 ````
 
-#### 4.2) Running the test cases  
+#### 5.2) Running the test cases  
 Few testcases need to be executed as root user and others as puppet user.  
 	
-###### 4.2.1) Execute testcases as root user:  
+###### 5.2.1) Execute testcases as root user:  
   
 _* Unit testcases, except ssl, face, indirector, network related testcases, should be executed as root user._  
 _* The integration testcases for provider and type should be executed as root user._   
@@ -387,7 +401,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 	./rootuser_tests.sh
     ```
 
-###### 4.2.2) Execute testcases as puppet user  
+###### 5.2.2) Execute testcases as puppet user  
 	
 _* ssl, face, indirector, network related  unit testcases should be executed as puppet user._  
 _* The integration testcases except provider and type related testcases should be executed as puppet user._   
