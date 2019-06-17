@@ -15,7 +15,7 @@ The DRAFT instructions provided below specify the steps to build [Istio](https:/
    ```
 
 * Istio Proxy - v1.1.7 (Ubuntu)     
-Instructions for building Istio Proxy are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy)
+Instructions for building Istio Proxy are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) 
 
 * Ubuntu 18.04  
   ```
@@ -117,11 +117,10 @@ Instructions for building Istio Proxy are provided [here](https://github.com/lin
   
   ```
   cd $GOPATH/src/istio.io/istio
+  sudo chmod +x $GOPATH/bin/envoy
+  sudo chmod +x $GOPATH/out/linux_s390x/release/envoy
   sudo env PATH=$PATH make test
   ```
-
- _**Note:** A number of test cases failures have been observed on s390x. Investigation of these test case failures are in progress. Instructions will be updated as needed._
-
    
 ## Reference
 https://istio.io/
