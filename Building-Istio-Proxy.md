@@ -194,14 +194,82 @@ Apply patch using command mention below:
 patch bazel/BUILD < BUILD-envoy.patch
 ```  
 
+* Create a patch file `luajit-patch.patch` with the following contents:
+```diff
+--- bazel/foreign_cc/luajit.patch_old   2019-06-17 06:17:18.286365650 +0000
++++ bazel/foreign_cc/luajit.patch       2019-06-17 06:11:20.699957965 +0000
+@@ -1,48 +1,3 @@
+-diff --git a/src/Makefile b/src/Makefile
+-index f56465d..3f4f2fa 100644
+---- a/src/Makefile
+-+++ b/src/Makefile
+-@@ -27,7 +27,7 @@ NODOTABIVER= 51
+- DEFAULT_CC = gcc
+- #
+- # LuaJIT builds as a native 32 or 64 bit binary by default.
+--CC= $(DEFAULT_CC)
+-+CC ?= $(DEFAULT_CC)
+- #
+- # Use this if you want to force a 32 bit build on a 64 bit multilib OS.
+- #CC= $(DEFAULT_CC) -m32
+-@@ -71,10 +71,10 @@ CCWARN= -Wall
+- # as dynamic mode.
+- #
+- # Mixed mode creates a static + dynamic library and a statically linked luajit.
+--BUILDMODE= mixed
+-+#BUILDMODE= mixed
+- #
+- # Static mode creates a static library and a statically linked luajit.
+--#BUILDMODE= static
+-+BUILDMODE= static
+- #
+- # Dynamic mode creates a dynamic library and a dynamically linked luajit.
+- # Note: this executable will only run when the library is installed!
+-@@ -99,7 +99,7 @@ XCFLAGS=
+- # enabled by default. Some other features that *might* break some existing
+- # code (e.g. __pairs or os.execute() return values) can be enabled here.
+- # Note: this does not provide full compatibility with Lua 5.2 at this time.
+--#XCFLAGS+= -DLUAJIT_ENABLE_LUA52COMPAT
+-+XCFLAGS+= -DLUAJIT_ENABLE_LUA52COMPAT
+- #
+- # Disable the JIT compiler, i.e. turn LuaJIT into a pure interpreter.
+- #XCFLAGS+= -DLUAJIT_DISABLE_JIT
+-@@ -587,7 +587,7 @@ endif
+-
+- Q= @
+- E= @echo
+--#Q=
+-+Q=
+- #E= @:
+-
+- ##############################################################################
+-EOF
+ diff --git a/build.py b/build.py
+ new file mode 100755
+ index 0000000..9c71271
+```
+Apply patch using command mention below:
+```
+patch bazel/foreign_cc/luajit.patch < luajit-patch.patch
+``` 
+
 * Create a patch file `repositories-envoy.bzl.patch` with the following contents:
 ```diff 
---- /home/test/repositories.bzl_old	2019-05-29 11:04:32.478002721 +0000
-+++ bazel/repositories.bzl	2019-05-29 11:05:41.087982704 +0000
+--- bazel/repositories.bzl_old  2019-06-17 06:21:18.663953825 +0000
++++ bazel/repositories.bzl      2019-06-16 05:03:12.754147299 +0000
+@@ -607,7 +607,7 @@
+     http_archive(
+         name = "com_github_gperftools_gperftools",
+         build_file_content = BUILD_ALL_CONTENT,
+-        patch_cmds = ["./autogen.sh"],
++        #patch_cmds = ["./autogen.sh"],
+         **location
+     )
+
 @@ -629,5 +629,8 @@
  def _is_linux_ppc(ctxt):
      return _is_linux(ctxt) and _is_arch(ctxt, "ppc")
- 
+
 +def _is_linux_s390x(ctxt):
 +    return _is_linux(ctxt) and _is_arch(ctxt, "s390x")
 +
@@ -257,9 +325,23 @@ patch source/exe/BUILD < BUILD-exe.patch
 
 * Create a patch file `repository_locations.bzl.patch` with the following contents:
 ```diff 
---- /home/test/repository_locations.bzl_old	2019-05-27 09:04:27.800019477 +0000
-+++ bazel/repository_locations.bzl	2019-05-27 09:06:26.579999456 +0000
-@@ -87,9 +87,9 @@
+--- bazel/repository_locations.bzl_old  2019-06-17 06:25:34.201393432 +0000
++++ bazel/repository_locations.bzl      2019-06-16 05:09:24.330416301 +0000
+@@ -77,9 +77,10 @@
+         # TODO(cmluciano): Bump to release 2.8
+         # This sha is specifically chosen to fix ppc64le builds that require inclusion
+         # of asm/ptrace.h
+-        sha256 = "18574813a062eee487bc1b761e8024a346075a7cb93da19607af362dc09565ef",
+-        strip_prefix = "gperftools-fc00474ddc21fff618fc3f009b46590e241e425e",
+-        urls = ["https://github.com/gperftools/gperftools/archive/fc00474ddc21fff618fc3f009b46590e241e425e.tar.gz"],
++        sha256 = "1ee8c8699a0eff6b6a203e59b43330536b22bbcbe6448f54c7091e5efb0763c9",
++        strip_prefix = "gperftools-2.7",
++        urls = ["https://github.com/gperftools/gperftools/releases/download/gperftools-2.7/gperftools-2.7.tar.gz"],
++
+     ),
+     com_github_grpc_grpc = dict(
+         sha256 = "a5342629fe1b689eceb3be4d4f167b04c70a84b9d61cf8b555e968bc500bdb5a",
+@@ -87,9 +88,9 @@
          urls = ["https://github.com/grpc/grpc/archive/v1.16.1.tar.gz"],
      ),
      com_github_luajit_luajit = dict(
@@ -272,7 +354,6 @@ patch source/exe/BUILD < BUILD-exe.patch
      ),
      com_github_nanopb_nanopb = dict(
          sha256 = "b8dd5cb0d184d424ddfea13ddee3f7b0920354334cbb44df434d55e5f0086b12",
-© 2019 GitHub, Inc.
 ```
 Apply patch using command mention below:
 ```
@@ -484,7 +565,7 @@ Apply patch using command mention below:
    make test
    ```
 
-_**Note:** A number of test cases failures have been observed on s390x. Investigation of these test case failures are in progress. Instructions will be updated as needed._
+_**Note:** 1 test case is failing on both x86 and s390x ._
 
 ## References:
    https://github.com/istio/proxy 
