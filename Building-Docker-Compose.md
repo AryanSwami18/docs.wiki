@@ -3,11 +3,12 @@ Below versions of Docker Compose are available in respective distributions at th
 
 *    Ubuntu 16.04  have `1.8.0`
 *    Ubuntu 18.04  have `1.17.1`
+*    Ubuntu 19.04  have `1.21.0`
 
 The instructions provided below specify the steps to build Docker Compose version 1.24.0 on Linux on IBM Z for following distributions:
 *   RHEL (7.4, 7.5, 7.6) 
 *   SLES (12 SP4, 15) 
-*   Ubuntu (16.04, 18.04)  
+*   Ubuntu (16.04, 18.04, 19.04)  
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -30,12 +31,19 @@ _**General Notes:**_
 
 *	SLES 15
     ```
-    sudo zypper install -y python-pyOpenSSL python-setuptools python-devel libffi-devel gcc make  
+    sudo zypper install -y python-pyOpenSSL python-setuptools python-devel openssl-devel libffi-devel gcc make  
     ```
+	
 *	Ubuntu (16.04, 18.04) 
     ```
     sudo apt-get update
     sudo apt-get install -y python-pip libffi-dev libssl-dev
+    ```
+	
+*	Ubuntu 19.04 
+    ```
+    sudo apt-get update
+    sudo apt-get install -y python-pip libffi-dev libssl-dev python-backports.ssl-match-hostname
     ```
 	
 #### 1.2) Install pip
