@@ -6,7 +6,7 @@ Below versions of Zabbix agent are available in respective distributions at the 
 *    Ubuntu 18.04 has `3.0.12`
 *    Ubuntu 19.04 has `4.0.4`
 
-The instructions provided below specify the steps to build Zabbix agent version 4.2.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix agent version 4.2.2 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
@@ -25,7 +25,7 @@ If you want to build zabbix agent using manual steps, go to STEP 2.
 Use the following commands to build zabbix agent using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/4.2.0/build_zabbixagent.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/4.2.2/build_zabbixagent.sh
 
 # Build zabbix agent
 bash build_zabbixagent.sh
@@ -62,14 +62,14 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
 
     ```
      cd $SOURCE_ROOT
-     wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.2.0/zabbix-4.2.0.tar.gz
-     tar -xvf zabbix-4.2.0.tar.gz
+     wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.2.2/zabbix-4.2.2.tar.gz
+     tar -xvf zabbix-4.2.2.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```
-     cd $SOURCE_ROOT/zabbix-4.2.0
+     cd $SOURCE_ROOT/zabbix-4.2.2
      ./configure --enable-agent
      make
      sudo make install
