@@ -25,15 +25,6 @@ Prometheus binaries are available and can be downloaded from [here](https://prom
         sudo apt-get update
         sudo apt-get install -y wget tar
    ```
-* Install Go1.11 or greater
-
-   ```  
-        cd /<source_root>/
-        wget https://dl.google.com/go/go1.11.4.linux-s390x.tar.gz
-        sudo tar -C /usr/local -xzf  go1.11.4.linux-s390x.tar.gz
-        export PATH=/usr/local/go/bin:$PATH
-        go version
-   ```
 
 #### Run Prometheus 
 
