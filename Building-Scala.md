@@ -3,13 +3,13 @@
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.11.6`
-*    Ubuntu 18.04 has `2.11.12`
+*    Ubuntu (18.04, 19.04) has `2.11.12`
 
 The instructions provided below specify the steps to build Scala version 2.12.8 on Linux on IBM Z Systems for following distributions:
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15) 
-* Ubuntu (16.04, 18.04) 
+* Ubuntu (16.04, 18.04, 19.04) 
 
 _**General Notes:**_ 	
 
@@ -83,7 +83,7 @@ _**General Notes:**_
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
  
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (16.04, 18.04, 19.04)
  
     * With OpenJDK:
 
