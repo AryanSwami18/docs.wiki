@@ -1,6 +1,6 @@
 # Building Weave
 
-The instructions provided below specify the steps to build [Weave](https://github.com/weaveworks/weave) version 2.5.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Weave](https://github.com/weaveworks/weave) version 2.5.2 on Linux on IBM Z for following distributions:
 *    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
@@ -9,7 +9,7 @@ The instructions provided below specify the steps to build [Weave](https://githu
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 * _Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix._
 
@@ -41,7 +41,7 @@ _**General Notes:**_
 export GOPATH=/<source_root>/
 git clone https://github.com/weaveworks/weave.git $GOPATH/src/github.com/weaveworks/weave
 cd $GOPATH/src/github.com/weaveworks/weave
-git checkout v2.5.1
+git checkout v2.5.2
 ```
 
 * Build libpcap (RHEL/SLES):
