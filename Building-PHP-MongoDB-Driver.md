@@ -2,71 +2,80 @@
 
 Below versions of PHP Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu 16.04 has `1.1.5-1`
-* Ubuntu 18.04 has `1.3.4-1`
+*   Ubuntu 16.04 has `1.1.5`
+*   Ubuntu 18.04 has `1.3.4`
+*   Ubuntu 19.04 has `1.5.3`
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.5.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.5.5 on Linux on IBM Z for following distributions:
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+*   RHEL (6.10, 7.4, 7.5, 7.6)
+*   SLES (12 SP4, 15)
+*   Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_   
-* _When following the steps below please use a standard permission user unless otherwise specified ._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+*   _When following the steps below please use a standard permission user unless otherwise specified ._
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
 ## Step 1 : Building and Installing PHP driver for MongoDB
 
 #### 1.1) Install dependencies  
-  ```
-  export SOURCE_ROOT=/<source_root>/
-  ```   
-* RHEL (6.10, 7.4, 7.5, 7.6)  
-  ```bash
-  sudo yum install -y autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
-  ```
-  
-  * Install PHP
-  
+```
+export SOURCE_ROOT=/<source_root>/
+```
+   
+*   RHEL (6.10, 7.4, 7.5, 7.6)  
+    ```bash
+    sudo yum install -y autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
     ```
-    cd $SOURCE_ROOT
-	wget http://www.php.net/distributions/php-5.6.8.tar.gz
-	tar xvzf php-5.6.8.tar.gz
-	cd php-5.6.8 
-	./configure
-	make
-	sudo make install
-	sudo cp php.ini-development /usr/local/lib/php.ini
-    ```
-    **Note:** The MongoDB PHP driver requires PHP 5.5 or higher. 
+  
+    *   Install PHP
+        ```
+        cd $SOURCE_ROOT
+	    wget http://www.php.net/distributions/php-5.6.8.tar.gz
+	    tar xvzf php-5.6.8.tar.gz
+	    cd php-5.6.8 
+	    ./configure --with-openssl
+	    make
+	    sudo make install
+	    sudo cp php.ini-development /usr/local/lib/php.ini
+        ```
+        **Note:** The MongoDB PHP driver requires PHP 5.5 or higher. 
     
 
-* SLES (12 SP4, 15) 
-  ```bash
-  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json pkg-config
-  ```
+*   SLES (12 SP4, 15) 
+    ```bash
+    sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config
+    ```
 
-* Ubuntu (16.04, 18.04)
-  ```bash
-  sudo apt-get update -y
-  sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config
-  ```
+*   Ubuntu (16.04, 18.04, 19.04)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config
+    ```
 
 #### 1.2) Install MongoDB PHP driver
 
-* RHEL
-  ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.5.3
-  ```
+*   RHEL
+    ```bash
+    sudo env PATH=$PATH pecl install mongodb-1.5.5
+    ```
 
-* SLES and Ubuntu
-  ```bash
-  sudo pecl install mongodb-1.5.3
-  ```
-**Note:** The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.13.0) of both libraries if they both aren't present. 
+*   SLES and Ubuntu
+    ```bash
+    sudo pecl install mongodb-1.5.5
+    ```
+    **Note:**
+    *   If you encounter this error: `Connection to 'pecl.php.net:443' failed: Unable to find the socket transport "ssl"`,  
+        please run this command prior to running pecl: 
+        ```
+        sudo sed -i 's|$PHP -C -n -q |$PHP -C -q |' `which pecl`
+        ```
+    *   The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.13.0) of both libraries if they both aren't present. 
+
 
 #### 1.3) Enable PHP extension
+
 ```bash
 echo -e "\n; MongoDB PHP driver\nextension=mongodb.so" | sudo tee -a `php --ini | grep "Loaded Configuration" | sed -e "s|.*:\s*||"`
 ```
@@ -78,24 +87,24 @@ Instructions to install MongoDB can be found on their official website [here](ht
 
 #### 2.1) Starting MongoDB
 
-  To run this test, MongoDB must be running on the default port, 27017. 
-  The following commands are an example of how to start a MongoDB server and then connect to it with the client shell. 
+To run this test, MongoDB must be running on the default port, 27017. 
+The following commands are an example of how to start a MongoDB server and then connect to it with the client shell. 
   
-  Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
-  ```shell
-  mongod > /tmp/mongodb.log &
-  mongo --host localhost --port 27017
-  ```
+Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
+```shell
+mongod > /tmp/mongodb.log &
+mongo --host localhost --port 27017
+```
   
-  ```shell
-  MongoDB shell version v4.0.6
-  connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
-  Implicit session: session { "id" : UUID("2346a634-5bd8-4047-8927-fd5a09a88878") }
-  MongoDB server version: 4.0.6
-  Welcome to the MongoDB shell.
-  ...
-  >
-  ```
+```shell
+MongoDB shell version v4.0.6
+connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
+Implicit session: session { "id" : UUID("2346a634-5bd8-4047-8927-fd5a09a88878") }
+MongoDB server version: 4.0.6
+Welcome to the MongoDB shell.
+...
+>
+```
 
 #### 2.2) The test code
 
