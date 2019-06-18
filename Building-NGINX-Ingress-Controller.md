@@ -1,10 +1,10 @@
 # Building NGINX Ingress Controller
 
-The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 0.23.0 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 0.24.1 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.4, 7.5, 7.6)
-*    SLES (12 SP3, 15)
-*    Ubuntu (16.04, 18.04)
+*    SLES (12 SP4, 15)
+*    Ubuntu (16.04, 18.04, 19.04)
 
 ### Prerequisites:
 * For deploying NGINX Ingress Controller, you must have Kubernetes installed. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.13.md).
@@ -23,7 +23,7 @@ _**General Notes:**_
    Use the following commands to build nginx-ingress-controller using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX-ingress-controller). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/0.23.0/build_nginx-ingress-controller.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/0.24.1/build_nginx-ingress-controller.sh
 
    # Build nginx-ingress-controller
    bash build_nginx-ingress-controller.sh   [Provide -t option for executing build with tests]
@@ -41,12 +41,12 @@ export SOURCE_ROOT=/<source_root>/
      sudo yum install -y git make
      ```
 
-*    SLES (12 SP3, 15)
+*    SLES (12 SP4, 15)
      ```
      sudo zypper install -y git make
      ```
     
-*	Ubuntu (16.04, 18.04)
+*	Ubuntu (16.04, 18.04, 19.04)
 	 ```
 	 sudo apt-get update
 	 sudo apt-get install -y git make golang-1.10
@@ -65,17 +65,17 @@ mkdir -p $GOPATH/src/k8s.io/
 cd $GOPATH/src/k8s.io/
 git clone https://github.com/kubernetes/ingress-nginx.git
 cd ingress-nginx/
-git checkout nginx-0.23.0
+git checkout nginx-0.24.1
 ```
 
 Make changes to files to build `quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x` docker image.
 Create a patch file named `patch.diff`:
 ```diff
 diff --git a/Makefile b/Makefile
-index 2337af28d..4b6588bf3 100644
+index 3eb84e8..f947773 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -48,7 +48,7 @@ DUMB_ARCH = ${ARCH}
+@@ -49,7 +49,7 @@ KUBECTL_CONTEXT = $(shell kubectl config current-context)
  
  GOBUILD_FLAGS :=
  
@@ -84,7 +84,7 @@ index 2337af28d..4b6588bf3 100644
  
  QEMUVERSION = v3.0.0
  
-@@ -64,6 +64,9 @@ BASEIMAGE?=quay.io/kubernetes-ingress-controller/nginx-$(ARCH):0.80
+@@ -65,6 +65,9 @@ BASEIMAGE?=quay.io/kubernetes-ingress-controller/nginx-$(ARCH):0.84
  ifeq ($(ARCH),arm64)
  	QEMUARCH=aarch64
  endif
@@ -94,7 +94,7 @@ index 2337af28d..4b6588bf3 100644
  
  TEMP_DIR := $(shell mktemp -d)
  
-@@ -119,7 +122,7 @@ else
+@@ -120,7 +123,7 @@ else
  	$(SED_I) "s/CROSS_BUILD_//g" $(DOCKERFILE)
  endif
  
@@ -104,21 +104,21 @@ index 2337af28d..4b6588bf3 100644
  ifeq ($(ARCH), amd64)
  	# This is for maintaining backward compatibility
 diff --git a/build/go-in-docker.sh b/build/go-in-docker.sh
-index e1092c469..fb8934f9a 100755
+index 5d3e8d5..fb8934f 100755
 --- a/build/go-in-docker.sh
 +++ b/build/go-in-docker.sh
 @@ -40,7 +40,8 @@ if [ "$missing" = true ];then
    exit 1
  fi
  
--E2E_IMAGE=quay.io/kubernetes-ingress-controller/e2e:v02262019-ec3a2d6bc
+-E2E_IMAGE=quay.io/kubernetes-ingress-controller/e2e:v04062019-3dc4253b7
 +IMAGE_TAG=$(sudo docker images | grep e2e | awk '{print $2}')
 +E2E_IMAGE=quay.io/kubernetes-ingress-controller/e2e:$IMAGE_TAG
  
  DOCKER_OPTS=${DOCKER_OPTS:-""}
  
 diff --git a/build/test.sh b/build/test.sh
-index b206a5e30..4384aa40e 100755
+index b206a5e..4384aa4 100755
 --- a/build/test.sh
 +++ b/build/test.sh
 @@ -23,5 +23,5 @@ if [ -z "${PKG}" ]; then
@@ -129,57 +129,57 @@ index b206a5e30..4384aa40e 100755
 +go test -v -tags "cgo" \
      $(go list ${PKG}/... | grep -v vendor | grep -v '/test/e2e' | grep -v images | grep -v "docs/examples")
 diff --git a/deploy/mandatory.yaml b/deploy/mandatory.yaml
-index 90d102cb9..f41575e5b 100644
+index 921bc48..89a29d6 100644
 --- a/deploy/mandatory.yaml
 +++ b/deploy/mandatory.yaml
 @@ -211,7 +211,7 @@ spec:
        serviceAccountName: nginx-ingress-serviceaccount
        containers:
          - name: nginx-ingress-controller
--          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.23.0
-+          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x:0.23.0
+-          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.24.1
++          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x:0.24.1
            args:
              - /nginx-ingress-controller
              - --configmap=$(POD_NAMESPACE)/nginx-configuration
 diff --git a/deploy/with-rbac.yaml b/deploy/with-rbac.yaml
-index e6bbb193f..88efef42f 100644
+index 3e3661c..462d7bd 100644
 --- a/deploy/with-rbac.yaml
 +++ b/deploy/with-rbac.yaml
 @@ -24,7 +24,7 @@ spec:
        serviceAccountName: nginx-ingress-serviceaccount
        containers:
          - name: nginx-ingress-controller
--          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.23.0
-+          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x:0.23.0
+-          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller:0.24.1
++          image: quay.io/kubernetes-ingress-controller/nginx-ingress-controller-s390x:0.24.1
            args:
              - /nginx-ingress-controller
              - --configmap=$(POD_NAMESPACE)/nginx-configuration
 diff --git a/images/e2e/Dockerfile b/images/e2e/Dockerfile
-index 3ab44be50..1692d08e1 100644
+index d9c5627..32653d4 100644
 --- a/images/e2e/Dockerfile
 +++ b/images/e2e/Dockerfile
 @@ -12,7 +12,7 @@
  # See the License for the specific language governing permissions and
  # limitations under the License.
  
--FROM quay.io/kubernetes-ingress-controller/nginx-amd64:0.80
-+FROM quay.io/kubernetes-ingress-controller/nginx-s390x:0.80
+-FROM quay.io/kubernetes-ingress-controller/nginx-amd64:0.84
++FROM quay.io/kubernetes-ingress-controller/nginx-s390x:0.84
  
  RUN clean-install \
    g++ \
 @@ -26,8 +26,8 @@ RUN clean-install \
    pkg-config
  
- ENV GOLANG_VERSION 1.11.5
+ ENV GOLANG_VERSION 1.12.1
 -ENV GO_ARCH        linux-amd64
--ENV GOLANG_SHA     ff54aafedff961eb94792487e827515da683d61a5f9482f668008832631e5d25
+-ENV GOLANG_SHA     2a3fdabf665496a0db5f41ec6af7a9b15a49fbe71a85a50ca38b1f13a103aeec
 +ENV GO_ARCH        linux-s390x
-+ENV GOLANG_SHA     56209e5498c64a8338cd6f0fe0c2e2cbf6857c0acdb10c774894f0cc0d19f413
++ENV GOLANG_SHA     a9b8f49be6b2083e2586c2ce8a2a86d5dbf47cca64ac6195546a81c9927f9513
  
  RUN set -eux; \
    url="https://golang.org/dl/go${GOLANG_VERSION}.${GO_ARCH}.tar.gz"; \
 diff --git a/images/nginx/Makefile b/images/nginx/Makefile
-index 471850ffa..4768edee6 100644
+index a179bc3..251d9be 100644
 --- a/images/nginx/Makefile
 +++ b/images/nginx/Makefile
 @@ -18,7 +18,7 @@ REGISTRY ?= quay.io/kubernetes-ingress-controller
@@ -191,24 +191,25 @@ index 471850ffa..4768edee6 100644
  SED_I?=sed -i
  GOHOSTOS ?= $(shell go env GOHOSTOS)
  
-@@ -38,6 +38,9 @@ BASEIMAGE?=quay.io/kubernetes-ingress-controller/debian-base-$(ARCH):0.1
+@@ -38,7 +38,9 @@ BASEIMAGE?=quay.io/kubernetes-ingress-controller/debian-base-$(ARCH):0.1
  ifeq ($(ARCH),arm64)
  	QEMUARCH=aarch64
  endif
+-
 +ifeq ($(ARCH),s390x)
 +	QEMUARCH=s390x
 +endif
- 
  TEMP_DIR := $(shell mktemp -d)
  
+ all: all-container
 diff --git a/images/nginx/rootfs/build.sh b/images/nginx/rootfs/build.sh
-index 885fef5cb..958f9a92b 100755
+index 28aefc6..cdd84ce 100755
 --- a/images/nginx/rootfs/build.sh
 +++ b/images/nginx/rootfs/build.sh
-@@ -109,6 +109,14 @@ if [[ ${ARCH} == "aarch64" ]]; then
+@@ -107,6 +107,13 @@ if [[ ${ARCH} == "aarch64" ]]; then
+   ln -s /usr/lib/aarch64-linux-gnu/liblua5.1.so /usr/lib/liblua.so
    ln -s /usr/lib/aarch64-linux-gnu /usr/lib/lua-platform-path
  fi
- 
 +if [[ ${ARCH} == "s390x" ]]; then
 +  ln -s /usr/lib/s390x-linux-gnu/liblua5.1.so /usr/lib/liblua.so
 +  ln -s /usr/lib/s390x-linux-gnu /usr/lib/lua-platform-path
@@ -216,11 +217,10 @@ index 885fef5cb..958f9a92b 100755
 +  # git: ../nptl/pthread_mutex_lock.c:81: __pthread_mutex_lock: Assertion `mutex->__data.__owner == 0' failed.
 +  git config --global pack.threads "1"
 +fi
-+
+ 
  mkdir -p /etc/nginx
  
- # Get the GeoIP data
-@@ -235,6 +243,14 @@ export LUAJIT_LIB=/usr/local/lib
+@@ -234,6 +241,14 @@ export LUAJIT_LIB=/usr/local/lib
  export LUA_LIB_DIR="$LUAJIT_LIB/lua"
  
  cd "$BUILD_PATH/luajit2-$LUAJIT_VERSION"
@@ -235,7 +235,7 @@ index 885fef5cb..958f9a92b 100755
  make CCDEBUG=-g
  make install
  
-@@ -249,6 +265,10 @@ if [[ ${ARCH} == "aarch64" ]]; then
+@@ -248,6 +263,10 @@ if [[ ${ARCH} == "aarch64" ]]; then
    export PCRE_DIR=/usr/lib/aarch64-linux-gnu
  fi
  
@@ -244,8 +244,9 @@ index 885fef5cb..958f9a92b 100755
 +fi
 +
  cd "$BUILD_PATH"
- luarocks install lrexlib-pcre 2.7.2-1 PCRE_LIBDIR=${PCRE_DIR}  
+ luarocks install lrexlib-pcre 2.7.2-1 PCRE_LIBDIR=${PCRE_DIR}
  
+
  
 ```
 ```
@@ -304,8 +305,8 @@ Output should be:
 ```
 -------------------------------------------------------------------------------
 NGINX Ingress controller
-  Release:    0.23.0
-  Build:      git-be1329b
+  Release:    0.24.1
+  Build:      git-ce418168f
   Repository: https://github.com/kubernetes/ingress-nginx.git
 -------------------------------------------------------------------------------
 ```
