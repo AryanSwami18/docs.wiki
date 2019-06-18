@@ -8,7 +8,7 @@ Below versions of OCaml are available in respective distributions at the time of
 *    Ubuntu 16.04 has `4.02.3`
 *    Ubuntu (18.04, 19.04) has `4.05.0`
 
-[OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.07.0 on Linux on IBM Z for following distributions:
+[OCaml](http://ocaml.org) is a popular object-oriented functional programming language. The OCaml system contains an interpreter as well as a compiler (that compiles OCaml source to machine code). The instructions provided below specify the steps to build OCaml 4.07.1 on Linux on IBM Z for following distributions:
 *    RHEL (6.10, 7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
@@ -16,7 +16,7 @@ Below versions of OCaml are available in respective distributions at the time of
 _**General Notes:**_  
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
 ## Pre-requisites
@@ -25,25 +25,25 @@ _**General Notes:**_
 
 * RHEL (6.10, 7.4, 7.5, 7.6)
   ```shell
-  sudo yum install gcc make git
+  sudo yum install -y gcc make git
   ```
 
 * SLES (12 SP4, 15) 
   ```shell
-  sudo zypper install gcc make git awk
+  sudo zypper install -y gcc make git awk
   ```
 
 * Ubuntu (16.04, 18.04, 19.04)
   ```shell
   sudo apt-get update
-  sudo apt-get install gcc make git
+  sudo apt-get -y install gcc make git
   ```
 
 #### 2. Download the OCaml source and navigate into the top-level directory:
   ```shell
   git clone git://github.com/ocaml/ocaml.git
   cd ocaml
-  git checkout 4.07.0
+  git checkout 4.07.1
   ```
 
 ## Building and Installation
