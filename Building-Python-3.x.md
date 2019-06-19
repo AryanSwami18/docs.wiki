@@ -4,13 +4,12 @@ Below versions of Python are available in respective distributions at the time o
 * SLES 12 SP4 has `3.4.6`
 * SLES 15 has `3.6.5`
 * Ubuntu 16.04 has `3.5.1`
-* Ubuntu 18.04 has `3.7.1`
-* Ubuntu 19.04 has `3.7.3`
+* Ubuntu 18.04, 19.04 has `3.7.3`
 
 The instructions provided below specify the steps to build Python version 3.7.3 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -95,7 +94,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
     ```
 
-*   Ubuntu (16.04, 18.04)
+*   Ubuntu (16.04)
     ```bash
     sudo apt-get update
     sudo apt-get install gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev
