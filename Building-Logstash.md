@@ -1,8 +1,8 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Logstash v7.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Logstash v7.0.1 on Linux on IBM Z for following distributions:
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -18,7 +18,7 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.0.0/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.0.1/build_logstash.sh
 
 # Build Logstash
 bash build_logstash.sh   
@@ -33,18 +33,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
- *	RHEL 6.10
-	```
-	sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel wget zip unzip tar gcc make
-	```
-
  *	RHEL (7.4, 7.5, 7.6)
-
-	With IBM SDK:
-
-	```
-	sudo yum install -y java-1.8.0-ibm-devel ant wget zip unzip make gcc tar
-	```  
 
 	With OpenJDK:  
 	```
@@ -60,13 +49,6 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 
  *	SLES (12 SP4, 15)
 
-	With IBM SDK:
-
-	```
-	sudo zypper install -y --type pattern Basis-Devel      # for SLES 12 SP4
-	sudo zypper install java-1_8_0-ibm-devel ant wget zip unzip make gcc tar
-	```
-
 	With OpenJDK:  
 	```
 	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget zip unzip make gcc tar
@@ -79,12 +61,6 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
     * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk8&jvmVariant=openj9).
 
  *  Ubuntu (16.04, 18.04)
-
-	With IBM SDK:
-	```			
-	sudo apt-get install -y ant make wget zip unzip tar gcc
-	```			
-	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/)
 
 	With OpenJDK:
 	```		
@@ -130,19 +106,19 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 #### 5) Download Logstash Binary , copy types.conf to platform.conf and re-create jruby-complete jar
 ```bash
     cd $SOURCE_ROOT
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-7.0.0.zip
-    unzip -u logstash-7.0.0.zip
+    wget https://artifacts.elastic.co/downloads/logstash/logstash-7.0.1.zip
+    unzip -u logstash-7.0.1.zip
 	
-	cd $SOURCE_ROOT/logstash-7.0.0/logstash-core/lib/jars
-	unzip -d jruby-complete-9.2.6.0.jar-dir jruby-complete-9.2.6.0.jar
-	cd $SOURCE_ROOT/logstash-7.0.0/logstash-core/lib/jars/jruby-complete-9.2.6.0.jar-dir/META-INF/jruby.home/lib/ruby/stdlib/ffi/platform/s390x-linux
+	cd $SOURCE_ROOT/logstash-7.0.1/logstash-core/lib/jars
+	unzip -d jruby-complete-9.2.7.0.jar-dir jruby-complete-9.2.7.0.jar
+	cd $SOURCE_ROOT/logstash-7.0.1/logstash-core/lib/jars/jruby-complete-9.2.7.0.jar-dir/META-INF/jruby.home/lib/ruby/stdlib/ffi/platform/s390x-linux
 	cp -n types.conf platform.conf
-	cd $SOURCE_ROOT/logstash-7.0.0/logstash-core/lib/jars/jruby-complete-9.2.6.0.jar-dir
-	zip -r jruby-complete-9.2.6.0.jar *
-	mv -f jruby-complete-9.2.6.0.jar ..
-	rm -rf $SOURCE_ROOT/logstash-7.0.0/logstash-core/lib/jars/jruby-complete-9.2.6.0.jar-dir
+	cd $SOURCE_ROOT/logstash-7.0.1/logstash-core/lib/jars/jruby-complete-9.2.7.0.jar-dir
+	zip -r jruby-complete-9.2.7.0.jar *
+	mv -f jruby-complete-9.2.7.0.jar ..
+	rm -rf $SOURCE_ROOT/logstash-7.0.1/logstash-core/lib/jars/jruby-complete-9.2.7.0.jar-dir
 			
-    sudo ln -s $SOURCE_ROOT/logstash-7.0.0/bin/logstash /usr/bin/
+    sudo ln -s $SOURCE_ROOT/logstash-7.0.1/bin/logstash /usr/bin/
 ```
 
 
