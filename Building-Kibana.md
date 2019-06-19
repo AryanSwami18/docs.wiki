@@ -1,4 +1,4 @@
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.0.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
@@ -10,7 +10,7 @@ _**General Notes:**_
 
 ## Dependencies:
    - Node.js
-   - Elasticsearch (7.0.0 or later). Refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) for Elasticsearch
+   - Elasticsearch (7.0.1 or later). Refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) for Elasticsearch
 
 #### 1. Build using script
 
@@ -19,7 +19,7 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.0.0/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.0.1/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh   
@@ -39,17 +39,25 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```sh
   sudo yum install wget tar make flex gcc gcc-c++ binutils-devel bzip2
   ```
-  * Build GCC 4.9.4
+  * Build GCC 8.3.0
      ```bash     
      cd $SOURCE_ROOT
-     wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-4.9.4/gcc-4.9.4.tar.gz
-     tar -xzf gcc-4.9.4.tar.gz && cd gcc-4.9.4/
-     ./contrib/download_prerequisites && cd ..
-     mkdir gccbuild && cd gccbuild
-     ../gcc-4.9.4/configure --prefix=$HOME/install/gcc-4.9.4 --enable-checking=release --enable-languages=c,c++ --disable-multilib
-     make && sudo make install
-     export PATH=$HOME/install/gcc-4.9.4/bin:$PATH
-     export LD_LIBRARY_PATH=$HOME/install/gcc-4.9.4/lib64/
+     wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-8.3.0/gcc-8.3.0.tar.gz
+	 tar -xvzf gcc-8.3.0.tar.gz
+	 cd gcc-8.3.0/
+	 ./contrib/download_prerequisites
+	 cd "${CURDIR}"
+	 mkdir -p gcc_build
+	 cd gcc_build/
+	 ../gcc-8.3.0/configure --prefix="/opt/gcc" --enable-checking=release --enable-languages=c,c++ --disable-multilib
+	 make
+	 sudo make install
+	 export PATH=/opt/gcc/bin:$PATH
+	 export LD_LIBRARY_PATH='/opt/gcc/lib64'
+	 sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+     export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/8.3.0/include
+     export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/8.3.0/include
+     sudo ln -sf /opt/gcc/lib64/libstdc++.so.6 /lib64/libstdc++.so.6
      gcc --version
      ```
 
@@ -78,13 +86,13 @@ mv node-v10.15.2-linux-s390x nodejs
 #### 4. Get Kibana release package and extract
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/kibana/kibana-7.0.0-linux-x86_64.tar.gz
-tar xvf kibana-7.0.0-linux-x86_64.tar.gz
+wget https://artifacts.elastic.co/downloads/kibana/kibana-7.0.1-linux-x86_64.tar.gz
+tar xvf kibana-7.0.1-linux-x86_64.tar.gz
 ```
 
 #### 5. Replace Node.js in the package with the installed Node.js.
 ```bash
-cd $SOURCE_ROOT/kibana-7.0.0-linux-x86_64
+cd $SOURCE_ROOT/kibana-7.0.1-linux-x86_64
 mv node node_old         # rename the node
 ln -s $SOURCE_ROOT/nodejs node
 ```
@@ -93,7 +101,7 @@ This creates a new folder `node` that links to installed node.js.
 
 #### 6. Add kibana to /usr/bin
 ```
-sudo ln -sf $SOURCE_ROOT/kibana-7.0.0-linux-x86_64/bin/kibana /usr/bin/
+sudo ln -sf $SOURCE_ROOT/kibana-7.0.1-linux-x86_64/bin/kibana /usr/bin/
 ```
 
 #### 7. Start Kibana
