@@ -3,16 +3,16 @@
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `2.12.4`
-* Ubuntu 18.04 has `3.6.3`
+* Ubuntu (18.04, 19.04) has `3.6.3`
 
-The instructions provided below specify the steps to build MongoDB Java Driver version 3.10.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build MongoDB Java Driver version 3.10.2 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Building and installing MongoDB Java Driver
 #### 1.1) Install dependencies
@@ -30,7 +30,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y git tar wget
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
   ```bash
   sudo apt-get update
   sudo apt-get install -y git tar wget
@@ -38,14 +38,14 @@ export SOURCE_ROOT=/<source_root>/
   
 #### 1.2) Install AdoptOpenJDK 11
 
-Please download and install the AdoptOpenJDK 11 (with HotSpot and OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).  
+Please download and install the AdoptOpenJDK 11 (with HotSpot and OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
 
 ```bash
 export JAVA_HOME=/<Path to AdoptOpenJDK>/
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 **Notes:**   
-* _At the time of creating these instructions, MongoDB Java driver has been verified with AdoptOpenJDK 11 Hotspot (`build 11.0.2+7`) and AdoptOpenJDK 11 OpenJ9 (`build 11.0.2+9`)._  
+* _At the time of creating these instructions, MongoDB Java driver has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.3+7`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.3+7`)._  
 * _For RHEL 6.10, only AdoptOpenJDK 11 with HotSpot is supported._
 
 #### 1.3) Download the source tree and checkout the required version
@@ -53,7 +53,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 cd $SOURCE_ROOT
 git clone git://github.com/mongodb/mongo-java-driver.git
 cd mongo-java-driver
-git checkout r3.10.1
+git checkout r3.10.2
 ```
 
 #### 1.4) Start the build process
@@ -124,7 +124,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "3.10.1"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "3.10.2"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -151,14 +151,14 @@ public class test {
 #### 2.3) Compile and run the test program
 
 ```bash
-javac -cp $SOURCE_ROOT/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.10.1.jar test.java
-java -cp $SOURCE_ROOT/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.10.1.jar:. test
+javac -cp $SOURCE_ROOT/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.10.2.jar test.java
+java -cp $SOURCE_ROOT/mongo-java-driver/mongo-java-driver/build/libs/mongo-java-driver-3.10.2.jar:. test
 ```
 
 Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
 ```bash
-{ "_id" : { "$oid" : "560562bf35203f023ee2f7db" }, "company" : "IBM", "MongoDB Driver" : { "language" : "Java", "version" : "3.10.1" } }
+{ "_id" : { "$oid" : "560562bf35203f023ee2f7db" }, "company" : "IBM", "MongoDB Driver" : { "language" : "Java", "version" : "3.10.2" } }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7dc" }, "line" : 0 }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7dd" }, "line" : 1 }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7de" }, "line" : 2 }
