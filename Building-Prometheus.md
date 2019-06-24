@@ -2,6 +2,6 @@ Following is the list of packages that have been ported to Linux on IBM Z, and t
 - [Download Alertmanager](https://prometheus.io/download/)
 - [[Building collectd exporter]] 
 - [[Building k8s prometheus adapter]]
-- [Building Node exporter](https://prometheus.io/download)
+- [Download Node exporter](https://prometheus.io/download)
 - [Download Prometheus](https://prometheus.io/download/)
 
