@@ -2,180 +2,177 @@
 
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
-*    Ubuntu 16.04 has `2.11.6`
-*    Ubuntu (18.04, 19.04) has `2.11.12`
+*   Ubuntu 16.04 has `2.11.6`
+*   Ubuntu (18.04, 19.04) has `2.11.12`
 
-The instructions provided below specify the steps to build Scala version 2.12.8 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build Scala version 2.13.0 on Linux on IBM Z Systems for following distributions:
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP4, 15) 
-* Ubuntu (16.04, 18.04, 19.04) 
+*   RHEL (6.10, 7.4, 7.5, 7.6)
+*   SLES (12 SP4, 15) 
+*   Ubuntu (16.04, 18.04, 19.04) 
 
 _**General Notes:**_ 	
 
-* _When following the steps below please use a standard permission user unless otherwise specified._
-	 
-* _For convenience 'vi' has been used in the instructions below when editing files.  Replace with your desired editing program, if required._
-
-* _A directory `/<source_root>/` will be referred to in these instructions.  This is a temporary writable directory anywhere you'd like to place it._
+*   _When following the steps below please use a standard permission user unless otherwise specified._
+*   _A directory `/<source_root>/` will be referred to in these instructions. This is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Building and Installing Scala    
-   The main dependency for `Scala` is java  `1.8` or greater. Check on the command line for both  `java -version` and `javac -version`, and if either is not available, or reports a version less than  `1.8` an upgrade/install will be needed.
+## Step 1: Building and Installing Scala
+
+The main dependency for `Scala` requires `Java 1.8` or above.
 
 #### 1.1) Install the dependencies
+```
+export SOURCE_ROOT=/<source_root>/
+```
 
-  * RHEL 6.10
+*   RHEL 6.10
 
-    * With IBM SDK: 
+    *   With IBM SDK:
 
         ```shell  
-        sudo yum install -y wget tar
+        sudo yum install -y java-1.8.0-ibm wget
         ```
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).   
 
-    * With AdoptOpenJDK 9: 
+*   RHEL (7.4, 7.5, 7.6) 
+
+
+    *   With OpenJDK:
 
         ```shell  
-        sudo yum install -y wget tar
+        sudo yum install -y java-1.8.0-openjdk wget
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
 
-  * RHEL (7.4, 7.5, 7.6) 
-
-    * With IBM SDK: 
+    *   With IBM SDK:
 
         ```shell  
-        sudo yum install -y wget tar
+        sudo yum install -y java-1.8.0-ibm wget
         ```
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).  
 
-    * With OpenJDK: 
+    *   With AdoptOpenJDK:
 
         ```shell  
-        sudo yum install -y wget java-1.8.0-openjdk-devel
+        sudo yum install -y tar wget
         ```
-    * With AdoptOpenJDK 9: 
+        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+
+*   SLES (12 SP4, 15) 
+
+    *   With OpenJDK:
 
         ```shell  
-        sudo yum install -y wget tar
+        sudo zypper install -y java-1_8_0-openjdk wget
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
 
-  * SLES (12 SP4, 15) 
-
-    * With IBM SDK: 
+    *   With IBM SDK:
 
         ```shell  
-        sudo zypper install -y wget tar
+        sudo zypper install -y --auto-agree-with-licenses java-1_8_0-ibm wget
         ```
-      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).  
-	
-    * With OpenJDK:
+        *   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+    
+    *   With AdoptOpenJDK:
 
-        ```shell  
-        sudo zypper install -y wget java-1_8_0-openjdk-devel	 
-        ```  
-    * With AdoptOpenJDK 9: 
-
-        ```shell  
-        sudo zypper install -y wget tar
+        ```shell
+        sudo zypper install -y tar wget
         ```
-      * Download and install AdoptOpenJDK 9 (With Hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk9&jvmVariant=hotspot#s390x_linux).
+        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
  
-  * Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04, 19.04)
  
-    * With OpenJDK:
+    *   With OpenJDK:
 
         ```shell  
         sudo apt-get update
         sudo apt-get install -y wget openjdk-8-jdk
         ```
+
+    *   With IBM SDK:
+
+        ```shell  
+        sudo zypper install -y wget
+        ```
+        *   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+
+    *   With AdoptOpenJDK:
+
+        ```shell  
+        sudo zypper install -y tar wget
+        ```
+        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+
+
 #### 1.2) Set Environment Variables
       
-  ```shell  
-    export JAVA_HOME=<path to java>
-    export PATH=$JAVA_HOME/bin:$PATH
-  ``` 
+```shell  
+export JAVA_HOME=<Path to Java>
+export PATH=$JAVA_HOME/bin:$PATH
+``` 
 
 #### 1.3) Download and Install Scala  
 
-* On RHEL & SLES 
+*   For RHEL and SLES
 
-     ```shell  
-      mkdir /<source_root>/
-      cd /<source_root>/
-      wget http://www.scala-lang.org/files/archive/scala-2.12.8.rpm
-      sudo rpm -ivh scala-2.12.8.rpm
-     ```  
-
-* On Ubuntu 
-  
-    ```shell  
-     mkdir /<source_root>/
-     cd /<source_root>/
-     wget http://www.scala-lang.org/files/archive/scala-2.12.8.deb
-     sudo dpkg -i scala-2.12.8.deb
+    ```shell
+    cd $SOURCE_ROOT
+    wget http://www.scala-lang.org/files/archive/scala-2.13.0.rpm
+    sudo rpm -ivh scala-2.13.0.rpm
     ```  
 
-  Check scala version by using the following command
-	```shell
-	scala -version
-	```
+*   For Ubuntu
 
-  The output of scala should be
-	```shell
-	Scala code runner version 2.12.8 -- Copyright 2002-2018, LAMP/EPFL and Lightbend, Inc.
-	```
+    ```shell
+    cd $SOURCE_ROOT
+    wget http://www.scala-lang.org/files/archive/scala-2.13.0.deb
+    sudo dpkg -i scala-2.13.0.deb
+    ```  
 
-  Check scala compiler version by using following command
-	```shell
-	scalac -version
-	```
+Check Scala version by using the following command
 
-  The output of scala compiler version should be 
-	```shell
-	Scala compiler version 2.12.8 -- Copyright 2002-2018, LAMP/EPFL and Lightbend, Inc.
-	```  
+```shell
+scala -version
+scalac -version
+```
+```
+Scala code runner version 2.13.0 -- Copyright 2002-2019, LAMP/EPFL and Lightbend, Inc.
+Scala compiler version 2.13.0 -- Copyright 2002-2019, LAMP/EPFL and Lightbend, Inc.
+```
 
 ## Step 2: [Optional] Testing Scala Sample Program
     
-#### 2.1) Create a Test Program
+#### 2.1) Create at test program
 
-  ```shell
-    vi HelloWorld.scala
-  ```
+Create a test file called `HelloWorld.scala`:
 
-Add the following contents
-
-  ```scala
-    object HelloWorld
-    {
-        def main(args: Array[String]) {
-            println("Hello, world!")
-        }
+```scala
+object HelloWorld
+{
+    def main(args: Array[String]): Unit = {
+        println("Hello, world!")
     }
-  ```
-  _**Note:** this simple test has been condensed from the 
-[Getting Started With Scala](http://www.scala-lang.org/documentation/getting-started.html) examples_
+}
+```
 
-#### 2.2) Compile the Test Program
+#### 2.2) Compile the test program
 
-  ```shell
-    scalac HelloWorld.scala
-  ```
-  _**Note:** this creates two compiled files: `HelloWorld$.class` and `HelloWorld.class`_
+```shell
+scalac HelloWorld.scala
+```
+_**Note:** This will create two compiled files: `HelloWorld$.class` and `HelloWorld.class`._
     
 #### 2.3) Execute the test program
 
-  ```shell
-    scala HelloWorld
-  ```
-The output of the above test program should be
+```shell
+scala HelloWorld
+```
 
-  ```shell
-    Hello, world!
-  ```
+The output of the above test program should be:
+
+```shell
+Hello, world!
+```
+_**Note:** For addition information on Getting Started with Scala, visit [here](https://docs.scala-lang.org/getting-started.html)._
+
 
 ## References    
-http://www.scala-lang.org/
+[http://www.scala-lang.org/](http://www.scala-lang.org/)
