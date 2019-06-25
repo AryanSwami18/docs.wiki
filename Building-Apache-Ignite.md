@@ -13,14 +13,15 @@ Apache Ignite binaries are available and can be downloaded from [here](https://i
 
 ####  2. Build and install gcc 6.3.0 (for RHEL only)
   ```sh
-  cd /<source_root>/
+  export SOURCE_ROOT=/<source_root>/
+  cd $SOURCE_ROOT
   sudo yum install -y wget tar make flex gcc gcc-c++ gcc-devel.s390 binutils-devel bzip2
   wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
   tar -xvzf gcc-6.3.0.tar.gz  
   cd gcc-6.3.0/  
   ./contrib/download_prerequisites  
 
-  cd /<source_root>/  
+  cd $SOURCE_ROOT  
   mkdir gcc_build  
   cd gcc_build/  
 ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib
@@ -39,10 +40,10 @@ sudo ln -sf /opt/gcc/lib64/libstdc++.so.6 /lib64/libstdc++.so.6
   ```
 
 #### 3. Start a node
-To start an Ignite node, unzip binary to `/<source_root>/` and follow the steps given below.   
+To start an Ignite node, unzip binary to `$SOURCE_ROOT` and follow the steps given below.   
   ```sh
-  export IGNITE_HOME=/<source_root>/<apache_ignite_binary_folder>
-  cd /<source_root>/<apache_ignite_binary_folder>
+  export IGNITE_HOME=$SOURCE_ROOT/<apache_ignite_binary_folder>
+  cd $SOURCE_ROOT/<apache_ignite_binary_folder>
   bin/ignite.sh  
   ```
 
