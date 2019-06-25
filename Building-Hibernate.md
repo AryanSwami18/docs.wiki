@@ -1,10 +1,10 @@
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate 5.4.2 on the Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Hibernate](http://hibernate.org/orm/) 5.4.3 on the Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 
 _**General Notes:**_  
@@ -13,41 +13,44 @@ _**General Notes:**_
 *  _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Step 1: Install the Dependencies
-		     	
+
 * RHEL (7.4, 7.5, 7.6)
-	
-   ```bash	
-   sudo yum install -y git java-1.8.0-openjdk java-1.8.0-openjdk-devel boost-locale glibc-common
+
+   ```bash
+   sudo yum install -y git boost-locale glibc-common
    ```
 
 * SLES 12 SP4
 
    ```bash	 
-   sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale   
-   ``` 
-   
+   sudo zypper install -y git libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale
+   ```
+
 * SLES 15
 
    ```bash	 
-   sudo zypper install -y git java-1_8_0-openjdk java-1_8_0-openjdk-devel libicu-devel libboost_locale1_66_0 perl-Encode-Locale  gcc-locale glibc-locale
-   ``` 
-	
-* Ubuntu (16.04, 18.04)
+   sudo zypper install -y git libicu-devel libboost_locale1_66_0 perl-Encode-Locale  gcc-locale glibc-locale
+   ```
+
+* Ubuntu (16.04, 18.04, 19.04)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y git openjdk-8-jdk wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev locales
-  ```	
+  sudo apt-get install -y git wget liblocales-perl libghc-old-locale-dev locales-all libboost-locale-dev locales
+  ```
+
+ * Download and install AdoptOpenJDK 11 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
+
 ### Step 2: Set Environment Variables
 
   ```bash
   export JAVA_HOME=/<path to java>/
-  export PATH=$JAVA_HOME/bin:$PATH 
+  export PATH=$JAVA_HOME/bin:$PATH
   export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8     
   export _JAVA_OPTIONS=-Xmx10g                     
   export LANG=en_US.UTF-8
   ```
-  
+
 
 ### Step 3: Build and install Hibernate
   * Get the source
@@ -57,17 +60,17 @@ _**General Notes:**_
     cd $SOURCE_ROOT
     git clone git://github.com/hibernate/hibernate-orm.git
     cd hibernate-orm
-    git checkout 5.4.2
+    git checkout 5.4.3
     ```
 
   * Build Hibernate  
     ```bash
     mkdir -p $HOME/.gem/jruby/1.9
-    ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test     
+    ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
     ```
-    
+
 ### Step 4: Run Testcases (Optional)
-   
+
    ```bash
      ./gradlew test -Dtests.haltonfailure=false --continue
    ```  
@@ -90,5 +93,11 @@ _**Note 1:** If  `hibernate-core:test` module  fails due to memory issues, edit 
 
 ```
 
+_**Note 2:** Test module `hibernate-core:test` might fail on initial run, to re-run a module:_
+
+```bash
+./gradlew hibernate-core:test test
+```
+
 ### References  
-https://github.com/hibernate/hibernate-orm/tree/5.4.2
+https://github.com/hibernate/hibernate-orm/tree/5.4.3
