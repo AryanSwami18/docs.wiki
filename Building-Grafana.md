@@ -2,14 +2,14 @@
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
-The instructions provided below specify the steps to build Grafana v6.2.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v6.2.2 on Linux on IBM Z for following distributions:
 *    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
 
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
 ## Building and Installing Grafana
@@ -21,7 +21,7 @@ The instructions provided below specify the steps to build Grafana v6.2.1 on Lin
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
     
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.2.1/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.2.2/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -48,7 +48,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 * SLES (12 SP4, 15)
   ```
-  sudo zypper install -y make gcc wget tar git unzip
+  sudo zypper install -y make gcc wget tar git unzip xz
   ```
 
 * Install Nodejs  
@@ -76,7 +76,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    gcc --version
    ```
    
-* Install Go v1.11.5
+* Install Go v1.12.5
 
   Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
 
@@ -87,7 +87,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v6.2.1
+git checkout v6.2.2
 make deps-go
 make build-go
 ```
@@ -112,9 +112,6 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
    	* RHEL and SLES  
    	  Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
-   	  ```bash
-	  export PATH=$PATH:$SOURCE_ROOT/phantomjs/bin/
-	  ```
 
 * Install `yarn` & Build Grafana frontend
 ```bash
@@ -124,11 +121,15 @@ cd $GOPATH/src/github.com/grafana/grafana
 make deps-js
 make build-js
 ```
-_**Note:** In case of an error `An unexpected error occurred: "EACCES: permission denied, scandir '/home/<user_name>/.config/yarn/link'".Run below commands (only for Ubuntu)._
+_**Note:**_
+
+   * In case of an error `An unexpected error occurred: "EACCES: permission denied, scandir '/home/<user_name>/.config/yarn/link'".` Run below commands (only for Ubuntu).
 ```bash
     sudo chown -R $USER:$GROUP ~/.npm
     sudo chown -R $USER:$GROUP ~/.config
 ```
+   * In case of an error `Error: setuid user id does not exist` when installing `yarn` on SLES15.    
+   Open `/path/to/uid-number.js` and replace `uidSupport = process.getuid && process.setuid` with `uidSupport = false`
 
 ### Step 5: Start Grafana server
 ```bash
