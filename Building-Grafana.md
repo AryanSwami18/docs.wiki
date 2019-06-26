@@ -3,7 +3,7 @@
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
 The instructions provided below specify the steps to build Grafana v6.2.2 on Linux on IBM Z for following distributions:
-*    RHEL (7.4, 7.5, 7.6)
+*    RHEL (7.4, 7.5, 7.6, 8.0)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
 
@@ -41,9 +41,10 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   sudo apt-get install -y python build-essential gcc tar wget git make unzip
   ```
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6, 8.0)
   ```
   sudo yum install -y make gcc tar wget git unzip
+  sudo yum install golang nodejs-devel.s390x      ( RHEL 8.0 only)
   ```
 
 * SLES (12 SP4, 15)
@@ -51,7 +52,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   sudo zypper install -y make gcc wget tar git unzip xz
   ```
 
-* Install Nodejs  
+* Install Nodejs  (Exclude for RHEL 8.0)
    ```bash
    cd $SOURCE_ROOT
    wget https://nodejs.org/dist/v10.15.3/node-v10.15.3-linux-s390x.tar.xz
@@ -61,7 +62,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    node -v
    ```
    
-* Install GCC  (For RHEL only)
+* Install GCC  (For RHEL 7.4,7.5,7.6 only)
    ```bash
    sudo yum install -y wget tar make flex gcc gcc-c++ binutils-devel bzip2
    cd $SOURCE_ROOT
