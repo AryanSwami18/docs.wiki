@@ -6,7 +6,7 @@ Below versions of Docker Compose are available in respective distributions at th
 *    Ubuntu 19.04  have `1.21.0`
 
 The instructions provided below specify the steps to build Docker Compose version 1.24.0 on Linux on IBM Z for following distributions:
-*   RHEL (7.4, 7.5, 7.6) 
+*   RHEL (7.4, 7.5, 7.6, 8.0) 
 *   SLES (12 SP4, 15) 
 *   Ubuntu (16.04, 18.04, 19.04)  
 
@@ -22,6 +22,11 @@ _**General Notes:**_
     sudo yum install -y python-devel python-setuptools libffi-devel openssl-devel gcc make
     ```
 
+*	RHEL 8.0
+    ```
+    sudo yum install -y python2-devel libffi-devel openssl-devel gcc make
+    ```
+	
 *   SLES 12 SP4
     ```
     sudo zypper install -y python-pyOpenSSL curl libffi48-devel
@@ -64,6 +69,7 @@ _**General Notes:**_
 #### 1.3) Install docker-compose 
    ```bash
 	sudo pip install docker-compose==1.24.0
+	sudo pip2 install docker-compose==1.24.0   # Only for RHEL 8.0
    ``` 
 		
 #### 1.4) To verify the Docker Compose installation
