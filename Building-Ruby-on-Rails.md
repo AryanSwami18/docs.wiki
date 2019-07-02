@@ -7,13 +7,13 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 19.04 has `5.2.2`
   
 The instructions provided below specify the steps to build Rails version 5.2.3 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10, 7.4, 7.5, 7.6, 8.0)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)  
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Build Ruby
 #### 1.1) Build Ruby
@@ -35,6 +35,10 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
    * RHEL (6.10, 7.4, 7.5, 7.6)
 
           sudo yum install -y patch make gcc
+          
+   * RHEL (8.0)
+
+           sudo yum install -y system-rpm-config zlib-devel.s390x zlib.s390x ruby-devel.s390x patch make gcc 
     
    * SLES (12 SP4, 15)
 
@@ -48,7 +52,7 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 
 #### 2.2) Install Ruby on Rails via gem
 
-   * RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP4, 15)
+   * RHEL (6.10, 7.4, 7.5, 7.6, 8.0) and SLES (12 SP4, 15)
       
           gem install rails -v 5.2.3
           
