@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build libunwind v1.3-rc1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6, 8.0)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -19,6 +19,10 @@ General Notes:
 ```
 sudo yum install automake gcc git make texinfo libtool gcc-c++
 ```
+* RHEL (8.0)
+```
+sudo yum install automake gcc git make libtool gcc-c++
+```
 * SLES (12 SP4, 15)
 ```
 sudo zypper install automake gcc git make texinfo libtool pkg-config gcc-c++
@@ -31,7 +35,8 @@ sudo apt-get install automake gcc git make texinfo libtool libltdl-dev pkg-confi
 
 ```
 cd /<source_root>/
-git clone https://github.com/linux-on-ibm-z/libunwind .
+git clone https://github.com/linux-on-ibm-z/libunwind 
+cd libunwind
 git checkout s390x-rebased
 ```
 
