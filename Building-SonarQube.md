@@ -2,9 +2,9 @@
 
 [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) is an open source quality management platform, dedicated to continuously analyse and measure technical quality, from project portfolio to method.
 
-The instructions provided below specify the steps to run SonarQube 7.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run SonarQube 7.7 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6, 8.0)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -24,7 +24,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/7.6/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/7.7/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh   [Provide -t option for executing build with tests]
@@ -36,16 +36,11 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```  
-*	RHEL (7.4, 7.5, 7.6)
+*	RHEL (7.4, 7.5, 7.6, 8.0)
 
     With OpenJDK:
 	```
 	sudo yum install -y git wget unzip java-1.8.0-openjdk which
-	```
-    
-    With IBM SDK:
-	```
-	sudo yum install -y git wget unzip java-1.8.0-ibm java-1.8.0-ibm-devel which
 	```
 	
     With AdoptOpenJDK 8 with OpenJ9:
@@ -60,11 +55,6 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
     sudo zypper install -y git wget unzip java-1_8_0-openjdk which
 	```    
-    
-    With IBM SDK:
-	```
-    sudo zypper install -y git wget unzip java-1_8_0-ibm java-1_8_0-ibm-devel which
-	```
 	
     With AdoptOpenJDK 8 with OpenJ9:
 	```
@@ -79,13 +69,6 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
     sudo apt-get update
     sudo apt-get install -y wget git openjdk-8-jdk unzip
 	```
-
-    With IBM SDK:
-	```
-    sudo apt-get update
-    sudo apt-get install -y wget git unzip
-	```
-    *  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
 	
     With AdoptOpenJDK 8 with OpenJ9:
 	```
@@ -94,29 +77,32 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
     *  Download and install AdoptOpenJDK 8 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
-_**Note:** Environment variable JAVA_HOME and PATH needs to be update for the installed Java version._  
-_**Note:** At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 8 OpenJ9 (build openj9-0.12.1) and  
-IBM SDK 8 (build 8.0.5.27 - pxz6480sr5fp27-20190104_01(SR5 FP27))._
+_**Note:**_
+* _Environment variable JAVA_HOME and PATH needs to be update for the installed Java version._
+* _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 8 OpenJ9 (build openj9-0.14.0)._
 
-
-### Step 2: Download and extract SonarQube 7.6 and sonar-scanner-cli 3.2.0
+### Step 2: Download and extract SonarQube 7.7 and sonar-scanner-cli 3.3.0
 ```bash
 cd $SOURCE_ROOT/
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-7.6.zip
-unzip sonarqube-7.6.zip
-wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.2.0.1227-linux.zip
-unzip sonar-scanner-cli-3.2.0.1227-linux.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-7.7.zip
+unzip sonarqube-7.7.zip
+wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-3.3.0.1492-linux.zip
+unzip sonar-scanner-cli-3.3.0.1492-linux.zip
 ```
 
 ### Step 3: Running SonarQube
 ```bash
-cd $SOURCE_ROOT/sonarqube-7.6/lib/
-java -jar sonar-application-7.6.jar
+sudo groupadd sonarqube      # If group is not already created
+sudo useradd -r -g sonarqube [username]
+sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-7.7 
+cd $SOURCE_ROOT/sonarqube-7.7/lib/
+java -jar sonar-application-7.7.jar
 ```
+_**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
 ### Step 4: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
 
-Modify `$SOURCE_ROOT/sonar-scanner-3.2.0.1227-linux/bin/sonar-scanner` to use system JVM.
+Modify `$SOURCE_ROOT/sonar-scanner-3.3.0.1492-linux/bin/sonar-scanner` to use system JVM.
 ```bash
 use_embedded_jre=false
 ```
@@ -130,12 +116,14 @@ git clone https://github.com/khatilov/sonar-examples.git
 Run scanner for Java
 ```bash
 cd $SOURCE_ROOT/sonar-examples/projects/languages/java/sonar-runner/java-sonar-runner-simple/
-$SOURCE_ROOT/sonar-scanner-3.2.0.1227-linux/bin/sonar-scanner
+$SOURCE_ROOT/sonar-scanner-3.3.0.1492-linux/bin/sonar-scanner
 ```
 
 Once the scanner completes, its analysis results will be posted to SonarQube server for viewing. Results can be accessed by pointing a supported browser to `http://<HOST_IP>:9000/`.
 
-_**Note:** You can run scanner for JavaScript, Python, PHP in the same way as above. Just make sure you are in the appropriate base directory of the project you are testing_
+_**Note:**_
+* _You can run scanner for JavaScript, Python, PHP in the same way as above. Just make sure you are in the appropriate base directory of the project you are testing._
+* _`nodejs` is required to run scanner for JavaScript, Download latest stable Node.js from [here](https://nodejs.org/dist/latest-v10.x/). make sure that GCC  > 4.9.4 is installed to use Node.js_
 
 ## References:
 * https://docs.sonarqube.org/display/SONAR/Documentation
