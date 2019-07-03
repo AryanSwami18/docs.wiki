@@ -7,7 +7,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 * Ubuntu 18.04 has `1.8.8`
 * Ubuntu 19.04 has `1.8.19`
 
-The instructions provided below specify the steps to build HAProxy version 1.9.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 1.9.8 on Linux on IBM Z for following distributions:
 * RHEL (6.10, 7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
@@ -25,7 +25,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2)
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/1.9.7/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/1.9.8/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh 
@@ -55,9 +55,9 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 #### 1.3) Download and unpack the required HAProxy source package
 ```bash
 cd $SOURCE_ROOT
-wget http://www.haproxy.org/download/1.9/src/haproxy-1.9.7.tar.gz
-tar xzvf haproxy-1.9.7.tar.gz
-cd haproxy-1.9.7
+wget http://www.haproxy.org/download/1.9/src/haproxy-1.9.8.tar.gz
+tar xzvf haproxy-1.9.8.tar.gz
+cd haproxy-1.9.8
 ```
 
 #### 1.4) Build and install HAProxy 
@@ -102,7 +102,7 @@ serve('0.0.0.0', 9001);
 serve('0.0.0.0', 9002);
 ```
 
-_**Note:** For RHEL and SLES, download Node.js v8.2.0 from [here](https://nodejs.org/dist/v8.2.0/) for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
+_**Note:** For RHEL and SLES, download Node.js v8.16.0 from [here](https://nodejs.org/dist/latest-v8.x/) for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
 
 _**Note:** For RHEL6.10, Node.js requires GCC 4.8 or newer. So it is necessary to build and install a newer GCC._
 	
