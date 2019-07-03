@@ -2,30 +2,31 @@
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
 * SLES 15 has `3.0.2`
+* RHEL 8.0  has `3.0.6`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.0.7 on Linux on IBM Z for following distributions:
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15)
-* Ubuntu (16.04, 18.04)
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.1 on Linux on IBM Z for following distributions:
+* RHEL (7.4, 7.5, 7.6, 8.0)
+* SLES (12 SP4, 15)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_      
 * _When following the steps below, please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### 1. Install dependencies
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6, 8.0)
    ```
-   sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc openssl-devel openssl wget tar curl libcurl-devel krb5-devel
+   sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc openssl-devel openssl wget tar curl libcurl-devel krb5-devel make
    ```
    
-*  SLES (12 SP3, 15)
+*  SLES (12 SP4, 15)
    ```
-   sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale wget tar curl libcurl-devel krb5-devel
+   sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale wget tar curl libcurl-devel krb5-devel pcre-devel
    ```
 		
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
    ```
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev git cmake gcc libssl-dev wget tar curl libcurl4-openssl-dev libkrb5-dev
@@ -55,7 +56,7 @@ _**General Notes:**_
 * Update root plugin and create test database (Only Ubuntu)
    ```shell 
    sudo mysql -u root -e "USE mysql; UPDATE user SET plugin='mysql_native_password' WHERE User='root'; FLUSH PRIVILEGES;"
-   mysql -u root -e "CREATE DATABASE test;"
+   mysql -u root -e "CREATE DATABASE IF NOT EXISTS test;"
    ``` 
    
 ### 4. Build and install MariaDB Connector/ODBC
@@ -64,28 +65,36 @@ _**General Notes:**_
    cd /<source_root>/
    git clone https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
-   git checkout 3.0.7
+   git checkout 3.1.1-ga
    git submodule init
    git submodule update
    ```
 
 * Make changes to `/<source_root>/mariadb-connector-odbc/libmariadb/libmariadb/mariadb_stmt.c`.
 ```diff
-@@ -1083,7 +1083,7 @@
-	   stmt->state= MYSQL_STMT_INITTED;
-	   stmt->params= 0;
-	 }
+diff --git a/libmariadb/mariadb_stmt.c b/libmariadb/mariadb_stmt.c
+index 076ec53..7f66844 100644
+--- a/libmariadb/mariadb_stmt.c
++++ b/libmariadb/mariadb_stmt.c
+@@ -1083,7 +1083,7 @@ my_bool STDCALL mysql_stmt_attr_set(MYSQL_STMT *stmt, enum enum_stmt_attr_type a
+       stmt->state= MYSQL_STMT_INITTED;
+       stmt->params= 0;
+     }
 -    stmt->prebind_params= *(unsigned int *)value;
 +    stmt->prebind_params= *(unsigned int *)value >> 16;
-	 break;
+     break;
    case STMT_ATTR_ARRAY_SIZE:
-	 stmt->array_size= *(unsigned int *)value;
+     stmt->array_size= *(unsigned int *)value;
 ```   
    
 * Make changes to `/<source_root>/mariadb-connector-odbc/ma_connection.c`.
 ```diff
-@@ -577,7 +577,7 @@
-	 MADB_Dsn *Dsn)
+diff --git a/ma_connection.c b/ma_connection.c
+index 8251fab..0a0e7d2 100644
+--- a/ma_connection.c
++++ b/ma_connection.c
+@@ -580,7 +580,7 @@ SQLRETURN MADB_DbcConnectDB(MADB_Dbc *Connection,
+     MADB_Dsn *Dsn)
  {
    char StmtStr[128];
 -  unsigned ReportDataTruncation= 1;
@@ -97,50 +106,58 @@ _**General Notes:**_
      
 * Make changes to `/<source_root>/mariadb-connector-odbc/test/basic.c`. 
 ```diff
-@@ -71,7 +71,7 @@
+diff --git a/test/basic.c b/test/basic.c
+index d9d6f3a..2a81e07 100644
+--- a/test/basic.c
++++ b/test/basic.c
+@@ -71,7 +71,7 @@ ODBC_TEST(simple_test)
  {
    SQLRETURN rc= SQL_SUCCESS;
-
+ 
 -  SQLINTEGER value=3;
 +  SQLSMALLINT value=3;
    SQLWCHAR Buffer[20];
-
+ 
    char buffer[128];
 ```
 
 * Make changes to `/<source_root>/mariadb-connector-odbc/test/param.c`.
 ```diff
-@@ -1487,6 +1487,7 @@
+diff --git a/test/param.c b/test/param.c
+index fff913a..902021f 100644
+--- a/test/param.c
++++ b/test/param.c
+@@ -1491,6 +1491,7 @@ ODBC_TEST(odbc45)
  {
    SQLSMALLINT i;
    SQLLEN      len= 0;
-+  SQLCHAR     value;
++SQLCHAR     value;
    SQLCHAR     val[][4]=        {"0",            "1"};//, "4", "-1", "0.5", "z"},
    SQLWCHAR    valw[][4]=       { { '0', '\0' }, { '1', '\0' }, { '4', '\0' }, { '-', '1', '\0' }, { '0', '.', '5', '\0' }, { 'z', '\0' } };
    SQLRETURN   XpctdRc[]=       {SQL_SUCCESS,    SQL_SUCCESS, SQL_ERROR, SQL_ERROR, SQL_ERROR, SQL_ERROR};
-@@ -1524,7 +1525,8 @@
+@@ -1528,7 +1529,8 @@ ODBC_TEST(odbc45)
    for (i= 0; i<sizeof(XpctdValue); ++i)
    {
-	 CHECK_STMT_RC(Stmt, SQLFetch(Stmt));
+     CHECK_STMT_RC(Stmt, SQLFetch(Stmt));
 -    is_num(my_fetch_int(Stmt, 1), XpctdValue[i]);
-+    SQLGetData(Stmt, 1, SQL_C_BIT, &value, sizeof(value), 0);
-+    is_num(value, XpctdValue[i]);
++SQLGetData(Stmt, 1, SQL_C_BIT, &value, sizeof(value), 0);
++is_num(value, XpctdValue[i]);
    }
-
+ 
    CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
 ```
 
 * Build and install
    *  For RHEL and SLES
    ```shell
-   cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCONC_WITH_UNIT_TESTS=Off  -DWITH_OPENSSL=true -DCMAKE_INSTALL_PREFIX=/usr/local 
+   cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCONC_WITH_UNIT_TESTS=Off  -DWITH_SSL=OPENSSL -DCMAKE_INSTALL_PREFIX=/usr/local 
    make
    sudo make install
    ``` 
     
    * For Ubuntu
    ```shell
-   cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCONC_WITH_UNIT_TESTS=Off  -DWITH_OPENSSL=true -DCMAKE_INSTALL_PREFIX=/usr/local  -DODBC_LIB_DIR=/usr/lib/s390x-linux-gnu/
+   cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCONC_WITH_UNIT_TESTS=Off  -DWITH_SSL=OPENSSL -DCMAKE_INSTALL_PREFIX=/usr/local  -DODBC_LIB_DIR=/usr/lib/s390x-linux-gnu/
    make
    sudo make install
    ```
@@ -172,25 +189,10 @@ _**General Notes:**_
    UID         = root
    PASSWORD    = rootpass
     ```
-* Edit odbcinst.ini file and append the following text (RHEL and SLES)
-
-  _**Note**: Edit `/etc/odbcinst.ini` on RHEL and `/etc/unixODBC/odbcinst.ini` on SLES._
-   ```
-   [ODBC]
-   # Change to "yes" to turn on tracing
-   Trace     = no
-   TraceFile = /tmp/maodbc_trace.log
    
-   [maodbc_test]
-   Driver      = /usr/local/lib64/libmaodbc.so
-   DESCRIPTION = MariaDB ODBC Connector
-   Threading   = 0
-   IconvEncoding=UTF16
-   ```
-   
-* Edit odbcinst.ini file and append the following text (Ubuntu)
+* Edit odbcinst.ini file and append the following text
 
-  _**Note**: Edit `/etc/odbcinst.ini` on Ubuntu._
+  _**Note**:Edit `/etc/odbcinst.ini` on RHEL, Ubuntu and `/etc/unixODBC/odbcinst.ini` on SLES._
    ```
    [ODBC]
    # Change to "yes" to turn on tracing
@@ -209,7 +211,7 @@ _**General Notes:**_
    cd /<source_root>/mariadb-connector-odbc/test
    ctest
    ```	
-_**Note**: `odbc_catalog2` test is expected to fail for Ubuntu 18.04. `odbc_connstring` is expected to fail for RHEL, Ubuntu 16.04. These failures are not specific to IBM Z and can be ignored._  
+_**Note**: `odbc_connstring` is expected to fail for RHEL (7.4, 7.5, 7.6), Ubuntu 16.04. This failure is not specific to IBM Z and can be ignored._  
 _**Note**: `odbc_prepare` may fail based on your --secure-file-priv  option in your MariaDB configuration._
 	 
 ## References:
