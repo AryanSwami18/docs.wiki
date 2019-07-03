@@ -16,9 +16,9 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 1. Install Java
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6, 8.0)
   ```
-  sudo yum install java-1.8.0-openjdk-devel
+  sudo yum install java-1.8.0-openjdk-devel 
   ```
 
 * SLES (12 SP4, 15)
