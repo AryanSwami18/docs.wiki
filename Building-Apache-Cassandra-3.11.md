@@ -1,11 +1,11 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.3  on Linux on IBM Z for the following distributions:  
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.4  on Linux on IBM Z for the following distributions:  
 *	RHEL (7.4, 7.5, 7.6)  
-*	SLES (12 SP3, 15)
+*	SLES (12 SP4, 15)
 *	Ubuntu (16.04, 18.04, 19.04)  
 
-The binary for Apache Cassandra version 3.11.3 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.5).
+The binary for Apache Cassandra version 3.11.4 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.6).
 Please note that, starting of server as mentioned in Step 4 below is the only verification performed on the binary.  
 
 _**General Notes:**_  
@@ -21,7 +21,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/3.11.4/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -t option for executing build with tests]
@@ -44,16 +44,16 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
    * With AdoptOpenJDK 8	 
      *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
 	
-* SLES 12 SP3
+* SLES 12 SP4
    * With OpenJDK
      ```bash
-     sudo zypper install git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo unzip python
+     sudo zypper install git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
      ```
   
 * SLES 15
    * With OpenJDK
      ```bash
-     sudo zypper install git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo unzip python
+     sudo zypper install git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
      ```
   
 * Ubuntu (16.04, 18.04, 19.04)
@@ -71,8 +71,8 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 #### 1.3) Install Ant
   ```bash
   cd $SOURCE_ROOT/
-  wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.9.4-bin.tar.gz
-  tar -xvf apache-ant-1.9.4-bin.tar.gz
+  wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.10.4-bin.tar.gz
+  tar -xvf apache-ant-1.10.4-bin.tar.gz
   ```
 
 #### 1.4) Set environment variables
@@ -81,7 +81,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
   export JAVA_HOME=<path to Java>
   export ANT_OPTS="-Xms4G -Xmx4G"
-  export ANT_HOME=$SOURCE_ROOT/apache-ant-1.9.4
+  export ANT_HOME=$SOURCE_ROOT/apache-ant-1.10.4
   export PATH=$JAVA_HOME/bin:$ANT_HOME/bin:$PATH
   ```
 
@@ -90,7 +90,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   cd $SOURCE_ROOT/
   git clone https://github.com/apache/cassandra.git
   cd cassandra
-  git checkout cassandra-3.11.3
+  git checkout cassandra-3.11.4
   ```
 #### 1.6) Update build parameters to solve the "StackOverflow" error in execution
   ```bash
@@ -105,6 +105,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   * Copy cassandra to /usr/local/
   ```bash
     sudo cp -r "$SOURCE_ROOT/cassandra" "/usr/local/"
+	export PATH=/usr/local/cassandra/bin:$PATH
   ```
   
 ## Step 2: Replace x86 specific jar files
@@ -150,7 +151,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 * The test `testTableRebuild` fails with AdoptOpenJDK 8 (With Hotspot) & OpenJDK zero variant.
 
 _**Note:** You may resolve other testcase failures by applying the following changes:_ 
-* Increase timeout in `$SOURCE_ROOT/casssandra/build.xml` as shown below for timeout related testcase failure
+* Increase timeout in `$SOURCE_ROOT/cassandra/build.xml` as shown below for timeout related testcase failure
   ```diff
   @@ -97,7 +97,7 @@
     <property name="maven-repository-url" value="https://repository.apache.org/content/repositories/snapshots"/>
@@ -171,15 +172,18 @@ _**Note:** You may resolve other testcase failures by applying the following cha
 
 ## Step 4: Start Cassandra Server(Optional)
 ```bash
-$SOURCE_ROOT/cassandra/bin/cassandra -f
+cassandra -f
+```
+_**Note:** In case of an error `no permission to create directory /usr/local/cassandra/bin/../data/data`, Run below command._
+```bash
+   sudo chown -R "$USER" "/usr/local/cassandra"
 ```
 
 Start an interactive client as follows in another session after the server is ready
 
-    cd $SOURCE_ROOT/cassandra
-    bin/cqlsh
+    cqlsh
     Connected to Test Cluster at 127.0.0.1:9042.
-    [cqlsh 5.0.1 | Cassandra 3.11.3-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
+    [cqlsh 5.0.1 | Cassandra 3.11.4-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
     Use HELP for help.
     cqlsh>
 
