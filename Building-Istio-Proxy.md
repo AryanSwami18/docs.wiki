@@ -2,7 +2,9 @@
 
 The DRAFT instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.1.7 on Linux on IBM Z for following distributions:
 
-* Ubuntu 18.04
+* RHEL (7.4, 7.5, 7.6)    
+* SLES (12 SP4, 15)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -12,8 +14,97 @@ _**General Notes:**_
 ## Step 1: Install dependencies  
 
 ```bash
-    export SOURCE_ROOT=/<source_root>/
+export SOURCE_ROOT=/<source_root>/
 ```
+
+* RHEL (7.4, 7.5, 7.6)  
+    ```
+    sudo yum install -y hostname git tar zip gcc-c++ unzip python libtool automake cmake curl wget gcc vim patch binutils-devel bzip2 make
+    ```
+
+    * Build GCC 7.3.0:  
+
+      ```
+      cd $SOURCE_ROOT
+      mkdir gcc
+      cd gcc
+      wget https://ftpmirror.gnu.org/gcc/gcc-7.3.0/gcc-7.3.0.tar.xz
+      tar -xf gcc-7.3.0.tar.xz
+      cd gcc-7.3.0
+      ./contrib/download_prerequisites
+      mkdir objdir
+      cd objdir
+      ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
+             --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
+             --enable-threads=posix --with-system-zlib --disable-multilib
+      make -j 8
+      sudo make install
+      sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+      sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
+      sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
+      export PATH=/opt/gcc/bin:"$PATH"
+      export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
+      export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
+      export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
+      sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
+      ```	
+
+    * Build Cmake 3.7.2:  
+
+      ```
+      cd $SOURCE_ROOT
+      wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
+      tar xzf cmake-3.7.2.tar.gz
+      cd cmake-3.7.2
+      ./configure --prefix=/usr/local
+      make && sudo make install
+      ```  
+
+* SLES 12 SP4
+    ```
+    sudo zypper install -y wget git tar pkg-config zip unzip python libtool automake cmake zlib-devel gcc7 gcc7-c++ binutils-devel patch which curl
+    sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
+    sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
+    sudo ln -sf /usr/bin/gcc /usr/bin/cc  
+    ```
+
+* SLES 15 
+    ```
+    sudo zypper install -y wget git tar pkg-config zip unzip python libtool automake cmake zlib-devel gcc gcc-c++ binutils-devel patch which curl python-xml libxml2-devel ninja
+    ```   		
+
+* Ubuntu 16.04  
+    ```
+    sudo apt-get update
+    sudo apt-get install -y git tar pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0 golang-1.10
+    export PATH=/usr/lib/go-1.10/bin:$PATH
+    ```  
+        
+    * Build GCC 7.3.0:  
+      ```bash
+      cd $SOURCE_ROOT
+      mkdir gcc
+      cd gcc
+      wget https://ftpmirror.gnu.org/gcc/gcc-7.3.0/gcc-7.3.0.tar.xz
+      tar -xf gcc-7.3.0.tar.xz
+      cd gcc-7.3.0
+      ./contrib/download_prerequisites
+      mkdir objdir
+      cd objdir
+      ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
+             --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
+             --enable-threads=posix --with-system-zlib --disable-multilib
+      make -j 8
+      sudo make install
+      sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+      sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
+      sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
+      export PATH=/opt/gcc/bin:"$PATH"
+      export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
+      export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
+      export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
+      sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /usr/lib/s390x-linux-gnu/libstdc++.so.6
+      ```	
 
 * Ubuntu 18.04  
     ```
@@ -24,6 +115,28 @@ _**General Notes:**_
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     export PATH=/usr/lib/go-1.10/bin:$PATH
+    ```
+
+* Ubuntu 19.04  
+    ```
+    sudo apt-get update
+    sudo apt-get install -y git pkg-config zip zlib1g-dev unzip python libtool automake cmake curl wget build-essential rsync clang gcc-7 g++-7 libgtk2.0-0 ninja-build clang-format-8 golang-1.10
+    sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+    sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
+    sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
+    sudo ln -sf /usr/bin/gcc /usr/bin/cc
+    export PATH=/usr/lib/go-1.10/bin:$PATH
+    ```
+
+* Install Go - v1.10.5 (RHEL and SLES  only)
+  
+    ```  
+    cd $SOURCE_ROOT
+    wget https://storage.googleapis.com/golang/go1.10.5.linux-s390x.tar.gz
+    tar -xzf go1.10.5.linux-s390x.tar.gz
+    export PATH=$SOURCE_ROOT/go/bin:$PATH
+    export GOROOT=$SOURCE_ROOT/go
+    go version
     ```
 		   
 * Install AdoptOpenJDK
@@ -151,8 +264,19 @@ _**General Notes:**_
     ```  
 
 
+#### 2.2) Build Ninja (Only on RHEL and SLES 12 SP4)    
+
+   ```   
+    cd $SOURCE_ROOT 
+    git clone git://github.com/ninja-build/ninja.git && cd ninja
+    git checkout v1.8.2
+    ./configure.py --bootstrap
+    export PATH=/usr/local/bin:$PATH                              
+    sudo ln -sf $SOURCE_ROOT/ninja/ninja /usr/local/bin/ninja     
+    ninja --version       
+   ```
   
-#### 2.2) Download Envoy  
+#### 2.3) Download Envoy  
 
    ``` 
     cd $SOURCE_ROOT
@@ -396,7 +520,7 @@ _**General Notes:**_
     patch source/common/network/utility.cc < patch_utility.diff
     ``` 
 
-#### 2.3) Download BoringSSL  
+#### 2.4) Download BoringSSL  
 
    ```bash    
     cd $SOURCE_ROOT  
@@ -405,7 +529,7 @@ _**General Notes:**_
     git checkout boringssl-Istio102-s390x
    ```	 
    
-#### 2.4) Download rules_foreign_cc
+#### 2.5) Download rules_foreign_cc
    ```bash    
     cd $SOURCE_ROOT  
     git clone https://github.com/bazelbuild/rules_foreign_cc.git
@@ -476,21 +600,36 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
 
 * In DEBUG mode
     * Create a patch file `patch_debug.diff` with the following contents: 
+
+        * On Ubuntu , RHEL and SLES 15 
 		   
-        ```diff   
-        --- Makefile.oldfile	2019-05-15 04:14:52.724528065 +0000
-        +++ Makefile.newfile	2019-05-15 04:16:18.374528065 +0000
-        @@ -34,7 +34,7 @@
-        PATH := /usr/lib/llvm-7/bin:$(PATH)
-
-        build:
-        -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS)
-        +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
-            @bazel shutdown
-
-        # Build only envoy - fast   
-        ``` 
-
+            ```diff   
+            --- Makefile.oldfile	2019-05-15 04:14:52.724528065 +0000
+            +++ Makefile.newfile	2019-05-15 04:16:18.374528065 +0000
+            @@ -34,7 +34,7 @@
+            PATH := /usr/lib/llvm-7/bin:$(PATH)
+    
+            build:
+            -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS)
+            +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
+                @bazel shutdown
+    
+            # Build only envoy - fast   
+            ``` 
+        * on SLES 12 SP4
+            ```diff
+            --- Makefile.oldfile	2019-05-15 04:14:52.724528065 +0000
+            +++ Makefile.newfile	2019-05-15 04:16:18.374528065 +0000
+            @@ -34,7 +34,7 @@
+            PATH := /usr/lib/llvm-7/bin:$(PATH)
+    
+            build:
+            -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS)
+            +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
+                @bazel shutdown
+    
+            # Build only envoy - fast
+            ``` 
         Apply patch using command mention below:
         ```
         patch Makefile < patch_debug.diff
@@ -503,21 +642,40 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
 	
 * In RELEASE mode
 
-    * Create a patch file `patch_release.diff` with the following contents:    
+    * Create a patch file `patch_release.diff` with the following contents:  
+  
+        * On Ubuntu (16.04, 18.04, 19.04) , RHEL and SLES 15       
+    
+            ```diff  
+            --- Makefile.oldfile	2019-05-15 04:42:13.834528065 +0000
+            +++ Makefile.newfile	2019-05-15 04:46:08.864528065 +0000
+            @@ -34,7 +34,7 @@
+            PATH := /usr/lib/llvm-7/bin:$(PATH)
+
+            build:
+            -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
+            +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build -c opt $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
+            @bazel shutdown
+
+            # Build only envoy - fast
+            ```
+        
+        * On SLES 12 SP4 
 	
-        ```diff   
-        --- Makefile.oldfile	2019-05-15 04:42:13.834528065 +0000
-        +++ Makefile.newfile	2019-05-15 04:57:45.864528065 +0000
-        @@ -34,7 +34,7 @@
-        PATH := /usr/lib/llvm-7/bin:$(PATH)
+            ```diff   
+            --- Makefile.oldfile	2019-05-15 04:42:13.834528065 +0000
+            +++ Makefile.newfile	2019-05-15 04:46:08.864528065 +0000
+            @@ -34,7 +34,7 @@
+            PATH := /usr/lib/llvm-7/bin:$(PATH)
 
-        build:
-        -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
-        +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build -c opt  $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
-        @bazel shutdown
+            build:
+            -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
+            +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build -c opt --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
+            @bazel shutdown
 
-        # Build only envoy - fast   
-        ```
+            # Build only envoy - fast  
+            ```
+
         Apply patch using command mention below:
         ```
         patch Makefile < patch_release.diff
@@ -534,19 +692,35 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
 
 * Create a patch file `patch_test.diff` with the following contents to run only ipv4 test cases as ipv6 ones are not supported:
 
-    ```diff 	
-    --- Makefile.oldfile	2019-05-15 04:42:13.834528065 +0000
-    +++ Makefile.newfile	2019-05-15 04:52:56.414528065 +0000
-    @@ -47,7 +47,7 @@
-        @bazel shutdown
+    * On Ubuntu, RHEL and SLES 15  
+        ```diff 	
+        --- Makefile.oldfile	2019-05-15 04:42:13.834528065 +0000
+        +++ Makefile.newfile	2019-05-15 04:52:56.414528065 +0000
+        @@ -47,7 +47,7 @@
+            @bazel shutdown
 
         test:
-    -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)
-    +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)    --test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
-        @bazel shutdown
+        -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)
+        +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)         --test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
+            @bazel shutdown
 
         test_asan:
-    ```
+        ```
+
+    * On SLES 12 SP4      
+        ```diff
+        --- Makefile.oldfile	2019-05-15 04:42:13.834528065 +0000
+        +++ Makefile.newfile	2019-05-15 04:52:56.414528065 +0000
+        @@ -47,7 +47,7 @@
+            @bazel shutdown
+
+        test:
+        -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)
+        +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test --copt         "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)         --test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
+            @bazel shutdown
+
+        test_asan:
+        ```
     
     Apply patch using command mention below:
     ```
@@ -560,7 +734,7 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
     make test
     ```
 
-_**Note:** 1 test case is failing on both x86 and s390x ._
+_**Note:** One test case ( `//test/integration:mixer_fault_test` ) is failing on both x86 and s390x ._
 
 ## References:
    https://github.com/istio/proxy 
