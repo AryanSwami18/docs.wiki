@@ -101,12 +101,6 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   cd $SOURCE_ROOT/cassandra
   ant
   ```
-
-  * Copy cassandra to /usr/local/
-  ```bash
-    sudo cp -r "$SOURCE_ROOT/cassandra" "/usr/local/"
-	export PATH=/usr/local/cassandra/bin:$PATH
-  ```
   
 ## Step 2: Replace x86 specific jar files
 * Replace Snappy-Java
@@ -125,6 +119,12 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   ant
   rm $SOURCE_ROOT/cassandra/lib/jna-4.2.2.jar
   cp build/jna.jar $SOURCE_ROOT/cassandra/lib/jna-4.2.2.jar
+  ```
+
+* Copy cassandra to /usr/local/
+  ```bash
+  sudo cp -r "$SOURCE_ROOT/cassandra" "/usr/local/"
+  export PATH=/usr/local/cassandra/bin:$PATH
   ```
 
 ## Step 3: Run test suite (Optional)
