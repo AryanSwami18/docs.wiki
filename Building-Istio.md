@@ -1,9 +1,10 @@
-
-  # Building Istio
+# Building Istio
 
 The DRAFT instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.1.7 on Linux on IBM Z for following distributions:
 
-* Ubuntu 18.04
+* RHEL (7.4, 7.5, 7.6)  
+* SLES (12 SP4, 15)
+* Ubuntu (16.04, 18.04, 19.04)
 
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,15 +30,36 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* Istio Proxy - v1.1.7     
+* Istio Proxy - v1.1.7 (RHEL, SLES, Ubuntu)      
   Instructions for building Istio Proxy are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) 
 
-* Ubuntu 18.04  
+* RHEL (7.4, 7.5, 7.6)
+  ```
+  sudo yum install -y wget tar make zip unzip git vim  binutils-devel bzip2 which automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel mercurial
+  ```
+
+* SLES (12 SP4 , 15)
+  ```  
+   sudo zypper install -y wget tar make zip unzip git vim binutils-devel bzip2 glibc-devel makeinfo zlib-devel curl which automake autoconf libtool zlib pkg-config libcurl-devel mercurial patch
+   ```
+
+* Ubuntu (16.04, 18.04, 19.04)  
   ```
   sudo apt-get update  
   sudo apt-get install -y golang-1.10 pkg-config zip tar zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl libcurl3-dev bzip2 mercurial patch
   export PATH=/usr/lib/go-1.10/bin:$PATH
   ```	
+
+* Install Go - v1.10.5 (RHEL and SLES only)
+ 
+  ```
+  cd $SOURCE_ROOT
+  wget https://storage.googleapis.com/golang/go1.10.5.linux-s390x.tar.gz
+  tar -xzf go1.10.5.linux-s390x.tar.gz
+  export PATH=$SOURCE_ROOT/go/bin:$PATH
+  export GOROOT=$SOURCE_ROOT/go
+  go version
+  ``` 
 
 * Install Helm - v2.9.1
  
@@ -136,6 +158,10 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   sudo chmod +x $GOPATH/out/linux_s390x/release/envoy
   sudo env PATH=$PATH make test
   ```
+
+## Step 5: Istio Integration 
+      
+  *  [Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
    
 ## Reference
 https://istio.io/
