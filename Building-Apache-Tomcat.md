@@ -8,6 +8,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 *    SLES   15 has `9.0.12-3.15.1`
 *    Ubuntu 16.04 has `8.0.32-1ubuntu1.9`
 *    Ubuntu 18.04 has `8.5.30-1ubuntu1.4`
+*    Ubuntu 19.04 has `9.0.16-3`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
