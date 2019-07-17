@@ -1,7 +1,7 @@
 # Building PM2
 
 The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10, 7.4, 7.5, 7.6, 8.0)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04 , 19.04)
 
@@ -35,7 +35,7 @@ _**General Notes:**_
 		export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH
   		```  
 		
-  * RHEL (7.4, 7.5, 7.6)
+  * RHEL (7.4, 7.5, 7.6, 8.0)
   ```bash
     sudo yum install wget tar 
   ```
@@ -63,7 +63,7 @@ _**General Notes:**_
        export PATH=$PATH:$SOURCE_ROOT/nodejs/bin
        ```
 
-     * RHEL(7.4, 7.5, 7.6), Ubuntu(16.04, 18.04, 19.04) and SLES(12 SP4, 15)
+     * RHEL(7.4, 7.5, 7.6, 8.0), Ubuntu(16.04, 18.04, 19.04) and SLES(12 SP4, 15)
  
        ```bash
 	   export SOURCE_ROOT=/<source_root>/
