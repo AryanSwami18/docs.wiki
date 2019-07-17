@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build Beats 7.0.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.2.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
@@ -17,31 +17,31 @@ _**General Notes:**_
 If you want to build Beats using manual steps, go to STEP 2.
 
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
-    
+
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.0.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.2.0/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
 
-```	
-	
+```
+
 If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-### Step 2 : Install the Dependencies 
+### Step 2 : Install the Dependencies
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-  
+
 * RHEL (7.4, 7.5, 7.6)
     ```bash
     sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel
     ```
-	
-	* Python 2.7.14 
+
+	* Python 2.7.14
    Python >=2.7.9 is required for running tests. But upgrading Python on RHEL breaks system tools like yum. So we will install Python 2.7.14 from source in `/usr/local` and switch back to old python after running tests. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
-   
+
    After installing Python in /usr/local, set the newly installed Python as default.   
     ```bash
 	export PATH=/usr/local/bin:$PATH
@@ -49,14 +49,14 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 	sudo /usr/sbin/update-alternatives --display python
 	python -V
     ```
-	
+
     * Install pip
-   ```bash 
+   ```bash
 	wget https://bootstrap.pypa.io/get-pip.py
 	sudo python get-pip.py
 	rm get-pip.py
    ```
-   
+
 * SLES (12 SP4, 15)
     ```bash
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl patch systemd-devel
@@ -73,17 +73,17 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    sudo python -m easy_install pip
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
    ```
-  
-* Install GO v1.10.8 
+
+* Install GO v1.12.4
    ```bash
    cd $SOURCE_ROOT/
-   wget https://storage.googleapis.com/golang/go1.10.8.linux-s390x.tar.gz
-   chmod ugo+r go1.10.8.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.10.8.linux-s390x.tar.gz
+   wget https://storage.googleapis.com/golang/go1.12.4.linux-s390x.tar.gz
+   chmod ugo+r go1.12.4.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.12.4.linux-s390x.tar.gz
    export PATH=$PATH:/usr/local/go/bin
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
    go version
-   ```	
+   ```
 
 ### Step 3 : Get Beats source
 
@@ -92,15 +92,15 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     export GOPATH=$SOURCE_ROOT/
     export PATH=$GOPATH/bin:$PATH
   ```
-  
+
   The default permissions of files in the `GOPATH` directory should not have write access for `group` or `others`. Check default permissions using the below commands
-  
+
   ```bash
     cd $GOPATH
 	touch test && ls -la test && rm test
   ```
-  
-  If `group` or `others` have write access to this test file, then we have to change the default permissions using ACL. 
+
+  If `group` or `others` have write access to this test file, then we have to change the default permissions using ACL.
   ```bash
     setfacl -dm u::rwx,g::r,o::r $GOPATH
 	cd $GOPATH
@@ -114,23 +114,23 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   https://help.ubuntu.com/community/FilePermissionsACLs (Ubuntu)
 
   https://www.suse.com/documentation/sles10/stor_admin/data/devmntopt.html (SLES)
-  
+
   Please note that ACL cannot be enabled or modified from NFS client.
-  
-#### Step 3.2 : Download Beats Source 
+
+#### Step 3.2 : Download Beats Source
   ```bash
     mkdir -p $GOPATH/src/github.com/elastic
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v7.0.1
+    git checkout v7.2.0
   ```
 
 ### Step 4 : Compile, test and generate configuration files for Beats
 Currently there are 7 Beats for linux: filebeat, packetbeat, metricbeat, libbeat, heartbeat, journalbeat and auditbeat.
 
 ##### Step 4.1 : Modify below files to fix error `failed to get audit status: failed to get audit status ack` with auditbeat service
-	
+
 * Create a patch file `patch_audit.go.diff` with the following contents:
 
 ```diff
@@ -278,38 +278,7 @@ package libaudit
 }
 ```
 
-##### Step 4.2 : Modify below files to fix error `TimeoutError: Timeout waiting for 'cond' to be true. Waited 5 seconds.` with filebeat service
-
-* Create a patch file `patch_test_harvester.py.diff` with the following contents:
-```diff
-diff --git a/filebeat/tests/system/test_harvester.py b/filebeat/tests/system/test_harvester.py
-index 8f394f3..2d2f640 100644
---- a/filebeat/tests/system/test_harvester.py
-+++ b/filebeat/tests/system/test_harvester.py
-@@ -792,12 +792,12 @@ class Test(BaseTest):
-
-         logfile = self.working_dir + "/log/test.log"
-
--        with io.open(logfile, 'w', encoding="utf-16") as file:
-+        with io.open(logfile, 'w', encoding="utf-16le") as file:
-             file.write(u'hello world1')
-             file.write(u"\n")
--        with io.open(logfile, 'a', encoding="utf-16") as file:
-+        with io.open(logfile, 'a', encoding="utf-16le") as file:
-             file.write(u"\U00012345=Ra")
--        with io.open(logfile, 'a', encoding="utf-16") as file:
-+        with io.open(logfile, 'a', encoding="utf-16le") as file:
-             file.write(u"\n")
-             file.write(u"hello world2")
-             file.write(u"\n")
-
-```
-Apply patch using below command:
-```shell
-patch --ignore-whitespace filebeat/tests/system/test_harvester.py < patch_test_harvester.py.diff
-```
-
-##### Step 4.3 : Modify below files to fix incorrect hash error with auditbeat service
+##### Step 4.2 : Modify below files to fix incorrect hash error with auditbeat service
 
 * Create a patch file `patch_xxhash_safe.go.diff` with the following contents:
 ```diff
@@ -349,11 +318,11 @@ Apply patch using below command:
 patch --ignore-whitespace vendor/github.com/OneOfOne/xxhash/xxhash_unsafe.go < patch_xxhash_unsafe.go.diff
 ```
 
-##### Step 4.4 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
+##### Step 4.3 : To compile, test and generate configuration files for a particular Beat use the commands as shown below.
   ```bash
   cd $GOPATH/src/github.com/elastic/beats/<beat_name>
   make <beat_name>
-  make update 
+  make update
   make unit
   make system-tests
   ```
@@ -366,7 +335,7 @@ For example, for Packetbeat:
    ```bash
    cd $GOPATH/src/github.com/elastic/beats/packetbeat
    make packetbeat
-   make update 
+   make update
    make unit
    make system-tests
    ```
@@ -374,7 +343,7 @@ For example, for Packetbeat:
    ```bash
     sudo cp "./packetbeat" /usr/bin/
    ```
-_**Note:**_ 
+_**Note:**_
   * We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
 
   * Unit test failures with traceback containing internal/syscall/unix.GetRandom
@@ -387,9 +356,7 @@ Although primarly seen on RHEL systems, executing a beat or generating unittests
 
   * There maybe a few test failures as below, which are also obersved on x86.
 	```
-	github.com/elastic/beats/auditbeat/module/file_integrity/monitor
-	test_tcp_tls.Test.test_tcp_over_tls_and_verify_valid_server_without_mutual_auth
-	test_tcp_tls.Test.test_tcp_over_tls_mutual_auth_succeed
+	github.com/elastic/beats/libbeat/logp
 	test_base.Test.test_read_events_with_existing_registry
 	test_base.Test.test_read_events_with_include_matches
 	test_base.Test.test_start_with_selected_journal_file_with_cursor_fallback
@@ -397,7 +364,7 @@ Although primarly seen on RHEL systems, executing a beat or generating unittests
 	```
 
 
-##### Step 4.5 : Revert to system python and check if yum is working (RHEL (7.4, 7.5, 7.6))
+##### Step 4.4 : Revert to system python and check if yum is working (RHEL (7.4, 7.5, 7.6))
   ```bash
   sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
   sudo /usr/sbin/update-alternatives --display python
@@ -405,10 +372,10 @@ Although primarly seen on RHEL systems, executing a beat or generating unittests
   ```
 
 ### Step 5 : To start individual Beats
-To run a Beat use the command as shown below. 
+To run a Beat use the command as shown below.
   ```bash
   cd $GOPATH/src/github.com/elastic/beats/<beat_name>
-  sudo ./<beat_name> -e -c <beat_name>.yml -d "publish" 
+  sudo ./<beat_name> -e -c <beat_name>.yml -d "publish"
   ```
 For example, for Packetbeat:
   ```bash
@@ -417,20 +384,20 @@ For example, for Packetbeat:
   ```
 
 _**Note:**_
-	  
-  If you get an error like `CRIT Exiting: error loading config file: config file ("<beat_name>.yml") must be owned by the beat user (uid=0) or root`, either change the owner of the yml file to root user 
+
+  If you get an error like `CRIT Exiting: error loading config file: config file ("<beat_name>.yml") must be owned by the beat user (uid=0) or root`, either change the owner of the yml file to root user
 
   ```bash
    sudo chown root <beat_name>.yml
    sudo ./<beat_name> -e -c <beat_name>.yml -d "publish"
   ```
-	
+
   or disable strict permission and ownership check from commandline
-  
+
   ```bash
    sudo ./<beat_name> -strict.perms=false -e -c <beat_name>.yml -d "publish"
   ```
-  
+
 ## Reference:
-  https://github.com/elastic/beats/blob/7.0/CONTRIBUTING.md
-  https://www.elastic.co/guide/en/beats/auditbeat/7.0/running-on-docker.html
+  https://github.com/elastic/beats/blob/7.2/CONTRIBUTING.md
+  https://www.elastic.co/guide/en/beats/auditbeat/7.2/running-on-docker.html
