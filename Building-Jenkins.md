@@ -2,7 +2,7 @@
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
 
-* Ubuntu (16.04, 18.04, 19.04) have `2.164.3`
+* Ubuntu (16.04, 18.04, 19.04) have `2.176.3`
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,7 +16,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel tar wget
 		```
 
-*	RHEL (7.4, 7.5, 7.6)
+*	RHEL (7.4, 7.5, 7.6, 8.0)
 
 	* With IBM SDK
 		```
