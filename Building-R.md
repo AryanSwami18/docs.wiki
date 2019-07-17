@@ -7,7 +7,7 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 19.04 has `3.5.2`
 
 The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 3.6.0 on Linux on IBM Z for following distributions:
-*	RHEL (6.10, 7.4, 7.5, 7.6)
+*	RHEL (6.10, 7.4, 7.5, 7.6, 8.0)
 *	SLES (12 SP4, 15)
 *	Ubuntu (16.04, 18.04, 19.04)
 
@@ -53,6 +53,41 @@ _**General Notes:**_
 
         ```shell  
         sudo yum install wget tar make rpm-build help2man zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros texinfo gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel
+        ```
+      * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk9).
+
+    * RHEL (8.0)  
+
+    * Install help2man
+    ```bash
+    export SOURCE_ROOT=/<source_root>
+    cd $SOURCE_ROOT
+    wget https://ftp.gnu.org/gnu/help2man/help2man-1.43.3.tar.gz 
+    tar -xvzf help2man-1.43.3.tar.gz 
+    cd help2man-1.43.3 
+    ./configure 
+    make 
+    sudo make install 
+    ```
+
+
+    * With IBM JDK:
+
+      ```shell
+      sudo yum install -y gcc wget unzip tar make rpm-build.s390x  zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel  texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros info gcc-gfortran libXt-devel perl-Text-Unidecode.noarch bzip2-devel pcre-devel java-atk-wrapper.s390x javapackages-tools.noarch
+			```
+      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+      
+    * With OpenJDK:
+
+      ```shell
+      sudo yum install -y gcc wget tar make rpm-build.s390x zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros info gcc-gfortran libXt-devel java-1.8.0-openjdk-devel perl-Text-Unidecode.noarch bzip2-devel pcre-devel
+      ```
+
+    * With AdoptOpenJDK 9:
+
+        ```shell  
+        sudo yum install -y gcc wget tar make rpm-build zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros info gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel
         ```
       * Download and install AdoptOpenJDK 9 (With Hotspot) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk9).
 
@@ -231,7 +266,7 @@ _**General Notes:**_
 
 #### 2.1) Execute test cases
 
-  * For RHEL (7.4, 7.5, 7.6)
+  * For RHEL (7.4, 7.5, 7.6, 8.0)
     ```bash
     yum install -y texlive.s390x
     export LANG="en_US.UTF-8"
