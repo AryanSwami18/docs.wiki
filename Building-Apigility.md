@@ -2,14 +2,14 @@
 
 The instructions provided below specify the steps to build Apigility v1.5.2 on Linux on IBM Z  for
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10, 7.4, 7.5, 7.6, 8.0)
 * SLES (12 SP4, 15) 
 * Ubuntu (16.04, 18.04, 19.04) 
 
 _**General notes:**_ 
 
 * When following the steps below please use a standard permission user unless otherwise specified.  
-* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
+* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
 
 ## Step 1: Build using script
 
@@ -29,7 +29,7 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 
 #### 2.1) Install dependencies
 
-* For RHEL and SLES :
+* For RHEL 6.10/7.x and SLES :
 
     Install Apache Http Server from [here.](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-Server)
     
@@ -38,6 +38,11 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 	* RHEL (6.10, 7.4, 7.5, 7.6)
 	  ```
 	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
+	  ```
+	  
+	* RHEL (8.0)
+	  ```
+	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel php.s390x php-devel.s390x php-json.s390x expat.s390x php-mbstring.s390x  php-xml.s390x hostname httpd-devel.s390x httpd.s390x
 	  ```
 
 	* SLES 12 SP4
@@ -55,7 +60,7 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 	  sudo apt-get update
 	  sudo apt-get install git apache2 curl openssl make wget tar gcc libssl-dev libxml2 libxml2-dev libxml-parser-perl pkg-config
 	  ```
-#### 2.2) Install PHP (For RHEL and SLES)
+#### 2.2) Install PHP (For RHEL 6.10/7.x and SLES)
 
   * For SLES 15 :
   
@@ -127,7 +132,8 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
   
 *  Start the Http Server
   ```
-  sudo /<build-location-of-http>/bin/apachectl -k start  # For RHEL and SLES
+  sudo /<build-location-of-http>/bin/apachectl -k start  # For RHEL 6.10/7.x and SLES
+  sudo httpd -k start				 	# For RHEL 8.0
   sudo apache2ctl start				 	# For Ubuntu
   ```
   
