@@ -1,15 +1,14 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Logstash v7.0.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Logstash v7.2.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+*   RHEL (7.4, 7.5, 7.6)
+*   SLES (12 SP4, 15)
+*   Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
-  * _When following the steps below please use a standard permission user unless otherwise specified._
-
-  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+*   _When following the steps below please use a standard permission user unless otherwise specified._
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 #### 1) Build using script
 
@@ -18,117 +17,112 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.0.1/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.2.0/build_logstash.sh
 
 # Build Logstash
 bash build_logstash.sh   
-
 ```
 
 If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 
 #### 2) Install dependencies
-  ```
-  export SOURCE_ROOT=/<source_root>/
-  ```
+```
+export SOURCE_ROOT=/<source_root>/
+```
 
- *	RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.4, 7.5, 7.6)
 
-	With OpenJDK:  
-	```
-	sudo yum install -y java-1.8.0-openjdk java-1.8.0-openjdk-devel ant wget zip unzip make gcc tar
-	```
-
-	With AdoptOpenJDK
-    ```bash
-    sudo yum install -y ant wget zip unzip make gcc tar
+    With OpenJDK 8:
     ```
-    * Download and install AdoptOpenJDK 8 (with hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
-
-
- *	SLES (12 SP4, 15)
-
-	With OpenJDK:  
-	```
-	sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel ant wget zip unzip make gcc tar
-	```
-
-	With AdoptOpenJDK
-    ```bash
-    sudo zypper install -y ant wget zip unzip make gcc tar
+    sudo yum install -y ant gcc gzip java-1.8.0-openjdk make tar unzip wget zip
     ```
-    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk8&jvmVariant=openj9).
+    
+	With AdoptOpenJDK 8:
+    ```bash
+    sudo yum install -y ant make gcc gzip tar wget zip
+    ```
+    *   Download and install AdoptOpenJDK 8 with HotSpot from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
 
- *  Ubuntu (16.04, 18.04)
+*	SLES (12 SP4, 15)
 
-	With OpenJDK:
-	```		
-	sudo apt-get install -y ant make wget zip unzip tar gcc openjdk-8-jdk
-	```
+    With OpenJDK 8:
+    ```
+    sudo zypper install -y ant gawk gcc gzip java-1_8_0-openjdk-devel make tar unzip wget zip
+    ```
 
-	With AdoptOpenJDK
+	With AdoptOpenJDK 8:
+    ```bash
+    sudo zypper install -y ant gawk gcc gzip make tar unzip wget zip
+    ```
+    *   Download and install AdoptOpenJDK 8 with HotSpot from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
+
+*  Ubuntu (16.04, 18.04)
+
+    With OpenJDK 8:
     ```bash
     sudo apt-get update
-    sudo apt-get install -y ant make wget zip unzip tar gcc
+    sudo apt-get install -y ant gcc gzip openjdk-8-jdk make tar unzip wget zip
     ```
-    * Download and install AdoptOpenJDK 8 (with hotspot or with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/nightly.html).
 
- * Install Ant (for RHEL 6.10):
+	With AdoptOpenJDK 8:
     ```bash
-	cd $SOURCE_ROOT
-	wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.10.0-bin.tar.gz
-	tar -zxvf apache-ant-1.10.0-bin.tar.gz
-	export ANT_HOME=`pwd`/apache-ant-1.10.0
+    sudo apt-get update
+    sudo apt-get install -y ant gcc gzip make tar unzip wget zip
     ```
+    *   Download and install AdoptOpenJDK 8 with HotSpot from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
+
 
 #### 3) Set Environment Variables
 
 ```bash  
-    export JAVA_HOME=<path to java>
-    export PATH=$JAVA_HOME/bin:$PATH
-    export PATH=$ANT_HOME/bin:$PATH  # for RHEL 6.10
+export JAVA_HOME=<Path to Java>
+export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-#### 4) Jruby runs on JVM and needs a native library (libjffi-1.2.so: java foreign language interface). Get `jffi` source code and build. 
+#### 4) Install jffi
+
 ```bash
-    cd $SOURCE_ROOT
-    wget https://github.com/jnr/jffi/archive/jffi-1.2.18.zip
-    unzip -u jffi-1.2.18.zip
-    cd jffi-jffi-1.2.18
-    ant
-```
- Add libjffi-1.2.so to `LD_LIBRARY_PATH`
-```bash
-    export LD_LIBRARY_PATH=/$SOURCE_ROOT/jffi-jffi-1.2.18/build/jni/:$LD_LIBRARY_PATH
+cd $SOURCE_ROOT
+wget https://github.com/jnr/jffi/archive/jffi-1.2.18.tar.gz
+tar -xzvf jffi-1.2.18.tar.gz
+cd jffi-jffi-1.2.18
+ant
+export LD_LIBRARY_PATH=$SOURCE_ROOT/jffi-jffi-1.2.18/build/jni/:$LD_LIBRARY_PATH
 ```
 
-#### 5) Download Logstash Binary , copy types.conf to platform.conf and re-create jruby-complete jar
+#### 5) Download and Install Logstash
+
 ```bash
-    cd $SOURCE_ROOT
-    wget https://artifacts.elastic.co/downloads/logstash/logstash-7.0.1.zip
-    unzip -u logstash-7.0.1.zip
-	
-	cd $SOURCE_ROOT/logstash-7.0.1/logstash-core/lib/jars
-	unzip -d jruby-complete-9.2.7.0.jar-dir jruby-complete-9.2.7.0.jar
-	cd $SOURCE_ROOT/logstash-7.0.1/logstash-core/lib/jars/jruby-complete-9.2.7.0.jar-dir/META-INF/jruby.home/lib/ruby/stdlib/ffi/platform/s390x-linux
-	cp -n types.conf platform.conf
-	cd $SOURCE_ROOT/logstash-7.0.1/logstash-core/lib/jars/jruby-complete-9.2.7.0.jar-dir
-	zip -r jruby-complete-9.2.7.0.jar *
-	mv -f jruby-complete-9.2.7.0.jar ..
-	rm -rf $SOURCE_ROOT/logstash-7.0.1/logstash-core/lib/jars/jruby-complete-9.2.7.0.jar-dir
-			
-    sudo ln -s $SOURCE_ROOT/logstash-7.0.1/bin/logstash /usr/bin/
+cd $SOURCE_ROOT
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.2.0.tar.gz
+
+sudo mkdir /usr/share/logstash
+sudo tar -xzf logstash-oss-7.2.0.tar.gz  -C /usr/share/logstash --strip-components 1
+sudo ln -sf /usr/share/logstash/bin/* /usr/bin
+
+sudo groupadd [username] 
+sudo chown [username]:[username] -R /usr/share/logstash/
 ```
 
+Recreating jruby-complete jar file to include platform.conf
+```
+cd /usr/share/logstash/logstash-core/lib/jars
+unzip jruby-complete-9.2.7.0.jar -d jruby-complete-9.2.7.0
+cd jruby-complete-9.2.7.0/META-INF/jruby.home/lib/ruby/stdlib/ffi/platform/s390x-linux
+cp -n types.conf platform.conf
+cd /usr/share/logstash/logstash-core/lib/jars/jruby-complete-9.2.7.0
+zip -r ../jruby-complete-9.2.7.0.jar *
+cd  /usr/share/logstash/
+rm -rf /usr/share/logstash/logstash-core/lib/jars/jruby-complete-9.2.7.0
+```
 
 #### 6) Verify
 ```bash
-logstash -V
-```
+> logstash -V
+> logstash 7.2.0
+```  
 
-_**NOTE :**_ AdoptOpenJDK yields better performance as compare to OpenJDK 8.
 
 ## References:
-
-[logstash](https://www.elastic.co/products/logstash)
+[https://www.elastic.co/products/logstash](https://www.elastic.co/products/logstash)
