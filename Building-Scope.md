@@ -1,6 +1,6 @@
 # Building Scope
 
-The instructions provided below specify the steps to build [Scope](https://github.com/weaveworks/scope) version 1.10.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Scope](https://github.com/weaveworks/scope) version 1.11.3 on Linux on IBM Z for following distributions:
 *    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
@@ -16,24 +16,24 @@ _**General Notes:**_
 ## Step 1: Install dependencies  
 * RHEL (7.4, 7.5, 7.6)
     ```shell
-    sudo yum install tar gcc git wget make patch.s390x
+    sudo yum install -y tar gcc git wget make patch.s390x
     ```
       
 * SLES (12 SP4, 15)
     ```shell
-    sudo zypper install docker tar gcc git wget make patch
+    sudo zypper install -y docker tar gcc git wget make patch
     ```
   
 * Ubuntu (16.04, 18.04, 19.04)
     ```shell
     sudo apt-get update
-    sudo apt-get install tar gcc git wget make patch
+    sudo apt-get install -y tar gcc git wget make patch
     ```
       
 * Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
-    
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).  
+
 ## Step 2: Build Scope
 
 * Download source code
@@ -41,7 +41,7 @@ _**General Notes:**_
 export GOPATH=/<source_root>/
 git clone https://github.com/weaveworks/scope.git $GOPATH/src/github.com/weaveworks/scope
 cd $GOPATH/src/github.com/weaveworks/scope
-git checkout v1.10.2
+git checkout v1.11.3
 ```
 
 * Build Weave
@@ -68,7 +68,7 @@ _**Note :**_ _Use tab space for allignment_
  SCOPE_VERSION=$(shell git rev-parse --short HEAD)
  GIT_REVISION=$(shell git rev-parse HEAD)
 -WEAVENET_VERSION=2.1.3
-+WEAVENET_VERSION=2.5.1
++WEAVENET_VERSION=2.5.2
  RUNSVINIT=vendor/runsvinit/runsvinit
  CODECGEN_DIR=vendor/github.com/ugorji/go/codec/codecgen
  CODECGEN_EXE=$(CODECGEN_DIR)/bin/codecgen_$(shell go env GOHOSTOS)_$(shell go env GOHOSTARCH)
