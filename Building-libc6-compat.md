@@ -3,7 +3,7 @@
 
 The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.22 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6, 8.0)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -14,7 +14,7 @@ _**General Notes:**_
 
 ## Step 1: Install the Dependencies
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6, 8.0)
 
         sudo yum install -y gcc gcc-c++ make wget tar      
 
