@@ -10,6 +10,9 @@ The instructions provided below specify the steps to build [NGINX Ingress Contro
 * For deploying NGINX Ingress Controller, you must have Kubernetes installed. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.13.md).
 * At the time of creation of these build instructions NGINX Ingress Controller was verified using Kubernetes version 1.13.2 and Docker 18.06.
 
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+
+
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -20,7 +23,7 @@ _**General Notes:**_
 
    If you want to build nginx-ingress-controller using manual steps, go to STEP 2.
 
-   Use the following commands to build nginx-ingress-controller using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX-ingress-controller). Please make sure you have wget installed.
+   Use the following commands to build nginx-ingress-controller using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX-ingress-controller). Please make sure you have `wget` and `Docker` installed.
     
    ```
    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/0.24.1/build_nginx-ingress-controller.sh
@@ -43,13 +46,13 @@ export SOURCE_ROOT=/<source_root>/
 
 *    SLES (12 SP4, 15)
      ```
-     sudo zypper install -y git make
+     sudo zypper install -y git make docker
      ```
     
 *	Ubuntu (16.04, 18.04, 19.04)
 	 ```
 	 sudo apt-get update
-	 sudo apt-get install -y git make golang-1.10
+	 sudo apt-get install -y git make golang-1.10 docker.io
 	 export PATH=/usr/lib/go-1.10/bin:$PATH
 	 ```
 
@@ -245,8 +248,19 @@ index 28aefc6..cdd84ce 100755
 +
  cd "$BUILD_PATH"
  luarocks install lrexlib-pcre 2.7.2-1 PCRE_LIBDIR=${PCRE_DIR}
- 
+diff --git a/rootfs/Dockerfile b/rootfs/Dockerfile
+index d6d522f..74c2542 100644
+--- a/rootfs/Dockerfile
++++ b/rootfs/Dockerfile
+@@ -22,7 +22,7 @@ RUN clean-install \
+   diffutils \
+   libcap2-bin
 
+-COPY --chown=www-data:www-data . /
++COPY  . /
+
+ # Fix permission during the build to avoid issues at runtime
+ # with volumes (custom templates)
  
 ```
 ```
