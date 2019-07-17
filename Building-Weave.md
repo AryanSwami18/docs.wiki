@@ -17,7 +17,7 @@ _**General Notes:**_
 
 * RHEL (7.4, 7.5, 7.6)
   ```shell
-  sudo yum install git wget tar gcc make flex glibc-static.s390x patch.s390x byacc.s390x
+  sudo yum install git wget tar gcc make flex glibc-static.s390x patch.s390x byacc.s390x iptables-devel.s390x iptables-utils.s390x iptables.s390x 
   ```
   
 * SLES (12 SP4, 15)
@@ -61,6 +61,7 @@ _**General Notes:**_
    make
    sudo make install
    sudo ln -s /usr/local/lib/libpcap.so /usr/lib64/libpcap.so.1
+   sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
 * Edit file `$GOPATH/src/github.com/weaveworks/weave/Makefile`
