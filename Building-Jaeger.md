@@ -1,6 +1,6 @@
 ## Building Jaeger
 
-The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.12.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.13.1 on Linux on IBM Z for the following distributions:
 * RHEL (7.4, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
@@ -68,10 +68,6 @@ _**General Notes:**_
   * RHEL and SLES  
 
     Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
-    ```
-    export PATH=$PATH:$SOURCE_ROOT/phantomjs/bin/
-    ```
-
 
 #### 1.2) Set Environment variables
 
@@ -90,7 +86,7 @@ _**General Notes:**_
     cd $GOPATH/src/github.com/jaegertracing
     git clone https://github.com/jaegertracing/jaeger.git
     cd jaeger/
-    git checkout v1.12.0
+    git checkout v1.13.1
     git submodule update --init --recursive
  ```
 
