@@ -1,6 +1,6 @@
 # Building Graphite Carbon
 
-Carbon is one of the components of Graphite which is responsible for receiving metrics over the network and writing them down to disk using a storage backend.
+Carbon is one of the components of Graphite which is responsible for receiving metrics over the network and writing them down to disk using a storage back end.
 
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
 *    Ubuntu 16.04 has `0.9.15-1`
@@ -8,9 +8,9 @@ Below versions of Carbon are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.5 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.4, 7.5, 7.6)
+*    RHEL (7.4, 7.5, 7.6, 8.0)
 *    SLES (12 SP4, 15)
-*    Ubuntu (16.04, 18.04)
+*    Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_
 
@@ -19,10 +19,10 @@ _**General Notes:**_
 
 ### Step 1: Install dependencies
 
-*    RHEL (7.4, 7.5, 7.6)
+*    RHEL (7.4, 7.5, 7.6, 8.0)
 
      ```
-     sudo yum install -y pycairo libffi-devel wget gcc curl make tar bzip2-devel openssl-devel
+     sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel
      ```
 
 *    SLES (12 SP4)
@@ -37,7 +37,7 @@ _**General Notes:**_
      sudo ln -s /usr/bin/python3 /usr/bin/python
      ```
 
-*    Ubuntu (16.04, 18.04)
+*    Ubuntu (16.04, 18.04, 19.04)
 
      ```
      sudo apt-get update
@@ -54,7 +54,7 @@ _**General Notes:**_
      cd Python-3.6.5
      ./configure --enable-optimizations
      sudo make altinstall
-     sudo mv /usr/bin/python /usr/bin/python2
+     sudo mv /usr/bin/python /usr/bin/python2 # If python2 is already installed
      sudo ln -s /usr/local/bin/python3.6 /usr/local/bin/python
      ```
 
