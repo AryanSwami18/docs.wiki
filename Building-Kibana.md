@@ -1,116 +1,217 @@
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.0.1 on Linux on IBM Z for following distributions:
+# Building Kibana
 
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.2.0 on Linux on IBM Z for following distributions:
+
+*   RHEL (7.4, 7.5, 7.6)
+*   SLES (12 SP4, 15)
+*   Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
-* _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+*   _When following the steps below please use a standard permission user unless otherwise specified._
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Dependencies:
-   - Node.js
-   - Elasticsearch (7.0.1 or later). Refer [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) for Elasticsearch
+## Building and Installing Kibana
 
-#### 1. Build using script
+#### 1) Build using script
 
 If you want to build Kibana using manual steps, go to STEP 2.
 
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
-
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.0.1/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.2.0/build_kibana.sh
 
 # Build Kibana
-bash build_kibana.sh   
-
+bash build_kibana.sh
 ```
-
 If the build completes successfully, go to STEP 7. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 
-#### 2. Use the following commands to obtain dependencies
+#### 2) Install build dependencies
+```bash
+export SOURCE_ROOT=/<source_root>/
+```
 
-  ```bash
-  export SOURCE_ROOT=/<source_root>/
-  ```  
+*   RHEL (7.4, 7.5, 7.6)
+    ```sh
+    sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python tar wget zlib-devel
+    ```
 
-* RHEL (7.4, 7.5, 7.6)
-  ```sh
-  sudo yum install wget tar make flex gcc gcc-c++ binutils-devel bzip2
-  ```
-  * Build GCC 8.3.0
-     ```bash     
-     cd $SOURCE_ROOT
-     wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-8.3.0/gcc-8.3.0.tar.gz
-	 tar -xvzf gcc-8.3.0.tar.gz
-	 cd gcc-8.3.0/
-	 ./contrib/download_prerequisites
-	 cd "${CURDIR}"
-	 mkdir -p gcc_build
-	 cd gcc_build/
-	 ../gcc-8.3.0/configure --prefix="/opt/gcc" --enable-checking=release --enable-languages=c,c++ --disable-multilib
-	 make
-	 sudo make install
-	 export PATH=/opt/gcc/bin:$PATH
-	 export LD_LIBRARY_PATH='/opt/gcc/lib64'
-	 sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-     export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/8.3.0/include
-     export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/8.3.0/include
-     sudo ln -sf /opt/gcc/lib64/libstdc++.so.6 /lib64/libstdc++.so.6
-     gcc --version
-     ```
+    *   Install GCC 4.9.4 for Node.js
 
-* SLES (12 SP4, 15)
-  ```sh
-  sudo zypper install wget tar   
-  ```
+        ```sh
+        cd $SOURCE_ROOT
+        wget http://ftp.gnu.org/gnu/gcc/gcc-4.9.4/gcc-4.9.4.tar.gz
+        tar xzf gcc-4.9.4.tar.gz
+        cd gcc-4.9.4/
+        ./contrib/download_prerequisites
+        mkdir build
+        cd build/
+        ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
+        make
+        sudo make install
+        export PATH=/usr/local/bin:$PATH
+        export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
+        ```
 
-* Ubuntu (16.04, 18.04)
-  ```sh
-  sudo apt-get update
-  sudo apt-get install wget tar   
-  ```
+*   SLES (12 SP4, 15)
+    ```sh
+    sudo zypper install -y curl git gcc-c++ gzip libopenssl-devel make python tar wget
+    ```
 
-#### 3. Install Node.js
+*   Ubuntu (16.04, 18.04)
+    ```sh
+    sudo apt-get update
+    sudo apt-get install -y curl git g++ gzip libssl-dev make python tar wget
+    ```
 
-Download Node.js Version `10.15.2` from [here](https://nodejs.org/dist/v10.15.2/), follow the instruction to download Node.js and run the following commands.
+#### 3) Install Node.js 10.15.2
 
 ```bash
 cd $SOURCE_ROOT
+sudo mkdir -p /usr/local/lib/nodejs
 wget https://nodejs.org/dist/v10.15.2/node-v10.15.2-linux-s390x.tar.gz
-tar xvf node-v10.15.2-linux-s390x.tar.gz
-mv node-v10.15.2-linux-s390x nodejs
+sudo tar xzvf node-v10.15.2-linux-s390x.tar.gz -C /usr/local/lib/nodejs
+sudo ln -s /usr/local/lib/nodejs/node-v10.15.2-linux-s390x/bin/* /usr/bin/
 ```
 
-#### 4. Get Kibana release package and extract
-```bash
+#### 4) Install Yarn
+
+```
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/kibana/kibana-7.0.1-linux-x86_64.tar.gz
-tar xvf kibana-7.0.1-linux-x86_64.tar.gz
+curl -o- -L https://yarnpkg.com/install.sh | bash
+export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
 ```
 
-#### 5. Replace Node.js in the package with the installed Node.js.
-```bash
-cd $SOURCE_ROOT/kibana-7.0.1-linux-x86_64
-mv node node_old         # rename the node
-ln -s $SOURCE_ROOT/nodejs node
+#### 5) Installing Kibana
+
+*   Download Kibana
+    ```bash
+    cd $SOURCE_ROOT
+    git clone https://github.com/elastic/kibana.git
+    cd kibana
+    git checkout v7.2.0
+    ```
+
+*   Create patch file `kibana_patch.diff`:
+    ```diff
+    diff --git a/bin/kibana b/bin/kibana
+    index 222e724..d083427 100755
+    --- a/bin/kibana
+    +++ b/bin/kibana
+    @@ -14,7 +14,7 @@ while [ -h "$SCRIPT" ] ; do
+     done
+
+     DIR="$(dirname "${SCRIPT}")/.."
+    -NODE="${DIR}/node/bin/node"
+    +NODE="/usr/bin/node"
+     test -x "$NODE"
+     if [ ! -x "$NODE" ]; then
+       echo "unable to find usable node.js executable."
+    diff --git a/package.json b/package.json
+    index 26f4646..7e32888 100644
+    --- a/package.json
+    +++ b/package.json
+    @@ -344,7 +344,7 @@
+         "chance": "1.0.10",
+         "cheerio": "0.22.0",
+         "chokidar": "1.6.0",
+    -    "chromedriver": "^74.0.0",
+    +    "chromedriver": "2.33.2",
+         "classnames": "2.2.5",
+         "dedent": "^0.7.0",
+         "delete-empty": "^2.0.0",
+    diff --git a/x-pack/package.json b/x-pack/package.json
+    index b79c699..0b0bb64 100644
+    --- a/x-pack/package.json
+    +++ b/x-pack/package.json
+    @@ -171,7 +171,6 @@
+         "@elastic/javascript-typescript-langserver": "^0.1.28",
+         "@elastic/lsp-extension": "^0.1.1",
+         "@elastic/node-crypto": "^1.0.0",
+    -    "@elastic/nodegit": "0.25.0-alpha.20",
+         "@elastic/numeral": "2.3.3",
+         "@elastic/request-crypto": "^1.0.2",
+         "@kbn/babel-preset": "1.0.0",
+    ```
+
+    ```
+    git apply kibana_patch.diff
+    ```
+
+*   Bootstrap Kibana
+    ```
+    yarn kbn bootstrap --oss
+    ```
+
+*   Install Elastic NodeGit
+    ```
+    cd node_modules/@elastic/
+    git clone https://github.com/elastic/nodegit.git
+    cd nodegit
+    git checkout v0.25.0-alpha.20
+    ```
+
+*   Create patch file `nodegit_patch.diff`:
+    ```diff
+    diff --git a/generate/templates/templates/binding.gyp b/generate/templates/templates/binding.gyp
+    index e504ca0a..bf28f6c8 100644
+    --- a/generate/templates/templates/binding.gyp
+    +++ b/generate/templates/templates/binding.gyp
+    @@ -173,13 +173,8 @@
+             ],
+             [
+               "OS=='linux'", {
+    -          "libraries": [
+    -            "/usr/local/lib/libcurl.a",
+    -            "/usr/local/ssl/lib/libssl.a",
+    -            "/usr/local/ssl/lib/libcrypto.a"
+    -          ],
+    -          "ldflags": [
+    -            "-static-libstdc++"
+    +          "cflags": [
+    +            "-std=c++11",
+               ],
+             }
+             ],
+    ```
+    ```
+    git apply nodegit_patch.diff
+    ```
+
+*   Building NodeGit
+    ```
+    npm install
+    ```
+
+*   Build Kibana
+    ```
+    cd $SOURCE_ROOT/kibana
+    yarn build --skip-os-packages --oss
+    ```
+
+#### 6) Install Kibana
+
+```
+cd $SOURCE_ROOT/kibana
+sudo mkdir /usr/share/kibana/
+sudo tar -xzf target/kibana-oss-7.2.0-SNAPSHOT-linux-x86_64.tar.gz -C /usr/share/kibana --strip-components 1
+sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
+
+sudo groupadd [username] 
+sudo chown [username]:[username] -R /usr/share/kibana/
 ```
 
-This creates a new folder `node` that links to installed node.js.
+#### 7) Start Kibana
 
-#### 6. Add kibana to /usr/bin
-```
-sudo ln -sf $SOURCE_ROOT/kibana-7.0.1-linux-x86_64/bin/kibana /usr/bin/
-```
+Kibana requires an Elasticsearch instance to be running.
 
-#### 7. Start Kibana
-Now Kibana is ready to execute, make sure an Elasticsearch instance is running, and update the Kibana configuration file `config/kibana.yml`  to set `elasticsearch.url` to the Elasticsearch host.
+Set Kibana home directory `export KIBANA_HOME=/usr/share/kibana/`. You may start Kibana and also update the Kibana configuration file `$KIBANA_HOME/config/kibana.yml`.
 ```bash
 kibana
 ```
+Open your browser and go to `https://<HOST_IP>:5601` to make sure the Kibana installation works.
 
-Open your browser and go to http://localhost:5601 to make sure Kibana works.
+**Note:** For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/7.2/settings.html).
 
 ## References
-[Kibana](https://www.elastic.co/downloads/kibana)
+[https://www.elastic.co/products/kibana](https://www.elastic.co/products/kibana)
