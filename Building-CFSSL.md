@@ -1,10 +1,10 @@
 # Building CFSSL
 
 Below version of CFSSL is available in respective distributions at the time of creation of these build instructions:
-*   Ubuntu 19.04 has `1.2.0`
+*   Ubuntu 18.04 and 19.04 have `1.2.0`
 
 The instructions provided below specify the steps to build CFSSL version 1.3.3 on Linux on IBM Z for the following distributions:
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.4, 7.5, 7.6, 8.0)
 *   SLES (12 SP4, 15)
 *   Ubuntu (16.04, 18.04, 19.04)
 
@@ -17,7 +17,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.4, 7.5, 7.6, 8.0)
     ```
     sudo yum install -y git gcc
     ```
