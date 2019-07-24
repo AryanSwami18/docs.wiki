@@ -15,7 +15,7 @@ The instructions provided below specify the steps to build Keystone stable/Stein
 _**General notes:**_
 
 * When following the steps below please use a standard permission user unless otherwise specified
-* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it
+* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
 
 ## Step 1: Install the dependencies
 
