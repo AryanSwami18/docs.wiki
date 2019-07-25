@@ -4,13 +4,13 @@ Below versions of Heketi are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 9.0.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6)
 *   SLES (12 SP4, 15)
 *   Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
-*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 #### 1. Build using script
 
@@ -32,21 +32,21 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6)
     ```shell
-    sudo yum install -y git golang make mercurial tar wget
+    sudo yum install -y git golang make mercurial tar wget patch-s390x
     ```
 
 *   SLES 12 SP4
     ```shell
-    sudo zypper install -y gcc git gzip make python python-devel python-setuptools tar wget
+    sudo zypper install -y gcc git gzip make python python-devel python-setuptools tar wget patch
     sudo easy_install pip
     sudo pip install mercurial
     ```
 
 *   SLES 15
     ```shell
-    sudo zypper install -y git gzip make mercurial python tar wget
+    sudo zypper install -y git gzip make mercurial python tar wget patch
     ```
 
 *   Ubuntu (16.04, 18.04, 19.04)
@@ -84,6 +84,23 @@ mkdir -p $GOPATH/src/github.com/heketi
 cd $GOPATH/src/github.com/heketi
 git clone -b v9.0.0 https://github.com/heketi/heketi.git
 cd heketi
+```
+
+Create patch `glide.lock.diff with following content:
+```
+@@ -3,6 +3,7 @@
+ imports:
+ - name: bitbucket.org/ww/goautoneg
+   version: 75cd24fc2f2c2a2088577d12123ddee5f54e0675
++  vcs: hg
+ - name: github.com/asaskevich/govalidator
+   version: 852d82c746b23d9b357b210ea470d99f4e023b72
+ - name: github.com/auth0/go-jwt-middleware
+```
+
+Apply patch and build heketi using commands
+```
+patch --ignore-whitespace glide.lock < glide.lock.diff
 make
 sudo cp heketi /usr/bin/
 ```
