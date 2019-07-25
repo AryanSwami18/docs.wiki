@@ -2,7 +2,8 @@
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL 6.10 has `2.2.15`
-*    RHEL (7.4, 7.5, 7.6) has `2.4.6`
+*    RHEL (7.5, 7.6) has `2.4.6`
+*    RHEL 8.0 has `2.4.37`
 *    SLES 12 SP4 has `2.4.23`
 *	 SLES 15 has `2.4.33`
 *    Ubuntu 16.04 has `2.4.18`
@@ -10,7 +11,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    Ubuntu 19.04 has `2.4.38`
 
 The instructions provided below specify the steps to build Apache HTTP Server version 2.4.39 on Linux on IBM Z for following distributions:
-*	RHEL (6.10, 7.4, 7.5, 7.6)  
+*	RHEL (6.10, 7.5, 7.6, 8.0)  
 *	SLES (12 SP4, 15)  
 *	Ubuntu (16.04, 18.04, 19.04)  
 
@@ -34,11 +35,16 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ## Step 2: Building Apache HTTP Server
 #### 2.1) Install dependencies
-* RHEL (6,10, 7.4, 7.5, 7.6)
+* RHEL (6,10, 7.5, 7.6)
   ```sh
   sudo yum install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
 
+* RHEL (8.0)
+  ```sh
+  sudo yum install git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
+  ```
+  
 * SLES 12 SP4
   ```sh
   sudo zypper install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel which wget tar
@@ -77,6 +83,7 @@ git checkout 1.6.1
 #### 2.3) Build and Install Apache HTTP Server
 ```sh
 cd $SOURCE_ROOT/httpd
+sudo alternatives --set python /usr/bin/python2 (For RHEL 8.0 only)
 ./buildconf
 ./configure --with-included-apr --prefix=<build-location>
 make
