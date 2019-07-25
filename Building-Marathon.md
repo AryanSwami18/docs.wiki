@@ -3,9 +3,9 @@
 [Marathon](https://mesosphere.github.io/marathon) is a container orchestration platform for Mesos and DC/OS.
 
 The instructions provided below specify the steps to build Marathon version 1.7.50 on Linux on IBM Z for the following distributions:
-*	RHEL (7.4, 7.5, 7.6)
+*	RHEL (7.5, 7.6)
 *	SLES (12 SP4, 15)
-*	Ubuntu (16.04, 18.04)
+*	Ubuntu (16.04, 18.04, 19.04)
 
 
 _**General Notes:**_   
@@ -15,7 +15,7 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install package:
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
 
   * With IBM-SDK
     ```bash
@@ -47,7 +47,7 @@ _**General Notes:**_
     sudo zypper install git wget tar java-1_8_0-openjdk-devel patch which
 	```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
   * With IBM-SDK
     ```bash
@@ -77,7 +77,7 @@ export PATH=$PWD/sbt/bin:$PATH
 
 #### 1.4) Install Apache Mesos
 
-Apache Mesos v1.7.0 installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos). 
+Apache Mesos v1.8.0 installation instructions can be found from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos). 
 
 ## Step 2: Build Marathon
 
