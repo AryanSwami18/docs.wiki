@@ -1,6 +1,6 @@
 # Integrating Istio with Kubernetes
 
-Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The DRAFT instructions provided below specify the steps to integrate Istio(v1.1.7) with Kubernetes on Linux on IBM Z for following distribution:
+Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The instructions provided below specify the steps to integrate Istio(v1.2.2) with Kubernetes on Linux on IBM Z for following distributions:
 
 *    RHEL (7.4, 7.5, 7.6)
 *    SLES (12 SP4, 15)
@@ -23,58 +23,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 export GOPATH=/<Directory mapped as per $GOPATH from Istio build steps>/
 export PATH=$PATH:$GOPATH/bin
 ```
-  
-#### 1.2) Build prometheus image
-
-  ```bash
-  cd $GOPATH
-  ```
-  * Create `Dockerfile.prometheus` with below contents:
-	 
-	```shell
-	FROM s390x/ubuntu:18.04
-	ENV GOPATH=/go PATH=/usr/lib/go-1.10/bin:$PATH:/go/bin:/prometheus	
-	RUN apt-get update && apt-get install -y \
-		cmake \
-		curl \
-		gcc \
-		git \
-		g++ \
-		make \
-		tar \
-		wget \
-		golang-1.10 \
-
-	 && mkdir -p $GOPATH/src/github.com/prometheus \
-	 && cd $GOPATH/src/github.com/prometheus \
-	 && git clone git://github.com/prometheus/prometheus.git \
-	 && cd prometheus \
-	 && git checkout v2.3.1 \
-	 && make build \
-	 && mkdir -p /prometheus && mkdir -p /etc/prometheus \
-	 && cp prometheus /bin/prometheus && cp promtool /bin/promtool \
-	 && cp -p documentation/examples/prometheus.yml /etc/prometheus/prometheus.yml \
-	 && chmod +x /etc/prometheus/prometheus.yml \
-	 && cp -Rf console_libraries /etc/prometheus/ \
-	 && cp -Rf consoles /etc/prometheus/ \
-	 && rm -rf /go/src/github.com  
-	#Export port 9090
-	EXPOSE 9090
-	VOLUME     [ "/prometheus" ]
-	WORKDIR    /prometheus
-	ENTRYPOINT [ "/bin/prometheus" ]
-	CMD        [ "--config.file=/etc/prometheus/prometheus.yml", \
-				 "--storage.tsdb.path=/prometheus", \
-				 "--web.console.libraries=/usr/share/prometheus/console_libraries", \
-				 "--web.console.templates=/usr/share/prometheus/consoles" ]
-	 
-	```
-	 Build docker image:
-	 ```shell
-	 docker build -t prom/prometheus:v2.3.1 -f Dockerfile.prometheus .
-	 ```
-	 
-#### 1.3) Build Grafana image
+#### 1.2) Build Grafana image
 
   ```bash
   cd $GOPATH
@@ -84,7 +33,7 @@ export PATH=$PATH:$GOPATH/bin
 	```shell		
 	# Base Image
 	FROM s390x/ubuntu:18.04
-	ARG GRAFANA_VER=6.0.2
+	ARG GRAFANA_VER=6.1.6
 	# The author
 	LABEL maintainer="LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)"
 	ENV QT_QPA_PLATFORM=offscreen GOPATH=/opt
@@ -142,46 +91,102 @@ export PATH=$PATH:$GOPATH/bin
 	```
 	Build docker image:
 	```
-	docker build -t grafana/grafana:6.0.2 -f Dockerfile.grafana .
+	docker build -t grafana/grafana:6.1.6 -f Dockerfile.grafana .
 	```
    
-#### 1.4) Build jaegertracing/all-in-one image 
+#### 1.3) Build jaegertracing/all-in-one image 
 
-  * Follow instructions till Step 2 from [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Jaeger) to build Jaeger v1.12.0 binary.
-Later use this binary to create image.
-
-  * Edit `$GOPATH/src/github.com/jaegertracing/jaeger/cmd/all-in-one/Dockerfile` as mentioned below:
-  ```diff
-  @@ -21,8 +21,8 @@ EXPOSE 14250
-   # Web HTTP
-   EXPOSE 16686
-
-  -COPY ./cmd/all-in-one/all-in-one-linux /go/bin/
-  -COPY ./cmd/all-in-one/sampling_strategies.json /etc/jaeger/
-  +COPY all-in-one-linux /go/bin/
-  +COPY sampling_strategies.json /etc/jaeger/
-
-   ENTRYPOINT ["/go/bin/all-in-one-linux"]
-   CMD ["--sampling.strategies-file=/etc/jaeger/sampling_strategies.json"]
-
+  ```bash
+  cd $GOPATH
   ```
+  * Create `Dockerfile.jaeger` with below contents:
 
-  * Build docker image:
-  ```
-  cd $GOPATH/src/github.com/jaegertracing/jaeger/cmd/all-in-one/
-  docker build -t jaegertracing/all-in-one:1.9 .
-  ```
+	```shell
+	# Base Image
+	FROM s390x/ubuntu:18.04
+	# The author
+	MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+	# Set environment variable
+	ENV GOPATH=/tmp/source
+	ENV QT_QPA_PLATFORM=offscreen
+	ENV PATH=$GOPATH/bin:/usr/local/go/bin:$GOPATH/node-v8.16.0-linux-s390x/bin:$PATH
+	WORKDIR $GOPATH
+	###Install build dependencies
+	RUN apt-get update && apt-get install -y \
+	    git \
+	    make \
+	    wget \
+	    tar  \
+	    gcc  \
+	    python \
+	    phantomjs \
+	## Install go
+	 && cd $GOPATH && wget https://storage.googleapis.com/golang/go1.11.5.linux-s390x.tar.gz \
+	 && chmod ugo+r go1.11.5.linux-s390x.tar.gz \
+	 && tar -C /usr/local -xzf go1.11.5.linux-s390x.tar.gz \
+	##Install nodejs
+	 && cd $GOPATH && wget https://nodejs.org/dist/v8.16.0/node-v8.16.0-linux-s390x.tar.gz \
+	 && tar -xvf node-v8.16.0-linux-s390x.tar.gz \
+	## Install yarn
+	 && npm install -g yarn \
+	##Clone the latest stable Jaeger 1.12.0 source
+	 && cd $GOPATH && mkdir -p $GOPATH/src/github.com/jaegertracing \
+	 && cd $GOPATH/src/github.com/jaegertracing && git clone https://github.com/jaegertracing/jaeger.git \
+	 && cd jaeger/ \
+	 && git checkout v1.12.0 \
+	 && git submodule update --init --recursive \
+	##Build, install
+	 && go get -d -u github.com/golang/dep \
+ 	&& cd $GOPATH/src/github.com/golang/dep \
+	 && DEP_LATEST=$(git describe --abbrev=0 --tags) \
+	 && git checkout $DEP_LATEST \
+	 && go install -ldflags="-X main.version=$DEP_LATEST" ./cmd/dep \
+	 && cd $GOPATH/src/github.com/jaegertracing/jaeger/ \
+	 && make install-ci \
+	 && sed -i 's/valDirStatfs.Bsize/int64(valDirStatfs.Bsize)/' plugin/storage/badger/stats_linux.go \
+	 && sed -i 's/keyDirStatfs.Bsize/int64(keyDirStatfs.Bsize)/' plugin/storage/badger/stats_linux.go \
+	 && make build-all-in-one-linux \
+	 && mkdir -p /go/bin/ \
+	 && mkdir -p /etc/jaeger \
+	 && cp $GOPATH/src/github.com/jaegertracing/jaeger/cmd/all-in-one/all-in-one-linux /go/bin/  \
+	 && cp $GOPATH/src/github.com/jaegertracing/jaeger/cmd/all-in-one/sampling_strategies.json /etc/jaeger/
+	# Agent zipkin.thrift compact
+	EXPOSE 5775/udp
+	# Agent jaeger.thrift compact
+	EXPOSE 6831/udp
+	# Agent jaeger.thrift binary
+	EXPOSE 6832/udp
+	# Agent config HTTP
+	EXPOSE 5778
+	# Collector HTTP
+	EXPOSE 14268
+	# Collector gRPC
+	EXPOSE 14250
+	# Web HTTP
+	EXPOSE 16686
+	ENTRYPOINT ["/go/bin/all-in-one-linux"]
+	CMD ["--sampling.strategies-file=/etc/jaeger/sampling_strategies.json"]
+	# End of Dockerfile
+	```		
 
-#### 1.5) Build kiali image 
+	Build docker image:
+	```
+	docker build -t jaegertracing/all-in-one:1.9 -f Dockerfile.jaeger .
+	```
+
+#### 1.4) Build kiali image 
   ```
   cd $GOPATH
+  wget https://nodejs.org/dist/v8.16.0/node-v8.16.0-linux-s390x.tar.gz
+  tar -xvf node-v8.16.0-linux-s390x.tar.gz
+  export PATH=$GOPATH/node-v8.16.0-linux-s390x/bin:$PATH
   git clone https://github.com/kiali/kiali.git $GOPATH/src/github.com/kiali/kiali
   cd $GOPATH/src/github.com/kiali/kiali
-  git checkout v0.16.0
+  git checkout v0.20.0
   ```
   * Edit `Makefile` with below contents:
   ```diff
-  @@ -74,7 +74,7 @@ GOPATH ?= ${HOME}/go
+  @@ -46,7 +46,7 @@ GOPATH ?= ${HOME}/go
    # Environment variables set when running the Go compiler.
    GO_BUILD_ENVVARS = \
           GOOS=linux \
@@ -209,23 +214,23 @@ Later use this binary to create image.
 
   * Build docker image:
   ```
-  make docker-build
-  docker tag kiali/kiali:dev kiali/kiali:v0.16
+  make docker-build-kiali
+  docker tag kiali/kiali:dev quay.io/kiali/kiali:v0.20
   ```
 
-#### 1.6) Build ubuntu:xenial image 
+#### 1.5) Build prometheus image 
   ```shell
-  docker pull s390x/ubuntu:16.04
-  docker tag s390x/ubuntu:16.04 ubuntu:xenial
+  docker pull ibmcom/prometheus-s390x:v2.8.0
+  docker tag ibmcom/prometheus-s390x:v2.8.0 prom/prometheus:v2.8.0
   ```
  
-#### 1.7) Build istionightly/base_debug image
+#### 1.6) Build istionightly/base_debug image
   ```
   cd $GOPATH/src/istio.io/istio/docker 
-  docker build -t istionightly/base_debug:latest -f Dockerfile.xenial_debug .
+  docker build -t istionightly/base_debug:latest -f Dockerfile.bionic_debug .
   ```
 
-#### 1.8) Edit `$GOPATH/src/istio.io/istio/docker/Dockerfile.kubectl` as mentioned below:
+#### 1.7) Edit `$GOPATH/src/istio.io/istio/docker/Dockerfile.kubectl` as mentioned below:
   ```diff
   @@ -2,7 +2,7 @@ FROM istionightly/base_debug
    # Image for post install jobs
@@ -238,7 +243,7 @@ Later use this binary to create image.
    # Ensure a kubectl compatible with the container OS was used.  This is a safety
   ```
 
-#### 1.9) Build remaining images
+#### 1.8) Build remaining images
  
   ```
   cd $GOPATH/src/istio.io/istio/ 
@@ -253,7 +258,6 @@ Later use this binary to create image.
 * istio/citadel
 * istio/mixer_codegen
 * istio/mixer
-* istio/servicegraph
 * istio/proxy_init
 * istio/test_policybackend
 * istio/app
@@ -262,9 +266,9 @@ Later use this binary to create image.
 * istio/proxy_debug
 * istio/pilot
 * istionightly/base_debug
-* prom/prometheus v2.3.1
-* kiali/kiali v0.16
-* grafana/grafana 6.0.2
+* prom/prometheus v2.8.0
+* quay.io/kiali/kiali v0.20
+* grafana/grafana 6.1.6
 * jaegertracing/all-in-one 1.9
 
 
@@ -272,7 +276,7 @@ Later use this binary to create image.
 
 #### 2.1) Setup local kubernetes cluster
 _**Note:** Perform below steps as `root` user_
-* You must have Kubernetes 1.11 or newer version. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries). At the time of creation of these build instructions Istio was verified using Kubeadm v1.11.10.
+* You must have Kubernetes 1.12 or newer version. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG.md). At the time of creation of these build instructions Istio was verified using Kubeadm v1.12+.
 * Start kubernetes cluster using `kubeadm init --pod-network-cidr=10.244.0.0/16`
 
 #### 2.2) Istio integration with Kubernetes
@@ -289,22 +293,22 @@ _**Note:** Perform below steps as `root` user_
   * You should get output in following form
   
   ```bash
-      NAME                                                         READY      STATUS    RESTARTS     AGE
-  grafana-55cd86b44c-hx5wt                                          1/1       Running     0          21h
-  istio-citadel-66cd7f94f7-gxjfp                                    1/1       Running     0          21h
-  istio-cleanup-secrets-eec7a74473deee98cad0a996f41a32a4-zz4n9      0/1       Completed   0          21h
-  istio-egressgateway-58f766cdbd-bl5xn                              1/1       Running     0          21h
-  istio-galley-7899b6d68d-kdqpx                                     1/1       Running     0          21h
-  istio-grafana-post-install-eec7a74473deee98cad0a996f41a32arcrld   0/1       Completed   0          21h
-  istio-ingressgateway-68d8bdb5ff-2lf4c                             1/1       Running     0          21h
-  istio-pilot-6869ff5b76-7xf4n                                      2/2       Running     0          21h
-  istio-policy-7bdf497d4-v8w9r                                      2/2       Running     0          21h
-  istio-security-post-install-eec7a74473deee98cad0a996f41a32285j7   0/1       Completed   0          21h
-  istio-sidecar-injector-c4d94f56d-lhttc                            1/1       Running     0          21h
-  istio-telemetry-65cc5df48b-86xkh                                  2/2       Running     0          21h
-  istio-tracing-7454db9d79-cbrk9                                    1/1       Running     0          21h
-  kiali-66d74fc6cc-h4xbp                                            1/1       Running     0          21h
-  prometheus-7d9fb4b69c-l9pgp                                       1/1       Running     0          21h
+      NAME                                                         READY    STATUS    RESTARTS     AGE
+  grafana-97fb6966d-8xh9v                                           1/1     Running     0          152m
+  istio-citadel-78b76f89f-6sk5h                                     1/1     Running     0          152m
+  istio-cleanup-secrets-cd4a148f37dc386986d6a6d899778849-cvrr8      0/1     Completed   0          152m
+  istio-egressgateway-76c5c7688f-fnxsj                              1/1     Running     0          152m
+  istio-galley-55b695c6f4-9qnwp                                     1/1     Running     0          152m
+  istio-grafana-post-install-cd4a148f37dc386986d6a6d89977884mnrxc   0/1     Completed   0          152m
+  istio-ingressgateway-78b65f69df-48wgs                             1/1     Running     0          152m
+  istio-pilot-795974454b-dv8vj                                      2/2     Running     0          152m
+  istio-policy-5465646f96-6krgl                                     2/2     Running     0          152m
+  istio-security-post-install-cd4a148f37dc386986d6a6d8997788rzcd8   0/1     Completed   0          152m
+  istio-sidecar-injector-55cbd4f845-25pcj                           1/1     Running     0          152m
+  istio-telemetry-7c94c879f5-94w6m                                  2/2     Running     0          152m
+  istio-tracing-595796cf54-grp6d                                    1/1     Running     0          152m
+  kiali-55fcfc86cc-rnljp                                            1/1     Running     0          152m
+  prometheus-5679cb4dcd-cr9d5                                       1/1     Running     0          152m
 
   ```    
 
@@ -313,4 +317,4 @@ _**Note:** Perform below steps as `root` user_
 The demos of the simple usage of Istio with Kubernetes can be found at
 * [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress/)
 
-Istio Ingress demo has been verified on s390x with Kubernetes v1.11.10 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.
+Istio Ingress demo has been verified on s390x with Kubernetes v1.12+ version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.
