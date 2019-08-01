@@ -1,9 +1,13 @@
 
 # Building libc6-compat
 
-The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.22 on Linux on IBM Z for the following distributions:
+Below version of [libc6-compat (musl-libc)](http://www.musl-libc.org/) is available in respective distributions at the time of creation of these build instructions:
+* Ubuntu 18.04 has `1.1.19`
+* Ubuntu 19.04 has `1.1.21`
 
-* RHEL (7.4, 7.5, 7.6, 8.0)
+The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.23 on Linux on IBM Z for the following distributions:
+
+* RHEL (7.5, 7.6, 8.0)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -14,16 +18,16 @@ _**General Notes:**_
 
 ## Step 1: Install the Dependencies
 
-* RHEL (7.4, 7.5, 7.6, 8.0)
+* RHEL (7.5, 7.6, 8.0)
 
         sudo yum install -y gcc gcc-c++ make wget tar      
 
 * SLES (12 SP4, 15)
 
-        sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel 
+        sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel
 
 * Ubuntu (16.04, 18.04, 19.04)
-    
+
         sudo apt-get update
         sudo apt-get install -y gcc g++ tar wget make cmake bzip2 zlib1g-dev g++-multilib
 
@@ -31,28 +35,30 @@ _**General Notes:**_
 ## Step 2: Build and install libc6-compat
 * Download source code
   ```
-  cd /<source_root>/
-  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.1.22.tar.gz
-  tar -xvf musl-1.1.22.tar.gz
+  export SOURCE_ROOT=/<source_root>
+  cd $SOURCE_ROOT
+  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.1.23.tar.gz
+  tar -xzf musl-1.1.23.tar.gz
   ```
 
 * Build and Install libc6-compat
   ```
-  cd /<source_root>/musl-1.1.22
-  ./configure 
-  make 
+  cd $SOURCE_ROOT/musl-1.1.23
+  ./configure
+  make
   sudo make install
   ```
-		
+
 _**Note:** By default, configure installs to a prefix of "/usr/local/musl". This differs from the behavior of most configure scripts, and is chosen specifically to avoid clashing with libraries already present on the system. DO NOT set the prefix to "/usr", "/usr/local", or "/" unless you're upgrading libc on an existing musl-based system. Doing so will break your existing system when you run "make install" and it may be difficult to recover._
 
 
 ## Step 3: Verify libc6-compat (Optional)
 
-      
+
 * After installing, you should be able to use musl via the musl-gcc wrapper. For example:
 
-```cat > hello.c <<EOF
+```
+cat > hello.c <<EOF
 #include <stdio.h>
 int main()
 {
@@ -71,8 +77,8 @@ CC=musl-gcc ./configure ...
  * You will probably also want to use --prefix when building libraries to
 ensure that they are installed under the musl prefix and not in the
 main host system library directories.
-	
-#### References: 
+
+#### References:
  * https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat
  * http://www.musl-libc.org/
  * http://git.musl-libc.org/cgit/musl/tree/INSTALL#n161
