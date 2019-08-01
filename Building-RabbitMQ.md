@@ -6,8 +6,8 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 18.04 has `3.6.10-1`
 * Ubuntu 19.04 has `3.7.8-4`
 
-The instructions provided below specify the steps to build RabbitMQ version 3.7.15 on Linux on IBM Z for the following distributions:
-*	RHEL (6.10, 7.4, 7.5, 7.6)  
+The instructions provided below specify the steps to build RabbitMQ version 3.7.16 on Linux on IBM Z for the following distributions:
+*	RHEL (6.10, 7.5, 7.6)
 *	SLES (12 SP4, 15)  
 *	Ubuntu (16.04, 18.04, 19.04) 
 
@@ -24,7 +24,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
     
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.7.15/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.7.16/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh 
@@ -38,14 +38,14 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10, 7.5, 7.6)
   ```
   sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit xz xz-devel git wget tar make curl
   ```
 
 * SLES (12 SP4, 15)
   ```
-  sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python-devel python-xml
+  sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python-devel python-xml xz
   ```
 
 * Ubuntu (16.04, 18.04, 19.04)
@@ -71,7 +71,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 #### 1.3) Set environment variables 
 
   ```bash
-  export PATH=$PATH:$ERL_TOP/bin 
+  export PATH=$PATH:$ERL_TOP/bin
   sudo localedef -c -f UTF-8 -i en_US en_US.UTF-8
   export LC_ALL=en_US.UTF-8
   ```
@@ -83,7 +83,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   git clone git://github.com/elixir-lang/elixir
   cd elixir && git checkout v1.6.6
   make
-  sudo make install
+  sudo env PATH=$PATH make install
   export PATH=/usr/local/bin:$PATH
   elixir --version
   ```
@@ -91,17 +91,17 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   ```bash
   cd $SOURCE_ROOT
   git clone git://github.com/hexpm/hex.git
-  cd hex &&  git checkout v0.19.0
+  cd hex &&  git checkout v0.20.1
   mix install
   mix hex.info
   ```
 #### 1.6) Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.15/rabbitmq-server-3.7.15.tar.xz
-  tar -xf rabbitmq-server-3.7.15.tar.xz
-  cd rabbitmq-server-3.7.15
-  sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.19.0/hex-0.19.0/ebin/
+  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.7.16/rabbitmq-server-3.7.16.tar.xz
+  tar -xf rabbitmq-server-3.7.16.tar.xz
+  cd rabbitmq-server-3.7.16
+  sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.20.1/hex-0.20.1/ebin/
   make 
   sudo env PATH=$PATH make install   # For RHEL and SLES
   sudo make install                  # For Ubuntu only
@@ -111,8 +111,8 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
 #### 2.1) Running RabbitMQ from source(Optional)
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-3.7.15
-  sudo make run-broker 
+  cd ~/rabbitmq-server-3.7.16
+  sudo env PATH=$PATH make run-broker
   ```
 
 #### 2.2) Running RabbitMQ from script (Optional)
@@ -125,7 +125,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-3.7.15
+    cd $SOURCE_ROOT/rabbitmq-server-3.7.16
     sudo ln -s $PWD/plugins deps/rabbit/plugins
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server 
