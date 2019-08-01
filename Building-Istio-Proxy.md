@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.2.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4, 7.5, 7.6)    
+* RHEL (7.4, 7.5, 7.6, 8.0)    
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -71,6 +71,82 @@ export SOURCE_ROOT=/<source_root>/
       make
       sudo make install
       ```  
+* RHEL 8.0 
+    ```
+    sudo yum install -y diffutils hostname git tar zip gcc gcc-c++ unzip python2 libtool automake cmake curl wget xz gcc vim patch binutils-devel bzip2 make tcl gettext 
+    sudo ln -sf /usr/bin/python2 /usr/bin/python
+    ```
+    * Build GCC 7.3.0:  
+
+        * Download GCC tar
+        ```
+        cd $SOURCE_ROOT
+        mkdir gcc
+        cd gcc
+        wget https://ftpmirror.gnu.org/gcc/gcc-7.3.0/gcc-7.3.0.tar.xz
+        tar -xf gcc-7.3.0.tar.xz
+        cd gcc-7.3.0
+        ```
+        * Create a patch file `patch_gcc.diff` with the following contents:
+        ```diff
+        --- ./libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc.oldfile  2019-07-25 12:50:36.176328501 +0000
+        +++ ./libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc  2019-07-26 05:27:27.645650678 +0000
+        @@ -154,7 +154,6 @@
+         # include <sys/procfs.h>
+         #endif
+         #include <sys/user.h>
+        -#include <sys/ustat.h>
+         #include <linux/cyclades.h>
+         #include <linux/if_eql.h>
+         #include <linux/if_plip.h>
+        @@ -247,7 +246,19 @@
+         #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
+
+         #if SANITIZER_LINUX && !SANITIZER_ANDROID
+        -  unsigned struct_ustat_sz = sizeof(struct ustat);
+        +  // Use pre-computed size of struct ustat to avoid <sys/ustat.h> which
+        +  // has been removed from glibc 2.28.
+        +#if defined(__aarch64__) || defined(__s390x__) || defined (__mips64) \
+        +  || defined(__powerpc64__) || defined(__arch64__) || defined(__sparcv9) \
+        +  || defined(__x86_64__)
+        +#define SIZEOF_STRUCT_USTAT 32
+        +#elif defined(__arm__) || defined(__i386__) || defined(__mips__) \
+        +  || defined(__powerpc__) || defined(__s390__)
+        +#define SIZEOF_STRUCT_USTAT 20
+        +#else
+        +#error Unknown size of struct ustat
+        +#endif
+        +  unsigned struct_ustat_sz = SIZEOF_STRUCT_USTAT;
+           unsigned struct_rlimit64_sz = sizeof(struct rlimit64);
+           unsigned struct_statvfs64_sz = sizeof(struct statvfs64);
+         #endif // SANITIZER_LINUX && !SANITIZER_ANDROID
+
+        ```
+        * Apply patch using command mention below:
+        ```
+        patch "$SOURCE_ROOT/gcc/gcc-7.3.0/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc" patch_gcc.diff
+        ```  
+        * Build GCC
+        ```  
+        cd gcc-7.3.0     
+        ./contrib/download_prerequisites
+        mkdir objdir
+        cd objdir
+        ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
+             --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
+             --enable-threads=posix --with-system-zlib --disable-multilib
+        make -j 8
+        sudo make install
+        sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+        sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
+        sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
+        export PATH=/opt/gcc/bin:"$PATH"
+        export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
+        export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
+        export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
+        sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
+        ```	
+
 
 * SLES 12 SP4
     ```
@@ -743,3 +819,4 @@ _**Note:** Test case ( `//test/integration:mixer_fault_test` ) is failing on bot
 
 ## References:
    https://github.com/istio/proxy 
+
