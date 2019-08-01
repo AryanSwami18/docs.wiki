@@ -1,17 +1,17 @@
 # Building Protobuf
 
-Below versions of Protobuf are available in respective distributions at the time of creation of these build instructions:
+Below versions of [Protobuf](https://developers.google.com/protocol-buffers/) are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (7.4, 7.5, 7.6) has `2.5.0`
+*   RHEL (7.5, 7.6) has `2.5.0`
 *   SLES 12 SP4 has `2.6.1`
 *   SLES 15 has `3.5.0`
 *   Ubuntu 16.04 has `2.6.1`
 *   Ubuntu 18.04 has `3.0.0`
 *   Ubuntu 19.04 has `3.6.1`
 
-The instructions provided below specify the steps to build Google Protobuf v3.8.0 on Linux on IBM Z for
+The instructions provided below specify the steps to build Google Protobuf v3.9.0 on Linux on IBM Z for
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10, 7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -26,14 +26,14 @@ _**General notes:**_
 If you want to build Protobuf using manual steps, go to STEP 2.
 
 Use the following commands to build Protobuf using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Protobuf). Please make sure you have wget installed.
-    
+
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.8.0/build_protobuf.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.9.0/build_protobuf.sh
 
 # Build Protobuf
 bash build_protobuf.sh   [Provide -t option for executing build with tests]
-```	
-	
+```
+
 If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 #### Step 2: Install the build dependencies
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make tar wget zlib-devel
     ```
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6)
     ```shell
     sudo yum install -y autoconf automake gcc-c++ git gzip libtool make
     ```
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
     ```shell
     sudo apt-get update  
     sudo apt-get install -y autoconf automake g++-4.8 git gzip libtool make
-    
+
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 10
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 10
     ```
@@ -91,13 +91,13 @@ export SOURCE_ROOT=/<source_root>/
     export PATH=/usr/local/bin:$PATH
     ```
 
-#### Step 3: Build and install 
+#### Step 3: Build and install
 
 ```shell
 cd $SOURCE_ROOT
 git clone https://github.com/protocolbuffers/protobuf.git
 cd protobuf
-git checkout v3.8.0
+git checkout v3.9.0
 git submodule update --init --recursive
 ./autogen.sh
 ./configure
@@ -106,19 +106,19 @@ sudo make install
 sudo ldconfig
 ```
 
-#### Step 4: Run tests 
+#### Step 4: Run tests
 
 ```shell
-cd $SOURCE_ROOT/protobuf-3.8.0
+cd $SOURCE_ROOT/protobuf
 make check
 ```
 
 #### Step 5: Verify installation
 ```
 > protoc --version
-> libprotoc 3.8.0
+> libprotoc 3.9.0
 ```
-  
+
 ## References:
 [https://developers.google.com/protocol-buffers/](https://developers.google.com/protocol-buffers/)    
-[https://github.com/protocolbuffers/protobuf/blob/v3.8.0/src/README.md](https://github.com/protocolbuffers/protobuf/blob/v3.8.0/src/README.md)
+[https://github.com/protocolbuffers/protobuf/blob/v3.9.0/src/README.md](https://github.com/protocolbuffers/protobuf/blob/v3.9.0/src/README.md)
