@@ -3,7 +3,6 @@
 Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 6.10 has `3.6.2`
-* RHEL 7.4 has `3.6.2`
 * RHEL 7.5 has `3.6.2`
 * RHEL 7.6 has `3.6.2`
 * Ubuntu 16.04 has `3.8.5`
@@ -11,14 +10,14 @@ Below versions of Puppet are available in respective distributions at the time o
  
 
 The instructions provided below specify the steps to build Puppet 5.5.2 on Linux on IBM Z for the following distributions
-* RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+* RHEL (6.10, 7.5, 7.6, 8.0)
+* SLES (12 SP4, 15, 15 SP1)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
  * _When following the steps below please use a standard permission user unless otherwise specified._
 
- * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+ * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Build using script
 
@@ -37,12 +36,18 @@ If the build completes successfully for master installation, go to STEP 2.8 and 
 ## Step 2: Puppet Master Installation
 
 #### 2.1) Install following dependencies  
-  * RHEL (6.10, 7.4, 7.5, 7.6)
+  * RHEL (6.10, 7.5, 7.6, 8.0)
 	```
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	```
+  * RHEL 8.0
+	```
+    sudo yum update -y
+	sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname procps-ng diffutils glibc-langpack-en
+    ```
+                  
 	
-  * SLES (12 SP4, 15)
+  * SLES (12 SP4, 15, 15 SP1)
     ````
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
@@ -71,7 +76,7 @@ If the build completes successfully for master installation, go to STEP 2.8 and 
 	
 
 #### 2.2) Download and install Ruby
-  * RHEL (6.10, 7.4, 7.5, 7.6)
+  * RHEL (6.10, 7.5, 7.6, 8.0)
     ````bash
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -80,7 +85,7 @@ If the build completes successfully for master installation, go to STEP 2.8 and 
     ./configure && make && sudo -E make install
     ````
 
-  * SLES (12 SP4, 15)
+  * SLES (12 SP4, 15, 15 SP1)
     ````bash
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -101,7 +106,7 @@ If the build completes successfully for master installation, go to STEP 2.8 and 
 
 #### 2.3) Install bundler
 
- * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
+ * RHEL (6.10, 7.5, 7.6, 8.0), SLES (12 SP4, 15, 15 SP1) and Ubuntu (18.04)
     ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -114,7 +119,7 @@ If the build completes successfully for master installation, go to STEP 2.8 and 
     ````
 	
 #### 2.4) Install Puppet
-* RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
+* RHEL (6.10, 7.5, 7.6, 8.0), SLES (12 SP4, 15, 15 SP1) and Ubuntu (18.04)
 ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install puppet -v 5.5.2
@@ -179,12 +184,17 @@ The output gives the directory. If such directory does not exist, create one.
 ## Step 3: Puppet Agent Installation
 #### 3.1) Install following dependencies
   
-  * RHEL (6.10, 7.4, 7.5, 7.6) 
+  * RHEL (6.10, 7.5, 7.6) 
     ````
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	````
+  * RHEL 8.0
+	```
+    sudo yum update -y
+	sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname procps-ng diffutils glibc-langpack-en
+    ```
 	
-  * SLES (12 SP4, 15)  
+  * SLES (12 SP4, 15, 15 SP1)  
     ````
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
@@ -212,7 +222,7 @@ The output gives the directory. If such directory does not exist, create one.
 	````	
 
 #### 3.2) Download and install Ruby
-  * RHEL (6.10, 7.4, 7.5, 7.6)
+  * RHEL (6.10, 7.5, 7.6, 8.0)
     ````bash
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -221,7 +231,7 @@ The output gives the directory. If such directory does not exist, create one.
     ./configure && make && sudo -E make install
     ````
 
-  * SLES (12 SP4, 15)
+  * SLES (12 SP4, 15, 15 SP1)
     ````bash
     cd /<source_root>/
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -241,7 +251,7 @@ The output gives the directory. If such directory does not exist, create one.
     ````
 
 #### 3.3) Install bundler
- * RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
+ * RHEL (6.10, 7.5, 7.6, 8.0), SLES (12 SP4, 15, 15 SP1) and Ubuntu (18.04)
     ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -254,7 +264,7 @@ The output gives the directory. If such directory does not exist, create one.
     ````
 
 #### 3.4) Install Puppet
-* RHEL (6.10, 7.4, 7.5, 7.6), SLES (12 SP4, 15) and Ubuntu (18.04)
+* RHEL (6.10, 7.5, 7.6 8.0), SLES (12 SP4, 15, 15 SP1) and Ubuntu (18.04)
 ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install puppet -v 5.5.2
@@ -352,7 +362,7 @@ Few testcases need to be executed as root user and others as puppet user.
   
 _* Unit testcases, except ssl, face, indirector, network related testcases, should be executed as root user._  
 _* The integration testcases for provider and type should be executed as root user._   
-_* On SLES 15, the unit and integration tests for provider and type are failing. This is a known issue, for more information refer [this](https://tickets.puppetlabs.com/browse/FACT-1862)._  
+_* On SLES 15,15 SP1, the unit and integration tests for provider and type are failing. This is a known issue, for more information refer [this](https://tickets.puppetlabs.com/browse/FACT-1862)._  
 _* **_Note:_** Run the  below commands as root user.You can switch to root user by running **exit**, if you are currently switched to puppet user._    
 
 * Create a shell script   
@@ -395,7 +405,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 	export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
     ```
-    * RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP4, 15)
+    * RHEL (6.10, 7.5, 7.6, 8.0) and SLES (12 SP4, 15, 15 SP1)
     ```
     export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
@@ -405,7 +415,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 	
 _* ssl, face, indirector, network related  unit testcases should be executed as puppet user._  
 _* The integration testcases except provider and type related testcases should be executed as puppet user._   
-_* On SLES 15, the unit and integration tests for provider and type are failing. This is a known issue, for more information refer [this](https://tickets.puppetlabs.com/browse/FACT-1862)._  
+_* On SLES 15,15 SP1, the unit and integration tests for provider and type are failing. This is a known issue, for more information refer [this](https://tickets.puppetlabs.com/browse/FACT-1862)._  
 _* data_binding_spec.rb file is not executed as it does not involve any testcases to be invoked directly._   
     
 * Create a shell script  
