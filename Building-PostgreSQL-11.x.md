@@ -3,16 +3,18 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 6.10 has `8.4.20`
-* RHEL (7.4, 7.5, 7.6) has `9.2.24`
+* RHEL (7.5, 7.6) has `9.2.24`
+* RHEL 8.0 has `10.5`
 * SLES 12 SP4 has `10.9`
 * SLES 15 has `10.6`
+* SLES 15 SP1 has `10.6`
 * Ubuntu 16.04 has `9.5.17`
 * Ubuntu 18.04 has `10.9`
 * Ubuntu 19.04 has `11.4`
 
 The instructions provided below specify the steps to build PostgreSQL version 11.4 on Linux on IBM Z for
-* RHEL(6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+* RHEL(6.10, 7.5, 7.6, 8.0)
+* SLES (12 SP4, 15, 15 SP1)
 * Ubuntu (16.04, 18.04)
 
 
@@ -41,14 +43,20 @@ If the build completes successfully, follow the notes at the end of the script a
   export SOURCE_ROOT=/<source_root>/
   ```  
   
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10, 7.5, 7.6)
   ```
   sudo yum install -y git wget build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex 
   ```
 
-* SLES (12 SP4, 15)
+* RHEL 8.0
   ```
-  sudo zypper install -y git gcc gcc-c++ make readline-devel  zlib-devel bison flex awk
+  sudo yum update -y
+  sudo yum install -y git wget gcc gcc-c++ make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng
+  ```
+
+* SLES (12 SP4, 15, 15 SP1)
+  ```
+  sudo zypper install -y git gcc gcc-c++ make readline-devel  zlib-devel bison flex gawk
   ```
 
 * Ubuntu (16.04, 18.04)
