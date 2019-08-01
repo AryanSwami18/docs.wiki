@@ -3,16 +3,16 @@
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `0.20.5`
-*    Ubuntu 18.04 has `0.27.1`
+*    Ubuntu (18.04, 19.04) has `0.27.1`
 
 The instructions provided below specify the steps to build cAdvisor version 0.33.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 8.0)
 * SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 * _It is recommended to use cadvisor >= 0.23.9 on Kernel version >= 4.4 for SLES & Ubuntu, Kernel version >= 3.10.0-366 for RHEL in order to avoid inconsistent fs usage data from device thin pool.  Click [here](https://github.com/google/cadvisor/issues/1409) for details._
 
 ### Step 1: Build using script
@@ -34,9 +34,14 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 
 	export SOURCE_ROOT=/<source_root>/
 	
-  * RHEL (7.4, 7.5, 7.6) 
+  * RHEL (7.5, 7.6) 
     ```sh
     sudo yum install -y curl git libseccomp-devel golang
+    ```
+    
+  * RHEL (8.0) 
+    ```sh
+    sudo yum install -y curl git golang libseccomp.s390x 
     ```
 
   * SLES (12 SP4, 15)
@@ -53,7 +58,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 	  ```
 	  _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory. 
     
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (16.04, 18.04, 19.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y curl git golang-1.10 libseccomp-dev
