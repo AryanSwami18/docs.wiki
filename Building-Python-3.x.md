@@ -3,12 +3,13 @@
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * SLES 12 SP4 has `3.4.6`
 * SLES 15 has `3.6.5`
+* SLES 15 SP1 has `3.6.8`
 * Ubuntu 16.04 has `3.5.1`
 * Ubuntu 18.04, 19.04 has `3.7.3`
 
 The instructions provided below specify the steps to build Python version 3.7.3 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+* RHEL (6.10, 7.5, 7.6, 8.0)
+* SLES (12 SP4, 15, 15 SP1)
 * Ubuntu (16.04)
 
 _**General Notes:**_  
@@ -79,19 +80,27 @@ export SOURCE_ROOT=/<source_root>/
         export LD_LIBRARY_PATH=/usr/local/lib/
         ```
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6)
     ```bash
-    sudo yum install bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libuuid-devel make ncurses-devel openssl-devel readline-devel sqlite-devel tar tk-devel wget xz xz-devel zlib-devel
+    sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libuuid-devel make ncurses-devel openssl-devel readline-devel sqlite-devel tar tk-devel wget xz xz-devel zlib-devel
     ```
+*   RHEL 8.0
+    ```bash
+    sudo yum update -y 
+	sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb libffi-devel libuuid make ncurses openssl readline sqlite tar tk wget xz xz zlib-devel glibc-langpack-en
+		
+			
+    ```
+
 
 *   SLES 12 SP4
     ```bash
     sudo zypper install gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
     ```
 
-*   SLES 15
+*   SLES (15, 15 SP1)
     ```bash
-    sudo zypper install gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
+    sudo zypper install gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel gzip
     ```
 
 *   Ubuntu (16.04)
