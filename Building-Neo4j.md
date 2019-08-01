@@ -17,9 +17,9 @@ Neo4j binaries are available and can be downloaded from [here](https://neo4j.com
      ```
    * With AdoptOpenJDK 11
 
-      * Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux). 
+      * Download and install AdoptOpenJDK 11 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux). 
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
 
    * With IBM SDK    
      ```shell
