@@ -1,14 +1,14 @@
 ## Building Magento
 
-The instructions provided below specify the steps to build Magento 2.3.1 on on Linux on IBM Z for following distributions:
-*    RHEL (6.10, 7.4, 7.5, 7.6)
+The instructions provided below specify the steps to build Magento 2.3.2 on on Linux on IBM Z for following distributions:
+*    RHEL (6.10, 7.5, 7.6)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_  
-* _The solution has been built utilizing MySQL as the database layer without any storage or cache storage extensions._  
-* _When following the steps below please use a standard permission user unless otherwise specified._  
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
+*   _The solution has been built utilizing MySQL as the database layer without any storage or cache storage extensions._  
+*   _When following the steps below please use a standard permission user unless otherwise specified._  
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
  
 
 ## Step 1: Install dependencies
@@ -16,7 +16,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (6.10, 7.4, 7.5, 7.6)
+*   RHEL (6.10, 7.5, 7.6)
     ```shell
     sudo yum install -y curl freetype-devel gcc gcc-c++ git gzip httpd httpd-devel libcurl-devel libicu-devel libjpeg-turbo-devel libpng-devel libxml2-devel libxslt-devel lsof pkgconfig openssl-devel sed tar unzip wget zlib-devel
     ```
@@ -26,12 +26,12 @@ export SOURCE_ROOT=/<source_root>/
     
 *   SLES 12 SP4
     ```shell
-    sudo zypper install -y apache2 curl git gzip libopenssl-1_0_0-devel lsof mariadb php72 php72-tokenizer php72-xmlwriter php72-bcmath php72-ctype php72-curl php72-dom php72-gd php72-iconv php72-intl php72-mbstring php72-mysql php72-openssl php72-phar php72-soap php72-xsl php72-zip php72-zlib sed tar unzip
+    sudo zypper install -y apache2 curl git gzip libopenssl-1_0_0-devel lsof mariadb php72 php72-bcmath php72-ctype php72-curl php72-dom php72-gd php72-iconv php72-intl php72-mbstring php72-mysql php72-openssl php72-phar php72-soap php72-xsl php72-zip php72-zlib sed tar unzip
     ```
 
 *   SLES 15
     ```shell
-    sudo zypper install -y apache2 curl git gzip libopenssl-1_1-devel lsof mariadb php7 php7-xmlwriter php7-tokenizer php7-bcmath php7-ctype php7-curl php7-dom php7-gd php7-iconv php7-intl php7-mbstring php7-mysql php7-openssl php7-phar php7-soap php7-xsl php7-zip php7-zlib sed tar unzip
+    sudo zypper install -y apache2 curl git gzip libopenssl-1_1-devel lsof mariadb php7 php7-bcmath php7-ctype php7-curl php7-dom php7-gd php7-iconv php7-intl php7-mbstring php7-mysql php7-openssl php7-phar php7-soap php7-xsl php7-zip php7-zlib sed tar unzip
     ```
 
 *   Ubuntu 16.04  
@@ -94,7 +94,7 @@ export SOURCE_ROOT=/<source_root>/
         +</Directory>
         ```
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6)
 
     *   Append config to `/etc/httpd/conf/httpd.conf`.
         ```diff
@@ -172,6 +172,9 @@ export SOURCE_ROOT=/<source_root>/
         sudo a2enmod rewrite
         sudo a2enmod php7.2
         ```
+ _**Notes:**_
+*   For more information regarding Apache configurations, please visit their Apache [documentation](https://devdocs.magento.com/guides/v2.3/install-gde/prereq/apache.html).
+
 
 ## Step 3: Configure the Magento database instance
 
@@ -192,9 +195,11 @@ cd /var/www/html     # For RHEL and Ubuntu
 cd /srv/www/htdocs   # For SLES
 git clone https://github.com/magento/magento2.git
 cd magento2
-git checkout 2.3.1
+git checkout 2.3.2
 composer install
 ```
+ _**Notes:**_
+*   For more information regarding Magento ownership and permissions, please visit their overview [guide](https://devdocs.magento.com/guides/v2.3/install-gde/prereq/file-sys-perms-over.html).
 	 
 ## Step 5: Install Magento CE
 
@@ -202,7 +207,6 @@ To install Magento CE, access the Setup Wizard at `http://<HOST_IP>/magento2/set
 [here](https://devdocs.magento.com/guides/v2.3/install-gde/install/web/install-web.html).
     
  _**Notes:**_
-  
 *   If this Magento installation is for testing purposes, then it is recommended that you also install the sample data.  
     Refer [here](https://devdocs.magento.com/guides/v2.3/install-gde/install/web/install-web-sample-data.html) for more information regarding Magento sample data.
   
