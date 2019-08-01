@@ -2,19 +2,20 @@
 
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
-* SLES 15 has `1.8.8-1.15`
-* Ubuntu 16.04 has `1.6.3`
-* Ubuntu 18.04 has `1.8.8`
-* Ubuntu 19.04 has `1.8.19`
+*   SLES 12 SP4 has `1.6.11`
+*   SLES 15 has `1.8.17`
+*   Ubuntu 16.04 has `1.6.3`
+*   Ubuntu 18.04 has `1.8.8`
+*   Ubuntu 19.04 has `1.8.19`
 
-The instructions provided below specify the steps to build HAProxy version 1.9.8 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+The instructions provided below specify the steps to build HAProxy version 2.0.2 on Linux on IBM Z for following distributions:
+*   RHEL (7.5, 7.6)
+*   SLES (12 SP4, 15)
+*   Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
-* _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+*   _When following the steps below please use a standard permission user unless otherwise specified._
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Building and Installing HAProxy
 
@@ -25,63 +26,64 @@ If you want to build haproxy using manual steps, go to STEP 1.2)
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/1.9.8/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.0.2/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh 
 ```
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2) to follow manual build steps.
 
+
 #### 1.2) Install the build dependencies
-  ```bash
-  export SOURCE_ROOT=/<source_root>/
-  ```
-* RHEL (6.10, 7.4, 7.5, 7.6)
-  ```bash
-  sudo yum install wget tar make gcc unzip curl
-  ```
+```bash
+export SOURCE_ROOT=/<source_root>/
+```
 
-* SLES (12 SP4, 15)
-  ```bash
-  sudo zypper install -y tar make gcc curl wget unzip awk gzip
-  ```
+*   RHEL (7.5, 7.6)
+    ```bash
+    sudo yum install -y gcc gzip make tar wget
+    ```
 
-* Ubuntu (16.04, 18.04, 19.04)
-  ```bash
-  sudo apt-get update
-  sudo apt-get install wget tar make gcc curl
-  ```
+*   SLES (12 SP4, 15)
+    ```bash
+    sudo zypper install -y gcc gzip make tar wget
+    ```
+
+*   Ubuntu (16.04, 18.04, 19.04)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install gcc gzip make tar wget
+    ```
   
-#### 1.3) Download and unpack the required HAProxy source package
+#### 1.3) Download HAProxy source package
+
 ```bash
 cd $SOURCE_ROOT
-wget http://www.haproxy.org/download/1.9/src/haproxy-1.9.8.tar.gz
-tar xzvf haproxy-1.9.8.tar.gz
-cd haproxy-1.9.8
+wget http://www.haproxy.org/download/2.0/src/haproxy-2.0.2.tar.gz
+tar xzvf haproxy-2.0.2.tar.gz
+cd haproxy-2.0.2
 ```
 
-#### 1.4) Build and install HAProxy 
+#### 1.4) Build and Install HAProxy
+
 ```bash
-make TARGET=linux26
+make TARGET=linux-glibc
 sudo make install
 ```
+_**Note:** For more advanced build options, please visit the installation [documention](https://github.com/haproxy/haproxy/blob/v2.0.0/INSTALL) for HAProxy._
 
-* Add haproxy to /usr/bin
-   ```bash
-   sudo cp haproxy /usr/bin/
-   ``` 	
-
-_**Note:** HAProxy will be installed in `/usr/local/sbin`. Depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
-
-_**Note:** Use TARGET linux2628 for Linux 2.6.28, 3.x, and above (enables splice and tproxy)_ 
+```
+> haproxy -v
+> HA-Proxy version 2.0.2 2019/07/16 - https://haproxy.org/
+```
 
 ## Step 2: Testing - Simple Round-Robin Load Balancing Test
 
-_Adapted from [Servers for Hackers](https://serversforhackers.com/load-balancing-with-haproxy)_
+_Adapted from [Servers for Hackers](https://serversforhackers.com/load-balancing-with-haproxy)._
 
 #### 2.1) Prepare a simple set of servers serving the same webpage
 
-For example, this simple `node.js` script will serve a small text page, including the serving address and port, on the machine's ports 9000-9002:
+For example, this simple `server.js` script will serve a small text page, including the serving address and port, on the machine's ports 9000-9002:
 ```js
 var http = require('http');
 
@@ -101,32 +103,9 @@ serve('0.0.0.0', 9000);
 serve('0.0.0.0', 9001);
 serve('0.0.0.0', 9002);
 ```
+_**Note:** For RHEL, download Node.js v8.16.0 from [here](https://nodejs.org/dist/latest-v8.x/). For SLES and Ubuntu, you may install Node.js in their own respective repo._  
 
-_**Note:** For RHEL and SLES, download Node.js v8.16.0 from [here](https://nodejs.org/dist/latest-v8.x/) for Ubuntu run `sudo apt-get install nodejs` to install Node.js._
-
-_**Note:** For RHEL6.10, Node.js requires GCC 4.8 or newer. So it is necessary to build and install a newer GCC._
-	
-* Install GCC 4.8.2 (For RHEL 6.10)
- ```bash 
- cd $SOURCE_ROOT
- sudo yum install -y subversion gcc-c++ binutils-devel bzip2
- wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
- tar xvf gcc-4.8.2.tar.bz2
- cd gcc-4.8.2
- ./contrib/download_prerequisites
- mkdir $SOURCE_ROOT/gccbuild
- cd $SOURCE_ROOT/gccbuild
- ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-multilib
- make all
- sudo make install
- export PATH=/opt/gcc/bin:$PATH
- export LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib:$LD_LIBRARY_PATH
- sudo mv /usr/bin/gcc /usr/bin/gcc.bkup
- sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
- gcc --version
- ```
-
-#### 2.2) Create a file `haproxy.config` to serve as the configuration file for the test in the  `/<source_root>/` directory
+#### 2.2) Create a config file `haproxy.cfg` to serve as the configuration file for this test
 
 This is a simple round-robin configuration using three servers:
 
@@ -159,21 +138,21 @@ listen admin
     bind *:8080
     stats enable
 ```
+_**Note:** This assumes that `server.js` from Step 2.1 is being run on the same machine, serving three almost-identical webpages on ports 9000-9002. If this is not the case, replace the server declarations for s1-s3 accordingly._
 
-_**Note:** This assumes that the node.js script from step 2.1 is being run on the same machine, serving three almost-identical webpages on ports 9000-9002. If this is not the case, replace the declarations for s1-s3 accordingly._
+#### 2.3) Run HAProxy and the Node server
 
-#### 2.3) Run HAProxy with the provided configuration
-
-```bash    
-cd $SOURCE_ROOT
-haproxy -f haproxy.config
+```bash
+haproxy -f haproxy.cfg
+```
+_**Note:** This will normally need to be done as root, or HAProxy will not have authority to access one or more ports, such as 80 and 8080._
+```
+node server.js
 ```
 
-_**Note:** This will normally need to be done as root, or HAProxy will not have authority to access one or more ports, such as 80 and 8080._
+#### 2.4) Navigate to the URL address of the server running HAProxy 
 
-#### 2.4) Navigate a web browser to the address of the server running HAProxy 
-
-The browser displays the webpage from the list of the servers in `haproxy.config`. If the browser is refreshed, it should cycle through the provided servers in a round-robin fashion. If the node.js script from step 2.1 was used, the serving port number should change visibly with these refreshes.
+The browser displays the webpage from the list of servers in `haproxy.cfg`. If the browser is refreshed, it should cycle through the provided servers `server.js` in a round-robin fashion.
 
 ## References:
-* [HAProxy.org](http://www.haproxy.org/)
+[HAProxy.org](http://www.haproxy.org/)
