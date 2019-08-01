@@ -1,7 +1,7 @@
 # Building MariaDB MaxScale
 
-The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.3.7 on Linux on IBM Z for following distributions:
-* RHEL (7.4, 7.5, 7.6)
+The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.3.9 on Linux on IBM Z for following distributions:
+* RHEL (7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -11,7 +11,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### 1. Install dependencies
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
    ```
    sudo yum install -y flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x patch python
    ```
@@ -43,7 +43,7 @@ _**General Notes:**_
      cd $SOURCE_ROOT
      git clone https://github.com/mariadb-corporation/MaxScale.git
      cd MaxScale
-     git checkout maxscale-2.3.7
+     git checkout maxscale-2.3.9
      export CFLAGS=-fsigned-char
      ```
 
@@ -191,23 +191,6 @@ _**General Notes:**_
       cd $SOURCE_ROOT/MaxScale
       patch --ignore-whitespace maxctrl/build.sh < patch_maxctrl_build.diff
       ```
-
- * Modify `$SOURCE_ROOT/MaxScale/CMakeLists.txt` with the following changes: _**(Only for Ubuntu 19.04)**_
-    ```diff
-    diff --git a/CMakeLists.txt b/CMakeLists.txt
-    index 9b664c8a0..03665474b 100644
-    --- a/CMakeLists.txt
-    +++ b/CMakeLists.txt
-    @@ -123,7 +123,7 @@ configure_file(${CMAKE_SOURCE_DIR}/etc/upstart/maxscale.conf.in ${CMAKE_BINARY_D
-     configure_file(${CMAKE_SOURCE_DIR}/test/maxscale_test.cnf ${CMAKE_BINARY_DIR}/maxscale.cnf @ONLY)
-     configure_file(${CMAKE_SOURCE_DIR}/test/maxscale_test_secondary.cnf ${CMAKE_BINARY_DIR}/maxscale_secondary.cnf @ONLY)
-
-    -set(FLAGS "-rdynamic -fno-omit-frame-pointer -Wall -Wno-unused-variable -Wno-unused-function -Werror -fPIC" CACHE STRING "Compilation flags")
-    +set(FLAGS "-rdynamic -fno-omit-frame-pointer -Wall -Wno-unused-variable -Wno-unused-function -Werror -Wno-format-truncation -fPIC" CACHE STRING "Compilation flags")
-     set(DEBUG_FLAGS "-ggdb -pthread -pipe -Wformat -fstack-protector --param=ssp-buffer-size=4" CACHE STRING "Debug compilation flags")
-
-     if(CMAKE_VERSION VERSION_GREATER 2.6)
-    ```
 
  * Build MariaDB MaxScale  
      _**Note:** Make sure `/usr/local/bin`  is in PATH._  
