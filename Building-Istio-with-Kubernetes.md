@@ -2,7 +2,7 @@
 
 Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The instructions provided below specify the steps to integrate Istio(v1.2.2) with Kubernetes on Linux on IBM Z for following distributions:
 
-*    RHEL (7.4, 7.5, 7.6)
+*    RHEL (7.4, 7.5, 7.6, 8.0)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
 
