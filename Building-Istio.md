@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.2.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4, 7.5, 7.6)  
+* RHEL (7.4, 7.5, 7.6, 8.0)  
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -33,7 +33,7 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
 * Istio Proxy - v1.2.2 (RHEL, SLES, Ubuntu)      
   Instructions for building Istio Proxy are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) 
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.4, 7.5, 7.6, 8.0)
   ```
   sudo yum install -y wget tar make zip unzip git vim binutils-devel bzip2 which automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel mercurial
   ```
