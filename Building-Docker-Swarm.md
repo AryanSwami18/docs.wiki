@@ -1,6 +1,6 @@
 # Building Docker Swarm
 The instructions provided below specify the steps to build Docker Swarm 1.2.9 on Linux on IBM Z for the following distributions:
-*    RHEL (7.4, 7.5, 7.6)
+*    RHEL (7.5, 7.6, 8.0)
 *    SLES (12 SP4, 15)
 *    Ubuntu (16.04, 18.04, 19.04)
 
@@ -13,7 +13,7 @@ _**General Notes:**_
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 8.0)
 
    ```shell
     sudo yum install git tar wget
@@ -47,7 +47,7 @@ _**General Notes:**_
        ```shell
         sudo apt-get install golang-1.10
        ```
-  * git
+  * git (For RHEL-7.5, 7.6)
 
      1. Check the version of existing git executable.
        
