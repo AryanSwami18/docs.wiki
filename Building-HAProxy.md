@@ -3,7 +3,7 @@
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
 *   SLES 12 SP4 has `1.6.11`
-*   SLES 15 has `1.8.17`
+*   SLES 15 has `1.8.8`
 *   Ubuntu 16.04 has `1.6.3`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 19.04 has `1.8.19`
@@ -147,7 +147,8 @@ haproxy -f haproxy.cfg
 ```
 _**Note:** This will normally need to be done as root, or HAProxy will not have authority to access one or more ports, such as 80 and 8080._
 ```
-node server.js
+node server.js   (For RHEL/SLES) 
+nodejs server.js (For Ubuntu)
 ```
 
 #### 2.4) Navigate to the URL address of the server running HAProxy 
