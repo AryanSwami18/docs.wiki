@@ -1,7 +1,7 @@
 # Building OpenResty 
 
 The instructions provided below specify the steps to build OpenResty 1.15.8.1 on Linux on IBM Z for the following distributions:
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10, 7.5, 7.6, 8.0)
 * SLES (12 SP4, 15) 
 * Ubuntu (16.04, 18.04, 19.04) 
 
@@ -20,7 +20,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 		
-  * RHEL (6.10, 7.4, 7.5, 7.6)
+  * RHEL (6.10, 7.5, 7.6, 8.0)
 
 	```
 	sudo yum install -y git tar wget make gcc gcc-c++ unix2dos hg cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel
@@ -162,7 +162,7 @@ sudo localedef -i en_US -f UTF-8 en_US.UTF-8
 ### Step 9: Run test cases 
   ```bash
   
-  export PERL5LIB=$SOURCE_ROOT/openresty-1.15.8.1 # For SLES 15 and Ubuntu 18.04, 19.04 only
+  export PERL5LIB=$SOURCE_ROOT/openresty-1.15.8.1 # For SLES 15, RHEL 8.0 and Ubuntu 18.04, 19.04 only
   cd $SOURCE_ROOT/openresty-1.15.8.1
   prove -r t
   ```
