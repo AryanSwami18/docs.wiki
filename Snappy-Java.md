@@ -2,7 +2,8 @@
 
 Below versions of Snappy-Java are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (6.10, 7.4, 7.5, 7.6) have `1.1.0`
+*    RHEL (6.10, 7.5, 7.6) have `1.1.0`
+*    RHEL 8.0 has `1.1.7`
 *    SLES 12 SP4 has `1.1.3-1.2`
 *    SLES 15 has `1.1.3-1.24`   
 *    Ubuntu 16.04 has `1.1.2.1-2`
@@ -15,7 +16,7 @@ If you are running a Java application on Linux on z Systems that already bundles
 
 The instructions provided below specify the steps to build Snappy Java 1.1.7 on Linux on IBM Z for following distributions:
 
- * RHEL (6.10, 7.4, 7.5, 7.6)
+ * RHEL (6.10, 7.5, 7.6)
  * SLES (12 SP4, 15) 
  * Ubuntu (16.04, 18.04)
 
@@ -29,7 +30,7 @@ _**General Notes:**_
 
 #### 1.1) Install the prerequisites:
 
-  * RHEL (6.10, 7.4, 7.5, 7.6)
+  * RHEL (6.10, 7.5, 7.6)
   ```
   sudo yum install -y  automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static git wget tar make patch curl java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x
   ```
