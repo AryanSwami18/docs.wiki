@@ -1,8 +1,8 @@
 # Building service-catalog
 
-The instructions provided below specify the steps to build [service-catalog client](https://github.com/kubernetes-incubator/service-catalog.git)  version 0.1.42 and deploy service catalog on k8s cluster on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [service-catalog client](https://github.com/kubernetes-incubator/service-catalog.git)  version 0.2.1 and deploy service catalog on k8s cluster on Linux on IBM Z for the following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -16,23 +16,23 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6)
     ```
-    sudo yum install -y git make
+    sudo yum install -y git make iptables-devel.s390x iptables-utils.s390x iptables.s390x
     ```
 
 *   SLES (12 SP4, 15)
     ```
-    sudo zypper install -y git make
+    sudo zypper install -y git make iptables curl device-mapper-devel
     ```
 
 *   Ubuntu (16.04, 18.04, 19.04)
     ```    
     sudo apt-get update
-    sudo apt-get install -y git make
+    sudo apt-get install -y git make iptables patch libdevmapper-dev
     ```
 
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).  
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).  
 
 *   Install Go -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
@@ -48,7 +48,7 @@ mkdir -p $GOPATH/src/github.com/kubernetes-incubator
 cd $GOPATH/src/github.com/kubernetes-incubator
 git clone https://github.com/kubernetes-incubator/service-catalog.git
 cd service-catalog
-git checkout v0.1.42
+git checkout v0.2.1
 ```
    
 *   Create patch `patch.diff` with the following content:
@@ -181,12 +181,12 @@ Use the catalog chart to deploy the service-catalog into your cluster.
         @@ -1,6 +1,6 @@
          # Default values for Service Catalog
          # service-catalog image to use
-        -image: quay.io/kubernetes-service-catalog/service-catalog:v0.1.42
-        +image: quay.io/kubernetes-service-catalog/service-catalog-s390x:v0.1.42
+        -image: quay.io/kubernetes-service-catalog/service-catalog:v0.2.1
+        +image: quay.io/kubernetes-service-catalog/service-catalog-s390x:v0.2.1
          # imagePullPolicy for the service-catalog; valid values are "IfNotPresent",
          # "Never", and "Always"
          imagePullPolicy: Always
-        @@ -76,7 +76,7 @@ apiserver:
+        @@ -77,7 +77,7 @@
                # etcd URL(s); override this if NOT using embedded etcd
                servers: http://localhost:2379
                # etcd image to use
@@ -196,6 +196,8 @@ Use the catalog chart to deploy the service-catalog into your cluster.
                # "Never", and "Always"
                imagePullPolicy: Always
         ```
+        
+        Apply patch using commands :
         ```
         cd $GOPATH/src/github.com/kubernetes-incubator/service-catalog
         git apply deploy.diff
