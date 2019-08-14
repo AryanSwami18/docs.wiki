@@ -2,15 +2,16 @@
 
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
-*   SLES 12 SP4 has `1.6.11`
+*   RHEL 8 has `1.8.15`
 *   SLES 15 has `1.8.8`
+*   SLES 15 SP1 has `1.8.17`
 *   Ubuntu 16.04 has `1.6.3`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 19.04 has `1.8.19`
 
-The instructions provided below specify the steps to build HAProxy version 2.0.2 on Linux on IBM Z for following distributions:
-*   RHEL (7.5, 7.6)
-*   SLES (12 SP4, 15)
+The instructions provided below specify the steps to build HAProxy version 2.0.3 on Linux on IBM Z for following distributions:
+*   RHEL (7.5, 7.6, 8.0)
+*   SLES (12 SP4, 15, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
@@ -26,7 +27,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2)
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.0.2/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.0.3/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh 
@@ -39,14 +40,14 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.5, 7.6)
+*   RHEL (7.5, 7.6, 8.0)
     ```bash
-    sudo yum install -y gcc gzip make tar wget
+    sudo yum install -y wget tar make gcc unzip curl
     ```
 
-*   SLES (12 SP4, 15)
+*   SLES (12 SP4, 15, 15 SP1)
     ```bash
-    sudo zypper install -y gcc gzip make tar wget
+    sudo zypper install -y curl unzip awk gcc gzip make tar wget
     ```
 
 *   Ubuntu (16.04, 18.04, 19.04)
@@ -59,9 +60,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget http://www.haproxy.org/download/2.0/src/haproxy-2.0.2.tar.gz
-tar xzvf haproxy-2.0.2.tar.gz
-cd haproxy-2.0.2
+wget http://www.haproxy.org/download/2.0/src/haproxy-2.0.3.tar.gz
+tar xzvf haproxy-2.0.3.tar.gz
+cd haproxy-2.0.3
 ```
 
 #### 1.4) Build and Install HAProxy
@@ -74,7 +75,7 @@ _**Note:** For more advanced build options, please visit the installation [docum
 
 ```
 > haproxy -v
-> HA-Proxy version 2.0.2 2019/07/16 - https://haproxy.org/
+> HA-Proxy version 2.0.3 2019/07/23 - https://haproxy.org/
 ```
 
 ## Step 2: Testing - Simple Round-Robin Load Balancing Test
