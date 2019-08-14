@@ -32,7 +32,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git gcc
     ```
 
-*   Install Go 1.11+  
+*   Install Go 1.12.7
    -- Instructions for installing Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
 #### Step 2: Build and install CFSSL
