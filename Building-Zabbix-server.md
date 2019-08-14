@@ -6,9 +6,9 @@ Below versions of Zabbix server are available in respective distributions at the
 *    Ubuntu 18.04 has `3.0.12`
 *    Ubuntu 19.04 has `4.0.4`
 
-The instructions provided below specify the steps to build Zabbix server version 4.2.2 on Linux on IBM Z for following distributions:
-*    RHEL (6.10, 7.4, 7.5, 7.6)
-*    SLES (12 SP4, 15)
+The instructions provided below specify the steps to build Zabbix server version 4.2.5 on Linux on IBM Z for following distributions:
+*    RHEL (6.10, 7.5, 7.6)
+*    SLES (12 SP4, 15, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_                  
@@ -24,7 +24,7 @@ If you want to build zabbix server using manual steps, go to STEP 2.
 Use the following commands to build zabbix server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/4.2.2/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/4.2.5/build_zabbixserver.sh
 
 # Build zabbix server
 bash build_zabbixserver.sh
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     sudo yum install -y tar wget curl vim gcc  pcre pcre-devel make net-snmp  net-snmp-devel httpd-devel mysql mysql-server mysql-devel mysql-libs git httpd libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel libevent-devel pcre-devel
    ```
 
- * RHEL (7.4, 7.5, 7.6)
+ * RHEL (7.5, 7.6)
 
    ```
     sudo yum install -y httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mariadb-devel php-mysql mariadb-libs git httpd php php-mysql libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap libevent-devel pcre-devel
@@ -53,10 +53,10 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    ```
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php5 php5 php5-mysql php5-xmlreader php5-xmlwriter php5-gd php5-bcmath php5-mbstring php5-ctype php5-sockets php5-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php5-ldap libevent-devel pcre-devel
    ```
- * SLES 15
+ * SLES 15, 15 SP1
 
    ```
-    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel awk
+    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel  net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel awk gzip
    ```
 
 
@@ -83,10 +83,10 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
        ```
         cd $SOURCE_ROOT
         wget https://www.php.net/distributions/php-5.6.8.tar.gz  
-        tar xvzf php-5.6.8.tar.gz
+        tar xzf php-5.6.8.tar.gz
         cd php-5.6.8
         ./configure --prefix=/usr/local/php --with-apxs2=/usr/sbin/apxs --with-config-file-path=/usr/local/php --with-mysql --with-gd --with-zlib --with-gettext --enable-bcmath --enable-mbstring --enable-sockets --with-jpeg-dir --with-png-dir --with-jpeg-dir=/usr/include/jpeglib.h --enable-gd-native-ttf --enable-ctype --with-mysqli --with-freetype-dir=/usr/lib --with-ldap --with-libdir=lib64      
-        make   
+        make
         sudo make install
         sudo cp $SOURCE_ROOT/php-5.6.8/php.ini-development /usr/local/php/php.ini   
        ```
@@ -110,7 +110,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
         +</Directory>
         ```
 
- * RHEL (7.4, 7.5, 7.6)
+ * RHEL (7.5, 7.6)
 
      * `/etc/httpd/conf/httpd.conf`  
 
@@ -143,15 +143,15 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
          ```
 
 
- * SLES 15
+ * SLES 15, 15 SP1
 
      * `/etc/apache2/httpd.conf`
 
          ```diff
         @@ -232,3 +232,9 @@
-         #       putting its name into APACHE_CONF_INCLUDE_FILES in 
-         #       /etc/sysconfig/apache2 -- this will make system updates 
-         #       easier :) 
+         #       putting its name into APACHE_CONF_INCLUDE_FILES in
+         #       /etc/sysconfig/apache2 -- this will make system updates
+         #       easier :)
         +ServerName localhost
         +AddType application/x-httpd-php .php
         +<Directory />
@@ -200,14 +200,14 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
    ```
     cd $SOURCE_ROOT
-    wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.2.2/zabbix-4.2.2.tar.gz
-    tar -xvf zabbix-4.2.2.tar.gz
+    wget https://versaweb.dl.sourceforge.net/project/zabbix/ZABBIX%20Latest%20Stable/4.2.5/zabbix-4.2.5.tar.gz
+    tar -xzf zabbix-4.2.5.tar.gz
    ```
 
  * Install Zabbix server
 
    ```
-    cd $SOURCE_ROOT/zabbix-4.2.2
+    cd $SOURCE_ROOT/zabbix-4.2.5
     ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
     sudo make install
@@ -222,20 +222,20 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 *  Installing Zabbix web interface
 
-    * RHEL and Ubuntu 
+    * RHEL and Ubuntu
 
         ```
-        cd $SOURCE_ROOT/zabbix-4.2.2/frontends/php/
+        cd $SOURCE_ROOT/zabbix-4.2.5/frontends/php/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         cd /var/www/html/zabbix
         sudo chown -R zabbix:zabbix conf
         ```
 
-    * SLES 
+    * SLES
 
         ```
-        cd $SOURCE_ROOT/zabbix-4.2.2/frontends/php/
+        cd $SOURCE_ROOT/zabbix-4.2.5/frontends/php/
         sudo mkdir -p /srv/www/htdocs/zabbix  
         sudo cp -rf * /srv/www/htdocs/zabbix           
         cd /srv/www/htdocs/zabbix
@@ -247,12 +247,12 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 *  Start httpd server
 
-    * RHEL and SLES 
+    * RHEL and SLES
 
       ```
-      sudo /usr/sbin/httpd -D BACKGROUND  
+      sudo /usr/sbin/httpd -D BACKGROUND
       ```
-    * Ubuntu 
+    * Ubuntu
 
       ```
       sudo service apache2 start
@@ -265,13 +265,13 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
    _**Note:**_ First two commands will prompt for password. Press `Enter` if the password for root user is not set.  
 
-  ``` 
+  ```
    sudo /usr/bin/mysql -uroot -p -e "create database zabbix" && sudo /usr/bin/mysql -uroot -p -e "create user 'zabbix'@'localhost'"
    sudo /usr/bin/mysql -uroot -p -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
      ```
 
    ```
-    cd $SOURCE_ROOT/zabbix-4.2.2/database/mysql
+    cd $SOURCE_ROOT/zabbix-4.2.5/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
@@ -364,9 +364,9 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
 
-       ``` 
+       ```
 
- * RHEL (7.4, 7.5, 7.6)
+ * RHEL (7.5, 7.6)
 
      * `/etc/php.ini`
 
@@ -451,7 +451,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
         ; http://php.net/date.default-latitude
         ;date.default_latitude = 31.7667
          ```
-* SLES 15
+* SLES 15, 15 SP1
 
      * `/etc/php7/apache2/php.ini`   
 
@@ -555,13 +555,13 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
      zabbix_server
     ```
 
-    * RHEL and SLES 
+    * RHEL and SLES
 
       ```
        sudo httpd -k restart
       ```     
 
-    * Ubuntu 
+    * Ubuntu
 
       ```
        sudo service apache2 restart  
@@ -586,7 +586,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    *  If you get an error 'DBType not set' after setup, click retry to reload config file. To avoid the error, wait 5 seconds before clicking 'finish' at the end.
    *  Since Zabbix 4.2.2, write permissions to the assets directory are required for the web server user. Change the permission of the assets directory to be 733. The location
         of the assets directory can be seen on the web interface.
-        
+
    *  Login to Zabbix using below default credentials.
 
       ```
