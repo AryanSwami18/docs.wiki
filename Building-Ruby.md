@@ -3,16 +3,16 @@
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL 6.10 has `1.8.7.374`
-*    RHEL (7.4, 7.5, 7.6) has `2.0.0.648`
+*    RHEL (7.5, 7.6) has `2.0.0.648`
 *    RHEL 8.0 has `2.5.3`
 *    SLES 12 SP4 has `2.1-2.1.9`  
-*    SLES 15 has `2.5-1.21`  
+*    SLES (15, 15 SP1) has `2.5-1.21`  
 *    Ubuntu 16.04 has `2.3.1`
 *    Ubuntu (18.04, 19.04) has `2.5.1`
 
 The instructions provided below specify the steps to build Ruby version 2.6.3 on Linux on IBM Z following distributions:
-*    RHEL (6.10, 7.4, 7.5, 7.6, 8.0)
-*    SLES (12 SP4, 15)
+*    RHEL (6.10, 7.5, 7.6, 8.0)
+*    SLES (12 SP4, 15, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.04)
 
 
@@ -49,16 +49,10 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar bzip2 svn
   ```
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 8.0)
     
   ```
   sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
-  ```
-  
-* RHEL (8.0)
-    
-  ```
-   sudo yum install -y openssl-devel libyaml libffi-devel zlib-devel ncurses-devel tcl tk sqlite-devel gcc make wget tar gcc-c++ diffutils
   ```
   
 * SLES 12 SP4
@@ -73,36 +67,18 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
   ```  
   
+* SLES 15 SP1
+
+  ```
+  sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar gawk gzip
+  ```  
+  
 * Ubuntu (16.04, 18.04, 19.04)
 
   ```
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
   ``` 
-
-* Build gdbm from source (For RHEL 8.0):
-
-```
-cd $SOURCE_ROOT
-wget https://ftp.gnu.org/gnu/readline/readline-8.0.tar.gz
-tar xvzf readline-8.0.tar.gz
-cd $SOURCE_ROOT/readline-8.0
-./configure
-make
-sudo make install
-
-cd $SOURCE_ROOT
-wget ftp://ftp.gnu.org/gnu/gdbm/gdbm-1.18.1.tar.gz
-tar xvzf gdbm-1.18.1.tar.gz
-cd $SOURCE_ROOT/gdbm-1.18.1
-sudo cp /usr/local/lib/libreadline.so.8.0 /usr/local/lib/libreadline.so.8  /lib64/
-sudo ./configure --prefix=/usr    \
-            --disable-static \
-            --enable-libgdbm-compat
-sudo make
-sudo make check
-sudo make install
-
-```
+  
 	
 ### 3. Download Ruby 2.6.3 source code 
 
