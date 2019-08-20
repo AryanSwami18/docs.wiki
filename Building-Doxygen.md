@@ -3,15 +3,16 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 6.10 has  `1.6.1` 
-* RHEL(7.4, 7.5, 7.6) have  `1.8.5` 
-* SLES 12 SP4 have  `1.8.6-1.20` 
-* SLES 15 have  `1.8.14`
+* RHEL(7.5, 7.6) have  `1.8.5`
+* RHEL 8.0 has `1.8.14` 
+* SLES 12 SP4 has  `1.8.6-1.20` 
+* SLES 15 has  `1.8.14`
 * Ubuntu 16.04 has `1.8.11-1`
 * Ubuntu 18.04 has `1.8.13-10` 
 
 The instructions provided below specify the steps to build Doxygen version 1.8.15 on Linux on IBM Z for
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
+* RHEL (6.10, 7.5, 7.6, 8.0)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -30,11 +31,16 @@ _**General Notes:**_
     sudo yum install -y git flex bison gcc gcc-c++ texlive-latex.s390x make python-argparse.noarch openssl wget tar qt-devel-4.6.2-28.el6_5.s390x cmake unzip
     ```
 
-  * RHEL (7.4, 7.5, 7.6)
+  * RHEL (7.5, 7.6)
     ```sh
 	sudo yum install -y git flex bison gcc gcc-c++ texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan qt-devel latex ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python-argparse.noarch cmake
     ```
 
+  * RHEL 8.0
+    ```sh
+	sudo yum install -y git flex bison gcc gcc-c++ texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan python3-qt5-devel.s390x doxygen-latex.s390x ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python3-argh.noarch cmake unzip diffutils
+    ```
+    
   * SLES 12 SP4
     ```sh
     sudo zypper install -y git flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt4-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
@@ -63,7 +69,7 @@ _**General Notes:**_
   cd $SOURCE_ROOT
   ```
  
-#### 1.3) Use CPAN to install Perl modules (Only for RHEL 7.X and SLES)
+#### 1.3) Use CPAN to install Perl modules (Only for RHEL 7.X, RHEL 8 and SLES)
   ```sh	
   sudo cpan Test::More
   sudo cpan File::Path
@@ -115,7 +121,7 @@ _**General Notes:**_
  
   *  The files are made available to latex by placing at specific location
   ```sh
-  sudo mkdir -p /usr/share/texmf/tex/latex/ (Only for RHEL 7.X)
+  sudo mkdir -p /usr/share/texmf/tex/latex/ (Only for RHEL 7.X and RHEL 8)
   sudo cp *.sty /usr/share/texmf/tex/latex/  
   sudo mktexlsr
   ```
