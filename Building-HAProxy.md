@@ -104,7 +104,7 @@ serve('0.0.0.0', 9000);
 serve('0.0.0.0', 9001);
 serve('0.0.0.0', 9002);
 ```
-_**Note:** For RHEL, download Node.js v8.16.0 from [here](https://nodejs.org/dist/latest-v8.x/). For SLES and Ubuntu, you may install Node.js in their own respective repo._  
+_**Note:** For RHEL, download Node.js v8.16.1 from [here](https://nodejs.org/dist/latest-v8.x/). For SLES and Ubuntu, you may install Node.js in their own respective repo._  
 
 #### 2.2) Create a config file `haproxy.cfg` to serve as the configuration file for this test
 
