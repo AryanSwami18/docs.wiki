@@ -212,7 +212,7 @@ _**General Notes:**_
   * Build and install PCRE
     ```bash
     cd $SOURCE_ROOT
-    wget ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-8.42.tar.gz
+    wget https://ftp.pcre.org/pub/pcre/pcre-8.42.tar.gz 
     tar xzvf pcre-8.42.tar.gz
     cd pcre-8.42
     ./configure --enable-utf8 --prefix=$HOME/packages
