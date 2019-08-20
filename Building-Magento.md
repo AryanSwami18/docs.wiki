@@ -26,12 +26,12 @@ export SOURCE_ROOT=/<source_root>/
     
 *   SLES 12 SP4
     ```shell
-    sudo zypper install -y apache2 curl git gzip libopenssl-1_0_0-devel lsof mariadb php72 php72-bcmath php72-ctype php72-curl php72-dom php72-gd php72-iconv php72-intl php72-mbstring php72-mysql php72-openssl php72-phar php72-soap php72-xsl php72-zip php72-zlib sed tar unzip
+    sudo zypper install -y apache2 curl git gzip libopenssl-1_0_0-devel lsof mariadb php72 php72-tokenizer php72-xmlwriter php72-bcmath php72-ctype php72-curl php72-dom php72-gd php72-iconv php72-intl php72-mbstring php72-mysql php72-openssl php72-phar php72-soap php72-xsl php72-zip php72-zlib sed tar unzip
     ```
 
 *   SLES 15
     ```shell
-    sudo zypper install -y apache2 curl git gzip libopenssl-1_1-devel lsof mariadb php7 php7-bcmath php7-ctype php7-curl php7-dom php7-gd php7-iconv php7-intl php7-mbstring php7-mysql php7-openssl php7-phar php7-soap php7-xsl php7-zip php7-zlib sed tar unzip
+    sudo zypper install -y apache2 curl git gzip libopenssl-1_1-devel lsof mariadb php7 php7-xmlwriter php7-tokenizer php7-bcmath php7-ctype php7-curl php7-dom php7-gd php7-iconv php7-intl php7-mbstring php7-mysql php7-openssl php7-phar php7-soap php7-xsl php7-zip php7-zlib sed tar unzip
     ```
 
 *   Ubuntu 16.04  
