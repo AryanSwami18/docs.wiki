@@ -5,9 +5,9 @@ Below versions of GlusterFS are available in respective distributions at the tim
 *   Ubuntu 18.04 - `3.13.2`
 *   Ubuntu 19.04 -  `5.3`
 
-The instructions provided below specify the steps to build GlusterFS 6.1 on Linux on IBM Z for following distributions:
-*   RHEL (7.4, 7.5, 7.6)
-*   SLES (12 SP4, 15)
+The **DRAFT** instructions provided below specify the steps to build GlusterFS 6.3 on Linux on IBM Z for following distributions:
+*   RHEL (7.5, 7.6)
+*   SLES (12 SP4, 15, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.04)
 
 ### _**General Note:**_
@@ -21,7 +21,7 @@ If you want to build GlusterFS using manual steps, go to Step 2.
 
 Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/6.1/build_glusterfs.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/6.3/build_glusterfs.sh
 # Build GlusterFS
 bash build_glusterfs.sh   [Provide -t option for executing build with tests]
 ```
@@ -33,7 +33,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6)
     ```bash
     yum install -y autoconf automake bison bzip2 flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel libibverbs-devel librdmacm-devel libtool libxml2-devel libuuid-devel lvm2 make openssl-devel pkgconfig python readline-devel wget zlib-devel
     ```
@@ -49,9 +49,9 @@ export SOURCE_ROOT=/<source_root>/
         make install
         ```
 
-*   SLES (12 SP4, 15)
+*   SLES (12 SP4, 15, 15 SP1)
     ```bash
-    zypper install -y autoconf automake bison cmake flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel librdmacm1 libopenssl-devel libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 rdma-core-devel readline-devel zlib-devel
+    zypper install -y autoconf automake bison cmake flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel librdmacm1 libopenssl-devel libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 rdma-core-devel readline-devel zlib-devel gawk
     ```
 
 *   Ubuntu (16.04, 18.04, 19.04)
@@ -65,10 +65,10 @@ export SOURCE_ROOT=/<source_root>/
 *   Download and configure source
     ```bash
     cd SOURCE_ROOT
-    git clone -b v6.1 https://github.com/gluster/glusterfs
+    git clone -b v6.3 https://github.com/gluster/glusterfs
     cd glusterfs
     ./autogen.sh
-    ./configure --enable-gnfs                       # For RHEL, SLES 15 and Ubuntu
+    ./configure --enable-gnfs                       # For RHEL, SLES 15,SLES 15 SP1 and Ubuntu
     ./configure --enable-gnfs --disable-events      # For SLES 12 SP4
     ```
 
@@ -104,7 +104,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### Step 4: Run the test cases (optional)
 #### 4.1) Install the testing dependencies
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6)
     ```
     yum install -y acl attr bc bind-utils boost-devel docbook-style-xsl expat-devel gcc-c++ gdb net-tools nfs-utils psmisc pyxattr vim xfsprogs yajl 
     ```
@@ -114,7 +114,7 @@ export SOURCE_ROOT=/<source_root>/
     zypper install -y acl attr bc bind-utils boost-devel gcc-c++ gdb libexpat-devel libxml2-tools net-tools nfs-utils psmisc vim xfsprogs
     ```
 
-*   SLES 15
+*   SLES (15, 15 SP1)
     ```
     zypper install -y acl attr bc bind-utils gdb libxml2-tools net-tools-deprecated nfs-utils psmisc thin-provisioning-tools vim xfsprogs
     ```
@@ -310,17 +310,17 @@ _**Note:**_
 
 * _The `is_nfs_export_available` function from `nfs.rc` used in some tests may fail intermittently. You may try to enable rpcbind as that may fix some of the test cases. The community is aware this behaviour, refer [here](https://lists.gluster.org/pipermail/gluster-devel/2019-April/056042.html) for more info._
 
-* _The test failures below are observed on s390x due to the little endian/big endian specific hash values calculations.  Refer to issue [here](https://bugzilla.redhat.com/show_bug.cgi?id=1672480) for further info._  
+* _The test failures below are observed on s390x due to the little endian/big endian specific hash values calculations. Community is looking into it. Refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1672480) for further info._  
     `./tests/basic/changelog/changelog-rename.t`  
     `./tests/basic/namespace.t`  
     `./tests/bugs/glusterfs/bug-902610.t`  
     `./tests/bugs/posix/bug-1619720.t`  
     `./tests/bugs/replicate/bug-1655854-support-dist-to-rep3-arb-conversion.t`  
-    `./tests/features/fuse-lru-limit.t`    
+    `./tests/features/fuse-lru-limit.t`
 
 * _For `./tests/bitrot/bug-1207627-bitrot-scrub-status.t` test case :  This test failure is under investigation, refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1672480) for details._
 
-* _For `./tests/features/ssl-ciphers.t` test case :  The test case is failing for both SLES 15 and Ubuntu 18.04. Changes have been made in master branch [here](https://github.com/gluster/glusterfs/commit/06fa261207f0f0625c52fa977b96e5875e9a91e0)._  
+* _For `./tests/features/ssl-ciphers.t` test case :  The test case is failing for Ubuntu 18.04 and 19.04. Changes have been made in master branch [here](https://github.com/gluster/glusterfs/commit/06fa261207f0f0625c52fa977b96e5875e9a91e0)._ 
 
 * _For `/tests/bugs/glusterfs/bug-866459.t` test case : . This test is under investigation, refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1683317) for details._
 
