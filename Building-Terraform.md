@@ -1,9 +1,9 @@
 ### Building Terraform
 
-The instructions provided below specify the steps to build Terraform 0.12.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Terraform 0.12.6 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.5, 7.6, 8.0)
-*    SLES (12 SP4, 15)
+*    SLES (12 SP4, 15, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.5/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.6/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh 
@@ -41,7 +41,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
      sudo yum install -y git wget make zip which diffutils
      ```
 	 
-*    SLES (12 SP4, 15)
+*    SLES (12 SP4, 15, 15SP1)
      ```bash
      sudo zypper install -y git wget make zip which gawk gzip
      ```
@@ -65,7 +65,7 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
 cd terraform/
-git checkout v0.12.5
+git checkout v0.12.6
 make tools
 make
 ```
