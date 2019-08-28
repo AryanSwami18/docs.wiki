@@ -2,7 +2,7 @@
 
 Below versions of Jenkins are available in respective distributions at the time of creation of these build instructions:   
 
-* Ubuntu (16.04, 18.04, 19.04) have `2.176.3`
+* Ubuntu (16.04, 18.04, 19.04) have `2.176.2`
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,7 +16,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel tar wget
 		```
 
-*	RHEL (7.4, 7.5, 7.6, 8.0)
+*	RHEL (7.5, 7.6, 7.7)
 
 	* With IBM SDK
 		```
@@ -35,7 +35,28 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
-*	SLES (12 SP4, 15)
+*   RHEL 8.0
+    * With IBM SDK
+
+		```
+		sudo yum install -y tar wget gzip
+		```
+        * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+
+	* WIth OpenJDK
+
+		```
+		sudo yum install -y java-1.8.0-openjdk-devel tar wget gzip
+		```
+
+	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+
+		```
+		sudo yum install -y tar wget curl fontconfig fontconfig-devel.s390x gzip
+		```
+		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+
+*	SLES (15, 15 SP1)
 
 	* With IBM SDK
 
