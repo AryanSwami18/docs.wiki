@@ -9,8 +9,8 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 19.04 has `1.8.19`
 
-The instructions provided below specify the steps to build HAProxy version 2.0.3 on Linux on IBM Z for following distributions:
-*   RHEL (7.5, 7.6, 8.0)
+The instructions provided below specify the steps to build HAProxy version 2.0.5 on Linux on IBM Z for following distributions:
+*   RHEL (7.5, 7.6, 7.7, 8.0)
 *   SLES (12 SP4, 15, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.04)
 
@@ -27,10 +27,10 @@ If you want to build haproxy using manual steps, go to STEP 1.2)
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.0.3/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.0.5/build_haproxy.sh
 
 # Build haproxy, skipping test cases
-bash build_haproxy.sh 
+bash build_haproxy.sh
 ```
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2) to follow manual build steps.
 
@@ -40,7 +40,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.5, 7.6, 8.0)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
     ```bash
     sudo yum install -y wget tar make gcc unzip curl
     ```
@@ -60,9 +60,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget http://www.haproxy.org/download/2.0/src/haproxy-2.0.3.tar.gz
-tar xzvf haproxy-2.0.3.tar.gz
-cd haproxy-2.0.3
+wget http://www.haproxy.org/download/2.0/src/haproxy-2.0.5.tar.gz
+tar xzvf haproxy-2.0.5.tar.gz
+cd haproxy-2.0.5
 ```
 
 #### 1.4) Build and Install HAProxy
@@ -75,7 +75,7 @@ _**Note:** For more advanced build options, please visit the installation [docum
 
 ```
 > haproxy -v
-> HA-Proxy version 2.0.3 2019/07/23 - https://haproxy.org/
+> HA-Proxy version 2.0.5 2019/08/16 - https://haproxy.org/
 ```
 
 ## Step 2: Testing - Simple Round-Robin Load Balancing Test
@@ -104,7 +104,7 @@ serve('0.0.0.0', 9000);
 serve('0.0.0.0', 9001);
 serve('0.0.0.0', 9002);
 ```
-_**Note:** For RHEL, download Node.js v8.16.1 from [here](https://nodejs.org/dist/latest-v8.x/). For SLES and Ubuntu, you may install Node.js in their own respective repo._  
+_**Note:** For RHEL 7, download Node.js v8.16.1 from [here](https://nodejs.org/dist/latest-v8.x/). For RHEL 8, SLES and Ubuntu, you may install Node.js in their own respective repo._  
 
 #### 2.2) Create a config file `haproxy.cfg` to serve as the configuration file for this test
 
@@ -148,7 +148,7 @@ haproxy -f haproxy.cfg
 ```
 _**Note:** This will normally need to be done as root, or HAProxy will not have authority to access one or more ports, such as 80 and 8080._
 ```
-node server.js   (For RHEL/SLES) 
+node server.js   (For RHEL/SLES)
 nodejs server.js (For Ubuntu)
 ```
 
