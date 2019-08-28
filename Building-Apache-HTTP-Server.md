@@ -2,17 +2,17 @@
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL 6.10 has `2.2.15`
-*    RHEL (7.5, 7.6) has `2.4.6`
+*    RHEL (7.5, 7.6, 7.7) has `2.4.6`
 *    RHEL 8.0 has `2.4.37`
 *    SLES 12 SP4 has `2.4.23`
-*	 SLES 15 has `2.4.33`
+*	 SLES (15, 15 SP1) has `2.4.33`
 *    Ubuntu 16.04 has `2.4.18`
 *	 Ubuntu 18.04 has `2.4.29`
 *    Ubuntu 19.04 has `2.4.38`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.39 on Linux on IBM Z for following distributions:
-*	RHEL (6.10, 7.5, 7.6, 8.0)  
-*	SLES (12 SP4, 15)  
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.41 on Linux on IBM Z for following distributions:
+*	RHEL (6.10, 7.5, 7.6, 7.7, 8.0)  
+*	SLES (12 SP4, 15, 12 SP1)  
 *	Ubuntu (16.04, 18.04, 19.04)  
 
 _**General Notes:**_
@@ -26,7 +26,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.39/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.41/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -35,7 +35,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ## Step 2: Building Apache HTTP Server
 #### 2.1) Install dependencies
-* RHEL (6,10, 7.5, 7.6)
+* RHEL (6.10, 7.5, 7.6, 7.7)
   ```sh
   sudo yum install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
@@ -50,7 +50,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel which wget tar
   ```
   
-* SLES 15
+* SLES (15, 15 SP1)
   ```sh
   sudo zypper install git openssl libopenssl-devel python gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar
   ```
@@ -67,7 +67,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.39
+git checkout 2.4.41
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone git://github.com/apache/apr.git
@@ -101,6 +101,13 @@ _**Note:** All the following commands may require `sudo` depending on the `<buil
 To update configuration you may modify `<build-location>/conf/httpd.conf` file.
 
 #### 3.2) Verify the configuration and start the server
+Create `daemon` user for SLES 15 SP1 only
+```sh
+sudo groupadd daemon
+sudo useradd -G daemon daemon
+```
+
+Start the server
 ```sh
 <build-location>/bin/apachectl configtest
 <build-location>/bin/apachectl -k start
