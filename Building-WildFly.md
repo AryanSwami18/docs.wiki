@@ -8,16 +8,16 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
 
 ## Step 1: Install Java
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
   
   * With IBM SDK
     ```bash
-    sudo yum install java-1.8.0-ibm-devel java-1.8.0-ibm
+    sudo yum install -y java-1.8.0-ibm-devel java-1.8.0-ibm
     ```
 
   * With OpenJDK
     ```bash
-    sudo yum install java-1.8.0-openjdk-devel
+    sudo yum install -y java-1.8.0-openjdk-devel
     ```
 
   * With AdoptOpenJDK 8 or 11
@@ -31,13 +31,18 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
   * With OpenJDK
     ```bash
         sudo apt-get update
-        sudo apt-get install openjdk-8-jdk 
-        sudo apt-get install openjdk-11-jdk  (Ubuntu 19.04 Only)
+        sudo apt-get install -y openjdk-8-jdk 
+        sudo apt-get install -y openjdk-11-jdk  (Ubuntu 19.04 Only)
     ```
 
   * With AdoptOpenJDK 8 or 11
     * Download and install AdoptOpenJDK 8 or 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/installation.html#s390x_linux-jdk). 
 
+Note: In case you run into errors such as `libffi.so.6: cannot open shared object file` on ubuntu 16.04 for AdoptOpenJDK 8, Install `libffi6` package via 
+```shell
+    sudo apt-get update
+    sudo apt-get install -y libffi6
+```
 ## Step 2: Set Environment Variables 
 ```bash
    export JAVA_HOME=<path to java>
@@ -52,12 +57,12 @@ To start the server, extract binary tar to /<source_root>/ and follow steps give
 
 * Standalone Mode
   ```bash
-  sh /$SOURCE_ROOT/<wildfly-<version>_binary_folder>/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+  sh $SOURCE_ROOT/<wildfly-<version_binary_folder>bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
   ```
 
 * Domain Mode
   ```bash
-  sh /$SOURCE_ROOT/<wildfly-<version>_binary_folder>/bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+  sh $SOURCE_ROOT/<wildfly-<version>_binary_folder>bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
   ```
 Open http://<ip_address>:8080/ in your browser to access Web UI.
 
