@@ -28,15 +28,28 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
 #### 2. Install the build dependencies
 
-```
+```sh
 export SOURCE_ROOT=/<source_root>/
 ```
 
 *   RHEL (7.5, 7.6)
     ```shell
-    sudo yum install -y git golang make mercurial tar wget patch-s390x
+    sudo yum install -y git golang make tar wget patch python-docutils
     ```
-
+	*   **Install Python 2.7.16:** 
+		Instructions for installing Python 2.7.16 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
+   
+	*   **Install Mercurial**
+	```shell
+       cd $SOURCE_ROOT
+       wget https://www.mercurial-scm.org/release/mercurial-5.1.tar.gz
+       tar xvzf mercurial-5.1.tar.gz
+       cd $SOURCE_ROOT/mercurial-5.1
+       make build
+       sudo make install
+	```
+	_**Note:**_ Make sure that python headers are added in `/usr/include/python2.7/` folder.    
+	
 *   SLES 12 SP4
     ```shell
     sudo zypper install -y gcc git gzip make python python-devel python-setuptools tar wget patch
@@ -62,7 +75,7 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 3. Set up GO environment
 
-```
+```shell
 export GOPATH=$SOURCE_ROOT
 export PATH=$GOPATH/bin:$PATH
 mkdir $GOPATH/bin
@@ -86,8 +99,8 @@ git clone -b v9.0.0 https://github.com/heketi/heketi.git
 cd heketi
 ```
 
-Create patch `glide.lock.diff with following content:
-```
+Create patch `glide.lock.diff` with following content:
+```diff
 @@ -3,6 +3,7 @@
  imports:
  - name: bitbucket.org/ww/goautoneg
@@ -102,7 +115,7 @@ Apply patch and build heketi using commands
 ```
 patch --ignore-whitespace glide.lock < glide.lock.diff
 make
-sudo cp heketi /usr/bin/
+sudo make install
 ```
 
 #### 6. Basic test cases (optional)
@@ -122,6 +135,7 @@ sudo heketi --config heketi.json
 _**Note:**_
 *   Create `/var/lib/heketi/` directory if not already present or change `"db" to ---> "db": "heketi.db"` in `heketi.json`.
 *   The `heketi.json` config file has information required to run the Heketi server. Check [document](https://github.com/heketi/heketi/blob/master/docs/admin/server.md) for more information.
+*   In case of error `heketi: command not found` use command as `sudo env PATH=$PATH heketi --config=$GOPATH/src/github.com/heketi/heketi/heketi.json`.
 
 Next, go to the url `http://<HEKETI_SERVER_IP>:8080/hello`, and the following webpage should display:
 ```
