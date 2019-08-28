@@ -3,154 +3,124 @@
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *   RHEL 6.10 has `5.1.73`
-*	Ubuntu (16.04, 18.04, 19.04) has `5.7.26` 
+*	Ubuntu (16.04, 18.04, 19.04) has `5.7.27` 
 
-The instructions provided below specify the steps to build MySQL version 5.7.26 on Linux on IBM Z for the following distributions:
-*	RHEL (6.10, 7.4, 7.5, 7.6)
-*	SLES (12 SP4, 15)
-
-More information on MySQL is available at https://www.mysql.com and the source code can be downloaded from https://github.com/mysql/mysql-server.git.
+The instructions provided below specify the steps to build MySQL version 5.7.27 on Linux on IBM Z for the following distributions:
+*	RHEL (6.10, 7.5, 7.6)
+*	SLES (12 SP4, 15, 15 SP1)
 
 _**General Notes:**_
-
-* _When following the steps below please use a standard permission user unless otherwise specified._
-
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+*   _When following the steps below please use a standard permission user unless otherwise specified._
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Building MySQL
 
 ### Obtain pre-built dependencies
+```
+export SOURCE_ROOT=/<source_root>/
+```
 
-* RHEL 6.10
-  ```shell
-  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel util-linux tar zip wget zlib-devel bzip2 libtool
-  ```
-
-* RHEL (7.4, 7.5, 7.6)
-  ```shell
-  sudo yum install git gcc gcc-c++ make cmake bison ncurses-devel perl-Data-Dumper curl wget hostname
-  ```
-
-* SLES (12 SP4, 15)
-  ```shell
-  sudo zypper install git gcc gcc-c++ make cmake bison ncurses-devel wget tar net-tools
-  ```
-
-### Dependency Build - GCC 4.8.2 and OpenSSL (RHEL 6.10 only) 
-
-#### Install GCC 4.8.2 by building from source. 
-
-* Download the GCC source code, then extract it.
-  ```shell
-  cd /<source_root>/
-  wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-  tar -xvjf gcc-4.8.2.tar.bz2
-  ```
-
-* Download the prerequisites needed for GCC.
+*   RHEL 6.10
     ```shell
-    cd gcc-4.8.2/
-    ./contrib/download_prerequisites
-    mkdir build
-    cd build
+    sudo yum install -y autoconf automake bison bzip2 cmake gcc gcc-c++ git gzip hostname libtool make ncurses-devel openssl openssl-devel tar wget zlib-devel
+    ```
+    
+    *   Install GCC 4.9.4
+        ```
+        cd $SOURCE_ROOT
+        wget http://ftp.gnu.org/gnu/gcc/gcc-4.9.4/gcc-4.9.4.tar.gz
+        tar xzf gcc-4.9.4.tar.gz
+        cd gcc-4.9.4/
+        ./contrib/download_prerequisites
+        mkdir build
+        cd build/
+        ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
+        make
+        sudo make install
+        ```
+        ```
+        export PATH=/usr/local/bin:$PATH
+        export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
+        ```
+    
+    *   Build OpenSSL 1.0.2
+        ```
+        cd $SOURCE_ROOT
+        git clone git://github.com/openssl/openssl.git
+        cd openssl
+        git checkout OpenSSL_1_0_2l
+        ./config --prefix=/usr --openssldir=/usr/local/openssl shared
+        make
+        sudo make install
+        ```
+
+*   RHEL (7.5, 7.6)
+    ```shell
+    sudo yum install -y bison cmake gcc gcc-c++ git hostname make ncurses-devel openssl openssl-devel
     ```
 
-* Configure the Makefile. Then Make and Install the utility.
-  ```shell
-  ../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/opt/gcc4.8
-  make
-  sudo make install
-  ```
+*   SLES 12 SP4
+    ```shell
+    sudo zypper install -y bison cmake gawk gcc gcc-c++ git libopenssl-devel make ncurses-devel
+    ```
 
-* Set the environment variable.
-
-  ```shell
-  export PATH=/opt/gcc4.8/bin:$PATH
-  export LD_LIBRARY_PATH=/opt/gcc4.8/lib64/
-  ```
-
-* Confirm the version of `GCC`
-  ```shell
-  gcc --version
-  ```
-  
-####  Build OpenSSL
-  ```shell
-  cd /source_root/
-  git clone git://github.com/openssl/openssl.git
-  cd openssl
-  git checkout OpenSSL_1_0_2l
-  ./config --prefix=/usr --openssldir=/usr/local/openssl shared
-  make
-  sudo make install
-  ```  
+*   SLES (15, 15 SP1)
+    ```shell
+    sudo zypper install -y bison cmake gawk gcc gcc-c++ git hostname libopenssl-devel make ncurses-devel
+    ```
 
 ### Product Build - MySQL
 
 #### 1. Download the MySQL source code from Github
 
 ```shell
-cd /<source_root>/
+cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
-```
-
-#### 2. Move into the ` mysql-server` sub-directory, and checkout 5.7.26
-
-```shell
 cd mysql-server
-git branch
-git checkout tags/mysql-5.7.26
+git checkout mysql-5.7.27
+mkdir build
+cd build
 ```
 
-#### 3. Configure and Build the MySQL
+#### 2. Configure MySQL
 
-* RHEL 6.10
+*   RHEL 6.10
+    ```shell
+    cmake .. -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++ -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
+    ```
 
-  ```shell
-  cmake -DCMAKE_C_COMPILER=/opt/gcc4.8/bin/gcc -DCMAKE_CXX_COMPILER=/opt/gcc4.8/bin/g++ -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
-  gmake
-  ```
+*   RHEL (7.5, 7.6) and SLES (12 SP4, 15, 15 SP1)
+    ```shell
+    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
+    ```
+    **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/5.7/en/source-configuration-options.html).
 
-* RHEL (7.4, 7.5, 7.6) and SLES (12 SP4, 15)
-  ```shell
-  cmake . -DDOWNLOAD_BOOST=1 -DWITH_BOOST=.
-  gmake
-  ```
+#### 3. Build and install MySQL
+
+```
+make
+sudo make install
+```
 
 #### 4. _[Optional]_ Run unit tests
 
 The testing should take only a few seconds.
 
-* RHEL (6.10, 7.4, 7.5, 7.6) and SLES (12 SP4, 15)
-  ```shell
-  gmake test
-  ```
+```shell
+make test
+```
 
-#### 5. Install MySQL into the standard location
+### _[Optional]_ Postinstallation Setup and Testing
 
-* RHEL 6.10
-  ```shell
-  sudo gmake install -e LD_LIBRARY_PATH=/opt/gcc4.8/lib64/
-  ```
-
-* RHEL (7.4, 7.5, 7.6) and SLES (12 SP4, 15)
-  ```shell
-  sudo gmake install
-  ```
-
-### _[Optional]_ Post installation Setup and Testing
-
-  Refer http://dev.mysql.com/doc/refman/5.7/en/postinstallation.html for the post installation Setup and Testing steps.
+Refer to this [guide](https://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 
 ### _[Optional]_ Clean up
 
-Remove the ` /<source_root>/` directory to tidy up.
 ```shell
-cd /<source_root>/
-cd ..
-sudo rm -rf /<source_root>/
+cd $SOURCE_ROOT
+rm -rf mysql-server
 ```
 
 ### References:
-
-http://www.mysql.com - MySQL Homepage with definitive Information and Documentation and configuration for non-test environments.
+[https://dev.mysql.com/doc/refman/5.7/en/](https://dev.mysql.com/doc/refman/5.7/en/) - MySQL 5.7 Reference Manual  
+[https://dev.mysql.com/doc/refman/5.7/en/source-installation.html](https://dev.mysql.com/doc/refman/5.7/en/source-installation.html) - Installing MySQL from Source
