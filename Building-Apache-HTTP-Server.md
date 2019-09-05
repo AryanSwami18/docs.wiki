@@ -12,7 +12,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 
 The instructions provided below specify the steps to build Apache HTTP Server version 2.4.41 on Linux on IBM Z for following distributions:
 *	RHEL (6.10, 7.5, 7.6, 7.7, 8.0)  
-*	SLES (12 SP4, 15, 12 SP1)  
+*	SLES (12 SP4, 15, 15 SP1)  
 *	Ubuntu (16.04, 18.04, 19.04)  
 
 _**General Notes:**_
