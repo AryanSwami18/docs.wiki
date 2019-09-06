@@ -4,11 +4,12 @@ Below versions of Scala are available in respective distributions  at the time o
 
 *   Ubuntu 16.04 has `2.11.6`
 *   Ubuntu (18.04, 19.04) has `2.11.12`
+*   RHEL 8.0 has `2.10.6`
 
 The instructions provided below specify the steps to build Scala version 2.13.0 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (6.10, 7.4, 7.5, 7.6)
-*   SLES (12 SP4, 15) 
+*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   SLES (12 SP4, 15, 15 SP1) 
 *   Ubuntu (16.04, 18.04, 19.04) 
 
 _**General Notes:**_ 	
@@ -34,7 +35,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo yum install -y java-1.8.0-ibm wget
         ```
 
-*   RHEL (7.4, 7.5, 7.6) 
+*   RHEL (7.5, 7.6, 7.7) 
 
 
     *   With OpenJDK:
@@ -47,16 +48,40 @@ export SOURCE_ROOT=/<source_root>/
 
         ```shell  
         sudo yum install -y java-1.8.0-ibm wget
-        ```
-
+        ```  
+              
     *   With AdoptOpenJDK:
 
         ```shell  
         sudo yum install -y tar wget
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+        
+*   RHEL 8.0  
 
-*   SLES (12 SP4, 15) 
+
+    *   With OpenJDK:
+
+        ```shell  
+        sudo yum install -y java-1.8.0-openjdk wget diffstat diffutils
+        ```
+
+    *   With IBM SDK:
+
+        ```shell  
+        sudo yum install -y tar wget diffstat diffutils
+        ```  
+         *  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+       
+    *   With AdoptOpenJDK:
+
+        ```shell  
+        sudo yum install -y tar wget diffstat diffutils
+        ```
+        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
+        
+        
+*   SLES (12 SP4, 15, 15 SP1) 
 
     *   With OpenJDK:
 
@@ -67,14 +92,13 @@ export SOURCE_ROOT=/<source_root>/
     *   With IBM SDK:
 
         ```shell  
-        sudo zypper install -y --auto-agree-with-licenses java-1_8_0-ibm wget
+        sudo zypper install -y --auto-agree-with-licenses java-1_8_0-ibm wget tar 
         ```
-        *   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
-    
+           
     *   With AdoptOpenJDK:
 
         ```shell
-        sudo zypper install -y tar wget
+        sudo zypper install -y tar wget gzip
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
  
