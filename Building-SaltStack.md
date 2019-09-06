@@ -70,6 +70,8 @@ git checkout v2019.2.0
 sudo pip3 install --upgrade pip #(for Ubuntu 16.04)
 sudo -H pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado
 sudo -H pip3 install -e .
+sudo -H pip install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado #(for Ubuntu 16.04)
+sudo -H pip install -e . #(for Ubuntu 16.04)
 ```
 
 ### Step 3: Configure SaltStack to run self-contained version
