@@ -2,9 +2,9 @@
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
-The instructions provided below specify the steps to build Grafana v6.2.5 on Linux on IBM Z for following distributions:
-*    RHEL (7.4, 7.5, 7.6)
-*    SLES (12 SP4, 15)
+The instructions provided below specify the steps to build Grafana v6.3.3 on Linux on IBM Z for following distributions:
+*    RHEL (7.5, 7.6, 7.7)
+*    SLES (12 SP4, 15, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.04)
 
 ### _**General Note:**_
@@ -21,7 +21,7 @@ The instructions provided below specify the steps to build Grafana v6.2.5 on Lin
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.2.5/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.3.3/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -41,14 +41,14 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   sudo apt-get install -y python build-essential gcc tar wget git make unzip
   ```
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
   ```
-  sudo yum install -y make gcc tar wget git unzip  
+  sudo yum install -y make gcc tar wget git unzip
   ```
 
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15, 15 SP1)
   ```
-  sudo zypper install -y make gcc wget tar git unzip xz
+  sudo zypper install -y make gcc wget tar git unzip xz gzip curl
   ```
 
 * Install GCC  (For RHEL 7.x only)
@@ -66,17 +66,17 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    gcc --version
    ```
 
-* Install Go v1.12.5
+* Install Go v1.12.9
 
   Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
 
-* Install Nodejs 
+* Install Nodejs
   ```bash
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v10.16.0/node-v10.16.0-linux-s390x.tar.xz
-  chmod ugo+r node-v10.16.0-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v10.16.0-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v10.16.0-linux-s390x/bin
+  wget https://nodejs.org/dist/v10.16.3/node-v10.16.3-linux-s390x.tar.xz
+  chmod ugo+r node-v10.16.3-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-v10.16.3-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-v10.16.3-linux-s390x/bin
   node -v
   ```
 
@@ -87,7 +87,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v6.2.5
+git checkout v6.3.3
 make deps-go
 make build-go
 ```
