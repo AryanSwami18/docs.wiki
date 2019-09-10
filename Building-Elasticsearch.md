@@ -4,13 +4,13 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 *   Ubuntu 16.04 has `1.7.3`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.2.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.3.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.4, 7.5, 7.6)
-*   SLES (12 SP4, 15)
+*   RHEL (7.5, 7.6, 7.7)
+*   SLES 12 SP4
 *   Ubuntu (16.04, 18.04)
 
-The binary for Elasticsearch version 7.2.0 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 9 below is the only verification performed on the binary.
+The binary for Elasticsearch version 7.3.0 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 9 below is the only verification performed on the binary.
 
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +25,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch ). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.2.0/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.3.0/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh   [Provide -t option for executing build with tests]
@@ -39,26 +39,27 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6, 7.7)
     ```bash
-    sudo yum install -y curl git gzip tar wget
+    sudo yum install -y curl git gzip tar wget patch
     ```
 
-*   SLES (12 SP4, 15)
+*   SLES 12 SP4
     ```bash
-    sudo zypper install -y curl git gzip tar wget
+    sudo zypper install -y curl git gzip tar wget patch
     ```
 
 *   Ubuntu (16.04, 18.04)
     ```bash
     sudo apt-get update
-    sudo apt-get install -y curl git gzip tar wget
+    sudo apt-get install -y curl git gzip tar wget patch locales
+    sudo locale-gen en_US.UTF-8
     ```
 
 ### 3) Install AdoptOpenJDK
 
 Download and install OpenJDK 12 with HotSpot [here](https://adoptopenjdk.net/releases.html?variant=openjdk12&jvmVariant=hotspot#s390x_linux).  
-_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with AdoptOpenJDK 12 version (build 12.0.1+12)._
+_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with AdoptOpenJDK 12 version (build 12.0.2+10)._
 
 ### 4) Set the environment variables
 
@@ -78,16 +79,14 @@ _**Note:** Ensure system locale is set up correctly for Elasticsearch to build w
 cd $SOURCE_ROOT
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v7.2.0
+git checkout v7.3.0
 ```
 
-Apply below patch to generate tar with s390x suffix. Create patch file `build_gradle_patch.diff`:
+Apply below patch to generate tar with s390x suffix. Create patch file `patch_gradle.diff`:
 ```diff
-diff --git a/distribution/archives/build.gradle b/distribution/archives/build.gradle
-index 14a7e566587..cd464109c50 100644
---- a/distribution/archives/build.gradle
-+++ b/distribution/archives/build.gradle
-@@ -173,7 +173,7 @@ task buildLinuxTar(type: Tar) {
+--- ./distribution/archives/build.gradle.oldfile        2019-08-13 08:45:35.982669511 +0000
++++ ./distribution/archives/build.gradle.newfile        2019-08-13 08:48:06.792669511 +0000
+@@ -173,7 +173,7 @@
 
  task buildOssLinuxTar(type: Tar) {
    configure(commonTarConfig)
@@ -97,38 +96,8 @@ index 14a7e566587..cd464109c50 100644
  }
 ```  
 ```  
-git apply build_gradle_patch.diff
+patch ./distribution/archives/build.gradle patch_gradle.diff
 ```  
-
-Apply below patch to calculate no. of physical cores on s390x. Create patch file `build_patch.diff`:
-```diff
-diff --git a/buildSrc/src/main/groovy/org/elasticsearch/gradle/BuildPlugin.groovy b/buildSrc/src/main/groovy/org/elasticsearch/gradle/BuildPlugin.groovy
-index d02d9d417c9..f8824c2eb12 100644
---- a/buildSrc/src/main/groovy/org/elasticsearch/gradle/BuildPlugin.groovy
-+++ b/buildSrc/src/main/groovy/org/elasticsearch/gradle/BuildPlugin.groovy
-@@ -1062,7 +1062,16 @@ class BuildPlugin implements Plugin<Project> {
-     }
- 
-     private static int numberOfPhysicalCores(Project project) {
--        if (project.file("/proc/cpuinfo").exists()) {
-+        if ('s390x'.equals(System.getProperty('os.arch'))) {
-+         // Ask s390x to count physical CPUs for us
-+         ByteArrayOutputStream stdout = new ByteArrayOutputStream();
-+         project.exec{
-+             executable 'nproc'
-+             args '--all'
-+             standardOutput = stdout
-+         }
-+            return Integer.parseInt(stdout.toString('UTF-8').trim())
-+        } else if (project.file("/proc/cpuinfo").exists()) {
-             // Count physical cores on any Linux distro ( don't count hyper-threading )
-             Map<String, Integer> socketToCore = [:]
-             String currentID = ""
-
-```
-```
-git apply build_patch.diff
-```
 
 ### 6) Build
 
@@ -156,7 +125,7 @@ _**Note:**_
 ```
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/oss-linux-tar/build/distributions/elasticsearch-oss-7.2.0-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/oss-linux-tar/build/distributions/elasticsearch-oss-7.3.0-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
 sudo groupadd [username] 
@@ -167,27 +136,27 @@ sudo chown [username]:[username] -R /usr/share/elasticsearch/
 
 ```
 > elasticsearch --version
-> Version: 7.2.0-SNAPSHOT, Build: oss/tar/508c38a/2019-07-02T19:53:25.172658Z, JVM: 12.0.1
+> Version: 7.3.0-SNAPSHOT, Build: oss/tar/de777fa/2019-08-20T13:15:15.176138Z, JVM: 12.0.2
 ```
 
 Use `curl -X GET http://localhost:9200/` when running Elasticsearch. The output should be similar to this:
 ```
 {
-  "name" : "01c363f9cfa6",
-  "cluster_name" : "elasticsearch",
-  "cluster_uuid" : "ZkwawoJVRcSgNAmjyeybYw",
-  "version" : {
-    "number" : "7.2.0-SNAPSHOT",
+    "name" : "230fc0a0c172",
+    "cluster_name" : "elasticsearch",
+    "cluster_uuid" : "8-NLWJgGTvyNq6JTxWtKog",
+    "version" : {
+    "number" : "7.3.0-SNAPSHOT",
     "build_flavor" : "oss",
     "build_type" : "tar",
-    "build_hash" : "508c38a",
-    "build_date" : "2019-07-02T19:53:25.172658Z",
+    "build_hash" : "de777fa",
+    "build_date" : "2019-08-20T13:15:15.176138Z",
     "build_snapshot" : true,
-    "lucene_version" : "8.0.0",
+    "lucene_version" : "8.1.0",
     "minimum_wire_compatibility_version" : "6.8.0",
     "minimum_index_compatibility_version" : "6.0.0-beta1"
-  },
-  "tagline" : "You Know, for Search"
+     },
+    "tagline" : "You Know, for Search"
 }
 ```
 
@@ -205,7 +174,7 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
 
 ### 1) Install dependencies
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6, 7.7)
     ```bash
     sudo yum install -y python-setuptools
     sudo easy_install pip
