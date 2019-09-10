@@ -1,10 +1,10 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.2.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.3.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* RHEL (7.5, 7.6, 7.7)
+* SLES (12 SP4)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.2.0/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.3.0/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -34,13 +34,13 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
     ```bash
     sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel
     ```
 
-	* Python 2.7.14
-   Python >=2.7.9 is required for running tests. But upgrading Python on RHEL breaks system tools like yum. So we will install Python 2.7.14 from source in `/usr/local` and switch back to old python after running tests. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
+	* Python 2.7.16
+   Python >=2.7.9 is required for running tests. But upgrading Python on RHEL breaks system tools like yum. So we will install Python 2.7.16 from source in `/usr/local` and switch back to old python after running tests. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
 
    After installing Python in /usr/local, set the newly installed Python as default.   
     ```bash
@@ -57,12 +57,12 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 	rm get-pip.py
    ```
 
-* SLES (12 SP4, 15)
+* SLES (12 SP4)
     ```bash
     sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl patch systemd-devel
     ```  
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y git make wget tar gcc python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python-openssl acl rsync tzdata patch fdclone libsystemd-dev
@@ -74,12 +74,12 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    sudo python -m pip install appdirs pyparsing six packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
    ```
 
-* Install GO v1.12.4
+* Install GO v1.12.9
    ```bash
    cd $SOURCE_ROOT/
-   wget https://storage.googleapis.com/golang/go1.12.4.linux-s390x.tar.gz
-   chmod ugo+r go1.12.4.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.12.4.linux-s390x.tar.gz
+   wget https://storage.googleapis.com/golang/go1.12.9.linux-s390x.tar.gz
+   chmod ugo+r go1.12.9.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.12.9.linux-s390x.tar.gz
    export PATH=$PATH:/usr/local/go/bin
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
    go version
@@ -123,7 +123,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     cd $GOPATH/src/github.com/elastic
     git clone https://github.com/elastic/beats.git
     cd beats
-    git checkout v7.2.0
+    git checkout v7.3.0
   ```
 
 ### Step 4 : Compile, test and generate configuration files for Beats
@@ -364,7 +364,7 @@ Although primarly seen on RHEL systems, executing a beat or generating unittests
 	```
 
 
-##### Step 4.4 : Revert to system python and check if yum is working (RHEL (7.4, 7.5, 7.6))
+##### Step 4.4 : Revert to system python and check if yum is working (RHEL (7.5, 7.6, 7.7))
   ```bash
   sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
   sudo /usr/sbin/update-alternatives --display python
@@ -399,5 +399,5 @@ _**Note:**_
   ```
 
 ## Reference:
-  https://github.com/elastic/beats/blob/7.2/CONTRIBUTING.md
-  https://www.elastic.co/guide/en/beats/auditbeat/7.2/running-on-docker.html
+  https://github.com/elastic/beats/blob/7.3/CONTRIBUTING.md
+  https://www.elastic.co/guide/en/beats/auditbeat/7.3/running-on-docker.html
