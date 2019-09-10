@@ -25,9 +25,11 @@ _**General Notes:**_
 		
 		sudo yum install -y wget tar subversion java-1.8.0-ibm-devel.s390x java-1.8.0-ibm.s390x
 			
-    With Open JDK:
+    With AdoptOpenJDK(OpenJDK8 with Hotspot):
 		
-		sudo yum install -y wget tar subversion java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x java-1.8.0-openjdk-headless.s390x	
+		sudo yum install -y wget tar subversion 
+	    wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u181-b13/OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
+		tar -xvzf OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
 
   * SLES (12 SP4, 15)
   
@@ -35,9 +37,12 @@ _**General Notes:**_
 			
 		sudo zypper install -y wget tar subversion java-1_8_0-ibm java-1_8_0-ibm-devel
 			
-	With Open JDK:
+	With AdoptOpenJDK(OpenJDK8 with Hotspot):
 		
-		sudo zypper install -y wget tar subversion java-1_8_0-openjdk java-1_8_0-openjdk-devel java-1_8_0-openjdk-headless
+		sudo zypper install -y wget tar subversion 
+	    wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u181-b13/OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
+		tar -xvzf OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
+		sudo ln -s /usr/lib64/libffi.so.4 /usr/lib64/libffi.so.6
 		
   * Ubuntu (16.04, 18.04, 19.04)
   
@@ -49,11 +54,12 @@ _**General Notes:**_
 	*  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
 	
 
-	With Open JDK:
+	With AdoptOpenJDK(OpenJDK8 with Hotspot):
 		
-		sudo apt-get update
-		sudo apt-get install -y wget tar subversion openjdk-8-jdk
-			
+		sudo apt-get install -y wget tar subversion 
+	    wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u181-b13/OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
+		tar -xvzf OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
+_**Note:** At the time of creation of these build instructions, Alfresco was verified with AdoptOpenJDK (8u181)._  
 #### 2)  Install Maven
 
 	wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
