@@ -61,6 +61,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 export GOPATH=$SOURCE_ROOT
 export PATH=$GOPATH/bin:$PATH
 export GO111MODULE=on
+export GOPROXY=https://proxy.golang.org/
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
@@ -80,7 +81,7 @@ The `terraform` binary will be created in folder `$GOPATH/src/github.com/hashico
 
  * Copying binary to /usr/bin 
  ```bash
-  sudo mv "${GOPATH}/src/github.com/hashicorp/terraform/pkg/linux_s390x/terraform" "/usr/bin/terraform"
+  sudo mv ${GOPATH}/src/github.com/hashicorp/terraform/pkg/linux_s390x/terraform /usr/bin/
  ```
 
 ### References:
