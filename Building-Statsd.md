@@ -1,9 +1,8 @@
 # Building Statsd
 
-The instructions provided below specify the steps to build Statsd version 0.8.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Statsd version 0.8.5 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 * Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_  
@@ -17,14 +16,14 @@ _**General Notes:**_
   export SOURCE_ROOT=/<source_root>/
   ```
   
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
   ```bash
    sudo yum install -y git wget tar unzip hostname make gcc-c++
   ```
-		
-* SLES (12 SP4, 15) 
+  
+* RHEL 8.0
   ```bash
-   sudo zypper install -y git wget tar unzip python make gcc-c++
+   sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python2 nmap procps
   ```
   
 * Ubuntu (16.04, 18.04, 19.04)
@@ -43,7 +42,7 @@ _**General Notes:**_
   node -v
   ```
    
-* Install GCC  (For RHEL only)
+* Install GCC  (For RHEL 7.5, 7.6 and 7.7)
   ```bash
   sudo yum install -y wget tar make flex gcc gcc-c++ binutils-devel bzip2
   cd $SOURCE_ROOT
@@ -65,11 +64,12 @@ _**General Notes:**_
   cd $SOURCE_ROOT
   git clone https://github.com/etsy/statsd.git
   cd statsd
-  git checkout v0.8.3
+  git checkout v0.8.5
   ```
 
 * Install required npm dependencies
   ```bash
+  sudo alternatives --set python /usr/bin/python2 (For RHEL 8.0 only)
   npm install
   ```		
 _**Note:**_ User can run `npm audit fix` command to automatically install compatible updates to vulnerable dependencies.
