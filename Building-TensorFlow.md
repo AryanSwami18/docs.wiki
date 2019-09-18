@@ -10,8 +10,23 @@ The instructions provided below specify the steps to build TensorFlow version 1.
 
 
 ## Step 1: Building and Installing TensorFlow v1.12.0
+
+#### 1.1) Build using script
+
+If you want to build Tensorflow using manual steps, go to STEP 1.2.
+
+Use the following commands to build Tensorflow using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Tensorflow). Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/1.12.0/build_tensorflow.sh
+
+# Build Tensorflow
+bash build_tensorflow.sh    [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
  
-#### 1.1) Install the dependencies
+#### 1.2) Install the dependencies
 
   * Ubuntu 16.04
  ```shell
@@ -38,7 +53,7 @@ The instructions provided below specify the steps to build TensorFlow version 1.
   sudo -E pip install grpcio  
  ```  
   
-#### 1.2)  Build Bazel
+#### 1.3)  Build Bazel
 
 * Download Bazel  
   ```shell  
@@ -82,7 +97,7 @@ The instructions provided below specify the steps to build TensorFlow version 1.
      bash ./compile.sh 
      ```   
 
-#### 1.3)  Build TensorFlow
+#### 1.4)  Build TensorFlow
 
 * Download source code
   ```shell
@@ -147,7 +162,7 @@ The instructions provided below specify the steps to build TensorFlow version 1.
   ``` 
          
 
-#### 1.4)  Build and install TensorFlow wheel
+#### 1.5)  Build and install TensorFlow wheel
 
   ```shell  
   cd /<source_root>/tensorflow
