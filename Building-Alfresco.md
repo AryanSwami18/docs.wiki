@@ -42,7 +42,8 @@ _**General Notes:**_
 		sudo zypper install -y wget tar subversion 
 	    wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u181-b13/OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
 		tar -xvzf OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
-		sudo ln -s /usr/lib64/libffi.so.4 /usr/lib64/libffi.so.6
+		sudo ln -s /usr/lib64/libffi.so.4 /usr/lib64/libffi.so.6 (SLES 12-SP4 only)
+		sudo ln -s /usr/lib64/libffi.so.7 /usr/lib64/libffi.so.6 (SLES 15 only)
 		
   * Ubuntu (16.04, 18.04, 19.04)
   
