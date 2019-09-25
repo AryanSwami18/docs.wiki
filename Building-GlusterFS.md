@@ -2,6 +2,7 @@
 
 Below versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 
+* RHEL 8.0 - `3.12.2`
 * Ubuntu 16.04 - `3.7.6`
 * Ubuntu 18.04 - `3.13.2`
 * Ubuntu 19.04 - `5.3`
