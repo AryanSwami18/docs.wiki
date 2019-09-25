@@ -158,6 +158,7 @@ export MONGOD=localhost:27017
 
    * Run the script, and compare the results with those shown below.
       ```shell
+      cpan Mojolicious::Plugin::Mongodb (Only for RHEL 6.10)
       perl test_MongoDB.pl
       ```
 
