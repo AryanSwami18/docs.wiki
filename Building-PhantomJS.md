@@ -7,13 +7,13 @@ Below versions of PhantomJS are available in respective distributions at the tim
 The instructions provided below specify the steps to build PhantomJS version 2.1.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15, 15 SP1)
 
 
 ### *General Notes:*
 * When following the steps below please use a standard permission user unless otherwise specified.
 
-* A directory `<source_root>` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it.
+* A directory `<source_root>` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
 
 
@@ -56,10 +56,10 @@ If the build completes successfully, go to STEP 1.6. In case of error, check `lo
 
 * SLES 12 SP4
   ```bash
-  sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel python-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python python-setuptools
+  sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby openssl-devel freetype-devel fontconfig-devel libicu-devel sqlite-devel libpng-devel libjpeg-devel git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 python python-setuptools
   ```
   
-* SLES 15 
+* SLES (15, 15 SP1)
   ```bash
   sudo zypper install -y gcc gcc-c++ make flex bison gperf ruby freetype2-devel fontconfig-devel libicu-devel sqlite3-devel libpng16-compat-devel libjpeg8-devel python2 python2-setuptools git xorg-x11-devel xorg-x11-essentials xorg-x11-fonts xorg-x11 xorg-x11-util-devel libXfont-devel libXfont1 autoconf automake libtool
   ```
@@ -94,7 +94,7 @@ If the build completes successfully, go to STEP 1.6. In case of error, check `lo
  	export SSL_CERT_FILE=`pwd`/ca-bundle.crt
  	rm $HOME/.curlrc
  	```    
- 	**Note:** The changes from OpenSSL 1.0.x to 1.1.x has broken Qt5 which PhantomJS relies on. SLES 15 comes with OpenSSL 1.1.0 so to successfully build PhantomJS, we will need to replace with OpenSSL 1.0.x. References to the OpenSSL changes are [here](https://wiki.openssl.org/index.php/OpenSSL_1.1.0_Changes).
+	**Note:** The changes from OpenSSL 1.0.x to 1.1.x has broken Qt5 which PhantomJS relies on. SLES 15 and SLES 15 SP1 comes with OpenSSL 1.1.0 so to successfully build PhantomJS, we will need to replace with OpenSSL 1.0.x. References to the OpenSSL changes are [here](https://wiki.openssl.org/index.php/OpenSSL_1.1.0_Changes).
 
 #### 1.3) Retrieve PhantomJS source code
 ```bash
@@ -106,7 +106,7 @@ git submodule init
 git submodule update
 ```
 
-#### 1.4) Edit $SOURCE_ROOT/phantomjs/src/qt/qtwebkit/Source/JavaScriptCore/API/JSStringRef.h (Only for SLES 15)
+#### 1.4) Edit $SOURCE_ROOT/phantomjs/src/qt/qtwebkit/Source/JavaScriptCore/API/JSStringRef.h (Only for SLES 15 and SLES 15 SP1)
 ```diff
 @@ -27,6 +27,7 @@
  #define JSStringRef_h
@@ -126,7 +126,7 @@ git submodule update
     typedef wchar_t JSChar;
  #endif
 ```
-**Note**: [Here](https://bugs.webkit.org/show_bug.cgi?id=101179) is an explanation of the bug that happens with SLES 15. References for the patch are [here](https://bugs.gentoo.org/621532#c37).
+**Note**: [Here](https://bugs.webkit.org/show_bug.cgi?id=101179) is an explanation of the bug that happens with SLES 15 and SLES 15 SP1. References for the patch are [here](https://bugs.gentoo.org/621532#c37).
 
    
 #### 1.5) Compile and Link
