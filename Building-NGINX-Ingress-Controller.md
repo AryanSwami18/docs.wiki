@@ -2,13 +2,13 @@
 
 The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 0.25.0 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.5, 7.6)
+*    RHEL (7.5, 7.6, 8.0)
 *    SLES (12 SP4, 15, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.04)
 
 ### Prerequisites:
 *   Kubernetes. For deploying NGINX Ingress Controller, you must have Kubernetes installed. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/releases).
-*   Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+*   Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 *   At the time of creation of these build instructions NGINX Ingress Controller was verified using Kubernetes version 1.15.1 and Docker 18.06.
 
 
@@ -40,6 +40,11 @@ export SOURCE_ROOT=/<source_root>/
      ```
      sudo yum install -y git make
      ```
+	
+*    RHEL (8.0)
+     ```
+     sudo yum install -y git make golang
+     ```
 
 *    SLES (12 SP4, 15, 15 SP1)
      ```
@@ -53,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
 	 export PATH=/usr/lib/go-1.10/bin:$PATH
 	 ```
 
-*	Go ( Only for RHEL and SLES )
+*	Go ( Only for RHEL 7.x and SLES )
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 
