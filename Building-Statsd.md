@@ -10,7 +10,22 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-#### Step 1: Install the Dependencies
+#### Step 1: Build using script
+
+If you want to build Statsd using manual steps, go to STEP 2.
+
+Use the following commands to build Statsd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Statsd). Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.8.5/build_statsd.sh
+
+# Build Statsd
+bash build_statsd.sh    [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+#### Step 2: Install the Dependencies
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
@@ -32,16 +47,6 @@ _**General Notes:**_
    sudo apt-get install -y git wget tar unzip hostname python g++ make
   ```
   
-* Install Nodejs  
-  ```bash
-  cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v10.15.3/node-v10.15.3-linux-s390x.tar.xz
-  chmod ugo+r node-v10.15.3-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v10.15.3-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v10.15.3-linux-s390x/bin
-  node -v
-  ```
-   
 * Install GCC  (For RHEL 7.5, 7.6 and 7.7)
   ```bash
   sudo yum install -y wget tar make flex gcc gcc-c++ binutils-devel bzip2
@@ -57,7 +62,17 @@ _**General Notes:**_
   gcc --version
   ```
 
-#### Step 2: Install Statsd 
+* Install Nodejs  
+  ```bash
+  cd $SOURCE_ROOT
+  wget https://nodejs.org/dist/v10.15.3/node-v10.15.3-linux-s390x.tar.xz
+  chmod ugo+r node-v10.15.3-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-v10.15.3-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-v10.15.3-linux-s390x/bin
+  node -v
+  ```
+  
+#### Step 3: Install Statsd 
 
 * Download Statsd source code
   ```bash
@@ -74,7 +89,7 @@ _**General Notes:**_
   ```		
 _**Note:**_ User can run `npm audit fix` command to automatically install compatible updates to vulnerable dependencies.
 
-#### Step 3: Testing (Optional)
+#### Step 4: Testing (Optional)
 
 * Run test cases
   ```bash
@@ -82,17 +97,17 @@ _**Note:**_ User can run `npm audit fix` command to automatically install compat
   ./run_tests.js
   ```
 
-#### Step 4: Run Statsd daemon
+#### Step 5: Run Statsd daemon
   ```bash
      cd $SOURCE_ROOT/statsd
      node stats.js /path/to/config
   ```
   
-#### Step 5: Usage
+#### Step 6: Usage
   ```bash
      The basic line protocol expects metrics to be sent in the format:
      <metricname>:<value>|<type>
-     e.g. echo "foo:1|c" | nc -u -w0 127.0.0.1 8125
+     e.g. echo "foo:1|c" | nc -u -w2 127.0.0.1 8125
   ```
 	
   
