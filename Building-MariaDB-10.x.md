@@ -180,8 +180,8 @@ _**Note:** All test cases should pass successfully._
 ### Section 5: Building the Galera wsrep Provider
  The Galera wsrep ("write set replication") provider is a library that extends a number of database products (including MariaDB) with replication capabilities. It will need to be installed before MariaDB clustering can be enabled.
 
-**5.1** Building Galera requires SCons. Download the SCons RPM and install it (Only for **RHEL 6.10, 7.x** and **SLES**), and build for **RHEL 8.0**
-*   Install SCons (except RHEL 8.0)
+**5.1** Build/Install SCons.
+*   Install SCons (Only for RHEL 6.10, 7.x and SLES 15, SLES 15 SP1)
      ```
     cd $SOURCE_ROOT
     wget http://downloads.sourceforge.net/project/scons/scons/2.3.4/scons-2.3.4-1.noarch.rpm
