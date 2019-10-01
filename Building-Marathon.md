@@ -30,22 +30,14 @@ _**General Notes:**_
 * SLES (12 SP4, 15)
 
   * With IBM-SDK
-		
-	* For SLES 12 SP4 :
-		```bash
-		sudo zypper install git wget tar patch which 
-		```
-		* To install IBM Java 8.0.5.30, download IBM Java 8.0.5.30 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
-	
-	* For SLES 15 :
-		```bash
-		sudo zypper install git wget tar java-1_8_0-ibm-devel patch which 
-		```
+    ```bash
+    sudo zypper install git wget tar java-1_8_0-ibm-devel patch which 
+    ```
 
   * With OpenJDK
     ```bash
     sudo zypper install git wget tar java-1_8_0-openjdk-devel patch which
-	```
+    ```
 
 * Ubuntu (16.04, 18.04, 19.04)
 
