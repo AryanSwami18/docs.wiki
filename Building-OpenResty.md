@@ -5,10 +5,6 @@ The instructions provided below specify the steps to build OpenResty 1.15.8.1 on
 * SLES (12 SP4, 15) 
 * Ubuntu (16.04, 18.04, 19.04) 
 
-### Prerequisites:
-  * LuaJIT 
-  -- Instructions for building LuaJIT can be found [here]( https://github.com/linux-on-ibm-z/docs/wiki/Building-LuaJIT)
-
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
@@ -66,9 +62,11 @@ _**Note:** -msse4.2 compilation option is not supported on s390x._
    
 ### Step 4: Build and install OpenResty 
   ```bash
-  cd $SOURCE_ROOT/openresty-1.15.8.1    
+  cd $SOURCE_ROOT
   rm -rf $SOURCE_ROOT/openresty-1.15.8.1/bundle/LuaJIT-2.1-20190507/*
-  cp -r $SOURCE_ROOT/LuaJIT/* $SOURCE_ROOT/openresty-1.15.8.1/bundle/LuaJIT-2.1-20190507/
+  wget https://github.com/openresty/luajit2/archive/v2.1-20190912.tar.gz
+  tar -zxvf v2.1-20190912.tar.gz
+  cp -r $SOURCE_ROOT/luajit2-2.1-20190912/* $SOURCE_ROOT/openresty-1.15.8.1/bundle/LuaJIT-2.1-20190507/
   cd $SOURCE_ROOT/openresty-1.15.8.1
   ./configure --without-http_redis2_module --with-http_iconv_module --with-http_postgres_module  -j2 
   make -j2 
@@ -81,11 +79,18 @@ _**Note:** -msse4.2 compilation option is not supported on s390x._
   ./configure && make && sudo make install
   ```
 
-### Step 6: Verify installed Openresty version 
+### Step 6: Verify the installed Openresty. 
   ```bash
   export PATH=/usr/local/openresty/bin:$PATH
-  resty -V
-  ```
+  resty -e 'print("Hello, world!")'
+```
+
+The output should be:
+
+```shell
+Hello, world!
+```
+
 _**Notes:**_ Openresty installation is completed. Please follow the below optional steps to run sanity tests on Openresty. 
 
 ### Step 7: Install cpan modules
