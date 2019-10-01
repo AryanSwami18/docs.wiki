@@ -15,7 +15,22 @@ _**General Notes:**_
 
 ## Building MySQL
 
-### Obtain pre-built dependencies
+### Step 1: Build using script
+
+If you want to build MySQL using manual steps, go to Step 2.
+
+Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.27/build_mysql.sh
+# Build MySQL
+bash build_mysql.sh   [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+
+### Step 2: Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -37,6 +52,7 @@ export SOURCE_ROOT=/<source_root>/
         ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
         make
         sudo make install
+        sudo cp /usr/local/lib64/libstdc* /usr/lib64/
         ```
         ```
         export PATH=/usr/local/bin:$PATH
@@ -69,10 +85,10 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y bison cmake gawk gcc gcc-c++ git hostname libopenssl-devel make ncurses-devel
     ```
 
-### Product Build - MySQL
+### Step 3: Product Build - MySQL
 
-#### 1. Download the MySQL source code from Github
-
+#### 3.1) Download the MySQL source code from Github
+     
 ```shell
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
@@ -82,7 +98,7 @@ mkdir build
 cd build
 ```
 
-#### 2. Configure MySQL
+#### 3.2) Configure MySQL
 
 *   RHEL 6.10
     ```shell
@@ -95,14 +111,14 @@ cd build
     ```
     **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/5.7/en/source-configuration-options.html).
 
-#### 3. Build and install MySQL
+#### 3.3) Build and install MySQL
 
 ```
 make
 sudo make install
 ```
 
-#### 4. _[Optional]_ Run unit tests
+#### 3.4) _[Optional]_ Run unit tests
 
 The testing should take only a few seconds.
 
@@ -110,11 +126,11 @@ The testing should take only a few seconds.
 make test
 ```
 
-### _[Optional]_ Postinstallation Setup and Testing
+### Step 4: Postinstallation Setup _[Optional]_ 
 
 Refer to this [guide](https://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 
-### _[Optional]_ Clean up
+_[Optional]_ Clean up
 
 ```shell
 cd $SOURCE_ROOT
