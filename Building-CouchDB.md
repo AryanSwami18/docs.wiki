@@ -4,9 +4,8 @@ Below versions of CouchDB are available in respective distributions at the time 
 
 * Ubuntu 16.04 have  `1.6.0`
 
-The instructions provided below specify the steps to build CouchDB version 2.3.0 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+The instructions provided below specify the steps to build CouchDB version 2.3.1 on Linux on IBM Z for following distributions:
+* RHEL (6.10, 7.5, 7.6, 7.7)
 * Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
@@ -20,64 +19,32 @@ The instructions provided below specify the steps to build CouchDB version 2.3.0
    If you want to build CouchDB using manual steps, go to STEP 1.2.
 
    Use the following commands to build CouchDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CouchDB). Please make sure you have wget installed.
-    
+
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/build_couchdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/2.3.1/build_couchdb.sh
 
    # Build CouchDB
    bash build_couchdb.sh   [Provide -t option for executing build with tests]
-   ```	
-	
+   ```
+
 If the build completes successfully, go to STEP 2.2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2) Install dependencies
+
+```bash
+export SOURCE_ROOT=/<source_root>
+```
+
 * RHEL 6.10
   ```bash
   sudo yum install -y libicu-devel wget tar m4 make patch perl-devel xz libtool which curl java-1.8.0-ibm-devel openssl-devel ncurses-devel unixODBC-devel gettext-devel cvs zip gcc-c++ glib2-devel gtk2-devel fontconfig-devel libnotify-devel libIDL-devel alsa-lib-devel libXt-devel freetype-devel pkgconfig dbus-glib-devel curl-devel autoconf213 xorg-x11-proto-devel libX11-devel libXau-devel libXext-devel wireless-tools-devel glibc-static libstdc++ libatomic_ops-devel
   ```
 	* Install Python 3.x : Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
-	
-* RHEL (7.4, 7.5, 7.6)
-  ```bash
-  sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel
-  ```
-  	* Install Python 3.x : Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
 
-* SLES 12 SP4
+* RHEL (7.5, 7.6, 7.7)
   ```bash
-  sudo zypper install -y java-1_8_0-openjdk-devel autoconf213 curl wget git tar make patch perl m4 which python python3 gcc gcc gcc-c++ libopenssl-devel ncurses-devel libicu-devel unixODBC-devel libtool cvs mercurial zip gtk2-devel libXt-devel libidl-devel freetype2-devel fontconfig-devel pkg-config dbus-1-glib-devel Mesa-devel libcurl-devel libnotify-devel alsa-devel libiw-devel  yasm
+  sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python3
   ```
-  
-* SLES 15
-  ```bash
-  sudo zypper install -y java-1_8_0-openjdk-devel curl wget git tar make patch perl m4 which python2 python3 python3-pip gcc gcc-c++ libopenssl-devel ncurses-devel libicu-devel unixODBC-devel libtool cvs mercurial zip gtk2-devel libXt-devel libidl-devel freetype2-devel fontconfig-devel pkg-config dbus-1-glib-devel Mesa-devel libcurl-devel libnotify-devel alsa-devel libiw-devel yasm
-  ```
-  * Install gcc 4.9.4
-	```bash
-	cd /<source_root>/
-	wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-4.9.4/gcc-4.9.4.tar.gz  
-	tar -xvzf gcc-4.9.4.tar.gz 
-	cd gcc-4.9.4/
-	./contrib/download_prerequisites
-	cd /<source_root>/
-	mkdir gccbuild
-	cd gccbuild/
-	../gcc-4.9.4/configure --prefix=$HOME/install/gcc-4.9.4 --enable-checking=release --enable-languages=c,c++ --disable-multilib
-	make
-	sudo make install
-	export PATH=$HOME/install/gcc-4.9.4/bin:$PATH
-	gcc --version
-	```
-  * Install autoconf 2.13
-	```bash
-	cd /<source_root>/
-	wget http://ftp.gnu.org/gnu/autoconf/autoconf-2.13.tar.gz
-	tar -xvzf autoconf-2.13.tar.gz
-	cd autoconf-2.13/
-	./configure --prefix=/usr --program-suffix=2.13
-	make
-	sudo make install
-	```
 
 * Ubuntu 16.04
   ```bash
@@ -89,7 +56,7 @@ If the build completes successfully, go to STEP 2.2. In case of error, check `lo
   ```bash
   sudo apt-get update
   sudo apt-get install -y build-essential pkg-config erlang erlang-dev erlang-reltool ncurses-base g++-5 gcc-5 python python3 python3-pip python3-venv curl git patch wget tar make zip autoconf2.13 automake libicu-dev libcurl4-openssl-dev libncurses5-dev
-  
+
   sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
   sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
   sudo ln -s /usr/bin/g++-5 /usr/bin/g++
@@ -98,7 +65,7 @@ If the build completes successfully, go to STEP 2.2. In case of error, check `lo
 
 #### 1.3) Install git 2.16.0 (Only for RHEL)
   ```bash
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   wget https://github.com/git/git/archive/v2.16.0.tar.gz
   tar -zxf v2.16.0.tar.gz
   cd git-2.16.0
@@ -107,24 +74,25 @@ If the build completes successfully, go to STEP 2.2. In case of error, check `lo
   make
   sudo make install
   ```
-  
-#### 1.4) Install Erlang 21.0 (Only for RHEL and SLES)
+
+#### 1.4) Install Erlang 21.0 (Only for RHEL and Ubuntu 18.04)
+
   ```bash
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   wget http://www.erlang.org/download/otp_src_21.0.tar.gz
   tar zxf otp_src_21.0.tar.gz
   cd otp_src_21.0
-  export ERL_TOP=/<source_root>/otp_src_21.0
+  export ERL_TOP=$SOURCE_ROOT/otp_src_21.0
   ./configure --prefix=/usr
   make
   sudo make install
   ```
-  
-#### 1.5) Install SpiderMonkey 1.8.5 (Only for RHEL 6.10, SLES and Ubuntu 18.04)
+
+#### 1.5) Install SpiderMonkey 1.8.5 (Only for RHEL 6.10 and Ubuntu 18.04)
 
 * Obtain the [SpiderMonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/Releases/1.8.5) and extract the source
   ```bash
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   wget http://ftp.mozilla.org/pub/mozilla.org/js/js185-1.0.0.tar.gz
   tar zxf js185-1.0.0.tar.gz
   cd js-1.8.5
@@ -175,7 +143,7 @@ If the build completes successfully, go to STEP 2.2. In case of error, check `lo
 Apply patch using command mention below:
 ```
 patch js/src/jsval.h < patch_jsval.diff
-``` 
+```
 
 * Create a patch file `patch_jsvalue.diff` with the following contents:
 ```diff
@@ -206,7 +174,7 @@ patch js/src/jsval.h < patch_jsval.diff
 Apply patch using command mention below:
 ```
 patch js/src/jsvalue.h < patch_jsvalue.diff
-``` 
+```
 
 * Create a patch file `patch_makein.diff` with the following contents:
 ```diff
@@ -225,19 +193,19 @@ patch js/src/jsvalue.h < patch_jsvalue.diff
 Apply patch using command mention below:
 ```
 patch js/src/Makefile.in < patch_makein.diff
-``` 
+```
 
 * Prepare the source code
   ```bash
-  cd /<source_root>/js-1.8.5/js/src
-  autoconf-2.13                 # For RHEL 6.10 and SLES 12 SP4
-  autoconf2.13                  # For SLES 15 and Ubuntu 18.04
+  cd $SOURCE_ROOT/js-1.8.5/js/src
+  autoconf-2.13                 # For RHEL 6.10
+  autoconf2.13                  # For Ubuntu 18.04
   ```
 
 * Configure, build & install SpiderMonkey
   ```bash
-  mkdir /<source_root>/js-1.8.5/js/src/build_OPT.OBJ
-  cd /<source_root>/js-1.8.5/js/src/build_OPT.OBJ
+  mkdir $SOURCE_ROOT/js-1.8.5/js/src/build_OPT.OBJ
+  cd $SOURCE_ROOT/js-1.8.5/js/src/build_OPT.OBJ
   ../configure --prefix=/usr
   make
   sudo make install
@@ -245,10 +213,10 @@ patch js/src/Makefile.in < patch_makein.diff
 
 #### 1.6) Download the CouchDB source code
 ```bash
-cd /<source_root>/
+cd $SOURCE_ROOT
 git clone https://github.com/apache/couchdb.git
 cd couchdb
-git checkout 2.3.0
+git checkout 2.3.1
 ```
 
 #### 1.7) Configure and build CouchDB
@@ -286,20 +254,20 @@ _**Notes:**_
   Apply patch using command mention below:
   ```
   patch src/couch/test/couch_compress_tests.erl < patch_couch.diff
-  ``` 
+  ```
 
 
 #### 2.2) Start the CouchDB server
 ```bash
-sudo /<source_root>/couchdb/dev/run &
+sudo $SOURCE_ROOT/couchdb/dev/run &
 ```
    _**Note:**_
-        _In case of an error `/usr/bin/env: python3: No such file or directory` on RHEL run command as `sudo env PATH=$PATH /<source_root>/couchdb/dev/run &`_
+        _In case of an error `/usr/bin/env: python3: No such file or directory` on RHEL run command as `sudo env PATH=$PATH $SOURCE_ROOT/couchdb/dev/run &`_
 
 #### 2.3) Verify the output of CouchDB server by using `curl http://127.0.0.1:15984/` command. The output should be similar to the following:
 ```bash
-{"couchdb":"Welcome","version":"2.3.0","git_sha":"07ea0c7","uuid":"fake_uuid_for_dev","features":["pluggable-storage-engines","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
+{"couchdb":"Welcome","version":"2.3.1","git_sha":"07ea0c7","uuid":"fake_uuid_for_dev","features":["pluggable-storage-engines","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
 ```
 
 ### References:
-[CouchDB 2.3.0 Documentation](http://docs.couchdb.org/en/2.3.0/index.html) 
+[CouchDB 2.3.1 Documentation](http://docs.couchdb.org/en/2.3.1/index.html)
