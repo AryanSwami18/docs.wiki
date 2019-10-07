@@ -38,6 +38,7 @@ export SOURCE_ROOT=/<source_root>/
         ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
         make
         sudo make install
+		sudo cp /usr/local/lib64/libstdc* /usr/lib64/
         ```
 
         Set the environment variable.
@@ -72,7 +73,11 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES 12 SP4
     ```shell
-    sudo zypper install -y cmake bison gcc7 gcc7-c++ git ncurses-devel openssl openssl-devel pkg-config gawk
+    sudo zypper install -y cmake bison gcc gcc7 gcc-c++ gcc7-c++ git ncurses-devel openssl openssl-devel pkg-config gawk
+	sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
+	sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
+	sudo ln -sf /usr/bin/gcc /usr/bin/cc
+	sudo ln -sf /usr/bin/g++-7 /usr/bin/c++
     ```
 
 *   SLES (15, 15 SP1)
