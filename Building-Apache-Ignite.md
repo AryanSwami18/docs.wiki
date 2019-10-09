@@ -7,41 +7,15 @@ _**General Notes:**_
 Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). Following are the dependencies to be installed. 
  
 
-####  1. Install Java (RHEL(7.4, 7.5, 7.6), SLES(12 SP4, 15), Ubuntu(16.04, 18.04, 19.04))
+####  1. Install Java (RHEL(7.5, 7.6, 7.7), SLES(12 SP4, 15, 15 SP1), Ubuntu(16.04, 18.04, 19.04))
   * Download and install AdoptOpenJDK 8 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux)  
-      _**Note:** At the time of creation of these build instructions Apache Ignite was verified with AdoptOpenJDK version (build 1.8.0_192-b12_openj9) ._
+      _**Note:** At the time of creation of these build instructions Apache Ignite was verified with AdoptOpenJDK version (build 1.8.0_222-b10) ._
 
-####  2. Build and install gcc 6.3.0 (for RHEL only)
-  ```sh
-  export SOURCE_ROOT=/<source_root>/
-  cd $SOURCE_ROOT
-  sudo yum install -y wget tar make flex gcc gcc-c++ gcc-devel.s390 binutils-devel bzip2
-  wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
-  tar -xvzf gcc-6.3.0.tar.gz  
-  cd gcc-6.3.0/  
-  ./contrib/download_prerequisites  
 
-  cd $SOURCE_ROOT  
-  mkdir gcc_build  
-  cd gcc_build/  
-../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib
-  ```
-  _**Note:** By changing the prefix, you can specify a different installation directory. Make sure to use the same directory in below commands_  
-   
-
-  ```sh
-make  
-sudo make install  
-export PATH=/opt/gcc/bin:$PATH  
-sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
-export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
-sudo ln -sf /opt/gcc/lib64/libstdc++.so.6 /lib64/libstdc++.so.6 
-  ```
-
-#### 3. Start a node
+#### 2. Start a node
 To start an Ignite node, unzip binary to `$SOURCE_ROOT` and follow the steps given below.   
   ```sh
+  export SOURCE_ROOT=/<source_root>/
   export IGNITE_HOME=$SOURCE_ROOT/<apache_ignite_binary_folder>
   cd $SOURCE_ROOT/<apache_ignite_binary_folder>
   bin/ignite.sh  
