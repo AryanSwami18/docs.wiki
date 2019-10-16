@@ -36,8 +36,8 @@ export PATH=/usr/lib/go-1.10/bin:$PATH
 
 *	RHEL (7.5, 7.6, 7.7)
 ```bash
-export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib/
-sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++
+export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib/:$SOURCE_ROOT/couchbase/install/lib/
+sudo yum install autoconf texinfo automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++
 ```
 
 *	SLES (12 SP4)
@@ -50,7 +50,7 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
 **Note:** `python -V` should be `2.7.x` 
 
 
-*   Install Go (For SLES only)
+*   Install Go v1.10.4 (For SLES only)
     
 	Instructions to install Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
@@ -105,6 +105,7 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
 	```bash
 	wget https://github.com/libcheck/check/releases/download/0.12.0/check-0.12.0.tar.gz
 	tar -xvf check-0.12.0.tar.gz
+	cd check-0.12.0
 	autoreconf --install
 	./configure
 	make
@@ -136,7 +137,7 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
   tar -xvf cmake-3.14.5.tar.gz
   cd cmake-3.14.5
   ./bootstrap
-  make && sudo make install
+  make && sudo env LD_LIBRARY_PATH=$LD_LIBRARY_PATH make install
   hash -r
 ```
 
@@ -148,7 +149,7 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
 	  cd $SOURCE_ROOT
 	  wget https://github.com/lz4/lz4/archive/v1.8.1.2.tar.gz
 	  tar -xvf v1.8.1.2.tar.gz
-	  cd v1.8.1.2
+	  cd lz4-1.8.1.2
 	  make
 	  sudo make install
 	  hash -r
@@ -162,7 +163,7 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
 	  cd snappy
 	  git checkout 1.1.5
 	  mkdir build
-	  cd build && cmake ../ &&. make
+	  cd build && cmake ../ && make
 	  sudo make install
 	  hash -r
 	```
@@ -201,14 +202,14 @@ LICENSE_ACCEPTED=TRUE
 USER_INSTALL_DIR=/opt/ibm/java-s390x-80
 -fileOverwrite_/opt/ibm/java-s390x-80/_uninstall/uninstall.lax=Yes
 EOF
-wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.5.37/linux/s390x/ibm-java-s390x-sdk-8.0-5.37.bin
-chmod +x ibm-java-s390x-sdk-8.0-5.37.bin
-sudo ./ibm-java-s390x-sdk-8.0-5.37.bin -i silent
+wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.5.41/linux/s390x/ibm-java-s390x-sdk-8.0-5.41.bin
+chmod +x ibm-java-s390x-sdk-8.0-5.41.bin
+sudo ./ibm-java-s390x-sdk-8.0-5.41.bin -i silent
 export JAVA_HOME=/opt/ibm/java-s390x-80
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-_**Note:** `java -version` should be `1.8.0_211`_
+_**Note:** `java -version` should be `1.8.0_221`_
 
 
 
@@ -286,7 +287,7 @@ _**Note:** `java -version` should be `1.8.0_211`_
 		cd flatbuffers
 		cmake -G "Unix Makefiles"
 		make && export PATH=$PATH:`pwd`
-		sudo make install
+		sudo env LD_LIBRARY_PATH=$LD_LIBRARY_PATH make install
 		hash -r
 	```
 
@@ -297,7 +298,7 @@ _**Note:** `java -version` should be `1.8.0_211`_
 	git clone https://github.com/couchbasedeps/icu4c.git
 	cd icu4c/source && git checkout r54.1
 	./configure --prefix=/usr/local --disable-extras --disable-layout --disable-tests --disable-samples
-	make && sudo make install
+	make && sudo env LD_LIBRARY_PATH=$LD_LIBRARY_PATH make install
 	hash -r
 ```
 
@@ -989,7 +990,7 @@ cat <<EOF | patch -p0
 +set(LIBEVENT_THREAD_LIB /usr/lib/s390x-linux-gnu/libevent_pthreads.so)
  set(_libevent_exploded ${CMAKE_BINARY_DIR}/tlm/deps/libevent.exploded)
  set(_libevent_library_dir ${CMAKE_INSTALL_PREFIX})
-
+EOF
 
 ```
 
@@ -1119,10 +1120,10 @@ git clone https://github.com/golang/sys.git
    *  SLES
    
 ```bash 
-	sudo cp $HOME/go/bin/goyacc  /usr/lib64/go/1.11/pkg/tool/linux_s390x/
-	sudo chown root:root  /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc
-	sudo chmod -f 755  /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc
-	sudo ln -sf /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc /usr/lib64/go/1.11/pkg/tool/linux_s390x/yacc
+	sudo cp $HOME/go/bin/goyacc  /usr/local/go/pkg/tool/linux_s390x/
+	sudo chown root:root  /usr/local/go/pkg/tool/linux_s390x/goyacc
+	sudo chmod -f 755  /usr/local/go/pkg/tool/linux_s390x/goyacc
+	sudo ln -sf /usr/local/go/pkg/tool/linux_s390x/goyacc /usr/local/go/pkg/tool/linux_s390x/yacc
 ```
 
 
@@ -1161,7 +1162,7 @@ _**Note**:The following errors occur exclusive to Z. These are only problems wit
 * _`memcached-auditconfig-test` fails when json does not throw an exception when creating a string on a non-existant component._
 * _`memcached_testapp.default.TransportProtocols/LegacyUsersTest` fails on Ubuntu 18.04, as `SCRAM-SH1` is no longer distributed._
 * _`memcached_testapp.(default & ep).TransportProtocols/XattrTest` fails because they compare a little-endian crc32c result to the system crc32c, which is big-endian._
-* _Below test cases might fail in case IPv6 is not configured on SLES 12 SP4:_
+* _Below test cases might fail in case IPv6 is not configured :_
 ```
 	memcached_testapp.default.TransportProtocols/ArithmeticTest
 	memcached_testapp.default.TransportProtocols/ArithmeticXattrOnTest
