@@ -59,6 +59,7 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
    * Ubuntu (16.04, 18.04, 19.04)
   ```sh		
        sudo gem update --system      # For ubuntu 16.04 only
+       sudo gem install sprockets -v 3.7.2 # For ubuntu 16.04 only
        sudo gem install rails -v 5.2.3
   ```	
           
