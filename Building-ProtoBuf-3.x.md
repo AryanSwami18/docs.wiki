@@ -10,7 +10,7 @@ Below versions of [Protobuf](https://developers.google.com/protocol-buffers/) ar
 *   Ubuntu 18.04 has `3.0.0`
 *   Ubuntu 19.04 has `3.6.1`
 
-The instructions provided below specify the steps to build Google Protobuf v3.9.1 on Linux on IBM Z for
+The instructions provided below specify the steps to build Google Protobuf v3.10.0 on Linux on IBM Z for
 
 *   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
 *   SLES (12 SP4, 15, 15 SP1)
@@ -28,7 +28,7 @@ If you want to build Protobuf using manual steps, go to STEP 2.
 Use the following commands to build Protobuf using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Protobuf). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.9.1/build_protobuf.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.10.0/build_protobuf.sh
 
 # Build Protobuf
 bash build_protobuf.sh   [Provide -t option for executing build with tests]
@@ -97,7 +97,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/protocolbuffers/protobuf.git
 cd protobuf
-git checkout v3.9.1
+git checkout v3.10.0
 git submodule update --init --recursive
 ./autogen.sh
 ./configure
@@ -117,9 +117,9 @@ make check
 
 ```
 > protoc --version
-> libprotoc 3.9.1
+> libprotoc 3.10.0
 ```
 
 ## References:
 [https://developers.google.com/protocol-buffers/](https://developers.google.com/protocol-buffers/)    
-[https://github.com/protocolbuffers/protobuf/blob/v3.9.0/src/README.md](https://github.com/protocolbuffers/protobuf/blob/v3.9.0/src/README.md)
+[https://github.com/protocolbuffers/protobuf/blob/v3.10.0/src/README.md](https://github.com/protocolbuffers/protobuf/blob/v3.10.0/src/README.md)
