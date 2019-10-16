@@ -41,7 +41,7 @@ _**General notes:**_
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml python-pip curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 mysql-server python-pkgconfig libsasl2-dev zlib1g-dev ed patch
+  sudo apt-get install -y libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 mysql-server python-pkgconfig libsasl2-dev zlib1g-dev ed patch
   ```
 
 ## Step 2: Install additional python packages
@@ -68,6 +68,7 @@ _**General notes:**_
 * Ubuntu (16.04, 18.04)
 
   ```bash
+  curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py && sudo python get-pip.py
   sudo pip install --upgrade setuptools
   sudo pip install six==1.11 tox cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
   ```
