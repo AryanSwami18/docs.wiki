@@ -10,9 +10,25 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Install dependencies
+## Building and Installing Jaeger
 
-#### 1.1) Install dependencies  
+### Step 1: Build using script
+
+If you want to build Jaeger using manual steps, go to Step 2.
+
+Use the following commands to build Jaeger using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Jaeger). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Jaeger/1.13.1/build_jaeger.sh
+# Build Jaeger
+bash build_jaeger.sh   [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### Step 2: Install dependencies
+
+#### 2.1) Install dependencies  
 
 * RHEL (7.4, 7.5, 7.6)
 
@@ -69,7 +85,7 @@ _**General Notes:**_
 
     Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
 
-#### 1.2) Set Environment variables
+#### 2.2) Set Environment variables
 
   ```shell
       cd $SOURCE_ROOT
@@ -77,9 +93,9 @@ _**General Notes:**_
       export PATH=$GOPATH/bin:$PATH                     
   ```
 
-## Step 2: Download, build and configure
+### Step 3: Download, build and configure
 
-#### 2.1) Clone Jaeger source and get Jaeger modules:
+#### 3.1) Clone Jaeger source and get Jaeger modules:
 ```shell
     cd $SOURCE_ROOT
     mkdir -p $GOPATH/src/github.com/jaegertracing
@@ -90,7 +106,7 @@ _**General Notes:**_
     git submodule update --init --recursive
  ```
 
-#### 2.2) Install build tools
+#### 3.2) Install build tools
 
    ```shell
        go get -d -u github.com/golang/dep
@@ -103,7 +119,7 @@ _**General Notes:**_
    ```
 
    
-#### 2.3) Make changes to the file `plugin/storage/badger/stats_linux.go`
+#### 3.3) Make changes to the file `plugin/storage/badger/stats_linux.go`
 
   ```diff
   @@ -30,8 +30,8 @@ func (f *Factory) diskStatisticsUpdate() error {
@@ -119,14 +135,14 @@ _**General Notes:**_
            TODO If we wanted to clean up oldest data to free up diskspace, we need at a minimum an index to the StartTime
   ```
    
-#### 2.4) Build Jaeger
+#### 3.4) Build Jaeger
 
    ```shell
          make build-all-in-one-linux
    ```
-## Step 3: Testing (Optional)
+### Step 4: Testing (Optional)
 
-#### 3.1) Make changes to the Makefile
+#### 4.1) Make changes to the Makefile
   ```diff
   @@ -23,7 +23,7 @@ ALL_SRC := $(shell find . -name '*.go' \
    # ALL_PKGS is used with 'go cover' and 'golint'
@@ -138,25 +154,25 @@ _**General Notes:**_
    GOLINT=golint
    GOVET=go vet
    ```
-#### 3.2) Run Tests
+#### 4.2) Run Tests
  ```shell                
        make test
  ```
-## Step 4: Verification
+### Step 5: Verification
 
-#### 4.1) Run Jaeger
+#### 5.1) Run Jaeger
  ```shell  
        cd $GOPATH/src/github.com/jaegertracing/jaeger             
        go run -tags ui ./cmd/all-in-one/main.go &
  ```
 
-#### 4.2) Run Hot R.O.D. Sample application
+#### 5.2) Run Hot R.O.D. Sample application
  ```shell
       cd examples/hotrod
       go run ./main.go all &
  ```
 
-#### 4.3) Access Jaeger UI on browser
+#### 5.3) Access Jaeger UI on browser
 
 * Open ```http://<ip_address>:16686``` in your browser to access Jaeger UI.  
 * Open ```http://<ip_address>:8080``` in your browser to access Hot R.O.D. application UI.  
