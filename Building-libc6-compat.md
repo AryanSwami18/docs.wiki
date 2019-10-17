@@ -16,7 +16,21 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-## Step 1: Install the Dependencies
+## Step 1: Build using script
+
+If you want to build libc6-compat using manual steps, go to Step 2.
+
+Use the following commands to build libc6-compat using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/libc6-compat). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/libc6-compat/1.1.23/build_libc6compat.sh
+# Build libc6-compat
+bash build_libc6compat.sh
+```
+
+If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+## Step 2: Install the Dependencies
 
 * RHEL (7.5, 7.6, 8.0)
 
@@ -32,7 +46,7 @@ _**General Notes:**_
         sudo apt-get install -y gcc g++ tar wget make cmake bzip2 zlib1g-dev g++-multilib
 
 
-## Step 2: Build and install libc6-compat
+## Step 3: Build and install libc6-compat
 * Download source code
   ```
   export SOURCE_ROOT=/<source_root>
@@ -52,7 +66,7 @@ _**General Notes:**_
 _**Note:** By default, configure installs to a prefix of "/usr/local/musl". This differs from the behavior of most configure scripts, and is chosen specifically to avoid clashing with libraries already present on the system. DO NOT set the prefix to "/usr", "/usr/local", or "/" unless you're upgrading libc on an existing musl-based system. Doing so will break your existing system when you run "make install" and it may be difficult to recover._
 
 
-## Step 3: Verify libc6-compat (Optional)
+## Step 4: Verify libc6-compat (Optional)
 
 
 * After installing, you should be able to use musl via the musl-gcc wrapper. For example:
