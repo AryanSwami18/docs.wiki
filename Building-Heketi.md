@@ -4,8 +4,8 @@ Below versions of Heketi are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 9.0.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.5, 7.6)
-*   SLES (12 SP4, 15)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
+*   SLES (12 SP4, 15, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
@@ -32,8 +32,8 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.5, 7.6)
-    ```shell
+*   RHEL (7.5, 7.6, 7.7)
+    ```shell 
     sudo yum install -y git golang make tar wget patch python-docutils
     ```
 	*   **Install Python 2.7.16:** 
@@ -48,7 +48,13 @@ export SOURCE_ROOT=/<source_root>/
        make build
        sudo make install
 	```
-	_**Note:**_ Make sure that python headers are added in `/usr/include/python2.7/` folder.    
+	_**Note:**_ Make sure that python headers are added in `/usr/include/python2.7/` folder.
+
+*   RHEL (8.0)
+    ```shell
+    sudo yum install -y git golang make tar wget patch python2 mercurial
+    sudo ln -s /usr/bin/python2 /usr/bin/python
+    ```
 	
 *   SLES 12 SP4
     ```shell
@@ -57,7 +63,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo pip install mercurial
     ```
 
-*   SLES 15
+*   SLES (15, 15 SP1)
     ```shell
     sudo zypper install -y git gzip make mercurial python tar wget patch
     ```
@@ -124,6 +130,9 @@ sudo make install
 cd $GOPATH/src/github.com/heketi/heketi
 make test
 ```
+_**Note:**_
+*   The `./tests/300-db-import-export.sh` test fails for RHEL 8.0 on s390x and x86 as well.
+
 
 #### 7. Starting Heketi service
 
