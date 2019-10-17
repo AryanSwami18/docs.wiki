@@ -1,7 +1,7 @@
 # Building collectd exporter  
 
 The instructions provided below specify the steps to build [collectd exporter](https://github.com/prometheus/collectd_exporter) version 0.4.0 on Linux on IBM Z for the following distributions:
-*	RHEL (7.4, 7.5, 7.6)   
+*	RHEL (7.5, 7.6)   
 *	SLES (15) 
 *	Ubuntu (16.04, 18.04)  
 
@@ -10,15 +10,31 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Install dependencies
+## Building collectd exporter
 
-#### 1.1) Install dependencies 
+### Step 1: Build using script
+
+If you want to build collectd exporter using manual steps, go to Step 2.
+
+Use the following commands to build collectd exporter using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CollectdExporter). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CollectdExporter/0.4.0/build_collectdexporter.sh
+# Build collectd exporter
+bash build_collectdexporter.sh  [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 3.3. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### Step 2: Install dependencies
+
+#### 2.1) Install dependencies 
 
 ````sh
 export SOURCE_ROOT=/<source_root>/
 ````
 
-* RHEL (7.4, 7.5, 7.6)   
+* RHEL (7.5, 7.6)   
 
         sudo yum install -y make cmake gcc wget tar git bzip2 patch
 
@@ -30,19 +46,19 @@ export SOURCE_ROOT=/<source_root>/
 
         sudo apt-get install -y make cmake gcc g++ wget tar git patch 
 
-#### 1.2) Other dependencies  
+#### 2.2) Other dependencies  
 * Go - Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe
      
        
-#### 1.3) Set environment variables    
+#### 2.3) Set environment variables    
     
    ```shell
       export GOPATH=$SOURCE_ROOT
    ```
 
-## Step 2: Download, build and configure
+### Step 3: Download, build and configure
 
-#### 2.1) Download collectd exporter code and build
+#### 3.1) Download collectd exporter code and build
 
    ```shell
       mkdir -p $GOPATH/src/github.com/prometheus
@@ -53,15 +69,15 @@ export SOURCE_ROOT=/<source_root>/
       git checkout v0.4.0
       make build   
    ```	
-#### 2.2) Run tests (Optional)
+#### 3.2) Run tests (Optional)
 
         make test  
 		
-#### 2.3) Run collectd exporter   
+#### 3.3) Run collectd exporter   
       
         ./collectd_exporter --collectd.listen-address=":25826"
 
-#### 2.4) Integrate collectd exporter with Prometheus and collectd      
+#### 3.4) Integrate collectd exporter with Prometheus and collectd      
 
 * Open ```http://<ip_address>:9103/metrics``` in your browser to access metrics exposed by collectd exporter.
 * Follow below steps to view metrics via Prometheus:   
