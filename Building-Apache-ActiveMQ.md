@@ -2,7 +2,8 @@
 
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 * 	Ubuntu 16.04 has `5.13.2`
-* 	Ubuntu (18.04, 19.04) has `5.15.8`  
+* 	Ubuntu 18.04 has `5.15.3`
+* 	Ubuntu 19.04 has `5.15.8`
 
 ### **_General Notes:_**
 
@@ -16,20 +17,20 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 1. Install Java
 
-* RHEL (7.4, 7.5, 7.6, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0)
   ```
-  sudo yum install java-1.8.0-openjdk-devel 
+  sudo yum install -y java-1.8.0-openjdk-devel
   ```
 
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15, 15 SP1)
   ```
-  sudo zypper install java-1_8_0-openjdk-devel
+  sudo zypper install -y java-1_8_0-openjdk-devel
   ```
 
 * Ubuntu (16.04, 18.04, 19.04)
   ```
   sudo apt-get update
-  sudo apt-get install openjdk-8-jdk
+  sudo apt-get install -y openjdk-8-jdk
   ```
 
 #### 2. Set JAVA_HOME
@@ -78,7 +79,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 	* If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:  
 	(see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    2019-02-28 09:22:05,708 | INFO  | Apache ActiveMQ (localhost, ID:7926fe504f9a-37717-1551345724392-0:1) started | org.apache.activemq.broker.BrokerService | main
+    2019-10-03 15:36:45,308 | INFO  | Apache ActiveMQ 5.15.10 (localhost, ID:9a70303db59f-41998-1570117005168-0:1) is starting | org.apache.activemq.broker.BrokerService | main
     ```
 * Listen port
 	* ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
