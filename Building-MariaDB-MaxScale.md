@@ -1,7 +1,7 @@
 # Building MariaDB MaxScale
 
-The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.3.9 on Linux on IBM Z for following distributions:
-* RHEL (7.5, 7.6)
+The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.4.2 on Linux on IBM Z for following distributions:
+* RHEL (7.5, 7.6, 7.7)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -11,7 +11,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### 1. Install dependencies
-* RHEL (7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
    ```
    sudo yum install -y flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x patch python
    ```
@@ -21,7 +21,7 @@ _**General Notes:**_
    sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
    ```
 
-*  SLES 15
+*  SLES (15, 15 SP1)
    ```
    sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core mariadb libmariadb-devel mariadb-client mariadb-tools wget tar vim coreutils sqlite3-devel sqlite3 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-devel libopenssl-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
    ```
@@ -30,10 +30,15 @@ _**General Notes:**_
    sudo apt-get update
    sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 libmysqlclient-dev pandoc mariadb-client libmariadb2 libmariadbd-dev librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules curl patch python
    ```
-* Ubuntu 18.04, 19.04
+* Ubuntu 18.04
    ```
    sudo apt-get update
    sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 pandoc mariadb-client libmariadb3 libmariadbd-dev librabbitmq-dev valgrind libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libcurl4-gnutls-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules libmariadbclient-dev curl patch python
+   ```
+* Ubuntu 19.04
+   ```
+   sudo apt-get update
+   sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20  pandoc mariadb-client libmariadb-dev  librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls28-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules curl patch python
    ```
 ### 2. Build and install MariaDB MaxScale
 
@@ -43,101 +48,44 @@ _**General Notes:**_
      cd $SOURCE_ROOT
      git clone https://github.com/mariadb-corporation/MaxScale.git
      cd MaxScale
-     git checkout maxscale-2.3.9
+     git checkout maxscale-2.4.2
      export CFLAGS=-fsigned-char
      ```
 
- * Create a patch file `$SOURCE_ROOT/MaxScale/patch_install.diff` with the following contents: _**(Only for Ubuntu and SLES)**_
+ * Create a patch file `$SOURCE_ROOT/MaxScale/patch_install.diff` with the following contents:
      ```diff
-     --- BUILD/install_build_deps_old.sh     2019-02-18 10:19:22.511464234 +0000
-     +++ BUILD/install_build_deps.sh 2019-02-18 10:21:55.011554188 +0000
-     @@ -111,13 +111,6 @@
-      fi
+	 --- BUILD/install_build_deps_old.sh     2019-09-23 20:01:49.126832814 +0000
+	 +++ BUILD/install_build_deps.sh 2019-09-23 20:19:23.866832814 +0000
+	 @@ -114,12 +114,6 @@
+	  fi
 
-      # cmake
-     -wget -q http://max-tst-01.mariadb.com/ci-repository/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-     -if [ $? != 0 ] ; then
-     -    echo "CMake can not be downloaded from Maxscale build server, trying from cmake.org"
-     -    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-     -fi
-     -sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
-     -
-      cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
-      if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
-          echo "cmake does not work! Trying to build from source"
-     @@ -205,8 +198,8 @@
-      sudo make install
-      popd
+	  # cmake
+	 -wget -q http://max-tst-01.mariadb.com/ci-repository/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
+	 -if [ $? != 0 ] ; then
+	 -    echo "CMake can not be downloaded from Maxscale build server, trying from cmake.org"
+	 -    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
+	 -fi
+	 -sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
 
-     -wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-x64.tar.xz
-     -tar -axf node-v6.11.2-linux-x64.tar.xz
-     -sudo cp -t /usr -r node-v6.11.2-linux-x64/*
-     +wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-s390x.tar.xz
-     +tar -axf node-v6.11.2-linux-s390x.tar.xz
-     +sudo cp -t /usr -r node-v6.11.2-linux-s390x/*
+	  cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
+	  if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
+	 @@ -220,8 +214,8 @@
+	  sudo make install
+	  popd
 
-      sudo rm -rf $tmpdir
+	 -wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-x64.tar.xz
+	 -tar -axf node-v6.11.2-linux-x64.tar.xz
+	 -sudo cp -t /usr -r node-v6.11.2-linux-x64/*
+	 +wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-s390x.tar.xz
+	 +tar -axf node-v6.11.2-linux-s390x.tar.xz
+	 +sudo cp -t /usr -r node-v6.11.2-linux-s390x/*
 
-      ```
+	  sudo rm -rf $tmpdir
+
+     ```
      Apply patch using command mention below:
      ```
      patch --ignore-whitespace BUILD/install_build_deps.sh < patch_install.diff
-     ```
- * Create a patch file `$SOURCE_ROOT/MaxScale/patch_install_rhel.diff` with the following contents: _**(Only for RHEL)**_
-     ```diff
-     --- BUILD/install_build_deps_old.sh     2019-02-18 10:35:44.077054876 +0000
-     +++ BUILD/install_build_deps.sh 2019-02-18 10:36:38.717054876 +0000
-     @@ -97,27 +97,20 @@
-
-              # Enable it by default
-              echo "source /opt/rh/devtoolset-7/enable" >> ~/.bashrc
-     -    else
-     +    #else
-              # Installed for REST API and MaxCtrl unit tests
-     -        sudo yum -y install docker epel-release
-     -        sudo yum -y install docker-compose
-     -        sudo groupadd docker
-     -        sudo usermod -a -G docker `whoami`
-     -        sudo sed -i 's/--selinux-enabled/--selinux-enabled=false/' /etc/sysconfig/docker
-     -        sudo systemctl start docker
-     +        #sudo yum -y install docker epel-release
-     +        #sudo yum -y install docker-compose
-     +        #sudo groupadd docker
-     +        #sudo usermod -a -G docker `whoami`
-     +        #sudo sed -i 's/--selinux-enabled/--selinux-enabled=false/' /etc/sysconfig/docker
-     +        #sudo systemctl start docker
-          fi
-        fi
-
-      fi
-
-      # cmake
-     -wget -q http://max-tst-01.mariadb.com/ci-repository/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-     -if [ $? != 0 ] ; then
-     -    echo "CMake can not be downloaded from Maxscale build server, trying from cmake.org"
-     -    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-     -fi
-     -sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
-     -
-      cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
-      if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
-          echo "cmake does not work! Trying to build from source"
-     @@ -205,8 +198,8 @@
-      sudo make install
-      popd
-
-     -wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-x64.tar.xz
-     -tar -axf node-v6.11.2-linux-x64.tar.xz
-     -sudo cp -t /usr -r node-v6.11.2-linux-x64/*
-     +wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-s390x.tar.xz
-     +tar -axf node-v6.11.2-linux-s390x.tar.xz
-     +sudo cp -t /usr -r node-v6.11.2-linux-s390x/*
-
-      sudo rm -rf $tmpdir
-     ```
-     Apply patch using command mention below:
-     ```
-     patch --ignore-whitespace BUILD/install_build_deps.sh < patch_install_rhel.diff
      ```
      _**Note:** Docker installation is optional. It's only required by the test_rest_api and test_maxctrl targets.Click [here](https://jira.mariadb.org/browse/MXS-2204) for details._
 
@@ -197,6 +145,7 @@ _**General Notes:**_
      ```bash
      cd $SOURCE_ROOT
      mkdir build && cd build	 
+     sed -i 's,http://mirror.netinch.com/pub/apache/avro/stable/c,https://www.apache.org/dist/avro/stable/c/,g'  ../MaxScale/BUILD/install_build_deps.sh
      ../MaxScale/BUILD/install_build_deps.sh
      cd $SOURCE_ROOT/MaxScale/pcre2
      ./configure --without-pcre2-jit
