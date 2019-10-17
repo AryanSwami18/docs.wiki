@@ -1,7 +1,8 @@
 # Building Helm
-The instructions provided below specify the steps to build Helm version 2.14.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 8.0)
+The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 2.14.3 on Linux on IBM Z for the following distributions:
+
+* RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -15,20 +16,20 @@ _**General Notes:**_
 If you want to build Helm using manual steps, go to STEP 2.
 
 Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Helm). Please make sure you have wget installed.
-    
+
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/2.14.2/build_helm.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/2.14.3/build_helm.sh
 
 # Build Helm
 bash build_helm.sh
 
-```	
-	
+```
+
 If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 #### Step 2: Install the Dependencies
 
-* RHEL (7.5, 7.6, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 	```
 	sudo yum install -y wget tar git make iptables-devel.s390x iptables-utils.s390x iptables.s390x patch socat
 	```    
@@ -37,33 +38,35 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 	```
 	sudo zypper install -y wget tar git iptables patch curl device-mapper-devel bison make which socat gzip
 	```
-	
+
 * Ubuntu (16.04, 18.04, 19.04)
 	```
 	sudo apt-get update
-	sudo apt-get install -y wget tar git socat
+	sudo apt-get install -y wget tar git socat make
 	```
-    
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6, 8.0) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 #### Step 3: Building Helm's tiller image
 
  * Download Helm source code
 	```
+	export SOURCE_ROOT=/<source_root>/ 
+    export GOPATH=$SOURCE_ROOT
 	mkdir -p $GOPATH/src/k8s.io
 	cd $GOPATH/src/k8s.io
 	git clone https://github.com/kubernetes/helm.git
 	cd helm
-	git checkout v2.14.2
+	git checkout v2.14.3
     cd rootfs
-    wget https://get.helm.sh/helm-v2.14.2-linux-s390x.tar.gz
-    tar -xzvf helm-v2.14.2-linux-s390x.tar.gz
+    wget https://get.helm.sh/helm-v2.14.3-linux-s390x.tar.gz
+    tar -xzf helm-v2.14.3-linux-s390x.tar.gz
     mv linux-s390x/helm .
     mv linux-s390x/tiller .
 	```
-  
+
  * Create a patch file `patch_make.diff` with the following contents:
- 
+
 ```diff
 @@ -81,7 +81,7 @@ docker-binary:
         GOOS=linux GOARCH=amd64 CGO_ENABLED=0 $(GO) build -o $(BINDIR)/tiller $(GOFLAGS) -tags '$(TAGS)' -ldflags '$(LDFLAGS)' k8s.io/helm/cmd/tiller
@@ -77,12 +80,12 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ```
 
 Apply patch using command mentioned below:
-	
+
 ```
 cd $GOPATH/src/k8s.io/helm
 patch --ignore-whitespace Makefile < patch_make.diff
 ```
-	
+
  * Build tiller docker image for s390x
 	```
 	cd $GOPATH/src/k8s.io/helm
@@ -103,11 +106,11 @@ Tiller, the server portion of Helm, typically runs inside of your Kubernetes clu
 	```
  * In-Cluster Installation
 
-	* Prerequisites 
+	* Prerequisites
 
-	You must have Kubernetes installed. At the time of creation of these build instructions Helm was verified using  Kubernetes version 1.15.0.
+	You must have Kubernetes installed. At the time of creation of these build instructions Helm was verified using Kubernetes version 1.15.0.
 	You should also have a local configured copy of kubectl.
-	Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.13.md#v1132).
+	Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/releases).
 
 	* Configure Tiller with `cluster-admin` access
  	```
@@ -120,14 +123,14 @@ Tiller, the server portion of Helm, typically runs inside of your Kubernetes clu
 	```
  	kubectl taint nodes --all node-role.kubernetes.io/master-
  	``` 		
-		
+
 	* Initialize Helm
 	```
  	export PATH=$GOPATH/src/k8s.io/helm/rootfs:$PATH
  	helm init --tiller-image gcr.io/kubernetes-helm/tiller:canary
  	```
  _**Note:** Once you have the Helm Client and Tiller successfully installed, you can move on to using Helm to manage charts._
-	
-#### References: 
+
+#### References:
 [https://github.com/kubernetes/helm](https://github.com/kubernetes/helm)  
 [https://docs.helm.sh/using_helm/#quickstart](https://docs.helm.sh/using_helm/#quickstart)
