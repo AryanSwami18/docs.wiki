@@ -10,11 +10,26 @@ Ensure that the kernel you are using is the latest available. If using RHEL 7.5 
 _**General Notes:**_
 * _ScyllaDB and its dependencies are large projects and take a significant amount of time to build. The build can be sped up on large systems by increasing the `-j` parameter passed to make and/or ninja. The build was tested on a machine with 8 vCPUs and 32GB RAM._
 * _Building ScyllaDB takes a large amount of disk space. Ensure you have at least 75GB available on the filesystem you are using. Significantly more space will be necessary if you wish to add debug information to the test binaries._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### 1. Install Dependencies 
+### 1) Build using script
 
-#### 1.1 Install Packages
+If you want to build ScyllaDB using manual steps, go to STEP 2.
+
+Use the following commands to build ScyllaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ScyllaDB). Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/2.3.1/build_scylladb.sh
+
+# Build ScyllaDB
+bash build_scylladb.sh -z [Provide -z option to select target for build as z13 or z14] [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+ 
+### 2. Install Dependencies 
+
+#### 2.1 Install Packages
 * RHEL 7.5
 
    ```
@@ -60,7 +75,7 @@ _**General Notes:**_
    	export LD_LIBRARY_PATH=/opt/gcc-7.4.0/lib64:"$LD_LIBRARY_PATH"
    	```
 
-#### 1.2 Enable Software Collections: (Only for RHEL)
+#### 2.2 Enable Software Collections: (Only for RHEL)
 
 ScyllaDB requires GCC 7 and Python 3. These are available on RHEL 7.5 via the 'software collections' packaging system. You can find out more about software collections here: https://www.softwarecollections.org/en/.
 
@@ -77,7 +92,7 @@ Some scripts require `/usr/bin/python3` to exist. Create the link using a comman
 sudo ln -sf "$(which python)" /usr/bin/python3
 ```
 
-#### 1.3 Install following additional dependencies: (Only for RHEL)
+#### 2.3 Install following additional dependencies: (Only for RHEL)
    * Pyparsing
    ```
    pip install --user pyparsing
@@ -146,7 +161,7 @@ sudo ln -sf "$(which python)" /usr/bin/python3
    make -j 8
    sudo make install
    ```
-#### 1.4 Install Antlr 3
+#### 2.4 Install Antlr 3
 
 ```
 cd /<source_root>/
@@ -162,7 +177,7 @@ echo 'java -cp '"$(pwd)"'/target/antlr-complete-3.5.2.jar org.antlr.Tool $@' | s
 sudo chmod +x /usr/local/bin/antlr3
 ```
 
-#### 1.5 Install Boost
+#### 2.5 Install Boost
 
 ```
 cd /<source_root>/
@@ -192,7 +207,7 @@ sudo ./b2 toolset=gcc variant=release link=static runtime-link=static threading=
 ./bootstrap.sh
 sudo ./b2 toolset=gcc variant=release link=static runtime-link=static threading=multi cxxstd=14 --prefix=/usr/local/ --without-python install
 ```
-#### 1.6 Install Thrift 0.9.3
+#### 2.6 Install Thrift 0.9.3
 
 ```
 cd /<source_root>/
@@ -206,7 +221,7 @@ make -j 8
 sudo make install
 ```
 
-#### 1.7 Install yaml-cpp
+#### 2.7 Install yaml-cpp
 
 ```
 cd /<source_root>/
@@ -221,9 +236,9 @@ make
 sudo make install
 ```
 
-### 2. Build ScyllaDB
+### 3. Build ScyllaDB
 
-#### 2.1 Checkout
+#### 3.1 Checkout
 
 The following commands will clone the repository for v2.3.1 and initialize its submodules.
 
@@ -234,7 +249,7 @@ cd scylla
 git submodule update --init --recursive
 ```
 
-#### 2.2 Configure and compile ScyllaDB
+#### 3.2 Configure and compile ScyllaDB
 
 The following commands will build a release binary that is optimized for, and will only run on, a z14. You can override the target (e.g. to target a z196, zEC12 or z13) by modifying the `--target` flag. It is _not_ recommended to omit the flag since GCC 7 may not have been compiled with a good standard set of flags. Boost and Thrift are linked into ScyllaDB statically in this example.
 
@@ -246,7 +261,7 @@ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig/
 ninja -j 8
 ```
 
-### 3. Test ScyllaDB
+### 4. Test ScyllaDB
 
 Once ScyllaDB has been built we can run the tests. By default the tests will not contain debug information. To enable debug information add `--tests-debuginfo 1` to the `configure.py` parameters above. This will make the build significantly larger (10s of gigabytes).
 
@@ -256,11 +271,11 @@ Once ScyllaDB has been built we can run the tests. By default the tests will not
 
 _**Note:**_ The `sstable_3_x` tests are expected to fail due to golden data mismatches when compression is enabled.
 
-### 4. Performance Tuning
+### 5. Performance Tuning
 
 The performance tuning scripts that ship with ScyllaDB don't fully support LinuxONE at this stage. To maximize performance receive packet steering (RPS) should be enabled on network adapters.
 
-### 5. Run ScyllaDB
+### 6. Run ScyllaDB
 
 The `scylla` binary can be found at `/<source_root>/scylla/build/release/scylla`.
 
