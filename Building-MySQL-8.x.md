@@ -16,7 +16,21 @@ _**General Notes:**_
 
 ## Building MySQL
 
-### Obtain pre-built dependencies
+### Step 1: Build using script
+
+If you want to build MySQL using manual steps, go to Step 2.
+
+Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.17/build_mysql.sh
+# Build MySQL
+bash build_mysql.sh   [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### Step 2: Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -91,9 +105,9 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config
     ```
 
-### Product Build - MySQL
+### Step 3: Product Build - MySQL
 
-#### 1. Download the MySQL source code
+#### 3.1) Download the MySQL source code
 
 ```shell
 cd $SOURCE_ROOT
@@ -104,7 +118,7 @@ mkdir build
 cd build
 ```
 
-#### 2. Configure, build and install MySQL
+#### 3.2) Configure, build and install MySQL
 
 *   RHEL
     ```shell
@@ -121,7 +135,7 @@ cd build
     ```
     **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/8.0/en/source-configuration-options.html).
 
-#### 3. _[Optional]_ Run unit tests
+#### 3.3) _[Optional]_ Run unit tests
 
 The testing should take only a few seconds.
 
@@ -129,7 +143,7 @@ The testing should take only a few seconds.
 make test
 ```
 
-###  Post installation Setup and Testing (Optional)
+### Step 4: Post installation Setup and Testing (Optional)
 
 Refer to this [guide](https://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 
