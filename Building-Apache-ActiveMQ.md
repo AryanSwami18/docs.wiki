@@ -2,7 +2,7 @@
 
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 * 	Ubuntu 16.04 has `5.13.2`
-* 	Ubuntu 18.04 has `5.15.3`
+* 	Ubuntu 18.04 has `5.15.8`
 * 	Ubuntu 19.04 has `5.15.8`
 
 ### **_General Notes:_**
@@ -35,12 +35,12 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 2. Set JAVA_HOME
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7, 8.0)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java
   ```
 
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15, 15 SP1)
   ```bash
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
