@@ -3,7 +3,7 @@ Calico is able to secure the network interfaces of the host itself with  the sec
 
 
 *    RHEL (7.5, 7.6)
-*    Ubuntu (16.04, 18.04, 19.04)
+*    Ubuntu (16.04, 18.04)
 *    SLES (12 SP4, 15, 15 SP1)
 
 
@@ -23,7 +23,7 @@ Instructions for building the basic Calico components, which include `calicoctl`
    sudo zypper install ipset iptables
 ```
 
-   * For Ubuntu (16.04, 18.04, 19.04)
+   * For Ubuntu (16.04, 18.04)
 ```shell
    sudo apt-get update
    sudo apt-get install ipset iptables
