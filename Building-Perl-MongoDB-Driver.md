@@ -3,12 +3,13 @@ Below versions of Perl MongoDB Driver are available in respective distributions 
 
 *  Ubuntu 16.04 has `1.2.2`
 *  Ubuntu 18.04 has `1.8.1`
+*  Ubuntu 19.04 has `2.0.3`
 
-The instructions provided below specify the steps to build Perl MongoDB Driver version 2.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Perl MongoDB Driver version 2.2.0 on Linux on IBM Z for following distributions:
 
-* RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES 12 SP4
-* Ubuntu (16.04, 18.04)
+* RHEL (6.10, 7.5, 7.6, 7.7, 8)
+* SLES (12 SP4, 15, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,43 +22,43 @@ _**General Notes:**_
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
-   * RHEL (6.10, 7.4, 7.5, 7.6)
+   * RHEL (6.10, 7.5, 7.6, 7.7, 8)
      ```shell
      sudo yum install -y cyrus-sasl-devel gcc krb5-devel make openssl-devel perl perl-CPAN perl-YAML tar wget
      ```
 
-   * SLES 12 SP4
+   * SLES (12 SP4, 15, 15 SP1)
      ```shell
-     sudo zypper install -y cyrus-sasl-devel gcc krb5-devel libopenssl-devel make perl tar wget
+     sudo zypper install -y cyrus-sasl-devel gcc krb5-devel libopenssl-devel make perl tar wget gzip
      ```
-   
-   * Ubuntu (16.04, 18.04)
+
+   * Ubuntu (16.04, 18.04, 19.04)
      ```shell
      sudo apt-get install -y build-essential libkrb5-dev libsasl2-dev libssl-dev libyaml-perl tar wget
      ```
-   	   
+
 #### 1.2) Install MongoDB Perl Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://cpan.metacpan.org/authors/id/M/MO/MONGODB/MongoDB-v2.0.3.tar.gz
-tar -xzvf MongoDB-v2.0.3.tar.gz
-cd MongoDB-v2.0.3
+wget https://cpan.metacpan.org/authors/id/M/MO/MONGODB/MongoDB-v2.2.0.tar.gz
+tar -xzf MongoDB-v2.2.0.tar.gz
+cd MongoDB-v2.2.0
 sudo cpan .
 ```
 
-**Note:** This will install all of the required modules and MongoDB Perl Driver itself. The last test suite will mostly be skipped unless MongoDB is running on localhost with default port, 27017. 
-You can set the environment variable, MONGOD and run `make test` reverify the results. 
+**Note:** This will install all of the required modules and MongoDB Perl Driver itself. The last test suite will mostly be skipped unless MongoDB is running on localhost with default port, 27017.
+You can set the environment variable, MONGOD and run `make test` reverify the results.
 ```shell
 export MONGOD=localhost:27017
 ```     
 
 ## Step 2: Testing (Optional)
 
-   This testing is based on the tutorial provided [here](http://metacpan.org/pod/distribution/MongoDB/lib/MongoDB/Tutorial.pod). The script below connects to a running MongoDB server, and uses a database 'tutorial' and collection 'users'. 
+   This testing is based on the tutorial provided [here](http://metacpan.org/pod/distribution/MongoDB/lib/MongoDB/Tutorial.pod). The script below connects to a running MongoDB server, and uses a database 'tutorial' and collection 'users'.
    Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
    The script adds two users to the collection, one of whom likes math and consequently is a geek. There are some searches on the data, and then the other user is also made a geek, and the data searched again.
-   The data in the database will accumulates if the script is run multiple times.  To aid testing, a Perl variable '$dropdata' can be set to '1', so the database will be deleted on exit. 
+   The data in the database will accumulates if the script is run multiple times.  To aid testing, a Perl variable '$dropdata' can be set to '1', so the database will be deleted on exit.
    In addition, a more detailed output can be obtained by setting the Perl variable '$dumper = 1'.
 
    To perform the MongoDB test proceed as follows:
@@ -69,24 +70,24 @@ export MONGOD=localhost:27017
 	 use MongoDB ;
 	 use MongoDB::OID ;
 	 use Data::Dumper ;
- 
- 	 # This is a simple test script to demonstrate MongoDB accessed via a Perl driver. The code is based on information 
+
+ 	 # This is a simple test script to demonstrate MongoDB accessed via a Perl driver. The code is based on information
 	 # available at the below link, and the user is directed there for further explanation :
 	 # https://metacpan.org/pod/distribution/MongoDB/lib/MongoDB/Tutorial.pod
- 
+
 	 # Configuration variables  (Need to be set to match the existing installation)
 	 # ----------------------------------------------------------------------------
 	 my $DBhost = 'localhost' ;   # Configure - to the machine hosting MongoDB.
  	 my $DBport = '27017' ;       # Configure - 27017 is the default host, but site specific configuration may be required.
 	 my $DBname = 'tutorial' ;    # Configure - Should be OK to use 'as is' provided the name does not clash with any existing database
 	 my $DBcollection = 'users' ; # Configure - Should be OK to use 'as is' provided the name does not clash with any existing collection
- 
+
 	 #  Note: - if variable $dropdata is set to a 'non-empty' value the database and collection will be deleted when this script
 	 #          is run. *** Do not set this variable unless you are sure no important data can be deleted ***.
 	 my $dropData = '0' ; # See note above: Set this to '1' to delete the collection on exit (so it is empty next time)
- 
+
 	 my $dumper = '0' ;   # Set this to '1' for detailed output
- 
+
 	 # Add some users to add to the collection - these data can be edited to suit.
 	 # ----------------------------------------------------------------------------
 	 my $u1 = {  "name" => "Eddy",
@@ -94,13 +95,13 @@ export MONGOD=localhost:27017
 	 		   "likes" => [qw/skiing math ponies/]
 	 };
 	 my $u2 = {"name" => "Stan" };
- 
+
 	 # Connect to the database_host, connect to the database, and set the collection
 	 # -----------------------------------------------------------------------------
 	 my $client = MongoDB::MongoClient->new(host => "$DBhost", port => "$DBport") ;
 	 my $db = $client->get_database("$DBname") ;
 	 my $users = $db->get_collection("$DBcollection") ;
- 
+
 	 # Start the database test
 	 # ----------------------------------------------------------------------------
 	 print("\nAdd two users (Eddy and Stan) and use the Dumper module to print some Details:- \n") ;
@@ -144,7 +145,7 @@ export MONGOD=localhost:27017
 	 if ( $dumper ) { print 'Dumper '.$$u2{name}.' is now a Geek = '.Dumper $geek2 ; }
 	 while (my $geek = $geek2->next) { print 'Geek: '.$geek->{'name'}."\n"; }
 
-	 # *** WARNING *** 
+	 # *** WARNING ***
 	 # This next code segment can delete the collection which is useful for testing
 	 # purposes.  Be sure not to delete any important data.
 	 if ( $dropData ) {
