@@ -2,15 +2,17 @@
 
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
+*    RHEL 8.0 has `1.14.1`
 *    Ubuntu 16.04 has `1.10.3`
 *    Ubuntu 18.04 has `1.14.0`
 *    Ubuntu 19.04 has `1.15.9`
-*	 SLES 15 has `1.14.0`
+*    SLES 15 has `1.14.0`
+*    SLES 15 SP1 has `1.14.2`
 
-The instructions provided below specify the steps to build NGINX version 1.16.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build NGINX version 1.16.1 on Linux on IBM Z for following distributions:
 
-* RHEL (6.10, 7.4, 7.5, 7.6, 8.0)
-* SLES (12 SP4, 15)
+* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_   
@@ -27,7 +29,7 @@ _**General Notes:**_
    Use the following commands to build nginx using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/build_nginx.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.16.1/build_nginx.sh
 
    # Build nginx
    bash build_nginx.sh  
@@ -36,13 +38,13 @@ _**General Notes:**_
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2)  Install dependencies
-* RHEL (6.10, 7.4, 7.5, 7.6, 8.0)
+* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
 
     ```source-shell
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel diffutils
     ```
 
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15, 15 SP1)
 
     ```source-shell
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel
@@ -55,14 +57,14 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     sudo apt-get install -y wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
     ``` 
 
-#### 1.3)  Download and unpack the NGINX 1.16.0 source package
+#### 1.3)  Download and unpack the NGINX 1.16.1 source package
 
 ```source-shell
 mkdir /<source_root>/
 cd /<source_root>/
-wget http://nginx.org/download/nginx-1.16.0.tar.gz
-tar xvf nginx-1.16.0.tar.gz
-cd nginx-1.16.0
+wget http://nginx.org/download/nginx-1.16.1.tar.gz
+tar xvf nginx-1.16.1.tar.gz
+cd nginx-1.16.1
 ```
 
 #### 1.4)  Build and install NGINX
@@ -144,6 +146,8 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
 ```
 
    This assumes that the webpage from step 1 is stored in `/tmp/index.html`. If this is not the case, modify the definitions for `root` and `index` accordingly.
+
+   Create a user and group named as `nobody` if not present.
 
 #### 2.3)  Run NGINX with the provided configuration.
 
