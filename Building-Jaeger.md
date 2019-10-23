@@ -1,8 +1,8 @@
 ## Building Jaeger
 
-The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.13.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.14.0 on Linux on IBM Z for the following distributions:
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	 
@@ -19,7 +19,7 @@ If you want to build Jaeger using manual steps, go to Step 2.
 Use the following commands to build Jaeger using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Jaeger). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Jaeger/1.13.1/build_jaeger.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Jaeger/1.14.0/build_jaeger.sh
 # Build Jaeger
 bash build_jaeger.sh   [Provide -t option for executing build with tests]
 ```
@@ -30,16 +30,21 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 #### 2.1) Install dependencies  
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
 
    ```shell
     sudo yum install -y git make wget python tar gcc which
-   ```
+   ```   
+* RHEL (8.0)
 
-* SLES (12 SP4, 15)
    ```shell
-    sudo zypper install -y git make wget python tar gcc which
-   ```
+    sudo yum install -y git make wget python2 tar gcc which
+    sudo ln -s /usr/bin/python2 /usr/bin/python
+   ```  
+* SLES (12 SP4, 15, 15 SP1)
+   ```shell
+    sudo zypper install -y git make wget python tar gcc which gzip
+   ```  
 
 * Ubuntu (16.04, 18.04, 19.04)
    ```shell
@@ -73,18 +78,6 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     npm install -g yarn
    ```
 
-* Install `PhantomJS`
-
-  * Ubuntu  
-    ```
-    sudo apt-get install -y phantomjs
-    export QT_QPA_PLATFORM=offscreen
-    ```
-
-  * RHEL and SLES  
-
-    Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
-
 #### 2.2) Set Environment variables
 
   ```shell
@@ -102,7 +95,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     cd $GOPATH/src/github.com/jaegertracing
     git clone https://github.com/jaegertracing/jaeger.git
     cd jaeger/
-    git checkout v1.13.1
+    git checkout v1.14.0
     git submodule update --init --recursive
  ```
 
