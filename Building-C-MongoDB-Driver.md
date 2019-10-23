@@ -4,11 +4,10 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 
 *  Ubuntu 16.04 has `1.3.1`
 *  Ubuntu 18.04 has `1.9.2`
-*  Ubuntu 18.04 has `1.13.1`
+*  Ubuntu 19.04 has `1.13.1`
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.14.0 on Linux on IBM Z for following distributions:
-*	RHEL (6.10, 7.4, 7.5, 7.6)
-*	SLES (12 SP4, 15)
+The instructions provided below specify the steps to build C MongoDB Driver version 1.15.1 on Linux on IBM Z for following distributions:
+*	RHEL (6.10, 7.5, 7.6, 7.7, 8)
 *	Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_ 	
@@ -23,40 +22,34 @@ _**General Notes:**_
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
-  * RHEL (6.10, 7.4, 7.5, 7.6)
+  * RHEL (6.10, 7.5, 7.6, 7.7, 8)
     ```
-    sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel tar wget 
+    sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel tar wget
     ```
- 	
+
  	* CMake 3.3.2
- 	
+
          ```
      	 cd $SOURCE_ROOT
          wget https://cmake.org/files/v3.3/cmake-3.3.2.tar.gz
-         tar -xzvf cmake-3.3.2.tar.gz
+         tar -xzf cmake-3.3.2.tar.gz
          cd cmake-3.3.2
          ./bootstrap --prefix=/usr
          make
          sudo make install
-         ```
-         
-  * SLES (12 SP4, 15)
-    ```
-    sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ make libopenssl-devel pkg-config snappy-devel tar wget
-    ```
-    
+         ```  
   * Ubuntu (16.04, 18.04, 19.04)  
     ```
     sudo apt-get update
     sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget
     ```
-  
+
 #### 1.2) Configure, build and install the MongoDB C Driver   
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.14.0/mongo-c-driver-1.14.0.tar.gz
-tar -xzvf mongo-c-driver-1.14.0.tar.gz
-cd mongo-c-driver-1.14.0
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.15.1/mongo-c-driver-1.15.1.tar.gz
+tar -xzf mongo-c-driver-1.15.1.tar.gz
+cd mongo-c-driver-1.15.1
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -66,38 +59,38 @@ sudo make install
 
 ## Step 2: Basic validation test
 
-The example code given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected, and can connect to, modify and query a MongoDB server. 
+The example code given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected, and can connect to, modify and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
-    
+
 #### 2.1) Starting MongoDB
 
-  To run this validation test, MongoDB must be running on the default port, 27017. 
-  The following commands are an example of how to start a MongoDB server and then connect to it with the client shell. 
-  
+  To run this validation test, MongoDB must be running on the default port, 27017.
+  The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
+
   Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
   ```shell
   mongod > /tmp/mongodb.log &
   mongo --host localhost --port 27017
   ```
-  
+
   ```shell
-  MongoDB shell version v4.0.6
-  connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
-  Implicit session: session { "id" : UUID("2346a634-5bd8-4047-8927-fd5a09a88878") }
-  MongoDB server version: 4.0.6
+  MongoDB shell version v4.0.12
+  connecting to: mongodb://127.0.0.1:27017/?gssapiServiceName=mongodb
+  Implicit session: session { "id" : UUID("be97a258-941d-4c6d-9a15-ddeafe834e84") }
+  MongoDB server version: 4.0.12
   Welcome to the MongoDB shell.
   ...
   >
   ```
-    
+
 #### 2.2) The Test Code
-   
-  Create a file named `test.c` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them. 
+
+  Create a file named `test.c` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them.
   If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.  
   ```
-#include <bson.h> 
-#include <mongoc.h> 
-#include <stdio.h> 
+#include <bson.h>
+#include <mongoc.h>
+#include <stdio.h>
 
 const char* server="localhost";
 const char* test_db="ibm_test_db";
@@ -132,7 +125,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.14.0");
+    BSON_APPEND_UTF8 (doc, "version", "1.15.1");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -169,9 +162,9 @@ int main (int argc, char *argv[])
     return 0;
 }
   ```
-  
+
 #### 2.3) Execute
-  
+
   Set environment variables:
   ```
   # For RHEL and SLES
@@ -181,23 +174,23 @@ int main (int argc, char *argv[])
   export LD_LIBRARY_PATH=/usr/local/lib
   export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
   ```
-  
+
   Compile and run the test program by:
   ```
   gcc -o test test.c $(pkg-config --libs --cflags libmongoc-1.0)
   ./test
   ```
-  
+
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.14.0" }
+{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.15.1" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf923" }, "line" : "0" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf924" }, "line" : "1" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf925" }, "line" : "2" }
   ```
-  
+
   _**Note:**_ More examples can be found [here](http://mongoc.org/libmongoc/current/tutorial.html#starting-mongodb) on the official mongoc tutorial page.
-  
+
 ### References:
 [MongoDB C Driver](http://mongoc.org/)  
 [MongoDB C Driver Installation](http://mongoc.org/libmongoc/current/installing.html)
