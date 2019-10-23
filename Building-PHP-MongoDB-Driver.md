@@ -6,10 +6,10 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 *   Ubuntu 18.04 has `1.3.4`
 *   Ubuntu 19.04 has `1.5.3`
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.5.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.6.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (6.10, 7.4, 7.5, 7.6)
-*   SLES (12 SP4, 15)
+*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   SLES (12 SP4, 15, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_   
@@ -24,14 +24,14 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
    
-*   RHEL (6.10, 7.4, 7.5, 7.6)  
+*   RHEL (6.10, 7.5, 7.6, 7.7)
     ```bash
-    sudo yum install -y autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
+    sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
     ```
   
     *   Install PHP
         ```
-        cd $SOURCE_ROOT
+	    cd $SOURCE_ROOT
 	    wget http://www.php.net/distributions/php-5.6.8.tar.gz
 	    tar xvzf php-5.6.8.tar.gz
 	    cd php-5.6.8 
@@ -41,11 +41,15 @@ export SOURCE_ROOT=/<source_root>/
 	    sudo cp php.ini-development /usr/local/lib/php.ini
         ```
         **Note:** The MongoDB PHP driver requires PHP 5.5 or higher. 
-    
-
-*   SLES (12 SP4, 15) 
+	
+*   RHEL 8.0
     ```bash
-    sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config
+    sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
+    ```    
+
+*   SLES (12 SP4, 15, 15 SP1) 
+    ```bash
+    sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
     ```
 
 *   Ubuntu (16.04, 18.04, 19.04)
@@ -58,12 +62,12 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL
     ```bash
-    sudo env PATH=$PATH pecl install mongodb-1.5.5
+    sudo env PATH=$PATH pecl install mongodb-1.6.0
     ```
 
 *   SLES and Ubuntu
     ```bash
-    sudo pecl install mongodb-1.5.5
+    sudo pecl install mongodb-1.6.0
     ```
     **Note:**
     *   If you encounter this error: `Connection to 'pecl.php.net:443' failed: Unable to find the socket transport "ssl"`,  
