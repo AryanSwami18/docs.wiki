@@ -76,11 +76,34 @@ git remote add loz https://github.com/linux-on-ibm-z/swift-corelibs-foundation.g
 git fetch loz
 git cherry-pick 68412be28a843e37e0be2557669d13024443d718
 ```
-#### 3.4 Apply patches to Swift LLDB
+#### 3.4 Apply patch to Swift LLDB
 ```
-cd ../lldb
-git fetch
-git cherry-pick 852d35a9c161fd44222b14ebe10fb06529c96817
+cd ../llvm-project
+```
+And apply the following patch to lldb
+```diff
+diff --git a/lldb/source/Symbol/SwiftASTContext.cpp b/lldb/source/Symbol/SwiftASTContext.cpp
+index 732389a6fcd..610e726df5a 100644
+--- a/lldb/source/Symbol/SwiftASTContext.cpp
++++ b/lldb/source/Symbol/SwiftASTContext.cpp
+@@ -596,12 +596,11 @@ public:
+
+     size_t discriminator = 0;
+     size_t power_of_2 = 1;
+-    auto enumerator = m_tag_bits.enumerateSetBits();
+-    for (llvm::Optional<size_t> next = enumerator.findNext(); next.hasValue();
+-         next = enumerator.findNext()) {
+-      discriminator =
+-          discriminator + (current_payload[next.getValue()] ? power_of_2 : 0);
+-      power_of_2 <<= 1;
++    for (size_t i = 0; i < m_tag_bits.size(); ++i) {
++      if (m_tag_bits[i]) {
++        discriminator |= current_payload[i] ? power_of_2 : 0;
++        power_of_2 <<= 1;
++      }
+     }
+
+     // The discriminator is too large?
 ```
 #### 3.5 Apply patches to Swift Package Manager
 ```
