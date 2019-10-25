@@ -6,7 +6,8 @@ The instructions provided below specify the steps to build Swift v5.1 on Linux o
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _The directories /<source_root>/, /<install_dir>/ will be referred to in these instructions, and these are temporary writable directories anywhere you'd like to place them._
 ### Step 1. Build using script
-If you want to build using manual steps, go to STEP 2.
+While the script is being tested at this moment, please go to STEP 2 to build manually.
+<!---If you want to build using manual steps, go to STEP 2.
 
 Use the following commands to build Swift 5.1 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Swift). Please make sure you have wget installed.
 ```
@@ -16,7 +17,7 @@ wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Swift/5.
 bash build_swift.sh [Provide -t option for executing build with tests]
 ```
 If the build completes successfully, go to STEP 6. In case of error, check logs for more details or go to STEP 2 to follow manual build steps. 
-
+--->
 ### Step 2. Install the dependencies
 * Ubuntu (18.04)
 ```
