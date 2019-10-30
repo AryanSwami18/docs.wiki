@@ -5,9 +5,7 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * RHEL 6.10 has `8.4.20`
 * RHEL (7.5, 7.6, 7.7) has `9.2.24`
 * RHEL 8.0 has `10.6`
-* SLES 12 SP4 has `10.10`
-* SLES 15 has `10.3`
-* SLES 15 SP1 has `10.9`
+* SLES (12 SP4, 15, 15 SP1) has `10.10`
 * Ubuntu 16.04 has `9.5.17`
 * Ubuntu 18.04 has `10.10`
 * Ubuntu 19.04 has `11.5`
