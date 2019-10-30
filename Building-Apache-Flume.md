@@ -1,7 +1,7 @@
 # Building Apache Flume
 
 The instructions provided below specify the steps to build Apache Flume 1.8 on Linux on IBM Z for the following distributions:
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5)
 * SLES (12 SP3, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -12,7 +12,7 @@ _**General Notes:**_
 ## Step 1: Building Apache Flume
 #### 1.1. Install Dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.4, 7.5)
 
   With IBM SDK:
   ```bash
