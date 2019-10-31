@@ -1,9 +1,9 @@
 # Building service-catalog
 
-The instructions provided below specify the steps to build [service-catalog client](https://github.com/kubernetes-incubator/service-catalog.git)  version 0.2.1 and deploy service catalog on k8s cluster on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [service-catalog client](https://github.com/kubernetes-incubator/service-catalog.git)  version 0.2.2 and deploy service catalog on k8s cluster on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6)
-* SLES (12 SP4, 15)
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.04)
 
 _**General Notes:**_  
@@ -16,14 +16,14 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.5, 7.6)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
     ```
-    sudo yum install -y git make iptables-devel.s390x iptables-utils.s390x iptables.s390x
+    sudo yum install -y git make iptables-devel.s390x iptables-utils.s390x iptables.s390x procps
     ```
 
-*   SLES (12 SP4, 15)
+*   SLES (12 SP4, 15, 15 SP1)
     ```
-    sudo zypper install -y git make iptables curl device-mapper-devel
+    sudo zypper install -y git make iptables curl device-mapper-devel gzip
     ```
 
 *   Ubuntu (16.04, 18.04, 19.04)
@@ -32,7 +32,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git make iptables patch libdevmapper-dev
     ```
 
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).  
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6, 7.7, 8.0) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).  
 
 *   Install Go -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
@@ -48,7 +48,7 @@ mkdir -p $GOPATH/src/github.com/kubernetes-incubator
 cd $GOPATH/src/github.com/kubernetes-incubator
 git clone https://github.com/kubernetes-incubator/service-catalog.git
 cd service-catalog
-git checkout v0.2.1
+git checkout v0.2.2
 ```
    
 *   Create patch `patch.diff` with the following content:
@@ -132,7 +132,7 @@ make svcat-install
 
 *   Create patch `test.diff` with the following content:
     
-```
+```diff
 diff --git a/Makefile b/Makefile
 index c37b969..2e6b3e8 100644
 --- a/Makefile
@@ -172,31 +172,32 @@ Use the catalog chart to deploy the service-catalog into your cluster.
 
 *   Install service-catalog
     
+   
     *   Create patch `deploy.diff` with the following content:
-        ```
-        diff --git a/charts/catalog/values.yaml b/charts/catalog/values.yaml
-        index 739168f..c8e1a67 100644
-        --- a/charts/catalog/values.yaml
-        +++ b/charts/catalog/values.yaml
-        @@ -1,6 +1,6 @@
-         # Default values for Service Catalog
-         # service-catalog image to use
-        -image: quay.io/kubernetes-service-catalog/service-catalog:v0.2.1
-        +image: quay.io/kubernetes-service-catalog/service-catalog-s390x:v0.2.1
-         # imagePullPolicy for the service-catalog; valid values are "IfNotPresent",
-         # "Never", and "Always"
-         imagePullPolicy: Always
-        @@ -77,7 +77,7 @@
-               # etcd URL(s); override this if NOT using embedded etcd
-               servers: http://localhost:2379
-               # etcd image to use
-        -      image: quay.io/coreos/etcd:latest
-        +      image: gcr.io/google_containers/etcd-s390x:3.3.10
-               # imagePullPolicy for the etcd; valid values are "IfNotPresent",
-               # "Never", and "Always"
-               imagePullPolicy: Always
-        ```
-        
+```diff
+diff --git a/charts/catalog-v0.2/values.yaml b/charts/catalog-v0.2/values.yaml
+index 8a16da9..b6d0600 100644
+--- a/charts/catalog-v0.2/values.yaml
++++ b/charts/catalog-v0.2/values.yaml
+@@ -1,6 +1,6 @@
+ # Default values for Service Catalog
+ # service-catalog image to use
+-image: quay.io/kubernetes-service-catalog/service-catalog:v0.2.2
++image: quay.io/kubernetes-service-catalog/service-catalog-s390x:v0.2.2
+ # imagePullPolicy for the service-catalog; valid values are "IfNotPresent",
+ # "Never", and "Always"
+ imagePullPolicy: Always
+@@ -77,7 +77,7 @@ apiserver:
+       # etcd URL(s); override this if NOT using embedded etcd
+       servers: http://localhost:2379
+       # etcd image to use
+-      image: quay.io/coreos/etcd:latest
++      image: gcr.io/google_containers/etcd-s390x:3.3.10
+       # imagePullPolicy for the etcd; valid values are "IfNotPresent",
+       # "Never", and "Always"
+       imagePullPolicy: Always
+```
+
         Apply patch using commands :
         ```
         cd $GOPATH/src/github.com/kubernetes-incubator/service-catalog
@@ -207,7 +208,7 @@ Use the catalog chart to deploy the service-catalog into your cluster.
 
         ```
         cd $GOPATH/src/github.com/kubernetes-incubator/service-catalog
-        helm install charts/catalog --name catalog --namespace catalog
+        helm install charts/catalog-v0.2 --name catalog --namespace catalog
         ```
         _**Note:** The helm chart will launch service-catalog controller-manager and an etcd server in the same pod as the service-catalog API server._
     
