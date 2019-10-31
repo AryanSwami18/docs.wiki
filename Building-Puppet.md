@@ -346,14 +346,25 @@ The --verbose option outputs verbose logging and the --no-daemonize option keeps
 For testing, run the tests from the source code on Master machine. 
  
 #### 5.1) Switch user to puppet, clone Puppet git repository in /home/puppet and execute "bundle install" to install the required gems    
-````bash
+
+ * Download and install Ruby, bundler for Ubuntu (16.04)
+    ````bash
+    cd /<source_root>/
+    wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.1.tar.gz
+    tar -xvf ruby-2.4.1.tar.gz
+    cd ruby-2.4.1
+    ./configure && make && sudo -E make install
+    sudo /usr/local/bin/gem install bundler 
+    ```` 
+ * Clone Puppet git repository
+    ````bash
     su puppet
     cd /home/puppet
     git clone git://github.com/puppetlabs/puppet
     cd puppet
     git checkout 5.5.2
     bundle install --path .bundle/gems/
-````
+    ````
 
 #### 5.2) Running the test cases  
 Few testcases need to be executed as root user and others as puppet user.  
