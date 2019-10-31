@@ -21,7 +21,7 @@ Use the following commands to build mesos using the build [script](https://githu
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheMesos/1.8.1/build_mesos.sh
 
 # Build mesos
-bash build_mesos.sh   
+bash build_mesos.sh   [Provide -o option for executing build using OpenJDK]   
 ```
 
 If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
