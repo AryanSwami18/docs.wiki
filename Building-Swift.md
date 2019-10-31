@@ -6,8 +6,7 @@ The instructions provided below specify the steps to build Swift v5.1 on Linux o
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _The directories /<source_root>/, /<install_dir>/ will be referred to in these instructions, and these are temporary writable directories anywhere you'd like to place them._
 ### Step 1. Build using script
-While the script is being tested at this moment, please go to STEP 2 to build manually.
-<!---If you want to build using manual steps, go to STEP 2.
+If you want to build using manual steps, go to STEP 2.
 
 Use the following commands to build Swift 5.1 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Swift). Please make sure you have wget installed.
 ```
@@ -17,7 +16,7 @@ wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Swift/5.
 bash build_swift.sh [Provide -t option for executing build with tests]
 ```
 If the build completes successfully, go to STEP 6. In case of error, check logs for more details or go to STEP 2 to follow manual build steps. 
---->
+
 ### Step 2. Install the dependencies
 * Ubuntu (18.04)
 ```
@@ -80,7 +79,7 @@ git cherry-pick 68412be28a843e37e0be2557669d13024443d718
 #### 3.4 Apply patch to Swift LLDB
 ```
 cd ../llvm-project
-```
+```  
 And apply the following patch to lldb
 ```diff
 diff --git a/lldb/source/Symbol/SwiftASTContext.cpp b/lldb/source/Symbol/SwiftASTContext.cpp
@@ -105,7 +104,7 @@ index 732389a6fcd..610e726df5a 100644
      }
 
      // The discriminator is too large?
-```
+```  
 #### 3.5 Apply patches to Swift Package Manager
 ```
 cd ../swiftpm
@@ -122,7 +121,8 @@ env LD_LIBRARY_PATH=$SOURCE_ROOT/build/buildbot_linux/swift-linux-s390x/lib/swif
 cd $SOURCE_ROOT
 cp -r ./build/buildbot_linux/swift-linux-s390x/lib/swift/linux/s390x/* build/buildbot_linux/swift-linux-s390x/lib/swift/linux/
 cp -r ./build/buildbot_linux/swift-linux-s390x/libdispatch-prefix/lib/* build/buildbot_linux/swift-linux-s390x/lib/swift/linux/
-env LD_LIBRARY_PATH=$INSTALL_DIR/usr/lib/swift/linux $SOURCE_ROOT/swift/utils/build-script --assertions --no-swift-stdlib-assertions --swift-enable-ast-verifier=0 '--swift-install-components=autolink-driver;compiler;clang-resource-dir-symlink;stdlib;swift-remote-mirror;sdk-overlay;parser-lib;toolchain-tools;license;sourcekit-inproc' '--llvm-install-components=llvm-cov;llvm-profdata;IndexStore;clang;clang-headers;compiler-rt;clangd' --llbuild --swiftpm --xctest --libicu --libcxx --build-ninja --install-swift --install-lldb --install-llbuild --install-swiftpm --install-xctest --install-libicu --install-prefix=/usr --install-libcxx --install-sourcekit-lsp --build-swift-static-stdlib --build-swift-static-sdk-overlay --build-swift-stdlib-unittest-extra --test-installable-package --install-destdir=/home/ubuntu/swift-5.1/swift-install --installable-package=/home/ubuntu/swift-5.1/swift-install/install.tar.gz --build-subdir=buildbot_linux --lldb --release --test --validation-test --long-test --stress-test --test-optimized --foundation --libdispatch --indexstore-db --sourcekit-lsp '--lit-args=-v --time-tests' --lldb-test-swift-only --install-foundation --install-libdispatch --reconfigure --skip-test-cmark --skip-test-lldb --skip-test-llbuild --skip-test-xctest --skip-test-libdispatch --skip-test-playgroundsupport --skip-test-libicu --skip-test-indexstore-db --skip-test-sourcekit-lsp
+env LD_LIBRARY_PATH=$INSTALL_DIR/usr/lib/swift/linux $SOURCE_ROOT/swift/utils/build-script --assertions --no-swift-stdlib-assertions --swift-enable-ast-verifier=0 '--swift-install-components=autolink-driver;compiler;clang-resource-dir-symlink;stdlib;swift-remote-mirror;sdk-overlay;parser-lib;toolchain-tools;license;sourcekit-inproc' '--llvm-install-components=llvm-cov;llvm-profdata;IndexStore;clang;clang-headers;compiler-rt;clangd' --llbuild --swiftpm --xctest --libicu --libcxx --build-ninja --install-swift --install-lldb --install-llbuild --install-swiftpm --install-xctest --install-libicu --install-prefix=/usr --install-libcxx --install-sourcekit-lsp --build-swift-static-stdlib --build-swift-static-sdk-overlay --build-swift-stdlib-unittest-extra --test-installable-package --install-destdir=$INSTALL_DIR --installable-package=$INSTALL_DIR/install.tar.gz --build-subdir=buildbot_linux --lldb --release --test --validation-test --long-test --stress-test --test-optimized --foundation --libdispatch --indexstore-db --sourcekit-lsp '--lit-args=-v --time-tests' --lldb-test-swift-only --install-foundation --install-libdispatch --reconfigure --skip-test-cmark --skip-test-lldb --skip-test-llbuild --skip-test-xctest --skip-test-libdispatch --skip-test-playgroundsupport --skip-test-libicu --skip-test-indexstore-db --skip-test-sourcekit-lsp
+
 ```
 
 ### Step 6. Verify installation
