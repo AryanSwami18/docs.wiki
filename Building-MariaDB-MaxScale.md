@@ -20,8 +20,11 @@ _**General Notes:**_
    ```
    sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
    ```
-
-*  SLES (15, 15 SP1)
+*  SLES 15
+   ```
+   sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core mariadb libmariadb-devel mariadb-client mariadb-tools wget tar vim coreutils sqlite3-devel sqlite3 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-devel libopenssl-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python libcurl-devel libjansson-devel
+   ```
+*  SLES 15 SP1
    ```
    sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core mariadb libmariadb-devel mariadb-client mariadb-tools wget tar vim coreutils sqlite3-devel sqlite3 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-devel libopenssl-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
    ```
@@ -151,6 +154,7 @@ _**General Notes:**_
      ./configure --without-pcre2-jit
      cd $SOURCE_ROOT/build
      cmake ../MaxScale -DBUILD_TESTS=Y
+	 sudo ln -s /usr/lib64/liblzma.so.5 /usr/lib64/liblzma.so  # For SLES 15 only
      make
      sudo make install
      ```  
