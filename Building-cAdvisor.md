@@ -36,7 +36,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 	
   * RHEL (7.5, 7.6) 
     ```sh
-    sudo yum install -y curl git libseccomp-devel golang
+    sudo yum install -y curl git libseccomp-devel golang gcc
     ```
     
   * RHEL (8.0) 
