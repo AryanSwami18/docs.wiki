@@ -23,23 +23,24 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```   
 
-*   RHEL 6.10
+*   RHEL (6.10, 7.5, 7.6, 7.7)
     ```
     sudo yum install -y make gcc
     ```
-    *   MongoDB Ruby driver requires Ruby version >= 1.9.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
-
-*   RHEL (7.5, 7.6, 7.7)
-    ```
-    sudo yum install -y make gcc ruby ruby-devel
-    ```
+    *   MongoDB Ruby driver requires Ruby version  >= 2.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
 *   RHEL 8
     ```
     sudo yum install -y make gcc ruby ruby-devel redhat-rpm-config
     ```
 
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4 )
+    ```
+    sudo zypper install -y make gcc 
+    ```
+	*   MongoDB Ruby driver requires Ruby version  >= 2.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+
+*   SLES (15, 15 SP1)
     ```
     sudo zypper install -y make gcc ruby ruby-devel
     ```
@@ -52,8 +53,8 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 1.2) Install the mongo gem
 ```shell
-sudo env PATH=$PATH gem install mongo -v 2.10.2		# RHEL 6.10
-sudo gem install mongo -v 2.10.2				# RHEL 7.x, SLES and Ubuntu
+sudo env PATH=$PATH gem install mongo -v 2.10.2		# RHEL 6.10, RHEL 7.x and SLES 12 SP4
+sudo gem install mongo -v 2.10.2		        # RHEL 8, SLES 15.x and Ubuntu
 ```
 
 ## Step 2 : Basic validation test
