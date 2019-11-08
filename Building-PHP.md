@@ -5,8 +5,9 @@ Below versions of PHP are available in respective distributions at the time of c
 * RHEL (6.10) has `5.3.3-49`
 * RHEL (7.5, 7.6) has `5.4.16-46`
 * SLES (12 SP4, 15) has `7.2.5`
-* Ubuntu (16.04) has `7.0.33`
-* Ubuntu (18.04, 19.04) has `7.2.19`
+* Ubuntu (16.04) has `7.0.35`
+* Ubuntu (18.04) has `7.2.60`
+* Ubuntu (19.04) has `7.2.69`
 
 The instructions provided below specify the steps to build PHP v7.3.7 on Linux on IBM Z for the following distributions:
 
@@ -38,7 +39,7 @@ _**General Notes:**_
 * SLES (12 SP4, 15)
 
     ```bash
-    sudo zypper install -y autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config  postgresql-devel readline-devel unixODBC-devel vim wget tar gzip gawk glibc-locale cmake patch
+    sudo zypper install -y autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config  postgresql10-devel readline-devel unixODBC-devel vim wget tar gzip gawk glibc-locale cmake patch
     ```
 
 * Ubuntu (16.04, 18.04, 19.04)
