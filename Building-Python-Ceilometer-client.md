@@ -1,5 +1,8 @@
 # Building Python Ceilometer Client
 
+Python Ceilometer Client version 2.9.0 is the final release and will no longer be maintained.
+For more details, [visit]( https://github.com/openstack/python-ceilometerclient).
+
 Below versions of Python Ceilometer Client are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `2.4.0-2`   
