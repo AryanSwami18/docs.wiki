@@ -2,7 +2,7 @@
 
 [Grafana](https://grafana.com/) is the tool for monitoring and metric analytics & dashboards for Graphite, InfluxDB & Prometheus & more.
 
-The instructions provided below specify the steps to build Grafana v6.3.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Grafana v6.4.2 on Linux on IBM Z for following distributions:
 *    RHEL (7.5, 7.6, 7.7)
 *    SLES (12 SP4, 15, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.04)
@@ -21,7 +21,7 @@ The instructions provided below specify the steps to build Grafana v6.3.3 on Lin
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.3.3/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.4.2/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -66,9 +66,9 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    gcc --version
    ```
 
-* Install Go v1.12.9
-
-  Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
+* Install Go v1.12.9  
+   
+   Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.  
 
 * Install Nodejs
   ```bash
@@ -87,7 +87,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v6.3.3
+git checkout v6.4.2
 make deps-go
 make build-go
 ```
