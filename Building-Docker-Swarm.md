@@ -1,4 +1,7 @@
 # Building Docker Swarm
+
+Docker Swarm 1.2.9 is the final release and will no longer be maintained. For more details, click [here]( https://docs.docker.com/swarm/overview/ ).
+
 The instructions provided below specify the steps to build Docker Swarm 1.2.9 on Linux on IBM Z for the following distributions:
 *    RHEL (7.5, 7.6, 8.0)
 *    SLES (12 SP4, 15)
