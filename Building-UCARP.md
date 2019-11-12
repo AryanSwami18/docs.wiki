@@ -1,5 +1,7 @@
 ## Building UCARP
 
+UCARP version 1.5.2 is the final release and will no longer be maintained. For more details, click [here]( https://github.com/jedisct1/UCarp).
+
 Below versions of UCARP are available in respective distributions at the time creation of these build instructions:
 
 *    Ubuntu (16.04, 18.04, 19.04) has `1.5.2`
