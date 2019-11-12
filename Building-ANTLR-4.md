@@ -52,8 +52,8 @@ export SOURCE_ROOT=/<source_root>/
     tar -xzf gcc-4.9.4.tar.gz && cd gcc-4.9.4/
     ./contrib/download_prerequisites && cd ..
     mkdir gccbuild && cd gccbuild
-    ../gcc-4.9.4/configure --prefix=$HOME/install/gcc-4.9.4 --enable-checking=release --enable-languages=c,c++ --disable-multilib
-    --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
+    ../gcc-4.9.4/configure --prefix=$HOME/install/gcc-4.9.4 --enable-checking=release --enable-languages=c,c++ \
+    --disable-multilib --enable-shared --enable-threads=posix --with-system-zlib
     make && sudo make install
     export PATH=$HOME/install/gcc-4.9.4/bin:$PATH
     export LD_LIBRARY_PATH=$HOME/install/gcc-4.9.4/lib64/
