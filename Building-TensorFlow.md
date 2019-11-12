@@ -62,8 +62,9 @@ _**Note**: Make sure `python -V` shows `3.x` version._
   * Install grpcio   
  ```shell  
   export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
-  sudo -E pip3 install grpcio          # Ubuntu (18.04, 19.04)
   sudo -E pip3 install grpcio==1.24.3  # Ubuntu 16.04
+  sudo -E pip3 install grpcio          # Ubuntu 18.04
+  sudo -E GRPC_PYTHON_LDFLAGS="" pip3 install grpcio # Ubuntu 19.04
  ```  
   
 #### 1.3)  Build Bazel
