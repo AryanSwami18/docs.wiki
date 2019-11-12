@@ -1,5 +1,7 @@
 # Building PhantomJS
 
+PhantomJS version 2.1.1 is the final release since the project has been archived. For more details, click [here]( https://github.com/ariya/phantomjs/issues/15344).
+
 Below versions of PhantomJS are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu (16.04, 18.04, 19.04) has `2.1.1`
