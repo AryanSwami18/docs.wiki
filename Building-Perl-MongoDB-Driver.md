@@ -1,4 +1,9 @@
 ### Building Perl MongoDB Driver
+
+
+Perl MongoDB Driver version 2.2.0 is the final release and will no longer be maintained.
+For more details, click [here](https://metacpan.org/pod/MongoDB). 
+
 Below versions of Perl MongoDB Driver are available in respective distributions at the time of creation of these build instructions:   
 
 *  Ubuntu 16.04 has `1.2.2`
