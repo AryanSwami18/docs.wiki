@@ -19,17 +19,17 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL (7.5, 7.6, 8.0)
     ```
-    sudo yum install -y git gcc
+    sudo yum install -y git gcc make
     ```
 
 *   SLES (12 SP4, 15)
     ```
-    sudo zypper install -y git gcc
+    sudo zypper install -y git gcc make
     ```
 
 *   Ubuntu (16.04, 18.04, 19.04)
     ```
-    sudo apt-get install -y git gcc
+    sudo apt-get install -y git gcc make
     ```
 
 *   Install Go 1.12.7
@@ -48,6 +48,8 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     go get -u github.com/cloudflare/cfssl/cmd/cfssl
     go get -u github.com/cloudflare/cfssl/cmd/cfssljson
+    cd $GOPATH/src/github.com/cloudflare/cfssl
+	git checkout 1.3.4
     ```
     The tools will be installed in `$GOPATH/bin`.
 
