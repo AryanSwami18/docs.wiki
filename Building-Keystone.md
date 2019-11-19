@@ -4,11 +4,10 @@ Below versions of Keystone are available in respective distributions at the time
 
 * Ubuntu 16.04 has `9.3.0`
 * Ubuntu 18.04 has `13.0.2`
-* Ubuntu 19.04 has `15.0.0`
 
 The instructions provided below specify the steps to build Keystone stable/Stein version 15.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
 * SLES (12 SP4, 15)
 * Ubuntu (16.04, 18.04)
 
@@ -19,7 +18,7 @@ _**General notes:**_
 
 ## Step 1: Install the dependencies
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
 
   ```bash
   sudo yum install -y gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mariadb mariadb-server postgresql-devel mariadb-devel bzip2-devel patch
@@ -41,12 +40,12 @@ _**General notes:**_
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 mysql-server python-pkgconfig libsasl2-dev zlib1g-dev ed patch
+  sudo apt-get install -y libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 mysql-server python-pkgconfig libsasl2-dev zlib1g-dev ed patch libapache2-mod-wsgi
   ```
 
 ## Step 2: Install additional python packages
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
 
   ```bash
   sudo easy_install pip
@@ -76,7 +75,7 @@ _**General notes:**_
 ## Step 3: Configure and start MariaDB server
 
 * Initialize MariaDB server
-  * RHEL (7.4, 7.5, 7.6) and SLES (12 SP4, 15)
+  * RHEL (7.5, 7.6) and SLES (12 SP4, 15)
 
     ```bash
     sudo /usr/bin/mysql_install_db --user=mysql
@@ -210,7 +209,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Edit httpd.conf
 
-  * RHEL (7.4, 7.5, 7.6)
+  * RHEL (7.5, 7.6)
     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
@@ -244,7 +243,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Add wsgi-keystone.conf
 
-  * RHEL (7.4, 7.5, 7.6)
+  * RHEL (7.5, 7.6)
 
     ```bash
     cd /etc/httpd/
@@ -495,7 +494,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Enable the Identity service virtual host
 
-  * RHEL (7.4, 7.5, 7.6)
+  * RHEL (7.5, 7.6)
 
     ```bash
     sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled
@@ -509,7 +508,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Start apache service
 
-  * RHEL (7.4, 7.5, 7.6) and SLES (12 SP4, 15)
+  * RHEL (7.5, 7.6) and SLES (12 SP4, 15)
 
     ```bash
     sudo /usr/sbin/httpd
