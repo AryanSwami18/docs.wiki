@@ -1,9 +1,9 @@
 # Building PM2
 
 The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15, 15 SP1)
-* Ubuntu (16.04, 18.04 , 19.04)
+* Ubuntu (16.04, 18.04 , 19.04, 19.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -12,67 +12,32 @@ _**General Notes:**_
 
 ## Step 1: Installing PM2
 #### 1.1) Install dependencies
-
-  * RHEL 6.10
-  	```bash
-    sudo yum install wget tar make gcc gcc-c++ binutils-devel bzip2
-  	```
-  	  * Build GCC 4.8.2
-		```bash
-		export SOURCE_ROOT=/<source_root>/
-		cd $SOURCE_ROOT
-		wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-		tar -xvjf gcc-4.8.2.tar.bz2
-		cd gcc-4.8.2/
-		./contrib/download_prerequisites
-		cd $SOURCE_ROOT
-		mkdir gccbuild
-		cd gccbuild/
-		../gcc-4.8.2/configure --prefix=$HOME/install/gcc-4.8.2 --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
-		make
-		sudo make install
-		export PATH=$HOME/install/gcc-4.8.2/bin:$PATH
-		export LD_LIBRARY_PATH=$HOME/install/gcc-4.8.2/lib64:$LD_LIBRARY_PATH
-  		```  
 		
   * RHEL (7.5, 7.6, 7.7, 8.0)
   ```bash
-    sudo yum install wget tar 
+    sudo yum install -y wget tar xz
   ```
 
   * SLES (12 SP4, 15, 15 SP1)
   ```bash
-    sudo zypper install wget tar 
+    sudo zypper install -y wget tar xz
   ```
   
   * Ubuntu(16.04, 18.04, 19.04)
   ```bash
     sudo apt-get update
-    sudo apt-get install wget tar 
+    sudo apt-get install -y wget tar xz-utils
   ```
 
-  * Install Node.js 
-
-     * RHEL(6.10) 
-  
-       ```bash
-       cd $SOURCE_ROOT
-	   wget https://nodejs.org/dist/v8.2.0/node-v8.2.0-linux-s390x.tar.gz 
-	   tar -xvf node-v8.2.0-linux-s390x.tar.gz
-       mv node-v8.2.0-linux-s390x nodejs
-       export PATH=$PATH:$SOURCE_ROOT/nodejs/bin
-       ```
-
-     * RHEL(7.5, 7.6, 7.7, 8.0), Ubuntu(16.04, 18.04, 19.04) and SLES(12 SP4, 15, 15 SP1)
- 
-       ```bash
-	   export SOURCE_ROOT=/<source_root>/
-	   cd $SOURCE_ROOT
-       wget https://nodejs.org/dist/v9.11.2/node-v9.11.2-linux-s390x.tar.gz
-       tar -xvf node-v9.11.2-linux-s390x.tar.gz
-       mv node-v9.11.2-linux-s390x nodejs
-	   export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
-       ```
+  * Install Node.js
+      ```bash
+	    export SOURCE_ROOT=/<source_root>/
+	    cd $SOURCE_ROOT
+      wget https://nodejs.org/dist/v12.13.0/node-v12.13.0-linux-s390x.tar.xz
+      tar xf node-v12.13.0-linux-s390x.tar.xz
+      mv node-v12.13.0-linux-s390x nodejs
+	    export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
+      ```
 
 #### 1.2) Install PM2
 ```bash
