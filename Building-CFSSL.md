@@ -12,7 +12,23 @@ _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-#### Step 1: Install the Dependencies
+### Building and Installing CFSSL
+
+#### Step 1: Build using script
+
+If you want to build CFSSL using manual steps, go to Step 2.
+
+Use the following commands to build CFSSL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CFSSL). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CFSSL/1.3.4/build_cfssl.sh
+# Build CFSSL
+bash build_cfssl.sh   [Provide -t option for executing build with tests]
+```
+
+In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+#### Step 2: Install the Dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -35,7 +51,7 @@ export SOURCE_ROOT=/<source_root>/
 *   Install Go 1.12.7
    -- Instructions for installing Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
-#### Step 2: Build and install CFSSL
+#### Step 3: Build and install CFSSL
 
 *   Setup GO environment variable
     ```
