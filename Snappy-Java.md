@@ -24,7 +24,21 @@ _**General Notes:**_
 
 ## Step 1: Building and Installing Snappy-Java
 
-#### 1.1) Install the prerequisites:
+#### 1.1) Build using script
+
+If you want to build Snappy-Java using manual steps, go to Step 1.2.
+
+Use the following commands to build Snappy-Java using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Snappy-Java). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Snappy-Java/1.1.7/build_snappyjava.sh
+# Build Snappy-Java
+bash build_snappyjava.sh
+```
+
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install the dependencies
 
   * RHEL (6.10, 7.5, 7.6, 7.7)
   ```
@@ -61,7 +75,7 @@ _**General Notes:**_
  
    _**Note:**_ On RHEL 7, you will need the RHEL Optional and Supplementary repositories set up in order to install the libstdc++-static and IBM JDK packages. See this article for more information: [Adding RHEL Optional and Supplementary Repositories](https://github.com/linux-on-ibm-z/docs/wiki/Adding-RHEL-Optional-and-Supplementary-Repositories).
    
-#### 1.2) Check out the Snappy-Java source code:
+#### 1.3) Check out the Snappy-Java source code:
     
    ```
     cd /<source_root>/ 
@@ -70,7 +84,7 @@ _**General Notes:**_
     git checkout 1.1.7
    ```
 
-#### 1.3) Set the JAVA_HOME environment variable
+#### 1.4) Set the JAVA_HOME environment variable
         
    ```
    export JAVA_HOME=/<path where IBM Java SDK is installed>/   # RHEL (6.10, 7.5, 7.6, 7.7) 
@@ -80,7 +94,7 @@ _**General Notes:**_
    export PATH=$JAVA_HOME/bin:$PATH
    ```     
 
-#### 1.4) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
+#### 1.5) Issue this command to checkout the source code for Snappy, build the C++ code as well as the Java classes, and use Scala SBT to package the binaries into a JAR file
    ```
    make IBM_JDK_7=1 USE_GIT=1 GIT_SNAPPY_BRANCH=1.1.7 GIT_REPO_URL=https://github.com/google/snappy.git 
    ``` 
@@ -94,7 +108,7 @@ Either: fix your PATH, remove JAVA_HOME/JDK_HOME`,
 In such case you will need to set additional parameter using 
 `export JDK_HOME=/<path where IBM Java SDK is installed>/`
 
-#### 1.5) Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
+#### 1.6) Issue this command to ensure that libsnappyjava.so is not linked against libstdc++.so and libgcc_s.so:
    ```
     ldd target/snappy-1.1.7-Linux-s390x/libsnappyjava.so
    ```
