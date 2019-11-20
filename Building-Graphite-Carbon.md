@@ -5,13 +5,13 @@ Carbon is one of the components of Graphite which is responsible for receiving m
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
 *    Ubuntu 16.04 has `0.9.15-1`
 *	 Ubuntu 18.04 has `1.0.2-1`
-*	 Ubuntu 19.04 has `1.1.4-2`
+*	 Ubuntu 19.10 has `1.1.4-2`
 
-The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.6 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.4, 7.5, 7.6, 8.0)
-*    SLES (12 SP4, 15)
-*    Ubuntu (16.04, 18.04, 19.04)
+*    RHEL (7.5, 7.6, 7.7, 8.0)
+*    SLES (12 SP4, 15, 15 SP1)
+*    Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
 
@@ -20,7 +20,7 @@ _**General Notes:**_
 
 ### Step 1: Install dependencies
 
-*    RHEL (7.4, 7.5, 7.6, 8.0)
+*    RHEL (7.5, 7.6, 7.7, 8.0)
 
      ```
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel
@@ -31,14 +31,14 @@ _**General Notes:**_
      ```
      sudo zypper install -y python-devel gcc curl libffi-devel python-xml
      ```
-*    SLES (15)
+*    SLES (15, 15 SP1)
 
      ```
      sudo zypper install -y python3-devel gcc curl libffi-devel python3-xml
      sudo ln -s /usr/bin/python3 /usr/bin/python
      ```
 
-*    Ubuntu (16.04, 18.04, 19.04)
+*    Ubuntu (16.04, 18.04, 19.10)
 
      ```
      sudo apt-get update
@@ -73,9 +73,9 @@ _**General Notes:**_
 
 ```
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
-sudo pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.5
-sudo pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.5
-sudo pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.5
+sudo pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.6
+sudo pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.6
+sudo pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.6
 ```
 _**Note:** If your version of pip is < 7.0.0 then no need to use --no-binary=:all: parameter_
 
