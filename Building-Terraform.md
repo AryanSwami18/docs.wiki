@@ -1,10 +1,14 @@
 ### Building Terraform
 
-The instructions provided below specify the steps to build Terraform 0.12.6 on Linux on IBM Z for following distributions:
+Below versions of Terraform are available in respective distributions at the time creation of these build instructions:
 
-*    RHEL (7.5, 7.6, 8.0)
+*	SLES 15 SP1 has `0.12.8` 
+
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.13 on Linux on IBM Z for following distributions:
+
+*    RHEL (7.5, 7.6, 7.7, 8.0)
 *    SLES (12 SP4, 15, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.04)
+*    Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
 
@@ -18,10 +22,10 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.6/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.13/build_terraform.sh
 
 # Build terraform
-bash build_terraform.sh 
+bash build_terraform.sh
 ```
 In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
@@ -31,28 +35,28 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-*    RHEL (7.5, 7.6)
+*    RHEL (7.5, 7.6, 7.7)
      ```bash
-     sudo yum install -y git wget make zip which
+     sudo yum install -y git wget make zip which tar gcc
      ```
 
 *    RHEL 8.0
      ```bash
-     sudo yum install -y git wget make zip which diffutils
-     ```
-	 
-*    SLES (12 SP4, 15, 15SP1)
-     ```bash
-     sudo zypper install -y git wget make zip which gawk gzip
-     ```
-    
-*    Ubuntu (16.04, 18.04, 19.04)
-     ```bash
-     sudo apt-get update
-     sudo apt-get install -y git wget make zip 
+     sudo yum install -y git wget make zip which diffutils tar gcc
      ```
 
-* Install Go v1.12.6
+*    SLES (12 SP4, 15, 15SP1)
+     ```bash
+     sudo zypper install -y git wget make zip which gawk gzip tar gcc
+     ```
+
+*    Ubuntu (16.04, 18.04, 19.10)
+     ```bash
+     sudo apt-get update
+     sudo apt-get install -y git wget make zip tar gcc
+     ```
+
+* Install Go v1.12.9
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 
@@ -66,8 +70,7 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
 cd terraform/
-git checkout v0.12.6
-make tools
+git checkout v0.12.13
 make
 ```
 The `make` command will compile the code and then run the tests.
@@ -79,7 +82,7 @@ XC_OS=linux XC_ARCH=s390x make bin
 ```
 The `terraform` binary will be created in folder `$GOPATH/src/github.com/hashicorp/terraform/pkg/linux_s390x/`
 
- * Copying binary to /usr/bin 
+ * Copying binary to /usr/bin
  ```bash
   sudo mv ${GOPATH}/src/github.com/hashicorp/terraform/pkg/linux_s390x/terraform /usr/bin/
  ```
