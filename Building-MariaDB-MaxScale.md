@@ -10,7 +10,24 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### 1. Install dependencies
+## Building and Installing MariaDB MaxScale
+
+### 1: Build using script
+
+If you want to build MariaDB MaxScale using manual steps, go to Step 2.
+
+Use the following commands to build MariaDB MaxScale using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB_MaxScale). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB_MaxScale/2.4.2/build_maxscale.sh
+# Build MariaDB MaxScale
+bash build_maxscale.sh   [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+
+### 2. Install dependencies
 * RHEL (7.5, 7.6, 7.7)
    ```
    sudo yum install -y flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x patch python
@@ -43,7 +60,7 @@ _**General Notes:**_
    sudo apt-get update
    sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20  pandoc mariadb-client libmariadb-dev  librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls28-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules curl patch python
    ```
-### 2. Build and install MariaDB MaxScale
+### 3. Build and install MariaDB MaxScale
 
  * Download MariaDB MaxScale source code
      ```bash
@@ -159,12 +176,12 @@ _**General Notes:**_
      sudo make install
      ```  
 
-### 3. Run Testcases (Optional)    
+### 4. Run Testcases (Optional)    
 
      cd $SOURCE_ROOT/build
      make test
 
-### 4. Start MariaDB MaxScale
+### 5. Start MariaDB MaxScale
 
   ```bash
    cd $SOURCE_ROOT/build
