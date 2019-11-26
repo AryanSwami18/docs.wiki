@@ -5,13 +5,14 @@ Below versions of etcd are available in respective distributions at the time of 
 *    Ubuntu 16.04 has `2.2.5`
 *    Ubuntu 18.04 has `3.2.17`
 *    Ubuntu 19.04 has `3.2.18`
-*    RHEL (7.5, 7.6) have `3.2.26`
+*    Ubuntu 19.10 has `3.2.26`
+*    RHEL (7.5, 7.6, 7.7) have `3.2.26`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.3.13 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.3 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.5, 7.6, 8.0)  
-*	SLES (12 SP4, 15)
-*	Ubuntu (16.04, 18.04, 19.04)  
+*	RHEL (7.5, 7.6, 7.7, 8.0)
+*	SLES (12 SP4, 15, 15 SP1)
+*	Ubuntu (16.04, 18.04, 19.04, 19.10)
 
 
 _**General Notes:**_ 	 
@@ -26,7 +27,7 @@ _**General Notes:**_
    Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.3.13/build_etcd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.3/build_etcd.sh
 
    # Build etcd
    bash build_etcd.sh   [Provide -t option for executing build with tests]
@@ -37,35 +38,34 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
  
 2. Install the build dependencies
     ```
-    export SOURCE_ROOT=/<source_root>/
+    export SOURCE_ROOT=/<source_root>/    
     ```
 
-    * RHEL (7.5, 7.6, 8.0) 
+    * RHEL (7.5, 7.6, 7.7, 8.0)
     ```
     sudo yum install curl git wget tar gcc which 
     ```
 
-    * SLES (12 SP4 , 15)
+    * SLES (12 SP4 , 15, 15 SP1)
     ```
-    sudo zypper install curl git wget tar gcc which
+    sudo zypper install curl git wget tar gcc which gzip
     
     ```
-    * Ubuntu (16.04, 18.04, 19.04)
+    * Ubuntu (16.04, 18.04, 19.04, 19.10)
     ```
     sudo apt-get update
-    sudo apt-get install git curl wget tar gcc golang-1.10
-    export PATH=/usr/lib/go-1.10/bin:$PATH
+    sudo apt-get install git curl wget tar gcc
     ```
 
-3. Install GO 1.10+ locally and Set Environment Variables (For RHEL and SLES)
+3. Install GO 1.13.3 locally and Set Environment Variables
 
 	```
 	cd $SOURCE_ROOT
-	wget https://storage.googleapis.com/golang/go1.10.3.linux-s390x.tar.gz
-	chmod ugo+r go1.10.3.linux-s390x.tar.gz
-	sudo tar -C /usr/local -xzf go1.10.3.linux-s390x.tar.gz
-	export PATH=$PATH:/usr/local/go/bin
-	sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+	wget https://dl.google.com/go/go1.13.3.linux-s390x.tar.gz
+    chmod ugo+r go1.13.3.linux-s390x.tar.gz
+    sudo tar -C /usr/local -xzf go1.13.3.linux-s390x.tar.gz
+    export PATH=$PATH:/usr/local/go/bin
+	sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc (For RHEL and SLES only)
 	```
    _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory. 
  
@@ -77,7 +77,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT/src/github.com/coreos
     git clone http://github.com/coreos/etcd
     cd etcd
-    git checkout v3.3.13
+    git checkout v3.4.3
     ```
 5. Set GOPATH and ETCD_DATA_DIR
    
@@ -92,15 +92,17 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     ```
     cd $SOURCE_ROOT/src/github.com/coreos/etcd
     ./build
-    sudo cp $GOPATH/src/github.com/coreos/etcd/bin/etcd /usr/bin/
+    sudo cp $GOPATH/src/github.com/coreos/etcd/bin/etcd* /usr/bin/
+    sudo mkdir /etc/etcd/
+    sudo cp ${GOPATH}/src/github.com/coreos/etcd/etcd.conf.yml.sample  /etc/etcd/etcd.conf.yml
     ```
 7. Execute test suite
    ```
     cd $SOURCE_ROOT/src/github.com/coreos/etcd
-    PASSES='bom dep build unit' ./test
+    unset CPU; PASSES='bom dep build unit' ./test
    ```
    
-    _**Note:**_ Skipping execution of `fmt` target due to known issue. Please check [issue-10474](https://github.com/etcd-io/etcd/issues/10474#issuecomment-467176150) for more information.
+    _**Note:**_ Ignore failed test case `TestCorruptedBackupFileCheck` due to test data `clientv3/snapshot/testdata/corrupted_backup.db` was generated in little-endian. Please check [issue-11306](https://github.com/etcd-io/etcd/issues/11306) for more information.
 
 8. Test etcd service
 
@@ -108,14 +110,17 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 	export ETCD_UNSUPPORTED_ARCH=s390x
 	etcd &
     ```  
-    
+     Command to use with config file 
+    ```
+    etcd --config-file=/etc/etcd/etcd.conf.yml &
+    ``` 
     This will bring up `etcd` listening on port 2379 for client communication and on port 2380 for server-to-server communication.
  
     Next, let's set a single key, and then retrieve it:
 
     ```
-    curl -L http://127.0.0.1:2379/v2/keys/mykey -XPUT -d value="this is awesome"
-    curl -L http://127.0.0.1:2379/v2/keys/mykey
+    etcdctl put mykey "this is awesome"
+    etcdctl get mykey
     ```
 
     You have successfully started etcd and written a key to the store.
