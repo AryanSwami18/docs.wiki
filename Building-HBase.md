@@ -1,9 +1,9 @@
 # Building HBase
 
-The instructions provided below specify the steps to build HBase version 1.2.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HBase version 2.2.0 on Linux on IBM Z for following distributions:
 
-* RHEL 7.3
-* SLES 12 SP2
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15, 15 SP1)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -11,21 +11,29 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Building and Installing HBase
-
+```
+export SOURCE_ROOT=/<source_root>/
+```
 #### 1.1) Install dependencies
 
-* RHEL 7.3
+* RHEL (7.5, 7.6, 7.7)
 
   * With OpenJDK
     ```bash
-    sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant ant-junit.noarch
+    sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant ant-junit.noarch unzip hostname gcc-c++
+    ```
+* RHEL 8.0
+
+  * With OpenJDK
+    ```bash
+    sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant unzip hostname gcc-c++
     ```
 
-* SLES 12 SP2
+* SLES (12 SP4, 15, 15 SP1)
 
   * With OpenJDK
     ```bash
-    sudo zypper install git wget tar make gcc java-1_8_0-openjdk java-1_8_0-openjdk-devel ant ant-junit ant-nodeps net-tools
+    sudo zypper install git wget tar make gcc java-1_8_0-openjdk java-1_8_0-openjdk-devel ant ant-junit ant-nodeps net-tools gcc-c++ unzip awk gzip curl
     ```
 
 * Ubuntu (16.04, 18.04)	
@@ -33,12 +41,12 @@ _**General Notes:**_
   * With OpenJDK
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
+    sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant curl unzip
     ```
 
 #### 1.2) Download and install maven (for SLES)
   ```bash
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
   tar zxf apache-maven-3.3.9-bin.tar.gz
   ```
@@ -48,31 +56,72 @@ _**General Notes:**_
   ```bash
   export JAVA_HOME=<path to java>
   export PATH=$JAVA_HOME/bin:$PATH 
-  export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH #(for SLES)
+  export MAVEN_OPTS="-Xms1024m -Xmx1024m -XX:MaxPermSize=1024m"
+  export PATH=$SOURCE_ROOT/apache-maven-3.3.9/bin:$PATH #(for SLES)
   ```
 
 #### 1.4) Get the HBase source
 
   ```bash
-  cd /<source_root>/
+  cd $SOURCE_ROOT
   git clone git://github.com/apache/hbase.git
   cd hbase
-  git checkout rel/1.2.6
+  git checkout rel/2.2.0
   ```
   
-#### 1.5) Apply patch (Ubuntu 18.04 only)
-  ```bash
-  wget https://issues.apache.org/jira/secure/attachment/12899868/HBASE-19188.branch-1.2.002.patch
-  patch -p1 -i HBASE-19188.branch-1.2.002.patch
+#### 1.5) Build Protobuf [2.5.0](https://github.com/linux-on-ibm-z/docs/wiki/Building-Google-Protobuf-2.5.0) till step no.5 and install the Maven artifacts as follows:
+  ```
+  mvn install:install-file -DgroupId=com.google.protobuf -DartifactId=protoc -Dversion=2.5.0 -Dclassifier=linux-s390_64 -Dpackaging=exe -Dfile=/<v2.5.0 build location>protobuf/src/.libs/protoc
   ```
 
-#### 1.6) Build HBase
+#### 1.6) Build Protobuf 3.5.1
+
+  For installing dependencies please follow Step 2: Install the build dependencies from [Building 3.x Protobuf](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf-3.x)
+  
+  ```
+  cd $SOURCE_ROOT
+  git clone https://github.com/protocolbuffers/protobuf.git
+  cd protobuf
+  git checkout v3.5.1
+  git submodule update --init --recursive
+  ```
+  Edit following file:
+  ```diff --git a/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h b/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
+index 0b0b06c..075c406 100644
+--- a/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
++++ b/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
+@@ -146,6 +146,14 @@ inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) {
+   return __atomic_load_n(ptr, __ATOMIC_RELAXED);
+ }
+
++inline Atomic64 Release_CompareAndSwap(volatile Atomic64* ptr,
++                                       Atomic64 old_value,
++                                       Atomic64 new_value) {
++  __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
++                              __ATOMIC_RELEASE, __ATOMIC_ACQUIRE);
++  return old_value;
++}
++
+ #endif // defined(__LP64__)
+
+ }  // namespace internal
+  ```
+  ```
+  ./autogen.sh
+  ./configure
+  make  
+  mvn install:install-file -DgroupId=com.google.protobuf -DartifactId=protoc -Dversion=3.5.1-1 -Dclassifier=linux-s390_64 -Dpackaging=exe -Dfile=/<SOURCE_ROOT>/protobuf/src/.libs/protoc
+  ```
+
+#### 1.7) Build HBase
 
   ```bash
+  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<v3.5.1_source_path>/src/.libs:<v2.5.0_source_path>/src/.libs
+  cd $SOURCE_ROOT/hbase
   mvn package -DskipTests
   ```
 
-#### 1.7) Run test cases(Optional)  
+#### 1.8) Run test cases(Optional)  
 
   ```bash
   mvn test -fn
@@ -97,6 +146,9 @@ _**General Notes:**_
   * Tests which fails with the error `SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError" ` can be resolved by increasing the stack size using
   
        ` ulimit -s 9999999 `
+    
+    Maven heap can also be increased to address OutOfMemoryError
+    `export MAVEN_OPTS="-Xmx4000m"`
 
   * Tests which are failing with OpenJDK 8 intermittently 
 
@@ -118,22 +170,47 @@ _**General Notes:**_
     * org.apache.hadoop.hbase.thrift.TestThriftHttpServer
     * org.apache.hadoop.hbase.rest.TestDeleteRow
     * org.apache.hadoop.hbase.rest.TestGetAndPutResource
+    * org.apache.hadoop.hbase.io.TestHeapSize
 
+   Some stubborn test cases such as `TestCopyOnWriteMaps`, `TestProcedureStoreTracker` and `TestExportSnapshotNoCluster` timeout despite increasing values suggested above. Such test cases can be modified to run as `IntegrationTests` to allow for more resources. As an example,
+  ```diff --git a/hbase-mapreduce/src/test/java/org/apache/hadoop/hbase/snapshot/TestExportSnapshotNoCluster.java
+index 0720b36..b46d99b 100644
+--- a/hbase-mapreduce/src/test/java/org/apache/hadoop/hbase/snapshot/TestExportSnapshotNoCluster.java
++++ b/hbase-mapreduce/src/test/java/org/apache/hadoop/hbase/snapshot/TestExportSnapshotNoCluster.java
+@@ -28,6 +28,7 @@ import org.apache.hadoop.hbase.master.snapshot.SnapshotManager;
+ import org.apache.hadoop.hbase.snapshot.SnapshotTestingUtils.SnapshotMock;
+ import org.apache.hadoop.hbase.testclassification.MapReduceTests;
+ import org.apache.hadoop.hbase.testclassification.MediumTests;
++import org.apache.hadoop.hbase.testclassification.IntegrationTests;
+ import org.apache.hadoop.hbase.util.Bytes;
+ import org.junit.BeforeClass;
+ import org.junit.ClassRule;
+@@ -39,7 +40,7 @@ import org.slf4j.LoggerFactory;
+ /**
+  * Test Export Snapshot Tool
+  */
+-@Category({MapReduceTests.class, MediumTests.class})
++@Category({MapReduceTests.class, IntegrationTests.class})
+ public class TestExportSnapshotNoCluster {
+
+   @ClassRule
+
+  ```
 ## Step 2: Start HBase shell
 
 #### 2.1) Get `jffi` source code 
 
-_**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language interface)_
+_**Note:** HBase needs a native library (libjffi-1.2.so: java foreign language interface)_
 
   ```bash
-  cd /<source_root>/
-  wget https://github.com/jnr/jffi/archive/1.0.0.tar.gz
-  tar -xvf 1.0.0.tar.gz
-  cd jffi-1.0.0/
+  cd $SOURCE_ROOT
+  wget https://github.com/jnr/jffi/archive/1.2.0.tar.gz
+  tar -xvf 1.2.0.tar.gz
+  cd jffi-1.2.0/
   ```
 
 #### 2.2) Edit following files
-* `/<source_root>/jffi-1.0.0/jni/GNUmakefile`
+* `$SOURCE_ROOT/jffi-1.2.0/jni/GNUmakefile`
 ```diff
 --- a/jni/GNUmakefile
 +++ b/jni/GNUmakefile
@@ -141,12 +218,12 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
  ifneq ($(OS),darwin)
    WFLAGS += -Wundef $(WERROR)
  endif
--WFLAGS += -W -Wall -Wno-unused -Wno-parentheses -Wundef
-+WFLAGS += -W -Wall -Wno-unused -Wno-parentheses -Wundef -Wno-unused-parameter
+-WFLAGS += -W -Wall -Wno-unused -Wno-parentheses
++WFLAGS += -W -Wall -Wno-unused -Wno-parentheses -Wno-unused-parameter
  PICFLAGS = -fPIC
  SOFLAGS = # Filled in for each OS specifically
-
-@@ -170,7 +170,7 @@ ifeq ($(OS), darwin)
+ FFI_MMAP_EXEC = -DFFI_MMAP_EXEC_WRIT
+@@ -183,7 +183,7 @@ ifeq ($(OS), darwin)
  endif
 
  ifeq ($(OS), linux)
@@ -157,7 +234,7 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
 
 ```
 
-* `/<source_root>/jffi-1.0.0/libtest/GNUmakefile` 
+* `$SOURCE_ROOT/jffi-1.2.0/libtest/GNUmakefile` 
 
 ```diff
 --- a/libtest/GNUmakefile
@@ -174,37 +251,42 @@ _**Note:** HBase needs a native library (libjffi-1.0.so: java foreign language i
  LDFLAGS += $(SOFLAGS)
 
  IFLAGS = -I"$(BUILD_DIR)"
-
 ```
 
 #### 2.3) Build with ant 
 
   ```bash
-  ant
+  ant jar
   ```
 
-  _**Note:** There are some test case failures. The library file is created in `/<source_root>/jffi-1.0.0/build/jni/libjffi-1.0.so`_ 
+  _**Note:** There are some test case failures. The library file is created in `/<source_root>/jffi-1.2.0/build/jni/libjffi-1.2.so`_ 
 
-#### 2.4) Add `libjffi-1.0.so` to `jruby-complete-1.6.8.jar` for s390x 
+#### 2.4) Add `libjffi-1.2.so` to `jruby-complete-9.1.13.0.jar` for s390x 
 
   ```bash
-  mkdir /<source_root>/jar_tmp
-  cp ~/.m2/repository/org/jruby/jruby-complete/1.6.8/jruby-complete-1.6.8.jar /<source_root>/jar_tmp
-  cd /<source_root>/jar_tmp
-  jar xf jruby-complete-1.6.8.jar
+  mkdir $SOURCE_ROOT/jar_tmp
+  cp ~/.m2/repository/org/jruby/jruby-complete/9.1.13.0/jruby-complete-9.1.13.0.jar $SOURCE_ROOT/jar_tmp
+  cd $SOURCE_ROOT/jar_tmp
+  jar xf jruby-complete-9.1.13.0.jar
   mkdir jni/s390x-Linux
-  cp /<source_root>/jffi-1.0.0/build/jni/libjffi-1.0.so jni/s390x-Linux
-  jar uf jruby-complete-1.6.8.jar jni/s390x-Linux/libjffi-1.0.so
-  mv jruby-complete-1.6.8.jar ~/.m2/repository/org/jruby/jruby-complete/1.6.8/jruby-complete-1.6.8.jar
+  cp $SOURCE_ROOT/jffi-1.2.0/build/jni/libjffi-1.2.so jni/s390x-Linux
+  jar uf jruby-complete-9.1.13.0.jar jni/s390x-Linux/libjffi-1.2.so
+  mv jruby-complete-9.1.13.0.jar ~/.m2/repository/org/jruby/jruby-complete/9.1.13.0/jruby-complete-9.1.13.0.jar
   ```
 
 #### 2.5) Start HBase shell
    
   ```bash
-  cd /<source_root>/hbase
+  cd $SOURCE_ROOT/hbase
   bin/start-hbase.sh
   bin/hbase shell
   ```
+  _**Note:** On SLES you may get following messages during `shell` startup_
+  ```
+  [INFO] Unable to bind key for unsupported operation: up-history
+  [INFO] Unable to bind key for unsupported operation: down-history
+  ```
+  Modify `/etc/inputrc` and replace `up-history` by `previous-history` and `down-history` by `next-history` to avoid such messages.
 
 ## References:
 https://hbase.apache.org/   
