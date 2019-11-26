@@ -1,9 +1,9 @@
 # Building Couchbase
 
-The instructions provided below specify the steps to build Couchbase version 6.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Couchbase version 6.0.2 on Linux on IBM Z for following distributions:
 
 * Ubuntu (16.04, 18.04)
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4)
 
 _**General Notes:**_  
@@ -36,8 +36,18 @@ export PATH=/usr/lib/go-1.10/bin:$PATH
 
 *	RHEL (7.5, 7.6, 7.7)
 ```bash
-export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib/:$SOURCE_ROOT/couchbase/install/lib/
-sudo yum install autoconf texinfo automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++
+export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib/
+sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++
+```
+
+*   RHEL (8.0) 
+
+```bash
+  export LD_LIBRARY_PATH=/usr/local/lib
+  export LD_RUN_PATH=/usr/lib:/usr/local/lib
+  sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++
+  sudo ln -s /usr/bin/python2.7 /usr/bin/python
+  sudo yum remove snappy
 ```
 
 *	SLES (12 SP4)
@@ -45,14 +55,14 @@ sudo yum install autoconf texinfo automake bzip2 bzip2-devel check check-devel c
 export LD_LIBRARY_PATH=/usr/lib64:/usr/local/lib64:/usr/local/lib/:/usr/lib/:$SOURCE_ROOT/couchbase/install/lib/:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/root/couchbase/couchbase/build/kv_engine
 sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 libtool libxml2-tools libxslt-tools make libncurses6 ncurses-devel pkg-config libsnappy1 sqlite3 python python-xml ruby tar unixODBC vim wget xinetd libz1 zlib-devel gcc gcc-c++ patch
+
+In the following, if asked, choose to trust the key temporarily
+
+sudo zypper addrepo https://download.opensuse.org/repositories/devel:languages:go/SLE_12_SP4/devel:languages:go.repo
+sudo zypper install go1.11
 ```
 
 **Note:** `python -V` should be `2.7.x` 
-
-
-*   Install Go v1.10.4 (For SLES only)
-    
-	Instructions to install Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
 
 *	For RHEL and SLES only:
@@ -69,13 +79,22 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
 	make && sudo make install
 	```
 
-	*	For RHEL
+	*	For RHEL (7.5, 7.6, 7.7)
 	```bash
 	sudo mv /usr/bin/gcc /usr/bin/gcc-4.8.5
 	sudo mv /usr/bin/g++ /usr/bin/g++-4.8.5
 	sudo mv /usr/bin/c++ /usr/bin/c++-4.8.5
 	sudo rm /usr/bin/cc
 	```
+	
+	*	For RHEL (8.0)
+	```bash
+	sudo mv /usr/bin/gcc /usr/bin/gcc-8.2.1
+	sudo mv /usr/bin/g++ /usr/bin/g++-8.2.1
+	sudo mv /usr/bin/c++ /usr/bin/c++-8.2.1
+	sudo rm /usr/bin/cc
+	```
+	
 
 	*	For SLES
 	```bash
@@ -95,17 +114,13 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
 	export CXX=/usr/local/bin/s390x-ibm-linux-gnu-g++
 	sudo /sbin/ldconfig
 	gcc --version
-	```
-
-	_**Note:** `gcc --version` should be `5.5.0`_
-		
+	```	
 
 	*	**check**(0.12.0)(For SLES only)
 
 	```bash
 	wget https://github.com/libcheck/check/releases/download/0.12.0/check-0.12.0.tar.gz
 	tar -xvf check-0.12.0.tar.gz
-	cd check-0.12.0
 	autoreconf --install
 	./configure
 	make
@@ -117,15 +132,25 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
 
 *	Build openssl (Ubuntu 18.04, RHEL and SLES only)
 
-```bash
- cd $SOURCE_ROOT
- wget https://ftp.openssl.org/source/old/1.0.2/openssl-1.0.2h.tar.gz
- tar zxf openssl-1.0.2h.tar.gz
- cd openssl-1.0.2h
- ./config --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared zlib-dynamic
- make depend
- make && sudo make install
-```		
+	```bash
+	 cd $SOURCE_ROOT
+	 wget https://ftp.openssl.org/source/old/1.0.2/openssl-1.0.2h.tar.gz
+	 tar zxf openssl-1.0.2h.tar.gz
+	 cd openssl-1.0.2h
+	 ./config --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared zlib-dynamic
+	 make depend
+	 make && sudo make install
+	```
+
+	*	RHEL (8.0)
+
+	```bash
+	  sudo mv /usr/lib64/libcrypto.so /usr/lib64/backlibcrypto.soback
+	  sudo mv /usr/lib64/libssl.so /usr/lib64/backlibssl.soback
+	  sudo ln -s /usr/lib/libcrypto.so.1.0.0 /usr/lib64/libcrypto.so
+	  sudo ln -s /usr/lib/libssl.so.1.0.0 /usr/lib64/libssl.so
+	  export OPENSSL_DIR=/root/couchbase/openssl-1.0.2h
+	```
 
 
 *	**cmake**(3.14.5)(For RHEL only)
@@ -137,7 +162,7 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
   tar -xvf cmake-3.14.5.tar.gz
   cd cmake-3.14.5
   ./bootstrap
-  make && sudo env LD_LIBRARY_PATH=$LD_LIBRARY_PATH make install
+  make && sudo make install
   hash -r
 ```
 
@@ -149,7 +174,7 @@ sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 li
 	  cd $SOURCE_ROOT
 	  wget https://github.com/lz4/lz4/archive/v1.8.1.2.tar.gz
 	  tar -xvf v1.8.1.2.tar.gz
-	  cd lz4-1.8.1.2
+	  cd v1.8.1.2
 	  make
 	  sudo make install
 	  hash -r
@@ -209,7 +234,7 @@ export JAVA_HOME=/opt/ibm/java-s390x-80
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-_**Note:** `java -version` should be `1.8.0_221`_
+_**Note:** `java -version` should be `1.8.0_xxx`_
 
 
 
@@ -287,7 +312,7 @@ _**Note:** `java -version` should be `1.8.0_221`_
 		cd flatbuffers
 		cmake -G "Unix Makefiles"
 		make && export PATH=$PATH:`pwd`
-		sudo env LD_LIBRARY_PATH=$LD_LIBRARY_PATH make install
+		sudo make install
 		hash -r
 	```
 
@@ -298,7 +323,7 @@ _**Note:** `java -version` should be `1.8.0_221`_
 	git clone https://github.com/couchbasedeps/icu4c.git
 	cd icu4c/source && git checkout r54.1
 	./configure --prefix=/usr/local --disable-extras --disable-layout --disable-tests --disable-samples
-	make && sudo env LD_LIBRARY_PATH=$LD_LIBRARY_PATH make install
+	make && sudo make install
 	hash -r
 ```
 
@@ -352,16 +377,16 @@ _**Note:** `java -version` should be `1.8.0_221`_
 
 ## Step 3 : Build and test Couchbase
 
-#### 3.1) Clone Couchbase 6.0.0
+#### 3.1) Clone Couchbase 6.0.2
 
-*	Clone the Couchbase 6.0.0 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
+*	Clone the Couchbase 6.0.2 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
 
 ```bash
 	mkdir -p $SOURCE_ROOT/couchbase
 	cd $SOURCE_ROOT/couchbase
 	git config --global user.email your@email.addr
 	git config --global user.name  your_name
-	../repo init -u git://github.com/couchbase/manifest -m released/6.0.0.xml
+	../repo init -u git://github.com/couchbase/manifest -m released/6.0.2.xml
 	../repo sync
 ```
 
@@ -959,7 +984,7 @@ EOF
 
 20. `$SOURCE_ROOT/couchbase/tlm/cmake/Modules/FindCouchbaseNlohmannJson.cmake`
 
-*	In the following, substitute the actual directory for <source_root>
+*	In the following, substitute the actual directory for $SOURCE_ROOT
 
 ```diff
 @@ -3,7 +3,7 @@
@@ -967,7 +992,7 @@ EOF
  #  NLOHMANN_JSON_INCLUDE_DIR
 
 -SET(_nhlomann_json_exploded ${CMAKE_BINARY_DIR}/tlm/deps/json.exploded)
-+SET(_nhlomann_json_exploded /<source_root>/json/)
++SET(_nhlomann_json_exploded /$SOURCE_ROOT/json/)
 ```
 
 
@@ -990,9 +1015,59 @@ cat <<EOF | patch -p0
 +set(LIBEVENT_THREAD_LIB /usr/lib/s390x-linux-gnu/libevent_pthreads.so)
  set(_libevent_exploded ${CMAKE_BINARY_DIR}/tlm/deps/libevent.exploded)
  set(_libevent_library_dir ${CMAKE_INSTALL_PREFIX})
+
+
+```
+
+*	Patch the following files using the in-line scripts as shown (RHEL 8.0 only)
+
+22. `$SOURCE_ROOT/couchbase/tlm/cmake/Modules/FindCouchbaseLibevent.cmake
+
+```bash
+cd $SOURCE_ROOT
+cat << EOF | patch -p0 -F3
++++ couchbase/tlm/cmake/Modules/FindCouchbaseLibevent.cmake
+@@ -44,7 +44,10 @@
+     get_filename_component(${_dirname} ${resolved} DIRECTORY)
+   endif ()
+ endmacro(get_directory _dirname filename)
+-
++set(LIBEVENT_INCLUDE_DIR /usr/include)
++set(LIBEVENT_EXTRA_LIB /usr/local/lib/libevent_extra.so)
++set(LIBEVENT_CORE_LIB /usr/local/lib/libevent_core.so)
++set(LIBEVENT_THREAD_LIB /usr/local/lib/libevent_pthreads.so)
+ set(_libevent_exploded ${CMAKE_BINARY_DIR}/tlm/deps/libevent.exploded)
+ set(_libevent_library_dir ${CMAKE_INSTALL_PREFIX})
+ 
 EOF
 
 ```
+
+23. `$SOURCE_ROOT/couchbase/sigar/src/CMakeLists.txt
+
+```bash
+cd $SOURCE_ROOT
+cat << EOF | patch -p0 -F3
++++ couchbase/sigar/src/CMakeLists.txt
+@@ -11,11 +11,13 @@
+   # Fedora 28+ has removed Sun RPC interface from glibc
+   # https://fedoraproject.org/wiki/Changes/SunRPCRemoval
+   CHECK_INCLUDE_FILES(rpc/rpc.h HAVE_RPC_RPC_H)
++  SET(HAVE_RPC_RPC_H False)
+   IF(NOT HAVE_RPC_RPC_H)
+     INCLUDE(FindPkgConfig)
+     PKG_SEARCH_MODULE(TIRPC libtirpc)
++    SET(TIRPC_FOUND True)
+     IF(TIRPC_FOUND)
+-      SET(SIGAR_LINK_FLAGS \${TIRPC_LDFLAGS})
++      SET(SIGAR_LINK_FLAGS /usr/lib64/libtirpc.so)
+       INCLUDE_DIRECTORIES(${TIRPC_INCLUDE_DIRS})
+     ENDIF(TIRPC_FOUND)
+   ENDIF(NOT HAVE_RPC_RPC_H)
+EOF
+
+```
+
 
 #### 3.3)  Replace Boltdb package
 
@@ -1120,12 +1195,27 @@ git clone https://github.com/golang/sys.git
    *  SLES
    
 ```bash 
-	sudo cp $HOME/go/bin/goyacc  /usr/local/go/pkg/tool/linux_s390x/
-	sudo chown root:root  /usr/local/go/pkg/tool/linux_s390x/goyacc
-	sudo chmod -f 755  /usr/local/go/pkg/tool/linux_s390x/goyacc
-	sudo ln -sf /usr/local/go/pkg/tool/linux_s390x/goyacc /usr/local/go/pkg/tool/linux_s390x/yacc
+	sudo cp $HOME/go/bin/goyacc  /usr/lib64/go/1.11/pkg/tool/linux_s390x/
+	sudo chown root:root  /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc
+	sudo chmod -f 755  /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc
+	sudo ln -sf /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc /usr/lib64/go/1.11/pkg/tool/linux_s390x/yacc
 ```
 
+#### 3.8)  Install  libtirpc (RHEL 8.0 only)
+
+
+```bash
+curl -LO https://sourceforge.net/projects/libtirpc/files/libtirpc/1.1.4/libtirpc-1.1.4.tar.bz2/download
+mv download libtirpc-1.1.4.tar.bz2
+tar -xvf libtirpc-1.1.4.tar.bz2
+cd libtirpc-1.1.4/
+./configure
+make
+sudo make install
+sudo cp -P /usr/lib64/libtirpc.* /usr/lib
+sudo cp /root/couchbase/libtirpc-1.1.4/tirpc/rpc/* /usr/include/rpc
+export CPATH=/root/couchbase/libtirpc-1.1.4/tirpc
+```
 
 ## Step 4 :  Build Couchbase
 
@@ -1148,6 +1238,9 @@ _**Note**:The following errors occur exclusive to Z. These are only problems wit
 * _`memcached-timestamp-test`: fails if the user is in a timezone other than EDT._
 * _The following tests fail because of incorrect copying of their results into the returned value. The results are copied as little-endian values into a big-endian 64-bit word._
 ```
+	ep_testsuite_basic.ephemeral.comp_off
+	ep_testsuite_basic.ephemeral.comp_passive
+	ep_testsuite_basic.ephemeral.comp_active
 	ep_testsuite.value_eviction.comp_off
 	ep_testsuite.value_eviction.comp_passive
 	ep_testsuite.value_eviction.comp_active
@@ -1157,12 +1250,31 @@ _**Note**:The following errors occur exclusive to Z. These are only problems wit
 	ep_testsuite.ephemeral.comp_off
 	ep_testsuite.ephemeral.comp_passive
 	ep_testsuite.ephemeral.comp_active
+	ep_testsuite_dcp.value_eviction.comp_off
+	ep_testsuite_dcp.value_eviction.comp_passive
+	ep_testsuite_dcp.value_eviction.comp_active
+	ep_testsuite_dcp.full_eviction.comp_off
+	ep_testsuite_dcp.full_eviction.comp_passive
+	ep_testsuite_dcp.full_eviction.comp_active
+	ep_testsuite_dcp.ephemeral.comp_off
+	ep_testsuite_dcp.ephemeral.comp_passive
+	ep_testsuite_dcp.ephemeral.comp_active
+	ep_testsuite_checkpoint.value_eviction.comp_off
+	ep_testsuite_checkpoint.value_eviction.comp_passive
+	ep_testsuite_checkpoint.value_eviction.comp_active
+	ep_testsuite_checkpoint.full_eviction.comp_off
+	ep_testsuite_checkpoint.full_eviction.comp_passive
+	ep_testsuite_checkpoint.full_eviction.comp_active
+	ep_testsuite_checkpoint.ephemeral.comp_off
+	ep_testsuite_checkpoint.ephemeral.comp_passive
+	ep_testsuite_checkpoint.ephemeral.comp_active
 ```
+* _`memcached-hostutils-test` fails on (RHEL 7.7, SLES 12 SP4) due to a bug in the test code that sometimes causes a port name string to be interpreted as a number, which results in an exception being thrown._
 * _`cbsasl-password-database` fails on Ubuntu 18.04 as the cyrpto algorithm being tested -- `HMAC (SHA512)` -- is not distributed in Ubuntu 18.04._
 * _`memcached-auditconfig-test` fails when json does not throw an exception when creating a string on a non-existant component._
 * _`memcached_testapp.default.TransportProtocols/LegacyUsersTest` fails on Ubuntu 18.04, as `SCRAM-SH1` is no longer distributed._
 * _`memcached_testapp.(default & ep).TransportProtocols/XattrTest` fails because they compare a little-endian crc32c result to the system crc32c, which is big-endian._
-* _Below test cases might fail in case IPv6 is not configured :_
+* _Below test cases might fail in case IPv4/IPv6 is not configured:_
 ```
 	memcached_testapp.default.TransportProtocols/ArithmeticTest
 	memcached_testapp.default.TransportProtocols/ArithmeticXattrOnTest
@@ -1204,7 +1316,20 @@ _**Note**:The following errors occur exclusive to Z. These are only problems wit
 	memcached_testapp.ep.TransportProtocols/XattrTest
 	memcached_testapp.ep.TransportProtocols/SaslauthdTest
 ```
-
+* _Below test cases fail if python external library load function `ctypes.CDLL()` is not working:_
+```
+	couchstore-purge
+	couchstore-rewind
+	couchstore-changecount
+```
+* _Below test cases fail while copying a big endian key integer to a floating-point representation, which is assumed to be little-endian by the test code, on SLES 12 SP4:_
+```
+	fdb_functional_test
+	compact_functional_test
+	mvcc_functional_test
+	multi_kv_functional_test
+	e2etest
+```
 
 
 ## Step 6 : Start the server
