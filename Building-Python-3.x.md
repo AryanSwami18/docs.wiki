@@ -19,7 +19,7 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and installing Python 3.7.x
+## Step 1: Building and installing Python 3.8.x
 
 
 #### 1.1) Build using script
