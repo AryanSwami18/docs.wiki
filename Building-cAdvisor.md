@@ -125,7 +125,8 @@ go test -short `go list ./... | grep -v Microsoft`
 ```
 _**Notes:**_  
 * Microsoft related tests will be skipped.  
-* Ignore `TestTopology` failure as it is known issue on system Z.    
+* Ignore `TestTopology` failure as it is known issue on system Z. 
+* The test case `github.com/google/cadvisor/container/common` is failing ( For RHEL 8 only)  due to wrong variable type set in testcase, Its fixed in master [here](https://github.com/google/cadvisor/blob/fd4e2a03856e946db9c862943c0001f6fc3dcbe3/container/common/container_hints_test.go#L30).    
      
 ### Step 9: Run cAdvisor
 ```sh
