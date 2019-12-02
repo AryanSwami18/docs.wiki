@@ -56,14 +56,6 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y ant gawk gcc gzip java-1_8_0-openjdk-devel make tar unzip wget zip
   ```
 
-  With AdoptOpenJDK 8:
-
-  ```bash
-  sudo zypper install -y ant gawk gcc gzip make tar unzip wget zip
-  ```
-  
-  * Download and install AdoptOpenJDK 8 with HotSpot from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
-
 * Ubuntu (16.04, 18.04)
 
   With OpenJDK 8:
