@@ -50,6 +50,7 @@ If the build completes successfully, follow the notes at the end of the script a
 
 * RHEL 8.0
   ```
+  sudo yum update -y
   sudo yum install -y git wget gcc gcc-c++ make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng
   ```
 
