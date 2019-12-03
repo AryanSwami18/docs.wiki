@@ -1,6 +1,6 @@
 # Building Minio
 
-The instructions provided below specify the steps to build Minio version RELEASE.2019-08-14T20-37-41Z and Minio-Client (mc) version RELEASE.2019-08-14T20-49-49Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Minio version RELEASE.2019-10-12T01-39-57Z and Minio-Client (mc) version RELEASE.2019-10-09T22-54-57Z on Linux on IBM Z for the following distributions:
 *	RHEL (7.5, 7.6, 7.7, 8.0)
 *	SLES (12 SP4, 15, 15 SP1)
 *	Ubuntu (16.04, 18.04, 19.04)
@@ -45,8 +45,8 @@ _**General Notes:**_
 #### 1.2) Set environment variables   
 
    ```shell
-      export SOURCE_PATH=/<source_root>/
-      export GOPATH=$SOURCE_PATH
+      export SOURCE_ROOT=/<source_root>/
+      export GOPATH=$SOURCE_ROOT
       export PATH=$PATH:$GOPATH/bin
    ```
 ## Step 2: Download, build and configure Minio
@@ -58,47 +58,30 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/minio.git
       cd minio/
-      git checkout RELEASE.2019-08-14T20-37-41Z
+      git checkout RELEASE.2019-10-12T01-39-57Z
    ```
 #### 2.2) Build and Install Minio
 
 Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
 ```diff
-diff --git a/Makefile b/Makefile
-index 76f755f0..0a9d485e 100644
---- a/Makefile
-+++ b/Makefile
-@@ -7,6 +7,7 @@ GOOSALT ?= 'linux'
- ifeq ($(GOOS),'darwin')
-   GOOSALT = 'mac'
+@@ -20,7 +20,7 @@ getdeps:
+        @mkdir -p ${GOPATH}/bin
+        @which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
+ ifeq ($(GOARCH),s390x)
+-       @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=off go get honnef.co/go/tools/cmd/staticcheck)
++       @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
+ else
+        @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
  endif
-+GOARCH ?= $(shell go env GOARCH)
- 
- TAG ?= $(USER)
- BUILD_LDFLAGS := '$(LDFLAGS)'
-@@ -20,8 +21,13 @@ checks:
- getdeps:
- 	@mkdir -p ${GOPATH}/bin
- 	@which golint 1>/dev/null || (echo "Installing golint" && go get -u golang.org/x/lint/golint)
-+ifeq ($(GOARCH),s390x)
-+	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
-+	@which misspell 1>/dev/null || (echo "Installing misspell" && GO111MODULE=on go get github.com/client9/misspell/cmd/misspell@v0.3.4)
-+else
- 	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet -O ${GOPATH}/bin/staticcheck https://github.com/dominikh/go-tools/releases/download/2019.1/staticcheck_${GOOS}_amd64 && chmod +x ${GOPATH}/bin/staticcheck)
- 	@which misspell 1>/dev/null || (echo "Installing misspell" && wget --quiet https://github.com/client9/misspell/releases/download/v0.3.4/misspell_0.3.4_${GOOSALT}_64bit.tar.gz && tar xf misspell_0.3.4_${GOOSALT}_64bit.tar.gz && mv misspell ${GOPATH}/bin/misspell && chmod +x ${GOPATH}/bin/misspell && rm -f misspell_0.3.4_${GOOSALT}_64bit.tar.gz)
-+endif
- 
- crosscompile:
- 	@(env bash $(PWD)/buildscripts/cross-compile.sh)
-@@ -58,7 +64,7 @@ spelling:
+@@ -62,7 +62,7 @@ spelling:
  check: test
  test: verifiers build
- 	@echo "Running unit tests"
--	@GOPROXY=https://proxy.golang.org GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
-+	@GOPROXY=https://proxy.golang.org GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
- 
- verify: build
- 	@echo "Verifying build"
+        @echo "Running unit tests"
+-       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
++       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
+
+ # Verify minio binary
+ # TODO: enable races as well
 ```
    
    ```shell
@@ -108,34 +91,16 @@ index 76f755f0..0a9d485e 100644
    ```   
 
 #### 2.3) Run tests (Optional)
-      
-Make below changes to the `$GOPATH/src/github.com/minio/minio/cmd/gateway/s3/gateway-s3.go` :
-```diff
-diff --git a/cmd/gateway/s3/gateway-s3.go b/cmd/gateway/s3/gateway-s3.go
-index 8b141e9..f0525c9 100644
---- a/cmd/gateway/s3/gateway-s3.go
-+++ b/cmd/gateway/s3/gateway-s3.go
-@@ -442,7 +442,7 @@ func (l *s3Objects) GetObject(ctx context.Context, bucket string, key string, st
- 			return minio.ErrorRespToObjectError(err, bucket, key)
- 		}
- 	}
--	object, _, err := l.Client.GetObject(bucket, key, opts)
-+	object, _, _, err := l.Client.GetObject(bucket, key, opts)
- 	if err != nil {
- 		return minio.ErrorRespToObjectError(err, bucket, key)
- 	}
- ```
-      
+          
    ```shell
       cd $GOPATH/src/github.com/minio/minio
       make test
    ```   
-**Note:** `github.com/minio/minio/cmd` test case failure is also seen on x86 and can be ignored.
 
 #### 2.4) Start Minio Server  
 
    ```shell
-      minio server $SOURCE_PATH/data
+      minio server $SOURCE_ROOT/data
    ```
 
 #### 2.5) Access Minio on browser
@@ -147,7 +112,7 @@ index 8b141e9..f0525c9 100644
 #### 3.1) Install Jq (For RHEL and SLES)
 
 ```shell
-    cd $SOURCE_PATH
+    cd $SOURCE_ROOT
     wget -O jq-1.5.tar.gz  https://github.com/stedolan/jq/releases/download/jq-1.5/jq-1.5.tar.gz
     tar -xzf jq-1.5.tar.gz
     cd jq-1.5/
@@ -155,6 +120,17 @@ index 8b141e9..f0525c9 100644
     make
     sudo make install
   ```
+  
+#### 3.2) Install Bison 3.1 (For SLES 12 SP4 only)
+
+```shell
+    cd $SOURCE_ROOT
+    wget https://ftp.gnu.org/gnu/bison/bison-3.1.tar.gz
+    tar -xzf bison-3.1.tar.gz
+    cd bison-3.1
+    ./configure
+    sudo make install
+```
 
 #### 3.2) Download mc code
 
@@ -163,38 +139,30 @@ index 8b141e9..f0525c9 100644
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/mc.git
       cd mc/
-      git checkout RELEASE.2019-08-14T20-49-49Z
+      git checkout RELEASE.2019-10-09T22-54-57Z
    ```
 
 #### 3.3) Build and Install mc
 
 Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
 ```diff
-diff --git a/Makefile b/Makefile
-index 65fdce4d..e3c3f6ab 100644
---- a/Makefile
-+++ b/Makefile
-@@ -7,6 +7,7 @@ GOOSALT ?= 'linux'
- ifeq ($(GOOS),'darwin')
-   GOOSALT = 'mac'
+@@ -17,7 +17,7 @@ getdeps:
+        @mkdir -p ${GOPATH}/bin
+        @which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
+ ifeq ($(GOARCH),s390x)
+-       @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=off go get honnef.co/go/tools/cmd/staticcheck)
++       @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
+ else
+        @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
  endif
-+GOARCH ?= $(shell go env GOARCH)
- 
- BUILD_LDFLAGS := '$(LDFLAGS)'
- 
-@@ -20,7 +21,12 @@ getdeps:
- 	@mkdir -p ${GOPATH}/bin
- 	@which golint 1>/dev/null || (echo "Installing golint" && go get -u golang.org/x/lint/golint)
- 	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet -O ${GOPATH}/bin/staticcheck https://github.com/dominikh/go-tools/releases/download/2019.1/staticcheck_linux_amd64 && chmod +x ${GOPATH}/bin/staticcheck)
-+ifeq ($(GOARCH),s390x)
-+	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
-+	@which misspell 1>/dev/null || (echo "Installing misspell" && GO111MODULE=on go get github.com/client9/misspell/cmd/misspell@v0.3.4)
-+else
- 	@which misspell 1>/dev/null || (echo "Installing misspell" && wget --quiet https://github.com/client9/misspell/releases/download/v0.3.4/misspell_0.3.4_${GOOSALT}_64bit.tar.gz && tar xf misspell_0.3.4_${GOOSALT}_64bit.tar.gz && mv misspell ${GOPATH}/bin/misspell && chmod +x ${GOPATH}/bin/misspell && rm -f misspell_0.3.4_${GOOSALT}_64bit.tar.gz)
-+endif
- 
- crosscompile:
- 	@(env bash $(PWD)/buildscripts/cross-compile.sh)
+@@ -56,7 +56,7 @@ spelling:
+ check: test
+ test: verifiers build
+        @echo "Running unit tests"
+-       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
++       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
+        @echo "Running functional tests"
+        @(env bash $(PWD)/functional-tests.sh)
 ```
    
    ```shell
@@ -219,6 +187,6 @@ index 65fdce4d..e3c3f6ab 100644
 
 ### References
 * https://docs.minio.io/docs/minio-quickstart-guide.html
-* https://github.com/minio/minio/tree/RELEASE.2019-08-14T20-37-41Z
+* https://github.com/minio/minio/tree/RELEASE.2019-10-12T01-39-57Z
 * https://docs.minio.io/docs/minio-client-quickstart-guide.html
-* https://github.com/minio/mc/tree/RELEASE.2019-08-14T20-49-49Z
+* https://github.com/minio/mc/tree/RELEASE.2019-10-09T22-54-57Z
