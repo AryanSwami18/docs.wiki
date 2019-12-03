@@ -14,7 +14,23 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### 1. Install dependencies
+## Building and Installing MariaDB Connector/ODBC
+
+### Step 1: Build using script
+
+If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
+
+Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.4/build_mariadb-connector-odbc.sh
+# Build MariaDB Connector/ODBC
+bash build_mariadb-connector-odbc.sh   [Provide -t option for executing build with tests]
+```
+
+In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+### Step 2: Install dependencies
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
    ```
@@ -32,34 +48,7 @@ _**General Notes:**_
    sudo apt-get install -y mariadb-server unixodbc-dev git cmake gcc libssl-dev wget tar curl libcurl4-openssl-dev libkrb5-dev
    ```
 
-### 3. Start MariaDB server and configure for testing
-* Start MariaDB server  
-   ```shell
-   sudo mysql_install_db --user=mysql
-   sudo mysqld_safe --user=mysql &
-  ```
-
-* Create the following softlink
-   *  RHEL
-   ```shell
-   sudo ln -s /var/lib/mysql/mysql.sock /tmp/mysql.sock
-   ```
-   *  SLES
-   ```shell
-   sudo ln -s /run/mysql/mysql.sock /tmp/mysql.sock
-   ```
-   *  Ubuntu
-   ```shell
-   sudo ln -s /var/run/mysqld/mysqld.sock /tmp/mysql.sock
-   ```
-
-* Update root plugin and create test database (Only Ubuntu)
-   ```shell
-   sudo mysql -u root -e "USE mysql; UPDATE user SET plugin='mysql_native_password' WHERE User='root'; FLUSH PRIVILEGES;"
-   mysql -u root -e "CREATE DATABASE IF NOT EXISTS test;"
-   ```
-
-### 4. Build and install MariaDB Connector/ODBC
+### Step 3: Build and install MariaDB Connector/ODBC
 * Download MariaDB Connector/ODBC source code
    ```shell
    export SOURCE_ROOT=/<source_root>/
@@ -162,8 +151,36 @@ index fff913a..902021f 100644
    make
    sudo make install
    ```
+### Step 4: Testing (Optional)
+#### 4.1) Start MariaDB server and configure for testing 
+* Start MariaDB server  
+   ```shell
+   sudo mysql_install_db --user=mysql
+   sudo mysqld_safe --user=mysql &
+  ```
 
-### 5. Run Connector/ODBC test cases (Optional)
+* Create the following softlink
+   *  RHEL
+   ```shell
+   sudo ln -s /var/lib/mysql/mysql.sock /tmp/mysql.sock
+   ```
+   *  SLES
+   ```shell
+   sudo ln -s /run/mysql/mysql.sock /tmp/mysql.sock
+   ```
+   *  Ubuntu
+   ```shell
+   sudo ln -s /var/run/mysqld/mysqld.sock /tmp/mysql.sock
+   ```
+
+* Update root plugin and create test database (Only Ubuntu)
+   ```shell
+   sudo mysql -u root -e "USE mysql; UPDATE user SET plugin='mysql_native_password' WHERE User='root'; FLUSH PRIVILEGES;"
+   mysql -u root -e "CREATE DATABASE IF NOT EXISTS test;"
+   ```
+
+
+#### 4.2) Run Connector/ODBC test cases 
 
 * Set password for root@localhost
     ```shell
@@ -230,7 +247,7 @@ index fff913a..902021f 100644
    cd $SOURCE_ROOT/mariadb-connector-odbc/test
    ctest
    ```
-_**Note**: `odbc_connstring` is expected to fail for RHEL (7.5, 7.6, 7.7), Ubuntu 16.04. This failure is not specific to IBM Z and can be ignored._
+_**Note**: `odbc_connstring` is expected to fail for RHEL (7.5, 7.6, 7.7), Ubuntu 16.04. This failure is not specific to IBM Z and can be ignored._  
 _**Note**: `odbc_prepare` may fail based on your --secure-file-priv  option in your MariaDB configuration._
 
 ## References:
