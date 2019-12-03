@@ -1,14 +1,15 @@
 # Building Python MongoDB Driver
 Below versions of Python MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
+*   RHEL 8.0 has `3.6.1`
 *   Ubuntu 16.04 has `3.2`
 *   Ubuntu 18.04 has `3.6.1`
-*   Ubuntu 19.04 has `3.7.1`
+*   Ubuntu 19.10 has `3.7.1`
 
-The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.8.0 on Linux on IBM Z for the following distributions:
-*   RHEL (6.10, 7.4, 7.5, 7.6)
-*   SLES (12 SP4, 15)
-*   Ubuntu (16.04, 18.04, 19.04)
+The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.9.0 on Linux on IBM Z for the following distributions:
+*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   SLES (12 SP4, 15, 15 SP1)
+*   Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -22,26 +23,31 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL 6.10
     ```shell
-    sudo yum install -y gcc git
+    sudo yum install -y wget git gcc curl
     ```
-    *   Install Python 2.7.x  -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).  
+    *   Install Python 3.6.x  -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x).  
 
-    _**Note**: You may need to use `sudo env PATH=$PATH python /<command>/` in order to use Python 2.7.x on RHEL 6.10._
+    _**Note**: You may need to use `sudo env PATH=$PATH python3 /<command>/` in order to use Python 3.6.x on RHEL 6.10._
 
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6, 7.7)
     ```shell
-    sudo yum install -y gcc git python-devel
+    sudo yum install -y gcc git python3-devel wget curl
+    ``` 
+    
+*   RHEL 8.0
+    ```shell
+    sudo yum install -y gcc git python36-devel wget curl
     ``` 
  
-*   SLES (12 SP4, 15)
+*   SLES (12 SP4, 15, 15 SP1)
     ```shell
-    sudo zypper install -y gcc git python-devel
+    sudo zypper install -y gcc git python3-devel wget 
     ```
    
-*   Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04, 19.10)
     ```shell
     sudo apt-get update
-    sudo apt-get install -y gcc git python-dev
+    sudo apt-get install -y gcc git python3-dev wget curl python3-setuptools
     ```
 
 #### 1.2) Download PyMongo source and Install
@@ -50,8 +56,9 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mongodb/mongo-python-driver.git pymongo
 cd pymongo
-git checkout 3.8.0
-sudo python setup.py install
+git checkout 3.9.0
+sudo python3 setup.py install --prefix=/usr/      ( RHEL 8.0 only)
+sudo python3 setup.py install
 ```
    
 #### 1.4) Execute test cases 
@@ -60,13 +67,13 @@ Access to MongoDB Server is required to execute test cases.
 
 *   If MongoDB Server is running on same machine, then execute the following:
     ```shell
-    sudo python setup.py test
+    sudo python3 setup.py test
     ```
 
 *   If MongoDB Server is running on remote machine, then execute the following:
     ```shell
     export DB_IP= <MongoDB_Server_IP>
-    sudo -E python setup.py test
+    sudo -E python3 setup.py test
     ```
    
 ## Step 2: Basic validation test
@@ -119,7 +126,7 @@ db[collection].drop();
 header = {"company": "IBM",
     "project": "MongoDB Driver",
     "language": "python",
-    "version": "3.8.0"};
+    "version": "3.9.0"};
 
 db[collection].insert_one(header);
 
@@ -133,19 +140,19 @@ for gotdoc in db[collection].find():
 
 Execute the test program by:   
 ```shell
-python test.py
+python3 test.py
 ```
     
 Executing the test program should produce a similar output to this (the Object IDs will vary):
 ```shell
-{u'_id': ObjectId('5cc9de821f1f1182e662bbae'),
- u'company': u'IBM',
- u'language': u'python',
- u'project': u'MongoDB Driver',
- u'version': u'3.8.0'}
-{u'_id': ObjectId('5cc9de821f1f1182e662bbaf'), u'line': 0}
-{u'_id': ObjectId('5cc9de821f1f1182e662bbb0'), u'line': 1}
-{u'_id': ObjectId('5cc9de821f1f1182e662bbb1'), u'line': 2}
+{'_id': ObjectId('5da9a16bd344339bfb40513f'),
+'company': 'IBM',
+'language': 'python',
+'project': 'MongoDB Driver',
+'version': '3.9.0'}
+{'_id': ObjectId('5da9a16bd344339bfb405140'), 'line': 0}
+{'_id': ObjectId('5da9a16bd344339bfb405141'), 'line': 1}
+{'_id': ObjectId('5da9a16bd344339bfb405142'), 'line': 2}
 ```
 
 ## References:
