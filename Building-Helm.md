@@ -1,10 +1,10 @@
 # Building Helm
 
-The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 2.14.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 2.16.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -18,7 +18,7 @@ If you want to build Helm using manual steps, go to STEP 2.
 Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Helm). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/2.14.3/build_helm.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/2.16.1/build_helm.sh
 
 # Build Helm
 bash build_helm.sh
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 	sudo zypper install -y wget tar git iptables patch curl device-mapper-devel bison make which socat gzip
 	```
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
 	```
 	sudo apt-get update
 	sudo apt-get install -y wget tar git socat make
@@ -51,16 +51,16 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
  * Download Helm source code
 	```
-	export SOURCE_ROOT=/<source_root>/ 
+	export SOURCE_ROOT=/<source_root>/
     export GOPATH=$SOURCE_ROOT
 	mkdir -p $GOPATH/src/k8s.io
 	cd $GOPATH/src/k8s.io
 	git clone https://github.com/kubernetes/helm.git
 	cd helm
-	git checkout v2.14.3
+	git checkout v2.16.1
     cd rootfs
-    wget https://get.helm.sh/helm-v2.14.3-linux-s390x.tar.gz
-    tar -xzf helm-v2.14.3-linux-s390x.tar.gz
+    wget https://get.helm.sh/helm-v2.16.1-linux-s390x.tar.gz
+    tar -xzf helm-v2.16.1-linux-s390x.tar.gz
     mv linux-s390x/helm .
     mv linux-s390x/tiller .
 	```
