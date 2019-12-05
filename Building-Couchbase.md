@@ -386,7 +386,7 @@ _**Note:** `java -version` should be `1.8.0_xxx`_
 	cd $SOURCE_ROOT/couchbase
 	git config --global user.email your@email.addr
 	git config --global user.name  your_name
-	../repo init -u git://github.com/couchbase/manifest -m released/6.0.2.xml
+	../repo init -u git://github.com/couchbase/manifest -m released/couchbase-server/6.0.2.xml
 	../repo sync
 ```
 
