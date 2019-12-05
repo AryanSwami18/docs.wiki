@@ -23,9 +23,9 @@ If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.4/build_mariadb-connector-odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.4/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
-bash build_mariadb-connector-odbc.sh   [Provide -t option for executing build with tests]
+bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
 
 In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
