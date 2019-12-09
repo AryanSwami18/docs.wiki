@@ -121,7 +121,19 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
     sudo make install
   ```
   
-#### 3.2) Install Bison 3.1 (For SLES 12 SP4 only)
+#### 3.2) Install m4 1.4.10 (For SLES 12 SP4 only)
+
+```shell
+    wget https://ftp.gnu.org/gnu/m4/m4-1.4.10.tar.gz
+    tar -xvzf m4-1.4.10.tar.gz
+    cd m4-1.4.10
+    ./configure --prefix=/usr/local/m4
+    make
+    sudo make install
+    export PATH=$PATH:/usr/local/m4/bin/
+  ```
+
+#### 3.3) Install Bison 3.1 (For SLES 12 SP4 only)
 
 ```shell
     cd $SOURCE_ROOT
@@ -132,7 +144,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
     sudo make install
 ```
 
-#### 3.2) Download mc code
+#### 3.4) Download mc code
 
    ```shell
       mkdir -p $GOPATH/src/github.com/minio
@@ -142,7 +154,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
       git checkout RELEASE.2019-10-09T22-54-57Z
    ```
 
-#### 3.3) Build and Install mc
+#### 3.5) Build and Install mc
 
 Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
 ```diff
@@ -171,14 +183,14 @@ Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
       make install
    ```   
 
-#### 3.4) Run tests (Optional)
+#### 3.6) Run tests (Optional)
 
    ```shell
       cd $GOPATH/src/github.com/minio/mc
       make test
    ```   
 
-#### 3.5) Verification  
+#### 3.7) Verification  
 
    ```shell
       mc version
