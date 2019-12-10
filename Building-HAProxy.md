@@ -4,7 +4,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 *   RHEL 8 has `1.8.15`
 *   SLES 15 has `1.8.8`
-*   SLES 15 SP1 has `1.8.17`
+*   SLES 15 SP1 has `2.0.10`
 *   Ubuntu 16.04 has `1.6.3`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 19.04 has `1.8.19`
