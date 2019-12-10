@@ -1,14 +1,16 @@
 # Building SaltStack
 
 Below versions of SaltStack(Salt) are available in respective distributions at the time of creation of these build instructions:  
-*   SLES 15 has `2018.3.0`
+*   SLES 15 has `2019.2.0`
+*   SLES 15 SP1 has `2019.2.0`
 *   Ubuntu 16.04 has `2015.8.8`
 *   Ubuntu 18.04 has `2017.7.4`
+*   Ubuntu 19.10 has `2018.3.4`
 
-The instructions provided below specify the steps to build SaltStack v2019.2.0 on Linux on IBM Z for the following distributions:
-*   RHEL (6.10, 7.4, 7.5, 7.6)
-*   SLES (12 SP4, 15)
-*   Ubuntu (16.04, 18.04)
+The instructions provided below specify the steps to build SaltStack v2019.2.2 on Linux on IBM Z for the following distributions:
+*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   SLES (12 SP4, 15, 15 SP1)
+*   Ubuntu (16.04, 18.04, 19.10)
            
 _**General notes:**_ 
 
@@ -20,12 +22,11 @@ _**General notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (6.10, 7.4, 7.5, 7.6)
+*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
     ```
     sudo yum install -y cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget
     ```
-   	*   Install Python 3.x -- Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
-          
+    
    	*   Install M2Crypto
         ```
         sudo /usr/local/bin/pip3 install --upgrade pip 
@@ -44,10 +45,10 @@ export SOURCE_ROOT=/<source_root>/
         sudo ldconfig
         ```
 
-*   SLES (12 SP4, 15)
+*   SLES (12 SP4, 15, 15 SP1)
     ```bash
     sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libffi-devel libopenssl-devel libxml2-devel libxslt-devel make man python3-devel tar wget zeromq-devel
-    ```
+     ```
     *   Install pip
 
         ```
@@ -55,23 +56,38 @@ export SOURCE_ROOT=/<source_root>/
 	    sudo python3 get-pip.py
         ```
 
-*   Ubuntu (16.04, 18.04)
+*   Ubuntu (16.04, 18.04, 19.10)
     ```bash
     sudo apt-get update
-    sudo apt-get install -y g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar wget
+    sudo apt-get install -y g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar wget libz-dev
     ```
+
+
+* Install Python 3.7.x (Only for RHEL and SLES 12 SP4) -- 
+Instructions for building Python 3.7.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 	
 ### Step 2: Clone the repository and install SaltStack 
 ```bash
 cd $SOURCE_ROOT
 git clone git://github.com/saltstack/salt
 cd salt
-git checkout v2019.2.0
-sudo pip3 install --upgrade pip #(for Ubuntu 16.04)
+git checkout v2019.2.2
+```
+* Only for Ubuntu(18.04, 19.10) and SLES(15, 15 SP1)
+```
 sudo -H pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado
 sudo -H pip3 install -e .
-sudo -H pip install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado #(for Ubuntu 16.04)
-sudo -H pip install -e . #(for Ubuntu 16.04)
+```
+* Only for RHEL and SLES 12 SP4
+```
+sudo -H /usr/local/bin/pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado
+sudo -H /usr/local/bin/pip3 install -e .
+```
+* Only for Ubuntu 16.04
+```
+sudo pip3 install --upgrade pip
+sudo -H pip install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado
+sudo -H pip install -e .
 ```
 
 ### Step 3: Configure SaltStack to run self-contained version
@@ -113,14 +129,22 @@ cp ./salt/conf/master ./salt/conf/minion $SOURCE_ROOT/etc/salt/
     ```
 
 ### Step 4: Test SaltStack (Optional)
+* Only for Ubuntu and SLES 15, 15 SP1
 ```bash
 cd $SOURCE_ROOT/salt
-wget -O requirements/tests.txt https://raw.githubusercontent.com/saltstack/salt/hotfix/pytest/requirements/tests.txt
-wget -O requirements/pytest.txt https://raw.githubusercontent.com/saltstack/salt/hotfix/pytest/requirements/pytest.txt
 sudo -H pip3 install jsonschema==2.6.0
 sudo -H pip3 install -r requirements/tests.txt
 sudo python3 tests/runtests.py
 ```
+* Only for RHEL and SLES 12 SP4
+```bash
+cd $SOURCE_ROOT/salt
+sudo ln -s /usr/local/bin/python3.7 /usr/bin/python3.7
+sudo -H /usr/local/bin/pip3 install jsonschema==2.6.0
+sudo -H /usr/local/bin/pip3 install -r requirements/tests.txt
+sudo /usr/local/bin/python3 tests/runtests.py
+```
+
 _**Note:** User can ignore intermittent test-case failures as it does not affect the functionality. 
 Test failures seen in the following modules can be ignored as those are not related to IBM Z Systems: Module Tests, Shell Tests and Unit Tests._
 
