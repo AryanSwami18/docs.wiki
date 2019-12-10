@@ -129,4 +129,6 @@ _**General Notes:**_
    ```  
    
 ### References:
-  https://github.com/GNOME/xmlsec
+  https://www.aleksey.com/xmlsec/  
+  https://github.com/lsh123/xmlsec  
+  
