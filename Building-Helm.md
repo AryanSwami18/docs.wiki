@@ -1,6 +1,6 @@
 # Building Helm
 
-The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 2.16.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 3.0.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15, 15 SP1)
@@ -15,10 +15,10 @@ _**General Notes:**_
 
 If you want to build Helm using manual steps, go to STEP 2.
 
-Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Helm). Please make sure you have wget installed.
+Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/3.0.0/Helm). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/2.16.1/build_helm.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/3.0.0/build_helm.sh
 
 # Build Helm
 bash build_helm.sh
@@ -44,93 +44,95 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 	sudo apt-get update
 	sudo apt-get install -y wget tar git socat make
 	```
+* Install `go` - https://github.com/linux-on-ibm-z/docs/wiki/Building-Go
 
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
-#### Step 3: Building Helm's tiller image
+#### Step 3: Building Helm
 
- * Download Helm source code
+ * Download Helm source code and build
 	```
 	export SOURCE_ROOT=/<source_root>/
-    export GOPATH=$SOURCE_ROOT
-	mkdir -p $GOPATH/src/k8s.io
-	cd $GOPATH/src/k8s.io
+    export GOPATH=$SOURCE_ROOT/go
+	mkdir -p $GOPATH
+	cd $GOPATH
+	mkdir -p src/helm.sh
+	cd src/helm.sh
 	git clone https://github.com/kubernetes/helm.git
 	cd helm
-	git checkout v2.16.1
-    cd rootfs
-    wget https://get.helm.sh/helm-v2.16.1-linux-s390x.tar.gz
-    tar -xzf helm-v2.16.1-linux-s390x.tar.gz
-    mv linux-s390x/helm .
-    mv linux-s390x/tiller .
+	git checkout v3.0.0
+    make
+	sudo cp bin/helm /usr/local/bin
+	helm version
 	```
 
- * Create a patch file `patch_make.diff` with the following contents:
 
-```diff
-@@ -81,7 +81,7 @@ docker-binary:
-        GOOS=linux GOARCH=amd64 CGO_ENABLED=0 $(GO) build -o $(BINDIR)/tiller $(GOFLAGS) -tags '$(TAGS)' -ldflags '$(LDFLAGS)' k8s.io/helm/cmd/tiller
+#### Step 4: Testing (Optional)
 
- .PHONY: docker-build
--docker-build: check-docker docker-binary
-+docker-build: check-docker
-        docker build --rm -t ${IMAGE} rootfs
-        docker tag ${IMAGE} ${MUTABLE_IMAGE}
-
-```
-
-Apply patch using command mentioned below:
-
-```
-cd $GOPATH/src/k8s.io/helm
-patch --ignore-whitespace Makefile < patch_make.diff
-```
-
- * Build tiller docker image for s390x
+ * Install prerequisite
 	```
-	cd $GOPATH/src/k8s.io/helm
-	make docker-build
+	cd $SOURCE_ROOT
+	wget https://github.com/golangci/golangci-lint/releases/download/v1.21.0/golangci-lint-1.21.0-linux-s390x.tar.gz
+	tar zxf golangci-lint-1.21.0-linux-s390x.tar.gz
+	sudo cp golangci-lint-1.21.0-linux-s390x/golangci-lint /usr/local/bin
 	```
-	After execution of above steps, `gcr.io/kubernetes-helm/tiller:canary` image will be created.
+
+ * Make the following changes to `$GOPATH/src/helm.sh/helm/Makefile` and `$GOPATH/pkg/plugin/plugin_test.go`
+
+ ```diff
+ diff --git a/Makefile b/Makefile
+ index e48a20fd..6a7d866b 100644
+ --- a/Makefile
+ +++ b/Makefile
+ @@ -7,6 +7,7 @@ GOPATH        = $(shell go env GOPATH)
+  DEP           = $(GOPATH)/bin/dep
+  GOX           = $(GOPATH)/bin/gox
+  GOIMPORTS     = $(GOPATH)/bin/goimports
+ +ARCH          = $(shell uname -p)
+
+  ACCEPTANCE_DIR:=$(GOPATH)/src/helm.sh/acceptance-testing
+  # To specify the subset of acceptance tests to run. '.' means all tests
+ @@ -63,7 +64,11 @@ $(BINDIR)/$(BINNAME): $(SRC)
+
+  .PHONY: test
+  test: build
+ +ifeq ($(ARCH),s390x)
+ +test: TESTFLAGS += -v
+ +else
+  test: TESTFLAGS += -race -v
+ +endif
+  test: test-style
+  test: test-unit
+
+ diff --git a/pkg/plugin/plugin_test.go b/pkg/plugin/plugin_test.go
+ index f637eca2..076ae118 100644
+ --- a/pkg/plugin/plugin_test.go
+ +++ b/pkg/plugin/plugin_test.go
+ @@ -87,6 +87,7 @@ func TestPlatformPrepareCommand(t *testing.T) {
+                         PlatformCommand: []PlatformCommand{
+                                 {OperatingSystem: "linux", Architecture: "i386", Command: "echo -n linux-i386"},
+                                 {OperatingSystem: "linux", Architecture: "amd64", Command: "echo -n linux-amd64"},
+ +                               {OperatingSystem: "linux", Architecture: "s390x", Command: "echo -n linux-s390x"},
+                                 {OperatingSystem: "windows", Architecture: "amd64", Command: "echo -n win-64"},
+                         },
+                 },
+ @@ -98,6 +99,8 @@ func TestPlatformPrepareCommand(t *testing.T) {
+                 osStrCmp = "linux-i386"
+         } else if os == "linux" && arch == "amd64" {
+                 osStrCmp = "linux-amd64"
+ +       } else if os == "linux" && arch == "s390x" {
+ +               osStrCmp = "linux-s390x"
+         } else if os == "windows" && arch == "amd64" {
+                 osStrCmp = "win-64"
+         } else {
+ ```
 
 
-#### Step 4: Tiller Verification
-Tiller, the server portion of Helm, typically runs inside of your Kubernetes cluster. But for development, it can also be run locally, and configured to talk to a remote Kubernetes cluster.
-
- * Running Tiller Locally (Using Binary)
-	```
-	cd $GOPATH/src/k8s.io/helm/rootfs
-	./tiller &
-	export HELM_HOST=localhost:44134
-	./helm version
-	```
- * In-Cluster Installation
-
-	* Prerequisites
-
-	You must have Kubernetes installed. At the time of creation of these build instructions Helm was verified using Kubernetes version 1.15.0.
-	You should also have a local configured copy of kubectl.
-	Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/releases).
-
-	* Configure Tiller with `cluster-admin` access
- 	```
- 	kubectl create clusterrolebinding tiller-cluster-admin \
- 	 --clusterrole=cluster-admin \
- 	 --serviceaccount=kube-system:default
- 	```
-
-	* Master Isolation
-	```
- 	kubectl taint nodes --all node-role.kubernetes.io/master-
- 	``` 		
-
-	* Initialize Helm
-	```
- 	export PATH=$GOPATH/src/k8s.io/helm/rootfs:$PATH
- 	helm init --tiller-image gcr.io/kubernetes-helm/tiller:canary
- 	```
- _**Note:** Once you have the Helm Client and Tiller successfully installed, you can move on to using Helm to manage charts._
+ * Run tests
+ ```
+ cd $GOPATH/src/helm.sh/helm
+ make test
+ ```
 
 #### References:
-[https://github.com/kubernetes/helm](https://github.com/kubernetes/helm)  
-[https://docs.helm.sh/using_helm/#quickstart](https://docs.helm.sh/using_helm/#quickstart)
+https://helm.sh/docs/intro/quickstart/
+https://helm.sh/docs/intro/install/
