@@ -1,11 +1,11 @@
 # Building Apache Solr
 
-**General Notes:**_      
-* _When following the steps below, please use a standard permission user unless otherwise specified.
+**General Notes:**      
+* When following the steps below, please use a standard permission user unless otherwise specified.
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
+* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
-Apache Solr binaries are available and can be downloaded from [here](https://www.apache.org/dyn/closer.lua/lucene/solr/8.2.0/solr-8.2.0.tgz). To use these binaries, different Java flavors can be installed on mentioned distributions.
+Apache Solr binaries are available and can be downloaded from [here](https://archive.apache.org/dist/lucene/solr/8.2.0/solr-8.2.0.tgz). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 #### Step 1: Install Dependencies
 ```
@@ -65,24 +65,24 @@ export SOURCE_ROOT=/<source_root>/
 	
 	*   With IBM SDK
 		```shell
-		sudo zypper install -y --auto-agree-with-licenses git java-1_8_0-ibm-devel tar wget gzip awk
+		sudo zypper install -y --auto-agree-with-licenses git java-1_8_0-ibm-devel tar wget gzip gawk
 		```
 	
 	*   With AdoptOpenJDK 8
         ```shell
-        sudo zypper install -y git tar wget gzip awk
+        sudo zypper install -y git tar wget gzip gawk
         ```
         *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 	  
 	*   With AdoptOpenJDK 11
         ```shell
-        sudo zypper install -y git tar wget gzip awk
+        sudo zypper install -y git tar wget gzip gawk
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
 	*   With OpenJDK 11
         ```shell
-        sudo zypper install -y git tar wget gzip awk java-11-openjdk java-11-openjdk-devel
+        sudo zypper install -y git tar wget gzip gawk java-11-openjdk java-11-openjdk-devel
         ```
 *   Ubuntu (16.04, 18.04, 19.04)
 
