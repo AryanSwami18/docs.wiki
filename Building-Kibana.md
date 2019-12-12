@@ -55,6 +55,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo make install
     export PATH=/usr/local/bin:$PATH
     export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
+    rm -rf $SOURCE_ROOT/gcc-4.9.4
     ```
 
 * SLES 12 SP4
