@@ -1,4 +1,4 @@
-# Building Swift 5.1
+# Building Swift 5.1 <OBSOLETE>
 The instructions provided below specify the steps to build Swift v5.1 on Linux on IBM Z for
 * Ubuntu (18.04)
 
