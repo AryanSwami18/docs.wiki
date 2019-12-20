@@ -79,9 +79,9 @@ export SOURCE_ROOT=/<source_root>/
 ##### 2.3) Install `maven` (only for SLES  and RHEL 7.x)
 ```shell
  cd $SOURCE_ROOT
- wget http://www.eu.apache.org/dist/maven/maven-3/3.6.1/binaries/apache-maven-3.6.1-bin.tar.gz
- tar -xvzf apache-maven-3.6.1-bin.tar.gz
- export PATH=$PATH:$SOURCE_ROOT/apache-maven-3.6.1/bin/
+ wget http://www.eu.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
+ tar -xvzf apache-maven-3.6.3-bin.tar.gz
+ export PATH=$PATH:$SOURCE_ROOT/apache-maven-3.6.3/bin/
 ```
 	
 ##### 2.4) Install Go (Only for SLES)
