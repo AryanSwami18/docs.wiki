@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build [cri](https://github.com/containerd/cri) (container runtime interface) version 1.11.1, a containerd plugin implementation of Kubernetes on Linux on IBM Z for the following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+* RHEL (7.5, 7.6)
+* SLES (12 SP4)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -11,19 +11,19 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
 ### Prerequisites:
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
 ### Step 1: Install the Dependencies
 
-   * RHEL (7.4, 7.5, 7.6)
+   * RHEL (7.5, 7.6)
    ```sh  
      sudo yum install libseccomp-devel btrfs-progs-devel socat git make gcc pkgconfig glibc-static iptables libtool
      sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
-   * SLES (12 SP4, 15)
+   * SLES (12 SP4)
    ```sh  
      sudo zypper install libseccomp-devel btrfsprogs libbtrfs-devel socat git make gcc pkg-config glibc-devel-static iptables libtool
      sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
@@ -52,7 +52,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    ```sh
      export GOPATH=/<source_root>/
      export PATH=$PATH:$GOPATH/bin
-     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/ ## For SLES (12 SP4, 15)
+     export PATH=$PATH:/usr/sbin/:/usr/local/sbin/ ## For SLES (12 SP4)
    ```
 
    * Build libseccomp dependency **(RHEL and SLES)**
@@ -116,8 +116,8 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    ```sh
      cd $GOPATH/src/github.com/containerd/cri/
      make test
-     make test-integration   # Integration Test suit
-     make test-cri           # Validation Test suit
+     make test-integration   # Integration Test suite
+     make test-cri           # Validation Test suite
    ```
 
    _**Notes:**_  
@@ -138,22 +138,23 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
      sudo containerd
    ```
    
-   * Add below line in `/etc/default/kubelet` :
+   * Add below line in `/etc/default/kubelet` for Ubuntu or in `/etc/sysconfig/kubelet` for RHEL and SLES:
    ```sh
      KUBELET_EXTRA_ARGS="--container-runtime=remote --runtime-request-timeout=15m --container-runtime-endpoint=unix:///run/containerd/containerd.sock"
    ```
+   **Note:** More information on configuring kubelet can be found [here](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/kubelet-integration/#the-kubelet-drop-in-file-for-systemd)
    
    * Install Kubeadm, Kubelet and Kubectl
-	 * RHEL (7.4, 7.5, 7.6)
+	 * RHEL (7.5, 7.6)
        * Download Kubernetes binary of version 1.11.2 from [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
-     * SLES (12 SP4, 15)
+     * SLES (12 SP4)
        * Download Kubernetes binary of version 1.11.2 from [here](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#server-binaries).
      * Ubuntu (16.04, 18.04)
        * Instructions for installation can be found [here](https://kubernetes.io/docs/setup/independent/install-kubeadm/#installing-kubeadm-kubelet-and-kubectl).
 	   
    * Bring up the cluster using below command:
    ```sh
-     sudo kubeadm init --ignore-preflight-errors=all
+     sudo kubeadm init --ignore-preflight-errors=all --pod-network-cidr=10.244.0.1/24
    ```
 
    _**Note:**_
