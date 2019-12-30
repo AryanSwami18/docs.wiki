@@ -1,4 +1,4 @@
-The latest stable version of [PostgreSQL](http://www.postgresql.org/) is version 12.0. The following articles explain how to obtain and build the code:
+The latest stable version of [PostgreSQL](http://www.postgresql.org/) is version 12.1. The following articles explain how to obtain and build the code:
 * [[Building PostgreSQL 12.x]]
 * [[Building PostgreSQL 11.x]]
 * [[Building PostgreSQL 10.x]]
