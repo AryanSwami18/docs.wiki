@@ -3,12 +3,12 @@
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `0.20.5`
-*    Ubuntu (18.04, 19.04) has `0.27.1`
+*    Ubuntu (18.04, 19.10) has `0.27.1`
 
-The instructions provided below specify the steps to build cAdvisor version 0.33.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.5, 7.6, 8.0)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+The instructions provided below specify the steps to build cAdvisor version 0.34.0 on Linux on IBM Z for the following distributions:
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -22,7 +22,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.33.0/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.34.0/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 
 	export SOURCE_ROOT=/<source_root>/
 	
-  * RHEL (7.5, 7.6) 
+  * RHEL (7.5, 7.6, 7.7) 
     ```sh
     sudo yum install -y curl git libseccomp-devel golang gcc
     ```
@@ -44,7 +44,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
     sudo yum install -y curl git golang libseccomp.s390x 
     ```
 
-  * SLES (12 SP4, 15)
+  * SLES (12 SP4, 15 SP1)
     ```sh
     sudo zypper install -y curl git libseccomp-devel wget tar gcc
     ```
@@ -58,11 +58,17 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 	  ```
 	  _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory. 
     
-  * Ubuntu (16.04, 18.04, 19.04)
+  * Ubuntu (16.04, 18.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y curl git golang-1.10 libseccomp-dev
     export PATH=/usr/lib/go-1.10/bin/:$PATH
+    ```
+  * Ubuntu (19.10)
+    ```sh
+    sudo apt-get update
+    sudo apt-get install -y curl git golang-1.12 libseccomp-dev
+    export PATH=/usr/lib/go-1.12/bin/:$PATH
     ```
 
 ### Step 3: Export GO path
@@ -83,7 +89,7 @@ mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd cadvisor
-git checkout v0.33.0
+git checkout v0.34.0
 ```
 
 ### Step 6: Add below code at the end of the file
