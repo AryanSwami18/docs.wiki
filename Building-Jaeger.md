@@ -1,9 +1,9 @@
 ## Building Jaeger
 
-The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.14.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.15.1 on Linux on IBM Z for the following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.04)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,7 +19,7 @@ If you want to build Jaeger using manual steps, go to Step 2.
 Use the following commands to build Jaeger using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Jaeger). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Jaeger/1.14.0/build_jaeger.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Jaeger/1.15.1/build_jaeger.sh
 # Build Jaeger
 bash build_jaeger.sh   [Provide -t option for executing build with tests]
 ```
@@ -41,27 +41,21 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     sudo yum install -y git make wget python2 tar gcc which
     sudo ln -s /usr/bin/python2 /usr/bin/python
    ```  
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
    ```shell
     sudo zypper install -y git make wget python tar gcc which gzip
    ```  
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
    ```shell
     sudo apt-get update
     sudo apt-get install -y git make wget python tar gcc
    ```
 
 * Install Go
-   ```shell
-    export SOURCE_ROOT=/<source_root>/
-    cd $SOURCE_ROOT
-    wget https://dl.google.com/go/go1.11.4.linux-s390x.tar.gz
-    chmod ugo+r go1.11.4.linux-s390x.tar.gz
-    sudo tar -C /usr/local -xzf go1.11.4.linux-s390x.tar.gz
-    export PATH=$PATH:/usr/local/go/bin
-    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc      ### Only for RHEL and SLES
-   ```
+   
+   Follow the [Go build instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
+
 
 * Install nodejs
 
@@ -95,7 +89,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     cd $GOPATH/src/github.com/jaegertracing
     git clone https://github.com/jaegertracing/jaeger.git
     cd jaeger/
-    git checkout v1.14.0
+    git checkout v1.15.1
     git submodule update --init --recursive
  ```
 
