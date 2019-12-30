@@ -33,18 +33,18 @@
     sudo yum install -y maven java-1.8.0-openjdk-devel
     ```
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
 
   * With IBM SDK:
     ```
-    sudo zypper install java-1_8_0-ibm-devel tar gzip
+    sudo zypper install -y java-1_8_0-ibm-devel tar gzip which
     ```
   * With Open JDK:
     ```
-    sudo zypper install -y java-1_8_0-openjdk-devel tar gzip
+    sudo zypper install -y java-1_8_0-openjdk-devel tar gzip which
     ```
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
 
   * With IBM SDK:
     ```
