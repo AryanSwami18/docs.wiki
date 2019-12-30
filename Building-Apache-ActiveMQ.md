@@ -3,7 +3,7 @@
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 * 	Ubuntu 16.04 has `5.13.2`
 * 	Ubuntu 18.04 has `5.15.8`
-* 	Ubuntu 19.04 has `5.15.8`
+* 	Ubuntu 19.04 has `5.15.10`
 
 ### **_General Notes:_**
 
@@ -19,18 +19,23 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
   ```
-  sudo yum install -y java-1.8.0-openjdk-devel
+  sudo yum install -y java-1.8.0-openjdk-devel net-tools wget tar
   ```
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4)
   ```
-  sudo zypper install -y java-1_8_0-openjdk-devel
+  sudo zypper install -y java-1_8_0-openjdk-devel net-tools wget tar gzip
+  ```
+  
+* SLES (15 SP1)
+  ```
+  sudo zypper install -y java-1_8_0-openjdk-devel wget tar gzip net-tools-deprecated
   ```
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
   ```
   sudo apt-get update
-  sudo apt-get install -y openjdk-8-jdk
+  sudo apt-get install -y openjdk-8-jdk net-tools wget tar
   ```
 
 #### 2. Set JAVA_HOME
@@ -45,20 +50,20 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
 
 #### 3. Starting ActiveMQ
 
-To start the process, extract binary tarball to `/<source_root>/` and follow steps given below
+To start the process, extract binary tarball to /<source_root>/ and follow steps given below
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
 export PATH=$JAVA_HOME/bin:$PATH
 cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
-./activemq console 	# Run ActiveMQ as a foreground process
+./activemq console 	# Run ActiveMQ as a foreground process	
 ./activemq start	# Run ActiveMQ as a daemon process 	
 ```
 
@@ -79,7 +84,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 	* If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:  
 	(see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    2019-10-03 15:36:45,308 | INFO  | Apache ActiveMQ 5.15.10 (localhost, ID:9a70303db59f-41998-1570117005168-0:1) is starting | org.apache.activemq.broker.BrokerService | main
+    2019-12-20 18:09:03,897 | INFO  | Apache ActiveMQ 5.15.11 (localhost, ID:csz25021.canlab.ibm.com-33023-1576865343747-0:1) is starting | org.apache.activemq.broker.BrokerService | main
     ```
 * Listen port
 	* ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
