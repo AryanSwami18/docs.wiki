@@ -3,7 +3,7 @@
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 * 	Ubuntu 16.04 has `5.13.2`
 * 	Ubuntu 18.04 has `5.15.8`
-* 	Ubuntu 19.04 has `5.15.10`
+* 	Ubuntu 19.10 has `5.15.10`
 
 ### **_General Notes:_**
 
@@ -45,7 +45,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   export JAVA_HOME=/usr/lib/jvm/java
   ```
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
   ```bash
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
@@ -63,7 +63,7 @@ To start the process, extract binary tarball to /<source_root>/ and follow steps
 export SOURCE_ROOT=/<source_root>/
 export PATH=$JAVA_HOME/bin:$PATH
 cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
-./activemq console 	# Run ActiveMQ as a foreground process	
+./activemq console 	# Run ActiveMQ as a foreground process or	
 ./activemq start	# Run ActiveMQ as a daemon process 	
 ```
 
