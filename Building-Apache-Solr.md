@@ -5,7 +5,7 @@
 
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
-Apache Solr binaries are available and can be downloaded from [here](https://archive.apache.org/dist/lucene/solr/8.2.0/solr-8.2.0.tgz). To use these binaries, different Java flavors can be installed on mentioned distributions.
+Apache Solr binaries are available and can be downloaded from [here](https://archive.apache.org/dist/lucene/solr/8.3.0/solr-8.3.0.tgz). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 #### Step 1: Install Dependencies
 ```
@@ -61,7 +61,7 @@ export SOURCE_ROOT=/<source_root>/
 		
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4, 15 SP1)
 	
 	*   With IBM SDK
 		```shell
@@ -84,7 +84,7 @@ export SOURCE_ROOT=/<source_root>/
         ```shell
         sudo zypper install -y git tar wget gzip gawk java-11-openjdk java-11-openjdk-devel
         ```
-*   Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04, 19.10)
 
 	*   With IBM SDK
         ```shell
