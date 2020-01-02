@@ -1,10 +1,10 @@
 
 # Building netty-tcnative
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.27 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.28 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.5, 7.6, 7.7, 8.0)
-*    SLES (12 SP4, 15, 15 SP1)
+*    SLES (12 SP4, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
@@ -19,7 +19,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.27/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.28/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh    
@@ -47,7 +47,7 @@ export SOURCE_ROOT=/<source_root>/
     ```shell
     sudo zypper install  cmake perl  libopenssl-devel libapr1-devel autoconf automake libtool make tar git java-1_8_0-openjdk-devel gcc-c++ wget  which patch
     ```
-* SLES (15, 15 SP1)
+* SLES (15 SP1)
     ```shell
     sudo zypper install -y ninja cmake perl  libopenssl-devel autoconf automake libtool make tar git java-1_8_0-openjdk-devel wget apr-devel zlib-devel gcc gcc-c++ patch gzip
 	sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
@@ -135,7 +135,7 @@ export SOURCE_ROOT=/<source_root>/
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.27.Final
+ git checkout netty-tcnative-parent-2.0.28.Final
 ```  
 
 ### Step 4: Build netty-tcnative
