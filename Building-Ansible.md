@@ -1,6 +1,6 @@
 ## Building Ansible
 
-Latest Ubuntu(16.04, 18.04, 19.10) builds are available in a PPA [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
+Latest Ubuntu(16.04, 18.04, 19.10) builds are available [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
 * RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
