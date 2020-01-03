@@ -1,5 +1,7 @@
 # Building Jenkins
 
+Latest Ubuntu(16.04, 18.04, 19.10) builds are available [here](http://pkg.jenkins.io/debian-stable).
+
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
