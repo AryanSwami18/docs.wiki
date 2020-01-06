@@ -26,7 +26,7 @@ export SOURCE_ROOT=/<source_root>/
 
   * With OpenJDK
     ```bash
-    sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant unzip hostname gcc-c++
+    sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant unzip hostname diffutils gcc-c++
     ```
 
 * SLES (12 SP4, 15, 15 SP1)
