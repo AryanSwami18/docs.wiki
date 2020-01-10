@@ -21,7 +21,7 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
   sudo zypper install -y wget unzip which tar gzip
   ```
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
   
   ```bash
   sudo apt-get update
@@ -43,7 +43,7 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
   ```
 
 
-* Ubuntu (18.04, 19.04)
+* Ubuntu (18.04, 19.10)
 
   ```bash
   sudo apt-get update
