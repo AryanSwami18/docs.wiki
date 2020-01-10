@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15, 15 SP1)
-* Ubuntu (16.04, 18.04 , 19.04, 19.10)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,54 +18,54 @@ _**General Notes:**_
     sudo yum install -y wget tar xz
   ```
 
-  * SLES (12 SP4, 15, 15 SP1)
+  * SLES (12 SP4, 15 SP1)
   ```bash
     sudo zypper install -y wget tar xz
   ```
   
-  * Ubuntu(16.04, 18.04, 19.04)
+  * Ubuntu(16.04, 18.04, 19.10)
   ```bash
     sudo apt-get update
     sudo apt-get install -y wget tar xz-utils
   ```
 
   * Install Node.js
-      ```bash
-	    export SOURCE_ROOT=/<source_root>/
-	    cd $SOURCE_ROOT
-      wget https://nodejs.org/dist/v12.13.0/node-v12.13.0-linux-s390x.tar.xz
-      tar xf node-v12.13.0-linux-s390x.tar.xz
-      mv node-v12.13.0-linux-s390x nodejs
-	    export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
-      ```
+  ```bash
+     export SOURCE_ROOT=/<source_root>/
+     cd $SOURCE_ROOT
+     wget https://nodejs.org/dist/v13.5.0/node-v13.5.0-linux-s390x.tar.xz
+     tar xf node-v13.5.0-linux-s390x.tar.xz
+     mv node-v13.5.0-linux-s390x nodejs
+     export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
+  ```
 
 #### 1.2) Install PM2
 ```bash
-npm install pm2 -g	
+    npm install pm2 -g	
 ```
 
 ## Step 2: Verification(Optional)
 
 #### 2.1) Create a file `app.js`
 ```js
-var http = require('http');
-var server = http.createServer(function (request, response) {
-response.writeHead(200, {"Content-Type": "text/plain"});
-response.end("Welcome to pm2\n");
-});
-server.listen(8080);
-console.log("Server running at http://127.0.0.1:8080/");
+    var http = require('http');
+    var server = http.createServer(function (request, response) {
+    response.writeHead(200, {"Content-Type": "text/plain"});
+    response.end("Welcome to pm2\n");
+    });
+    server.listen(8080);
+    console.log("Server running at http://127.0.0.1:8080/");
 ```           
 
 #### 2.2) Run the application 
 ```bash     
-pm2 start app.js
+    pm2 start app.js
 ```
   _**Note:** The application server will be started and serving at `http://127.0.0.1:8080/`._
     
 #### 2.3) Monitor the application
 ```bash
-pm2 monit
+    pm2 monit
 ```
 ### References:
 http://pm2.keymetrics.io/
