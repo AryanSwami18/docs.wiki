@@ -6,11 +6,25 @@ The DRAFT instructions provided below specify the steps to build Falco version 0
 *    RHEL (7.5, 7.6, 7.7, 8.0)
 
 _**General Notes:**_
-* _When following the steps below please use a root user unless otherwise specified._
+* _When following the steps below please use standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Install dependencies
+## Step 1: Build using script
+
+If you want to build Falco using manual steps, go to step 2.
+
+Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
+    
+```
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.18.0/build_falco.sh
+
+# Run bash build_falco.sh -h to see all available options
+bash build_falco.sh   
+```	
+In case of error, check logs for more details or go to Step 2 to follow manual build steps.
+
+## Step 2: Install dependencies
   ```
   export SOURCE_ROOT=/<source_root>/
   ```
@@ -51,7 +65,7 @@ _**General Notes:**_
     lua -v
     ```
 
-## Step 2: Congifure Sysdig
+## Step 3: Congifure Sysdig
   
   * Clone Sysdig source code
     ```sh
@@ -104,9 +118,9 @@ _**General Notes:**_
     patch -l $SOURCE_ROOT/sysdig/userspace/libscap/scap_fds.c scap_fds.c.patch
     ```
 
-## Step 3: Download, configure and build Falco
+## Step 4: Download, configure and build Falco
 
-#### 3.1)  Download Falco
+#### 4.1)  Download Falco
 ```
 cd $SOURCE_ROOT
 git clone https://github.com/falcosecurity/falco.git
@@ -114,7 +128,7 @@ cd falco
 git checkout 0.18.0
 ```
 
-#### 3.2) Create file `$SOURCE_ROOT/falco/lauxlib.h.patch` with following contents:
+#### 4.2) Create file `$SOURCE_ROOT/falco/lauxlib.h.patch` with following contents:
 ```diff
 diff --git a/src/lauxlib.h b/src/lauxlib.h
 index a44f027..185a31d 100644
@@ -132,7 +146,7 @@ index a44f027..185a31d 100644
  #include <stdio.h>
 ```
 
-#### 3.3) Apply the required patches
+#### 4.3) Apply the required patches
   * With LuaJIT:  
   
     * Create file `$SOURCE_ROOT/falco/falco.patch` with following contents:
@@ -407,7 +421,7 @@ index a44f027..185a31d 100644
             patch -l CMakeLists.txt CMakeLists_txt_grpc.patch
         ```
         
-#### 3.4) Build Falco
+#### 4.4) Build Falco
 ```sh
 mkdir -p $SOURCE_ROOT/falco/build/release 
 cd $SOURCE_ROOT/falco/build/release 
@@ -418,7 +432,7 @@ make package
 sudo make install
 ```
 
-#### 3.5) Insert kernel module
+#### 4.5) Insert kernel module
     
 * Unload any existing module using
     ```sh
@@ -431,14 +445,14 @@ sudo make install
     sudo insmod driver/falco-probe.ko
     ```
 
-## Step 4: Testing (optional)
+## Step 5: Testing (optional)
 
 ```sh
 cd $SOURCE_ROOT/falco/build/release 
 make tests
 ```
 
-## Step 5: Validate falco installation (optional)
+## Step 6: Validate falco installation (optional)
 
 * Start falco process
     
