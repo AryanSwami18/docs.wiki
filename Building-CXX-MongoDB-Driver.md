@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build CXX MongoDB Driver 3.4.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_ 
  
@@ -19,7 +19,7 @@ _**General Notes:**_
   export SOURCE_ROOT=/<source_root>/
   ```   
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget 
   ```
@@ -34,13 +34,18 @@ _**General Notes:**_
 	make
 	sudo make install
     ```
+    
+* RHEL (8.0)
+  ```shell
+  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget diffutils cmake
+  ```
   
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15 SP1)
   ```shell
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ git make libopenssl-devel pkg-config snappy-devel tar wget
   ```
 
-* Ubuntu (16.04, 18.04, 19.04) 
+* Ubuntu (16.04, 18.04, 19.10) 
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc git libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget
