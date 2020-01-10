@@ -15,7 +15,7 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
   sudo yum install -y wget unzip tar
   ```
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
 
   ```bash
   sudo zypper install -y wget unzip which tar gzip
@@ -36,7 +36,7 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
   sudo yum install -y java-11-openjdk-devel
   ```
 
-* SLES (15, 15 SP1)
+* SLES (15 SP1)
 
   ```bash
   sudo zypper install -y java-11-openjdk-devel
@@ -176,4 +176,4 @@ Write a client application using gradle in different terminal.
 ## References:
 
 <https://geode.apache.org>  
-<https://github.com/apache/geode/blob/rel/v1.10.0/README.md>  
+<https://github.com/apache/geode/blob/rel/v1.11.0/README.md>  
