@@ -1,9 +1,9 @@
 # Building Helm
 
-The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 3.0.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 3.0.2 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
@@ -15,10 +15,10 @@ _**General Notes:**_
 
 If you want to build Helm using manual steps, go to STEP 2.
 
-Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/3.0.0/Helm). Please make sure you have wget installed.
+Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Helm). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/3.0.0/build_helm.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/3.0.2/build_helm.sh
 
 # Build Helm
 bash build_helm.sh
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 	sudo yum install -y wget tar git make iptables-devel.s390x iptables-utils.s390x iptables.s390x patch socat
 	```    
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
 	```
 	sudo zypper install -y wget tar git iptables patch curl device-mapper-devel bison make which socat gzip
 	```
@@ -59,7 +59,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 	cd src/helm.sh
 	git clone https://github.com/kubernetes/helm.git
 	cd helm
-	git checkout v3.0.0
+	git checkout v3.0.2
     make
 	sudo cp bin/helm /usr/local/bin
 	helm version
@@ -135,4 +135,5 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 #### References:
 https://helm.sh/docs/intro/quickstart/
+
 https://helm.sh/docs/intro/install/
