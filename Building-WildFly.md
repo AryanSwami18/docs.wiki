@@ -8,13 +8,17 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
 
 ## Step 1: Install Java
 
-* RHEL (7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7, 8.0)
   
-  * With IBM SDK
+  * With IBM SDK 
+  
+    * For RHEL 7.x
     ```bash
     sudo yum install -y java-1.8.0-ibm-devel java-1.8.0-ibm
     ```
-
+    * For RHEL 8.0
+      * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
+      
   * With OpenJDK
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel
@@ -23,7 +27,7 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
   * With AdoptOpenJDK 8 or 11
       * Download and install AdoptOpenJDK 8 or 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/installation.html#s390x_linux-jdk). 
   
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
  
   * With IBM SDK
       * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
