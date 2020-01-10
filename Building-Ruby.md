@@ -4,17 +4,16 @@ Below versions of Ruby are available in respective distributions at the time of 
 
 *    RHEL 6.10 has `1.8.7.374`
 *    RHEL (7.5, 7.6, 7.7) has `2.0.0.648`
-*    RHEL 8.0 has `2.5.3`
-*    SLES 12 SP4 has `2.1-2.1.9`  
+*    RHEL 8.0 has `2.5.5`
+*    SLES 12 SP4 has `2.1-1.6`  
 *    SLES (15, 15 SP1) has `2.5-1.21`  
 *    Ubuntu 16.04 has `2.3.1`
-*    Ubuntu (18.04, 19.04) has `2.5.1`
-*    Ubuntu 19.10 has `2.5.5`
+*    Ubuntu (18.04, 19.10) has `2.5.1`
 
-The instructions provided below specify the steps to build Ruby version 2.6.5 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build Ruby version 2.7.0 on Linux on IBM Z following distributions:
 *    RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
-*    SLES (12 SP4, 15, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.04, 19.10)
+*    SLES (12 SP4, 15 SP1)
+*    Ubuntu (16.04, 18.04, 19.10)
 
 
 _**General Notes:**_
@@ -30,7 +29,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/2.6.3/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/2.7.0/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -61,12 +60,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
   ```  
-
-* SLES 15
-
-  ```
-  sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
-  ```  
   
 * SLES 15 SP1
 
@@ -74,29 +67,29 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar gawk gzip
   ```  
   
-* Ubuntu (16.04, 18.04, 19.04, 19.10)
+* Ubuntu (16.04, 18.04, 19.10)
 
   ```
-  sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl
+  sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl libssl-dev
   ``` 
   
 	
-### 3. Download Ruby 2.6.5 source code 
+### 3. Download Ruby 2.7.0 source code 
 
  ```
  cd $SOURCE_ROOT
- wget http://cache.ruby-lang.org/pub/ruby/2.6/ruby-2.6.5.tar.gz
- tar zxf ruby-2.6.5.tar.gz
- cd ruby-2.6.5
+ wget http://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.0.tar.gz
+ tar zxf ruby-2.7.0.tar.gz
+ cd ruby-2.7.0
  ```
 
-### 4. Configure and build Ruby 2.6.5
+### 4. Configure and build Ruby 2.7.0
  ```
  ./configure
  make
  ```
 
-### 5. Install Ruby 2.6.5
+### 5. Install Ruby 2.7.0
  ```
  sudo -E make install
  ```
@@ -109,7 +102,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
    _**Note:** The tests should not report any failures_
 
 
-### 7. Verify Ruby 2.6.5
+### 7. Verify Ruby 2.7.0
  ```
  ruby -v
  gem env
