@@ -3,12 +3,15 @@
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *   RHEL 6.10 has `5.1.73`
-*	Ubuntu (16.04, 18.04, 19.04) has `5.7.27` 
+*	RHEL 8.0 has `8.0.17`
+*	Ubuntu (16.04, 18.04) has `5.7.28` 
+*	Ubuntu 19.10 has `8.0.18`
 
-The instructions provided below specify the steps to build MySQL version 8.0.17 on Linux on IBM Z for the following distributions:
-*   RHEL (6.10, 7.5, 7.6)
-*	SLES (12 SP4, 15, 15 SP1)
-*	Ubuntu (16.04, 18.04, 19.04)
+
+The instructions provided below specify the steps to build MySQL version 8.0.18 on Linux on IBM Z for the following distributions:
+*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*	SLES (12 SP4, 15 SP1)
+*	Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -23,7 +26,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.17/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.18/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -35,9 +38,9 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (6.10, 7.5, 7.6)
+*   RHEL (6.10, 7.5, 7.6, 7.7)
     ```shell
-    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel
+    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen
     ```
 
     *   Install GCC 5.4.0
@@ -83,26 +86,32 @@ export SOURCE_ROOT=/<source_root>/
         ./config --prefix=/usr --openssldir=/usr/local/openssl shared
         make
         sudo make install
+		
         ```
-
+		
+*   RHEL 8.0
+    ```shell
+    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel
+    ```
+	
 *   SLES 12 SP4
     ```shell
-    sudo zypper install -y cmake bison gcc gcc7 gcc-c++ gcc7-c++ git ncurses-devel openssl openssl-devel pkg-config gawk
+    sudo zypper install -y cmake bison gcc gcc7 gcc-c++ gcc7-c++ git ncurses-devel openssl openssl-devel pkg-config gawk doxygen
 	sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
 	sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
 	sudo ln -sf /usr/bin/gcc /usr/bin/cc
 	sudo ln -sf /usr/bin/g++-7 /usr/bin/c++
     ```
 
-*   SLES (15, 15 SP1)
+*   SLES 15 SP1
     ```
-    sudo zypper install -y cmake bison gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkg-config gawk
+    sudo zypper install -y cmake bison gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkg-config gawk doxygen
     ```
 
-*   Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04)
     ```
     sudo apt-get update
-    sudo apt-get install -y bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config
+    sudo apt-get install -y bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config doxygen
     ```
 
 ### Step 3: Product Build - MySQL
@@ -113,18 +122,26 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.17
+git checkout mysql-8.0.18
 mkdir build
 cd build
 ```
 
 #### 3.2) Configure, build and install MySQL
 
-*   RHEL
+*   RHEL (6.10, 7.x)
     ```shell
-    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++
+	wget https://dl.bintray.com/boostorg/release/1.70.0/source/boost_1_70_0.tar.gz
+    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++ 
     make
-    sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/
+    sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/  
+    ```
+	
+*   RHEL 8.0
+    ```shell
+	cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++
+    make
+	sudo make install
     ```
 
 *   SLES and Ubuntu
@@ -145,7 +162,7 @@ make test
 
 ### Step 4: Post installation Setup and Testing (Optional)
 
-Refer to this [guide](https://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
+Refer to this [guide](https://dev.mysql.com/doc/refman/8.0/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 
 ### References:
 
