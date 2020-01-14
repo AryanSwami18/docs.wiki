@@ -1,9 +1,9 @@
 # Building Minio
 
-The instructions provided below specify the steps to build Minio version RELEASE.2019-10-12T01-39-57Z and Minio-Client (mc) version RELEASE.2019-10-09T22-54-57Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Minio version RELEASE.2020-01-03T19-12-21Z and Minio-Client (mc) version RELEASE.2020-01-03T20-33-14Z on Linux on IBM Z for the following distributions:
 *	RHEL (7.5, 7.6, 7.7, 8.0)
-*	SLES (12 SP4, 15, 15 SP1)
-*	Ubuntu (16.04, 18.04, 19.04)
+*	SLES (12 SP4, 15 SP1)
+*	Ubuntu (16.04, 18.04, 19.10)
 
 
 _**General Notes:**_   
@@ -16,19 +16,18 @@ _**General Notes:**_
 * RHEL (7.5, 7.6, 7.7)
 
         sudo yum install -y git make wget tar gcc curl which
-        sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-
-
+      
 * RHEL (8.0)
 
-        sudo yum install -y git make wget tar gcc curl which diffutils
-        sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+        sudo yum install -y git make wget tar gcc curl which diffutils jq
+       
+* SLES (12 SP4)
 
+        sudo zypper install -y git make wget tar gcc which curl gawk m4
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (15 SP1)
 
-        sudo zypper install -y git make wget tar gcc which curl gawk
-        sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+        sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
 
 * Ubuntu (16.04, 18.04, 19.04)
 
@@ -58,7 +57,7 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/minio.git
       cd minio/
-      git checkout RELEASE.2019-10-12T01-39-57Z
+      git checkout RELEASE.2020-01-03T19-12-21Z
    ```
 #### 2.2) Build and Install Minio
 
@@ -109,7 +108,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
 
 ## Step 3: Download, build and configure Minio-Client (mc)
 
-#### 3.1) Install Jq (For RHEL and SLES)
+#### 3.1) Install Jq (For RHEL 7.x and SLES 12 SP4)
 
 ```shell
     cd $SOURCE_ROOT
@@ -120,20 +119,8 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
     make
     sudo make install
   ```
-  
-#### 3.2) Install m4 1.4.10 (For SLES 12 SP4 only)
 
-```shell
-    wget https://ftp.gnu.org/gnu/m4/m4-1.4.10.tar.gz
-    tar -xvzf m4-1.4.10.tar.gz
-    cd m4-1.4.10
-    ./configure --prefix=/usr/local/m4
-    make
-    sudo make install
-    export PATH=$PATH:/usr/local/m4/bin/
-  ```
-
-#### 3.3) Install Bison 3.1 (For SLES 12 SP4 only)
+#### 3.2) Install Bison 3.1 (For SLES 12 SP4)
 
 ```shell
     cd $SOURCE_ROOT
@@ -144,21 +131,21 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
     sudo make install
 ```
 
-#### 3.4) Download mc code
+#### 3.3) Download mc code
 
    ```shell
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/mc.git
       cd mc/
-      git checkout RELEASE.2019-10-09T22-54-57Z
+      git checkout RELEASE.2020-01-03T20-33-14Z
    ```
 
-#### 3.5) Build and Install mc
+#### 3.4) Build and Install mc
 
 Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
 ```diff
-@@ -17,7 +17,7 @@ getdeps:
+@@ -20,7 +20,7 @@ getdeps:
         @mkdir -p ${GOPATH}/bin
         @which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
  ifeq ($(GOARCH),s390x)
@@ -167,7 +154,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
  else
         @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
  endif
-@@ -56,7 +56,7 @@ spelling:
+@@ -62,8 +62,7 @@ spelling:
  check: test
  test: verifiers build
         @echo "Running unit tests"
@@ -199,6 +186,6 @@ Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
 
 ### References
 * https://docs.minio.io/docs/minio-quickstart-guide.html
-* https://github.com/minio/minio/tree/RELEASE.2019-10-12T01-39-57Z
+* https://github.com/minio/minio/tree/RELEASE.2020-01-03T19-12-21Z
 * https://docs.minio.io/docs/minio-client-quickstart-guide.html
-* https://github.com/minio/mc/tree/RELEASE.2019-10-09T22-54-57Z
+* https://github.com/minio/mc/tree/RELEASE.2020-01-03T20-33-14Z
