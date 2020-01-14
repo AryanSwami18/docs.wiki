@@ -3,17 +3,19 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (6.10) has `5.3.3-49`
-* RHEL (7.5, 7.6) has `5.4.16-46`
-* SLES (12 SP4, 15) has `7.2.5`
+* RHEL (7.5, 7.6, 7.7) has `5.4.16-46`
+* RHEL (8.0) has `7.2.11`
+* SLES 12 SP4 has `7.0.7`
+* SLES 15 SP1 has `7.2.5`
 * Ubuntu (16.04) has `7.0.35`
 * Ubuntu (18.04) has `7.2.60`
-* Ubuntu (19.04) has `7.2.69`
+* Ubuntu (19.10) has `7.3.69`
 
-The instructions provided below specify the steps to build PHP v7.3.7 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build PHP v7.3.10 on Linux on IBM Z for the following distributions:
 
-* RHEL (6.10, 7.5, 7.6)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
 
@@ -30,23 +32,30 @@ _**General Notes:**_
     sudo yum install -y autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdbi libjpeg-turbo-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openldap-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget tar patch
     ```
 
-* RHEL (7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
 
     ```bash
     sudo yum install -y autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-devel libjpeg-devel openldap-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget tar patch
     ```
 
-* SLES (12 SP4, 15)
+* RHEL (8.0)
 
     ```bash
-    sudo zypper install -y autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config  postgresql10-devel readline-devel unixODBC-devel vim wget tar gzip gawk glibc-locale cmake patch
+    sudo yum install -y autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-devel libjpeg-devel openldap-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget tar patch cmake
     ```
 
-* Ubuntu (16.04, 18.04, 19.04)
+
+* SLES (12 SP4, 15.1)
+
+    ```bash
+    sudo zypper install -y autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config  postgresql-devel readline-devel unixODBC-devel vim wget tar gzip gawk glibc-locale cmake patch
+    ```
+
+* Ubuntu (16.04, 18.04, 19.10)
 
     ```bash
     sudo apt-get update && \
-    sudo apt-get install -y autoconf automake bison flex gcc git libbz2-dev libcurl4-gnutls-dev libdb-dev libfreetype6-dev libgdbm-dev libgmp3-dev libjpeg-dev libldap2-dev libmysqlclient-dev libpcre3-dev libpng-dev libpq-dev libreadline-dev libsasl2-dev libsnmp-dev libssl-dev libtool-bin libxml2-dev libxpm-dev libxslt1-dev libzip-dev make openssl pkg-config re2c snmp-mibs-downloader unixodbc-dev vim ed patch
+    sudo apt-get install -y autoconf automake bison flex gcc git libbz2-dev libcurl4-gnutls-dev libdb-dev libfreetype6-dev libgdbm-dev libgmp3-dev libjpeg-dev libldap2-dev libmysqlclient-dev libpcre3-dev libpng-dev libpq-dev libreadline-dev libsasl2-dev libsnmp-dev libssl-dev libtool-bin libxml2-dev libxpm-dev libxslt1-dev libzip-dev make openssl pkg-config re2c snmp-mibs-downloader unixodbc-dev vim ed patch cmake
     ```
 
 * Build Additional Dependencies (RHEL and SLES only)
@@ -60,7 +69,7 @@ _**General Notes:**_
     make && sudo make install
     ```
 
-  * CMake 3.7.2 (RHEL Only)
+  * CMake 3.7.2 (RHEL 6.10, 7.5, 7.6, 7.7 Only)
 
     ```bash
     cd /<source_root>
@@ -87,7 +96,7 @@ _**General Notes:**_
 
 ### 2) Symlink LDAP libraries and GMP header
 
-* RHEL (6.10, 7.5, 7.6)
+* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
 
     ```bash
     sudo ln -sf /usr/lib64/libldap.so /usr/lib/libldap.so
@@ -95,14 +104,14 @@ _**General Notes:**_
     sudo ln -sf /usr/include/gmp-s390x.h /usr/include/gmp.h
     ```
 
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15 SP1)
 
     ```bash
     sudo ln -sf /usr/lib64/libldap.so /usr/lib/libldap.so
     sudo ln -sf /usr/lib64/liblber.so /usr/lib/liblber.so
     ```
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
 
     ```bash
     sudo ln -sf /usr/lib/s390x-linux-gnu/libldap.so /usr/lib/libldap.so
@@ -116,12 +125,12 @@ _**General Notes:**_
 cd /<source_root>
 git clone git://github.com/php/php-src.git
 cd php-src
-git checkout tags/php-7.3.7
+git checkout tags/php-7.3.10
 ```
 
 ### 4) Build PHP
 
-* Edit ***</source_root/>/php-src/configure*** file for Ubuntu 19.04:
+* Edit ***</source_root/>/php-src/configure*** file for Ubuntu 19.10:
   * Generate configure file
 
     ```bash
@@ -131,24 +140,27 @@ git checkout tags/php-7.3.7
   * Create a patch file `</source_root/>/php-src/configure.diff` with the following content:
 
     ```diff
-    @@ -34509,4 +34509,8 @@ $as_echo "If configure fails try --with-xpm-dir=<DIR>" >&6; }
-             FREETYPE2_CONFIG="$i/bin/freetype-config"
-             break
-    +      elif test -f "$i/bin/pkg-config"; then
-    +        FREETYPE2_DIR=$i
-    +        FREETYPE2_CONFIG="$i/bin/pkg-config freetype2"
-    +        break
-           fi
-         done
-    @@ -36180,4 +36182,8 @@ $as_echo "If configure fails try --with-xpm-dir=<DIR>" >&6; }
-             FREETYPE2_CONFIG="$i/bin/freetype-config"
-             break
-    +      elif test -f "$i/bin/pkg-config"; then
-    +        FREETYPE2_DIR=$i
-    +        FREETYPE2_CONFIG="$i/bin/pkg-config freetype2"
-    +        break
-           fi
-         done
+	@@ -34508,6 +34508,10 @@
+	         FREETYPE2_DIR=$i
+	         FREETYPE2_CONFIG="$i/bin/freetype-config"
+	         break
+	+      elif test -f "$i/bin/pkg-config"; then
+	+        FREETYPE2_DIR=$i
+	+        FREETYPE2_CONFIG="$i/bin/pkg-config freetype2"
+	+        break
+	       fi
+	     done
+
+	@@ -36179,6 +36183,10 @@
+	         FREETYPE2_DIR=$i
+	         FREETYPE2_CONFIG="$i/bin/freetype-config"
+	         break
+	+      elif test -f "$i/bin/pkg-config"; then
+	+        FREETYPE2_DIR=$i
+	+        FREETYPE2_CONFIG="$i/bin/pkg-config freetype2"
+	+        break
+	       fi
+	     done
     ```
 
   * Apply the patch
@@ -229,19 +241,19 @@ git checkout tags/php-7.3.7
 
 * CLI, CGI SAPIs, and Apache HTTP Server
   1. Install Apache with development headers
-     * RHEL (6.10, 7.5, 7.6)
+     * RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
 
        ```bash
        sudo yum install httpd httpd-devel
        ```
 
-     * SLES (12 SP4, 15)
+     * SLES (12 SP4, 15 SP1)
 
        ```bash
        sudo zypper install apache2 apache2-devel which w3m
        ```
 
-     * Ubuntu (16.04, 18.04, 19.04)
+     * Ubuntu (16.04, 18.04, 19.10)
 
        ```bash
        sudo apt-get install apache2 apache2-dev
@@ -262,7 +274,7 @@ git checkout tags/php-7.3.7
 #### b. With intl extensions (certain distributions may require to download and install third parties source packages)
 
 * Install extensions dependencies
-  * RHEL (6.10) and SLES (12 SP4, 15) Build ICU
+  * RHEL (6.10) and SLES (12 SP4, 15 SP1) Build ICU
 
     ```bash
     cd /<source_root>
@@ -275,13 +287,13 @@ git checkout tags/php-7.3.7
     sudo ldconfig /usr/local/lib
     ```
 
-  * RHEL (7.5, 7.6)
+  * RHEL (7.5, 7.6, 7.7, 8.0)
 
     ```bash
     sudo yum install libicu-devel icu
     ```
 
-  * Ubuntu (16.04, 18.04, 19.04)
+  * Ubuntu (16.04, 18.04, 19.10)
 
     ```bash
     sudo apt-get install libicu-dev
@@ -311,19 +323,19 @@ git checkout tags/php-7.3.7
 
   * CLI, CGI SAPIs, and Apache HTTP Server
     1. Install Apache with development headers
-       * RHEL (6.10, 7.5, 7.6)
+       * RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
 
          ```bash
          sudo yum install httpd httpd-devel
          ```
 
-       * SLES (12 SP4, 15)
+       * SLES (12 SP4, 15 SP1)
 
          ```bash
          sudo zypper install apache2 apache2-devel which w3m
          ```
 
-       * Ubuntu (16.04, 18.04, 19.04)
+       * Ubuntu (16.04, 18.04, 19.10)
 
          ```bash
          sudo apt-get install apache2 apache2-dev
@@ -344,6 +356,7 @@ git checkout tags/php-7.3.7
 #### 5) Run test cases (Optional)
 
 ```bash
+mv ext/opcache/tests/log_verbosity_bug.phpt ext/opcache/tests/backlog_verbosity_bug.phptback
 make test
 ```
 
@@ -425,7 +438,7 @@ php -v
       sudo /etc/init.d/php-fpm start
       ```
 
-  * RHEL (7.5, 7.6), SLES and Ubuntu
+  * RHEL (7.5, 7.6, 7.7. 8.0), SLES and Ubuntu
     * Modify the file /<source_root>/php-src/sapi/fpm/php-fpm.service.in to set php-fpm service environment variables:
 
       ```diff
@@ -443,19 +456,19 @@ php -v
       ```
 
     * Execute the following commands:
-      * RHEL (7.5, 7.6) and Ubuntu (16.04, 18.04, 19.04)
+      * RHEL (7.5, 7.6, 7.7, 8.0) and Ubuntu (16.04, 18.04, 19.10)
 
         ```bash
         sudo cp /<source_root>/php-src/sapi/fpm/php-fpm.service.in /lib/systemd/system/php-fpm.service
         ```
 
-      * SLES (12 SP4, 15)
+      * SLES (12 SP4, 15 SP1)
 
         ```bash
         sudo cp /<source_root>/php-src/sapi/fpm/php-fpm.service.in /usr/lib/systemd/system/php-fpm.service
         ```
 
-      * RHEL (7.5, 7.6), SLES (12 SP4, 15), and Ubuntu (16.04, 18.04, 19.04)
+      * RHEL (7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15 SP1), and Ubuntu (16.04, 18.04, 19.10)
 
         ```bash
         sudo systemctl enable php-fpm.service
@@ -478,7 +491,7 @@ php -v
    ;opcache.enable_cli=1
   ```
 
-   ***Note:*** Execute the command `php -v` to notice the message **with Zend OPcache v7.3.7**
+   ***Note:*** Execute the command `php -v` to notice the message **with Zend OPcache v7.3.10**
 
 #### 3) Apache if built with PHP
 
@@ -498,13 +511,13 @@ php -v
       sudo service httpd restart
       ```
 
-    * RHEL (7.5, 7.6)
+    * RHEL (7.5, 7.6, 7.7, 8.0)
 
       ```bash
       sudo systemctl restart httpd
       ```
 
-    * Ubuntu (16.04, 18.04, 19.04)
+    * Ubuntu (16.04, 18.04, 19.10)
 
       ```bash
       sudo a2dismod mpm_event
@@ -546,13 +559,13 @@ php -v
     sudo service httpd restart
     ```
 
-  * RHEL (7.5, 7.6)
+  * RHEL (7.5, 7.6, 7.7, 8.0)
 
     ```bash
     sudo systemctl restart httpd
     ```
 
-  * SLES (12 SP4, 15) and Ubuntu (16.04, 18.04, 19.04)
+  * SLES (12 SP4, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
 
     ```bash
     sudo systemctl restart apache2
