@@ -4,11 +4,12 @@ Below versions of Keystone are available in respective distributions at the time
 
 * Ubuntu 16.04 has `9.3.0`
 * Ubuntu 18.04 has `13.0.2`
+* Ubuntu 19.10 has `16.0.0`
 
-The instructions provided below specify the steps to build Keystone stable/Stein version 15.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Keystone stable/Stein version 16.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6)
-* SLES (12 SP4, 15)
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04)
 
 _**General notes:**_
@@ -18,7 +19,7 @@ _**General notes:**_
 
 ## Step 1: Install the dependencies
 
-* RHEL (7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 
   ```bash
   sudo yum install -y gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mariadb mariadb-server postgresql-devel mariadb-devel bzip2-devel patch
@@ -30,7 +31,7 @@ _**General notes:**_
   sudo zypper install -y gcc git-core curl openldap2-devel libffi-devel python-devel libxslt-devel which apache2 apache2-devel mariadb postgresql-devel make cyrus-sasl-devel python-setuptools python-lxml openssl openssl-devel net-tools libpcre1 libmysqlclient-devel gawk patch
   ```
 
-* SLES 15
+* SLES 15 SP1
 
   ```bash
   sudo zypper install -y gcc git-core curl openldap2-devel libffi-devel python-devel libxslt-devel which apache2 apache2-devel mariadb postgresql-devel make cyrus-sasl-devel python-setuptools python-lxml openssl openssl-devel net-tools libpcre1 libmariadb-devel gawk patch
@@ -45,7 +46,7 @@ _**General notes:**_
 
 ## Step 2: Install additional python packages
 
-* RHEL (7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 
   ```bash
   sudo easy_install pip
@@ -54,7 +55,7 @@ _**General notes:**_
   sudo pip install six==1.11 tox cryptography mod_wsgi functools32 python-memcached python-openstackclient requests pika==0.10.0 mysqlclient
   ```
 
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15 SP1)
 
   ```bash
   sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
@@ -75,7 +76,7 @@ _**General notes:**_
 ## Step 3: Configure and start MariaDB server
 
 * Initialize MariaDB server
-  * RHEL (7.5, 7.6) and SLES (12 SP4, 15)
+  * RHEL and SLES (12 SP4, 15 SP1)
 
     ```bash
     sudo /usr/bin/mysql_install_db --user=mysql
@@ -87,7 +88,7 @@ _**General notes:**_
     sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
     ```
 
-* Configure Log folder SLES (12 SP4, 15) and Ubuntu (16.04, 18.04)
+* Configure Log folder SLES (12 SP4, 15 SP1) and Ubuntu (16.04, 18.04)
 
   ```bash
   sudo mkdir -p /var/log/mysql
@@ -133,7 +134,7 @@ Follow below instruction to create Keystone database and grant required privileg
 cd /<source_root>/
 git clone https://github.com/openstack/keystone.git
 cd keystone/
-git checkout 15.0.0
+git checkout 16.0.0
 sudo pip install --ignore-installed -r requirements.txt
 sudo pip install --ignore-installed -r test-requirements.txt
 sudo python setup.py install
@@ -209,7 +210,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Edit httpd.conf
 
-  * RHEL (7.5, 7.6)
+  * RHEL (7.5, 7.6, 7.7, 8.0)
     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
@@ -218,7 +219,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       LoadModule wsgi_module /usr/lib64/python2.7/site-packages/mod_wsgi/server/mod_wsgi-py27.so
       ```
 
-  * SLES (12 SP4, 15)
+  * SLES (12 SP4, 15 SP1)
     * Add below content at end of **/etc/apache2/httpd.conf** file:
 
       ```apache
@@ -243,7 +244,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Add wsgi-keystone.conf
 
-  * RHEL (7.5, 7.6)
+  * RHEL (7.5, 7.6, 7.7, 8.0)
 
     ```bash
     cd /etc/httpd/
@@ -326,7 +327,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
     </Location>
     ```
 
-  * SLES (12 SP4, 15)
+  * SLES (12 SP4, 15 SP1)
 
     ```bash
     cd /etc/apache2/
@@ -494,13 +495,13 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Enable the Identity service virtual host
 
-  * RHEL (7.5, 7.6)
+  * RHEL (7.5, 7.6, 7.7, 8.0)
 
     ```bash
     sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled
     ```
 
-  * SLES (12 SP4, 15) and Ubuntu (16.04, 18.04)
+  * SLES (12 SP4, 15 SP1) and Ubuntu (16.04, 18.04)
 
     ```bash
     sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
@@ -508,7 +509,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Start apache service
 
-  * RHEL (7.5, 7.6) and SLES (12 SP4, 15)
+  * RHEL (7.5, 7.6, 7.7, 8.0) and SLES (12 SP4, 15 SP1)
 
     ```bash
     sudo /usr/sbin/httpd
