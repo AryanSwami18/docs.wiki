@@ -1,12 +1,12 @@
 # Building Knative
 
-[Knative](https://knative.dev/) is a Kubernetes-based platform to build, deploy, and manage modern server-less workloads. The DRAFT instructions provided below specify the steps to build Knative(v0.10.0) on Linux on IBM Z for following distributions:
+The DRAFT instructions provided below specify the steps to build [Knative](https://knative.dev/) version 0.10.0 on Linux on IBM Z for following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 ### _General Notes:_
-* _Below steps should be performed as root user._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Prerequisites:
@@ -34,22 +34,21 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
 
 - Check all Istio and Kubernetes pods are up (pods in 'istio-system' and 'kube-system' should be in Running state):
      ```shell
-     kubectl get pods --all-namespaces
+     sudo kubectl get pods --all-namespaces
      ```
 
 - Create a local registry to push images to:
      ```shell
-     docker pull sinenomine/registry-s390x
-     docker tag sinenomine/registry-s390x:latest s390x/registry:2
-     docker run -it -d -p 5000:5000 s390x/registry:2
+     sudo docker pull sinenomine/registry-s390x
+     sudo docker tag sinenomine/registry-s390x:latest s390x/registry:2
+     sudo docker run -it -d -p 5000:5000 s390x/registry:2
      export KO_DOCKER_REPO="localhost:5000/v0.7.0"
      ```
 
-- Install go (go version 1.12.5 is required for knative-build):
+- Install go (go version 1.12.5 is required for knative-build, please uninstall any other version of go):
      ```shell
-     rm -rf /usr/local/go
      wget https://dl.google.com/go/go1.12.5.linux-s390x.tar.gz
-     tar -C /usr/local -xzf go1.12.5.linux-s390x.tar.gz
+     sudo tar -C /usr/local -xzf go1.12.5.linux-s390x.tar.gz
      export GOROOT=/usr/local/go
      export GOPATH=/<source_root>/
      export PATH=/usr/local/go/bin:$PATH
@@ -77,9 +76,9 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
      git clone https://github.com/knative/build.git
      cd build/
      git checkout v0.7.0
-     ./hack/release.sh --skip-tests --nopublish --notag-release
-     docker tag ko.local/github.com/knative/build/build-base:latest localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
-     docker push localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
+     sudo -E env PATH=$PATH ./hack/release.sh --skip-tests --nopublish --notag-release
+     sudo docker tag ko.local/github.com/knative/build/build-base:latest localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
+     sudo docker push localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
      ```
 
 
@@ -87,9 +86,9 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
 - Update go version(knative-serving requires go version 1.13):
     ```shell
     cd ${GOPATH}
-    rm -rf /usr/local/go
+    sudo rm -rf /usr/local/go
     wget https://dl.google.com/go/go1.13.linux-s390x.tar.gz
-    tar -C /usr/local -xzf go1.13.linux-s390x.tar.gz
+    sudo tar -C /usr/local -xzf go1.13.linux-s390x.tar.gz
     ```
  
 - Download the code:
@@ -117,14 +116,14 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
 
 - Generate yaml, publish docker images and deploy knative-serving pods:
      ```shell
-     ./hack/release.sh --skip-tests --nopublish --notag-release
-     ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain                                              ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
-     kubectl apply -f serving.yaml -n knative-serving
+     sudo -E env PATH=$PATH ./hack/release.sh --skip-tests --nopublish --notag-release
+     sudo -E env PATH=$PATH KO_DOCKER_REPO=$KO_DOCKER_REPO ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain                                              ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
+     sudo kubectl apply -f serving.yaml -n knative-serving
      ```
 
 - Check all knative-serving pods are up:
      ```shell
-     kubectl -n knative-serving get pods
+     sudo kubectl -n knative-serving get pods
      ```
 
 - Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from these files.
@@ -132,7 +131,7 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
 
 - Execute unit tests (Optional):
      ```shell
-     ./test/presubmit-tests.sh --unit-tests
+     sudo -E env PATH=$PATH ./test/presubmit-tests.sh --unit-tests
      ```
 	 **Note:** A test case failure is observered for TestAutoscalerPanicModeExponentialTrackAndStablize for s390x.
 
@@ -150,13 +149,13 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
      cd eventing/
      git checkout v0.10.0
      cp ../serving/.ko.yaml .
-     ./hack/release.sh --skip-tests --nopublish --notag-release
-     kubectl apply -f eventing.yaml -n knative-eventing
+     sudo -E env PATH=$PATH ./hack/release.sh --skip-tests --nopublish --notag-release
+     sudo kubectl apply -f eventing.yaml -n knative-eventing
      ```
 
 - Check all knative-eventing pods are up:
      ```shell
-     kubectl -n knative-eventing get pods
+     sudo kubectl -n knative-eventing get pods
      ```
 
 - Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from the files.
@@ -164,7 +163,7 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
 
 - Execute unit tests (Optional):
      ```shell
-     ./test/presubmit-tests.sh --unit-tests
+     sudo -E env PATH=$PATH ./test/presubmit-tests.sh --unit-tests
      ```
 
 - Execute scenario test:
