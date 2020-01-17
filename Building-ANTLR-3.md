@@ -1,4 +1,8 @@
 # Building AntLR 3.5.2
+
+These build instructions for v3.x will not be maintained. Please check [Antlr4.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-ANTLR-4) for latest version
+
+
 Below versions of AntLR are available in respective distributions at the time of this recipe creation:
 
 *	RHEL 6.7 has `2.7.7-6.5.el6`
