@@ -19,10 +19,16 @@ _**General notes:**_
 
 ## Step 1: Install the dependencies
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7)
 
   ```bash
   sudo yum install -y gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mariadb mariadb-server postgresql-devel mariadb-devel bzip2-devel patch
+  ```
+
+* RHEL 8.0
+
+  ```bash
+  sudo yum install -y gcc git python3-setuptools python3-lxml curl python3-ldap sqlite-devel openldap-devel python3-devel libxslt-devel openssl-devel net-tools libffi-devel which openssl httpd httpd-devel mariadb-server postgresql-devel mariadb-devel bzip2-devel patch python3-pip make
   ```
 
 * SLES 12 SP4
@@ -46,13 +52,22 @@ _**General notes:**_
 
 ## Step 2: Install additional python packages
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7)
 
   ```bash
   sudo easy_install pip
   sudo pip install --upgrade setuptools
   sudo pip install --ignore-installed ipaddress
   sudo pip install six==1.11 tox cryptography mod_wsgi functools32 python-memcached python-openstackclient requests pika==0.10.0 mysqlclient
+  ```
+
+
+* RHEL 8.0
+
+  ```bash
+  sudo pip3 install --upgrade setuptools
+	sudo pip3 install --ignore-installed ipaddress
+	sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient
   ```
 
 * SLES (12 SP4, 15 SP1)
@@ -128,17 +143,31 @@ Follow below instruction to create Keystone database and grant required privileg
   exit
   ```
 
-## Step 5: Download source code and install Keystone
+## Step 5: Download source code
 
 ```bash
 cd /<source_root>/
 git clone https://github.com/openstack/keystone.git
 cd keystone/
 git checkout 16.0.0
+```
+
+## Ste 6: Install Keystone
+
+For RHEL 7.x, SLES and Ubuntu
+```bash
 sudo pip install --ignore-installed -r requirements.txt
 sudo pip install --ignore-installed -r test-requirements.txt
 sudo python setup.py install
 sed -i 's/python3/python2/g' tox.ini
+sudo tox -egenconfig
+```
+
+For RHEL 8.0
+```bash
+sudo pip3 install --ignore-installed -r requirements.txt
+sudo pip3 install --ignore-installed -r test-requirements.txt 
+sudo python3 setup.py install
 sudo tox -egenconfig
 ```
 
@@ -210,7 +239,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Edit httpd.conf
 
-  * RHEL (7.5, 7.6, 7.7, 8.0)
+  * RHEL (7.5, 7.6, 7.7)
     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
@@ -218,6 +247,15 @@ Follow below instructions to enable wsgi to serve Keystone requests
       Include /etc/httpd/sites-enabled/
       LoadModule wsgi_module /usr/lib64/python2.7/site-packages/mod_wsgi/server/mod_wsgi-py27.so
       ```
+  
+  * RHEL 8.0
+    * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
+
+      ```apache
+      ServerName <KEYSTONE_HOST_IP>
+      Include /etc/httpd/sites-enabled/
+      LoadModule wsgi_module /usr/local/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so" >>  /etc/httpd/conf/httpd.conf
+      ```  
 
   * SLES (12 SP4, 15 SP1)
     * Add below content at end of **/etc/apache2/httpd.conf** file:
@@ -540,6 +578,13 @@ _**Note**_:
   export OS_IDENTITY_API_VERSION=3
   ```
 
+  Create symlinks for RHEL 8.0 only
+  
+  ```bash
+  sudo ln -s /usr/local/bin/keystone-wsgi-admin /bin/
+	sudo ln -s /usr/local/bin/keystone-wsgi-public /bin/
+  ```
+  
   Run any Keystone command and check if it succeeds. For example
   
   ```bash
