@@ -62,7 +62,7 @@ _**General Notes:**_
 		tar -xvzf OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
 _**Note:**_
 * At the time of creation of these build instructions, Alfresco was verified with AdoptOpenJDK (8u181).
-* There is a known issue with IBM SDK on server start. For details click [here](https://issues.alfresco.com/jira/browse/ALF-10799).
+* There is a known issue with IBM SDK on server start. Click [here](https://issues.alfresco.com/jira/browse/ALF-10799) for details.
 
 
 #### 2)  Install Maven
