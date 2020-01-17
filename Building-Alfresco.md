@@ -60,7 +60,11 @@ _**General Notes:**_
 		sudo apt-get install -y wget tar subversion 
 	    wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u181-b13/OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
 		tar -xvzf OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
-_**Note:** At the time of creation of these build instructions, Alfresco was verified with AdoptOpenJDK (8u181)._  
+_**Note:**_
+* At the time of creation of these build instructions, Alfresco was verified with AdoptOpenJDK (8u181).
+* There is a known issue with IBM SDK on server start. For details click [here](https://issues.alfresco.com/jira/browse/ALF-10799).
+
+
 #### 2)  Install Maven
 
 	wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -112,7 +116,7 @@ _**Note:** At the time of creation of these build instructions, Alfresco was ver
 It was observed that some test cases failed when executed from top of the source tree.
 All these test cases passed when executed individually.
 	
-Note:
+_**Note**_:
 If you are using IBM JDK following test case failures will be seen. These are not related to IBM Z Systems.
 	
  * EncryptorTest
