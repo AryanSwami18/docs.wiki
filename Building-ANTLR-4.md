@@ -1,13 +1,13 @@
 # Building ANTLR v4
 Below versions of [ANTLR (ANother Tool for Language Recognition)](https://www.antlr.org) v4 are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 has `4.5.1`
-* Ubuntu (18.04, 19.04) has `4.7.2`
+* Ubuntu (18.04, 19.10) has `4.7.2`
 
 The pre-built jars for ANTLR version 4.7.2 can be downloaded from [here](https://www.antlr.org/download.html). Install dependencies as mentioned in Step 1 for the Java runtime target.  For more information, see [getting started](https://github.com/antlr/antlr4/blob/master/doc/getting-started.md) and [targets.md](https://github.com/antlr/antlr4/blob/master/doc/targets.md) .
 
 The instructions provided below specify the steps to build ANTLR v4 version 4.7.2 on Linux on IBM Z for the following distributions:
 * RHEL (7.5, 7.6, 7.7)
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
 * Ubuntu 16.04
 
 _**General Notes:**_
@@ -61,7 +61,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
   * With IBM-SDK
     ```bash
     sudo zypper install tar python wget git java-1_8_0-ibm-devel ant git xz
@@ -118,7 +118,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y autoconf automake libtool which ncurses patch
 	```
 
-  * SLES (12 SP4, 15, 15 SP1)
+  * SLES (12 SP4, 15 SP1)
     ```bash
     sudo zypper install -y autoconf automake libtool which gcc-c++ make ncurses patch timezone
 	```
@@ -128,7 +128,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y autoconf automake libtool make libncurses-dev tzdata
     ```
 
-  _**Note:** There is issue with the available GCC version on Ubuntu, SLES 15 and SLES 15 SP1, to build mono you need to build GCC 6.3.0 from source._
+  _**Note:** There is issue with the available GCC version on Ubuntu and SLES 15 SP1, to build mono you need to build GCC 6.3.0 from source._
 
     Following are the instructions to build GCC 6.3.0 from source:
 
@@ -137,12 +137,6 @@ export SOURCE_ROOT=/<source_root>/
       * Ubuntu 16.04
 	    ```bash
         sudo apt-get install -y make flex gcc g++ binutils-dev bzip2 libc6-dev-s390 gcc-multilib g++-multilib libc6-dev libgmp3-dev libmpfr-dev libmpc-dev libz-dev
-        ```
-
-      * SLES 15
-
-        ```bash
-        sudo zypper install -y flex zlib-devel bzip2 gzip gawk
         ```
 
       * SLES 15 SP1
@@ -157,7 +151,7 @@ export SOURCE_ROOT=/<source_root>/
       cd $SOURCE_ROOT
       git clone https://github.com/gcc-mirror/gcc
       cd gcc
-      git checkout gcc-6_3_0-release
+      git checkout releases/gcc-6.3.0
       ./contrib/download_prerequisites
       ```
 
@@ -201,6 +195,8 @@ export SOURCE_ROOT=/<source_root>/
   cd mono
   git checkout mono-4.8.0.524
   ```
+  _**Note:** git checkout may fail for RHEL and SLES distros while switching between the branches, use -f option to avoid the errors._
+
 
     Patch the following file:
   ```diff
@@ -269,7 +265,7 @@ Python 2.7 and 3.6 are required. Necessary instructions to build Python 2.7.x an
 
 For RHEL 7.7, install Python v3.6.* with `yum install python3`.
 
-For SLES (15, 15 SP1), install Python v3.6.* with `zypper install python3`.
+For SLES (15 SP1), install Python v3.6.* with `zypper install python3`.
 
 #### 1.6) Install Go (RHEL and SLES only)
 
