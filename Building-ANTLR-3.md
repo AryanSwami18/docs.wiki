@@ -1,6 +1,6 @@
 # Building AntLR 3.5.2
 
-These build instructions for v3.x will not be maintained. Please check [Antlr4.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-ANTLR-4) for latest version
+These build instructions for AntLR 3.x will not be maintained. Please check [Antlr4.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-ANTLR-4) for latest version
 
 
 Below versions of AntLR are available in respective distributions at the time of this recipe creation:
