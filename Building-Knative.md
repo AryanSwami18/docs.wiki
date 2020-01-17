@@ -117,7 +117,7 @@ Following the build instructions to build Istio and integrate with Kubernetes ge
 - Generate yaml, publish docker images and deploy knative-serving pods:
      ```shell
      sudo -E env PATH=$PATH ./hack/release.sh --skip-tests --nopublish --notag-release
-     sudo -E env PATH=$PATH KO_DOCKER_REPO=$KO_DOCKER_REPO ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain                                              ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
+     sudo -E env PATH=$PATH KO_DOCKER_REPO=$KO_DOCKER_REPO ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
      sudo kubectl apply -f serving.yaml -n knative-serving
      ```
 
