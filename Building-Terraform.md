@@ -4,7 +4,7 @@ Below versions of Terraform are available in respective distributions at the tim
 
 *	SLES 15 SP1 has `0.12.8` 
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.18 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.19 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.5, 7.6, 7.7, 8.0)
 *    SLES (12 SP4, 15 SP1)
@@ -22,7 +22,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.18/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.19/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh
@@ -70,7 +70,7 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
 cd terraform/
-git checkout v0.12.18
+git checkout v0.12.19
 make
 ```
 The `make` command will compile the code and then run the tests.
