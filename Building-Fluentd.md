@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.8.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.8.1 on Linux on IBM Z for the following distributions:
 
 *	RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
 *	SLES (12 SP4, 15 SP1)
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.8.0/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.8.1/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh   
@@ -53,13 +53,13 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL and SLES	
 
   ```shell
-  gem install fluentd -v 1.8.0
+  gem install fluentd -v 1.8.1
   ```
 
 * Ubuntu
 	
   ```shell
-  sudo gem install fluentd -v 1.8.0
+  sudo gem install fluentd -v 1.8.1
   ``` 
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
@@ -75,7 +75,7 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2018-11-15 21:15:03.768985896 +0000 debug.test: {"json":"message"}
+  2020-01-08 19:55:24.541391252 +0000 debug.test: {"json":"message"}
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
