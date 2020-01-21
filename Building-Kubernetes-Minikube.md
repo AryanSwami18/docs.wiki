@@ -1,10 +1,10 @@
 # Building Kubernetes Minikube
 
-The instructions provided below specify the steps to build [Minikube](https://github.com/kubernetes/minikube) version v1.4.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Minikube](https://github.com/kubernetes/minikube) version v1.5.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0)  
-* SLES (12 SP4, 15, 15 SP1)  
-* Ubuntu (16.04, 18.04, 19.04)  
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
 
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build Minikube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Minikube). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.4.0/build_minikube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.5.2/build_minikube.sh
 
    # Build Minikube
    bash build_minikube.sh   [Provide -t option for executing build with tests]
@@ -45,13 +45,13 @@ _**General Notes:**_
      sudo zypper install tar wget gcc git make python curl libvirt libvirt-devel libtasn1-devel which
      ```
 
-   * SLES (15, 15 SP1)
+   * SLES (15 SP1)
 
      ```bash
      sudo zypper install tar wget gcc git make python curl libvirt-devel
      ```
 
-   * Ubuntu (16.04, 18.04, 19.04)
+   * Ubuntu (16.04, 18.04, 19.10)
 
      ```bash
      sudo apt-get update
@@ -61,7 +61,7 @@ _**General Notes:**_
    * Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6, 8.0) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 3. Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
-  
+
 4. Build the Minikube
    * Get Minikube source code
 
@@ -70,80 +70,41 @@ _**General Notes:**_
      export PATH=$GOPATH/bin:$PATH
      git clone https://github.com/kubernetes/minikube.git $GOPATH/src/k8s.io/minikube
      cd $GOPATH/src/k8s.io/minikube
-     git checkout v1.4.0
+     git checkout v1.5.2
      ```
 
-   * Modify the `Makefile`
+    * Create a patch file `patch_make.diff` with the following contents:
 
-     ```diff
-     @@ -221,7 +221,7 @@ integration: out/minikube
-
-      .PHONY: integration-none-driver
-      integration-none-driver: e2e-linux-$(GOARCH) out/minikube-linux-$(GOARCH)
-     -       sudo -E out/e2e-linux-$(GOARCH) -testdata-dir "test/integration/testdata" -minikube-start-args="--vm-driver=none" -test.v -test.timeout=60m -binary=out/minikube-linux-amd64 $(TEST_ARGS)
-     +       sudo -E out/e2e-linux-$(GOARCH) -testdata-dir "test/integration/testdata" -minikube-start-args="--vm-driver=none" -test.v -test.timeout=60m -binary=out/minikube-linux-s390x $(TEST_ARGS)
-
-      .PHONY: integration-versioned
-      integration-versioned: out/minikube
-     @@ -321,8 +321,8 @@ gocyclo:
-
-      out/linters/golangci-lint-$(GOLINT_VERSION):
+      ```diff
+      diff --git a/Makefile b/Makefile
+      index 4d250bac5..8af22a2ce 100755
+      --- a/Makefile
+      +++ b/Makefile
+      @@ -330,8 +330,8 @@ gocyclo:
+      
+       out/linters/golangci-lint-$(GOLINT_VERSION):
              mkdir -p out/linters
-     -       curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b out/linters $(GOLINT_VERSION)
-     -       mv out/linters/golangci-lint out/linters/golangci-lint-$(GOLINT_VERSION)
-     +       go get github.com/golangci/golangci-lint/cmd/golangci-lint@$(GOLINT_VERSION)
-     +       cp $(GOPATH)/bin/golangci-lint out/linters/golangci-lint-$(GOLINT_VERSION)
+      -      curl -sfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b out/linters $(GOLINT_VERSION)
+      -      mv out/linters/golangci-lint out/linters/golangci-lint-$(GOLINT_VERSION)
+      +      go get github.com/golangci/golangci-lint/cmd/golangci-lint@$(GOLINT_VERSION)
+      +      cp $(GOPATH)/bin/golangci-lint out/linters/golangci-lint-$(GOLINT_VERSION)
+      
+       # this one is meant for local use
+       .PHONY: lint
+      ```
+      Apply patch using command mentioned below:
+      ```
+      cd $GOPATH/src/k8s.io/minikube
+      git apply --ignore-space-change --ignore-whitespace  patch_make.diff
+      ```
 
-      # this one is meant for local use
-      .PHONY: lint
-     ```
 
-   * Modify `deploy/addons/addon-manager.yaml.tmpl`
-
-     ```diff
-     @@ -25,7 +25,7 @@ spec:
-        hostNetwork: true
-        containers:
-        - name: kube-addon-manager
-     -    image: {{default "k8s.gcr.io" .ImageRepository}}/kube-addon-manager{{.ExoticArch}}:v9.0.2
-     +    image: {{default "k8s.gcr.io" .ImageRepository}}/kube-addon-manager-{{.ExoticArch}}:v9.0.2
-          env:
-          - name: KUBECONFIG
-            value: /var/lib/minikube/kubeconfig
-     ```
-
-   * Modify `deploy/addons/storage-provisioner/storage-provisioner.yaml.tmpl`
-
-     ```diff
-     @@ -51,7 +51,7 @@ spec:
-        hostNetwork: true
-        containers:
-        - name: storage-provisioner
-     -    image: {{default "gcr.io/k8s-minikube" .ImageRepository}}/storage-provisioner{{.ExoticArch}}:v1.8.1
-     +    image: {{default "gcr.io/k8s-minikube" .ImageRepository}}/storage-provisioner-{{.ExoticArch}}:v1.8.1
-              command: ["/storage-provisioner"]
-              imagePullPolicy: IfNotPresent
-              volumeMounts:
-     ```
-
-   * Modify `deploy/storage-provisioner/Dockerfile`
-
-     ```diff
-     @@ -12,6 +12,6 @@
-      # See the License for the specific language governing permissions and
-      # limitations under the License.
-
-     -FROM scratch
-     +FROM ubuntu:16.04
-      COPY out/storage-provisioner storage-provisioner
-      CMD ["/storage-provisioner"]
-     ```
 
    * Build the Minikube
 
      ```bash
      cd $GOPATH/src/k8s.io/minikube
-     make out/minikube-linux-s390x
+     make 
      sudo cp ./out/minikube-linux-s390x /usr/bin/minikube
      ```
 
@@ -159,7 +120,7 @@ _**General Notes:**_
    ```bash
    cd $GOPATH/src/k8s.io/minikube
    make storage-provisioner-image
-   curl -Lo kubectl https://storage.googleapis.com/kubernetes-release/release/v1.15.4/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/local/bin/ && rm kubectl
+   curl -Lo kubectl https://storage.googleapis.com/kubernetes-release/release/v1.17.0/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/local/bin/ && rm kubectl
 
    export MINIKUBE_WANTUPDATENOTIFICATION=false
    export MINIKUBE_WANTREPORTERRORPROMPT=false
@@ -168,7 +129,7 @@ _**General Notes:**_
    mkdir $HOME/.kube
    touch $HOME/.kube/config
    export KUBECONFIG=$HOME/.kube/config
-   sudo -E ./out/minikube-linux-s390x start --vm-driver=none --kubernetes-version=1.15.4
+   sudo -E minikube start --vm-driver=none --kubernetes-version=1.17.0
    ```
 
    _**Note:**_
