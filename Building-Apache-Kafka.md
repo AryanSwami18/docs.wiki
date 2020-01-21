@@ -1,77 +1,85 @@
 # Building Apache Kafka  
 
 _**General Notes:**_      
-* _When following the steps below, please use a standard permission user unless otherwise specified.
+* _When following the steps below, please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 Apache Kafka binaries are available and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 #### Step 1: Install Dependencies
 
-  * RHEL (6.10, 7.5, 7.6)	   
+  * RHEL (6.10)
+  	
+	* With IBM SDK
+	 ```shell
+	       sudo yum install -y wget tar java-1.8.0-ibm-devel java-1.8.0-ibm unzip
+	 ```
+	  
+  * RHEL (7.5, 7.6, 7.7)	   
       
 	* With IBM SDK
 	  ```shell
-        sudo yum install -y wget tar java-1.8.0-ibm-devel java-1.8.0-ibm
+        sudo yum install -y wget tar java-1.8.0-ibm-devel java-1.8.0-ibm hostname unzip
 	  ```
 
-    * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with OpenJ9 and Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
+    * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)
       ```shell
-        sudo yum install -y wget tar
+        sudo yum install -y wget tar hostname unzip
 	  ```
+	  
+	  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)
 		
   * RHEL (8.0)
 	
     * With IBM SDK
       ```shell
-        sudo yum install -y wget tar 
+        sudo yum install -y wget tar hostname unzip procps diffutils
 	  ```
 
 		* Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
 	
-    * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with OpenJ9 and Hotspot) 
+    * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) 
       ```shell
-        sudo yum install -y wget tar   
+        sudo yum install -y wget tar hostname unzip procps diffutils
 	  ```
      	  
-       * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with OpenJ9 and Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
+       * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
 	  
   
-  * SLES (12 SP4, 15)
+  * SLES (12 SP4, 15 SP1)
     
     * With IBM SDK
       ```shell
-        sudo zypper install -y wget tar java-1_8_0-ibm-devel
-	  ```
+       sudo zypper install -y wget tar java-1_8_0-ibm-devel hostname unzip gawk
+      ```
 		 
-     
-    * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with OpenJ9 and Hotspot)  
-     ```shell
-        sudo zypper install -y wget tar   
-	 ```
-     
-       * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with OpenJ9 and Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).  	 
-      
+    * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) 
+      ```shell
+        sudo zypper install -y wget tar hostname unzip
+	  ```
+     	  
+       * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
+	  
 
-  * Ubuntu (16.04, 18.04, 19.04)
+  * Ubuntu (16.04, 18.04, 19.10)
     
     * With IBM SDK
 	    ```shell  
         sudo apt-get update
-        sudo apt-get -y install wget tar 
+        sudo apt-get -y install wget tar hostname unzip
 		```
       
 		 
 	   * Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
 		
 	
-    * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with OpenJ9 and Hotspot)  
+    * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
       ```shell
-        sudo apt-get -y install wget tar   
+        sudo apt-get -y install wget tar hostname unzip
 	  ```
      
-		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with OpenJ9 and Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).  	 
+		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).  	 
       	
    
 #### Step 2: Set environment variables
