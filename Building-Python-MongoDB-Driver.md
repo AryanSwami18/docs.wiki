@@ -6,9 +6,9 @@ Below versions of Python MongoDB Driver are available in respective distribution
 *   Ubuntu 18.04 has `3.6.1`
 *   Ubuntu 19.10 has `3.7.1`
 
-The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.9.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.10.1 on Linux on IBM Z for the following distributions:
 *   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc git python36-devel wget curl
     ``` 
  
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4, 15 SP1)
     ```shell
     sudo zypper install -y gcc git python3-devel wget 
     ```
@@ -56,7 +56,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mongodb/mongo-python-driver.git pymongo
 cd pymongo
-git checkout 3.9.0
+git checkout 3.10.1
 sudo python3 setup.py install --prefix=/usr/      ( RHEL 8.0 only)
 sudo python3 setup.py install
 ```
@@ -126,7 +126,7 @@ db[collection].drop();
 header = {"company": "IBM",
     "project": "MongoDB Driver",
     "language": "python",
-    "version": "3.9.0"};
+    "version": "3.10.1"};
 
 db[collection].insert_one(header);
 
@@ -149,11 +149,11 @@ Executing the test program should produce a similar output to this (the Object I
 'company': 'IBM',
 'language': 'python',
 'project': 'MongoDB Driver',
-'version': '3.9.0'}
+'version': '3.10.1'}
 {'_id': ObjectId('5da9a16bd344339bfb405140'), 'line': 0}
 {'_id': ObjectId('5da9a16bd344339bfb405141'), 'line': 1}
 {'_id': ObjectId('5da9a16bd344339bfb405142'), 'line': 2}
 ```
 
 ## References:
-* [Python MongoDB installation ](http://api.mongodb.com/python/current/installation.html)
+* [Python MongoDB installation ](https://pymongo.readthedocs.io/en/stable/index.html)
