@@ -1,9 +1,9 @@
 ### Building Hibernate
 
-The instructions provided below specify the steps to build [Hibernate](http://hibernate.org/orm/) 5.4.9 on the Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Hibernate](http://hibernate.org/orm/) 5.4.10 on the Linux on IBM Z for the following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 
@@ -26,7 +26,7 @@ _**General Notes:**_
    sudo zypper install -y git libicu-devel libboost_locale1_54_0 perl-Encode-Locale  gcc-locale glibc-locale tar gzip wget
    ```
 
-* SLES (15, 15 SP1)
+* SLES (15 SP1)
 
    ```bash	 
    sudo zypper install -y git libicu-devel libboost_locale1_66_0 perl-Encode-Locale  gcc-locale glibc-locale tar gzip wget
@@ -60,7 +60,7 @@ _**General Notes:**_
     cd $SOURCE_ROOT
     git clone git://github.com/hibernate/hibernate-orm.git
     cd hibernate-orm
-    git checkout 5.4.9
+    git checkout 5.4.10
     ```
 
   * Build Hibernate  
@@ -99,4 +99,4 @@ _**Note 2:** Test module `hibernate-core:test` might fail on initial run, to re-
 ```
 
 ### References  
-https://github.com/hibernate/hibernate-orm/tree/5.4.9
+https://github.com/hibernate/hibernate-orm/tree/5.4.10
