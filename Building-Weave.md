@@ -1,9 +1,9 @@
 # Building Weave
 
-The instructions provided below specify the steps to build [Weave](https://github.com/weaveworks/weave) version 2.5.2 on Linux on IBM Z for following distributions:
-*    RHEL (7.4, 7.5, 7.6)
-*    SLES (12 SP4, 15)
-*    Ubuntu (16.04, 18.04, 19.04)
+The instructions provided below specify the steps to build [Weave](https://github.com/weaveworks/weave) version 2.6.0 on Linux on IBM Z for following distributions:
+*    RHEL (7.5, 7.6, 7.7, 8.0)
+*    SLES (12 SP4, 15 SP1)
+*    Ubuntu (16.04, 18.04, 19.10)
 
 
 _**General Notes:**_ 	 
@@ -15,17 +15,17 @@ _**General Notes:**_
 
 ## Step 1: Install dependencies 
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7, 8.0)
   ```shell
   sudo yum install git wget tar gcc make flex glibc-static.s390x patch.s390x byacc.s390x iptables-devel.s390x iptables-utils.s390x iptables.s390x 
   ```
   
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15 SP1)
     ```shell
     sudo zypper install docker tar gcc git wget make flex glibc-devel-static patch bison
     ```
       
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
     ```shell
     sudo apt-get update
     sudo apt-get install tar gcc git wget make libpcap-dev patch
@@ -40,7 +40,7 @@ _**General Notes:**_
    export PATH=/<source_root>/go/bin:$PATH
    ```
 
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories.Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4, 7.5, 7.6) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories.Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6, 7.7, 8.0) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 ## Step 3: Build Weave
 * Download source code
@@ -48,7 +48,7 @@ _**General Notes:**_
    export GOPATH=/<source_root>/
    git clone https://github.com/weaveworks/weave.git $GOPATH/src/github.com/weaveworks/weave
    cd $GOPATH/src/github.com/weaveworks/weave
-   git checkout v2.5.2
+   git checkout v2.6.0
    ```
 
 * Build libpcap (RHEL/SLES):
