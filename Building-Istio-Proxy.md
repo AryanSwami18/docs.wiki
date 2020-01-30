@@ -1,10 +1,10 @@
 # Building Istio Proxy
 
-The instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.2.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.3.4 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4, 7.5, 7.6, 8.0)    
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* RHEL (7.5, 7.6, 7.7, 8.0)    
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,9 +17,9 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.4, 7.5, 7.6)  
+* RHEL (7.5, 7.6, 7.7)  
     ```
-    sudo yum install -y hostname git tar zip gcc-c++ unzip python libtool automake cmake curl wget gcc vim patch binutils-devel bzip2 make tcl gettext
+    sudo yum install -y hostname git tar zip gcc-c++ unzip python3 libtool automake cmake curl wget gcc vim patch binutils-devel bzip2 make tcl gettext
     ```
 
     * Build GCC 7.3.0:  
@@ -47,6 +47,7 @@ export SOURCE_ROOT=/<source_root>/
       export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
       export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
       sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
+      sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
       ```	
 
     * Build Cmake 3.7.2:  
@@ -73,8 +74,8 @@ export SOURCE_ROOT=/<source_root>/
       ```  
 * RHEL 8.0 
     ```
-    sudo yum install -y diffutils hostname git tar zip gcc gcc-c++ unzip python2 libtool automake cmake curl wget xz gcc vim patch binutils-devel bzip2 make tcl gettext 
-    sudo ln -sf /usr/bin/python2 /usr/bin/python
+    sudo yum install -y diffutils hostname git tar zip gcc gcc-c++ unzip python3 libtool automake cmake curl wget xz gcc vim patch binutils-devel bzip2 make tcl gettext 
+    sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
     * Build GCC 7.3.0:  
 
@@ -145,26 +146,27 @@ export SOURCE_ROOT=/<source_root>/
         export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
         export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
         sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
+        sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
         ```	
 
 
 * SLES 12 SP4
     ```
-    sudo zypper install -y wget git tar pkg-config zip unzip python libtool automake cmake zlib-devel gcc7 gcc7-c++ binutils-devel patch which curl
+    sudo zypper install -y wget git tar pkg-config zip unzip python3 libtool automake cmake zlib-devel gcc7 gcc7-c++ binutils-devel patch which curl python-xml
     sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc  
     ```
 
-* SLES 15 
+* SLES 15 SP1 
     ```
-    sudo zypper install -y wget git tar pkg-config zip unzip python libtool automake cmake zlib-devel gcc gcc-c++ binutils-devel patch which curl python-xml libxml2-devel ninja
+    sudo zypper install -y wget git tar pkg-config zip unzip python3 libtool automake cmake zlib-devel gcc gcc-c++ binutils-devel patch which curl python-xml libxml2-devel ninja gzip awk
     ```   		
 
 * Ubuntu 16.04  
     ```
     sudo apt-get update
-    sudo apt-get install -y git tar pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0
+    sudo apt-get install -y git tar pkg-config zip g++ zlib1g-dev unzip python3 libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0
     ```  
         
     * Build GCC 7.3.0:  
@@ -196,33 +198,33 @@ export SOURCE_ROOT=/<source_root>/
 * Ubuntu 18.04  
     ```
     sudo apt-get update
-    sudo apt-get install -y git pkg-config zip zlib1g-dev unzip python libtool automake cmake curl wget build-essential rsync clang gcc-7 g++-7 libgtk2.0-0 ninja-build clang-format-5.0
+    sudo apt-get install -y git pkg-config zip zlib1g-dev unzip python3 libtool automake cmake curl wget build-essential rsync clang gcc-7 g++-7 libgtk2.0-0 ninja-build clang-format-5.0
     sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
     sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
 
-* Ubuntu 19.04  
+* Ubuntu 19.10  
     ```
     sudo apt-get update
-    sudo apt-get install -y git pkg-config zip zlib1g-dev unzip python libtool automake cmake curl wget build-essential rsync clang gcc-7 g++-7 libgtk2.0-0 ninja-build clang-format-8
+    sudo apt-get install -y git pkg-config zip zlib1g-dev unzip python3 libtool automake cmake curl wget build-essential rsync clang gcc-7 g++-7 libgtk2.0-0 ninja-build clang-format-8
     sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
     sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
 
-* Install Go - v1.12.5 
+* Install Go - v1.13 
   
     ```  
-    cd $SOURCE_ROOT
-    wget https://storage.googleapis.com/golang/go1.12.5.linux-s390x.tar.gz
-    tar -xzf go1.12.5.linux-s390x.tar.gz
-    sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc (Only for RHEL and SLES)
-    export PATH=$SOURCE_ROOT/go/bin:$PATH
-    export GOROOT=$SOURCE_ROOT/go
-    go version
+   cd $SOURCE_ROOT
+   wget https://storage.googleapis.com/golang/go1.13.linux-s390x.tar.gz
+   tar -xzf go1.13.linux-s390x.tar.gz
+   sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc (Only for RHEL and SLES)
+   export PATH=$SOURCE_ROOT/go/bin:$PATH
+   export GOROOT=$SOURCE_ROOT/go
+   go version
     ```
 		   
 * Install AdoptOpenJDK11
@@ -236,14 +238,14 @@ export SOURCE_ROOT=/<source_root>/
     ``` 
  
 ## Step 2: Build dependencies
-#### 2.1)  Build Bazel version 0.25.0
+#### 2.1)  Build Bazel version 0.28.1
 
 * Download Bazel 
     ```
     cd $SOURCE_ROOT
     mkdir bazel && cd bazel
-    wget https://github.com/bazelbuild/bazel/releases/download/0.25.0/bazel-0.25.0-dist.zip
-    unzip bazel-0.25.0-dist.zip
+    wget https://github.com/bazelbuild/bazel/releases/download/0.28.1/bazel-0.28.1-dist.zip
+    unzip bazel-0.28.1-dist.zip
     chmod -R +w .
     export CC=/usr/bin/gcc
     export CXX=/usr/bin/g++
@@ -251,76 +253,126 @@ export SOURCE_ROOT=/<source_root>/
 
 * Create a patch file `patch_BUILD.diff` with the following contents:
     ```diff 
-    --- ./tools/cpp/BUILD.oldfile   2019-06-24 09:20:26.858964614 +0000
-    +++ ./tools/cpp/BUILD   2019-06-24 09:20:46.368964614 +0000
-    @@ -93,6 +93,7 @@
-             "x64_windows|compiler": ":cc-compiler-x64_windows",
-             "x64_windows_msvc|compiler": ":cc-compiler-x64_windows_msvc",
-             "ppc|compiler": ":cc-compiler-ppc",
-    +        "s390x|compiler": ":cc-compiler-s390x",
-             "k8": ":cc-compiler-local",
-             "piii": ":cc-compiler-local",
-             "arm": ":cc-compiler-local",
-    @@ -168,6 +169,34 @@
-         toolchain_type = ":toolchain_type",
-     )
-
-    +cc_toolchain(
-    +    name = "cc-compiler-s390x",
-    +    all_files = ":empty",
-    +    ar_files = ":empty",
-    +    as_files = ":empty",
-    +    compiler_files = ":empty",
-    +    cpu = "s390x",
-    +    dwp_files = ":empty",
-    +    linker_files = ":empty",
-    +    objcopy_files = ":empty",
-    +    strip_files = ":empty",
-    +    supports_param_files = 1,
-    +    toolchain_config = ":local_linux",
-    +    toolchain_identifier = "local_linux",
-    +)
-    +
-    +toolchain(
-    +    name = "cc-toolchain-s390x",
-    +    exec_compatible_with = [
-    +        "@bazel_tools//platforms:s390x",
-    +    ],
-    +    target_compatible_with = [
-    +        "@bazel_tools//platforms:s390x",
-    +    ],
-    +    toolchain = ":cc-compiler-s390x",
-    +    toolchain_type = ":toolchain_type",
-    +)
-    +
-     cc_toolchain(
-         name = "cc-compiler-armeabi-v7a",
-         all_files = ":empty",
+    --- third_party/BUILD.old       2019-11-04 15:17:30.320111328 +0000
+    +++ third_party/BUILD   2019-11-04 15:20:16.169881188 +0000
+    @@ -525,6 +525,7 @@
+         # The .so file is an x86 one, so we can just remove it if the CPU is not x86
+         "//src/conditions:arm": "*.so *.jnilib *.dll",
+         "//src/conditions:linux_aarch64": "*.so *.jnilib *.dll",
+    +    "//src/conditions:linux_s390x": "*.so *.jnilib *.dll",
+         # Play it safe -- better have a big binary than a slow binary
+         # zip -d does require an argument. Supply something bogus.
+         "//conditions:default": "*.bogusextension",
     ```
     Apply patch using command mention below:
     ```
-    patch tools/cpp/BUILD < patch_BUILD.diff
+    patch third_party/BUILD < patch_BUILD.diff
     ```  
 
-* Create a patch file `patch_libcc.diff` with the following contents:
+* Create a patch file `patch_cond.diff` with the following contents:
 
     ```diff
-    --- ./tools/cpp/lib_cc_configure.bzl.oldfile    2019-06-24 09:21:04.158964614 +0000
-    +++ ./tools/cpp/lib_cc_configure.bzl    2019-06-24 09:22:21.458964614 +0000
-    @@ -188,6 +188,8 @@
-         result = repository_ctx.execute(["uname", "-m"])
-         if result.stdout.strip() in ["power", "ppc64le", "ppc", "ppc64"]:
-             return "ppc"
-    +    if result.stdout.strip() in ["s390x"]:
-    +        return "s390x"
-         if result.stdout.strip() in ["arm", "armv7l"]:
-             return "arm"
-         if result.stdout.strip() in ["aarch64"]:
+    --- src/conditions/BUILD.old    2019-11-04 15:28:43.808910546 +0000
+    +++ src/conditions/BUILD        2019-11-04 15:16:47.670151315 +0000
+    @@ -63,3 +63,10 @@
+         values = {"define": "EXECUTOR=remote"},
+         visibility = ["//visibility:public"],
+     )
+    +
+    +config_setting(
+    +    name = "linux_s390x",
+    +    values = {"cpu": "s390x"},
+    +    visibility = ["//visibility:public"],
+    +)
+    +
     ```
     Apply patch using command mention below:
     ```
-    patch tools/cpp/lib_cc_configure.bzl < patch_libcc.diff
+    patch src/conditions/BUILD < patch_cond.diff
     ```  
+* Create following 3 patches to address Glibc update in `Ubuntu 19.10` only:
+
+    `l1_epo.patch`
+    ```diff
+    --- bazel/src/core/lib/iomgr/ev_epollex_linux.cc.orig   2019-11-21 20:13:57.710907660 +0000
+    +++ bazel/src/core/lib/iomgr/ev_epollex_linux.cc        2019-11-21 20:15:00.021168085 +0000
+    @@ -1102,7 +1102,7 @@
+     }
+
+     #ifndef NDEBUG
+    -static long gettid(void) { return syscall(__NR_gettid); }
+    +static long sys_gettid(void) { return syscall(__NR_gettid); }
+     #endif
+
+     /* pollset->mu lock must be held by the caller before calling this.
+    @@ -1122,7 +1122,7 @@
+     #define WORKER_PTR (&worker)
+     #endif
+     #ifndef NDEBUG
+    -  WORKER_PTR->originator = gettid();
+    +  WORKER_PTR->originator = sys_gettid();
+     #endif
+       if (GRPC_TRACE_FLAG_ENABLED(grpc_polling_trace)) {
+         gpr_log(GPR_INFO,    
+    ```
+    Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/iomgr/ev_epollex_linux.cc < l1_epo.patch
+    ``` 
+    `l1_lin.patch`
+    ```diff
+    --- bazel/src/core/lib/gpr/log_linux.cc.orig    2019-11-21 20:14:05.400937681 +0000
+    +++ bazel/src/core/lib/gpr/log_linux.cc 2019-11-21 20:15:21.761247940 +0000
+    @@ -40,7 +40,7 @@
+     #include <time.h>
+     #include <unistd.h>
+
+    -static long gettid(void) { return syscall(__NR_gettid); }
+    +static long sys_gettid(void) { return syscall(__NR_gettid); }
+
+     void gpr_log(const char* file, int line, gpr_log_severity severity,
+                  const char* format, ...) {
+    @@ -70,7 +70,7 @@
+       gpr_timespec now = gpr_now(GPR_CLOCK_REALTIME);
+       struct tm tm;
+       static __thread long tid = 0;
+    -  if (tid == 0) tid = gettid();
+    +  if (tid == 0) tid = sys_gettid();
+
+       timer = static_cast<time_t>(now.tv_sec);
+       final_slash = strrchr(args->file, '/');
+    ```
+    Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/gpr/log_linux.cc < l1_lin.patch
+    ``` 
+    `l1_pos.patch`
+    ```diff
+    --- bazel/src/core/lib/gpr/log_posix.cc.orig    2019-11-21 20:14:16.790988206 +0000
+    +++ bazel/src/core/lib/gpr/log_posix.cc 2019-11-21 20:15:45.831337969 +0000
+    @@ -31,7 +31,7 @@
+     #include <string.h>
+     #include <time.h>
+
+    -static intptr_t gettid(void) { return (intptr_t)pthread_self(); }
+    +static intptr_t sys_gettid(void) { return (intptr_t)pthread_self(); }
+
+     void gpr_log(const char* file, int line, gpr_log_severity severity,
+                  const char* format, ...) {
+    @@ -86,7 +86,7 @@
+       char* prefix;
+       gpr_asprintf(&prefix, "%s%s.%09d %7" PRIdPTR " %s:%d]",
+                    gpr_log_severity_string(args->severity), time_buffer,
+    -               (int)(now.tv_nsec), gettid(), display_file, args->line);
+    +               (int)(now.tv_nsec), sys_gettid(), display_file, args->line);
+
+       fprintf(stderr, "%-70s %s\n", prefix, args->message);
+       gpr_free(prefix);
+    ```
+    Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/gpr/log_posix.cc < l1_pos.patch
+    ``` 
 
 * Build Bazel
     ```
@@ -349,6 +401,11 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT/bazel
     patch scripts/bootstrap/compile.sh < patch_compile.diff
     ``` 
+  * If build continues to fail with `java.lang.OutOfMemoryError` increase Java heap of `skylark` as follows:
+    ```
+    vi tools/build_rules/java_rules_skylark.bzl
+    cmd += "%s/bin/javac -J-Xms1g -J-Xmx1g " % java_runtime.java_home
+    ``` 
 
   * Rebuild:
     ```
@@ -371,12 +428,28 @@ export SOURCE_ROOT=/<source_root>/
    ```
   
 #### 2.3) Download Envoy  
+* Build compatible `gn` and `ninja` binaries:
+    * Building `gn`
+         ```
+         cd $SOURCE_ROOT
+         git clone https://gn.googlesource.com/gn
+         cd gn
+         python build/gen.py
+         ninja -C out
+         ```
+    * Building `ninja` (Only on Ubuntu and SLES 12 SP4)
+         ```
+         cd $SOURCE_ROOT
+         git clone https://github.com/ninja-build/ninja.git -b v1.8.2
+         cd ninja
+         ./configure.py --bootstrap
+         ```
 
    ``` 
     cd $SOURCE_ROOT
     git clone https://github.com/istio/envoy/
     cd envoy/
-    git checkout 4f5b5e101a081e05924990b1903d9d46553558d4
+    git checkout release-1.3
    ```    
 
 * Create a patch file `BUILD-envoy.patch` with the following contents:
@@ -409,6 +482,34 @@ export SOURCE_ROOT=/<source_root>/
     ```
     patch bazel/BUILD < BUILD-envoy.patch
     ```  
+* Create a patch file `patch_wee8.patch` with the following contents: (Replace `$SOURCE_ROOT` with appropriate directory)
+    ```diff
+    --- a/bazel/external/wee8.genrule_cmd
+    +++ b/bazel/external/wee8.genrule_cmd
+    @@ -3,7 +3,7 @@
+     set -e
+
+     # This works only on Linux-x86_64 and macOS-x86_64.
+    -if [[ ( `uname` != "Linux" && `uname` != "Darwin" ) || `uname -m` != "x86_64" ]]; then
+    +if [[ ( `uname` != "Linux" && `uname` != "Darwin" ) || (`uname -m` != "s390x" && `uname -m` != "x86_64") ]]; then
+       echo "ERROR: wee8 is currently supported only on Linux-x86_64 and macOS-x86_64."
+       exit 1
+     fi
+    @@ -67,8 +67,8 @@ WEE8_BUILD_ARGS+=" v8_use_external_startup_data=false"
+     WEE8_BUILD_ARGS+=" v8_enable_shared_ro_heap=false"
+
+     # Build wee8.
+    -third_party/depot_tools/gn gen out/wee8 --args="$$WEE8_BUILD_ARGS"
+    -third_party/depot_tools/ninja -C out/wee8 wee8
+    +/$SOURCE_ROOT/gn/out/gn gen out/wee8 --args="$$WEE8_BUILD_ARGS"
+    +/$SOURCE_ROOT/ninja/ninja -C out/wee8 wee8
+
+    # Move compiled library to the expected destinations.
+    ```
+    Apply patch using command mention below:
+    ```bash
+    patch bazel/external/wee8.genrule_cmd < patch_wee8.patch
+    ``` 
 
 * Create a patch file `luajit-patch.patch` with the following contents:
     ```diff
@@ -492,30 +593,151 @@ export SOURCE_ROOT=/<source_root>/
      def _is_linux_x86_64(ctxt):
          return _is_linux(ctxt) and _is_arch(ctxt, "x86_64")
     ```
+* Create following 3 patches to address Glibc update in `Ubuntu 19.10` in `$SOURCE_ROOT/envoy/bazel` direcory:
+
+    `l1_epo.patch`
+    ```diff
+    --- bazel/src/core/lib/iomgr/ev_epollex_linux.cc.orig   2019-11-21 20:13:57.710907660 +0000
+    +++ bazel/src/core/lib/iomgr/ev_epollex_linux.cc        2019-11-21 20:15:00.021168085 +0000
+    @@ -1102,7 +1102,7 @@
+     }
+
+     #ifndef NDEBUG
+    -static long gettid(void) { return syscall(__NR_gettid); }
+    +static long sys_gettid(void) { return syscall(__NR_gettid); }
+     #endif
+
+     /* pollset->mu lock must be held by the caller before calling this.
+    @@ -1122,7 +1122,7 @@
+     #define WORKER_PTR (&worker)
+     #endif
+     #ifndef NDEBUG
+    -  WORKER_PTR->originator = gettid();
+    +  WORKER_PTR->originator = sys_gettid();
+     #endif
+       if (GRPC_TRACE_FLAG_ENABLED(grpc_polling_trace)) {
+         gpr_log(GPR_INFO,    
+    ```
+    `l1_lin.patch`
+    ```diff
+    --- bazel/src/core/lib/gpr/log_linux.cc.orig    2019-11-21 20:14:05.400937681 +0000
+    +++ bazel/src/core/lib/gpr/log_linux.cc 2019-11-21 20:15:21.761247940 +0000
+    @@ -40,7 +40,7 @@
+     #include <time.h>
+     #include <unistd.h>
+
+    -static long gettid(void) { return syscall(__NR_gettid); }
+    +static long sys_gettid(void) { return syscall(__NR_gettid); }
+
+     void gpr_log(const char* file, int line, gpr_log_severity severity,
+                  const char* format, ...) {
+    @@ -70,7 +70,7 @@
+       gpr_timespec now = gpr_now(GPR_CLOCK_REALTIME);
+       struct tm tm;
+       static __thread long tid = 0;
+    -  if (tid == 0) tid = gettid();
+    +  if (tid == 0) tid = sys_gettid();
+
+       timer = static_cast<time_t>(now.tv_sec);
+       final_slash = strrchr(args->file, '/');
+    ```
+    `l1_pos.patch`
+    ```diff
+    --- bazel/src/core/lib/gpr/log_posix.cc.orig    2019-11-21 20:14:16.790988206 +0000
+    +++ bazel/src/core/lib/gpr/log_posix.cc 2019-11-21 20:15:45.831337969 +0000
+    @@ -31,7 +31,7 @@
+     #include <string.h>
+     #include <time.h>
+
+    -static intptr_t gettid(void) { return (intptr_t)pthread_self(); }
+    +static intptr_t sys_gettid(void) { return (intptr_t)pthread_self(); }
+
+     void gpr_log(const char* file, int line, gpr_log_severity severity,
+                  const char* format, ...) {
+    @@ -86,7 +86,7 @@
+       char* prefix;
+       gpr_asprintf(&prefix, "%s%s.%09d %7" PRIdPTR " %s:%d]",
+                    gpr_log_severity_string(args->severity), time_buffer,
+    -               (int)(now.tv_nsec), gettid(), display_file, args->line);
+    +               (int)(now.tv_nsec), sys_gettid(), display_file, args->line);
+
+       fprintf(stderr, "%-70s %s\n", prefix, args->message);
+       gpr_free(prefix);
+    ```
+* Create a patch file `repositories-envoy.bzl.patch` with the following contents: `Ubuntu 19.10 only`
+    ```diff 
+    --- a/bazel/repositories.bzl
+    +++ b/bazel/repositories.bzl
+    @@ -616,6 +616,9 @@ def _com_github_grpc_grpc():
+                 "@envoy//bazel:grpc-protoinfo-2.patch",
+                 # Pre-integration of https://github.com/grpc/grpc/pull/19860
+                 "@envoy//bazel:grpc-protoinfo-3.patch",
+     +           "@envoy//bazel:l1_epo.patch",
+     +           "@envoy//bazel:l1_lin.patch",
+     +           "@envoy//bazel:l1_pos.patch",
+             ],
+             patch_args = ["-p1"],
+         )
+    @@ -689,7 +692,7 @@ def _com_github_gperftools_gperftools():
+         http_archive(
+             name = "com_github_gperftools_gperftools",
+             build_file_content = BUILD_ALL_CONTENT,
+    -        patch_cmds = ["./autogen.sh"],
+    +        #patch_cmds = ["./autogen.sh"],
+             **location
+         )
+
+    @@ -753,3 +756,6 @@ def _is_linux_ppc(ctxt):
+
+     def _is_linux_x86_64(ctxt):
+         return _is_linux(ctxt) and _is_arch(ctxt, "x86_64")
+    +
+    +def _is_linux_s390x(ctxt):
+    +    return _is_linux(ctxt) and _is_arch(ctxt, "s390x")
+    ```
     Apply patch using command mention below:
     ```
     patch bazel/repositories.bzl < repositories-envoy.bzl.patch
     ```  
+* Create a patch file `patch_rhel_foreign.patch` with the following contents `RHEL systems only`:
 
+    _**Note:** Substitute for $SOURCE_ROOT in the below diff._
+    ```diff
+    --- a/bazel/foreign_cc/BUILD
+    +++ b/bazel/foreign_cc/BUILD
+    @@ -279,6 +279,7 @@ envoy_cmake_external(
+         name = "zlib",
+         cache_entries = {
+             "CMAKE_BUILD_TYPE": "RelWithDebInfo",
+    +        "CMAKE_MAKE_PROGRAM": "/$SOURCE_ROOT/ninja/ninja",
+         },
+         copy_pdb = True,
+         lib_source = "@net_zlib//:all",
+    ```
+    Apply patch using command mention below:
+    ```
+    patch bazel/foreign_cc/BUILD < patch_rhel_foreign.patch
+    ``` 
 * Create a patch file `BUILD-api.patch` with the following contents:
     ```diff 
-    --- a/source/common/api/BUILD
-    +++ b/source/common/api/BUILD
-    @@ -26,12 +26,14 @@ envoy_cc_library(
+    --- source/common/api/BUILD.old 2019-11-04 15:38:40.759873280 +0000
+    +++ source/common/api/BUILD     2019-11-04 15:39:40.280343148 +0000
+    @@ -26,6 +26,7 @@
              "//bazel:linux_x86_64": ["os_sys_calls_impl_linux.cc"],
              "//bazel:linux_aarch64": ["os_sys_calls_impl_linux.cc"],
              "//bazel:linux_ppc": ["os_sys_calls_impl_linux.cc"],
-    +       "//bazel:linux_s390x": ["os_sys_calls_impl_linux.cc"],
+    +        "//bazel:linux_s390x": ["os_sys_calls_impl_linux.cc"],
+             "//bazel:linux_mips64": ["os_sys_calls_impl_linux.cc"],
              "//conditions:default": [],
          }) + envoy_select_hot_restart(["os_sys_calls_impl_hot_restart.cc"]),
-         hdrs = ["os_sys_calls_impl.h"] + select({
+    @@ -33,6 +34,7 @@
              "//bazel:linux_x86_64": ["os_sys_calls_impl_linux.h"],
              "//bazel:linux_aarch64": ["os_sys_calls_impl_linux.h"],
              "//bazel:linux_ppc": ["os_sys_calls_impl_linux.h"],
-    +       "//bazel:linux_s390x": ["os_sys_calls_impl_linux.h"],
+    +        "//bazel:linux_s390x": ["os_sys_calls_impl_linux.h"],
+             "//bazel:linux_mips64": ["os_sys_calls_impl_linux.h"],
              "//conditions:default": [],
          }) + envoy_select_hot_restart(["os_sys_calls_impl_hot_restart.h"]),
-         deps = [
     ```
     Apply patch using command mention below:
     ```
@@ -524,16 +746,16 @@ export SOURCE_ROOT=/<source_root>/
 
 * Create a patch file `BUILD-exe.patch` with the following contents:
     ```diff 
-    --- ./source/exe/BUILD.oldfile  2019-06-24 11:29:15.929115941 +0000
-    +++ ./source/exe/BUILD.newfile  2019-06-26 10:13:46.299394111 +0000
-    @@ -46,6 +46,7 @@
+    --- source/exe/BUILD.old        2019-11-04 15:43:58.161661624 +0000
+    +++ source/exe/BUILD    2019-11-04 15:44:39.221791705 +0000
+    @@ -44,6 +44,7 @@
          ] + select({
              "//bazel:windows_x86_64": envoy_windows_extensions(),
              "//bazel:linux_ppc": envoy_all_extensions(PPC_SKIP_TARGETS),
-    +       "//bazel:linux_s390x": envoy_all_extensions(),
+    +        "//bazel:linux_s390x": envoy_all_extensions(),
+             "//bazel:boringssl_disabled": envoy_all_extensions(NOBORINGSSL_SKIP_TARGETS),
              "//conditions:default": envoy_all_extensions(),
          }),
-     )
     ```
     Apply patch using command mention below:
     ```
@@ -542,23 +764,12 @@ export SOURCE_ROOT=/<source_root>/
 
 * Create a patch file `repository_locations.bzl.patch` with the following contents:
     ```diff 
-    diff --git a/bazel/repository_locations.bzl b/bazel/repository_locations.bzl
-    index b7b8a0c..b9781cf 100644
     --- a/bazel/repository_locations.bzl
     +++ b/bazel/repository_locations.bzl
-    @@ -50,7 +50,7 @@ REPOSITORY_LOCATIONS = dict(
-        com_github_eile_tclap = dict(
-            sha256 = "f0ede0721dddbb5eba3a47385a6e8681b14f155e1129dd39d1a959411935098f",
-            strip_prefix = "tclap-tclap-1-2-1-release-final",
-    -        urls = ["https://github.com/eile/tclap/archive/tclap-1-2-1-release-final.tar.gz"],
-    +        urls = ["https://github.com/mirror/tclap/archive/tclap-1-2-1-release-final.tar.gz"],
-        ),
-        com_github_fmtlib_fmt = dict(
-            sha256 = "4c0741e10183f75d7d6f730b8708a99b329b2f942dad5a9da3385ab92bb4a15c",
-    @@ -77,9 +77,10 @@ REPOSITORY_LOCATIONS = dict(
-            # TODO(cmluciano): Bump to release 2.8
-            # This sha is specifically chosen to fix ppc64le builds that require inclusion
-            # of asm/ptrace.h
+    @@ -85,9 +85,10 @@ REPOSITORY_LOCATIONS = dict(
+             # TODO(cmluciano): Bump to release 2.8
+             # This sha is specifically chosen to fix ppc64le builds that require inclusion
+             # of asm/ptrace.h
     -        sha256 = "18574813a062eee487bc1b761e8024a346075a7cb93da19607af362dc09565ef",
     -        strip_prefix = "gperftools-fc00474ddc21fff618fc3f009b46590e241e425e",
     -        urls = ["https://github.com/gperftools/gperftools/archive/fc00474ddc21fff618fc3f009b46590e241e425e.tar.gz"],
@@ -566,28 +777,46 @@ export SOURCE_ROOT=/<source_root>/
     +        strip_prefix = "gperftools-2.7",
     +        urls = ["https://github.com/gperftools/gperftools/releases/download/gperftools-2.7/gperftools-2.7.tar.gz"],
     +
-        ),
-        com_github_grpc_grpc = dict(
-            sha256 = "ba8b08a697b66e14af35da07753583cf32ff3d14dcd768f91b1bbe2e6c07c349",
-    @@ -87,9 +88,9 @@ REPOSITORY_LOCATIONS = dict(
-            urls = ["https://github.com/grpc/grpc/archive/v1.20.1.tar.gz"],
-        ),
-        com_github_luajit_luajit = dict(
+         ),
+         com_github_grpc_grpc = dict(
+             sha256 = "bcb01ac7029a7fb5219ad2cbbc4f0a2df3ef32db42e236ce7814597f4b04b541",
+    @@ -96,9 +97,9 @@ REPOSITORY_LOCATIONS = dict(
+             urls = ["https://github.com/grpc/grpc/archive/79a8b5289e3122d2cea2da3be7151d37313d6f46.tar.gz"],
+         ),
+         com_github_luajit_luajit = dict(
     -        sha256 = "409f7fe570d3c16558e594421c47bdd130238323c9d6fd6c83dedd2aaeb082a8",
     -        strip_prefix = "LuaJIT-2.1.0-beta3",
     -        urls = ["https://github.com/LuaJIT/LuaJIT/archive/v2.1.0-beta3.tar.gz"],
     +        #sha256 = "409f7fe570d3c16558e594421c47bdd130238323c9d6fd6c83dedd2aaeb082a8",
     +        strip_prefix = "LuaJIT-2.1",
     +        urls = ["https://github.com/linux-on-ibm-z/LuaJIT/archive/v2.1.zip"],
-        ),
-        com_github_nanopb_nanopb = dict(
-            sha256 = "5fb4dab0b7f6a239908407fe07c9d03877cd0502abb637e38c41091cb9c1d438",
+         ),
+         com_github_nanopb_nanopb = dict(
+             sha256 = "5fb4dab0b7f6a239908407fe07c9d03877cd0502abb637e38c41091cb9c1d438",
     ```
     Apply patch using command mention below:
     ```
     patch bazel/repository_locations.bzl < repository_locations.bzl.patch
     ```  
 
+* Create a patch file `http_integration.patch` with the following contents:
+    ```diff 
+    --- a/test/integration/http_integration.cc
+    +++ b/test/integration/http_integration.cc
+    @@ -309,7 +309,7 @@ void HttpIntegrationTest::cleanupUpstreamAndDownstream() {
+     uint64_t HttpIntegrationTest::waitForNextUpstreamRequest(
+         const std::vector<uint64_t>& upstream_indices,
+         std::chrono::milliseconds /*connection_wait_timeout*/) {
+    -  uint64_t upstream_with_request;
+    +  uint64_t upstream_with_request = 0;
+       // If there is no upstream connection, wait for it to be established.
+       if (!fake_upstream_connection_) {
+         AssertionResult result = AssertionFailure();
+    ```
+    Apply patch using command mention below:
+    ```
+    patch test/integration/http_integration.cc < http_integration.patch
+    ``` 
 * Create a patch file `patch_utility.diff` with the following contents:  
 
     ```diff  
@@ -635,12 +864,12 @@ export SOURCE_ROOT=/<source_root>/
    
 
 ## Step 3: Building Istio-proxy	
-#### 3.1) Download source code of Istio Proxy version 1.2.2
+#### 3.1) Download source code of Istio Proxy version 1.3.4
 
    ```bash
     cd $SOURCE_ROOT
     git clone https://github.com/istio/proxy.git
-    cd proxy && git checkout 1.2.2
+    cd proxy && git checkout 1.3.4
    ```
 
 * Edit file `$SOURCE_ROOT/proxy/WORKSPACE`:
@@ -686,46 +915,110 @@ export SOURCE_ROOT=/<source_root>/
 
      # TODO(silentdai) Use bazel args to select envoy between local or http
     ```
+* Comment `envoy_cc_test` in file `$SOURCE_ROOT/proxy/extensions/stats/BUILD` to address `non-trivial designated initializers not supported` warnings during compile process:
+    ```diff
+    --- a/extensions/stats/BUILD
+    +++ b/extensions/stats/BUILD
+    @@ -54,14 +54,14 @@ proto_library(
+         srcs = ["config.proto"],
+     )
+
+    -envoy_cc_test(
+    -    name = "plugin_test",
+    -    size = "small",
+    -    srcs = ["plugin_test.cc"],
+    -    repository = "@envoy",
+    -    deps = [
+    -        ":stats_plugin",
+    -        "//external:abseil_hash_testing",
+    -        "@envoy//source/extensions/common/wasm:wasm_lib",
+    -    ],
+    -)
+    +#envoy_cc_test(
+    +#    name = "plugin_test",
+    +#    size = "small",
+    +#    srcs = ["plugin_test.cc"],
+    +#    repository = "@envoy",
+    +#    deps = [
+    +#        ":stats_plugin",
+    +#        "//external:abseil_hash_testing",
+    +#        "@envoy//source/extensions/common/wasm:wasm_lib",
+    +#    ],
+    +#)
+    ```
+* Edit file `$SOURCE_ROOT/proxy/src/istio/utils/logger_test.cc` to prevent compiler warning related to `Wreturn-type`:
+    ```diff
+    --- a/src/istio/utils/logger_test.cc
+    +++ b/src/istio/utils/logger_test.cc
+    @@ -49,6 +49,7 @@ class CountingLogger : public Logger {
+           case Level::ERROR_:
+             return true;
+         }
+    +    return false;
+       }
+    ```
 	
 #### 3.2) Build Istio Proxy
 Proxy binaries should be built in both `debug` and `release` mode. Once the build completes, the binary file named `envoy` will be created under `$SOURCE_ROOT/proxy/bazel-bin/src/envoy/`. Take backup of the debug binary before proceeding with release mode.
 
 * In DEBUG mode
-    * Create a patch file `patch_debug.diff` with the following contents: 
+    * Modidy `Makefile` as follows: 
 
-        * On Ubuntu , RHEL and SLES 15 
+        * On Ubuntu , RHEL and SLES 15 SP1 
 		   
-            ```diff   
-            --- Makefile.oldfile	2019-06-26 13:17:38.258405053 +0000
-            +++ Makefile.newfile	2019-06-26 13:18:00.698405053 +0000
-            @@ -35,7 +35,7 @@
- 
-             # Removed 'bazel shutdown' as it could cause CircleCI to hang
+            ```diff
+            --- a/Makefile
+            +++ b/Makefile
+            @@ -39,7 +39,7 @@ endif
+
+             UNAME := $(shell uname)
+             ifeq ($(UNAME),Linux)
+            -BAZEL_CONFIG_DEV  = --config=libc++
+            +BAZEL_CONFIG_DEV  =
+             BAZEL_CONFIG_REL  = --config=libc++ --config=release
+             BAZEL_CONFIG_ASAN = --config=clang-asan --config=libc++
+             BAZEL_CONFIG_TSAN = --config=clang-tsan --config=libc++
+            @@ -52,7 +52,7 @@ BAZEL_CONFIG_TSAN = # no working config
+            endif
+
              build:
-            -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS)
-            +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
- 
-             # Build only envoy - fast
-             build_envoy:   
+            -       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) 
+            $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS)
+            +       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) 
+            $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
+
+            build_envoy:
+                    export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) 
+            $(BAZEL_CONFIG_REL) //src/envoy:envoy
+
             ``` 
         * on SLES 12 SP4
             ```diff
-            --- Makefile.oldfile	2019-07-08 05:48:08.090811924 +0000
-            +++ Makefile.newfile	2019-07-08 05:49:42.990811924 +0000
-            @@ -35,7 +35,7 @@
- 
-             # Removed 'bazel shutdown' as it could cause CircleCI to hang
-             build:
-            -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS)
-            +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build --copt           "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
- 
-             # Build only envoy - fast
-             build_envoy:
+            --- Makefile.old        2019-11-15 21:12:05.213128798 +0000
+            +++ Makefile    2019-11-15 21:50:05.664144114 +0000
+            @@ -39,7 +39,7 @@
+
+            UNAME := $(shell uname)
+           ifeq ($(UNAME),Linux)
+          -BAZEL_CONFIG_DEV  = --config=libc++
+          +BAZEL_CONFIG_DEV  =
+           BAZEL_CONFIG_REL  = --config=libc++ --config=release
+           BAZEL_CONFIG_ASAN = --config=clang-asan --config=libc++
+           BAZEL_CONFIG_TSAN = --config=clang-tsan --config=libc++
+           @@ -52,7 +52,7 @@
+           endif
+
+           build:
+           -       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) 
+           $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS)
+           +       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build --copt "- 
+            DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS) -- 
+            host_javabase=@local_jdk//:jdk
+
+            build_envoy:
+                   export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) 
+            $(BAZEL_CONFIG_REL) //src/envoy:envoy
             ``` 
-        Apply patch using command mention below:
-        ```
-        patch Makefile < patch_debug.diff
-        ``` 
     * Build Proxy   
         ```
         cd $SOURCE_ROOT/proxy
@@ -734,9 +1027,9 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
 	
 * In RELEASE mode
 
-    * Create a patch file `patch_release.diff` with the following contents:  
+    * Modify `Makefile` as follows:  
   
-        * On Ubuntu , RHEL and SLES 15       
+        * On Ubuntu , RHEL and SLES 15 SP1       
     
             ```diff  
             --- Makefile.oldfile	2019-06-26 13:18:59.438394935 +0000
@@ -755,23 +1048,31 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
         * On SLES 12 SP4 
 	
             ```diff   
-            --- Makefile.oldfile	2019-07-08 05:55:12.670811924 +0000
-            +++ Makefile.newfile	2019-07-08 05:57:28.380811924 +0000
-            @@ -35,7 +35,7 @@
- 
-             # Removed 'bazel shutdown' as it could cause CircleCI to hang
-             build:
-            -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build --copt          "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
-            +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) build -c opt --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk
- 
-             # Build only envoy - fast
-             build_envoy:
-            ```
+            --- Makefile.old        2019-11-15 21:12:05.213128798 +0000
+            +++ Makefile    2019-11-15 21:50:05.664144114 +0000
+            @@ -39,7 +39,7 @@
 
-        Apply patch using command mention below:
-        ```
-        patch Makefile < patch_release.diff
-        ``` 	
+            UNAME := $(shell uname)
+           ifeq ($(UNAME),Linux)
+          -BAZEL_CONFIG_DEV  = --config=libc++
+          +BAZEL_CONFIG_DEV  =
+           BAZEL_CONFIG_REL  = --config=libc++ --config=release
+           BAZEL_CONFIG_ASAN = --config=clang-asan --config=libc++
+           BAZEL_CONFIG_TSAN = --config=clang-tsan --config=libc++
+           @@ -52,7 +52,7 @@
+           endif
+
+           build:
+           -       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) 
+           $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS)
+           +       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build -c opt --copt "- 
+            DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS) -- 
+            host_javabase=@local_jdk//:jdk
+
+            build_envoy:
+                   export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) 
+            $(BAZEL_CONFIG_REL) //src/envoy:envoy
+            ```
       	
     * Build Proxy   
 	
@@ -779,39 +1080,65 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
         cd $SOURCE_ROOT/proxy
         make build
         ```
+_**Note:** Build might crash with `gcc: internal compiler error` which typically happens due to high resource usage while building the `proxy`. Try limiting Bazel `jobs` to a smaller number in the `Makefile`: `export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) build -c opt $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS) --host_javabase=@local_jdk//:jdk --jobs=10`.
+On `RHEL` systems, `zlib` might fail to build. If this happens then modify `SOURCE_ROOT/envoy/bazel/foreign_cc/BUILD`to add `ninja` location for CMake as follows `"CMAKE_MAKE_PROGRAM": "SOURCE_ROOT/ninja/ninja",` as part of `cache_entries` of `zlib` build specification._
+
 ## Step 4:  Execute Test Suite (Optional)
 
 
 * Create a patch file `patch_test.diff` with the following contents to run only ipv4 test cases as ipv6 ones are not supported:
 
-    * On Ubuntu, RHEL and SLES 15  
+    * On Ubuntu, RHEL and SLES 15 SP1 
         ```diff 	
-        --- Makefile.oldfile	2019-06-26 13:19:46.308379963 +0000
-        +++ Makefile.newfile	2019-06-26 13:20:46.288379963 +0000
-        @@ -45,7 +45,7 @@
-         	@bazel clean
- 
+        --- a/Makefile
+        +++ b/Makefile
+        @@ -39,7 +39,7 @@ endif
+
+         UNAME := $(shell uname)
+         ifeq ($(UNAME),Linux)
+        -BAZEL_CONFIG_DEV  = --config=libc++
+        +BAZEL_CONFIG_DEV  =
+         BAZEL_CONFIG_REL  = --config=libc++ --config=release
+         BAZEL_CONFIG_ASAN = --config=clang-asan --config=libc++
+         BAZEL_CONFIG_TSAN = --config=clang-tsan --config=libc++
+        @@ -61,7 +61,7 @@ clean:
+                @bazel clean
+
          test:
-        -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)
-        +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)         --test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
- 
+        -	export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS)
+        +	export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETaS) --test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
+
          test_asan:
-         	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) --config=clang-asan -- $(BAZEL_TARGETS) $(SANITIZER_EXCLUSIONS)
+                export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_ASAN) -- $(BAZEL_TARGETS) $(SANITIZER_EXCLUSIONS)
+
         ```
 
     * On SLES 12 SP4      
         ```diff
-        --- Makefile.oldfile	2019-07-08 06:20:47.020845262 +0000
-        +++ Makefile.newfile	2019-07-08 06:24:50.700845262 +0000
-        @@ -45,7 +45,7 @@
-         	@bazel clean
- 
+        --- Makefile.old        2019-11-15 21:12:05.213128798 +0000
+        +++ Makefile    2019-11-15 22:49:43.443464578 +0000
+        @@ -39,7 +39,7 @@
+
+         UNAME := $(shell uname)
+         ifeq ($(UNAME),Linux)
+        -BAZEL_CONFIG_DEV  = --config=libc++
+        +BAZEL_CONFIG_DEV  =
+         BAZEL_CONFIG_REL  = --config=libc++ --config=release
+         BAZEL_CONFIG_ASAN = --config=clang-asan --config=libc++
+         BAZEL_CONFIG_TSAN = --config=clang-tsan --config=libc++
+        @@ -61,7 +61,7 @@
+                @bazel clean
+
          test:
-        -	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)
-        +	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_TEST_ARGS) $(BAZEL_TARGETS)       --test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
- 
-         test_asan:
-         	PATH=$(PATH) CC=$(CC) CXX=$(CXX) bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_TEST_ARGS) --config=clang-asan -- $(BAZEL_TARGETS) $(SANITIZER_EXCLUSIONS)
+        -       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) 
+        $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS)
+        +       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test --copt "- 
+        DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS) -- 
+        test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
+
+        test_asan:
+                export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) 
+        $(BAZEL_CONFIG_ASAN) -- $(BAZEL_TARGETS) $(SANITIZER_EXCLUSIONS)
         ```
     
     Apply patch using command mention below:
@@ -830,4 +1157,3 @@ _**Note:** Test case ( `//test/integration:mixer_fault_test` ) is failing on bot
 
 ## References:
    https://github.com/istio/proxy 
-
