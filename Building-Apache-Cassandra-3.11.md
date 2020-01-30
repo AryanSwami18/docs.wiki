@@ -101,13 +101,19 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   cd $SOURCE_ROOT/cassandra
   ant
   ```
+ #### 1.8) Apply below changes. Details at [CASSANDRA-15518](https://issues.apache.org/jira/browse/CASSANDRA-15518)
+  ```bash
+  cd $SOURCE_ROOT/cassandra
+  sed -i "s/\<http\>/https/g" build.properties.default
+  sed -i "89s/\<http:\/\/repo2\>/https:\/\/repo1/" build.xml
+  ```
   
 ## Step 2: Replace x86 specific jar files
 * Replace Snappy-Java
   ```bash
   cd $SOURCE_ROOT/cassandra
   rm lib/snappy-java-1.1.1.7.jar
-  wget -O lib/snappy-java-1.1.2.6.jar http://central.maven.org/maven2/org/xerial/snappy/snappy-java/1.1.2.6/snappy-java-1.1.2.6.jar 
+  wget -O lib/snappy-java-1.1.2.6.jar https://repo1.maven.org/maven2/org/xerial/snappy/snappy-java/1.1.2.6/snappy-java-1.1.2.6.jar
   ```        
 
 * Build and replace JNA
