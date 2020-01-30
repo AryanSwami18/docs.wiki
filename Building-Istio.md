@@ -1,10 +1,10 @@
 # Building Istio
 
-The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.2.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.3.4 on Linux on IBM Z for following distributions:
 
-* RHEL (7.4, 7.5, 7.6, 8.0)  
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* RHEL (7.5, 7.6, 7.7, 8.0)  
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ If you want to build Istio using manual steps, go to step 2.
 Use the following commands to build Istio using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Istio). Please make sure you have wget and Docker installed.
     
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Istio/1.2.2/build_istio.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Istio/1.3.4/build_istio.sh
 
 # Build Istio
 bash build_istio.sh  
@@ -30,31 +30,31 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* Istio Proxy - v1.2.2 (RHEL, SLES, Ubuntu)      
+* Istio Proxy - v1.3.4 (RHEL, SLES, Ubuntu)      
   Instructions for building Istio Proxy are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) 
 
-* RHEL (7.4, 7.5, 7.6, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0)
   ```
   sudo yum install -y wget tar make zip unzip git vim binutils-devel bzip2 which automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel mercurial
   ```
 
-* SLES (12 SP4 , 15)
+* SLES (12 SP4, 15 SP1)
   ```  
    sudo zypper install -y wget tar make zip unzip git vim binutils-devel bzip2 glibc-devel makeinfo zlib-devel curl which automake autoconf libtool zlib pkg-config libcurl-devel mercurial patch
    ```
 
-* Ubuntu (16.04, 18.04, 19.04)  
+* Ubuntu (16.04, 18.04, 19.10)  
   ```
   sudo apt-get update  
   sudo apt-get install -y pkg-config zip tar zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl libcurl3-dev bzip2 mercurial patch
   ```	
 
-* Install Go - v1.12.5 
+* Install Go - v1.13 
  
   ```
   cd $SOURCE_ROOT
-  wget https://storage.googleapis.com/golang/go1.12.5.linux-s390x.tar.gz
-  tar -xzf go1.12.5.linux-s390x.tar.gz
+  wget https://storage.googleapis.com/golang/go1.13.linux-s390x.tar.gz
+  tar -xzf go1.13.linux-s390x.tar.gz
   sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc (Only for RHEL and SLES)
   export PATH=$SOURCE_ROOT/go/bin:$PATH
   export GOROOT=$SOURCE_ROOT/go
@@ -86,53 +86,43 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   mkdir -p $GOPATH/src/istio.io && cd $GOPATH/src/istio.io
   git clone https://github.com/istio/istio.git
   cd istio
-  git checkout 1.2.2
+  git checkout 1.3.4
   ```
 
 #### 3.2)  Edit `$GOPATH/src/istio.io/istio/bin/init.sh` file to refer to local Envoy binaries:
 
   ```diff
-  --- ./bin/init.sh.oldfile       2019-06-26 08:11:55.908860580 +0000
-  +++ ./bin/init.sh.newfile       2019-06-25 09:56:51.898964414 +0000
-  @@ -114,25 +114,26 @@
-       rm -f "${ISTIO_OUT}/envoy" "${ROOTDIR}/pilot/pkg/proxy/envoy/envoy" "${ISTIO_BIN}/envoy"
+  --- a/bin/init.sh
+  +++ b/bin/init.sh
+  @@ -96,13 +96,17 @@ function download_envoy_if_necessary () {
 
-       # Download debug envoy binary.
-  -    mkdir -p "$ISTIO_ENVOY_DEBUG_DIR"
-  +    mkdir -p $ISTIO_ENVOY_DEBUG_DIR/usr/local/bin
-  +    cp <path-to-envoy-debug-binary/envoy> $ISTIO_ENVOY_DEBUG_DIR/usr/local/bin
-       pushd "$ISTIO_ENVOY_DEBUG_DIR"
-       if [ "$LOCAL_OS" == "Darwin" ] && [ "$GOOS" != "linux" ]; then
-          ISTIO_ENVOY_DEBUG_URL=${ISTIO_ENVOY_MAC_RELEASE_URL}
-       fi
-       echo "Downloading envoy debug artifact: ${DOWNLOAD_COMMAND} ${ISTIO_ENVOY_DEBUG_URL}"
-  -    time ${DOWNLOAD_COMMAND} "${ISTIO_ENVOY_DEBUG_URL}" | tar xz
-  +
-       cp usr/local/bin/envoy "$ISTIO_ENVOY_DEBUG_PATH"
-       rm -rf usr
-       popd
+       # Download and extract the binary to the output directory.
+       echo "Downloading Envoy: ${DOWNLOAD_COMMAND} $1 to $2"
+  -    time ${DOWNLOAD_COMMAND} "$1" | tar xz
+  +    #time ${DOWNLOAD_COMMAND} "$1" | tar xz
 
-       # Download release envoy binary.
-  -    mkdir -p "$ISTIO_ENVOY_RELEASE_DIR"
-  +    mkdir -p $ISTIO_ENVOY_RELEASE_DIR/usr/local/bin
-  +    cp <path-to-envoy-release-binary/envoy> $ISTIO_ENVOY_RELEASE_DIR/usr/local/bin
-       pushd "$ISTIO_ENVOY_RELEASE_DIR"
-       if [ "$LOCAL_OS" == "Darwin" ] && [ "$GOOS" != "linux" ]; then
-          ISTIO_ENVOY_RELEASE_URL=${ISTIO_ENVOY_MAC_RELEASE_URL}
-       fi
-       echo "Downloading envoy release artifact: ${DOWNLOAD_COMMAND} ${ISTIO_ENVOY_RELEASE_URL}"
-  -    time ${DOWNLOAD_COMMAND} "${ISTIO_ENVOY_RELEASE_URL}" | tar xz
-       cp usr/local/bin/envoy "$ISTIO_ENVOY_RELEASE_PATH"
-       rm -rf usr
-       popd
+       # Copy the extracted binary to the output location
+  -    cp usr/local/bin/envoy "$2"
+  +    if [[ "$2" ==  "$ISTIO_ENVOY_LINUX_DEBUG_PATH" ]] ; then
+  +      cp /local-debug-envoy-directory/bin/debug/envoy "$2"
+  +    else
+  +      cp /local-release-envoy-directory/bin/release/envoy "$2"
+  +    fi
+
+       # Remove the extracted binary.
+  -    rm -rf usr
+  +    #rm -rf usr
+
+       # Make a copy named just "envoy" in the same directory (overwrite if necessary).
+       echo "Copying $2 to $(dirname "$2")/envoy"
   ```  
 
 #### 3.3)  Edit file `$GOPATH/src/istio.io/istio/bin/init_helm.sh` to refer to local Helm binary: 
 
   ```diff
-  --- ./bin/init_helm.sh.oldfile  2019-06-26 08:11:30.378860580 +0000
-  +++ ./bin/init_helm.sh.newfile  2019-06-25 09:59:53.688964414 +0000
-  @@ -67,10 +67,8 @@
+  --- a/bin/init_helm.sh
+  +++ b/bin/init_helm.sh
+  @@ -67,10 +67,11 @@ if [ ! -f "${ISTIO_OUT}/version.helm.${HELM_VER}" ] ; then
        TD=$(mktemp -d)
        # Install helm. Please keep it in sync with .circleci
        cd "${TD}" && \
@@ -140,8 +130,11 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   -        tar xfz helm.tgz && \
   -        mv ${LOCAL_OS}-amd64/helm "${ISTIO_OUT}/helm-${HELM_VER}" && \
   -        cp "${ISTIO_OUT}/helm-${HELM_VER}" "${ISTIO_OUT}/helm" && \
-  +
-  +        cp <path-to-Helm-binary/helm> "${ISTIO_OUT}/helm" && \
+  +        #curl -Lo "${TD}/helm.tgz" "https://storage.googleapis.com/kubernetes-helm/helm-${HELM_VER}-${LOCAL_OS}-amd64.tar.gz" && \
+  +        #tar xfz helm.tgz && \
+  +        #mv ${LOCAL_OS}-amd64/helm "${ISTIO_OUT}/helm-${HELM_VER}" && \
+  +        #cp "${ISTIO_OUT}/helm-${HELM_VER}" "${ISTIO_OUT}/helm" && \
+  +        cp $GOPATH/src/k8s.io/helm/bin/helm "${ISTIO_OUT}/helm" && \
            rm -rf "${TD}" && \
            touch "${ISTIO_OUT}/version.helm.${HELM_VER}"
    fi
@@ -160,10 +153,11 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   cd $GOPATH/src/istio.io/istio
   sudo env PATH=$PATH make test
   ```
+  _**Note:** Test cases ( `TestEnvoy/envoyInit` ) and ( `TestEnvoy/service` ) are failing on both x86 and s390x ._
 
 ## Step 5: Istio Integration 
       
   *  [Istio with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes) 
-   
+
 ## Reference
 https://istio.io/
