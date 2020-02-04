@@ -1,9 +1,9 @@
 # Building MariaDB MaxScale
 
-The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.4.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.4.5 on Linux on IBM Z for following distributions:
 * RHEL (7.5, 7.6, 7.7)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_      
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -19,7 +19,7 @@ If you want to build MariaDB MaxScale using manual steps, go to Step 2.
 Use the following commands to build MariaDB MaxScale using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB_MaxScale). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB_MaxScale/2.4.2/build_maxscale.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB_MaxScale/2.4.5/build_maxscale.sh
 # Build MariaDB MaxScale
 bash build_maxscale.sh   [Provide -t option for executing build with tests]
 ```
@@ -37,10 +37,6 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    ```
    sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
    ```
-*  SLES 15
-   ```
-   sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core mariadb libmariadb-devel mariadb-client mariadb-tools wget tar vim coreutils sqlite3-devel sqlite3 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-devel libopenssl-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python libcurl-devel libjansson-devel
-   ```
 *  SLES 15 SP1
    ```
    sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core mariadb libmariadb-devel mariadb-client mariadb-tools wget tar vim coreutils sqlite3-devel sqlite3 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-devel libopenssl-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
@@ -55,10 +51,10 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    sudo apt-get update
    sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20 pandoc mariadb-client libmariadb3 libmariadbd-dev librabbitmq-dev valgrind libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libcurl4-gnutls-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules libmariadbclient-dev curl patch python
    ```
-* Ubuntu 19.04
+* Ubuntu 19.10
    ```
    sudo apt-get update
-   sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 libmysqlclient20  pandoc mariadb-client libmariadb-dev  librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls28-dev libgnutls-openssl27 libgcrypt11-dev libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules curl patch python
+   sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 pandoc mariadb-client libmariadb-dev  librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls28-dev libgnutls-openssl27 libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules curl patch python |& tee -a "$LOG_FILE"
    ```
 ### 3. Build and install MariaDB MaxScale
 
@@ -68,7 +64,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
      cd $SOURCE_ROOT
      git clone https://github.com/mariadb-corporation/MaxScale.git
      cd MaxScale
-     git checkout maxscale-2.4.2
+     git checkout maxscale-2.4.5
      export CFLAGS=-fsigned-char
      ```
 
@@ -171,7 +167,6 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
      ./configure --without-pcre2-jit
      cd $SOURCE_ROOT/build
      cmake ../MaxScale -DBUILD_TESTS=Y
-	 sudo ln -s /usr/lib64/liblzma.so.5 /usr/lib64/liblzma.so  # For SLES 15 only
      make
      sudo make install
      ```  
