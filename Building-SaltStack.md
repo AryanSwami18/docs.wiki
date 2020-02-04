@@ -1,15 +1,14 @@
 # Building SaltStack
 
 Below versions of SaltStack(Salt) are available in respective distributions at the time of creation of these build instructions:  
-*   SLES 15 has `2019.2.0`
 *   SLES 15 SP1 has `2019.2.0`
 *   Ubuntu 16.04 has `2015.8.8`
 *   Ubuntu 18.04 has `2017.7.4`
 *   Ubuntu 19.10 has `2018.3.4`
 
-The instructions provided below specify the steps to build SaltStack v2019.2.2 on Linux on IBM Z for the following distributions:
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15, 15 SP1)
+The instructions provided below specify the steps to build SaltStack v2019.2.3 on Linux on IBM Z for the following distributions:
+*   RHEL (7.5, 7.6, 7.7, 8.0)
+*   SLES (12 SP4, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
            
 _**General notes:**_ 
@@ -22,7 +21,7 @@ _**General notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
     ```
     sudo yum install -y cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget
     ```
@@ -45,7 +44,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo ldconfig
         ```
 
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4, 15 SP1)
     ```bash
     sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libffi-devel libopenssl-devel libxml2-devel libxslt-devel make man python3-devel tar wget zeromq-devel
      ```
@@ -71,9 +70,10 @@ Instructions for building Python 3.7.x can be found [here](https://github.com/li
 cd $SOURCE_ROOT
 git clone git://github.com/saltstack/salt
 cd salt
-git checkout v2019.2.2
+git checkout v2019.2.3
 ```
-* Only for Ubuntu(18.04, 19.10) and SLES(15, 15 SP1)
+
+* Only for Ubuntu(18.04, 19.10) and SLES(15 SP1)
 ```
 sudo -H pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado
 sudo -H pip3 install -e .
@@ -129,7 +129,7 @@ cp ./salt/conf/master ./salt/conf/minion $SOURCE_ROOT/etc/salt/
     ```
 
 ### Step 4: Test SaltStack (Optional)
-* Only for Ubuntu and SLES 15, 15 SP1
+* Only for Ubuntu and SLES 15 SP1
 ```bash
 cd $SOURCE_ROOT/salt
 sudo -H pip3 install jsonschema==2.6.0
