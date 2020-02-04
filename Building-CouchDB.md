@@ -5,7 +5,7 @@ Below versions of CouchDB are available in respective distributions at the time 
 * Ubuntu 16.04 have  `1.6.0`
 
 The instructions provided below specify the steps to build CouchDB version 2.3.1 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.5, 7.6, 7.7)
+* RHEL (7.5, 7.6, 7.7)
 * Ubuntu (16.04, 18.04)
 
 ### _**General Note:**_
@@ -34,12 +34,6 @@ If the build completes successfully, go to STEP 2.2. In case of error, check `lo
 ```bash
 export SOURCE_ROOT=/<source_root>
 ```
-
-* RHEL 6.10
-  ```bash
-  sudo yum install -y libicu-devel wget tar m4 make patch perl-devel xz libtool which curl java-1.8.0-ibm-devel openssl-devel ncurses-devel unixODBC-devel gettext-devel cvs zip gcc-c++ glib2-devel gtk2-devel fontconfig-devel libnotify-devel libIDL-devel alsa-lib-devel libXt-devel freetype-devel pkgconfig dbus-glib-devel curl-devel autoconf213 xorg-x11-proto-devel libX11-devel libXau-devel libXext-devel wireless-tools-devel glibc-static libstdc++ libatomic_ops-devel
-  ```
-	* Install Python 3.x : Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
 
 * RHEL (7.5, 7.6, 7.7)
   ```bash
@@ -88,7 +82,7 @@ export SOURCE_ROOT=/<source_root>
   sudo make install
   ```
 
-#### 1.5) Install SpiderMonkey 1.8.5 (Only for RHEL 6.10 and Ubuntu 18.04)
+#### 1.5) Install SpiderMonkey 1.8.5 (Only for Ubuntu 18.04)
 
 * Obtain the [SpiderMonkey](https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey/Releases/1.8.5) and extract the source
   ```bash
@@ -197,8 +191,7 @@ patch js/src/Makefile.in < patch_makein.diff
 
 * Prepare the source code
   ```bash
-  cd $SOURCE_ROOT/js-1.8.5/js/src
-  autoconf-2.13                 # For RHEL 6.10
+  cd $SOURCE_ROOT/js-1.8.5/js/src  
   autoconf2.13                  # For Ubuntu 18.04
   ```
 
