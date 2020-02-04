@@ -37,15 +37,17 @@ export PATH=/usr/lib/go-1.10/bin:$PATH
 *	RHEL (7.5, 7.6, 7.7)
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib/
-sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
+sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++ which makedepend
 ```
 
 *   RHEL (8.0) 
 
 ```bash
   export LD_LIBRARY_PATH=/usr/local/lib
+  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
   export LD_RUN_PATH=/usr/lib:/usr/local/lib
-  sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++
+  sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git hostname libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++ which makedepend
   sudo ln -s /usr/bin/python2.7 /usr/bin/python
   sudo yum remove snappy
 ```
@@ -54,12 +56,18 @@ sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake cur
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:/usr/local/lib64:/usr/local/lib/:/usr/lib/:$SOURCE_ROOT/couchbase/install/lib/:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/root/couchbase/couchbase/build/kv_engine
-sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 libtool libxml2-tools libxslt-tools make libncurses6 ncurses-devel pkg-config libsnappy1 sqlite3 python python-xml ruby tar unixODBC vim wget xinetd libz1 zlib-devel gcc gcc-c++ patch
+sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 libtool libxml2-tools libxslt-tools make libncurses6 ncurses-devel pkg-config libsnappy1 sqlite3 python python-xml ruby tar unixODBC vim wget xinetd libz1 zlib-devel gcc gcc-c++ patch which makedepend
+```
 
-In the following, if asked, choose to trust the key temporarily
-
-sudo zypper addrepo https://download.opensuse.org/repositories/devel:languages:go/SLE_12_SP4/devel:languages:go.repo
-sudo zypper install go1.11
+*	**Install Go v1.11.4** (For SLES only)
+```bash
+cd $SOURCE_ROOT/
+wget https://storage.googleapis.com/golang/go1.11.4.linux-s390x.tar.gz
+chmod ugo+r go1.11.4.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.11.4.linux-s390x.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+go version
 ```
 
 **Note:** `python -V` should be `2.7.x` 
@@ -218,7 +226,7 @@ sudo zypper install go1.11
 	  hash -r
 	```
 
-*   Install Java (Ubuntu 16.04, 18.04 and SLES 12 SP4 Only)
+*   Install Java (Ubuntu 16.04, 18.04, SLES 12 SP4 & RHEL 8.0 Only)
 
 ```bash
 cd $SOURCE_ROOT
@@ -252,6 +260,7 @@ _**Note:** `java -version` should be `1.8.0_xxx`_
 	wget https://dl.bintray.com/boostorg/release/1.69.0/source/boost_1_69_0.tar.gz
 	tar -xvzf boost_1_69_0.tar.gz
 	sudo ln -s $SOURCE_ROOT/boost_1_69_0/boost /usr/include/boost
+	export BOOST_INCLUDE_DIR=$SOURCE_ROOT/boost_1_69_0/boost (For RHEL & SLES only)
 ```
 
 *	Erlang couchbase-watson
@@ -264,7 +273,7 @@ _**Note:** `java -version` should be `1.8.0_xxx`_
 	touch lib/debugger/SKIP lib/megaco/SKIP lib/observer/SKIP lib/wx/SKIP
 ```
 
-* For (Ubuntu 16.04, RHEL, and SLES Only)
+* For (Ubuntu 16.04, RHEL and SLES Only)
 ```bash
 	./configure --prefix=/usr/local --enable-smp-support --disable-hipe --disable-fp-exceptions CFLAGS="-fno-strict-aliasing -O3 -ggdb3 -DOPENSSL_NO_EC=1"
 	make -j$(cat /proc/cpuinfo | grep processor | wc -l) && sudo make install
@@ -1195,10 +1204,10 @@ git clone https://github.com/golang/sys.git
    *  SLES
    
 ```bash 
-	sudo cp $HOME/go/bin/goyacc  /usr/lib64/go/1.11/pkg/tool/linux_s390x/
-	sudo chown root:root  /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc
-	sudo chmod -f 755  /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc
-	sudo ln -sf /usr/lib64/go/1.11/pkg/tool/linux_s390x/goyacc /usr/lib64/go/1.11/pkg/tool/linux_s390x/yacc
+	sudo cp $HOME/go/bin/goyacc  /usr/local/go/pkg/linux_s390x/
+	sudo chown root:root  /usr/local/go/pkg/linux_s390x/goyacc
+	sudo chmod -f 755  /usr/local/go/pkg/linux_s390x/goyacc
+	sudo ln -sf /usr/local/go/pkg/linux_s390x/goyacc /usr/local/go/pkg/linux_s390x/yacc
 ```
 
 #### 3.8)  Install  libtirpc (RHEL 8.0 only)
