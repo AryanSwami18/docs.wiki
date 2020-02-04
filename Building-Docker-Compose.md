@@ -1,4 +1,3 @@
-
 # Building Docker Compose  
 Below versions of [Docker Compose](https://docs.docker.com/compose/) are available in respective distributions at the time of creation of these build instructions:
 
@@ -25,8 +24,10 @@ _**General Notes:**_
 
 *   SLES 12 SP4
     ```
-    sudo zypper install -y libopenssl-devel libffi48-devel gcc make python3-devel gawk
-    ```           
+    sudo zypper install -y libopenssl-devel libffi48-devel gcc make gawk
+    ```
+    *   Build Python 3.7.x	
+	-- Instructions for building Python 3.7.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.7.x.md)
 
 *	SLES 15 SP1
     ```
@@ -46,19 +47,12 @@ _**General Notes:**_
     sudo -H pip3 install --upgrade pip
     ```
 
-*   SLES 12 SP4
-    ```bash
-    cd $SOURCE_ROOT
-	curl -o /tmp/ez_setup.py https://bootstrap.pypa.io/ez_setup.py
-	sudo python3 /tmp/ez_setup.py
-	sudo easy_install pip
-    ```
 
 #### 1.3) Install docker-compose
 ```bash
    sudo pip3 install docker-compose==1.25.0
 ```
-_**Note:**_ In case of an error `TypeError: 'module' object is not callable with using pip3` on RHEL distro. Run above command as `sudo env PATH=$PATH pip3 install docker-compose==1.25.0`
+_**Note:**_ In case of an error `TypeError: 'module' object is not callable with using pip3` on RHEL distro and `sudo: pip3: command not found` on SLES 12 SP4. Run above command as `sudo env PATH=$PATH pip3 install docker-compose==1.25.0`
 
 #### 1.4) To verify the Docker Compose installation
 ```bash
