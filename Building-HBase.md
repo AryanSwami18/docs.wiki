@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build HBase version 2.2.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -29,7 +29,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant unzip hostname diffutils gcc-c++
     ```
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
 
   * With OpenJDK
     ```bash
