@@ -3,12 +3,12 @@
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `2.12.4`
-* Ubuntu (18.04, 19.04) has `3.6.3`
+* Ubuntu 18.04 has `3.6.3`
 
 The instructions provided below specify the steps to build MongoDB Java Driver version 3.11.0 on Linux on IBM Z for following distributions:
 * RHEL (7.5, 7.6, 7.7, 8)
-* SLES (12 SP4, 15, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.04)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,12 +25,12 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y git tar wget
   ```
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
   ```bash
   sudo zypper install -y git tar wget gzip
   ```
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04)
   ```bash
   sudo apt-get update
   sudo apt-get install -y git tar wget
@@ -38,7 +38,7 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 1.2) Install AdoptOpenJDK 11
 
-Please download and install the AdoptOpenJDK 11 (with HotSpot and OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
+Please download and install the AdoptOpenJDK 11 (with HotSpot or OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
 
 ```bash
 export JAVA_HOME=/<Path to AdoptOpenJDK>/
@@ -46,7 +46,6 @@ export PATH=$JAVA_HOME/bin:$PATH
 ```
 **Notes:**   
 * _At the time of creating these instructions, MongoDB Java driver has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.4+11`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.4+11`)._
-* _For RHEL 6.10, only AdoptOpenJDK 11 with HotSpot is supported._
 
 #### 1.3) Download the source tree and checkout the required version
 ```bash
