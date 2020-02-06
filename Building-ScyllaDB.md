@@ -29,6 +29,10 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
  
 ### 2. Install Dependencies 
 
+```
+export SOURCE_ROOT=/<source_root>/
+```
+
 #### 2.1 Install Packages
 * RHEL 7.5
 
@@ -55,7 +59,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
    	* Build GCC 7.4.0:  
 
    	```
-   	cd /<source_root>/
+   	cd $SOURCE_ROOT
    	mkdir gcc
    	cd gcc
    	wget https://ftpmirror.gnu.org/gcc/gcc-7.4.0/gcc-7.4.0.tar.xz
@@ -100,7 +104,7 @@ sudo ln -sf "$(which python)" /usr/bin/python3
 
    * Ninja
    ```
-   cd /<source_root>/
+   cd $SOURCE_ROOT
    mkdir ninja
    cd ninja
    wget https://github.com/ninja-build/ninja/archive/v1.7.2.zip
@@ -112,7 +116,7 @@ sudo ln -sf "$(which python)" /usr/bin/python3
 
    * Ragel 
    ```
-   cd /<source_root>/
+   cd $SOURCE_ROOT
    mkdir ragel
    cd ragel
    wget http://www.colm.net/files/ragel/ragel-6.10.tar.gz
@@ -125,7 +129,7 @@ sudo ln -sf "$(which python)" /usr/bin/python3
 
    * Crypto++
    ```
-   cd /<source_root>/
+   cd $SOURCE_ROOT
    mkdir cryptopp
    cd cryptopp
    wget https://www.cryptopp.com/cryptopp565.zip
@@ -136,7 +140,7 @@ sudo ln -sf "$(which python)" /usr/bin/python3
 
    * CMake 
    ```
-   cd /<source_root>/
+   cd $SOURCE_ROOT
    mkdir cmake
    cd cmake
    wget https://github.com/Kitware/CMake/releases/download/v3.12.4/cmake-3.12.4.tar.gz
@@ -149,7 +153,7 @@ sudo ln -sf "$(which python)" /usr/bin/python3
 
    * jsoncpp
    ```
-   cd /<source_root>/
+   cd $SOURCE_ROOT
    mkdir jsoncpp
    cd jsoncpp
    wget https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz
@@ -161,10 +165,24 @@ sudo ln -sf "$(which python)" /usr/bin/python3
    make -j 8
    sudo make install
    ```
-#### 2.4 Install Antlr 3
+
+#### 2.4 Install Ant
 
 ```
-cd /<source_root>/
+cd $SOURCE_ROOT
+mkdir ant
+cd ant
+wget http://mirrors.estointernet.in/apache/ant/binaries/apache-ant-1.10.6-bin.tar.gz
+tar -xvf apache-ant-1.10.6-bin.tar.gz
+export ANT_HOME=$SOURCE_ROOT/ant/apache-ant-1.10.6
+export PATH=$ANT_HOME/bin:$PATH
+ant -version
+```
+
+#### 2.5 Install Antlr 3
+
+```
+cd $SOURCE_ROOT
 mkdir antlr3
 cd antlr3
 wget https://github.com/antlr/antlr3/archive/3.5.2.tar.gz
@@ -177,10 +195,10 @@ echo 'java -cp '"$(pwd)"'/target/antlr-complete-3.5.2.jar org.antlr.Tool $@' | s
 sudo chmod +x /usr/local/bin/antlr3
 ```
 
-#### 2.5 Install Boost
+#### 2.6 Install Boost
 
 ```
-cd /<source_root>/
+cd $SOURCE_ROOT
 mkdir boost
 cd boost
 wget https://dl.bintray.com/boostorg/release/1.68.0/source/boost_1_68_0.tar.gz
@@ -207,10 +225,10 @@ sudo ./b2 toolset=gcc variant=release link=static runtime-link=static threading=
 ./bootstrap.sh
 sudo ./b2 toolset=gcc variant=release link=static runtime-link=static threading=multi cxxstd=14 --prefix=/usr/local/ --without-python install
 ```
-#### 2.6 Install Thrift 0.9.3
+#### 2.7 Install Thrift 0.9.3
 
 ```
-cd /<source_root>/
+cd $SOURCE_ROOT
 mkdir thrift
 cd thrift
 wget http://archive.apache.org/dist/thrift/0.9.3/thrift-0.9.3.tar.gz
@@ -221,10 +239,10 @@ make -j 8
 sudo make install
 ```
 
-#### 2.7 Install yaml-cpp
+#### 2.8 Install yaml-cpp
 
 ```
-cd /<source_root>/
+cd $SOURCE_ROOT
 mkdir yaml-cpp
 cd yaml-cpp
 wget https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.2.tar.gz
@@ -243,7 +261,7 @@ sudo make install
 The following commands will clone the repository for v2.3.1 and initialize its submodules.
 
 ```
-cd /<source_root>/
+cd $SOURCE_ROOT
 git clone -b branch-2.3-s390x https://github.com/linux-on-ibm-z/scylla
 cd scylla
 git submodule update --init --recursive
@@ -254,7 +272,7 @@ git submodule update --init --recursive
 The following commands will build a release binary that is optimized for, and will only run on, a z14. You can override the target (e.g. to target a z196, zEC12 or z13) by modifying the `--target` flag. It is _not_ recommended to omit the flag since GCC 7 may not have been compiled with a good standard set of flags. Boost and Thrift are linked into ScyllaDB statically in this example.
 
 ```
-cd /<source_root>/scylla
+cd $SOURCE_ROOT/scylla
 export PATH=/usr/local/bin:"$PATH" # for latest cmake
 export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig/
 ./configure.py --mode=release --target=z14 --debuginfo 1 --static --static-boost --static-thrift
@@ -280,7 +298,7 @@ The performance tuning scripts that ship with ScyllaDB don't fully support Linux
 The `scylla` binary can be found at `/<source_root>/scylla/build/release/scylla`.
 
 ```
-/<source_root>/scylla/build/release/scylla --help
+$SOURCE_ROOT/scylla/build/release/scylla --help
 ```
 
 For more information on how to run and test ScyllaDB see the links below.
