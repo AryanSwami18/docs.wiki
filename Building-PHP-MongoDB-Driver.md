@@ -4,13 +4,12 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 *   Ubuntu 16.04 has `1.1.5`
 *   Ubuntu 18.04 has `1.3.4`
-*   Ubuntu 19.04 has `1.5.3`
 
 The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.6.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15, 15 SP1)
-*   Ubuntu (16.04, 18.04, 19.04)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
+*   SLES (12 SP4, 15 SP1)
+*   Ubuntu (16.04, 18.04)
 
 _**General Notes:**_   
 *   _When following the steps below please use a standard permission user unless otherwise specified ._
@@ -24,7 +23,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
    
-*   RHEL (6.10, 7.5, 7.6, 7.7)
+*   RHEL (7.5, 7.6, 7.7)
     ```bash
     sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
     ```
@@ -47,12 +46,12 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
     ```    
 
-*   SLES (12 SP4, 15, 15 SP1) 
+*   SLES (12 SP4, 15 SP1) 
     ```bash
     sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
     ```
 
-*   Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config
