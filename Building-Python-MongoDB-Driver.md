@@ -7,7 +7,7 @@ Below versions of Python MongoDB Driver are available in respective distribution
 *   Ubuntu 19.10 has `3.7.1`
 
 The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.10.1 on Linux on IBM Z for the following distributions:
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
 *   SLES (12 SP4, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
 
@@ -20,14 +20,6 @@ _**General Notes:**_
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-
-*   RHEL 6.10
-    ```shell
-    sudo yum install -y wget git gcc curl
-    ```
-    *   Install Python 3.6.x  -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x).  
-
-    _**Note**: You may need to use `sudo env PATH=$PATH python3 /<command>/` in order to use Python 3.6.x on RHEL 6.10._
 
 *   RHEL (7.5, 7.6, 7.7)
     ```shell
