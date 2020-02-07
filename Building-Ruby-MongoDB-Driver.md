@@ -7,7 +7,7 @@ Below versions of Ruby Driver for MongoDB are available in respective distributi
 
 The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.11.2 on Linux on IBM Z for following distributions:
 
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8)
+*   RHEL (7.5, 7.6, 7.7, 8)
 *   SLES (12 SP4, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
 
@@ -23,7 +23,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```   
 
-*   RHEL (6.10, 7.5, 7.6, 7.7)
+*   RHEL (7.5, 7.6, 7.7)
     ```
     sudo yum install -y make gcc
     ```
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 1.2) Install the mongo gem
 ```shell
-sudo env PATH=$PATH gem install mongo -v 2.11.2		# RHEL 6.10, RHEL 7.x and SLES 12 SP4
+sudo env PATH=$PATH gem install mongo -v 2.11.2		# RHEL 7.x and SLES 12 SP4
 sudo gem install mongo -v 2.11.2		        # RHEL 8, SLES 15.1 and Ubuntu
 ```
 
