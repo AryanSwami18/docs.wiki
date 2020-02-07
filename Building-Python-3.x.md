@@ -9,7 +9,7 @@ Below versions of Python are available in respective distributions at the time o
 * Ubuntu (18.04, 19.10) has `3.8.0`
 
 The instructions provided below specify the steps to build Python version 3.8.1 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04)
 
@@ -39,48 +39,6 @@ If the build completes successfully, go to STEP 1.7. In case of error, check `lo
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-
-*   RHEL 6.10
-    ```
-    sudo yum -y install bzip2-devel db4-devel gcc gcc-c++ gdbm-devel git libtool libffi-devel libuuid-devel make ncurses-devel tar tk-devel wget xz xz-devel zlib-devel
-    ```
-
-    *   Build OpenSSL 1.0.2
-        ```
-        cd $SOURCE_ROOT
-        git clone git://github.com/openssl/openssl.git
-        cd openssl
-        git checkout OpenSSL_1_0_2l
-        ./config --prefix=/usr --openssldir=/usr/local/openssl shared
-        make
-        sudo make install
-        ```
-
-    *   Build Readline 6.3
-        ```
-        cd $SOURCE_ROOT
-        wget https://ftp.gnu.org/gnu/readline/readline-6.3.tar.gz
-        tar -xzf readline-6.3.tar.gz
-        cd readline-6.3
-        ./configure
-        make
-        sudo make install
-        export LD_LIBRARY_PATH=/usr/local/lib/
-        ```
-
-    *   Build SQLite 3.10.2
-        ```
-        cd $SOURCE_ROOT
-        wget https://www.sqlite.org/src/tarball/17efb420/SQLite-17efb420.tar.gz
-        tar -xzf SQLite-17efb420.tar.gz
-        cd SQLite-17efb420
-        mkdir bld && cd bld
-        ../configure
-        make
-        sudo make install
-        export LD_LIBRARY_PATH=/usr/local/lib/
-        ```
-
 *   RHEL (7.5, 7.6, 7.7)
     ```bash
     sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libuuid-devel make ncurses-devel openssl-devel readline-devel sqlite-devel tar tk-devel wget xz xz-devel zlib-devel
