@@ -2,18 +2,16 @@
 
 Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL 6.10 has `3.6.2`
 * RHEL 7.5 has `3.6.2`
 * RHEL 7.6 has `3.6.2`
 * Ubuntu 16.04 has `3.8.5`
 * Ubuntu 18.04 has `5.4.0`
 
 The instructions provided below specify the steps to build Puppet 6.5.0 on Linux on IBM Z for the following distributions
-* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15, 15 SP1)
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04)
 
-**_Note:_** *on RHEL 6.10 only puppet agent is supported*
 
 _**General Notes:**_  
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -51,7 +49,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
                   
 	
-  * SLES (12 SP4, 15, 15 SP1)
+  * SLES (12 SP4, 15 SP1)
     ```
     sudo zypper install -y gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl  zip  ant gawk gzip
 	```
@@ -91,7 +89,7 @@ export SOURCE_ROOT=/<source_root>/
        tar zxf OpenJDK8U-jdk_s390x_linux_hotspot_8u222b10.tar.gz
        export JAVA_HOME=$SOURCE_ROOT/jdk8u222-b10
        export PATH=$JAVA_HOME/bin:$PATH
-       sudo ln -s /usr/lib64/libffi.so.7 /usr/lib64/libffi.so.6     # sles 15 and sles 15 sp1 only 
+       sudo ln -s /usr/lib64/libffi.so.7 /usr/lib64/libffi.so.6     # sles 15 sp1 only 
     ```
 #### 2.2) Download and install Ruby
   * RHEL (7.5, 7.6, 7.7, 8.0)
@@ -103,7 +101,7 @@ export SOURCE_ROOT=/<source_root>/
     ./configure && make && sudo -E make install
     ````
 
-  * SLES (12 SP4, 15, 15 SP1)
+  * SLES (12 SP4, 15 SP1)
     ````bash
     cd $SOURCE_ROOT
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -124,7 +122,7 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 2.3) Install bundler
 
- * RHEL (7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15, 15 SP1) and Ubuntu 18.04
+ * RHEL (7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15 SP1) and Ubuntu 18.04
     ````
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -221,7 +219,7 @@ If such directory does not exist, create one.
     mkdir -p $confdir/var/log/puppetlabs
 ````
 #### 2.10) Install Puppet
-* RHEL (7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15, 15 SP1) and Ubuntu 18.04
+* RHEL (7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15 SP1) and Ubuntu 18.04
 ````
     cd /<source_root>/
     sudo /usr/local/bin/gem install puppet -v 6.5.0
@@ -265,7 +263,7 @@ If such directory does not exist, create one.
 ## Step 3: Puppet Agent Installation
 #### 3.1) Install following dependencies
   
-  * RHEL (6.10, 7.5, 7.6, 7.7)
+  * RHEL (7.5, 7.6, 7.7)
     ````
     sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname 
 	````
@@ -275,7 +273,7 @@ If such directory does not exist, create one.
 	sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname procps-ng diffutils glibc-langpack-en
     ```
 	
-  * SLES (12 SP4, 15, 15 SP1)  
+  * SLES (12 SP4, 15 SP1)  
     ````
     sudo zypper install -y gawk gzip gcc-c++ readline-devel tar openssl unzip libopenssl-devel make git wget sqlite-devel glibc-locale cron net-tools curl
      ````
@@ -303,7 +301,7 @@ If such directory does not exist, create one.
 	````	
 
 #### 3.2) Download and install Ruby
-  * RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+  * RHEL (7.5, 7.6, 7.7, 8.0)
     ````bash
     cd $SOURCE_ROOT
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -312,7 +310,7 @@ If such directory does not exist, create one.
     ./configure && make && sudo -E make install
     ````
 
-  * SLES (12 SP4, 15, 15 SP1)
+  * SLES (12 SP4, 15 SP1)
     ````bash
     cd $SOURCE_ROOT
     wget http://cache.ruby-lang.org/pub/ruby/2.4/ruby-2.4.5.tar.gz
@@ -332,7 +330,7 @@ If such directory does not exist, create one.
     ````
 
 #### 3.3) Install bundler
- * RHEL (6.10, 7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15, 15 SP1) and Ubuntu (18.04, 19.04)
+ * RHEL (7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15 SP1) and Ubuntu (18.04, 19.04)
     ````
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install bundler rake-compiler	
@@ -345,7 +343,7 @@ If such directory does not exist, create one.
     ````
 
 #### 3.4) Install Puppet
-* RHEL (6.10, 7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15, 15 SP1) and Ubuntu 18.04
+* RHEL (7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15 SP1) and Ubuntu 18.04
 ````
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install puppet -v 6.5.0
@@ -476,7 +474,7 @@ _* **_Note:_** Run the  below commands as root user.You can switch to root user 
 	export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
     ```
-    * RHEL (6.10, 7.5, 7.6, 7.7, 8.0) and SLES (12 SP4, 15, 15 SP1)
+    * RHEL (7.5, 7.6, 7.7, 8.0) and SLES (12 SP4, 15 SP1)
     ```
     export LC_ALL="en_US.UTF8"
 	./rootuser_tests.sh
