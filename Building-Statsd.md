@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Statsd version 0.8.5 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -41,7 +41,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python2 nmap procps
   ```
   
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
   ```bash
    sudo apt-get update
    sudo apt-get install -y git wget tar unzip hostname python g++ make
