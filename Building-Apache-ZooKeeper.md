@@ -16,19 +16,13 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](https:
 
 ## 1. Install Java
 
-* RHEL (6.10)
-
-  ```bash
-  sudo yum install -y java-1.8.0-ibm
-  ```
-
 * RHEL (7.5, 7.6, 7.7, 8.0)
 
   ```bash
   sudo yum install -y java-11-openjdk
   ```
 
-* SLES (12 SP4, 15) and Ubuntu (16.04)
+* SLES (12 SP4, 15 SP1) and Ubuntu (16.04)
   * Download and install AdoptOpenJDK 11 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
   
 * Ubuntu (18.04, 19.10)
