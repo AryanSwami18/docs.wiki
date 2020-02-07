@@ -2,7 +2,6 @@
 
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (6.10) has `5.3.3-49`
 * RHEL (7.5, 7.6, 7.7) has `5.4.16-46`
 * RHEL (8.0) has `7.2.11`
 * SLES 12 SP4 has `7.0.7`
@@ -13,7 +12,7 @@ Below versions of PHP are available in respective distributions at the time of c
 
 The instructions provided below specify the steps to build PHP v7.3.10 on Linux on IBM Z for the following distributions:
 
-* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -25,12 +24,6 @@ _**General Notes:**_
 ## Step 1: Building and Installing PHP
 
 ### 1) Install dependencies
-
-* RHEL (6.10)
-
-    ```bash
-    sudo yum install -y autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdbi libjpeg-turbo-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openldap-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget tar patch
-    ```
 
 * RHEL (7.5, 7.6, 7.7)
 
@@ -59,17 +52,8 @@ _**General Notes:**_
     ```
 
 * Build Additional Dependencies (RHEL and SLES only)
-  * autoconf v2.69 ( RHEL 6.10 only)
 
-    ```bash
-    wget https://ftp.gnu.org/gnu/autoconf/autoconf-2.69.tar.gz
-    tar xvf autoconf-2.69.tar.gz
-    cd autoconf-2.69
-    ./configure
-    make && sudo make install
-    ```
-
-  * CMake 3.7.2 (RHEL 6.10, 7.5, 7.6, 7.7 Only)
+  * CMake 3.7.2 (RHEL 7.5, 7.6, 7.7 Only)
 
     ```bash
     cd /<source_root>
@@ -96,7 +80,7 @@ _**General Notes:**_
 
 ### 2) Symlink LDAP libraries and GMP header
 
-* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 
     ```bash
     sudo ln -sf /usr/lib64/libldap.so /usr/lib/libldap.so
@@ -241,7 +225,7 @@ git checkout tags/php-7.3.10
 
 * CLI, CGI SAPIs, and Apache HTTP Server
   1. Install Apache with development headers
-     * RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+     * RHEL (7.5, 7.6, 7.7, 8.0)
 
        ```bash
        sudo yum install httpd httpd-devel
@@ -274,7 +258,7 @@ git checkout tags/php-7.3.10
 #### b. With intl extensions (certain distributions may require to download and install third parties source packages)
 
 * Install extensions dependencies
-  * RHEL (6.10) and SLES (12 SP4, 15 SP1) Build ICU
+  * SLES (12 SP4, 15 SP1) Build ICU
 
     ```bash
     cd /<source_root>
@@ -323,7 +307,7 @@ git checkout tags/php-7.3.10
 
   * CLI, CGI SAPIs, and Apache HTTP Server
     1. Install Apache with development headers
-       * RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+       * RHEL (7.5, 7.6, 7.7, 8.0)
 
          ```bash
          sudo yum install httpd httpd-devel
@@ -405,39 +389,6 @@ php -v
   sudo mv /usr/local/etc/php-fpm.d/www.conf.default /usr/local/etc/php-fpm.d/www.conf
   ```
 
-  * RHEL (6.10)
-    * Modify the file /<source_root>/php-src/sapi/fpm/init.d.php-fpm.in to set php-fpm service environment variables:
-
-      ```diff
-      @@ -10,12 +10,12 @@
-       # Description:       starts the PHP FastCGI Process Manager daemon
-       ### END INIT INFO
-
-      -prefix=@prefix@
-      -exec_prefix=@exec_prefix@
-      +prefix=/usr/local
-      +exec_prefix=/usr/local
-
-      -php_fpm_BIN=@sbindir@/php-fpm
-      -php_fpm_CONF=@sysconfdir@/php-fpm.conf
-      -php_fpm_PID=@localstatedir@/run/php-fpm.pid
-      +php_fpm_BIN=/usr/local/sbin/php-fpm
-      +php_fpm_CONF=/usr/local/etc/php-fpm.conf
-      +php_fpm_PID=/var/run/php-fpm.pid
-
-
-       php_opts="--fpm-config $php_fpm_CONF --pid $php_fpm_PID"
-      ```
-
-    * Execute the following commands:
-
-      ```bash
-      sudo cp /<source_root>/php-src/sapi/fpm/init.d.php-fpm.in /etc/init.d/php-fpm
-      sudo chmod 755 /etc/init.d/php-fpm
-      sudo chkconfig --levels 235 php-fpm on
-      sudo /etc/init.d/php-fpm start
-      ```
-
   * RHEL (7.5, 7.6, 7.7. 8.0), SLES and Ubuntu
     * Modify the file /<source_root>/php-src/sapi/fpm/php-fpm.service.in to set php-fpm service environment variables:
 
@@ -505,11 +456,6 @@ php -v
     ```
 
   * Execute the following commands:
-    * RHEL (6.10)
-
-      ```bash
-      sudo service httpd restart
-      ```
 
     * RHEL (7.5, 7.6, 7.7, 8.0)
 
@@ -553,11 +499,6 @@ php -v
   ```
 
 * Execute the following commands:
-  * RHEL (6.10)
-
-    ```bash
-    sudo service httpd restart
-    ```
 
   * RHEL (7.5, 7.6, 7.7, 8.0)
 
