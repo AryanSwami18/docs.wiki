@@ -1,19 +1,18 @@
 # Building Apache HTTP Server
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
-*    RHEL 6.10 has `2.2.15`
 *    RHEL (7.5, 7.6, 7.7) has `2.4.6`
 *    RHEL 8.0 has `2.4.37`
 *    SLES 12 SP4 has `2.4.23`
-*	 SLES (15, 15 SP1) has `2.4.33`
+ *   SLES 15 SP1 has `2.4.33`
 *    Ubuntu 16.04 has `2.4.18`
-*	 Ubuntu 18.04 has `2.4.29`
-*    Ubuntu 19.04 has `2.4.38`
+ *   Ubuntu 18.04 has `2.4.29`
+*    Ubuntu 19.10 has `2.4.41`
 
 The instructions provided below specify the steps to build Apache HTTP Server version 2.4.41 on Linux on IBM Z for following distributions:
-*	RHEL (6.10, 7.5, 7.6, 7.7, 8.0)  
-*	SLES (12 SP4, 15, 15 SP1)  
-*	Ubuntu (16.04, 18.04, 19.04)  
+*	RHEL (7.5, 7.6, 7.7, 8.0)  
+*	SLES (12 SP4, 15SP1)  
+*	Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
@@ -35,14 +34,14 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ## Step 2: Building Apache HTTP Server
 #### 2.1) Install dependencies
-* RHEL (6.10, 7.5, 7.6, 7.7)
+* RHEL (7.5, 7.6, 7.7)
   ```sh
   sudo yum install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
 
 * RHEL (8.0)
   ```sh
-  sudo yum install git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
+  sudo yum install git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar 
   ```
   
 * SLES 12 SP4
@@ -50,12 +49,12 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel which wget tar
   ```
   
-* SLES (15, 15 SP1)
+* SLES 15 SP1
   ```sh
   sudo zypper install git openssl libopenssl-devel python gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar
   ```
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04)
   ```sh
   sudo apt-get update
   sudo apt-get install git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
