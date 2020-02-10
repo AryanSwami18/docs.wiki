@@ -1,9 +1,9 @@
 # Building XML Language Server
 
 The instructions provided below specify the steps to build XML Language Server (master branch) on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.5, 7.6, 8.0)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -12,14 +12,7 @@ _**General Notes**_
 ## Step 1: Building and installing XML Language Server
 #### 1.1) Install Build Dependencies
 
-* RHEL 6.10
-
-  * With IBM SDK
-    ```bash
-    sudo yum install git java-1_8_0-ibm java-1.8.0-ibm-devel.s390x 
-    ```
-	
-* RHEL (7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
 
   * With IBM SDK
     ```bash
@@ -43,7 +36,7 @@ _**General Notes**_
     sudo yum install git java-1.8.0-openjdk-devel
     ```
 	
-* SLES (12 SP4,15)
+* SLES (12 SP4, 15 SP1)
 
   * With IBM SDK
     ```bash
@@ -55,7 +48,7 @@ _**General Notes**_
     sudo zypper install git java-1_8_0-openjdk-devel which
     ```
 	
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
 
   * With IBM SDK
     ```bash
