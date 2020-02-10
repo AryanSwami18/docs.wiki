@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build TensorFlow version 2.0.0 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04)
 
 ### _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
      _**Note:** At the time of creation of these build instructions, TensorFlow was verified with AdoptOpenJDK 11 version (jdk-11.0.5+10)._   
 	 
  
-  * Ubuntu (18.04, 19.04)
+  * Ubuntu 18.04
  ```shell
   sudo apt-get update  
   sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-11-jdk python3-pip python3-virtualenv python3-numpy swig python3-dev libcurl3-dev python3-mock python3-scipy bzip2 python3-sklearn libhdf5-dev patch git libssl-dev
@@ -67,8 +67,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  ```shell  
   export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
   sudo -E pip3 install grpcio  # Ubuntu (16.04, 18.04)  
-  sudo -E GRPC_PYTHON_LDFLAGS="" pip3 install grpcio # Ubuntu 19.04  
- ```  
+  ```  
   
   * Install go   
  ```shell  
@@ -268,7 +267,6 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
      `//tensorflow/python/training/tracking:util_xla_test_cpu`  
      `//tensorflow/python/tpu:datasets_test`  
 	 `//tensorflow/python/kernel_tests/random:random_binomial_test`  
-	 `//tensorflow/python/eager:backprop_test (For Ubuntu 19.04 only)`   
 	 `//tensorflow/python/autograph/pyct/static_analysis:activity_py3_test (For Ubuntu 16.04 only)`  
 	 `//tensorflow/python/distribute:distribute_lib_test (For Ubuntu 16.04 only)`   
 	 `//tensorflow/python/keras/optimizer_v2:optimizer_v2_test (For Ubuntu 16.04 only)`   
