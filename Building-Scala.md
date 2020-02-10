@@ -2,15 +2,15 @@
 
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
-*   Ubuntu 16.04 has `2.11.6`
-*   Ubuntu (18.04, 19.04) has `2.11.12`
+*   Ubuntu 16.04 has `2.11.6-6`
+*   Ubuntu (18.04, 19.10) has `2.11.12-4`
 *   RHEL 8.0 has `2.10.6`
 
 The instructions provided below specify the steps to build Scala version 2.13.1 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15, 15 SP1) 
-*   Ubuntu (16.04, 18.04, 19.04) 
+*   RHEL (7.5, 7.6, 7.7, 8.0)
+*   SLES (12 SP4, 15 SP1) 
+*   Ubuntu (16.04, 18.04, 19.10) 
 
 _**General Notes:**_ 	
 
@@ -26,14 +26,6 @@ The main dependency for `Scala` requires `Java 1.8` or above.
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-
-*   RHEL 6.10
-
-    *   With IBM SDK:
-
-        ```shell  
-        sudo yum install -y java-1.8.0-ibm wget
-        ```
 
 *   RHEL (7.5, 7.6, 7.7) 
 
@@ -81,7 +73,7 @@ export SOURCE_ROOT=/<source_root>/
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
         
         
-*   SLES (12 SP4, 15, 15 SP1) 
+*   SLES (12 SP4, 15 SP1) 
 
     *   With OpenJDK:
 
@@ -102,7 +94,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
  
-*   Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04, 19.10)
  
     *   With OpenJDK:
 
