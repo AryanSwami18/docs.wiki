@@ -7,13 +7,6 @@ _**General Notes:**_
 
 Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL 6.10
-
-	* With IBM SDK
-		```
-		sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel tar wget
-		```
-
 *	RHEL (7.5, 7.6, 7.7)
 
 	* With IBM SDK
