@@ -7,7 +7,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 19.10 has `3.7.8-4ubuntu2`
 
 The instructions provided below specify the steps to build RabbitMQ version 3.8.2 on Linux on IBM Z for the following distributions:
-*	RHEL (6.10, 7.5, 7.6, 7.7)
+*	RHEL (7.5, 7.6, 7.7)
 *	SLES (12 SP4, 15 SP1)  
 *	Ubuntu (16.04, 18.04, 19.10) 
 
@@ -38,7 +38,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-* RHEL (6.10, 7.5, 7.6, 7.7)
+* RHEL (7.5, 7.6, 7.7)
   ```
   sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit xz xz-devel git wget tar make curl
   ```
