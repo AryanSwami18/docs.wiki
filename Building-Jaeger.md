@@ -68,9 +68,9 @@ export SOURCE_ROOT=/<source_root>/
 
    ```shell
     cd $SOURCE_ROOT
-    wget https://nodejs.org/dist/latest-v10.x/node-v10.18.1-linux-s390x.tar.gz
-    tar -xvf node-v10.18.1-linux-s390x.tar.gz
-    export PATH=$SOURCE_ROOT/node-v10.18.1-linux-s390x/bin:$PATH
+    wget https://nodejs.org/dist/v13.8.0/node-v13.8.0-linux-s390x.tar.gz
+    tar -xvf node-v13.8.0-linux-s390x.tar.gz
+    export PATH=$SOURCE_ROOT/node-v13.8.0-linux-s390x/bin:$PATH
    ```
 
 * Install yarn
