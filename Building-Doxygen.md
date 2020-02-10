@@ -2,19 +2,18 @@
 
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL 6.10 has  `1.6.1` 
 * RHEL(7.5, 7.6, 7.7) have  `1.8.5`
 * RHEL 8.0 has `1.8.14` 
 * SLES 12 SP4 has  `1.8.6` 
-* SLES (15, 15 SP1) have  `1.8.14`
+* SLES 15 SP1 have  `1.8.14`
 * Ubuntu 16.04 has `1.8.11`
-* Ubuntu (18.04, 19.04) have `1.8.13` 
+* Ubuntu 18.04 have `1.8.13` 
 
 The instructions provided below specify the steps to build Doxygen version 1.8.16 on Linux on IBM Z for
 
-* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.04)
+* RHEL (7.5, 7.6, 7.7, 8.0)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
       
@@ -25,26 +24,6 @@ _**General Notes:**_
 ## Step 1: Building and installing Doxygen
 
 #### 1.1) Install dependencies
-
-  * RHEL 6.10
-    ```sh
-	sudo yum install -y git flex gcc gcc-c++ texlive-latex.s390x make python-argparse.noarch openssl wget tar qt-devel-4.6.2-28.el6_5.s390x unzip
-	# Install cmake 3.x
-	wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
-	tar xzf cmake-3.7.2.tar.gz
-	cd cmake-3.7.2
-	./configure --prefix=/usr/local
-	make && sudo make install
-	
-	# Install Bison 3.x
-	wget http://ftp.gnu.org/gnu/bison/bison-3.3.2.tar.gz
-        tar -zxvf bison-3.3.2.tar.gz
-        cd bison-3.3.2
-        ./configure --prefix=/usr/local
-        make && sudo make install
-        bison -V
-
-    ```
 
   * RHEL (7.5, 7.6, 7.7)
     ```sh
@@ -66,7 +45,7 @@ _**General Notes:**_
     ```sh
     sudo zypper install -y git flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt4-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
     ```
-  * SLES (15, 15 SP1)
+  * SLES 15 SP1
     ```sh
     sudo zypper install -y gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
     ```
@@ -77,7 +56,7 @@ _**General Notes:**_
     sudo apt-get install -y git cmake python flex bison qt-sdk texlive libc6 libclang1-3.* libgcc1 libstdc++6 doxygen-doc doxygen-gui doxygen-latex graphviz libxml2-utils
     ```
 	 
-  * Ubuntu (18.04, 19.04)
+  * Ubuntu 18.04
     ```sh
     sudo apt-get update
     sudo apt-get install -y git cmake python flex bison qt5-default build-essential texlive libc6 libclang1-3.* libgcc1 libstdc++6 doxygen-doc doxygen-gui doxygen-latex graphviz libxml2-utils
@@ -188,7 +167,7 @@ _**General Notes:**_
   cd $SOURCE_ROOT/doxygen/build
   make tests
   ```  
-_**Note:** For SLES (15, 15 SP1). set LANG="en_US.utf-8"._  
+_**Note:** For SLES 15 SP1. set LANG="en_US.utf-8"._  
 
 ### References:
 https://github.com/doxygen/doxygen
