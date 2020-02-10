@@ -5,7 +5,7 @@ Below version of [CFSSL](https://cfssl.org/) is available in respective distribu
 
 The instructions provided below specify the steps to build CFSSL version 1.4.1 on Linux on IBM Z for the following distributions:
 *   RHEL (7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
@@ -38,7 +38,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y git gcc make
     ```
 
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4, 15 SP1)
     ```
     sudo zypper install -y git gcc make
     ```
