@@ -1,9 +1,9 @@
 ### Building Alfresco
 
 The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 5.2 on Linux on IBM Z for following distributions:  
-*	RHEL (6.10, 7.4, 7.5, 7.6)  
-*	SLES (12 SP4, 15)  
-*	Ubuntu (16.04, 18.04, 19.04)  
+*	RHEL (7.5, 7.6)  
+*	SLES (12 SP4)  
+*	Ubuntu (16.04, 18.04)  
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -13,13 +13,7 @@ _**General Notes:**_
 ## Step 1: Building and Installing Alfresco
 #### 1) Install dependencies  
 
-  * RHEL 6.10
-  
-	With IBM SDK:
-		
-		sudo yum install -y wget tar subversion  java-1.8.0-ibm.s390x  java-1.8.0-ibm-devel.s390x
-
-  * RHEL (7.4, 7.5, 7.6)
+  * RHEL (7.5, 7.6)
   
     With IBM SDK:
 		
@@ -31,7 +25,7 @@ _**General Notes:**_
 	    wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u181-b13/OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
 		tar -xvzf OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
 
-  * SLES (12 SP4, 15)
+  * SLES (12 SP4)
   
 	With IBM SDK:
 			
@@ -45,7 +39,7 @@ _**General Notes:**_
 		sudo ln -s /usr/lib64/libffi.so.4 /usr/lib64/libffi.so.6 (SLES 12-SP4 only)
 		sudo ln -s /usr/lib64/libffi.so.7 /usr/lib64/libffi.so.6 (SLES 15 only)
 		
-  * Ubuntu (16.04, 18.04, 19.04)
+  * Ubuntu (16.04, 18.04)
   
 	With IBM SDK:
 			
@@ -62,7 +56,7 @@ _**General Notes:**_
 		tar -xvzf OpenJDK8U-jdk_s390x_linux_hotspot_8u181b13.tar.gz
 _**Note:**_
 * At the time of creation of these build instructions, Alfresco was verified with AdoptOpenJDK (8u181).
-* There is a known issue with IBM SDK on server start. Click [here](https://issues.alfresco.com/jira/browse/ALF-10799) for details.
+* There is a known issue with IBM SDK on server start. Click [here](https://issues.alfresco.com/jira/browse/ALF-10799) for more details.
 
 
 #### 2)  Install Maven
