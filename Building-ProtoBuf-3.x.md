@@ -12,7 +12,7 @@ Below versions of [Protobuf](https://developers.google.com/protocol-buffers/) ar
 
 The instructions provided below specify the steps to build Google Protobuf v3.11.2 on Linux on IBM Z for
 
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
 *   SLES (12 SP4, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
 
@@ -41,7 +41,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (6.10, 8.0)
+*   RHEL 8.0
     ```shell
     sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make tar wget zlib-devel
     ```
@@ -76,7 +76,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y autoconf automake bzip2 g++ git gzip libtool make tar wget zlib1g-dev
     ```
 
-*   GCC 4.9.4 (Only for RHEL 6.10, RHEL 8.0, SLES 15 SP1 and Ubuntu 19.10)
+*   GCC 4.9.4 (Only for RHEL 8.0, SLES 15 SP1 and Ubuntu 19.10)
     ```
     cd $SOURCE_ROOT
     wget http://ftp.gnu.org/gnu/gcc/gcc-4.9.4/gcc-4.9.4.tar.gz
