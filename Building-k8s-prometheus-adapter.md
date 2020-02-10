@@ -4,9 +4,9 @@
 
 The instructions provided below specify the steps to build [k8s-prometheus-adapter](https://github.com/DirectXMan12/k8s-prometheus-adapter) version 0.5.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
-* Ubuntu (16.04, 18.04, 19.04)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 
 _**General Notes:**_  
@@ -20,22 +20,22 @@ _**General Notes:**_
     export SOURCE_ROOT=/<source_root>/
    ```
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
    ```
    sudo yum install -y tar wget gcc git make curl mercurial       
    ```
-* SLES (12 SP4, 15)
+* SLES (12 SP4, 15 SP1)
    ```
    sudo zypper install -y tar wget gcc git make curl mercurial python-devel
    ```
      
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
    ```    
    sudo apt-get update
    sudo apt-get install -y git make gcc tar curl wget mercurial
    ```
    
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.4) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. More information about Docker CE can be found [here](https://docs.docker.com/install/).
    
 
 * Install glide
