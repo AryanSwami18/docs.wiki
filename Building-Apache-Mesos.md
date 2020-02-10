@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build [Apache Mesos](http://mesos.apache.org/) version 1.8.1 on Linux on IBM Z for the following distributions:
 *   RHEL (7.5, 7.6, 7.7)
-*   SLES (12 SP4, 15, 15 SP1)
-*   Ubuntu (16.04, 18.04, 19.04)
+*   SLES (12 SP4, 15 SP1)
+*   Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified_
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo yum install -y apr-devel autoconf bzip2 curl cyrus-sasl-devel cyrus-sasl-md5 gcc gcc-c++ git java-1.8.0-openjdk-devel libcurl-devel libtool make maven openssl-devel patch python-devel python-six subversion-devel tar wget zlib-devel
         ```
 
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4, 15 SP1)
 
     *   With IBM SDK
         ```bash
@@ -55,7 +55,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y autoconf bzip2 curl cyrus-sasl-crammd5 cyrus-sasl-devel gcc gcc-c++ git java-1_8_0-openjdk-devel libapr1-devel libcurl-devel libopenssl-devel libtool make patch python-devel python-pip python-six subversion-devel tar wget zlib-devel gawk gzip
         ```
 
-*   Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04)
 
     *   With IBM SDK
         ```bash
@@ -177,44 +177,6 @@ index 0b0b06c..075c406 100644
  #endif // defined(__LP64__)
 
  }  // namespace internal
-```
-
-**(For Ubuntu 19.04 only)**  Append the following lines to file `$SOURCE_ROOT/mesos/3rdparty/boost-1.65.0.patch`: (see https://github.com/boostorg/mpl/pull/34)
-```diff
-diff --git a/boost/mpl/assert.hpp b/boost/mpl/assert.hpp
-index 1af1b05..e41b583 100644
---- a/boost/mpl/assert.hpp
-+++ b/boost/mpl/assert.hpp
-@@ -184,16 +184,27 @@
-     typedef typename assert_arg_pred_impl<p>::type type;
- };
- 
-+#if defined(BOOST_GCC) && BOOST_GCC >= 80000
-+#define BOOST_MPL_IGNORE_PARENTHESES_WARNING
-+#pragma GCC diagnostic push
-+#pragma GCC diagnostic ignored "-Wparentheses"
-+#endif
-+
- template< typename Pred >
--failed ************ (Pred::************ 
-+failed ************ (Pred::************
-       assert_arg( void (*)(Pred), typename assert_arg_pred<Pred>::type )
-     );
- 
- template< typename Pred >
--failed ************ (boost::mpl::not_<Pred>::************ 
-+failed ************ (boost::mpl::not_<Pred>::************
-       assert_not_arg( void (*)(Pred), typename assert_arg_pred_not<Pred>::type )
-     );
- 
-+#ifdef BOOST_MPL_IGNORE_PARENTHESES_WARNING
-+#undef BOOST_MPL_IGNORE_PARENTHESES_WARNING
-+#pragma GCC diagnostic pop
-+#endif
-+
- template< typename Pred >
- AUX778076_ASSERT_ARG(assert<false>)
- assert_arg( void (*)(Pred), typename assert_arg_pred_not<Pred>::type );
 ```
 
 #### 1.4) Build and Install Apache Mesos
@@ -385,24 +347,6 @@ docker save chhsiao/overwrite >> chhsiao/overwrite.tar
        Future<Event::Update> updateStarting;
        Future<Event::Update> updateRunning;
     ```
-
-*   Modify `$SOURCE_ROOT/mesos/src/tests/containerizer/cgroups_isolator_tests.cpp` __**(Ubuntu 19.04 only)**__
-    ```diff
-    diff --git a/src/tests/containerizer/cgroups_isolator_tests.cpp b/src/tests/containerizer/cgroups_isolator_tests.cpp
-    index 957f72d78..a92e2cdba 100644
-    --- a/src/tests/containerizer/cgroups_isolator_tests.cpp
-    +++ b/src/tests/containerizer/cgroups_isolator_tests.cpp
-    @@ -1763,7 +1763,7 @@ TEST_F(CgroupsIsolatorTest, ROOT_CGROUPS_MemoryBackward)
-
-     // This test verifies the cgroups blkio statistics
-     // of the container can be successfully retrieved.
-    -TEST_F(CgroupsIsolatorTest, ROOT_CGROUPS_BlkioUsage)
-    +TEST_F(CgroupsIsolatorTest, DISABLED_ROOT_CGROUPS_BlkioUsage)
-     {
-       Try<Owned<cluster::Master>> master = StartMaster();
-       ASSERT_SOME(master);
-    ```
-    **Note:** Disabling `ROOT_CGROUPS_BlkioUsage` as it is flaky and currently fails on newer Linux kernel version.
 
 #### 2.3) Run test cases
 
