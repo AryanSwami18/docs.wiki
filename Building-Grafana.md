@@ -4,8 +4,8 @@
 
 The instructions provided below specify the steps to build Grafana v6.4.2 on Linux on IBM Z for following distributions:
 *    RHEL (7.5, 7.6, 7.7)
-*    SLES (12 SP4, 15, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.04)
+*    SLES (12 SP4, 15 SP1)
+*    Ubuntu (16.04, 18.04, 19.10)
 
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -35,7 +35,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
   ```
   sudo apt-get update
   sudo apt-get install -y python build-essential gcc tar wget git make unzip
@@ -46,7 +46,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   sudo yum install -y make gcc tar wget git unzip
   ```
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
   ```
   sudo zypper install -y make gcc wget tar git unzip xz gzip curl
   ```
@@ -128,7 +128,7 @@ _**Note:**_
     sudo chown -R $USER:$GROUP ~/.npm
     sudo chown -R $USER:$GROUP ~/.config
 ```
-   * In case of an error `Error: setuid user id does not exist` when installing `yarn` on SLES15.    
+   * In case of an error `Error: setuid user id does not exist` when installing `yarn` on SLES.    
    Open `/path/to/uid-number.js` and replace `uidSupport = process.getuid && process.setuid` with `uidSupport = false`
 
 ### Step 5: Start Grafana server
