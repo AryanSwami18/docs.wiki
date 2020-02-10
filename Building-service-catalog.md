@@ -3,8 +3,8 @@
 The instructions provided below specify the steps to build [service-catalog client](https://github.com/kubernetes-incubator/service-catalog.git)  version 0.2.2 and deploy service catalog on k8s cluster on Linux on IBM Z for the following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.04)
+* SLES (12 SP4, 15 SP1)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -21,12 +21,12 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y git make iptables-devel.s390x iptables-utils.s390x iptables.s390x procps
     ```
 
-*   SLES (12 SP4, 15, 15 SP1)
+*   SLES (12 SP4, 15 SP1)
     ```
     sudo zypper install -y git make iptables curl device-mapper-devel gzip
     ```
 
-*   Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04)
     ```    
     sudo apt-get update
     sudo apt-get install -y git make iptables patch libdevmapper-dev
