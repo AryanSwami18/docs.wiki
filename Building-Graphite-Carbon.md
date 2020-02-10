@@ -10,7 +10,7 @@ Below versions of Carbon are available in respective distributions at the time o
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.6 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.5, 7.6, 7.7, 8.0)
-*    SLES (12 SP4, 15, 15 SP1)
+*    SLES (12 SP4, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
@@ -31,7 +31,7 @@ _**General Notes:**_
      ```
      sudo zypper install -y python-devel gcc curl libffi-devel python-xml
      ```
-*    SLES (15, 15 SP1)
+*    SLES (15 SP1)
 
      ```
      sudo zypper install -y python3-devel gcc curl libffi-devel python3-xml
