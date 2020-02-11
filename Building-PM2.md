@@ -1,7 +1,7 @@
 # Building PM2
 
 The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 * SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -13,7 +13,7 @@ _**General Notes:**_
 ## Step 1: Installing PM2
 #### 1.1) Install dependencies
 		
-  * RHEL (7.5, 7.6, 7.7, 8.0)
+  * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
   ```bash
     sudo yum install -y wget tar xz
   ```
