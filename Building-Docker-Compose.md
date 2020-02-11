@@ -1,3 +1,4 @@
+
 # Building Docker Compose  
 Below versions of [Docker Compose](https://docs.docker.com/compose/) are available in respective distributions at the time of creation of these build instructions:
 
@@ -5,8 +6,8 @@ Below versions of [Docker Compose](https://docs.docker.com/compose/) are availab
 *    Ubuntu 18.04  have `1.17.1`
 *    Ubuntu 19.10  have `1.21.0`
 
-The instructions provided below specify the steps to build Docker Compose version 1.25.0 on Linux on IBM Z for following distributions:
-*   RHEL (7.5, 7.6, 7.7, 8.0)
+The instructions provided below specify the steps to build Docker Compose version 1.25.3 on Linux on IBM Z for following distributions:
+*   RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 *   SLES (12 SP4, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)  
 
@@ -17,7 +18,7 @@ _**General Notes:**_
 ## Building and Installing Docker Compose    
 #### 1.1) Install dependencies  
 
-*	RHEL (7.5, 7.6, 7.7, 8.0)
+*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
     ```
     sudo yum install -y python3-devel libffi-devel openssl-devel gcc make
     ```
@@ -27,7 +28,7 @@ _**General Notes:**_
     sudo zypper install -y libopenssl-devel libffi48-devel gcc make gawk
     ```
     *   Build Python 3.7.x	
-	-- Instructions for building Python 3.7.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.7.x.md)
+	-- Instructions for building Python 3.7.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
 *	SLES 15 SP1
     ```
@@ -47,12 +48,11 @@ _**General Notes:**_
     sudo -H pip3 install --upgrade pip
     ```
 
-
 #### 1.3) Install docker-compose
 ```bash
-   sudo pip3 install docker-compose==1.25.0
+   sudo pip3 install docker-compose==1.25.3
 ```
-_**Note:**_ In case of an error `TypeError: 'module' object is not callable with using pip3` on RHEL distro and `sudo: pip3: command not found` on SLES 12 SP4. Run above command as `sudo env PATH=$PATH pip3 install docker-compose==1.25.0`
+_**Note:**_ In case of an error `TypeError: 'module' object is not callable with using pip3` on RHEL distro and `sudo: pip3: command not found` on SLES 12 SP4. Run above command as `sudo env PATH=$PATH pip3 install docker-compose==1.25.3`
 
 #### 1.4) To verify the Docker Compose installation
 ```bash
