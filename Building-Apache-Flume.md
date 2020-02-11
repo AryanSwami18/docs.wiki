@@ -1,8 +1,7 @@
 # Building Apache Flume
 
 The instructions provided below specify the steps to build Apache Flume 1.8 on Linux on IBM Z for the following distributions:
-* RHEL (7.4, 7.5)
-* SLES (12 SP3, 15)
+* RHEL (7.5)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -12,7 +11,7 @@ _**General Notes:**_
 ## Step 1: Building Apache Flume
 #### 1.1. Install Dependencies
 
-* RHEL (7.4, 7.5)
+* RHEL (7.5)
 
   With IBM SDK:
   ```bash
@@ -25,22 +24,6 @@ _**General Notes:**_
   With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
   ```bash
   sudo yum install  tar wget git telnet  
-  ```
-  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
-
-* SLES (12 SP3, 15)
-
-  With IBM SDK:
-  ```bash
-  sudo zypper install tar wget git telnet java-1_8_0-ibm java-1_8_0-ibm-devel
-  ```
-  With OpenJDK:
-  ```bash
-  sudo zypper install tar wget git telnet java-1_8_0-openjdk java-1_8_0-openjdk-devel
-  ```
-  With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
-  ```bash
-  sudo zypper install tar wget git telnet 
   ```
   * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
@@ -65,9 +48,9 @@ _**General Notes:**_
   ```
   * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
-#### 1.2. Build and install Protobuf (Only For RHEL and SLES) by following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf).
+#### 1.2. Build and install Protobuf (Only For RHEL) by following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf).
 
-#### 1.3. Install Maven (Only for RHEL and SLES)
+#### 1.3. Install Maven (Only for RHEL)
 
   ```bash
   cd /<source_root>/
@@ -80,7 +63,7 @@ _**General Notes:**_
   ```bash
   export JAVA_HOME=<path_to_java_installation>
   export M2_HOME=/usr/share/maven (#For Ubuntu)
-  export M2_HOME=/<source_root>/apache-maven-3.5.2 (#For RHEL & SLES)
+  export M2_HOME=/<source_root>/apache-maven-3.5.2 (#For RHEL)
   export PATH=$JAVA_HOME/bin:$PATH:$M2_HOME/bin
   ```
 
