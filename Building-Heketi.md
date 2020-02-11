@@ -5,8 +5,8 @@ Below versions of Heketi are available in respective distributions at the time o
 The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 9.0.0 on Linux on IBM Z for following distributions:
 
 *   RHEL (7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15, 15 SP1)
-*   Ubuntu (16.04, 18.04, 19.04)
+*   SLES (12 SP4, 15 SP1)
+*   Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -63,12 +63,12 @@ export SOURCE_ROOT=/<source_root>/
     sudo pip install mercurial
     ```
 
-*   SLES (15, 15 SP1)
+*   SLES (15 SP1)
     ```shell
     sudo zypper install -y git gzip make mercurial python tar wget patch
     ```
 
-*   Ubuntu (16.04, 18.04, 19.04)
+*   Ubuntu (16.04, 18.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y git golang-1.10 make mercurial tar wget
