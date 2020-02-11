@@ -5,8 +5,8 @@ Below Instructions are currently <b>broken</b>. Please refer to [this](https://g
 The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 0.25.0 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.5, 7.6, 8.0)
-*    SLES (12 SP4, 15, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.04)
+*    SLES (12 SP4, 15 SP1)
+*    Ubuntu (16.04, 18.04)
 
 ### Prerequisites:
 *   Kubernetes. For deploying NGINX Ingress Controller, you must have Kubernetes installed. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/releases).
@@ -48,12 +48,12 @@ export SOURCE_ROOT=/<source_root>/
      sudo yum install -y git make golang
      ```
 
-*    SLES (12 SP4, 15, 15 SP1)
+*    SLES (12 SP4, 15 SP1)
      ```
      sudo zypper install -y git make
      ```
     
-*	Ubuntu (16.04, 18.04, 19.04)
+*	Ubuntu (16.04, 18.04)
 	 ```
 	 sudo apt-get update
 	 sudo apt-get install -y git make golang-1.10
