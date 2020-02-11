@@ -1,6 +1,6 @@
 # Building Minio
 
-The instructions provided below specify the steps to build Minio version RELEASE.2020-01-03T19-12-21Z and Minio-Client (mc) version RELEASE.2020-01-03T20-33-14Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Minio version RELEASE.2020-01-16T22-40-29Z and Minio-Client (mc) version RELEASE.2020-01-13T22-49-03Z on Linux on IBM Z for the following distributions:
 *	RHEL (7.5, 7.6, 7.7, 8.0)
 *	SLES (12 SP4, 15 SP1)
 *	Ubuntu (16.04, 18.04, 19.10)
@@ -29,7 +29,7 @@ _**General Notes:**_
 
         sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
 
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 19.10)
 
         sudo apt-get update
         sudo apt-get install -y git make wget tar gcc curl jq
@@ -38,8 +38,6 @@ _**General Notes:**_
 * Install Go
 
   Follow the [Go build instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
-
-
 
 #### 1.2) Set environment variables   
 
@@ -57,30 +55,30 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/minio.git
       cd minio/
-      git checkout RELEASE.2020-01-03T19-12-21Z
+      git checkout RELEASE.2020-01-16T22-40-29Z
    ```
 #### 2.2) Build and Install Minio
 
 Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
 ```diff
 @@ -20,7 +20,7 @@ getdeps:
-        @mkdir -p ${GOPATH}/bin
-        @which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
+ 	@mkdir -p ${GOPATH}/bin
+ 	@which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
  ifeq ($(GOARCH),s390x)
--       @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=off go get honnef.co/go/tools/cmd/staticcheck)
-+       @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
+-	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=off go get honnef.co/go/tools/cmd/staticcheck)
++	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
  else
-        @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
+ 	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
  endif
-@@ -62,7 +62,7 @@ spelling:
+@@ -62,7 +62,7 @@
  check: test
  test: verifiers build
-        @echo "Running unit tests"
--       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
-+       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
+ 	@echo "Running unit tests"
+-	@GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
++	@GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
 
- # Verify minio binary
- # TODO: enable races as well
+ test-race: verifiers build
+ 	@echo "Running unit tests under -race"
 ```
    
    ```shell
@@ -108,7 +106,18 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
 
 ## Step 3: Download, build and configure Minio-Client (mc)
 
-#### 3.1) Install Jq (For RHEL 7.x and SLES 12 SP4)
+#### 3.1) Install Bison 3.1 (For SLES 12 SP4)
+
+```shell
+    cd $SOURCE_ROOT
+    wget https://ftp.gnu.org/gnu/bison/bison-3.1.tar.gz
+    tar -xzf bison-3.1.tar.gz
+    cd bison-3.1
+    ./configure
+    sudo make install
+```
+
+#### 3.2) Install Jq (For RHEL 7.x and SLES 12 SP4)
 
 ```shell
     cd $SOURCE_ROOT
@@ -120,17 +129,6 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
     sudo make install
   ```
 
-#### 3.2) Install Bison 3.1 (For SLES 12 SP4)
-
-```shell
-    cd $SOURCE_ROOT
-    wget https://ftp.gnu.org/gnu/bison/bison-3.1.tar.gz
-    tar -xzf bison-3.1.tar.gz
-    cd bison-3.1
-    ./configure
-    sudo make install
-```
-
 #### 3.3) Download mc code
 
    ```shell
@@ -138,7 +136,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/mc.git
       cd mc/
-      git checkout RELEASE.2020-01-03T20-33-14Z
+      git checkout RELEASE.2020-01-13T22-49-03Z
    ```
 
 #### 3.4) Build and Install mc
@@ -146,22 +144,22 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
 Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
 ```diff
 @@ -20,7 +20,7 @@ getdeps:
-        @mkdir -p ${GOPATH}/bin
-        @which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
+ 	@mkdir -p ${GOPATH}/bin
+ 	@which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
  ifeq ($(GOARCH),s390x)
--       @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=off go get honnef.co/go/tools/cmd/staticcheck)
-+       @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
+-	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=off go get honnef.co/go/tools/cmd/staticcheck)
++	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
  else
-        @which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
+ 	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
  endif
-@@ -62,8 +62,7 @@ spelling:
+@@ -62,7 +62,7 @@ spelling:
  check: test
  test: verifiers build
-        @echo "Running unit tests"
--       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
-+       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
-        @echo "Running functional tests"
-        @(env bash $(PWD)/functional-tests.sh)
+ 	@echo "Running unit tests"
+-	@GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
++	@GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
+ 	@echo "Running functional tests"
+ 	@(env bash $(PWD)/functional-tests.sh)
 ```
    
    ```shell
@@ -180,12 +178,18 @@ Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
 #### 3.7) Verification  
 
    ```shell
-      mc version
+      cd $GOPATH/src/github.com/minio/mc
+      ADM=minioadmin
+      minio server $SOURCE_ROOT/data &
+      sleep 10
+      mc config host add myminio http://127.0.0.1:9000 ${ADM} ${ADM}
+      mc admin info myminio
+      mc admin service stop myminio
    ```
 
 
 ### References
 * https://docs.minio.io/docs/minio-quickstart-guide.html
-* https://github.com/minio/minio/tree/RELEASE.2020-01-03T19-12-21Z
+* https://github.com/minio/minio/tree/RELEASE.2020-01-16T22-40-29Z
 * https://docs.minio.io/docs/minio-client-quickstart-guide.html
-* https://github.com/minio/mc/tree/RELEASE.2020-01-03T20-33-14Z
+* https://github.com/minio/mc/tree/RELEASE.2020-01-13T22-49-03Z
