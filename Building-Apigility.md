@@ -1,10 +1,12 @@
 # **Building Apigility**
 
+Apigility is now Laminas API Tools. For more details visit [here.](https://api-tools.getlaminas.org/)
+
 The instructions provided below specify the steps to build Apigility v1.5.2 on Linux on IBM Z  for
 
-* RHEL (6.10, 7.4, 7.5, 7.6, 8.0)
-* SLES (12 SP4, 15) 
-* Ubuntu (16.04, 18.04, 19.04) 
+* RHEL (7.5, 7.6, 8.0)
+* SLES (12 SP4) 
+* Ubuntu (16.04, 18.04) 
 
 _**General notes:**_ 
 
@@ -29,13 +31,13 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 
 #### 2.1) Install dependencies
 
-* For RHEL 6.10/7.x and SLES :
+* For RHEL 7.x and SLES :
 
     Install Apache Http Server from [here.](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-HTTP-Server)
     
 * Other dependencies
 	
-	* RHEL (6.10, 7.4, 7.5, 7.6)
+	* RHEL (7.5, 7.6)
 	  ```
 	  sudo yum install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
 	  ```
@@ -48,38 +50,14 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 	* SLES 12 SP4
 	  ```
 	  sudo zypper install -y curl openssl openssl-devel git wget gcc tar libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel
-	  ```  
-	  
-	* SLES 15
-      ```sh
-      sudo zypper install -y curl openssl libopenssl-devel git wget gcc tar libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel  
-      ```   
+	  ```   
     
 	* Ubuntu
 	  ```
 	  sudo apt-get update
 	  sudo apt-get install git apache2 curl openssl make wget tar gcc libssl-dev libxml2 libxml2-dev libxml-parser-perl pkg-config
 	  ```
-#### 2.2) Install PHP (For RHEL 6.10/7.x and SLES)
-
-  * For SLES 15 :
-  
-    * Uninstall the built-in PHP 7
-      ```
-      sudo zypper rm php
-      ```
-
-    * Intall OpenSSL 1.0.2
-      ```
-      cd /source_root/
-      git clone git://github.com/openssl/openssl.git
-      cd openssl
-      git checkout OpenSSL_1_0_2l
-      ./config --prefix=/usr --openssldir=/usr/local/openssl shared
-      make
-      sudo make install
-      ```
-      _**Note:** The built-in OpenSSL in SLES 15 is 1.1.0, which is not supported by PHP 5.6.8. A lower version (1.0.2) of OpenSSL needs to be installed manually._
+#### 2.2) Install PHP (For RHEL 7.x and SLES)
 
   * Download PHP
     ```
@@ -132,7 +110,7 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
   
 *  Start the Http Server
   ```
-  sudo /<build-location-of-http>/bin/apachectl -k start  # For RHEL 6.10/7.x and SLES
+  sudo /<build-location-of-http>/bin/apachectl -k start  # For RHEL 7.x and SLES
   sudo httpd -k start				 	# For RHEL 8.0
   sudo apache2ctl start				 	# For Ubuntu
   ```
