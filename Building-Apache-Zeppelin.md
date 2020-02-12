@@ -1,8 +1,7 @@
 # Building Apache Zeppelin
 
 The instructions provided below specify the steps to build Apache Zeppelin version 0.8.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.4, 7.5, 7.6)
-* SLES (12 SP3, 15) 
+* RHEL (7.5, 7.6)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -18,15 +17,11 @@ _**General Notes:**_
 
 #### 1.1) Install packages
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.5, 7.6)
   ```
   sudo yum install git tar wget java-1.8.0-openjdk-headless java-1.8.0-openjdk-devel
   ```
 
-* SLES (12 SP3, 15)
-  ```
-  sudo zypper install git tar wget java-1_8_0-openjdk java-1_8_0-openjdk-devel
-  ```
 
 * Ubuntu (16.04, 18.04)
   ``` 
@@ -34,7 +29,7 @@ _**General Notes:**_
   sudo apt-get install build-essential git tar wget maven openjdk-8-jdk-headless openjdk-8-jdk python
   ```
 
-#### 1.2 ) Download Maven binary executable (Only for RHEL/SLES)
+#### 1.2 ) Download Maven binary executable (Only for RHEL)
 
 	cd $SOURCE_ROOT
 	wget http://www.eu.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -44,8 +39,7 @@ _**General Notes:**_
 #### 1.3) Set environment variable
 
 	export MAVEN_OPTS="-Xmx2g -XX:MaxPermSize=1024m"
-	export JAVA_HOME=/usr/lib/jvm/java                   # RHEL (7.4, 7.5, 7.6)
-	export JAVA_HOME=/usr/lib64/jvm/java                 # SLES (12 SP3, 15)
+	export JAVA_HOME=/usr/lib/jvm/java                   # RHEL (7.5, 7.6)
 	export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x   # Ubuntu (16.04, 18.04)
 	export PATH=$JAVA_HOME/bin:$PATH
       	
