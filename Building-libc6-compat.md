@@ -2,7 +2,8 @@
 # Building libc6-compat
 
 Below version of [libc6-compat (musl-libc)](http://www.musl-libc.org/) is available in respective distributions at the time of creation of these build instructions:
-* Ubuntu (18.04, 19.10) has `1.1.23`
+* Ubuntu 18.04 has `1.1.19`
+* Ubuntu 19.10 has `1.1.23`
 
 The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.24 on Linux on IBM Z for the following distributions:
 
