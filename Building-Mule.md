@@ -1,8 +1,7 @@
 # Building Mule ESB Standalone
 
 The instructions provided below specify the steps to build Mule ESB Standalone version 3.9.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.3, 7.4, 7.5)
-* SLES (12 SP3, 15)
+* RHEL (7.5)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -12,7 +11,7 @@ _**General Notes:**_
 
 ### 1. Install dependencies
 
-* RHEL (7.3, 7.4, 7.5)
+* RHEL (7.5)
 
   * Using IBM SDK  
     ```bash
@@ -22,18 +21,6 @@ _**General Notes:**_
   * Using OpenJDK
     ```bash
     sudo yum install wget tar unzip git make gcc java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
-    ```
-
-* SLES (12 SP3, 15)
-
-  * Using IBM SDK
-    ```bash
-    sudo zypper install wget tar unzip git make gcc java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x
-    ```
-
-  * Using OpenJDK
-    ```bash
-    sudo zypper install wget tar unzip git make gcc java-1_8_0-openjdk java-1_8_0-openjdk-devel
     ```
 
 * Ubuntu (16.04, 18.04)
@@ -54,7 +41,7 @@ _**General Notes:**_
     sudo apt-get install wget tar unzip git openjdk-8-jdk openjdk-8-jre make gcc maven
     ```
 
-### 2. Install Maven (RHEL , SLES)
+### 2. Install Maven (RHEL)
   ```bash
     cd /<source_root>/
     wget https://archive.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
