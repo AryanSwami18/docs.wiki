@@ -2,14 +2,13 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*   RHEL 6.10 has `5.1.73`
 *	RHEL 8.0 has `8.0.17`
 *	Ubuntu (16.04, 18.04) has `5.7.28` 
 *	Ubuntu 19.10 has `8.0.18`
 
 
 The instructions provided below specify the steps to build MySQL version 8.0.18 on Linux on IBM Z for the following distributions:
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
 *	SLES (12 SP4, 15 SP1)
 *	Ubuntu (16.04, 18.04)
 
@@ -38,7 +37,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (6.10, 7.5, 7.6, 7.7)
+*   RHEL (7.5, 7.6, 7.7)
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen
     ```
@@ -77,18 +76,6 @@ export SOURCE_ROOT=/<source_root>/
         sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/
         ```
 
-    *   Install OpenSSL 1.0.2 (For RHEL 6.10 only)
-        ```
-        cd $SOURCE_ROOT
-        git clone git://github.com/openssl/openssl.git
-        cd openssl
-        git checkout OpenSSL_1_0_2l
-        ./config --prefix=/usr --openssldir=/usr/local/openssl shared
-        make
-        sudo make install
-		
-        ```
-		
 *   RHEL 8.0
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel
@@ -129,7 +116,7 @@ cd build
 
 #### 3.2) Configure, build and install MySQL
 
-*   RHEL (6.10, 7.x)
+*   RHEL (7.x)
     ```shell
 	wget https://dl.bintray.com/boostorg/release/1.70.0/source/boost_1_70_0.tar.gz
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++ 
