@@ -3,7 +3,7 @@
 The instructions specify the steps to build `Calico` version [v3.8.1](https://docs.projectcalico.org/v3.8/release-notes/) on Linux on IBM Z  for following distributions:
 
 *    RHEL (7.5, 7.6)
-*    SLES (12 SP4, 15, 15 SP1)
+*    SLES (12 SP4, 15 SP1)
 *    Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -51,7 +51,7 @@ source $HOME/setenv.sh
   sudo yum install -y curl git wget tar gcc glibc-static.s390x make which
   ```
 
-* SLES (12 SP4, 15, 15 SP1)
+* SLES (12 SP4, 15 SP1)
   ```shell
   sudo zypper install -y curl git wget tar gcc glibc-devel-static make which gzip
   ```
