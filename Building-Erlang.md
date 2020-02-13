@@ -7,7 +7,7 @@ Below versions of Erlang are available in respective distributions at the time o
 *   Ubuntu 19.10 has `21.2.6`
 
 The instructions provided below specify the steps to build Erlang version 22.2 on Linux on IBM Z for following distributions:
-*   RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+*   RHEL (7.5, 7.6, 7.7, 8.0)
 *   SLES (12 SP4, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
 
@@ -36,12 +36,7 @@ If the build completes successfully, go to STEP 1.4. In case of error, check `lo
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-  
-*   RHEL 6.10
-    ```
-    sudo yum install -y autoconf gawk gcc gcc-c++ gzip java-1.8.0-ibm-devel libatomic_ops-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
-    ```
-  
+ 
 *   RHEL (7.5, 7.6, 7.7)
 	
     *   With IBM JDK
