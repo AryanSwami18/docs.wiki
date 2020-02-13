@@ -10,7 +10,7 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 *    Ubuntu 19.10 has `10.3.20`
 
 The instructions provided below specify the steps to build MariaDB v10.4.11 on Linux on IBM Z for the following distributions:
-* RHEL (6.10, 7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -38,7 +38,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-*   RHEL (6.10, 7.5, 7.6, 7.7)
+*   RHEL (7.5, 7.6, 7.7)
     ```
     sudo yum install -y git which xz gcc gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison python3 boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel patch
     ```
@@ -62,29 +62,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev which python3 python3-pip
     ```   
 
-* Install GCC 4.8.2 (For RHEL 6.10)
-    ```bash
-    cd $SOURCE_ROOT
-    sudo yum install -y subversion gcc-c++ binutils-devel bzip2
-    wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-    tar xf gcc-4.8.2.tar.bz2
-    cd gcc-4.8.2
-    ./contrib/download_prerequisites
-    mkdir $SOURCE_ROOT/gccbuild
-    cd $SOURCE_ROOT/gccbuild
-    ../gcc-4.8.2/configure  --prefix="/opt/gcc"  --enable-shared --with-system-zlib --enable-threads=posix  --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function  --enable-languages="c,c++" --disable-bootstrap --disable-multilib
-    make all
-    sudo make install
-    export PATH=/opt/gcc/bin:$PATH
-    export LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib:$LD_LIBRARY_PATH
-    sudo mv /usr/bin/gcc /usr/bin/gcc.bkup
-    sudo ln -s /opt/gcc/bin/gcc /usr/bin/gcc
-    sudo mv /usr/bin/c++ /usr/bin/c++.bkup
-    sudo ln -s /opt/gcc/bin/c++ /usr/bin/c++
-    gcc --version
-    ```
-
-* Install python 3.5.2 as scons required it (For RHEL 6.10 and SLES 12-SP4)
+* Install python 3.5.2 as scons required it (For SLES 12-SP4)
     ```bash
     cd $CURDIR
     curl -SLO https://www.python.org/ftp/python/3.5.2/Python-3.5.2.tar.xz
@@ -134,8 +112,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
 
 **3.5** Create database and populate test data into database
    ```
-   sudo scripts/mysql_install_db --user=mysql  # For all except RHEL 6.10
-   sudo LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib scripts/mysql_install_db --user=mysql  # For RHEL 6.10 only
+   sudo scripts/mysql_install_db --user=mysql
    ```
 
 **3.6** Copy script to start and stop MySQL server
@@ -145,8 +122,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
 
 **3.7** Start MySQL server
    ```
-   sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &  # For all except RHEL 6.10
-   sudo LD_LIBRARY_PATH=/opt/gcc/lib64:/opt/gcc/lib /usr/local/mysql/bin/mysqld_safe --user=mysql &  # For RHEL 6.10 only
+   sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &
    ```
 
 **3.8** Display version
