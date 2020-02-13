@@ -4,7 +4,7 @@ Calico enables networking and network policy in Kubernetes clusters across the c
 
 *    RHEL (7.5, 7.6)
 *    Ubuntu (16.04, 18.04)
-*    SLES (12 SP4, 15, 15 SP1) 
+*    SLES (12 SP4, 15 SP1) 
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
