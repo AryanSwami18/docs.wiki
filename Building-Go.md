@@ -2,12 +2,12 @@
 
 Below versions of Go are available in respective distributions at the time of creation of these build instructions:   
 * RHEL (7.5, 7.6, 7.7) have `1.9.4`
-* RHEL 8.0 has `1.12.8`
+* RHEL (8.0, 8.1) has `1.12.12`
 * Ubuntu (16.04, 18.04) have `1.10.4`
 * Ubuntu 19.10 has `1.12`
 
 Go can be installed on Linux on IBM Z in any of following distributions:
-*    RHEL (7.5, 7.6, 7.7, 8.0)
+*    RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 *    SLES (12 SP4, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
  
@@ -36,6 +36,8 @@ Latest version of Go can be installed by following the instructions outlined at 
    
 * **For everyone's use**
 
+  Download the archive and extract it into `/usr/local`. 
+  
   For SLES or RHEL perform below mentioned step. ``cd`` to the directory where gcc is installed, usually ``/usr/bin``, then execute
 
    ```shell
@@ -45,9 +47,12 @@ Latest version of Go can be installed by following the instructions outlined at 
 
 * **For private use**
 
-  Download the archive and extract it into `/<source_root>/`
-
-  Add Go to `/usr/bin/`
+  Download the archive and extract it into `/<source_root>/`. Redirect the `GOROOT` environment variable to `/<source_root>/go`: 
+   ```shell
+   export GOROOT=/<source_root>/go
+   ```
+  
+  Add `Go` to `/usr/bin/`
    ```shell
    sudo cp <source_root>/go/bin/go /usr/bin/ 
    sudo cp <source_root>/go/bin/gofmt /usr/bin/
