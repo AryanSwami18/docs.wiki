@@ -1,6 +1,6 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Logstash v7.4.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Logstash 7.5.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7)
 * SLES 12 SP4
@@ -18,7 +18,7 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.4.1/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.5.1/build_logstash.sh
 
 # Build Logstash
 bash build_logstash.sh
@@ -62,14 +62,15 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y ant gcc gzip openjdk-8-jdk make tar unzip wget zip
+  sudo apt-get install -y ant gcc gzip openjdk-8-jdk make tar unzip wget zip libjffi-jni
   ```
 
   With AdoptOpenJDK 8:
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y ant gcc gzip make tar unzip wget zip
+  sudo apt-get install -y ant gcc gzip make tar unzip wget zip libjffi-jni
+  export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/:$LD_LIBRARY_PATH
   ```
 
   * Download and install AdoptOpenJDK 8 with HotSpot from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
@@ -81,7 +82,7 @@ export JAVA_HOME=<Path to Java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-## 4) Install jffi
+## 4) Install jffi ( RHEL/SLES )
 
 ```bash
 cd $SOURCE_ROOT
@@ -96,10 +97,10 @@ export LD_LIBRARY_PATH=$SOURCE_ROOT/jffi-jffi-1.2.21/build/jni/:$SOURCE_ROOT/jff
 
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.4.1.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.5.1.tar.gz
 
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-oss-7.4.1.tar.gz  -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-oss-7.5.1.tar.gz  -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 
 sudo groupadd [username]
@@ -123,7 +124,7 @@ rm -rf /usr/share/logstash/logstash-core/lib/jars/jruby-complete-9.2.8.0
 
 ```bash
 > logstash -V
-> logstash 7.4.1
+> logstash 7.5.1
 ```  
 
 ## References:
