@@ -3,14 +3,14 @@
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.5, 7.6, 7.7) has `2.0.0.648`
-*    RHEL 8.0 has `2.5.5`
+*    RHEL (8.0, 8.1) has `2.5.5`
 *    SLES 12 SP4 has `2.1-1.6`  
 *    SLES 15 SP1 has `2.5-1.21`  
 *    Ubuntu 16.04 has `2.3.1`
 *    Ubuntu (18.04, 19.10) has `2.5.1`
 
 The instructions provided below specify the steps to build Ruby version 2.7.0 on Linux on IBM Z following distributions:
-*    RHEL (7.5, 7.6, 7.7, 8.0)
+*    RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 *    SLES (12 SP4, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
 
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
     
   ```
   sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
