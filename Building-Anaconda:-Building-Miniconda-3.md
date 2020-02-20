@@ -275,7 +275,7 @@ Complete the following steps to replace the binary files:
 1. Install `virtualenv` and build the packages named `ruamel.yaml` and `pycosat` separately inside a new virtual environment named `temp_env` that is created by `virtualenv`.
    
    ```
-   $ sudo pip install virtualenv
+   $ sudo pip install virtualenv==16.7.9
    $ cd /<source_root>/
    $ virtualenv temp_env -p /<source_root>/miniconda3/bin/python
    $ source temp_env/bin/activate
