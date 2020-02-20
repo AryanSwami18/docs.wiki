@@ -7,45 +7,38 @@ _**General Notes:**_
 
 Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL (7.5, 7.6, 7.7)
+*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 
-	* With IBM SDK
-		```
-		sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel tar wget
-		```
+	* With IBM SDK 
+		* For RHEL 7.x, 8.1
+			```
+			sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel tar wget
+			```
+	
+		* For RHEL 8.0
+			```
+			sudo yum install -y tar wget gzip
+			```
+        	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
+
 
 	* With OpenJDK
 		```
 		sudo yum install -y java-1.8.0-openjdk-devel tar wget
 		```
 
-	* With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	* With AdoptOpenJDK8 (Eclipse OpenJ9)
 		```
 		sudo yum install -y tar wget curl fontconfig
 		```
 
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
-*   RHEL 8.0
-    * With IBM SDK
-
+	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
 		```
-		sudo yum install -y tar wget gzip
+		sudo yum install -y tar wget curl fontconfig
 		```
-        * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
-
-	* WIth OpenJDK
-
-		```
-		sudo yum install -y java-1.8.0-openjdk-devel tar wget gzip
-		```
-
-	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
-
-		```
-		sudo yum install -y tar wget curl fontconfig fontconfig-devel.s390x gzip
-		```
-		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
 *	SLES (12 SP4, 15 SP1)
 
@@ -55,18 +48,25 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel tar wget dejavu-fonts awk
 		```
 
-	* WIth OpenJDK
+	* With OpenJDK
 
 		```
 		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget dejavu-fonts awk
 		```
 
-	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	* With AdoptOpenJDK8 (Eclipse OpenJ9)
 
 		```
 		sudo zypper install -y curl tar wget dejavu-fonts awk fontconfig gzip
 		```
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+
+	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
+
+		```
+		sudo zypper install -y curl tar wget dejavu-fonts awk fontconfig gzip
+		```
+		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
 *	Ubuntu (16.04, 18.04, 19.10)
 
@@ -78,20 +78,28 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
 
-	* WIth OpenJDK
+	* With OpenJDK
 
 		```
 		sudo apt-get update
 		sudo apt-get install -y wget openjdk-8-jdk
 		```
 
-	* WIth AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+	* With AdoptOpenJDK8 (Eclipse OpenJ9)
 
 		```
 		sudo apt-get update
 		sudo apt-get install -y tar wget libfontconfig1
 		```
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+
+	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
+
+		```
+		sudo apt-get update
+		sudo apt-get install -y tar wget libfontconfig1
+		```
+		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
 * #### Set environment variables
 	```bash
