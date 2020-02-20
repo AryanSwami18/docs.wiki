@@ -6,8 +6,8 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 *  Ubuntu 18.04 has `1.9.2`
 *  Ubuntu 19.10 has `1.15.0`
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.16.0 on Linux on IBM Z for following distributions:
-*	RHEL (7.5, 7.6, 7.7, 8.0)
+The instructions provided below specify the steps to build C MongoDB Driver version 1.16.1 on Linux on IBM Z for following distributions:
+*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 *	Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_ 	
@@ -19,7 +19,7 @@ _**General Notes:**_
 ## Step 1: Building and Installing MongoDB C Driver
 
 #### 1.1) Install build dependencies  
-  ```
+  ```bash
   export SOURCE_ROOT=/<source_root>/
   ```   
   * RHEL (7.5, 7.6, 7.7)
@@ -39,7 +39,7 @@ _**General Notes:**_
          sudo make install
          ```  
 
-  * RHEL 8.0
+  * RHEL (8.0, 8.1)
     ```
     sudo yum install -y cyrus-sasl-devel gcc-c++ cmake make openssl-devel pkgconfig snappy-devel tar wget
     ```
@@ -53,9 +53,9 @@ _**General Notes:**_
 #### 1.2) Configure, build and install the MongoDB C Driver   
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.16.0/mongo-c-driver-1.16.0.tar.gz
-tar -xzf mongo-c-driver-1.16.0.tar.gz
-cd mongo-c-driver-1.16.0
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.16.1/mongo-c-driver-1.16.1.tar.gz
+tar -xzf mongo-c-driver-1.16.1.tar.gz
+cd mongo-c-driver-1.16.1
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -131,7 +131,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.16.0");
+    BSON_APPEND_UTF8 (doc, "version", "1.16.1");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -172,9 +172,9 @@ int main (int argc, char *argv[])
 #### 2.3) Execute
 
   Set environment variables:
-  ```
+  ```bash
   # For RHEL
-  export LD_LIBRARY_PATH=/usr/local/lib64
+  export LD_LIBRARY_PATH=/usr/local/lib64                
   export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
   # For Ubuntu
   export LD_LIBRARY_PATH=/usr/local/lib
@@ -189,7 +189,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.16.0" }
+{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.16.1" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf923" }, "line" : "0" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf924" }, "line" : "1" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf925" }, "line" : "2" }
