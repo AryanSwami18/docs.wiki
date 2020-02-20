@@ -161,7 +161,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
      ```bash
      cd $SOURCE_ROOT
      mkdir build && cd build	 
-     sed -i 's,http://mirror.netinch.com/pub/apache/avro/stable/c,https://www.apache.org/dist/avro/stable/c/,g'  ../MaxScale/BUILD/install_build_deps.sh
+     sed -i 's,https://www-eu.apache.org/dist/avro/stable/c,https://downloads.apache.org/avro/stable/c/,g'  ../MaxScale/BUILD/install_build_deps.sh
      ../MaxScale/BUILD/install_build_deps.sh
      cd $SOURCE_ROOT/MaxScale/pcre2
      ./configure --without-pcre2-jit
