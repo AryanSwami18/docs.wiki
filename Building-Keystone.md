@@ -19,13 +19,7 @@ _**General notes:**_
 
 ## Step 1: Install the dependencies
 
-* RHEL (7.5, 7.6, 7.7)
-
-  ```bash
-  sudo yum install -y gcc git python-setuptools python-lxml curl python-ldap sqlite-devel openldap-devel python-devel libxslt-devel openssl-devel MySQL-python net-tools libffi-devel which openssl httpd httpd-devel memcached python-memcached mariadb mariadb-server postgresql-devel mariadb-devel bzip2-devel patch
-  ```
-
-* RHEL 8.0
+* RHEL (7.5, 7.6, 7.7, 8.0)
 
   ```bash
   sudo yum install -y gcc git python3-setuptools python3-lxml curl python3-ldap sqlite-devel openldap-devel python3-devel libxslt-devel openssl-devel net-tools libffi-devel which openssl httpd httpd-devel mariadb-server postgresql-devel mariadb-devel bzip2-devel patch python3-pip make
@@ -40,7 +34,7 @@ _**General notes:**_
 * SLES 15 SP1
 
   ```bash
-  sudo zypper install -y gcc git-core curl openldap2-devel libffi-devel python-devel libxslt-devel which apache2 apache2-devel mariadb postgresql-devel make cyrus-sasl-devel python-setuptools python-lxml openssl openssl-devel net-tools libpcre1 libmariadb-devel gawk patch
+  sudo zypper install -y gcc git-core curl openldap2-devel libffi-devel python3-devel libxslt-devel which apache2 apache2-devel mariadb postgresql-devel make cyrus-sasl-devel python3-setuptools python3-lxml openssl openssl-devel net-tools libpcre1 libmariadb-devel gawk patch python3-pip
   ```
 
 * Ubuntu (16.04, 18.04)
@@ -52,25 +46,15 @@ _**General notes:**_
 
 ## Step 2: Install additional python packages
 
-* RHEL (7.5, 7.6, 7.7)
-
-  ```bash
-  sudo easy_install pip
-  sudo pip install --upgrade setuptools
-  sudo pip install --ignore-installed ipaddress
-  sudo pip install six==1.11 tox cryptography mod_wsgi functools32 python-memcached python-openstackclient requests pika==0.10.0 mysqlclient
-  ```
-
-
-* RHEL 8.0
+* RHEL (7.5, 7.6, 7.7, 8.0)
 
   ```bash
   sudo pip3 install --upgrade setuptools
-	sudo pip3 install --ignore-installed ipaddress
-	sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient
+  sudo pip3 install --ignore-installed ipaddress
+  sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient
   ```
 
-* SLES (12 SP4, 15 SP1)
+* SLES 12 SP4
 
   ```bash
   sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
@@ -78,6 +62,15 @@ _**General notes:**_
   sudo easy_install pip
   sudo pip install --upgrade setuptools
   sudo pip install six==1.11 tox cryptography mod_wsgi functools32 python-memcached python-openstackclient requests pika==0.10.0 mysqlclient python-ldap
+  ```
+* SLES 15 SP1
+
+  ```bash
+  sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
+  sudo ln -fs /usr/lib64/libpq.so.5 /usr/lib64/libpq.so
+  sudo pip3 install --upgrade pip
+  sudo pip3 install --upgrade setuptools
+  sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient python-ldap
   ```
 
 * Ubuntu (16.04, 18.04)
@@ -152,9 +145,9 @@ cd keystone/
 git checkout 16.0.0
 ```
 
-## Ste 6: Install Keystone
+## Step 6: Install Keystone
 
-For RHEL 7.x, SLES and Ubuntu
+For SLES 12 SP4 and Ubuntu
 ```bash
 sudo pip install --ignore-installed -r requirements.txt
 sudo pip install --ignore-installed -r test-requirements.txt
@@ -163,7 +156,7 @@ sed -i 's/python3/python2/g' tox.ini
 sudo tox -egenconfig
 ```
 
-For RHEL 8.0
+For RHEL 8.0 and SLES 15 SP1
 ```bash
 sudo pip3 install --ignore-installed -r requirements.txt
 sudo pip3 install --ignore-installed -r test-requirements.txt 
@@ -173,7 +166,7 @@ sudo tox -egenconfig
 
 _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
 
-## Step 6: Configure Keystone
+## Step 7: Configure Keystone
 
 ```bash
 sudo cp -r etc/ /etc/keystone
@@ -212,7 +205,7 @@ export OS_KEYSTONE_CONFIG_DIR=/etc/keystone
   keystone-manage db_sync
   ```
 
-## Step 7: Initialize fernet key repository
+## Step 8: Initialize fernet key repository
 
 ```bash
 sudo groupadd keystone
@@ -223,7 +216,7 @@ sudo keystone-manage fernet_setup --keystone-user keystone --keystone-group keys
 sudo keystone-manage credential_setup --keystone-user keystone --keystone-group keystone
 ```
 
-## Step 8: Bootstrap the Identity service
+## Step 9: Bootstrap the Identity service
 
 ```bash
 keystone-manage bootstrap --bootstrap-password ADMIN_PASS \
@@ -233,29 +226,36 @@ keystone-manage bootstrap --bootstrap-password ADMIN_PASS \
 --bootstrap-region-id RegionOne
 ```
 
-## Step 9: Start Keystone service
+## Step 10: Start Keystone service
 
 Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Edit httpd.conf
-
-  * RHEL (7.5, 7.6, 7.7)
-    * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
-
-      ```apache
-      ServerName <KEYSTONE_HOST_IP>
-      Include /etc/httpd/sites-enabled/
-      LoadModule wsgi_module /usr/lib64/python2.7/site-packages/mod_wsgi/server/mod_wsgi-py27.so
-      ```
   
-  * RHEL 8.0
+  * RHEL (7.5, 7.6, 7.7, 8.0)
     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
       ServerName <KEYSTONE_HOST_IP>
       Include /etc/httpd/sites-enabled/
-      LoadModule wsgi_module /usr/local/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so" >>  /etc/httpd/conf/httpd.conf
+      LoadModule wsgi_module /usr/local/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
       ```  
+  
+  * SLES 15 SP1
+    * Add below content at end of **/etc/apache2/httpd.conf** file:
+
+      ```apache
+      ServerName <KEYSTONE_HOST_IP>
+      Include /etc/apache2/sites-enabled/
+      LoadModule wsgi_module /usr/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
+      ```
+
+      _**Note**_: Comment out the below line in **/etc/apache2/httpd.conf** file if it exist:
+
+      ```apache
+      Include /etc/apache2/sysconfig.d/include.conf
+      ```
+
 
   * SLES (12 SP4, 15 SP1)
     * Add below content at end of **/etc/apache2/httpd.conf** file:
@@ -564,7 +564,7 @@ _**Note**_:
 * This command internally starts Keystone service
 * Comment ulimit section if required, in file `/usr/sbin/apache2ctl` and restart apache
 
-### Step 10: Verify Keystone installation
+### Step 11: Verify Keystone installation
 
 * Set variables
   
@@ -582,7 +582,7 @@ _**Note**_:
   
   ```bash
   sudo ln -s /usr/local/bin/keystone-wsgi-admin /bin/
-	sudo ln -s /usr/local/bin/keystone-wsgi-public /bin/
+  sudo ln -s /usr/local/bin/keystone-wsgi-public /bin/
   ```
   
   Run any Keystone command and check if it succeeds. For example
@@ -593,5 +593,5 @@ _**Note**_:
   ```
 
 ### References:
-https://docs.openstack.org/project-install-guide/ocata/
+https://docs.openstack.org/project-install-guide/ocata/<br/>
 http://docs.openstack.org/developer/keystone/installing.html
