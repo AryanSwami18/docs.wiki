@@ -1,16 +1,14 @@
 # Building Python 2.7.x
 
 Below versions of Python are available in respective distributions at the time of this recipe creation:
-*    RHEL 6.10 has `2.6.6`
-*    RHEL 7.4 ,7.5 and 7.6 have `2.7.5`
+*    RHEL 7.5, 7.6 and 7.7 have `2.7.5`
 *    SLES 12 SP4 has `2.7.13`
-*    SLES 15 has `2.7.14`
 *    Ubuntu 16.04 has `2.7.12`
 *    Ubuntu 18.04 has `2.7.15`
 
 The instructions provided below specify the steps to build Python version 2.7.16 on Linux on IBM Z for following distributions:
-* RHEL (6.10, 7.4, 7.5, 7.6)
-* SLES (12 SP4, 15)
+* RHEL (7.5, 7.6, 7.7)
+* SLES (12 SP4)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
@@ -39,12 +37,7 @@ If the build completes successfully, go to STEP 1.7. In case of error, check `lo
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL 6.10
-    ```bash
-    sudo yum install -y gcc gcc-c++ make wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel db4-devel gdb bzip2
-    ```
-
-*   RHEL (7.4, 7.5, 7.6)
+*   RHEL (7.5, 7.6, 7.7)
     ```bash
     sudo yum install -y gcc gcc-c++ make wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-devel gdb bzip2
     ```
@@ -52,11 +45,6 @@ export SOURCE_ROOT=/<source_root>/
 *   SLES  12 SP4
     ```bash
     sudo zypper install -y gcc gcc-c++ make wget tar zlib-devel xz readline-devel sqlite3-devel tk-devel ncurses-devel gdbm-devel libopenssl-devel libdb-4_8-devel gdb gawk netcfg libbz2-devel glibc-locale
-    ```
-
-*   SLES 15
-    ```bash
-    sudo zypper install -y gcc gcc-c++ make wget tar zlib-devel xz readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel libopenssl-1_1-devel libdb-4_8-devel gdb gawk netcfg libbz2-devel glibc-locale libnsl-devel
     ```
 
 *   Ubuntu (16.04, 18.04)
@@ -116,7 +104,6 @@ python -V (To check Python version)
 cd /<source_root>/Python-2.7.16
 make test
 ```
-_**Note:**_ There will be 'unexpected skip' of `test_gdb` on RHEL 6.10. This is because of an older version of gdb present in repo and it is not related to IBM Z.
 
 #### 2.2) Make verbose test suite
 
