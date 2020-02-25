@@ -3,15 +3,15 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.5, 7.6, 7.7) has `9.2.24`
-* RHEL 8.0 has `10.6`
+* RHEL (8.0,8.1) has `10.6`
 * SLES 12 SP4 has `10.10`
 * SLES 15 SP1 has `10.10`
 * Ubuntu 16.04 has `9.5.19`
 * Ubuntu 18.04 has `10.10`
 * Ubuntu 19.10 has `11.5`
 
-The instructions provided below specify the steps to build PostgreSQL version 12.1 on Linux on IBM Z for
-* RHEL(7.5, 7.6, 7.7, 8.0)
+The instructions provided below specify the steps to build PostgreSQL version 12.2 on Linux on IBM Z for
+* RHEL(7.5, 7.6, 7.7, 8.0, 8.1)
 * SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -26,7 +26,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/12.1/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/12.2/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -42,46 +42,41 @@ If the build completes successfully, follow the notes at the end of the script a
   
 * RHEL (7.5, 7.6, 7.7)
   ```
-  sudo yum install -y git wget build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex 
+  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex 
   ```
 
-* RHEL 8.0
+* RHEL (8.0, 8.1)
   ```
-  sudo yum install -y git wget gcc gcc-c++ make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
+  sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
   ```
 
 * SLES (12 SP4, 15 SP1)
   ```
-  sudo zypper install -y git gcc gcc-c++ make readline-devel  zlib-devel bison flex gawk
+  sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk
   ```
 
 * Ubuntu (16.04, 18.04, 19.10)
   ```
   sudo apt-get update
-  sudo apt-get install -y bison flex wget build-essential git gcc make zlib1g-dev libreadline-dev
+  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev
   ```
 
-#### 2.2) Create postgres user, group and home directory
+#### 2.2) Create postgres user
 
   ```
-  sudo groupadd -r postgres
-  sudo useradd -r -m -g postgres postgres
+	sudo useradd postgres -m -U
   sudo passwd postgres
   ```
  
   _**Note:** Please note that `/usr/sbin` is available in `PATH` environment variable._
 
-#### 2.3) Download PostgreSQL source code from github
+#### 2.3) Download PostgreSQL source code
 
   ```
-  su postgres -s /bin/bash
   cd $SOURCE_ROOT
-  git clone git://github.com/postgres/postgres.git
-  cd postgres/
-  git checkout REL_12_1
+  wget https://ftp.postgresql.org/pub/source/v12.2/postgresql-12.2.tar.gz
+  tar xf postgresql-12.2.tar.gz
   ```
-
-  _**Note:** Login as postgres user and download the source in postgres home directory. Give proper permission to the postgres directory._
 
 #### 2.4) Build and install PostgreSQL
 
@@ -112,6 +107,7 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   su postgres -s /bin/bash
+  cd /home/postgres/
   /usr/local/pgsql/bin/initdb -D /usr/local/pgsql/data/
   ```	
 
@@ -120,7 +116,7 @@ If the build completes successfully, follow the notes at the end of the script a
 #### 3.3) Start the PostgreSQL server
 
   ```
-  /usr/local/pgsql/bin/postmaster -D /usr/local/pgsql/data
+  /usr/local/pgsql/bin/pg_ctl -D /usr/local/pgsql/data/ -l logfile start
   ```
 
 ## References:
