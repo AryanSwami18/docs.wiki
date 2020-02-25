@@ -2,13 +2,13 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL 8.0 has `8.0.17`
-*	Ubuntu (16.04, 18.04) has `5.7.28` 
-*	Ubuntu 19.10 has `8.0.18`
+*	RHEL (8.0, 8.1) has `8.0.17`
+*	Ubuntu (16.04, 18.04) has `5.7.29` 
+*	Ubuntu 19.10 has `8.0.19`
 
 
-The instructions provided below specify the steps to build MySQL version 8.0.18 on Linux on IBM Z for the following distributions:
-*   RHEL (7.5, 7.6, 7.7, 8.0)
+The instructions provided below specify the steps to build MySQL version 8.0.19 on Linux on IBM Z for the following distributions:
+*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 *	SLES (12 SP4, 15 SP1)
 *	Ubuntu (16.04, 18.04)
 
@@ -25,7 +25,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.18/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.19/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -54,7 +54,7 @@ export SOURCE_ROOT=/<source_root>/
         ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
         make
         sudo make install
-		sudo cp /usr/local/lib64/libstdc* /usr/lib64/
+        sudo cp /usr/local/lib64/libstdc* /usr/lib64/
         ```
 
         Set the environment variable.
@@ -75,20 +75,46 @@ export SOURCE_ROOT=/<source_root>/
         make
         sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/
         ```
-
-*   RHEL 8.0
+		
+*   RHEL (8.0, 8.1)
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel
     ```
 	
 *   SLES 12 SP4
     ```shell
-    sudo zypper install -y cmake bison gcc gcc7 gcc-c++ gcc7-c++ git ncurses-devel openssl openssl-devel pkg-config gawk doxygen
-	sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-	sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
-	sudo ln -sf /usr/bin/gcc /usr/bin/cc
-	sudo ln -sf /usr/bin/g++-7 /usr/bin/c++
+    sudo zypper install -y cmake bison gcc gcc-c++ git ncurses-devel openssl openssl-devel pkg-config gawk doxygen tar
     ```
+
+    *   Install GCC 5.4.0
+        ```
+        cd $SOURCE_ROOT
+        wget https://ftp.gnu.org/gnu/gcc/gcc-5.4.0/gcc-5.4.0.tar.gz
+        tar -xzf gcc-5.4.0.tar.gz
+        cd gcc-5.4.0/
+        ./contrib/download_prerequisites
+        mkdir build
+        cd build
+        ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
+        make
+        sudo make install
+        sudo cp /usr/local/lib64/libstdc* /usr/lib64/
+        ```
+
+        Set the environment variable.
+        ```shell
+        export PATH=/usr/local/bin:$PATH
+        export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
+        ```
+
+        Create Symbol Link with new version of GCC as follows:
+        ```
+        sudo ln -sf /usr/local/bin/gcc /usr/bin/gcc
+        sudo ln -sf /usr/local/bin/g++ /usr/bin/g++
+        sudo ln -sf /usr/bin/gcc /usr/bin/cc
+        sudo ln -sf /usr/local/bin/g++ /usr/bin/c++
+        ```
+        **Note:** You may need to set `LD_LIBRARY_PATH` if you plan on using superuser commands.
 
 *   SLES 15 SP1
     ```
@@ -109,7 +135,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.18
+git checkout mysql-8.0.19
 mkdir build
 cd build
 ```
@@ -124,8 +150,9 @@ cd build
     sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/  
     ```
 	
-*   RHEL 8.0
+*   RHEL (8.x)
     ```shell
+    
 	cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++
     make
 	sudo make install
