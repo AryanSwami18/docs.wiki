@@ -1,6 +1,6 @@
 # Building Helm
 
-The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 3.0.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 3.1.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 * SLES (12 SP4, 15 SP1)
@@ -18,7 +18,7 @@ If you want to build Helm using manual steps, go to STEP 2.
 Use the following commands to build Helm using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Helm). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/3.0.3/build_helm.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Helm/3.1.0/build_helm.sh
 
 # Build Helm
 bash build_helm.sh
