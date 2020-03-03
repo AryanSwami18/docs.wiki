@@ -1,4 +1,4 @@
-# Building Apache ZooKeeper
+# Building Apache ZooKeeper 
 
 Below versions of Apache ZooKeeper are available in respective distributions at the time of creation of these instructions:
 
@@ -16,22 +16,22 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](https:
 
 ## 1. Install Java
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 
   ```bash
   sudo yum install -y java-11-openjdk
   ```
 
-* SLES (12 SP4, 15 SP1) and Ubuntu (16.04)
+* SLES (12 SP4, 15 SP1) and Ubuntu 16.04
   * Download and install AdoptOpenJDK 11 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
-  
+
 * Ubuntu (18.04, 19.10)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y openjdk-11-jdk
+  sudo apt-get install -y openjdk-11-jre
   ```
-  
+
 ## 2. Set Environment Variables
 
 ```bash
@@ -40,7 +40,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 ```
 
 ### 3. Start server
-  
+
 To start the server, extract binary tar to `/<source_root>/` and follow steps given below.
 
 ```bash
