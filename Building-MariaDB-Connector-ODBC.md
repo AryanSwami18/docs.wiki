@@ -2,10 +2,10 @@
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
 * SLES 15 SP1 has `3.0.2`
-* RHEL 8.0  has `3.0.7`
+* RHEL (8.0, 8.1)  has `3.0.7`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.5 on Linux on IBM Z for following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0)
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.6 on Linux on IBM Z for following distributions:
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 * SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -23,7 +23,7 @@ If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.5/build_mariadb_connector_odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.6/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
 bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
@@ -32,14 +32,14 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ### Step 2: Install dependencies
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
    ```
-   sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc openssl-devel openssl tar curl libcurl-devel krb5-devel make
+   sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc openssl-devel openssl tar curl libcurl-devel krb5-devel make patch
    ```
 
 *  SLES (12 SP4, 15 SP1)
    ```
-   sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel pcre-devel
+   sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel pcre-devel patch
    ```
 
 * Ubuntu (16.04, 18.04, 19.10)
@@ -55,88 +55,23 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
-   git checkout 3.1.5
+   git checkout 3.1.6
    git submodule init
    git submodule update
    ```
-
-* Make changes to `$SOURCE_ROOT/mariadb-connector-odbc/libmariadb/libmariadb/mariadb_stmt.c`.
-```diff
-diff --git a/libmariadb/mariadb_stmt.c b/libmariadb/mariadb_stmt.c
-index cf35e37..ff2df66 100644
---- a/libmariadb/mariadb_stmt.c
-+++ b/libmariadb/mariadb_stmt.c
-@@ -1120,7 +1120,7 @@ my_bool STDCALL mysql_stmt_attr_set(MYSQL_STMT *stmt, enum enum_stmt_attr_type a
-       stmt->state= MYSQL_STMT_INITTED;
-       stmt->params= 0;
-     }
--    stmt->prebind_params= *(unsigned int *)value;
-+    stmt->prebind_params= *(unsigned int *)value >> 16;
-     break;
-   case STMT_ATTR_ARRAY_SIZE:
-     stmt->array_size= *(unsigned int *)value;
-```   
-
-* Make changes to `$SOURCE_ROOT/mariadb-connector-odbc/ma_connection.c`.
-```diff
-diff --git a/ma_connection.c b/ma_connection.c
-index 80c2e36..593e8d8 100644
---- a/ma_connection.c
-+++ b/ma_connection.c
-@@ -584,7 +584,7 @@ SQLRETURN MADB_DbcConnectDB(MADB_Dbc *Connection,
-     MADB_Dsn *Dsn)
- {
-   char StmtStr[128];
--  unsigned ReportDataTruncation= 1;
-+  my_bool ReportDataTruncation= 1;
-   unsigned int i;
-   unsigned long client_flags= 0L;
-   my_bool my_reconnect= 1;
-```
-
-* Make changes to `$SOURCE_ROOT/mariadb-connector-odbc/test/basic.c`.
-```diff
-diff --git a/test/basic.c b/test/basic.c
-index d9d6f3a..2a81e07 100644
---- a/test/basic.c
-+++ b/test/basic.c
-@@ -71,7 +71,7 @@ ODBC_TEST(simple_test)
- {
-   SQLRETURN rc= SQL_SUCCESS;
-
--  SQLINTEGER value=3;
-+  SQLSMALLINT value=3;
-   SQLWCHAR Buffer[20];
-
-   char buffer[128];
-```
-
-* Make changes to `$SOURCE_ROOT/mariadb-connector-odbc/test/param.c`.
-```diff
-diff --git a/test/param.c b/test/param.c
-index fff913a..902021f 100644
---- a/test/param.c
-+++ b/test/param.c
-@@ -1491,6 +1491,7 @@ ODBC_TEST(odbc45)
- {
-   SQLSMALLINT i;
-   SQLLEN      len= 0;
-+SQLCHAR     value;
-   SQLCHAR     val[][4]=        {"0",            "1"};//, "4", "-1", "0.5", "z"},
-   SQLWCHAR    valw[][4]=       { { '0', '\0' }, { '1', '\0' }, { '4', '\0' }, { '-', '1', '\0' }, { '0', '.', '5', '\0' }, { 'z', '\0' } };
-   SQLRETURN   XpctdRc[]=       {SQL_SUCCESS,    SQL_SUCCESS, SQL_ERROR, SQL_ERROR, SQL_ERROR, SQL_ERROR};
-@@ -1528,7 +1529,8 @@ ODBC_TEST(odbc45)
-   for (i= 0; i<sizeof(XpctdValue); ++i)
-   {
-     CHECK_STMT_RC(Stmt, SQLFetch(Stmt));
--    is_num(my_fetch_int(Stmt, 1), XpctdValue[i]);
-+SQLGetData(Stmt, 1, SQL_C_BIT, &value, sizeof(value), 0);
-+is_num(value, XpctdValue[i]);
-   }
-
-   CHECK_STMT_RC(Stmt, SQLFreeStmt(Stmt, SQL_CLOSE));
-```
-
+* Apply patches needed for build
+   ```shell
+    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.6/patch"
+    curl -SL -o ma_connection.c.patch $PATCH_URL/ma_connection.c.patch
+    curl -SL -o mariadb_stmt.c.patch $PATCH_URL/mariadb_stmt.c.patch
+    curl -SL -o basic.c.patch $PATCH_URL/basic.c.patch
+    curl -SL -o param.c.patch $PATCH_URL/param.c.patch
+    patch -l $SOURCE_ROOT/mariadb-connector-odbc/ma_connection.c ma_connection.c.patch
+    patch -l $SOURCE_ROOT/mariadb-connector-odbc/libmariadb/libmariadb/mariadb_stmt.c mariadb_stmt.c.patch
+    patch -l $SOURCE_ROOT/mariadb-connector-odbc/test/basic.c basic.c.patch
+    patch -l $SOURCE_ROOT/mariadb-connector-odbc/test/param.c param.c.patch
+    rm -rf *.patch
+   ```
 * Build and install
    *  For RHEL and SLES
    ```shell
@@ -248,7 +183,7 @@ index fff913a..902021f 100644
    ctest
    ```
 _**Note**: `odbc_connstring` is expected to fail for RHEL (7.5, 7.6, 7.7), Ubuntu 16.04. This failure is not specific to IBM Z and can be ignored._  
-_**Note**: `odbc_prepare` may fail based on your --secure-file-priv  option in your MariaDB configuration._
+_**Note**: `odbc_prepare` may fail based on your --secure-file-priv option in your MariaDB configuration._
 
 ## References:
 [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/)
