@@ -46,7 +46,6 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL (8.0, 8.1)
     ```bash
-    sudo yum update -y
 	sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb libffi-devel libuuid make ncurses openssl readline sqlite tar tk wget xz xz zlib-devel glibc-langpack-en
     ```
 
