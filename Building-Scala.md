@@ -101,22 +101,7 @@ export SOURCE_ROOT=/<source_root>/
         ```shell  
         sudo apt-get update
         sudo apt-get install -y wget openjdk-8-jdk
-        ```
-
-    *   With IBM SDK:
-
-        ```shell  
-        sudo zypper install -y wget
-        ```
-        *   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
-
-    *   With AdoptOpenJDK:
-
-        ```shell  
-        sudo zypper install -y tar wget
-        ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
-
+        ```  
 
 #### 1.2) Set Environment Variables
       
