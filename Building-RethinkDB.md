@@ -58,6 +58,7 @@ export SOURCE_ROOT=/<source_root>/
    wget https://nodejs.org/dist/v6.11.0/node-v6.11.0-linux-s390x.tar.gz
    tar xvf node-v6.11.0-linux-s390x.tar.gz
    export PATH=$SOURCE_ROOT/node-v6.11.0-linux-s390x/bin:$PATH
+   export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
    ```
  * Build and install `Protobuf v3.0.0` (for RHEL 8.0)
 
