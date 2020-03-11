@@ -1,14 +1,14 @@
 
 # Building libc6-compat
 
-Below version of [libc6-compat (musl-libc)](http://www.musl-libc.org/) is available in respective distributions at the time of creation of these build instructions:
+Below version of [libc6-compat (musl-libc)](http://musl.libc.org/) is available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 18.04 has `1.1.19`
 * Ubuntu 19.10 has `1.1.23`
 
-The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.1.24 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.2.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15 SP1)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
@@ -23,7 +23,7 @@ If you want to build libc6-compat using manual steps, go to Step 2.
 Use the following commands to build libc6-compat using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/libc6-compat). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/libc6-compat/1.1.24/build_libc6compat.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/libc6-compat/1.2.0/build_libc6compat.sh
 # Build libc6-compat
 bash build_libc6compat.sh
 ```
@@ -32,11 +32,11 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ## Step 2: Install the Dependencies
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 
         sudo yum install -y gcc gcc-c++ make wget tar
 
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 
         sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel gzip
 
@@ -51,13 +51,13 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.1.24.tar.gz
+  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.2.0.tar.gz
   tar -xzf musl-1.1.24.tar.gz
   ```
 
 * Build and Install libc6-compat
   ```
-  cd $SOURCE_ROOT/musl-1.1.24
+  cd $SOURCE_ROOT/musl-1.2.0
   ./configure
   make
   sudo make install
@@ -96,6 +96,6 @@ main host system library directories.
 
 #### References:
  * https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat
- * http://www.musl-libc.org/
+ * http://musl.libc.org/
  * http://git.musl-libc.org/cgit/musl/tree/INSTALL#n161
  
