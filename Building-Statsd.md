@@ -1,8 +1,8 @@
 # Building Statsd
 
-The instructions provided below specify the steps to build Statsd version 0.8.5 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Statsd version 0.8.6 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
@@ -17,7 +17,7 @@ If you want to build Statsd using manual steps, go to STEP 2.
 Use the following commands to build Statsd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Statsd). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.8.5/build_statsd.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.8.6/build_statsd.sh
 
 # Build Statsd
 bash build_statsd.sh    [Provide -t option for executing build with tests]
@@ -36,7 +36,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    sudo yum install -y git wget tar unzip hostname make gcc-c++
   ```
   
-* RHEL 8.0
+* RHEL (8.0, 8.1)
   ```bash
    sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python2 nmap procps
   ```
@@ -79,12 +79,12 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone https://github.com/etsy/statsd.git
   cd statsd
-  git checkout v0.8.5
+  git checkout v0.8.6
   ```
 
 * Install required npm dependencies
   ```bash
-  sudo alternatives --set python /usr/bin/python2 (For RHEL 8.0 only)
+  sudo alternatives --set python /usr/bin/python2 (For RHEL 8.0 and RHEL 8.1 only)
   npm install
   ```		
 _**Note:**_ User can run `npm audit fix` command to automatically install compatible updates to vulnerable dependencies.
