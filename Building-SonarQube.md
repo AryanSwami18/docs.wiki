@@ -2,10 +2,10 @@
 
 [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) is an open source quality management platform, dedicated to continuously analyse and measure technical quality, from project portfolio to method.
 
-The instructions provided below specify the steps to run SonarQube 8.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run SonarQube 8.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15 SP1)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
@@ -24,7 +24,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.1/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.2/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh   [Provide -t option for executing build with tests]
@@ -36,7 +36,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```  
-*	RHEL (7.5, 7.6, 7.7, 8.0)
+*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 
     With OpenJDK:
 	```
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
 	*  Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
 
- *	SLES (12 SP4, 15 SP1)
+ *	SLES (12 SP4, 12 SP5, 15 SP1)
 
     With OpenJDK (except SLES 12 SP4):
 	```
@@ -81,11 +81,11 @@ _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be update for the installed Java version._
 * _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 11.0.4_11 OpenJ9 (build openj9-0.15.1)._
 
-### Step 2: Download and extract SonarQube 8.1.0.31237 and sonar-scanner-cli 4.2.0
+### Step 2: Download and extract SonarQube 8.2.0.32929 and sonar-scanner-cli 4.2.0
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.1.0.31237.zip
-unzip sonarqube-8.1.0.31237.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.2.0.32929.zip
+unzip sonarqube-8.2.0.32929.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip
 unzip sonar-scanner-cli-4.2.0.1873-linux.zip
 ```
@@ -94,9 +94,9 @@ unzip sonar-scanner-cli-4.2.0.1873-linux.zip
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo useradd -r -g sonarqube [username]
-sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.1.0.31237
-cd $SOURCE_ROOT/sonarqube-8.1.0.31237/lib/
-java -jar sonar-application-8.1.0.31237.jar
+sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.2.0.32929
+cd $SOURCE_ROOT/sonarqube-8.2.0.32929/lib/
+java -jar sonar-application-8.2.0.32929.jar
 ```
 _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
