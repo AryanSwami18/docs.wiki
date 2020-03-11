@@ -1,8 +1,8 @@
 # Building MariaDB MaxScale
 
-The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.4.5 on Linux on IBM Z for following distributions:
-* RHEL (7.5, 7.6, 7.7)
-* SLES (12 SP4, 15 SP1)
+The instructions provided below specify the steps to build [MariaDB MaxScale](https://mariadb.com/kb/en/mariadb-enterprise/maxscale/) version 2.4.7 on Linux on IBM Z for following distributions:
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_      
@@ -19,7 +19,7 @@ If you want to build MariaDB MaxScale using manual steps, go to Step 2.
 Use the following commands to build MariaDB MaxScale using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB_MaxScale). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB_MaxScale/2.4.5/build_maxscale.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB_MaxScale/2.4.7/build_maxscale.sh
 # Build MariaDB MaxScale
 bash build_maxscale.sh   [Provide -t option for executing build with tests]
 ```
@@ -28,18 +28,18 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 
 ### 2. Install dependencies
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
    ```
-   sudo yum install -y flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel.s390 sqlite-devel.s390x sqlite.s390x tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-static.s390 lua-static.s390x lua-devel.s390x pam-devel.s390x pam.s390x pam-devel.s390 pam-devel.s390x redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x patch python
+   sudo yum install -y flex bison gcc gcc-c++ cmake perl libtool openssl-devel libaio-devel git-core wget tar coreutils sqlite-devel sqlite tcl tcl-devel libuuid-devel libgcrypt-devel make ncurses-devel libcurl-devel mariadb-devel mariadb-embedded-devel lua-devel pam-devel pam redhat-lsb.s390x gnutls-devel.s390x valgrind libedit.s390x doxygen.s390x patch python2 xz xz-devel
    ```
 
-*  SLES 12 SP4
+*  SLES (12 SP4, 12 SP5)
    ```
-   sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
+   sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core libmysqlclient18-32bit libmysqlclient18 mariadb-client mariadb-tools wget tar vim coreutils plotutils sqlite3-devel sqlite3 sqlite2-devel sqlite2 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-openssl-devel libgnutls-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python libcurl-devel xz-devel
    ```
 *  SLES 15 SP1
    ```
-   sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core mariadb libmariadb-devel mariadb-client mariadb-tools wget tar vim coreutils sqlite3-devel sqlite3 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-devel libopenssl-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python
+   sudo zypper install -y gcc gcc-c++ bison flex cmake perl libtool openssl-devel libaio-devel git-core mariadb libmariadb-devel mariadb-client mariadb-tools wget tar vim coreutils sqlite3-devel sqlite3 libsqlite3-0 tcl tcl-devel libuuid-devel libgnutls-devel libopenssl-devel libgcrypt-devel valgrind pam-devel doxygen libedit-devel patch curl python xz
    ```
 * Ubuntu 16.04
    ```
@@ -57,105 +57,32 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    sudo apt-get install -y gcc bison flex cmake perl libtool openssl libaio-dev git-core wget tar vim coreutils plotutils libc6 libssl-dev sqlite3 pandoc mariadb-client libmariadb-dev  librabbitmq-dev valgrind  libsqlite3-dev libsqlite3-0 tcl tcl-dev libuuid-perl libgnutls28-dev libgnutls-openssl27 libdmalloc-dev libdmalloc5 libjemalloc-dev uuid uuid-dev libeditline-dev doxygen libedit-dev libpam0g-dev libpam-modules curl patch python |& tee -a "$LOG_FILE"
    ```
 ### 3. Build and install MariaDB MaxScale
-
+ * Install the Node v8.9.4
+    ```bash
+    export SOURCE_ROOT=/<source_root>
+    cd $SOURCE_ROOT
+    wget --quiet https://nodejs.org/dist/v8.9.4/node-v8.9.4-linux-s390x.tar.xz
+    tar -axf node-v8.9.4-linux-s390x.tar.xz
+    sudo cp -t /usr -r node-v8.9.4-linux-s390x/*
+    ```
  * Download MariaDB MaxScale source code
      ```bash
-     export SOURCE_ROOT=/<source_root>
      cd $SOURCE_ROOT
      git clone https://github.com/mariadb-corporation/MaxScale.git
      cd MaxScale
-     git checkout maxscale-2.4.5
+     git checkout maxscale-2.4.7
      export CFLAGS=-fsigned-char
      ```
 
- * Create a patch file `$SOURCE_ROOT/MaxScale/patch_install.diff` with the following contents:
-     ```diff
-	 --- BUILD/install_build_deps_old.sh     2019-09-23 20:01:49.126832814 +0000
-	 +++ BUILD/install_build_deps.sh 2019-09-23 20:19:23.866832814 +0000
-	 @@ -114,12 +114,6 @@
-	  fi
-
-	  # cmake
-	 -wget -q http://max-tst-01.mariadb.com/ci-repository/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-	 -if [ $? != 0 ] ; then
-	 -    echo "CMake can not be downloaded from Maxscale build server, trying from cmake.org"
-	 -    wget -q https://cmake.org/files/v3.7/cmake-3.7.1-Linux-x86_64.tar.gz --no-check-certificate
-	 -fi
-	 -sudo tar xzf cmake-3.7.1-Linux-x86_64.tar.gz -C /usr/ --strip-components=1
-
-	  cmake_version=`cmake --version | grep "cmake version" | awk '{ print $3 }'`
-	  if [ "`echo -e "3.7.1\n$cmake_version"|sort -V|head -n 1`" != "3.7.1" ] ; then
-	 @@ -220,8 +214,8 @@
-	  sudo make install
-	  popd
-
-	 -wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-x64.tar.xz
-	 -tar -axf node-v6.11.2-linux-x64.tar.xz
-	 -sudo cp -t /usr -r node-v6.11.2-linux-x64/*
-	 +wget --quiet https://nodejs.org/dist/v6.11.2/node-v6.11.2-linux-s390x.tar.xz
-	 +tar -axf node-v6.11.2-linux-s390x.tar.xz
-	 +sudo cp -t /usr -r node-v6.11.2-linux-s390x/*
-
-	  sudo rm -rf $tmpdir
-
+ * Apply patches needed for build
+     ```shell
+     export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB_MaxScale/2.4.7/patch"
+     curl -o patch_install_build_deps.diff $PATCH_URL/patch_install_build_deps.diff
+     curl -o patch_maxctrl_build.diff $PATCH_URL/patch_maxctrl_build.diff
+     patch --ignore-whitespace BUILD/install_build_deps.sh < patch_install_build_deps.diff
+     patch --ignore-whitespace maxctrl/build.sh < patch_maxctrl_build.diff
      ```
-     Apply patch using command mention below:
-     ```
-     patch --ignore-whitespace BUILD/install_build_deps.sh < patch_install.diff
-     ```
-     _**Note:** Docker installation is optional. It's only required by the test_rest_api and test_maxctrl targets.Click [here](https://jira.mariadb.org/browse/MXS-2204) for details._
-
-
- * Create a patch file `$SOURCE_ROOT/MaxScale/maxctrl/pkg-fetch_build.diff` with the following contents :
-    ```diff
-    --- lib-es5/build_old.js        2019-01-28 08:45:14.447920625 +0000
-    +++ lib-es5/build.js    2019-01-28 08:45:43.197920625 +0000
-    @@ -195,7 +195,7 @@
-               case 0:
-               args = [];
-               cpu = { x86: 'ia32', x64: 'x64',
-    -            armv6: 'arm', armv7: 'arm', arm64: 'arm64' }[targetArch];
-    +            armv6: 'arm', armv7: 'arm', arm64: 'arm64', s390x: 's390x' }[targetArch];
-
-               args.push('--dest-cpu', cpu);
-               // first of all v8_inspector introduces the use
-    ```
-
-* Create a patch file `$SOURCE_ROOT/MaxScale/maxctrl/pkg-fetch_system.diff` with the following contents :
-    ```diff
-    --- lib-es5/system_old.js       2019-01-28 08:48:19.437920625 +0000
-    +++ lib-es5/system.js   2019-01-28 08:49:04.767920625 +0000
-    @@ -106,7 +106,7 @@
-     }
-
-     function getKnownArchs() {
-    -  return ['x64', 'x86', 'armv6', 'armv7', 'arm64'];
-    +  return ['x64', 'x86', 'armv6', 'armv7', 'arm64', 's390x'];
-     }
-
-     var hostAbi = exports.hostAbi = getHostAbi();
-    ```
-
- * Create a patch file `$SOURCE_ROOT/MaxScale/patch_maxctrl_build.diff` with the following contents:
-      ```diff
-      --- build_old.sh        2019-01-31 10:49:56.059810484 +0000
-      +++ build.sh    2019-01-24 05:24:56.594663607 +0000
-      @@ -19,4 +19,6 @@
-
-       npm install
-       npm install pkg@4.3.4
-      -node_modules/pkg/lib-es5/bin.js -t node6-linux-x64 .
-      +patch --ignore-whitespace node_modules/pkg-fetch/lib-es5/build.js  < pkg-fetch_build.diff
-      +patch --ignore-whitespace node_modules/pkg-fetch/lib-es5/system.js < pkg-fetch_system.diff
-      +node_modules/pkg/lib-es5/bin.js -t node6-linux-s390x .
-      ```
-
-      Apply patch using command mentioned below:
-      ```
-      cd $SOURCE_ROOT/MaxScale
-      patch --ignore-whitespace maxctrl/build.sh < patch_maxctrl_build.diff
-      ```
-
+ 
  * Build MariaDB MaxScale  
      _**Note:** Make sure `/usr/local/bin`  is in PATH._  
      ```bash
