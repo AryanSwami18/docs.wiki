@@ -7,10 +7,10 @@ Below versions of etcd are available in respective distributions at the time of 
 *    Ubuntu 19.10 has `3.2.26`
 *    RHEL (7.5, 7.6, 7.7) have `3.2.26`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.4 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.5, 7.6, 7.7, 8.0)
-*	SLES (12 SP4, 15 SP1)
+*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*	SLES (12 SP4, 12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 19.10)
 
 
@@ -26,7 +26,7 @@ _**General Notes:**_
    Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.3/build_etcd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.4/build_etcd.sh
 
    # Build etcd
    bash build_etcd.sh   [Provide -t option for executing build with tests]
@@ -40,12 +40,12 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     export SOURCE_ROOT=/<source_root>/    
     ```
 
-    * RHEL (7.5, 7.6, 7.7, 8.0)
+    * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
     ```
     sudo yum install curl git wget tar gcc which 
     ```
 
-    * SLES (12 SP4, 15 SP1)
+    * SLES (12 SP4, 12 SP5, 15 SP1)
     ```
     sudo zypper install curl git wget tar gcc which gzip
     
@@ -56,13 +56,13 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo apt-get install git curl wget tar gcc
     ```
 
-3. Install GO 1.13.3 locally and Set Environment Variables
+3. Install GO 1.13.8 locally and Set Environment Variables
 
 	```
 	cd $SOURCE_ROOT
-	wget https://dl.google.com/go/go1.13.3.linux-s390x.tar.gz
-    chmod ugo+r go1.13.3.linux-s390x.tar.gz
-    sudo tar -C /usr/local -xzf go1.13.3.linux-s390x.tar.gz
+	wget https://dl.google.com/go/go1.13.8.linux-s390x.tar.gz
+    chmod ugo+r go1.13.8.linux-s390x.tar.gz
+    sudo tar -C /usr/local -xzf go1.13.8.linux-s390x.tar.gz
     export PATH=$PATH:/usr/local/go/bin
 	sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc (For RHEL and SLES only)
 	```
@@ -76,7 +76,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT/src/github.com/coreos
     git clone http://github.com/coreos/etcd
     cd etcd
-    git checkout v3.4.3
+    git checkout v3.4.4
     ```
 5. Set GOPATH and ETCD_DATA_DIR
    
@@ -98,10 +98,10 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 7. Execute test suite
    ```
     cd $SOURCE_ROOT/src/github.com/coreos/etcd
-    unset CPU; PASSES='bom dep build unit' ./test
+    unset CPU; unset ETCD_DATA_DIR; PASSES='bom dep build unit' ./test
    ```
    
-    _**Note:**_ Ignore failed test case `TestCorruptedBackupFileCheck` due to test data `clientv3/snapshot/testdata/corrupted_backup.db` was generated in little-endian. Please check [issue-11306](https://github.com/etcd-io/etcd/issues/11306) for more information.
+    _**Note:**_ Test case `TestCorruptedBackupFileCheck` is based on test data `clientv3/snapshot/testdata/corrupted_backup.db` generated for little-endian hence can be ignored failure on s390x.  Please check [issue-11306](https://github.com/etcd-io/etcd/issues/11306) for more information. 
 
 8. Test etcd service
 
