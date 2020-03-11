@@ -8,7 +8,7 @@ Below versions of Go are available in respective distributions at the time of cr
 
 Go can be installed on Linux on IBM Z in any of following distributions:
 *    RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-*    SLES (12 SP4, 15 SP1)
+*    SLES (12 SP4, 12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
  
 _**General Notes:**_   
@@ -22,7 +22,7 @@ If you want to build Go using manual steps, go to STEP 2.
 Use the following commands to build Go using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Go). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.13.5/build_go.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.14/build_go.sh
 
 # Build Go
 bash build_go.sh
