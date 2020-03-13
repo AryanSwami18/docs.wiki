@@ -1,4 +1,7 @@
 # Building Mesosphere DC/OS
+
+**Note:** These build instructions will not be maintained.
+
 DC/OS is a distributed operating system which is based on the distributed systems kernel of Apache Mesos. It allows the user to manage several systems and their resources automatically including the process management as well as scheduling thereby making the management of distributed services a lot easier and simpler.
 
 DCOS 1.8 has been successfully built and verified on Linux on IBM Z at the time of creation of these build instructions. Following instructions can be used on RHEL 7.3.
