@@ -1,5 +1,7 @@
 # Building Python 2.7.x
 
+**Note:** These build instructions will not be maintained.
+
 Below versions of Python are available in respective distributions at the time of this recipe creation:
 *    RHEL 7.5, 7.6 and 7.7 have `2.7.5`
 *    SLES 12 SP4 has `2.7.13`
