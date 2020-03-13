@@ -1,5 +1,7 @@
 # Building Xerces-C 3.2.2
 
+**Note:** These build instructions will not be maintained.
+
 There are no specific plans for next 3.x release. For more details, click [here]( https://xerces.apache.org/xerces-c/releases_plan.html).
 
 Below versions of Xerces-C are available in respective distributions at the time of creation of these build instructions:
