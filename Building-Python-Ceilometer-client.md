@@ -1,5 +1,7 @@
 # Building Python Ceilometer Client
 
+**Note:** These build instructions will not be maintained.
+
 Python Ceilometer Client version 2.9.0 is the final release and will no longer be maintained.
 For more details, [visit]( https://github.com/openstack/python-ceilometerclient).
 
