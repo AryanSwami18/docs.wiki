@@ -1,7 +1,6 @@
-<!---PACKAGE:Deis Workflow--->
-<!---DISTRO:UBUNTU 16.04:2--->
-
 # Building Deis Workflow v2
+
+**Note:** These build instructions will not be maintained.
 
 [Deis Workflow v2](https://github.com/deis/workflow) is an open source Platform as a Service (PaaS) that adds a developer-friendly layer to any Kubernetes cluster, making it easy to deploy and manage applications. The stable release of Workflow 2.7.0 has been built and tested on Linux on z Systems.  The following instructions can be used for Ubuntu 16.04.
 
