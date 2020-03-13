@@ -1,3 +1,5 @@
+**Note:** These build instructions will not be maintained.
+
 virt-install is a command line tool for creating new KVM , Xen, or Linux container guests using the "libvirt" hypervisor management library. In this instruction we build virt-install from the source code which is contained in the virt-manager package (https://git.fedorahosted.org/git/virt-manager.git).
 
 The test is performed on KVM for IBM z Systems release 1.1.0 GA which is based on RHEL 7. Since virt-install requires root permission to run you need to perform the following steps with root privilege.
