@@ -1,5 +1,7 @@
 # Building IPTraf
 
+**Note:** These build instructions will not be maintained.
+
 Below version of IPTraf is available in respective distributions at the time of this recipe creation:
 
 *    Rhel 6.9 has `3.0.1`
