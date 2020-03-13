@@ -1,8 +1,6 @@
-<!---PACKAGE:BIRT--->
-<!---DISTRO:SLES 11:4.5--->
-<!---DISTRO:RHEL 6:4.5--->
-
 # Building BIRT
+
+**Note:** These build instructions will not be maintained.
 
 ### Building BIRT 4.5.0 on Eclipse 4.5
 
