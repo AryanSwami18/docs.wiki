@@ -1,5 +1,6 @@
 # Building kube-dnsmasq 
 
+**Note:** These build instructions will not be maintained.
 
 The instructions provided below specify the steps to build kube-dnsmasq 1.3 on IBM z Systems for RHEL 7.2/7.3, SLES 12 SP1/12 SP2 and Ubuntu 16.04/16.10
 
