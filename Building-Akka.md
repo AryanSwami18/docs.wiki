@@ -1,5 +1,7 @@
 # Steps for Executing Akka Examples
 
+**Note:** These build instructions are no longer maintained.
+
 The instructions provided below specify the steps to run Akka sample projects on Linux on IBM Z for the following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
