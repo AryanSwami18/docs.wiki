@@ -1,5 +1,7 @@
 # Building Anaconda
 
+**Note:** These build instructions are no longer maintained.
+
 [Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, Python distribution, and collection of various open source packages.
 
 1. Since most packages contains x86_64 binaries, it is better to build and install Miniconda, a mini version of Anaconda that includes just conda, its dependencies, and Python.
