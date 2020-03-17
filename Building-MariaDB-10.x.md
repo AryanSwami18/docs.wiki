@@ -3,15 +3,15 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.5, 7.6, 7.7) has `5.5.64`
-*    RHEL (8.0)  has `10.3.11`
-*    SLES (12 SP4, 15 SP1) has `10.2.22`
+*    RHEL (8.0, 8.1)  has `10.3.17`
+*    SLES (12 SP4, 12SP5, 15 SP1) has `10.2.31`
 *    Ubuntu 16.04 has `10.0.38`
-*    Ubuntu 18.04 has `10.1.43`
-*    Ubuntu 19.10 has `10.3.20`
+*    Ubuntu 18.04 has `10.1.44`
+*    Ubuntu 19.10 has `10.3.22`
 
-The instructions provided below specify the steps to build MariaDB v10.4.11 on Linux on IBM Z for the following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15 SP1)
+The instructions provided below specify the steps to build MariaDB v10.4.12 on Linux on IBM Z for the following distributions:
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_ 	 
@@ -26,7 +26,7 @@ _**General Notes:**_
    Use the following commands to build mariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.4.11/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.4.12/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -40,31 +40,31 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
   ```
 *   RHEL (7.5, 7.6, 7.7)
     ```
-    sudo yum install -y git which xz gcc gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison python3 boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel patch
+    sudo yum install -y git which xz gcc gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison python3 boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel patch hostname
     ```
-*   RHEL (8.0)
+*   RHEL (8.0, 8.1)
     ```
     sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison python3 boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname
     ```
-*   SLES (12 SP4)
+*   SLES (12 SP4, 12 SP5)
     ```
-    sudo zypper install -y git xz which  gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale python3 boost-devel check-devel scons gawk pam-devel patch
+    sudo zypper install -y git xz which  gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale python3 boost-devel check-devel scons gawk pam-devel patch curl
     ```
 
 *   SLES (15 SP1)
     ```
-    sudo zypper install -y which git gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale python3 boost-devel libboost_program_options-devel check-devel gawk pam-devel patch python3-pip
+    sudo zypper install -y which git gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale python3 boost-devel libboost_program_options-devel check-devel gawk pam-devel patch python3-pip hostname
     ```    
 
 *   Ubuntu (16.04, 18.04, 19.10)
     ```
     sudo apt-get update
-    sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev which python3 python3-pip
+    sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev python3 python3-pip
     ```   
 
-* Install python 3.5.2 as scons required it (For SLES 12-SP4)
+* Install python 3.5.2 as scons required it (For SLES 12 SP4, 12 SP5)
     ```bash
-    cd $CURDIR
+    cd $SOURCE_ROOT
     curl -SLO https://www.python.org/ftp/python/3.5.2/Python-3.5.2.tar.xz
     tar -xvf Python-3.5.2.tar.xz
 
@@ -84,7 +84,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.4.11
+   git checkout mariadb-10.4.12
    ```
 
 **3.2** Build and install
@@ -131,16 +131,16 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    ```
    The output should look similar to this:
    ```
-   sqladmin  Ver 9.1 Distrib 10.4.11-MariaDB, for Linux on s390x
+   bin/mysqladmin  Ver 9.1 Distrib 10.4.12-MariaDB, for Linux on s390x
    Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
-   Server version          10.4.11-MariaDB
-   Protocol version        10
-   Connection              Localhost via UNIX socket
-   UNIX socket             /tmp/mysql.sock
-   Uptime:                 52 sec
+   Server version		10.4.12-MariaDB
+   Protocol version	10
+   Connection		Localhost via UNIX socket
+   UNIX socket		/tmp/mysql.sock
+   Uptime:			7 sec
 
-   Threads: 7  Questions: 1  Slow queries: 0  Opens: 16  Flush tables: 1  Open tables: 10  Queries per second avg: 0.019
+   Threads: 7  Questions: 1  Slow queries: 0  Opens: 16  Flush tables: 1  Open tables: 10  Queries per second avg: 0.142
    ```
 
 ### Step 4: Execute MariaDB test cases(Optional)
@@ -157,10 +157,10 @@ _**Note:** All test cases should pass successfully._
 **5.1** Building Galera requires SCons. Scons requires python >= 3.5
 *   Install SCons
     ```
-    sudo env PATH=$PATH:/usr/local/bin python3 -m pip install scons ( for all RHEL and SLES 12-SP4)
+    sudo env PATH=$PATH:/usr/local/bin python3 -m pip install scons ( for all RHEL and SLES 12 SP4, SLES 12 SP5)
 
     or
-    sudo pip3 install scons ( SLES 15-SP1)
+    sudo pip3 install scons ( SLES 15 SP1)
 
     or
     sudo pip3 install scons ( For all Ubuntu)
@@ -212,7 +212,6 @@ The exact configuration values will be different for each installation. The foll
 
 
 * [MariaDB documentation ](https://mariadb.com/kb/en/mariadb/getting-started-with-mariadb-galera-cluster/)
-* [Galera documentation](http://galeracluster.com/documentation-webpages/dbconfiguration.html)
 
 
 ## References
