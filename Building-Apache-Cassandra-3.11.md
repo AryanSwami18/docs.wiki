@@ -1,11 +1,11 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.4  on Linux on IBM Z for the following distributions:  
-*	RHEL (7.5, 7.6)  
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.5  on Linux on IBM Z for the following distributions:  
+*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)  
 *	SLES (12 SP4, 15 SP1)
 *	Ubuntu (16.04, 18.04, 19.10)  
 
-The binary for Apache Cassandra version 3.11.4 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.6).
+The binary for Apache Cassandra version 3.11.5 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.6).
 Please note that, starting of server as mentioned in Step 4 below is the only verification performed on the binary.  
 
 _**General Notes:**_  
@@ -21,7 +21,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/3.11.4/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/3.11.5/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -t option for executing build with tests]
@@ -33,33 +33,44 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```  
-* RHEL (7.5, 7.6)
+* RHEL (7.5, 7.6, 7.7)
      ```bash
-     sudo yum install git which gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
+     sudo yum install ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
+     ```
+    * With OpenJDK
+         ```bash
+	     sudo yum install java-1.8.0-openjdk-devel.s390x
+         ```
+    * With AdoptOpenJDK 8	 
+         *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
+     
+* RHEL (8.0, 8.1)
+     ```bash
+     sudo yum install -y langpacks-en_GB.noarch curl git which gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
      ```
    * With OpenJDK
      ```bash
 	 sudo yum install java-1.8.0-openjdk-devel.s390x
-	 ```
+     ```
    * With AdoptOpenJDK 8	 
      *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
 	
 * SLES 12 SP4
    * With OpenJDK
      ```bash
-     sudo zypper install git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
+     sudo zypper install ant junit ant-junit git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
      ```
   
 * SLES 15 SP1
    * With OpenJDK
      ```bash
-     sudo zypper install git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
+     sudo zypper install ant junit ant-junit git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
      ```
   
 * Ubuntu (16.04, 18.04, 19.10)
      ```bash
      sudo apt-get update
-     sudo apt-get install git tar g++ make automake autoconf libtool  wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python
+     sudo apt-get install ant ant-optional junit git tar g++ make automake autoconf libtool  wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python
      ```
    * With OpenJDK
      ```bash
@@ -68,11 +79,14 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
    * With AdoptOpenJDK 8	 
      *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
 
-#### 1.3) Install Ant
+#### 1.3) Install Ant( Only for RHEL 8.0 and RHEL 8.1)
   ```bash
   cd $SOURCE_ROOT/
-  wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.10.4-bin.tar.gz
-  tar -xvf apache-ant-1.10.4-bin.tar.gz
+  export ANT_HOME=/opt/ant
+  sudo mkdir -p "$ANT_HOME"
+  curl -SL -o ant.tar.gz https://archive.apache.org/dist/ant/binaries/apache-ant-1.10.4-bin.tar.gz
+  sudo tar -xvf ant.tar.gz -C "$ANT_HOME" --strip-components=1
+  export PATH=$ANT_HOME/bin:$PATH
   ```
 
 #### 1.4) Set environment variables
@@ -81,8 +95,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
   export JAVA_HOME=<path to Java>
   export ANT_OPTS="-Xms4G -Xmx4G"
-  export ANT_HOME=$SOURCE_ROOT/apache-ant-1.10.4
-  export PATH=$JAVA_HOME/bin:$ANT_HOME/bin:$PATH
+  export PATH=$JAVA_HOME/bin:$PATH
   ```
 
 #### 1.5) Download source code
@@ -90,7 +103,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   cd $SOURCE_ROOT/
   git clone https://github.com/apache/cassandra.git
   cd cassandra
-  git checkout cassandra-3.11.4
+  git checkout cassandra-3.11.5
   ```
 #### 1.6) Update build parameters to solve the "StackOverflow" error in execution
   ```bash
@@ -100,12 +113,6 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   ```bash
   cd $SOURCE_ROOT/cassandra
   ant
-  ```
- #### 1.8) Apply below changes. Details at [CASSANDRA-15518](https://issues.apache.org/jira/browse/CASSANDRA-15518)
-  ```bash
-  cd $SOURCE_ROOT/cassandra
-  sed -i "s/\<http\>/https/g" build.properties.default
-  sed -i "89s/\<http:\/\/repo2\>/https:\/\/repo1/" build.xml
   ```
   
 ## Step 2: Replace x86 specific jar files
@@ -141,20 +148,24 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 * Below mentioned tests fail on s390x as they use testdata which is generated for Little Endian. Hence these failures can be ignored: 
   ```bash
-  testFilterOutDuplicates
-  testUpgradeSstablesWithDuplicates
-  testReadingLegacyIndexedSSTableWithStaticColumns
-  testStreamLegacyCqlTables
-  testLoadLegacyCqlTables
-  testLoadLegacyCqlTablesShallow
-  testReverseIterationOfLegacyIndexedSSTable
-  testVersions
-  testSSTableExport_WithArgs  
-  TTLTest  
+  ClientModeSSTableTest
+  ScrubTest
+  TTLTest
   LegacyLayoutTest
-  LegacySSTableTest    
+  LegacySSTableTest
+  SSTableExportTest
+  SASIIndexTest
   ```
-* The test `testTableRebuild` fails with AdoptOpenJDK 8 (With Hotspot) & OpenJDK zero variant.
+* Following test suite have intermittent failures
+    ``` bash
+    ClientWarningsTest
+    IndexSummaryTest
+    BatchlogManagerTest
+    FBUtilitiesTest
+    DateTieredCompactionStrategyTest
+    ViewComplexTest
+    ```
+
 
 _**Note:** You may resolve other testcase failures by applying the following changes:_ 
 * Increase timeout in `$SOURCE_ROOT/cassandra/build.xml` as shown below for timeout related testcase failure
@@ -189,30 +200,35 @@ Start an interactive client as follows in another session after the server is re
 
     cqlsh
     Connected to Test Cluster at 127.0.0.1:9042.
-    [cqlsh 5.0.1 | Cassandra 3.11.4-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
+    [cqlsh 5.0.1 | Cassandra 3.11.5-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
     Use HELP for help.
     cqlsh>
 
 
+
 Type in following commands:
 
-	cqlsh> CREATE SCHEMA schema1
-       WITH replication = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 };
+    cqlsh> CREATE SCHEMA schema1
+        WITH replication = { 'class' : 'SimpleStrategy', 'replication_factor' : 1 };
     cqlsh> USE schema1;
-    cqlsh:Schema1> CREATE TABLE users (
-                 user_id varchar PRIMARY KEY,
-                 first varchar,
-                 last varchar,
-                 age int
-               );
-    cqlsh:Schema1> INSERT INTO users (user_id, first, last, age)
-               VALUES ('jsmith', 'John', 'Smith', 42);
-    cqlsh:Schema1> SELECT * FROM users;
+    cqlsh:schema1> CREATE TABLE users (
+                         user_id varchar PRIMARY KEY,
+                         first varchar,
+                         last varchar,
+                         age int
+                   );
+    cqlsh:schema1> INSERT INTO users (user_id, first, last, age)
+                       VALUES ('jsmith', 'John', 'Smith', 42);
+    cqlsh:schema1> SELECT * FROM users;
+
     user_id | age | first | last
     ---------+-----+-------+-------
-    jsmith |  42 |  john | smith
-    cqlsh:Schema1>
+    jsmith |  42 |  John | Smith
 
+    (1 rows)
+    cqlsh:schema1>
+
+    
 If your session looks similar to what's above, congrats, your single node cluster is operational!
 ## References:
 http://cassandra.apache.org/
