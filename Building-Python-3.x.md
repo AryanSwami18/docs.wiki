@@ -1,7 +1,7 @@
 # Building Python 3.8.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES 12 SP4 has `3.4.6`
+* SLES (12 SP4, 12 SP5) has `3.4.6`
 * SLES 15 SP1 has `3.6.10`
 * RHEL (7.5, 7.6, 7.7) has `3.6.8`
 * RHEL 8.0 has `3.6.6`
@@ -10,7 +10,7 @@ Below versions of Python are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build Python version 3.8.1 on Linux on IBM Z for following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04)
 
 _**General Notes:**_  
@@ -49,7 +49,7 @@ export SOURCE_ROOT=/<source_root>/
 	sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb libffi-devel libuuid make ncurses openssl readline sqlite tar tk wget xz xz zlib-devel glibc-langpack-en
     ```
 
-*   SLES 12 SP4
+*   SLES (12 SP4, 12 SP5)
     ```bash
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
     ```
