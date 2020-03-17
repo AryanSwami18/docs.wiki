@@ -12,7 +12,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 	* With IBM SDK 
 		* For RHEL 7.x, 8.1
 			```
-			sudo yum install -y java-1.8.0-ibm java-1.8.0-ibm-devel tar wget
+			sudo yum install -y java-1.8.0-ibm tar wget
 			```
 	
 		* For RHEL 8.0
@@ -24,7 +24,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 
 	* With OpenJDK
 		```
-		sudo yum install -y java-1.8.0-openjdk-devel tar wget
+		sudo yum install -y java-1.8.0-openjdk tar wget
 		```
 
 	* With AdoptOpenJDK8 (Eclipse OpenJ9)
@@ -40,18 +40,18 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	SLES (12 SP4, 15 SP1)
+*	SLES (12 SP4, 12 SP5, 15 SP1)
 
 	* With IBM SDK
 
 		```
-		sudo zypper install -y java-1_8_0-ibm java-1_8_0-ibm-devel tar wget dejavu-fonts awk
+		sudo zypper install -y java-1_8_0-ibm tar wget dejavu-fonts awk
 		```
 
 	* With OpenJDK
 
 		```
-		sudo zypper install -y java-1_8_0-openjdk-devel java-1_8_0-openjdk tar wget dejavu-fonts awk
+		sudo zypper install -y java-1_8_0-openjdk tar wget dejavu-fonts awk
 		```
 
 	* With AdoptOpenJDK8 (Eclipse OpenJ9)
