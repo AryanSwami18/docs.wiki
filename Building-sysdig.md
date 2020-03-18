@@ -42,29 +42,19 @@ _**General Notes:**_
     mkdir build
 ```
 
-## 3) Download `protobuf-3.5.0.patch`
+## 3) Apply required patches
+
 ```
 cd $SOURCE_ROOT
 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.26.4/patch/protobuf-3.5.0.patch
-```
-
-## 4) Download the `grpc.patch`
-```
-cd $SOURCE_ROOT
 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.26.4/patch/grpc.patch
-```
-
-## 5) Modify `CMakeLists.txt` and add `PATCH_COMMAND` for `protobuf` and `grpc`. Download the `CMakeLists.txt` patch and apply.
-
-```
-cd $SOURCE_ROOT
 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.26.4/patch/cmake.patch
 cd sysdig
 git apply "$SOURCE_ROOT"/cmake.patch
 rm -fv $SOURCE_ROOT/*.patch
 ```
 
-## 6) Configure Sysdig
+## 4) Configure Sysdig
 ```sh
 cd $SOURCE_ROOT/sysdig/build
 cmake -DUSE_BUNDLED_LUAJIT=OFF ..
@@ -83,14 +73,14 @@ _**Note:**_
     sudo ln -s /usr/src/<kernel_directory> /lib/modules/<kernel_directory>/build
     ```
 
-## 7) Build and Install Sysdig
+## 5) Build and Install Sysdig
 ```sh
     cd $SOURCE_ROOT/sysdig/build/
     make
     sudo make install
 ```
 
-## 8) Insert Sysdig driver module
+## 6) Insert Sysdig driver module
 ```sh
     cd $SOURCE_ROOT/sysdig/build/driver/
     sudo insmod sysdig-probe.ko
@@ -102,4 +92,5 @@ _**Note:**_
 
 ## Reference:
 http://www.sysdig.com/
+
 https://github.com/draios/sysdig
