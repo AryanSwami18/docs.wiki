@@ -1,17 +1,17 @@
 # Building Python 3.8.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES (12 SP4, 12 SP5) has `3.4.6`
-* SLES 15 SP1 has `3.6.10`
+* SLES 12 SP4 has `3.4.10`
+* SLES (12 SP5, 15 SP1) has `3.6.10`
 * RHEL (7.5, 7.6, 7.7) has `3.6.8`
 * RHEL 8.0 has `3.6.6`
 * Ubuntu 16.04 has `3.5.1`
 * Ubuntu (18.04, 19.10) has `3.8.0`
 
-The instructions provided below specify the steps to build Python version 3.8.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Python version 3.8.2 on Linux on IBM Z for following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,13 +27,13 @@ _**General Notes:**_
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.8.1/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.8.2/build_python3.sh
 
    # Build Python
    bash build_python3.sh   
    ```
 
-If the build completes successfully, go to STEP 1.7. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+If the build completes successfully, go to STEP 1.6. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2) Install dependencies
 ```bash
@@ -68,25 +68,25 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.3) Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.8.1/Python-3.8.1.tgz
-tar -xzf Python-3.8.1.tgz
+wget https://www.python.org/ftp/python/3.8.2/Python-3.8.2.tgz
+tar -xzf Python-3.8.2.tgz
 ```
 
 #### 1.4) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.8.1
+cd $SOURCE_ROOT/Python-3.8.2
 ./configure --prefix=<build-location> --exec-prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.8.1
+cd $SOURCE_ROOT/Python-3.8.2
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
 #### 1.5) Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.8.1
+cd $SOURCE_ROOT/Python-3.8.2
 make
 sudo make install
 ```
@@ -99,19 +99,19 @@ python3 -V
 ## Step 2: Testing (Optional)
 #### 2.1) Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.8.1
+cd $SOURCE_ROOT/Python-3.8.2
 make test
 ```
 **Note:** User can ignore intermittent test-case failures as it does not affect the functionality.
 
 #### 2.2) Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.8.1
+cd $SOURCE_ROOT/Python-3.8.2
 ./python Lib/test/regrtest.py -v test_<suite_name>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.8.1
+cd $SOURCE_ROOT/Python-3.8.2
 ./python Lib/test/regrtest.py -v test_posix
 ```
 
