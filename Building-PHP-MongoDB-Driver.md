@@ -6,10 +6,10 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 18.04 has `1.3.4`
 * Ubuntu 19.10 has `1.5.5`
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.7.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.7.4 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
@@ -32,19 +32,17 @@ export SOURCE_ROOT=/<source_root>/
   ```
 
   * Install PHP
+  Enable Software Collections: (Only for RHEL)
 
-    ```bash
-    cd $SOURCE_ROOT
-    wget http://www.php.net/distributions/php-5.6.8.tar.gz
-    tar xvzf php-5.6.8.tar.gz
-    cd php-5.6.8
-    ./configure --with-openssl
-    make
-    sudo make install
-    sudo cp php.ini-development /usr/local/lib/php.ini
-    ```
+  MongoDB Driver PHP requires PHP 5.6 or higher. This is available on RHEL 7.x via the 'software collections' packaging system. You can find out more about software collections here: https://www.softwarecollections.org/en/.
 
-    **Note:** The MongoDB PHP driver requires PHP 5.6 or higher.
+  These commands will enable PHP 7.2. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
+
+  ```bash
+  sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
+  sudo yum install -y rh-php72 rh-php72-php-devel
+  source /opt/rh/rh-php72/enable
+  ```
 
 * RHEL (8.0, 8.1)
 
@@ -52,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
   ```
 
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
@@ -70,13 +68,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.7.2
+  sudo env PATH=$PATH pecl install mongodb-1.7.4
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.7.2
+  sudo pecl install mongodb-1.7.4
   ```
 
   **Note:**
