@@ -23,7 +23,7 @@ _**General Notes:**_
 *    RHEL (7.5, 7.6, 7.7, 8.0)
 
      ```
-     sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel
+     sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel python3 python3-pip python3-devel
      ```
 
 *    SLES (12 SP4)
@@ -45,32 +45,26 @@ _**General Notes:**_
      sudo apt-get install -y python3-dev python3-pip python3-cairocffi python3-cairo gcc curl
      sudo ln -s /usr/bin/python3 /usr/bin/python
      ```
-* Install `python 3.6.x`  (For RHEL only)
 
-     ```shell
-     export SOURCE_ROOT=`/<source_root>/`
-     cd $SOURCE_ROOT
-     wget  https://www.python.org/ftp/python/3.6.5/Python-3.6.5.tgz
-     tar xzf Python-3.6.5.tgz
-     cd Python-3.6.5
-     ./configure --enable-optimizations
-     sudo make altinstall
-     sudo mv /usr/bin/python /usr/bin/python2 # If python2 is already installed
-     sudo ln -s /usr/local/bin/python3.6 /usr/local/bin/python
-     ```
-
-
-* Install pip
-
+* Install pip (Only for SLES)
      ```
      curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
      sudo python get-pip.py
      pip install -U setuptools
      ```
 
-
 ### Step 2: Install Carbon
 
+* Ubuntu and RHEL
+```
+export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
+sudo pip3 install -U setuptools
+sudo pip3 install wheel # Only for RHEL
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.6
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.6
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.6
+```
+* SLES
 ```
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
 sudo pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.6
