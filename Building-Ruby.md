@@ -5,6 +5,7 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    RHEL (7.5, 7.6, 7.7) has `2.0.0.648`
 *    RHEL (8.0, 8.1) has `2.5.5`
 *    SLES 12 SP4 has `2.1-1.6`  
+*    SLES 12 SP5 has `2.1.9-18.1`
 *    SLES 15 SP1 has `2.5-1.21`  
 *    Ubuntu 16.04 has `2.3.1`
 *    Ubuntu (18.04, 19.10) has `2.5.1`
@@ -48,7 +49,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
   ```
   
-* SLES 12 SP4
+* SLES (12 SP4, 12 SP5)
     
   ```
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
