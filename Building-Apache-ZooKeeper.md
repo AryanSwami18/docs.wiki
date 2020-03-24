@@ -22,7 +22,7 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](https:
   sudo yum install -y java-11-openjdk
   ```
 
-* SLES (12 SP4, 15 SP1) and Ubuntu 16.04
+* SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu 16.04
   * Download and install AdoptOpenJDK 11 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
 
 * Ubuntu (18.04, 19.10)
@@ -50,7 +50,7 @@ mv conf/zoo_sample.cfg conf/zoo.cfg
 bin/zkServer.sh start
 bin/zkCli.sh
 ```
-
+_**Note:** If encountering error message 'Starting zookeeper ... FAILED TO START', please check whether 'ps' command is enabled in bash._
 _**Note:** User can rename existing sample config file or create their own zoo.cfg._
 
 ### References:
