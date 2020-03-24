@@ -3,7 +3,7 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.5, 7.6, 7.7) has `5.4.16-46`
-* RHEL (8.0) has `7.2.11`
+* RHEL (8.0) has `7.2.24`
 * SLES 12 SP4 has `7.0.7`
 * SLES 15 SP1 has `7.2.5`
 * Ubuntu (16.04) has `7.0.35`
