@@ -6,7 +6,7 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 *  Ubuntu 18.04 has `1.9.2`
 *  Ubuntu 19.10 has `1.15.0`
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.16.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build C MongoDB Driver version 1.16.2 on Linux on IBM Z for following distributions:
 *	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 *	Ubuntu (16.04, 18.04, 19.10)
 
@@ -24,7 +24,7 @@ _**General Notes:**_
   ```   
   * RHEL (7.5, 7.6, 7.7)
     ```
-    sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel tar wget
+    sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig tar wget
     ```
 
  	* CMake 3.3.2
@@ -41,21 +41,21 @@ _**General Notes:**_
 
   * RHEL (8.0, 8.1)
     ```
-    sudo yum install -y cyrus-sasl-devel gcc-c++ cmake make openssl-devel pkgconfig snappy-devel tar wget
+    sudo yum install -y cyrus-sasl-devel gcc-c++ cmake make openssl-devel pkgconfig tar wget
     ```
 
   * Ubuntu (16.04, 18.04, 19.10)  
     ```
     sudo apt-get update
-    sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget
+    sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget
     ```
 
 #### 1.2) Configure, build and install the MongoDB C Driver   
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.16.1/mongo-c-driver-1.16.1.tar.gz
-tar -xzf mongo-c-driver-1.16.1.tar.gz
-cd mongo-c-driver-1.16.1
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.16.2/mongo-c-driver-1.16.2.tar.gz
+tar -xzf mongo-c-driver-1.16.2.tar.gz
+cd mongo-c-driver-1.16.2
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -131,7 +131,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.16.1");
+    BSON_APPEND_UTF8 (doc, "version", "1.16.2");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -189,7 +189,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.16.1" }
+{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.16.2" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf923" }, "line" : "0" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf924" }, "line" : "1" }
 { "_id" : { "$oid" : "5c7597cb48fe2f36445bf925" }, "line" : "2" }
