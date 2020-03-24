@@ -12,7 +12,7 @@ Below versions of Ruby are available in respective distributions at the time of 
 
 The instructions provided below specify the steps to build Ruby version 2.7.0 on Linux on IBM Z following distributions:
 *    RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-*    SLES (12 SP4, 15 SP1)
+*    SLES (12 SP4, 12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
 
 
