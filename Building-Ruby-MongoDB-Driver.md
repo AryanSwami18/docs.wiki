@@ -5,10 +5,10 @@ Below versions of Ruby Driver for MongoDB are available in respective distributi
 *   Ubuntu 16.04 has `1.10.0-1`
 *   Ubuntu (18.04, 19.10) has `2.5.1-1`
 
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.11.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.11.4 on Linux on IBM Z for following distributions:
 
 *   RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-*   SLES (12 SP4, 15 SP1)
+*   SLES (12 SP4, 12 SP5, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_ 	
@@ -34,7 +34,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y make gcc ruby ruby-devel redhat-rpm-config
     ```
 
-*   SLES (12 SP4)
+*   SLES (12 SP4, 12 SP5)
     ```
     sudo zypper install -y make gcc 
     ```
@@ -53,8 +53,8 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 1.2) Install the mongo gem
 ```shell
-sudo env PATH=$PATH gem install mongo -v 2.11.3		# RHEL 7.x and SLES 12 SP4
-sudo gem install mongo -v 2.11.3		        # RHEL 8, SLES 15.1 and Ubuntu
+sudo env PATH=$PATH gem install mongo -v 2.11.4 	# RHEL 7.x and SLES 12.x
+sudo gem install mongo -v 2.11.4		        # RHEL 8, SLES 15.1 and Ubuntu
 ```
 
 ## Step 2 : Basic validation test
@@ -72,16 +72,6 @@ Issue the following command to start mongod and to check if it is up, connect to
 ```shell
 mongod > /tmp/mongodb.log &
 mongo --host localhost --port 27017
-```
-
-```shell
-MongoDB shell version v4.0.11
-connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
-Implicit session: session { "id" : UUID("685bdf50-84e1-4540-95e7-ffcc21352323") }
-MongoDB server version: 4.0.11
-Welcome to the MongoDB shell.
-...
->
 ```
 
 #### 2.2) The Test Code
@@ -104,7 +94,7 @@ db = Mongo::Client.new([ server_addr ], :database => test_db)
 
 db[:collection].drop
 
-result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.11.3'})
+result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.11.4'})
 
 3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -120,7 +110,7 @@ ruby test.rb
 
 Executing the test program should produce a similar output to this (the Object IDs will vary):
 ```shell
-{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.11.3"}
+{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.11.4"}
 {"_id"=>1, "line"=>1}
 {"_id"=>2, "line"=>2}
 {"_id"=>3, "line"=>3}
