@@ -1,9 +1,9 @@
 # Building CXX MongoDB Driver
 
-The instructions provided below specify the steps to build CXX MongoDB Driver 3.4.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build CXX MongoDB Driver 3.4.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15 SP1)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_ 
@@ -12,7 +12,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver 3.4.0
+### Step 1: Build and Install CXX MongoDB Driver 3.4.1
 
 #### 1.1) Install dependencies	
   ```
@@ -35,12 +35,12 @@ _**General Notes:**_
 	sudo make install
     ```
     
-* RHEL (8.0)
+* RHEL (8.0, 8.1)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget diffutils cmake
   ```
   
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
   ```shell
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ git make libopenssl-devel pkg-config snappy-devel tar wget
   ```
@@ -69,7 +69,7 @@ sudo make install
 cd $SOURCE_ROOT
 git clone https://github.com/mongodb/mongo-cxx-driver.git
 cd mongo-cxx-driver
-git checkout r3.4.0
+git checkout r3.4.1
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
 ```
@@ -99,15 +99,15 @@ Instructions to install MongoDB can be found on their official website [here](ht
   ```
   
   ```shell
-  MongoDB shell version v4.0.6
-  connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
-  Implicit session: session { "id" : UUID("2346a634-5bd8-4047-8927-fd5a09a88878") }
-  MongoDB server version: 4.0.6
+  MongoDB shell version v4.2.3
+  connecting to: mongodb://127.0.0.1:27017/?compressors=disabled&gssapiServiceName=mongodb
+  Implicit session: session { "id" : UUID("b80129a3-5a55-423e-a6bc-b33fcff9fcbb") }
+  MongoDB server version: 4.2.3
   Welcome to the MongoDB shell.
   ...
   >
   ```
-
+  
 #### 2.2) The Test Code
 
 Save the following source file with the filename `test.cpp` in any directory:  
