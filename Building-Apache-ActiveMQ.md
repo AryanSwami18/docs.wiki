@@ -17,12 +17,12 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 1. Install Java
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
   ```
   sudo yum install -y java-1.8.0-openjdk-devel net-tools wget tar
   ```
 
-* SLES (12 SP4)
+* SLES (12 SP4, 12 SP5)
   ```
   sudo zypper install -y java-1_8_0-openjdk-devel net-tools wget tar gzip
   ```
@@ -40,12 +40,12 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 2. Set JAVA_HOME
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java
   ```
 
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
   ```bash
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
@@ -84,7 +84,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 	* If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:  
 	(see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    2019-12-20 18:09:03,897 | INFO  | Apache ActiveMQ 5.15.11 (localhost, ID:csz25021.canlab.ibm.com-33023-1576865343747-0:1) is starting | org.apache.activemq.broker.BrokerService | main
+    2020-03-27 03:49:12,221 | INFO  | Apache ActiveMQ 5.15.12 (localhost, ID:a01a6a89f8ed-39640-1585280951623-0:1) is starting | org.apache.activemq.broker.BrokerService | main
     ```
 * Listen port
 	* ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
