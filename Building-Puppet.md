@@ -2,6 +2,7 @@
 
 Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
+* RHEL (7.5, 7.6, 7.7) has `3.6.2`
 * Ubuntu 16.04 has `3.8.5`
 * Ubuntu 18.04 has `5.4.0`
 
