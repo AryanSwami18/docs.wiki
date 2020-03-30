@@ -2,9 +2,9 @@
 
 Below versions of Terraform are available in respective distributions at the time creation of these build instructions:
 
-*	SLES 15 SP1 has `0.12.19` 
+*	SLES 15 SP1 has `0.12.19`
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.23 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.24 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
@@ -22,7 +22,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.23/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.24/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh
@@ -56,7 +56,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
      sudo apt-get install -y git wget make zip tar gcc
      ```
 
-* Install Go v1.12.9
+* Install Go v1.14
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 
@@ -70,7 +70,7 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
 cd terraform/
-git checkout v0.12.23
+git checkout v0.12.24
 make
 ```
 The `make` command will compile the code and then run the tests.
@@ -89,4 +89,4 @@ The `terraform` binary will be created in folder `$GOPATH/src/github.com/hashico
 
 ### References:
   [Terraform Source Code](https://github.com/hashicorp/terraform)  
-  [gox](https://github.com/mitchellh/gox)  
+  [gox](https://github.com/mitchellh/gox)
