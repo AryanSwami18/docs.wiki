@@ -11,11 +11,11 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-MongoDB Java Driver binaries are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongo-java-driver/). To use these binaries, Java needs be installed on mentioned distributions.
+MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.0/driver/) for installation and usage of this driver. To use these Jars, Java needs be installed on mentioned distributions.
 
 ### 1.1) Install AdoptOpenJDK 11
 
-*   RHEL (7.5, 7.6, 7.7, 8.0, 8.1) , SLES (12 SP4, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
+*   RHEL (7.5, 7.6, 7.7, 8.0, 8.1) , SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
 
     * Please download and install the AdoptOpenJDK 11 (with HotSpot or OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
   
@@ -63,7 +63,9 @@ Create a file named `test.java` with the content shown below. This code connects
 import java.util.ArrayList;
 import java.util.List;
 import org.bson.Document;
-import com.mongodb.MongoClient;
+import com.mongodb.ConnectionString;
+import com.mongodb.client.MongoClients;
+import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoCursor;
 import com.mongodb.client.MongoDatabase;
@@ -75,14 +77,14 @@ public class test {
         String database_name="ibm_test_db";
         String collection_name="mongodb_java_driver";
 
-        MongoClient mongoClient = new MongoClient(server_name);
+        MongoClient mongoClient = MongoClients.create("mongodb://"+server_name+":27017");
         MongoDatabase database = mongoClient.getDatabase(database_name);
         MongoCollection<Document> collection = database.getCollection(collection_name);
 
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "3.12.1"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.0.1"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -109,14 +111,16 @@ public class test {
 ### 2.3) Compile and run the test program
 
 ```bash
-javac -cp <mongodb java driver jar> test.java
-java -cp <mongodb java driver jar>:. test
+#Set Java classpath
+export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>
+javac -verbose test.java
+java test.java
 ```
 
 Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
 ```json
-{ "_id" : { "$oid" : "560562bf35203f023ee2f7db" }, "company" : "IBM", "MongoDB Driver" : { "language" : "Java", "version" : "3.12.1" } }
+{ "_id" : { "$oid" : "560562bf35203f023ee2f7db" }, "company" : "IBM", "MongoDB Driver" : { "language" : "Java", "version" : "4.0.1" } }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7dc" }, "line" : 0 }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7dd" }, "line" : 1 }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7de" }, "line" : 2 }
