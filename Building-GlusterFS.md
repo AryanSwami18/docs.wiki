@@ -7,7 +7,7 @@ Below versions of GlusterFS are available in respective distributions at the tim
 * Ubuntu 18.04 - `3.13.2`
 * Ubuntu 19.10 - `6.5`
 
-The instructions provided below specify the steps to build GlusterFS 7.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build GlusterFS 7.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
@@ -27,7 +27,7 @@ If you want to build GlusterFS using manual steps, go to Step 2.
 Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/7.0/build_glusterfs.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/7.2/build_glusterfs.sh
 # Build GlusterFS
 bash build_glusterfs.sh   [Provide -t option for executing build with tests]
 ```
@@ -62,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
 
     ```bash
     cd $SOURCE_ROOT
-    wget https://www.openssl.org/source/openssl-1.1.1d.tar.gz
+    wget https://www.openssl.org/source/old/1.1.1/openssl-1.1.1d.tar.gz
     tar xvf openssl-1.1.1d.tar.gz
     cd openssl-1.1.1d
     ./config --prefix=/usr/local --openssldir=/usr/local
@@ -170,7 +170,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  git clone -b v7.0 https://github.com/gluster/glusterfs
+  git clone -b v7.2 https://github.com/gluster/glusterfs
   cd glusterfs
   ./autogen.sh
   ./configure --enable-gnfs                                              # For RHEL, SLES 15 SP1 and Ubuntu
@@ -271,11 +271,11 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  wget http://rpmfind.net/linux/opensuse/update/leap/42.1/oss/x86_64/gdb-7.11.1-16.1.x86_64.rpm
-  rpm2cpio gdb-7.11.1-16.1.x86_64.rpm | cpio -idmv
+  wget http://rpmfind.net/linux/opensuse/update/leap/15.1/oss/x86_64/gdb-8.3.1-lp151.4.3.1.x86_64.rpm
+  rpm2cpio gdb-8.3.1-lp151.4.3.1.x86_64.rpm| cpio -idmv
   mv ./usr/bin/gstack /usr/bin/
   rm -r ./etc ./usr
-  rm gdb-7.11.1-16.1.x86_64.rpm
+  rm gdb-8.3.1-lp151.4.3.1.x86_64.rpm
   ```
   
 * Install pyxattr (RHEL 8.0 only)
@@ -320,6 +320,7 @@ export SOURCE_ROOT=/<source_root>/
   ./configure
   make install
   ```
+  
 
 #### 4.2) Patch and run tests
 
@@ -701,6 +702,52 @@ _**Note:**_
 
 * _For geo-replication test case : Password-less SSH login has to be set up. Refer to the `Setting Up the Environment for Geo-replication` in the [documentation](https://docs.gluster.org/en/v3/Administrator%20Guide/Geo%20Replication/)._
 
+* _For 00-georep-verify-non-root-setup.t test to pass, you need to install `prettytable` via `pip install PrettyTable`. Installing `prettytable` will make **RHEL(7.5, 7.6, 8.0)** pass the test. For **Ubuntu and SLES**, you still need to apply the following patch because within the test_
+
+  * a: on Ubuntu and SLES, created test user does not have home directory
+  * b: on Ubuntu and SLES, created test user does not inherit the parent's PATH environment variable. Applying the patch below fixes the problem
+```bash
+--- a/tests/00-geo-rep/00-georep-verify-non-root-setup.t
++++ b/tests/00-geo-rep/00-georep-verify-non-root-setup.t
+@@ -120,7 +120,7 @@ TEST /usr/sbin/groupadd $grp
+ clean_lock_files
+ ##Del if exists and create non-root user and assign it to newly created group
+ userdel -r -f $usr
+-TEST /usr/sbin/useradd -G $grp $usr
++TEST /usr/sbin/useradd -m -G $grp $usr
+ 
+ ##Modify password for non-root user to have control over distributing ssh-key
+ echo "$usr:pass" | chpasswd
+@@ -180,7 +180,7 @@ export SSH_ASKPASS=${SSH_ASKPASS_SCRIPT}
+ DISPLAY=: setsid ssh-copy-id -o 'PreferredAuthentications=password' -o 'StrictHostKeyChecking=no' -i ~/.ssh/id_rsa.pub $ssh_url
+ 
+ ##Setting up PATH for gluster binaries in case of source installation
+-##ssh -oNumberOfPasswordPrompts=0 -oStrictHostKeyChecking=no $ssh_url "echo "export PATH=$PATH:/usr/local/sbin" >> ~/.bashrc"
++ssh -oNumberOfPasswordPrompts=0 -oStrictHostKeyChecking=no $ssh_url "echo "export PATH=$PATH:/usr/local/sbin" >> ~/.bashrc"
+ 
+ ##Creating secret pem pub file
+ TEST gluster-georep-sshkey generate
+```
+
+_For **RHEL 7.7** test, this test might hang at "Redirecting to /bin/systemctl restart sshd.service." The following patch solves the problem by running service restart sshd as a background process._
+```
+diff --git a/tests/00-geo-rep/00-georep-verify-non-root-setup.t b/tests/00-geo-rep/00-georep-verify-non-root-setup.t
+index ed7e589..8488481 100644
+--- a/tests/00-geo-rep/00-georep-verify-non-root-setup.t
++++ b/tests/00-geo-rep/00-georep-verify-non-root-setup.t
+@@ -132,7 +132,7 @@ TEST gluster-mountbroker setup /var/mountbroker-root $grp
+ TEST gluster-mountbroker add $slave_vol $usr
+ 
+ ##Check ssh setting for clear text passwords
+-sed '/^PasswordAuthentication /{s/no/yes/}' -i /etc/ssh/sshd_config && grep '^PasswordAuthentication ' /etc/ssh/sshd_config && service sshd restart
++sed '/^PasswordAuthentication /{s/no/yes/}' -i /etc/ssh/sshd_config && grep '^PasswordAuthentication ' /etc/ssh/sshd_config && service sshd restart &
+ 
+ 
+ ##Restart glusterd to reflect mountbroker changages
+```
+
+
+
 * _The patch for `io-threads.h` will allow the following test cases to pass:_
   * `./tests/basic/distribute/rebal-all-nodes-migrate.t`
   * `./tests/features/fuse-lru-limit.t`
@@ -728,7 +775,18 @@ _**Note:**_
 
 * _Tests under `./tests/bugs/snapshot` require the snapd service to be stopped (`systemctl stop snapd`) if installed:._
 
-* These are failures that appear on x86_64 and s390x:
+* _Following test cases pass after increasing timeout in `run-tests.sh`._
+  * On RHEL7.7:
+    * `./tests/basic/afr/entry-self-heal.t`
+    * `./tests/basic/afr/split-brain-healing-ctime.t`
+    * `./tests/basic/afr/split-brain-healing.t`
+  * On SLES12.4:
+    * `./tests/basic/afr/entry-self-heal.t`
+    * `./tests/basic/afr/gfid-mismatch-resolution-with-cli.t`
+    * `./tests/basic/afr/split-brain-healing-ctime.t`
+    * `./tests/basic/afr/split-brain-healing.t`
+
+* _These are failures that appear on x86_64 and s390x:_
   * `./tests/basic/gfapi/gfapi-copy-file-range.t`
   * `./tests/basic/playground/template-xlator-sanity.t`
   * `./tests/bugs/cli/bug-1320388.t`
