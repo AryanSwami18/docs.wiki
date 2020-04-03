@@ -45,7 +45,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   ```
   * RHEL 8.0
   ```
-  sudo yum install -y automake which cmake autoconf libtool pkgconfig gcc-c++ libstdc++-static git wget tar make patch curl java-1.8.0-openjdk java-1.8.0-openjdk-devel
+  sudo yum install -y automake which cmake autoconf libtool pkgconfig gcc-c++-8.2.1 libstdc++-static-8.2.1 git wget tar make patch curl java-1.8.0-openjdk java-1.8.0-openjdk-devel
   ```
    
   * SLES (12 SP4, 15 SP1)
