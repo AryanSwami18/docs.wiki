@@ -9,13 +9,13 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
 
 ## Step 1: Install Prerequisites  
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
   
   ```bash
   sudo yum install -y wget unzip tar
   ```
 
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 
   ```bash
   sudo zypper install -y wget unzip which tar gzip
@@ -30,18 +30,17 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
 
 ## Step 2: Install Java
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 
   ```bash
   sudo yum install -y java-11-openjdk-devel
   ```
 
-* SLES (15 SP1)
+* SLES (12 SP5, 15 SP1)
 
   ```bash
   sudo zypper install -y java-11-openjdk-devel
   ```
-
 
 * Ubuntu (18.04, 19.10)
 
@@ -54,10 +53,10 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
 
   ```bash
   cd /<source_root>/
-  wget https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.4%2B11/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.4_11.tar.gz
-  tar zxvf OpenJDK11U-jdk_s390x_linux_hotspot_11.0.4_11.tar.gz
-  sudo mv jdk-11.0.4+11 /usr/local
-  export JAVA_HOME=/usr/local/jdk-11.0.4+11
+  wget https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.6%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.6_10.tar.gz
+  tar zxvf OpenJDK11U-jdk_s390x_linux_hotspot_11.0.6_10.tar.gz
+  sudo mv jdk-11.0.6+10 /usr/local
+  export JAVA_HOME=/usr/local/jdk-11.0.6+10
   export PATH=$PATH:$JAVA_HOME/bin
   ```
 
@@ -106,10 +105,10 @@ Write a client application using gradle in different terminal.
   ```bash  
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
-  wget https://services.gradle.org/distributions/gradle-5.2.1-bin.zip
-  unzip gradle-5.2.1-bin.zip
+  wget https://services.gradle.org/distributions/gradle-5.5-bin.zip
+  unzip gradle-5.5-bin.zip
   export JAVA_HOME=<path to java>
-  export PATH=$JAVA_HOME/bin:$PATH:$SOURCE_ROOT/gradle-5.2.1/bin
+  export PATH=$JAVA_HOME/bin:$PATH:$SOURCE_ROOT/gradle-5.5/bin
   ```
   
 * Create `$SOURCE_ROOT/build.gradle` file with following contents 
@@ -176,4 +175,4 @@ Write a client application using gradle in different terminal.
 ## References:
 
 <https://geode.apache.org>  
-<https://github.com/apache/geode/blob/rel/v1.11.0/README.md>  
+<https://github.com/apache/geode/blob/rel/v1.12.0/README.md>  
