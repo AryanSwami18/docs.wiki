@@ -1,8 +1,8 @@
 # Building Apache Flume
 
 The instructions provided below specify the steps to build Apache Flume 1.8 on Linux on IBM Z for the following distributions:
-* RHEL (7.5)
-* Ubuntu (16.04, 18.04)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified. 90MB of local disk space is required._
@@ -11,42 +11,51 @@ _**General Notes:**_
 ## Step 1: Building Apache Flume
 #### 1.1. Install Dependencies
 
-* RHEL (7.5)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 
-  With IBM SDK:
-  ```bash
-  sudo yum install  tar wget git telnet java-1.8.0-ibm java-1.8.0-ibm-devel
-  ```
-  With OpenJDK:
-  ```bash
-  sudo yum install  tar wget git telnet java-1.8.0-openjdk java-1.8.0-openjdk-devel 
-  ```
-  With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
-  ```bash
-  sudo yum install  tar wget git telnet  
-  ```
-  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+  * With IBM SDK:
 
-* Ubuntu (16.04, 18.04)
+    * RHEL (7.x, 8.1)
+      ```bash
+      sudo yum install tar wget git telnet java-1.8.0-ibm java-1.8.0-ibm-devel
+      ```
 
-  With IBM SDK:
-  ```bash
-  sudo apt-get update
-  sudo apt-get install  maven protobuf-compiler tar wget git telnet
-  ```
-  * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
+    * RHEL 8.0
+      ```bash
+      sudo yum install -y tar wget gzip
+      ```
+      * Download IBM Java 8 SDK from [here](https://developer.ibm.com/javasdk/downloads/sdk8/) binary from IBM Java 8 and follow the instructions as per given in the link.
 
-  With OpenJDK:
-  ```bash
-  sudo apt-get update
-  sudo apt-get install  maven protobuf-compiler tar wget git telnet openjdk-8-jdk
-  ```
-  With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
-  ```bash
-  sudo apt-get update
-  sudo apt-get install  maven protobuf-compiler tar wget git telnet
-  ```
-  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+  * With OpenJDK:
+    ```bash
+    sudo yum install tar wget git telnet java-1.8.0-openjdk java-1.8.0-openjdk-devel 
+    ```
+  * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+    ```bash
+    sudo yum install tar wget git telnet  
+    ```
+    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+
+* Ubuntu (16.04, 18.04, 19.10)
+
+  * With IBM SDK:
+    ```bash
+    sudo apt-get update
+    sudo apt-get install  maven protobuf-compiler tar wget git telnet
+    ```
+    * To install IBM Java 8, download IBM Java 8 sdk binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
+
+  * With OpenJDK:
+    ```bash
+    sudo apt-get update
+    sudo apt-get install  maven protobuf-compiler tar wget git telnet openjdk-8-jdk
+    ```
+  * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install  maven protobuf-compiler tar wget git telnet
+    ```
+    * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
 
 #### 1.2. Build and install Protobuf (Only For RHEL) by following the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf).
 
@@ -100,6 +109,7 @@ _**General Notes:**_
      `Flume Kafka Source`  
      `NG Core`  
      `NG Morphline Solr Sink` 
+     `Flume NG Integration Tests`
      
   _2. `NG file-based channel` module may fail intermittently, it passes on rerun._   
        
