@@ -1,8 +1,8 @@
 # Building Minio
 
 The instructions provided below specify the steps to build Minio version RELEASE.2020-01-16T22-40-29Z and Minio-Client (mc) version RELEASE.2020-01-13T22-49-03Z on Linux on IBM Z for the following distributions:
-*	RHEL (7.5, 7.6, 7.7, 8.0)
-*	SLES (12 SP4, 15 SP1)
+*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*	SLES (12 SP4, 12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 19.10)
 
 
@@ -17,11 +17,11 @@ _**General Notes:**_
 
         sudo yum install -y git make wget tar gcc curl which
       
-* RHEL (8.0)
+* RHEL (8.0, 8.1)
 
         sudo yum install -y git make wget tar gcc curl which diffutils jq
        
-* SLES (12 SP4)
+* SLES (12 SP4, 12 SP5)
 
         sudo zypper install -y git make wget tar gcc which curl gawk m4
 
@@ -106,7 +106,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
 
 ## Step 3: Download, build and configure Minio-Client (mc)
 
-#### 3.1) Install Bison 3.1 (For SLES 12 SP4)
+#### 3.1) Install Bison 3.1 (For SLES 12 SP4 and SLES 12 SP5)
 
 ```shell
     cd $SOURCE_ROOT
@@ -117,7 +117,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
     sudo make install
 ```
 
-#### 3.2) Install Jq (For RHEL 7.x and SLES 12 SP4)
+#### 3.2) Install Jq (For RHEL 7.x, SLES 12 SP4 and SLES 12 SP5)
 
 ```shell
     cd $SOURCE_ROOT
