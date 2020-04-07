@@ -1,8 +1,8 @@
 # Building CXX MongoDB Driver
 
-The instructions provided below specify the steps to build CXX MongoDB Driver 3.4.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build CXX MongoDB Driver 3.5.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -12,14 +12,14 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver 3.4.1
+### Step 1: Build and Install CXX MongoDB Driver 3.5.0
 
 #### 1.1) Install dependencies	
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget 
   ```
@@ -37,7 +37,7 @@ _**General Notes:**_
     
 * RHEL (8.0, 8.1)
   ```shell
-  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget diffutils cmake
+  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget diffutils cmake python2
   ```
   
 * SLES (12 SP4, 12 SP5, 15 SP1)
@@ -54,9 +54,9 @@ _**General Notes:**_
 #### 1.2) Build and Install MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.14.0/mongo-c-driver-1.14.0.tar.gz
-tar -xzvf mongo-c-driver-1.14.0.tar.gz
-cd mongo-c-driver-1.14.0
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.15.0/mongo-c-driver-1.15.0.tar.gz
+tar -xzvf mongo-c-driver-1.15.0.tar.gz
+cd mongo-c-driver-1.15.0
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -69,7 +69,7 @@ sudo make install
 cd $SOURCE_ROOT
 git clone https://github.com/mongodb/mongo-cxx-driver.git
 cd mongo-cxx-driver
-git checkout r3.4.1
+git checkout r3.5.0
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
 ```
@@ -96,16 +96,6 @@ Instructions to install MongoDB can be found on their official website [here](ht
   ```shell
   mongod > /tmp/mongodb.log &
   mongo --host localhost --port 27017
-  ```
-  
-  ```shell
-  MongoDB shell version v4.2.3
-  connecting to: mongodb://127.0.0.1:27017/?compressors=disabled&gssapiServiceName=mongodb
-  Implicit session: session { "id" : UUID("b80129a3-5a55-423e-a6bc-b33fcff9fcbb") }
-  MongoDB server version: 4.2.3
-  Welcome to the MongoDB shell.
-  ...
-  >
   ```
   
 #### 2.2) The Test Code
