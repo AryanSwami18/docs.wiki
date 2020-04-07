@@ -7,10 +7,10 @@ Below versions of Carbon are available in respective distributions at the time o
 *	 Ubuntu 18.04 has `1.0.2-1`
 *	 Ubuntu 19.10 has `1.1.4-2`
 
-The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.7 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.5, 7.6, 7.7, 8.0)
-*    SLES (12 SP4, 15 SP1)
+*    RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*    SLES (12 SP4, 12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
@@ -20,22 +20,23 @@ _**General Notes:**_
 
 ### Step 1: Install dependencies
 
-*    RHEL (7.5, 7.6, 7.7, 8.0)
+*    RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 
      ```
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel python3 python3-pip python3-devel
      ```
 
-*    SLES (12 SP4)
+*    SLES (12 SP4, 12 SP5)
 
      ```
-     sudo zypper install -y python-devel gcc curl libffi-devel python-xml
+     sudo zypper install -y gcc curl libffi48-devel  
      ```
+	 * Build Python 3.8.x -- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)  
+	 
 *    SLES (15 SP1)
 
      ```
-     sudo zypper install -y python3-devel gcc curl libffi-devel python3-xml
-     sudo ln -s /usr/bin/python3 /usr/bin/python
+     sudo zypper install -y python3-devel python3-pip gcc curl libffi-devel python3-xml  
      ```
 
 *    Ubuntu (16.04, 18.04, 19.10)
@@ -46,32 +47,21 @@ _**General Notes:**_
      sudo ln -s /usr/bin/python3 /usr/bin/python
      ```
 
-* Install pip (Only for SLES)
-     ```
-     curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-     sudo python get-pip.py
-     pip install -U setuptools
-     ```
-
 ### Step 2: Install Carbon
 
-* Ubuntu and RHEL
 ```
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
 sudo pip3 install -U setuptools
-sudo pip3 install wheel # Only for RHEL
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.6
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.6
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.6
+pip3 install --upgrade pip # Only for Ubuntu 16.04
+sudo pip3 install wheel # Only for RHEL and SLES 
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.7
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.7
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.7
 ```
-* SLES
-```
-export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
-sudo pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.6
-sudo pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.6
-sudo pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.6
-```
-_**Note:** If your version of pip is < 7.0.0 then no need to use --no-binary=:all: parameter_
+
+_**Note:**_  
+* _If your version of pip is < 7.0.0 then no need to use --no-binary=:all: parameter_  
+* _In case of an error `sudo: pip3: command not found.` Run above commands as `sudo env PATH=$PATH pip3 install`_
 
 ### Step 3: Configure and Start Carbon
 
