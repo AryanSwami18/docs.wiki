@@ -9,7 +9,7 @@ If only the Java runtime is required, then the pre-built jars for ANTLR v4.8 can
 The instructions provided below specify the steps to build ANTLR v4.8 on Linux on IBM Z for the following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 * Ubuntu (16.04, 18.04, 19.10)
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 
 The instructions below describe:
 1. How to download and install the required Java SDK.
@@ -86,7 +86,7 @@ sudo apt-get update
 sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python python3 golang gcc g++ cmake
 ```
 
-* SLES (12 SP4)
+* SLES (12 SP4, 12 SP5)
 ```bash
 sudo zypper install -y unzip tar xz libuuid-devel curl wget git make gcc8 gcc8-c++ python python3 python3-pip cmake
 sudo pip3 install typing
@@ -266,7 +266,7 @@ export CC=gcc
 export CXX=g++
 ```  
 
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 ```bash
 export PATH=$JAVA_HOME/bin:$SOURCE_ROOT/node-v12.14.1-linux-s390x/bin:$SOURCE_ROOT/apache-maven-3.3.9/bin:${PATH}
 export CC=gcc-8
