@@ -5,7 +5,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 18.04 has `0.6.4`
 * Ubuntu 19.10 has `1.0.7`
 
-The instructions provided below specify the steps to build Consul v1.7.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.7.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build Consul v1.7.1 on Linu
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.7.1/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.7.2/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -73,7 +73,7 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.7.1
+git checkout v1.7.2
 make tools
 make dev
 ```
@@ -88,7 +88,7 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.7.1
+Consul v1.7.2
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -141,7 +141,7 @@ sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
   echo '{"service": {"name": "web", "tags": ["web_service"], "port": 80}}' | sudo tee /etc/consul.d/web.json
   ```
 
-* Restart the agent, providng the configuration directory
+* Restart the agent, providing the configuration directory
 
   ```bash
   cd $GOPATH/src/github.com/hashicorp/consul/
@@ -157,40 +157,44 @@ sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
 * You will get output similar to this:
 
   ```json
-  [
+   [
       {
-          "ID": "e6a4318b-a075-2e8a-080b-0439c7c28d8b",
-          "Node": "nodename",
-          "Address": "127.0.0.1",
-          "Datacenter": "dc1",
-          "TaggedAddresses": {
-              "lan": "127.0.0.1",
-              "wan": "127.0.0.1"
-          },
-          "NodeMeta": {
-              "consul-network-segment": ""
-          },
-          "ServiceKind": "",
-          "ServiceID": "web",
-          "ServiceName": "web",
-          "ServiceTags": [
-              "web_service"
-          ],
-          "ServiceAddress": "",
-          "ServiceWeights": {
-              "Passing": 1,
-              "Warning": 1
-          },
-          "ServiceMeta": {},
-          "ServicePort": 80,
-          "ServiceEnableTagOverride": false,
-          "ServiceProxyDestination": "",
-          "ServiceProxy": {},
-          "ServiceConnect": {},
-          "CreateIndex": 10,
-          "ModifyIndex": 10
+         "ID": "deb934e4-30b8-78dd-729b-b2997babd1b8",
+         "Node": "nodename",
+         "Address": "127.0.0.1",
+         "Datacenter": "dc1",
+         "TaggedAddresses": {
+             "lan": "127.0.0.1",
+             "lan_ipv4": "127.0.0.1",
+             "wan": "127.0.0.1",
+             "wan_ipv4": "127.0.0.1"
+         },
+         "NodeMeta": {
+             "consul-network-segment": ""
+         },
+         "ServiceKind": "",
+         "ServiceID": "web",
+         "ServiceName": "web",
+         "ServiceTags": [
+             "rails"
+         ],
+         "ServiceAddress": "",
+         "ServiceWeights": {
+             "Passing": 1,
+             "Warning": 1
+         },
+         "ServiceMeta": {},
+         "ServicePort": 80,
+         "ServiceEnableTagOverride": false,
+         "ServiceProxy": {
+             "MeshGateway": {},
+             "Expose": {}
+         },
+         "ServiceConnect": {},
+         "CreateIndex": 12,
+         "ModifyIndex": 12
       }
-  ]
+   ]
   ```
 
 **Note:** To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html).
