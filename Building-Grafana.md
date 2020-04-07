@@ -1,6 +1,6 @@
 # Building Grafana
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 6.5.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 6.7.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
@@ -20,7 +20,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.5.2/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.1/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -38,36 +38,30 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y python build-essential gcc tar wget git make unzip
+  sudo apt-get install -y python build-essential gcc tar wget git make unzip patch
   ```
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
 
   ```bash
-  sudo yum install -y make gcc tar wget git unzip
-  ```
+  sudo yum install -y make gcc tar wget git unzip scl-utils patch xz
+  ``` 
 
 * SLES (12 SP4, 15 SP1)
 
   ```bash
-  sudo zypper install -y make gcc wget tar git unzip xz gzip curl
+  sudo zypper install -y make gcc wget tar git unzip xz gzip curl patch
   ```
 
-* Install GCC (For RHEL 7.x only)
+* Enable Software Collections: (Only for RHEL 7.x)
 
-  ```bash
-  sudo yum install -y wget tar make flex gcc gcc-c++ binutils-devel bzip2
-  cd $SOURCE_ROOT
-  wget https://ftpmirror.gnu.org/gcc/gcc-5.4.0/gcc-5.4.0.tar.gz
-  tar -xf gcc-5.4.0.tar.gz && cd gcc-5.4.0/
-  ./contrib/download_prerequisites && cd ..
-  mkdir gccbuild && cd gccbuild
-  ../gcc-5.4.0/configure --prefix=/opt/gcc-5.4.0 --enable-checking=release --enable-languages=c,c++   --disable-multilib
-  make && sudo make install
-  export PATH=/opt/gcc-5.4.0/bin:$PATH
-  export LD_LIBRARY_PATH=/opt/gcc-5.4.0/lib64/
-  gcc --version
-  ```
+     Grafana requires GCC >= 7. These are available via the 'software collections' packaging system. You can find out more about software collections [here](https://www.softwarecollections.org/en/.)
+     These commands will enable GCC 7. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
+
+   ```bash
+      sudo yum install -y devtoolset-7 devtoolset-7-libatomic-devel.s390x
+      scl enable devtoolset-7 bash
+    ```
 
 * Install Go
 
@@ -77,10 +71,10 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v10.16.3/node-v10.16.3-linux-s390x.tar.xz
-  chmod ugo+r node-v10.16.3-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v10.16.3-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v10.16.3-linux-s390x/bin
+  wget https://nodejs.org/dist/v12.9.1/node-v12.9.1-linux-s390x.tar.xz
+  chmod ugo+r node-v12.9.1-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-v12.9.1-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-v12.9.1-linux-s390x/bin
   node -v
   ```
 
@@ -92,7 +86,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v6.5.2
+git checkout v6.7.1
 make deps-go
 make build-go
 ```
@@ -112,9 +106,9 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
   ```bash
   cd $GOPATH/src/github.com/grafana/grafana
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.5.2/patch/util.test.ts.patch
-  git apply util.test.ts.patch
-  rm util.test.ts.patch
+  wget -O ArrowDataFrame.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.1/patch/ArrowDataFrame.test.ts.patch
+  patch --ignore-whitespace packages/grafana-data/src/dataframe/ArrowDataFrame.test.ts < ArrowDataFrame.test.ts.patch
+  
   ```
 
 * Install `PhantomJS`
@@ -136,6 +130,7 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
   sudo env PATH=$PATH LD_LIBRARY_PATH=$LD_LIBRARY_PATH npm install -g yarn # For RHEL
   cd $GOPATH/src/github.com/grafana/grafana
   make deps-js
+  yarn run jest-ci -u            # Run the command to update the code changes
   make build-js
   ```
 
@@ -144,8 +139,8 @@ _**Note:**_
 * In case of an error `An unexpected error occurred: "EACCES: permission denied, scandir '/home/<user_name>/.config/yarn/link'".` Run below commands (only for Ubuntu).
 
   ```bash
-  sudo chown -R $USER:$GROUP ~/.npm
-  sudo chown -R $USER:$GROUP ~/.config
+   sudo chown -R $(whoami):$(whoami) ~/.npm
+   sudo chown -R $(whoami):$(whoami) ~/.config
   ```
 
 * In case of an error `Error: setuid user id does not exist` when installing `yarn` on SLES 15 SP1.
@@ -161,7 +156,7 @@ _**Note:**_
 
 * After starting Grafana server, you can view the Grafana console at `http://<HOST_IP>:<PORT>/`.
 
-* Custom configuration file is located at `$GOPATH/src/github.com/grafana/grafana/conf/custom.ini` & custom configuration file path can be overridden using the --config parameter.
+* Custom configuration file is located at `$GOPATH/src/github.com/grafana/grafana/conf/defaults.ini` & custom configuration file path can be overridden using the --config parameter.
 
 ### Step 6: Testing (Optional)
 
