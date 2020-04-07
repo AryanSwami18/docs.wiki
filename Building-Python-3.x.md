@@ -3,8 +3,7 @@
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * SLES 12 SP4 has `3.4.10`
 * SLES (12 SP5, 15 SP1) has `3.6.10`
-* RHEL (7.5, 7.6, 7.7) has `3.6.8`
-* RHEL 8.0 has `3.6.6`
+* RHEL (7.5, 7.6, 7.7, 8.0) has `3.6.8`
 * Ubuntu 16.04 has `3.5.1`
 * Ubuntu (18.04, 19.10) has `3.8.0`
 
@@ -116,5 +115,5 @@ cd $SOURCE_ROOT/Python-3.8.2
 ```
 
 ## References:
-[Release notes for Python 3.8](https://docs.python.org/3.8/whatsnew/3.8.html)
+[Release notes for Python 3.8](https://docs.python.org/3.8/whatsnew/3.8.html)  
 https://github.com/python/cpython#testing
