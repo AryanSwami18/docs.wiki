@@ -1,9 +1,9 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Logstash 7.5.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Logstash 7.6.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7)
-* SLES 12 SP4
+* SLES (12 SP4, 12 SP5)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.5.1/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.6.1/build_logstash.sh
 
 # Build Logstash
 bash build_logstash.sh
@@ -48,7 +48,7 @@ export SOURCE_ROOT=/<source_root>/
 
   * Download and install AdoptOpenJDK 8 with HotSpot from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
 
-* SLES 12 SP4
+* SLES (12 SP4, 12 SP5)
 
   With OpenJDK 8:
 
@@ -97,10 +97,10 @@ export LD_LIBRARY_PATH=$SOURCE_ROOT/jffi-jffi-1.2.21/build/jni/:$SOURCE_ROOT/jff
 
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.5.1.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-7.6.1.tar.gz
 
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-oss-7.5.1.tar.gz  -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-7.6.1.tar.gz -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 
 sudo groupadd [username]
@@ -111,20 +111,20 @@ Recreating jruby-complete jar file to include platform.conf
 
 ```bash
 cd /usr/share/logstash/logstash-core/lib/jars
-unzip jruby-complete-9.2.8.0.jar -d jruby-complete-9.2.8.0
-cd jruby-complete-9.2.8.0/META-INF/jruby.home/lib/ruby/stdlib/ffi/platform/s390x-linux
+unzip jruby-complete-9.2.9.0.jar -d jruby-complete-9.2.9.0
+cd jruby-complete-9.2.9.0/META-INF/jruby.home/lib/ruby/stdlib/ffi/platform/s390x-linux
 cp -n types.conf platform.conf
-cd /usr/share/logstash/logstash-core/lib/jars/jruby-complete-9.2.8.0
-zip -r ../jruby-complete-9.2.8.0.jar *
+cd /usr/share/logstash/logstash-core/lib/jars/jruby-complete-9.2.9.0
+zip -r ../jruby-complete-9.2.9.0.jar *
 cd  /usr/share/logstash/
-rm -rf /usr/share/logstash/logstash-core/lib/jars/jruby-complete-9.2.8.0
+rm -rf /usr/share/logstash/logstash-core/lib/jars/jruby-complete-9.2.9.0
 ```
 
 ## 6) Verify
 
 ```bash
 > logstash -V
-> logstash 7.5.1
+> logstash 7.6.1
 ```  
 
 ## References:
