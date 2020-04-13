@@ -1,9 +1,9 @@
 # Building Kibana
 
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.5.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.6.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7)
-* SLES 12 SP4
+* SLES (12 SP4, 12 SP5)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -20,7 +20,7 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.5.1/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.6.1/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh
@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
     rm -rf $SOURCE_ROOT/gcc-4.9.4
     ```
 
-* SLES 12 SP4
+* SLES (12 SP4, 12 SP5)
 
   ```bash
   sudo zypper install -y curl git gcc-c++ gzip libopenssl-devel make python tar wget patch
@@ -97,71 +97,21 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
   cd $SOURCE_ROOT
   git clone https://github.com/elastic/kibana.git
   cd kibana
-  git checkout v7.5.1
+  git checkout v7.6.1
   ```
 
-* Create patch file `kibana_patch.diff`:
+* Apply source code patch:
 
- ```diff
- diff --git a/bin/kibana b/bin/kibana
- index 558facb9da..8da4393438 100755
- --- a/bin/kibana
- +++ b/bin/kibana
- @@ -14,7 +14,7 @@ while [ -h "$SCRIPT" ] ; do
-  done
-
-  DIR="$(dirname "${SCRIPT}")/.."
- -NODE="${DIR}/node/bin/node"
- +NODE="/usr/bin/node"
-  test -x "$NODE"
-  if [ ! -x "$NODE" ]; then
-    echo "unable to find usable node.js executable."
- diff --git a/package.json b/package.json
- index 6e8c604..b26782d 100644
- --- a/package.json
- +++ b/package.json
- @@ -292,7 +292,7 @@
-      "@types/boom": "^7.2.0",
-      "@types/chance": "^1.0.0",
-      "@types/cheerio": "^0.22.10",
- -    "@types/chromedriver": "^2.38.0",
- +    "@types/chromedriver": "^2.33.2",
-      "@types/classnames": "^2.2.9",
-      "@types/d3": "^3.5.43",
-      "@types/dedent": "^0.7.0",
- @@ -363,7 +363,7 @@
-      "chance": "1.0.18",
-      "cheerio": "0.22.0",
-      "chokidar": "3.2.1",
- -    "chromedriver": "79.0.0",
- +    "chromedriver": "2.33.2",
-      "classnames": "2.2.6",
-      "dedent": "^0.7.0",
-      "delete-empty": "^2.0.0",
- ```
-
+ 
   ```bash
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.6.1/patch/kibana_patch.diff
   git apply kibana_patch.diff
   ```
 
-* Create patch file `register_git_hook.diff` (Only for RHEL)
-```diff
-diff --git a/src/dev/register_git_hook/register_git_hook.js b/src/dev/register_git_hook/register_git_hook.js
-index a619220..bdb3e2d 100644
---- a/src/dev/register_git_hook/register_git_hook.js
-+++ b/src/dev/register_git_hook/register_git_hook.js
-@@ -37,7 +37,7 @@ const writeFileAsync = promisify(writeFile);
- async function getPrecommitGitHookScriptPath(rootPath) {
-   // Retrieves the correct location for the .git dir for
-   // every git setup (including git worktree)
--  const gitDirPath = (await gitRevParseAsync(['--git-common-dir'])).trim();
-+  const gitDirPath = (await gitRevParseAsync(['--git-dir'])).trim();
-
-   return resolve(rootPath, gitDirPath, 'hooks/pre-commit');
- }
-```
+* Apply `register_git_hook.diff` (Only for RHEL)
 
  ```bash
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.6.1/patch/register_git_hook.diff
   git apply register_git_hook.diff
   ```
 
@@ -183,7 +133,7 @@ index a619220..bdb3e2d 100644
 ```bash
 cd $SOURCE_ROOT/kibana
 sudo mkdir /usr/share/kibana/
-sudo tar -xzf target/kibana-oss-7.5.1-SNAPSHOT-linux-x86_64.tar.gz -C /usr/share/kibana --strip-components 1
+sudo tar -xzf target/kibana-oss-7.6.1-SNAPSHOT-linux-x86_64.tar.gz -C /usr/share/kibana --strip-components 1
 sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
 
 sudo groupadd [username]
@@ -202,7 +152,11 @@ kibana
 
 Open your browser and go to `https://<HOST_IP>:5601` to make sure the Kibana installation works.
 
-**Note:** For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/7.5/settings.html).
+
+_**Note:**_
+
+* _In order to access Kibana server through web browser, you might need to change `server.host` field in `$KIBANA_HOME/config/kibana.yml` to `0.0.0.0`. See [here](https://discuss.elastic.co/t/how-to-access-kibana-from-remote-machines/98487/10) for more information_
+* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/7.6/settings.html)_
 
 ## References
 
