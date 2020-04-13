@@ -4,13 +4,13 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 * Ubuntu 16.04 has `1.7.3`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.5.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.6.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7)
-* SLES (12 SP4)
+* SLES (12 SP4, 12 SP5)
 * Ubuntu (16.04, 18.04)
 
-The binary for Elasticsearch version 7.5.1 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 9 below is the only verification performed on the binary.
+The binary for Elasticsearch version 7.6.1 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 9 below is the only verification performed on the binary.
 
 _**General Notes**_
 
@@ -26,7 +26,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.5.1/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.6.1/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh   [Provide -t option for executing build with tests]
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y curl git gzip tar wget patch
   ```
 
-* SLES 12 SP4
+* SLES (12 SP4, 12 SP5)
 
   ```bash
   sudo zypper install -y curl git gzip tar wget patch
@@ -62,8 +62,8 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 3) Install AdoptOpenJDK
 
-Download and install OpenJDK 12 with HotSpot [here](https://adoptopenjdk.net/releases.html?variant=openjdk12&jvmVariant=hotspot#s390x_linux).  
-_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with AdoptOpenJDK 12 version (build 12.0.2+10)._
+Download and install OpenJDK 13 with HotSpot [here](https://adoptopenjdk.net/releases.html?variant=openjdk13&jvmVariant=hotspot#s390x_linux).  
+_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with AdoptOpenJDK 13 version (build 13.0.2+8)._
 
 ### 4) Set the environment variables
 
@@ -71,8 +71,8 @@ _**Note:** At the time of creation of these build instructions, Elasticsearch wa
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-export JAVA_HOME=/<Path to AdoptOpenJDK 12>/
-export JAVA12_HOME=/<Path to AdoptOpenJDK 12>/
+export JAVA_HOME=/<Path to AdoptOpenJDK 13>/
+export JAVA13_HOME=/<Path to AdoptOpenJDK 13>/
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
@@ -84,25 +84,13 @@ _**Note:** Ensure system locale is set up correctly for Elasticsearch to build w
 cd $SOURCE_ROOT
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v7.5.1
+git checkout v7.6.1
 ```
 
-Apply below patch to generate tar with s390x suffix. Create patch file `patch_gradle.diff`:
-
-```diff
---- a/distribution/archives/build.gradle
-+++ b/distribution/archives/build.gradle
-@@ -180,7 +180,7 @@ task buildLinuxTar(type: SymbolicLinkPreservingTar) {
-
- task buildOssLinuxTar(type: SymbolicLinkPreservingTar) {
-   configure(commonTarConfig)
--  archiveClassifier = 'linux-x86_64'
-+  archiveClassifier = 'linux-s390x'
-   with archiveFiles(modulesFiles(true, 'linux'), 'tar', 'linux', true, true)
- }
-```
+Apply gradle patch to generate tar with s390x suffix
 
 ```bash
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.6.1/patch/patch_gradle.diff
 patch ./distribution/archives/build.gradle patch_gradle.diff
 ```
 
@@ -127,6 +115,7 @@ _**Note:**_
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x, such as Machine Learning features._
 * _`Illegal reflective access` warnings in the logs are known issues. See https://github.com/elastic/elasticsearch/issues/40334._
 * _To execute tests using JDK 8 runtime, install JDK 8 and set `RUNTIME_JAVA_HOME` pointing to the Java home of a JDK 8 installation._  
+* Certain test cases such as `:server:test`,  `modules:lang-painless:test` and `:x-pack:plugin:core:test` may need to have JDK 11 runtime to pass
 * _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v7.5.1/TESTING.asciidoc)._
 
 ### 8) Install Elasticsearch
@@ -134,7 +123,7 @@ _**Note:**_
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/oss-linux-tar/build/distributions/elasticsearch-oss-7.5.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/oss-linux-tar/build/distributions/elasticsearch-oss-7.6.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
 sudo groupadd [username]
@@ -145,7 +134,7 @@ sudo chown [username]:[username] -R /usr/share/elasticsearch/
 
 ```bash
 > elasticsearch --version
-> Version: 7.5.1-SNAPSHOT, Build: oss/tar/3ae9ac9a93c95bd0cdc054951cf95d88e1e18d96/2020-01-03T16:03:06.782555Z, JVM: 12.0.2
+> Version: 7.6.1-SNAPSHOT, Build: oss/tar/aa751e09be0a5072e8570670309b1f12348f023b/2020-03-17T21:30:56.294375Z, JVM: 13.0.2
 ```
 
 Use `curl -X GET http://localhost:9200/` when running Elasticsearch. The output should be similar to this:
@@ -154,19 +143,20 @@ Use `curl -X GET http://localhost:9200/` when running Elasticsearch. The output 
 {
   "name" : "3f496f1ece3a",
   "cluster_name" : "elasticsearch",
-  "cluster_uuid" : "DmMvppcGQdiKJy-3lHwnDQ",
+  "cluster_uuid" : "KkUFdULeRlGftyRj78p_Vw",
   "version" : {
-    "number" : "7.5.1-SNAPSHOT",
+    "number" : "7.6.1-SNAPSHOT",
     "build_flavor" : "oss",
     "build_type" : "tar",
-    "build_hash" : "3ae9ac9a93c95bd0cdc054951cf95d88e1e18d96",
-    "build_date" : "2020-01-03T16:03:06.782555Z",
+    "build_hash" : "aa751e09be0a5072e8570670309b1f12348f023b",
+    "build_date" : "2020-03-17T21:30:56.294375Z",
     "build_snapshot" : true,
-    "lucene_version" : "8.3.0",
+    "lucene_version" : "8.4.0",
     "minimum_wire_compatibility_version" : "6.8.0",
     "minimum_index_compatibility_version" : "6.0.0-beta1"
   },
   "tagline" : "You Know, for Search"
+
 }
 ```
 
@@ -193,7 +183,7 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
   sudo easy_install pip
   ```
   
-* SLES 12 SP4
+* SLES (12 SP4, 12 SP5)
 
   ```bash
   sudo zypper install -y python-devel python-setuptools
