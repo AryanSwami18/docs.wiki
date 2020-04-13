@@ -3,8 +3,8 @@
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.5, 7.6, 7.7) have `4.05.0`
-*    RHEL 8.0 has `4.07.0`
-*    SLES 12 SP4  has `4.03.0`
+*    RHEL (8.0, 8.1) has `4.07.0`
+*    SLES (12 SP4, 12 SP5)  has `4.03.0` 
 *    SLES 15 SP1 has `4.05.0`
 *    Ubuntu 16.04 has `4.02.3`
 *    Ubuntu (18.04, 19.10) has `4.05.0`
