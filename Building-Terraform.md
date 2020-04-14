@@ -6,7 +6,7 @@ Below versions of Terraform are available in respective distributions at the tim
 
 The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.24 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*    RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
 
@@ -35,7 +35,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-*    RHEL (7.5, 7.6, 7.7)
+*    RHEL (7.6, 7.7, 7.8)
      ```bash
      sudo yum install -y git wget make zip which tar gcc
      ```
