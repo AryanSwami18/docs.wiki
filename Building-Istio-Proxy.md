@@ -1,6 +1,6 @@
 # Building Istio Proxy
 
-The instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.3.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.3.6 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)    
 * SLES (12 SP4, 15 SP1)
@@ -864,12 +864,12 @@ export SOURCE_ROOT=/<source_root>/
    
 
 ## Step 3: Building Istio-proxy	
-#### 3.1) Download source code of Istio Proxy version 1.3.4
+#### 3.1) Download source code of Istio Proxy version 1.3.6
 
    ```bash
     cd $SOURCE_ROOT
     git clone https://github.com/istio/proxy.git
-    cd proxy && git checkout 1.3.4
+    cd proxy && git checkout 1.3.6
    ```
 
 * Edit file `$SOURCE_ROOT/proxy/WORKSPACE`:
@@ -877,43 +877,45 @@ export SOURCE_ROOT=/<source_root>/
     _**Note:** Substitute for $SOURCE_ROOT in the below diff._  
 
     ```diff
-    --- WORKSPACE.oldfile   2019-06-24 10:31:23.458994198 +0000
-    +++ WORKSPACE.newfile   2019-06-26 12:48:33.088691442 +0000
-    @@ -31,23 +31,28 @@
-         name = "boringssl_crypto",
-         actual = "//external:ssl",
-     )
-    -
-    +local_repository(
-    +     name = "boringssl",
-    +     path = "$SOURCE_ROOT/boringssl",
-    +)
-    +bind(
-    +     name = "ssl",
-    +     actual = "@boringssl//:ssl",
-    +)
-     # When updating envoy sha manually please update the sha in istio.deps file also
-     #
-     # Determine SHA256 `wget https://github.com/envoyproxy/envoy/archive/COMMIT.tar.gz && sha256sum COMMIT.tar.gz`
-     # envoy commit date  05/16/2019
-     # bazel version: 0.25.0
-    -ENVOY_SHA = "4f5b5e101a081e05924990b1903d9d46553558d4"
-    +#ENVOY_SHA = "4f5b5e101a081e05924990b1903d9d46553558d4"
+--- a/WORKSPACE
++++ b/WORKSPACE
+@@ -32,22 +32,30 @@
+     actual = "//external:ssl",
+ )
+ 
++local_repository(
++     name = "boringssl",
++     path = "$SOURCE_ROOT/boringssl",
++)
++bind(
++     name = "ssl",
++     actual = "@boringssl//:ssl",
++)
++
++
+ # When updating envoy sha manually please update the sha in istio.deps file also
+ #
+ # Determine SHA256 `wget https://github.com/istio/envoy/archive/$COMMIT.tar.gz && sha256sum $COMMIT.tar.gz`
+ # envoy commit date: 11/21/2019
+ # bazel version: 0.28.1
+-ENVOY_SHA = "57d5df8e871f6451d9f24249c5fc8cdbbc3f45ae"
++#ENVOY_SHA = "57d5df8e871f6451d9f24249c5fc8cdbbc3f45ae"
+ 
+ ENVOY_SHA256 = "79c13ed6bde021915b2bb50f487f51354ca16296a03fc7142b78aef1395bd58b"
+ 
+ LOCAL_ENVOY_PROJECT = "/PATH/TO/ENVOY"
+ 
+-http_archive(
++local_repository(
+     name = "envoy",
+-    sha256 = ENVOY_SHA256,
+-    strip_prefix = "envoy-" + ENVOY_SHA,
+-    url = "https://github.com/istio/envoy/archive/" + ENVOY_SHA + ".tar.gz",
++    path = "$SOURCE_ROOT/envoy"
+ )
+ 
+ # TODO(silentdai) Use bazel args to select envoy between local or http
 
-     ENVOY_SHA256 = "59b1599b8847543d7614c5507a33f14f9de49c34ac112cf0d6e082392294eaff"
-
-     LOCAL_ENVOY_PROJECT = "/PATH/TO/ENVOY"
-
-    -http_archive(
-    +local_repository(
-         name = "envoy",
-    -    sha256 = ENVOY_SHA256,
-    -    strip_prefix = "envoy-" + ENVOY_SHA,
-    -    url = "https://github.com/istio/envoy/archive/" + ENVOY_SHA + ".tar.gz",
-    +    path = "$SOURCE_ROOT/envoy"
-     )
-
-     # TODO(silentdai) Use bazel args to select envoy between local or http
     ```
 * Comment `envoy_cc_test` in file `$SOURCE_ROOT/proxy/extensions/stats/BUILD` to address `non-trivial designated initializers not supported` warnings during compile process:
     ```diff
@@ -1106,7 +1108,7 @@ On `RHEL` systems, `zlib` might fail to build. If this happens then modify `SOUR
 
          test:
         -	export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS)
-        +	export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETaS) --test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
+        +	export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETaS) --test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk --test_env=HEAPCHECK=
 
          test_asan:
                 export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_ASAN) -- $(BAZEL_TARGETS) $(SANITIZER_EXCLUSIONS)
@@ -1132,9 +1134,7 @@ On `RHEL` systems, `zlib` might fail to build. If this happens then modify `SOUR
          test:
         -       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) 
         $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS)
-        +       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test --copt "- 
-        DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS) -- 
-        test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk
+        +       export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test --copt "- DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) $(BAZEL_CONFIG_DEV) $(BAZEL_TARGETS) -- test_env=ENVOY_IP_TEST_VERSIONS=v4only --host_javabase=@local_jdk//:jdk --test_env=HEAPCHECK=
 
         test_asan:
                 export PATH=$(PATH) CC=$(CC) CXX=$(CXX) && bazel $(BAZEL_STARTUP_ARGS) test $(BAZEL_BUILD_ARGS) 
@@ -1153,7 +1153,7 @@ On `RHEL` systems, `zlib` might fail to build. If this happens then modify `SOUR
     make test
     ```
 
-_**Note:** Test case ( `//test/integration:mixer_fault_test` ) is failing on both x86 and s390x ._
+_**Note:** Test case ( `//test/integration:mixer_fault_test` ) fails intermittently on both x86 and s390x ._
 
 ## References:
    https://github.com/istio/proxy 
