@@ -6,8 +6,8 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 18.04 has `3.6.10-1`
 * Ubuntu 19.10 has `3.7.8-4ubuntu2`
 
-The instructions provided below specify the steps to build RabbitMQ version 3.8.2 on Linux on IBM Z for the following distributions:
-*	RHEL (7.5, 7.6, 7.7)
+The instructions provided below specify the steps to build RabbitMQ version 3.8.3 on Linux on IBM Z for the following distributions:
+*	RHEL (7.5, 7.6, 7.7, 8.0)
 *	SLES (12 SP4, 15 SP1)  
 *	Ubuntu (16.04, 18.04, 19.10) 
 
@@ -24,7 +24,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
     
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.8.2/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.8.3/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh 
@@ -43,6 +43,23 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit xz xz-devel git wget tar make curl
   ```
 
+* Install make 4 or later (For RHEL 7)
+    ```bash
+    cd $SOURCE_ROOT
+    wget https://ftp.gnu.org/gnu/make/make-4.2.tar.gz
+    tar -xvf make-4.2.tar.gz
+    cd make-4.2
+    ./configure 
+    make && sudo make install
+    export PATH=/usr/local/bin/:$PATH
+    ```
+
+* RHEL (8.0)
+  ```
+  sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant xz xz-devel git wget tar make curl glibc-locale-source glibc-langpack-en python2 rsync
+  sudo alternatives --set python /usr/bin/python2
+  ```
+
 * SLES (12 SP4, 15 SP1)
   ```
   sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python-devel python-xml xz gzip gawk
@@ -54,16 +71,6 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo apt-get install -y locales ant  openssl wget tar xz-utils make python xsltproc rsync git zip sed
   ``` 
 
-* Install make 4 or later (For RHEL)
-    ```bash
-    cd $SOURCE_ROOT
-    wget https://ftp.gnu.org/gnu/make/make-4.2.tar.gz
-    tar -xvf make-4.2.tar.gz
-    cd make-4.2
-    ./configure 
-    make && sudo make install
-    export PATH=/usr/local/bin/:$PATH
-    ``` 
 * Install Erlang 
 	
   See this article for complete build/install instructions: [Building Erlang on Z](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang).
@@ -91,17 +98,17 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
   ```bash
   cd $SOURCE_ROOT
   git clone git://github.com/hexpm/hex.git
-  cd hex &&  git checkout v0.20.1
+  cd hex &&  git checkout v0.20.5
   mix install
   mix hex.info
   ```
 #### 1.6) Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.8.2/rabbitmq-server-3.8.2.tar.xz
-  tar -xf rabbitmq-server-3.8.2.tar.xz
-  cd rabbitmq-server-3.8.2
-  sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.20.1/hex-0.20.1/ebin/
+  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.8.3/rabbitmq-server-3.8.3.tar.xz
+  tar -xf rabbitmq-server-3.8.3.tar.xz
+  cd rabbitmq-server-3.8.3
+  sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.20.5/hex-0.20.5/ebin/
   make 
   sudo env PATH=$PATH make install   # For RHEL and SLES
   sudo make install                  # For Ubuntu only
@@ -111,7 +118,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
 #### 2.1) Running RabbitMQ from source(Optional)
   ```bash
-  cd ~/rabbitmq-server-3.8.2
+  cd $SOURCE_ROOT/rabbitmq-server-3.8.3
   sudo env PATH=$PATH make run-broker
   ```
 
@@ -125,7 +132,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-3.8.2
+    cd $SOURCE_ROOT/rabbitmq-server-3.8.3
     sudo ln -s $PWD/plugins deps/rabbit/plugins
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server 
