@@ -2,12 +2,12 @@
 
 Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.5, 7.6, 7.7) has `3.6.2`
+* RHEL (7.6, 7.7, 7.8) has `3.6.2`
 * Ubuntu 16.04 has `3.8.5`
 * Ubuntu 18.04 has `5.4.0`
 
 The instructions provided below specify the steps to build Puppet 6.13.0 on Linux on IBM Z for the following distributions
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 * Ubuntu (16.04, 18.04)
 
 Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `6.13.0`, includes Puppet Server version `6.9.0` and `puppet-agent` version `6.13.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
@@ -37,7 +37,7 @@ If the build completes successfully for server installation, continue to STEP 2.
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-  * RHEL (7.5, 7.6, 7.7)
+  * RHEL (7.6, 7.7, 7.8)
 	```bash
 	sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname zip ant
 	```
@@ -55,7 +55,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 #### 2.2) Download and install Ruby
-  * RHEL (7.5, 7.6, 7.7) and Ubuntu 16.04
+  * RHEL (7.6, 7.7, 7.8) and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.0.tar.gz
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 2.3) Install `bundler`
 
- * RHEL (7.5, 7.6, 7.7), Ubuntu 16.04
+ * RHEL (7.6, 7.7, 7.8), Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install bundler rake-compiler
@@ -207,7 +207,7 @@ rake spec  # to run the jruby test suite
 ## Step 3: Install Puppet Agent
 #### 3.1) Install the following dependencies
 
-  * RHEL (7.5, 7.6, 7.7)
+  * RHEL (7.6, 7.7, 7.8)
     ```bash
     sudo yum install -y gcc-c++ tar openssl openssl-devel make wget glibc-common hostname
 	```
@@ -225,7 +225,7 @@ rake spec  # to run the jruby test suite
 	```
 
 #### 3.2) Download and install Ruby
-  * RHEL (7.5, 7.6, 7.7) and Ubuntu 16.04
+  * RHEL (7.6, 7.7, 7.8) and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.0.tar.gz
@@ -235,7 +235,7 @@ rake spec  # to run the jruby test suite
     ```
 
 #### 3.3) Install bundler
- * RHEL (7.5, 7.6, 7.7) and Ubuntu (16.04)
+ * RHEL (7.6, 7.7, 7.8) and Ubuntu (16.04)
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install bundler rake-compiler
@@ -248,7 +248,7 @@ rake spec  # to run the jruby test suite
     ```
 
 #### 3.4) Install Puppet
-* RHEL (7.5, 7.6, 7.7) and Ubuntu 16.04
+* RHEL (7.6, 7.7, 7.8) and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install facter -v 2.5.7
