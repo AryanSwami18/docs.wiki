@@ -5,11 +5,11 @@ Below versions of etcd are available in respective distributions at the time of 
 *    Ubuntu 16.04 has `2.2.5`
 *    Ubuntu 18.04 has `3.2.17`
 *    Ubuntu 19.10 has `3.2.26`
-*    RHEL (7.5, 7.6, 7.7) have `3.2.26`
+*    RHEL (7.6, 7.7, 7.8) have `3.2.26`
 
 The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.6 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 19.10)
 
@@ -40,7 +40,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     export SOURCE_ROOT=/<source_root>/    
     ```
 
-    * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+    * RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
     ```
     sudo yum install curl git wget tar gcc which 
     ```
