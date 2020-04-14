@@ -1,13 +1,13 @@
 # Building Jenkins
 
-Latest Ubuntu(16.04, 18.04, 19.10) builds are available [here](http://pkg.jenkins.io/debian-stable).
+Latest builds for Ubuntu and RHEL are available [here](http://pkg.jenkins.io/).
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 
 	* With IBM SDK 
 		* For RHEL 7.x, 8.1
@@ -32,7 +32,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		sudo yum install -y tar wget curl fontconfig
 		```
 
-		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
 	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
 		```
@@ -59,7 +59,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		sudo zypper install -y curl tar wget dejavu-fonts awk fontconfig gzip
 		```
-		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
 	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
 
@@ -91,7 +91,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		sudo apt-get update
 		sudo apt-get install -y tar wget libfontconfig1
 		```
-		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux).
+		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
 	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
 
