@@ -1,6 +1,6 @@
 # Integrating Istio with Kubernetes
 
-The instructions provided below specify the steps to integrate Istio(v1.3.4) with Kubernetes on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to integrate Istio(v1.3.6) with Kubernetes on Linux on IBM Z for following distributions:
 
 *    RHEL (7.5, 7.6, 7.7, 8.0)
 *    SLES (12 SP4, 15 SP1)
@@ -17,7 +17,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 
 ```
 export GOPATH=/<Directory mapped as per $GOPATH from Istio build steps>/
-export PATH=$PATH:$GOPATH/bin
+export PATH=$GOPATH/bin:$PATH
 ```
 #### 1.2) Build Grafana image
 
@@ -338,7 +338,7 @@ export PATH=$PATH:$GOPATH/bin
 ### 2. Kubernetes local cluster setup with Istio
 
 #### 2.1) Setup local kubernetes cluster
-* You must have Kubernetes 1.13 or newer version. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG.md). At the time of creation of these build instructions Istio was verified using Kubeadm v1.15.
+* You must have Kubernetes 1.13 or newer version. You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG.md). At the time of creation of these build instructions Istio was verified using Kubeadm v1.16.
 * Start kubernetes cluster using `sudo kubeadm init --pod-network-cidr=10.244.0.0/16`
 
 #### 2.2) Istio integration with Kubernetes
@@ -382,4 +382,4 @@ export PATH=$PATH:$GOPATH/bin
 The demos of the simple usage of Istio with Kubernetes can be found at
 * [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress/)
 
-Istio Ingress demo has been verified on s390x with Kubernetes v1.15 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.
+Istio Ingress demo has been verified on s390x with Kubernetes v1.16 version at the time of creation of these instructions. Make sure that all images used in the demo are s390x compatible.
