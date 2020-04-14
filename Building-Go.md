@@ -1,14 +1,14 @@
 # Building Go  
 
 Below versions of Go are available in respective distributions at the time of creation of these build instructions:   
-* RHEL (7.5, 7.6, 7.7) have `1.9.4`
+* RHEL (7.5, 7.6, 7.7, 7.8) have `1.9.4`
 * RHEL 8.0 has `1.13.4`
 * RHEL 8.1 has `1.12.12`
 * Ubuntu (16.04, 18.04) have `1.10.4`
 * Ubuntu 19.10 has `1.13.1`
 
 Go can be installed on Linux on IBM Z in any of following distributions:
-*    RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*    RHEL (7.5, 7.6, 7.7, 7.8, 8.0, 8.1)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
  
