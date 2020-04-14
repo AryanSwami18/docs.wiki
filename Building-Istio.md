@@ -1,6 +1,6 @@
 # Building Istio
 
-The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.3.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.3.6 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)  
 * SLES (12 SP4, 15 SP1)
@@ -17,7 +17,7 @@ If you want to build Istio using manual steps, go to step 2.
 Use the following commands to build Istio using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Istio). Please make sure you have wget and Docker installed.
     
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Istio/1.3.4/build_istio.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Istio/1.3.6/build_istio.sh
 
 # Build Istio
 bash build_istio.sh  
@@ -30,7 +30,7 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* Istio Proxy - v1.3.4 (RHEL, SLES, Ubuntu)      
+* Istio Proxy - v1.3.6 (RHEL, SLES, Ubuntu)
   Instructions for building Istio Proxy are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) 
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
@@ -86,7 +86,7 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   mkdir -p $GOPATH/src/istio.io && cd $GOPATH/src/istio.io
   git clone https://github.com/istio/istio.git
   cd istio
-  git checkout 1.3.4
+  git checkout 1.3.6
   ```
 
 #### 3.2)  Edit `$GOPATH/src/istio.io/istio/bin/init.sh` file to refer to local Envoy binaries:
