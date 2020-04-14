@@ -4,7 +4,7 @@
 
 The instructions provided below specify the steps to run SonarQube 8.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -36,7 +36,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```  
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 
     With OpenJDK:
 	```
