@@ -3,6 +3,7 @@
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL 8.0 has `1.14.1`
+*    RHEL 8.1 has `1.14.1`
 *    Ubuntu 16.04 has `1.10.3`
 *    Ubuntu 18.04 has `1.14.0`
 *    Ubuntu 19.10 has `1.16.1`
@@ -10,8 +11,8 @@ Below versions of NGINX are available in respective distributions at the time of
 
 The instructions provided below specify the steps to build NGINX version 1.16.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15 SP1)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_   
@@ -37,13 +38,13 @@ _**General Notes:**_
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2)  Install dependencies
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 
     ```source-shell
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel diffutils
     ```
 
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 
     ```source-shell
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel
