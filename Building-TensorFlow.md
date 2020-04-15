@@ -37,6 +37,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  ```shell
   sudo apt-get update  
   sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven python3-pip python3-virtualenv python3-numpy swig python3-dev libcurl3-dev python3-mock python3-scipy bzip2 python3-sklearn libhdf5-dev patch git patch libssl-dev
+  sudo pip3 install cython
   sudo pip3 install numpy==1.16.2 future wheel backports.weakref portpicker futures==2.2.0 enum34 keras_preprocessing keras_applications h5py tensorflow_estimator
   
  ```
@@ -53,13 +54,14 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  ```shell
   sudo apt-get update  
   sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-11-jdk python3-pip python3-virtualenv python3-numpy swig python3-dev libcurl3-dev python3-mock python3-scipy bzip2 python3-sklearn libhdf5-dev patch git libssl-dev
+  sudo pip3 install cython
   sudo pip3 install numpy==1.16.2 future wheel backports.weakref portpicker futures enum34 keras_preprocessing keras_applications h5py tensorflow_estimator
   
  ```
  
   * Ensure `/usr/bin/python` points to Python 3 to build TensorFlow in a Python 3 only environment using below command  
  ```shell  
-   sudo ln -s /usr/bin/python3 /usr/bin/python   
+   sudo ln -sf /usr/bin/python3 /usr/bin/python   
  ```  
   
  
