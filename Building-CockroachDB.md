@@ -1,6 +1,6 @@
 # Building CockroachDB
 
-The DRAFT instructions provided below specify the steps to build CockroachDB version 19.2.5 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build CockroachDB version 19.2.5 on Linux on IBM Z for the following distributions:
 *   Ubuntu 18.04
 
 _**General Notes:**_
