@@ -1,6 +1,6 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build CockroachDB version 19.2.5 on Linux on IBM Z for the following distributions:
+The DRAFT instructions provided below specify the steps to build CockroachDB version 19.2.5 on Linux on IBM Z for the following distributions:
 *   Ubuntu 18.04
 
 _**General Notes:**_
@@ -15,7 +15,7 @@ export SOURCE_ROOT=/<source_root>/
 ```
 
 ```bash
-sudo apt-get update && sudo apt-get -y install g++ cmake wget libncurses5-dev bison xz-utils patch
+sudo apt-get update && sudo apt-get -y install g++ automake cmake wget libncurses5-dev bison xz-utils patch
 ```
 
 #### Step 2: Install Go 1.12.17
@@ -83,7 +83,7 @@ sudo apt-get update && sudo apt-get -y install g++ cmake wget libncurses5-dev bi
           `github.com/cockroachdb/cockroach/pkg/storage/bulk`   
           `github.com/cockroachdb/cockroach/pkg/ccl/logictestccl`  
 
-       _2. Below are known failures on x86 and s390x with an error: `Failed to get version tag from git. Are you running in the cockroach repo directory? err=exit status 128, out=fatal: not a git repository`_  
+      _2. Below are known failures on x86 and s390x with an error: `Failed to get version tag from git. Are you running in the cockroach repo directory? err=exit status 128, out=fatal: not a git repository`_
 
          `github.com/cockroachdb/cockroach/pkg/cmd/github-post`  
          `github.com/cockroachdb/cockroach/pkg/cmd/roachtest`  
