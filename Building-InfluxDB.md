@@ -79,14 +79,13 @@ export SOURCE_ROOT=/<source_root>/
 
     The binaries can be found under `$(go env GOPATH)/bin`.
 
-*   Run test cases (Optional)
+#### Step 4: Test (optional)
+```bash
+cd $SOURCE_ROOT/influxdb
+go test -v ./...
+```
 
-    ```bash
-    cd $SOURCE_ROOT/influxdb
-    go test -v ./...
-    ```
-
-    _**Note**: There are some test failures and they are currently being investigated._
+_**Note**: There are some test failures and they are currently being investigated._
 
 #### References:
 https://github.com/influxdata/influxdb/blob/1.7/CONTRIBUTING.md#build-and-test
