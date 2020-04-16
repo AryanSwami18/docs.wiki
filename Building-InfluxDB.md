@@ -21,7 +21,7 @@ _**General Notes:**_
 
 If you want to build InfluxDB using manual steps, go to Step 2.
 
-Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
+Use the following commands to build InfluxDB using the build script. Please make sure you have `wget` installed.
 
 ```bash
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/1.7.10/build_influxdb.sh
