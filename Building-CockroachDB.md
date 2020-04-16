@@ -7,18 +7,33 @@ _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Building and Installing CockroachDB
+### Step 1: Building and Installing CockroachDB
 
-#### Step 1: Install the Dependencies
+#### 1.1) Build using script
+
+If you want to build CockroachDB using manual steps, go to STEP 1.2.
+
+Use the following commands to build CockroachDB using the build script. Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/19.2.5/build_crdb.sh
+
+# Build CockroachDB
+bash build_crdb.sh    [Provide -t option for executing build with tests]
+```
+
+If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install the Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
 
 ```bash
-sudo apt-get update && sudo apt-get -y install g++ automake cmake wget libncurses5-dev bison xz-utils patch
+sudo apt-get update && sudo apt-get -y install g++ autoconf automake cmake wget libncurses5-dev bison xz-utils patch
 ```
 
-#### Step 2: Install Go 1.12.17
+#### 1.3) Install Go 1.12.17
    ```bash
    cd $SOURCE_ROOT
    wget https://storage.googleapis.com/golang/go1.12.17.linux-s390x.tar.gz
@@ -26,7 +41,7 @@ sudo apt-get update && sudo apt-get -y install g++ automake cmake wget libncurse
    export PATH=/usr/local/go/bin:$PATH
    ```
 
-#### Step 3: Build and install CockroachDB
+#### 1.4) Build and install CockroachDB
 
 *   Download source code  
     ```bash
@@ -58,35 +73,57 @@ sudo apt-get update && sudo apt-get -y install g++ automake cmake wget libncurse
     patch --ignore-whitespace src/github.com/cockroachdb/cockroach/vendor/github.com/ianlancetaylor/cgosymbolizer/config.h < patch_config.diff
     ```  
 
-* Build
+* Build and install
   ```bash
   cd $SOURCE_ROOT/cockroach-v19.2.5
   make build
   sudo env GOPATH=$GOPATH PATH=$PATH make install
   ```
 
-*  Run test cases (Optional)
+### Step 2: Testing (Optional)
 
    ```bash
    cd $GOPATH/cockroach-v19.2.5
    make test
    ```
+_**Note:**_
 
-    _**Note:**_       
-      _1. There are some test failures observed which are mentioned below and they are currently being investigated._  
+   _1. There are some test failures observed which are mentioned below and they are currently being investigated._
+   ```
+   github.com/cockroachdb/cockroach/pkg/col/colserde
+   github.com/cockroachdb/cockroach/pkg/server
+   github.com/cockroachdb/cockroach/pkg/sql/colexec
+   github.com/cockroachdb/cockroach/pkg/sql/logictest
+   github.com/cockroachdb/cockroach/pkg/sql/opt/memo
+   github.com/cockroachdb/cockroach/pkg/storage/bulk
+   github.com/cockroachdb/cockroach/pkg/ccl/logictestccl
+   ```
+   _2. Below are known failures on x86 and s390x with an error: `Failed to get version tag from git. Are you running in the cockroach repo directory? err=exit status 128, out=fatal: not a git repository`_
+   ```
+   github.com/cockroachdb/cockroach/pkg/cmd/github-post
+   github.com/cockroachdb/cockroach/pkg/cmd/roachtest
+   ```
 
-          `github.com/cockroachdb/cockroach/pkg/col/colserde`  
-          `github.com/cockroachdb/cockroach/pkg/server`   
-          `github.com/cockroachdb/cockroach/pkg/sql/colexec`  
-          `github.com/cockroachdb/cockroach/pkg/sql/logictest`         
-          `github.com/cockroachdb/cockroach/pkg/sql/opt/memo`      
-          `github.com/cockroachdb/cockroach/pkg/storage/bulk`   
-          `github.com/cockroachdb/cockroach/pkg/ccl/logictestccl`  
 
-      _2. Below are known failures on x86 and s390x with an error: `Failed to get version tag from git. Are you running in the cockroach repo directory? err=exit status 128, out=fatal: not a git repository`_
+### Step 3: Verify
+```bash
+cockroach version
+```
 
-         `github.com/cockroachdb/cockroach/pkg/cmd/github-post`  
-         `github.com/cockroachdb/cockroach/pkg/cmd/roachtest`  
+_Output should look like:_
+
+```bash
+Build Tag:    v19.2.5
+Build Time:   2020/04/14 08:58:06
+Distribution: CCL
+Platform:     linux s390x (s390x-linux-gnu)
+Go Version:   go1.12.17
+C Compiler:   gcc 7.5.0
+Build SHA-1:  4f36d0c62435596ca103454e113ebe8e55f005de
+Build Type:   development
+```
+
+Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-cluster.html) link to start a local cluster and CockroachDB SQL.
 
 #### References:
 https://www.cockroachlabs.com/docs  
