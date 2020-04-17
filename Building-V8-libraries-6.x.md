@@ -19,7 +19,7 @@ _**General Notes:**_
   * Ubuntu (16.04)
     ```shell
     sudo apt-get update
-    sudo apt-get install git subversion make tar wget gcc g++ python
+    sudo apt-get install -y git subversion make tar wget gcc g++ python python3
     ```    
 
 #### 1.2) Create a temporary installation directory
@@ -35,8 +35,60 @@ _**General Notes:**_
   git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
   export PATH=$(pwd)/depot_tools:$PATH
   export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
-  ``` 
+  ```
 
+#### 1.4) Create and apply patch for `depot_tools/fetch.py`
+
+  ```shell
+  cd /<source_root>/
+  ```
+  ``` diff
+diff --git a/fetch.py b/fetch.py
+index 285015e..9929d5e 100755
+--- a/fetch.py
++++ b/fetch.py
+@@ -255,6 +255,19 @@ def handle_args(argv):
+       props)
+
+
++def to_str(bytes_or_str):
++  """ convert bytes_or_str to str so that it can be
++  used by json.load which expects str"""
++  if sys.version_info[:3] < (3,0):
++    val = bytes_or_str
++  else:
++    if isinstance(bytes_or_str, bytes):
++      val = bytes_or_str.decode('utf-8')
++    else:
++      val = bytes_or_str
++  return val
++
++
+ def run_config_fetch(config, props, aliased=False):
+   """Invoke a config's fetch method with the passed-through args
+   and return its json output as a python object."""
+@@ -267,14 +280,14 @@ def run_config_fetch(config, props, aliased=False):
+   cmd = [sys.executable, config_path + '.py', 'fetch'] + props
+   result = subprocess.Popen(cmd, stdout=subprocess.PIPE).communicate()[0]
+
+-  spec = json.loads(result)
++  spec = json.loads(to_str(result))
+   if 'alias' in spec:
+     assert not aliased
+     return run_config_fetch(
+         spec['alias']['config'], spec['alias']['props'] + props, aliased=True)
+   cmd = [sys.executable, config_path + '.py', 'root']
+   result = subprocess.Popen(cmd, stdout=subprocess.PIPE).communicate()[0]
+-  root = json.loads(result)
++  root = json.loads(to_str(result))
+   return spec, root
+
+
+
+  ```
+  ``` shell
+  patch -p1 < patch -d depot_tools
+  ```
 ## Step 2: Building and Installing V8
 
 #### 2.1) Obtain the V8 source code
@@ -89,8 +141,8 @@ _**Note:**_ If the above step ends prompts you to run 'python gypfiles/gyp_v8', 
 
   Change the file permissions of the following files to 644
 
-  *  /usr/include/libplatform/libplatform.h
-  *  /usr/include/v8*h
+  *  `sudo chmod 644 /usr/include/libplatform/libplatform.h`
+  *  `sudo chmod 644 /usr/include/v8*h`
 
 #### 2.7) Install the V8 libraries into `/usr/local/lib/` for Ubuntu (16.04)
 
