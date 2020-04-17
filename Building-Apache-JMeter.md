@@ -43,12 +43,12 @@ To run the jmeter, extract binary tar to `/<source_root>/` and apply patch given
  
   ```diff
   
-@@ -175,7 +175,7 @@ esac
+@@ -182,7 +182,7 @@
  # Finally, some tracing to help in case things go astray:
  # You may want to add those settings:
  # -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem
 -: "${GC_ALGO:="-XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:G1ReservePercent=20"}"
-+# : "${GC_ALGO:="-XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:G1ReservePercent=20"}"
++#: "${GC_ALGO:="-XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:G1ReservePercent=20"}"
 
 
  # Always dump on OOM (does not cost anything unless triggered)
