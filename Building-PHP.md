@@ -262,9 +262,9 @@ git checkout tags/php-7.3.10
 
     ```bash
     cd /<source_root>
-    wget http://download.icu-project.org/files/icu4c/55.1/icu4c-55_1-src.tgz
-    tar zxf icu4c-55_1-src.tgz
-    cd icu/source
+    wget https://github.com/unicode-org/icu/archive/release-55-1.tar.gz
+    tar zxf release-55-1.tar.gz
+    cd icu-release-55-1/icu4c/source
     test -f /usr/include/xlocale.h || sudo ln -sf /usr/include/locale.h /usr/include/xlocale.h
     ./configure --prefix=/usr/local && make
     sudo make install
