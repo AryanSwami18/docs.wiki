@@ -874,9 +874,9 @@ export SOURCE_ROOT=/<source_root>/
 
 * Edit file `$SOURCE_ROOT/proxy/WORKSPACE`:
 
-    _**Note:** Substitute for $SOURCE_ROOT in the below diff._  
+   _**Note:** Substitute for $SOURCE_ROOT in the below diff._  
 
-    ```diff
+ ```diff
 --- a/WORKSPACE
 +++ b/WORKSPACE
 @@ -32,22 +32,30 @@
@@ -916,8 +916,9 @@ export SOURCE_ROOT=/<source_root>/
  
  # TODO(silentdai) Use bazel args to select envoy between local or http
 
-    ```
+   ```
 * Comment `envoy_cc_test` in file `$SOURCE_ROOT/proxy/extensions/stats/BUILD` to address `non-trivial designated initializers not supported` warnings during compile process:
+    
     ```diff
     --- a/extensions/stats/BUILD
     +++ b/extensions/stats/BUILD
