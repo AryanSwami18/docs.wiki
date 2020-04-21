@@ -1,6 +1,6 @@
 # Building Grafana
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 6.7.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 6.7.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
@@ -20,7 +20,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.1/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.2/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -86,7 +86,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v6.7.1
+git checkout v6.7.2
 make deps-go
 make build-go
 ```
@@ -106,7 +106,7 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
   ```bash
   cd $GOPATH/src/github.com/grafana/grafana
-  wget -O ArrowDataFrame.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.1/patch/ArrowDataFrame.test.ts.patch
+  wget -O ArrowDataFrame.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.2/patch/ArrowDataFrame.test.ts.patch
   patch --ignore-whitespace packages/grafana-data/src/dataframe/ArrowDataFrame.test.ts < ArrowDataFrame.test.ts.patch
   
   ```
