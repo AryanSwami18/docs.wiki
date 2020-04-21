@@ -38,7 +38,7 @@ Apache Jmeter binaries are available and can be downloaded from [here](https://a
    ```  
 
 #### 3. Apply required patch  
-To run the jmeter, extract binary tar to `/<source_root>/` and apply patch given below.   
+To run the jmeter, extract binary tar to `/<source_root>/` and comment out G1GC algorithm as it is unimplemented in OpenJDK zero variant
  * Edit `/<source_root>/<apache-jmeter-directory>/bin/jmeter`
  
   ```diff
