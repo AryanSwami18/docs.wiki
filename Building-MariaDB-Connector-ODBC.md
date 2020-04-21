@@ -4,9 +4,9 @@ Below versions of MariaDB Connector/ODBC are available in respective distributio
 * SLES 15 SP1 has `3.0.2`
 * RHEL (8.0, 8.1)  has `3.0.7`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.6 on Linux on IBM Z for following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-* SLES (12 SP4, 15 SP1)
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.7 on Linux on IBM Z for following distributions:
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_      
@@ -23,7 +23,7 @@ If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.6/build_mariadb_connector_odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.7/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
 bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
@@ -32,12 +32,12 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ### Step 2: Install dependencies
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
    ```
    sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc openssl-devel openssl tar curl libcurl-devel krb5-devel make patch
    ```
 
-*  SLES (12 SP4, 15 SP1)
+*  SLES (12 SP4, 12 SP5, 15 SP1)
    ```
    sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel pcre-devel patch
    ```
@@ -55,13 +55,13 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
-   git checkout 3.1.6
+   git checkout 3.1.7
    git submodule init
    git submodule update
    ```
 * Apply patches needed for build
    ```shell
-    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.6/patch"
+    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.7/patch"
     curl -SL -o ma_connection.c.patch $PATCH_URL/ma_connection.c.patch
     curl -SL -o mariadb_stmt.c.patch $PATCH_URL/mariadb_stmt.c.patch
     curl -SL -o basic.c.patch $PATCH_URL/basic.c.patch
@@ -182,7 +182,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    cd $SOURCE_ROOT/mariadb-connector-odbc/test
    ctest
    ```
-_**Note**: `odbc_connstring` is expected to fail for RHEL (7.5, 7.6, 7.7), Ubuntu 16.04. This failure is not specific to IBM Z and can be ignored._  
+_**Note**: `odbc_connstring` is expected to fail for RHEL (7.6, 7.7, 7.8), Ubuntu 16.04. This failure is not specific to IBM Z and can be ignored._  
 _**Note**: `odbc_prepare` may fail based on your --secure-file-priv option in your MariaDB configuration._
 
 ## References:
