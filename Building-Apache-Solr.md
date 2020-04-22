@@ -5,7 +5,7 @@
 
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
-Apache Solr binaries are available and can be downloaded from [here](http://apachemirror.wuchna.com/lucene/solr/8.5.0/solr-8.5.0.tgz). To use these binaries, different Java flavors can be installed on mentioned distributions.
+Apache Solr binaries are available and can be downloaded from [here](https://lucene.apache.org/solr/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 #### Step 1: Install Dependencies
 ```
