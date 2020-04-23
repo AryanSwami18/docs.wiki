@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.5.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.6.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7)
-* SLES (12 SP4)
+* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.5.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.6.1/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -59,7 +59,14 @@ export SOURCE_ROOT=/<source_root>/
     rm get-pip.py
     ```
 
-* SLES (12 SP4)
+* RHEL (8.0, 8.1)
+
+  ```bash
+  sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel python2
+  sudo alternatives --set python /usr/bin/python2
+  ```
+
+* SLES (12 SP4, 12 SP5)
 
   ```bash
   sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl patch systemd-devel
@@ -80,13 +87,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo python -m pip install --upgrade six
   ```
 
-* Install GO v1.12.9
+* Install GO v1.13.8
 
   ```bash
   cd $SOURCE_ROOT/
-  wget https://storage.googleapis.com/golang/go1.12.9.linux-s390x.tar.gz
-  chmod ugo+r go1.12.9.linux-s390x.tar.gz
-  sudo tar -C /usr/local -xzf go1.12.9.linux-s390x.tar.gz
+  wget https://dl.google.com/go/go1.13.8.linux-s390x.tar.gz
+  chmod ugo+r go1.13.8.linux-s390x.tar.gz
+  sudo tar -C /usr/local -xzf go1.13.8.linux-s390x.tar.gz
   export PATH=$PATH:/usr/local/go/bin
   sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
   go version
@@ -111,7 +118,7 @@ touch test && ls -la test && rm test
 If `group` or `others` have write access to this test file, then we have to change the default permissions using ACL.
 
 ```bash
-setfacl -dm u::rwx,g::r,o::r $GOPATH
+sudo setfacl -dm u::rwx,g::r,o::r $GOPATH
 cd $GOPATH
 touch test && ls -la test && rm test
 ```
@@ -133,7 +140,7 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v7.5.1
+git checkout v7.6.1
 ```
 
 ## Step 4: Compile, test and generate configuration files for Beats
@@ -298,53 +305,7 @@ Currently there are 7 Beats for linux: filebeat, packetbeat, metricbeat, libbeat
   }
   ```
 
-### Step 4.2: Modify below files to fix incorrect hash error with auditbeat service
-
-* Create a patch file `patch_xxhash_safe.go.diff` with the following contents:
-
-  ```diff
-  diff --git a/vendor/github.com/OneOfOne/xxhash/xxhash_safe.go b/vendor/github.com/OneOfOne/xxhash/xxhash_safe.go
-  index 81b63cd..e92ec29 100644
-  --- a/vendor/github.com/OneOfOne/xxhash/xxhash_safe.go
-  +++ b/vendor/github.com/OneOfOne/xxhash/xxhash_safe.go
-  @@ -1,4 +1,4 @@
-  -// +build appengine safe ppc64le ppc64be mipsle mips
-  +// +build appengine safe ppc64le ppc64be mipsle mips s390x
-  
-   package xxhash
-  
-  ```
-  
-  Apply patch using below command:
-  
-  ```bash
-  patch --ignore-whitespace vendor/github.com/OneOfOne/xxhash/xxhash_safe.go < patch_xxhash_safe.go.diff
-  ```
-
-* Create a patch file `patch_xxhash_unsafe.go.diff` with the following contents:
-
-  ```diff
-  diff --git a/vendor/github.com/OneOfOne/xxhash/xxhash_unsafe.go b/vendor/github.com/OneOfOne/xxhash/xxhash_unsafe.go
-  index 42d2d35..10f2e84 100644
-  --- a/vendor/github.com/OneOfOne/xxhash/xxhash_unsafe.go
-  +++ b/vendor/github.com/OneOfOne/xxhash/xxhash_unsafe.go
-  @@ -4,6 +4,7 @@
-   // +build !mipsle
-   // +build !ppc64be
-   // +build !mips
-  +// +build !s390x
-  
-   package xxhash
-  
-  ```
-
-  Apply patch using below command:
-
-  ```bash
-  patch --ignore-whitespace vendor/github.com/OneOfOne/xxhash/xxhash_unsafe.go < patch_xxhash_unsafe.go.diff
-  ```
-
-### Step 4.3: To compile, test and generate configuration files for a particular Beat use the commands as shown below.
+### Step 4.2: To compile, test and generate configuration files for a particular Beat use the commands as shown below.
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/<beat_name>
@@ -399,7 +360,7 @@ Although primarly seen on RHEL systems, executing a beat or generating unittests
 * Certain test cases fail occasionally:
   * `test_system.Test.test_process`
 
-### Step 4.4: Revert to system python and check if yum is working (RHEL (7.5, 7.6, 7.7))
+### Step 4.3: Revert to system python and check if yum is working (RHEL (7.6, 7.7))
 
 ```bash
 sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
@@ -440,5 +401,5 @@ or disable strict permission and ownership check from commandline
 
 ## Reference:
 
-<https://github.com/elastic/beats/blob/v7.5.1/CONTRIBUTING.md>  
-<https://www.elastic.co/guide/en/beats/auditbeat/7.5/running-on-docker.html>  
+<https://github.com/elastic/beats/blob/v7.6.1/CONTRIBUTING.md>  
+<https://www.elastic.co/guide/en/beats/auditbeat/7.6/running-on-docker.html>  
