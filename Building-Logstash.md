@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Logstash 7.6.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 * SLES (12 SP4, 12 SP5)
 * Ubuntu (16.04, 18.04)
 
@@ -32,7 +32,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 
   With OpenJDK 8:
 
