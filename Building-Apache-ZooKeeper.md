@@ -16,7 +16,7 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](https:
 
 ## 1. Install Java
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 
   ```bash
   sudo yum install -y java-11-openjdk
