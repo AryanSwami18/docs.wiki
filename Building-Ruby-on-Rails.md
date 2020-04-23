@@ -6,8 +6,8 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 18.04 has `4.2.10-0`
   * Ubuntu 19.10 has `5.2.2`
 
-The instructions provided below specify the steps to build Rails version 6.0.2.1 on Linux on IBM Z for following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+The instructions provided below specify the steps to build Rails version 6.0.2.2 on Linux on IBM Z for following distributions:
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)  
 
@@ -25,31 +25,26 @@ _**Note:** For Ubuntu 16.04, install the following packages before building Ruby
 
   * RHEL (7.5, 7.6, 7.7) , SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu 16.04
   ```sh		
-          export GEM_HOME=/home/<USER>/.gem/ruby
-          export PATH=/home/<USER>/.gem/ruby/bin:$PATH
+          export GEM_HOME=~/.gem/ruby
+          export PATH=~/.gem/ruby/bin:$PATH
   ```
 
   * RHEL (8.0 , 8.1)
   ```sh
-          export PATH=/home/<USER>/bin:$PATH
+          export PATH=~/bin:$PATH
   ```
-_**Note:** Where `<USER>` is the standard user you are installing under._
 
 ## Step 2: Installing Ruby on Rails
 #### 2.1) Add build dependencies
 
-   * RHEL (7.5, 7.6, 7.7)
+   * RHEL (7.6, 7.7, 7.8)
 
           sudo yum install -y patch make gcc
-
-   * RHEL (8.0)
-
-           sudo yum install -y system-rpm-config zlib-devel.s390x zlib.s390x ruby-devel.s390x patch make gcc
     
-   * RHEL (8.0)
+   * RHEL (8.0, 8.1)
            
            sudo yum groupinstall -y 'Development Tools'
-           sudo yum install -y system-rpm-config zlib-devel.s390x zlib.s390x ruby-devel.s390x patch make gcc
+           sudo yum install -y redhat-rpm-config zlib-devel.s390x zlib.s390x ruby-devel.s390x patch make gcc
            
    * SLES (12 SP4, 12 SP5, 15 SP1)
 
@@ -68,20 +63,13 @@ _**Note:** Where `<USER>` is the standard user you are installing under._
 
 #### 2.2) Install Ruby on Rails via gem
 
-   * RHEL (7.5, 7.6, 7.7, 8.0, 8.1) and SLES (12 SP4, 12 SP5, 15 SP1)
-
-          gem install rails -v 6.0.2.1
-
-   * Ubuntu (16.04, 18.04, 19.10)
-  ```sh		
-       sudo gem install rails -v 6.0.2.1
-  ```
+          sudo gem install rails -v 6.0.2.2
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-          Rails 6.0.2.1
+          Rails 6.0.2.2
 
 ## References:	 
 * http://rubyonrails.org/
