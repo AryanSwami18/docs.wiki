@@ -1,14 +1,14 @@
 # Building Python MongoDB Driver
 Below versions of Python MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL 8.0 has `3.6.1`
+*   RHEL (8.0, 8.1) has `3.6.1`
 *   Ubuntu 16.04 has `3.2`
 *   Ubuntu 18.04 has `3.6.1`
 *   Ubuntu 19.10 has `3.7.1`
 
 The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.10.1 on Linux on IBM Z for the following distributions:
-*   RHEL (7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15 SP1)
+*   RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*   SLES (12 SP4, 12 SP5, 15 SP1)
 *   Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
@@ -26,14 +26,14 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc git python3-devel wget curl
     ``` 
     
-*   RHEL 8.0
+*   RHEL (8.0, 8.1)
     ```shell
     sudo yum install -y gcc git python36-devel wget curl
     ``` 
  
-*   SLES (12 SP4, 15 SP1)
+*   SLES (12 SP4, 12 SP5, 15 SP1)
     ```shell
-    sudo zypper install -y gcc git python3-devel wget 
+    sudo zypper install -y gcc git python3 wget 
     ```
    
 *   Ubuntu (16.04, 18.04, 19.10)
@@ -49,7 +49,7 @@ cd $SOURCE_ROOT
 git clone git://github.com/mongodb/mongo-python-driver.git pymongo
 cd pymongo
 git checkout 3.10.1
-sudo python3 setup.py install --prefix=/usr/      ( RHEL 8.0 only)
+sudo python3 setup.py install --prefix=/usr/      ( RHEL 8.0 and RHEL 8.1 only)
 sudo python3 setup.py install
 ```
    
