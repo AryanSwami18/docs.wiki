@@ -55,7 +55,6 @@ _**General Notes:**_
   git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
   export PATH=$(pwd)/depot_tools:$PATH
   export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
-  export GCLIENT_PY3=0
   ``` 
 
 #### 1.4) Install OpenSSL 1.0.2 **(For SLES 11 SP4  only)** 
