@@ -9,7 +9,7 @@ Below versions of Ansible are available in respective distributions at the time 
 Latest Ubuntu(16.04, 18.04, 19.10) builds are available [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
 
 _**General Notes:**_ 	 
@@ -22,7 +22,7 @@ _**General Notes:**_
 #### 1.1) Install dependencies  
 
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 	
    ```shell
 	sudo yum install -y python3-devel python3-setuptools gcc libffi-devel make openssl-devel
