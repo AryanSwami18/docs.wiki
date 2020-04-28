@@ -9,7 +9,7 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    Ubuntu 16.04 has `2.3.1`
 *    Ubuntu (18.04, 19.10) has `2.5.1`
 
-The instructions provided below specify the steps to build Ruby version 2.7.0 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build Ruby version 2.7.1 on Linux on IBM Z following distributions:
 *    RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04, 19.10)
@@ -28,7 +28,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/2.7.0/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/2.7.1/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -67,22 +67,22 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ``` 
   
 	
-### 3. Download Ruby 2.7.0 source code 
+### 3. Download Ruby 2.7.1 source code 
 
  ```
  cd $SOURCE_ROOT
- wget http://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.0.tar.gz
- tar zxf ruby-2.7.0.tar.gz
- cd ruby-2.7.0
+ wget http://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.1.tar.gz
+ tar zxf ruby-2.7.1.tar.gz
+ cd ruby-2.7.1
  ```
 
-### 4. Configure and build Ruby 2.7.0
+### 4. Configure and build Ruby 2.7.1
  ```
  ./configure
  make
  ```
 
-### 5. Install Ruby 2.7.0
+### 5. Install Ruby 2.7.1
  ```
  sudo -E make install
  ```
@@ -95,7 +95,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
    _**Note:** The tests should not report any failures_
 
 
-### 7. Verify Ruby 2.7.0
+### 7. Verify Ruby 2.7.1
  ```
  ruby -v
  gem env
