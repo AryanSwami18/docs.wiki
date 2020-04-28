@@ -2,17 +2,17 @@
 
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.5, 7.6, 7.7) has `9.2.24`
+* RHEL (7.6, 7.7, 7.8) has `9.2.24`
 * RHEL (8.0,8.1) has `10.6`
-* SLES 12 SP4 has `10.12`
+* SLES 12 SP4, 12 SP5 has `10.12`
 * SLES 15 SP1 has `10.10`
 * Ubuntu 16.04 has `9.5.19`
 * Ubuntu 18.04 has `10.12`
 * Ubuntu 19.10 has `11.7`
 
 The instructions provided below specify the steps to build PostgreSQL version 12.2 on Linux on IBM Z for
-* RHEL(7.5, 7.6, 7.7, 8.0, 8.1)
-* SLES (12 SP4, 15 SP1)
+* RHEL(7.6, 7.7, 7.8, 8.0, 8.1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
 _**General Notes:**_
@@ -40,7 +40,7 @@ If the build completes successfully, follow the notes at the end of the script a
   export SOURCE_ROOT=/<source_root>/
   ```  
   
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
   ```
   sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex 
   ```
@@ -50,7 +50,7 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
   ```
 
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP4, 12 SP5, 15 SP1)
   ```
   sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk
   ```
