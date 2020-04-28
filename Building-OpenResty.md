@@ -1,6 +1,6 @@
 # Building OpenResty
 
-The instructions provided below specify the steps to build OpenResty 1.15.8.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build OpenResty 1.15.8.3 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
@@ -21,7 +21,7 @@ If you want to build OpenResty using manual steps, go to Step 2.
 Use the following commands to build OpenResty using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OpenResty). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.15.8.2/build_openresty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.15.8.3/build_openresty.sh
 # Build OpenResty
 bash build_openresty.sh   [Provide -t option for executing build with tests]
 ```
@@ -34,38 +34,40 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 8.0, 8.1)
   
   ```bash
-  sudo yum install -y git tar wget make gcc gcc-c++ unix2dos hg cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel glibc-common
+  sudo yum install -y curl tar wget make gcc gcc-c++ unix2dos cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel glibc-common
+  ```
+
+* RHEL (7.8)
+
+  ```bash
+  sudo yum downgrade -y glibc glibc-common
+  sudo yum downgrade -y krb5-libs
+  sudo yum downgrade -y libss e2fsprogs-libs e2fsprogs libcom_err
+  sudo yum downgrade -y libselinux-utils libselinux-python libselinux
+  sudo yum install -y curl tar wget make gcc gcc-c++ unix2dos cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel
   ```
 
 * SLES (12 SP4, 12 SP5)
 
   ```bash
-  sudo zypper install -y git tar wget make gcc gcc-c++ dos2unix perl postgresql10-devel patch pcre-devel readline-devel openssl libopenssl-devel aaa_base
+  sudo zypper install -y curl tar wget make gcc gcc-c++ dos2unix perl postgresql10-devel patch pcre-devel readline-devel openssl libopenssl-devel aaa_base
   ```
 
 * SLES 15 SP1
 
   ```bash
-  sudo zypper install -y git tar wget make gcc gcc-c++ unix2dos mercurial python-xml python-curses perl postgresql10-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base gzip glibc-i18ndata glibc-locale
+  sudo zypper install -y curl tar wget make gcc gcc-c++ unix2dos python-xml python-curses perl postgresql10-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base gzip glibc-i18ndata glibc-locale
   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
   ```
   
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 19.10)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y git tar wget make gcc dos2unix hgview libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev openssl libssl-dev perl zlib1g zlib1g-dev
-  sudo ln -s make /usr/bin/gmake
-  ```
-  
-* Ubuntu 19.10
-
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y git tar wget make gcc dos2unix libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev openssl libssl-dev perl zlib1g zlib1g-dev
+  sudo apt-get install -y curl tar wget make gcc dos2unix libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev openssl libssl-dev perl zlib1g zlib1g-dev
   sudo ln -s make /usr/bin/gmake
   ```
 
@@ -75,18 +77,18 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set. Exa
 
 ```bash
 cd $SOURCE_ROOT
-wget https://openresty.org/download/openresty-1.15.8.2.tar.gz
-tar -xvf openresty-1.15.8.2.tar.gz
+wget https://openresty.org/download/openresty-1.15.8.3.tar.gz
+tar -xvf openresty-1.15.8.3.tar.gz
 ```
   
 ### Step 4: Change the configure file for s390x
 
-* Change file `/<source_root>/openresty-1.15.8.2/configure` by executing the following commands:
+* Change file `/<source_root>/openresty-1.15.8.3/configure` by executing the following commands:
 
   ```bash
-  sed -i '730,773s/.*/#&/' $SOURCE_ROOT/openresty-1.15.8.2/configure
-  sed -i '723s/.*/#&/' $SOURCE_ROOT/openresty-1.15.8.2/configure
-  sed -i '704,713s/.*/#&/' $SOURCE_ROOT/openresty-1.15.8.2/configure
+  sed -i '730,773s/.*/#&/' $SOURCE_ROOT/openresty-1.15.8.3/configure
+  sed -i '723s/.*/#&/' $SOURCE_ROOT/openresty-1.15.8.3/configure
+  sed -i '704,713s/.*/#&/' $SOURCE_ROOT/openresty-1.15.8.3/configure
   ```
 
 _**Note:** -msse4.2 compilation option is not supported on s390x._
@@ -95,11 +97,11 @@ _**Note:** -msse4.2 compilation option is not supported on s390x._
 
 ```bash
 cd $SOURCE_ROOT
-rm -rf $SOURCE_ROOT/openresty-1.15.8.2/bundle/LuaJIT-2.1-20190507/*
+rm -rf $SOURCE_ROOT/openresty-1.15.8.3/bundle/LuaJIT-2.1-20190507/*
 wget https://github.com/openresty/luajit2/archive/v2.1-20190912.tar.gz
 tar -zxvf v2.1-20190912.tar.gz
-cp -r $SOURCE_ROOT/luajit2-2.1-20190912/* $SOURCE_ROOT/openresty-1.15.8.2/bundle/LuaJIT-2.1-20190507/
-cd $SOURCE_ROOT/openresty-1.15.8.2
+cp -r $SOURCE_ROOT/luajit2-2.1-20190912/* $SOURCE_ROOT/openresty-1.15.8.3/bundle/LuaJIT-2.1-20190507/
+cd $SOURCE_ROOT/openresty-1.15.8.3
 ./configure --without-http_redis2_module --with-http_iconv_module --with-http_postgres_module
 make -j2
 sudo make install
@@ -108,14 +110,14 @@ sudo make install
 ### Step 6: Configure Nginx module
   
 ```bash
-cd $SOURCE_ROOT/openresty-1.15.8.2/build/nginx-1.15.8
+cd $SOURCE_ROOT/openresty-1.15.8.3/build/nginx-1.15.8
 ./configure && make && sudo make install
 ```
 ### Step 7: Testing (Optional)
 #### 7.1) Install cpan modules
 
 ```bash
-PERL_MM_USE_DEFAULT=1 sudo cpan Cwd IO::Socket::SSL IPC::Run3 Test::Base Test::LongString
+sudo PERL_MM_USE_DEFAULT=1 cpan Cwd IO::Socket::SSL IPC::Run3 Test::Base Test::LongString
 ```
 
 _**Note:**_ _For options prompted please select the default option._
@@ -123,13 +125,13 @@ _**Note:**_ _For options prompted please select the default option._
 #### 7.2) Download files and modify to run sanity tests
 
 ```bash
-mkdir $SOURCE_ROOT/openresty-1.15.8.2/t
-cd $SOURCE_ROOT/openresty-1.15.8.2/t
-wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.2/t/Config.pm
-wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.2/t/sanity.t
+mkdir $SOURCE_ROOT/openresty-1.15.8.3/t
+cd $SOURCE_ROOT/openresty-1.15.8.3/t
+wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.3/t/Config.pm
+wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.3/t/sanity.t
 ```
 
-  * Edit file `$SOURCE_ROOT/openresty-1.15.8.2/t/Config.pm`
+  * Edit file `/<source_root>/openresty-1.15.8.3/t/Config.pm`
 
       ```diff
       @@ -20,10 +20,6 @@
@@ -145,7 +147,7 @@ wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.2/t/sanity.t
           $BuildRoot = File::Spec->rel2abs("./build");
       ```
 
-  * Edit file `$SOURCE_ROOT/openresty-1.15.8.2/t/sanity.t`
+  * Edit file `/<source_root>/openresty-1.15.8.3/t/sanity.t`
       * SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
 
         ```diff
@@ -165,7 +167,7 @@ wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.2/t/sanity.t
       * All Distributions
 
         ```bash
-        cd $SOURCE_ROOT/openresty-1.15.8.2/t
+        cd $SOURCE_ROOT/openresty-1.15.8.3/t
         sed -i "/configure line 706/d" sanity.t
         sed -i "/configure line 752/d" sanity.t
         sed -i "/INFO: found -msse4.2 in cc./d" sanity.t
@@ -178,8 +180,8 @@ wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.2/t/sanity.t
 #### 7.3) Run test cases
 
 ```bash
-export PERL5LIB=$SOURCE_ROOT/openresty-1.15.8.2 # For SLES 15 SP1,  RHEL (8.0, 8.1) and Ubuntu (18.04, 19.10)
-cd $SOURCE_ROOT/openresty-1.15.8.2
+export PERL5LIB=$SOURCE_ROOT/openresty-1.15.8.3 # For 15 SP1,  RHEL 8.0, 8.1 and Ubuntu 18.04, 19.10 only
+cd $SOURCE_ROOT/openresty-1.15.8.3
 prove -r t
 ```
 
