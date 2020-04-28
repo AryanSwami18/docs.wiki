@@ -1,5 +1,8 @@
 ## Building Jaeger
 
+
+These instructions will not be maintained. Binaries for Jaeger v1.17.0 and above are available [here](https://github.com/jaegertracing/jaeger/releases).  
+
 The instructions provided below specify the steps to build [Jaeger](https://www.jaegertracing.io/) version 1.16.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
