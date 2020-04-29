@@ -1,7 +1,7 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.9.3 on Linux on IBM Z for the following distributions:
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+The instructions provided below specify the steps to build Fluentd 1.10.2 on Linux on IBM Z for the following distributions:
+*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 19.10)
 
@@ -17,7 +17,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.9.3/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.10.2/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh   
@@ -26,14 +26,9 @@ _**General Notes:**_
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2) Install dependencies 
-* Build zlib 1.2.11 for Ubuntu (18.04, 19.10)
+* Ubuntu (18.04, 19.10)
  ```shell
- wget https://zlib.net/zlib-1.2.11.tar.gz
- tar -xzvf zlib-1.2.11.tar.gz
- cd zlib-1.2.11
- ./configure 
- make -j4 
- sudo make install
+ sudo apt update && sudo apt install gcc make wget zlib1g-dev
  ```
 * Build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
 
@@ -51,13 +46,13 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL and SLES	
 
   ```shell
-  gem install fluentd -v 1.9.3
+  gem install fluentd -v 1.10.2
   ```
 
 * Ubuntu
 	
   ```shell
-  sudo gem install fluentd -v 1.9.3
+  sudo gem install fluentd -v 1.10.2
   ``` 
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
@@ -73,7 +68,7 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2020-01-05 21:15:03.768985896 +0000 debug.test: {"json":"message"}
+  2020-04-27 11:57:38.109449202 +0000 debug.test: {"json":"message"}
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
