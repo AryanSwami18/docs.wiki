@@ -52,15 +52,15 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
  * Download Helm source code and build
 	```
 	export SOURCE_ROOT=/<source_root>/
-    export GOPATH=$SOURCE_ROOT/go
+        export GOPATH=$SOURCE_ROOT/go
 	mkdir -p $GOPATH
 	cd $GOPATH
 	mkdir -p src/helm.sh
 	cd src/helm.sh
 	git clone https://github.com/kubernetes/helm.git
 	cd helm
-	git checkout v3.0.3
-    make
+	git checkout v3.1.0
+        make
 	sudo cp bin/helm /usr/local/bin
 	helm version
 	```
