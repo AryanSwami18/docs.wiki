@@ -15,7 +15,7 @@ MongoDB Java Driver Jars are available and can be downloaded from [here](https:/
 
 ### 1.1) Install AdoptOpenJDK 11
 
-*   RHEL (7.5, 7.6, 7.7, 8.0, 8.1) , SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
+*   RHEL (7.6, 7.7, 7.8, 8.0, 8.1) , SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
 
     * Please download and install the AdoptOpenJDK 11 (with HotSpot or OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
   
@@ -25,7 +25,7 @@ MongoDB Java Driver Jars are available and can be downloaded from [here](https:/
      export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-    _At the time of creating these instructions, MongoDB Java driver has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.6+10`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.6+10`)._
+    _At the time of creating these instructions, MongoDB Java driver has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.7+10`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.6+10`)._
 
 ## Step 2: Basic validation test
 
@@ -84,7 +84,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.0.1"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.0.2"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -120,7 +120,7 @@ java test.java
 Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
 ```json
-{ "_id" : { "$oid" : "560562bf35203f023ee2f7db" }, "company" : "IBM", "MongoDB Driver" : { "language" : "Java", "version" : "4.0.1" } }
+{ "_id" : { "$oid" : "560562bf35203f023ee2f7db" }, "company" : "IBM", "MongoDB Driver" : { "language" : "Java", "version" : "4.0.2" } }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7dc" }, "line" : 0 }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7dd" }, "line" : 1 }
 { "_id" : { "$oid" : "560562bf35203f023ee2f7de" }, "line" : 2 }
