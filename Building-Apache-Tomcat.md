@@ -2,12 +2,12 @@
 
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.5, 7.6, 7.7) have `7.0.76`
+*    RHEL (7.6, 7.7, 7.8) have `7.0.76`
 *    SLES (12 SP4, 12 SP5) have `9.0.21-3.13.2`
 *    SLES 15 SP1 has `9.0.30-4.15.1`
 *    Ubuntu 16.04 has `8.0.32-1ubuntu1.11`
-*    Ubuntu 18.04 has `8.5.39-1ubuntu1~18.04.3`
-*    Ubuntu 19.10 has `9.0.24-1`
+*    Ubuntu 18.04 has `9.0.16-3ubuntu0.18.04.1`
+*    Ubuntu 20.04 has `9.0.31-1`
 
 #### _General Notes:_  
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 
 #### 1. Install Java
 
-*   RHEL (7.5, 7.6, 7.7)
+*   RHEL (7.6, 7.7, 7.8)
 
     *   With IBM SDK:
         ```shell
@@ -29,16 +29,26 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
         sudo yum install -y java-1.8.0-openjdk
         ```
 	
+    *   With AdoptOpenJDK:
+
+        * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
+
+
 *   RHEL (8.0, 8.1)
     
     *   With IBM SDK:
     
-    	Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
+    	* Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 	
     *   With OpenJDK:  
         ```shell
         sudo yum install -y java-1.8.0-openjdk
         ```
+
+    *   With AdoptOpenJDK:
+
+        * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
+
 	
 *   SLES (12 SP4, 12 SP5, 15 SP1)
 
@@ -52,17 +62,27 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
         sudo zypper install -y java-1_8_0-openjdk
         ```
 
-*   Ubuntu (16.04, 18.04, 19.10)
+    *   With AdoptOpenJDK:
 
-    *   With IBM SDK
+        * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
+
+
+*   Ubuntu (16.04, 18.04, 20.04)
+
+    *   With IBM SDK:
  
-        Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
+        * Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
 
-    *	With OpenJDK
+    *	With OpenJDK:
         ```shell
         sudo apt-get update
         sudo apt-get install -y openjdk-8-jdk
         ```
+    
+    *   With AdoptOpenJDK:
+
+        * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
+
 
 #### 2. Set environment variables
 
