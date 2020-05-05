@@ -2,19 +2,19 @@
 
 Below versions of XMLSec are available in respective distributions:
 
-*    RHEL (7.5, 7.6, 7.7) has `1.2.20`
-*    RHEL 8.0 has `1.2.25`
-*    SLES 12 SP4 has `1.2.26`
-*    SLES 15 SP1 has `1.2.28-7.3.2`
+*    RHEL (7.6, 7.7, 7.8) has `1.2.20`
+*    RHEL (8.0,8.1) has `1.2.25`
+*    SLES 12 SP5 has `1.2.26`
+*    SLES (12 SP4, 15 SP1) has `1.2.28`
 *    Ubuntu 16.04 has `1.2.20`
 *    Ubuntu 18.04 has `1.2.25`
-*    Ubuntu 19.10 has `1.2.28`
+*    Ubuntu 20.04 has `1.2.28`
 
-The instructions provided below specify the steps to build XMLSec 1.2.29 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build XMLSec 1.2.30 on Linux on IBM Z for following distributions:  
 
-*	RHEL (7.5, 7.6, 7.7, 8.0)
-*	SLES (12 SP4, 15 SP1)
-*	Ubuntu (16.04, 18.04, 19.10)
+*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*	SLES (12 SP4, 12 SP5, 15 SP1)
+*	Ubuntu (16.04, 18.04, 20.04)
 
 
 _**General Notes:**_ 
@@ -27,18 +27,18 @@ _**General Notes:**_
 
 #### 1) Install dependencies
 
-*	RHEL (7.5, 7.6, 7.7, 8.0)
+*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
 
     ```shell
     sudo yum install git make libtool libxslt-devel libtool-ltdl-devel    
     ```
     
-*   SLES (12 SP4, 15 SP1)
+*   SLES (12 SP4, 12 SP5, 15 SP1)
     ```shell
     sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel
     ```
 
-*  Ubuntu (16.04, 18.04, 19.10)
+*  Ubuntu (16.04, 18.04, 20.04)
    ```shell
    sudo apt-get update
    sudo apt-get install git make libtool libxslt1-dev autoconf libssl-dev libtool-bin pkg-config
@@ -50,7 +50,7 @@ _**General Notes:**_
      cd /<source_root>/
      git clone git://github.com/lsh123/xmlsec.git
      cd xmlsec
-     git checkout xmlsec-1_2_29
+     git checkout xmlsec-1_2_30
    ```
   
 #### 3) Generate and then run the configuration
