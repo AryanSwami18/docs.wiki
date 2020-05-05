@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 6.7.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y python build-essential gcc tar wget git make unzip patch
   ```
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.6, 7.7, 8.0)
 
   ```bash
   sudo yum install -y make gcc tar wget git unzip scl-utils patch xz
