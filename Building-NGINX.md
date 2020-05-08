@@ -7,6 +7,7 @@ Below versions of NGINX are available in respective distributions at the time of
 *    Ubuntu 18.04 has `1.14.0`
 *    Ubuntu 20.04 has `1.17.10`
 *    SLES 15 SP1 has `1.16.1`
+*    SLES 12 SP5 has `1.14.2`
 
 The instructions provided below specify the steps to build NGINX version 1.18.0 on Linux on IBM Z for following distributions:
 
