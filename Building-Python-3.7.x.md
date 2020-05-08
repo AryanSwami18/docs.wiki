@@ -1,7 +1,7 @@
 # Building Python 3.7.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES 12 SP4, 12 SP5 has `3.4.6`
+* SLES 12 SP4, 12 SP5 has `3.4.10`
 * SLES 15 SP1 has `3.6.10`
 * RHEL (7.6, 7.7, 7.8, 8.0, 8.1) has `3.6.8`
 * Ubuntu 16.04 has `3.5.1`
