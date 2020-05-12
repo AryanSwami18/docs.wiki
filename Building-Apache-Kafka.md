@@ -23,7 +23,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
 	  
 	  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)
 		
-  * RHEL (8.0, 8.1)
+  * RHEL 8.1
 	
     * With IBM SDK
       ```shell
@@ -44,7 +44,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
     
     * With IBM SDK
       ```shell
-       sudo zypper install -y wget tar java-1_8_0-ibm-devel unzip gawk
+       sudo zypper install -y --auto-agree-with-licenses wget tar java-1_8_0-ibm-devel unzip gawk
       ```
 		 
     * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) 
@@ -55,7 +55,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
        * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
 	  
 
-  * Ubuntu (16.04, 18.04, 19.10)
+  * Ubuntu (16.04, 18.04, 20.04)
     
     * With IBM SDK
 	    ```shell  
