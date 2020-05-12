@@ -2,19 +2,18 @@
 
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.5, 7.6, 7.7) has `5.4.16-46`
-* RHEL (8.0) has `7.2.24`
+* RHEL (7.6, 7.7) has `5.4.16-46`
+* RHEL (8.1) has `7.2.24`
 * SLES 12 SP4 has `7.0.7`
 * SLES 15 SP1 has `7.2.5`
 * Ubuntu (16.04) has `7.0.35`
 * Ubuntu (18.04) has `7.2.60`
-* Ubuntu (19.10) has `7.3.69`
 
 The instructions provided below specify the steps to build PHP v7.3.10 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0)
+* RHEL (7.6, 7.7, 8.1)
 * SLES (12 SP4, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 
@@ -25,35 +24,40 @@ _**General Notes:**_
 
 ### 1) Install dependencies
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7)
 
     ```bash
-    sudo yum install -y autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-devel libjpeg-devel openldap-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget tar patch
+    sudo yum install -y autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-devel libjpeg-devel openldap-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel wget tar patch aspell-devel enchant-devel
     ```
 
-* RHEL (8.0)
+* RHEL (8.1)
 
     ```bash
-    sudo yum install -y autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-devel libjpeg-devel openldap-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel unixODBC-devel vim wget tar patch cmake
+    sudo yum install -y autoconf automake bison flex bzip2-devel curl-devel freetype-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-devel libjpeg-devel openldap-devel libpng-devel libtool libxml2-devel libXpm-devel libxslt-devel make mysql-devel net-snmp-devel openssl-devel pcre-devel pkgconfig postgresql-devel readline-devel wget tar patch cmake glib2-devel glib2 aspell aspell-devel
     ```
 
-
-* SLES (12 SP4, 15.1)
+* SLES (12 SP4)
 
     ```bash
-    sudo zypper install -y autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config  postgresql-devel readline-devel unixODBC-devel vim wget tar gzip gawk glibc-locale cmake patch
+    sudo zypper install -y autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config readline-devel wget tar gzip gawk glibc-locale cmake patch which w3m enchant-devel postgresql10-devel aspell-devel
     ```
 
-* Ubuntu (16.04, 18.04, 19.10)
+* SLES (15 SP1)
+
+    ```bash
+    sudo zypper install -y autoconf automake flex bison bzip2 cyrus-sasl-devel freetype2-devel gcc gcc-c++ gdbm-devel git gmp-devel libdb-4_8-devel libcurl-devel libjpeg62-devel libmysqlclient-devel libopenssl-devel libpng16-compat-devel libpng16-devel libpq5 libtool libxml2-devel libXpm-devel libxslt-devel make net-snmp-devel openldap2-devel pcre-devel pkg-config readline-devel wget tar gzip gawk glibc-locale cmake patch which w3m enchant-devel postgresql10-devel
+    ```
+
+* Ubuntu (16.04, 18.04)
 
     ```bash
     sudo apt-get update && \
-    sudo apt-get install -y autoconf automake bison flex gcc git libbz2-dev libcurl4-gnutls-dev libdb-dev libfreetype6-dev libgdbm-dev libgmp3-dev libjpeg-dev libldap2-dev libmysqlclient-dev libpcre3-dev libpng-dev libpq-dev libreadline-dev libsasl2-dev libsnmp-dev libssl-dev libtool-bin libxml2-dev libxpm-dev libxslt1-dev libzip-dev make openssl pkg-config re2c snmp-mibs-downloader unixodbc-dev vim ed patch cmake
+    sudo apt-get install -y locales language-pack-de libgmp-dev libenchant-dev libaspell-dev librecode-dev  autoconf automake bison gcc git libbz2-dev  libcurl4-gnutls-dev libfreetype6-dev libjpeg-dev libmysqlclient-dev libsqlite3-dev libpng-dev libpq-dev libreadline-dev  libxml2-dev libxpm-dev libxslt1-dev libzip-dev make openssl pkg-config patch re2c libssl-dev libgdbm-dev libtidy-dev libaspell-dev postgresql
     ```
 
 * Build Additional Dependencies (RHEL and SLES only)
 
-  * CMake 3.7.2 (RHEL 7.5, 7.6, 7.7 Only)
+  * CMake 3.7.2 (RHEL 7.6, 7.7 Only)
 
     ```bash
     cd /<source_root>
@@ -65,7 +69,7 @@ _**General Notes:**_
     export PATH=/usr/local/bin:$PATH
     ```
 
-  * libzip v1.4.0
+  * libzip v1.4.0 (RHEL 7.6, 7.7 and SLES Only)
 
     ```bash
     cd /<source_root>
@@ -77,33 +81,48 @@ _**General Notes:**_
     make
     sudo make install
     ```
-
-### 2) Symlink LDAP libraries and GMP header
-
-* RHEL (7.5, 7.6, 7.7, 8.0)
-
+	
+  * tidy 5.6.0
+    
     ```bash
-    sudo ln -sf /usr/lib64/libldap.so /usr/lib/libldap.so
-    sudo ln -sf /usr/lib64/liblber.so /usr/lib/liblber.so
-    sudo ln -sf /usr/include/gmp-s390x.h /usr/include/gmp.h
+    cd /<source_root>
+    git clone https://github.com/htacg/tidy-html5.git
+    cd tidy-html5/
+    git checkout 5.6.0
+    cd build/cmake
+    cmake ../.. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+    make
+    sudo make install
+    sudo ldconfig /usr/local/lib
     ```
 
-* SLES (12 SP4, 15 SP1)
-
+  * enchant 1.5.0 (RHEL 8.1 only)
+    
     ```bash
-    sudo ln -sf /usr/lib64/libldap.so /usr/lib/libldap.so
-    sudo ln -sf /usr/lib64/liblber.so /usr/lib/liblber.so
+    cd /<source_root>
+    wget https://github.com/AbiWord/enchant/archive/enchant-1-5-0.tar.gz
+    tar xfz enchant-1-5-0.tar.gz
+    cd enchant-enchant-1-5-0/
+    ./autogen.sh
+    make
+    sudo make install
+    sudo ldconfig /usr/local/lib
     ```
 
-* Ubuntu (16.04, 18.04, 19.10)
-
+  * aspell 0.60.7 (SLES 15 SP1 only)
     ```bash
-    sudo ln -sf /usr/lib/s390x-linux-gnu/libldap.so /usr/lib/libldap.so
-    sudo ln -sf /usr/lib/s390x-linux-gnu/liblber.so /usr/lib/liblber.so
-    sudo ln -sf /usr/include/s390x-linux-gnu/gmp.h /usr/include/gmp.h
+    cd /<source_root>
+    wget https://ftp.gnu.org/gnu/aspell/aspell-0.60.7.tar.gz
+    tar xzf aspell-0.60.7.tar.gz
+    cd aspell-0.60.7
+    ./configure
+    make
+    sudo make install
+    sudo ldconfig /usr/local/lib
     ```
 
-### 3) Get the source code
+	
+### 2) Get the source code
 
 ```bash
 cd /<source_root>
@@ -112,48 +131,9 @@ cd php-src
 git checkout tags/php-7.3.10
 ```
 
-### 4) Build PHP
+### 3) Build PHP
 
-* Edit ***</source_root/>/php-src/configure*** file for Ubuntu 19.10:
-  * Generate configure file
-
-    ```bash
-    ./buildconf --force
-    ```
-
-  * Create a patch file `</source_root/>/php-src/configure.diff` with the following content:
-
-    ```diff
-	@@ -34508,6 +34508,10 @@
-	         FREETYPE2_DIR=$i
-	         FREETYPE2_CONFIG="$i/bin/freetype-config"
-	         break
-	+      elif test -f "$i/bin/pkg-config"; then
-	+        FREETYPE2_DIR=$i
-	+        FREETYPE2_CONFIG="$i/bin/pkg-config freetype2"
-	+        break
-	       fi
-	     done
-
-	@@ -36179,6 +36183,10 @@
-	         FREETYPE2_DIR=$i
-	         FREETYPE2_CONFIG="$i/bin/freetype-config"
-	         break
-	+      elif test -f "$i/bin/pkg-config"; then
-	+        FREETYPE2_DIR=$i
-	+        FREETYPE2_CONFIG="$i/bin/pkg-config freetype2"
-	+        break
-	       fi
-	     done
-    ```
-
-  * Apply the patch
-
-    ```bash
-    patch configure configure.diff
-    ```
-
-* Apply patches to fix source code:
+* Apply below required patches ( All distros )
   * Create a patch file `</source_root/>/php-src/msgformat_helpers.cpp.diff` with the following content:
 
     ```diff
@@ -211,54 +191,9 @@ git checkout tags/php-7.3.10
     patch --ignore-whitespace ext/sockets/sendrecvmsg.c sendrecvmsg.c.diff
     ```
 
-#### a. Without intl extensions
-
-* CLI and CGI SAPIs only
-
-  ```bash
-  cd /<source_root>/php-src
-  ./buildconf --force
-  ./configure --datadir=/usr/local/share/php --localstatedir=/var --mandir=/usr/local/share/man --prefix=/usr/local --sysconfdir=/usr/local/etc --enable-bcmath --enable-calendar --enable-ctype --with-curl --enable-dba=shared --enable-exif --enable-filter --enable-flatfile --enable-fpm --enable-ftp  --enable-inifile --enable-mbstring --enable-mysqlnd --enable-opcache --enable-pcntl --enable-shmop --enable-simplexml --enable-sockets --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-xmlreader --enable-xmlwriter --enable-zend-signals --enable-zip --disable-phpdbg --disable-phpdbg-webhelper --with-bz2 --with-config-file-path=/usr/local/etc --with-config-file-scan-dir=/usr/local/etc/conf.d --with-freetype-dir --with-gd --with-gdbm --with-gettext --with-gmp --with-iconv --with-jpeg-dir --with-kerberos --with-ldap --with-ldap-sasl --with-mysql-sock=/var/lib/mysql/mysql.sock --with-mysqli=mysqlnd --with-openssl --with-pcre-regex --with-pdo-mysql=mysqlnd --with-pdo-odbc=unixODBC,/usr --with-pdo-pgsql --with-pdo-sqlite --with-pgsql --with-png-dir --with-readline --with-snmp --with-sqlite3 --with-unixODBC=/usr --with-xpm-dir=/usr --with-xsl --with-zlib --without-pcre-jit
-  make clean
-  make -j$(cat /proc/cpuinfo | grep 'processor ' | wc -l)
-  ```
-
-* CLI, CGI SAPIs, and Apache HTTP Server
-  1. Install Apache with development headers
-     * RHEL (7.5, 7.6, 7.7, 8.0)
-
-       ```bash
-       sudo yum install httpd httpd-devel
-       ```
-
-     * SLES (12 SP4, 15 SP1)
-
-       ```bash
-       sudo zypper install apache2 apache2-devel which w3m
-       ```
-
-     * Ubuntu (16.04, 18.04, 19.10)
-
-       ```bash
-       sudo apt-get install apache2 apache2-dev
-       ```
-
-  2. Build with apxs2
-
-     ***Note:*** Replace `<user>` below with ***apache*** for RHEL, ***wwwrun*** for SLES, or ***www-data*** for Ubuntu
-
-     ```bash
-     cd /<source_root>/php-src
-     ./buildconf --force
-     USER=<user> ./configure --datadir=/usr/local/share/php --localstatedir=/var --mandir=/usr/local/share/man --prefix=/usr/local --sysconfdir=/usr/local/etc --enable-bcmath --enable-calendar --enable-ctype --with-curl --enable-dba=shared --enable-exif --enable-filter --enable-flatfile --enable-fpm --enable-ftp  --enable-inifile --enable-mbstring --enable-mysqlnd --enable-opcache --enable-pcntl --enable-shmop --enable-simplexml --enable-sockets --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-xmlreader --enable-xmlwriter --enable-zend-signals --enable-zip --disable-phpdbg --disable-phpdbg-webhelper --with-apxs2 --with-bz2 --with-config-file-path=/usr/local/etc --with-config-file-scan-dir=/usr/local/etc/conf.d --with-fpm-group=$USER --with-fpm-user=$USER --with-freetype-dir --with-gd --with-gdbm --with-gettext --with-gmp --with-iconv --with-jpeg-dir --with-kerberos --with-ldap --with-ldap-sasl  --with-mysql-sock=/var/lib/mysql/mysql.sock --with-mysqli=mysqlnd --with-openssl --with-pcre-regex --with-pdo-mysql=mysqlnd --with-pdo-odbc=unixODBC,/usr --with-pdo-pgsql --with-pdo-sqlite --with-pgsql --with-png-dir --with-readline --with-snmp --with-sqlite3 --with-unixODBC=/usr --with-xpm-dir=/usr --with-xsl --with-zlib --without-pcre-jit
-     make clean
-     make -j$(cat /proc/cpuinfo | grep 'processor ' | wc -l)
-     ```
-
-#### b. With intl extensions (certain distributions may require to download and install third parties source packages)
 
 * Install extensions dependencies
-  * SLES (12 SP4, 15 SP1) Build ICU
+  * Build ICU ( SLES 12 SP4, 15 SP1)
 
     ```bash
     cd /<source_root>
@@ -271,13 +206,13 @@ git checkout tags/php-7.3.10
     sudo ldconfig /usr/local/lib
     ```
 
-  * RHEL (7.5, 7.6, 7.7, 8.0)
+  * RHEL (7.6, 7.7, 8.1)
 
     ```bash
     sudo yum install libicu-devel icu
     ```
 
-  * Ubuntu (16.04, 18.04, 19.10)
+  * Ubuntu (16.04, 18.04)
 
     ```bash
     sudo apt-get install libicu-dev
@@ -294,59 +229,33 @@ git checkout tags/php-7.3.10
 
   ***Note***: If `icupkg` command is not found, make sure `/usr/local/sbin` is in the `PATH` environment variable, you can add it via `export PATH=$PATH:/usr/local/sbin`
 
-* Build with the extensions
-  * CLI and CGI SAPIs only
+  ```bash
+  cd /<source_root>/php-src
+  ./buildconf --force
+  ./configure --prefix=/usr/local --enable-phpdbg --enable-fpm --with-pdo-mysql=mysqlnd --with-mysqli=mysqlnd --with-pgsql --with-pdo-pgsql --with-pdo-sqlite --enable-intl --without-pear --with-gd --with-jpeg-dir=/usr --with-png-dir=/usr --enable-exif --enable-zip --without-libzip --with-zlib --with-zlib-dir=/usr --enable-soap --enable-xmlreader --with-xsl --with-curl=/usr --with-xmlrpc --enable-sysvsem --enable-sysvshm --enable-shmop --enable-pcntl --with-readline --enable-mbstring --with-curl --with-gettext --enable-sockets --with-bz2 --with-openssl --with-gmp --enable-bcmath --enable-calendar --enable-ftp --with-enchant=/usr --enable-wddx --with-freetype-dir=/usr --with-xpm-dir=/usr --with-kerberos --enable-sysvmsg --enable-zend-test=shared --without-pcre-jit --with-tidy --with-pspell=/usr
+  make clean
+  make -j$(cat /proc/cpuinfo | grep 'processor ' | wc -l)
+  ```
 
-    ```bash
-    cd /<source_root>/php-src
-    ./buildconf --force
-    ./configure --datadir=/usr/local/share/php --localstatedir=/var --mandir=/usr/local/share/man --prefix=/usr/local --sysconfdir=/usr/local/etc --enable-bcmath --enable-calendar --enable-ctype --with-curl --enable-dba=shared --enable-exif --enable-filter --enable-flatfile --enable-fpm --enable-ftp  --enable-inifile --enable-intl --enable-mbstring --enable-mysqlnd --enable-opcache --enable-pcntl --enable-shmop --enable-simplexml --enable-sockets --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-xmlreader --enable-xmlwriter --enable-zend-signals --enable-zip --disable-phpdbg --disable-phpdbg-webhelper --with-bz2 --with-config-file-path=/usr/local/etc --with-config-file-scan-dir=/usr/local/etc/conf.d --with-freetype-dir --with-gd --with-gdbm --with-gettext --with-gmp --with-iconv --with-jpeg-dir --with-kerberos --with-ldap --with-ldap-sasl  --with-mysql-sock=/var/lib/mysql/mysql.sock --with-mysqli=mysqlnd --with-openssl --with-pcre-regex --with-pdo-mysql=mysqlnd --with-pdo-odbc=unixODBC,/usr --with-pdo-pgsql --with-pdo-sqlite --with-pgsql --with-png-dir --with-readline --with-snmp --with-sqlite3 --with-unixODBC=/usr --with-xpm-dir=/usr --with-xsl --with-zlib --without-pcre-jit
-    make clean
-    make -j$(cat /proc/cpuinfo | grep 'processor ' | wc -l)
-    ```
 
-  * CLI, CGI SAPIs, and Apache HTTP Server
-    1. Install Apache with development headers
-       * RHEL (7.5, 7.6, 7.7, 8.0)
+  _**Note:**_
 
-         ```bash
-         sudo yum install httpd httpd-devel
-         ```
+  * _Replace flag `--with-enchant=/usr` with `--with-enchant=/usr/local` in the above `./configure` command for RHEL 8.1 only._
+  * _Replace flag `--with-pspell=/usr` with `--with-pspell=/usr/local` in the above `./configure` command for SLES 15 SP1 only._  
 
-       * SLES (12 SP4, 15 SP1)
-
-         ```bash
-         sudo zypper install apache2 apache2-devel which w3m
-         ```
-
-       * Ubuntu (16.04, 18.04, 19.10)
-
-         ```bash
-         sudo apt-get install apache2 apache2-dev
-         ```
-
-    2. Build with apxs2
-
-       ***Note:*** Replace `<user>` below with ***apache*** for RHEL, ***wwwrun*** for SLES, or ***www-data*** for Ubuntu
-
-       ```bash
-       cd /<source_root>/php-src
-       ./buildconf --force
-       USER=<user> ./configure --datadir=/usr/local/share/php --localstatedir=/var --mandir=/usr/local/share/man --prefix=/usr/local --sysconfdir=/usr/local/etc --enable-bcmath --enable-calendar --enable-ctype --with-curl --enable-dba=shared --enable-exif --enable-filter --enable-flatfile --enable-fpm --enable-ftp  --enable-inifile --enable-intl --enable-mbstring --enable-mysqlnd --enable-opcache --enable-pcntl --enable-shmop --enable-simplexml --enable-sockets --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-xmlreader --enable-xmlwriter --enable-zend-signals --enable-zip --disable-phpdbg --disable-phpdbg-webhelper --with-apxs2 --with-bz2 --with-config-file-path=/usr/local/etc --with-config-file-scan-dir=/usr/local/etc/conf.d --with-fpm-group=$USER --with-fpm-user=$USER --with-freetype-dir --with-gd --with-gdbm --with-gettext --with-gmp --with-iconv --with-jpeg-dir --with-kerberos --with-ldap --with-ldap-sasl  --with-mysql-sock=/var/lib/mysql/mysql.sock --with-mysqli=mysqlnd --with-openssl --with-pcre-regex --with-pdo-mysql=mysqlnd --with-pdo-odbc=unixODBC,/usr --with-pdo-pgsql --with-pdo-sqlite --with-pgsql --with-png-dir --with-readline --with-snmp --with-sqlite3 --with-unixODBC=/usr --with-xpm-dir=/usr --with-xsl --with-zlib --without-pcre-jit
-       make clean
-       make -j$(cat /proc/cpuinfo | grep 'processor ' | wc -l)
-       ```
-
-#### 5) Run test cases (Optional)
+#### 4) Run test cases (Optional)
 
 ```bash
 mv ext/opcache/tests/log_verbosity_bug.phpt ext/opcache/tests/backlog_verbosity_bug.phptback
-make test
+./sapi/cli/php run-tests.php -P -d extension=`pwd`/modules/zend_test.so -g "FAIL,XFAIL,BORK,WARN,LEAK,SKIP" --offline 
 ```
+_**Note:**_
 
-_**Note:**_ _There are test case failures, most of which are also observed on Intel x86 platform. These failures can be ignored._
+* _For `./ext/soap/tests/bugs/bug76348.phpt` test case: This failure appear on x86_64 and s390x_
+* _For `ext/enchant/tests/dict_suggest.phpt` test case: This test failure is fixed in later release , refer to this [issue](https://bugs.php.net/bug.php?id=79311) for details._  
+* _For the execution of `ext/pdo_mysql`,`ext/mysqli` and `ext/pdo_pgsql` test case modules, Mysql and Postgresql server needs to be up and running. Also should have a test database._   
 
-#### 6) Install PHP
+#### 5) Install PHP
 
 ```bash
 sudo make install
@@ -354,165 +263,11 @@ sudo install -m644 php.ini-production /usr/local/etc/php.ini
 sudo sed -i 's@php/includes"@&\ninclude_path = ".:/usr/local/lib/php"@' /usr/local/etc/php.ini
 ```
 
-#### 7) Verify install success
+#### 6) Verify install success
 
 ```bash
 php -v
 ```
-
-## Step 2: Configure PHP
-
-### 1) PHP-FPM
-
-* Modify the file /usr/local/etc/php-fpm.conf.default to set php-fpm pid:
-
-  ```bash
-  sudo sed -E -i 's/^;(pid.*)/\1/g' /usr/local/etc/php-fpm.conf.default
-  ```
-
-  ```diff
-  @@ -14,7 +14,7 @@
-  ; Pid file
-  ; Note: the default prefix is @EXPANDED_LOCALSTATEDIR@
-  ; Default Value: none
-  - ;pid = run/php-fpm.pid
-  + pid = run/php-fpm.pid
-
-  ; Error log file
-  ; If it's set to "syslog", log is sent to syslogd instead of being written
-  ```
-
-* Execute the following commands:
-
-  ```bash
-  sudo mv /usr/local/etc/php-fpm.conf.default /usr/local/etc/php-fpm.conf
-  sudo mv /usr/local/etc/php-fpm.d/www.conf.default /usr/local/etc/php-fpm.d/www.conf
-  ```
-
-  * RHEL (7.5, 7.6, 7.7. 8.0), SLES and Ubuntu
-    * Modify the file /<source_root>/php-src/sapi/fpm/php-fpm.service.in to set php-fpm service environment variables:
-
-      ```diff
-      @@ -8,7 +8,7 @@ After=network.target
-
-       [Service]
-      -Type=@php_fpm_systemd@
-      -PIDFile=@EXPANDED_LOCALSTATEDIR@/run/php-fpm.pid
-      -ExecStart=@EXPANDED_SBINDIR@/php-fpm --nodaemonize --fpm-config @EXPANDED_SYSCONFDIR@/php-fpm.conf
-      +Type=simple
-      +PIDFile=/var/run/php-fpm.pid
-      +ExecStart=/usr/local/sbin/php-fpm --nodaemonize --fpm-config /usr/local/etc/php-fpm.conf
-       ExecReload=/bin/kill -USR2 $MAINPID
-       PrivateTmp=true
-      ```
-
-    * Execute the following commands:
-      * RHEL (7.5, 7.6, 7.7, 8.0) and Ubuntu (16.04, 18.04, 19.10)
-
-        ```bash
-        sudo cp /<source_root>/php-src/sapi/fpm/php-fpm.service.in /lib/systemd/system/php-fpm.service
-        ```
-
-      * SLES (12 SP4, 15 SP1)
-
-        ```bash
-        sudo cp /<source_root>/php-src/sapi/fpm/php-fpm.service.in /usr/lib/systemd/system/php-fpm.service
-        ```
-
-      * RHEL (7.5, 7.6, 7.7, 8.0), SLES (12 SP4, 15 SP1), and Ubuntu (16.04, 18.04, 19.10)
-
-        ```bash
-        sudo systemctl enable php-fpm.service
-        sudo systemctl daemon-reload
-        sudo systemctl start php-fpm.service
-        ```
-
-#### 2) Zend OPcache
-
-* Modify the file /usr/local/etc/php.ini to enable Zend OPcache:
-
-  ```diff
-  @@ -1798,6 +1798,7 @@ ldap.max_links = -1
-   [opcache]
-   ; Determines if Zend OPCache is enabled
-   ;opcache.enable=1
-  + zend_extension=opcache.so
-
-   ; Determines if Zend OPCache is enabled for the CLI version of PHP
-   ;opcache.enable_cli=1
-  ```
-
-   ***Note:*** Execute the command `php -v` to notice the message **with Zend OPcache v7.3.10**
-
-#### 3) Apache if built with PHP
-
-* RHEL and Ubuntu
-  * Open the file /etc/httpd/conf/httpd.conf on RHEL or the file /etc/apache2/apache2.conf on Ubuntu and add the following lines:
-
-    ```apache
-    <FilesMatch \.php$>
-        SetHandler application/x-httpd-php
-    </FilesMatch>
-    ```
-
-  * Execute the following commands:
-
-    * RHEL (7.5, 7.6, 7.7, 8.0)
-
-      ```bash
-      sudo systemctl restart httpd
-      ```
-
-    * Ubuntu (16.04, 18.04, 19.10)
-
-      ```bash
-      sudo a2dismod mpm_event
-      sudo a2enmod mpm_prefork
-      sudo systemctl restart apache2
-      ```
-
-* SLES
-  * Open the file ***/etc/apache2/httpd.conf*** and add the following lines:
-
-    ```apache
-    LoadModule php7_module /usr/lib64/apache2/libphp7.so
-    <FilesMatch \.php$>
-        SetHandler application/x-httpd-php
-    </FilesMatch>
-    ```
-
-  * Execute the following commands:
-
-    ```bash
-    sudo a2enmod mpm_prefork
-    sudo systemctl restart apache2
-    ```
-
-## Step 3: Verify if PHP works on Apache HTTP Server
-
-* Create the file `info.php` inside the directory ***/var/www/html*** for RHEL and Ubuntu or inside the directory ***/srv/www/htdocs*** for SLES and add the following lines:
-
-  ```php
-  <?php
-      phpinfo();
-  ?>
-  ```
-
-* Execute the following commands:
-
-  * RHEL (7.5, 7.6, 7.7, 8.0)
-
-    ```bash
-    sudo systemctl restart httpd
-    ```
-
-  * SLES (12 SP4, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
-
-    ```bash
-    sudo systemctl restart apache2
-    ```
-
-* Access <http://IP-address/info.php> to see PHP and Apache HTTP Server information
 
 ### References:
 
