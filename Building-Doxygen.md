@@ -2,18 +2,19 @@
 
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL(7.6, 7.7, 7.8) have `1.8.5`
-* RHEL (8.0 , 8.1) has `1.8.14`
-* SLES (12 SP4, 12 SP5) has `1.8.6`
+* RHEL (7.6, 7.7, 7.8) has `1.8.5`
+* RHEL 8.1 has `1.8.14`
+* SLES 12 (SP4, SP5) has `1.8.6`
 * SLES 15 SP1 has `1.8.14`
 * Ubuntu 16.04 has `1.8.11`
-* Ubuntu (18.04, 19.10) have `1.8.13`
+* Ubuntu 18.04 has `1.8.13`
+* Ubuntu 20.04 has `1.8.17`
 
-The instructions provided below specify the steps to build Doxygen version 1.8.17 on Linux on IBM Z for
+The instructions provided below specify the steps to build Doxygen version 1.8.18 on Linux on IBM Z for
 
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
 
@@ -30,7 +31,7 @@ export SOURCE_ROOT=/<source_root>/
   * RHEL (7.6, 7.7, 7.8)
     ```sh
 	sudo subscription-manager repos --enable=rhel-7-server-for-system-z-devtools-rpms
-	sudo yum install -y git flex bison texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan qt-devel latex ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python-argparse.noarch devtoolset-7
+	sudo yum install -y git flex bison texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan qt-devel ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x devtoolset-7
 
 	# Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
 	sudo scl enable devtoolset-7 bash
@@ -42,14 +43,15 @@ export SOURCE_ROOT=/<source_root>/
 	cd cmake-3.7.2
 	./configure --prefix=/usr/local
 	make && sudo make install
+	export PATH=$PATH:/usr/local/bin
     ```
 
-  * RHEL (8.0, 8.1)
+  * RHEL 8.1
     ```sh
 	sudo yum install -y git flex bison gcc gcc-c++ texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan python3-qt5-devel.s390x doxygen-latex.s390x ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python3-argh.noarch cmake unzip diffutils
     ```
 
-  * SLES (12 SP4, 12 SP5)
+  * SLES 12 (SP4, SP5)
     ```sh
     sudo zypper install -y git flex bison gcc8 gcc8-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt4-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake
     ```
@@ -73,8 +75,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git cmake python flex bison qt5-default build-essential texlive libc6 libclang1-3.* libgcc1 libstdc++6 doxygen-doc doxygen-gui doxygen-latex graphviz libxml2-utils
     ```
 
-
-  * Ubuntu 19.10
+  * Ubuntu 20.04
     ```sh
     sudo apt-get update
     sudo apt-get install -y git cmake python flex bison qt5-default build-essential texlive libc6 libclang1 libgcc1 libstdc++6 doxygen-doc doxygen-gui doxygen-latex graphviz libxml2-utils
@@ -123,7 +124,7 @@ export SOURCE_ROOT=/<source_root>/
   wget http://mirrors.ctan.org/macros/latex/contrib/tabu/tabu.sty
   ```
 
-  *  Perform the following steps for SLES (12 SP4 and 12 SP5)
+  *  Perform the following steps for SLES 12 (SP4, SP5)
   ```  sh
   wget http://mirrors.ctan.org/support/epstopdf/epstopdf.pl  
   sudo mv epstopdf.pl /usr/local/bin/epstopdf  
@@ -143,7 +144,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   git clone git://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_8_17
+  git checkout Release_1_8_18
   ```
 
 #### 1.5) Create a build directory
@@ -168,10 +169,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * For RHEL and and SLES only
   ```sh
-  wget  http://doxygen.nl/files/doxygen_manual-1.8.17.pdf.zip
-  unzip  doxygen_manual-1.8.17.pdf.zip
+  wget  http://doxygen.nl/files/doxygen_manual-1.8.18.pdf.zip
+  unzip  doxygen_manual-1.8.18.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.8.17.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.8.18.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
@@ -182,8 +183,6 @@ export SOURCE_ROOT=/<source_root>/
   ```  
 **Note:** 
 * _For SLES 15 SP1, set LANG="en_US.utf-8"._
-* _For RHEL 8.1, after installtion please run 'export PATH=/usr/local/bin:$PATH'_
-* _For RHEL(8.0, 8.1) and SLES 15 SP1 'make tests' command is expected to fail. Check this https://github.com/doxygen/doxygen/pull/7470 for more information._
 
 ### References:
 https://github.com/doxygen/doxygen
