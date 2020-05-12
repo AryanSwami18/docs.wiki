@@ -1,7 +1,7 @@
 # Building Minio
 
-The instructions provided below specify the steps to build Minio version RELEASE.2020-01-16T22-40-29Z and Minio-Client (mc) version RELEASE.2020-01-13T22-49-03Z on Linux on IBM Z for the following distributions:
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+The instructions provided below specify the steps to build Minio version RELEASE.2020-03-09T18-26-53Z and Minio-Client (mc) version RELEASE.2020-03-06T23-29-45Z on Linux on IBM Z for the following distributions:
+*	RHEL (7.6, 7.7, 8.0, 8.1)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 19.10)
 
@@ -16,18 +16,14 @@ _**General Notes:**_
 * RHEL (7.5, 7.6, 7.7)
 
         sudo yum install -y git make wget tar gcc curl which
-      
+
 * RHEL (8.0, 8.1)
 
         sudo yum install -y git make wget tar gcc curl which diffutils jq
-       
-* SLES (12 SP4, 12 SP5)
+
+* SLES (12 SP4, 12 SP5, 15 SP1)
 
         sudo zypper install -y git make wget tar gcc which curl gawk m4
-
-* SLES (15 SP1)
-
-        sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
 
 * Ubuntu (16.04, 18.04, 19.10)
 
@@ -55,7 +51,7 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/minio.git
       cd minio/
-      git checkout RELEASE.2020-01-16T22-40-29Z
+      git checkout RELEASE.2020-03-09T18-26-53Z
    ```
 #### 2.2) Build and Install Minio
 
@@ -80,7 +76,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
  test-race: verifiers build
  	@echo "Running unit tests under -race"
 ```
-   
+
    ```shell
       cd $GOPATH/src/github.com/minio/minio
       make
@@ -88,11 +84,13 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
    ```   
 
 #### 2.3) Run tests (Optional)
-          
+
    ```shell
       cd $GOPATH/src/github.com/minio/minio
       make test
    ```   
+
+   * Test case `TestNDJSON/parking-citations-10 at reader_test.go:73` in the pkg/s3select/simdj package is failing on s390x. This test code is platform specific and known to fail on s390x.
 
 #### 2.4) Start Minio Server  
 
@@ -106,7 +104,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
 
 ## Step 3: Download, build and configure Minio-Client (mc)
 
-#### 3.1) Install Bison 3.1 (For SLES 12 SP4 and SLES 12 SP5)
+#### 3.1) Install Bison 3.1 (For SLES 12 SP4, SLES 12 SP5)
 
 ```shell
     cd $SOURCE_ROOT
@@ -117,7 +115,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
     sudo make install
 ```
 
-#### 3.2) Install Jq (For RHEL 7.x, SLES 12 SP4 and SLES 12 SP5)
+#### 3.2) Install Jq (For RHEL 7.x, SLES 12 SP4, SLES 12 SP5, SLES 15 SP1)
 
 ```shell
     cd $SOURCE_ROOT
@@ -136,7 +134,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/mc.git
       cd mc/
-      git checkout RELEASE.2020-01-13T22-49-03Z
+      git checkout RELEASE.2020-03-06T23-29-45Z
    ```
 
 #### 3.4) Build and Install mc
@@ -161,7 +159,7 @@ Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
  	@echo "Running functional tests"
  	@(env bash $(PWD)/functional-tests.sh)
 ```
-   
+
    ```shell
       cd $GOPATH/src/github.com/minio/mc
       make
@@ -190,6 +188,6 @@ Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
 
 ### References
 * https://docs.minio.io/docs/minio-quickstart-guide.html
-* https://github.com/minio/minio/tree/RELEASE.2020-01-16T22-40-29Z
+* https://github.com/minio/minio/tree/RELEASE.2020-03-09T18-26-53Z
 * https://docs.minio.io/docs/minio-client-quickstart-guide.html
-* https://github.com/minio/mc/tree/RELEASE.2020-01-13T22-49-03Z
+* https://github.com/minio/mc/tree/RELEASE.2020-03-06T23-29-45Z
