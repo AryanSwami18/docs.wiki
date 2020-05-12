@@ -10,9 +10,9 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    Ubuntu (18.04, 19.10) has `2.5.1`
 
 The instructions provided below specify the steps to build Ruby version 2.7.1 on Linux on IBM Z following distributions:
-*    RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*    RHEL (7.6, 7.7, 7.8, 8.1)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.10)
+*    Ubuntu (16.04, 18.04, 20.04)
 
 
 _**General Notes:**_
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1)
     
   ```
   sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
@@ -60,7 +60,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar gawk gzip
   ```  
   
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
   ```
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl libssl-dev
