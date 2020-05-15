@@ -18,7 +18,7 @@ _**General Notes:**_
 *   _A directory `/<source_root>/` will be referred to in these instructions. This is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Building and Installing Scala
+## Step 1: Build and Install Scala
 
 The main dependency for `Scala` requires `Java 1.8` or above.
 
@@ -27,7 +27,7 @@ The main dependency for `Scala` requires `Java 1.8` or above.
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.6, 7.7, 7.8) 
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2) 
 
 
     *   With OpenJDK:
@@ -48,30 +48,6 @@ export SOURCE_ROOT=/<source_root>/
         sudo yum install -y tar wget
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
-        
-*   RHEL (8.1, 8.2)  
-
-
-    *   With OpenJDK:
-
-        ```shell  
-        sudo yum install -y java-1.8.0-openjdk wget diffstat diffutils
-        ```
-
-    *   With IBM SDK:
-
-        ```shell  
-        sudo yum install -y tar wget diffstat diffutils
-        ```  
-         *  Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
-       
-    *   With AdoptOpenJDK:
-
-        ```shell  
-        sudo yum install -y tar wget diffstat diffutils
-        ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
-        
         
 *   SLES (12 SP4, 12 SP5, 15 SP1) 
 
