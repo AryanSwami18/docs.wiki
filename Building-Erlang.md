@@ -4,18 +4,17 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *   Ubuntu 16.04 has `18.3.0`
 *   Ubuntu 18.04 has `20.2.2`
-*   Ubuntu 19.10 has `21.2.6`
 
 The instructions provided below specify the steps to build Erlang version 22.2 on Linux on IBM Z for following distributions:
-*   RHEL (7.5, 7.6, 7.7, 8.0)
+*   RHEL (7.6, 7.7, 8.1)
 *   SLES (12 SP4, 15 SP1)
-*   Ubuntu (16.04, 18.04, 19.10)
+*   Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._ 
 
-## Step 1: Building and Installing Erlang 
+## Step 1: Build and Install Erlang 
 
 #### 1.1) Build using script
 
@@ -37,7 +36,7 @@ If the build completes successfully, go to STEP 1.4. In case of error, check `lo
 export SOURCE_ROOT=/<source_root>/
 ```
  
-*   RHEL (7.5, 7.6, 7.7)
+*   RHEL (7.6, 7.7)
 	
     *   With IBM JDK
         ```
@@ -49,11 +48,11 @@ export SOURCE_ROOT=/<source_root>/
         sudo yum install -y autoconf fop flex-devel gawk gcc gcc-c++ gzip java-1.8.0-openjdk-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
         ```
 
-*   RHEL 8.0
+*   RHEL 8.1
 	
     *   With IBM JDK
         ```
-        sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
+        sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget hostname
         ```
 	To install IBM Java 8, download IBM Java 8 SDK binary from [here](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link. Ensure to update both `JAVA_HOME` and `PATH` environment variables after the installation.
 	
@@ -86,7 +85,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y autoconf flex gawk gcc gcc-c++ gzip java-1_8_0-openjdk-devel libopenssl-1_1-devel libxml2-devel libxslt-tools ncurses-devel make tar unixODBC-devel wget
         ```
 
-*   Ubuntu (16.04, 18.04, 19.10)
+*   Ubuntu (16.04, 18.04)
     
     *   With IBM JDK
         ```bash
