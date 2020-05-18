@@ -129,7 +129,23 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
      export PATH=$PATH:$SOURCE_ROOT/bazel/output/
      ```   
 
-#### 1.4)  Build TensorFlow
+#### 1.4)  Patch Bazel tools
+
+* Patch the Bazel tools to fix [issue 11098](https://github.com/bazelbuild/bazel/issues/11098)
+
+  ```bash
+  cd $SOURCE_ROOT/bazel
+  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build --host_javabase="@local_jdk//:jdk" //:bazel-distfile
+
+  PATCH="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.0.0/patch"
+
+  JTOOLS=$SOURCE_ROOT/remote_java_tools_linux
+  mkdir -p $JTOOLS && cd $JTOOLS
+  unzip $SOURCE_ROOT/bazel/derived/distdir/java_tools_javac10_linux-v3.2.zip
+  curl -sSL $PATCH/tools.diff | patch -p1 || echo "Error: Patch Bazel tools"
+  ```
+
+#### 1.5)  Build TensorFlow
 
 * Download source code
   ```shell
@@ -230,8 +246,9 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 * Run complete testsuite  
 
   ```shell  
+  JTOOLS=$SOURCE_ROOT/remote_java_tools_linux
   cd $SOURCE_ROOT/tensorflow
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --define=tensorflow_mkldnn_contraction_kernel=0 --host_javabase="@local_jdk//:jdk" --test_tag_filters=-gpu,-benchmark-test,-v1only -k   --test_timeout 300,450,1200,3600 --build_tests_only --test_output=errors -- //tensorflow/... -//tensorflow/compiler/... -//tensorflow/lite/... -//tensorflow/core/platform/cloud/... -//tensorflow/java/... -//tensorflow/contrib/... 
+  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --define=tensorflow_mkldnn_contraction_kernel=0 --host_javabase="@local_jdk//:jdk" --override_repository=remote_java_tools_linux=$JTOOLS --test_tag_filters=-gpu,-benchmark-test,-v1only -k   --test_timeout 300,450,1200,3600 --build_tests_only --test_output=errors -- //tensorflow/... -//tensorflow/compiler/... -//tensorflow/lite/... -//tensorflow/core/platform/cloud/... -//tensorflow/contrib/... 
   ```  
   
   _**Note:** If tests fail with `'_NamespacePath' object has no attribute 'sort'` error, upgrade setuptools dependency with below command and rerun the test:_    
@@ -241,17 +258,18 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   _**Note:** Skipping some test modules due to below issues:_            
    *  `//tensorflow/lite` and `//tensorflow/core/platform/cloud` skipped due to BoringSSL, refer [#14039](https://github.com/tensorflow/tensorflow/issues/14039) for details  
-   *  `//tensorflow/java` is under investigation, refer [#19770](https://github.com/tensorflow/tensorflow/issues/19770) for details  
    *  `//tensorflow/contrib` skipped as tf.contrib has been deprecated from v2.x onwards      
   
   
 * Run individual test 
   ```shell
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --define=tensorflow_mkldnn_contraction_kernel=0 --host_javabase="@local_jdk//:jdk" //tensorflow/<module_name>:<testcase_name>
+  JTOOLS=$SOURCE_ROOT/remote_java_tools_linux
+  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --define=tensorflow_mkldnn_contraction_kernel=0 --host_javabase="@local_jdk//:jdk" --override_repository=remote_java_tools_linux=$JTOOLS //tensorflow/<module_name>:<testcase_name>
   ```  
     For example,   
     ```shell
-    bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --define=tensorflow_mkldnn_contraction_kernel=0 --host_javabase="@local_jdk//:jdk" //tensorflow/python/kernel_tests:topk_op_test
+    JTOOLS=$SOURCE_ROOT/remote_java_tools_linux
+    bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --define=tensorflow_mkldnn_contraction_kernel=0 --host_javabase="@local_jdk//:jdk" --override_repository=remote_java_tools_linux=$JTOOLS //tensorflow/python/kernel_tests:topk_op_test
     ```  
  
   _**Note:**_       
