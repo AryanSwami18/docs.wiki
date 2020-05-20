@@ -4,14 +4,14 @@ Carbon is one of the components of Graphite which is responsible for receiving m
 
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
 *    Ubuntu 16.04 has `0.9.15-1`
-*	 Ubuntu 18.04 has `1.0.2-1`
-*	 Ubuntu 19.10 has `1.1.4-2`
+*	Ubuntu 18.04 has `1.0.2-1`
+*	Ubuntu 20.04 has `1.1.4-2`
 
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.7 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.10)
+*    Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
 
@@ -20,7 +20,7 @@ _**General Notes:**_
 
 ### Step 1: Install dependencies
 
-*    RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 
      ```
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel python3 python3-pip python3-devel
@@ -39,7 +39,7 @@ _**General Notes:**_
      sudo zypper install -y python3-devel python3-pip gcc curl libffi-devel python3-xml  
      ```
 
-*    Ubuntu (16.04, 18.04, 19.10)
+*    Ubuntu (16.04, 18.04, 20.04)
 
      ```
      sudo apt-get update
