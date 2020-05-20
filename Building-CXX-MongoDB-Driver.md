@@ -1,10 +1,16 @@
 # Building CXX MongoDB Driver
 
+Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:   
+
+*  Ubuntu 18.04 has `1.1.2`
+*  Ubuntu 20.04 has `1.1.3`
+*  RHEL (7.6, 7.7, 7.8) has `3.2.0`
+
 The instructions provided below specify the steps to build CXX MongoDB Driver 3.5.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_ 
  
@@ -35,7 +41,7 @@ _**General Notes:**_
 	sudo make install
     ```
     
-* RHEL (8.0, 8.1)
+* RHEL (8.1, 8.2)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget diffutils cmake python2
   ```
@@ -45,10 +51,10 @@ _**General Notes:**_
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ git make libopenssl-devel pkg-config snappy-devel tar wget
   ```
 
-* Ubuntu (16.04, 18.04, 19.10) 
+* Ubuntu (16.04, 18.04, 20.04) 
   ```shell
   sudo apt-get update
-  sudo apt-get install -y cmake gcc git libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget
+  sudo apt-get install -y cmake gcc g++ git libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget
   ```
 
 #### 1.2) Build and Install MongoDB C Driver
@@ -87,7 +93,7 @@ sudo make install
 The example code given below is used to perform a basic test to ensure that the CXX MongoDB Driver is working as expected, and can connect to, modify and query a MongoDB server. 
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
-#### 2.1) Starting MongoDB
+#### 2.1) Start MongoDB
 
   To run this validation test, MongoDB must be running on the default port, 27017. 
   The following commands are an example of how to start a MongoDB server and then connect to it with the client shell. 
