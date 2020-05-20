@@ -1,10 +1,10 @@
 # Building Couchbase
 
-The instructions provided below specify the steps to build Couchbase version 6.0.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Couchbase version 6.0.4 on Linux on IBM Z for following distributions:
 
 * Ubuntu (16.04, 18.04)
-* RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4)
+* RHEL (7.6, 7.7, 8.1)
+* SLES (12 SP4, 12 SP5)
 
 _**General Notes:**_  
 
@@ -19,7 +19,8 @@ export SOURCE_ROOT=/<source_root>/
 
 *   Ubuntu (16.04)
 ```bash
-sudo apt-get update && sudo apt-get install autoconf automake check cmake curl flex gcc-5 git g++-5 libcurl4-openssl-dev libevent-dev libglib2.0-dev libncurses5-dev libsnappy-dev libssl-dev libtool libxml2-utils make openssl pkg-config python python-dev ruby sqlite3 subversion tar unixodbc unixodbc-dev vim wget xsltproc golang-1.10 patch xinetd
+sudo apt-get update && sudo apt-get install -y autoconf automake check cmake curl flex gcc-5 git g++-5 libcurl4-openssl-dev libevent-dev libglib2.0-dev libncurses5-dev libsnappy-dev libssl-dev libtool libxml2-utils make openssl pkg-config python python-dev ruby sqlite3 subversion tar unixodbc unixodbc-dev wget xsltproc golang-1.10 patch xinetd xutils-dev
+
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 40
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 40
 export PATH=/usr/lib/go-1.10/bin:$PATH
@@ -27,41 +28,47 @@ export PATH=/usr/lib/go-1.10/bin:$PATH
 
 *   Ubuntu (18.04)
 ```bash
-sudo apt-get update && sudo apt-get install autoconf automake check cmake curl flex gcc-5 git g++-5 libcurl4-gnutls-dev libevent-dev libglib2.0-dev libncurses5-dev libsnappy-dev libssl1.0-dev libtool libxml2-utils make openssl pkg-config python python-dev ruby sqlite3 subversion tar unixodbc unixodbc-dev vim wget xsltproc golang-1.10 patch xinetd
+sudo apt-get update && sudo apt-get install -y autoconf automake check cmake curl flex gcc-5 git g++-5 libcurl4-gnutls-dev libevent-dev libglib2.0-dev libncurses5-dev libsnappy-dev libssl1.0-dev libtool libxml2-utils make openssl pkg-config python python-dev ruby sqlite3 subversion tar unixodbc unixodbc-dev wget xsltproc golang-1.10 patch xinetd xutils-dev
+
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 40
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 40
 export PATH=/usr/lib/go-1.10/bin:$PATH
 ```
 
 
-*	RHEL (7.5, 7.6, 7.7)
+*	RHEL (7.6, 7.7)
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib/
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
-sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++ which makedepend
+
+sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which makedepend
 ```
 
-*   RHEL (8.0) 
+*   RHEL (8.1)
 
 ```bash
-  export LD_LIBRARY_PATH=/usr/local/lib
-  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
-  export LD_RUN_PATH=/usr/lib:/usr/local/lib
-  sudo yum install autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git hostname libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel sqlite-devel subversion tar unixODBC vim wget xinetd golang patch gcc gcc-c++ which makedepend
-  sudo ln -s /usr/bin/python2.7 /usr/bin/python
-  sudo yum remove snappy
+export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
+export LD_RUN_PATH=/usr/lib:/usr/local/lib
+
+sudo subscription-manager repos --enable codeready-builder-for-rhel-8-s390x-rpms
+
+sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git hostname libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which imake
+
+sudo ln -s /usr/bin/python2.7 /usr/bin/python
 ```
 
-*	SLES (12 SP4)
+*	SLES (12 SP4, 12 SP5)
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:/usr/local/lib64:/usr/local/lib/:/usr/lib/:$SOURCE_ROOT/couchbase/install/lib/:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/root/couchbase/couchbase/build/kv_engine
-sudo zypper install autoconf automake cmake curl flex git-core libevent-2_0-5 libtool libxml2-tools libxslt-tools make libncurses6 ncurses-devel pkg-config libsnappy1 sqlite3 python python-xml ruby tar unixODBC vim wget xinetd libz1 zlib-devel gcc gcc-c++ patch which makedepend
+
+sudo zypper install -y autoconf automake cmake curl flex git-core libevent-2_0-5 libtool libxml2-tools libxslt-tools make libncurses6 ncurses-devel pkg-config libsnappy1 sqlite3 python python-xml ruby tar unixODBC wget xinetd libz1 zlib-devel gcc gcc-c++ patch which makedepend
 ```
 
 *	**Install Go v1.11.4** (For SLES only)
 ```bash
-cd $SOURCE_ROOT/
+cd $SOURCE_ROOT
 wget https://storage.googleapis.com/golang/go1.11.4.linux-s390x.tar.gz
 chmod ugo+r go1.11.4.linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go1.11.4.linux-s390x.tar.gz
@@ -70,8 +77,7 @@ sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 go version
 ```
 
-**Note:** `python -V` should be `2.7.x` 
-
+**Note:** `python -V` should be `2.7.x`
 
 *	For RHEL and SLES only:
 
@@ -87,22 +93,22 @@ go version
 	make && sudo make install
 	```
 
-	*	For RHEL (7.5, 7.6, 7.7)
+	*	For RHEL (7.6, 7.7)
 	```bash
 	sudo mv /usr/bin/gcc /usr/bin/gcc-4.8.5
 	sudo mv /usr/bin/g++ /usr/bin/g++-4.8.5
 	sudo mv /usr/bin/c++ /usr/bin/c++-4.8.5
 	sudo rm /usr/bin/cc
 	```
-	
-	*	For RHEL (8.0)
+
+	*	For RHEL (8.1)
 	```bash
-	sudo mv /usr/bin/gcc /usr/bin/gcc-8.2.1
-	sudo mv /usr/bin/g++ /usr/bin/g++-8.2.1
-	sudo mv /usr/bin/c++ /usr/bin/c++-8.2.1
+	sudo mv /usr/bin/gcc /usr/bin/gcc-8.3.1
+	sudo mv /usr/bin/g++ /usr/bin/g++-8.3.1
+	sudo mv /usr/bin/c++ /usr/bin/c++-8.3.1
 	sudo rm /usr/bin/cc
 	```
-	
+
 
 	*	For SLES
 	```bash
@@ -122,13 +128,15 @@ go version
 	export CXX=/usr/local/bin/s390x-ibm-linux-gnu-g++
 	sudo /sbin/ldconfig
 	gcc --version
-	```	
+	```
 
 	*	**check**(0.12.0)(For SLES only)
 
 	```bash
+	cd $SOURCE_ROOT
 	wget https://github.com/libcheck/check/releases/download/0.12.0/check-0.12.0.tar.gz
-	tar -xvf check-0.12.0.tar.gz
+	tar -xzf check-0.12.0.tar.gz
+	cd check-0.12.0
 	autoreconf --install
 	./configure
 	make
@@ -150,83 +158,82 @@ go version
 	 make && sudo make install
 	```
 
-	*	RHEL (8.0)
+	* RHEL (8.1)
 
 	```bash
 	  sudo mv /usr/lib64/libcrypto.so /usr/lib64/backlibcrypto.soback
 	  sudo mv /usr/lib64/libssl.so /usr/lib64/backlibssl.soback
 	  sudo ln -s /usr/lib/libcrypto.so.1.0.0 /usr/lib64/libcrypto.so
 	  sudo ln -s /usr/lib/libssl.so.1.0.0 /usr/lib64/libssl.so
-	  export OPENSSL_DIR=/root/couchbase/openssl-1.0.2h
+	  export OPENSSL_DIR=$SOURCE_ROOT/couchbase/openssl-1.0.2h
 	```
 
 
 *	**cmake**(3.14.5)(For RHEL only)
 
-
-```bash
-  cd $SOURCE_ROOT
-  wget https://github.com/Kitware/CMake/releases/download/v3.14.5/cmake-3.14.5.tar.gz
-  tar -xvf cmake-3.14.5.tar.gz
-  cd cmake-3.14.5
-  ./bootstrap
-  make && sudo make install
-  hash -r
-```
+	```bash
+	cd $SOURCE_ROOT
+	wget https://github.com/Kitware/CMake/releases/download/v3.14.5/cmake-3.14.5.tar.gz
+	tar -xzf cmake-3.14.5.tar.gz
+	cd cmake-3.14.5
+	./bootstrap
+	make && sudo make install
+	hash -r
+	```
 
 *	For SLES:
 
 	*	**lz4**(1.8.1.2)
 
 	```bash
-	  cd $SOURCE_ROOT
-	  wget https://github.com/lz4/lz4/archive/v1.8.1.2.tar.gz
-	  tar -xvf v1.8.1.2.tar.gz
-	  cd v1.8.1.2
-	  make
-	  sudo make install
-	  hash -r
+	cd $SOURCE_ROOT
+	wget https://github.com/lz4/lz4/archive/v1.8.1.2.tar.gz
+	tar -xzf v1.8.1.2.tar.gz
+	cd lz4-1.8.1.2
+	make
+	sudo make install
+	hash -r
 	```
 
 	*	**snappy**(1.1.5)
 
 	```bash
-	  cd $SOURCE_ROOT
-	  git clone https://github.com/google/snappy.git
-	  cd snappy
-	  git checkout 1.1.5
-	  mkdir build
-	  cd build && cmake ../ && make
-	  sudo make install
-	  hash -r
+	cd $SOURCE_ROOT
+	git clone https://github.com/google/snappy.git
+	cd snappy
+	git checkout 1.1.5
+	mkdir build
+	cd build && cmake ../ && make
+	sudo make install
+	hash -r
 	```
 
 	*	**libevent**(2.1.8)
 
 	```bash
-	  cd $SOURCE_ROOT
-	  wget https://github.com/libevent/libevent/releases/download/release-2.1.8-stable/libevent-2.1.8-stable.tar.gz
-	  tar -xvf libevent-2.1.8-stable.tar.gz
-	  cd libevent-2.1.8-stable
-	  ./configure
-	  make
-	  sudo make install
+	cd $SOURCE_ROOT
+	wget https://github.com/libevent/libevent/releases/download/release-2.1.8-stable/libevent-2.1.8-stable.tar.gz
+	tar -xzf libevent-2.1.8-stable.tar.gz
+	cd libevent-2.1.8-stable
+	./configure
+	make
+	sudo make install
 	```
 
 	*	**curl**(7.60.0)
 
 	```bash
-	  cd $SOURCE_ROOT
-	  git clone https://github.com/curl/curl.git
-	  cd curl
-	  git checkout curl-7_60_0
-	  cmake -G "Unix Makefiles" .
-	  make
-	  sudo make install
-	  hash -r
+	cd $SOURCE_ROOT
+	git clone https://github.com/curl/curl.git
+	cd curl
+	git checkout curl-7_60_0
+	cmake -G "Unix Makefiles" .
+	make
+	sudo make install
+	hash -r
 	```
 
-*   Install Java (Ubuntu 16.04, 18.04, SLES 12 SP4 & RHEL 8.0 Only)
+*   Install Java (Ubuntu 16.04, 18.04, SLES 12 SP4, SP5 & RHEL 8.x Only)
 
 ```bash
 cd $SOURCE_ROOT
@@ -245,60 +252,60 @@ export PATH=$JAVA_HOME/bin:$PATH
 _**Note:** `java -version` should be `1.8.0_xxx`_
 
 
-
 *	Install json
 ```bash
-	cd $SOURCE_ROOT
-	git clone https://github.com/nlohmann/json
-	cd json
-	export PATH=$PATH:`pwd`
+cd $SOURCE_ROOT
+git clone https://github.com/nlohmann/json
+cd json
+export PATH=$PATH:`pwd`
 ```
 
-*	Install Boost 1.69.0 
+*	Install Boost 1.69.0
 ```bash
-	cd $SOURCE_ROOT
-	wget https://dl.bintray.com/boostorg/release/1.69.0/source/boost_1_69_0.tar.gz
-	tar -xvzf boost_1_69_0.tar.gz
-	sudo ln -s $SOURCE_ROOT/boost_1_69_0/boost /usr/include/boost
-	export BOOST_INCLUDE_DIR=$SOURCE_ROOT/boost_1_69_0/boost (For RHEL & SLES only)
+cd $SOURCE_ROOT
+wget https://dl.bintray.com/boostorg/release/1.69.0/source/boost_1_69_0.tar.gz
+tar -xzf boost_1_69_0.tar.gz
+sudo ln -s $SOURCE_ROOT/boost_1_69_0/boost /usr/include/boost
+export BOOST_INCLUDE_DIR=$SOURCE_ROOT/boost_1_69_0/boost  #For RHEL & SLES only
 ```
 
-*	Erlang couchbase-watson
+*	Install Erlang couchbase-watson
 
-```bash
-	cd $SOURCE_ROOT
-	git clone https://github.com/couchbasedeps/erlang.git
-	cd erlang && git checkout couchbase-watson
-	./otp_build autoconf
-	touch lib/debugger/SKIP lib/megaco/SKIP lib/observer/SKIP lib/wx/SKIP
-```
+    * Download the source code
+    ```bash
+    cd $SOURCE_ROOT
+    git clone https://github.com/couchbasedeps/erlang.git
+    cd erlang && git checkout couchbase-watson
+    ./otp_build autoconf
+    touch lib/debugger/SKIP lib/megaco/SKIP lib/observer/SKIP lib/wx/SKIP
+    ```
 
-* For (Ubuntu 16.04, RHEL and SLES Only)
-```bash
+    *  For (Ubuntu 16.04, RHEL and SLES) Only
+    ```bash
 	./configure --prefix=/usr/local --enable-smp-support --disable-hipe --disable-fp-exceptions CFLAGS="-fno-strict-aliasing -O3 -ggdb3 -DOPENSSL_NO_EC=1"
 	make -j$(cat /proc/cpuinfo | grep processor | wc -l) && sudo make install
 	hash -r
-```
+    ```
 
-* For Ubuntu 18.04 Only
+    *  For Ubuntu 18.04 Only
 
-```bash
+    ```bash
 	./configure --prefix=/usr/local --enable-smp-support --disable-hipe --disable-fp-exceptions CFLAGS="-fno-strict-aliasing -O3 -ggdb3"
 	make -j$(cat /proc/cpuinfo | grep processor | wc -l) && sudo make install
 	hash -r
-```
+    ```
 
 *	Install  Flatbuffers
 
-	   * Download the source code
+	* Download the source code
 
 	```bash
-		cd $SOURCE_ROOT
-		git clone https://github.com/google/flatbuffers
-		cd flatbuffers && git checkout v1.5.0
+	cd $SOURCE_ROOT
+	git clone https://github.com/google/flatbuffers
+	cd flatbuffers && git checkout v1.5.0
 	```
 
-	   * Create a patch for the file `include/flatbuffers/flatbuffers.h`
+	* Create a patch for the file `include/flatbuffers/flatbuffers.h`
 
 	```bash
 	cd $SOURCE_ROOT
@@ -315,61 +322,59 @@ _**Note:** `java -version` should be `1.8.0_xxx`_
 	EOF
 	```
 
-	   * Build and Install flatbuffers
+	* Build and Install flatbuffers
 
 	```bash
-		cd flatbuffers
-		cmake -G "Unix Makefiles"
-		make && export PATH=$PATH:`pwd`
-		sudo make install
-		hash -r
+	cd flatbuffers
+	cmake -G "Unix Makefiles"
+	make && export PATH=$PATH:`pwd`
+	sudo make install
+	hash -r
 	```
 
 *	Install  ICU 54.1
 
 ```bash
-	cd $SOURCE_ROOT
-	git clone https://github.com/couchbasedeps/icu4c.git
-	cd icu4c/source && git checkout r54.1
-	./configure --prefix=/usr/local --disable-extras --disable-layout --disable-tests --disable-samples
-	make && sudo make install
-	hash -r
+cd $SOURCE_ROOT
+git clone https://github.com/couchbasedeps/icu4c.git
+cd icu4c/source && git checkout r54.1
+./configure --prefix=/usr/local --disable-extras --disable-layout --disable-tests --disable-samples
+make && sudo make install
+hash -r
 ```
 
 *	Install  Jemalloc 4.3.1
 
-	```bash
-		cd $SOURCE_ROOT
-		git clone https://github.com/couchbasedeps/jemalloc.git
-		cd jemalloc && git checkout 4.3.1
-		autoconf configure.ac > configure
-		chmod u+x configure
-		CPPFLAGS=-I/usr/local/include ./configure --prefix=/usr/local --with-jemalloc-prefix=je_ --disable-cache-oblivious --disable-zone-allocator --enable-prof
-		make build_lib_shared
-		sudo make install_lib_shared install_include
-	```
+```bash
+cd $SOURCE_ROOT
+git clone https://github.com/couchbasedeps/jemalloc.git
+cd jemalloc && git checkout 4.3.1
+autoconf configure.ac > configure
+chmod u+x configure
+CPPFLAGS=-I/usr/local/include ./configure --prefix=/usr/local --with-jemalloc-prefix=je_ --disable-cache-oblivious --disable-zone-allocator --enable-prof
+make build_lib_shared
+sudo make install_lib_shared install_include
+```
 
-	* 	For SLES:
-	
-	_**Note:** `ls /usr/lib64/libjemalloc.so.2` should show `No such file or directory`. If `/usr/lib64/libjemalloc.so.2` exists, then perform the following:_
+_**Note for SLES:** `ls /usr/lib64/libjemalloc.so.2` should show `No such file or directory`. If `/usr/lib64/libjemalloc.so.2` exists, then perform the following:_
 
-	```bash
-		mv /usr/lib64/libjemalloc.so.2 ~/badlibjemalloc
-	```
+```bash
+mv /usr/lib64/libjemalloc.so.2 ~/badlibjemalloc
+```
 
 *	Install  V8 5.9
 
 ```bash
-	cd $SOURCE_ROOT
-	git clone https://github.com/couchbasedeps/v8.git
-	cd v8
-	git checkout 5.9-couchbase
-	make -j$(cat /proc/cpuinfo | grep processor | wc -l) s390x.release GYPFLAGS+="-Dcomponent=shared_library -Dv8_enable_backtrace=1 -Dv8_use_snapshot='true' -Dclang=0 -Dv8_use_external_startup_data=0 -Dv8_enable_i18n_support=0 -Dtest_isolation_mode=noop" PYTHONPATH=`pwd`/third_party/argparse-1.4.0
-	sudo cp -vR include/* /usr/local/include/
-	sudo chmod 644 /usr/local/include/libplatform/libplatform.h
-	sudo chmod 644 /usr/local/include/v8*h
-	sudo cp -v out/s390x.release/lib.target/libv8*.so /usr/local/lib/
-	sudo chmod -f 755 /usr/local/lib/libv8*.so
+cd $SOURCE_ROOT
+git clone https://github.com/couchbasedeps/v8.git
+cd v8
+git checkout 5.9-couchbase
+make -j$(cat /proc/cpuinfo | grep processor | wc -l) s390x.release GYPFLAGS+="-Dcomponent=shared_library -Dv8_enable_backtrace=1 -Dv8_use_snapshot='true' -Dclang=0 -Dv8_use_external_startup_data=0 -Dv8_enable_i18n_support=0 -Dtest_isolation_mode=noop -Dwerror=" PYTHONPATH=`pwd`/third_party/argparse-1.4.0
+sudo cp -vR include/* /usr/local/include/
+sudo chmod 644 /usr/local/include/libplatform/libplatform.h
+sudo chmod 644 /usr/local/include/v8*h
+sudo cp -v out/s390x.release/lib.target/libv8*.so /usr/local/lib/
+sudo chmod -f 755 /usr/local/lib/libv8*.so
 ```
 
 
@@ -379,24 +384,24 @@ _**Note:** `java -version` should be `1.8.0_xxx`_
 *	Download the Repo tool and ensure that it has execute permissions
 
 ```bash
-	cd $SOURCE_ROOT
-	curl https://storage.googleapis.com/git-repo-downloads/repo > repo
-	chmod a+x repo
+cd $SOURCE_ROOT
+curl https://storage.googleapis.com/git-repo-downloads/repo > repo
+chmod a+x repo
 ```
 
 ## Step 3 : Build and test Couchbase
 
-#### 3.1) Clone Couchbase 6.0.2
+#### 3.1) Clone Couchbase
 
-*	Clone the Couchbase 6.0.2 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
+*	Clone the Couchbase 6.0.4 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
 
 ```bash
-	mkdir -p $SOURCE_ROOT/couchbase
-	cd $SOURCE_ROOT/couchbase
-	git config --global user.email your@email.addr
-	git config --global user.name  your_name
-	../repo init -u git://github.com/couchbase/manifest -m released/couchbase-server/6.0.2.xml
-	../repo sync
+mkdir -p $SOURCE_ROOT/couchbase
+cd $SOURCE_ROOT/couchbase
+git config --global user.email your@email.addr
+git config --global user.name  your_name
+../repo init -u git://github.com/couchbase/manifest -m released/couchbase-server/6.0.4.xml
+../repo sync
 ```
 
 #### 3.2) Patch Files
@@ -428,8 +433,6 @@ cat <<EOF | patch -p0
  INCLUDE(FindCouchbaseValgrind)
  INCLUDE(FindCouchbaseV8)
 EOF
-
-
 ```
 
 2. `$SOURCE_ROOT/couchbase/forestdb/src/arch.h`
@@ -450,8 +453,6 @@ cat <<EOF | patch -p0
      #ifndef mutex_t
          // mutex
 EOF
-
-
 ```
 
 3. `$SOURCE_ROOT/couchbase/couchstore/src/views/bin/couch_view_file_merger.cc`
@@ -471,8 +472,6 @@ cat <<EOF | patch -p0
  int main(int argc, char *argv[])
  {
 EOF
-
-
 ```
 
 4. `$SOURCE_ROOT/couchbase/forestdb/utils/debug.cc`
@@ -491,9 +490,6 @@ cat <<EOF | patch -p0
      unsigned char *pc = (unsigned char *)u->uc_mcontext.gregs[REG_EIP];
  #endif // REG_RIP for 64-bit machines
 EOF
-
-
-
 ```
 
 5. `$SOURCE_ROOT/couchbase/platform/CMakeLists.txt`
@@ -511,8 +507,6 @@ cat <<EOF | patch -p0
                              src/getopt.cc
                              src/global_new_replacement.cc
 EOF
-
-
 ```
 
 6. `$SOURCE_ROOT/couchbase/platform/include/platform/crc32c.h`
@@ -530,8 +524,6 @@ cat <<EOF | patch -p0
  #error "crc32c requires X86 SSE4.2 for hardware acceleration"
  #endif
 EOF
-
-
 ```
 
 7. `$SOURCE_ROOT/couchbase/platform/src/crc32c.cc`
@@ -563,7 +555,7 @@ cat <<EOF | patch -p0
  crc32c_function setup_crc32c() {
 -    const uint32_t SSE42 = 0x00100000;
 +//    const uint32_t SSE42 = 0x00100000;
- 
+
      crc32c_function f = crc32c_sw;
 -
 +/*
@@ -578,11 +570,9 @@ cat <<EOF | patch -p0
 +*/
      return f;
  }
- 
+
 
 EOF
-
-
 ```
 
 8. `$SOURCE_ROOT/couchbase/platform/tests/CMakeLists.txt`
@@ -601,8 +591,6 @@ cat <<EOF | patch -p0
  ADD_SUBDIRECTORY(gethrtime)
  ADD_SUBDIRECTORY(gettimeofday)
 EOF
-
-
 ```
 
 9. `$SOURCE_ROOT/couchbase/goproj/src/github.com/couchbase/indexing/secondary/memdb/skiplist/skiplist.go `
@@ -614,7 +602,7 @@ cat <<EOF | patch -p0
 +++ couchbase/goproj/src/github.com/couchbase/indexing/secondary/memdb/skiplist/skiplist.go
 @@ -74,12 +74,13 @@
  	}
- 
+
  	if cfg.UseMemoryMgmt {
 -		s.freeNode = func(n *Node) {
 -			if Debug {
@@ -634,8 +622,6 @@ cat <<EOF | patch -p0
  	}
 EOF
 bind 'set disable-completion off'
-
-
 ```
 
 10. `$SOURCE_ROOT/couchbase/kv_engine/daemon/subdocument_validators.cc`
@@ -645,7 +631,7 @@ cd $SOURCE_ROOT
 cat <<EOF | patch -p0
 +++ couchbase/kv_engine/daemon/subdocument_validators.cc
 @@ -435,7 +435,7 @@
- 
+
      if ((req->request.magic != PROTOCOL_BINARY_REQ) ||
          (req->request.keylen == 0) ||
 -        (req->request.bodylen < minimum_body_len) ||
@@ -654,8 +640,6 @@ cat <<EOF | patch -p0
          return PROTOCOL_BINARY_RESPONSE_EINVAL;
      }
 EOF
-
-
 ```
 
 11.	`$SOURCE_ROOT/couchbase/benchmark/src/cycleclock.h`
@@ -677,8 +661,6 @@ cat <<EOF | patch -p0
    // This returns a time-base, which is not always precisely a cycle-count.
    int64_t tbl, tbu0, tbu1;
 EOF
-
-
 ```
 
 12. `$SOURCE_ROOT/couchbase/platform/include/platform/cacheline_padded.h`
@@ -696,8 +678,6 @@ cat <<EOF | patch -p0
 
  namespace cb {
 EOF
-
-
 ```
 
 13. `$SOURCE_ROOT/couchbase/kv_engine/engines/ep/src/ep_engine.cc`
@@ -716,8 +696,6 @@ cat <<EOF | patch -p0
          memset(&kstats, 0, sizeof(key_stats));
          ENGINE_ERROR_CODE rv = kvBucket->getKeyStats(
 EOF
-
-
 ```
 
 
@@ -736,8 +714,6 @@ cat <<EOF | patch -p0
  #error "TaggedPtr is x64 specific code.  Not tested on other architectures"
  #endif
 EOF
-
-
 ```
 
 15. `$SOURCE_ROOT/couchbase/tlm/cmake/Modules/CBDownloadDeps.cmake`
@@ -760,8 +736,6 @@ cat <<'EOF' | patch -p0
      SET (_cachefile "${CB_DOWNLOAD_DEPS_CACHE}/${_gofile}")
      IF (NOT EXISTS "${_cachefile}")
 EOF
-
-
 ```
 
 16. `$SOURCE_ROOT/couchbase/kv_engine/engines/ep/tests/ep_testsuite_xdcr.cc`
@@ -779,8 +753,6 @@ cat <<EOF | patch -p0
 
      int force = 0;
 EOF
-
-
 ```
 
 17. `$SOURCE_ROOT/couchbase/platform/include/platform/n_byte_integer.h`
@@ -800,7 +772,7 @@ cat <<EOF | patch -p0
 +#endif
          return value;
      }
- 
+
      void store(uint64_t value) {
 +#if __s390x__
 +        std::copy_n((reinterpret_cast<uint8_t*>(&value)+(8-N)), N, counter.begin());
@@ -808,11 +780,9 @@ cat <<EOF | patch -p0
          std::copy_n(reinterpret_cast<uint8_t*>(&value), N, counter.begin());
 +#endif
      }
- 
+
      /// The current value of the n-byte integer
 EOF
-
-
 ```
 
 18. `$SOURCE_ROOT/couchbase/couchstore/tests/views/index_headers.cc`
@@ -859,7 +829,7 @@ cat <<EOF | patch -p0
 +#endif
      fprintf(stderr, "Decoding an index header v1...\n");
      header = test_index_header_decoding_v1((const char*)header_bin, sizeof(header_bin));
- 
+
 @@ -395,7 +416,7 @@
      size_t header_bin2_size = 0;
      char *header_bin3 = NULL;
@@ -910,8 +880,6 @@ cat <<EOF | patch -p0
      header = test_index_header_decoding_v2(
          (const char*)header_bin, sizeof(header_bin));
 EOF
-
-
 ```
 
 19. `$SOURCE_ROOT/couchbase/couchstore/tests/views/spatial.cc`
@@ -950,7 +918,7 @@ cat <<EOF | patch -p0
 +    };
 +#endif
      fprintf(stderr, "Running encode spatial key tests\n");
- 
+
      mbb_struct.mbb = mbb;
 @@ -325,6 +341,7 @@
  void test_decode_spatial_key()
@@ -985,8 +953,6 @@ cat <<EOF | patch -p0
      double expected[] = {6.3, 18.7};
      double expected2[] = {1.0, 3.0, 30.33, 31.33, 15.4, 138.7, 7.8, 7.8};
 EOF
-
-
 ```
 
 *	Patch the following file manually as shown in the diff output
@@ -1013,8 +979,7 @@ EOF
 cd $SOURCE_ROOT
 cat <<EOF | patch -p0
 +++ couchbase/tlm/cmake/Modules/FindCouchbaseLibevent.cmake
-@@ -44,7 +44,10 @@
-     get_filename_component(${_dirname} ${resolved} DIRECTORY)
+@@ -45,6 +45,10 @@
    endif ()
  endmacro(get_directory _dirname filename)
 -
@@ -1025,12 +990,12 @@ cat <<EOF | patch -p0
  set(_libevent_exploded ${CMAKE_BINARY_DIR}/tlm/deps/libevent.exploded)
  set(_libevent_library_dir ${CMAKE_INSTALL_PREFIX})
 
-
+EOF
 ```
 
-*	Patch the following files using the in-line scripts as shown (RHEL 8.0 only)
+*	Patch the following files using the in-line scripts as shown (RHEL 8.x only)
 
-22. `$SOURCE_ROOT/couchbase/tlm/cmake/Modules/FindCouchbaseLibevent.cmake
+22. `$SOURCE_ROOT/couchbase/tlm/cmake/Modules/FindCouchbaseLibevent.cmake`
 
 ```bash
 cd $SOURCE_ROOT
@@ -1042,17 +1007,17 @@ cat << EOF | patch -p0 -F3
  endmacro(get_directory _dirname filename)
 -
 +set(LIBEVENT_INCLUDE_DIR /usr/include)
-+set(LIBEVENT_EXTRA_LIB /usr/local/lib/libevent_extra.so)
-+set(LIBEVENT_CORE_LIB /usr/local/lib/libevent_core.so)
-+set(LIBEVENT_THREAD_LIB /usr/local/lib/libevent_pthreads.so)
++set(LIBEVENT_EXTRA_LIB /usr/lib64/libevent_extra.so)
++set(LIBEVENT_CORE_LIB /usr/lib64/libevent_core.so)
++set(LIBEVENT_THREAD_LIB /usr/lib64/libevent_pthreads.so)
  set(_libevent_exploded ${CMAKE_BINARY_DIR}/tlm/deps/libevent.exploded)
  set(_libevent_library_dir ${CMAKE_INSTALL_PREFIX})
- 
+
 EOF
 
 ```
 
-23. `$SOURCE_ROOT/couchbase/sigar/src/CMakeLists.txt
+23. `$SOURCE_ROOT/couchbase/sigar/src/CMakeLists.txt`
 
 ```bash
 cd $SOURCE_ROOT
@@ -1074,7 +1039,6 @@ cat << EOF | patch -p0 -F3
      ENDIF(TIRPC_FOUND)
    ENDIF(NOT HAVE_RPC_RPC_H)
 EOF
-
 ```
 
 
@@ -1082,29 +1046,26 @@ EOF
 
 
 ```bash
-	cd $SOURCE_ROOT/couchbase/godeps/src/github.com/
-	mv boltdb boltdb_ORIG
-	mkdir boltdb
-	cd boltdb
-	git clone https://github.com/boltdb/bolt.git
-	cd bolt/
-	git checkout v1.3.0
+cd $SOURCE_ROOT/couchbase/godeps/src/github.com/
+mv boltdb boltdb_ORIG
+mkdir boltdb
+cd boltdb
+git clone https://github.com/boltdb/bolt.git
+cd bolt/
+git checkout v1.3.0
 ```
 
-#### 3.4)  Add s390x crc32 support
+#### 3.4)  Add s390x `crc32` support
 
 
 ```bash
-	cd $SOURCE_ROOT
-	git clone https://github.com/linux-on-ibm-z/crc32-s390x.git
-	cd crc32-s390x
-	export CC=/usr/bin/gcc
+cd $SOURCE_ROOT
+git clone https://github.com/linux-on-ibm-z/crc32-s390x.git
+cd crc32-s390x
+export CC=/usr/bin/gcc
 ```
 
-*	Patch the following file using the in-line script as shown (RHEL and SLES only)
-
-`$SOURCE_ROOT/crc32-s390x/Makefile`
-
+*	Patch `$SOURCE_ROOT/crc32-s390x/Makefile` using the in-line script as shown (RHEL and SLES only)
 
 ```bash
 bind 'set disable-completion on'
@@ -1114,28 +1075,28 @@ cat <<'EOF' | patch -p0
 @@ -1,4 +1,4 @@
 -CFLAGS=-Icrc32-vpmsum
 +CFLAGS=-Icrc32-vpmsum -march=z13
- 
+
  CRC32_POLY=0x04C11DB7
  CRC32C_POLY=0x1EDC6F41
 @@ -22,10 +22,10 @@
  all: $(PROGS)
- 
+
  crc32be-vx.o: crc32be-vx.S
 -	$(CC) -c crc32be-vx.S
 +	$(CC) -march=z13 -c crc32be-vx.S
- 
+
  crc32le-vx.o: crc32le-vx.S
 -	$(CC) -c crc32le-vx.S
 +	$(CC) -march=z13 -c crc32le-vx.S
- 
+
  libcrc32_s390x.a: crc32-s390x.o crc32be-vx.o crc32le-vx.o
- 	ar rcs $@ $^ 
+ 	ar rcs $@ $^
 EOF
 
 bind 'set disable-completion off'
 ```
 
-
+*	Build `crc32`
 ```bash
 cd $SOURCE_ROOT/crc32-s390x
 make && sudo cp crc32-s390x.h /usr/local/include/
@@ -1168,81 +1129,80 @@ git clone https://github.com/golang/sys.git
 #### 3.6)  Set environment variables
 
 ```bash
-	export CB_MULTI_GO=0
+export CB_MULTI_GO=0
 ```
 
 
 *	Ubuntu 16.04 only
 
 ```bash
-	export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib:/usr/lib64:/usr/local/lib/
-	export LD_LIBRARY_PATH=$SOURCE_ROOT/couchbase/build/kv_engine:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib:/usr/lib64:/usr/local/lib/
+export LD_LIBRARY_PATH=$SOURCE_ROOT/couchbase/build/kv_engine:$LD_LIBRARY_PATH
 ```
 
 #### 3.7)  Install goyacc tool
 
 ```bash
-	export GOPATH=$HOME/go
-	go get -u golang.org/x/tools/cmd/goyacc
+export GOPATH=$HOME/go
+go get -u golang.org/x/tools/cmd/goyacc
 ```
    *  RHEL
-	
+
 ```bash
-	sudo ln -s $GOPATH/bin/goyacc /usr/lib/golang/pkg/tool/linux_s390x/
-	sudo ln -sf /usr/lib/golang/pkg/tool/linux_s390x/goyacc /usr/lib/golang/pkg/tool/linux_s390x/yacc
-	sudo chmod -f 755 /usr/lib/golang/pkg/tool/linux_s390x/goyacc
+sudo ln -s $GOPATH/bin/goyacc /usr/lib/golang/pkg/tool/linux_s390x/
+sudo ln -sf /usr/lib/golang/pkg/tool/linux_s390x/goyacc /usr/lib/golang/pkg/tool/linux_s390x/yacc
+sudo chmod -f 755 /usr/lib/golang/pkg/tool/linux_s390x/goyacc
 ```
    *  Ubuntu
-   
+
 ```bash
-	sudo cp $HOME/go/bin/goyacc /usr/lib/go-1.10/pkg/tool/linux_s390x/
-	sudo chown root:root /usr/lib/go-1.10/pkg/tool/linux_s390x/goyacc
-	sudo chmod -f 755 /usr/lib/go-1.10/pkg/tool/linux_s390x/goyacc
-	sudo ln -sf /usr/lib/go-1.10/pkg/tool/linux_s390x/goyacc /usr/lib/go-1.10/pkg/tool/linux_s390x/yacc
+sudo cp $HOME/go/bin/goyacc /usr/lib/go-1.10/pkg/tool/linux_s390x/
+sudo chown root:root /usr/lib/go-1.10/pkg/tool/linux_s390x/goyacc
+sudo chmod -f 755 /usr/lib/go-1.10/pkg/tool/linux_s390x/goyacc
+sudo ln -sf /usr/lib/go-1.10/pkg/tool/linux_s390x/goyacc /usr/lib/go-1.10/pkg/tool/linux_s390x/yacc
 ```
 
    *  SLES
-   
-```bash 
-	sudo cp $HOME/go/bin/goyacc  /usr/local/go/pkg/linux_s390x/
-	sudo chown root:root  /usr/local/go/pkg/linux_s390x/goyacc
-	sudo chmod -f 755  /usr/local/go/pkg/linux_s390x/goyacc
-	sudo ln -sf /usr/local/go/pkg/linux_s390x/goyacc /usr/local/go/pkg/linux_s390x/yacc
-```
-
-#### 3.8)  Install  libtirpc (RHEL 8.0 only)
-
 
 ```bash
+sudo cp $HOME/go/bin/goyacc  /usr/local/go/pkg/linux_s390x/
+sudo chown root:root  /usr/local/go/pkg/linux_s390x/goyacc
+sudo chmod -f 755  /usr/local/go/pkg/linux_s390x/goyacc
+sudo ln -sf /usr/local/go/pkg/linux_s390x/goyacc /usr/local/go/pkg/linux_s390x/yacc
+```
+
+#### 3.8)  Install  libtirpc (RHEL 8.x only)
+
+```bash
+cd $SOURCE_ROOT
 curl -LO https://sourceforge.net/projects/libtirpc/files/libtirpc/1.1.4/libtirpc-1.1.4.tar.bz2/download
 mv download libtirpc-1.1.4.tar.bz2
-tar -xvf libtirpc-1.1.4.tar.bz2
+tar -xf libtirpc-1.1.4.tar.bz2
 cd libtirpc-1.1.4/
 ./configure
 make
 sudo make install
 sudo cp -P /usr/lib64/libtirpc.* /usr/lib
-sudo cp /root/couchbase/libtirpc-1.1.4/tirpc/rpc/* /usr/include/rpc
-export CPATH=/root/couchbase/libtirpc-1.1.4/tirpc
+sudo cp $SOURCE_ROOT/libtirpc-1.1.4/tirpc/rpc/* /usr/include/rpc
+export CPATH=$SOURCE_ROOT/libtirpc-1.1.4/tirpc
 ```
 
 ## Step 4 :  Build Couchbase
 
-
 ```bash
-	cd $SOURCE_ROOT/couchbase/
-	make
+cd $SOURCE_ROOT/couchbase/
+make
 ```		
 
 ## Step 5 : Run test cases
 
 ```bash
-	sudo ldconfig
-	cd $SOURCE_ROOT/couchbase/build/
-	ctest
+sudo ldconfig
+cd $SOURCE_ROOT/couchbase/build/
+ctest
 ```    
 
-_**Note**:The following errors occur exclusive to Z. These are only problems with the written test cases, and do not indicate problems in couch-base itself._
+_**Note**: The following errors occur exclusive to Z. These are only problems with the written test cases, and do not indicate problems in couchbase itself._
 
 * _`memcached-timestamp-test`: fails if the user is in a timezone other than EDT._
 * _The following tests fail because of incorrect copying of their results into the returned value. The results are copied as little-endian values into a big-endian 64-bit word._
