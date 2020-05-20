@@ -4,11 +4,12 @@ Below versions of Ruby Driver for MongoDB are available in respective distributi
 
 *   Ubuntu 16.04 has `1.10.0-1`
 *   Ubuntu (18.04, 20.04) has `2.5.1-1`
-*   RHEL (8.0, 8.1) has `2.5.1-2`
+*   RHEL (7.6, 7.7, 7.8) has `2.11.3`
+*   RHEL (8.1, 8.2) has `2.5.1`
 
 The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.12.1 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *   SLES (12 SP4, 12 SP5, 15 SP1)
 *   Ubuntu (16.04, 18.04, 20.04)
 
@@ -17,7 +18,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
 
-## Step 1 : Building and Installing MongoDB Ruby Driver
+## Step 1: Build and Install MongoDB Ruby Driver
 
 #### 1.1) Install the build dependencies
 ```
@@ -30,7 +31,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     *   MongoDB Ruby driver requires Ruby version  >= 2.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
-*   RHEL (8.0, 8.1)
+*   RHEL (8.1, 8.2)
     ```
     sudo yum install -y make gcc ruby ruby-devel redhat-rpm-config
     ```
@@ -55,16 +56,16 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.2) Install the mongo gem
 ```shell
 sudo env PATH=$PATH gem install mongo -v 2.12.1 	# RHEL 7.x and SLES 12.x
-sudo gem install mongo -v 2.12.1		        # RHEL 8, SLES 15.1 and Ubuntu
+sudo gem install mongo -v 2.12.1		        # RHEL 8.x, SLES 15.1 and Ubuntu
 ```
 
-## Step 2 : Basic validation test
+## Step 2: Basic validation test
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB Ruby Driver is working as expected, and can connect to, modify and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
 
-#### 2.1) Starting MongoDB
+#### 2.1) Start MongoDB
 
 To run this test, MongoDB must be running on the default port, 27017.
 The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
