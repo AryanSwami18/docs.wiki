@@ -3,13 +3,13 @@
 
 Below version of [libc6-compat (musl-libc)](http://musl.libc.org/) is available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 18.04 has `1.1.19`
-* Ubuntu 19.10 has `1.1.23`
+* Ubuntu 20.04 has `1.1.24`
 
 The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.2.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -32,7 +32,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ## Step 2: Install the Dependencies
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 
         sudo yum install -y gcc gcc-c++ make wget tar
 
@@ -40,19 +40,19 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
         sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel gzip
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
         sudo apt-get update
         sudo apt-get install -y gcc g++ tar wget make cmake bzip2 zlib1g-dev g++-multilib
 
 
-## Step 3: Build and install libc6-compat
+## Step 3: Build and Install libc6-compat
 * Download source code
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
   wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.2.0.tar.gz
-  tar -xzf musl-1.1.24.tar.gz
+  tar -xzf musl-1.2.0.tar.gz
   ```
 
 * Build and Install libc6-compat
