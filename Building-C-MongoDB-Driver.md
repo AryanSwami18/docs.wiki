@@ -4,11 +4,11 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 
 *  Ubuntu 16.04 has `1.3.1`
 *  Ubuntu 18.04 has `1.9.2`
-*  Ubuntu 19.10 has `1.15.0`
+*  Ubuntu 20.04 has `1.16.1`
 
 The instructions provided below specify the steps to build C MongoDB Driver version 1.16.2 on Linux on IBM Z for following distributions:
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-*	Ubuntu (16.04, 18.04, 19.10)
+*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*	Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_ 	
 
@@ -16,13 +16,13 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-## Step 1: Building and Installing MongoDB C Driver
+## Step 1: Build and Install MongoDB C Driver
 
 #### 1.1) Install build dependencies  
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```   
-  * RHEL (7.5, 7.6, 7.7)
+  * RHEL (7.6, 7.7, 7.8)
     ```
     sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig tar wget
     ```
@@ -39,12 +39,12 @@ _**General Notes:**_
          sudo make install
          ```  
 
-  * RHEL (8.0, 8.1)
+  * RHEL (8.1, 8.2)
     ```
     sudo yum install -y cyrus-sasl-devel gcc-c++ cmake make openssl-devel pkgconfig tar wget
     ```
 
-  * Ubuntu (16.04, 18.04, 19.10)  
+  * Ubuntu (16.04, 18.04, 20.04)  
     ```
     sudo apt-get update
     sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget
@@ -68,7 +68,7 @@ sudo make install
 The example code given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected, and can connect to, modify and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
-#### 2.1) Starting MongoDB
+#### 2.1) Start MongoDB
 
   To run this validation test, MongoDB must be running on the default port, 27017.
   The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
