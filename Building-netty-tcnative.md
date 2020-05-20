@@ -3,9 +3,9 @@
 
 The instructions provided below specify the steps to build netty-tcnative v2.0.30 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.10)
+*    Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -32,13 +32,13 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7. 7.8)
     ```shell
     sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
     sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git java-1.8.0-openjdk-devel wget bzip2  zlib-devel golang patch
     ```
 
-* RHEL (8.0, 8.1)
+* RHEL (8.1, 8.2)
     ```shell
     sudo yum install -y cmake perl gcc gcc-c++ openssl-devel apr-devel autoconf automake libtool make tar git java-1.8.0-openjdk-devel wget python2 bzip2 zlib zlib-devel git xz diffutils  maven golang patch
     sudo ln /usr/bin/python2 /usr/bin/python
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y awk ninja cmake perl  libopenssl-devel autoconf automake libtool make tar git java-1_8_0-openjdk-devel wget apr-devel zlib-devel gcc gcc-c++ patch gzip
 	sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     ```
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git openjdk-8-jdk maven patch 
