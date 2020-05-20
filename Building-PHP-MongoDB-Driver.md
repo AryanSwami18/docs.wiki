@@ -4,20 +4,20 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 16.04 has `1.1.5`
 * Ubuntu 18.04 has `1.3.4`
-* Ubuntu 19.10 has `1.5.5`
+* Ubuntu 20.04 has `1.6.1`
 
 The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.7.4 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified ._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1 : Building and Installing PHP driver for MongoDB
+## Step 1 : Build and Install PHP driver for MongoDB
 
 ### 1.1) Install dependencies
 
@@ -25,7 +25,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 
   ```bash
   sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
@@ -44,7 +44,7 @@ export SOURCE_ROOT=/<source_root>/
   source /opt/rh/rh-php72/enable
   ```
 
-* RHEL (8.0, 8.1)
+* RHEL (8.1, 8.2)
 
   ```bash
   sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
@@ -56,7 +56,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
   ```
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
   ```bash
   sudo apt-get update
@@ -93,12 +93,12 @@ export SOURCE_ROOT=/<source_root>/
 echo -e "\n; MongoDB PHP driver\nextension=mongodb.so" | sudo tee -a `php --ini | grep "Loaded Configuration" | sed -e "s|.*:\s*||"`
 ```
 
-## Step 2: Testing
+## Step 2: Testing (Optional)
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB PHP Driver is working as expected, and can connect and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
-### 2.1) Starting MongoDB
+### 2.1) Start MongoDB
 
 To run this test, MongoDB must be running on the default port, 27017.
 The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
