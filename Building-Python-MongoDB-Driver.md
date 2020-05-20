@@ -1,32 +1,33 @@
 # Building Python MongoDB Driver
 Below versions of Python MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.0, 8.1) has `3.6.1`
+*   RHEL (8.1, 8.2) has `3.6.1`
+*   RHEL (7.6, 7.7, 7.8) has `3.5.1`
 *   Ubuntu 16.04 has `3.2`
 *   Ubuntu 18.04 has `3.6.1`
-*   Ubuntu 19.10 has `3.7.1`
+*   Ubuntu 20.04 has `3.10.1`
 
 The instructions provided below specify the steps to build Python MongoDB Driver (PyMongo) version 3.10.1 on Linux on IBM Z for the following distributions:
-*   RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *   SLES (12 SP4, 12 SP5, 15 SP1)
-*   Ubuntu (16.04, 18.04, 19.10)
+*   Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and Installing PyMongo
+## Step 1: Build and Install PyMongo
 #### 1.1) Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.5, 7.6, 7.7)
+*   RHEL (7.6, 7.7, 7.8)
     ```shell
     sudo yum install -y gcc git python3-devel wget curl
     ``` 
     
-*   RHEL (8.0, 8.1)
+*   RHEL (8.1, 8.2)
     ```shell
     sudo yum install -y gcc git python36-devel wget curl
     ``` 
@@ -36,7 +37,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y gcc git python3 wget 
     ```
    
-*   Ubuntu (16.04, 18.04, 19.10)
+*   Ubuntu (16.04, 18.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y gcc git python3-dev wget curl python3-setuptools
@@ -49,11 +50,11 @@ cd $SOURCE_ROOT
 git clone git://github.com/mongodb/mongo-python-driver.git pymongo
 cd pymongo
 git checkout 3.10.1
-sudo python3 setup.py install --prefix=/usr/      ( RHEL 8.0 and RHEL 8.1 only)
+sudo python3 setup.py install --prefix=/usr/      ( RHEL 8.2 and RHEL 8.1 only)
 sudo python3 setup.py install
 ```
    
-#### 1.4) Execute test cases 
+#### 1.3) Execute test cases 
 
 Access to MongoDB Server is required to execute test cases.
 
