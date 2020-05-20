@@ -4,12 +4,13 @@ Below versions of R are available in respective distributions at the time of cre
 
 * Ubuntu 16.04 has `3.2.3`
 * Ubuntu 18.04 has `3.4.4-1`
-* Ubuntu 19.10 has `3.6.1-4`
+* Ubuntu 20.04 has `3.6.3-2`
+* SLES 12 SP5  has `3.2.5`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 3.6.3 on Linux on IBM Z for following distributions:
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.0 on Linux on IBM Z for following distributions:
+*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
-*	Ubuntu (16.04, 18.04, 19.10)
+*	Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -20,7 +21,7 @@ _**General Notes:**_
 #### 1.1) Install dependencies
 
 
-  * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)  
+  * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)  
 
     * With OpenJDK:	
        ```shell
@@ -39,7 +40,7 @@ _**General Notes:**_
     * With OpenJDK : (SLES 12 SP5 & 15 SP1 only)
 
       ```shell  
-      sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-11-openjdk
+      sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-11-openjdk-devel
       ```
 
     * With AdoptOpenJDK 11:
@@ -51,9 +52,9 @@ _**General Notes:**_
       
       
 
-  * Ubuntu (16.04, 18.04, 19.10)  
+  * Ubuntu (16.04, 18.04, 20.04)  
 
-    * With OpenJDK: (Ubuntu 18.04 & 19.10 only)
+    * With OpenJDK: (Ubuntu 18.04 & 20.04 only)
     ```shell
      sudo apt-get install -y wget tar gcc g++ ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales openjdk-11-jdk
     ```
@@ -79,8 +80,8 @@ _**General Notes:**_
   ```bash
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-3/R-3.6.3.tar.gz
-  tar zxvf R-3.6.3.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.0.0.tar.gz
+  tar zxvf R-4.0.0.tar.gz
   ```
 
 #### 1.4) Build and Install R
@@ -88,7 +89,7 @@ _**General Notes:**_
   ```bash
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-3.6.3/configure --with-x=no
+  ../R-4.0.0/configure --with-x=no --with-pcre1
   make
   sudo make install
   ```
@@ -97,7 +98,7 @@ _**General Notes:**_
 
 #### 2.1) Execute test cases
 
-  * For RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+  * For RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
     ```bash
     cd $SOURCE_ROOT/build
     yum install -y texlive.s390x
@@ -113,7 +114,7 @@ _**General Notes:**_
     make check
     ```
 
-  * For Ubuntu (16.04, 18.04, 19.10)
+  * For Ubuntu (16.04, 18.04, 20.04)
     ```bash
     cd $SOURCE_ROOT/build
     sudo apt-get install -y texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra
@@ -122,7 +123,6 @@ _**General Notes:**_
     export LANG="en_US.UTF-8"
     make check
     ```
-_**Note: Test case "reg-tests-1d" fails on s390x. This is a known failure.**_
 
 #### 2.2) Check for version of R-package installed
 
