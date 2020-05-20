@@ -2,17 +2,17 @@
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL (7.6, 7.7, 7.8) has `2.4.6`
-*    RHEL 8.0, 8.1 has `2.4.37`
+*    RHEL 8.1, 8.2 has `2.4.37`
 *    SLES 12 SP4, 12 SP5 has `2.4.23`
  *   SLES 15 SP1 has `2.4.33`
 *    Ubuntu 16.04 has `2.4.18`
  *   Ubuntu 18.04 has `2.4.29`
-*    Ubuntu 19.10 has `2.4.41`
+*    Ubuntu 20.04 has `2.4.41`
 
 The instructions provided below specify the steps to build Apache HTTP Server version 2.4.43 on Linux on IBM Z for following distributions:
-*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)  
+*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)  
 *	SLES (12 SP4, 12 SP5, 15 SP1)  
-*	Ubuntu (16.04, 18.04, 19.10)  
+*	Ubuntu (16.04, 18.04, 20.04)  
 
 _**General Notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified.
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install git -y openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar
   ```
 
-* RHEL (8.0, 8.1)
+* RHEL (8.1, 8.2)
   ```sh
   sudo yum install -y git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel which wget tar 
   ```
@@ -54,7 +54,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install -y git openssl libopenssl-devel python gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar
   ```
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
   ```sh
   sudo apt-get update
   sudo apt-get install -y git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
@@ -82,7 +82,7 @@ git checkout 1.6.1
 #### 2.3) Build and Install Apache HTTP Server
 ```sh
 cd $SOURCE_ROOT/httpd
-sudo alternatives --set python /usr/bin/python2 (For RHEL 8.0, 8.1 only)
+sudo alternatives --set python /usr/bin/python2 (For RHEL 8.1, 8.2 only)
 ./buildconf
 ./configure --with-included-apr --prefix=<build-location>
 make
