@@ -3,7 +3,8 @@
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `2.12.4`
-* Ubuntu (18.04, 19.10) has `3.6.3`
+* Ubuntu (18.04, 20.04) has `3.6.3`
+* RHEL (7.6, 7.7, 7.8) has `3.6.3`
 
 _**General Notes:**_
 
@@ -15,7 +16,7 @@ MongoDB Java Driver Jars are available and can be downloaded from [here](https:/
 
 ### 1.1) Install AdoptOpenJDK 11
 
-*   RHEL (7.6, 7.7, 7.8, 8.0, 8.1) , SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2) , SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 20.04)
 
     * Please download and install the AdoptOpenJDK 11 (with HotSpot or OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
   
