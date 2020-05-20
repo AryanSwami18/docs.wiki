@@ -2,20 +2,20 @@
 
 Below versions of [ANTLR (ANother Tool for Language Recognition)](https://www.antlr.org) version 4 are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 16.04 have ANTLR `4.5.1`
-* Ubuntu (18.04, 19.10) has ANTLR `4.7.2`
+* Ubuntu (18.04, 20.04) has ANTLR `4.7.2`
 
 If only the Java runtime is required, then the pre-built jars for ANTLR v4.8 can be downloaded from [here](https://www.antlr.org/download.html).
 
 The instructions provided below specify the steps to build ANTLR v4.8 on Linux on IBM Z for the following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-* Ubuntu (16.04, 18.04, 19.10)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* Ubuntu (16.04, 18.04, 20.04)
 * SLES (12 SP4, 12 SP5, 15 SP1)
 
 The instructions below describe:
 1. How to download and install the required Java SDK.
-2. If only the Antler Java runtime is required -
+2. If only the ANTLR Java runtime is required -
     how to download and install ANTLR pre-built binaries
-3. If other Antler runtimes are required -
+3. If other ANTLR runtimes are required -
     how to download and install the required packages, build ANTLR and the supported runtimes from source.
 
 _**General Notes:**_
@@ -25,10 +25,10 @@ _**General Notes:**_
 
 ## Step 1: Install Java SDK
 
-#### 1.1: Download and install Java
+#### 1.1) Download and install Java
 Download and install AdoptOpenJDK 11 (HotSpot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
 
-#### 1.2: Set Environment variables
+#### 1.2) Set Environment variables
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -36,9 +36,9 @@ export JAVA_HOME=<path to installed java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-## Step 2: If only the Antlr Java runtime is required.
+## Step 2: If only the ANTLR Java runtime is required.
 
-#### 2.1 Download and install ANTLR pre-built binaries.
+#### 2.1) Download and install ANTLR pre-built binaries.
 ```bash
 cd $SOURCE_ROOT
 curl -s -S -L -O https://www.antlr.org/download/antlr-4.8-complete.jar
@@ -46,7 +46,7 @@ JAR=$SOURCE_ROOT/antlr-4.8-complete.jar
 export CLASSPATH=".:$JAR:$CLASSPATH"
 ```
 
-#### 2.2 Test the ANTLR tool and Java runtime
+#### 2.2) Test the ANTLR tool and Java runtime
 Test the tool and runtime using the example provided [here](https://github.com/antlr/antlr4/blob/master/doc/getting-started.md)
 
 ```bash
@@ -66,21 +66,21 @@ diff -w <(grun Hello r -tree <<<"hello world") <(echo "(r hello world)")
 ```
 
 
-## Step 3. If other Antlr runtimes are required.
+## Step 3: If other Antlr runtimes are required.
 
-#### 3.1 Install the required packages
+#### 3.1) Install the required packages
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 ```bash
 sudo yum install -y unzip xz libuuid-devel curl wget git make devtoolset-8-gcc devtoolset-8-gcc-c++ python2 python3 golang cmake patch
 ```
 
-* RHEL (8.0, 8.1)
+* RHEL (8.1, 8.2)
 ```bash
 sudo yum install -y unzip xz libuuid-devel curl wget git make gcc gcc-c++ python2 python3 golang cmake patch
 ```
 
-* UBUNTU (16.04, 18.04, 19.10)
+* UBUNTU (16.04, 18.04, 20.04)
 ```bash
 sudo apt-get update
 sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python python3 golang gcc g++ cmake
@@ -97,7 +97,7 @@ sudo pip3 install typing
 sudo zypper install -y unzip xz libuuid-devel curl wget git make gcc8 gcc8-c++ python python3 python3-pip cmake patch
 ```
 
-#### 3.2 Download required binaries
+#### 3.2) Download required binaries
 
 * GO (Only for SLES): Follow the [instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install GO
 
@@ -121,7 +121,7 @@ unzip ${ZIP}
 
 
 
-#### 3.3 Build ANTLR and the supported runtimes
+#### 3.3) Build ANTLR and the supported runtimes
 
 On RHEL and UBUNTU, use the g++ compiler rather than clang++.
 
@@ -252,14 +252,14 @@ EOF
 
 Set the PATH and compiler environment variables.
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 ```bash
 export PATH=/opt/rh/devtoolset-8/root/usr/bin:$JAVA_HOME/bin:$SOURCE_ROOT/node-v12.14.1-linux-s390x/bin:$SOURCE_ROOT/apache-maven-3.3.9/bin:${PATH}
 export CC=gcc
 export CXX=g++
 ```  
 
-* RHEL (8.0, 8,1) and UBUNTU (16.04, 18.04, 19.10)
+* RHEL (8.1, 8,2) and UBUNTU (16.04, 18.04, 20.04)
 ```bash
 export PATH=$JAVA_HOME/bin:$SOURCE_ROOT/node-v12.14.1-linux-s390x/bin:$SOURCE_ROOT/apache-maven-3.3.9/bin:${PATH}
 export CC=gcc
@@ -273,7 +273,7 @@ export CC=gcc-8
 export CXX=g++-8
 ```
 
-Build the Antlr tool, then build the supported runtimes.
+Build the ANTLR tool, then build the supported runtimes.
 
 ```bash
 export MAVEN_OPTS="-Xmx1G"
@@ -289,7 +289,7 @@ DESTDIR=$SOURCE_ROOT/antlr4-4.8/runtime/Cpp/run make install
 ```  
 _**Note:** ANTLR 4.8 runtimes are supported for Linux on IBM Z are Java, Python, Go, NodeJS and C++._  
   
-## Step 4. Test (Optional)  
+## Step 4: Test (Optional)  
 ```bash
 cd $SOURCE_ROOT/antlr4-4.8/runtime-testsuite
 mvn -Dtest=java.* test
