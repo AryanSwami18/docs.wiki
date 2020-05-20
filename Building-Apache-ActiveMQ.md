@@ -3,7 +3,7 @@
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 * 	Ubuntu 16.04 has `5.13.2`
 * 	Ubuntu 18.04 has `5.15.8`
-* 	Ubuntu 19.10 has `5.15.10`
+* 	Ubuntu 20.04 has `5.15.11`
 
 ### **_General Notes:_**
 
@@ -17,7 +17,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 1. Install Java
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
   ```
   sudo yum install -y java-1.8.0-openjdk-devel net-tools wget tar
   ```
@@ -32,7 +32,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   sudo zypper install -y java-1_8_0-openjdk-devel wget tar gzip net-tools-deprecated
   ```
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
   ```
   sudo apt-get update
   sudo apt-get install -y openjdk-8-jdk net-tools wget tar
@@ -40,7 +40,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 2. Set JAVA_HOME
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java
   ```
@@ -50,12 +50,12 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
 
-#### 3. Starting ActiveMQ
+#### 3. Start ActiveMQ
 
 To start the process, extract binary tarball to /<source_root>/ and follow steps given below
 
@@ -67,7 +67,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 ./activemq start	# Run ActiveMQ as a daemon process 	
 ```
 
-#### 4. Testing the Installation
+#### 4. Test the Installation
 * Using the administrative interface
     ```
     Open the administrative interface
