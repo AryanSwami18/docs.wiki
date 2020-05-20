@@ -8,76 +8,53 @@
 Apache Solr binaries are available and can be downloaded from [here](https://lucene.apache.org/solr/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 #### Step 1: Install Dependencies
-```
+```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.5, 7.6, 7.7, 8.1)
+*   RHEL (7.6, 7.7, 7.8, 8.1)
 
 	*   With IBM SDK
 		```shell
-		sudo yum install -y git java-1.8.0-ibm-devel tar wget
+		sudo yum install -y git java-1.8.0-ibm-devel tar wget lsof
 		```
 
 	*   With AdoptOpenJDK 8
         ```shell
-        sudo yum install -y git tar wget
+        sudo yum install -y git tar wget lsof
         ```
         *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
 	  
 	*   With AdoptOpenJDK 11
         ```shell
-        sudo yum install -y git tar wget
+        sudo yum install -y git tar wget lsof
         ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
-		
-*   RHEL 8.0
-
-	*   With IBM SDK
-		```shell
-		sudo yum install -y git tar wget procps-ng
-		```
-		
-		* Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
-
-    *   With AdoptOpenJDK 8
-        ```shell
-        sudo yum install -y git wget tar procps-ng 
-        ```
-		
-        *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
-		
-	*   With AdoptOpenJDK 11
-        ```shell
-        sudo yum install -y git tar wget procps-ng
-        ```
-		
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
 *   SLES (12 SP4, 12 SP5, 15 SP1)
 	
 	*   With IBM SDK
 		```shell
-		sudo zypper install -y --auto-agree-with-licenses git java-1_8_0-ibm-devel tar wget gzip gawk
+		sudo zypper install -y --auto-agree-with-licenses git java-1_8_0-ibm-devel tar wget gzip gawk lsof
 		```
 	
 	*   With AdoptOpenJDK 8
         ```shell
-        sudo zypper install -y git tar wget gzip gawk
+        sudo zypper install -y git tar wget gzip gawk lsof
         ```
         *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
 	  
 	*   With AdoptOpenJDK 11
         ```shell
-        sudo zypper install -y git tar wget gzip gawk
+        sudo zypper install -y git tar wget gzip gawk lsof
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).  
 
-*   Ubuntu (16.04, 18.04, 19.10)
+*   Ubuntu (16.04, 18.04, 20.04)
 
 	*   With IBM SDK
         ```shell
         sudo apt-get update	
-        sudo apt-get -y install ant git tar wget
+        sudo apt-get -y install ant git tar wget lsof
         ```
         *   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
 
@@ -85,19 +62,19 @@ export SOURCE_ROOT=/<source_root>/
 	*   With AdoptOpenJDK 8
         ```shell
         sudo apt-get update
-        sudo apt-get install -y ant git tar wget
+        sudo apt-get install -y ant git tar wget lsof
         ```
         *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).	
 		
 	*   With AdoptOpenJDK 11
         ```shell
         sudo apt-get update
-        sudo apt-get install -y ant git tar wget
+        sudo apt-get install -y ant git tar wget lsof
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
- _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `IBM JDK 8(build 8.0.6.6)`, `AdoptOpenJDK 8 with OpenJ9 ( 1.8.0_242-b08)`, 
-`AdoptOpenJDK 11 with HotSpot (build  11.0.6+10)` and `AdoptOpenJDK 11 with OpenJ9 (build  11.0.6+10)`._
+ _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `IBM JDK 8(build 8.0.6.7)`, `AdoptOpenJDK 8 with OpenJ9 (1.8.0_252-b09)`, 
+`AdoptOpenJDK 11 with HotSpot (build 11.0.7+10)` and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.7+10)`._
 
   
 #### Step 2 : Set Environment Variables
