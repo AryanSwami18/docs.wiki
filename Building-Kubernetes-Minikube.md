@@ -14,10 +14,10 @@ _**General Notes:**_
    Use the following commands to install Minikube using the installtion [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Minikube). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.9.2/install_minikube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.9.2/build_minikube.sh
 
    # Install Minikube
-   bash install_minikube.sh
+   bash build_minikube.sh
    ```
 
    If the installation completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual installation steps.
