@@ -25,7 +25,7 @@ _**General Notes:**_
    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.3/build_sonarqube.sh
 
    # Build sonarqube
-   bash build_sonarqube.sh   [Provide -t option for executing build with tests]
+   bash build_sonarqube.sh   [Provide -t option for executing build with tests, -j OpenJDK to build with OpenJDK]
    ```
 
 If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
