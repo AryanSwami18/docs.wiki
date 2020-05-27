@@ -3,24 +3,24 @@ Below versions of Docker Distribution are available in respective distributions 
 
 *    Ubuntu 16.04 has `2.3.0`
 *    Ubuntu 18.04 has `2.6.2`
-*    Ubuntu 19.10 has `2.6.2`
-*    Rhel (7.5, 7.6, 7.7) has `2.6.2`
+*    Ubuntu 20.04 has `2.7.1`
+*    RHEL (7.6, 7.7, 7.8) has `2.6.2`
 
 The instructions provided below specify the steps to build Docker Distribution version v2.7.1 on Linux on IBM Z for following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0,8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Step 1: Building and Installing Docker Distribution
+### Step 1: Build and Install Docker Distribution
 
 #### 1.1) Install dependencies
 
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
      
        ```bash
             sudo yum install -y git make wget tar gcc
@@ -32,7 +32,7 @@ _**General Notes:**_
             sudo zypper install -y git-core make wget tar gcc
        ```
 
-*	Ubuntu (16.04, 18.04, 19.10)
+*	Ubuntu (16.04, 18.04)
 
        ```bash
             sudo apt-get install -y git make
@@ -40,7 +40,7 @@ _**General Notes:**_
 	   
 *   Install Go
 
-    Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
+    Follow the [Go build instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
 #### 1.2) Get the source (checkout v2.7.1 release)
 *	Create a distribution directory and clone the source code there.
        ```bash
@@ -69,7 +69,7 @@ _**General Notes:**_
        ```bash
 			make clean binaries
        ```            
-### Step 2: Testing
+### Step 2: Testing (Optional)
 
 *	Issue below command for running testcases.
 
@@ -92,5 +92,5 @@ The filesystem location at which docker registry stores the images is by default
 
 			$DISTRIBUTION_DIR/bin/registry serve $DISTRIBUTION_DIR/cmd/registry/config.yml
 
-##### References:
+### References:
 https://github.com/docker/distribution
