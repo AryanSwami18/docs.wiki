@@ -3,13 +3,13 @@
 The following version of Consul are available in the respective distribution at the time of creation of these build instructions:
 
 * Ubuntu 18.04 has `0.6.4`
-* Ubuntu 19.10 has `1.0.7`
+* Ubuntu 20.04 has `1.5.2`
 
-The instructions provided below specify the steps to build Consul v1.7.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.7.3 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 ***General Notes:***
 
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build Consul v1.7.2 on Linu
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.7.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.7.3/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
   
   ```bash
   sudo yum install -y curl gcc git make wget
@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install -y curl gcc git make wget awk
   ```
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
   ```bash
   sudo apt-get update
@@ -60,7 +60,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 * Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go). Apply following commands to install go v1.13.7.
   ```bash
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.14/build_go.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.14.2/build_go.sh
   bash build_go.sh -y -v 1.13.7
   ```
 
@@ -73,7 +73,7 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.7.2
+git checkout v1.7.3
 make tools
 make dev
 ```
@@ -88,7 +88,7 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.7.2
+Consul v1.7.3
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
