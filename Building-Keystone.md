@@ -156,7 +156,7 @@ sed -i 's/python3/python2/g' tox.ini
 sudo tox -egenconfig
 ```
 
-For RHEL 8.0 and SLES 15 SP1
+For RHEL and SLES 15 SP1
 ```bash
 sudo pip3 install --ignore-installed -r requirements.txt
 sudo pip3 install --ignore-installed -r test-requirements.txt 
