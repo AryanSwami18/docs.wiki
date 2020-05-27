@@ -5,7 +5,7 @@ Below versions of Snappy-Java are available in respective distributions at the t
 *    RHEL (7.6, 7.7, 7.8) have `1.1.2.4`
 *    Ubuntu 16.04 has `1.1.2.1-2`
 *    Ubuntu 18.04 has `1.1.4-1`
-*    Ubuntu 19.10 has `1.1.7.2-1`
+*    Ubuntu 20.04 has `1.1.7.3-1`
 
 [Snappy-Java](https://github.com/xerial/snappy-java) is a library that provides Java bindings for the popular [snappy](http://google.github.io/snappy/) compression engine from Google. The [latest release in Maven Central](http://search.maven.org/#artifactdetails|org.xerial.snappy|snappy-java|1.1.7|bundle) already contains support for Linux on IBM Z.
 
@@ -13,7 +13,7 @@ If you are running a Java application on Linux on z Systems that already bundles
 
 The instructions provided below specify the steps to build Snappy Java 1.1.7 on Linux on IBM Z for following distributions:
 
- * RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+ * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
  * SLES (12 SP4, 12 SP5, 15 SP1) 
  * Ubuntu (16.04, 18.04)
 
@@ -47,11 +47,8 @@ export SOURCE_ROOT=/<source_root>/
   ```
   sudo yum install -y  automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static git wget tar make patch curl java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x
   ```
-  * RHEL 8.0
-  ```
-  sudo yum install -y automake which cmake autoconf libtool pkgconfig gcc-c++-8.2.1 libstdc++-static-8.2.1 git wget tar make patch curl java-1.8.0-openjdk java-1.8.0-openjdk-devel
-  ```
-   * RHEL 8.1
+  
+   * RHEL (8.1, 8.2)
   ```
   sudo yum install -y  automake which autoconf libtool pkgconfig gcc-c++ libstdc++-static git wget tar make patch curl java-1.8.0-ibm.s390x java-1.8.0-ibm-devel.s390x cmake
   ```
@@ -94,8 +91,7 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.4) Set the JAVA_HOME environment variable
         
    ```
-   export JAVA_HOME=/<path where IBM Java SDK is installed>/   # RHEL (7.6, 7.7, 7.8, 8.1) 
-   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk            # RHEL 8.0
+   export JAVA_HOME=/<path where IBM Java SDK is installed>/   # RHEL (7.6, 7.7, 7.8, 8.1, 8.2) 
    export JAVA_HOME=/usr/lib64/jvm/java-1_8_0-ibm-1.8.0        # SLES 
    export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-s390x          # Ubuntu
    export PATH=$JAVA_HOME/bin:$PATH
@@ -126,13 +122,7 @@ In such case you will need to set additional parameter using
         libc.so.6 => /lib64/libc.so.6 
         /lib/ld64.so.1 
         ```
-   * In case of RHEL 6.10 another two libraries will be linked  
-
-        ```
-        libstdc++.so.6 => /usr/lib64/libstdc++.so.6 
-        libgcc_s.so.1 => /lib64/libgcc_s.so.1 
-        ```        
-
+    
    _**Note:**_ The resulting JAR file can be found under snappy-java/target/ as snappy-java-1.1.7.jar. It is used to add it to the class path of any Java project that uses the snappy compression engine (e.g. Cassandra). It works as a drop-in replacement for any copy of Snappy-Java that comes with the Java project.
 
 ## Step 2: Testing 
