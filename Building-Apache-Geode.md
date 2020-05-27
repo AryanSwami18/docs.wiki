@@ -9,7 +9,7 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
 
 ## Step 1: Install Prerequisites  
 
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
   
   ```bash
   sudo yum install -y wget unzip tar
@@ -21,7 +21,7 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
   sudo zypper install -y wget unzip which tar gzip
   ```
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
   
   ```bash
   sudo apt-get update
@@ -30,7 +30,7 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
 
 ## Step 2: Install Java
 
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 
   ```bash
   sudo yum install -y java-11-openjdk-devel
@@ -42,7 +42,7 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
   sudo zypper install -y java-11-openjdk-devel
   ```
 
-* Ubuntu (18.04, 19.10)
+* Ubuntu (18.04, 20.04)
 
   ```bash
   sudo apt-get update
