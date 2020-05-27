@@ -1,15 +1,15 @@
 # Building XML Language Server
 
 The instructions provided below specify the steps to build XML Language Server (master branch) on Linux on IBM Z for following distributions:
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and installing XML Language Server
+## Step 1: Build and Install XML Language Server
 #### 1.1) Install Build Dependencies
 
 * RHEL (7.6, 7.7, 7.8)
@@ -23,7 +23,7 @@ _**General Notes**_
     ```bash
     sudo yum install git java-1.8.0-openjdk-devel
     ```
-* RHEL (8.0, 8.1)
+* RHEL (8.1, 8.2)
 
   * With IBM SDK
     ```bash
@@ -48,7 +48,7 @@ _**General Notes**_
     sudo zypper install git java-1_8_0-openjdk-devel which
     ```
 	
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
   * With IBM SDK
     ```bash
@@ -66,20 +66,21 @@ _**General Notes**_
 	
 #### 1.2) Set the environment variables
 ```bash
+  export SOURCE_ROOT=/<source_root>/
   export JAVA_HOME=/<path to Java>/   
   export PATH=$JAVA_HOME/bin:$PATH
 ```
 
 #### 1.3) Download XML Language Server source code
 ```bash
-cd /<source_root>/
+cd $SOURCE_ROOT
 git clone git://github.com/microclimate-devops/xml-language-server.git
 cd xml-language-server
 ```
 	
 #### 1.4) Build the package
 ```bash
-cd /<source_root>/xml-language-server/server/xml-server
+cd $SOURCE_ROOT/xml-language-server/server/xml-server
 ./mvnw clean package
 ```
 
