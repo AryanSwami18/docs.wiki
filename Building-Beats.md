@@ -1,8 +1,8 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.6.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.6.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1)
 * SLES (12 SP4, 12 SP5)
 * Ubuntu (16.04, 18.04)
 
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.6.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.6.2/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -33,7 +33,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 
   ```bash
   sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel
@@ -59,7 +59,7 @@ export SOURCE_ROOT=/<source_root>/
     rm get-pip.py
     ```
 
-* RHEL (8.0, 8.1)
+* RHEL (8.1)
 
   ```bash
   sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel python2
@@ -125,11 +125,9 @@ touch test && ls -la test && rm test
 
 If you get an error like `setfacl: Operation not supported`. ACL might be disabled on your filesystem. To enable ACL refer the below links:
 
-<https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html> (RHEL)
-
-<https://help.ubuntu.com/community/FilePermissionsACLs> (Ubuntu)
-
-<https://www.suse.com/documentation/sles10/stor_admin/data/devmntopt.html> (SLES)
+<https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html> (RHEL)  
+<https://help.ubuntu.com/community/FilePermissionsACLs> (Ubuntu)  
+<https://www.suse.com/documentation/sles10/stor_admin/data/devmntopt.html> (SLES)  
 
 Please note that ACL cannot be enabled or modified from NFS client.
 
@@ -140,172 +138,25 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v7.6.1
+git checkout v7.6.2
 ```
 
 ## Step 4: Compile, test and generate configuration files for Beats
 
 Currently there are 7 Beats for linux: filebeat, packetbeat, metricbeat, libbeat, heartbeat, journalbeat, and auditbeat.
 
-### Step 4.1: Modify below files to fix error `failed to get audit status: failed to get audit status ack` with auditbeat service
+### Step 4.1: Apply patches
 
-* Create a patch file `patch_audit.go.diff` with the following contents:
+The following patch fixes the `failed to get audit status: failed to get audit status ack` error with the auditbeat service.
+Download the files and apply them by executing the following commands:
 
-  ```diff
-  diff --git a/vendor/github.com/elastic/go-libaudit/audit.go b/vendor/github.com/elastic/go-libaudit/audit.go
-  index f912ab8..e1fc459 100644
-  --- a/vendor/github.com/elastic/go-libaudit/audit.go
-  +++ b/vendor/github.com/elastic/go-libaudit/audit.go
-  @@ -34,6 +34,10 @@ import (
-          "github.com/elastic/go-libaudit/auparse"
-   )
-  
-  +var (
-  +       byteOrder = GetEndian()
-  +)
-  +
-   const (
-          // AuditMessageMaxLength is the maximum length of an audit message (data
-          // portion of a NetlinkMessage).
-  @@ -537,7 +541,7 @@ func parseNetlinkAuditMessage(buf []byte) ([]syscall.NetlinkMessage, error) {
-  
-          r := bytes.NewReader(buf)
-          m := syscall.NetlinkMessage{}
-  -       if err := binary.Read(r, binary.LittleEndian, &m.Header); err != nil {
-  +       if err := binary.Read(r, byteOrder, &m.Header); err != nil {
-                  return nil, err
-          }
-          m.Data = buf[syscall.NLMSG_HDRLEN:]
-  @@ -596,7 +600,7 @@ type AuditStatus struct {
-   func (s AuditStatus) toWireFormat() []byte {
-          buf := bytes.NewBuffer(make([]byte, sizeofAuditStatus))
-          buf.Reset()
-  -       if err := binary.Write(buf, binary.LittleEndian, s); err != nil {
-  +       if err := binary.Write(buf, byteOrder, s); err != nil {
-                  // This never returns an error.
-                  panic(err)
-          }
-  @@ -631,7 +635,7 @@ func (s *AuditStatus) FromWireFormat(buf []byte) error {
-                          return nil
-                  }
-  
-  -               if err := binary.Read(r, binary.LittleEndian, f); err != nil {
-  +               if err := binary.Read(r, byteOrder, f); err != nil {
-                          return err
-                  }
-          }
-  ```
-  
-  Apply patch using below command:
-  
-  ```bash
-  patch --ignore-whitespace vendor/github.com/elastic/go-libaudit/audit.go < patch_audit.go.diff
-  ```
+```bash
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.6.2/patch
+wget $PATCH_URL/endian.go -P $GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/go-libaudit
+wget $PATCH_URL/patch.diff -O - | git apply
+```
 
-* Create a patch file `patch_netlink.go.diff` with the following contents:
-
-  ```diff
-  diff --git a/vendor/github.com/elastic/go-libaudit/netlink.go b/vendor/github.com/elastic/go-libaudit/netl
-  index 8bc258a..1129ff7 100644
-  --- a/vendor/github.com/elastic/go-libaudit/netlink.go
-  +++ b/vendor/github.com/elastic/go-libaudit/netlink.go
-  @@ -20,7 +20,6 @@
-   package libaudit
-  
-   import (
-  -       "encoding/binary"
-          "fmt"
-          "io"
-          "os"
-  @@ -142,11 +141,11 @@ func (c *NetlinkClient) Send(msg syscall.NetlinkMessage) (uint32, error) {
-   func serialize(msg syscall.NetlinkMessage) []byte {
-          msg.Header.Len = uint32(syscall.SizeofNlMsghdr + len(msg.Data))
-          b := make([]byte, msg.Header.Len)
-  -       binary.LittleEndian.PutUint32(b[0:4], msg.Header.Len)
-  -       binary.LittleEndian.PutUint16(b[4:6], msg.Header.Type)
-  -       binary.LittleEndian.PutUint16(b[6:8], msg.Header.Flags)
-  -       binary.LittleEndian.PutUint32(b[8:12], msg.Header.Seq)
-  -       binary.LittleEndian.PutUint32(b[12:16], msg.Header.Pid)
-  +       byteOrder.PutUint32(b[0:4], msg.Header.Len)
-  +       byteOrder.PutUint16(b[4:6], msg.Header.Type)
-  +       byteOrder.PutUint16(b[6:8], msg.Header.Flags)
-  +       byteOrder.PutUint32(b[8:12], msg.Header.Seq)
-  +       byteOrder.PutUint32(b[12:16], msg.Header.Pid)
-          copy(b[16:], msg.Data)
-          return b
-   }
-  @@ -205,7 +204,7 @@ func (c *NetlinkClient) Close() error {
-   // describing the problem will be returned.
-   func ParseNetlinkError(netlinkData []byte) error {
-          if len(netlinkData) >= 4 {
-  -               errno := -binary.LittleEndian.Uint32(netlinkData[:4])
-  +               errno := -GetEndian().Uint32(netlinkData[:4])
-                  if errno == 0 {
-                          return nil
-                  }
-  ```
-  
-  Apply patch using below command:
-  
-  ```bash
-  patch --ignore-whitespace vendor/github.com/elastic/go-libaudit/netlink.go < patch_netlink.go.diff
-  ```
-
-* Create a patch file `patch_binary.go.diff` with the following contents:
-
-  ```diff
-  diff --git a/vendor/github.com/elastic/go-libaudit/rule/binary.go b/vendor/github.com/elastic/go-libaudit/
-  index fd9759a..8551afd 100644
-  --- a/vendor/github.com/elastic/go-libaudit/rule/binary.go
-  +++ b/vendor/github.com/elastic/go-libaudit/rule/binary.go
-  @@ -21,7 +21,7 @@ import (
-          "bytes"
-          "encoding/binary"
-          "io"
-  -
-  +       "github.com/elastic/go-libaudit"
-          "github.com/pkg/errors"
-   )
-  
-  @@ -30,7 +30,7 @@ const (
-          maxFields          = 64 // AUDIT_MAX_FIELDS
-   )
-  
-  -var endianness = binary.LittleEndian
-  +var endianness = libaudit.GetEndian()
-  
-   // WireFormat is the binary representation of a rule as used to exchange rules
-   // (commands) with the kernel.
-  ```
-  
-  Apply patch using below command:
-  
-  ```bash
-  patch --ignore-whitespace vendor/github.com/elastic/go-libaudit/rule/binary.go < patch_binary.go.diff
-  ```
-
-* Create new file `$GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/go-libaudit/endian.go` with below code:
-
-  ```golang
-  package libaudit
-  
-  import (
-          "encoding/binary"
-          "unsafe"
-  )
-  
-  func GetEndian() binary.ByteOrder {
-          var i int32 = 0x1
-          v := (*[4]byte)(unsafe.Pointer(&i))
-          if v[0] == 0 {
-                  return binary.BigEndian
-          } else {
-                  return binary.LittleEndian
-          }
-  }
-  ```
-
-### Step 4.2: To compile, test and generate configuration files for a particular Beat use the commands as shown below.
+### Step 4.2: To compile, test and generate configuration files for a particular Beat use the commands as shown below
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/<beat_name>
@@ -358,9 +209,10 @@ Although primarly seen on RHEL systems, executing a beat or generating unittests
   * `test_umask.TestUmask.test_output_file_perms`
 
 * Certain test cases fail occasionally:
+  * `test_monitor.Test.test_tcp_1:`
   * `test_system.Test.test_process`
 
-### Step 4.3: Revert to system python and check if yum is working (RHEL (7.6, 7.7))
+### Step 4.3: Revert to system python and check if yum is working (RHEL (7.6, 7.7, 7.8))
 
 ```bash
 sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
@@ -399,7 +251,7 @@ or disable strict permission and ownership check from commandline
  sudo ./<beat_name> -strict.perms=false -e -c <beat_name>.yml -d "publish"
 ```
 
-## Reference:
+## Reference
 
-<https://github.com/elastic/beats/blob/v7.6.1/CONTRIBUTING.md>  
+<https://github.com/elastic/beats/blob/v7.6.2/CONTRIBUTING.md>  
 <https://www.elastic.co/guide/en/beats/auditbeat/7.6/running-on-docker.html>  
