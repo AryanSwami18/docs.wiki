@@ -4,14 +4,14 @@ Below versions of etcd are available in respective distributions at the time of 
 
 *    Ubuntu 16.04 has `2.2.5`
 *    Ubuntu 18.04 has `3.2.17`
-*    Ubuntu 19.10 has `3.2.26`
-*    RHEL (7.6, 7.7, 7.8) have `3.2.26`
+*    Ubuntu 20.04 has `3.2.26`
+*    RHEL (7.6, 7.7, 7.8) have `3.2.28`
 
 The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.7 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
-*	Ubuntu (16.04, 18.04, 19.10)
+*	Ubuntu (16.04, 18.04, 20.04)
 
 
 _**General Notes:**_ 	 
@@ -40,7 +40,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     export SOURCE_ROOT=/<source_root>/    
     ```
 
-    * RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+    * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
     ```
     sudo yum install curl git wget tar gcc which 
     ```
@@ -50,7 +50,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo zypper install curl git wget tar gcc which gzip
     
     ```
-    * Ubuntu (16.04, 18.04, 19.10)
+    * Ubuntu (16.04, 18.04, 20.04)
     ```
     sudo apt-get update
     sudo apt-get install git curl wget tar gcc
@@ -61,9 +61,9 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 	```
 	cd $SOURCE_ROOT
 	wget https://dl.google.com/go/go1.13.8.linux-s390x.tar.gz
-    chmod ugo+r go1.13.8.linux-s390x.tar.gz
-    sudo tar -C /usr/local -xzf go1.13.8.linux-s390x.tar.gz
-    export PATH=$PATH:/usr/local/go/bin
+	chmod ugo+r go1.13.8.linux-s390x.tar.gz
+	sudo tar -C /usr/local -xzf go1.13.8.linux-s390x.tar.gz
+	export PATH=$PATH:/usr/local/go/bin
 	sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc (For RHEL and SLES only)
 	```
    _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory if you install GO in a directory other than `/usr/local/go`. 
