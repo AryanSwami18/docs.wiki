@@ -52,7 +52,7 @@ _**General Notes:**_
 
     ```bash
     sudo apt-get update && \
-    sudo apt-get install -y locales language-pack-de libgmp-dev libenchant-dev libaspell-dev librecode-dev  autoconf automake bison gcc git libbz2-dev  libcurl4-gnutls-dev libfreetype6-dev libjpeg-dev libmysqlclient-dev libsqlite3-dev libpng-dev libpq-dev libreadline-dev  libxml2-dev libxpm-dev libxslt1-dev libzip-dev make openssl pkg-config patch re2c libssl-dev libgdbm-dev libtidy-dev libaspell-dev postgresql
+    sudo apt-get install -y locales language-pack-de libgmp-dev libenchant-dev libaspell-dev librecode-dev  autoconf automake bison gcc git libbz2-dev  libcurl4-gnutls-dev libfreetype6-dev libjpeg-dev libmysqlclient-dev libsqlite3-dev libpng-dev libpq-dev libreadline-dev  libxml2-dev libxpm-dev libxslt1-dev libzip-dev make openssl pkg-config patch re2c libssl-dev libgdbm-dev libtidy-dev libaspell-dev postgresql libpspell-dev
     ```
 
 * Build Additional Dependencies (RHEL and SLES only)
