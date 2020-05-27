@@ -1,9 +1,9 @@
 # Building Minio
 
 The instructions provided below specify the steps to build Minio version RELEASE.2020-03-09T18-26-53Z and Minio-Client (mc) version RELEASE.2020-03-06T23-29-45Z on Linux on IBM Z for the following distributions:
-*	RHEL (7.6, 7.7, 8.0, 8.1)
+*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
-*	Ubuntu (16.04, 18.04, 19.10)
+*	Ubuntu (16.04, 18.04, 20.04)
 
 
 _**General Notes:**_   
@@ -13,11 +13,11 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install dependencies
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 
         sudo yum install -y git make wget tar gcc curl which
 
-* RHEL (8.0, 8.1)
+* RHEL (8.1, 8.2)
 
         sudo yum install -y git make wget tar gcc curl which diffutils jq
 
@@ -25,7 +25,7 @@ _**General Notes:**_
 
         sudo zypper install -y git make wget tar gcc which curl gawk m4
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
         sudo apt-get update
         sudo apt-get install -y git make wget tar gcc curl jq
