@@ -19,6 +19,9 @@ _**General notes:**_
 
 ## Step 1: Install the dependencies
 
+```
+   export SOURCE_ROOT=/<source_root>/
+```
 * RHEL (7.5, 7.6, 7.7, 8.0)
 
   ```bash
@@ -36,14 +39,35 @@ _**General notes:**_
   ```bash
   sudo zypper install -y gcc git-core curl openldap2-devel libffi-devel python3-devel libxslt-devel which apache2 apache2-devel mariadb postgresql-devel make cyrus-sasl-devel python3-setuptools python3-lxml openssl openssl-devel net-tools libpcre1 libmariadb-devel gawk patch python3-pip
   ```
-
-* Ubuntu (16.04, 18.04)
+* Ubuntu 16.04
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y libpq-dev build-essential libncurses-dev git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python-setuptools python-lxml curl python-ldap python-dev libxslt-dev net-tools libffi-dev apache2-dev python-mysqldb apache2 mysql-server python-pkgconfig libsasl2-dev zlib1g-dev ed patch libapache2-mod-wsgi
+  cd $SOURCE_ROOT
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.8.3/build_python3.sh
+  bash build_python3.sh -y 
+  sudo apt-get install -y  apt-get install -y libpq-dev build-essential libncurses-dev libapache2-mod-wsgi-py3 git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev curl libxslt-dev net-tools libffi-dev apache2-dev  apache2 mysql-server libsasl2-dev zlib1g-dev ed patch libmysqlclient-dev
   ```
 
+
+* Ubuntu (18.04)
+
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y libpq-dev build-essential libncurses-dev libapache2-mod-wsgi-py3 git wget cmake gcc make tar libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev python3-setuptools python3-lxml curl python3-ldap python3-dev libxslt-dev net-tools libffi-dev apache2-dev python3-mysqldb apache2 mysql-server python3-pkgconfig libsasl2-dev zlib1g-dev ed patch python3-pip
+  ```
+
+* Install mod_wsgi (For Ubuntu 16.04 only)
+
+  ```bash
+    cd $SOURCE_ROOT
+    wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.7.1.tar.gz
+    tar -xvf 4.7.1.tar.gz
+    cd mod_wsgi-4.7.1/
+    ./configure --with-apxs=/usr/bin/apxs2 --with-python=/usr/local/bin/python3
+    make
+    sudo make install
+  ```
 ## Step 2: Install additional python packages
 
 * RHEL (7.5, 7.6, 7.7, 8.0)
@@ -76,9 +100,9 @@ _**General notes:**_
 * Ubuntu (16.04, 18.04)
 
   ```bash
-  curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py && sudo python get-pip.py
   sudo pip install --upgrade setuptools
-  sudo pip install six==1.11 tox cryptography mod_wsgi python-memcached functools32 python-openstackclient requests pika==0.10.0
+  sudo pip3 install six tox cryptography mod_wsgi python-memcached python-openstackclient requests pika # Ubuntu 18.04
+  sudo pip3 install six tox cryptography mod_wsgi python-memcached python-openstackclient requests pika mysqlclient  # Ubuntu 16.04
   ```
 
 ## Step 3: Configure and start MariaDB server
@@ -139,7 +163,7 @@ Follow below instruction to create Keystone database and grant required privileg
 ## Step 5: Download source code
 
 ```bash
-cd /<source_root>/
+cd $SOURCE_ROOT
 git clone https://github.com/openstack/keystone.git
 cd keystone/
 git checkout 16.0.0
@@ -147,7 +171,7 @@ git checkout 16.0.0
 
 ## Step 6: Install Keystone
 
-For SLES 12 SP4 and Ubuntu
+For SLES 12 SP4 
 ```bash
 sudo pip install --ignore-installed -r requirements.txt
 sudo pip install --ignore-installed -r test-requirements.txt
@@ -156,7 +180,7 @@ sed -i 's/python3/python2/g' tox.ini
 sudo tox -egenconfig
 ```
 
-For RHEL and SLES 15 SP1
+For RHEL, SLES 15 SP1 and Ubuntu
 ```bash
 sudo pip3 install --ignore-installed -r requirements.txt
 sudo pip3 install --ignore-installed -r test-requirements.txt 
@@ -257,7 +281,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       ```
 
 
-  * SLES (12 SP4, 15 SP1)
+  * SLES (12 SP4)
     * Add below content at end of **/etc/apache2/httpd.conf** file:
 
       ```apache
@@ -272,12 +296,20 @@ Follow below instructions to enable wsgi to serve Keystone requests
       Include /etc/apache2/sysconfig.d/include.conf
       ```
 
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (16.04)
     * Add below content at end of **/etc/apache2/apache2.conf** file:
 
       ```apache
       ServerName <KEYSTONE_HOST_IP>
-      LoadModule wsgi_module /usr/local/lib/python2.7/dist-packages/mod_wsgi/server/mod_wsgi-py27.so
+      LoadModule wsgi_module /usr/lib/apache2/modules/mod_wsgi.so
+      ```
+      
+   * Ubuntu (18.04)
+     * Add below content at end of **/etc/apache2/apache2.conf** file:
+
+      ```apache
+      ServerName <KEYSTONE_HOST_IP>
+      LoadModule wsgi_module /usr/local/lib/python3.6/dist-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
       ```
 
 * ### Add wsgi-keystone.conf
