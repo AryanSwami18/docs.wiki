@@ -103,6 +103,8 @@ export SOURCE_ROOT=/<source_root>/
     ```
     ./test.sh
     ```
+_Note:_
+* There is a test failure `github.com/cloudflare/cfssl/bundler` which can be ignored as it appears on x86 also.
 
 #### References:
 [https://github.com/cloudflare/cfssl](https://github.com/cloudflare/cfssl)
