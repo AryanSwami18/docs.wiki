@@ -2,18 +2,17 @@
 
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.6, 7.7, 7.8) has `9.2.24`
-* RHEL (8.1,8.2) has `10.6`
-* SLES 12 SP4, 12 SP5 has `10.12`
-* SLES 15 SP1 has `10.10`
-* Ubuntu 16.04 has `9.5.19`
+* RHEL (7.6, 7.7, 7.8) have `9.2.24`
+* RHEL (8.1, 8.2) have `10.6`
+* SLES (12 SP4, 12 SP5, 15 SP1) have `10.12`
+* Ubuntu 16.04 has `9.5.21`
 * Ubuntu 18.04 has `10.12`
 * Ubuntu 20.04 has `12.2`
 
-The instructions provided below specify the steps to build PostgreSQL version 12.2 on Linux on IBM Z for
+The instructions provided below specify the steps to build PostgreSQL version 12.3 on Linux on IBM Z for
 * RHEL(7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,7 +25,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/12.2/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/12.3/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -55,7 +54,7 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 20.04)
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev
@@ -64,7 +63,7 @@ If the build completes successfully, follow the notes at the end of the script a
 #### 2.2) Create postgres user
 
   ```
-	sudo useradd postgres -m -U
+  sudo useradd postgres -m -U
   sudo passwd postgres
   ```
  
@@ -74,8 +73,8 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v12.2/postgresql-12.2.tar.gz
-  tar xf postgresql-12.2.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v12.3/postgresql-12.3.tar.gz
+  tar xf postgresql-12.3.tar.gz
   ```
 
 #### 2.4) Build and install PostgreSQL
