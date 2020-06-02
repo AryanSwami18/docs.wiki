@@ -19,7 +19,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and Installing Ansible
+## Step 1: Build and Install Ansible
 
 #### 1.1) Install dependencies  
 
