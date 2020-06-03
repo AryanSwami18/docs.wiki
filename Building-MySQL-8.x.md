@@ -2,14 +2,14 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.0, 8.1) has `8.0.17`
-*	Ubuntu (16.04, 18.04) has `5.7.29` 
-*	Ubuntu 19.10 has `8.0.19`
+*	RHEL (8.1, 8.2) has `8.0.17`
+*	Ubuntu (16.04, 18.04) has `5.7.30` 
+*	Ubuntu 20.04 has `8.0.20`
 
 
-The instructions provided below specify the steps to build MySQL version 8.0.19 on Linux on IBM Z for the following distributions:
-*	RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-*	SLES (12 SP4, 15 SP1)
+The instructions provided below specify the steps to build MySQL version 8.0.20 on Linux on IBM Z for the following distributions:
+*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*	SLES (12 SP4, 12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -25,7 +25,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.19/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.20/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -37,7 +37,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.5, 7.6, 7.7)
+*   RHEL (7.6, 7.7, 7.8)
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen
     ```
@@ -76,12 +76,12 @@ export SOURCE_ROOT=/<source_root>/
         sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/
         ```
 		
-*   RHEL (8.0, 8.1)
+*   RHEL (8.1, 8.2)
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel
     ```
 	
-*   SLES 12 SP4
+*   SLES (12 SP4, 12 SP5)
     ```shell
     sudo zypper install -y cmake bison gcc gcc-c++ git ncurses-devel openssl openssl-devel pkg-config gawk doxygen tar
     ```
@@ -135,7 +135,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.19
+git checkout mysql-8.0.20
 mkdir build
 cd build
 ```
