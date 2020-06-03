@@ -37,20 +37,32 @@ _**Note:** For Ubuntu 16.04, install the following packages before building Ruby
 
 ## Step 2: Install Ruby on Rails
 #### 2.1) Add build dependencies
+   * RHEL (7.6, 7.7, 7.8)
+
+          sudo yum install -y patch make gcc
 
    * RHEL (8.1, 8.2)
 
           sudo yum groupinstall -y 'Development Tools'
-          sudo yum install -y redhat-rpm-config zlib-devel.s390x zlib.s390x ruby-devel.s390x make gcc
-   
+          sudo yum install -y redhat-rpm-config zlib-devel.s390x zlib.s390x ruby-devel.s390x make gcc patch
+ 
+   * SLES (12 SP4, 12 SP5)
+
+          sudo zypper install -y patch make gcc
+    
    * SLES 15 SP1
 
-          sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make
+          sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch
+          
+   * Ubuntu 16.04
+
+          sudo apt-get update
+          sudo apt-get install -y patch git
     
    * Ubuntu (18.04, 20.04)
 
           sudo apt-get update
-          sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev
+          sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch
 
 
 #### 2.2) Install Ruby on Rails via gem
