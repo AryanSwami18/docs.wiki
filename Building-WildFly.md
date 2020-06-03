@@ -9,7 +9,7 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
 
 ## Step 1: Install Java
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7,7.8, 8.1, 8.2)
   * With IBM SDK
     * For RHEL 7.x
 
@@ -27,9 +27,9 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
     ```
 
   * With AdoptOpenJDK 8 or 11
-    * Download and install AdoptOpenJDK 8 or 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/installation.html#s390x_linux-jdk).
+    * Download and install AdoptOpenJDK 8 or 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
   
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
   * With IBM SDK
     * Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
 
@@ -38,15 +38,19 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
     ```bash
     sudo apt-get update
     sudo apt-get install -y openjdk-8-jdk
-    sudo apt-get install -y openjdk-11-jdk  (Ubuntu 19.10 Only)
+    sudo apt-get install -y openjdk-11-jdk  (Ubuntu 20.04 Only)
     ```
 
   * With AdoptOpenJDK 8 or 11
-    * Download and install AdoptOpenJDK 8 or 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/installation.html#s390x_linux-jdk).
+    * For Ubuntu 16.04 and 18.04
+     * Download and install AdoptOpenJDK 8 or 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
 
-Note: AdoptOpenJDK 8 version `jdk8u242-b08` and AdoptOpenJDK 11 version `jdk-11.0.6+10` were used when verifying these instructions.
+    * For Ubuntu 20.04 only
+     * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
 
-Note: In case you run into errors such as `libffi.so.6: cannot open shared object file` on ubuntu 16.04 for AdoptOpenJDK 8, Install `libffi6` package via
+ Note: AdoptOpenJDK 8 version `jdk8u252-b09` and AdoptOpenJDK 11 version `jdk-11.0.7+10` were used when verifying these instructions.
+
+ Note: In case you run into errors such as `libffi.so.6: cannot open shared object file` on ubuntu 16.04 for AdoptOpenJDK 8, Install `libffi6` package via
 
 ```bash
 sudo apt-get update
@@ -87,3 +91,4 @@ Open `http://<ip_address>:8080/` in your browser to access Web UI.
 ## References:
 
 <https://wildfly.org>
+
