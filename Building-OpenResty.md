@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build OpenResty 1.15.8.3 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
 
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 8.1, 8.2)
   
   ```bash
   sudo yum install -y curl tar wget make gcc gcc-c++ unix2dos cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel glibc-common
@@ -63,14 +63,27 @@ export SOURCE_ROOT=/<source_root>/
   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
   ```
   
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y curl tar wget make gcc dos2unix libreadline-dev patch libpcre3-dev libpcre3 libcurl4-openssl-dev libncursesada*-dev postgresql libpq-dev openssl libssl-dev perl zlib1g zlib1g-dev
   sudo ln -s make /usr/bin/gmake
   ```
-
+  
+* Install Openssl ( Ubuntu 20.04 only )  
+  ```
+  cd $SOURCE_ROOT
+  wget https://www.openssl.org/source/old/1.1.1/openssl-1.1.1d.tar.gz
+  tar xvf openssl-1.1.1d.tar.gz
+  cd openssl-1.1.1d
+  ./config --prefix=/usr/local --openssldir=/usr/local
+  make
+  sudo make install
+  sudo ldconfig /usr/local/lib64
+  echo ca-certificate=/etc/ssl/certs/ca-certificates.crt >> $HOME/.wgetrc
+  export PATH=/usr/local/bin:$PATH
+  ```
 _**Note:** Set `/sbin` to your PATH environment variable if not already set. Example: `export PATH=$PATH:/sbin`_
 
 ### Step 3: Download the source code
@@ -148,7 +161,7 @@ wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.3/t/sanity.t
       ```
 
   * Edit file `/<source_root>/openresty-1.15.8.3/t/sanity.t`
-      * SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 19.10)
+      * SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 20.04)
 
         ```diff
         @@ -1814,8 +1814,8 @@ clean:
@@ -180,7 +193,7 @@ wget https://raw.githubusercontent.com/openresty/openresty/v1.15.8.3/t/sanity.t
 #### 7.3) Run test cases
 
 ```bash
-export PERL5LIB=$SOURCE_ROOT/openresty-1.15.8.3 # For 15 SP1,  RHEL 8.0, 8.1 and Ubuntu 18.04, 19.10 only
+export PERL5LIB=$SOURCE_ROOT/openresty-1.15.8.3 # For 15 SP1,  RHEL 8.1, 8.2 and Ubuntu 18.04, 20.04 only
 cd $SOURCE_ROOT/openresty-1.15.8.3
 prove -r t
 ```
