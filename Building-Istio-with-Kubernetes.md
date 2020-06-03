@@ -2,13 +2,13 @@
 
 The instructions provided below specify the steps to integrate Istio(v1.3.6) with Kubernetes on Linux on IBM Z for following distributions:
 
-*    RHEL (7.5, 7.6, 7.7, 8.0)
+*    RHEL (7.6, 7.7)
 *    SLES (12 SP4, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.10)
+*    Ubuntu (16.04, 18.04)
 
 ### Prerequisites:
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. You may use the same instructions for RHEL (7.5, 7.6, 7.7) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+* Docker packages are provided for SLES, Ubuntu and RHEL (7.6 or higher) in their respective repositories. You may use the same instructions for RHEL (7.6, 7.7) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
