@@ -12,7 +12,7 @@ Below versions of Apache ZooKeeper are available in respective distributions at 
 
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-Apache ZooKeeper binaries are available and can be downloaded from [here](https://archive.apache.org/dist/zookeeper/). To use these binaries, different Java flavors can be installed on mentioned distributions.
+Apache ZooKeeper binaries are available and can be downloaded from [here](https://zookeeper.apache.org/releases.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 ## 1. Install Java
 
@@ -21,8 +21,14 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](https:
   ```bash
   sudo yum install -y java-11-openjdk
   ```
+  
+* SLES (12 SP5, 15 SP1)
 
-* SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu 16.04
+  ```bash
+  sudo zypper install -y java-11-openjdk-devel
+  ```
+  
+* SLES 12 SP4 and Ubuntu 16.04
   * Download and install AdoptOpenJDK 11 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
 
 * Ubuntu (18.04, 20.04)
@@ -39,7 +45,7 @@ export JAVA_HOME=<Path to Java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-### 3. Start server
+## 3. Start server
 
 To start the server, extract binary tar to `/<source_root>/` and follow steps given below.
 
@@ -50,8 +56,9 @@ mv conf/zoo_sample.cfg conf/zoo.cfg
 bin/zkServer.sh start
 bin/zkCli.sh
 ```
-_**Note:** If encountering error message 'Starting zookeeper ... FAILED TO START', please check whether 'ps' command is enabled in bash._
-_**Note:** User can rename existing sample config file or create their own zoo.cfg._
+_**Note:**_ 
+* _If encountering error message 'Starting zookeeper ... FAILED TO START', please check whether 'ps' command is enabled in bash._
+* _User can rename existing sample config file or create their own zoo.cfg._
 
 ### References:
 
