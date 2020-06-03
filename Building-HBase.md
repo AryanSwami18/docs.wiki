@@ -1,10 +1,10 @@
 # Building HBase
 
-The instructions provided below specify the steps to build HBase version 2.2.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HBase version 2.2.4 on Linux on IBM Z for following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04)
 
 _**General Notes:**_  
 
@@ -19,19 +19,31 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 1.1) Install dependencies
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
   * With OpenJDK
 
     ```bash
     sudo yum install -y git wget tar make gcc java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant ant-junit.noarch unzip hostname gcc-c++
     ```
+  * With AdoptOpenJDK
 
-* RHEL (8.0, 8.1)
+    ```bash
+    sudo yum install -y git wget tar make gcc unzip hostname gcc-c++
+    ```
+    * Download and install AdoptOpenJDK 8 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
+
+* RHEL 8.1
   * With OpenJDK
 
     ```bash
     sudo yum install -y git wget tar make gcc maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x ant unzip hostname diffutils gcc-c++
     ```
+  * With AdoptOpenJDK
+
+    ```bash
+    sudo yum install -y git wget tar make gcc maven ant unzip hostname diffutils gcc-c++
+    ```
+    * Download and install AdoptOpenJDK 8 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
 * SLES (12 SP4, 12 SP5, 15 SP1)
   * With OpenJDK
@@ -39,14 +51,27 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install git wget tar make gcc java-1_8_0-openjdk java-1_8_0-openjdk-devel ant ant-junit ant-nodeps net-tools gcc-c++ unzip awk gzip curl
     ```
+  * With AdoptOpenJDK
 
-* Ubuntu (16.04, 18.04, 19.10)
+    ```bash
+    sudo zypper install git wget tar make gcc ant ant-junit ant-nodeps net-tools gcc-c++ unzip awk gzip curl
+    ```
+    * Download and install AdoptOpenJDK 8 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
+
+* Ubuntu (16.04, 18.04)
   * With OpenJDK
 
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant curl unzip
+    sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc g++ ant curl unzip
     ```
+  * With AdoptOpenJDK
+
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y git wget maven tar make gcc g++ ant curl unzip
+    ```
+    * Download and install AdoptOpenJDK 8 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
 ### 1.2) Download and install maven (for SLES and RHEL 7.x)
 
@@ -71,7 +96,7 @@ export PATH=$SOURCE_ROOT/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 7.x)
 cd $SOURCE_ROOT
 git clone git://github.com/apache/hbase.git
 cd hbase
-git checkout rel/2.2.3
+git checkout rel/2.2.4
 ```
   
 ### 1.5) Build Protobuf [2.5.0](https://github.com/linux-on-ibm-z/docs/wiki/Building-Google-Protobuf-2.5.0) till step no.5 and install the Maven artifacts as follows
@@ -137,9 +162,9 @@ mvn test -fn
 
 _**Note:** Following test failures are observed on s390x_
   
-* Tests which are failing with OpenJDK consistently
-  * `org.apache.hadoop.hbase.filter.TestFuzzyRowFilter`: This test fails with OpenJDK 8 because function `java.nio.Bits.unaligned()` doesn't return true on s390x. This issue is been tracked [here](http://mail.openjdk.java.net/pipermail/jdk8u-dev/2017-February/006396.html).  
-  * `org.apache.hadoop.hbase.procedure2.store`.TestProcedureStoreTracker: This test fails with OpenJDK 8 due to time out. Increasing `surefire.timeout` value in pom.xml to around 9000, resolves this test case.
+* Tests which are failing with OpenJDK or AdoptOpenJDK consistently
+  * `org.apache.hadoop.hbase.filter.TestFuzzyRowFilter`: This test fails because function `java.nio.Bits.unaligned()` doesn't return true on s390x. This issue is been tracked [here](http://mail.openjdk.java.net/pipermail/jdk8u-dev/2017-February/006396.html).  
+  * `org.apache.hadoop.hbase.procedure2.store.TestProcedureStoreTracker`: This test fails due to time out. Increasing `surefire.timeout` value in pom.xml to around 9000, resolves this test case.
 
     ```diff
     --- a/pom.xml
@@ -153,58 +178,60 @@ _**Note:** Following test failures are observed on s390x_
 
 * Tests which fails with the error `SUREFIRE-859: JVMDUMP013I Processed dump event "systhrow", detail java/lang/OutOfMemoryError"` can be resolved by increasing the stack size using `ulimit -s 9999999`
   Maven heap can also be increased to address OutOfMemoryError
-  `export MAVEN_OPTS="-Xmx4000m"`
-* Tests which are failing with OpenJDK 8 intermittently
+  `export MAVEN_OPTS="-Xmx4000m"`  
+  
+* Tests which are failing intermittently
   _**Note:** The following is a list of tests which are passed after either increasing the timeout value or rerunning individual test._
-  * `org.apache.hadoop.hbase.client.TestAsyncProcess`
+   
   * `org.apache.hadoop.hbase.TestChoreService`
-  * `org.apache.hadoop.hbase.util.TestWeakObjectPool`
-  * `org.apache.hadoop.hbase.TestTimeout`
-  * `org.apache.hadoop.hbase.io.hfile.TestHFileEncryption`
-  * `org.apache.hadoop.hbase.master.balancer.TestRegionLocationFinder`
-  * `org.apache.hadoop.hbase.regionserver.TestScanner`
-  * `org.apache.hadoop.hbase.ipc.TestAsyncIPC`
-  * `org.apache.hadoop.hbase.security.TestSecureRPC`
-  * `org.apache.hadoop.hbase.TestJM XListener`
-  * `org.apache.hadoop.hbase.coprocessor.TestRegionServerObserver`
-  * `org.apache.hadoop.hbase.quotas.TestRateLimiter`
-  * `org.apache.hadoop.hbase.regionserver.TestHeapMemoryManager`
-  * `org.apache.hadoop.hbase.thrift.TestThriftHttpServer`
-  * `org.apache.hadoop.hbase.rest.TestDeleteRow`
-  * `org.apache.hadoop.hbase.rest.TestGetAndPutResource`
-  * `org.apache.hadoop.hbase.io.TestHeapSize`
+  * `org.apache.hadoop.hbase.util.TestWeakObjectPool`  
+  * `org.apache.hadoop.hbase.master.snapshot.TestSnapshotManager`
+  * `org.apache.hadoop.hbase.coprocessor.example.TestValueReplacingCompaction`
+  * `org.apache.hadoop.hbase.filter.TestMultipleColumnPrefixFilter`
+  * `org.apache.hadoop.hbase.coprocessor.TestSecureExport`
+  * `org.apache.hadoop.hbase.regionserver.TestStripeStoreFileManager`
 
-Some stubborn test cases such as:
+Some stubborn test cases timeout despite increasing values suggested above. These are:
 
 * `org.apache.hadoop.hbase.types.TestCopyOnWriteMaps`
 * `org.apache.hadoop.hbase.procedure2.store.TestProcedureStoreTracker`
-* `org.apache.hadoop.hbase.snapshot.TestExportSnapshotNoCluster`
 * `org.apache.hadoop.hbase.snapshot.TestExportSnapshotWithTemporaryDirectory`
 * `org.apache.hadoop.hbase.regionserver.TestMemStoreLAB`
+* `org.apache.hadoop.hbase.util.TestAvlUtil`
+* `org.apache.hadoop.hbase.regionserver.TestMetricsTableAggregate`
+* `org.apache.hadoop.hbase.snapshot.TestSnapshotManifest`
 
-timeout despite increasing values suggested above. Such test cases can be modified to run as `IntegrationTests` to allow for more resources. As an example,
+Such test cases can be modified to run as `IntegrationTests` to allow for more resources. As an example,
 
 ```diff
---- a/hbase-mapreduce/src/test/java/org/apache/hadoop/hbase/snapshot/TestExportSnapshotNoCluster.java
-+++ b/hbase-mapreduce/src/test/java/org/apache/hadoop/hbase/snapshot/TestExportSnapshotNoCluster.java
-@@ -28,6 +28,7 @@ import org.apache.hadoop.hbase.master.snapshot.SnapshotManager;
- import org.apache.hadoop.hbase.snapshot.SnapshotTestingUtils.SnapshotMock;
- import org.apache.hadoop.hbase.testclassification.MapReduceTests;
- import org.apache.hadoop.hbase.testclassification.MediumTests;
+--- a/hbase-common/src/test/java/org/apache/hadoop/hbase/types/TestCopyOnWriteMaps.java
++++ b/hbase-common/src/test/java/org/apache/hadoop/hbase/types/TestCopyOnWriteMaps.java
+@@ -30,12 +30,13 @@ import java.util.concurrent.ThreadLocalRandom;
+ import org.apache.hadoop.hbase.HBaseClassTestRule;
+ import org.apache.hadoop.hbase.testclassification.MiscTests;
+ import org.apache.hadoop.hbase.testclassification.SmallTests;
 +import org.apache.hadoop.hbase.testclassification.IntegrationTests;
- import org.apache.hadoop.hbase.util.Bytes;
- import org.junit.BeforeClass;
+ import org.junit.Before;
  import org.junit.ClassRule;
-@@ -39,7 +40,7 @@ import org.slf4j.LoggerFactory;
- /**
-  * Test Export Snapshot Tool
-  */
--@Category({MapReduceTests.class, MediumTests.class})
-+@Category({MapReduceTests.class, IntegrationTests.class})
- public class TestExportSnapshotNoCluster {
-
+ import org.junit.Test;
+ import org.junit.experimental.categories.Category;
+ 
+-@Category({ MiscTests.class, SmallTests.class })
++@Category({ MiscTests.class, IntegrationTests.class })
+ public class TestCopyOnWriteMaps {
    @ClassRule
+   public static final HBaseClassTestRule CLASS_RULE =
 ```
+
+* Tests which are failing with AdoptOpenJDK consistently (which are also observed on x86)
+  * `org.apache.hadoop.hbase.snapshot.TestExportSnapshotNoCluster`
+  * `org.apache.hadoop.hbase.io.TestHeapSize`
+  * `org.apache.hadoop.hbase.tool.coprocessor.CoprocessorValidatorTest`
+  * `org.apache.hadoop.hbase.util.TestJSONMetricUtil`
+
+* Tests which are failing with OpenJDK consistently (which are also observed on x86)
+  * `org.apache.hadoop.hbase.snapshot.TestExportSnapshotNoCluster`
+  * `org.apache.hadoop.hbase.io.TestHeapSize` fails due to the `Zero` variant of OpenJDK 8 that is supported on s390x. It is also observed on x86 when `Zero` variant is enabled.
 
 ## Step 2: Start HBase shell
 
