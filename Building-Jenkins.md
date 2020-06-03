@@ -7,20 +7,12 @@ _**General Notes:**_
 
 Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 
 	* With IBM SDK 
-		* For RHEL 7.x, 8.1
-			```
-			sudo yum install -y java-1.8.0-ibm tar wget
-			```
-	
-		* For RHEL 8.0
-			```
-			sudo yum install -y tar wget gzip
-			```
-        	* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
-
+		```
+		sudo yum install -y java-1.8.0-ibm tar wget
+		```
 
 	* With OpenJDK
 		```
@@ -68,7 +60,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	Ubuntu (16.04, 18.04, 19.10)
+*	Ubuntu (16.04, 18.04, 20.04)
 
 	* With IBM SDK
 
