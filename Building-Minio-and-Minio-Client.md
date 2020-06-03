@@ -1,6 +1,6 @@
 # Building Minio
 
-The instructions provided below specify the steps to build Minio version RELEASE.2020-03-09T18-26-53Z and Minio-Client (mc) version RELEASE.2020-03-06T23-29-45Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Minio version RELEASE.2020-05-16T01-33-21Z and Minio-Client (mc) version RELEASE.2020-05-16T01-44-37Z on Linux on IBM Z for the following distributions:
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 20.04)
@@ -51,31 +51,9 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/minio.git
       cd minio/
-      git checkout RELEASE.2020-03-09T18-26-53Z
+      git checkout RELEASE.2020-05-16T01-33-21Z
    ```
 #### 2.2) Build and Install Minio
-
-Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
-```diff
-@@ -20,7 +20,7 @@ getdeps:
- 	@mkdir -p ${GOPATH}/bin
- 	@which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
- ifeq ($(GOARCH),s390x)
--	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=off go get honnef.co/go/tools/cmd/staticcheck)
-+	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
- else
- 	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
- endif
-@@ -62,7 +62,7 @@
- check: test
- test: verifiers build
- 	@echo "Running unit tests"
--	@GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
-+	@GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
-
- test-race: verifiers build
- 	@echo "Running unit tests under -race"
-```
 
    ```shell
       cd $GOPATH/src/github.com/minio/minio
@@ -89,9 +67,6 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
       cd $GOPATH/src/github.com/minio/minio
       make test
    ```   
-
-   * Test case `TestNDJSON/parking-citations-10 at reader_test.go:73` in the pkg/s3select/simdj package is failing on s390x. This test code is platform specific and known to fail on s390x.
-
 #### 2.4) Start Minio Server  
 
    ```shell
@@ -134,31 +109,10 @@ Make below changes to the `$GOPATH/src/github.com/minio/minio/Makefile`:
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/mc.git
       cd mc/
-      git checkout RELEASE.2020-03-06T23-29-45Z
+      git checkout RELEASE.2020-05-16T01-44-37Z
    ```
 
 #### 3.4) Build and Install mc
-
-Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
-```diff
-@@ -20,7 +20,7 @@ getdeps:
- 	@mkdir -p ${GOPATH}/bin
- 	@which golint 1>/dev/null || (echo "Installing golint" && GO111MODULE=off go get -u golang.org/x/lint/golint)
- ifeq ($(GOARCH),s390x)
--	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=off go get honnef.co/go/tools/cmd/staticcheck)
-+	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && GO111MODULE=on go get honnef.co/go/tools/cmd/staticcheck@2019.1)
- else
- 	@which staticcheck 1>/dev/null || (echo "Installing staticcheck" && wget --quiet https://github.com/dominikh/go-tools/releases/download/2019.2.3/staticcheck_${GOOS}_${GOARCH}.tar.gz && tar xf staticcheck_${GOOS}_${GOARCH}.tar.gz && mv staticcheck/staticcheck ${GOPATH}/bin/staticcheck && chmod +x ${GOPATH}/bin/staticcheck && rm -f staticcheck_${GOOS}_${GOARCH}.tar.gz && rm -rf staticcheck)
- endif
-@@ -62,7 +62,7 @@ spelling:
- check: test
- test: verifiers build
- 	@echo "Running unit tests"
--	@GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
-+	@GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./...
- 	@echo "Running functional tests"
- 	@(env bash $(PWD)/functional-tests.sh)
-```
 
    ```shell
       cd $GOPATH/src/github.com/minio/mc
@@ -188,6 +142,6 @@ Make below changes to the `$GOPATH/src/github.com/minio/mc/Makefile`:
 
 ### References
 * https://docs.minio.io/docs/minio-quickstart-guide.html
-* https://github.com/minio/minio/tree/RELEASE.2020-03-09T18-26-53Z
+* https://github.com/minio/minio/tree/RELEASE.2020-05-16T01-33-21Z
 * https://docs.minio.io/docs/minio-client-quickstart-guide.html
-* https://github.com/minio/mc/tree/RELEASE.2020-03-06T23-29-45Z
+* https://github.com/minio/mc/tree/RELEASE.2020-05-16T01-44-37Z
