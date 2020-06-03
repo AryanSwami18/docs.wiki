@@ -7,7 +7,7 @@ Below versions of etcd are available in respective distributions at the time of 
 *    Ubuntu 20.04 has `3.2.26`
 *    RHEL (7.6, 7.7, 7.8) have `3.2.28`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.9 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
@@ -26,7 +26,7 @@ _**General Notes:**_
    Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.7/build_etcd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.9/build_etcd.sh
 
    # Build etcd
    bash build_etcd.sh   [Provide -t option for executing build with tests]
@@ -36,59 +36,65 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
  
 2. Install the build dependencies
-    ```
+    ```bash
     export SOURCE_ROOT=/<source_root>/    
     ```
 
-    * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+    * RHEL (7.6, 7.7, 7.8)
+    ```bash
+	    sudo yum install curl git wget tar gcc which 
     ```
-    sudo yum install curl git wget tar gcc which 
+	
+    * RHEL (8.1, 8.2)
+    ```bash
+	    sudo yum install curl git wget tar gcc which golang 
     ```
 
     * SLES (12 SP4, 12 SP5, 15 SP1)
+    ```bash
+	    sudo zypper install curl git wget tar gcc which gzip
     ```
-    sudo zypper install curl git wget tar gcc which gzip
     
+    * Ubuntu (16.04, 18.04)
+    ```bash
+	    sudo apt-get update
+	    sudo apt-get install git curl wget tar gcc
     ```
-    * Ubuntu (16.04, 18.04, 20.04)
+	
+    * Ubuntu 20.04
+    ```bash
+	    sudo apt-get update
+	    sudo apt-get install git curl wget tar gcc golang
     ```
-    sudo apt-get update
-    sudo apt-get install git curl wget tar gcc
-    ```
-
-3. Install GO 1.13.8 locally and Set Environment Variables
-
-	```
+	
+3. Install GO 1.13.8 locally and Set Environment Variable (Except Ubuntu 20.04, RHEL 8.x)
+	```bash
 	cd $SOURCE_ROOT
 	wget https://dl.google.com/go/go1.13.8.linux-s390x.tar.gz
 	chmod ugo+r go1.13.8.linux-s390x.tar.gz
 	sudo tar -C /usr/local -xzf go1.13.8.linux-s390x.tar.gz
 	export PATH=$PATH:/usr/local/go/bin
 	sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc (For RHEL and SLES only)
-	```
-   _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory if you install GO in a directory other than `/usr/local/go`. 
+	``` 
  
 4. Get etcd source code from github
-
-    ```
+    ```bash
     cd $SOURCE_ROOT
     mkdir -p $SOURCE_ROOT/src/github.com/coreos
     cd $SOURCE_ROOT/src/github.com/coreos
     git clone http://github.com/coreos/etcd
     cd etcd
-    git checkout v3.4.7
+    git checkout v3.4.9
     ```
-5. Set GOPATH and ETCD_DATA_DIR
-   
-    ```
+5. Set GOPATH and ETCD_DATA_DIR   
+    ```bash
     export GOPATH=$SOURCE_ROOT
     mkdir -p $SOURCE_ROOT/etcd_temp
     export ETCD_DATA_DIR=$SOURCE_ROOT/etcd_temp
     ```
     
 6. Build etcd
-
-    ```
+    ```bash
     cd $SOURCE_ROOT/src/github.com/coreos/etcd
     ./build
     sudo cp $GOPATH/src/github.com/coreos/etcd/bin/etcd* /usr/bin/
@@ -96,7 +102,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo cp ${GOPATH}/src/github.com/coreos/etcd/etcd.conf.yml.sample  /etc/etcd/etcd.conf.yml
     ```
 7. Execute test suite
-   ```
+   ```bash
     cd $SOURCE_ROOT/src/github.com/coreos/etcd
     unset CPU; unset ETCD_DATA_DIR; PASSES='bom dep build unit' ./test
    ```
@@ -105,19 +111,19 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
 8. Test etcd service
 
-    ```
+    ```bash
 	export ETCD_UNSUPPORTED_ARCH=s390x
 	etcd &
     ```  
      Command to use with config file 
-    ```
+    ```bash
     etcd --config-file=/etc/etcd/etcd.conf.yml &
     ``` 
     This will bring up `etcd` listening on port 2379 for client communication and on port 2380 for server-to-server communication.
  
     Next, let's set a single key, and then retrieve it:
 
-    ```
+    ```bash
     etcdctl put mykey "this is awesome"
     etcdctl get mykey
     ```
