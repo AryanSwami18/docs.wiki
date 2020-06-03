@@ -4,11 +4,11 @@ Below versions of Terraform are available in respective distributions at the tim
 
 *	SLES 15 SP1 has `0.12.19`
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.24 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.25 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 19.10)
+*    Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
 
@@ -22,7 +22,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.24/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.25/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh
@@ -40,7 +40,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
      sudo yum install -y git wget make zip which tar gcc
      ```
 
-*    RHEL (8.0, 8.1)
+*    RHEL (8.1, 8.2)
      ```bash
      sudo yum install -y git wget make zip which diffutils tar gcc
      ```
@@ -56,8 +56,8 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
      sudo apt-get install -y git wget make zip tar gcc
      ```
 
-* Install Go v1.14
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+* Install Go v1.14.2
+  -- Instructions for installing Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 
 #### 3) Compile Terraform and Execute Test Cases
@@ -70,11 +70,12 @@ mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 git clone https://github.com/hashicorp/terraform.git
 cd terraform/
-git checkout v0.12.24
+git checkout v0.12.25
 make
 ```
 The `make` command will compile the code and then run the tests.
 
+ _**Note:**_  Failures in `github.com/hashicorp/terraform/internal/getproviders` module can be ignored as they are seen on x86 also.
 
 #### 4) Create Terraform binary
 ```bash
