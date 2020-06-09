@@ -8,8 +8,9 @@ Apache Ignite binaries are available and can be downloaded from [here](https://i
  
 
 ####  1. Install Java (RHEL(7.6, 7.7, 7.8, 8.1, 8.2), SLES(12 SP4, 12 SP5, 15 SP1), Ubuntu(16.04, 18.04, 20.04))
-  * Download and install AdoptOpenJDK 8 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux)  
-      _**Note:** At the time of creation of these build instructions Apache Ignite was verified with AdoptOpenJDK version (build 1.8.0_222-b10) ._
+  * Download and install AdoptOpenJDK 11 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux)  
+      _**Note:** At the time of creation of these build instructions Apache Ignite was verified with AdoptOpenJDK version (build 
+jdk-11.0.7+10) ._
 
 
 #### 2. Start a node
