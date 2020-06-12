@@ -109,6 +109,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://gn.googlesource.com/gn
     cd gn 
+    git checkout 8948350
     sed -i -e 's/-Wl,--icf=all//g' ./build/gen.py
     sed -i -e 's/-lpthread/-pthread/g' ./build/gen.py 
     python build/gen.py
