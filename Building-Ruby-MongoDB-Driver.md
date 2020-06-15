@@ -54,10 +54,32 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 #### 1.2) Install the mongo gem
-```shell
-sudo env PATH=$PATH gem install mongo -v 2.12.1 	# RHEL 7.x and SLES 12.x
-sudo gem install mongo -v 2.12.1		        # RHEL 8.x, SLES 15.1 and Ubuntu
-```
+*   Download the mongo gem 
+    ```shell
+    cd $SOURCE_ROOT
+    gem fetch mongo -v 2.12.1
+    gem unpack mongo-2.12.1.gem
+    ```
+
+*   Modify the `$SOURCE_ROOT/mongo-2.12.1/mongo.gemspec` file to update `bson` version as below:
+    ```diff
+    --- mongo.gemspec_org   2020-06-09 07:05:36.030475619 +0000
+    +++ mongo.gemspec       2020-06-09 07:05:59.034814776 +0000
+    @@ -38,5 +38,5 @@
+
+       s.required_ruby_version = ">= 2.3"
+
+    -  s.add_dependency 'bson', '>=4.8.2', '<5.0.0'
+    +  s.add_dependency 'bson', '>=4.8.2', '<4.9.0'
+     end
+    ```
+*   Build and Intall the mongo gem 
+    ```shell
+    cd $SOURCE_ROOT/mongo-2.12.1
+    gem build mongo.gemspec
+    sudo env PATH=$PATH gem install mongo-2.12.1.gem 	# RHEL 7.x and SLES 12.x
+    sudo gem install mongo-2.12.1.gem		        # RHEL 8.x, SLES 15.1 and Ubuntu
+    ```
 
 ## Step 2: Basic validation test
 
