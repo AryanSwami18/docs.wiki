@@ -37,26 +37,26 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 	* With IBM SDK
 
 		```
-		sudo zypper install -y java-1_8_0-ibm tar wget dejavu-fonts awk
+		sudo zypper install -y java-1_8_0-ibm tar wget dejavu-fonts gawk
 		```
 
 	* With OpenJDK
 
 		```
-		sudo zypper install -y java-1_8_0-openjdk tar wget dejavu-fonts awk
+		sudo zypper install -y java-1_8_0-openjdk tar wget dejavu-fonts gawk
 		```
 
 	* With AdoptOpenJDK8 (Eclipse OpenJ9)
 
 		```
-		sudo zypper install -y curl tar wget dejavu-fonts awk fontconfig gzip
+		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
 		```
 		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
 	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
 
 		```
-		sudo zypper install -y curl tar wget dejavu-fonts awk fontconfig gzip
+		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
