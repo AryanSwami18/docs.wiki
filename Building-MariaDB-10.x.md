@@ -2,17 +2,17 @@
 
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.5, 7.6, 7.7) has `5.5.64`
-*    RHEL (8.0, 8.1)  has `10.3.17`
+*    RHEL (7.6, 7.7, 7.8) has `5.5.65`
+*    RHEL (8.1, 8.2)  has `10.3.17`
 *    SLES (12 SP4, 12SP5, 15 SP1) has `10.2.31`
 *    Ubuntu 16.04 has `10.0.38`
 *    Ubuntu 18.04 has `10.1.44`
-*    Ubuntu 19.10 has `10.3.22`
+*    Ubuntu 20.04 has `10.3.22`
 
-The instructions provided below specify the steps to build MariaDB v10.4.12 on Linux on IBM Z for the following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+The instructions provided below specify the steps to build MariaDB v10.4.13 on Linux on IBM Z for the following distributions:
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_ 	 
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,7 +26,7 @@ _**General Notes:**_
    Use the following commands to build mariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.4.12/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.4.13/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -38,11 +38,11 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-*   RHEL (7.5, 7.6, 7.7)
+*   RHEL (7.6, 7.7, 7.8)
     ```
     sudo yum install -y git which xz gcc gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison python3 boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel patch hostname
     ```
-*   RHEL (8.0, 8.1)
+*   RHEL (8.1, 8.2)
     ```
     sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison python3 boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname
     ```
@@ -56,7 +56,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     sudo zypper install -y which git gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale python3 boost-devel libboost_program_options-devel check-devel gawk pam-devel patch python3-pip hostname
     ```    
 
-*   Ubuntu (16.04, 18.04, 19.10)
+*   Ubuntu (16.04, 18.04, 20.04)
     ```
     sudo apt-get update
     sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev python3 python3-pip
@@ -84,7 +84,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.4.12
+   git checkout mariadb-10.4.13
    ```
 
 **3.2** Build and install
@@ -131,17 +131,17 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    ```
    The output should look similar to this:
    ```
-   bin/mysqladmin  Ver 9.1 Distrib 10.4.12-MariaDB, for Linux on s390x
+   bin/mysqladmin  Ver 9.1 Distrib 10.4.13-MariaDB, for Linux on s390x
    Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
-   Server version		10.4.12-MariaDB
-   Protocol version	10
-   Connection		Localhost via UNIX socket
-   UNIX socket		/tmp/mysql.sock
-   Uptime:			7 sec
+   Server version          10.4.13-MariaDB
+   Protocol version        10
+   Connection              Localhost via UNIX socket
+   UNIX socket             /tmp/mysql.sock
+   Uptime:                 8 sec
 
-   Threads: 7  Questions: 1  Slow queries: 0  Opens: 16  Flush tables: 1  Open tables: 10  Queries per second avg: 0.142
-   ```
+   Threads: 7  Questions: 1  Slow queries: 0  Opens: 16  Flush tables: 1  Open tables: 10  Queries per second avg: 0.125
+  ```
 
 ### Step 4: Execute MariaDB test cases(Optional)
    ```
