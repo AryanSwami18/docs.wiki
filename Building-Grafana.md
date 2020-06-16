@@ -1,10 +1,10 @@
 # Building Grafana
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 6.7.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 6.7.3 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 8.0)
+* RHEL (7.6, 7.7)
 * SLES (12 SP4, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04)
 
 ## _**General Note:**_
 
@@ -20,7 +20,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.2/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.3/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -34,14 +34,14 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```  
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y python build-essential gcc tar wget git make unzip patch
   ```
 
-* RHEL (7.6, 7.7, 8.0)
+* RHEL (7.6, 7.7)
 
   ```bash
   sudo yum install -y make gcc tar wget git unzip scl-utils patch xz
@@ -86,7 +86,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v6.7.2
+git checkout v6.7.3
 make deps-go
 make build-go
 ```
@@ -106,7 +106,7 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
   ```bash
   cd $GOPATH/src/github.com/grafana/grafana
-  wget -O ArrowDataFrame.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.2/patch/ArrowDataFrame.test.ts.patch
+  wget -O ArrowDataFrame.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.3/patch/ArrowDataFrame.test.ts.patch
   patch --ignore-whitespace packages/grafana-data/src/dataframe/ArrowDataFrame.test.ts < ArrowDataFrame.test.ts.patch
   
   ```
@@ -145,6 +145,9 @@ _**Note:**_
 
 * In case of an error `Error: setuid user id does not exist` when installing `yarn` on SLES 15 SP1.
    Open `/path/to/uid-number.js` and replace `uidSupport = process.getuid && process.setuid` with `uidSupport = false`
+
+* In case of an Failing Tests `Should correctly create heading for queries when sort order is ascending` when running `yarn run jest-ci -u`. Run below commands
+   sudo wget -O public/app/core/utils/richHistory.test.ts https://raw.githubusercontent.com/grafana/grafana/3acc318d728cd147971ef1b871bd85237c57a5de/public/app/core/utils/richHistory.test.ts
 
 ### Step 5: Start Grafana server
 
