@@ -5,7 +5,7 @@ Below versions of Sysdig are available in respective distributions at the time o
 * Ubuntu 18.04 has `0.24.1`
 * SLES 12 SP5 has `0.15.1`
 
-The instructions provided below specify the steps to build Sysdig version 0.26.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Sysdig version 0.26.7 on Linux on IBM Z for following distributions:
 *    RHEL (7.6, 7.7, 7.8, 8.1)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04)
@@ -14,7 +14,21 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## 1) Install dependencies
+## Step 1: Build using script
+
+If you want to build Sysdig using manual steps, go to step 2.
+
+Use the following commands to build Sysdig using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Sysdig). Please make sure you have wget installed.
+    
+```
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.26.7/build_sysdig.sh
+
+# Run bash build_sysdig.sh 
+bash build_sysdig.sh  [Provide -t option for executing build with tests] 
+```	
+In case of error, check logs for more details or go to Step 2 to follow manual build steps.
+
+## Step 2: Install dependencies
 
   * RHEL (7.6, 7.7, 7.8, 8.1)
     ```sh
@@ -57,7 +71,7 @@ _**General Notes:**_
     cd $SOURCE_ROOT
     git clone https://github.com/draios/sysdig.git
     cd sysdig
-    git checkout 0.26.6
+    git checkout 0.26.7
     mkdir build
 ```
 
@@ -65,7 +79,7 @@ _**General Notes:**_
 
 ```sh
 cd $SOURCE_ROOT/sysdig/build
-cmake ..
+cmake .. -DSYSDIG_VERSION=0.26.7
 ```
 
 _**Note:**_
