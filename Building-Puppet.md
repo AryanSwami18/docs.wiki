@@ -5,12 +5,14 @@ Below versions of Puppet are available in respective distributions at the time o
 * RHEL (7.6, 7.7, 7.8) has `3.6.2`
 * Ubuntu 16.04 has `3.8.5`
 * Ubuntu 18.04 has `5.4.0`
+* Ubuntu 20.04 has `5.5.10`
 
-The instructions provided below specify the steps to build Puppet 6.14.0 on Linux on IBM Z for the following distributions
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
-* Ubuntu (16.04, 18.04)
+The instructions provided below specify the steps to build Puppet 6.15.0 on Linux on IBM Z for the following distributions
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* Ubuntu (16.04, 18.04, 20.04)
+* SLES (15 SP1)
 
-Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `6.14.0`, includes Puppet Server version `6.9.0` and `puppet-agent` version `6.14.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
+Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `6.15.0`, includes Puppet Server version `6.11.0` and `puppet-agent` version `6.15.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -24,7 +26,7 @@ If you want to build Puppet using manual steps, go to STEP 2.
 Use the following commands to build Puppet using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Puppet). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/6.14.0/build_puppet.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/6.15.0/build_puppet.sh
 
 # Build Puppet
 bash build_puppet.sh -s [server/agent]
@@ -37,7 +39,7 @@ If the build completes successfully for server installation, continue to STEP 2.
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-  * RHEL (7.6, 7.7, 8.0, 8.1)
+  * RHEL (7.6, 7.7, 8.1, 8.2)
 	```bash
 	sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname zip ant
 	```
@@ -66,8 +68,20 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y g++ libreadline7 libreadline-dev tar make git wget libsqlite3-dev libc6-dev cron locales locales-all unzip libyaml-dev zlibc zlib1g-dev zlib1g libxml2-dev libgdbm-dev openssl1.0 libssl1.0-dev ruby ruby-dev ant zip
     ```
 
+  * Ubuntu (20.04)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y g++ tar make git wget libsqlite3-dev libc6-dev cron locales locales-all unzip libyaml-dev zlibc zlib1g-dev zlib1g libxml2-dev libgdbm-dev ruby ruby-dev libffi7 ant zip
+    ```
+
+  * SLES (15 SP1)
+    ```bash
+    sudo zypper install -y wget tar make gcc-c++ openssl-devel git ant zip unzip hostname gawk
+    ```
+
+
 #### 2.2) Download and install Ruby
-  * RHEL (7.6, 7.7, 7.8, 8.0, 8.1) and Ubuntu 16.04
+  * RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15 SP1 and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.0.tar.gz
@@ -78,31 +92,46 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 2.3) Install `bundler`
 
- * RHEL (7.6, 7.7, 7.8, 8.0, 8.1), Ubuntu 16.04
+ * RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15 SP1 and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install bundler rake-compiler
     ```
 
- * Ubuntu 18.04
+ * Ubuntu (18.04, 20.04)
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/bin/gem install bundler rake-compiler
     ```
 
 #### 2.4) Build `jffi` (requires Java 8)
-```bash
-cd $SOURCE_ROOT
-wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u242-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u242b08.tar.gz
-tar zxf OpenJDK8U-jdk_s390x_linux_hotspot_8u242b08.tar.gz
-export JAVA_HOME=$SOURCE_ROOT/jdk8u242-b08
-export PATH=$JAVA_HOME/bin:$PATH
 
+* Download and Install JAVA 8
+ * SLES (15 SP1) only
+    ```bash
+    sudo zypper install java-1_8_0-openjdk-devel
+    ```
+ * RHEL (7.6, 7.7, 7.8, 8.1, 8.2) and Ubuntu (16.04, 18.04 and 20.04)
+    ```bash
+    cd $SOURCE_ROOT
+    wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u252-b09/OpenJDK8U-jdk_s390x_linux_hotspot_8u252b09.tar.gz
+    tar zxf OpenJDK8U-jdk_s390x_linux_hotspot_8u252b09.tar.gz
+    export JAVA_HOME=$SOURCE_ROOT/jdk8u252-b09
+    export PATH=$JAVA_HOME/bin:$PATH
+    ```
+
+* Build `jffi`
+```bash
 cd $SOURCE_ROOT
 wget https://github.com/jnr/jffi/archive/jffi-1.2.23.tar.gz
 tar -xzf jffi-1.2.23.tar.gz
 cd jffi-jffi-1.2.23
 ant jar
+```
+
+**_Note:_** *libffi6 is updated to version 7 for ubuntu 20.04. If "libffi.so.6: cannot open shared object file: No such file" error is observed on Ubuntu 20.04. You can run*
+```bash
+ln -s /usr/lib/s390x-linux-gnu/libffi.so.7 /usr/lib/s390x-linux-gnu/libffi.so.6
 ```
 
 #### 2.5) Install `lein`
@@ -117,16 +146,16 @@ chmod +x lein && sudo mv lein /usr/bin/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.6%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.6_10.tar.gz
-tar xzf OpenJDK11U-jdk_s390x_linux_hotspot_11.0.6_10.tar.gz
-export JAVA_HOME=$SOURCE_ROOT/jdk-11.0.6+10
+wget https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz
+tar xzf OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz
+export JAVA_HOME=$SOURCE_ROOT/jdk-11.0.7+10
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
 #### 2.7) Clone `puppetserver` Git repository
 ```bash
 cd $SOURCE_ROOT
-git clone --recursive --branch 6.10.0 git://github.com/puppetlabs/puppetserver
+git clone --recursive --branch 6.11.0 git://github.com/puppetlabs/puppetserver
 cd puppetserver
 ```
 
@@ -217,10 +246,12 @@ lein test  # to run the clojure test suite
 
 **_Note:_** _There may be a few failures, which are also observed on x86_64 platform._  Set `export JVM_ARGS="-Xms1024m -Xmx1024m"` if you are experiencing `OutOfMemoryError` while running the test cases.
 
+**_Note:_** _Three test case failures for handle-delete-certificate-request!-test of puppetlabs.services.ca.certificate-authority-core-test are reproducible on Intel architecture as well and can be ignored._
+
 ## Step 3: Install Puppet Agent
 #### 3.1) Install the following dependencies
 
-  * RHEL (7.6, 7.7, 8.0, 8.1)
+  * RHEL (7.6, 7.7, 8.1, 8.2)
     ```bash
     sudo yum install -y gcc-c++ tar openssl openssl-devel make wget glibc-common hostname
 	```
@@ -248,9 +279,20 @@ lein test  # to run the clojure test suite
     sudo apt-get update
 	sudo apt-get install -y g++ tar make wget openssl1.0 libssl1.0-dev ruby ruby-dev
 	```
+  
+  * Ubuntu (20.04)
+    ```bash
+    sudo apt-get update
+	sudo apt-get install -y g++ tar make wget ruby ruby-dev
+	```
 
+  * SLES (15 SP1)
+    ```bash
+    sudo zypper install -y gcc-c++ tar openssl-devel make wget hostname gawk
+    ```
+ 
 #### 3.2) Download and install Ruby
-  * RHEL (7.6, 7.7, 7.8, 8.0, 8.1) and Ubuntu 16.04
+  * RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15SP1 and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.0.tar.gz
@@ -260,31 +302,31 @@ lein test  # to run the clojure test suite
     ```
 
 #### 3.3) Install bundler
- * RHEL (7.6, 7.7, 7.8, 8.0, 8.1) and Ubuntu (16.04)
+ * RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15 SP1 and Ubuntu (16.04)
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install bundler rake-compiler
     ```
 
- * Ubuntu 18.04
+ * Ubuntu (18.04, 20.04)
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/bin/gem install bundler rake-compiler
     ```
 
 #### 3.4) Install Puppet
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1) and Ubuntu 16.04
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15 SP1 and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install facter -v 2.5.7
-    sudo /usr/local/bin/gem install puppet -v 6.14.0
+    sudo /usr/local/bin/gem install puppet -v 6.15.0
     ```
 
-* Ubuntu (18.04)
+* Ubuntu (18.04, 20.04)
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/bin/gem install facter -v 2.5.7
-    sudo /usr/bin/gem install puppet -v 6.14.0
+    sudo /usr/bin/gem install puppet -v 6.15.0
     ```
 
 #### 3.5) Locate `$confdir` by command
@@ -351,3 +393,4 @@ puppet agent -t --debug
 - [https://puppetlabs.com/](https://puppetlabs.com/)
 - [Run Puppet Server from source](https://puppet.com/docs/puppetserver/latest/dev_running_from_source.html#running-the-agent)
 - [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html)
+
