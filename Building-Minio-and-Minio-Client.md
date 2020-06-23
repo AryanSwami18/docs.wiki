@@ -1,6 +1,6 @@
 # Building Minio
 
-The instructions provided below specify the steps to build Minio version RELEASE.2020-05-16T01-33-21Z and Minio-Client (mc) version RELEASE.2020-05-16T01-44-37Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Minio version RELEASE.2020-06-12T00-06-19Z and Minio-Client (mc) version RELEASE.2020-05-28T23-43-36Z on Linux on IBM Z for the following distributions:
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 20.04)
@@ -21,9 +21,13 @@ _**General Notes:**_
 
         sudo yum install -y git make wget tar gcc curl which diffutils jq
 
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP4, 12 SP5)
 
         sudo zypper install -y git make wget tar gcc which curl gawk m4
+        
+* SLES (15 SP1)
+
+        sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
 
 * Ubuntu (16.04, 18.04, 20.04)
 
@@ -51,7 +55,7 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/minio.git
       cd minio/
-      git checkout RELEASE.2020-05-16T01-33-21Z
+      git checkout RELEASE.2020-06-12T00-06-19Z
    ```
 #### 2.2) Build and Install Minio
 
@@ -79,7 +83,7 @@ _**General Notes:**_
 
 ## Step 3: Download, build and configure Minio-Client (mc)
 
-#### 3.1) Install Bison 3.1 (For SLES 12 SP4, SLES 12 SP5)
+#### 3.1) Install Bison 3.1 (For SLES 12.x )
 
 ```shell
     cd $SOURCE_ROOT
@@ -90,7 +94,7 @@ _**General Notes:**_
     sudo make install
 ```
 
-#### 3.2) Install Jq (For RHEL 7.x, SLES 12 SP4, SLES 12 SP5, SLES 15 SP1)
+#### 3.2) Install Jq (For RHEL 7.x, SLES 12.x )
 
 ```shell
     cd $SOURCE_ROOT
@@ -109,7 +113,7 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/mc.git
       cd mc/
-      git checkout RELEASE.2020-05-16T01-44-37Z
+      git checkout RELEASE.2020-05-28T23-43-36Z
    ```
 
 #### 3.4) Build and Install mc
@@ -142,6 +146,6 @@ _**General Notes:**_
 
 ### References
 * https://docs.minio.io/docs/minio-quickstart-guide.html
-* https://github.com/minio/minio/tree/RELEASE.2020-05-16T01-33-21Z
+* https://github.com/minio/minio/tree/RELEASE.2020-06-12T00-06-19Z
 * https://docs.minio.io/docs/minio-client-quickstart-guide.html
-* https://github.com/minio/mc/tree/RELEASE.2020-05-16T01-44-37Z
+* https://github.com/minio/mc/tree/RELEASE.2020-05-28T23-43-36Z
