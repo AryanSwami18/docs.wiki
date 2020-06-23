@@ -6,7 +6,7 @@ Below versions of CXX MongoDB Driver are available in respective distributions a
 *  Ubuntu 20.04 has `1.1.3`
 *  RHEL (7.6, 7.7, 7.8) has `3.2.0`
 
-The instructions provided below specify the steps to build CXX MongoDB Driver 3.5.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build CXX MongoDB Driver 3.5.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
@@ -18,7 +18,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver 3.5.0
+### Step 1: Build and Install CXX MongoDB Driver 3.5.1
 
 #### 1.1) Install dependencies	
   ```
@@ -27,7 +27,7 @@ _**General Notes:**_
 
 * RHEL (7.6, 7.7, 7.8)
   ```shell
-  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget 
+  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget 
   ```
   * CMake 3.3.2
   
@@ -43,7 +43,7 @@ _**General Notes:**_
     
 * RHEL (8.1, 8.2)
   ```shell
-  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy-devel tar wget diffutils cmake python2
+  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget diffutils cmake python2
   ```
   
 * SLES (12 SP4, 12 SP5, 15 SP1)
@@ -75,7 +75,7 @@ sudo make install
 cd $SOURCE_ROOT
 git clone https://github.com/mongodb/mongo-cxx-driver.git
 cd mongo-cxx-driver
-git checkout r3.5.0
+git checkout r3.5.1
 cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
 ```
