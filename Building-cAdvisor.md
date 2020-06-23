@@ -3,12 +3,12 @@
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 16.04 has `0.20.5`
-*    Ubuntu (18.04, 19.10) has `0.27.1`
+*    Ubuntu (18.04, 20.04) has `0.27.1`
 
 The instructions provided below specify the steps to build cAdvisor version 0.35.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -26,20 +26,20 @@ wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
-```	
-	
+```
+
 If the build completes successfully, go to STEP 9. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 	 
 ### Step 2: Install the dependencies
 
 	export SOURCE_ROOT=/<source_root>/
 	
-  * RHEL (7.5, 7.6, 7.7) 
+  * RHEL (7.6, 7.7, 7.8) 
     ```sh
     sudo yum install -y curl git golang gcc
     ```
     
-  * RHEL (8.0, 8.1) 
+  * RHEL (8.1, 8.2) 
     ```sh
     sudo yum install -y curl git golang 
     ```
@@ -64,11 +64,11 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
     sudo apt-get install -y curl git golang-1.10 
     export PATH=/usr/lib/go-1.10/bin/:$PATH
     ```
-  * Ubuntu (19.10)
+  * Ubuntu (20.04)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y curl git golang-1.12 
-    export PATH=/usr/lib/go-1.12/bin/:$PATH
+    sudo apt-get install -y curl git golang-1.14
+    export PATH=/usr/lib/go-1.14/bin/:$PATH
     ```
 
 ### Step 3: Export GO path
@@ -95,8 +95,8 @@ git checkout v0.35.0
 ### Step 6: Apply patch 
 * Append changes to the file `$GOPATH/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go`
   ```
-  curl  -o "crc32.go.diff" https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.35.0/patch/crc32.go.diff 
-  patch "${GOPATH}/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go" crc32.go.diff 
+  curl  -o "crc32.go.diff" https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.35.0/patch/crc32.go.diff
+  patch "${GOPATH}/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go" crc32.go.diff 
   rm -rf crc32.go.diff 
   ```
   _**Note:**_ 
