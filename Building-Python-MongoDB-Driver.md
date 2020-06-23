@@ -22,56 +22,31 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.6, 7.7, 7.8)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
     ```shell
-    sudo yum install -y gcc git python3-devel wget curl
+    sudo yum install -y python3-devel python3-setuptools wget curl diffutils
     ``` 
     
-*   RHEL (8.1, 8.2)
-    ```shell
-    sudo yum install -y gcc git python36-devel wget curl
-    ``` 
- 
 *   SLES (12 SP4, 12 SP5, 15 SP1)
     ```shell
-    sudo zypper install -y gcc git python3 wget 
+    sudo zypper install -y python3 python3-pip wget curl
     ```
    
 *   Ubuntu (16.04, 18.04)
     ```shell
     sudo apt-get update
-    sudo apt-get install -y gcc git python3-dev wget curl python3-setuptools
+    sudo apt-get install -y python3-dev python3-pip wget curl python3-setuptools
     ```
 
-#### 1.2) Download PyMongo source and Install
+#### 1.2) Install mongodb python driver
 
 ```shell
-cd $SOURCE_ROOT
-git clone git://github.com/mongodb/mongo-python-driver.git pymongo
-cd pymongo
-git checkout 3.10.1
-sudo python3 setup.py install --prefix=/usr/      ( RHEL 8.2 and RHEL 8.1 only)
-sudo python3 setup.py install
+sudo pip3 install pymongo==3.10.1
 ```
-   
-#### 1.3) Execute test cases 
-
-Access to MongoDB Server is required to execute test cases.
-
-*   If MongoDB Server is running on same machine, then execute the following:
-    ```shell
-    sudo python3 setup.py test
-    ```
-
-*   If MongoDB Server is running on remote machine, then execute the following:
-    ```shell
-    export DB_IP= <MongoDB_Server_IP>
-    sudo -E python3 setup.py test
-    ```
    
 ## Step 2: Basic validation test
     
-The example code section given below is used to perform a basic test to ensure that the MongoDB Ruby Driver is working as expected, and can connect to, modify and query a MongoDB server. 
+The example code section given below is used to perform a basic test to ensure that the MongoDB Python Driver is working as expected, and can connect to, modify and query a MongoDB server. 
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
 #### 2.1) Prerequisites
