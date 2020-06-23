@@ -7,9 +7,9 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 20.04 has `5.2.3`
   * SLES 15 SP1 has `5.1.4`
 
-The instructions provided below specify the steps to build Rails version 6.0.3.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Rails version 6.0.3.2 on Linux on IBM Z for following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 20.04)  
 
 _**General Notes:**_   
@@ -18,13 +18,13 @@ _**General Notes:**_
 
 ## Step 1: Build Ruby
 #### 1.1) Build Ruby
- * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.6, 7.7, 7.8) ,SLES (12 SP4, 12 SP5) and Ubuntu 16.04 )
+ * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.6, 7.7, 7.8) ,SLES 12 SP5 and Ubuntu 16.04 )
 
 _**Note:** For Ubuntu 16.04, install the following packages before building Ruby: `zlib1g-dev libssl-dev libreadline-dev`._
 
 #### 1.2) Correct the gem environment for a standard user
 
-  * RHEL (7.6, 7.7, 7.8) , SLES (12 SP4, 12 SP5)
+  * RHEL (7.6, 7.7, 7.8) , SLES 12 SP5
     ```		
           export GEM_HOME=$HOME/.gem/ruby
           export PATH=$HOME/.gem/ruby/bin:$PATH
@@ -46,13 +46,13 @@ _**Note:** For Ubuntu 16.04, install the following packages before building Ruby
           sudo yum groupinstall -y 'Development Tools'
           sudo yum install -y redhat-rpm-config zlib-devel.s390x zlib.s390x ruby-devel.s390x make gcc patch
  
-   * SLES (12 SP4, 12 SP5)
+   * SLES 12 SP5
 
           sudo zypper install -y patch make gcc
     
    * SLES 15 SP1
 
-          sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch
+          sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch tar gzip
           
    * Ubuntu 16.04
 
@@ -67,15 +67,15 @@ _**Note:** For Ubuntu 16.04, install the following packages before building Ruby
 
 #### 2.2) Install Ruby on Rails via gem
 
-          gem install rails -v 6.0.3.1                # For RHEL and SLES 12.x
-          sudo gem install rails -v 6.0.3.1           # For Ubuntu and SLES 15 SP1
-          sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.0.3.1/exe/rails /usr/bin/rails   # For SLES 15 SP1 only
+          gem install rails -v 6.0.3.2                # For RHEL and SLES 12.x
+          sudo gem install rails -v 6.0.3.2           # For Ubuntu and SLES 15 SP1
+          sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.0.3.2/exe/rails /usr/bin/rails   # For SLES 15 SP1 only
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-          Rails 6.0.3.1
+          Rails 6.0.3.2
 
 ## References:	 
 * http://rubyonrails.org/
