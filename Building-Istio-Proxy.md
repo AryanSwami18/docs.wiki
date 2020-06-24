@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.3.6 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7)    
+* RHEL (7.6, 7.7, 8.1, 8.2)    
 * SLES (12 SP4, 15 SP1)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -73,6 +73,81 @@ export SOURCE_ROOT=/<source_root>/
       sudo make install
       ```  
 
+* RHEL (8.1, 8.2)  
+    ```
+    sudo yum install -y diffutils hostname git tar zip gcc gcc-c++ unzip python2 python3 libtool automake cmake curl wget xz gcc vim patch binutils-devel bzip2 make tcl gettext 
+    sudo ln -sf /usr/bin/python2 /usr/bin/python
+    ```
+
+    * Build GCC 7.3.0:  
+
+      * Download GCC tar
+      ```
+      cd $SOURCE_ROOT
+      mkdir gcc
+      cd gcc
+      wget https://ftpmirror.gnu.org/gcc/gcc-7.3.0/gcc-7.3.0.tar.xz
+      tar -xf gcc-7.3.0.tar.xz
+      cd gcc-7.3.0
+      ```
+      * Create a patch file patch_gcc.diff with the following contents:
+      ```diff 
+      --- ./libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc.oldfile  2019-07-25 12:50:36.176328501 +0000
+      +++ ./libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc  2019-07-26 05:27:27.645650678 +0000
+      @@ -154,7 +154,6 @@
+      # include <sys/procfs.h>
+      #endif
+      #include <sys/user.h>
+      -#include <sys/ustat.h>
+      #include <linux/cyclades.h>
+      #include <linux/if_eql.h>
+      #include <linux/if_plip.h>
+      @@ -247,7 +246,19 @@
+      #endif // SANITIZER_LINUX || SANITIZER_FREEBSD
+
+      #if SANITIZER_LINUX && !SANITIZER_ANDROID
+      -  unsigned struct_ustat_sz = sizeof(struct ustat);
+      +  // Use pre-computed size of struct ustat to avoid <sys/ustat.h> which
+      +  // has been removed from glibc 2.28.
+      +#if defined(__aarch64__) || defined(__s390x__) || defined (__mips64) \
+      +  || defined(__powerpc64__) || defined(__arch64__) || defined(__sparcv9) \
+      +  || defined(__x86_64__)
+      +#define SIZEOF_STRUCT_USTAT 32
+      +#elif defined(__arm__) || defined(__i386__) || defined(__mips__) \
+      +  || defined(__powerpc__) || defined(__s390__)
+      +#define SIZEOF_STRUCT_USTAT 20
+      +#else
+      +#error Unknown size of struct ustat
+      +#endif
+      +  unsigned struct_ustat_sz = SIZEOF_STRUCT_USTAT;
+      unsigned struct_rlimit64_sz = sizeof(struct rlimit64);
+      unsigned struct_statvfs64_sz = sizeof(struct statvfs64);
+      #endif // SANITIZER_LINUX && !SANITIZER_ANDROID
+      ```
+      * Apply patch using command mention below:
+      ```bash
+      patch $SOURCE_ROOT/gcc/gcc-7.3.0/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cc < patch_gcc.diff
+      ``` 
+      * Build GCC
+      ```
+      ./contrib/download_prerequisites
+      mkdir objdir
+      cd objdir
+      ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
+             --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
+             --enable-threads=posix --with-system-zlib --disable-multilib
+      make -j 8
+      sudo make install
+      sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+      sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
+      sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
+      export PATH=/opt/gcc/bin:"$PATH"
+      export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
+      export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
+      export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
+      sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
+      sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
+      ```	
 
 * SLES 12 SP4
     ```
@@ -119,10 +194,11 @@ export SOURCE_ROOT=/<source_root>/
       sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /usr/lib/s390x-linux-gnu/libstdc++.so.6
       ```	
 
-* Ubuntu 18.04  
+* Ubuntu (18.04, 20.04)  
     ```
     sudo apt-get update
-    sudo apt-get install -y git pkg-config zip zlib1g-dev unzip python3 libtool automake cmake curl wget build-essential rsync clang gcc-7 g++-7 libgtk2.0-0 ninja-build clang-format-5.0
+    sudo apt-get install -y git pkg-config zip zlib1g-dev unzip python3 libtool automake cmake curl wget build-essential rsync clang gcc-7 g++-7 libgtk2.0-0 ninja-build clang-format-6.0 python
+    sudo ln -sf /usr/bin/python2 /usr/bin/python ( Ubuntu 20.04 only)
     sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
     sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
@@ -203,7 +279,100 @@ export SOURCE_ROOT=/<source_root>/
     Apply patch using command mention below:
     ```
     patch src/conditions/BUILD < patch_cond.diff
-    ```  
+    ```
+* Create following 3 patches to address Glibc update in Ubuntu 20.04 only:
+    ```
+    l1_epo.patch
+    ```
+
+    ```diff
+    --- bazel/src/core/lib/iomgr/ev_epollex_linux.cc.orig   2019-11-21 20:13:57.710907660 +0000
+    +++ bazel/src/core/lib/iomgr/ev_epollex_linux.cc        2019-11-21 20:15:00.021168085 +0000
+    @@ -1102,7 +1102,7 @@
+    }
+
+    #ifndef NDEBUG
+    -static long gettid(void) { return syscall(__NR_gettid); }
+    +static long sys_gettid(void) { return syscall(__NR_gettid); }
+    #endif
+
+    /* pollset->mu lock must be held by the caller before calling this.
+    @@ -1122,7 +1122,7 @@
+    #define WORKER_PTR (&worker)
+    #endif
+    #ifndef NDEBUG
+    -  WORKER_PTR->originator = gettid();
+    +  WORKER_PTR->originator = sys_gettid();
+    #endif
+    if (GRPC_TRACE_FLAG_ENABLED(grpc_polling_trace)) {
+        gpr_log(GPR_INFO,    
+    ```
+
+* Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/iomgr/ev_epollex_linux.cc < l1_epo.patch
+    ```
+
+    ```
+    l1_lin.patch
+    ```
+    ```diff
+    --- bazel/src/core/lib/gpr/log_linux.cc.orig    2019-11-21 20:14:05.400937681 +0000
+    +++ bazel/src/core/lib/gpr/log_linux.cc 2019-11-21 20:15:21.761247940 +0000
+    @@ -40,7 +40,7 @@
+    #include <time.h>
+    #include <unistd.h>
+
+    -static long gettid(void) { return syscall(__NR_gettid); }
+    +static long sys_gettid(void) { return syscall(__NR_gettid); }
+
+    void gpr_log(const char* file, int line, gpr_log_severity severity,
+                const char* format, ...) {
+    @@ -70,7 +70,7 @@
+    gpr_timespec now = gpr_now(GPR_CLOCK_REALTIME);
+    struct tm tm;
+    static __thread long tid = 0;
+    -  if (tid == 0) tid = gettid();
+    +  if (tid == 0) tid = sys_gettid();
+
+    timer = static_cast<time_t>(now.tv_sec);
+    final_slash = strrchr(args->file, '/');
+    ```
+* Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/gpr/log_linux.cc < l1_lin.patch
+    ```
+
+    ```
+    l1_pos.patch
+    ```
+
+    ```diff
+    --- bazel/src/core/lib/gpr/log_posix.cc.orig    2019-11-21 20:14:16.790988206 +0000
+    +++ bazel/src/core/lib/gpr/log_posix.cc 2019-11-21 20:15:45.831337969 +0000
+    @@ -31,7 +31,7 @@
+    #include <string.h>
+    #include <time.h>
+
+    -static intptr_t gettid(void) { return (intptr_t)pthread_self(); }
+    +static intptr_t sys_gettid(void) { return (intptr_t)pthread_self(); }
+
+    void gpr_log(const char* file, int line, gpr_log_severity severity,
+                const char* format, ...) {
+    @@ -86,7 +86,7 @@
+    char* prefix;
+    gpr_asprintf(&prefix, "%s%s.%09d %7" PRIdPTR " %s:%d]",
+                    gpr_log_severity_string(args->severity), time_buffer,
+    -               (int)(now.tv_nsec), gettid(), display_file, args->line);
+    +               (int)(now.tv_nsec), sys_gettid(), display_file, args->line);
+
+    fprintf(stderr, "%-70s %s\n", prefix, args->message);
+    gpr_free(prefix);
+    ```
+* Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/gpr/log_posix.cc < l1_pos.patch
+    ```
 
 * Build Bazel
     ```
@@ -424,6 +593,100 @@ export SOURCE_ROOT=/<source_root>/
      def _is_linux_x86_64(ctxt):
          return _is_linux(ctxt) and _is_arch(ctxt, "x86_64")
     ```
+* Create following 3 patches to address Glibc update in Ubuntu 20.04 in $SOURCE_ROOT/envoy/bazel direcory:
+    ```
+    l1_epo.patch
+    ```
+
+    ```diff
+    --- bazel/src/core/lib/iomgr/ev_epollex_linux.cc.orig   2019-11-21 20:13:57.710907660 +0000
+    +++ bazel/src/core/lib/iomgr/ev_epollex_linux.cc        2019-11-21 20:15:00.021168085 +0000
+    @@ -1102,7 +1102,7 @@
+    }
+
+    #ifndef NDEBUG
+    -static long gettid(void) { return syscall(__NR_gettid); }
+    +static long sys_gettid(void) { return syscall(__NR_gettid); }
+    #endif
+
+    /* pollset->mu lock must be held by the caller before calling this.
+    @@ -1122,7 +1122,7 @@
+    #define WORKER_PTR (&worker)
+    #endif
+    #ifndef NDEBUG
+    -  WORKER_PTR->originator = gettid();
+    +  WORKER_PTR->originator = sys_gettid();
+    #endif
+    if (GRPC_TRACE_FLAG_ENABLED(grpc_polling_trace)) {
+        gpr_log(GPR_INFO,    
+    ```
+
+* Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/iomgr/ev_epollex_linux.cc < l1_epo.patch
+    ```
+
+    ```
+    l1_lin.patch
+    ```
+    ```diff
+    --- bazel/src/core/lib/gpr/log_linux.cc.orig    2019-11-21 20:14:05.400937681 +0000
+    +++ bazel/src/core/lib/gpr/log_linux.cc 2019-11-21 20:15:21.761247940 +0000
+    @@ -40,7 +40,7 @@
+    #include <time.h>
+    #include <unistd.h>
+
+    -static long gettid(void) { return syscall(__NR_gettid); }
+    +static long sys_gettid(void) { return syscall(__NR_gettid); }
+
+    void gpr_log(const char* file, int line, gpr_log_severity severity,
+                const char* format, ...) {
+    @@ -70,7 +70,7 @@
+    gpr_timespec now = gpr_now(GPR_CLOCK_REALTIME);
+    struct tm tm;
+    static __thread long tid = 0;
+    -  if (tid == 0) tid = gettid();
+    +  if (tid == 0) tid = sys_gettid();
+
+    timer = static_cast<time_t>(now.tv_sec);
+    final_slash = strrchr(args->file, '/');
+    ```
+* Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/gpr/log_linux.cc < l1_lin.patch
+    ```
+
+    ```
+    l1_pos.patch
+    ```
+
+    ```diff
+    --- bazel/src/core/lib/gpr/log_posix.cc.orig    2019-11-21 20:14:16.790988206 +0000
+    +++ bazel/src/core/lib/gpr/log_posix.cc 2019-11-21 20:15:45.831337969 +0000
+    @@ -31,7 +31,7 @@
+    #include <string.h>
+    #include <time.h>
+
+    -static intptr_t gettid(void) { return (intptr_t)pthread_self(); }
+    +static intptr_t sys_gettid(void) { return (intptr_t)pthread_self(); }
+
+    void gpr_log(const char* file, int line, gpr_log_severity severity,
+                const char* format, ...) {
+    @@ -86,7 +86,7 @@
+    char* prefix;
+    gpr_asprintf(&prefix, "%s%s.%09d %7" PRIdPTR " %s:%d]",
+                    gpr_log_severity_string(args->severity), time_buffer,
+    -               (int)(now.tv_nsec), gettid(), display_file, args->line);
+    +               (int)(now.tv_nsec), sys_gettid(), display_file, args->line);
+
+    fprintf(stderr, "%-70s %s\n", prefix, args->message);
+    gpr_free(prefix);
+    ```
+* Apply patch using command mention below:
+    ```
+    patch third_party/grpc/src/core/lib/gpr/log_posix.cc < l1_pos.patch
+    ```
+
 
 * Create a patch file `patch_rhel_foreign.patch` with the following contents `RHEL systems only`:
 
