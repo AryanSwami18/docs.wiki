@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Istio](https://github.com/istio/istio) version 1.3.6 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7)  
+* RHEL (7.6, 7.7, 8.1, 8.2)  
 * SLES (12 SP4, 15 SP1)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 20.04)
 
 ### _**General Note:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,7 +33,7 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
 * Istio Proxy - v1.3.6 (RHEL, SLES, Ubuntu)
   Instructions for building Istio Proxy are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Proxy) 
 
-* RHEL (7.6, 7.7)
+* RHEL (7.6, 7.7, 8.1, 8.2)
   ```
   sudo yum install -y wget tar make zip unzip git vim binutils-devel bzip2 which automake autoconf libtool zlib pkgconfig zlib-devel curl bison libcurl-devel mercurial
   ```
@@ -43,7 +43,7 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
    sudo zypper install -y wget tar make zip unzip git vim binutils-devel bzip2 glibc-devel makeinfo zlib-devel curl which automake autoconf libtool zlib pkg-config libcurl-devel mercurial patch
    ```
 
-* Ubuntu (16.04, 18.04)  
+* Ubuntu (16.04, 18.04, 20.04)  
   ```
   sudo apt-get update  
   sudo apt-get install -y pkg-config zip tar zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl libcurl3-dev bzip2 mercurial patch
