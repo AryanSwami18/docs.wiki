@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to integrate Istio(v1.3.6) with Kubernetes on Linux on IBM Z for following distributions:
 
-*    RHEL (7.6, 7.7)
+*    RHEL (7.6, 7.7, 8.1, 8.2)
 *    SLES (12 SP4, 15 SP1)
-*    Ubuntu (16.04, 18.04)
+*    Ubuntu (16.04, 18.04, 20.04)
 
 ### Prerequisites:
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
