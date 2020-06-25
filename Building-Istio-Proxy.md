@@ -621,11 +621,6 @@ export SOURCE_ROOT=/<source_root>/
         gpr_log(GPR_INFO,    
     ```
 
-* Apply patch using command mention below:
-    ```
-    patch third_party/grpc/src/core/lib/iomgr/ev_epollex_linux.cc < l1_epo.patch
-    ```
-
     ```
     l1_lin.patch
     ```
@@ -650,10 +645,6 @@ export SOURCE_ROOT=/<source_root>/
 
     timer = static_cast<time_t>(now.tv_sec);
     final_slash = strrchr(args->file, '/');
-    ```
-* Apply patch using command mention below:
-    ```
-    patch third_party/grpc/src/core/lib/gpr/log_linux.cc < l1_lin.patch
     ```
 
     ```
@@ -682,11 +673,42 @@ export SOURCE_ROOT=/<source_root>/
     fprintf(stderr, "%-70s %s\n", prefix, args->message);
     gpr_free(prefix);
     ```
+
+* Create a patch file repositories-envoy.bzl.patch with the following contents: Ubuntu 20.04 only
+    ```diff
+    --- a/bazel/repositories.bzl
+    +++ b/bazel/repositories.bzl
+    @@ -616,6 +616,9 @@ def _com_github_grpc_grpc():
+                "@envoy//bazel:grpc-protoinfo-2.patch",
+                # Pre-integration of https://github.com/grpc/grpc/pull/19860
+                "@envoy//bazel:grpc-protoinfo-3.patch",
+    +           "@envoy//bazel:l1_epo.patch",
+    +           "@envoy//bazel:l1_lin.patch",
+    +           "@envoy//bazel:l1_pos.patch",
+            ],
+            patch_args = ["-p1"],
+        )
+    @@ -689,7 +692,7 @@ def _com_github_gperftools_gperftools():
+        http_archive(
+            name = "com_github_gperftools_gperftools",
+            build_file_content = BUILD_ALL_CONTENT,
+    -        patch_cmds = ["./autogen.sh"],
+    +        #patch_cmds = ["./autogen.sh"],
+            **location
+        )
+
+    @@ -753,3 +756,6 @@ def _is_linux_ppc(ctxt):
+
+    def _is_linux_x86_64(ctxt):
+        return _is_linux(ctxt) and _is_arch(ctxt, "x86_64")
+    +
+    +def _is_linux_s390x(ctxt):
+    +    return _is_linux(ctxt) and _is_arch(ctxt, "s390x")
+    ```
 * Apply patch using command mention below:
     ```
-    patch third_party/grpc/src/core/lib/gpr/log_posix.cc < l1_pos.patch
+    patch bazel/repositories.bzl < repositories-envoy.bzl.patch
     ```
-
 
 * Create a patch file `patch_rhel_foreign.patch` with the following contents `RHEL systems only`:
 
