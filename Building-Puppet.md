@@ -7,12 +7,12 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 18.04 has `5.4.0`
 * Ubuntu 20.04 has `5.5.10`
 
-The instructions provided below specify the steps to build Puppet 6.15.0 on Linux on IBM Z for the following distributions
+The instructions provided below specify the steps to build Puppet 6.16.0 on Linux on IBM Z for the following distributions
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * Ubuntu (16.04, 18.04, 20.04)
 * SLES (15 SP1)
 
-Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `6.15.0`, includes Puppet Server version `6.11.0` and `puppet-agent` version `6.15.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
+Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `6.16.0`, includes Puppet Server version `6.12.0` and `puppet-agent` version `6.16.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,7 +26,7 @@ If you want to build Puppet using manual steps, go to STEP 2.
 Use the following commands to build Puppet using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Puppet). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/6.15.0/build_puppet.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/6.16.0/build_puppet.sh
 
 # Build Puppet
 bash build_puppet.sh -s [server/agent]
@@ -36,12 +36,12 @@ If the build completes successfully for server installation, continue to STEP 2.
 ## Step 2: Run Puppet Server
 
 #### 2.1) Install the following dependencies
-```
+```bash
 export SOURCE_ROOT=/<source_root>/
 ```
   * RHEL (7.6, 7.7, 8.1, 8.2)
 	```bash
-	sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname zip ant
+	sudo yum install -y gcc-c++ readline-devel gawk tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname zip ant
 	```
 
   * RHEL (7.8)
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
 	    sudo yum downgrade -y libss e2fsprogs-libs e2fsprogs libcom_err
 	    sudo yum downgrade -y libselinux-utils libselinux-python libselinux
 	  fi
-	sudo yum install -y gcc-c++ readline-devel tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname zip ant
+	sudo yum install -y gcc-c++ readline-devel gawk tar openssl unzip libyaml-devel PackageKit-cron openssl-devel make git wget sqlite-devel glibc-common hostname zip ant
 	```
 
   * Ubuntu (16.04)
@@ -76,12 +76,12 @@ export SOURCE_ROOT=/<source_root>/
 
   * SLES (15 SP1)
     ```bash
-    sudo zypper install -y wget tar make gcc-c++ openssl-devel git ant zip unzip hostname gawk
+    sudo zypper install -y wget tar make gcc-c++ gawk openssl-devel git ant zip unzip hostname gzip
     ```
 
 
 #### 2.2) Download and install Ruby
-  * RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15 SP1 and Ubuntu 16.04
+  * RHEL, SLES 15 SP1 and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.0.tar.gz
@@ -92,7 +92,7 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 2.3) Install `bundler`
 
- * RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15 SP1 and Ubuntu 16.04
+ * RHEL, SLES 15 SP1 and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install bundler rake-compiler
@@ -111,7 +111,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install java-1_8_0-openjdk-devel
     ```
- * RHEL (7.6, 7.7, 7.8, 8.1, 8.2) and Ubuntu (16.04, 18.04 and 20.04)
+ * RHEL and Ubuntu 
     ```bash
     cd $SOURCE_ROOT
     wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u252-b09/OpenJDK8U-jdk_s390x_linux_hotspot_8u252b09.tar.gz
@@ -155,14 +155,14 @@ export PATH=$JAVA_HOME/bin:$PATH
 #### 2.7) Clone `puppetserver` Git repository
 ```bash
 cd $SOURCE_ROOT
-git clone --recursive --branch 6.11.0 git://github.com/puppetlabs/puppetserver
+git clone --recursive --branch 6.12.0 git://github.com/puppetlabs/puppetserver
 cd puppetserver
 ```
 
 #### 2.8) Set up Config Files
  * Run `dev-setup`
     ```bash
-    export LANG="en_US.UTF-8"
+    export LANG="en_US.UTF-8" # RHEL 7.x, RHEL 8.1, SLES and Ubuntu
     ./dev-setup
     ```
 
@@ -292,7 +292,7 @@ lein test  # to run the clojure test suite
     ```
  
 #### 3.2) Download and install Ruby
-  * RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15SP1 and Ubuntu 16.04
+  * RHEL, SLES 15SP1 and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.0.tar.gz
@@ -302,7 +302,7 @@ lein test  # to run the clojure test suite
     ```
 
 #### 3.3) Install bundler
- * RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15 SP1 and Ubuntu (16.04)
+ * RHEL, SLES 15 SP1 and Ubuntu (16.04)
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install bundler rake-compiler
@@ -315,18 +315,18 @@ lein test  # to run the clojure test suite
     ```
 
 #### 3.4) Install Puppet
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2), SLES 15 SP1 and Ubuntu 16.04
+* RHEL, SLES 15 SP1 and Ubuntu 16.04
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/local/bin/gem install facter -v 2.5.7
-    sudo /usr/local/bin/gem install puppet -v 6.15.0
+    sudo /usr/local/bin/gem install puppet -v 6.16.0
     ```
 
 * Ubuntu (18.04, 20.04)
     ```bash
     cd $SOURCE_ROOT
     sudo /usr/bin/gem install facter -v 2.5.7
-    sudo /usr/bin/gem install puppet -v 6.15.0
+    sudo /usr/bin/gem install puppet -v 6.16.0
     ```
 
 #### 3.5) Locate `$confdir` by command
