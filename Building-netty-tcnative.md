@@ -1,10 +1,10 @@
 
 # Building netty-tcnative
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.30 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.31 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*    SLES (12 SP4, 12 SP5, 15 SP1)
+*    SLES (12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_  
@@ -19,7 +19,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.30/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.31/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh    
@@ -43,8 +43,8 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y cmake perl gcc gcc-c++ openssl-devel apr-devel autoconf automake libtool make tar git java-1.8.0-openjdk-devel wget python2 bzip2 zlib zlib-devel git xz diffutils  maven golang patch
     sudo ln /usr/bin/python2 /usr/bin/python
     ```
-	
-* SLES (12 SP4, 12 SP5)
+
+* SLES (12 SP5)
     ```shell
     sudo zypper install -y cmake perl libopenssl-devel libapr1-devel autoconf automake libtool make tar git java-1_8_0-openjdk-devel gcc-c++ wget  which patch
     ```
@@ -56,19 +56,19 @@ export SOURCE_ROOT=/<source_root>/
 * Ubuntu (16.04, 18.04, 20.04)
     ```shell
     sudo apt-get update
-    sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git openjdk-8-jdk maven patch 
+    sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git openjdk-8-jdk maven patch
 	```
-	
+
 ##### 2.1) Set JAVA_HOME
 ```shell
  export JAVA_HOME=/<path to java>/
- export JAVA_HOME=/usr/lib64/jvm/jre-1.8.0-openjdk  #(Only for SLES 12-SP4 and SLES 12-SP5)
+ export JAVA_HOME=/usr/lib64/jvm/jre-1.8.0-openjdk  #(Only for SLES 12-SP5)
  export PATH=$JAVA_HOME/bin:$PATH
 ```
 
 #### 2.2 Enable Software Collections: (Only for RHEL 7.x)
 
-netty requires GCC 7. It is available on RHEL 7.x via the 'software collections' packaging system. You can find out more about software collections here: https://www.softwarecollections.org/en/.
+netty requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections here: https://www.softwarecollections.org/en/.
 
 Following command will enable GCC 7. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
 
@@ -76,7 +76,7 @@ Following command will enable GCC 7. The changes are not persistent and these co
 scl enable devtoolset-7 bash
 ```
 
-##### 2.3) Install `ninja` (Only for SLES 12-SP4, SLES 12-SP5 and RHEL )
+##### 2.3) Install `ninja` (Only for SLES 12-SP5 and RHEL )
 
 ```shell
  cd $SOURCE_ROOT
@@ -86,7 +86,7 @@ scl enable devtoolset-7 bash
  ./configure.py --bootstrap
  export PATH=$SOURCE_ROOT/ninja:$PATH
 ```
-	
+
 ##### 2.4) Install `maven` (only for SLES  and RHEL 7.x)
 ```shell
  cd $SOURCE_ROOT
@@ -94,7 +94,7 @@ scl enable devtoolset-7 bash
  tar -xvzf apache-maven-3.6.3-bin.tar.gz
  export PATH=$PATH:$SOURCE_ROOT/apache-maven-3.6.3/bin/
 ```
-	
+
 ##### 2.5) Install Go (Only for SLES)
 ```shell
  cd $SOURCE_ROOT
@@ -104,8 +104,8 @@ scl enable devtoolset-7 bash
  export GOROOT=$SOURCE_ROOT/go
  export GOPATH=$SOURCE_ROOT/go/bin
 ```
-	
-##### 2.6) Install Cmake 3.7.2 (Only for RHEL 7.x)
+
+##### 2.6) Install CMake 3.7.2 (Only for RHEL 7.x)
 ```shell
  cd $SOURCE_ROOT
  wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
@@ -114,13 +114,13 @@ scl enable devtoolset-7 bash
  ./configure --prefix=/usr/local
  make && sudo make install
 ```
-	
-### Step 3: Download source code	
-```shell 
+
+### Step 3: Download source code
+```shell
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.30.Final
+ git checkout netty-tcnative-parent-2.0.31.Final
 ```  
 
 ### Step 4: Build netty-tcnative
@@ -128,19 +128,16 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT/netty-tcnative
  #Replace boringssl source code link to the one supported on s390x.
  sed -i '58,58 s/chromium-stable/patch-s390x-Aug2019/g' pom.xml
- sed -i '82,82 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g'  boringssl-static/pom.xml
- #Use latest openssl-static version
- wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.30/patch/pom.xml.patch
- patch -l pom.xml pom.xml.patch
+ sed -i '84,84 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g'  boringssl-static/pom.xml
  mvn install
-``` 
+```
 
-### Step 5: Set LD_LIBRARY_PATH	
+### Step 5: Set LD_LIBRARY_PATH
 ```shell
 export LD_LIBRARY_PATH=$SOURCE_ROOT/netty-tcnative/openssl-dynamic/target/native-build/.libs/:$LD_LIBRARY_PATH
 ```  
 
-		   
+
 ### References:
 http://netty.io/wiki/forked-tomcat-native.html  
 https://github.com/netty/netty-tcnative  
