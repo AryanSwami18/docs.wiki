@@ -19,7 +19,7 @@ Neo4j binaries are available and can be downloaded from [here](https://neo4j.com
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
 	  
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
