@@ -57,7 +57,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 3. Start ActiveMQ
 
-To start the process, extract binary tarball to /<source_root>/ and follow steps given below
+To start the process, extract binary tarball to /<source_root>/ and follow steps given below  
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -84,7 +84,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 	* If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:  
 	(see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    2020-03-27 03:49:12,221 | INFO  | Apache ActiveMQ 5.15.12 (localhost, ID:a01a6a89f8ed-39640-1585280951623-0:1) is starting | org.apache.activemq.broker.BrokerService | main
+    2020-03-27 03:49:12,221 | INFO  | Apache ActiveMQ 5.15.13 (localhost, ID:a01a6a89f8ed-39640-1585280951623-0:1) is starting | org.apache.activemq.broker.BrokerService | main
     ```
 * Listen port
 	* ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
