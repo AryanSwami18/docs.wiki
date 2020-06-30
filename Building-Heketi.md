@@ -4,9 +4,9 @@ Below versions of Heketi are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build [Heketi](https://github.com/heketi/heketi) version 9.0.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15 SP1)
-*   Ubuntu (16.04, 18.04)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   SLES (12 SP5, 15 SP1)
+*   Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -32,31 +32,40 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.5, 7.6, 7.7)
+*   RHEL (7.6, 7.7, 7.8)
     ```shell 
-    sudo yum install -y git golang make tar wget patch python-docutils
+    sudo yum install -y git golang make tar wget patch python-docutils gcc gcc-c++ make wget tar bzip2-devel zlib-devel xz xz-devel readline-devel sqlite-devel tk-devel ncurses-devel gdbm-devel openssl-devel libdb-devel gdb bzip2
     ```
 	*   **Install Python 2.7.16:** 
-		Instructions for installing Python 2.7.16 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
+	```shell
+	cd $SOURCE_ROOT
+	wget https://www.python.org/ftp/python/2.7.16/Python-2.7.16.tar.xz
+	tar -xvf Python-2.7.16.tar.xz
+	cd Python-2.7.16
+	./configure --prefix=/usr/local --exec-prefix=/usr/local
+	make
+	sudo make install
+	export PATH=/usr/local/bin:$PATH
+	```
    
 	*   **Install Mercurial**
 	```shell
-       cd $SOURCE_ROOT
-       wget https://www.mercurial-scm.org/release/mercurial-5.1.tar.gz
-       tar xvzf mercurial-5.1.tar.gz
-       cd $SOURCE_ROOT/mercurial-5.1
-       make build
-       sudo make install
+	cd $SOURCE_ROOT
+	wget https://www.mercurial-scm.org/release/mercurial-5.1.tar.gz
+	tar xvzf mercurial-5.1.tar.gz
+	cd $SOURCE_ROOT/mercurial-5.1
+	make build
+	sudo make install
 	```
 	_**Note:**_ Make sure that python headers are added in `/usr/include/python2.7/` folder.
 
-*   RHEL (8.0)
+*   RHEL (8.1, 8.2)
     ```shell
     sudo yum install -y git golang make tar wget patch python2 mercurial
     sudo ln -s /usr/bin/python2 /usr/bin/python
     ```
 	
-*   SLES 12 SP4
+*   SLES (12 SP5)
     ```shell
     sudo zypper install -y gcc git gzip make python python-devel python-setuptools tar wget patch
     sudo easy_install pip
@@ -73,6 +82,13 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get update
     sudo apt-get install -y git golang-1.10 make mercurial tar wget
     export PATH=/usr/lib/go-1.10/bin:$PATH
+    ```
+
+* Ubuntu (20.04)
+    ```shell
+    sudo apt-get update
+    sudo apt-get install -y git golang-1.14 make mercurial tar wget
+    export PATH=/usr/lib/go-1.14/bin:$PATH
     ```
 
 *   Install Go (For SLES only)
@@ -131,7 +147,7 @@ cd $GOPATH/src/github.com/heketi/heketi
 make test
 ```
 _**Note:**_
-*   The `./tests/300-db-import-export.sh` test fails for RHEL 8.0 on s390x and x86 as well.
+*   The `./tests/300-db-import-export.sh` test fails for RHEL (8.1, 8.2) on s390x and x86 as well.
 
 
 #### 7. Starting Heketi service
