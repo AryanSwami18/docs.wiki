@@ -1,14 +1,14 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.11.0  on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.11.1  on Linux on IBM Z for the following distributions:
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*	SLES (12 SP4, 12 SP5, 15 SP1)
+*	SLES (12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-## Step 1: Building and Installing Fluentd
+## Step 1: Build and Install Fluentd
 
 #### 1.1) Build using script
 
@@ -17,7 +17,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.11.0/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.11.1/build_fluentd.sh
    
    # Build fluentd
    bash build_fluentd.sh   
@@ -27,9 +27,11 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 #### 1.2) Install dependencies 
 * Ubuntu (18.04, 20.04)
- ```shell
- sudo apt update && sudo apt install -y zlib1g-dev
- ```
+
+  ```shell
+  sudo apt update && sudo apt install -y zlib1g-dev
+  ```
+  
 * Build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
 
 #### 1.3) Setup the GEM_HOME and PATH environment for a standard user (For RHEL and SLES)
@@ -46,13 +48,13 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL and SLES	
 
   ```shell
-  gem install fluentd -v 1.11.0
+  gem install fluentd -v 1.11.1
   ```
 
 * Ubuntu
 	
   ```shell
-  sudo gem install fluentd -v 1.11.0
+  sudo gem install fluentd -v 1.11.1
   ``` 
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
@@ -68,7 +70,7 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2020-04-27 11:57:38.109449202 +0000 debug.test: {"json":"message"}
+  2020-06-29 10:49:07.178197504 +0000 debug.test: {"json":"message"}
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
