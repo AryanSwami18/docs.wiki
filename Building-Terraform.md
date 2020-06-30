@@ -4,10 +4,10 @@ Below versions of Terraform are available in respective distributions at the tim
 
 * SLES 15 SP1 has `0.12.19`
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.26 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.28 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
@@ -22,7 +22,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.26/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.28/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh
@@ -48,7 +48,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   sudo yum install -y git wget make zip which diffutils tar gcc
   ```
 
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 
   ```bash
   sudo zypper install -y git wget make zip which gawk gzip tar gcc
@@ -61,7 +61,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   sudo apt-get install -y git wget make zip tar gcc
   ```
 
-* Install Go v1.14.3
+* Install Go v1.14.x
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 ## 3) Compile Terraform and Execute Test Cases
@@ -73,7 +73,7 @@ export GO111MODULE=on
 export GOPROXY=https://proxy.golang.org/
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
-git clone -b v0.12.26 https://github.com/hashicorp/terraform.git
+git clone -b v0.12.28 https://github.com/hashicorp/terraform.git
 cd terraform/
 make
 ```
