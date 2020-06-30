@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.6.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.7.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1)
-* SLES (12 SP4, 12 SP5)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* SLES (12 SP5)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -19,13 +19,13 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.6.2/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.7.1/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ## Step 2: Install the Dependencies
 
@@ -36,72 +36,93 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.6, 7.7, 7.8)
 
   ```bash
-  sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel
+  sudo yum install -y git curl make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel
   ```
 
-  * Python 2.7.16
-    Python >= 2.7.9 is required for running tests. But upgrading Python on RHEL breaks system tools like yum. So we will install Python 2.7.16 from source in `/usr/local` and switch back to old python after running tests. Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
-
-    After installing Python in `/usr/local`, set the newly installed Python as default.
-
-    ```bash
-    export PATH=/usr/local/bin:$PATH
-    sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/local/bin/python 10
-    sudo /usr/sbin/update-alternatives --display python
-    python -V
-    ```
-
-  * Install pip
-  
-    ```bash
-    wget https://bootstrap.pypa.io/get-pip.py
-    sudo python get-pip.py
-    rm get-pip.py
-    ```
-
-* RHEL (8.1)
+* RHEL (8.1, 8.2)
 
   ```bash
-  sudo yum install -y git make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel python2
-  sudo alternatives --set python /usr/bin/python2
+  sudo yum install -y git curl make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel
   ```
 
-* SLES (12 SP4, 12 SP5)
+* SLES (12 SP5)
 
   ```bash
-  sudo zypper install -y git awk make wget tar gcc libpcap libpcap-devel  python-setuptools git python-xml python python-devel python-cffi openssl-devel libffi-devel acl patch systemd-devel
+  sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libopenssl-devel libffi48-devel acl patch systemd-devel libjpeg62-devel
   ```
 
 * Ubuntu (16.04, 18.04)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y git make wget tar gcc python python-setuptools libcap-dev libpcap0.8-dev openssl libssh-dev python-openssl acl rsync tzdata patch fdclone libsystemd-dev
+  sudo apt-get install -y git curl make wget tar gcc libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev python3-venv
   ```
 
-* Install required Python modules
+## Step 3: Install Python and pip
 
-  ```bash
-  sudo python -m easy_install pip
-  sudo python -m pip install appdirs pyparsing packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv
-  sudo python -m pip install --upgrade six
-  ```
+### Step 3.1: Install and configure python
+  * Python 3.8.3
+    Python >= 3.7 is required for running tests. We will install Python 3.8.3 from source in `/usr/local`. 
+    Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x ).
 
-* Install GO v1.13.8
+    After installing Python in `/usr/local`, set the newly installed Python as default.
 
-  ```bash
-  cd $SOURCE_ROOT/
-  wget https://dl.google.com/go/go1.13.8.linux-s390x.tar.gz
-  chmod ugo+r go1.13.8.linux-s390x.tar.gz
-  sudo tar -C /usr/local -xzf go1.13.8.linux-s390x.tar.gz
-  export PATH=$PATH:/usr/local/go/bin
-  sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
-  go version
-  ```
+    For RHEL 7.6, 7.7, 7.8
+    ```bash
+    export PATH=/usr/local/bin:$PATH
+    sudo /usr/sbin/update-alternatives --install /usr/bin/python python3 /usr/local/bin/python3.8 10
+    sudo /usr/sbin/update-alternatives --set python3 /usr/local/bin/python3.8
+    sudo /usr/sbin/update-alternatives --display python3
+    python3 -V
+    ```
 
-## Step 3: Get Beats source
+    For RHEL 8.x, Ubuntu, SLES
+    ```bash
+    export PATH=/usr/local/bin:$PATH
+    sudo /usr/sbin/update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.8 10
+    sudo /usr/sbin/update-alternatives --set python3 /usr/local/bin/python3.8
+    sudo /usr/sbin/update-alternatives --display python3
+    python3 -V
+    ```
 
-### Step 3.1: Set default permissions
+  * Install pip
+  
+    ```bash
+    wget https://bootstrap.pypa.io/get-pip.py
+    sudo python3 get-pip.py
+    rm get-pip.py
+    ```
+
+  _**Notes:**_
+   Upgrading Python on RHEL 7.6, 7.7, 7.8 breaks system tools like yum. So we will switch back to original Python after running tests.
+   
+### Step 3.2:Install Go
+
+   * Install required Python modules
+
+   ```bash
+   sudo python3 -m pip install appdirs pyparsing packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv pillow
+   sudo python3 -m pip install --upgrade six
+   ```
+
+   If sudo cannot find python path, add installed python path (like /usr/local/bin) to sudoers file
+   Open file using `visudo` and append path to `secure_path`
+
+   * Install GO v1.13.9
+
+   ```bash
+   cd $SOURCE_ROOT/
+   wget https://dl.google.com/go/go1.13.9.linux-s390x.tar.gz
+   chmod ugo+r go1.13.9.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.13.9.linux-s390x.tar.gz
+   export PATH=$PATH:/usr/local/go/bin
+   sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
+   go version
+   ```
+
+## Step 4: Get Beats source
+
+### Step 4.1: Set default permissions
 
 ```bash
 export GOPATH=$SOURCE_ROOT/
@@ -131,37 +152,54 @@ If you get an error like `setfacl: Operation not supported`. ACL might be disabl
 
 Please note that ACL cannot be enabled or modified from NFS client.
 
-### Step 3.2: Download Beats Source
+### Step 4.2: Download Beats Source
 
 ```bash
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v7.6.2
+git checkout v7.7.1
 ```
 
-## Step 4: Compile, test and generate configuration files for Beats
+## Step 5: Compile, test and generate configuration files for Beats
 
 Currently there are 7 Beats for linux: filebeat, packetbeat, metricbeat, libbeat, heartbeat, journalbeat, and auditbeat.
 
-### Step 4.1: Apply patches
+### Step 5.1: Apply patches
 
-The following patch fixes the `failed to get audit status: failed to get audit status ack` error with the auditbeat service.
+The following patch fixes the `can't load package` error with `make fmt` and `Exiting: Sniffer main loop failed: Error starting sniffer` error with the packetbeat service.
 Download the files and apply them by executing the following commands:
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.6.2/patch
-wget $PATCH_URL/endian.go -P $GOPATH/src/github.com/elastic/beats/vendor/github.com/elastic/go-libaudit
-wget $PATCH_URL/patch.diff -O - | git apply
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.7.1/patch
+wget $PATCH_URL/beats.patch -O - | git apply
 ```
 
-### Step 4.2: To compile, test and generate configuration files for a particular Beat use the commands as shown below
+The following patch fixes the `failed to get audit status: failed to get audit status ack` error with the auditbeat service.
+This patch needs to be applied after `make auditbeat` command as the patch is applied on files downloaded during make command.
+Once the patch is applied, run `make clean` and compile auditbeat again.
+
+Download the files and apply them by executing the following commands:
+
+```bash
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.7.1/patch
+wget $PATCH_URL/endian.go -P $GOPATH/pkg/mod/github.com/elastic/go-libaudit@v0.4.0
+
+cd $GOPATH/pkg/mod/github.com/elastic/go-libaudit@v0.4.0
+wget $PATCH_URL/audit.patch -O - | patch
+
+cd $GOPATH/pkg/mod/github.com/elastic/go-libaudit@v0.4.0/rule
+wget $PATCH_URL/binary.patch -O - | patch
+```
+
+### Step 5.2: To compile, test and generate configuration files for a particular Beat use the commands as shown below
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/<beat_name>
 make <beat_name>
 make update
+make fmt
 make unit
 make system-tests
 ```
@@ -178,6 +216,7 @@ For example, for Packetbeat:
 cd $GOPATH/src/github.com/elastic/beats/packetbeat
 make packetbeat
 make update
+make fmt
 make unit
 make system-tests
 ```
@@ -210,9 +249,8 @@ Although primarly seen on RHEL systems, executing a beat or generating unittests
 
 * Certain test cases fail occasionally:
   * `test_monitor.Test.test_tcp_1:`
-  * `test_system.Test.test_process`
 
-### Step 4.3: Revert to system python and check if yum is working (RHEL (7.6, 7.7, 7.8))
+### Step 5.3: Revert to system python and check if yum is working (RHEL (7.6, 7.7, 7.8))
 
 ```bash
 sudo /usr/sbin/update-alternatives --install /usr/bin/python python /usr/bin/python2.7 15
@@ -220,7 +258,7 @@ sudo /usr/sbin/update-alternatives --display python
 yum info python
 ```
 
-## Step 5: To start individual Beats
+## Step 6: To start individual Beats
 
 To run a Beat use the command as shown below.
 
@@ -253,5 +291,5 @@ or disable strict permission and ownership check from commandline
 
 ## Reference
 
-<https://github.com/elastic/beats/blob/v7.6.2/CONTRIBUTING.md>  
-<https://www.elastic.co/guide/en/beats/auditbeat/7.6/running-on-docker.html>  
+<https://github.com/elastic/beats/blob/v7.7.1/CONTRIBUTING.md>  
+<https://www.elastic.co/guide/en/beats/auditbeat/7.7/running-on-docker.html>  
