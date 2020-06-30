@@ -1,6 +1,6 @@
 # Building Weave
 
-The instructions provided below specify the steps to build [Weave](https://github.com/weaveworks/weave) version 2.6.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Weave](https://github.com/weaveworks/weave) version 2.6.5 on Linux on IBM Z for following distributions:
 *    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *    SLES (12 SP4, 12 SP5, 15 SP1)
 *    Ubuntu (16.04, 18.04, 20.04)
@@ -15,93 +15,57 @@ _**General Notes:**_
 
 ## Step 1: Install dependencies 
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-   ```shell
-   sudo yum install git wget tar gcc make flex glibc-static.s390x patch.s390x byacc.s390x iptables-devel.s390x iptables-utils.s390x iptables.s390x 
-   ```
-  
-* SLES (12 SP4, 12 SP5, 15 SP1)
-   ```shell
-   sudo zypper install docker tar gcc git wget make flex glibc-devel-static patch bison
-    ```
-      
-* Ubuntu (16.04, 18.04, 20.04)
-   ```shell
-   sudo apt-get update
-   sudo apt-get install tar gcc git wget make libpcap-dev patch
-   ```
 * Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.6, 7.7, 7.8, 8.1, 8.2) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).  
 
-## Step 2: Install Go
-* RHEL (8.1, 8.2)
+ 
+## Step 2: Install & Launch Weave Net
+
    ```shell
-   sudo yum install golang
+   sudo curl -L git.io/weave -o /usr/local/bin/weave
+   sudo chmod a+x /usr/local/bin/weave
+   weave launch
+   eval $(weave env)
+   weave status
    ```
-    
-* SLES (15 SP1)
-   ```shell
-   sudo zypper install go1.14
-   export PATH=/usr/lib64/go/1.14/bin:$PATH
    ```
+            Version: 2.6.5 (up to date; next check at 2020/06/26 12:12:44)
     
-* Ubuntu (20.04)
-   ```shell
-   sudo apt-get install golang
+            Service: router
+           Protocol: weave 1..2
+               Name: 2e:a2:21:73:59:18(<hostname>)
+         Encryption: disabled
+      PeerDiscovery: enabled
+            Targets: 0
+        Connections: 0
+              Peers: 1
+     TrustedSubnets: none
+    
+            Service: ipam
+             Status: ready
+              Range: 10.32.0.0/12
+      DefaultSubnet: 10.32.0.0/12
+    
+            Service: dns
+             Domain: weave.local.
+           Upstream: 127.0.0.53
+                TTL: 1
+            Entries: 0
+    
+            Service: proxy
+            Address: unix:///var/run/weave/weave.sock
+    
+            Service: plugin (legacy)
+         DriverName: weave
+
    ```
    
-* RHEL (7.6, 7.7, 7.8), SLES (12 SP4, 12 SP5), Ubuntu (16.04, 18.04)
-
-   Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
-
-## Step 3: Build Weave
-* Build libpcap (RHEL/SLES):
-   ```shell
-   export GOPATH=/<source_root>/
-   cd $GOPATH
-   wget http://www.tcpdump.org/release/libpcap-1.5.3.tar.gz
-   tar -xzvf libpcap-1.5.3.tar.gz
-   cd libpcap-1.5.3
-   ./configure
-   make
-   sudo make install
-   sudo ln -s /usr/local/lib/libpcap.so /usr/lib64/libpcap.so.1
+    Following images are pulled for the weave launch:
    ```
-
-* Build
-   ```shell
-   git clone https://github.com/weaveworks/weave.git $GOPATH/src/github.com/weaveworks/weave
-   cd $GOPATH/src/github.com/weaveworks/weave
-   git checkout v2.6.4
-   cd $GOPATH/src/github.com/weaveworks/weave
-   make BUILD_IN_CONTAINER=false ARCH=s390x
-   ```
-  As part of build process following images can be seen:
-   ```bash
-   weaveworks/weave-s390x:latest
-   weaveworks/weaveexec-s390x:latest
-   weaveworks/weave-kube-s390x:latest
-   weaveworks/weave-npc-s390x:latest
+   weaveworks/weaveexec:2.6.5
+   weaveworks/weave:2.6.5
    weaveworks/weavedb:latest
-   weaveworks/network-tester:latest
    ```
-
-## Step 3: Run UnitTest (Optional)
-   ```shell
-       cd $GOPATH/src/github.com/weaveworks/weave
-       make BUILD_IN_CONTAINER=false tests
-   ```
- 
-## Step 4: Launch Weave Net
-
-   ```shell
-       export PATH=$GOPATH/src/github.com/weaveworks/weave:$PATH
-       docker tag weaveworks/weave-s390x weaveworks/weave
-       docker tag weaveworks/weaveexec-s390x weaveworks/weaveexec
-       docker tag weaveworks/weave-kube-s390x weaveworks/weave-kube
-       docker tag weaveworks/weave-npc-s390x weaveworks/weave-npc
-       weave launch
-   ```
-  _**Note:**_ _Further information on launching weave net can be found [here](https://www.weave.works/docs/net/latest/install/using-weave/)_
+  _**Note:**_ _Further information on launching weave net can be found [here](https://www.weave.works/docs/net/latest/install/using-weave/) and information on running weave daemonset with k8s can be found [here](https://www.weave.works/docs/net/latest/kubernetes/kube-addon/#daemon-sets)_
     
 ### References:
 https://github.com/weaveworks/weave/
