@@ -6,10 +6,10 @@ Below versions of Scala are available in respective distributions  at the time o
 *   Ubuntu (18.04, 20.04) has `2.11.12-4`
 *   RHEL (8.1, 8.2) has `2.10.6`
 
-The instructions provided below specify the steps to build Scala version 2.13.2 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build Scala version 2.13.3 on Linux on IBM Z Systems for following distributions:
 
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP4, 12 SP5, 15 SP1) 
+*   SLES (12 SP5, 15 SP1) 
 *   Ubuntu (16.04, 18.04, 20.04) 
 
 _**General Notes:**_ 	
@@ -20,10 +20,8 @@ _**General Notes:**_
 
 ## Step 1: Build and Install Scala
 
-The main dependency for `Scala` requires `Java 1.8` or above.
-
 #### 1.1) Install the dependencies
-```
+```bash
 export SOURCE_ROOT=/<source_root>/
 ```
 
@@ -33,13 +31,7 @@ export SOURCE_ROOT=/<source_root>/
     *   With OpenJDK:
 
         ```shell  
-        sudo yum install -y java-1.8.0-openjdk wget
-        ```
-
-    *   With IBM SDK:
-
-        ```shell  
-        sudo yum install -y java-1.8.0-ibm wget
+        sudo yum install -y java-11-openjdk java-11-openjdk-devel wget
         ```  
               
     *   With AdoptOpenJDK:
@@ -49,20 +41,14 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
         
-*   SLES (12 SP4, 12 SP5, 15 SP1) 
+*   SLES (12 SP5, 15 SP1) 
 
     *   With OpenJDK:
 
         ```shell  
-        sudo zypper install -y java-1_8_0-openjdk wget
+        sudo zypper install -y java-11-openjdk java-11-openjdk-devel wget
         ```
 
-    *   With IBM SDK:
-
-        ```shell  
-        sudo zypper install -y --auto-agree-with-licenses java-1_8_0-ibm wget tar 
-        ```
-           
     *   With AdoptOpenJDK:
 
         ```shell
@@ -72,12 +58,19 @@ export SOURCE_ROOT=/<source_root>/
  
 *   Ubuntu (16.04, 18.04, 20.04)
  
-    *   With OpenJDK:
+    *   With OpenJDK: (for 18.04 & 20.04)
 
         ```shell  
         sudo apt-get update
-        sudo apt-get install -y wget openjdk-8-jdk
+        sudo apt-get install -y wget openjdk-11-jdk openjdk-11-jdk-headless
         ```  
+    *   With AdoptOpenJDK:
+    
+        ```
+        sudo apt-get update
+        sudo apt-get install -y wget tar gzip
+        ```
+        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
 
 #### 1.2) Set Environment Variables
       
@@ -92,16 +85,16 @@ export PATH=$JAVA_HOME/bin:$PATH
 
     ```shell
     cd $SOURCE_ROOT
-    wget http://www.scala-lang.org/files/archive/scala-2.13.2.rpm
-    sudo rpm -ivh scala-2.13.2.rpm
+    wget http://www.scala-lang.org/files/archive/scala-2.13.3.rpm
+    sudo rpm -ivh scala-2.13.3.rpm
     ```  
 
 *   For Ubuntu
 
     ```shell
     cd $SOURCE_ROOT
-    wget http://www.scala-lang.org/files/archive/scala-2.13.2.deb
-    sudo dpkg -i scala-2.13.2.deb
+    wget http://www.scala-lang.org/files/archive/scala-2.13.3.deb
+    sudo dpkg -i scala-2.13.3.deb
     ```  
 
 Check Scala version by using the following command
@@ -111,8 +104,8 @@ scala -version
 scalac -version
 ```
 ```
-Scala code runner version 2.13.2 -- Copyright 2002-2020, LAMP/EPFL and Lightbend, Inc.
-Scala compiler version 2.13.2 -- Copyright 2002-2020, LAMP/EPFL and Lightbend, Inc.
+Scala code runner version 2.13.3 -- Copyright 2002-2020, LAMP/EPFL and Lightbend, Inc.
+Scala compiler version 2.13.3 -- Copyright 2002-2020, LAMP/EPFL and Lightbend, Inc.
 ```
 
 ## Step 2: [Optional] Testing Scala Sample Program
