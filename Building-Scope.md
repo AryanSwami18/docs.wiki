@@ -63,20 +63,6 @@ _**General Notes:**_
    git checkout v1.13.1
    ```
 
-* Build Weave
-
-  Instructions for building Weave can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Weave) (_Step 3 and Step 4 are optional because launching of weave is not needed for using scope_).
-    
-  Copy the weave binary to the required folder
-  ```
-  cd $GOPATH/src/github.com/weaveworks/scope
-  docker tag weaveworks/weave-s390x:latest weaveworks/weave:latest
-  docker tag weaveworks/weaveexec-s390x:latest weaveworks/weaveexec:latest
-  docker tag weaveworks/weave-kube-s390x:latest weaveworks/weave-kube:latest
-  docker tag weaveworks/weave-npc-s390x:latest weaveworks/weave-npc:latest
-  cp $GOPATH/src/github.com/weaveworks/weave/weave docker/weave
-  ```
-
 * Edit file `$GOPATH/src/github.com/weaveworks/scope/Makefile`
 
 _**Note :**_ _Use tab space for allignment_
@@ -87,23 +73,10 @@ _**Note :**_ _Use tab space for allignment_
  SCOPE_VERSION=$(shell git rev-parse --short HEAD)
  GIT_REVISION=$(shell git rev-parse HEAD)
 -WEAVENET_VERSION=2.1.3
-+WEAVENET_VERSION=2.6.4
++WEAVENET_VERSION=2.6.5
  RUNSVINIT=vendor/github.com/peterbourgon/runsvinit/runsvinit
  CODECGEN_DIR=vendor/github.com/ugorji/go/codec/codecgen
  CODECGEN_EXE=$(CODECGEN_DIR)/bin/codecgen_$(shell go env GOHOSTOS)_$(shell go env GOHOSTARCH)
-@@ -55,11 +55,10 @@
- 	@cd $(GOPATH)/src;protoc --proto_path=$(GOPATH)/src --gofast_out=plugins=grpc:. github.com/weaveworks/scope/cri/runtime/api.proto
- 
- docker/weave:
--	curl -L https://github.com/weaveworks/weave/releases/download/v$(WEAVENET_VERSION)/weave -o docker/weave
- 	chmod u+x docker/weave
- 
- docker/weaveutil:
--	$(SUDO) docker run --rm  --entrypoint=cat weaveworks/weaveexec:$(WEAVENET_VERSION) /usr/bin/weaveutil > $@
-+	$(SUDO) docker run --rm  --entrypoint=cat weaveworks/weaveexec-s390x:latest /usr/bin/weaveutil > $@
- 	chmod +x $@
- 
- docker/%: %
 
 ```
 
