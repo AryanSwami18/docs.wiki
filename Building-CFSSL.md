@@ -1,12 +1,12 @@
 # Building CFSSL
 
 Below version of [CFSSL](https://cfssl.org/) is available in respective distributions at the time of creation of these build instructions:
-*   Ubuntu 18.04 and 19.10 have `1.2.0`
+*   Ubuntu 18.04 and 20.04 have `1.2.0`
 
 The instructions provided below specify the steps to build CFSSL version 1.4.1 on Linux on IBM Z for the following distributions:
-*   RHEL (7.5, 7.6, 7.7, 8.0)
-*   SLES (12 SP4, 15 SP1)
-*   Ubuntu (16.04, 18.04, 19.10)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   SLES (12 SP5, 15 SP1)
+*   Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_  
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,17 +33,17 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.5, 7.6, 7.7, 8.0)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
     ```
     sudo yum install -y git gcc make
     ```
 
-*   SLES (12 SP4, 15 SP1)
+*   SLES (12 SP5, 15 SP1)
     ```
     sudo zypper install -y git gcc make
     ```
 
-*   Ubuntu (16.04, 18.04, 19.10)
+*   Ubuntu (16.04, 18.04, 20.04)
     ```
     sudo apt-get install -y git gcc make
     ```
@@ -51,7 +51,7 @@ export SOURCE_ROOT=/<source_root>/
 *   Install Go 1.12.7
    -- Instructions for installing Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
-#### Step 3: Build and install CFSSL
+#### Step 3: Build and Install CFSSL
 
 *   Setup GO environment variable
     ```
@@ -59,7 +59,7 @@ export SOURCE_ROOT=/<source_root>/
     export PATH=$GOPATH/bin:$PATH
     ```
 
-*   Installing CFSSL
+*   Install CFSSL
     ```
     cd $SOURCE_ROOT
     go get -u github.com/cloudflare/cfssl/cmd/cfssl
