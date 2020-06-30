@@ -32,7 +32,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	SLES (12 SP4, 12 SP5, 15 SP1)
+*	SLES (12 SP5, 15 SP1)
 
 	* With IBM SDK
 
