@@ -3,20 +3,20 @@
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 16.04 has `3.2.3`
-* Ubuntu 18.04 has `3.4.4-1`
-* Ubuntu 20.04 has `3.6.3-2`
-* SLES 12 SP5  has `3.2.5`
+* Ubuntu 18.04 has `3.4.4`
+* Ubuntu 20.04 has `3.6.3`
+* SLES 12 SP5 and 15 SP1  has `3.2.5`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.1 on Linux on IBM Z for following distributions:
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*	SLES (12 SP4, 12 SP5, 15 SP1)
+*	SLES (12 SP5, 15 SP1)
 *	Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and Installing R
+## Step 1: Build and Install R
 
 #### 1.1) Install dependencies
 
@@ -35,9 +35,9 @@ _**General Notes:**_
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk11).
 
  
-  * SLES (12 SP4, 12 SP5, 15 SP1)
+  * SLES (12 SP5, 15 SP1)
 
-    * With OpenJDK : (SLES 12 SP5 & 15 SP1 only)
+    * With OpenJDK
 
       ```shell  
       sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-11-openjdk-devel
@@ -55,9 +55,10 @@ _**General Notes:**_
   * Ubuntu (16.04, 18.04, 20.04)  
 
     * With OpenJDK: (Ubuntu 18.04 & 20.04 only)
-    ```shell
-     sudo apt-get install -y wget tar gcc g++ ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales openjdk-11-jdk
-    ```
+    
+      ```shell
+      sudo apt-get install -y wget tar gcc g++ ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales openjdk-11-jdk
+      ```
     * With AdoptOpenJDK 11:
 
         ```shell  
@@ -65,6 +66,9 @@ _**General Notes:**_
         sudo apt-get install -y wget tar gcc g++ ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales
         ```
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/nightly.html?variant=openjdk11).
+
+    _**Note:** At the time of creating these instructions, R has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.8+5`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.8+7`)._
+
 
   
 #### 1.2) Set Environment Variables
@@ -80,8 +84,8 @@ _**General Notes:**_
   ```bash
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-4/R-4.0.0.tar.gz
-  tar zxvf R-4.0.0.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.0.1.tar.gz
+  tar zxvf R-4.0.1.tar.gz
   ```
 
 #### 1.4) Build and Install R
@@ -89,7 +93,7 @@ _**General Notes:**_
   ```bash
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-4.0.0/configure --with-x=no --with-pcre1
+  ../R-4.0.1/configure --with-x=no --with-pcre1
   make
   sudo make install
   ```
@@ -106,7 +110,7 @@ _**General Notes:**_
     make check
     ```
 
-  * For SLES (12 SP4, 12 SP5, 15 SP1)
+  * For SLES (12 SP5, 15 SP1)
     ```bash
     cd $SOURCE_ROOT/build
     sudo zypper install -y texlive-courier texlive-dvips
