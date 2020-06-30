@@ -1,9 +1,8 @@
 # Building Kibana
 
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.6.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.7.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8)
-* SLES (12 SP4, 12 SP5)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_
@@ -20,13 +19,13 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.6.2/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.7.1/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh
 ```
 
-If the build completes successfully, go to STEP 7. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ### 2) Install build dependencies
 
@@ -37,7 +36,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.6, 7.7, 7.8)
 
   ```bash
-  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python tar wget zlib-devel patch
+  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python tar wget zlib-devel patch curl
   ```
 
   * Install GCC 4.9.4 for Node.js
@@ -58,10 +57,10 @@ export SOURCE_ROOT=/<source_root>/
     rm -rf $SOURCE_ROOT/gcc-4.9.4
     ```
 
-* SLES (12 SP4, 12 SP5)
+* RHEL (8.1, 8.2)
 
   ```bash
-  sudo zypper install -y curl git gcc-c++ gzip libopenssl-devel make python tar wget patch
+  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl
   ```
 
 * Ubuntu (16.04, 18.04)
@@ -71,14 +70,14 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y curl git g++ gzip libssl-dev make python tar wget patch
   ```
 
-#### 3) Install Node.js 10.15.2
+#### 3) Install Node.js 10.19.0
 
 ```bash
 cd $SOURCE_ROOT
 sudo mkdir -p /usr/local/lib/nodejs
-wget https://nodejs.org/dist/v10.15.2/node-v10.15.2-linux-s390x.tar.gz
-sudo tar xzvf node-v10.15.2-linux-s390x.tar.gz -C /usr/local/lib/nodejs
-sudo ln -s /usr/local/lib/nodejs/node-v10.15.2-linux-s390x/bin/* /usr/bin/
+wget https://nodejs.org/dist/v10.19.0/node-v10.19.0-linux-s390x.tar.gz
+sudo tar xzvf node-v10.19.0-linux-s390x.tar.gz -C /usr/local/lib/nodejs
+sudo ln -s /usr/local/lib/nodejs/node-v10.19.0-linux-s390x/bin/* /usr/bin/
 ```
 
 #### 4) Install Yarn
@@ -97,20 +96,20 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
   cd $SOURCE_ROOT
   git clone https://github.com/elastic/kibana.git
   cd kibana
-  git checkout v7.6.2
+  git checkout v7.7.1
   ```
 
 * Apply source code patch:
 
   ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.6.2/patch/kibana_patch.diff
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.7.1/patch/kibana_patch.diff
   git apply kibana_patch.diff
   ```
 
-* Apply `register_git_hook.diff` (Only for RHEL)
+* Apply `register_git_hook.diff` (Only for RHEL 7.x)
 
  ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.6.2/patch/register_git_hook.diff
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.7.1/patch/register_git_hook.diff
   git apply register_git_hook.diff
   ```
 
@@ -126,20 +125,26 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
   cd $SOURCE_ROOT/kibana
   yarn build --skip-os-packages --oss
   ```
+#### 6) Test (Optional)
+```bash
+cd $SOURCE_ROOT/kibana
+yarn test --force
+```
+_**Note:**_ _Some test case failures can be ignored as they are seen on x86 also._
 
-#### 6) Install Kibana
+#### 7) Install Kibana
 
 ```bash
 cd $SOURCE_ROOT/kibana
 sudo mkdir /usr/share/kibana/
-sudo tar -xzf target/kibana-oss-7.6.2-SNAPSHOT-linux-x86_64.tar.gz -C /usr/share/kibana --strip-components 1
+sudo tar -xzf target/kibana-oss-7.7.1-SNAPSHOT-linux-x86_64.tar.gz -C /usr/share/kibana --strip-components 1
 sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
 
 sudo groupadd [username]
 sudo chown [username]:[username] -R /usr/share/kibana/
 ```
 
-#### 7) Start Kibana
+#### 8) Start Kibana
 
 Kibana requires an Elasticsearch instance to be running.
 
@@ -155,7 +160,7 @@ Open your browser and go to `https://<HOST_IP>:5601` to make sure the Kibana ins
 _**Note:**_
 
 * _In order to access Kibana server through web browser, you might need to change `server.host` field in `$KIBANA_HOME/config/kibana.yml` to `0.0.0.0`. See [here](https://discuss.elastic.co/t/how-to-access-kibana-from-remote-machines/98487/10) for more information_
-* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/7.6/settings.html)_
+* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/7.7/settings.html)_
 
 ## References
 
