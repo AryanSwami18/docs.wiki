@@ -256,7 +256,17 @@ export PATH=$GOPATH/bin:$PATH
   ```
 
 #### 1.8) Build istio/base:1.3 image
-  Modify `$GOPATH/src/istio.io/istio/docker/Dockerfile.base` as follows
+  Modify `$GOPATH/src/istio.io/istio/docker/Dockerfile.base` as follows for Ubuntu 20.04 only:
+  ```diff
+  --- a/docker/Dockerfile.base
+  +++ b/docker/Dockerfile.base
+  @@ -1,4 +1,4 @@
+  -FROM ubuntu:xenial
+  +FROM ubuntu:focal
+   # Base image for debug builds.
+   # Built manually uploaded as "istionightly/base_debug"  
+  ```
+  Modify `$GOPATH/src/istio.io/istio/docker/Dockerfile.base` as follows for other distros:
   ```diff
   --- a/docker/Dockerfile.base
   +++ b/docker/Dockerfile.base
@@ -288,7 +298,25 @@ export PATH=$GOPATH/bin:$PATH
    export HELM=$(ISTIO_OUT)/helm
    export ARTIFACTS ?= $(ISTIO_OUT)
   ```
-  Modify `$GOPATH/src/istio.io/istio/pilot/docker/Dockerfile.proxy_init` as follows:
+  Modify `$GOPATH/src/istio.io/istio/pilot/docker/Dockerfile.proxy_init` as follows for Ubuntu 20.04 only:
+  ```diff 
+  index 01c416520..9ba227e24 100644
+  --- a/pilot/docker/Dockerfile.proxy_init
+  +++ b/pilot/docker/Dockerfile.proxy_init
+  @@ -15,8 +15,8 @@
+   FROM gcr.io/distroless/cc:latest as distroless
+
+  -COPY --from=default /sbin/xtables-multi /sbin/iptables* /sbin/ip6tables* /sbin/ip /sbin/
+  -COPY --from=default /lib/xtables/ /lib/xtables
+  -COPY --from=default /lib/x86_64-linux-gnu/ /lib/x86_64-linux-gnu
+  +COPY --from=default /sbin/xtables-nft-multi /sbin/iptables* /sbin/ip6tables* /sbin/ip  /sbin/
+  +COPY --from=default /usr/lib/s390x-linux-gnu/xtables/ /usr/lib/s390x-linux-gnu/xtables
+  +COPY --from=default /lib/s390x-linux-gnu/ /lib/s390x-linux-gnu
+   COPY --from=default /etc/iproute2 /etc/iproute2
+
+   COPY istio-iptables /usr/local/bin/istio-iptables
+  ```
+  Modify `$GOPATH/src/istio.io/istio/pilot/docker/Dockerfile.proxy_init` as follows for other distros:
   ```diff 
   index 01c416520..9ba227e24 100644
   --- a/pilot/docker/Dockerfile.proxy_init
