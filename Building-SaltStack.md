@@ -4,12 +4,11 @@ Below versions of SaltStack(Salt) are available in respective distributions at t
 *   SLES 15 SP1 has `2019.2.0`
 *   Ubuntu 16.04 has `2015.8.8`
 *   Ubuntu 18.04 has `2017.7.4`
-*   Ubuntu 19.10 has `2018.3.4`
 
-The instructions provided below specify the steps to build SaltStack v3000 on Linux on IBM Z for the following distributions:
-*   RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
-*   SLES (12 SP4, 12 SP5, 15 SP1)
-*   Ubuntu (16.04, 18.04, 19.10)
+The instructions provided below specify the steps to build SaltStack v3000.3 on Linux on IBM Z for the following distributions:
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   SLES (12 SP5, 15 SP1)
+*   Ubuntu (16.04, 18.04)
            
 _**General notes:**_ 
 
@@ -24,9 +23,9 @@ export SOURCE_ROOT=/<source_root>/
 *   Install Python 3.7.x (Only for RHEL, SLES, Ubuntu 16.04, Ubuntu 18.04) -- 
 Instructions for building Python 3.7.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
-*   RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
     ```
-    sudo yum install -y cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget
+    sudo yum install -y procps-ng cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget
     ```
    	*   Install M2Crypto
         ```
@@ -46,7 +45,7 @@ Instructions for building Python 3.7.x can be found [here](https://github.com/li
         sudo ldconfig
         ```
 
-*   SLES (12 SP4, 12 SP5, 15 SP1)
+*   SLES (12 SP5, 15 SP1)
     ```bash
     sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libffi-devel libopenssl-devel libxml2-devel libxslt-devel make man tar wget zeromq-devel
      ```
@@ -58,7 +57,7 @@ Instructions for building Python 3.7.x can be found [here](https://github.com/li
 	    sudo python3 get-pip.py
         ```
 
-*   Ubuntu (16.04, 18.04, 19.10)
+*   Ubuntu (16.04, 18.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar wget libz-dev
@@ -69,10 +68,10 @@ Instructions for building Python 3.7.x can be found [here](https://github.com/li
 cd $SOURCE_ROOT
 git clone git://github.com/saltstack/salt
 cd salt
-git checkout v3000
+git checkout v3000.3
 ```
 
-* Only for Ubuntu(18.04, 19.10)
+* Only for Ubuntu(18.04)
 ```
 sudo -H pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado python-dateutil genshi
 sudo -H pip3 install -e .
