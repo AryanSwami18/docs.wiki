@@ -7,10 +7,10 @@ Below versions of GlusterFS are available in respective distributions at the tim
 * Ubuntu 18.04 - `3.13.2`
 * Ubuntu 20.04 - `7.2`
 
-The instructions provided below specify the steps to build GlusterFS 7.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build GlusterFS 7.6 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 20.04)
 
 ## _**General Notes:**_
@@ -27,9 +27,9 @@ If you want to build GlusterFS using manual steps, go to Step 2.
 Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/7.4/build_glusterfs.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/7.6/build_glusterfs.sh
 # Build GlusterFS
-bash build_glusterfs.sh   [Provide -t option for executing build with tests]
+bash build_glusterfs.sh   [Provide -h option to check usage]
 ```
 
 If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
@@ -90,7 +90,7 @@ export SOURCE_ROOT=/<source_root>/
     make install
     ```
 
-* SLES (12 SP4, 12 SP5)
+* SLES (12 SP5)
 
   ```bash
   zypper install -y autoconf automake bison cmake flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel librdmacm1 libtool libuuid-devel libxml2-devel lvm2 make pkg-config python2 rdma-core-devel readline-devel zlib-devel which
@@ -164,10 +164,10 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   git clone https://github.com/gluster/glusterfs
   cd glusterfs
-  git checkout v7.4
+  git checkout v7.6
   ./autogen.sh
   ./configure --enable-gnfs                                              # For RHEL, SLES 15 SP1 and Ubuntu
-  ./configure --enable-gnfs --disable-events                             # For SLES 12 SP4 and SLES 12 SP5
+  ./configure --enable-gnfs --disable-events                             # For SLES 12 SP5
   ```
 
 * Create a patch file `patch_io-threads.diff` with the following contents: (**For RHEL (8.1, 8.2), SLES and Ubuntu only**)
@@ -194,30 +194,6 @@ export SOURCE_ROOT=/<source_root>/
   git apply patch_io-threads.diff
   ```
 
-* Create a patch file `patch_geo-rep.diff` with the following contents:
-
-  ```diff
-  diff --git a/geo-replication/syncdaemon/monitor.py b/geo-replication/syncdaemon/monitor.py
-  index 236afe70d..d34e7c037 100644
-  --- a/geo-replication/syncdaemon/monitor.py
-  +++ b/geo-replication/syncdaemon/monitor.py
-  @@ -38,7 +38,7 @@ def get_subvol_num(brick_idx, vol, hot):
-       disperse_count = vol.disperse_count(tier, hot)
-       replica_count = vol.replica_count(tier, hot)
-       distribute_count = vol.distribution_count(tier, hot)
-  -    gconf.setconfig("master-distribution-count", distribute_count)
-  +    gconf.setconfig("master-distribution-count", str(distribute_count))
-
-       if (tier and not hot):
-           brick_idx = brick_idx - vol.get_hot_bricks_count(tier)
-  ```
-
-  Apply the patch using the command below:
-  
-  ```bash
-  git apply patch_geo-rep.diff
-  ```
-
 * Build and install
 
   ```bash
@@ -241,13 +217,6 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   yum install -y acl attr bc bind-utils boost-devel docbook-style-xsl expat-devel gcc-c++ gdb net-tools nfs-utils psmisc vim xfsprogs yajl redhat-rpm-config python3-pip python3-devel perl-Test-Harness
   ```
-
-* SLES 12 SP4
-
-  ```bash
-  zypper install -y acl attr bc bind-utils boost-devel gcc-c++ gdb libexpat-devel libxml2-tools net-tools nfs-utils psmisc vim xfsprogs python-xattr python3 python3-pip python3-devel python3-cffi 
-  pip3 install xattr
-  ```
   
 * SLES 12 SP5
 
@@ -258,13 +227,13 @@ export SOURCE_ROOT=/<source_root>/
 * SLES 15 SP1
 
   ```bash
-  zypper install -y acl attr bc bind-utils gdb libxml2-tools net-tools-deprecated nfs-utils psmisc thin-provisioning-tools vim xfsprogs python3-xattr
+  zypper install -y acl attr bc bind-utils gdb libxml2-tools net-tools-deprecated nfs-utils psmisc thin-provisioning-tools vim xfsprogs python3-xattr libselinux-devel selinux-tools
   ```
 
 * Ubuntu (16.04, 18.04, 20.04)
 
   ```bash
-  apt-get install -y acl attr bc dbench dnsutils libxml2-utils net-tools nfs-common psmisc python3-pyxattr thin-provisioning-tools vim xfsprogs yajl-tools rpm2cpio gdb cpio
+  apt-get install -y acl attr bc dbench dnsutils libxml2-utils net-tools nfs-common psmisc python3-pyxattr thin-provisioning-tools vim xfsprogs yajl-tools rpm2cpio gdb cpio selinux-utils
   ```
 
 * Install gstack command (Ubuntu only)
@@ -297,7 +266,7 @@ export SOURCE_ROOT=/<source_root>/
   make install
   ```
 
-* Build thin-provisioning-tools (For RHEL and SLES 12 SP4 only)
+* Build thin-provisioning-tools (For RHEL and SLES  only)
   
   ```bash
   cd $SOURCE_ROOT
@@ -626,7 +595,7 @@ export SOURCE_ROOT=/<source_root>/
   ```
 
 * Create a patch file `patch_run-tests.diff` with the following contents:
-(Only for Ubuntu 16.04 ,SLES 12 SP4 and SLES 12 SP5, reference to the [issue](https://github.com/gluster/glusterfs/issues/531).)
+(Only for Ubuntu 16.04 and SLES 12 SP5, reference to the [issue](https://github.com/gluster/glusterfs/issues/531).)
 
   ```diff
   diff --git a/run-tests.sh b/run-tests.sh
@@ -742,18 +711,19 @@ index ed7e589..8488481 100644
 
 * _The `is_nfs_export_available` function from `nfs.rc` used in some tests may fail intermittently. You may try to enable rpcbind as that may fix some of the test cases. The community is aware this behaviour, refer [here](https://lists.gluster.org/pipermail/gluster-devel/2019-April/056042.html) for more info._
 
-* _The test failures below are observed on s390x due to the little endian/big endian specific hash values calculations.  Refer to issue [here](https://bugzilla.redhat.com/show_bug.cgi?id=1672480) for further info._  
+* _The test failures below are observed on s390x due to the little endian/big endian specific hash values calculations.  Refer to issue [here](https://github.com/gluster/glusterfs/issues/1363) for further info._  
   * `./tests/basic/changelog/changelog-rename.t`  
   * `./tests/basic/namespace.t`  
   * `./tests/bugs/glusterfs/bug-902610.t`  
   * `./tests/bugs/posix/bug-1619720.t`  
-  * `./tests/bugs/replicate/bug-1655854-support-dist-to-rep3-arb-conversion.t`  
-
-* _For `./tests/bitrot/bug-1207627-bitrot-scrub-status.t` test case: This test failure is under investigation, refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1672480) for details._
+  * `./tests/bugs/replicate/bug-1655854-support-dist-to-rep3-arb-conversion.t`
+  * `./tests/bitrot/bug-1207627-bitrot-scrub-status.t`
 
 * _For `./tests/bugs/glusterfs/bug-866459.t` test case: This test is under investigation, refer to this [issue](https://bugzilla.redhat.com/show_bug.cgi?id=1683317) for details._
 
 * _For tests under `./tests/00-geo-rep/`, the locale of the system must be UTF-8 for the test cases to pass._
+
+* _For tests failing due to `/mnt/glusterfs/0/: Transport endpoint is not connected`, refer to the [issue](https://bobcares.com/blog/glusterfs-transport-endpoint-is-not-connected/ )._
 
 * _For `./tests/bugs/glusterfs-server/bug-861542.t` test case: If the hostname of the machine is long, the test case will fail. The hostname of the machine can be shortened temporarily to get the test case to pass._
 
@@ -770,7 +740,7 @@ index ed7e589..8488481 100644
     * `./tests/basic/afr/entry-self-heal.t`
     * `./tests/basic/afr/split-brain-healing-ctime.t`
     * `./tests/basic/afr/split-brain-healing.t`
-  * On SLES12.4:
+  * On SLES12.5:
     * `./tests/basic/afr/entry-self-heal.t`
     * `./tests/basic/afr/gfid-mismatch-resolution-with-cli.t`
     * `./tests/basic/afr/split-brain-healing-ctime.t`
@@ -779,7 +749,7 @@ index ed7e589..8488481 100644
 * _`./tests/features/ssl-ciphers.t` testcase is failing on x86_64 and s390x:_
 
 
-* _Additional information on the GlusterFS test framework can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs)._
+* _Additional information on the GlusterFS test framework can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs )._
 
 ### Step 5: Run the GlusterFS Daemon (Optional)
 
