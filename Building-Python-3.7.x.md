@@ -3,13 +3,13 @@
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * SLES 12 SP4, 12 SP5 has `3.4.10`
 * SLES 15 SP1 has `3.6.10`
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1) has `3.6.8`
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2) has `3.6.8`
 * Ubuntu 16.04 has `3.5.1`
 * Ubuntu 18.04 has `3.6.7`
-* Ubuntu 19.10 has `3.7.5`
+
 
 The instructions provided below specify the steps to build Python version 3.7.4 on Linux on IBM Z for following distributions:
-* RHEL (7.6, 7.7, 7.8, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04)
 
@@ -45,9 +45,9 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libuuid-devel make ncurses-devel openssl-devel readline-devel sqlite-devel tar tk-devel wget xz xz-devel zlib-devel
     ```  
 	
-*   RHEL (8.0, 8.1)
+*   RHEL (8.1, 8.2)
     ```bash 
-	sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb libffi-devel libuuid make ncurses openssl readline sqlite tar tk wget xz xz zlib-devel glibc-langpack-en			
+	sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb libffi-devel libuuid make ncurses openssl readline sqlite tar tk wget xz xz zlib-devel glibc-langpack-en openssl-devel
     ```
 
 *   SLES (12 SP4, 12 SP5)
