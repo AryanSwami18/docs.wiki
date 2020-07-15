@@ -22,7 +22,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   sudo yum install -y java-1.8.0-openjdk-devel net-tools wget tar
   ```
 
-* SLES (12 SP4, 12 SP5)
+* SLES (12 SP5)
   ```
   sudo zypper install -y java-1_8_0-openjdk-devel net-tools wget tar gzip
   ```
@@ -45,7 +45,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   export JAVA_HOME=/usr/lib/jvm/java
   ```
 
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
   ```bash
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
@@ -84,7 +84,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 	* If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:  
 	(see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    2020-03-27 03:49:12,221 | INFO  | Apache ActiveMQ 5.15.13 (localhost, ID:a01a6a89f8ed-39640-1585280951623-0:1) is starting | org.apache.activemq.broker.BrokerService | main
+    2020-07-08 11:49:49,352 | INFO  | Apache ActiveMQ 5.16.0 (localhost, ID:216386764c46-40451-1594208989213-0:1) is starting | org.apache.activemq.broker.BrokerService | main
     ```
 * Listen port
 	* ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
