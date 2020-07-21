@@ -6,10 +6,10 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 18.04 has `1.3.4`
 * Ubuntu 20.04 has `1.6.1`
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.7.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.7.5 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_
@@ -34,7 +34,7 @@ export SOURCE_ROOT=/<source_root>/
   * Install PHP
   Enable Software Collections: (Only for RHEL)
 
-  MongoDB Driver PHP requires PHP 5.6 or higher. This is available on RHEL 7.x via the 'software collections' packaging system. You can find out more about software collections here: https://www.softwarecollections.org/en/.
+  MongoDB Driver PHP requires PHP 5.6 or higher. This is available on RHEL 7.x via the 'software collections' packaging system. You can find out more about software collections here: <https://www.softwarecollections.org/en/>.
 
   These commands will enable PHP 7.2. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
 
@@ -47,10 +47,10 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (8.1, 8.2)
 
   ```bash
-  sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
+  sudo yum install -y which autoconf automake cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
   ```
 
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
@@ -68,13 +68,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.7.4
+  sudo env PATH=$PATH pecl install mongodb-1.7.5
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.7.4
+  sudo pecl install mongodb-1.7.5
   ```
 
   **Note:**
@@ -258,7 +258,7 @@ object(stdClass)#5 (1) {
 }
 ```
 
-## References:
+## References: 
 
 MongoDB PHP Driver Overview - [https://docs.mongodb.com/ecosystem/drivers/php/](https://docs.mongodb.com/ecosystem/drivers/php)  
 MongoDB PHP Driver Documentation - [https://secure.php.net/manual/en/set.mongodb.php](https://secure.php.net/manual/en/set.mongodb.php)  
