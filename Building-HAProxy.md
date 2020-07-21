@@ -3,13 +3,13 @@
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL (8.1, 8.2) has `1.8.23`
-*   SLES 12 SP5 has `1.6.15-11.6.1`
-*   SLES 15 SP1 has `2.0.14-8.15.1`
+*   SLES 12 SP5 has `1.6.15`
+*   SLES 15 SP1 has `2.0.14`
 *   Ubuntu 16.04 has `1.6.3`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 20.04 has `2.0.13`
 
-The instructions provided below specify the steps to build HAProxy version 2.1.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 2.2.0 on Linux on IBM Z for following distributions:
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *   SLES (12 SP5, 15 SP1)
 *   Ubuntu (16.04, 18.04, 20.04)
@@ -27,7 +27,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2)
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.1.0/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.2.0/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -42,7 +42,7 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
     ```bash
-    sudo yum install -y wget tar make gcc unzip curl
+    sudo yum install -y wget xz tar make gcc unzip curl
     ```
 
 *   SLES (12 SP5, 15 SP1)
@@ -60,9 +60,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.1/src/haproxy-2.1.0.tar.gz
-tar xzvf haproxy-2.1.0.tar.gz
-cd haproxy-2.1.0
+wget https://www.haproxy.org/download/2.2/src/haproxy-2.2.0.tar.gz
+tar xzvf haproxy-2.2.0.tar.gz
+cd haproxy-2.2.0
 ```
 
 #### 1.4) Build and Install HAProxy
@@ -75,7 +75,7 @@ _**Note:** For more advanced build options, please visit the installation [docum
 
 ```
 > haproxy -v
-> HA-Proxy version 2.1.0 2019/11/25 - https://haproxy.org/
+> HA-Proxy version 2.2.0 2020/07/07 - https://haproxy.org/
 ```
 
 ## Step 2: Testing - Simple Round-Robin Load Balancing Test
