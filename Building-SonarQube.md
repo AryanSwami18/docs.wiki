@@ -1,9 +1,9 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 8.3.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 8.4 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 * Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_  
@@ -22,7 +22,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.3.1/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.4/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh   [Provide -t option for executing build with tests, -j OpenJDK to build with OpenJDK]
@@ -47,9 +47,9 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
 	*  Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
 
- *	SLES (12 SP4, 12 SP5, 15 SP1)
+ *	SLES (12 SP5, 15 SP1)
 
-    With OpenJDK (except SLES 12 SP4):
+    With OpenJDK:
 	```
     sudo zypper install -y git wget unzip java-11-openjdk-devel which gzip
 	```    
@@ -79,28 +79,28 @@ _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
 * _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 11.0.4_11 OpenJ9 (build openj9-0.15.1)._
 
-### Step 2: Download and extract SonarQube 8.3.1.34397 and sonar-scanner-cli 4.2.0
+### Step 2: Download and extract SonarQube 8.4.0.35506 and sonar-scanner-cli 4.4.0
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.3.1.34397.zip
-unzip sonarqube-8.3.1.34397.zip
-wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.2.0.1873-linux.zip
-unzip sonar-scanner-cli-4.2.0.1873-linux.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.4.0.35506.zip
+unzip sonarqube-8.4.0.35506.zip
+wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.4.0.2170-linux.zip
+unzip sonar-scanner-cli-4.4.0.2170-linux.zip
 ```
 
 ### Step 3: Run SonarQube
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo useradd -r -g sonarqube [username]
-sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.3.1.34397
-cd $SOURCE_ROOT/sonarqube-8.3.1.34397/lib/
-java -jar sonar-application-8.3.1.34397.jar
+sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.4.0.35506
+cd $SOURCE_ROOT/sonarqube-8.4.0.35506/lib/
+java -jar sonar-application-8.4.0.35506.jar
 ```
 _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
 ### Step 4: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
 
-Modify `$SOURCE_ROOT/sonar-scanner-4.2.0.1873-linux/bin/sonar-scanner` to use system JVM.
+Modify `$SOURCE_ROOT/sonar-scanner-4.4.0.2170-linux/bin/sonar-scanner` to use system JVM.
 ```bash
 use_embedded_jre=false
 ```
@@ -114,7 +114,7 @@ git clone https://github.com/khatilov/sonar-examples.git
 Run scanner for Java
 ```bash
 cd $SOURCE_ROOT/sonar-examples/projects/languages/java/sonar-runner/java-sonar-runner-simple/
-$SOURCE_ROOT/sonar-scanner-4.2.0.1873-linux/bin/sonar-scanner
+$SOURCE_ROOT/sonar-scanner-4.4.0.2170-linux/bin/sonar-scanner
 ```
 
 Once the scanner completes, its analysis results will be posted to SonarQube server for viewing. Results can be accessed by pointing a supported browser to `http://<HOST_IP>:9000/`.
