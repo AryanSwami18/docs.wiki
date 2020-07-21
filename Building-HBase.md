@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build HBase version 2.2.4 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 20.04)
 
 _**General Notes:**_  
 
@@ -32,7 +32,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     * Download and install AdoptOpenJDK 8 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
-* RHEL 8.1
+* RHEL (8.1, 8.2)
   * With OpenJDK
 
     ```bash
@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     * Download and install AdoptOpenJDK 8 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (16.04, 18.04, 20.04)
   * With OpenJDK
 
     ```bash
