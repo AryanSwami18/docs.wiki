@@ -4,10 +4,11 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *   Ubuntu 16.04 has `18.3.0`
 *   Ubuntu 18.04 has `20.2.2`
+*   Ubuntu 20.04 has `22.2`
 
 The instructions provided below specify the steps to build Erlang version 22.2 on Linux on IBM Z for following distributions:
-*   RHEL (7.6, 7.7, 8.1)
-*   SLES (12 SP4, 15 SP1)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   SLES (12 SP5, 15 SP1)
 *   Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -36,11 +37,11 @@ If the build completes successfully, go to STEP 1.4. In case of error, check `lo
 export SOURCE_ROOT=/<source_root>/
 ```
  
-*   RHEL (7.6, 7.7)
+*   RHEL (7.6, 7.7, 7.8)
 	
     *   With IBM JDK
         ```
-        sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip java-1.8.0-ibm-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
+        sudo yum install -y autoconf hostname procps flex gawk gcc gcc-c++ gzip java-1.8.0-ibm-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
         ```
 	
     *   With OpenJDK 
@@ -48,11 +49,11 @@ export SOURCE_ROOT=/<source_root>/
         sudo yum install -y autoconf fop flex-devel gawk gcc gcc-c++ gzip java-1.8.0-openjdk-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
         ```
 
-*   RHEL 8.1
+*   RHEL (8.1,8.2)
 	
     *   With IBM JDK
         ```
-        sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget hostname
+        sudo yum install -y autoconf hostname flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget hostname
         ```
 	To install IBM Java 8, download IBM Java 8 SDK binary from [here](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link. Ensure to update both `JAVA_HOME` and `PATH` environment variables after the installation.
 	
@@ -61,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo yum install -y autoconf fop flex-devel gawk gcc gcc-c++ gzip java-1.8.0-openjdk-devel libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
         ```
   
-*   SLES 12 SP4
+*   SLES 12 SP5
     
     *   With IBM JDK
         ```bash
