@@ -28,7 +28,7 @@ _**General Notes:**_
 
 If you want to build PHP using manual steps, go to STEP 2.
 
-Use the following commands to build PHP using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.6/build_php.sh). Please make sure you have wget installed.
+Use the following commands to build PHP using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP). Please make sure you have wget installed.
 
 ```
 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.6/build_php.sh
