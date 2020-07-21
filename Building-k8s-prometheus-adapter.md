@@ -4,9 +4,9 @@
 
 The instructions provided below specify the steps to build [k8s-prometheus-adapter](https://github.com/DirectXMan12/k8s-prometheus-adapter) version 0.5.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-* SLES (12 SP4, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* SLES (12 SP5, 15 SP1)
+* Ubuntu (16.04, 18.04, 20.04)
 
 
 _**General Notes:**_  
@@ -20,16 +20,16 @@ _**General Notes:**_
     export SOURCE_ROOT=/<source_root>/
    ```
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
    ```
    sudo yum install -y tar wget gcc git make curl mercurial       
    ```
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP5, 15 SP1)
    ```
    sudo zypper install -y tar wget gcc git make curl mercurial python-devel
    ```
      
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (16.04, 18.04, 20.04)
    ```    
    sudo apt-get update
    sudo apt-get install -y git make gcc tar curl wget mercurial
