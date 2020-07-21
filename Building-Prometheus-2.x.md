@@ -3,7 +3,7 @@
 Below versions of Prometheus are available in respective distributions at the time of creation of these build instructions:   
 
 * Ubuntu 18.04 has `2.1.0`
-* Ubuntu 19.04 has `2.7.1`
+* Ubuntu 20.04 has `2.15.2`
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -11,16 +11,16 @@ _**General Notes:**_
 
 Prometheus binaries are available and can be downloaded from [here](https://prometheus.io/download/). Following are the dependencies to be installed.
 
-* RHEL (7.4, 7.5, 7.6)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
    ```
         sudo yum install -y wget tar 
    ```
 
-* SLES (12 SP4, 15)
+* SLES (12 SP5, 15 SP1)
    ```
         sudo zypper install -y wget tar    
    ```
-* Ubuntu (16.04, 18.04, 19.04)
+* Ubuntu (16.04, 18.04, 20.04)
    ```
         sudo apt-get update
         sudo apt-get install -y wget tar
