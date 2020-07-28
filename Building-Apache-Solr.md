@@ -11,7 +11,7 @@ Apache Solr binaries are available and can be downloaded from [here](https://luc
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.6, 7.7, 7.8, 8.1)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 
 	*   With IBM SDK
 		```shell
@@ -30,7 +30,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-*   SLES (12 SP4, 12 SP5, 15 SP1)
+*   SLES (12 SP5, 15 SP1)
 	
 	*   With IBM SDK
 		```shell
@@ -49,7 +49,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).  
 
-*   Ubuntu (16.04, 18.04, 20.04)
+*   Ubuntu (18.04, 20.04)
 
 	*   With IBM SDK
         ```shell
@@ -73,8 +73,8 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
- _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `IBM JDK 8(build 8.0.6.7)`, `AdoptOpenJDK 8 with OpenJ9 (1.8.0_252-b09)`, 
-`AdoptOpenJDK 11 with HotSpot (build 11.0.7+10)` and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.7+10)`._
+ _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `IBM JDK 8(build 8.0.6.11)`, `AdoptOpenJDK 8 with OpenJ9 (build 1.8.0_262-b10)`, 
+`AdoptOpenJDK 11 with HotSpot (build 11.0.8+10)` and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.8+10)`._
 
   
 #### Step 2 : Set Environment Variables
