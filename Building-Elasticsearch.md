@@ -4,13 +4,13 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 * Ubuntu 16.04 has `1.7.3`
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.7.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.8.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES 12 SP5
 * Ubuntu (16.04, 18.04)
 
-The binary for Elasticsearch version 7.7.1 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 10 below is the only verification performed on the binary.
+The binary for Elasticsearch version 7.8.0 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 10 below is the only verification performed on the binary.
 
 _**General Notes**_
 
@@ -26,7 +26,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.7.1/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.8.0/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh   [Provide -t option for executing build with tests]
@@ -84,13 +84,13 @@ _**Note:** Ensure system locale is set up correctly for Elasticsearch to build w
 cd $SOURCE_ROOT
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v7.7.1
+git checkout v7.8.0
 ```
 
 * Apply gradle patches to create s390x distribution 
 
 ```bash
- export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.7.1/patch"
+ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.8.0/patch"
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/archives/linux-s390x-tar
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/archives/oss-linux-s390x-tar
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/packages/s390x-deb
@@ -103,7 +103,7 @@ git checkout v7.7.1
  mv $SOURCE_ROOT/elasticsearch/distribution/docker/docker-s390x-build-context/docker_build_context_build.gradle $SOURCE_ROOT/elasticsearch/distribution/docker/docker-s390x-build-context/build.gradle
  wget $PATCH_URL/oss_docker_build_context_build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/docker/oss-docker-s390x-build-context
  mv $SOURCE_ROOT/elasticsearch/distribution/docker/oss-docker-s390x-build-context/oss_docker_build_context_build.gradle $SOURCE_ROOT/elasticsearch/distribution/docker/oss-docker-s390x-build-context/build.gradle
- wget -O - $PATCH_URL/patch_gradle.diff | git apply
+ wget -O - $PATCH_URL/diff.patch | git apply
 ```
 
 
@@ -128,6 +128,7 @@ _**Notes:**_
 * _Certain test cases may require an individual rerun to pass. There may be false negatives due to seccomp not supporting s390x properly._
 * _If there is an stack overflow error, increase the `-Xss` arg value in the above command._
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x, such as Machine Learning features._
+* _The node.processors setting is now bounded by the number of available processors. Some X-Pack Test case may fail for this reason. To fix this, ensure the value of node.processors setting does not exceed the number of available processors. 
 * _`Illegal reflective access` warnings in the logs are known issues. See https://github.com/elastic/elasticsearch/issues/40334._  
 * _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v7.7.1/TESTING.asciidoc)._
 * _User can also create distributions as deb, rpm and docker using below commands. In case of docker distribution, User needs to change Dockerfile to use built tar distribution instead of downloading it._
@@ -142,7 +143,7 @@ _**Notes:**_
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/oss-linux-s390x-tar/build/distributions/elasticsearch-oss-7.7.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/oss-linux-s390x-tar/build/distributions/elasticsearch-oss-7.8.0-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
 sudo groupadd [username]
@@ -153,7 +154,7 @@ sudo chown [username]:[username] -R /usr/share/elasticsearch/
 
 ```bash
 > elasticsearch --version
-> Version: 7.7.1-SNAPSHOT, Build: oss/tar/81a1e9eda8e6183f5237786246f6dced26a10eaf/2020-06-12T10:20:00.023010Z, JVM: 14.0.1
+Version: 7.8.0-SNAPSHOT, Build: oss/tar/757314695644ea9a1dc2fecd26d1a43856725e65/2020-07-08T18:58:23.631281Z, JVM: 14.0.1
 ```
 
 ### 10) Start Elasticsearch Server
@@ -166,15 +167,15 @@ Use `curl -X GET http://localhost:9200/` when running Elasticsearch. The output 
 
 ```json
 {
-  "name" : "e8e550dc02cf",
+  "name" : "<HostName>",
   "cluster_name" : "elasticsearch",
-  "cluster_uuid" : "T7aBXQffSxeDL_BpQixcjw",
+  "cluster_uuid" : "ebSD3w5bR5Kj6pNeUWX8cg",
   "version" : {
-    "number" : "7.7.1-SNAPSHOT",
+    "number" : "7.8.0-SNAPSHOT",
     "build_flavor" : "oss",
     "build_type" : "tar",
-    "build_hash" : "ad56dce891c901a492bb1ee393f12dfff473a423",
-    "build_date" : "2020-06-23T07:41:52.915257Z",
+    "build_hash" : "757314695644ea9a1dc2fecd26d1a43856725e65",
+    "build_date" : "2020-07-08T18:58:23.631281Z",
     "build_snapshot" : true,
     "lucene_version" : "8.5.1",
     "minimum_wire_compatibility_version" : "6.8.0",
@@ -187,6 +188,10 @@ Use `curl -X GET http://localhost:9200/` when running Elasticsearch. The output 
 _**Note:**_
 
 * _Elasticsearch needs to be run by a non-root user which has standard permission rights, hence we have changed the owner in the above step._
+* _If Access denied to Keystore error occurs on starting Elasticsearch, try updating/created new password for the keystore using
+```bash
+elasticsearch-keystore create -p
+```
 
 ## Installing Elasticsearch Curator client (Optional)  
 
