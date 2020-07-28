@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.7.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.8.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP5)
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.7.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.8.0/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -48,7 +48,7 @@ export SOURCE_ROOT=/<source_root>/
 * SLES (12 SP5)
 
   ```bash
-  sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libopenssl-devel libffi48-devel acl patch systemd-devel libjpeg62-devel
+  sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libopenssl-devel libffi48-devel acl patch libsystemd0 systemd-devel==228-157.9.1 libjpeg62-devel
   ```
 
 * Ubuntu (16.04, 18.04)
@@ -159,7 +159,7 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v7.7.1
+git checkout v7.8.0
 ```
 
 ## Step 5: Compile, test and generate configuration files for Beats
@@ -172,7 +172,7 @@ The following patch fixes the `can't load package` error with `make fmt` and `Ex
 Download the files and apply them by executing the following commands:
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.7.1/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.8.0/patch
 wget $PATCH_URL/beats.patch -O - | git apply
 ```
 
@@ -183,7 +183,7 @@ Once the patch is applied, run `make clean` and compile auditbeat again.
 Download the files and apply them by executing the following commands:
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.7.1/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.8.0/patch
 wget $PATCH_URL/endian.go -P $GOPATH/pkg/mod/github.com/elastic/go-libaudit@v0.4.0
 
 cd $GOPATH/pkg/mod/github.com/elastic/go-libaudit@v0.4.0
@@ -195,6 +195,8 @@ wget $PATCH_URL/binary.patch -O - | patch
 
 ### Step 5.2: To compile, test and generate configuration files for a particular Beat use the commands as shown below
 
+* For filebeat, packetbeat, libbeat, heartbeat, journalbeat, and auditbeat
+
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/<beat_name>
 make <beat_name>
@@ -202,6 +204,15 @@ make update
 make fmt
 make unit
 make system-tests
+```
+* For metricbeat
+
+```bash
+cd $GOPATH/src/github.com/elastic/beats/metricbeat
+mage build
+mage update
+mage fmt
+mage test
 ```
 
 * Adding to usr/bin
@@ -291,5 +302,5 @@ or disable strict permission and ownership check from commandline
 
 ## Reference
 
-<https://github.com/elastic/beats/blob/v7.7.1/CONTRIBUTING.md>  
-<https://www.elastic.co/guide/en/beats/auditbeat/7.7/running-on-docker.html>  
+<https://github.com/elastic/beats/blob/v7.8.0/CONTRIBUTING.md>  
+<https://www.elastic.co/guide/en/beats/auditbeat/7.8/running-on-docker.html>  
