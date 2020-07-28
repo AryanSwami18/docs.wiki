@@ -2,7 +2,6 @@
 
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu 16.04 has `2.12.4`
 * Ubuntu (18.04, 20.04) has `3.6.3`
 
 _**General Notes:**_
@@ -15,7 +14,7 @@ MongoDB Java Driver Jars are available and can be downloaded from [here](https:/
 
 ### 1.1) Install AdoptOpenJDK 11
 
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2) , SLES (12 SP4, 12 SP5, 15 SP1) and Ubuntu (16.04, 18.04, 20.04)
+*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2) , SLES (12 SP5, 15 SP1) and Ubuntu (18.04, 20.04)
 
     * Please download and install the AdoptOpenJDK 11 (with HotSpot or OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
   
@@ -83,7 +82,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.0.4"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.0.5"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -120,7 +119,7 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:2, serverValue:4}] to localhost:27017
-{"_id": {"$oid": "5eebd1083dcb2c53676546bb"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.0.4"}}
+{"_id": {"$oid": "5eebd1083dcb2c53676546bb"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.0.5"}}
 {"_id": {"$oid": "5eebd1083dcb2c53676546bc"}, "line": 0}
 {"_id": {"$oid": "5eebd1083dcb2c53676546bd"}, "line": 1}
 {"_id": {"$oid": "5eebd1083dcb2c53676546be"}, "line": 2}
