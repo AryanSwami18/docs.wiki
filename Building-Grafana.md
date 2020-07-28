@@ -1,10 +1,14 @@
 # Building Grafana
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 6.7.3 on Linux on IBM Z for following distributions:
+Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.6, 7.7)
-* SLES (12 SP4, 15 SP1)
-* Ubuntu (16.04, 18.04)
+* RHEL (8.1, 8.2) have `6.3.6`
+
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.0.5 on Linux on IBM Z for following distributions:
+
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* SLES (12 SP5, 15 SP1)
+* Ubuntu (18.04, 20.04)
 
 ## _**General Note:**_
 
@@ -20,7 +24,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.3/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.0.5/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -34,23 +38,29 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```  
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (18.04, 20.04)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y python build-essential gcc tar wget git make unzip patch
   ```
 
-* RHEL (7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
 
   ```bash
   sudo yum install -y make gcc tar wget git unzip scl-utils patch xz
   ``` 
 
-* SLES (12 SP4, 15 SP1)
+* RHEL (8.1, 8.2)
 
   ```bash
-  sudo zypper install -y make gcc wget tar git unzip xz gzip curl patch
+  sudo yum install -y make gcc gcc-c++ tar wget git unzip scl-utils patch xz which python2
+  ``` 
+
+* SLES (12 SP5, 15 SP1)
+
+  ```bash
+  sudo zypper install -y make gcc gcc-c++ wget tar git unzip xz gzip curl patch python which
   ```
 
 * Enable Software Collections: (Only for RHEL 7.x)
@@ -71,10 +81,10 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v12.9.1/node-v12.9.1-linux-s390x.tar.xz
-  chmod ugo+r node-v12.9.1-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v12.9.1-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v12.9.1-linux-s390x/bin
+  wget https://nodejs.org/dist/v12.18.2/node-v12.18.2-linux-s390x.tar.xz
+  chmod ugo+r node-v12.18.2-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-v12.18.2-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-v12.18.2-linux-s390x/bin
   node -v
   ```
 
@@ -86,7 +96,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v6.7.3
+git checkout v7.0.5
 make deps-go
 make build-go
 ```
@@ -106,32 +116,39 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
   ```bash
   cd $GOPATH/src/github.com/grafana/grafana
-  wget -O ArrowDataFrame.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/6.7.3/patch/ArrowDataFrame.test.ts.patch
-  patch --ignore-whitespace packages/grafana-data/src/dataframe/ArrowDataFrame.test.ts < ArrowDataFrame.test.ts.patch
-  
+  wget -O datasource.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.0.5/patch/datasource.test.ts.patch
+  patch --ignore-whitespace public/app/plugins/datasource/cloudwatch/specs/datasource.test.ts < datasource.test.ts.patch
   ```
 
-* Install `PhantomJS`
-  * Ubuntu  
-
-    ```bash
-    sudo apt-get install -y phantomjs
-    export QT_QPA_PLATFORM=offscreen
-    ```
-
-  * RHEL and SLES  
-
-    Follow the [PhantomJS recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-PhantomJS). Make sure `PhantomJS` is available in `PATH` environment variable.
-
-* Install `yarn` & Build Grafana frontend
+* Install `yarn` & `node-sass` as needed
 
   ```bash
-  sudo env PATH=$PATH npm install -g yarn # For Ubuntu & SLES
-  sudo env PATH=$PATH LD_LIBRARY_PATH=$LD_LIBRARY_PATH npm install -g yarn # For RHEL
+  # For Ubuntu & RHEL 7
+  sudo env PATH=$PATH npm install -g yarn
+
+  # For SLES & RHEL8
+  sudo chmod ugo+w -R /usr/local/node-v12.18.2-linux-s390x
+  env PATH=$PATH npm install -g yarn node-sass
+  ```
+
+* Build Grafana frontend
+
+  ```bash
   cd $GOPATH/src/github.com/grafana/grafana
   make deps-js
   yarn run jest-ci -u            # Run the command to update the code changes
   make build-js
+  ```
+
+* Build `grafana-image-renderer` for image rendering
+
+  ```bash
+  cd $GOPATH/src/github.com/grafana
+  git clone https://github.com/grafana/grafana-image-renderer.git
+  cd grafana-image-renderer
+  git checkout v2.0.0
+  make deps
+  make build
   ```
 
 _**Note:**_
@@ -146,14 +163,26 @@ _**Note:**_
 * In case of an error `Error: setuid user id does not exist` when installing `yarn` on SLES 15 SP1.
    Open `/path/to/uid-number.js` and replace `uidSupport = process.getuid && process.setuid` with `uidSupport = false`
 
-* In case of an Failing Tests `Should correctly create heading for queries when sort order is ascending` when running `yarn run jest-ci -u`. Run below commands
-   sudo wget -O public/app/core/utils/richHistory.test.ts https://raw.githubusercontent.com/grafana/grafana/3acc318d728cd147971ef1b871bd85237c57a5de/public/app/core/utils/richHistory.test.ts
-
 ### Step 5: Start Grafana server
 
-```bash
-grafana-server --homepath=<path_to_installed_home_dir_of_grafana>  
-```
+* Start a local grafana-image-renderer server
+
+  ```bash
+  cd $GOPATH/src/github.com/grafana/grafana-image-renderer
+  node build/app.js server --port=8081 &
+  ```
+
+* Edit Grafana configuration file (edit file `$GOPATH/src/github.com/grafana/grafana/conf/custom.ini` by default)
+  ```
+  [rendering]
+  server_url = http://localhost:8081/render
+  callback_url = http://localhost:3000/
+  ```
+
+* Start Grafana server
+  ```bash
+  grafana-server --homepath=<path_to_installed_home_dir_of_grafana>  
+  ```
 
 _**Note:**_
 
@@ -181,5 +210,9 @@ make test-js
 Frontend tests should all pass
 
 ## Reference
+
+<https://grafana.com/docs/grafana/latest/administration/configuration/>
+
+<https://grafana.com/docs/grafana/latest/administration/image_rendering/>
 
 <http://grafana.org>
