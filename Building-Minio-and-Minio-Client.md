@@ -1,9 +1,9 @@
 # Building Minio
 
-The instructions provided below specify the steps to build Minio version RELEASE.2020-06-12T00-06-19Z and Minio-Client (mc) version RELEASE.2020-05-28T23-43-36Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Minio version RELEASE.2020-06-22T03-12-50Z and Minio-Client (mc) version RELEASE.2020-06-26T19-56-55Z on Linux on IBM Z for the following distributions:
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*	SLES (12 SP4, 12 SP5, 15 SP1)
-*	Ubuntu (16.04, 18.04, 20.04)
+*	SLES (12 SP5, 15 SP1)
+*	Ubuntu (18.04, 20.04)
 
 
 _**General Notes:**_   
@@ -21,7 +21,7 @@ _**General Notes:**_
 
         sudo yum install -y git make wget tar gcc curl which diffutils jq
 
-* SLES (12 SP4, 12 SP5)
+* SLES (12 SP5)
 
         sudo zypper install -y git make wget tar gcc which curl gawk m4
         
@@ -29,7 +29,7 @@ _**General Notes:**_
 
         sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 
         sudo apt-get update
         sudo apt-get install -y git make wget tar gcc curl jq
@@ -55,7 +55,7 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/minio.git
       cd minio/
-      git checkout RELEASE.2020-06-12T00-06-19Z
+      git checkout RELEASE.2020-06-22T03-12-50Z
    ```
 #### 2.2) Build and Install Minio
 
@@ -64,13 +64,38 @@ _**General Notes:**_
       make
       make install
    ```   
-
 #### 2.3) Run tests (Optional)
 
    ```shell
       cd $GOPATH/src/github.com/minio/minio
       make test
    ```   
+_Note: Test case `pkg/disk/disk_test.go` may fail on SLES 15 SP1 with an error message "unexpected FStype UNKNOWN". Apply patch as mentioned below to resolve it._
+
+   ```shell
+      cd $GOPATH/src/github.com/minio/minio
+   ```
+
+Create a patch file `type_linux.patch` with the following content
+```diff
+diff --git a/pkg/disk/type_linux.go b/pkg/disk/type_linux.go
+index 2c4e0b48..da2f483d 100644
+--- a/pkg/disk/type_linux.go
++++ b/pkg/disk/type_linux.go
+@@ -38,6 +38,7 @@ var fsType2StringMap = map[string]string{
+ 	"2fc12fc1": "zfs",
+ 	"ff534d42": "cifs",
+ 	"53464846": "wslfs",
++	"9123683e": "btrfs",
+ }
+ 
+ // getFSType returns the filesystem type of the underlying mounted filesystem
+
+```
+Apply the patch using the command below:
+   ```
+      git apply type_linux.patch
+   ``` 
 #### 2.4) Start Minio Server  
 
    ```shell
@@ -83,7 +108,7 @@ _**General Notes:**_
 
 ## Step 3: Download, build and configure Minio-Client (mc)
 
-#### 3.1) Install Bison 3.1 (For SLES 12.x )
+#### 3.1) Install Bison 3.1 (For SLES 12.5 )
 
 ```shell
     cd $SOURCE_ROOT
@@ -94,7 +119,7 @@ _**General Notes:**_
     sudo make install
 ```
 
-#### 3.2) Install Jq (For RHEL 7.x, SLES 12.x )
+#### 3.2) Install Jq (For RHEL 7.x, SLES 12.5 )
 
 ```shell
     cd $SOURCE_ROOT
@@ -113,7 +138,7 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/mc.git
       cd mc/
-      git checkout RELEASE.2020-05-28T23-43-36Z
+      git checkout RELEASE.2020-06-26T19-56-55Z
    ```
 
 #### 3.4) Build and Install mc
@@ -148,4 +173,4 @@ _**General Notes:**_
 * https://docs.minio.io/docs/minio-quickstart-guide.html
 * https://github.com/minio/minio/tree/RELEASE.2020-06-12T00-06-19Z
 * https://docs.minio.io/docs/minio-client-quickstart-guide.html
-* https://github.com/minio/mc/tree/RELEASE.2020-05-28T23-43-36Z
+* https://github.com/minio/mc/tree/RELEASE.2020-05-28T23-43-36Z  
