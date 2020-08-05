@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Apache Mesos](http://mesos.apache.org/) version 1.9.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
-* SLES (12 SP4, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* SLES (12 SP5, 15 SP1)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.5, 7.6, 7.7)
+* RHEL (7.6, 7.7, 7.8)
   * With IBM SDK
 
     ```bash
@@ -60,7 +60,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo tar zxf OpenJDK8U-jdk_s390x_linux_openj9_8u232b09_openj9-0.17.0.tar.gz -C /opt/
     ```
 
-* RHEL (8.0, 8.1)
+* RHEL (8.1, 8.2)
   * With OpenJDK
   
     ```bash
@@ -80,7 +80,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo tar zxf OpenJDK8U-jdk_s390x_linux_openj9_8u232b09_openj9-0.17.0.tar.gz -C /opt/
     ```
 
-* SLES (12 SP4, 15 SP1)
+* SLES (12 SP5, 15 SP1)
   * With IBM SDK
   
     ```bash
@@ -106,7 +106,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo tar zxf OpenJDK8U-jdk_s390x_linux_openj9_8u232b09_openj9-0.17.0.tar.gz -C /opt/
     ```
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (18.04, 20.04)
   * With IBM SDK
 
     ```bash
@@ -210,7 +210,7 @@ tar zcf grpc-1.11.0.tar.gz --exclude .git grpc-1.11.0
 rm -rf grpc-1.11.0
 ```
 
-Create file `$SOURCE_ROOT/mesos/3rdparty/grpc-1.11.0.patch` with the following content (Ubuntu 19.10 only):
+Create file `$SOURCE_ROOT/mesos/3rdparty/grpc-1.11.0.patch` with the following content (Ubuntu 20.04 only):
 
 ```diff
 diff --git a/src/core/lib/gpr/log_linux.cc b/src/core/lib/gpr/log_linux.cc
@@ -300,7 +300,7 @@ Modify `$SOURCE_ROOT/mesos/3rdparty/versions.am`:
 Modify `$SOURCE_ROOT/mesos/src/python/native_common/ext_modules.py.in`:
 
 ```diff
-@@ -151,7 +151,7 @@ def _create_module(module_name):
+@@ -228,7 +228,7 @@ def _create_module(module_name):
 
 
      # We link different grpc library variants based on whether SSL is enabled.
@@ -335,7 +335,7 @@ index 0b0b06c..075c406 100644
  }  // namespace internal
 ```
 
-**(For Ubuntu 19.10 and RHEL 8.x only)**  Append the following lines to file `$SOURCE_ROOT/mesos/3rdparty/boost-1.65.0.patch`: (see https://github.com/boostorg/mpl/pull/34)
+**(For Ubuntu 20.04 and RHEL 8.x only)**  Append the following lines to file `$SOURCE_ROOT/mesos/3rdparty/boost-1.65.0.patch`: (see https://github.com/boostorg/mpl/pull/34)
 
 ```diff
 diff --git a/boost/mpl/assert.hpp b/boost/mpl/assert.hpp
@@ -554,7 +554,7 @@ docker save chhsiao/overwrite >> chhsiao/overwrite.tar
      Future<Event::Update> updateRunning;
   ```
 
-* Modify `$SOURCE_ROOT/mesos/src/tests/containerizer/cgroups_isolator_tests.cpp` __**(Ubuntu 19.10 only)**__
+* Modify `$SOURCE_ROOT/mesos/src/tests/containerizer/cgroups_isolator_tests.cpp` __**(For Ubuntu 20.04 and RHEL 8.x only)**__
 
   ```diff
   diff --git a/src/tests/containerizer/cgroups_isolator_tests.cpp b/src/tests/containerizer/cgroups_isolator_tests.cpp
@@ -592,9 +592,9 @@ cd $SOURCE_ROOT/mesos/build
 ./bin/mesos-tests.sh --gtest_filter=<test_case>
 ```
 
-_2. Test cases failing with `cache: Invalid format` fail due to incorrect format of the file `/etc/ld.so.cache`. The file can be regenerated to the correct format as follows: `sudo ldconfig -c compat`. The test case should pass after an individual rerun.
+_2. Test cases failing with `cache: Invalid format` fail due to incorrect format of the file `/etc/ld.so.cache`. The file can be regenerated to the correct format as follows: `sudo ldconfig -c compat`. The test case should pass after an individual rerun._
 
-_3. Test case failures `CSIVersion/StorageLocalResourceProviderTest/v0` and `CSIVersion/StorageLocalResourceProviderTest/v1` occur for both s390x and x86
+_3. Test case failures `CSIVersion/StorageLocalResourceProviderTest/v0` and `CSIVersion/StorageLocalResourceProviderTest/v1` occur for both s390x and x86._
 
 ## Step 3: Run Apache Mesos
 
