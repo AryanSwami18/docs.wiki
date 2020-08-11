@@ -2,16 +2,15 @@
 
 Below versions of Ruby Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
-*   Ubuntu 16.04 has `1.10.0-1`
 *   Ubuntu (18.04, 20.04) has `2.5.1-1`
 *   RHEL (7.6, 7.7, 7.8) has `2.11.3`
 *   RHEL (8.1, 8.2) has `2.5.1`
 
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.12.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.12.2 on Linux on IBM Z for following distributions:
 
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP4, 12 SP5, 15 SP1)
-*   Ubuntu (16.04, 18.04, 20.04)
+*   SLES (12 SP5, 15 SP1)
+*   Ubuntu (18.04, 20.04)
 
 _**General Notes:**_ 	
 * _When following the steps below please use a standard permission user unless otherwise specified._  
@@ -36,18 +35,18 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y make gcc ruby ruby-devel redhat-rpm-config
     ```
 
-*   SLES (12 SP4, 12 SP5)
+*   SLES 12 SP5
     ```
     sudo zypper install -y make gcc 
     ```
 	*   MongoDB Ruby driver requires Ruby version  >= 2.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
-*   SLES (15 SP1)
+*   SLES 15 SP1
     ```
     sudo zypper install -y make gcc ruby ruby-devel
     ```
 
-*   Ubuntu (16.04, 18.04, 20.04)
+*   Ubuntu (18.04, 20.04)
     ```
     sudo apt-get update
     sudo apt-get install -y make gcc ruby ruby-dev
@@ -57,11 +56,11 @@ export SOURCE_ROOT=/<source_root>/
 *   Download the mongo gem 
     ```shell
     cd $SOURCE_ROOT
-    gem fetch mongo -v 2.12.1
-    gem unpack mongo-2.12.1.gem
+    gem fetch mongo -v 2.12.2
+    gem unpack mongo-2.12.2.gem
     ```
 
-*   Modify the `$SOURCE_ROOT/mongo-2.12.1/mongo.gemspec` file to update `bson` version as below:
+*   Modify the `$SOURCE_ROOT/mongo-2.12.2/mongo.gemspec` file to update `bson` version as below:
     ```diff
     --- mongo.gemspec_org   2020-06-09 07:05:36.030475619 +0000
     +++ mongo.gemspec       2020-06-09 07:05:59.034814776 +0000
@@ -75,10 +74,10 @@ export SOURCE_ROOT=/<source_root>/
     ```
 *   Build and Intall the mongo gem 
     ```shell
-    cd $SOURCE_ROOT/mongo-2.12.1
+    cd $SOURCE_ROOT/mongo-2.12.2
     gem build mongo.gemspec
-    sudo env PATH=$PATH gem install mongo-2.12.1.gem 	# RHEL 7.x and SLES 12.x
-    sudo gem install mongo-2.12.1.gem		        # RHEL 8.x, SLES 15.1 and Ubuntu
+    sudo env PATH=$PATH gem install mongo-2.12.2.gem 	# RHEL 7.x and SLES 12.x
+    sudo gem install mongo-2.12.2.gem		        # RHEL 8.x, SLES 15.1 and Ubuntu
     ```
 
 ## Step 2: Basic validation test
@@ -118,7 +117,7 @@ db = Mongo::Client.new([ server_addr ], :database => test_db)
 
 db[:collection].drop
 
-result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.12.1'})
+result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.12.2'})
 
 3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -134,7 +133,7 @@ ruby test.rb
 
 Executing the test program should produce a similar output to this (the Object IDs will vary):
 ```shell
-{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.12.1"}
+{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.12.2"}
 {"_id"=>1, "line"=>1}
 {"_id"=>2, "line"=>2}
 {"_id"=>3, "line"=>3}
