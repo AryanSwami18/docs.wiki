@@ -12,6 +12,34 @@ The instructions provided below specify the steps to integrate Istio(v1.3.6) wit
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
+_**Note:**_ RHEL 8.x now uses nftables as the default packet filtering framework, and is also used by firewall. In case of RHEL 8.1 if iptables version is < 1.8.4, follow below steps to build and install it from source._
+  
+  ### Install iptables:
+
+  * RHEL 8.1
+  ```
+  wget http://www.netfilter.org/projects/iptables/files/iptables-1.8.4.tar.bz2
+  tar -xf iptables-1.8.4.tar.bz2
+  cd iptables-1.8.4
+  sudo yum install kernel-devel autoconf automake libtool
+  ./configure --prefix=/usr --sbindir=/sbin --disable-nftables --enable-libipq --with-xtlibdir=/lib/xtables
+  make
+  make install
+  ln -sfv ../../sbin/xtables-multi /usr/bin/iptables-xml
+  iptables -V
+  ```
+
+  * RHEL 8.2
+  ```
+  sudo yum install -y iptables-services 
+  ```
+  _**Note:**_ `nftables` are enabled by default on RHEL 8.2. Follow below steps to disable nftables and enable iptables on RHEL 8.2._
+
+  ```
+  systemctl disable nftables && systemctl stop nftables 
+  systemctl start iptables && systemctl enable iptables
+  ```
+
 ### 1. Build Istio component Images
 #### 1.1) Set below env variables:
 
@@ -206,6 +234,8 @@ export PATH=$GOPATH/bin:$PATH
    
           "github.com/kiali/kiali/config"
   ```
+
+
   * Build kiali
   
   ```
@@ -256,7 +286,7 @@ export PATH=$GOPATH/bin:$PATH
   ```
 
 #### 1.8) Build istio/base:1.3 image
-  Modify `$GOPATH/src/istio.io/istio/docker/Dockerfile.base` as follows for Ubuntu 20.04 only:
+  Modify `$GOPATH/src/istio.io/istio/docker/Dockerfile.base` as follows for Ubuntu 20.04 and RHEL 8.x:
   ```diff
   --- a/docker/Dockerfile.base
   +++ b/docker/Dockerfile.base
@@ -298,7 +328,7 @@ export PATH=$GOPATH/bin:$PATH
    export HELM=$(ISTIO_OUT)/helm
    export ARTIFACTS ?= $(ISTIO_OUT)
   ```
-  Modify `$GOPATH/src/istio.io/istio/pilot/docker/Dockerfile.proxy_init` as follows for Ubuntu 20.04 only:
+  Modify `$GOPATH/src/istio.io/istio/pilot/docker/Dockerfile.proxy_init` as follows for Ubuntu 20.04 and RHEL 8.x:
   ```diff 
   index 01c416520..9ba227e24 100644
   --- a/pilot/docker/Dockerfile.proxy_init
