@@ -10,7 +10,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.0/driver/) for installation and usage of this driver. To use these Jars, Java needs be installed on mentioned distributions.
+MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.1/driver/) for installation and usage of this driver. To use these Jars, Java needs be installed on mentioned distributions.
 
 ### 1.1) Install AdoptOpenJDK 11
 
@@ -82,7 +82,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.0.5"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.1.0"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -119,7 +119,7 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:2, serverValue:4}] to localhost:27017
-{"_id": {"$oid": "5eebd1083dcb2c53676546bb"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.0.5"}}
+{"_id": {"$oid": "5eebd1083dcb2c53676546bb"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.1.0"}}
 {"_id": {"$oid": "5eebd1083dcb2c53676546bc"}, "line": 0}
 {"_id": {"$oid": "5eebd1083dcb2c53676546bd"}, "line": 1}
 {"_id": {"$oid": "5eebd1083dcb2c53676546be"}, "line": 2}
