@@ -2,16 +2,15 @@
 
 Below versions of etcd are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 16.04 has `2.2.5`
 *    Ubuntu 18.04 has `3.2.17`
 *    Ubuntu 20.04 has `3.2.26`
 *    RHEL (7.6, 7.7, 7.8) have `3.2.28`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.9 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.10 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *	SLES (12 SP4, 12 SP5, 15 SP1)
-*	Ubuntu (16.04, 18.04, 20.04)
+*	Ubuntu (18.04, 20.04)
 
 
 _**General Notes:**_ 	 
@@ -26,7 +25,7 @@ _**General Notes:**_
    Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.9/build_etcd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.10/build_etcd.sh
 
    # Build etcd
    bash build_etcd.sh   [Provide -t option for executing build with tests]
@@ -55,7 +54,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 	    sudo zypper install curl git wget tar gcc which gzip
     ```
     
-    * Ubuntu (16.04, 18.04)
+    * Ubuntu (18.04)
     ```bash
 	    sudo apt-get update
 	    sudo apt-get install git curl wget tar gcc
@@ -84,7 +83,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT/src/github.com/coreos
     git clone http://github.com/coreos/etcd
     cd etcd
-    git checkout v3.4.9
+    git checkout v3.4.10
     ```
 5. Set GOPATH and ETCD_DATA_DIR   
     ```bash
