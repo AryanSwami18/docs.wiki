@@ -1,10 +1,10 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v3.14.1](https://docs.projectcalico.org/v3.14/release-notes/) on Linux on IBM Z for following distributions:
+The instructions specify the steps to build `Calico` version [v3.15.1](https://docs.projectcalico.org/v3.15/release-notes/) on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)
+* SLES (12 SP5, 15 SP1)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 
@@ -13,7 +13,7 @@ _**General Notes:**_
 * _`<host_run_etcd_ip>` and `<host-ip>` will be referred to the IP address of the host where etcd service is run._
 * _Please note that in case if any calico module build gets failed, make sure to run `make clean` before rerunning the build command._
 * _Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/get-docker/)._
-* You may need to manage docker as a non-root user in order to build Calico. See [here](https://docs.docker.com/install/linux/linux-postinstall/) for instructions if needed.
+* _You may need to manage docker as a non-root user in order to build Calico. See [here](https://docs.docker.com/install/linux/linux-postinstall/) for instructions if needed._
 
 ## Step 1: Build using script
 
@@ -22,13 +22,13 @@ If you want to build Calico using manual steps, go to STEP 2.
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget and Docker installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.14.1/build_calico.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.15.1/build_calico.sh
 
 # Build Calico
 bash build_calico.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build and tests complete successfully, go to STEP 6. In case of error, check logs at `$HOME/Calico_v3.14.1/logs/` for more details or go to STEP 2 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 6. In case of error, check logs at `$HOME/Calico_v3.15.1/logs/` for more details or go to STEP 2 to follow manual build steps.
 
 In case build is successful but tests fail, run the following command to set Calico environment and go to STEP 4.8
 
@@ -44,13 +44,13 @@ source $HOME/setenv.sh    #Source environment file
   sudo yum install -y curl git wget tar gcc glibc-static.s390x make which patch
   ```
 
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1)
 
   ```bash
   sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch
   ```
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 
   ```bash
   sudo apt-get update
@@ -63,7 +63,7 @@ source $HOME/setenv.sh    #Source environment file
 
 * Export Environment Variable
   ```bash
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.14.1/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.15.1/patch
   ```
 
 ### 3.1) Install Go 1.14.2
@@ -134,36 +134,61 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
   ARCH=s390x make image
   ```
 
-### 4.2) Build go-build
+### 4.2) Build go-build 
 
-* This builds a docker image `calico/go-build:v0.39` that is used to build other components
+* This builds a docker image `calico/go-build` that is used to build other components
+	
+	* 	`calico/go-build:v0.39`
+	
+  		Clone the `projectcalico/go-build` github repository.
 
-  Clone the `projectcalico/go-build` github repository.
+  		```bash
+  		git clone -b v0.39 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
+        cd $GOPATH/src/github.com/projectcalico/go-build
+  		```
 
-  ```bash
-  git clone -b v0.39 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
-  cd $GOPATH/src/github.com/projectcalico/go-build
-  ```
+  		Download the modified `Dockerfile.s390x` and patch the `Makefile`.
+	
+  		```bash
+  		curl -o "Dockerfile.s390x" $PATCH_URL/Dockerfile.s390x.v0.39
+  		curl -s $PATCH_URL/Makefile.diff.go-build | git apply -
+  		```
 
-  Download the modified `Dockerfile.s390x` and patch the `Makefile`.
+  		Then build `calico/go-build:v0.39` image:
 
-  ```bash
-  curl -o "Dockerfile.s390x" $PATCH_URL/Dockerfile.s390x.v0.39
-  curl -s $PATCH_URL/Makefile.diff.v0.39 | git apply -
-  ```
+  		```bash
+  		ARCH=s390x VERSION=v0.39 ARCHIMAGE='$(DEFAULTIMAGE)' make image
+  		```
 
-  Then build `calico/go-build:v0.39` image:
+  *  `calico/go-build:v0.40`
+	    
+      Clone the `projectcalico/go-build` github repository.
 
-  ```bash
-  ARCH=s390x VERSION=v0.39 ARCHIMAGE='$(DEFAULTIMAGE)' make image
-  ```
+  		```bash
+        rm -rf $GOPATH/src/github.com/projectcalico/go-build
+  		git clone -b v0.40 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
+        cd $GOPATH/src/github.com/projectcalico/go-build
+  		```
+
+  		Download the modified `Dockerfile.s390x` and patch the `Makefile`.
+	
+  		```bash
+  		curl -o "Dockerfile.s390x" $PATCH_URL/Dockerfile.s390x.v0.40
+  		curl -s $PATCH_URL/Makefile.diff.go-build | git apply -
+  		```
+
+  		Then build `calico/go-build:v0.40` image:
+
+  		```bash
+  		ARCH=s390x VERSION=v0.40 ARCHIMAGE='$(DEFAULTIMAGE)' make image
+  		```
 
 ### 4.3) Build calicoctl
 
 * Clone the `projectcalico/calicoctl` github repository.
   
   ```bash
-  git clone -b v3.14.1 https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
+  git clone -b v3.15.1 https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
   cd $GOPATH/src/github.com/projectcalico/calicoctl
   ```
 
@@ -178,7 +203,7 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Clone the `projectcalico/typha` github repository.
   
   ```bash
-  git clone -b v3.14.1 https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
+  git clone -b v3.15.1 https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
   cd $GOPATH/src/github.com/projectcalico/typha
   ```
 
@@ -191,7 +216,7 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Build the binaries and docker image for `typha`
   
   ```bash
-  ARCH=s390x make GO_BUILD_VER=v0.39 image
+  ARCH=s390x GO_BUILD_VER=v0.39 image 
   ```
 
 ### 4.5) Build Felix
@@ -199,7 +224,7 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Clone the `projectcalico/felix` github repository.
   
   ```bash
-  git clone -b v3.14.1 https://github.com/projectcalico/felix.git $GOPATH/src/github.com/projectcalico/felix
+  git clone -b v3.15.1 https://github.com/projectcalico/felix.git $GOPATH/src/github.com/projectcalico/felix
   cd $GOPATH/src/github.com/projectcalico/felix
   ```
 
@@ -214,7 +239,7 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Build the binaries and docker image for `felix`
   
   ```bash
-  ARCH=s390x make GO_BUILD_VER=v0.39 image
+  ARCH=s390x make image
   ```
 
 ### 4.6) Build cni-plugin
@@ -222,14 +247,14 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Clone the `projectcalico/cni-plugin` github repository.
   
   ```bash
-  git clone -b v3.14.1 https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
+  git clone -b v3.15.1 https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
   cd $GOPATH/src/github.com/projectcalico/cni-plugin
   ```
 
 * Build the binaries and docker image for `cni`
   
   ```bash
-  ARCH=s390x make GO_BUILD_VER=v0.39 image
+  ARCH=s390x make image
   ```
 
 ### 4.7) Build Node
@@ -237,7 +262,7 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Clone the `projectcalico/node` github repository.
   
   ```bash
-  git clone -b v3.14.1 https://github.com/projectcalico/node.git $GOPATH/src/github.com/projectcalico/node
+  git clone -b v3.15.1 https://github.com/projectcalico/node.git $GOPATH/src/github.com/projectcalico/node
   cd $GOPATH/src/github.com/projectcalico/node
   ```
 
@@ -276,11 +301,11 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 Apply docker tags to label images with the version.
 
 ```bash
-docker tag calico/node:latest-s390x calico/node:v3.14.1
-docker tag calico/felix:latest-s390x calico/felix:v3.14.1
-docker tag calico/typha:latest-s390x calico/typha:v3.14.1
-docker tag calico/ctl:latest-s390x calico/ctl:v3.14.1
-docker tag calico/cni:latest-s390x calico/cni:v3.14.1
+docker tag calico/node:latest-s390x calico/node:v3.15.1
+docker tag calico/felix:latest-s390x calico/felix:v3.15.1
+docker tag calico/typha:latest-s390x calico/typha:v3.15.1
+docker tag calico/ctl:latest-s390x calico/ctl:v3.15.1
+docker tag calico/cni:latest-s390x calico/cni:v3.15.1
 ```
 
 Verify that following docker images with respective tags are created:
@@ -293,12 +318,13 @@ calico/cni                  latest-s390x
 calico/felix                latest-s390x
 calico/typha                latest-s390x
 calico/ctl                  latest-s390x
-calico/node                 v3.14.1
-calico/cni                  v3.14.1
-calico/felix                v3.14.1
-calico/typha                v3.14.1
-calico/ctl                  v3.14.1
+calico/node                 v3.15.1
+calico/cni                  v3.15.1
+calico/felix                v3.15.1
+calico/typha                v3.15.1
+calico/ctl                  v3.15.1
 calico/go-build             v0.39
+calico/go-build             v0.40
 ```
 
 ### 4.9) Test node
@@ -382,30 +408,29 @@ Expected output for successful test case results:
 
 ```log
 XML: /code/report/nosetests.xml
-[success] 4.95% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_1: 137.6140s
-[success] 4.85% tests.st.ipam.test_ipam.MultiHostIpam.test_pool_wrap_0: 134.9024s
-[success] 3.55% tests.st.policy.test_profile.MultiHostMainline.test_rules_source_ip_sets: 98.5571s
+[success] 7.21% tests.st.bgp.test_ipip.TestIPIP.test_gce_rr_0: 256.1150s
+[success] 5.66% tests.st.bgp.test_ipip.TestIPIP.test_gce_rr_1: 201.2061s
+[success] 5.51% tests.st.bgp.test_ipip.TestIPIP.test_gce_0: 195.8788s
 .
 .
 .
-[success] 0.02% tests.st.calicoctl.test_default_pools.TestDefaultPools.test_default_pools_0: 0.6688s
-[success] 0.02% tests.st.bgp.test_global_config.TestBGP.test_defaults: 0.5905s
-[success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.2424s
-[success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.2364s
+[success] 0.02% tests.st.bgp.test_global_config.TestBGP.test_defaults: 0.8346s
+[success] 0.02% tests.st.calicoctl.test_default_pools.TestDefaultPools.test_default_pools_0: 0.8204s
+[success] 0.01% tests.st.calicoctl.test_node_run.TestNodeRun.test_node_run_dryrun: 0.2788s
+[success] 0.01% tests.st.calicoctl.test_node_status.TestNodeStatus.test_node_status_fails: 0.2600s
 ----------------------------------------------------------------------
-Ran 104 tests in 2908.902s
-
+Ran 104 tests in 4368.661s
 OK (SKIP=9)
 make stop-etcd
+make[1]: Entering directory '/home/test/go/src/github.com/projectcalico/node'
 "Build dependency versions"
 BIRD_VERSION          = v0.3.3-151-g767b5389
 "Test dependency versions"
-CNI_VER               = latest
+CNI_VER               = latest-s390x
 "Calico git version"
-GIT_VERSION           = v3.14.1-dirty
-make[1]: Entering directory `$HOME/go/src/github.com/projectcalico/node'
+GIT_VERSION           = v3.15.1-dirty
 calico-etcd
-make[1]: Leaving directory `$HOME/go/src/github.com/projectcalico/node'
+make[1]: Leaving directory '/home/test/go/src/github.com/projectcalico/node'
 ```
 
 _**Note:**_
@@ -422,4 +447,4 @@ _**Note:**_
 
 ## References
 
-<https://github.com/projectcalico>  
+<https://github.com/projectcalico>
