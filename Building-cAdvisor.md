@@ -2,13 +2,12 @@
 
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 16.04 has `0.20.5`
 *    Ubuntu (18.04, 20.04) has `0.27.1`
 
-The instructions provided below specify the steps to build cAdvisor version 0.35.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build cAdvisor version 0.36.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)
+* SLES (12 SP5, 15 SP1)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -22,13 +21,13 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.35.0/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.36.0/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build completes successfully, go to STEP 9. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 	 
 ### Step 2: Install the dependencies
 
@@ -36,40 +35,33 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 	
   * RHEL (7.6, 7.7, 7.8) 
     ```sh
-    sudo yum install -y curl git golang gcc
+    sudo yum install -y curl git  gcc patch
     ```
     
   * RHEL (8.1, 8.2) 
     ```sh
-    sudo yum install -y curl git golang 
+    sudo yum install -y curl git patch
     ```
 
-  * SLES (12 SP4, 12 SP5, 15 SP1)
+  * SLES (12 SP5, 15 SP1)
     ```sh
-    sudo zypper install -y curl git wget tar gcc
+    sudo zypper install -y curl git wget tar gcc patch
     ```
-	* Install Go 1.10.5
-	  ```sh
-	  cd $SOURCE_ROOT
-	  wget https://dl.google.com/go/go1.10.5.linux-s390x.tar.gz
-	  sudo tar -C /usr/local -xzf go1.10.5.linux-s390x.tar.gz
-	  export PATH=$PATH:/usr/local/go/bin
-	  sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-	  ```
-	  _**Note:**_ Make sure to set `GOROOT` environment variable to point to GO Installation directory. 
     
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu 18.04
     ```sh
     sudo apt-get update
-    sudo apt-get install -y curl git golang-1.10 
-    export PATH=/usr/lib/go-1.10/bin/:$PATH
+    sudo apt-get install -y curl git patch
+    
     ```
-  * Ubuntu (20.04)
+  * Ubuntu 20.04
     ```sh
     sudo apt-get update
-    sudo apt-get install -y curl git golang-1.14
+    sudo apt-get install -y curl git golang-1.14 patch
     export PATH=/usr/lib/go-1.14/bin/:$PATH
     ```
+  * Install Go v1.14.x (except ubuntu 20.04)
+  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 ### Step 3: Export GO path
 ```sh
@@ -77,53 +69,47 @@ export GOPATH=$SOURCE_ROOT
 export PATH=$PATH:$GOPATH/bin
 ```
 
-### Step 4: Install godep tool 
-```sh
-cd $SOURCE_ROOT
-go get github.com/tools/godep
-```
-
-### Step 5: Checkout the source code from github
+### Step 4: Checkout the source code from github
 ```sh
 mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd cadvisor
-git checkout v0.35.0
+git checkout v0.36.0
 ```
 
-### Step 6: Apply patch 
-* Append changes to the file `$GOPATH/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go`
+### Step 5: Apply patches
   ```
-  curl  -o "crc32.go.diff" https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.35.0/patch/crc32.go.diff
-  patch "${GOPATH}/src/github.com/google/cadvisor/vendor/github.com/klauspost/crc32/crc32.go" crc32.go.diff 
-  rm -rf crc32.go.diff 
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.36.0/patch"
+  curl -o "go_mod.patch" $PATCH_URL/go_mod.patch
+  curl -o "go_sum.patch" $PATCH_URL/go_sum.patch
+  
+  sed -i "s|-short -race|-short|" Makefile
+  
+  patch --ignore-whitespace go.mod < go_mod.patch
+  patch --ignore-whitespace go.sum < go_sum.patch
   ```
   _**Note:**_ 
-  cAdvisor uses 'klauspost/crc32' over standard crc32 library of golang which is optimized for x64 platform. We add the above code to align it with Go standard library hash/crc32.
+To remove race flag in make file used sed command 
 	
-### Step 7: Build cAdvisor
+### Step 6: Build cAdvisor
 ```sh
 cd $GOPATH/src/github.com/google/cadvisor
-godep go build .
+make build
 sudo cp ${GOPATH}/src/github.com/google/cadvisor/cadvisor /usr/bin/
 ```
 
-### Step 8: Run unit tests (Optional)  
+### Step 7: Run unit tests (Optional)  
 ```sh
-cd $GOPATH/src/github.com/google/cadvisor 
-go test -short `go list ./... | grep -v Microsoft`
+make test
 ```
-_**Notes:**_  
-* Microsoft related tests will be skipped.  
-* Ignore `TestTopology` failure as it is known issue on system Z. 
      
-### Step 9: Run cAdvisor
+### Step 8: Run cAdvisor
 ```sh
 sudo cadvisor
 ```
 	
-### Step 10: Access cAdvisor web user interface from browser
+### Step 9: Access cAdvisor web user interface from browser
 ```sh
 http://<host-ip>:<http-port>/
 ```
