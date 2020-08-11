@@ -9,7 +9,7 @@ Below versions of etcd are available in respective distributions at the time of 
 The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.10 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*	SLES (12 SP4, 12 SP5, 15 SP1)
+*	SLES (12 SP5, 15 SP1)
 *	Ubuntu (18.04, 20.04)
 
 
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 	    sudo yum install curl git wget tar gcc which golang 
     ```
 
-    * SLES (12 SP4, 12 SP5, 15 SP1)
+    * SLES (12 SP5, 15 SP1)
     ```bash
 	    sudo zypper install curl git wget tar gcc which gzip
     ```
