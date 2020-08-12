@@ -1,11 +1,8 @@
 # Building CouchDB
 
-Below versions of CouchDB are available in respective distributions at the time of creation of these build instructions.
-* Ubuntu 16.04 has  `1.6.0`
-
 The instructions provided below specify the steps to build CouchDB version 3.1.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 
 ### _**General Note:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -39,20 +36,19 @@ export SOURCE_ROOT=/<source_root>
   sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel fop bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel
   ```
     
-* RHEL (8.1, 8.2)
+* RHEL 8.1
+  ```bash
+  sudo yum install -y autoconf flex flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch mozjs60-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python36-devel git ncurses-devel glibc-common
+  ```
+  _**Note:**_
+  * _Make sure to install at least mozjs60-devel-60.9.0-4 otherwise some of the tests will fail due to some bugs on s390x in earlier releases._
+   
+* RHEL 8.2
   ```bash
   sudo yum install -y autoconf flex flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch mozjs60-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python38 python38-devel git ncurses-devel glibc-common
   ```
   _**Note:**_
   * _Make sure to install at least mozjs60-devel-60.9.0-4 otherwise some of the tests will fail due to some bugs on s390x in earlier releases._
-   
-* Ubuntu 16.04
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config gcc curl git patch wget tar make autoconf automake g++ libmozjs185-dev libicu-dev libcurl4-openssl-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-dev openjdk-8-jdk xsltproc fop libxml2-utils libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libreadline-dev libsqlite3-dev tk-dev uuid-dev xz-utils zlib1g-dev
-  # Python 3.5 may come pre-installed, we want to remove it, since it will cause an issue during the installation phase for Python 3.8 if we don't.
-  sudo apt-get remove -y python3
-  ```
 
 * Ubuntu 18.04
   ```bash
@@ -83,7 +79,7 @@ export SOURCE_ROOT=/<source_root>
   sudo make install
   ```
 
-#### 1.4) Install python 3.8 (Only for RHEL 7.X and Ubuntu 16.04)
+#### 1.4) Install python 3.8 (Only for RHEL 7.X)
   ```bash
   wget https://www.python.org/ftp/python/3.8.2/Python-3.8.2.tgz
   tar -xzf Python-3.8.2.tgz
