@@ -134,12 +134,18 @@ _**Note:** `ERL_TOP` is defined when installing Erlang._
     ```bash
     cd $SOURCE_ROOT/rabbitmq-server-3.8.4
     sudo ln -s $PWD/plugins deps/rabbit/plugins
-	sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.8.4/deps/rabbit/
-	cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.8.4/deps/rabbit/
+    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.8.4/deps/rabbit/
+    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.8.4/deps/rabbit/
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server 
-    ```
-_**Note:** RabbitMQ management UI is available at `http://localhost:15672`._
+    ```  
+	
+_**Note:**_  
+	_RabbitMQ management UI is available at `http://localhost:15672`_  
+	_If build fails with `erl: not found` use below command._  
+	```  
+	sudo deps/rabbit/scripts/rabbitmq-server -detached  
+	```  
 
-#### References:
-http://www.rabbitmq.com/
+#### References:  
+http://www.rabbitmq.com/  
