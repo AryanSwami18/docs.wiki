@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build Couchbase version 6.0.4 on Linux on IBM Z for following distributions:
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu 18.04
 * RHEL (7.6, 7.7, 8.1)
-* SLES (12 SP4, 12 SP5)
+* SLES 12 SP5
 
 _**General Notes:**_  
 
@@ -17,16 +17,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   Ubuntu (16.04)
-```bash
-sudo apt-get update && sudo apt-get install -y autoconf automake check cmake curl flex gcc-5 git g++-5 libcurl4-openssl-dev libevent-dev libglib2.0-dev libncurses5-dev libsnappy-dev libssl-dev libtool libxml2-utils make openssl pkg-config python python-dev ruby sqlite3 subversion tar unixodbc unixodbc-dev wget xsltproc golang-1.10 patch xinetd xutils-dev
-
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-5 40
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-5 40
-export PATH=/usr/lib/go-1.10/bin:$PATH
-```
-
-*   Ubuntu (18.04)
+*   Ubuntu 18.04
 ```bash
 sudo apt-get update && sudo apt-get install -y autoconf automake check cmake curl flex gcc-5 git g++-5 libcurl4-gnutls-dev libevent-dev libglib2.0-dev libncurses5-dev libsnappy-dev libssl1.0-dev libtool libxml2-utils make openssl pkg-config python python-dev ruby sqlite3 subversion tar unixodbc unixodbc-dev wget xsltproc golang-1.10 patch xinetd xutils-dev
 
@@ -44,7 +35,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
 sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which makedepend
 ```
 
-*   RHEL (8.1)
+*   RHEL 8.1
 
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib
@@ -58,7 +49,7 @@ sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake 
 sudo ln -s /usr/bin/python2.7 /usr/bin/python
 ```
 
-*	SLES (12 SP4, 12 SP5)
+*	SLES 12 SP5
 ```bash
 export LD_LIBRARY_PATH=/usr/lib64:/usr/local/lib64:/usr/local/lib/:/usr/lib/:$SOURCE_ROOT/couchbase/install/lib/:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/root/couchbase/couchbase/build/kv_engine
@@ -101,7 +92,7 @@ go version
 	sudo rm /usr/bin/cc
 	```
 
-	*	For RHEL (8.1)
+	*	For RHEL 8.1
 	```bash
 	sudo mv /usr/bin/gcc /usr/bin/gcc-8.3.1
 	sudo mv /usr/bin/g++ /usr/bin/g++-8.3.1
@@ -158,7 +149,7 @@ go version
 	 make && sudo make install
 	```
 
-	* RHEL (8.1)
+	* RHEL 8.1
 
 	```bash
 	  sudo mv /usr/lib64/libcrypto.so /usr/lib64/backlibcrypto.soback
@@ -233,20 +224,17 @@ go version
 	hash -r
 	```
 
-*   Install Java (Ubuntu 16.04, 18.04, SLES 12 SP4, SP5 & RHEL 8.x Only)
+*   Install Java (Ubuntu 18.04, SLES 12 SP5 & RHEL 8.x Only)
 
 ```bash
 cd $SOURCE_ROOT
-cat <<EOF > installer.properties
-LICENSE_ACCEPTED=TRUE
-USER_INSTALL_DIR=/opt/ibm/java-s390x-80
--fileOverwrite_/opt/ibm/java-s390x-80/_uninstall/uninstall.lax=Yes
-EOF
-wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.5.41/linux/s390x/ibm-java-s390x-sdk-8.0-5.41.bin
-chmod +x ibm-java-s390x-sdk-8.0-5.41.bin
-sudo ./ibm-java-s390x-sdk-8.0-5.41.bin -i silent
-export JAVA_HOME=/opt/ibm/java-s390x-80
+wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.6.11/linux/s390x/ibm-java-s390x-sdk-8.0-6.11.bin 
+wget https://raw.githubusercontent.com/zos-spark/scala-workbench/master/files/installer.properties.java tail -n +3 installer.properties.java | tee installer.properties 
+chmod +x ibm-java-s390x-sdk-8.0-6.11.bin 
+./ibm-java-s390x-sdk-8.0-6.11.bin -r installer.properties  
+export JAVA_HOME=/opt/ibm/java
 export PATH=$JAVA_HOME/bin:$PATH
+java -version 
 ```
 
 _**Note:** `java -version` should be `1.8.0_xxx`_
@@ -280,7 +268,7 @@ export BOOST_INCLUDE_DIR=$SOURCE_ROOT/boost_1_69_0/boost  #For RHEL & SLES only
     touch lib/debugger/SKIP lib/megaco/SKIP lib/observer/SKIP lib/wx/SKIP
     ```
 
-    *  For (Ubuntu 16.04, RHEL and SLES) Only
+    *  For (RHEL and SLES) Only
     ```bash
 	./configure --prefix=/usr/local --enable-smp-support --disable-hipe --disable-fp-exceptions CFLAGS="-fno-strict-aliasing -O3 -ggdb3 -DOPENSSL_NO_EC=1"
 	make -j$(cat /proc/cpuinfo | grep processor | wc -l) && sudo make install
@@ -971,7 +959,7 @@ EOF
 ```
 
 
-*	Patch the following file using the in-line script as shown (Ubuntu 16.04 and 18.04 only)
+*	Patch the following file using the in-line script as shown (Ubuntu 18.04 only)
 
 21. `$SOURCE_ROOT/couchbase/tlm/cmake/Modules/FindCouchbaseLibevent.cmake`
 
@@ -1132,14 +1120,6 @@ git clone https://github.com/golang/sys.git
 export CB_MULTI_GO=0
 ```
 
-
-*	Ubuntu 16.04 only
-
-```bash
-export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib:/usr/lib64:/usr/local/lib/
-export LD_LIBRARY_PATH=$SOURCE_ROOT/couchbase/build/kv_engine:$LD_LIBRARY_PATH
-```
-
 #### 3.7)  Install goyacc tool
 
 ```bash
@@ -1238,7 +1218,7 @@ _**Note**: The following errors occur exclusive to Z. These are only problems wi
 	ep_testsuite_checkpoint.ephemeral.comp_passive
 	ep_testsuite_checkpoint.ephemeral.comp_active
 ```
-* _`memcached-hostutils-test` fails on (RHEL 7.7, SLES 12 SP4) due to a bug in the test code that sometimes causes a port name string to be interpreted as a number, which results in an exception being thrown._
+* _`memcached-hostutils-test` fails on RHEL 7.7 due to a bug in the test code that sometimes causes a port name string to be interpreted as a number, which results in an exception being thrown._
 * _`cbsasl-password-database` fails on Ubuntu 18.04 as the cyrpto algorithm being tested -- `HMAC (SHA512)` -- is not distributed in Ubuntu 18.04._
 * _`memcached-auditconfig-test` fails when json does not throw an exception when creating a string on a non-existant component._
 * _`memcached_testapp.default.TransportProtocols/LegacyUsersTest` fails on Ubuntu 18.04, as `SCRAM-SH1` is no longer distributed._
@@ -1290,14 +1270,6 @@ _**Note**: The following errors occur exclusive to Z. These are only problems wi
 	couchstore-purge
 	couchstore-rewind
 	couchstore-changecount
-```
-* _Below test cases fail while copying a big endian key integer to a floating-point representation, which is assumed to be little-endian by the test code, on SLES 12 SP4:_
-```
-	fdb_functional_test
-	compact_functional_test
-	mvcc_functional_test
-	multi_kv_functional_test
-	e2etest
 ```
 
 
