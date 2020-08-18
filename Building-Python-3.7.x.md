@@ -1,23 +1,22 @@
 # Building Python 3.7.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES 12 SP4, 12 SP5 has `3.4.10`
-* SLES 15 SP1 has `3.6.10`
+* SLES 12 SP5 has `3.4.10`
+* SLES 15 SP1, 15 SP2 has `3.6.10`
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2) has `3.6.8`
-* Ubuntu 16.04 has `3.5.1`
-* Ubuntu 18.04 has `3.6.7`
+* Ubuntu 18.04 has `3.7.5`
 
 
 The instructions provided below specify the steps to build Python version 3.7.4 on Linux on IBM Z for following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and installing Python 3.7.x
+## Step 1: Build and install Python 3.7.x
 
 
 #### 1.1) Build using script
@@ -50,17 +49,17 @@ export SOURCE_ROOT=/<source_root>/
 	sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb libffi-devel libuuid make ncurses openssl readline sqlite tar tk wget xz xz zlib-devel glibc-langpack-en openssl-devel
     ```
 
-*   SLES (12 SP4, 12 SP5)
+*   SLES 12 SP5
     ```bash
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
     ```
 
-*   SLES 15 SP1
+*   SLES (15 SP1, 15 SP2)
     ```bash
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
     ```
 
-*   Ubuntu (16.04, 18.04)
+*   Ubuntu (18.04, 20.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev
