@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build OpenResty 1.17.8.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -50,16 +50,16 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y curl tar wget make gcc gcc-c++ unix2dos cpan perl postgresql-devel patch pcre-devel readline-devel openssl openssl-devel
   ```
 
-* SLES (12 SP5, 15 SP1)
+* SLES 12 SP5
 
   ```bash
   sudo zypper install -y curl tar wget make gcc gcc-c++ dos2unix perl postgresql10-devel patch pcre-devel readline-devel openssl libopenssl-devel aaa_base
   ```
 
-* SLES 15 SP1
+* SLES (15 SP1, 15 SP2)
 
   ```bash
-  sudo zypper install -y curl tar wget make gcc gcc-c++ unix2dos python-xml python-curses perl postgresql10-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base gzip glibc-i18ndata glibc-locale
+  sudo zypper install -y curl tar wget make gcc gcc-c++ dos2unix python3-lxml python3-curses perl postgresql10-devel patch pcre-devel readline-devel openssl openssl-devel aaa_base gzip glibc-i18ndata glibc-locale
   sudo localedef -i en_US -f UTF-8 en_US.UTF-8
   ```
   
@@ -155,7 +155,7 @@ wget https://raw.githubusercontent.com/openresty/openresty/v1.17.8.1/t/000-sanit
 #### 6.3) Run test cases
 
 ```bash
-export PERL5LIB=$SOURCE_ROOT/openresty-1.17.8.1 # For 15 SP1,  RHEL 8.1, 8.2 and Ubuntu 18.04, 20.04 only
+export PERL5LIB=$SOURCE_ROOT/openresty-1.17.8.1   # For SLES 15.x,  RHEL 8.x and Ubuntu only
 cd $SOURCE_ROOT/openresty-1.17.8.1
 prove -r t
 ```
