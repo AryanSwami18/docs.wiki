@@ -4,16 +4,15 @@ Below versions of Ruby are available in respective distributions at the time of 
 
 *    RHEL (7.6, 7.7, 7.8) has `2.0.0.648`
 *    RHEL (8.1, 8.2) has `2.5.5`
-*    SLES (12 SP4, 12 SP5)  has `2.1-1.6`  
-*    SLES 15 SP1 has `2.5-1.21`  
-*    Ubuntu 16.04 has `2.3.1`
+*    SLES 12 SP5  has `2.1-1.6`  
+*    SLES (15 SP1, 15 SP2) has `2.5-1.21`  
 *    Ubuntu 18.04 has `2.5.1`
 *    Ubuntu 20.04 has `2.7.0`
 
 The instructions provided below specify the steps to build Ruby version 2.7.1 on Linux on IBM Z following distributions:
 *    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 20.04)
+*    SLES (12 SP5, 15 SP1, 15 SP2)
+*    Ubuntu (18.04, 20.04)
 
 
 _**General Notes:**_
@@ -49,19 +48,19 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
   ```
   
-* SLES (12 SP4, 12 SP5)
+* SLES 12 SP5
     
   ```
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
   ```  
   
-* SLES 15 SP1
+* SLES (15 SP1, 15 SP2)
 
   ```
   sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar gawk gzip
   ```  
   
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 
   ```
   sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl libssl-dev
