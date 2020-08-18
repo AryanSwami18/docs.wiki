@@ -1,7 +1,6 @@
 # Building Apache ActiveMQ
 
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
-* 	Ubuntu 16.04 has `5.13.2`
 * 	Ubuntu 18.04 has `5.15.8`
 * 	Ubuntu 20.04 has `5.15.11`
 
@@ -22,17 +21,17 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   sudo yum install -y java-1.8.0-openjdk-devel net-tools wget tar
   ```
 
-* SLES (12 SP5)
+* SLES 12 SP5
   ```
   sudo zypper install -y java-1_8_0-openjdk-devel net-tools wget tar gzip
   ```
   
-* SLES (15 SP1)
+* SLES (15 SP1, 15 SP2)
   ```
   sudo zypper install -y java-1_8_0-openjdk-devel wget tar gzip net-tools-deprecated
   ```
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
   ```
   sudo apt-get update
   sudo apt-get install -y openjdk-8-jdk net-tools wget tar
@@ -45,12 +44,12 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   export JAVA_HOME=/usr/lib/jvm/java
   ```
 
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
   ```bash
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
