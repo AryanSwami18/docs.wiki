@@ -3,24 +3,23 @@
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (8.1, 8.2) has `1.14.1`
-*    Ubuntu 16.04 has `1.10.3`
 *    Ubuntu 18.04 has `1.14.0`
 *    Ubuntu 20.04 has `1.18.0`
-*    SLES 15 SP1 has `1.16.1`
+*    SLES (15 SP1, 15 SP2) has `1.16.1`
 *    SLES 12 SP5 has `1.14.2`
 
 The instructions provided below specify the steps to build NGINX version 1.18.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1 : Building and Installing NGINX
+## Step 1 : Build and Install NGINX
 
 #### 1.1) Build using script
 
@@ -49,13 +48,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel diffutils
     ```
 
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 
     ```source-shell
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel
     ```
 	
-* Ubuntu (16.04, 18.04)
+* Ubuntu 18.04
 
     ```source-shell
     sudo apt-get update
@@ -72,7 +71,7 @@ tar xvf nginx-1.18.0.tar.gz
 cd nginx-1.18.0
 ```
 
-#### 1.4)  Build and install NGINX
+#### 1.4)  Build and Install NGINX
 
 ```source-shell
 ./configure
@@ -86,7 +85,7 @@ sudo cp  /usr/local/nginx/sbin/nginx /usr/sbin/
 _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
 
 
-## Step 2: Testing 
+## Step 2: Test (Optional) 
 ### Simple Proxy Test
 
 #### 2.1)  Prepare a test webpage `index.html` to serve in `/tmp/` folder.
@@ -163,12 +162,6 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
    Note that this will normally need to be done as root, or NGINX will not have authority to access one or more ports, such as 80 and 8080.
 
    Navigate a web browser to the address of the server running NGINX. The browser should display the webpage specified in `index.html`.
-   
-## Step 3: NGINX Ingress Controller for Kubernetes (Optional)
-
-Instructions for building NGINX Ingress Controller for Kubernetes can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-NGINX-Ingress-Controller) .
-
-
 
 ## [<span class="octicon octicon-link"></span>](#references)References:
 
