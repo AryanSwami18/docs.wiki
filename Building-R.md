@@ -2,15 +2,14 @@
 
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu 16.04 has `3.2.3`
 * Ubuntu 18.04 has `3.4.4`
 * Ubuntu 20.04 has `3.6.3`
 * SLES 12 SP5 and 15 SP1  has `3.2.5`
 
 The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.2 on Linux on IBM Z for following distributions:
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*	SLES (12 SP5, 15 SP1)
-*	Ubuntu (16.04, 18.04, 20.04)
+*	SLES (12 SP5, 15 SP1, 15 SP2)
+*	Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -55,7 +54,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
  
-  * SLES (12 SP5, 15 SP1)
+  * SLES (12 SP5, 15 SP1, 15 SP2)
 
     * With OpenJDK:
 
@@ -72,7 +71,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
       
 
-  * Ubuntu (16.04, 18.04, 20.04)  
+  * Ubuntu (18.04, 20.04)  
 
     * With OpenJDK: (Ubuntu 18.04 & 20.04 only)
     
@@ -131,7 +130,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     make check
     ```
 
-  * For SLES (12 SP5, 15 SP1)
+  * For SLES (12 SP5, 15 SP1, 15 SP2)
 
     ```
     cd $SOURCE_ROOT/build
@@ -140,7 +139,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     make check
     ```
 
-  * For Ubuntu (16.04, 18.04, 20.04)
+  * For Ubuntu (18.04, 20.04)
 
     ```
     cd $SOURCE_ROOT/build
