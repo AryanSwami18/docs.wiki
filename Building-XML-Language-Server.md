@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build XML Language Server (master branch) on Linux on IBM Z for following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -36,7 +36,7 @@ _**General Notes**_
     sudo yum install git java-1.8.0-openjdk-devel
     ```
 	
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 
   * With IBM SDK
     ```bash
@@ -48,7 +48,7 @@ _**General Notes**_
     sudo zypper install git java-1_8_0-openjdk-devel which
     ```
 	
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 
   * With IBM SDK
     ```bash
