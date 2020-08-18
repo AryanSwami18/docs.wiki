@@ -3,17 +3,16 @@
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.6, 7.7, 7.8) has `4.05.0`
-*    RHEL 8.1 has `4.07.0`
-*    SLES (12 SP4, 12 SP5)  has `4.03.0` 
-*    SLES 15 SP1 has `4.05.0`
-*    Ubuntu 16.04 has `4.02.3`
+*    RHEL (8.1, 8.2) has `4.07.0`
+*    SLES 12 SP5 has `4.03.0` 
+*    SLES (15 SP1, 15 SP2) has `4.05.0`
 *    Ubuntu 18.04 has `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
 
 The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.10.0 on Linux on IBM Z for following distributions:
 *    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 20.04)
+*    SLES (12 SP5, 15 SP1, 15 SP2)
+*    Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
 
@@ -30,12 +29,12 @@ _**General Notes:**_
   sudo yum install -y gcc make git
   ```
 
-* SLES (12 SP4, 12 SP5, 15 SP1) 
+* SLES (12 SP5, 15 SP1, 15 SP2) 
   ```shell
   sudo zypper install -y gcc make git awk
   ```
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
   ```shell
   sudo apt-get update
   sudo apt-get -y install gcc make git
