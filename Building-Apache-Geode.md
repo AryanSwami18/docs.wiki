@@ -12,62 +12,30 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
   
   ```bash
-  sudo yum install -y wget unzip tar
+  sudo yum install -y wget unzip tar java-11-openjdk-devel
   ```
 
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 
   ```bash
-  sudo zypper install -y wget unzip which tar gzip
-  ```
-
-* Ubuntu (16.04, 18.04, 20.04)
-  
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y wget unzip tar
-  ```
-
-## Step 2: Install Java
-
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-
-  ```bash
-  sudo yum install -y java-11-openjdk-devel
-  ```
-
-* SLES (12 SP5, 15 SP1)
-
-  ```bash
-  sudo zypper install -y java-11-openjdk-devel
+  sudo zypper install -y wget unzip which tar gzip java-11-openjdk-devel
   ```
 
 * Ubuntu (18.04, 20.04)
-
+  
   ```bash
   sudo apt-get update
-  sudo apt-get install -y openjdk-11-jdk
+  sudo apt-get install -y wget unzip tar openjdk-11-jdk
   ```
 
-* SLES (12 SP4) and Ubuntu (16.04)
-
-  ```bash
-  cd /<source_root>/
-  wget https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.6%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.6_10.tar.gz
-  tar zxvf OpenJDK11U-jdk_s390x_linux_hotspot_11.0.6_10.tar.gz
-  sudo mv jdk-11.0.6+10 /usr/local
-  export JAVA_HOME=/usr/local/jdk-11.0.6+10
-  export PATH=$PATH:$JAVA_HOME/bin
-  ```
-
-## Step 3: Set Environment Variables
+## Step 2: Set Environment Variables
 
 ```bash
 export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-## Step 4: Start a locator, server and create a region
+## Step 3: Start a locator, server and create a region
 
 Extract binary tar to `/<source_root>/` and follow steps given below
 
@@ -96,7 +64,7 @@ export PATH=$SOURCE_ROOT/<apache_geode_binary_directory>/bin:$PATH
   gfsh> create region --name=hello --type=REPLICATE
   ```
 
-## Step 5: Verification (Optional)
+## Step 4: Verification (Optional)
 
 Write a client application using gradle in different terminal.
 
