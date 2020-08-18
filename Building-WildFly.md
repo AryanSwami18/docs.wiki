@@ -13,11 +13,11 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
   
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11). 
 
-  * With OpenJDK 11 (For Ubuntu 18.04 and 20.04)
+  * With OpenJDK 11
 
     ```bash
     sudo apt-get update
