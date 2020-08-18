@@ -1,14 +1,14 @@
 # Building Python 3.8.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES (12 SP5, 15 SP1) has `3.6.10`
+* SLES (12 SP5, 15 SP1, 15 SP2) has `3.6.10`
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2) has `3.6.8`
 * Ubuntu 18.04 has `3.8.0`
 * Ubuntu 20.04 has `3.8.2`
 
 The instructions provided below specify the steps to build Python version 3.8.5 on Linux on IBM Z for following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
@@ -47,12 +47,12 @@ export SOURCE_ROOT=/<source_root>/
 	sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb libffi-devel libuuid make ncurses openssl readline sqlite tar tk wget xz xz zlib-devel glibc-langpack-en
     ```
 
-*   SLES (12 SP5)
+*   SLES 12 SP5
     ```bash
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel
     ```
 
-*   SLES 15 SP1
+*   SLES (15 SP1, 15 SP2)
     ```bash
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel gzip
     ```
