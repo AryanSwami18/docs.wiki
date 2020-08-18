@@ -3,8 +3,8 @@
 The instructions provided below specify the steps to build libunwind v1.4.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04)
 
 General Notes:
 
@@ -27,13 +27,13 @@ sudo yum install automake gcc git make texinfo libtool gcc-c++
 sudo yum install automake gcc git make libtool gcc-c++
 ```
 
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 
 ```bash
 sudo zypper install automake gcc git make texinfo libtool pkg-config gcc-c++
 ```
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 
 ```bash
 sudo apt-get update
