@@ -2,15 +2,14 @@
 
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
-*   Ubuntu 16.04 has `2.11.6-6`
 *   Ubuntu (18.04, 20.04) has `2.11.12-4`
 *   RHEL (8.1, 8.2) has `2.10.6`
 
 The instructions provided below specify the steps to build Scala version 2.13.3 on Linux on IBM Z Systems for following distributions:
 
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP5, 15 SP1) 
-*   Ubuntu (16.04, 18.04, 20.04) 
+*   SLES (12 SP5, 15 SP1, 15 SP2) 
+*   Ubuntu (18.04, 20.04) 
 
 _**General Notes:**_ 	
 
@@ -28,43 +27,43 @@ export SOURCE_ROOT=/<source_root>/
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2) 
 
 
-    *   With OpenJDK:
+    *   With OpenJDK
 
         ```shell  
         sudo yum install -y java-11-openjdk java-11-openjdk-devel wget
         ```  
               
-    *   With AdoptOpenJDK:
+    *   With AdoptOpenJDK
 
         ```shell  
         sudo yum install -y tar wget
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
         
-*   SLES (12 SP5, 15 SP1) 
+*   SLES (12 SP5, 15 SP1, 15 SP2) 
 
-    *   With OpenJDK:
+    *   With OpenJDK
 
         ```shell  
         sudo zypper install -y java-11-openjdk java-11-openjdk-devel wget
         ```
 
-    *   With AdoptOpenJDK:
+    *   With AdoptOpenJDK
 
         ```shell
         sudo zypper install -y tar wget gzip
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
  
-*   Ubuntu (16.04, 18.04, 20.04)
+*   Ubuntu (18.04, 20.04)
  
-    *   With OpenJDK: (for 18.04 & 20.04)
+    *   With OpenJDK
 
         ```shell  
         sudo apt-get update
         sudo apt-get install -y wget openjdk-11-jdk openjdk-11-jdk-headless
         ```  
-    *   With AdoptOpenJDK:
+    *   With AdoptOpenJDK
     
         ```
         sudo apt-get update
