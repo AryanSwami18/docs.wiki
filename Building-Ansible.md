@@ -3,15 +3,14 @@
 Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
 
 * 	SLES 12 SP5 has `2.8.1-12.1`
-*	Ubuntu 16.04 has `2.0.0.2`
 *	Ubuntu 18.04 has `2.5.1`
 *	Ubuntu 20.04 has `2.9.6`
 
-Latest Ubuntu(16.04, 18.04) builds are available [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
+Latest Ubuntu 18.04 builds are available [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 * Ubuntu (20.04)
 
 _**General Notes:**_ 	 
@@ -37,7 +36,7 @@ _**General Notes:**_
     *   Build Python 3.8.x	
 	-- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 	
-* SLES 15 SP1
+* SLES (15 SP1, 15 SP2)
    ```shell
     sudo zypper install -y python3-devel python3-setuptools python3-pip gcc libffi-devel make openssl-devel
    ```
@@ -50,7 +49,7 @@ _**General Notes:**_
 
 #### 1.2) Install/Upgrade *pip*
    		
-* RHEL / SLES 15 SP1
+* RHEL / SLES 15.x
 
    ```bash
     sudo -H pip3 install --upgrade pip
