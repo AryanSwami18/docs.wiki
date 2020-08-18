@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build TensorFlow version 2.2.0 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 
 ### _**General Notes:**_ 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -31,26 +31,6 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  ```shell  
  export SOURCE_ROOT=/<source_root>/
  ```  
- 
-
-  * Ubuntu 16.04
- ```shell
-  sudo apt-get update
-  sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git tar wget automake autoconf libtool make curl maven python3-pip python3-virtualenv python3-numpy swig python3-dev libcurl3-dev python3-mock bzip2 libhdf5-dev patch libssl-dev libblas3 liblapack3 liblapack-dev libblas-dev
-  sudo pip3 install cython
-  sudo pip3 install pip setuptools --upgrade
-  sudo pip3 install numpy==1.16.2 future wheel scipy backports.weakref portpicker futures==2.2.0 enum34 keras_preprocessing keras_applications h5py tensorflow_estimator setuptools pillow absl-py
-  sudo pip3 install sklearn
- ```
-	
-  * Additionally, on Ubuntu 16.04, Download and Install AdoptOpenJDK (OpenJDK 11 with HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux) and set path : 
-
- ```shell
-  export JAVA_HOME=/<path to JDK>/
-  export PATH=$JAVA_HOME/bin:$PATH
- ```  
-  _**Note:** At the time of creation of these build instructions, TensorFlow was verified with AdoptOpenJDK 11 version (jdk-11.0.7+10)._     
-	 
  
   * Ubuntu (18.04, 20.04)
  ```shell
@@ -228,13 +208,6 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 	 `//tensorflow/python/tpu:tpu_test`   
 	 `//tensorflow/python:framework_memory_checker_test`   
 	 `//tensorflow/python:session_clusterspec_prop_test`  
-	 `//tensorflow/python/autograph/pyct/static_analysis:activity_py3_test (For Ubuntu 16.04 only)`   
-	 `//tensorflow/python/distribute:distribute_lib_test (For Ubuntu 16.04 only)`  
-	 `//tensorflow/python/distribute:zero_batch_test_tpu (For Ubuntu 16.04 only)`  
-	 `//tensorflow/python/keras/engine:base_layer_test (For Ubuntu 16.04 only)`  
-	 `//tensorflow/python/keras/optimizer_v2:optimizer_v2_test (For Ubuntu 16.04 only)`   
-	 `//tensorflow/python/keras:callbacks_test (For Ubuntu 16.04 only)`   
-	 `//tensorflow/python/tpu:tpu_test_wrapper_test (For Ubuntu 16.04 only)`   
 	 `//tensorflow/python/debug:source_utils_test (For Ubuntu 20.04 only)`  
 	 `//tensorflow/python/keras/engine:network_test (Intermittently observed on Ubuntu 20.04 only)`  
 	 `//tensorflow/tools/api/tests:api_compatibility_test (For Ubuntu 20.04 only)`  
