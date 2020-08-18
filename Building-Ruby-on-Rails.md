@@ -2,15 +2,14 @@
 
 Below versions of Ruby on Rails are available in respective distributions at the time of creation of these build instructions:
 
-  * Ubuntu 16.04 has `4.2.6-1`
   * Ubuntu 18.04 has `4.2.10-0`
   * Ubuntu 20.04 has `5.2.3`
-  * SLES 15 SP1 has `5.1.4`
+  * SLES 15 SP1 and SLES 15 SP2 have `5.1.4`
 
 The instructions provided below specify the steps to build Rails version 6.0.3.2 on Linux on IBM Z for following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)  
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04)  
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -18,9 +17,7 @@ _**General Notes:**_
 
 ## Step 1: Build Ruby
 #### 1.1) Build Ruby
- * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.6, 7.7, 7.8) ,SLES 12 SP5 and Ubuntu 16.04 )
-
-_**Note:** For Ubuntu 16.04, install the following packages before building Ruby: `zlib1g-dev libssl-dev libreadline-dev`._
+ * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.6, 7.7, 7.8) , SLES 12 SP5)
 
 #### 1.2) Correct the gem environment for a standard user
 
@@ -50,15 +47,10 @@ _**Note:** For Ubuntu 16.04, install the following packages before building Ruby
 
           sudo zypper install -y patch make gcc
     
-   * SLES 15 SP1
+   * SLES (15 SP1, 15 SP2)
 
           sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch tar gzip
-          
-   * Ubuntu 16.04
-
-          sudo apt-get update
-          sudo apt-get install -y patch git
-    
+             
    * Ubuntu (18.04, 20.04)
 
           sudo apt-get update
@@ -68,8 +60,8 @@ _**Note:** For Ubuntu 16.04, install the following packages before building Ruby
 #### 2.2) Install Ruby on Rails via gem
 
           gem install rails -v 6.0.3.2                # For RHEL and SLES 12.x
-          sudo gem install rails -v 6.0.3.2           # For Ubuntu and SLES 15 SP1
-          sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.0.3.2/exe/rails /usr/bin/rails   # For SLES 15 SP1 only
+          sudo gem install rails -v 6.0.3.2           # For Ubuntu and SLES 15.x
+          sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.0.3.2/exe/rails /usr/bin/rails   # For SLES 15.x
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
