@@ -1,17 +1,14 @@
 # Building Graphite Carbon
 
-Carbon is one of the components of Graphite which is responsible for receiving metrics over the network and writing them down to disk using a storage back end.
-
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
-*    Ubuntu 16.04 has `0.9.15-1`
 *	Ubuntu 18.04 has `1.0.2-1`
 *	Ubuntu 20.04 has `1.1.4-2`
 
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.7 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 20.04)
+*    SLES (12 SP5, 15 SP1, 15 SP2)
+*    Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 
@@ -26,20 +23,20 @@ _**General Notes:**_
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel python3 python3-pip python3-devel
      ```
 
-*    SLES (12 SP4, 12 SP5)
+*    SLES 12 SP5
 
      ```
      sudo zypper install -y gcc curl libffi48-devel  
      ```
 	 * Build Python 3.8.x -- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)  
 	 
-*    SLES (15 SP1)
+*    SLES (15 SP1, 15 SP2)
 
      ```
      sudo zypper install -y python3-devel python3-pip gcc curl libffi-devel python3-xml  
      ```
 
-*    Ubuntu (16.04, 18.04, 20.04)
+*    Ubuntu (18.04, 20.04)
 
      ```
      sudo apt-get update
@@ -52,7 +49,6 @@ _**General Notes:**_
 ```
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
 sudo pip3 install -U setuptools
-pip3 install --upgrade pip # Only for Ubuntu 16.04
 sudo pip3 install wheel # Only for RHEL and SLES 
 sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.7
 sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.7
