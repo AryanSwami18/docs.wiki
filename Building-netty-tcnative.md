@@ -1,18 +1,21 @@
 
 # Building netty-tcnative
 
+Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
+*    SLES 15 SP2 has `1.1.33`
+
 The instructions provided below specify the steps to build netty-tcnative v2.0.31 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*    SLES (12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 20.04)
+*    SLES (12 SP5, 15 SP1, 15 SP2)
+*    Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-#### Step 1: Build using script
+### Step 1: Build using script
 
 If you want to build netty-tcnative using manual steps, go to STEP 2.
 
@@ -44,16 +47,16 @@ export SOURCE_ROOT=/<source_root>/
     sudo ln /usr/bin/python2 /usr/bin/python
     ```
 
-* SLES (12 SP5)
+* SLES 12 SP5
     ```shell
     sudo zypper install -y cmake perl libopenssl-devel libapr1-devel autoconf automake libtool make tar git java-1_8_0-openjdk-devel gcc-c++ wget  which patch
     ```
-* SLES (15 SP1)
+* SLES (15 SP1, 15 SP2)
     ```shell
     sudo zypper install -y awk ninja cmake perl  libopenssl-devel autoconf automake libtool make tar git java-1_8_0-openjdk-devel wget apr-devel zlib-devel gcc gcc-c++ patch gzip
 	sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     ```
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git openjdk-8-jdk maven patch
@@ -66,7 +69,7 @@ export SOURCE_ROOT=/<source_root>/
  export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-#### 2.2 Enable Software Collections: (Only for RHEL 7.x)
+##### 2.2) Enable Software Collections: (Only for RHEL 7.x)
 
 netty requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections here: https://www.softwarecollections.org/en/.
 
