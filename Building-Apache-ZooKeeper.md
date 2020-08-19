@@ -2,7 +2,6 @@
 
 Below versions of Apache ZooKeeper are available in respective distributions at the time of creation of these instructions:
 
-* Ubuntu 16.04 has `3.4.8`
 * Ubuntu 18.04 has `3.4.10`
 * Ubuntu 20.04 has `3.4.13`
 
@@ -22,14 +21,11 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](https:
   sudo yum install -y java-11-openjdk
   ```
   
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 
   ```bash
   sudo zypper install -y java-11-openjdk-devel
   ```
-  
-* SLES 12 SP4 and Ubuntu 16.04
-  * Download and install AdoptOpenJDK 11 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
 
 * Ubuntu (18.04, 20.04)
 
