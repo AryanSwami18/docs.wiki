@@ -1,197 +1,161 @@
 # Building Bazel
 
-The instructions provided below specify the steps to build Bazel version 2.2.0 on Linux on IBM Z for the following distributions:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 3.4.1 on Linux on IBM Z:
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04)
 
-### _**General Notes:**_ 
+### _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
+
+## Step 1 : Building Bazel
+
+#### 1.1) Build using script
+
+   If you'd like to build Bazel using the manual steps, please go to STEP 1.2.
+
+   Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
+
+   ```shell
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/3.4.1/build_bazel.sh
+
+   # Build Bazel
+   bash build_bazel.sh   [Provide -t option for executing build with tests]
+   ```
+
+In case of any errors, check `logs` for more details or go to STEP 1.2 to follow the manual build steps.  
 
 
-## Step 1: Build Bazel
-
-#### 1.1) Install the dependencies
+#### 1.2) Install dependencies
 
  ```shell  
  export SOURCE_ROOT=/<source_root>/
  ```  
- 
 
-  * Ubuntu 16.04
+  * Ubuntu 18.04
  ```shell
-  sudo apt-get update
-  sudo apt-get install wget curl unzip patch build-essential zip python3 -y
+  sudo apt-get update  
+  sudo apt-get install -y wget curl openjdk-11-jdk unzip patch build-essential zip python3 git libapr1
  ```
-	
-  * Additionally, on Ubuntu 16.04, Download and install AdoptOpenJDK (OpenJDK 11 with HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux) and set path : 
 
- ```shell
-  export JAVA_HOME=/<path to JDK>/
-  export PATH=$JAVA_HOME/bin:$PATH
- ```  
-  _**Note:** At the time of creation of these build instructions, TensorFlow was verified with AdoptOpenJDK 11 version (jdk-11.0.7+10)._     
-	 
- 
-  * Ubuntu 18.04, 20.04
- ```shell
-  sudo apt-get update
-  sudo apt-get install wget curl openjdk-11-jdk unzip patch build-essential zip python3 -y
- ```
- 
   * If applicable, link `/usr/bin/python` to `/usr/bin/python3`
  ```shell  
-   sudo ln -sf /usr/bin/python3 /usr/bin/python
+   sudo ln -sf /usr/bin/python3 /usr/bin/python   
  ```  
-  
-#### 1.2)  Build Bazel
 
-* Download Bazel  
+#### 1.3) Build 
+
+* Download Bazel 3.4.1 distribution archive:
   ```shell  
    cd $SOURCE_ROOT   
    mkdir bazel && cd bazel  
-   wget https://github.com/bazelbuild/bazel/releases/download/2.0.0/bazel-2.0.0-dist.zip
-   unzip bazel-2.0.0-dist.zip 
+   wget https://github.com/bazelbuild/bazel/releases/download/3.4.1/bazel-3.4.1-dist.zip
+   unzip bazel-3.4.1-dist.zip 
    chmod -R +w .
   ```  
-* Apply patches
-  * Create a patch file `$SOURCE_ROOT/bazel/patch1.diff` with the following contents:
-  
-     ```diff  
-     --- tmp/src/conditions/BUILD    1980-01-01 00:00:00.000000000 +0000
-     +++ src/conditions/BUILD        2020-04-17 13:30:11.485014696 +0000
-     @@ -69,3 +69,9 @@
-          values = {"define": "EXECUTOR=remote"},
-          visibility = ["//visibility:public"],
-      )
-     +
-     +config_setting(
-     +    name = "linux_s390x",
-     +    values = {"cpu": "s390x"},
-     +    visibility = ["//visibility:public"],
-     +)
-     ``` 
 
-  * Apply the patch
-     ```shell  
-     cd $SOURCE_ROOT/bazel
-     patch src/conditions/BUILD < patch1.diff  
-     ```  
-  * Create a patch file `$SOURCE_ROOT/bazel/patch2.diff` with the following contents:
+* Bootstrap Bazel:
 
-     ```diff  
-     --- tmp/third_party/BUILD       1980-01-01 00:00:00.000000000 +0000
-     +++ third_party/BUILD   2020-04-17 13:32:10.214914634 +0000
-     @@ -469,9 +469,10 @@
-          "//src/conditions:arm": "*.so *.jnilib *.dll",
-          "//src/conditions:linux_aarch64": "*.so *.jnilib *.dll",
-          "//src/conditions:linux_ppc": "*.so *.jnilib *.dll",
-     +    "//src/conditions:linux_s390x": "*.so *.jnilib *.dll",
-          # Play it safe -- better have a big binary than a slow binary
-          # zip -d does require an argument. Supply something bogus.
-     -    "//conditions:default": "*.bogusextension",
-     +    "//conditions:default": "",
-      })
-         
-      # Remove native libraries that are for a platform different from the one we are
-     @@ -480,7 +481,10 @@
-          name = "filter_netty_dynamic_libs",
-          srcs = ["netty_tcnative/netty-tcnative-boringssl-static-2.0.24.Final.jar"],
-          outs = ["netty_tcnative/netty-tcnative-filtered.jar"],
-     -    cmd = "cp $< $@ && zip -qd $@ " + UNNECESSARY_DYNAMIC_LIBRARIES,
-     +    cmd = "cp $< $@ && " +
-     +      # End successfully if there is nothing to be deleted from the archive
-     +      "if [ -n '" + UNNECESSARY_DYNAMIC_LIBRARIES + "' ]; then " +
-     +      "zip -qd $@ " + UNNECESSARY_DYNAMIC_LIBRARIES + "; fi",
-      )
-     
-      java_import(
-     ```
+  ```shell  
+  env EXTRA_BAZEL_ARGS="--host_javabase=@local_jdk//:jdk" bash ./compile.sh
+  export PATH=$PATH:$SOURCE_ROOT/bazel/output/
+  ```  
 
-  * Apply the patch
-     ```shell  
-     cd $SOURCE_ROOT/bazel
-     patch third_party/BUILD < patch2.diff
-     ```  
+* Check the version of Bazel, it should be something like the following:
+   ```shell
+   bazel --version
+   bazel 3.4.1- (@non-git)
+   ```
 
- * Build Bazel  
+* Install Bazel:
 
-   ```shell  
+   * Build a distribution archive:
+   ```shell
+   cd $SOURCE_ROOT
+   mkdir bazel-fork && cd bazel-fork
+   git clone https://github.com/linux-on-ibm-z/bazel.git
+   cd bazel
+   git checkout v3.4.1-s390x
+   bazel build --host_javabase=@local_jdk//:jdk //:bazel-distfile
+   ```
 
+   * Compile the bazel binary:
+   ```
+   cd $SOURCE_ROOT
+   mkdir bazel-s390x && cd bazel-s390x
+   unzip $SOURCE_ROOT/bazel-fork/bazel/bazel-bin/bazel-distfile.zip
    env EXTRA_BAZEL_ARGS="--host_javabase=@local_jdk//:jdk" bash ./compile.sh
-   export PATH=$PATH:$SOURCE_ROOT/bazel/output/  
+   export PATH=$SOURCE_ROOT/bazel-s390x/output:$PATH
+   ```
+
+   * The bazel location should be something like the following:
+   ```
+   which bazel
+   $SOURCE_ROOT/bazel-s390x/output/bazel
+   ```
+
+## Step 2: Execute Test Suite (Optional)
+   
+* Run complete test suite:
+   ```shell
+   cd $SOURCE_ROOT/bazel-s390x
+   bazel test --flaky_test_attempts=3 --build_tests_only --local_test_jobs=12 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures --keep_going --jobs=32 --host_javabase=@local_jdk//:jdk --test_timeout=1200 -- //src/... //third_party/ijar/...
+   ```
+
+* Run individual test:
+   ```shell
+   bazel test --flaky_test_attempts=3 --build_tests_only --local_test_jobs=12 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures --keep_going --jobs=32 --host_javabase=@local_jdk//:jdk -- //src/<module_name>:<testcase_name>
+   ```
+
+   For example:
+   ```shell
+   bazel test --flaky_test_attempts=3 --build_tests_only --local_test_jobs=12 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures --keep_going --jobs=32 --host_javabase=@local_jdk//:jdk -- //src/test/cpp/util:md5_test
    ```  
-  
-  _**Note:** While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space`, apply the following patch and rebuild Bazel._  
-  
-  * Create a patch file `$SOURCE_ROOT/bazel/scripts/bootstrap/patch_compile.diff` with the following contents:
-  
-     ```diff  
-     --- tmp/scripts/bootstrap/compile.sh    1980-01-01 00:00:00.000000000 +0000
-     +++ scripts/bootstrap/compile.sh        2020-06-12 19:55:13.763310907 +0000
-     @@ -149,7 +149,7 @@
-        # Useful if your system chooses too small of a max heap for javac.
-        # We intentionally rely on shell word splitting to allow multiple
-        # additional arguments to be passed to javac.
-     -  run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
-     +  run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
-            -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
-            -encoding UTF-8 ${BAZEL_JAVAC_OPTS} "@${paramfile}"
-     ``` 
-
-  * Apply the patch file
-     ```shell  
-     cd $SOURCE_ROOT/bazel/scripts/bootstrap/
-     patch --ignore-whitespace compile.sh < patch_compile.diff  
-     ```  
-
-  * Rebuild 
-     ```shell  
-     cd $SOURCE_ROOT/bazel/
-     env EXTRA_BAZEL_ARGS="--host_javabase=@local_jdk//:jdk" bash ./compile.sh
-     export PATH=$PATH:$SOURCE_ROOT/bazel/output/ 
-     ```   
-  
-  _**Note:** If Bazel build continues to fail try increasing swap space and reducing number of jobs during compile, for example: `env EXTRA_BAZEL_ARGS="--host_javabase=@local_jdk//:jdk --jobs=20" bash ./compile.sh`_
-  
-## Step 2: Bazel tools
-
-* Patch the Bazel tools to fix [issue 11098](https://github.com/bazelbuild/bazel/issues/11098)
-
-  ```bash
-  cd $SOURCE_ROOT/bazel
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build --host_javabase="@local_jdk//:jdk" //:bazel-distfile
-  ```
-
-  * Create a patch file `$SOURCE_ROOT/bazel/tools.diff` with the following contents:
-  
-     ```diff -Naur old/java_tools/src/tools/singlejar/zip_headers.h new/java_tools/src/tools/singlejar/zip_headers.h
-     --- old/java_tools/src/tools/singlejar/zip_headers.h	2020-04-09 07:44:20.569073239 -0700
-     +++ new/java_tools/src/tools/singlejar/zip_headers.h	2020-04-09 07:46:27.399313372 -0700
-     @@ -265,7 +265,7 @@
-        void file_name(const char *filename, uint16_t len) {
-          file_name_length_ = htole16(len);
-          if (len) {
-     -      memcpy(file_name_, filename, file_name_length_);
-     +      memcpy(file_name_, filename, len);
-          }
-        }
-        bool file_name_is(const char *name) const {
-     diff -Naur old/WORKSPACE new/WORKSPACE
-     --- old/WORKSPACE	1969-12-31 16:00:00.000000000 -0800
-     +++ new/WORKSPACE	2020-04-09 07:45:28.349203350 -0700
-     @@ -0,0 +1 @@
-     +workspace(name = remote_java_tools_linux)
-     ``` 
-  
-  * Apply the patch file	 
-  ```
-  JTOOLS=$SOURCE_ROOT/remote_java_tools_linux
-  mkdir -p $JTOOLS && cd $JTOOLS
-  unzip $SOURCE_ROOT/bazel/derived/distdir/java_tools_javac11_linux-v7.0.zip
-  patch -p1 <$SOURCE_ROOT/bazel/tools.diff
-  ```
+   
  
+  _**Note:**_       
+  _1. Following tests are failing on s390x and x86:_     
+     `//src/test/shell/bazel/android:aapt_integration_test`  
+     `//src/test/shell/bazel/android:aapt_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:aar_integration_test`  
+     `//src/test/shell/bazel/android:aar_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:aidl_integration_test`  
+     `//src/test/shell/bazel/android:aidl_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:android_instrumentation_test_integration_test`                
+     `//src/test/shell/bazel/android:android_instrumentation_test_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:android_integration_test`  
+     `//src/test/shell/bazel/android:android_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:android_ndk_integration_test`  
+     `//src/test/shell/bazel/android:android_ndk_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:android_sdk_integration_test`  
+     `//src/test/shell/bazel/android:android_sdk_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:desugarer_integration_test`  
+     `//src/test/shell/bazel/android:desugarer_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:proguard_integration_test`  
+     `//src/test/shell/bazel/android:proguard_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel/android:resource_processing_integration_test`  
+     `//src/test/shell/bazel/android:resource_processing_integration_test_with_head_android_tools`  
+     `//src/test/shell/bazel:bazel_bootstrap_distfile_test`  
+     `//src/test/shell/bazel:bazel_determinism_test`              
+     `//src/test/shell/bazel:python_version_test`                     
+     `//src/test/shell/bazel:srcs_test`                        
+     `//src/test/shell/bazel:workspace_resolved_test`  
+     `//src/java_tools/import_deps_checker/javatests/com/google/devtools/build/importdeps:string_annotation_value_test` 
+
+  _2. Some tests from below modules failed to build on both s390x and x86:_                                                               
+     `//src/java_tools/import_deps_checker/javatests/com/google/devtools`                                                              
+     `//src/test/java/com/google/devtools/build/android/desugar`  
+   
+  _3. Test `//src/test/shell/bazel/remote:remote_execution_mtls_test` fails with an exception message on s390x and x86. This is still under investigation._
+
+  _4. There also might be certain test cases that timeout. Those will pass after rerunning individually_  
+     `//src/test/java/com/google/devtools/build/lib/blackbox/tests:ManagedDirectoriesBlackBoxTest`  
+     `//src/test/java/com/google/devtools/build/lib/blackbox/tests:NinjaBlackBoxTest`                   
+     `//src/test/shell/integration:client_test`  
+     `//src/test/shell/bazel:bazel_proto_library_test`  
+
+
 ## References:
-   http://bazel.io/
-    
+   http://bazel.io/        
+   https://bazel.build/basics/getting_started.html     
+   https://docs.bazel.build/versions/3.4.0/install-compile-source.html  
