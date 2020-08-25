@@ -32,7 +32,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	SLES (12 SP5, 15 SP1)
+*	SLES (12 SP5, 15 SP1, 15 SP2)
 
 	* With IBM SDK
 
@@ -60,7 +60,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	Ubuntu (16.04, 18.04, 20.04)
+*	Ubuntu (18.04, 20.04)
 
 	* With IBM SDK
 
