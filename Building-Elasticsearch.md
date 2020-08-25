@@ -2,15 +2,11 @@
 
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
-* Ubuntu 16.04 has `1.7.3`
-
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.8.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.8.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES 12 SP5
-* Ubuntu (16.04, 18.04)
-
-The binary for Elasticsearch version 7.8.0 can be downloaded from [here](https://www.elastic.co/downloads/elasticsearch). Please note that, starting of server as mentioned in Step 10 below is the only verification performed on the binary.
+* Ubuntu 18.04
 
 _**General Notes**_
 
@@ -26,7 +22,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.8.0/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.8.1/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh   [Provide -t option for executing build with tests]
@@ -52,7 +48,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y curl git gzip tar wget patch
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu 18.04
 
   ```bash
   sudo apt-get update
@@ -63,7 +59,7 @@ export SOURCE_ROOT=/<source_root>/
 ### 3) Install AdoptOpenJDK
 
 Download and install OpenJDK 14 with HotSpot [here](https://adoptopenjdk.net/releases.html?variant=openjdk14&jvmVariant=hotspot#s390x_linux).  
-_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with AdoptOpenJDK 14 version (build 14.0.1+7)._
+_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with AdoptOpenJDK 14 version (build 14.0.2+12)._
 
 ### 4) Set the environment variables
 
@@ -84,13 +80,13 @@ _**Note:** Ensure system locale is set up correctly for Elasticsearch to build w
 cd $SOURCE_ROOT
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v7.8.0
+git checkout v7.8.1
 ```
 
 * Apply gradle patches to create s390x distribution 
 
 ```bash
- export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.8.0/patch"
+ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.8.1/patch"
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/archives/linux-s390x-tar
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/archives/oss-linux-s390x-tar
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/packages/s390x-deb
@@ -132,6 +128,7 @@ _**Notes:**_
 * _`Illegal reflective access` warnings in the logs are known issues. See https://github.com/elastic/elasticsearch/issues/40334._  
 * _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v7.7.1/TESTING.asciidoc)._
 * _User can also create distributions as deb, rpm and docker using below commands. In case of docker distribution, User needs to change Dockerfile to use built tar distribution instead of downloading it._
+* _The test case failures in the module`qa:evil-tests:test` are related to environmental issues and can be ignored. Please refer to this [issue](https://github.com/elastic/elasticsearch/issues/57018) for more info. Setting the `$ES_TMPDIR` can help passing the test._ 
 ```bash
 ./gradlew :distribution:packages:s390x-oss-deb:assemble
 ./gradlew :distribution:packages:s390x-oss-rpm:assemble
@@ -143,7 +140,7 @@ _**Notes:**_
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/oss-linux-s390x-tar/build/distributions/elasticsearch-oss-7.8.0-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/oss-linux-s390x-tar/build/distributions/elasticsearch-oss-7.8.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
 sudo groupadd [username]
@@ -154,7 +151,7 @@ sudo chown [username]:[username] -R /usr/share/elasticsearch/
 
 ```bash
 > elasticsearch --version
-Version: 7.8.0-SNAPSHOT, Build: oss/tar/757314695644ea9a1dc2fecd26d1a43856725e65/2020-07-08T18:58:23.631281Z, JVM: 14.0.1
+Version: 7.8.1-SNAPSHOT, Build: oss/tar/b5ca9c58fb664ca8bf9e4057fc229b3396bf3a89/2020-08-10T04:31:58.292938Z, JVM: 14.0.1
 ```
 
 ### 10) Start Elasticsearch Server
@@ -167,15 +164,15 @@ Use `curl -X GET http://localhost:9200/` when running Elasticsearch. The output 
 
 ```json
 {
-  "name" : "<HostName>",
+  "name" : "localhost",
   "cluster_name" : "elasticsearch",
-  "cluster_uuid" : "ebSD3w5bR5Kj6pNeUWX8cg",
+  "cluster_uuid" : "_na_",
   "version" : {
-    "number" : "7.8.0-SNAPSHOT",
+    "number" : "7.8.1-SNAPSHOT",
     "build_flavor" : "oss",
     "build_type" : "tar",
-    "build_hash" : "757314695644ea9a1dc2fecd26d1a43856725e65",
-    "build_date" : "2020-07-08T18:58:23.631281Z",
+    "build_hash" : "b5ca9c58fb664ca8bf9e4057fc229b3396bf3a89",
+    "build_date" : "2020-08-10T04:31:58.292938Z",
     "build_snapshot" : true,
     "lucene_version" : "8.5.1",
     "minimum_wire_compatibility_version" : "6.8.0",
@@ -211,7 +208,7 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
   sudo zypper install -y python3 python3-pip
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu 18.04
 
   ```bash  
   sudo apt-get update
@@ -234,7 +231,7 @@ _**Note:**_
   ```
 _**Note:**_
 
-* _In case an error related to ASCII encoding is thrown by Click, ensure your locale is correctly set. For more details, refer [this](https://www.elastic.co/guide/en/elasticsearch/client/curator/current/faq_unicode.html) ._
+* _In case an error related to ASCII encoding is thrown by Click, ensure your locale is correctly set. For more details, refer [this](https://www.elastic.co/guide/en/elasticsearch/client/curator/current/faq_unicode.html)._
 
 ## References:
 
