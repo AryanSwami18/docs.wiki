@@ -52,7 +52,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo -E pip3 install grpcio
   ```  
    
-  * Build Bazel -- Instructions for building Bazel can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel).
+  * Build Bazel v2.2.0 -- Instructions for building Bazel can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel/526e85bbad33be8f7661889f65af9791bf25e0c1).
 
 #### 1.3)  Build TensorFlow
 
