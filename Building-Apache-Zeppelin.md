@@ -11,7 +11,7 @@
  export SOURCE_ROOT=/<source_root>/
 ```
 	
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 
   * With Open JDK:
     ```
@@ -24,7 +24,7 @@
 	```
 	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9)  from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).	
 
-* Ubuntu (16.04, 18.04, 19.10)
+* Ubuntu (18.04, 20.04)
 
   * With Open JDK
     ```
