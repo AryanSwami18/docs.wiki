@@ -1,6 +1,6 @@
 # **Building Apigility**
 
-Apigility is now Laminas API Tools. For more details visit [here.](https://api-tools.getlaminas.org/)
+These build instructions are not maintained temporarily since project is moved to [laminas-api-tools/api-tools](https://github.com/laminas-api-tools/api-tools). For more details visit [here.](https://api-tools.getlaminas.org/)
 
 The instructions provided below specify the steps to build Apigility v1.5.2 on Linux on IBM Z  for
 
