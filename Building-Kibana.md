@@ -1,9 +1,9 @@
 # Building Kibana
 
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.8.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.8.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* Ubuntu (16.04, 18.04)
+* Ubuntu (18.04)
 
 _**General Notes:**_
 
@@ -19,7 +19,7 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.0/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.1/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh
@@ -63,7 +63,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl
   ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (18.04)
 
   ```bash
   sudo apt-get update
@@ -81,7 +81,7 @@ sudo tar xzvf node-v12.18.2-linux-s390x.tar.gz -C /usr/local/lib/nodejs
 sudo ln -s /usr/local/lib/nodejs/node-v12.18.2-linux-s390x/bin/* /usr/bin/
 ```
 
-* RHEL (7.8, 8.1, 8.2) and Ubuntu (16.04, 18.04)
+* RHEL (7.8, 8.1, 8.2) and Ubuntu (18.04)
 ```bash
 cd $SOURCE_ROOT
 sudo mkdir -p /usr/local/lib/nodejs
@@ -106,27 +106,27 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
   cd $SOURCE_ROOT
   git clone https://github.com/elastic/kibana.git
   cd kibana
-  git checkout v7.8.0
+  git checkout v7.8.1
   ```
 
 * Apply source code patch:
 
   ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.0/patch/kibana_patch.diff
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.1/patch/kibana_patch.diff
   git apply kibana_patch.diff
   ```
 
 * Apply `register_git_hook.diff` (Only for RHEL 7.x)
 
  ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.0/patch/register_git_hook.diff
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.1/patch/register_git_hook.diff
   git apply register_git_hook.diff
   ```
 
 * Apply nodejs Patch (Only for RHEL 7.6, 7.7)
 
  ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.0/patch/nodejs_patch.diff
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.1/patch/nodejs_patch.diff
   git apply nodejs_patch.diff
   ```
 
@@ -154,7 +154,7 @@ _**Note:**_ _Some test case failures can be ignored as they are seen on x86 also
 ```bash
 cd $SOURCE_ROOT/kibana
 sudo mkdir /usr/share/kibana/
-sudo tar -xzf target/kibana-oss-7.8.0-SNAPSHOT-linux-x86_64.tar.gz -C /usr/share/kibana --strip-components 1
+sudo tar -xzf target/kibana-oss-7.8.1-SNAPSHOT-linux-x86_64.tar.gz -C /usr/share/kibana --strip-components 1
 sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
 
 sudo groupadd [username]
