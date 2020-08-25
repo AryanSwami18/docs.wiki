@@ -4,15 +4,14 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 *   RHEL (8.1, 8.2) has `1.8.23`
 *   SLES 12 SP5 has `1.6.15`
-*   SLES 15 SP1 has `2.0.14`
-*   Ubuntu 16.04 has `1.6.3`
+*   SLES (15 SP1, 15 SP2) has `2.0.14`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 20.04 has `2.0.13`
 
 The instructions provided below specify the steps to build HAProxy version 2.2.0 on Linux on IBM Z for following distributions:
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP5, 15 SP1)
-*   Ubuntu (16.04, 18.04, 20.04)
+*   SLES (12 SP5, 15 SP1, 15 SP2)
+*   Ubuntu (18.04, 20.04)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -45,12 +44,12 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y wget xz tar make gcc unzip curl
     ```
 
-*   SLES (12 SP5, 15 SP1)
+*   SLES (12 SP5, 15 SP1, 15 SP2)
     ```bash
     sudo zypper install -y curl unzip awk gcc gzip make tar wget
     ```
 
-*   Ubuntu (16.04, 18.04, 20.04)
+*   Ubuntu (18.04, 20.04)
     ```bash
     sudo apt-get update
     sudo apt-get install gcc gzip make tar wget
