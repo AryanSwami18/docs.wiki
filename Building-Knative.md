@@ -1,177 +1,149 @@
 # Building Knative
 
-The DRAFT instructions provided below specify the steps to build [Knative](https://knative.dev/) version 0.10.0 on Linux on IBM Z for following distributions:
-* RHEL (7.5, 7.6, 7.7, 8.0)
-* SLES (12 SP4, 15 SP1)
-* Ubuntu (16.04, 18.04, 19.10)
+The DRAFT instructions provided below specify the steps to build [Knative](https://knative.dev/) version 0.16.0 on Linux on IBM Z for following distributions:
+* RHEL (8.1, 8.2)
+* SLES (15 SP1)
+* Ubuntu (18.04, 20.04)
 
 ### _General Notes:_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ### Prerequisites:
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.5, 7.6, 7.7) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/). When using static binaries for Docker, ensure to run docker as a service.
-* Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
-* Istio integrated with Kubernetes -- Instructions can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes)
+*    Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/install/).
+
+*    Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
+
+*    Istio integrated with Kubernetes -- Instructions can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-with-Kubernetes)
 
 ### Step 1: Build using script
 
-If you want to build Knative using manual steps, go to Step 2.
+If you want to build Knative using manual steps, go to Step 2. Note that the build script will only work for a single node cluster because it uses the local docker registry.
 
 Use the following commands to build Knative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Knative). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Knative/0.10.0/build_knative.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Knative/0.16.0/build_knative.sh
 # Build Knative
-bash build_knative.sh   [Provide -t option for executing build with tests]
+bash build_knative.sh # provide -t option to execute build with tests
 ```
 
-In case of error, check `logs` for more details or go to Step 2 to follow manual build steps. 
+In case of error, check `logs` for more details or go to Step 2 to follow manual build steps.
 
 ### Step 2: Install the dependencies
 
 Following the build instructions to build Istio and integrate with Kubernetes gets all necessary dependency packages installed.
 
 - Check all Istio and Kubernetes pods are up (pods in 'istio-system' and 'kube-system' should be in Running state):
-     ```shell
-     sudo kubectl get pods --all-namespaces
+     ```bash
+     kubectl get pods --all-namespaces
      ```
 
-- Create a local registry to push images to:
-     ```shell
-     sudo docker pull sinenomine/registry-s390x
-     sudo docker tag sinenomine/registry-s390x:latest s390x/registry:2
-     sudo docker run -it -d -p 5000:5000 s390x/registry:2
-     export KO_DOCKER_REPO="localhost:5000/v0.7.0"
+- Install Go (these instructions were validated with version 1.14.7 but use the latest if you can):
+     ```bash
+     cd </source_root>/
+     wget https://dl.google.com/go/go1.14.7.linux-s390x.tar.gz
+     tar -xf go1.14.7.linux-s390x.tar.gz --one-top-level=go1.14.7 --strip-components 1
+     export PATH="$(pwd)"/go1.14.7/bin:"${PATH}"
      ```
 
-- Install go (go version 1.12.5 is required for knative-build, please uninstall any other version of go):
-     ```shell
-     wget https://dl.google.com/go/go1.12.5.linux-s390x.tar.gz
-     sudo tar -C /usr/local -xzf go1.12.5.linux-s390x.tar.gz
-     export GOROOT=/usr/local/go
-     export GOPATH=/<source_root>/
-     export PATH=/usr/local/go/bin:$PATH
+- Set up the Go development environment:
+     ```bash
+     cd /<source_root>/
+     mkdir gopath
+     export GOPATH="$(pwd)"/gopath
+     export PATH="${GOPATH}/bin:${PATH}"
+     export GOARCH=s390x # override the architecture when ko builds images
+     unset GOROOT        # avoid interference with other installations of go
      ```
 
-- Install go dependencies:
-     ```shell
-     cd $GOPATH
-     go get -u github.com/golang/dep/cmd/dep
+- Install ko and make it use the local docker registry:
+     ```bash
      go get -u github.com/google/ko/cmd/ko
-     export PATH=$PATH:$GOPATH/bin
+     export KO_DOCKER_REPO=ko.local
      ```
+
+     Warning: the local container registry is suitable for running Knative on a single machine. If you would like to use a multi-node cluster then you will need to provide a network accessible container registry service. See [here](https://github.com/knative/serving/blob/release-0.16/DEVELOPMENT.md#create-a-cluster-and-a-repo) for more information about how to set up a third party container registry. The `KO_DOCKER_REPO` should point to this repository rather than `ko.local`.
 
 ## Build Knative
 
-### Step 3: Build knative-build
-
-
-- The knative-build provides the docker images which can be used as base image to build knative-serving and knative-eventing.
-
-
-     ```shell
-     mkdir ${GOPATH}/src/knative.dev
-     cd ${GOPATH}/src/knative.dev
-     git clone https://github.com/knative/build.git
-     cd build/
-     git checkout v0.7.0
-     sudo -E env PATH=$PATH ./hack/release.sh --skip-tests --nopublish --notag-release
-     sudo docker tag ko.local/github.com/knative/build/build-base:latest localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
-     sudo docker push localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
-     ```
-
-
-### Step 4: Build knative-serving
-- Update go version(knative-serving requires go version 1.13):
-    ```shell
-    cd ${GOPATH}
-    sudo rm -rf /usr/local/go
-    wget https://dl.google.com/go/go1.13.linux-s390x.tar.gz
-    sudo tar -C /usr/local -xzf go1.13.linux-s390x.tar.gz
-    ```
- 
+### Step 3: Build knative-net-istio
 - Download the code:
-     ```shell
-     cd ${GOPATH}/src/knative.dev/
-     git clone https://github.com/knative/serving.git
-     cd serving/
-     git checkout v0.10.0
+     ```bash
+     mkdir -p "${GOPATH}/src/knative.dev/net-istio"
+     cd "${GOPATH}/src/knative.dev/net-istio"
+     git clone --branch v0.16.0 https://github.com/knative/net-istio.git .
      ```
 
-- Edit .ko.yaml:
-     ```diff
-     diff --git a/.ko.yaml b/.ko.yaml
-     index 5e5fb741..3ec72768 100644
-     --- a/.ko.yaml
-     +++ b/.ko.yaml
-     @@ -1,4 +1,2 @@
-     # Use :nonroot base image for all containers
-     -defaultBaseImage: gcr.io/distroless/static:nonroot
-     -baseImageOverrides:
-     -  knative.dev/serving/vendor/github.com/tsenart/vegeta: ubuntu:latest
-     +defaultBaseImage: localhost:5000/v0.7.0/ko.local/github.com/knative/build/build-base:latest
-
+- Execute unit tests (optional):
+     ```bash
+     cd "${GOPATH}/src/knative.dev/net-istio"
+     go test ./...
      ```
 
-- Generate yaml, publish docker images and deploy knative-serving pods:
-     ```shell
-     sudo -E env PATH=$PATH ./hack/release.sh --skip-tests --nopublish --notag-release
-     sudo -E env PATH=$PATH KO_DOCKER_REPO=$KO_DOCKER_REPO ko publish ./cmd/activator ./cmd/autoscaler ./cmd/autoscaler-hpa ./cmd/controller ./cmd/default-domain ./cmd/networking/certmanager/ ./cmd/queue ./cmd/webhook
-     sudo kubectl apply -f serving.yaml -n knative-serving
+- Build net-istio release:
+     ```bash
+     sudo -E env PATH="${PATH}" ./hack/release.sh --skip-tests --nopublish --notag-release
      ```
 
-- Check all knative-serving pods are up:
-     ```shell
-     sudo kubectl -n knative-serving get pods
+### Step 4: Build and deploy knative-serving
+- Download the code:
+     ```bash
+     mkdir -p "${GOPATH}/src/knative.dev/serving"
+     cd "${GOPATH}/src/knative.dev/serving"
+     git clone --branch v0.16.0 https://github.com/knative/serving.git .
      ```
 
-- Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from these files.
-
-
-- Execute unit tests (Optional):
-     ```shell
-     sudo -E env PATH=$PATH ./test/presubmit-tests.sh --unit-tests
+- Execute unit tests (optional):
+     ```bash
+     cd "${GOPATH}/src/knative.dev/serving"
+     go test ./...
      ```
-	 **Note:** A test case failure is observered for TestAutoscalerPanicModeExponentialTrackAndStablize for s390x.
 
-- Execute scenario test:
+- Build serving release and deploy:
+     ```bash
+     sudo -E env PATH="${PATH}" ./hack/release.sh --skip-tests --nopublish --notag-release
+     kubectl apply -f serving-crds.yaml
+     kubectl apply -f serving-core.yaml
+     kubectl apply -f ../net-istio/release.yaml
+     ```
 
-     [helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/serving/samples/hello-world/helloworld-go)
+- Check all knative-serving pods are running:
+     ```bash
+     kubectl -n knative-serving get pods
+     ```
 
+### Step 5: Build and deploy knative-eventing
+- Download the code:
+     ```bash
+     mkdir -p "${GOPATH}/src/knative.dev/eventing"
+     cd "${GOPATH}/src/knative.dev/eventing"
+     git clone --branch v0.16.0 https://github.com/knative/eventing.git .
+     ```
 
+- Execute unit tests (optional):
+     ```bash
+     sudo chown -R "$(id -un):$(id -gn)" ~/.config # avoid EPERM crash in tests
+     cd "${GOPATH}/src/knative.dev/eventing"
+     go test ./...
+     ```
 
-### Step 5: Build knative-eventing
-- download the code, build and deploy:
-     ```shell
-     cd ${GOPATH}/src/knative.dev/
-     git clone https://github.com/knative/eventing.git
-     cd eventing/
-     git checkout v0.10.0
-     cp ../serving/.ko.yaml .
-     sudo -E env PATH=$PATH ./hack/release.sh --skip-tests --nopublish --notag-release
-     sudo kubectl apply -f eventing.yaml -n knative-eventing
+- Build eventing release and deploy:
+     ```bash
+     sudo -E env PATH="${PATH}" ./hack/release.sh --skip-tests --nopublish --notag-release
+     kubectl apply -f eventing-crds.yaml
+     kubectl apply -f eventing-core.yaml
+     kubectl apply -f in-memory-channel.yaml
+     kubectl apply -f mt-channel-broker.yaml
      ```
 
 - Check all knative-eventing pods are up:
-     ```shell
-     sudo kubectl -n knative-eventing get pods
+     ```bash
+     kubectl -n knative-eventing get pods
      ```
-
-- Edit `vendor/knative.dev/test-infra/scripts/e2e-tests.sh` and `vendor/knative.dev/test-infra/scripts/presubmit-tests.sh` and remove **'-race'** keyword occurrences from the files.
-
-
-- Execute unit tests (Optional):
-     ```shell
-     sudo -E env PATH=$PATH ./test/presubmit-tests.sh --unit-tests
-     ```
-
-- Execute scenario test:
-
-     [helloworld-go](https://github.com/knative/docs/tree/v0.10.x/docs/eventing/samples/helloworld/helloworld-go)
-
-
 
 ## Reference
+* [Getting Started with Knative Serving](https://knative.dev/v0.16-docs/serving/getting-started-knative-app/)
+* [Getting Started with Knative Eventing](https://knative.dev/v0.16-docs/eventing/getting-started/)
 * [https://knative.dev](https://knative.dev)
 * [https://www.ibm.com/cloud/learn/knative](https://www.ibm.com/cloud/learn/knative)
