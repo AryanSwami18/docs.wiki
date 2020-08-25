@@ -5,7 +5,6 @@ Below versions of Apache Tomcat are available in respective distributions at the
 *    RHEL (7.6, 7.7, 7.8) have `7.0.76`
 *    SLES 12 SP5 has `9.0.35-3.39.1`
 *    SLES 15 SP1 has `9.0.35-4.35.1`
-*    Ubuntu 16.04 has `8.0.32-1ubuntu1.11`
 *    Ubuntu 18.04 has `9.0.16-3ubuntu0.18.04.1`
 *    Ubuntu 20.04 has `9.0.31-1`
 
@@ -49,7 +48,7 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 
         * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
 
-*   SLES (12 SP5, 15 SP1)
+*   SLES (12 SP5, 15 SP1, 15 SP2)
     
     * With IBM SDK:
         ```shell
@@ -65,7 +64,7 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 
         * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
     
-*   Ubuntu (16.04, 18.04, 20.04)
+*   Ubuntu (18.04, 20.04)
 
     *   With IBM SDK:
  
