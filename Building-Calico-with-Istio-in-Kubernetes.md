@@ -2,7 +2,7 @@
 
 Calico integrates with Istio to enable networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Istio in Kubernetes on Linux on IBM Z for following distribution:
 
-* RHEL (7.6, 7.7)
+* RHEL (7.6, 7.7, 8.1, 8.2)
 * SLES 15 SP1
 * Ubuntu (18.04, 20.04)
 
