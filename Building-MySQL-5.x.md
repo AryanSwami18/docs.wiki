@@ -2,11 +2,11 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	Ubuntu (16.04, 18.04) has `5.7.30`
+*	Ubuntu (18.04) has `5.7.31`
 
-The instructions provided below specify the steps to build MySQL version 5.7.30 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MySQL version 5.7.31 on Linux on IBM Z for the following distributions:
 *	RHEL (7.6, 7.7, 7.8)
-*	SLES (12 SP4, 12 SP5)
+*	SLES (12 SP5)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,7 +21,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.30/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.31/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y bison cmake gcc gcc-c++ git hostname make ncurses-devel openssl openssl-devel
     ```
 
-*   SLES (12 SP4, 12 SP5)
+*   SLES (12 SP5)
     ```shell
     sudo zypper install -y bison cmake gawk gcc gcc-c++ git libopenssl-devel make ncurses-devel
     ```
@@ -52,7 +52,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-5.7.30
+git checkout mysql-5.7.31
 mkdir build
 cd build
 ```
@@ -80,7 +80,7 @@ The testing should take only a few seconds.
 make test
 ```
 
-### Step 4: Postinstallation Setup (Optional)
+### Step 4: Post installation Setup (Optional)
 
 Refer to this [guide](https://dev.mysql.com/doc/refman/5.7/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 
