@@ -5,16 +5,15 @@ Below versions of Doxygen are available in respective distributions at the time 
 * RHEL (7.6, 7.7, 7.8) has `1.8.5`
 * RHEL (8.1, 8.2) has `1.8.14`
 * SLES 12 SP5 has `1.8.6`
-* SLES 15 SP1 has `1.8.14`
-* Ubuntu 16.04 has `1.8.11`
+* SLES (15 SP1, 15 SP2) has `1.8.14`
 * Ubuntu 18.04 has `1.8.13`
 * Ubuntu 20.04 has `1.8.17`
 
 The instructions provided below specify the steps to build Doxygen version 1.8.18 on Linux on IBM Z for
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 
@@ -46,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
 	export PATH=$PATH:/usr/local/bin
     ```
 
-  * RHEL (8.1, 8.2)
+  * RHEL (8.1,8.2)
     ```sh
 	sudo yum install -y git flex bison gcc gcc-c++ texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan python3-qt5-devel.s390x doxygen-latex.s390x ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python3-argh.noarch cmake unzip diffutils
     ```
@@ -62,13 +61,12 @@ export SOURCE_ROOT=/<source_root>/
     ```sh
     sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3
     ```
-
-  * Ubuntu 16.04
+  
+  * SLES 15 SP2
     ```sh
-    sudo apt-get update
-    sudo apt-get install -y git cmake python flex bison qt-sdk texlive libc6 libclang1-3.* libgcc1 libstdc++6 doxygen-doc doxygen-gui doxygen-latex graphviz libxml2-utils
+    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python3-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3
     ```
-
+    
   * Ubuntu 18.04
     ```sh
     sudo apt-get update
@@ -182,7 +180,7 @@ export SOURCE_ROOT=/<source_root>/
   make tests
   ```  
 **Note:** 
-* _For SLES 15 SP1, set LANG="en_US.utf-8"._
+* _For SLES (15 SP1, 15 SP2) set LANG="en_US.utf-8"._
 
 ### References:
 https://github.com/doxygen/doxygen
