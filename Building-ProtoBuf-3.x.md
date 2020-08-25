@@ -6,13 +6,14 @@ Below versions of [Protobuf](https://developers.google.com/protocol-buffers/) ar
 *   RHEL (8.1, 8.2) has `3.5.0`
 *   SLES 12 SP5 has `2.6.1`
 *   SLES 15 SP1 has `3.11.4`
+*   SLES 15 SP2 has `3.12.3`
 *   Ubuntu 18.04 has `3.0.0`
 *   Ubuntu 20.04 has `3.6.1`
 
 The instructions provided below specify the steps to build Google Protobuf v3.12.4 on Linux on IBM Z for
 
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP5, 15 SP1)
+*   SLES (12 SP5, 15 SP1, 15 SP2)
 *   Ubuntu (18.04, 20.04)
 
 _**General notes:**_
@@ -49,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y autoconf automake bzip2 diffutils gcc-c++ git gzip libtool make tar wget zlib-devel
     ```
 
-*   SLES (12 SP5, 15 SP1)
+*   SLES (12 SP5, 15 SP1, 15 SP2)
     ```shell
     sudo zypper install -y autoconf automake bzip2 gawk gcc-c++ git gzip libtool make tar wget zlib-devel
     ```
@@ -69,7 +70,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y autoconf automake bzip2 g++ git gzip libtool make tar wget zlib1g-dev
     ```
 
-*   GCC 4.9.4 (Only for RHEL 8.x, SLES 15 SP1 and Ubuntu 20.04)
+*   GCC 4.9.4 (Only for RHEL 8.x, SLES 15 SP1, SLES 15 SP2 and Ubuntu 20.04)
     ```bash
     cd $SOURCE_ROOT
     wget http://ftp.gnu.org/gnu/gcc/gcc-4.9.4/gcc-4.9.4.tar.gz
