@@ -2,7 +2,8 @@
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.1, 8.2) have `6.3.6`
+* RHEL 8.1 have `6.2.2`
+* RHEL 8.2 have `6.3.6`
 
 The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.0.5 on Linux on IBM Z for following distributions:
 
