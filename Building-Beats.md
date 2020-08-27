@@ -47,7 +47,7 @@ export SOURCE_ROOT=/<source_root>/
 * SLES 12 SP5
 
   ```bash
-  sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libopenssl-devel libffi48-devel acl patch libsystemd0 systemd-devel==228-157.9.1 libjpeg62-devel
+  sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libopenssl-devel libffi48-devel acl patch libsystemd0 systemd-devel libjpeg62-devel
   ```
 
 * Ubuntu 18.04
