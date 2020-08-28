@@ -3,8 +3,8 @@
 The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 6.2 on Linux on IBM Z for following distributions:
 
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP5, 15 SP1)  
-*   Ubuntu (16.04, 18.04, 20.04)
+*   SLES (12 SP5, 15 SP1, 15 SP2)  
+*   Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -44,13 +44,13 @@ bash build_alfresco.sh
     ```
   * RHEL (8.1, 8.2)
 	  ```bash		
-  	sudo yum install -y ant git gcc make sudo wget curl maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x unzip
+  	sudo yum install -y ant git gcc make sudo wget curl texinfo maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x unzip
   	```
-  * SLES (12 SP5, 15 SP1)
+  * SLES (12 SP5, 15 SP1, 15 SP2)
   	```bash		
-	  sudo zypper install -y ant git gcc make sudo wget curl java-1_8_0-openjdk-devel unzip
+	  sudo zypper install -y ant awk texinfo git gcc make sudo wget curl java-1_8_0-openjdk-devel unzip
 	  ```  
-  * Ubuntu (16.04, 18.04, 20.04)
+  * Ubuntu (18.04, 20.04)
     ```bash		
     sudo apt-get update
     sudo apt-get install -y ant git gcc make sudo wget curl maven openjdk-8-jdk unzip
