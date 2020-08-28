@@ -2,6 +2,7 @@
 
 Below versions of htop are available in respective distributions at the time of the creation of these build instructions:
 
+*    SLES 12 SP5 has `2.0.2-9.1`
 *    Ubuntu 18.04 has `2.1.0`
 *    Ubuntu 20.04 has `2.2.0`
 
