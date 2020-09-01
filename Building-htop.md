@@ -36,37 +36,38 @@ If the build completes successfully, go to STEP 7. In case of error, check logs 
 * RHEL (7.6, 7.7, 7.8)
     
   ```sh
-   sudo yum install ncurses ncurses-devel gcc make wget tar python
+   sudo yum install ncurses ncurses-devel gcc make wget tar python automake
   ```
   
 * RHEL (8.1, 8.2)
     
   ```sh
-   sudo yum install ncurses ncurses-devel gcc make wget tar python2
+   sudo yum install ncurses ncurses-devel gcc make wget tar python2 automake
    sudo ln -s /usr/bin/python2 /usr/bin/python
   ```
 
 * SLES (12 SP5, 15 SP1, 15 SP2)
     
   ```sh
-   sudo zypper install ncurses ncurses-devel gcc make wget tar python awk
+   sudo zypper install ncurses ncurses-devel gcc make wget tar python awk automake
   ```
 
 * Ubuntu (18.04)
     
   ```sh
-   sudo apt-get install gcc make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev python
+   sudo apt-get install gcc make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev python automake
   ```
 
 ### 3. Download and unpack the htop 2.2.0 source code
 ```
     cd /<source_root>/
-    wget http://hisham.hm/htop/releases/2.2.0/htop-2.2.0.tar.gz
-    tar xvzf htop-2.2.0.tar.gz
+    wget https://github.com/hishamhm/htop/archive/2.2.0.tar.gz
+    tar xvzf 2.2.0.tar.gz
 ```
 ### 4. Configure and build htop-2.2.0
 ```
     cd /<source_root>/htop-2.2.0
+    bash autogen.sh
     ./configure
     make
 ```
