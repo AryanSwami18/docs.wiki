@@ -3,13 +3,13 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.6, 7.7, 7.8) has `1.8.5`
-* RHEL (8.1, 8.2) has `1.8.14`
+* RHEL (8.1,8.2) has `1.8.14`
 * SLES 12 SP5 has `1.8.6`
 * SLES (15 SP1, 15 SP2) has `1.8.14`
 * Ubuntu 18.04 has `1.8.13`
 * Ubuntu 20.04 has `1.8.17`
 
-The instructions provided below specify the steps to build Doxygen version 1.8.18 on Linux on IBM Z for
+The instructions provided below specify the steps to build Doxygen version 1.8.20 on Linux on IBM Z for
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP5, 15 SP1, 15 SP2)
@@ -142,7 +142,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   git clone git://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_8_18
+  git checkout Release_1_8_20
   ```
 
 #### 1.5) Create a build directory
@@ -167,10 +167,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * For RHEL and and SLES only
   ```sh
-  wget  http://doxygen.nl/files/doxygen_manual-1.8.18.pdf.zip
-  unzip  doxygen_manual-1.8.18.pdf.zip
+  wget  http://doxygen.nl/files/doxygen_manual-1.8.20.pdf.zip
+  unzip  doxygen_manual-1.8.20.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.8.18.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.8.20.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
