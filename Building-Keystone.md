@@ -77,8 +77,8 @@ _**General notes:**_
 
   ```bash
   sudo pip3 install --upgrade setuptools
-  sudo pip3 install --ignore-installed ipaddress
-  sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient wheel
+  sudo pip3 install --ignore-installed ipaddress wheel
+  sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient 
   ```
 
 * SLES (12 SP4 , 12 SP5)
