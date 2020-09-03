@@ -25,23 +25,24 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
 
 In case of any errors, check `logs` for more details or go to STEP 1.2 to follow the manual build steps.  
 
-
 #### 1.2) Install dependencies
 
  ```shell  
  export SOURCE_ROOT=/<source_root>/
- ```  
-
-  * Ubuntu 18.04
- ```shell
-  sudo apt-get update  
-  sudo apt-get install -y wget curl openjdk-11-jdk unzip patch build-essential zip python3 git libapr1
+ sudo apt-get update  
+ sudo apt-get install -y wget curl openjdk-11-jdk unzip patch build-essential zip python3 git libapr1-dev
  ```
 
   * If applicable, link `/usr/bin/python` to `/usr/bin/python3`
  ```shell  
    sudo ln -sf /usr/bin/python3 /usr/bin/python   
  ```  
+ 
+  * Set JAVA_HOME:
+ ```
+   export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
+   export PATH=$JAVA_HOME/bin:$PATH
+ ```
 
 #### 1.3) Build 
 
@@ -55,30 +56,74 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   ```  
 
 * Bootstrap Bazel:
-
   ```shell  
   env EXTRA_BAZEL_ARGS="--host_javabase=@local_jdk//:jdk" bash ./compile.sh
   export PATH=$PATH:$SOURCE_ROOT/bazel/output/
   ```  
 
-* Check the version of Bazel, it should be something like the following:
+* Bazel version:
    ```shell
    bazel --version
    bazel 3.4.1- (@non-git)
    ```
 
-* Install Bazel:
+**_Note_**: _While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space`, apply the patch and rebuild Bazel as mentioned below._
+   ```bash
+   curl -o compile.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/3.4.1/patch/compile.patch
+   patch --ignore-whitespace $SOURCE_ROOT/bazel/scripts/bootstrap/compile.sh < compile.patch
+   cd $SOURCE_ROOT/bazel/
+   env EXTRA_BAZEL_ARGS="--host_javabase=@local_jdk//:jdk" bash ./compile.sh
+   export PATH=$PATH:$SOURCE_ROOT/bazel/output/
+   ```
 
-   * Build a distribution archive:
+#### 1.4) Install Bazel
+
+   * Checkout the source folder:
    ```shell
    cd $SOURCE_ROOT
    mkdir bazel-fork && cd bazel-fork
    git clone https://github.com/linux-on-ibm-z/bazel.git
    cd bazel
    git checkout v3.4.1-s390x
-   bazel build --host_javabase=@local_jdk//:jdk //:bazel-distfile
    ```
 
+   **_Note_**: _Netty and netty-tcnative jar are needed to fix test case failures related to remote execution. If remote execution functionality is not required then directly go to `Build Bazel Distribution archive` section._
+   
+   * Build netty-tcnative 2.0.24:
+   ```shell
+   cd $SOURCE_ROOT
+   sudo apt-get install -y ninja-build cmake perl golang libssl-dev autoconf automake libtool make tar maven
+   git clone https://github.com/netty/netty-tcnative.git
+   cd netty-tcnative
+   git checkout netty-tcnative-parent-2.0.24.Final
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/3.4.1/patch/netty-tcnative.patch | git apply
+   mvn install
+   ```
+
+   * Build netty 4.1.34:
+   ```shell
+   cd $SOURCE_ROOT
+   git clone https://github.com/netty/netty.git
+   cd netty
+   git checkout netty-4.1.34.Final
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/3.4.1/patch/netty.patch | git apply
+   ./mvnw clean install -DskipTests
+   ```
+
+   * Copy the netty and netty-tcnative jar into the respective bazel directory and apply the patch to use them:
+   ```bash
+   cp $SOURCE_ROOT/netty-tcnative/boringssl-static/target/netty-tcnative-boringssl-static-2.0.24.Final-linux-s390_64.jar $SOURCE_ROOT/bazel-fork/bazel/third_party/netty_tcnative/netty-tcnative-boringssl-static-2.0.24.Final.jar
+   cp $SOURCE_ROOT/netty/all/target/netty-all-4.1.34.Final.jar $SOURCE_ROOT/bazel-fork/bazel/third_party/netty/
+
+   cd $SOURCE_ROOT/bazel-fork/bazel
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/3.4.1/patch/bazel-netty.patch | git apply
+   ```
+
+   * Build Bazel distribution archive:
+   ```
+   bazel build --host_javabase=@local_jdk//:jdk //:bazel-distfile
+   ```
+   
    * Compile the bazel binary:
    ```
    cd $SOURCE_ROOT
@@ -88,7 +133,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
    export PATH=$SOURCE_ROOT/bazel-s390x/output:$PATH
    ```
 
-   * The bazel location should be something like the following:
+   * The bazel location:
    ```
    which bazel
    $SOURCE_ROOT/bazel-s390x/output/bazel
@@ -112,7 +157,6 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
    bazel test --flaky_test_attempts=3 --build_tests_only --local_test_jobs=12 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures --keep_going --jobs=32 --host_javabase=@local_jdk//:jdk -- //src/test/cpp/util:md5_test
    ```  
    
- 
   _**Note:**_       
   _1. Following tests are failing on s390x and x86:_     
      `//src/test/shell/bazel/android:aapt_integration_test`  
@@ -153,7 +197,6 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
      `//src/test/java/com/google/devtools/build/lib/blackbox/tests:NinjaBlackBoxTest`                   
      `//src/test/shell/integration:client_test`  
      `//src/test/shell/bazel:bazel_proto_library_test`  
-
 
 ## References:
    http://bazel.io/        
