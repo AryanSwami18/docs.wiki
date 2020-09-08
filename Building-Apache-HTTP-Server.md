@@ -9,9 +9,9 @@ Below versions of Apache HTTP Server are available in respective distributions a
  *   Ubuntu 18.04 has `2.4.29`
 *    Ubuntu 20.04 has `2.4.41`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.43 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.46 on Linux on IBM Z for following distributions:
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)  
-*	SLES (12 SP5, 15 SP1)  
+*	SLES (12 SP5, 15 SP1, 15 SP2)  
 *	Ubuntu (18.04, 20.04)  
 
 _**General Notes:**_
@@ -25,7 +25,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.43/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.46/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -49,24 +49,23 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install -y git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel libexpat-devel which wget tar
   ```
   
-* SLES 15 SP1
+* SLES (15 SP1, 15 SP2)
   ```sh
   sudo zypper install -y git openssl libopenssl-devel python gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar
   ```
-
+  
 * Ubuntu (18.04, 20.04)
   ```sh
   sudo apt-get update
   sudo apt-get install -y git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar 
   ```
-
 #### 2.2) Extract Apache HTTP source code (and supporting packages)
 ```sh
 export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.43
+git checkout 2.4.46
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone git://github.com/apache/apr.git
@@ -100,7 +99,7 @@ _**Note:** All the following commands may require `sudo` depending on the `<buil
 To update configuration you may modify `<build-location>/conf/httpd.conf` file.
 
 #### 3.2) Verify the configuration and start the server
-Create `daemon` user for SLES 15 SP1 only
+Create `daemon` user for SLES 15 SP1 and SP2 only
 ```sh
 sudo groupadd daemon
 sudo useradd -G daemon daemon
