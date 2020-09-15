@@ -1,9 +1,9 @@
 # Building Statsd
 
-The instructions provided below specify the steps to build Statsd version 0.8.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Statsd version 0.9.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -17,7 +17,7 @@ If you want to build Statsd using manual steps, go to STEP 2.
 Use the following commands to build Statsd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Statsd). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.8.6/build_statsd.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.9.0/build_statsd.sh
 
 # Build Statsd
 bash build_statsd.sh    [Provide -t option for executing build with tests]
@@ -25,7 +25,7 @@ bash build_statsd.sh    [Provide -t option for executing build with tests]
 
 If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-#### Step 2: Install the Dependencies
+#### Step 2: Install dependencies
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
@@ -41,7 +41,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python2 nmap procps
   ```
   
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04)
   ```bash
    sudo apt-get update
    sudo apt-get install -y git wget tar unzip hostname python g++ make
@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   ```bash
   sudo yum install -y wget tar make flex gcc gcc-c++ binutils-devel bzip2
   cd $SOURCE_ROOT
-  wget https://ftpmirror.gnu.org/gcc/gcc-5.4.0/gcc-5.4.0.tar.gz
+  wget https://ftp.gnu.org/gnu/gcc/gcc-5.4.0/gcc-5.4.0.tar.gz
   tar -xf gcc-5.4.0.tar.gz && cd gcc-5.4.0/
   ./contrib/download_prerequisites && cd ..
   mkdir gccbuild && cd gccbuild
@@ -65,10 +65,10 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 * Install Nodejs  
   ```bash
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v10.15.3/node-v10.15.3-linux-s390x.tar.xz
-  chmod ugo+r node-v10.15.3-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v10.15.3-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v10.15.3-linux-s390x/bin
+  wget https://nodejs.org/dist/v12.18.3/node-v12.18.3-linux-s390x.tar.xz
+  chmod ugo+r node-v12.18.3-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-v12.18.3-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-v12.18.3-linux-s390x/bin
   node -v
   ```
   
@@ -79,7 +79,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone https://github.com/etsy/statsd.git
   cd statsd
-  git checkout v0.8.6
+  git checkout v0.9.0
   ```
 
 * Install required npm dependencies
