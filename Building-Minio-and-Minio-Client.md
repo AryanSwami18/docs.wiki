@@ -37,15 +37,14 @@ _**General Notes:**_
 
 * Install Go
 
-  Follow the [Go build instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
+        export SOURCE_ROOT=/<source_root>/
+        export GOPATH=$SOURCE_ROOT
+        export PATH=$PATH:$GOPATH/bin
+        export GO_INSTALL_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.14.4/build_go.sh"
+        cd $SOURCE_ROOT
+        wget -O build_go.sh $GO_INSTALL_URL
+        bash build_go.sh
 
-#### 1.2) Set environment variables   
-
-   ```shell
-      export SOURCE_ROOT=/<source_root>/
-      export GOPATH=$SOURCE_ROOT
-      export PATH=$PATH:$GOPATH/bin
-   ```
 ## Step 2: Download, build and configure Minio
 
 #### 2.1) Download Minio code
