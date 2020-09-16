@@ -12,7 +12,7 @@ The instructions provided below specify the steps to integrate Istio(v1.3.6) wit
 
 _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
 
-_**Note:**_ RHEL 8.x now uses nftables as the default packet filtering framework, and is also used by firewall. In case of RHEL 8.1 if iptables version is < 1.8.4, follow below steps to build and install it from source._
+_**Note:** RHEL 8.x now uses nftables as the default packet filtering framework, and is also used by firewall. In case of RHEL 8.1 if iptables version is < 1.8.4, follow below steps to build and install it from source._
   
   ### Install iptables:
 
@@ -24,8 +24,8 @@ _**Note:**_ RHEL 8.x now uses nftables as the default packet filtering framework
   sudo yum install kernel-devel autoconf automake libtool
   ./configure --prefix=/usr --sbindir=/sbin --disable-nftables --enable-libipq --with-xtlibdir=/lib/xtables
   make
-  make install
-  ln -sfv ../../sbin/xtables-multi /usr/bin/iptables-xml
+  sudo make install
+  sudo ln -sfv ../../sbin/xtables-multi /usr/bin/iptables-xml
   iptables -V
   ```
 
@@ -33,11 +33,11 @@ _**Note:**_ RHEL 8.x now uses nftables as the default packet filtering framework
   ```
   sudo yum install -y iptables-services 
   ```
-  _**Note:**_ `nftables` are enabled by default on RHEL 8.2. Follow below steps to disable nftables and enable iptables on RHEL 8.2._
+  _**Note:** `nftables` are enabled by default on RHEL 8.2. Follow below steps to disable nftables and enable iptables on RHEL 8.2._
 
   ```
-  systemctl disable nftables && systemctl stop nftables 
-  systemctl start iptables && systemctl enable iptables
+  sudo systemctl disable nftables && sudo systemctl stop nftables 
+  sudo systemctl start iptables && sudo systemctl enable iptables
   ```
 
 ### 1. Build Istio component Images
@@ -235,6 +235,19 @@ export PATH=$GOPATH/bin:$PATH
           "github.com/kiali/kiali/config"
   ```
 
+  * Edit `glide.yaml` with below contents:
+
+  ```diff
+   - package: k8s.io/apimachinery
+     version: kubernetes-1.11.1
+   - package: github.com/golang/protobuf
+  -  version: v1.2.0
+  +  version: v1.4.0
+   - package: github.com/gogo/protobuf
+     version: c0656edd0d9eab7c66d1eb0c568f9039345796f7 # From vendor/k8s.io/api/Godeps/Godeps.json
+   - package: github.com/prometheus/client_golang
+
+  ```
 
   * Build kiali
   
@@ -402,6 +415,45 @@ export PATH=$GOPATH/bin:$PATH
 #### 2.2) Istio integration with Kubernetes
   ```bash
   cd $GOPATH/src/istio.io/istio
+  ```
+  * Edit `install/kubernetes/helm/istio/charts/gateways/templates/rolebindings.yaml` with below contents:
+  ```diff
+  @@ -1,7 +1,8 @@
+   {{- range $key, $spec := .Values }}
+   {{- if ne $key "enabled" }}
+   {{- if $spec.enabled }}
+  -{{- if ($spec.sds) and (eq $spec.sds.enabled true) }}
+  +{{- if $spec.sds }}
+  +{{- if eq $spec.sds.enabled true }}
+   apiVersion: rbac.authorization.k8s.io/v1
+   kind: RoleBinding
+   metadata:
+  @@ -19,3 +20,4 @@ subjects:
+   {{- end }}
+   {{- end }}
+   {{- end }}
+  +{{- end }}
+  ```
+  * Edit `install/kubernetes/helm/istio/charts/gateways/templates/role.yaml` with below contents:
+  ```diff
+  @@ -1,7 +1,8 @@
+   {{- range $key, $spec := .Values }}
+   {{- if ne $key "enabled" }}
+   {{- if $spec.enabled }}
+  -{{- if ($spec.sds) and (eq $spec.sds.enabled true) }}
+  +{{- if $spec.sds }}
+  +{{- if eq $spec.sds.enabled true }}
+   apiVersion: rbac.authorization.k8s.io/v1
+   kind: RoleBinding
+   metadata:
+  @@ -16,3 +17,4 @@ subjects:
+   {{- end }}
+   {{- end }}
+   {{- end }}
+  +{{- end }}
+  ```
+
+  ```bash
   ./install/updateVersion.sh
   ```
 
