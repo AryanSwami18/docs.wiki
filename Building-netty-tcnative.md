@@ -4,7 +4,7 @@
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES 15 SP2 has `1.1.33`
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.31 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.34 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *    SLES (12 SP5, 15 SP1, 15 SP2)
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.31/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.34/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh    
@@ -49,7 +49,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * SLES 12 SP5
     ```shell
-    sudo zypper install -y cmake perl libopenssl-devel libapr1-devel autoconf automake libtool make tar git java-1_8_0-openjdk-devel gcc-c++ wget  which patch
+    sudo zypper install -y cmake perl libopenssl-devel libapr1-devel autoconf automake libtool make tar git java-1_8_0-openjdk-devel gcc7 gcc7-c++ wget  which patch
+    sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
+    sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
+    sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
 * SLES (15 SP1, 15 SP2)
     ```shell
@@ -123,7 +126,7 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.31.Final
+ git checkout netty-tcnative-parent-2.0.34.Final
 ```  
 
 ### Step 4: Build netty-tcnative
