@@ -61,7 +61,7 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   go version
   ``` 
 
-* Install Helm - v2.9.1
+* Install Helm - v2.16.10
  
   ```
   export GOPATH=$SOURCE_ROOT
@@ -69,13 +69,10 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   wget https://github.com/Masterminds/glide/releases/download/v0.13.0/glide-v0.13.0-linux-s390x.tar.gz
   tar -xzf glide-v0.13.0-linux-s390x.tar.gz
   export PATH=$GOPATH/linux-s390x:$PATH
-  git clone https://github.com/kubernetes/helm.git $GOPATH/src/k8s.io/helm
-  cd $GOPATH/src/k8s.io/helm
-  git checkout v2.9.1
-  make bootstrap build
+  cd $GOPATH
+  wget https://get.helm.sh/helm-v2.16.10-linux-s390x.tar.gz
+  tar -xvzf helm-v2.16.10-linux-s390x.tar.gz
   ``` 
-  _**Note:**_ The `helm` binary will be created in `$GOPATH/src/k8s.io/helm/bin/` folder .
-    
 
 ## Step 3: Download, configure and build Istio
 
@@ -134,7 +131,7 @@ If the build completes successfully, go to Step 4. In case of error, check logs 
   +        #tar xfz helm.tgz && \
   +        #mv ${LOCAL_OS}-amd64/helm "${ISTIO_OUT}/helm-${HELM_VER}" && \
   +        #cp "${ISTIO_OUT}/helm-${HELM_VER}" "${ISTIO_OUT}/helm" && \
-  +        cp $GOPATH/src/k8s.io/helm/bin/helm "${ISTIO_OUT}/helm" && \
+  +        cp $GOPATH/linux-s390x/helm "${ISTIO_OUT}/helm" && \
            rm -rf "${TD}" && \
            touch "${ISTIO_OUT}/version.helm.${HELM_VER}"
    fi
