@@ -1,6 +1,6 @@
 # Building CockroachDB
 
-The DRAFT instructions provided below specify the steps to build CockroachDB version 20.1.3 on Linux on IBM Z for the following distributions:
+The DRAFT instructions provided below specify the steps to build CockroachDB version 20.1.5 on Linux on IBM Z for the following distributions:
 *   Ubuntu 18.04
 
 _**General Notes:**_
@@ -16,7 +16,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build script. Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.3/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.5/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -72,7 +72,7 @@ _**General Notes:**_
     cd $(go env GOPATH)/src/github.com/cockroachdb 
     git clone https://github.com/cockroachdb/cockroach 
     cd cockroach
-    git checkout v20.1.3
+    git checkout v20.1.5
     git submodule update --init --recursive # Fetch the submodules
     ```
 
@@ -80,7 +80,7 @@ _**General Notes:**_
 
     ```bash  
     cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach/vendor
-    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.3/patch/vendor.diff | git apply
+    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.5/patch/vendor.diff | git apply
     ```  
 
 * Build and install
@@ -118,13 +118,13 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:    v20.1.3-dirty
-Build Time:   2020/08/26 21:52:19
+Build Tag:    v20.1.5-dirty
+Build Time:   2020/09/21 17:42:55
 Distribution: CCL
 Platform:     linux s390x (s390x-linux-gnu)
 Go Version:   go1.13.11
 C Compiler:   gcc 7.5.0
-Build SHA-1:  7fd454f880f386cdd0eda6b21b12f6532c14f0db
+Build SHA-1:  f990441079c686f9eec32d80044c719175a2bee5
 Build Type:   development
 ```
 
