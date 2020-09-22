@@ -5,17 +5,17 @@ Below versions of PHP are available in respective distributions at the time of c
 * RHEL (7.6, 7.7, 7.8) has `5.4.16`
 * RHEL (8.1) has `7.2.11`
 * RHEL (8.2) has `7.2.24`
-* SLES (12 SP5, 15 SP1) has `7.2.5`
-* Ubuntu (16.04) has `7.0.35`
-* Ubuntu (18.04) has `7.2.60`
-* Ubuntu (20.04) has `7.4.75`
+* SLES (12 SP5) has `7.4.6`
+* SLES (15 SP1) has `7.2.5`
+* Ubuntu (18.04) has `7.2.24`
+* Ubuntu (20.04) has `7.4.3`
 
 
-The instructions provided below specify the steps to build PHP v7.4.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build PHP v7.4.8 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04)
 
 
 _**General Notes:**_
@@ -32,7 +32,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.6/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.8/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -49,24 +49,19 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     export SOURCE_ROOT=/<source_root>/
 
     PACKAGE_NAME="PHP"
-    PACKAGE_VERSION="7.4.6"
+    PACKAGE_VERSION="7.4.8"
 
-    PHP_URL="https://www.php.net/distributions"
-    PHP_URL+="/php-${PACKAGE_VERSION}.tar.gz"
+    PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
-    PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/"
-    PATCH_URL+="${PACKAGE_NAME}/${PACKAGE_VERSION}/patch"
+    PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/${PACKAGE_NAME}/${PACKAGE_VERSION}/patch"
 
     export PREFIX=/usr/local
     export PATH=${PREFIX}/bin${PATH:+:${PATH}}
 
-    PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}
-    PKG_CONFIG_PATH+=:${PREFIX}/lib64/pkgconfig
+    PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}:${PREFIX}/lib64/pkgconfig
     export PKG_CONFIG_PATH
 
-    LD_LIBRARY_PATH=${PREFIX}/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-    LD_LIBRARY_PATH+=:${PREFIX}/lib
-    LD_LIBRARY_PATH+=:/usr/lib64
+    LD_LIBRARY_PATH=${PREFIX}/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}:${PREFIX}/lib:/usr/lib64
     export LD_LIBRARY_PATH
 
     CMAKE=$PREFIX/bin/cmake
@@ -114,13 +109,13 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     sudo zypper install -y libcurl-devel enchant-devel freetype2-devel gmp-devel libjpeg62-devel libpng16-compat-devel libpng16-devel libpq5 postgresql10-devel libmysqlclient-devel sqlite3-devel cyrus-sasl-devel libxml2-devel libXpm-devel libxslt-devel readline-devel libopenssl-devel gdbm-devel libdb-4_8-devel openldap2-devel pcre-devel net-snmp-devel autoconf automake make patch curl git pkg-config libtool gcc gcc-c++ tar gzip gawk glibc-locale bzip2 bison krb5-devel aspell-devel aspell
     ```
 
-* SLES (15 SP1)
+* SLES (15 SP1, 15 SP2)
 
     ```bash
     sudo zypper install -y libcurl-devel enchant-devel freetype2-devel gmp-devel libjpeg62-devel libpng16-compat-devel libpng16-devel libpq5 postgresql10-devel libmysqlclient-devel sqlite3-devel cyrus-sasl-devel libxml2-devel libXpm-devel libxslt-devel readline-devel libopenssl-devel gdbm-devel libdb-4_8-devel openldap2-devel pcre-devel net-snmp-devel autoconf automake make patch curl git pkg-config libtool gcc gcc-c++ tar gzip gawk glibc-locale bzip2 bison libicu-devel krb5-devel
     ```
 
-* Ubuntu (16.04, 18.04)
+* Ubuntu (18.04)
 
     ```bash
     sudo apt-get update
@@ -228,7 +223,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
       sudo make install
     ```
 
-  * enchant (Only on RHEL 8.x)
+  * enchant (Only on RHEL 8.x, SLES 15 SP2)
 
     ```bash
       ver=1-5-0
@@ -246,7 +241,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     ```
 
 
-  * ICU (Only on RHEL 7.x and SLES)
+  * ICU (Only on RHEL 7.x, and SLES)
 
     ```bash
       ver=55-1
@@ -261,7 +256,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
       sudo make install
     ```
 
-  * aspell (Only on SLES 15 SP1)
+  * aspell (Only on SLES 15 SP1, SLES 15 SP2)
     ```bash
       ver=0.60.7
 
@@ -284,16 +279,15 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     cd "$SOURCE_ROOT"
 
     curl -sSL $PHP_URL | tar xzf -
-    cd php-${PACKAGE_VERSION}
   ```
 
-* Apply required patches (All distros)
+* Apply required patches
 
   ```bash
     cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-    curl -sSL ${url}/nan.diff | patch -p1
-    curl -sSL ${url}/infinity.diff | patch -p1
-    curl -sSL ${url}/reflection.diff | patch -p1
+    curl -sSL ${PATCH_URL}/nan.diff | patch -p1
+    curl -sSL ${PATCH_URL}/infinity.diff | patch -p1
+    curl -sSL ${PATCH_URL}/reflection.diff | patch -p1
   ```
 
 * Convert resource bundles to correct format
@@ -308,6 +302,8 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   ***Note***: If `icupkg` command is not found, make sure `/usr/local/sbin` is in the `PATH` environment variable, you can add it via `export PATH=$PATH:/usr/local/sbin`
 
 * Configure and build
+
+  ***Note***: Add `PG_CONFIG=/usr/lib/postgresql10/bin/pg_config` before configuration(Only on SLES 15 SP2)
 
   ```bash
     cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
@@ -343,21 +339,21 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 
     ```bash
         cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-        curl -sSL {PATCH_URL}/rhel7-test.diff | patch -p1
+        curl -sSL ${PATCH_URL}/rhel7-test.diff | patch -p1
     ```
 
   * Apply test patch (only on RHEL 8.x)
 
     ```bash
         cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-        curl -sSL {PATCH_URL}/rhel8-test.diff | patch -p1
+        curl -sSL ${PATCH_URL}/rhel8-test.diff | patch -p1
     ```
 
   * Apply test patch (only on SLES)
 
     ```bash
         cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-        curl -sSL {PATCH_URL}/sles-test.diff | patch -p1
+        curl -sSL ${PATCH_URL}/sles-test.diff | patch -p1
     ```
 
   * Run tests (on all distros):
@@ -366,14 +362,15 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
         cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
         rm ./ext/opcache/tests/log_verbosity_bug.phpt
 
-          TERM=vt100 ./sapi/cli/php run-tests.php -P -q \
-            -d zend_extension=$SOURCE_ROOT/php-${ver}/modules/opcache.so \
-            -d extension=$SOURCE_ROOT/php-${ver}/modules/zend_test.so \
-            -g "FAIL,XFAIL,BORK,WARN,LEAK,SKIP" --offline
+        TERM=vt100 ./sapi/cli/php run-tests.php -P -q \
+          -d zend_extension=$SOURCE_ROOT/php-${PACKAGE_VERSION}/modules/opcache.so \
+          -d extension=$SOURCE_ROOT/php-${PACKAGE_VERSION}/modules/zend_test.so \
+          -g "FAIL,XFAIL,BORK,WARN,LEAK,SKIP" --offline
     ```
 
 _**Note:**_
 
+* _Bug #61948(CURLOPT_COOKIEFILE '' raises open_basedir restriction) and Bug #41655(open_basedir bypass via glob()) will fail on both s390x and intel._
 
 * _For the execution of `ext/pdo_mysql`,`ext/mysqli` and `ext/pdo_pgsql` test case modules, Mysql and Postgresql server needs to be up and running. Also should have a test database and needed environment variables set._
 
@@ -402,4 +399,4 @@ _**Note:**_
 
 [PHP Website](https://www.php.net/)  
 [PHP Wiki](https://wiki.php.net)  
-[PHP Source Code](https://github.com/php/php-src)  
+[PHP Source Code](https://github.com/php/php-src)
