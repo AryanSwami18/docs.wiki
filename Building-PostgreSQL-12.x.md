@@ -2,15 +2,16 @@
 
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.6, 7.7, 7.8) have `9.2.24`
-* RHEL (8.1, 8.2) have `10.6`
-* SLES 12 SP5 have `10.12`
-* SLES (15 SP1, 15 SP2) `12.3`
+* RHEL (7.6, 7.7, 7.8) has `9.2.24`
+* RHEL 8.1 has `10.6`
+* RHEL 8.2 has `10.14`
+* SLES 12 SP5 has `10.12`
+* SLES (15 SP1, 15 SP2) has `12.4` 
 * Ubuntu 18.04 has `10.12`
 * Ubuntu 20.04 has `12.2`
 
 
-The instructions provided below specify the steps to build PostgreSQL version 12.3 on Linux on IBM Z for
+The instructions provided below specify the steps to build PostgreSQL version 12.4 on Linux on IBM Z for
 * RHEL(7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES 12 SP5
 * Ubuntu (18.04, 20.04)
@@ -26,14 +27,14 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/12.3/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/12.4/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
 ```
 If the build completes successfully, follow the notes at the end of the script and go to STEP 3. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
 
-## Step 2: Build and install PostgreSQL
+## Step 2: Build and Install PostgreSQL
 #### 2.1) Install dependencies
 
   ```
@@ -74,11 +75,11 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v12.3/postgresql-12.3.tar.gz
-  tar xf postgresql-12.3.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v12.4/postgresql-12.4.tar.gz
+  tar xf postgresql-12.4.tar.gz
   ```
 
-#### 2.4) Build and install PostgreSQL
+#### 2.4) Build and Install PostgreSQL
 
   ```
   cd $SOURCE_ROOT/postgres
