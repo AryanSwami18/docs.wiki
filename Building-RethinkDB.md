@@ -118,15 +118,13 @@ export SOURCE_ROOT=/<source_root>/
 	wget https://nodejs.org/dist/v6.17.0/node-v6.17.0-linux-s390x.tar.gz
 	tar xvf node-v6.17.0-linux-s390x.tar.gz
 	export PATH=$SOURCE_ROOT/node-v6.17.0-linux-s390x/bin:$PATH
-	export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
   ```
  * Install `Node v6.11.0` (For SLES 15 SP1 and 15 SP2)
   ```bash
 	cd $SOURCE_ROOT
 	wget https://nodejs.org/dist/v6.11.0/node-v6.11.0-linux-s390x.tar.gz
 	tar xvf node-v6.11.0-linux-s390x.tar.gz
-	export PATH=$SOURCE_ROOT/node-v6.11.0-linux-s390x/bin:$PATH
-	export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
+	export PATH=$SOURCE_ROOT/node-v6.11.0-linux-s390x/bin:$PATH	
   ```
    
  * Build and install `Protobuf v3.0.0` (For RHEL 8.1 and 8.2)
@@ -135,6 +133,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 1.2) Clone and build RethinkDB
 ```bash
+export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
 cd $SOURCE_ROOT
 git clone https://github.com/rethinkdb/rethinkdb
 cd rethinkdb
