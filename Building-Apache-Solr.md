@@ -30,7 +30,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-*   SLES (12 SP5, 15 SP1)
+*   SLES (12 SP5, 15 SP1, 15 SP2)
 	
 	*   With IBM SDK
 		```shell
