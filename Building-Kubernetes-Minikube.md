@@ -7,6 +7,10 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
+   * Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/install/)
+     * Docker needs to be configured correctly with systemd for minikube to successfully start.
+     * Information on configuring the docker systemd unit files to map to the binaries can be found [here](https://docs.docker.com/config/daemon/systemd/)
+
 ## Installing Minikube
 
 1. Install using script
@@ -14,7 +18,7 @@ _**General Notes:**_
    Use the following commands to install Minikube using the installtion [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Minikube). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.9.2/build_minikube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.13.0/build_minikube.sh
 
    # Install Minikube
    bash build_minikube.sh
@@ -23,28 +27,32 @@ _**General Notes:**_
    If the installation completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual installation steps.
 
 2. Install the build dependencies
-   * RHEL (7.6, 7.7, 7.8, 8.1)
+     
+   * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 
      ```bash
      sudo yum install wget curl conntrack
      ```
 
-   * SLES (12 SP4, 12 SP5, 15 SP1)
+   * SLES (12 SP5, 15 SP1, 15 SP2)
 
      ```bash
      sudo zypper install wget curl conntrack-tools
      ```
 
-   * Ubuntu (16.04, 18.04)
+   * Ubuntu (18.04, 20.04)
 
      ```bash
      sudo apt-get update
      sudo apt-get install wget curl conntrack
      ```
-
-   * Docker packages are provided for SLES, Ubuntu and RHEL (7.6 or higher) in their respective repositories. Instructions for installing Docker on RHEL can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.6, 7.7, 7.8, 8.1) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).
-     * Docker needs to be configured correctly with systemd for minikube to successfully start.
-     * Information on configuring the docker systemd unit files to map to the binaries can be found [here](https://docs.docker.com/config/daemon/systemd/)
+* Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+* build storage-provisioner-image:
+   ```bash
+   git clone https://github.com/kubernetes/minikube.git
+   cd minikube
+   make storage-provisioner-image
+   ```
 
 ## Install Minikube and Kubectl
 
@@ -52,15 +60,6 @@ _**General Notes:**_
 export KUBERNETES_VERSION=`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
 curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
-```
-
-## Install missing iptables in kube-proxy images
-
-```bash
-docker build -t k8s.gcr.io/kube-proxy:$KUBERNETES_VERSION -<<EOF
-    FROM k8s.gcr.io/kube-proxy:$KUBERNETES_VERSION
-    RUN apt-get update && apt-get install -y iptables
-EOF
 ```
 
 _**Notes:**_ See <https://github.com/kubernetes/kubernetes/issues/87197> for the issue of this problem.
