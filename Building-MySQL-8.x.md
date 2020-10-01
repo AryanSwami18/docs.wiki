@@ -2,15 +2,16 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.1, 8.2) has `8.0.17`
-*	Ubuntu (16.04, 18.04) has `5.7.30` 
-*	Ubuntu 20.04 has `8.0.20`
+*	RHEL 8.1 has `8.0.17`
+*	RHEL 8.2 has `8.0.21`
+*	Ubuntu 18.04 has `5.7.31` 
+*	Ubuntu 20.04 has `8.0.21`
 
 
-The instructions provided below specify the steps to build MySQL version 8.0.20 on Linux on IBM Z for the following distributions:
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*	SLES (12 SP4, 12 SP5, 15 SP1)
-*	Ubuntu (16.04, 18.04)
+The instructions provided below specify the steps to build MySQL version 8.0.21 on Linux on IBM Z for the following distributions:
+*	RHEL (7.6, 7.7, 7.8, 8.1)
+*	SLES (12 SP5, 15 SP1, 15 SP2)
+*	Ubuntu 18.04
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +26,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.20/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.21/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -76,12 +77,12 @@ export SOURCE_ROOT=/<source_root>/
         sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/
         ```
 		
-*   RHEL (8.1, 8.2)
+*   RHEL 8.1
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel
     ```
 	
-*   SLES (12 SP4, 12 SP5)
+*   SLES 12 SP5
     ```shell
     sudo zypper install -y cmake bison gcc gcc-c++ git ncurses-devel openssl openssl-devel pkg-config gawk doxygen tar
     ```
@@ -116,12 +117,12 @@ export SOURCE_ROOT=/<source_root>/
         ```
         **Note:** You may need to set `LD_LIBRARY_PATH` if you plan on using superuser commands.
 
-*   SLES 15 SP1
+*   SLES (15 SP1, 15 SP2)
     ```
     sudo zypper install -y cmake bison gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkg-config gawk doxygen
     ```
 
-*   Ubuntu (16.04, 18.04)
+*   Ubuntu 18.04
     ```
     sudo apt-get update
     sudo apt-get install -y bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config doxygen
@@ -135,7 +136,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.20
+git checkout mysql-8.0.21
 mkdir build
 cd build
 ```
@@ -144,13 +145,13 @@ cd build
 
 *   RHEL (7.x)
     ```shell
-	wget https://dl.bintray.com/boostorg/release/1.70.0/source/boost_1_70_0.tar.gz
-    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++ 
+	wget https://dl.bintray.com/boostorg/release/1.72.0/source/boost_1_72_0.tar.gz
+    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++
     make
     sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/  
     ```
 	
-*   RHEL (8.x)
+*   RHEL 8.1
     ```shell
     
 	cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++
