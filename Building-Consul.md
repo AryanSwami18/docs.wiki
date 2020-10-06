@@ -5,10 +5,10 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 18.04 has `0.6.4`
 * Ubuntu 20.04 has `1.5.2`
 
-The instructions provided below specify the steps to build Consul v1.8.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.8.3 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 * Ubuntu (18.04, 20.04)
 
 ***General Notes:***
@@ -16,7 +16,7 @@ The instructions provided below specify the steps to build Consul v1.8.0 on Linu
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Building and Installing Consul
+## Step 1: Build and Install Consul
 
 ### 1.1) Build using script
 
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build Consul v1.8.0 on Linu
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.8.0/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.8.3/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -45,7 +45,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y curl gcc git make wget patch
   ```
 
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 
   ```bash
   sudo zypper install -y curl gcc git make wget awk patch
@@ -58,24 +58,26 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo apt-get install -y curl gcc git make wget patch
   ```
 
-* Install Go - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+* Install Go 1.14.4
+  ```
+  export GOPATH=$SOURCE_ROOT
+  export PATH=$PATH:$GOPATH/bin
+  export GO_INSTALL_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.14.4/build_go.sh"
+  cd $SOURCE_ROOT
+  wget -O build_go.sh $GO_INSTALL_URL
+  bash build_go.sh
+  ```
 
 ### 1.3) Get the source code and build Consul
 
 ```bash
-url="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.8.0/patch"
-
-GOPATH=${GOPATH:-${HOME}/go}
-export GOPATH
-export PATH=$GOPATH/bin:$PATH
 
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.8.0
-curl -sSL ${url}/bug-6844.diff | patch -p1
+git checkout v1.8.3
 make tools
 make dev
 ```
@@ -89,7 +91,7 @@ $GOPATH/bin/consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.8.0
+Consul v1.8.3
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -97,23 +99,19 @@ Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use p
 
 ### 2.1) Run test cases (Optional)
 
-
-```bash
-cd $GOPATH/src/github.com/hashicorp/consul/
-make test
-```
-
-**Note:** There are few test case failures which are intermittent and may pass on multiple run or individual run by
-```
-    go test [-v] <test_case>
-```
-**Note:** Some test cases require IPv6 functionality, it can be enabled with the following commands:
-
 ```bash
 sudo sysctl -w net.ipv6.conf.all.disable_ipv6=0
 sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
+cd $GOPATH/src/github.com/hashicorp/consul/
+make test
 ```
+The `make test` command will run the tests.
 
+_**Note:**_ In case of unexpected test failures try running the test individually using command: 
+
+  ```bash
+  go test -v <package_name> -run <failed_test_name>
+  ```    
 ## Step 3: Verification
 
 ### 3.1) Run Consul Agent
