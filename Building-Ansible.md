@@ -6,12 +6,11 @@ Below versions of Ansible are available in respective distributions at the time 
 *	Ubuntu 18.04 has `2.5.1`
 *	Ubuntu 20.04 has `2.9.6`
 
-Latest Ubuntu 18.04 builds are available [here](http://docs.ansible.com/ansible/intro_installation.html#latest-releases-via-apt-ubuntu).  
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (20.04)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -41,7 +40,7 @@ _**General Notes:**_
     sudo zypper install -y python3-devel python3-setuptools python3-pip gcc libffi-devel make openssl-devel
    ```
 
-* Ubuntu 20.04
+* Ubuntu (18.04, 20.04)
    ```shell
     sudo apt-get update -y
     sudo apt-get install -y python3-dev  python3-setuptools python3-pip gcc libffi-dev make libssl-dev
