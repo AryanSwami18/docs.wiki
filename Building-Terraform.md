@@ -4,10 +4,10 @@ Below versions of Terraform are available in respective distributions at the tim
 
 * SLES 15 SP1 has `0.12.19`
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.12.29 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.13.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -22,7 +22,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.12.29/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.13.0/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh
@@ -48,7 +48,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   sudo yum install -y git wget make zip which diffutils tar gcc
   ```
 
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
 
   ```bash
   sudo zypper install -y git wget make zip which gawk gzip tar gcc
@@ -61,33 +61,40 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   sudo apt-get install -y git wget make zip tar gcc
   ```
 
-* Install Go v1.14.x
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+* Install Go 1.14.4
+  ```export SOURCE_ROOT=/<source_root>/
+  export GOPATH=$SOURCE_ROOT
+  export PATH=$PATH:$GOPATH/bin
+  export GO_INSTALL_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.14.4/build_go.sh"
+  cd $SOURCE_ROOT
+  wget -O build_go.sh $GO_INSTALL_URL
+  bash build_go.sh
+  ```
 
-## 3) Compile Terraform and Execute Test Cases
+## 3) Create Terraform binary 
 
 ```bash
-export GOPATH=$SOURCE_ROOT
+#Download and install terraform
+export CGO_ENABLED=0
+export GOFLAGS="-mod=readonly"
 export PATH=$GOPATH/bin:$PATH
+#get gox
+go get github.com/mitchellh/gox
 export GO111MODULE=on
 export GOPROXY=https://proxy.golang.org/
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
-git clone -b v0.12.29 https://github.com/hashicorp/terraform.git
+git clone -b v0.13.0 https://github.com/hashicorp/terraform.git
 cd terraform/
-make
+go mod download
+XC_OS="linux"
+XC_ARCH="s390x"
+gox \
+  -os="${XC_OS}" \
+  -arch="${XC_ARCH}" \
+  -output "pkg/{{.OS}}_{{.Arch}}/terraform" \
+  .
 ```
-
-The `make` command will compile the code and then run the tests.
-
-_**Note:**_  Failures in `github.com/hashicorp/terraform/internal/getproviders` module can be ignored as they are seen on x86 also. This is due to using go version 1.14.x instead of 1.12.x, see this [issue](https://github.com/hashicorp/terraform/issues/24322) for more information.
-
-## 4) Create Terraform binary
-
-```bash
-XC_OS=linux XC_ARCH=s390x make bin
-```
-
 The `terraform` binary will be created in folder `$GOPATH/src/github.com/hashicorp/terraform/pkg/linux_s390x/`
 
 * Copying binary to /usr/bin
@@ -96,6 +103,18 @@ The `terraform` binary will be created in folder `$GOPATH/src/github.com/hashico
   sudo mv ${GOPATH}/src/github.com/hashicorp/terraform/pkg/linux_s390x/terraform /usr/bin/
   ```
 
+## 4) Execute Test Cases(Optional)
+
+```bash
+go test $TEST -mod=vendor -timeout=2m
+```
+The `go test` command will run the tests.
+
+_**Note:**_ In case of unexpected test failures try running the test individually using command: 
+
+  ```bash
+  go test -v <package_name> -run <failed_test_name>
+  ```        
 ## References
 
 [Terraform Source Code](https://github.com/hashicorp/terraform)  
