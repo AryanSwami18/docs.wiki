@@ -1,10 +1,10 @@
 # Building HBase
 
-The instructions provided below specify the steps to build HBase version 2.2.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HBase version 2.2.5 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP4, 12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
 
@@ -96,7 +96,7 @@ export PATH=$SOURCE_ROOT/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 7.x)
 cd $SOURCE_ROOT
 git clone git://github.com/apache/hbase.git
 cd hbase
-git checkout rel/2.2.4
+git checkout rel/2.2.5
 ```
   
 ### 1.5) Build Protobuf [2.5.0](https://github.com/linux-on-ibm-z/docs/wiki/Building-Google-Protobuf-2.5.0) till step no.5 and install the Maven artifacts as follows
@@ -185,7 +185,6 @@ _**Note:** Following test failures are observed on s390x_
    
   * `org.apache.hadoop.hbase.TestChoreService`
   * `org.apache.hadoop.hbase.util.TestWeakObjectPool`  
-  * `org.apache.hadoop.hbase.master.snapshot.TestSnapshotManager`
   * `org.apache.hadoop.hbase.coprocessor.example.TestValueReplacingCompaction`
   * `org.apache.hadoop.hbase.filter.TestMultipleColumnPrefixFilter`
   * `org.apache.hadoop.hbase.coprocessor.TestSecureExport`
