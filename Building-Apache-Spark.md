@@ -141,7 +141,7 @@ export SOURCE_ROOT=/<source_root>/
 Install SBT (Scala build tool).
 
 ```bash
-wget -O sbt.tgz https://piccolo.link/sbt-1.3.13.tgz
+wget -O sbt.tgz https://github.com/sbt/sbt/releases/download/v1.3.13/sbt-1.3.13.tgz
 tar -zxvf sbt.tgz
 export PATH="${PATH}:${SOURCE_ROOT}/sbt/bin/"
 ```
