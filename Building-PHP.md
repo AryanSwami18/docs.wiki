@@ -370,7 +370,14 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 
 _**Note:**_
 
-* _Bug #61948(CURLOPT_COOKIEFILE '' raises open_basedir restriction) and Bug #41655(open_basedir bypass via glob()) will fail on both s390x and intel._
+* _Following Test Cases will fail on both s390x and intel:_
+
+*  Ubuntu(18.04, 20.04): Bug #61948(CURLOPT_COOKIEFILE '' raises open_basedir restriction)<br />Bug #41655(open_basedir bypass via glob())<br />Test session_module_name() function : variation [ext/session/tests/session_module_name_variation4.phpt]<br />Test session_module_name() function : variation [ext/session/tests/session_module_name_variation4.phpt]
+
+*  SLES(12sp5, 15sp1, 15sp2): Bug #61948 (CURLOPT_COOKIEFILE '' raises open_basedir restriction) [ext/curl/tests/bug61948-unix.phpt]<br />sendmsg()/recvmsg(): test ability to receive multiple messages (WIN32) [ext/sockets/tests/socket_sendrecvmsg_multi_msg.phpt]<br />Bug #41655 (open_basedir bypass via glob()) 1/2 [ext/standard/tests/file/bug41655_1.phpt]<br />Test disk_free_space and its alias diskfreespace() functions : basic functionality [ext/standard/tests/file/disk_free_space_basic.phpt]<br />Test glob() function: ensure no platform difference, variation 3 [ext/standard/tests/file/glob_variation5.phpt]<br />Test setlocale() function : usage variations - Setting all available locales in the platform [ext/standard/tests/strings/setlocale_variation2.phpt]
+
+* RHEL(7.6, 7.7, 7.8, 8.1, 8.2): Bug #61948 (CURLOPT_COOKIEFILE '' raises open_basedir restriction) [ext/curl/tests/bug61948-unix.phpt]<br />pcntl_unshare() with CLONE_NEWUSER [ext/pcntl/tests/pcntl_unshare_01.phpt], pcntl_unshare() with CLONE_NEWPID [ext/pcntl/tests/pcntl_unshare_02.phpt]<br />Bug #41655 (open_basedir bypass via glob()) 1/2 [ext/standard/tests/file/bug41655_1.phpt]<br />Test glob() function: ensure no platform difference, variation 3 [ext/standard/tests/file/glob_variation5.phpt]
+
 
 * _For the execution of `ext/pdo_mysql`,`ext/mysqli` and `ext/pdo_pgsql` test case modules, Mysql and Postgresql server needs to be up and running. Also should have a test database and needed environment variables set._
 
