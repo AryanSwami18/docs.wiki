@@ -165,6 +165,7 @@ weaveworks/scope-backend-build:latest
 cd $GOPATH/src/github.com/weaveworks/scope
 make tests
 ```
+_**Note:**_`make tests` command fails with `could not read Username for 'https://github.com': terminal prompts disabled` on s390x and Intel as well. Please refer [issue](https://github.com/weaveworks/scope/issues/3820)
 
 ## Step 5: Install weave scope
 ``` shell
