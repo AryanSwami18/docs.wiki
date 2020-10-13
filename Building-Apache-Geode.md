@@ -143,4 +143,4 @@ Write a client application using gradle in different terminal.
 ## References:
 
 <https://geode.apache.org>  
-<https://github.com/apache/geode/blob/rel/v1.12.0/README.md>  
+<https://github.com/apache/geode/blob/rel/v1.13.0/README.md>  
