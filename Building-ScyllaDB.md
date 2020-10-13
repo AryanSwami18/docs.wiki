@@ -1,9 +1,9 @@
 # Building ScyllaDB
 
-The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 3.3.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.0.3 on Linux on IBM Z for the following distributions:
 
 * RHEL 7.6, 7.7, 7.8
-* Ubuntu 16.04, 18.04
+* Ubuntu 18.04
 
 Ensure that the kernel you are using is the latest available.
 
@@ -21,7 +21,7 @@ If you want to build ScyllaDB manually, go to STEP 9.
 Use the following commands to build ScyllaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ScyllaDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/3.3.1/build_scylladb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.0.3/build_scylladb.sh
 
 bash build_scylladb.sh [-t] [-y] -z <target>
 ```
@@ -74,27 +74,6 @@ export PREFIX=/usr/local                  # /<prefix>/
   lua-devel patch
    ```
 
-* Ubuntu 16.04
-   ```
-  sudo apt-get update >/dev/null
-
-  sudo apt-get install -y openjdk-8-jdk libaio-dev \
-    systemtap-sdt-dev lksctp-tools xfsprogs \
-    libyaml-dev openssl libevent-dev \
-    libmpfr-dev libmpcdec-dev liblz4-dev \
-    libssl-dev libsystemd-dev libhwloc-dev \
-    libsctp-dev libsnappy-dev libpciaccess-dev libxml2-dev xfslibs-dev \
-    libgnutls28-dev libiconv-hook-dev mpi-default-dev libbz2-dev \
-    libxslt-dev libjsoncpp-dev ragel \
-    libprotobuf-dev protobuf-compiler libcrypto++-dev \
-    libtool perl ant libffi-dev \
-    automake make git gcc g++ maven ninja-build \
-    unzip bzip2 wget curl xz-utils texinfo \
-    diffutils liblua5.3-dev libnuma-dev libunistring-dev \
-    pigz ragel rapidjson-dev stow
-   ```
-
-
 * Ubuntu 18.04
    ```
   sudo apt-get update >/dev/null
@@ -112,7 +91,7 @@ export PREFIX=/usr/local                  # /<prefix>/
     automake make git maven ninja-build \
     unzip bzip2 wget curl xz-utils texinfo \
     diffutils gcc-8 g++-8 liblua5.3-dev libnuma-dev libunistring-dev \
-    pigz ragel rapidjson-dev stow
+    pigz ragel rapidjson-dev stow patch locales
    ```
 
 
@@ -120,7 +99,7 @@ export PREFIX=/usr/local                  # /<prefix>/
 
 ScyllaDB requires GCC 8 or higher.
 
-  * On RHEL 7.x and Ubuntu 16.04:
+  * On RHEL 7.x:
 
 ```
   cd "$SOURCE_ROOT"
@@ -203,7 +182,7 @@ ScyllaDB requires Python 3.7 or higher. The following instructions builds and in
   make
   sudo make install
   pip3 install --user --upgrade pip
-  pip3 install --user pyparsing colorama pyyaml
+  pip3 install --user pyparsing colorama pyyaml cassandra-driver boto3 requests pytest
 ```
 
 ### 5. Build CMake
@@ -220,9 +199,7 @@ The following instructions builds and installs Cmake 3.12:
   sudo make install
 ```
 
-### 6  Install additional dependencies:
-
-#### 6.1 Build and install dependencies for RHEL 7.x only:
+### 6  Install additional dependencies for RHEL 7.x:
 
   * Ninja
 
@@ -339,18 +316,13 @@ The following instructions builds and installs Cmake 3.12:
 
 ```
   cd "$SOURCE_ROOT"
-  URL=https://downloads.apache.org/ant/binaries/apache-ant-1.10.8-bin.tar.gz
+  URL=https://downloads.apache.org/ant/binaries/apache-ant-1.10.9-bin.tar.gz
   curl -sSL $URL | tar xzf -
-  export ANT_HOME="$SOURCE_ROOT/apache-ant-1.10.8"
+  export ANT_HOME="$SOURCE_ROOT/apache-ant-1.10.9"
   export PATH=$PATH:"$ANT_HOME/bin"
 ```
 
-
-
-#### 6.2 Build and install dependencies for Ubuntu 16.04 only:
-
   * c-ares
-
 ```
   sudo rm /usr/lib/s390x-linux-gnu/libstdc++.so.6
   sudo ln -s /usr/local/lib64/libstdc++.so.6.0.25 /usr/lib/s390x-linux-gnu/libstdc++.so.6
@@ -362,6 +334,15 @@ The following instructions builds and installs Cmake 3.12:
   ./configure
   make
   sudo make install
+```
+
+  * RapidJSon
+```
+  cd "$SOURCE_ROOT"
+  git clone https://github.com/Tencent/rapidjson.git
+  cd rapidjson
+  git checkout v1.1.0
+  sudo cp -r ./include/rapidjson ${PREFIX}/include
 ```
 
 ### 7. Build and install further dependencies 
@@ -381,13 +362,12 @@ The following instructions builds and installs Cmake 3.12:
   echo 'java -cp '"$(pwd)"'/target/antlr-complete-3.5.2.jar org.antlr.Tool $@' | sudo tee ${PREFIX}/bin/antlr3
   sudo chmod +x ${PREFIX}/bin/antlr3
 ```
-
-
+  
   * Boost
 
   Set the build environment
   
-  On RHEL 7.x and Ubuntu 16.04: `TOOLSET=gcc`
+  On RHEL 7.x: `TOOLSET=gcc`
 
   On Ubuntu 18.04: `TOOLSET=gcc-8`
 
@@ -450,30 +430,28 @@ The following instructions builds and installs Cmake 3.12:
   sudo make install
 ```
 
-  * RapidJSon
-```
-  cd "$SOURCE_ROOT"
-  git clone https://github.com/Tencent/rapidjson.git
-  cd rapidjson
-  git checkout v1.1.0
-  sudo cp -r ./include/rapidjson ${PREFIX}/include
-```
-
-
 ### 8. Build ScyllaDB
+
+#### 8.1  On Ubuntu 18.04:
+
+```
+  sudo locale-gen en_US.UTF-8
+  export LC_ALL=C
+  unset LANGUAGE
+```
 
 #### 8.1 Checkout and Patch
 
-The following commands will clone the repository for v3.3.1, initialize its submodules and apply the patches.
+The following commands will clone the repository for v4.0.3, initialize its submodules and apply the patches.
 
 ```
   cd "$SOURCE_ROOT"
   git clone https://github.com/scylladb/scylla.git
   cd scylla
-  git checkout scylla-3.3.1
+  git checkout scylla-4.0.3
   git submodule update --init --recursive
 
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/3.3.1/patch/                                                     
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.0.3/patch/                                                     
 
   curl -sSL ${URL}/seastar.diff | patch -d seastar -p1 || echo "Error"
   curl -sSL ${URL}/scylla.diff | patch -p1 || echo "Error"
@@ -485,7 +463,8 @@ The following commands will build a release binary that is optimized for, and wi
 
 ```
   export PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig:${PKG_CONFIG_PATH}
-
+  export PATH=$PATH:~/.local/bin/
+  
   cflags="-I${PREFIX}/include -I${PREFIX}/include/boost -L${PREFIX}/lib -L${PREFIX}/lib64 "
 
   ./configure.py --mode release --target ${TARGET} --debuginfo 1 \
