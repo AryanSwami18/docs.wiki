@@ -1,7 +1,7 @@
 
 # Building RethinkDB
 
-The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.1 on Linux on IBM Z for following distributions:
 
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *	SLES (12 SP5, 15 SP1, 15 SP2)
@@ -12,11 +12,26 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-## Step 1: Build and Install RethinkDB
+## Step 1 : Build using script
+
+If you want to build RethinkDB using manual steps, go to STEP 2.
+
+Use the following commands to build RethinkDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RethinkDB). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.1/build_rethinkdb.sh
+
+# Build Spark
+bash build_rethinkdb.sh   [Provide -h option to print help menu]
+```
+
+If the build completes successfully, go to STEP 3. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
+
+## Step 2: Build and Install RethinkDB
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-### 1.1) Install the Dependencies
+### 2.1) Install the Dependencies
 
   * RHEL (7.6, 7.7, 7.8)
    
@@ -28,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
 	sudo yum groupinstall -y 'Development Tools'
-	sudo yum install -y python3-devel python2 openssl-devel libcurl-devel wget tar m4 git-core boost gcc-c++  ncurses-devel which make ncurses zlib-devel zlib procps
+	sudo yum install -y python3-devel python2 openssl-devel libcurl-devel wget tar m4 git-core boost gcc-c++  ncurses-devel which make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler
 	sudo ln -s /usr/bin/python2 /usr/bin/python
   ```
 
@@ -48,7 +63,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
 	sudo zypper update -y
-    sudo zypper install -y gcc gcc-c++ make tar xz libopenssl-devel zlib-devel wget patch curl unzip autoconf automake libtool libicu-devel protobuf-devel libprotobuf-c-devel boost-devel termcap libcurl-devel git bzip2 awk gzip readline-devel sqlite3-devel tk-devel ncurses-devel gdbm-devel  libdb-4_8-devel  gawk netcfg libbz2-devel glibc-locale
+ 	sudo zypper install -y  gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch curl unzip autoconf automake libtool  libicu-devel protobuf-devel libprotobuf-c-devel boost-devel termcap curl libcurl-devel git bzip2 awk gzip xz readline-devel sqlite3-devel tk-devel ncurses-devel gdbm-devel libdb-4_8-devel gdb gawk netcfg libbz2-devel glibc-locale
   ```
   
   * Ubuntu (18.04, 20.04)
@@ -126,67 +141,31 @@ export SOURCE_ROOT=/<source_root>/
 	tar xvf node-v6.11.0-linux-s390x.tar.gz
 	export PATH=$SOURCE_ROOT/node-v6.11.0-linux-s390x/bin:$PATH	
   ```
-   
- * Build and install `Protobuf v3.0.0` (For RHEL 8.1 and 8.2)
 
-   Follow the build instruction to build and install [Protobuf 3.0.0](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf-3.0.0)
-
-### 1.2) Clone and build RethinkDB
+### 2.2) Clone and build RethinkDB
 ```bash
 export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
 cd $SOURCE_ROOT
 git clone https://github.com/rethinkdb/rethinkdb
 cd rethinkdb
-git checkout v2.4.0
+git checkout v2.4.1
 ```
 
-* Make the following change in `mk/support/pkg/v8.sh` (For RHEL, SLES, Ubuntu)
-```diff
-@@ -64,9 +64,10 @@ pkg_install-include () {
-         # for s390x we need to generate correct header files
-         cd $build_dir
-         export PATH=$(pwd)/depot_tools:$PATH
-+        export CXXFLAGS="-fno-delete-null-pointer-checks"
-         #cd v8z
--        make dependencies
--        make s390x -j4 library=static
-+        make dependencies || true
-+        make s390x -j4 werror=no snapshot=off library=static
+* Apply the patches in `mk/support/pkg/v8.sh`
 
-         #s390x cp -RL "$src_dir/include/." "$install_dir/include"
-         cp -RL "$build_dir/include/." "$install_dir/include"
-@@ -168,7 +169,7 @@ pkg_link-flags () {
-     # These are the necessary libraries recommended by the docs:
-     # https://developers.google.com/v8/get_started#hello
-      if [[ "$ARCH" != "ppc64le" ]]; then
--        for lib in libv8_{base,libbase,snapshot,libplatform}; do
-+         for lib in libv8_{base,libbase,nosnapshot,libplatform}; do
-              echo "$install_dir/lib/$lib.a"
-         done
-         for lib in libicu{i18n,uc,data}; do
+```bash
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.1/patch/
+# For RHEL
+curl -o v8_rhel.patch $PATCH_URL/v8_rhel.patch 
+patch mk/support/pkg/v8.sh v8_rhel.patch
+# For SLES
+curl -o v8_sles.patch $PATCH_URL/v8_sles.patch
+patch mk/support/pkg/v8.sh v8_sles.patch
+# For Ubuntu
+curl -o v8_ubuntu.patch $PATCH_URL/v8_ubuntu.patch
+patch mk/support/pkg/v8.sh v8_ubuntu.patch
 ```
-* Make the following change in `mk/support/pkg/v8.sh` (For RHEL only)
-```diff
-@@ -60,13 +60,14 @@ pkg_install-include () {
-     rm -rf "$install_dir/include"
-     mkdir -p "$install_dir/include"
 
--    if [[ "$($CXX -dumpmachine)" = "s390x-linux-gnu" ]]; then
-+    if [[ "$($CXX -dumpmachine)" = "s390x-redhat-linux" ]]; then
-         # for s390x we need to generate correct header files
-         cd $build_dir
-```
-* Make the following change in `mk/support/pkg/v8.sh` (For SLES only)
-```diff
-@@ -60,13 +60,14 @@ pkg_install-include () {
-     rm -rf "$install_dir/include"
-     mkdir -p "$install_dir/include"
-
--    if [[ "$($CXX -dumpmachine)" = "s390x-linux-gnu" ]]; then
-+    if [[ "$($CXX -dumpmachine)" = "s390x-suse-linux" ]]; then
-         # for s390x we need to generate correct header files
-         cd $build_dir
-```
 * Build
 ```bash
 ./configure --allow-fetch
@@ -195,19 +174,19 @@ make -j 4
 
 _**Note:**_ `make -j 4` will execute up to 4 build tasks in parallel. This number may be increased or decreased as necessary to match the resources available on the machine.
 
-### 1.3) Install RethinkDB
+### 2.3) Install RethinkDB
 ```
 sudo make install
 ```
 
-### 1.4) Start RethinkDB server
+### 2.4) Start RethinkDB server
 ```
 rethinkdb --bind all
 ```
 
-## Step 2: Testing (Optional) 
+## Step 3: Testing (Optional) 
 
-### 2.1) Execute Unit Tests
+### 3.1) Execute Unit Tests
 ```bash
 cd $SOURCE_ROOT/rethinkdb
 make -j 4 DEBUG=1
@@ -217,12 +196,12 @@ make -j 4 DEBUG=1
 _**Note:** `./test/run unit -j 4` will execute up to 4 unit tests in parallel. This number may be increased or decreased to match the resources available on the machine.
 A test case:`UtilsTest` may be failed if the local Time Zone is not defined._
 
-### 2.2) Execute Integration Tests
+### 3.2) Execute Integration Tests
 ```bash
 cd $SOURCE_ROOT/rethinkdb
 ./test/run -j 4
 ```
-_**Note**: 2 cases: `regression.known_failures_1774` and `cpplint.cpplint` are known failed cases that are also found on x86_64 platform.  They can be safely ignored._
+_**Note**: Test case: `regression.known_failures_1774` is a known failure found on x86_64 platform as well. It can be safely ignored._
   
 ## Reference
 https://www.rethinkdb.com/
