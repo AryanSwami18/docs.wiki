@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.8.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.9.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES 12 SP5
@@ -18,7 +18,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.8.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.9.1/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -54,11 +54,15 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y git curl make wget tar gcc libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev python3.8 python3.8-dev python3.8-venv python3-lib2to3
+  sudo apt-get install -y git curl make wget tar gcc libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev python3.8 python3.8-dev python3.8-venv python3.8-distutils python3-lib2to3  
+  sudo /usr/bin/update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 10
+  sudo /usr/bin/update-alternatives --set python3 /usr/bin/python3.8
+  sudo /usr/bin/update-alternatives --display python3
+  python3 -V
   ```
 
 ### 2.1) Install and configure python
-  * Python 3.8.3
+  * Python 3.8.3 (For RHEL and SLES)
     Python >= 3.7 is required for running tests. We will install Python 3.8.3 from source in `/usr/local`. 
     Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x ).
 
@@ -81,14 +85,6 @@ export SOURCE_ROOT=/<source_root>/
     python3 -V
     ```
     
-    For Ubuntu 
-    ```bash
-    sudo /usr/bin/update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 10
-    sudo /usr/bin/update-alternatives --set python3 /usr/bin/python3.8
-    sudo /usr/bin/update-alternatives --display python3
-    python3 -V
-    ```
-
   * Install pip
   
     ```bash
@@ -97,17 +93,17 @@ export SOURCE_ROOT=/<source_root>/
     rm get-pip.py
     ```
 
-  _**Notes:**_
-   Upgrading Python on RHEL 7.6, 7.7, 7.8 breaks system tools like yum. So we will switch back to original Python after running tests.
+    _**Note:**_
+    Upgrading Python on RHEL 7.6, 7.7, 7.8 breaks system tools like yum. So we will switch back to original Python after running tests.  
    
-  * Install required Python modules
-
-   ```bash
-   sudo python3 -m pip install appdirs pyparsing packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv pillow
-   sudo python3 -m pip install --upgrade six
-   ```
-   If sudo cannot find python path, add installed python path (like /usr/local/bin) to sudoers file
-   Open file using `visudo` and append path to `secure_path`
+  * Install required Python modules   
+ 
+    ```bash
+    sudo python3 -m pip install appdirs pyparsing packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv pillow
+    sudo python3 -m pip install --upgrade six
+    ```
+    If sudo cannot find python path, add installed python path (like /usr/local/bin) to sudoers file
+    Open file using `visudo` and append path to `secure_path`
    
 ### 2.2) Install Go
 
@@ -159,7 +155,7 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v7.8.1
+git checkout v7.9.1
 ```
 
 ### 3.2) Compile, test and generate configuration files for Beats
@@ -172,25 +168,8 @@ The following patch fixes the `can't load package` error with `make fmt` and `Ex
 Download the files and apply them by executing the following commands:
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.8.1/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.9.1/patch
 wget $PATCH_URL/beats.patch -O - | git apply
-```
-
-The following patch fixes the `failed to get audit status: failed to get audit status ack` error with the auditbeat service.
-This patch needs to be applied after `make auditbeat` command as the patch is applied on files downloaded during make command.
-Once the patch is applied, run `make clean` and compile auditbeat again.
-
-Download the files and apply them by executing the following commands:
-
-```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.8.1/patch
-wget $PATCH_URL/endian.go -P $GOPATH/pkg/mod/github.com/elastic/go-libaudit@v0.4.0
-
-cd $GOPATH/pkg/mod/github.com/elastic/go-libaudit@v0.4.0
-wget $PATCH_URL/audit.patch -O - | patch
-
-cd $GOPATH/pkg/mod/github.com/elastic/go-libaudit@v0.4.0/rule
-wget $PATCH_URL/binary.patch -O - | patch
 ```
 
 #### 3.2.2) To compile, test and generate configuration files for a particular Beat use the commands as shown below
@@ -217,9 +196,9 @@ mage test
 
 * Adding to usr/bin
   
-  ```bash
-  sudo cp "./<beat_name>" /usr/bin/
-  ```
+```bash
+sudo cp "./<beat_name>" /usr/bin/
+```
 
 For example, for Packetbeat:
 
@@ -234,9 +213,9 @@ make system-tests
 
 * Adding Packetbeat to usr/bin
 
-  ```bash
-  sudo cp "./packetbeat" /usr/bin/
-  ```
+```bash
+sudo cp "./packetbeat" /usr/bin/
+```
 
 _**Notes:**_
 
@@ -302,5 +281,5 @@ or disable strict permission and ownership check from commandline
 
 ## Reference
 
-<https://github.com/elastic/beats/blob/v7.8.1/CONTRIBUTING.md>  
-<https://www.elastic.co/guide/en/beats/auditbeat/7.8/running-on-docker.html>  
+<https://github.com/elastic/beats/blob/v7.9.1/CONTRIBUTING.md>  
+<https://www.elastic.co/guide/en/beats/auditbeat/7.9/running-on-docker.html>  
