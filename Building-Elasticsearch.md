@@ -2,7 +2,7 @@
 
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.8.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.9.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES 12 SP5
@@ -13,7 +13,7 @@ _**General Notes**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Building and installing Elasticsearch
+## Build and Install Elasticsearch
 
 ### 1) Build using script
 
@@ -22,10 +22,10 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.8.1/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.9.1/build_elasticsearch.sh
 
 # Build Elasticsearch
-bash build_elasticsearch.sh   [Provide -t option for executing build with tests]
+bash build_elasticsearch.sh  [Provide -t option for executing build with tests, -j AdoptJDK11_openj9 to run with AdoptOpenJDK 11 (With OpenJ9)]
 ```
 
 If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
@@ -41,12 +41,26 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   sudo yum install -y curl git gzip tar wget patch
   ```
+  * With Open JDK:
+    ```
+    sudo yum install -y java-11-openjdk java-11-openjdk-devel
+    ```
+  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+	  * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).	
+
 
 * SLES 12 SP5
 
   ```bash
   sudo zypper install -y curl git gzip tar wget patch
   ```
+
+  * With Open JDK:
+    ```
+    sudo zypper install -y java-11-openjdk java-11-openjdk-devel
+    ```
+   * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+	   * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).
 
 * Ubuntu 18.04
 
@@ -56,37 +70,42 @@ export SOURCE_ROOT=/<source_root>/
   sudo locale-gen en_US.UTF-8
   ```
 
-### 3) Install AdoptOpenJDK
+  * With Open JDK
+    ```
+    sudo apt-get install -y openjdk-11-jdk
+    ```
+	
+  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+    * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).  
 
-Download and install OpenJDK 14 with HotSpot [here](https://adoptopenjdk.net/releases.html?variant=openjdk14&jvmVariant=hotspot#s390x_linux).  
-_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with AdoptOpenJDK 14 version (build 14.0.2+12)._
+_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with AdoptOpenJDK 11 version (build 11.0.8+10)._
 
-### 4) Set the environment variables
+### 3) Set the environment variables
 
 ```bash
 unset JAVA_TOOL_OPTIONS
 export LANG="en_US.UTF-8"
 export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
-export JAVA_HOME=/<Path to AdoptOpenJDK 14>/
-export JAVA14_HOME=/<Path to AdoptOpenJDK 14>/
+export JAVA_HOME=/<Path to JDK>/
+export JAVA11_HOME=/<Path to JDK>/
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
 _**Note:** Ensure system locale is set up correctly for Elasticsearch to build without encoding errors._
 
-### 5) Download Elasticsearch and apply patches
+### 4) Download Elasticsearch and apply patches
 
 ```bash
 cd $SOURCE_ROOT
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v7.8.1
+git checkout v7.9.1
 ```
 
 * Apply gradle patches to create s390x distribution 
 
 ```bash
- export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.8.1/patch"
+ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.9.1/patch"
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/archives/linux-s390x-tar
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/archives/oss-linux-s390x-tar
  wget $PATCH_URL/build.gradle -P $SOURCE_ROOT/elasticsearch/distribution/packages/s390x-deb
@@ -102,15 +121,14 @@ git checkout v7.8.1
  wget -O - $PATCH_URL/diff.patch | git apply
 ```
 
-
-### 6) Build
+### 5) Build
 
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 ./gradlew :distribution:archives:oss-linux-s390x-tar:assemble --parallel
 ```
 
-### 7) Testing (Optional)
+### 6) Testing (Optional)
 
 ```bash
 cd $SOURCE_ROOT/elasticsearch
@@ -126,16 +144,18 @@ _**Notes:**_
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x, such as Machine Learning features._
 * _The node.processors setting is now bounded by the number of available processors. Some X-Pack Test case may fail for this reason. To fix this, ensure the value of node.processors setting does not exceed the number of available processors. 
 * _`Illegal reflective access` warnings in the logs are known issues. See https://github.com/elastic/elasticsearch/issues/40334._  
-* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v7.7.1/TESTING.asciidoc)._
+* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v7.9.1/TESTING.asciidoc)._
 * _User can also create distributions as deb, rpm and docker using below commands. In case of docker distribution, User needs to change Dockerfile to use built tar distribution instead of downloading it._
 * _The test case failures in the module`qa:evil-tests:test` are related to environmental issues and can be ignored. Please refer to this [issue](https://github.com/elastic/elasticsearch/issues/57018) for more info. Setting the `$ES_TMPDIR` can help passing the test._ 
+* _The test case failures in the module`build-tools:compileTestFixturesJava` are related to JDK 11 and can be ignored. It fails on both intel and s390x.
+
 ```bash
 ./gradlew :distribution:packages:s390x-oss-deb:assemble
 ./gradlew :distribution:packages:s390x-oss-rpm:assemble
 ./gradlew :distribution:docker:oss-docker-s390x-build-context:assemble
 ```   
 
-### 8) Install Elasticsearch
+### 7) Install Elasticsearch
 
 ```bash
 cd $SOURCE_ROOT/elasticsearch
@@ -147,14 +167,14 @@ sudo groupadd [username]
 sudo chown [username]:[username] -R /usr/share/elasticsearch/
 ```
 
-### 9) Verify Elasticsearch Server
+### 8) Verify Elasticsearch Server
 
 ```bash
 > elasticsearch --version
-Version: 7.8.1-SNAPSHOT, Build: oss/tar/b5ca9c58fb664ca8bf9e4057fc229b3396bf3a89/2020-08-10T04:31:58.292938Z, JVM: 14.0.1
+Version: 7.9.1-SNAPSHOT, Build: oss/tar/083627f112ba94dffc1232e8b42b73492789ef91/2020-10-05T08:52:59.776397Z, JVM: 11.0.8
 ```
 
-### 10) Start Elasticsearch Server
+### 9) Start Elasticsearch Server
 
 ```bash
 elasticsearch
@@ -168,13 +188,13 @@ Use `curl -X GET http://localhost:9200/` when running Elasticsearch. The output 
   "cluster_name" : "elasticsearch",
   "cluster_uuid" : "_na_",
   "version" : {
-    "number" : "7.8.1-SNAPSHOT",
+    "number" : "7.9.1-SNAPSHOT",
     "build_flavor" : "oss",
     "build_type" : "tar",
-    "build_hash" : "b5ca9c58fb664ca8bf9e4057fc229b3396bf3a89",
-    "build_date" : "2020-08-10T04:31:58.292938Z",
+    "build_hash" : "083627f112ba94dffc1232e8b42b73492789ef91",
+    "build_date" : "2020-10-05T10:51:41.758966995Z",
     "build_snapshot" : true,
-    "lucene_version" : "8.5.1",
+    "lucene_version" : "8.6.2",
     "minimum_wire_compatibility_version" : "6.8.0",
     "minimum_index_compatibility_version" : "6.0.0-beta1"
   },
