@@ -1,9 +1,10 @@
 # Building Kibana
 
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.8.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.9.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* Ubuntu (18.04)
+* SLES (15 SP1)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 
@@ -19,7 +20,7 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.1/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.9.1/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh
@@ -36,7 +37,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.6, 7.7, 7.8)
 
   ```bash
-  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python tar wget zlib-devel patch curl
+  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python tar wget zlib-devel patch curl pixman-devel.s390x cairo cairo-devel cairomm-devel libjpeg-turbo-devel pango pango-devel pangomm pangomm-devel giflib-devel
   ```
 
   * Install GCC 4.9.4 for Node.js
@@ -60,35 +61,31 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (8.1, 8.2)
 
   ```bash
-  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl
+  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl pkgconf-pkg-config pixman-devel.s390x cairo cairo-devel cairomm-devel libjpeg-turbo-devel pango pango-devel pangomm pangomm-devel giflib-devel
   ```
 
-* Ubuntu (18.04)
+* SLES (15.1)
 
   ```bash
-  sudo apt-get update
-  sudo apt-get install -y curl git g++ gzip libssl-dev make python tar wget patch
+  sudo zypper install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl libjpeg8-devel libpixman-1-0-devel cairomm1_0-devel pangomm1_4-devel pkg-config giflib-devel
   ```
+ 
+ * Ubuntu (18.04, 20.04)
 
+   ```bash
+    sudo apt-get update
+    sudo apt-get install -y curl git g++ gzip libssl-dev make python tar wget patch pkg-config libpixman-1-dev libcairo2-dev libpangocairo-1.0-0 libpango1.0-dev libjpeg-dev  ```
+  
 #### 3) Install Node.js
 
-* RHEL (7.6, 7.7)
 ```bash
 cd $SOURCE_ROOT
 sudo mkdir -p /usr/local/lib/nodejs
-wget https://nodejs.org/dist/v12.18.2/node-v12.18.2-linux-s390x.tar.gz
-sudo tar xzvf node-v12.18.2-linux-s390x.tar.gz -C /usr/local/lib/nodejs
-sudo ln -s /usr/local/lib/nodejs/node-v12.18.2-linux-s390x/bin/* /usr/bin/
+wget https://nodejs.org/dist/v10.22.0/node-v10.22.0-linux-s390x.tar.gz
+sudo tar xzvf node-v10.22.0-linux-s390x.tar.gz -C /usr/local/lib/nodejs
+sudo ln -s /usr/local/lib/nodejs/node-v10.22.0-linux-s390x/bin/* /usr/bin/
 ```
 
-* RHEL (7.8, 8.1, 8.2) and Ubuntu (18.04)
-```bash
-cd $SOURCE_ROOT
-sudo mkdir -p /usr/local/lib/nodejs
-wget https://nodejs.org/dist/v10.21.0/node-v10.21.0-linux-s390x.tar.gz
-sudo tar xzvf node-v10.21.0-linux-s390x.tar.gz -C /usr/local/lib/nodejs
-sudo ln -s /usr/local/lib/nodejs/node-v10.21.0-linux-s390x/bin/* /usr/bin/
-```
 
 #### 4) Install Yarn
 
@@ -106,28 +103,21 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
   cd $SOURCE_ROOT
   git clone https://github.com/elastic/kibana.git
   cd kibana
-  git checkout v7.8.1
+  git checkout v7.9.1
   ```
 
 * Apply source code patch:
 
   ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.1/patch/kibana_patch.diff
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.9.1/patch/kibana_patch.diff
   git apply kibana_patch.diff
   ```
 
 * Apply `register_git_hook.diff` (Only for RHEL 7.x)
 
- ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.1/patch/register_git_hook.diff
+  ```bash
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.9.1/patch/register_git_hook.diff
   git apply register_git_hook.diff
-  ```
-
-* Apply nodejs Patch (Only for RHEL 7.6, 7.7)
-
- ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.8.1/patch/nodejs_patch.diff
-  git apply nodejs_patch.diff
   ```
 
 * Bootstrap Kibana
@@ -147,14 +137,18 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
 cd $SOURCE_ROOT/kibana
 yarn test --force
 ```
-_**Note:**_ _Some test case failures can be ignored as they are seen on x86 also._
+_**Note:**_
+
+_Some test case failures can be ignored as they are seen on x86 also._
+
+_Tests case failures `lib/config.test.ts`, `verify_existing_node_builds_task.test.ts`, `download_node_builds_task.test.ts` and `extract_node_builds_task.test.ts` are not related to functionality and can be safely ignored._
 
 #### 7) Install Kibana
 
 ```bash
 cd $SOURCE_ROOT/kibana
 sudo mkdir /usr/share/kibana/
-sudo tar -xzf target/kibana-oss-7.8.1-SNAPSHOT-linux-x86_64.tar.gz -C /usr/share/kibana --strip-components 1
+sudo tar -xzf target/kibana-oss-7.9.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
 sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
 
 sudo groupadd [username]
