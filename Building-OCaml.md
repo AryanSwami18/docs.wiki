@@ -9,7 +9,7 @@ Below versions of OCaml are available in respective distributions at the time of
 *    Ubuntu 18.04 has `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
 
-The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.10.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.11.1 on Linux on IBM Z for following distributions:
 *    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *    SLES (12 SP5, 15 SP1, 15 SP2)
 *    Ubuntu (18.04, 20.04)
@@ -44,7 +44,7 @@ _**General Notes:**_
   ```shell
   git clone git://github.com/ocaml/ocaml.git
   cd ocaml
-  git checkout 4.10.0
+  git checkout 4.11.1
   ```
 
 ## Build and Install
