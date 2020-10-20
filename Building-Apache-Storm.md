@@ -92,7 +92,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 	* SLES 
 	  ```
 	  cd $SOURCE_ROOT
-	  wget https://piccolo.link/sbt-1.2.8.zip
+	  wget https://github.com/sbt/sbt/releases/download/v1.2.8/sbt-1.2.8.zip
 	  unzip sbt-1.2.8.zip
 	  export PATH=$PATH:$SOURCE_ROOT/sbt/bin/
 	  ```
