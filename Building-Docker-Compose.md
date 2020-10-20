@@ -5,7 +5,7 @@ Below versions of [Docker Compose](https://docs.docker.com/compose/) are availab
 *    Ubuntu 20.04  have `1.25.0`
 *    SLES 12 SP5   have `1.2.0`
 
-The instructions provided below specify the steps to build Docker Compose version 1.27.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Docker Compose version 1.27.4 on Linux on IBM Z for following distributions:
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 *   SLES (12 SP5, 15 SP1, 15 SP2)
 *   Ubuntu (18.04, 20.04)
@@ -48,9 +48,9 @@ _**General Notes:**_
 
 #### 1.3) Install docker-compose
 ```bash
-   sudo pip3 install docker-compose==1.27.3
+   sudo pip3 install docker-compose==1.27.4
 ```
-_**Note:**_ In case of an error `TypeError: 'module' object is not callable with using pip3` on RHEL distro or `sudo: pip3: command not found on SLES`, run above command as sudo env PATH=$PATH pip3 install docker-compose==1.27.3.
+_**Note:**_ In case of an error `TypeError: 'module' object is not callable with using pip3` on RHEL distro or `sudo: pip3: command not found on SLES`, run above command as sudo env PATH=$PATH pip3 install docker-compose==1.27.4.
 
 #### 1.4) To verify the Docker Compose installation
 ```bash
