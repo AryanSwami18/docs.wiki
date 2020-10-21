@@ -1,6 +1,6 @@
 # Building CockroachDB
 
-The DRAFT instructions provided below specify the steps to build CockroachDB version 20.1.5 on Linux on IBM Z for the following distributions:
+The DRAFT instructions provided below specify the steps to build CockroachDB version 20.1.7 on Linux on IBM Z for the following distributions:
 *   Ubuntu (18.04, 20.04)
 *   SLES (12 SP5, 15 SP1, 15 SP2)
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build script. Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.5/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -146,7 +146,7 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v20.1.5
+   git checkout v20.1.7
    git submodule update --init --recursive # Fetch the submodules
    ```
 
@@ -154,28 +154,28 @@ _**General Notes:**_
 
    ```bash
    cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.5/patch/cockroach.diff | git apply
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/cockroach.diff | git apply
    ```
 
 *  Apply patches to `c-deps/snappy` using below command:
 
    ```bash
    cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.5/patch/storage.diff | git apply
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/storage.diff | git apply
    ```
 
 *  Apply patches to vendor files using below command:  
 
    ```bash  
    cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach/vendor
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.5/patch/vendor.diff | git apply
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/vendor.diff | git apply
    ```  
 
 *  Apply patch to rocksdb files using below command (only for RHEL 7.x):  
 
   ```bash  
   cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach/
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.5/patch/rocksdb.diff | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/rocksdb.diff | git apply
   ```  
 
 *  Build and install
@@ -212,13 +212,13 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:    v20.1.5-dirty
-Build Time:   2020/09/21 17:42:55
+Build Tag:    v20.1.7-dirty
+Build Time:   2020/10/15 17:42:55
 Distribution: CCL
 Platform:     linux s390x (s390x-linux-gnu)
 Go Version:   go1.13.11
 C Compiler:   gcc 7.5.0
-Build SHA-1:  f990441079c686f9eec32d80044c719175a2bee5
+Build SHA-1:  406792b58d32dc053008cc129b409252798f509c
 Build Type:   development
 ```
 
