@@ -1,6 +1,6 @@
 # Building CockroachDB
 
-The DRAFT instructions provided below specify the steps to build CockroachDB version 20.1.7 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build CockroachDB version 20.1.7 on Linux on IBM Z for the following distributions:
 *   Ubuntu (18.04, 20.04)
 *   SLES (12 SP5, 15 SP1, 15 SP2)
 *   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
