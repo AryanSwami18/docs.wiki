@@ -1,6 +1,6 @@
 # Building OpenResty
 
-The instructions provided below specify the steps to build OpenResty 1.17.8.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build OpenResty 1.17.8.2 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * SLES (12 SP5, 15 SP1, 15 SP2)
@@ -21,7 +21,7 @@ If you want to build OpenResty using manual steps, go to Step 2.
 Use the following commands to build OpenResty using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OpenResty). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.17.8.1/build_openresty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.17.8.2/build_openresty.sh
 # Build OpenResty
 bash build_openresty.sh   [Provide -t option for executing build with tests]
 ```
@@ -90,16 +90,16 @@ _**Note:** Set `/sbin` to your PATH environment variable if not already set. Exa
 
 ```bash
 cd $SOURCE_ROOT
-wget https://openresty.org/download/openresty-1.17.8.1.tar.gz
-tar -xvf openresty-1.17.8.1.tar.gz
+wget https://openresty.org/download/openresty-1.17.8.2.tar.gz
+tar -xvf openresty-1.17.8.2.tar.gz
 ```
   
 ### Step 4: Change the configure file for s390x
 
-* Change file `$SOURCE_ROOT/openresty-1.17.8.1/configure` by executing the following command:
+* Change file `$SOURCE_ROOT/openresty-1.17.8.2/configure` by executing the following command:
 
   ```bash
-  sed -i '742,785s/.*/#&/;717,726s/.*/#&/' $SOURCE_ROOT/openresty-1.17.8.1/configure
+  sed -i '742,785s/.*/#&/;717,726s/.*/#&/' $SOURCE_ROOT/openresty-1.17.8.2/configure
   ```
 
 _**Note:** -msse4.2 compilation option is not supported on s390x._
@@ -107,7 +107,7 @@ _**Note:** -msse4.2 compilation option is not supported on s390x._
 ### Step 5: Build and Install OpenResty
 
 ```bash
-cd $SOURCE_ROOT/openresty-1.17.8.1
+cd $SOURCE_ROOT/openresty-1.17.8.2
 ./configure --without-http_redis2_module --with-http_iconv_module --with-http_postgres_module
 make -j2
 sudo make install
@@ -125,24 +125,24 @@ _**Note:**_ _For options prompted please select the default option._
 #### 6.2) Download files and modify to run sanity tests
 
 ```bash
-mkdir $SOURCE_ROOT/openresty-1.17.8.1/t
-cd $SOURCE_ROOT/openresty-1.17.8.1/t
-wget https://raw.githubusercontent.com/openresty/openresty/v1.17.8.1/t/Config.pm
-wget https://raw.githubusercontent.com/openresty/openresty/v1.17.8.1/t/000-sanity.t
+mkdir $SOURCE_ROOT/openresty-1.17.8.2/t
+cd $SOURCE_ROOT/openresty-1.17.8.2/t
+wget https://raw.githubusercontent.com/openresty/openresty/v1.17.8.2/t/Config.pm
+wget https://raw.githubusercontent.com/openresty/openresty/v1.17.8.2/t/000-sanity.t
 ```
 
   * Apply patch to file `$SOURCE_ROOT/openresty-1.17.8.1/t/Config.pm`
 
       ```bash
-      PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.17.8.1/patch"
+      PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.17.8.2/patch"
       curl -o "Config.pm.diff"  $PATCH_URL/Config.pm.diff
-      patch -l $SOURCE_ROOT/openresty-1.17.8.1/t/Config.pm Config.pm.diff
+      patch -l $SOURCE_ROOT/openresty-1.17.8.2/t/Config.pm Config.pm.diff
       ```
 
-  * Disable `-msse4.2` option in file `$SOURCE_ROOT/openresty-1.17.8.1/t/sanity.t` for all distributions
+  * Disable `-msse4.2` option in file `$SOURCE_ROOT/openresty-1.17.8.2/t/sanity.t` for all distributions
 
       ```bash
-      cd $SOURCE_ROOT/openresty-1.17.8.1/t
+      cd $SOURCE_ROOT/openresty-1.17.8.2/t
       sed -i "/configure line 719/d" 000-sanity.t
       sed -i "/configure line 764/d" 000-sanity.t
       sed -i "/INFO: found -msse4.2 in cc./d" 000-sanity.t
@@ -155,8 +155,8 @@ wget https://raw.githubusercontent.com/openresty/openresty/v1.17.8.1/t/000-sanit
 #### 6.3) Run test cases
 
 ```bash
-export PERL5LIB=$SOURCE_ROOT/openresty-1.17.8.1   # For SLES 15.x,  RHEL 8.x and Ubuntu only
-cd $SOURCE_ROOT/openresty-1.17.8.1
+export PERL5LIB=$SOURCE_ROOT/openresty-1.17.8.2   # For SLES 15.x,  RHEL 8.x and Ubuntu only
+cd $SOURCE_ROOT/openresty-1.17.8.2
 prove -r t
 ```
 
