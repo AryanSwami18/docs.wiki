@@ -1,11 +1,11 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.6  on Linux on IBM Z for the following distributions:  
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.8  on Linux on IBM Z for the following distributions:  
 *	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)  
 *	SLES (12 SP5, 15 SP1, 15 sp2)
 *	Ubuntu (18.04, 20.04)  
 
-The binary for Apache Cassandra version 3.11.6 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.6).
+The binary for Apache Cassandra version 3.11.8 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.6).
 Please note that starting of server as mentioned in Step 4 below is the only verification performed on the binary.  
 
 _**General Notes:**_  
@@ -21,7 +21,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/3.11.6/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/3.11.8/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -t option for executing build with tests]
@@ -119,13 +119,13 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   cd $SOURCE_ROOT/
   git clone https://github.com/apache/cassandra.git
   cd cassandra
-  git checkout cassandra-3.11.6
+  git checkout cassandra-3.11.8
   ```
-#### 1.6) Update build parameters to solve the "StackOverflow" error in execution
+#### 1.7) Update build parameters to solve the "StackOverflow" error in execution
   ```bash
   sed -i 's/Xss256k/Xss32m/g' build.xml conf/jvm.options
   ``` 
-#### 1.7) Build Apache Cassandra:
+#### 1.8) Build Apache Cassandra:
   ```bash
   cd $SOURCE_ROOT/cassandra
   ant
@@ -174,12 +174,12 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   ```
 * Following test suite have intermittent failures
     ``` bash
-    ClientWarningsTest
-    IndexSummaryTest
+    KeyCacheCqlTest
+    AntiCompactionTest
     BatchlogManagerTest
-    FBUtilitiesTest
-    DateTieredCompactionStrategyTest
-    ViewComplexTest
+    UFIdentificationTest
+    UnfilteredRowIteratorsMergeTest
+    UUIDTypeTest
     ```
 
 
@@ -202,11 +202,9 @@ Start an interactive client as follows in another session after the server is re
 
     cqlsh
     Connected to Test Cluster at 127.0.0.1:9042.
-    [cqlsh 5.0.1 | Cassandra 3.11.6-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
+    [cqlsh 5.0.1 | Cassandra 3.11.8-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
     Use HELP for help.
     cqlsh>
-
-
 
 Type in the following commands:
 
