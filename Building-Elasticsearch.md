@@ -220,6 +220,8 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
 
   ```bash
   sudo yum install -y python3-devel
+  sudo mkdir /usr/local/lib/python3.6
+  sudo ln -s /usr/lib/python3.6/site-packages /usr/local/lib/python3.6/
   ```
 
 * SLES 12 SP5
@@ -238,7 +240,19 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
 ### 2) Install Elasticsearch Curator  
    
   ```bash  
-    sudo -H pip3 install elasticsearch-curator
+    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/7.9.1/patch"
+    
+    wget https://github.com/elastic/curator/archive/v5.8.1.tar.gz -O elasticsearch-curator.tar.gz
+    tar -xzvf elasticsearch-curator.tar.gz
+    rm -rf elasticsearch-curator.tar.gz
+    cd curator-5.8.1/
+    curl  -o requirements.patch $PATCH_URL/requirements.patch
+    curl  -o setup.py.patch $PATCH_URL/setup.py.patch
+    curl  -o setup.cfg.patch $PATCH_URL/setup.cfg.patch
+    patch requirements.txt < requirements.patch
+    patch setup.py < setup.py.patch
+    patch setup.cfg < setup.cfg.patch
+    sudo python3 setup.py install
   ```
 _**Note:**_
 
