@@ -18,7 +18,22 @@ _**General Notes:**_
 
 ## Step 1: Build and Install librdkafka 
 
-#### 1.1) Install the build dependencies
+#### 1.1) Build using script
+
+If you want to build librdkafka using manual steps, go to STEP 1.2.
+
+Use the following commands to build librdkafka using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/librdkafka). Please make sure you have wget installed.
+
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/1.5.0/build_librdkafka.sh
+
+# Build librdkafka
+bash build_librdkafka.sh   [Provide -t option for executing build with tests]
+```	
+
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install the build dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -42,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git gcc g++ make python3
     ```
 
-#### 1.2) Download, configure and install librdkafka
+#### 1.3) Download, configure and install librdkafka
 
 *   Download source
 	```bash
@@ -70,11 +85,11 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 ## Step 2: Testing
-#### 2.1) Run the unit tests
+#### 2.1) Run the unit and integration tests (Optional)
 
 ```
-cd $SOURCE_ROOT/librdkafka/tests
-make unit
+cd $SOURCE_ROOT/librdkafka
+make -C tests run_local_quick
 ```
  
 ## References:
