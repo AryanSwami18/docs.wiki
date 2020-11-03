@@ -91,7 +91,7 @@ export SOURCE_ROOT=/<source_root>/
 #### 3.1) Start Solr and create a core
 Extract Apache Solr binary tar to `$SOURCE_ROOT` and follow steps given below.
 ```shell
-cd $SOURCE_ROOT/<Apache_Solr_binary_folder>/solr/bin
+cd $SOURCE_ROOT/<Apache_Solr_binary_folder>/bin
 sudo chmod a+x solr
 ./solr start
 ./solr create -c sample
