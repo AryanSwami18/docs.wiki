@@ -22,7 +22,24 @@ _**General Notes:**_
 #### 1.1) Install dependencies  
 
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.6, 7.7, 7.8)
+	
+   ```shell
+	sudo yum install -y python3-devel python3-setuptools gcc libffi-devel make
+   ```
+   
+   Install openssl 
+   ```
+     wget https://www.openssl.org/source/openssl-1.1.1h.tar.gz
+     tar -xzvf openssl-1.1.1h.tar.gz
+     cd openssl-1.1.1h
+     ./config --prefix=/usr/local --openssldir=/usr/local
+     make
+     sudo make install
+     sudo ldconfig /usr/local/lib64
+     export PATH=/usr/local/bin:$PATH
+   ```
+* RHEL (8.1, 8.2)
 	
    ```shell
 	sudo yum install -y python3-devel python3-setuptools gcc libffi-devel make openssl-devel
