@@ -32,7 +32,15 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  export SOURCE_ROOT=/<source_root>/
  ```  
  
-  * Ubuntu (18.04, 20.04)
+   * Ubuntu 18.04
+ ```shell
+  sudo apt-get update
+  sudo apt-get install sudo wget libhdf5-dev python3-dev python3-pip pkg-config unzip openjdk-11-jdk zip libssl-dev git python3-numpy libblas-dev  liblapack-dev python3-scipy gfortran swig cython3 -y
+  sudo ldconfig
+  sudo pip3 install --no-cache-dir numpy==1.16.2 future wheel backports.weakref portpicker futures enum34 keras_preprocessing keras_applications h5py==2.10.0 tensorflow_estimator setuptools pybind11
+ ```
+  
+  * Ubuntu 20.04
  ```shell
   sudo apt-get update
   sudo apt-get install sudo wget libhdf5-dev python3-dev python3-pip pkg-config unzip openjdk-11-jdk zip libssl-dev git python3-numpy libblas-dev  liblapack-dev python3-scipy gfortran swig cython3 -y
