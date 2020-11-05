@@ -39,27 +39,28 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   export SOURCE_ROOT=/<source_root>/
+  PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/13.0/patch"
   ```  
   
 * RHEL (7.6, 7.7, 7.8)
   ```
-  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex 
+  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex patch curl
   ```
 
 * RHEL (8.1, 8.2)
   ```
-  sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
+  sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils patch curl
   ```
 
 * SLES (12 SP5, 15 SP1, 15 SP2)
   ```
-  sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk
+  sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk patch curl
   ```
 
 * Ubuntu (18.04, 20.04)
   ```
   sudo apt-get update
-  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev
+  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
   ```
 
 #### 2.2) Create postgres user
@@ -82,7 +83,11 @@ If the build completes successfully, follow the notes at the end of the script a
 #### 2.4) Build and Install PostgreSQL
 
   ```
-  cd $SOURCE_ROOT/postgres
+  cd $SOURCE_ROOT/postgres-13.0
+  curl -o timetz.sql_13.diff $PATCH_URL/timetz.sql_13.diff
+  curl -o timetz.out_13.diff $PATCH_URL/timetz.out_13.diff
+  patch src/test/regress/sql/timetz.sql timetz.sql_13.diff
+  patch src/test/regress/expected/timetz.out timetz.out_13.diff
   ./configure
   make
   make check
