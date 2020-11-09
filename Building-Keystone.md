@@ -73,14 +73,22 @@ _**General notes:**_
   ```
 ## Step 2: Install additional python packages
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.6, 7.7, 7.8)
+
+  ```bash
+  sudo pip3 install --upgrade setuptools
+  sudo pip3 install --ignore-installed ipaddress wheel
+  sudo pip3 install six==1.11 tox mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient 
+  ```
+  
+* RHEL (8.1, 8.2)
 
   ```bash
   sudo pip3 install --upgrade setuptools
   sudo pip3 install --ignore-installed ipaddress wheel
   sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient 
   ```
-
+  
 * SLES (12 SP4 , 12 SP5)
 
   ```bash
@@ -178,6 +186,7 @@ git checkout 17.0.0
 ```bash
 sudo pip3 install --ignore-installed -r requirements.txt
 sudo pip3 install --ignore-installed -r test-requirements.txt 
+sudo pip3 install cryptography==3.1.1 --no-cache-dir (RHEL 7.x)
 sudo python3 setup.py install
 sudo tox -egenconfig
 ```
