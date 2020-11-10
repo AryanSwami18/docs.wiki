@@ -1,9 +1,9 @@
 # Building word2vec
 
 The instructions provided below specify the steps to build word2vec version 0.1c on Linux on IBM Z for following distributions:
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*	RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
 *	SLES (12 SP5, 15 SP1, 15 SP2)
-*	Ubuntu (18.04, 20.04)
+*	Ubuntu (18.04, 20.04, 20.10)
 
 _**General notes:**_ 
       
@@ -15,7 +15,7 @@ _**General notes:**_
 
 1. Install standard utilities, packages and platform specific dependencies
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
 
    ```shell
     sudo yum install -y git gcc make wget tar unzip
@@ -27,7 +27,7 @@ _**General notes:**_
     sudo zypper install -y git gcc make wget tar unzip
    ```
    
-* Ubuntu (18.04, 20.04)   
+* Ubuntu (18.04, 20.04, 20.10)   
     
    ```shell
     sudo apt-get update
