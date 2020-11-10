@@ -1,6 +1,6 @@
 # Building CouchDB
 
-The instructions provided below specify the steps to build CouchDB version 3.1.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build CouchDB version 3.1.1 on Linux on IBM Z for the following distributions:
 * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 * Ubuntu (18.04, 20.04)
 
@@ -17,7 +17,7 @@ The instructions provided below specify the steps to build CouchDB version 3.1.0
    Use the following commands to build CouchDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CouchDB). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.0/build_couchdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.1/build_couchdb.sh
 
    # Build CouchDB
    bash build_couchdb.sh   [Provide -t option for executing build with tests]
@@ -139,7 +139,7 @@ sudo pip3 install --upgrade sphinx sphinx_rtd_theme nose requests hypothesis vir
   cd $SOURCE_ROOT
   wget http://ftp.mozilla.org/pub/mozilla.org/js/js185-1.0.0.tar.gz
   tar zxf js185-1.0.0.tar.gz
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.0/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.1/patch"
   curl -o jsval.h.diff $PATCH_URL/jsval.h.diff 
   patch "$SOURCE_ROOT/js-1.8.5/js/src/jsval.h" jsval.h.diff 
   curl -o jsvalue.h.diff $PATCH_URL/jsvalue.h.diff 
@@ -168,7 +168,7 @@ sudo pip3 install --upgrade sphinx sphinx_rtd_theme nose requests hypothesis vir
 cd $SOURCE_ROOT
 git clone https://github.com/apache/couchdb.git
 cd couchdb
-git checkout 3.1.0
+git checkout 3.1.1
 ```
 
 #### 1.11) build CouchDB
@@ -219,8 +219,8 @@ $SOURCE_ROOT/couchdb/dev/run &
 #### 2.3) Make sure it's up and running
 * Verify that the server is up and running by using the `curl http://127.0.0.1:15984/` command. The output should be similar to the following:
 ```bash
-{"couchdb":"Welcome","version":"3.1.0","git_sha":"ff0feea","uuid":"fake_uuid_for_dev","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
+{"couchdb":"Welcome","version":"3.1.1","git_sha":"ce596c6","uuid":"c0fea5556fff03e8f1a1330904dfe7a6","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
 ```
 
 ### References:
-[CouchDB 3.1.0 Documentation](http://docs.couchdb.org/en/3.1.0/index.html)
+[CouchDB 3.1.1 Documentation](http://docs.couchdb.org/en/3.1.1/index.html)
