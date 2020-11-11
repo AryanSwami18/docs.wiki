@@ -17,14 +17,24 @@ _**General Notes:**_
 ## Build and Install Docker Compose
 #### 1.1) Install dependencies
 
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.6, 7.7, 7.8)
+	
+   ```shell
+	sudo yum install -y libffi-devel gcc make
+   ```
+
+   *    Build Python 3.8.x	
+	-- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
+
+   
+*	RHEL (8.1, 8.2)
     ```
     sudo yum install -y python3-devel libffi-devel openssl-devel gcc make
     ```
 
 *   SLES 12 SP5
     ```
-    sudo zypper install -y libopenssl-devel libffi48-devel gcc make gawk
+    sudo zypper install -y libffi48-devel gcc make gawk
     ```
     *   Build Python 3.8.x	
 	-- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
@@ -45,6 +55,7 @@ _**General Notes:**_
     ```bash
     sudo -H pip3 install --upgrade pip
     ```
+_**Note:**_ In case of an error `sudo: pip3: command not found on RHEL`, run above command as sudo -H env PATH=$PATH pip3 install --upgrade pip.
 
 #### 1.3) Install docker-compose
 ```bash
