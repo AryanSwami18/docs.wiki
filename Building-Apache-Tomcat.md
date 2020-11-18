@@ -2,11 +2,12 @@
 
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.6, 7.7, 7.8) have `7.0.76`
-*    SLES 12 SP5 has `9.0.36-3.42.2`
-*    SLES 15 SP1 has `9.0.36-4.41.2`
+*    RHEL (7.7, 7.8, 7.9) have `7.0.76`
+*    SLES 12 SP5 has `9.0.36-3.50.1`
+*    SLES 15 SP1 has `9.0.36-4.44.3`
 *    Ubuntu 18.04 has `9.0.16-3ubuntu0.18.04.1`
-*    Ubuntu 20.04 has `9.0.31-1`
+*    Ubuntu 20.04 has `9.0.31-1` 
+*    Ubuntu 20.10 has `9.0.37-3`
 
 #### _General Notes:_  
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,69 +17,45 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 
 #### 1. Install Java
 
-*   RHEL (7.6, 7.7, 7.8)
+*   RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
 
-    *   With IBM SDK:
+    *   With OpenJDK11:  
         ```shell
-        sudo yum install -y java-1.8.0-ibm
-        ```
-
-    *   With OpenJDK:  
-        ```shell
-        sudo yum install -y java-1.8.0-openjdk
+        sudo yum install -y java-11-openjdk-devel
         ```
 	
-    *   With AdoptOpenJDK:
+    *   With AdoptOpenJDK11:
 
-        * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
+        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10_openj9-0.21.0/OpenJDK11U-jdk_s390x_linux_openj9_11.0.8_10_openj9-0.21.0.tar.gz).
 
-
-*   RHEL (8.1, 8.2)
-    
-    *   With IBM SDK:
-    
-    	* Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
-	
-    *   With OpenJDK:  
-        ```shell
-        sudo yum install -y java-1.8.0-openjdk
-        ```
-
-    *   With AdoptOpenJDK:
-
-        * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
+        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.8_10.tar.gz).
 
 *   SLES (12 SP5, 15 SP1, 15 SP2)
-    
-    * With IBM SDK:
-        ```shell
-        sudo zypper install --auto-agree-with-licenses -y java-1_8_0-ibm
-        ``` 
 	
-    *   With OpenJDK:  
+    *   With OpenJDK11:  
         ```shell
-        sudo zypper install -y java-1_8_0-openjdk
+        sudo zypper install -y java-11-openjdk-devel
         ```
 
-    *   With AdoptOpenJDK:
+    *   With AdoptOpenJDK11:
 
-        * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
+        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10_openj9-0.21.0/OpenJDK11U-jdk_s390x_linux_openj9_11.0.8_10_openj9-0.21.0.tar.gz).
+
+        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.8_10.tar.gz).
     
-*   Ubuntu (18.04, 20.04)
+*   Ubuntu (18.04, 20.04, 20.10)
 
-    *   With IBM SDK:
- 
-        * Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.  
-
-    *	With OpenJDK:
+    *	With OpenJDK11:
         ```shell
         sudo apt-get update
-        sudo apt-get install -y openjdk-8-jdk
+        sudo apt-get install -y openjdk-11-jdk
         ```
     
-    *   With AdoptOpenJDK:
+    *   With AdoptOpenJDK11:
 
-        * Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
+        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10_openj9-0.21.0/OpenJDK11U-jdk_s390x_linux_openj9_11.0.8_10_openj9-0.21.0.tar.gz).
+
+        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.8_10.tar.gz).
 
 
 #### 2. Set environment variables
