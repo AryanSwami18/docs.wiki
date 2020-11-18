@@ -4,12 +4,13 @@ The following version of Consul are available in the respective distribution at 
 
 * Ubuntu 18.04 has `0.6.4`
 * Ubuntu 20.04 has `1.5.2`
+* Ubuntu 20.10 has `1.7.4`
 
-The instructions provided below specify the steps to build Consul v1.8.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.8.5 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
 * SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
 ***General Notes:***
 
@@ -25,7 +26,7 @@ The instructions provided below specify the steps to build Consul v1.8.3 on Linu
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.8.3/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.8.5/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -39,45 +40,44 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
   
   ```bash
-  sudo yum install -y curl gcc git make wget patch
+  sudo yum install -y curl gcc git make wget
   ```
 
 * SLES (12 SP5, 15 SP1, 15 SP2)
 
   ```bash
-  sudo zypper install -y curl gcc git make wget awk patch
+  sudo zypper install -y curl gcc git make wget awk
   ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y curl gcc git make wget patch
+  sudo apt-get install -y curl gcc git make wget
   ```
 
-* Install Go 1.14.4
-  ```
-  export GOPATH=$SOURCE_ROOT
-  export PATH=$PATH:$GOPATH/bin
-  export GO_INSTALL_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.14.4/build_go.sh"
+* Install Go 1.14.9
+  ```bash
+  export GO_INSTALL_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.15.3/build_go.sh"
   cd $SOURCE_ROOT
   wget -O build_go.sh $GO_INSTALL_URL
-  bash build_go.sh
+  bash build_go.sh -v 1.14.9
+  export GOPATH=$SOURCE_ROOT
+  export PATH=$GOPATH/bin:$PATH
   ```
 
 ### 1.3) Get the source code and build Consul
 
 ```bash
-
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.8.3
+git checkout v1.8.5
 make tools
 make dev
 ```
@@ -91,7 +91,7 @@ $GOPATH/bin/consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.8.3
+Consul v1.8.5
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -111,7 +111,8 @@ _**Note:**_ In case of unexpected test failures try running the test individuall
 
   ```bash
   go test -v <package_name> -run <failed_test_name>
-  ```    
+  ```
+  _**Note:**_ On RHEL 7.* distributions, The tests `TestTestCAAndLeaf_xc/TestTestCAAndLeaf_xc-ec-224` and `TestTestCAAndLeaf_xc/TestTestCAAndLeaf-ec-224` are known to fail. These tests also fail on x86_64 so the failures are not specific to s390x.
 ## Step 3: Verification
 
 ### 3.1) Run Consul Agent
