@@ -4,12 +4,14 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 18.04 has `1.3.4`
 * Ubuntu 20.04 has `1.6.1`
+* Ubuntu 20.10 has `1.7.4-1`
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.8.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.8.2 on Linux on IBM Z for following distributions:
+
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1)
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_
 
@@ -24,7 +26,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.7, 7.8, 7.9)
 
   ```bash
   sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
@@ -43,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   source /opt/rh/rh-php72/enable
   ```
 
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
 
   ```bash
   sudo yum install -y which autoconf automake cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
@@ -55,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
   ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
   ```bash
   sudo apt-get update
@@ -67,13 +69,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.8.0
+  sudo env PATH=$PATH pecl install mongodb-1.8.2
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.8.0
+  sudo pecl install mongodb-1.8.2
   ```
 
   **Note:**
