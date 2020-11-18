@@ -89,7 +89,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   ```shell
   export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.2.0/patch"
-  wget -O tfs_patch.diff $PATCH_URL/tfs.patch
+  wget -O tfs_patch.diff $PATCH_URL/tfs_patch.diff
   sed -i "s?source_root?$SOURCE_ROOT?" tfs_patch.diff
   git apply tfs_patch.diff
   cd $SOURCE_ROOT/tensorflow
