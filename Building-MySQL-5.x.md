@@ -2,10 +2,10 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	Ubuntu (18.04) has `5.7.31`
+*	Ubuntu (18.04) has `5.7.32`
 
-The instructions provided below specify the steps to build MySQL version 5.7.31 on Linux on IBM Z for the following distributions:
-*	RHEL (7.6, 7.7, 7.8)
+The instructions provided below specify the steps to build MySQL version 5.7.32 on Linux on IBM Z for the following distributions:
+*	RHEL (7.8, 7.9)
 *	SLES (12 SP5)
 
 _**General Notes:**_
@@ -21,7 +21,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.31/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.32/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -34,14 +34,14 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.6, 7.7, 7.8)
+*   RHEL (7.8, 7.9)
     ```shell
     sudo yum install -y bison cmake gcc gcc-c++ git hostname make ncurses-devel openssl openssl-devel
     ```
 
 *   SLES (12 SP5)
     ```shell
-    sudo zypper install -y bison cmake gawk gcc gcc-c++ git libopenssl-devel make ncurses-devel
+    sudo zypper install -y bison cmake gawk gcc gcc-c++ git-core libopenssl-devel make ncurses-devel
     ```
 
 ### Step 3: Product Build - MySQL
@@ -52,22 +52,21 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-5.7.31
+git checkout mysql-5.7.32
 mkdir build
 cd build
 ```
 
 #### 3.2) Configure MySQL
 
-*   RHEL and SLES 
-    ```shell
-    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
-    ```
-    **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/5.7/en/source-configuration-options.html).
+```shell
+ cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
+ ```
+ **Note:** For more MySQL source configuration options, please visit theirofficial [guide](https://dev.mysql.com/doc/refman/5.7/ensource-configuration-options.html).
 
 #### 3.3) Build and Install MySQL
 
-```
+```shell
 make
 sudo make install
 ```
