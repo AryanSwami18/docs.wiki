@@ -9,12 +9,12 @@ Neo4j binaries are available and can be downloaded from [here](https://neo4j.com
 
 ##  Step 1: Install Java
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
   
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
