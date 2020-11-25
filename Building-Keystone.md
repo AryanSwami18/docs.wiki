@@ -95,7 +95,7 @@ _**General notes:**_
   sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
   sudo ln -fs /usr/lib64/libpq.so.5 /usr/lib64/libpq.so
   sudo pip3 install --upgrade setuptools
-  sudo pip3 install six tox cryptography mod_wsgi python-memcached python-openstackclient requests pika mysqlclient
+  sudo pip3 install six tox mod_wsgi python-memcached python-openstackclient requests pika mysqlclient
   ```
 * SLES 15 SP1
 
@@ -112,7 +112,7 @@ _**General notes:**_
   ```bash
   sudo pip3 install --upgrade setuptools
   sudo pip3 install six tox cryptography mod_wsgi python-memcached python-openstackclient requests pika # Ubuntu 18.04
-  sudo pip3 install six tox cryptography mod_wsgi python-memcached python-openstackclient requests pika mysqlclient  # Ubuntu 16.04
+  sudo pip3 install six tox mod_wsgi python-memcached python-openstackclient requests pika mysqlclient  # Ubuntu 16.04
   ```
 
 _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
@@ -186,7 +186,7 @@ git checkout 17.0.0
 ```bash
 sudo pip3 install --ignore-installed -r requirements.txt
 sudo pip3 install --ignore-installed -r test-requirements.txt 
-sudo pip3 install cryptography==3.1.1 --no-cache-dir (RHEL 7.x)
+sudo pip3 install cryptography==3.1.1 --no-cache-dir (For RHEL 7.x, SLES 12.x, Ubuntu 16.04)
 sudo python3 setup.py install
 sudo tox -egenconfig
 ```
