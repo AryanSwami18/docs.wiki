@@ -2,12 +2,12 @@
 
 Below versions of C MongoDB Driver are available in respective distributions at the time of creation of these build instructions:   
 
-*  Ubuntu 18.04 has `1.9.2`
+*  Ubuntu 18.04 has `1.9.3`
 *  Ubuntu 20.04 has `1.16.1`
 *  Ubuntu 20.10 has `1.17.0`
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.17.1 on Linux on IBM Z for following distributions:
-*	RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
+The instructions provided below specify the steps to build C MongoDB Driver version 1.17.2 on Linux on IBM Z for following distributions:
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_ 	
@@ -22,24 +22,24 @@ _**General Notes:**_
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```   
-  * RHEL (7.7, 7.8, 7.9)
+  * RHEL (7.8, 7.9)
     ```
     sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig tar wget
     ```
 
- 	* CMake 3.3.2
+    * CMake 3.3.2
 
-         ```
-     	 cd $SOURCE_ROOT
-         wget https://cmake.org/files/v3.3/cmake-3.3.2.tar.gz
-         tar -xzf cmake-3.3.2.tar.gz
-         cd cmake-3.3.2
-         ./bootstrap --prefix=/usr
-         make
-         sudo make install
-         ```  
+      ```
+      cd $SOURCE_ROOT
+      wget https://cmake.org/files/v3.3/cmake-3.3.2.tar.gz
+      tar -xzf cmake-3.3.2.tar.gz
+      cd cmake-3.3.2
+      ./bootstrap --prefix=/usr
+      make
+      sudo make install
+      ```
 
-  * RHEL (8.1, 8.2)
+  * RHEL (8.1, 8.2, 8.3)
     ```
     sudo yum install -y cyrus-sasl-devel gcc-c++ cmake make openssl-devel pkgconfig tar wget
     ```
@@ -53,9 +53,9 @@ _**General Notes:**_
 #### 1.2) Configure, build and install the MongoDB C Driver   
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.1/mongo-c-driver-1.17.1.tar.gz
-tar -xzf mongo-c-driver-1.17.1.tar.gz
-cd mongo-c-driver-1.17.1
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.2/mongo-c-driver-1.17.2.tar.gz
+tar -xzf mongo-c-driver-1.17.2.tar.gz
+cd mongo-c-driver-1.17.2
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -131,7 +131,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.17.1");
+    BSON_APPEND_UTF8 (doc, "version", "1.17.2");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -189,10 +189,10 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.17.1" }
-{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf923" }, "line" : "0" }
-{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf924" }, "line" : "1" }
-{ "_id" : { "$oid" : "5c7597cb48fe2f36445bf925" }, "line" : "2" }
+  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.17.2" }
+  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf923" }, "line" : "0" }
+  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf924" }, "line" : "1" }
+  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf925" }, "line" : "2" }
   ```
 
   _**Note:**_ More examples can be found [here](http://mongoc.org/libmongoc/current/tutorial.html#starting-mongodb) on the official mongoc tutorial page.
