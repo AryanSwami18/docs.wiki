@@ -138,7 +138,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 * SLES (15 SP1)
 
   ```bash
-  zypper install -y autoconf automake bison cmake flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel librdmacm1 libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 python3-xattr rdma-core-devel readline-devel zlib-devel which
+  zypper install -y autoconf automake bison cmake flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel librdmacm1 libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 python3-xattr rdma-core-devel readline-devel zlib-devel which gawk
   ```
 
   * Build openssl
@@ -206,6 +206,8 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 ### Step 3: Download, Configure and Build GlusterFS
 
 * Download and configure source
+
+  _**Note:**_ : _If git clone fails with SSL certificate issue, execute `git config --global http.sslVerify false` command and then do git clone._
 
   ```bash
   cd $SOURCE_ROOT
