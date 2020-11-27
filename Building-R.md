@@ -6,8 +6,8 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 20.04 has `3.6.3`
 * SLES 12 SP5 and 15 SP1  has `3.2.5`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.2 on Linux on IBM Z for following distributions:
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.3 on Linux on IBM Z for following distributions:
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP1, 15 SP2)
 *	Ubuntu (18.04, 20.04)
 
@@ -20,13 +20,13 @@ _**General Notes:**_
 
 If you want to build R manually, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.2/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.3/build_r.sh).  Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.2/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.3/build_r.sh
 
 # Build R
-bash build_r.sh   [Provide -t option for executing build with tests]
+bash build_r.sh  [Provide -j (AdoptJDK-HotSpot|AdoptJDK-OpenJ9|OpenJDK) -t option for executing build along with tests with specific java ] 
 ```
 
 If the build completes successfully, go to step 3.2. In case of error, check `logs` for more details or go to step 2 to follow manual build steps.
@@ -37,12 +37,12 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 #### 2.1) Install dependencies
 
 
-  * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)  
+  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)  
 
     * With OpenJDK:
 
        ```
-    	 sudo yum install -y gcc wget tar make rpm-build zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros info gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel help2man procps which  java-11-openjdk java-11-openjdk-devel 
+    	 sudo yum install -y gcc wget tar make rpm-build zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros info gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel help2man procps which  java-11-openjdk java-11-openjdk-devel
        ```
 	
     * With AdoptOpenJDK 11:
@@ -59,7 +59,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     * With OpenJDK:
 
       ```
-      sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-11-openjdk-devel
+      sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-11-openjdk java-11-openjdk-devel
       ```
 
     * With AdoptOpenJDK 11:
@@ -73,10 +73,10 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 
   * Ubuntu (18.04, 20.04)  
 
-    * With OpenJDK: (Ubuntu 18.04 & 20.04 only)
+    * With OpenJDK: 
     
       ```
-      sudo apt-get install -y wget tar gcc g++ ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales openjdk-11-jdk
+      sudo apt-get install -y wget tar gcc g++ ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales openjdk-11-jdk openjdk-11-jdk-headless
       ```
     * With AdoptOpenJDK 11:
 
@@ -86,7 +86,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
         ```
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-    _**Note:** At the time of creating these instructions, R has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.7+10`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.7+10`)._
+    _**Note:** At the time of creating these instructions, R has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.9.1+1`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.9.1+1`)._
 
 
   
@@ -103,8 +103,8 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-4/R-4.0.2.tar.gz
-  tar zxvf R-4.0.2.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.0.3.tar.gz
+  tar zxvf R-4.0.3.tar.gz
   ```
 
 #### 2.4) Build and Install R
@@ -112,7 +112,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-4.0.2/configure --with-x=no --with-pcre1
+  ../R-4.0.3/configure --with-x=no --with-pcre1
   make
   sudo make install
   ```
@@ -121,7 +121,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 
 #### 3.1) Execute test cases
 
-  * For RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+  * For RHEL (7.8, 7.9, 8.1, 8.2. 8.3)
 
     ```
     cd $SOURCE_ROOT/build
