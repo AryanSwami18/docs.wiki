@@ -2,14 +2,14 @@
 
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
-*   Ubuntu (18.04, 20.04) has `2.11.12-4`
-*   RHEL (8.1, 8.2) has `2.10.6`
+*   Ubuntu (18.04, 20.04, 20.10) has `2.11.12-4`
+*   RHEL (8.1, 8.2, 8.3) has `2.10.6`
 
 The instructions provided below specify the steps to build Scala version 2.13.3 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP1, 15 SP2) 
-*   Ubuntu (18.04, 20.04) 
+*   Ubuntu (18.04, 20.04, 20.10) 
 
 _**General Notes:**_ 	
 
@@ -24,7 +24,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2) 
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3) 
 
 
     *   With OpenJDK
@@ -55,7 +55,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
  
-*   Ubuntu (18.04, 20.04)
+*   Ubuntu (18.04, 20.04, 20.10)
  
     *   With OpenJDK
 
