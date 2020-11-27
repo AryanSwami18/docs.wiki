@@ -1,6 +1,6 @@
 # Building Kubernetes Minikube
 
-[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the latest version on Linux on IBM Z.
+[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.15.1 on Linux on IBM Z.
 
 _**General Notes:**_
 
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to install Minikube using the installtion [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Minikube). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.13.0/build_minikube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Minikube/1.15.1/build_minikube.sh
 
    # Install Minikube
    bash build_minikube.sh
@@ -28,7 +28,7 @@ _**General Notes:**_
 
 2. Install the build dependencies
      
-   * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+   * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
      ```bash
      sudo yum install wget curl conntrack
@@ -40,7 +40,7 @@ _**General Notes:**_
      sudo zypper install wget curl conntrack-tools
      ```
 
-   * Ubuntu (18.04, 20.04)
+   * Ubuntu (18.04, 20.04, 20.10)
 
      ```bash
      sudo apt-get update
@@ -51,6 +51,7 @@ _**General Notes:**_
    ```bash
    git clone https://github.com/kubernetes/minikube.git
    cd minikube
+   git checkout v1.15.1
    make storage-provisioner-image
    ```
 
@@ -58,11 +59,9 @@ _**General Notes:**_
 
 ```bash
 export KUBERNETES_VERSION=`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`
-curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
+curl -LO https://github.com/kubernetes/minikube/releases/download/v1.15.1/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
 curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
 ```
-
-_**Notes:**_ See <https://github.com/kubernetes/kubernetes/issues/87197> for the issue of this problem.
 
 ## Test Minikube service
 
