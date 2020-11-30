@@ -4,6 +4,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 
 * Ubuntu 18.04 has `3.6.10-1`
 * Ubuntu 20.04 has `3.8.2-0ubuntu1`
+* SLES 15 SP2 has `3.8.3-1.27`
 
 The instructions provided below specify the steps to build RabbitMQ version 3.8.9 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 8.1, 8.2)
