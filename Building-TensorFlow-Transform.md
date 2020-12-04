@@ -135,7 +135,7 @@ It is also possible to build and install TensorFlow Transform manually. This ste
 
   * Applying the following patch
   ```bash
-  export PATCH_URL="https://github.com/linux-on-ibm-z/scripts/blob/master/TensorflowTransform/0.22.0/patch/tft.patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/0.22.0/patch/tft.patch"
   curl -o tft.patch $PATCH_URL
   git apply --ignore-whitespace tft.patch
   ```
