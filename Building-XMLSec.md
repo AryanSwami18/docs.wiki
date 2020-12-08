@@ -8,7 +8,7 @@ Below versions of XMLSec are available in respective distributions:
 *    Ubuntu 18.04 has `1.2.25`
 *    Ubuntu (20.04, 20.10) has `1.2.28`
 
-The instructions provided below specify the steps to build XMLSec 1.2.30 on Linux on IBM Z for following distributions:  
+The instructions provided below specify the steps to build XMLSec 1.2.31 on Linux on IBM Z for following distributions:  
 
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP1, 15 SP2)
@@ -21,7 +21,7 @@ _**General Notes:**_
 	 
  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-## Step 1: Building and Installing XMLSec
+## Step 1: Build and Install XMLSec
 
 #### 1) Install dependencies
 
@@ -48,7 +48,7 @@ _**General Notes:**_
      cd /<source_root>/
      git clone git://github.com/lsh123/xmlsec.git
      cd xmlsec
-     git checkout xmlsec-1_2_30
+     git checkout xmlsec-1_2_31
    ```
   
 #### 3) Generate and then run the configuration
@@ -73,4 +73,4 @@ _**General Notes:**_
    
 ### References:
   https://www.aleksey.com/xmlsec/  
-  https://github.com/lsh123/xmlsec  
+  https://github.com/lsh123/xmlsec
