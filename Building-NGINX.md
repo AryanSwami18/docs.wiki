@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 * SLES (12 SP5, 15 SP1, 15 SP2)
 
     ```source-shell
-    sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel
+    sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel gzip
     ```
 	
 * Ubuntu 18.04
