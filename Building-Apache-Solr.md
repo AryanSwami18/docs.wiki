@@ -7,23 +7,17 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://lucene.apache.org/solr/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-#### Step 1: Install Dependencies
+## Step 1: Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
-	*   With IBM SDK
+	*   With OpenJDK 11 
 		```shell
-		sudo yum install -y git java-1.8.0-ibm-devel tar wget lsof
+		sudo yum install -y git java-11-openjdk tar wget lsof
 		```
 
-	*   With AdoptOpenJDK 8
-        ```shell
-        sudo yum install -y git tar wget lsof
-        ```
-        *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
-	  
 	*   With AdoptOpenJDK 11
         ```shell
         sudo yum install -y git tar wget lsof
@@ -32,39 +26,24 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES (12 SP5, 15 SP1, 15 SP2)
 	
-	*   With IBM SDK
+	*   With OpenJDK 11
 		```shell
-		sudo zypper install -y --auto-agree-with-licenses git java-1_8_0-ibm-devel tar wget gzip gawk lsof
+		sudo zypper install -y --auto-agree-with-licenses git java-11-openjdk tar wget gzip gawk lsof
 		```
 	
-	*   With AdoptOpenJDK 8
-        ```shell
-        sudo zypper install -y git tar wget gzip gawk lsof
-        ```
-        *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).
-	  
 	*   With AdoptOpenJDK 11
         ```shell
         sudo zypper install -y git tar wget gzip gawk lsof
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).  
 
-*   Ubuntu (18.04, 20.04)
+*   Ubuntu (18.04, 20.04, 20.10)
 
-	*   With IBM SDK
+	*   With OpenJDK 11
         ```shell
         sudo apt-get update	
-        sudo apt-get -y install ant git tar wget lsof
+        sudo apt-get -y install ant git tar wget lsof openjdk-11-jre
         ```
-        *   Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/). 
-
-
-	*   With AdoptOpenJDK 8
-        ```shell
-        sudo apt-get update
-        sudo apt-get install -y ant git tar wget lsof
-        ```
-        *   Download and install AdoptOpenJDK 8 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9).	
 		
 	*   With AdoptOpenJDK 11
         ```shell
@@ -73,11 +52,13 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
- _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `IBM JDK 8(build 8.0.6.11)`, `AdoptOpenJDK 8 with OpenJ9 (build 1.8.0_262-b10)`, 
-`AdoptOpenJDK 11 with HotSpot (build 11.0.8+10)` and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.8+10)`._
+ _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `OpenJDK 11 (build 11.0.9+11-LTS) on RHEL`, 
+`OpenJDK 11 (build 11.0.9.1+1-Ubuntu-0ubuuntu1) on Ubuntu`, `OpenJDK 11 (build 11.0.9+11-suse-3.48.1) on SLES 15 SPx`, 
+`OpenJDK 11 (build 11.0.9+11-suse-3.15.1) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.9.1+1)` 
+and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.9+11)`._
 
   
-#### Step 2 : Set Environment Variables
+## Step 2 : Set Environment Variables
 
 *   Set JAVA_HOME and PATH
 
