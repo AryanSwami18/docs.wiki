@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (8.1, 8.2)
 
   ```bash
-  sudo yum install -y git curl make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel
+  sudo yum install -y git curl make wget tar gcc libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel
   ```
 
 * SLES 12 SP5
@@ -54,7 +54,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y git curl make wget tar gcc libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev python3.8 python3.8-dev python3.8-venv python3.8-distutils python3-lib2to3  
+  sudo apt-get install -y git curl make wget tar gcc libcap-dev libpcap0.8-dev openssl libffi-dev libpython3-dev libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev python3.8 python3.8-dev python3.8-venv python3.8-distutils python3-lib2to3  
   sudo /usr/bin/update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 10
   sudo /usr/bin/update-alternatives --set python3 /usr/bin/python3.8
   sudo /usr/bin/update-alternatives --display python3
