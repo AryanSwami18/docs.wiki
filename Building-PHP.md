@@ -2,20 +2,20 @@
 
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.6, 7.7, 7.8) has `5.4.16`
+* RHEL (7.7, 7.8, 7.9) has `5.4.16`
 * RHEL (8.1) has `7.2.11`
 * RHEL (8.2) has `7.2.24`
 * SLES (12 SP5) has `7.4.6`
 * SLES (15 SP1) has `7.2.5`
 * Ubuntu (18.04) has `7.2.24`
 * Ubuntu (20.04) has `7.4.3`
+* Ubuntu (20.10) has `7.4.9`
 
+The instructions provided below specify the steps to build PHP v7.4.11 on Linux on IBM Z for the following distributions:
 
-The instructions provided below specify the steps to build PHP v7.4.8 on Linux on IBM Z for the following distributions:
-
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
 * SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
 
 _**General Notes:**_
@@ -32,7 +32,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.8/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.11/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -49,7 +49,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     export SOURCE_ROOT=/<source_root>/
 
     PACKAGE_NAME="PHP"
-    PACKAGE_VERSION="7.4.8"
+    PACKAGE_VERSION="7.4.11"
 
     PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
@@ -123,7 +123,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     sudo apt-get install -y locales language-pack-de libaspell-dev libbz2-dev libcurl4-gnutls-dev libenchant-dev libfreetype6-dev libgmp-dev libicu-dev libjpeg-dev libkrb5-dev libonig-dev libpng-dev libpq-dev libpspell-dev libsasl2-dev libsqlite3-dev libsodium-dev libtidy-dev libxml2-dev libxpm-dev libxslt1-dev libzip-dev librecode-dev libreadline-dev libssl-dev libpq-dev libmysqlclient-dev libgdbm-dev autoconf automake make patch curl git pkg-config libtool gcc g++ openssl re2c
     ```
 
-* Ubuntu (20.04)
+* Ubuntu (20.04, 20.10)
 
     ```bash
     sudo apt-get update
@@ -133,9 +133,9 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 
 ### 2.2) Build additional dependencies
 
-  * OpenSSL (Only on Ubuntu 20.04 and RHEL 8.x)
+  * OpenSSL (Only on Ubuntu 20.04, Ubuntu 20.10 and RHEL 8.x)
     ```bash
-      # Ubuntu 20.04: ver=1_1_1c
+      # Ubuntu 20.04, 20.10: ver=1_1_1c
       # RHEL 8.x: ver=1_0_2l
 
       cd "$SOURCE_ROOT"
@@ -369,6 +369,10 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     ```
 
 _**Note:**_
+
+* _Following Test Case will fail on s390x:_
+
+* Test stream_isatty fails, run the tests again and it will pass. For more [info](https://bugs.php.net/bug.php?id=75864).
 
 * _Following Test Cases will fail on both s390x and intel:_
 
