@@ -1,16 +1,10 @@
 # Building CXX MongoDB Driver
 
-Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:   
+The instructions provided below specify the steps to build CXX MongoDB Driver 3.6.1 on Linux on IBM Z for following distributions:
 
-*  Ubuntu 18.04 has `1.1.2`
-*  Ubuntu 20.04 has `1.1.3`
-*  RHEL (7.6, 7.7, 7.8) has `3.2.0`
-
-The instructions provided below specify the steps to build CXX MongoDB Driver 3.6.0 on Linux on IBM Z for following distributions:
-
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_ 
  
@@ -18,76 +12,78 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver 3.6.0
+### Step 1: Build and Install CXX MongoDB Driver 3.6.1
 
 #### 1.1) Install dependencies	
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
 
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.8, 7.9)
   ```shell
-  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget 
+  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget
   ```
   * CMake 3.3.2
   
     ```
-	cd $SOURCE_ROOT
-	wget https://cmake.org/files/v3.3/cmake-3.3.2.tar.gz
-	tar -xzvf cmake-3.3.2.tar.gz
-	cd cmake-3.3.2
-	./bootstrap --prefix=/usr
-	make
-	sudo make install
+    cd $SOURCE_ROOT
+    wget https://cmake.org/files/v3.3/cmake-3.3.2.tar.gz
+    tar -xzvf cmake-3.3.2.tar.gz
+    cd cmake-3.3.2
+    ./bootstrap --prefix=/usr
+    make
+    sudo make install
     ```
     
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
   ```shell
-  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget diffutils cmake python2
+  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget diffutils cmake python3
   ```
   
-* SLES ( 12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP1, 15 SP2)
   ```shell
-  sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ git make libopenssl-devel pkg-config snappy-devel tar wget
+  sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ git make libopenssl-devel pkg-config snappy-devel tar wget gzip
   ```
 
-* Ubuntu (18.04, 20.04) 
+* Ubuntu (18.04, 20.04, 20.10)
   ```shell
   sudo apt-get update
-  sudo apt-get install -y cmake gcc g++ git libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget
+  sudo apt-get install -y cmake gcc g++ git libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget python3
   ```
 
 #### 1.2) Build and Install MongoDB C Driver
-```shell
-cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.15.0/mongo-c-driver-1.17.0.tar.gz
-tar -xzvf mongo-c-driver-1.17.0.tar.gz
-cd mongo-c-driver-1.17.0
-mkdir cmake-build
-cd cmake-build
-cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
-make
-sudo make install
-```
+  ```shell
+  cd $SOURCE_ROOT
+  wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.2/mongo-c-driver-1.17.2.tar.gz
+  tar -xzvf mongo-c-driver-1.17.2.tar.gz
+  cd mongo-c-driver-1.17.2
+  mkdir cmake-build
+  cd cmake-build
+  cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
+  make
+  sudo make install
+  ```
 
 #### 1.3) Build and Install MongoDB CXX Driver
-```shell
-cd $SOURCE_ROOT
-git clone https://github.com/mongodb/mongo-cxx-driver.git
-cd mongo-cxx-driver
-git checkout r3.6.0
-cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
-```
-If you are using the default MNMLSTC polyfill and are installing to a directory requiring root permissions, you should install the polyfill with `sudo` before running `make` so you don’t have to run all of make with sudo:	
-```shell
-sudo make EP_mnmlstc_core
-```
-Once MNMLSTC is installed, or if you are using a different polyfill, build and install the driver:  
-```shell
-make
-sudo make install
-```    
+  ```shell
+  cd $SOURCE_ROOT
+  git clone https://github.com/mongodb/mongo-cxx-driver.git
+  cd mongo-cxx-driver
+  git checkout r3.6.1
+  cd build
+  cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
+  ```
+
+  If you are using the default MNMLSTC polyfill and are installing to a directory requiring root permissions, you should install the polyfill with `sudo` before running `make` so you don’t have to run all of make with sudo:
+  ```shell
+  sudo make EP_mnmlstc_core
+  ```
+
+  Once MNMLSTC is installed, or if you are using a different polyfill, build and install the driver:
+  ```shell
+  make
+  sudo make install
+  ```
     	
 ### Step 2: Basic validation test
 The example code given below is used to perform a basic test to ensure that the CXX MongoDB Driver is working as expected, and can connect to, modify and query a MongoDB server. 
@@ -125,7 +121,7 @@ int main(int, char**) {
 
     auto collection = conn["testdb"]["testcollection"];
     document << "hello" << "world";
-    collection.drop()
+    collection.drop();
     collection.insert_one(document.view());
     auto cursor = collection.find({});
 
@@ -137,26 +133,26 @@ int main(int, char**) {
 
 #### 2.3) Compile and execute the test
 
-Set environment variables:
-```
-# For RHEL and SLES
-export LD_LIBRARY_PATH=/usr/local/lib64
-export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
-# For Ubuntu
-export LD_LIBRARY_PATH=/usr/local/lib
-export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
-```
+  Set environment variables:
+  ```
+  # For RHEL and SLES
+  export LD_LIBRARY_PATH=/usr/local/lib64
+  export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
+  # For Ubuntu
+  export LD_LIBRARY_PATH=/usr/local/lib
+  export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+  ```
 
-Compile and run the test program:
-```shell
-c++ --std=c++11 test.cpp -o test $(pkg-config --cflags --libs libmongocxx)
-./test
-```
+  Compile and run the test program:
+  ```shell
+  c++ --std=c++11 test.cpp -o test $(pkg-config --cflags --libs libmongocxx)
+  ./test
+  ```
 
-The output should be similar to this (Object ID will vary):
-```shell
-{ "_id" : { "$oid" : "58f885a951e6e39b297d7ab2" }, "hello" : "world" }
-```
+  The output should be similar to this (Object ID will vary):
+  ```shell
+  { "_id" : { "$oid" : "58f885a951e6e39b297d7ab2" }, "hello" : "world" }
+  ```
 
 ## References
 [Installing the mongocxx driver](http://mongocxx.org/mongocxx-v3/installation/)
