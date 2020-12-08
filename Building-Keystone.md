@@ -186,6 +186,7 @@ git checkout 17.0.0
 ```bash
 sudo pip3 install --ignore-installed -r requirements.txt
 sudo pip3 install --ignore-installed -r test-requirements.txt 
+sudo pip3 install pyopenssl==19.1.0 --no-cache-dir (For RHEL 7.x, SLES, Ubuntu 16.04)
 sudo pip3 install cryptography==3.1.1 --no-cache-dir (For RHEL 7.x, SLES 12.x, Ubuntu 16.04)
 sudo python3 setup.py install
 sudo tox -egenconfig
