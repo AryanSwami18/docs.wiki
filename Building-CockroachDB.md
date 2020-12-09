@@ -9,7 +9,7 @@ _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Step 1: Building and Installing CockroachDB
+### Step 1: Build and Install CockroachDB
 
 #### 1.1) Build using script
 
@@ -51,7 +51,7 @@ _**General Notes:**_
    ```
 
    * If applicable, link `/usr/bin/s390x-linux-gnu-gcc` to `/usr/bin/gcc` on SLES
-   ```   
+   ```
    sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
@@ -97,8 +97,9 @@ _**General Notes:**_
    sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
    export PATH=/opt/gcc/bin:"$PATH"
    export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
+   sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
    gcc -v
-   ```  
+   ```
 
 #### 1.5) Install Go 1.13.11
 
@@ -135,7 +136,7 @@ _**General Notes:**_
    sudo chown -R $(whoami):$(whoami) .config
    ```
 
-#### 1.8) Build and install CockroachDB
+#### 1.8) Build and Install CockroachDB
 
 *  Download source code
 
@@ -164,19 +165,19 @@ _**General Notes:**_
    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/storage.diff | git apply
    ```
 
-*  Apply patches to vendor files using below command:  
+*  Apply patches to vendor files using below command:
 
-   ```bash  
+   ```bash
    cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach/vendor
    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/vendor.diff | git apply
-   ```  
+   ```
 
-*  Apply patch to rocksdb files using below command (only for RHEL 7.x):  
+*  Apply patch to rocksdb files using below command (only for RHEL 7.x):
 
-  ```bash  
+  ```bash
   cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach/
   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/rocksdb.diff | git apply
-  ```  
+  ```
 
 *  Build and install
    ```bash
@@ -225,7 +226,7 @@ Build Type:   development
 Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-cluster.html) link to start a local cluster and CockroachDB SQL.
 
 #### References:
-https://www.cockroachlabs.com/docs  
-https://www.cockroachlabs.com/docs/stable/learn-cockroachdb-sql.html#before-you-begin  
-https://github.com/cockroachdb/cockroach  
+https://www.cockroachlabs.com/docs
+https://www.cockroachlabs.com/docs/stable/learn-cockroachdb-sql.html#before-you-begin
+https://github.com/cockroachdb/cockroach
 https://wiki.crdb.io/wiki/spaces/CRDB/pages/181338446/Getting+and+building+from+source
