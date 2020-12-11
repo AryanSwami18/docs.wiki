@@ -3,9 +3,9 @@
 
 The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.1 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP1, 15 SP2)
-*	Ubuntu (18.04, 20.04)
+*	Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,13 +33,13 @@ export SOURCE_ROOT=/<source_root>/
 ```
 ### 2.1) Install the Dependencies
 
-  * RHEL (7.6, 7.7, 7.8)
+  * RHEL (7.8, 7.9)
    
   ```bash
 	sudo yum groupinstall -y 'Development Tools'
 	sudo yum install -y python3-devel openssl-devel libcurl-devel wget tar m4 git-core boost-static m4 gcc-c++  ncurses-devel which make ncurses-static zlib-devel zlib-static protobuf protobuf-compiler protobuf-devel
   ```
-  * RHEL (8.1, 8.2)
+  * RHEL (8.1, 8.2, 8.3)
 
   ```bash
 	sudo yum groupinstall -y 'Development Tools'
@@ -127,7 +127,7 @@ export SOURCE_ROOT=/<source_root>/
 	sudo make install
    ```
    
- * Install `Node v6.17.0` (For RHEL 8.1 and 8.2)
+ * Install `Node v6.17.0` (For RHEL 8.1, 8.2 and 8.3)
   ```bash
 	cd $SOURCE_ROOT
 	wget https://nodejs.org/dist/v6.17.0/node-v6.17.0-linux-s390x.tar.gz
@@ -154,7 +154,7 @@ git checkout v2.4.1
 * Apply the patches in `mk/support/pkg/v8.sh`
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.1/patch/
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.1/patch
 # For RHEL
 curl -o v8_rhel.patch $PATCH_URL/v8_rhel.patch 
 patch mk/support/pkg/v8.sh v8_rhel.patch
