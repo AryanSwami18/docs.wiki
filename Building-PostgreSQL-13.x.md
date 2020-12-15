@@ -11,7 +11,7 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * Ubuntu (20.04, 20.10) has `12.5`
 
 
-The instructions provided below specify the steps to build PostgreSQL version 13.0 on Linux on IBM Z for
+The instructions provided below specify the steps to build PostgreSQL version 13.1 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
@@ -27,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/13.0/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/13.1/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -39,28 +39,27 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   export SOURCE_ROOT=/<source_root>/
-  PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/13.0/patch"
   ```  
   
 * RHEL (7.8, 7.9)
   ```
-  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex patch curl
+  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex
   ```
 
 * RHEL (8.1, 8.2, 8.3)
   ```
-  sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils patch curl
+  sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
   ```
 
 * SLES (12 SP5, 15 SP1, 15 SP2)
   ```
-  sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk patch curl
+  sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk gzip
   ```
 
 * Ubuntu (18.04, 20.04, 20.10)
   ```
   sudo apt-get update
-  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
+  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev
   ```
 
 #### 2.2) Create postgres user
@@ -76,18 +75,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v13.0/postgresql-13.0.tar.gz
-  tar xf postgresql-13.0.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v13.1/postgresql-13.1.tar.gz
+  tar xf postgresql-13.1.tar.gz
   ```
 
 #### 2.4) Build and Install PostgreSQL
 
   ```
-  cd $SOURCE_ROOT/postgres-13.0
-  curl -o timetz.sql_13.diff $PATCH_URL/timetz.sql_13.diff
-  curl -o timetz.out_13.diff $PATCH_URL/timetz.out_13.diff
-  patch src/test/regress/sql/timetz.sql timetz.sql_13.diff
-  patch src/test/regress/expected/timetz.out timetz.out_13.diff
+  cd $SOURCE_ROOT/postgresql-13.1
   ./configure
   make
   make check
