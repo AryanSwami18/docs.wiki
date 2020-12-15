@@ -2,19 +2,20 @@
 
 Below versions of [Protobuf](https://developers.google.com/protocol-buffers/) are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (7.6, 7.7, 7.8) has `2.5.0`
-*   RHEL (8.1, 8.2) has `3.5.0`
+*   RHEL (7.8, 7.9) has `2.5.0`
+*   RHEL (8.1, 8.2, 8.3) has `3.5.0`
 *   SLES 12 SP5 has `2.6.1`
 *   SLES 15 SP1 has `3.11.4`
 *   SLES 15 SP2 has `3.12.3`
 *   Ubuntu 18.04 has `3.0.0`
 *   Ubuntu 20.04 has `3.6.1`
+*   Ubuntu 20.10 has `3.12.3`
 
-The instructions provided below specify the steps to build Google Protobuf v3.13.0 on Linux on IBM Z for
+The instructions provided below specify the steps to build Google Protobuf v3.14.0 on Linux on IBM Z for
 
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP1, 15 SP2)
-*   Ubuntu (18.04, 20.04)
+*   Ubuntu (18.04, 20.04, 20.10)
 
 _**General notes:**_
 *   When following the steps below please use a standard permission user unless otherwise specified.  
@@ -28,7 +29,7 @@ If you want to build Protobuf using manual steps, go to STEP 2.
 Use the following commands to build Protobuf using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Protobuf). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.13.0/build_protobuf.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.14.0/build_protobuf.sh
 
 # Build Protobuf
 bash build_protobuf.sh   [Provide -t option for executing build with tests]
@@ -40,12 +41,12 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.6, 7.7, 7.8)
+*   RHEL (7.8, 7.9)
     ```shell
     sudo yum install -y autoconf automake gcc-c++ git gzip libtool make zlib-devel
     ```
     
-*   RHEL (8.1, 8.2)
+*   RHEL (8.1, 8.2, 8.3)
     ```shell
     sudo yum install -y autoconf automake bzip2 diffutils gcc-c++ git gzip libtool make tar wget zlib-devel
     ```
@@ -64,13 +65,13 @@ export SOURCE_ROOT=/<source_root>/
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 10
     ```
 
-*   Ubuntu 20.04
+*   Ubuntu (20.04, 20.10)
     ```shell
     sudo apt-get update
     sudo apt-get install -y autoconf automake bzip2 g++ git gzip libtool make tar wget zlib1g-dev
     ```
 
-*   GCC 4.9.4 (Only for RHEL 8.x, SLES 15 SP1, SLES 15 SP2 and Ubuntu 20.04)
+*   GCC 4.9.4 (Only for RHEL 8.x, SLES 15 SP1, SLES 15 SP2 and Ubuntu 20.x)
     ```bash
     cd $SOURCE_ROOT
     wget http://ftp.gnu.org/gnu/gcc/gcc-4.9.4/gcc-4.9.4.tar.gz
@@ -91,7 +92,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/protocolbuffers/protobuf.git
 cd protobuf
-git checkout v3.13.0
+git checkout v3.14.0
 git submodule update --init --recursive
 ./autogen.sh
 ./configure
@@ -111,9 +112,9 @@ make check
 
 ```
 > protoc --version
-> libprotoc 3.13.0
+> libprotoc 3.14.0
 ```
 
 ## References:
 [https://developers.google.com/protocol-buffers/](https://developers.google.com/protocol-buffers/)    
-[https://github.com/protocolbuffers/protobuf/blob/v3.13.0/src/README.md](https://github.com/protocolbuffers/protobuf/blob/v3.13.0/src/README.md)
+[https://github.com/protocolbuffers/protobuf/blob/v3.14.0/src/README.md](https://github.com/protocolbuffers/protobuf/blob/v3.13.0/src/README.md)
