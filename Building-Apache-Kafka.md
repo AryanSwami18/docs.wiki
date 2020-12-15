@@ -44,7 +44,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
     
     * With IBM SDK
       ```shell
-       sudo zypper install -y --auto-agree-with-licenses wget tar java-1_8_0-ibm-devel unzip gawk
+       sudo zypper install -y --auto-agree-with-licenses wget tar java-1_8_0-ibm-devel unzip gawk gzip
       ```
 		 
     * With AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) 
