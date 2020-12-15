@@ -4,10 +4,10 @@ Below versions of cAdvisor are available in respective distributions at the time
 
 *    Ubuntu (18.04, 20.04) has `0.27.1`
 
-The instructions provided below specify the steps to build cAdvisor version 0.36.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
-* Ubuntu (18.04, 20.04)
+The instructions provided below specify the steps to build cAdvisor version 0.37.0 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -21,7 +21,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.36.0/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.37.0/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
@@ -33,34 +33,28 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
 	export SOURCE_ROOT=/<source_root>/
 	
-  * RHEL (7.6, 7.7, 7.8) 
+  * RHEL (7.8, 7.9) 
     ```sh
-    sudo yum install -y curl git  gcc patch
+    sudo yum install -y curl git gcc patch
     ```
     
-  * RHEL (8.1, 8.2) 
+  * RHEL (8.1, 8.2, 8.3) 
     ```sh
     sudo yum install -y curl git patch
     ```
 
-  * SLES (12 SP5, 15 SP1)
+  * SLES (12 SP5, 15 SP1, 15 SP2)
     ```sh
     sudo zypper install -y curl git wget tar gcc patch
     ```
     
-  * Ubuntu 18.04
+  * Ubuntu (18.04, 20.04, 20.10)
     ```sh
     sudo apt-get update
     sudo apt-get install -y curl git patch
     
     ```
-  * Ubuntu 20.04
-    ```sh
-    sudo apt-get update
-    sudo apt-get install -y curl git golang-1.14 patch
-    export PATH=/usr/lib/go-1.14/bin/:$PATH
-    ```
-  * Install Go v1.14.x (except ubuntu 20.04)
+  * Install Go v1.15.x 
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 ### Step 3: Export GO path
@@ -74,30 +68,29 @@ export PATH=$PATH:$GOPATH/bin
 mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
-cd cadvisor
-git checkout v0.36.0
+cd "${GOPATH}/src/github.com/google/cadvisor/
+git checkout v0.37.0
 ```
 
 ### Step 5: Apply patches
   ```
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.36.0/patch"
+  cd "${GOPATH}/src/github.com/google/cadvisor/cmd"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.37.0/patch"
   curl -o "go_mod.patch" $PATCH_URL/go_mod.patch
   curl -o "go_sum.patch" $PATCH_URL/go_sum.patch
-  
-  sed -i "s|-short -race|-short|" Makefile
-  
   patch --ignore-whitespace go.mod < go_mod.patch
   patch --ignore-whitespace go.sum < go_sum.patch
   ```
-  _**Note:**_ 
-To remove race flag in make file used sed command 
 	
 ### Step 6: Build cAdvisor
 ```sh
-cd $GOPATH/src/github.com/google/cadvisor
+cd "${GOPATH}/src/github.com/google/cadvisor/"
+sed -i "s|-short -race|-short|" Makefile
 make build
 sudo cp ${GOPATH}/src/github.com/google/cadvisor/cadvisor /usr/bin/
 ```
+  _**Note:**_ 
+To remove race flag in make file used sed command 
 
 ### Step 7: Run unit tests (Optional)  
 ```sh
