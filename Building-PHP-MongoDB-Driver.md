@@ -7,7 +7,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 20.10 has `1.7.4-1`
 
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.8.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.9.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1)
@@ -26,7 +26,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.7, 7.8, 7.9)
+* RHEL (7.8, 7.9)
 
   ```bash
   sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
@@ -69,13 +69,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.8.2
+  sudo env PATH=$PATH pecl install mongodb-1.9.0
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.8.2
+  sudo pecl install mongodb-1.9.0
   ```
 
   **Note:**
