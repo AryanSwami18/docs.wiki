@@ -59,12 +59,12 @@ export SOURCE_ROOT=/<source_root>/
 
   * SLES 15 SP1
     ```sh
-    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3
+    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3 gzip
     ```
   
   * SLES 15 SP2
     ```sh
-    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python3-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3
+    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python3-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3 gzip
     ```
     
   * Ubuntu 18.04
