@@ -1,9 +1,11 @@
 # Building Minio
 
-The instructions provided below specify the steps to build Minio version RELEASE.2020-06-22T03-12-50Z and Minio-Client (mc) version RELEASE.2020-06-26T19-56-55Z on Linux on IBM Z for the following distributions:
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*	SLES (12 SP5, 15 SP1)
-*	Ubuntu (18.04, 20.04)
+These instructions will not be maintained. Minio and Minio clients binaries are available [here](https://dl.min.io/) and docker image for latest stable Minio is available [here](https://hub.docker.com/r/minio/minio/). Refer [this](https://docs.min.io/docs/minio-quickstart-guide.html) for more information.
+
+The instructions provided below specify the steps to build Minio version RELEASE.2020-11-10T21-02-24Z and Minio-Client (mc) version RELEASE.2020-10-03T02-54-56Z on Linux on IBM Z for the following distributions:
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*	SLES (12 SP5, 15 SP1, 15 SP2)
+*	Ubuntu (18.04, 20.04, 20.10)
 
 
 _**General Notes:**_   
@@ -13,37 +15,38 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 
 #### 1.1) Install dependencies
-* RHEL (7.6, 7.7, 7.8)
-
-        sudo yum install -y git make wget tar gcc curl which
-
-* RHEL (8.1, 8.2)
-
-        sudo yum install -y git make wget tar gcc curl which diffutils jq
-
-* SLES (12 SP5)
-
-        sudo zypper install -y git make wget tar gcc which curl gawk m4
-        
-* SLES (15 SP1)
-
-        sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
-
-* Ubuntu (18.04, 20.04)
-
-        sudo apt-get update
-        sudo apt-get install -y git make wget tar gcc curl jq
-
+* RHEL (7.8, 7.9)
+```shell
+   sudo yum install -y git make wget tar gcc curl which
+```
+* RHEL (8.1, 8.2, 8.3)
+```shell
+   sudo yum install -y git make wget tar gcc curl which diffutils jq
+```
+* SLES 12 SP5
+```shell
+   sudo zypper install -y git make wget tar gcc which curl gawk m4
+```        
+* SLES (15 SP1, 15 SP2)
+```shell
+   sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
+```
+* Ubuntu (18.04, 20.04, 20.10)
+```shell
+   sudo apt-get update
+   sudo apt-get install -y git make wget tar gcc curl jq
+```
 
 * Install Go
-
-        export SOURCE_ROOT=/<source_root>/
-        export GOPATH=$SOURCE_ROOT
-        export PATH=$PATH:$GOPATH/bin
-        export GO_INSTALL_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.14.4/build_go.sh"
-        cd $SOURCE_ROOT
-        wget -O build_go.sh $GO_INSTALL_URL
-        bash build_go.sh
+```shell
+   export SOURCE_ROOT=/<source_root>/
+   export GOPATH=$SOURCE_ROOT
+   export PATH=$PATH:$GOPATH/bin
+   export GO_INSTALL_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.15.3/build_go.sh"
+   cd $SOURCE_ROOT
+   wget -O build_go.sh $GO_INSTALL_URL
+   bash build_go.sh
+```
 
 ## Step 2: Download, build and configure Minio
 
@@ -54,7 +57,7 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/minio.git
       cd minio/
-      git checkout RELEASE.2020-06-22T03-12-50Z
+      git checkout RELEASE.2020-11-10T21-02-24Z
    ```
 #### 2.2) Build and Install Minio
 
@@ -69,32 +72,23 @@ _**General Notes:**_
       cd $GOPATH/src/github.com/minio/minio
       make test
    ```   
-_Note: Test case `pkg/disk/disk_test.go` may fail on SLES 15 SP1 with an error message "unexpected FStype UNKNOWN". Apply patch as mentioned below to resolve it._
-
-   ```shell
-      cd $GOPATH/src/github.com/minio/minio
-   ```
-
-Create a patch file `type_linux.patch` with the following content
+_Note: In case of test failure like `panic: test timed out after 10m0s`, Rerun tests by increasing timeout like below:._
 ```diff
-diff --git a/pkg/disk/type_linux.go b/pkg/disk/type_linux.go
-index 2c4e0b48..da2f483d 100644
---- a/pkg/disk/type_linux.go
-+++ b/pkg/disk/type_linux.go
-@@ -38,6 +38,7 @@ var fsType2StringMap = map[string]string{
- 	"2fc12fc1": "zfs",
- 	"ff534d42": "cifs",
- 	"53464846": "wslfs",
-+	"9123683e": "btrfs",
- }
- 
- // getFSType returns the filesystem type of the underlying mounted filesystem
+diff --git a/Makefile b/Makefile
+index 1c18b1a4..31b9d2ea 100644
+--- a/Makefile
++++ b/Makefile
+@@ -48,7 +48,7 @@ ruleguard:
+ check: test
+ test: verifiers build
+        @echo "Running unit tests"
+-       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue ./... 1>/dev/null
++       @GO111MODULE=on CGO_ENABLED=0 go test -tags kqueue -timeout 15m ./... 1>/dev/null
 
+ test-race: verifiers build
+        @echo "Running unit tests under -race"
 ```
-Apply the patch using the command below:
-   ```
-      git apply type_linux.patch
-   ``` 
+ 
 #### 2.4) Start Minio Server  
 
    ```shell
@@ -107,7 +101,7 @@ Apply the patch using the command below:
 
 ## Step 3: Download, build and configure Minio-Client (mc)
 
-#### 3.1) Install Bison 3.1 (For SLES 12.5 )
+#### 3.1) Install Bison 3.1 (For SLES 12.5)
 
 ```shell
     cd $SOURCE_ROOT
@@ -118,7 +112,7 @@ Apply the patch using the command below:
     sudo make install
 ```
 
-#### 3.2) Install Jq (For RHEL 7.x, SLES 12.5 )
+#### 3.2) Install Jq (For RHEL 7.x, SLES 12.5)
 
 ```shell
     cd $SOURCE_ROOT
@@ -137,7 +131,7 @@ Apply the patch using the command below:
       cd $GOPATH/src/github.com/minio
       git clone https://github.com/minio/mc.git
       cd mc/
-      git checkout RELEASE.2020-06-26T19-56-55Z
+      git checkout RELEASE.2020-10-03T02-54-56Z
    ```
 
 #### 3.4) Build and Install mc
@@ -170,6 +164,4 @@ Apply the patch using the command below:
 
 ### References
 * https://docs.minio.io/docs/minio-quickstart-guide.html
-* https://github.com/minio/minio/tree/RELEASE.2020-06-12T00-06-19Z
 * https://docs.minio.io/docs/minio-client-quickstart-guide.html
-* https://github.com/minio/mc/tree/RELEASE.2020-05-28T23-43-36Z  
