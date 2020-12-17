@@ -15,7 +15,7 @@ The instructions provided here specify the steps to build TensorFlow Serving ver
 
 TensorFlow Serving can be built manually using STEP 1.2.
 
-Use the following commands to build TensorFlow Serving using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing). Please ensure `wget` is installed.
+Use the following commands to build TensorFlow Serving using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/TensorflowServing/). Please ensure `wget` is installed.
 
 ```
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.2.0/build_tensorflow_serving.sh
