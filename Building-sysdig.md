@@ -1,14 +1,13 @@
-# Building Sysdig
+# Build Sysdig
 
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
-* Ubuntu 16.04 has `0.8.0`
 * Ubuntu 18.04 has `0.24.1`
 * SLES 12 SP5 has `0.15.1`
 
 The instructions provided below specify the steps to build Sysdig version 0.26.7 on Linux on IBM Z for following distributions:
-*    RHEL (7.6, 7.7, 7.8, 8.1)
-*    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04)
+*    RHEL (7.8, 8.1)
+*    SLES (12 SP5, 15 SP1)
+*    Ubuntu (18.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -30,12 +29,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
 ## Step 2: Install dependencies
 
-  * RHEL (7.6, 7.7, 7.8, 8.1)
+  * RHEL (7.8, 8.1)
     ```sh
     sudo yum install -y wget tar git gcc cmake gcc-c++ make lua-devel.s390x kernel-devel-$(uname -r) hostname patch elfutils-libelf-devel.s390x elfutils-libelf-devel-static.s390x glibc-static libstdc++-static automake
     ```
 
-  * SLES (12 SP4, 12 SP5, 15 SP1)
+  * SLES (12 SP5, 15 SP1)
     ```sh
     sudo zypper install -y which gawk wget tar git gcc cmake make gcc-c++ lua51 lua51-devel kernel-default-devel patch libelf-devel glibc-devel-static automake
     ```
@@ -58,13 +57,13 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
             kernel-default-devel=4.12.14-150.22.1
             ```
 
-  * Ubuntu (16.04, 18.04)
+  * Ubuntu (18.04)
     ```sh
 	sudo apt-get update
-	sudo apt-get install -y wget tar gcc git cmake g++ lua5.1 lua5.1-dev linux-headers-$(uname -r) patch libelf-dev automake
+	sudo apt-get install -y wget tar gcc git cmake g++ lua5.1 lua5.1-dev linux-headers-$(uname -r) patch libelf-dev automake kmod
     ```
 
-## 2) Download source code
+## Step 3: Download source code
 ```sh
     mkdir /<source_root>
     export SOURCE_ROOT=/<source_root>/
@@ -75,7 +74,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     mkdir build
 ```
 
-## 3) Configure Sysdig
+## Step 4: Configure Sysdig
 
 ```sh
 cd $SOURCE_ROOT/sysdig/build
@@ -85,17 +84,17 @@ cmake .. -DSYSDIG_VERSION=0.26.7
 _**Note:**_
 * _`kernel_directory` is the one available in `/lib/modules/`. In case no `kernel_directory` is present in `/lib/modules` then create directory in `/lib/modules/` using `mkdir <dirname>`, dirname name should match with one which is present in `/usr/src` (SLES/Ubuntu) or `/usr/src/kernels` (RHEL). Once kernel directory is created in `/lib/modules/` perform the below softlink:_
 
-  * RHEL (7.6, 7.7, 7.8, 8.1)
+  * RHEL (7.8, 8.1)
     ```sh
     sudo ln -s /usr/src/kernels/<kernel_directory> /lib/modules/<kernel_directory>/build
     ```
 
-  * SLES (12 SP4, 12SP5, 15 SP1) and Ubuntu (16.04, 18.04)
+  * SLES (12 SP5, 15 SP1) and Ubuntu (18.04)
     ```sh
     sudo ln -s /usr/src/<kernel_directory> /lib/modules/<kernel_directory>/build
     ```
 
-## 4) Build, run Tests (optional), and Install Sysdig
+## Step 5: Build, run Tests (optional), and Install Sysdig
 ```sh
     cd $SOURCE_ROOT/sysdig/build/
     make
@@ -103,7 +102,7 @@ _**Note:**_
     sudo make install
 ```
 
-## 5) Insert Sysdig driver module
+## Step 6: Insert Sysdig driver module
 ```sh
     cd $SOURCE_ROOT/sysdig/build/driver/
     sudo insmod sysdig-probe.ko
