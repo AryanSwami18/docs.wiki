@@ -1,4 +1,4 @@
-# Build Sysdig
+# Building Sysdig
 
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 18.04 has `0.24.1`
