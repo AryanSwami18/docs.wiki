@@ -35,7 +35,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.6, 7.7, 7.8)
 
   ```bash
-  sudo yum install -y git curl make wget tar gcc libpcap libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel
+  sudo yum install -y git curl make wget tar gcc libpcap libpcap-devel which acl zlib-devel patch systemd-devel libjpeg-devel
   ```
 
 * RHEL (8.1, 8.2)
@@ -47,7 +47,7 @@ export SOURCE_ROOT=/<source_root>/
 * SLES 12 SP5
 
   ```bash
-  sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libopenssl-devel libffi48-devel acl patch libsystemd0 systemd-devel libjpeg62-devel
+  sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libffi48-devel acl patch libsystemd0 systemd-devel libjpeg62-devel
   ```
 
 * Ubuntu 18.04
@@ -62,6 +62,23 @@ export SOURCE_ROOT=/<source_root>/
   ```
 
 ### 2.1) Install and configure python
+
+  * Build and Install OpenSSL (For RHEL 7.x and SLES)
+    ```bash
+    cd $SOURCE_ROOT
+    wget https://www.openssl.org/source/openssl-1.1.1h.tar.gz
+    tar -xzvf openssl-1.1.1h.tar.gz
+    cd openssl-1.1.1h
+    ./config --prefix=/usr/local --openssldir=/usr/local
+    make
+    sudo make install
+    sudo ldconfig /usr/local/lib64
+    export PATH=/usr/local/bin:$PATH
+    export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
+    export LD_LIBRARY_PATH="/usr/local/lib/ /usr/local/lib64/"
+    export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
+    ```
+  
   * Python 3.8.3 (For RHEL and SLES)
     Python >= 3.7 is required for running tests. We will install Python 3.8.3 from source in `/usr/local`. 
     Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x ).
@@ -70,10 +87,10 @@ export SOURCE_ROOT=/<source_root>/
 
     For RHEL 7.x and SLES 
     ```bash
-    export PATH=/usr/local/bin:$PATH
     sudo /usr/sbin/update-alternatives --install /usr/bin/python python3 /usr/local/bin/python3.8 10
     sudo /usr/sbin/update-alternatives --display python3
     python3 -V
+    sudo python3 -m pip install cryptography
     ```
 
     For RHEL 8.x
