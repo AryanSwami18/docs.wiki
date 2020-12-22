@@ -4,12 +4,13 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *   Ubuntu 18.04 has `20.2.2`
 *   Ubuntu 20.04 has `22.2`
+*   Ubuntu 20.10 has `23.0`
 *   SLES 15 SP2 has  `22.2.2`
 
 The instructions provided below specify the steps to build Erlang version 23.0 on Linux on IBM Z for following distributions:
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP1, 15 SP2)
-*   Ubuntu (18.04, 20.04)
+*   Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -37,7 +38,7 @@ If the build completes successfully, go to STEP 1.4. In case of error, check `lo
 export SOURCE_ROOT=/<source_root>/
 ```
  
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 	
     *   With AdoptJDK11
         ```
