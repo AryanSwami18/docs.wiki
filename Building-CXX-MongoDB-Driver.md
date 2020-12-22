@@ -1,6 +1,6 @@
 # Building CXX MongoDB Driver
 
-The instructions provided below specify the steps to build CXX MongoDB Driver 3.6.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build CXX MongoDB Driver 3.6.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1, 15 SP2)
@@ -12,7 +12,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver 3.6.1
+### Step 1: Build and Install CXX MongoDB Driver 3.6.2
 
 #### 1.1) Install dependencies	
   ```
@@ -69,7 +69,7 @@ _**General Notes:**_
   cd $SOURCE_ROOT
   git clone https://github.com/mongodb/mongo-cxx-driver.git
   cd mongo-cxx-driver
-  git checkout r3.6.1
+  git checkout r3.6.2
   cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
   ```
