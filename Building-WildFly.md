@@ -9,11 +9,11 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
 
 ## Step 1: Install Java
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
   
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11). 
 
