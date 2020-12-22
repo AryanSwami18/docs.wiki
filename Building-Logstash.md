@@ -1,9 +1,9 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Logstash 7.9.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Logstash 7.10.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* SLES 12 SP5
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.9.1/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.10.0/build_logstash.sh
 
 # Build Logstash
 bash build_logstash.sh [Provide -j AdoptJDK11_openj9 to run with AdoptOpenJDK 11 (With OpenJ9)]
@@ -32,17 +32,13 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-
-  With OpenJDK 8:
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
   ```bash
   sudo yum install -y ant gcc java-1.8.0-openjdk make tar wget
   ```
 
 * SLES 12 SP5
-
-  With OpenJDK 8:
 
   ```bash
   sudo zypper install -y ant gawk gcc java-1_8_0-openjdk-devel make tar wget
@@ -56,14 +52,14 @@ export SOURCE_ROOT=/<source_root>/
   export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/:$LD_LIBRARY_PATH
   ```
 
-## 3) Set Environment Variables
+## 3) Set Environment Variables (For RHEL and SLES)
 
 ```bash  
 export JAVA_HOME=<Path to Java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-## 4) Install jffi (RHEL/SLES)
+## 4) Install jffi (For RHEL and SLES)
 
 ```bash
 cd $SOURCE_ROOT
@@ -75,7 +71,7 @@ export LD_LIBRARY_PATH=$SOURCE_ROOT/jffi-jffi-1.2.23/build/jni/:$SOURCE_ROOT/jff
 ```
 
 ## 5) Install Java 11
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
   * With Open JDK:
     ```
     sudo yum install -y java-11-openjdk java-11-openjdk-devel
@@ -112,10 +108,10 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-7.9.1.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.10.0-linux-aarch64.tar.gz
 
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-7.9.1.tar.gz -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-oss-7.10.0-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 
 sudo groupadd [username]
@@ -126,7 +122,7 @@ sudo chown [username]:[username] -R /usr/share/logstash/
 
 ```bash
 > logstash -V
-> logstash 7.9.1
+> logstash 7.10.0
 ```  
 
 ## References:
