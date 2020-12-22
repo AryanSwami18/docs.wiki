@@ -1,8 +1,8 @@
 # Building ScyllaDB
 
-The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.0.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.2.1 on Linux on IBM Z for the following distributions:
 
-* RHEL 7.6, 7.7, 7.8
+* RHEL 7.8, 7.9, 8.1, 8.2, 8.3
 * Ubuntu 18.04
 
 Ensure that the kernel you are using is the latest available.
@@ -21,7 +21,7 @@ If you want to build ScyllaDB manually, go to STEP 9.
 Use the following commands to build ScyllaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ScyllaDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.0.3/build_scylladb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.1/build_scylladb.sh
 
 bash build_scylladb.sh [-t] [-y] -z <target>
 ```
@@ -44,7 +44,7 @@ export PREFIX=/usr/local                  # /<prefix>/
 
 #### 2.1 Prepare for installation
 
-* RHEL 7.8
+* RHEL 7.8, 7.9
 
   Downgrade broken glibc version if installed.
    ```
@@ -61,51 +61,74 @@ export PREFIX=/usr/local                  # /<prefix>/
 * RHEL 7.x
 
    ```
-  sudo yum install -y java-1.8.0-openjdk-devel gnutls-devel libaio-devel \
-  systemtap-sdt-devel lksctp-tools-devel xfsprogs-devel snappy-devel \
-  libyaml-devel openssl-devel libevent-devel \
-  gmp-devel mpfr-devel libmpcdec lz4-devel \
-  libatomic libatomic_ops-devel perl-devel \
-  automake make git gcc gcc-c++ maven \
-  unzip bzip2 wget curl xz-devel texinfo \
-  libffi-devel hwloc-devel libpciaccess-devel libxml2-devel \
-  libtool diffutils libtool-ltdl-devel trousers-devel \
-  libunistring-devel libicu-devel readline-devel \
-  lua-devel patch
+  sudo yum install -y java-1.8.0-openjdk-devel libaio-devel \
+    systemtap-sdt-devel lksctp-tools-devel xfsprogs-devel snappy-devel \
+    libyaml-devel openssl-devel libevent-devel \
+    libtasn1-devel libmpcdec lz4-devel \
+    libatomic libatomic_ops-devel perl-devel \
+    automake make git gcc gcc-c++ maven \
+    unzip bzip2 wget curl xz-devel texinfo \
+    libffi-devel hwloc-devel libpciaccess-devel libxml2-devel \
+    libtool diffutils libtool-ltdl-devel trousers-devel \
+    libunistring-devel libicu-devel readline-devel \
+    lua-devel patch systemd-devel valgrind-devel
    ```
+
+* RHEL 8.x
+
+   ```
+  sudo yum install -y gcc gcc-c++ libatomic libatomic_ops-devel \
+    java-1.8.0-openjdk-devel \
+    lksctp-tools-devel xfsprogs-devel snappy-devel \
+    libyaml-devel openssl-devel libevent-devel \
+    libtasn1-devel libmpcdec \
+    libidn2-devel numactl-devel c-ares-devel \
+    gnutls-devel gnutls-c++ gnutls-dane \
+    perl-devel \
+    python38 python38-devel python38-pip python38-PyYAML \
+    python38-setuptools python38-requests \
+    make automake git maven ant ninja-build \
+    unzip bzip2 wget curl xz-devel texinfo \
+    libffi-devel hwloc-devel libpciaccess-devel libxml2-devel \
+    libtool diffutils libtool-ltdl-devel trousers-devel p11-kit-devel \
+    libunistring-devel libicu-devel readline-devel \
+    lua-devel patch systemd-devel valgrind-devel
+  ```
 
 * Ubuntu 18.04
    ```
   sudo apt-get update >/dev/null
-
+  sudo apt-get install -y software-properties-common
+  sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+  sudo apt-get update >/dev/null
+  sudo apt-get install -y --no-install-recommends gcc-10 g++-10
   sudo apt-get install -y openjdk-8-jdk libaio-dev \
     systemtap-sdt-dev lksctp-tools xfsprogs \
     libyaml-dev openssl libevent-dev \
-    libmpfr-dev libmpcdec-dev liblz4-dev \
+    libmpfr-dev libmpcdec-dev \
     libssl1.0-dev libsystemd-dev libhwloc-dev \
     libsctp-dev libsnappy-dev libpciaccess-dev libxml2-dev xfslibs-dev \
     libgnutls28-dev libiconv-hook-dev mpi-default-dev libbz2-dev \
-    libxslt-dev libjsoncpp-dev libc-ares-dev ragel \
+    libxslt-dev libjsoncpp-dev libc-ares-dev \
     libprotobuf-dev protobuf-compiler libcrypto++-dev \
     libtool perl ant libffi-dev \
     automake make git maven ninja-build \
     unzip bzip2 wget curl xz-utils texinfo \
-    diffutils gcc-8 g++-8 liblua5.3-dev libnuma-dev libunistring-dev \
-    pigz ragel rapidjson-dev stow patch locales
+    diffutils liblua5.3-dev libnuma-dev libunistring-dev \
+    pigz ragel rapidjson-dev stow patch locales valgrind
    ```
 
 
-### 3. Build GCC 8 and binutils:
+### 3. Build GCC 10 and binutils:
 
-ScyllaDB requires GCC 8 or higher.
+ScyllaDB requires GCC 10 or higher.
 
-  * On RHEL 7.x:
+  * On RHEL 7.x, 8.x:
 
 ```
   cd "$SOURCE_ROOT"
-
   URL=http://ftpmirror.gnu.org/binutils/binutils-2.34.tar.gz
-  curl -sSL $URL | tar xzf -
+  curl -sSL $URL | tar xzf - || error "binutils 10.2.0"
   cd binutils-2.34
   mkdir objdir
   cd objdir
@@ -114,12 +137,11 @@ ScyllaDB requires GCC 8 or higher.
   make -j 8
   sudo make install
 
-
   cd "$SOURCE_ROOT"
-  URL=https://ftpmirror.gnu.org/gcc/gcc-8.3.0/gcc-8.3.0.tar.gz
-  curl -sSL $URL | tar xzf -
+  URL=https://ftpmirror.gnu.org/gcc/gcc-10.2.0/gcc-10.2.0.tar.gz
+  curl -sSL $URL | tar xzf - || error "GCC 10.2.0"
 
-  cd gcc-8.3.0
+  cd gcc-10.2.0
   ./contrib/download_prerequisites
   mkdir objdir
   cd objdir
@@ -165,19 +187,18 @@ ScyllaDB requires GCC 8 or higher.
   LD_RUN_PATH+=:/usr/lib64
   export LD_RUN_PATH
 
-  export CC=/usr/bin/gcc-8
-  export CXX=/usr/bin/g++-8
+  export CC=/usr/bin/gcc-10
+  export CXX=/usr/bin/g++-10
 ```
 
-### 4. Build Python 3.7
+### 4. Build and install common dependencies for all distributions
 
-ScyllaDB requires Python 3.7 or higher. The following instructions builds and installs Python 3.7 and the required modules:
-
+  * Python 3.8 and the required modules:
 ```
   cd "$SOURCE_ROOT"
-  URL="https://www.python.org/ftp/python/3.7.4/Python-3.7.4.tgz"
+  URL="https://www.python.org/ftp/python/3.8.6/Python-3.8.6.tgz"
   curl -sSL $URL | tar xzf -
-  cd Python-3.7.4
+  cd Python-3.8.6
   ./configure
   make
   sudo make install
@@ -185,73 +206,51 @@ ScyllaDB requires Python 3.7 or higher. The following instructions builds and in
   pip3 install --user pyparsing colorama pyyaml cassandra-driver boto3 requests pytest
 ```
 
-### 5. Build CMake
-
-The following instructions builds and installs Cmake 3.12:
-
+  * Cmake 3.17.4:
 ```
   cd "$SOURCE_ROOT"
-  URL=https://github.com/Kitware/CMake/releases/download/v3.12.4/cmake-3.12.4.tar.gz
+  URL=https://github.com/Kitware/CMake/releases/download/v3.17.4/cmake-3.17.4.tar.gz
   curl -sSL $URL | tar xzf -
-  cd cmake-3.12.4
+  cd cmake-3.17.4
   ./bootstrap
   make
   sudo make install
 ```
 
-### 6  Install additional dependencies for RHEL 7.x:
-
-  * Ninja
-
+  * lz4 1.9.3:
 ```
   cd "$SOURCE_ROOT"
-  curl -sSLO https://github.com/ninja-build/ninja/archive/v1.8.2.zip
-  unzip v1.8.2.zip
-  cd ninja-1.8.2
-  ./configure.py --bootstrap
-  sudo cp ninja ${PREFIX}/bin
+  URL=https://github.com/lz4/lz4/archive/v1.9.3.tar.gz
+  curl -sSL $URL | tar xzf - || error "lz4 1.9.3"
+  cd lz4-1.9.3
+  sudo make install
 ```
 
-  * libidn2
-
+  * xxHash 0.8.0:
 ```
-  cd ${SOURCE_ROOT}
-  URL=https://ftp.gnu.org/gnu/libidn/libidn2-2.3.0.tar.gz
-  curl -sSL $URL | tar xzf -
-  cd libidn2-2.3.0
-  ./configure --disable-doc --disable-gtk-doc
+  cd "$SOURCE_ROOT"
+  URL=https://github.com/Cyan4973/xxHash/archive/v0.8.0.tar.gz
+  curl -sSL $URL | tar xzf - || error "xxHash 0.8.0"
+  cd xxHash-0.8.0
+  sudo make install
+```
+
+  * zstd 1.4.5:
+```
+  cd "$SOURCE_ROOT"
+  URL=https://github.com/facebook/zstd/releases/download/v1.4.5/zstd-1.4.5.tar.gz
+  curl -sSL $URL | tar xzf - || error "zstd 1.4.5"
+  cd zstd-1.4.5
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.1/patch/
+  curl -sSL ${URL}/zstd.diff | patch -p1 || error "zstd.diff"
+  cd lib
   make
   sudo make install
 ```
 
-  * numactl
-
-```
-  cd ${SOURCE_ROOT}
-  git clone https://github.com/numactl/numactl.git
-  cd numactl
-  git checkout 26fba7199c365b55
-  ./autogen.sh
-  ./configure
-  make
-  sudo make install
-```
-
-  * c-ares
-
-```
-  cd ${SOURCE_ROOT}
-  URL=https://c-ares.haxx.se/download/c-ares-1.14.0.tar.gz
-  curl -sSL $URL | tar xzf -
-  cd c-ares-1.14.0
-  ./configure
-  make
-  sudo make install
-```
-
+### 5. Build and install additional dependencies for RHEL 7.x and 8.x:
 
   * Ragel
-
 ```
   cd "$SOURCE_ROOT"
   URL=http://www.colm.net/files/ragel/ragel-6.10.tar.gz
@@ -263,19 +262,17 @@ The following instructions builds and installs Cmake 3.12:
 ```
 
   * cryptopp
-
 ```
   cd "$SOURCE_ROOT"
   mkdir cryptopp
   cd cryptopp
-  curl -skSLO https://www.cryptopp.com/cryptopp565.zip
-  unzip cryptopp565.zip
+  curl -skSLO https://www.cryptopp.com/cryptopp820.zip
+  unzip cryptopp820.zip
   CXXFLAGS="-std=c++11 -g -O2" make
   sudo make install
 ```
 
   * jsoncpp
-
 ```
   cd "$SOURCE_ROOT"
   URL=https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz
@@ -288,49 +285,13 @@ The following instructions builds and installs Cmake 3.12:
   sudo make install
 ```
   
-  * LUA
-
-```
-  cd "$SOURCE_ROOT"
-  URL=http://www.lua.org/ftp/lua-5.3.5.tar.gz
-  curl -sSL $URL | tar xzf -
-  cd lua-5.3.5
-  make linux
-  sudo make install
-```
-
   * Protocolbuffers
-
 ```
   cd "$SOURCE_ROOT"
   git clone https://github.com/protocolbuffers/protobuf.git
   cd protobuf
-  git checkout v3.10.1
+  git checkout v3.11.2
   ./autogen.sh
-  ./configure
-  make
-  sudo make install
-```
-
-  * Ant
-
-```
-  cd "$SOURCE_ROOT"
-  URL=https://downloads.apache.org/ant/binaries/apache-ant-1.10.9-bin.tar.gz
-  curl -sSL $URL | tar xzf -
-  export ANT_HOME="$SOURCE_ROOT/apache-ant-1.10.9"
-  export PATH=$PATH:"$ANT_HOME/bin"
-```
-
-  * c-ares
-```
-  sudo rm /usr/lib/s390x-linux-gnu/libstdc++.so.6
-  sudo ln -s /usr/local/lib64/libstdc++.so.6.0.25 /usr/lib/s390x-linux-gnu/libstdc++.so.6
-
-  cd ${SOURCE_ROOT}
-  URL=https://c-ares.haxx.se/download/c-ares-1.14.0.tar.gz
-  curl -sSL $URL | tar xzf -
-  cd c-ares-1.14.0
   ./configure
   make
   sudo make install
@@ -345,16 +306,141 @@ The following instructions builds and installs Cmake 3.12:
   sudo cp -r ./include/rapidjson ${PREFIX}/include
 ```
 
-### 7. Build and install further dependencies 
+  * stow
+```
+  cd "$SOURCE_ROOT"
+  URL=http://ftpmirror.gnu.org/gnu/stow/stow-2.3.1.tar.gz
+  curl -sSL $URL | tar xzf - || error "Stow 2.3.1"
+  cd stow-2.3.1
+  ./configure
+  sudo make install
+```
+
+### 6. Build and install additional dependencies for RHEL 7.x:
+
+  * Ninja
+```
+  cd "$SOURCE_ROOT"
+  curl -sSLO https://github.com/ninja-build/ninja/archive/v1.10.1.zip
+  unzip v1.10.1.zip
+  cd ninja-1.10.1
+  ./configure.py --bootstrap
+  sudo cp ninja ${PREFIX}/bin
+```
+
+  * libidn2
+```
+  cd ${SOURCE_ROOT}
+  URL=https://ftp.gnu.org/gnu/libidn/libidn2-2.3.0.tar.gz
+  curl -sSL $URL | tar xzf -
+  cd libidn2-2.3.0
+  ./configure --disable-doc --disable-gtk-doc
+  make
+  sudo make install
+```
+
+  * numactl
+```
+  cd ${SOURCE_ROOT}
+  git clone https://github.com/numactl/numactl.git
+  cd numactl
+  git checkout v2.0.14
+  ./autogen.sh
+  ./configure
+  make
+  sudo make install
+```
+
+  * c-ares
+```
+  cd ${SOURCE_ROOT}
+  URL=https://c-ares.haxx.se/download/c-ares-1.15.0.tar.gz
+  curl -sSL $URL | tar xzf -
+  cd c-ares-1.15.0
+  ./configure
+  make
+  sudo make install
+```
+
+  * Ant
+```
+  cd "$SOURCE_ROOT"
+  URL=https://downloads.apache.org/ant/binaries/apache-ant-1.10.9-bin.tar.gz
+  curl -sSL $URL | tar xzf -
+  export ANT_HOME="$SOURCE_ROOT/apache-ant-1.10.9"
+  export PATH=$PATH:"$ANT_HOME/bin"
+```
+
+  * LUA
+```
+  cd "$SOURCE_ROOT"
+  URL=http://www.lua.org/ftp/lua-5.3.5.tar.gz
+  curl -sSL $URL | tar xzf -
+  cd lua-5.3.5
+  make linux
+  sudo make install
+```
+
+  * p11-kit
+```
+  ver=0.23.21
+  cd "$SOURCE_ROOT"
+  URL=https://github.com/p11-glue/p11-kit/releases/download/0.23.21/p11-kit-0.23.21.tar.xz
+  curl -sSL $URL | tar xJf - || error "p11-kit 0.23.21"
+  cd p11-kit-0.23.21
+  ./configure --prefix=${PREFIX}
+  make
+  sudo make install
+```
+
+  * gmplib
+```
+  cd "$SOURCE_ROOT"
+  URL=https://gmplib.org/download/gmp/gmp-6.2.1.tar.xz
+  curl -sSL $URL | tar xJf - || error "gmplib 6.2.1"
+  cd gmp-6.2.1
+  ./configure --prefix=${PREFIX}
+  make
+  make check
+  sudo make install
+```
+
+  * nettle
+```
+  cd "$SOURCE_ROOT"
+  URL=https://ftp.gnu.org/gnu/nettle/nettle-3.6.tar.gz
+  curl -sSL $URL | tar xzf - || error "nettle 3.6"
+  cd nettle-3.6
+  ./configure --prefix=${PREFIX}
+  make
+  make check
+  sudo make install
+```
+
+  * gnutls
+```
+  cd "$SOURCE_ROOT"
+  URL=https://www.gnupg.org/ftp/gcrypt/gnutls/v3.6/gnutls-3.6.15.tar.xz
+  curl -sSL $URL | tar xJf - || error "gnutls 3.6.15"
+  cd gnutls-3.6.15
+  PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}} ./configure --prefix=${PREFIX}
+  make
+  make check
+  sudo make install
+```
+
+### 7. Build and install further dependencies common to all distributions
 
   * Antlr
-
 ```
   cd "$SOURCE_ROOT"
 
   URL=https://github.com/antlr/antlr3/archive/3.5.2.tar.gz
   curl -sSL $URL | tar xzf -
   cd antlr3-3.5.2
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.1/patch/
+  curl -sSL ${URL}/antlr3.diff | patch -p1 || error "antlr3.diff"
+
   sudo cp runtime/Cpp/include/antlr3* ${PREFIX}/include/
 
   cd antlr-complete
@@ -367,17 +453,16 @@ The following instructions builds and installs Cmake 3.12:
 
   Set the build environment
   
-  On RHEL 7.x: `TOOLSET=gcc`
+  On RHEL 7.x, 8.x: `TOOLSET=gcc`
 
-  On Ubuntu 18.04: `TOOLSET=gcc-8`
-
+  On Ubuntu 18.04: `TOOLSET=gcc-10`
 ```
   CENV=(PATH=$PATH LD_LIBRARY_PATH=$LD_LIBRARY_PATH LD_RUN_PATH=$LD_RUN_PATH CC=$CC CXX=$CXX)
 
   cd "$SOURCE_ROOT"
-  URL=https://dl.bintray.com/boostorg/release/1.68.0/source/boost_1_68_0.tar.gz
+  URL=https://dl.bintray.com/boostorg/release/1.74.0/source/boost_1_74_0.tar.gz
   curl -sSL $URL | tar xzf -
-  cd boost_1_68_0
+  cd boost_1_74_0
 
   sed -i 's/array\.hpp/array_wrapper.hpp/g' boost/numeric/ublas/matrix.hpp
   sed -i 's/array\.hpp/array_wrapper.hpp/g' boost/numeric/ublas/storage.hpp
@@ -391,24 +476,22 @@ The following instructions builds and installs Cmake 3.12:
 ```
 
   * Thrift
-
 ```
   cd "$SOURCE_ROOT"
-  URL=http://archive.apache.org/dist/thrift/0.9.3/thrift-0.9.3.tar.gz
+  URL=http://archive.apache.org/dist/thrift/0.13.0/thrift-0.13.0.tar.gz
   curl -sSL $URL | tar xzf -
-  cd thrift-0.9.3
+  cd thrift-0.13.0
   ./configure --without-java --without-lua --without-go --disable-tests --disable-tutorial
   make -j 8
   sudo make install
 ```
 
   * fmt
-
 ```
   cd "$SOURCE_ROOT"
   git clone https://github.com/fmtlib/fmt.git
   cd fmt
-  git checkout d6cea50d01d7779e
+  git checkout 6.2.1
   mkdir build
   cd build
   /usr/local/bin/cmake -DFMT_TEST=OFF -DCMAKE_CXX_STANDARD=17 ..
@@ -417,12 +500,11 @@ The following instructions builds and installs Cmake 3.12:
 ```
 
   * yaml-cpp
-
 ```
   cd "$SOURCE_ROOT"
-  URL=https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.2.tar.gz
+  URL=https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.3.tar.gz
   curl -sSL $URL | tar xzf -
-  cd yaml-cpp-yaml-cpp-0.6.2
+  cd yaml-cpp-yaml-cpp-0.6.3
   mkdir build
   cd build
   /usr/local/bin/cmake ..
@@ -432,7 +514,7 @@ The following instructions builds and installs Cmake 3.12:
 
 ### 8. Build ScyllaDB
 
-#### 8.1  On Ubuntu 18.04:
+#### 8.1 On Ubuntu 18.04:
 
 ```
   sudo locale-gen en_US.UTF-8
@@ -440,24 +522,24 @@ The following instructions builds and installs Cmake 3.12:
   unset LANGUAGE
 ```
 
-#### 8.1 Checkout and Patch
+#### 8.2 Checkout and Patch
 
-The following commands will clone the repository for v4.0.3, initialize its submodules and apply the patches.
+The following commands will clone the repository for v4.2.1, initialize its submodules and apply the patches.
 
 ```
   cd "$SOURCE_ROOT"
   git clone https://github.com/scylladb/scylla.git
   cd scylla
-  git checkout scylla-4.0.3
+  git checkout scylla-4.2.1
   git submodule update --init --recursive
 
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.0.3/patch/                                                     
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.1/patch/                                                     
 
   curl -sSL ${URL}/seastar.diff | patch -d seastar -p1 || echo "Error"
   curl -sSL ${URL}/scylla.diff | patch -p1 || echo "Error"
 ```
 
-#### 8.2 Configure and compile ScyllaDB
+#### 8.3 Configure and compile ScyllaDB
 
 The following commands will build a release binary that is optimized for, and will only run, on the specified TARGET:
 
