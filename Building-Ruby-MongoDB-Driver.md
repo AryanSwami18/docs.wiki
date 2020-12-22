@@ -4,12 +4,12 @@ Below versions of Ruby Driver for MongoDB are available in respective distributi
 
 *   Ubuntu (18.04, 20.04) has `2.5.1-1`
 *   Ubuntu 20.10 has `2.5.1-1ubuntu1`
-*   RHEL (7.7, 7.8, 7.9) has `2.11.3`
-*   RHEL (8.1, 8.2) has `2.5.1`
+*   RHEL (7.8, 7.9) has `2.11.3`
+*   RHEL (8.1, 8.2, 8.3) has `2.5.1`
 
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.13.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.14.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP1, 15 SP2)
 *   Ubuntu (18.04, 20.04, 20.10)
 
@@ -25,13 +25,13 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```   
 
-*   RHEL (7.7, 7.8, 7.9)
+*   RHEL (7.8, 7.9)
     ```
     sudo yum install -y make gcc
     ```
-    *   MongoDB Ruby driver requires Ruby version  >= 2.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+    *   MongoDB Ruby driver requires Ruby version >= 2.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
-*   RHEL (8.1, 8.2)
+*   RHEL (8.1, 8.2, 8.3)
     ```
     sudo yum install -y make gcc ruby ruby-devel redhat-rpm-config
     ```
@@ -40,7 +40,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     sudo zypper install -y make gcc 
     ```
-	*   MongoDB Ruby driver requires Ruby version  >= 2.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
+	*   MongoDB Ruby driver requires Ruby version >= 2.3. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
 *   SLES (15 SP1, 15 SP2)
     ```
@@ -55,16 +55,13 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 1.2) Install the mongo gem
     
+    sudo gem install mongo -v 2.14.0                    # RHEL 8.x, SLES 15.x and Ubuntu
+    sudo env PATH=$PATH gem install mongo -v 2.14.0     # RHEL 7.x and SLES 12.x        
     
-    sudo gem install mongo -v 2.13.1                    # RHEL 8.x, SLES 15.x and Ubuntu
-    sudo env PATH=$PATH gem install mongo -v 2.13.1     # RHEL 7.x and SLES 12.x        
-    
-
 ## Step 2: Basic validation test
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB Ruby Driver is working as expected, and can connect to, modify and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
-
 
 #### 2.1) Start MongoDB
 
@@ -97,7 +94,7 @@ db = Mongo::Client.new([ server_addr ], :database => test_db)
 
 db[:collection].drop
 
-result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.13.1'})
+result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.14.0'})
 
 3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -113,7 +110,7 @@ ruby test.rb
 
 Executing the test program should produce a similar output to this (the Object IDs will vary):
 ```shell
-{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.13.1"}
+{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.14.0"}
 {"_id"=>1, "line"=>1}
 {"_id"=>2, "line"=>2}
 {"_id"=>3, "line"=>3}
