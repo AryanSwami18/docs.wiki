@@ -1,9 +1,9 @@
 # Building Kibana
 
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.9.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.10.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (15 SP1)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* SLES (15 SP1, 15 SP2)
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -20,7 +20,7 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.9.1/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.10.0/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.8, 7.9)
 
   ```bash
   sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python tar wget zlib-devel patch curl pixman-devel.s390x cairo cairo-devel cairomm-devel libjpeg-turbo-devel pango pango-devel pangomm pangomm-devel giflib-devel
@@ -58,13 +58,13 @@ export SOURCE_ROOT=/<source_root>/
     rm -rf $SOURCE_ROOT/gcc-4.9.4
     ```
 
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
 
   ```bash
   sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl pkgconf-pkg-config pixman-devel.s390x cairo cairo-devel cairomm-devel libjpeg-turbo-devel pango pango-devel pangomm pangomm-devel giflib-devel
   ```
 
-* SLES (15.1)
+* SLES (15 SP1, 15 SP2)
 
   ```bash
   sudo zypper install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl libjpeg8-devel libpixman-1-0-devel cairomm1_0-devel pangomm1_4-devel pkg-config giflib-devel
@@ -81,9 +81,9 @@ export SOURCE_ROOT=/<source_root>/
 ```bash
 cd $SOURCE_ROOT
 sudo mkdir -p /usr/local/lib/nodejs
-wget https://nodejs.org/dist/v10.22.0/node-v10.22.0-linux-s390x.tar.gz
-sudo tar xzvf node-v10.22.0-linux-s390x.tar.gz -C /usr/local/lib/nodejs
-sudo ln -s /usr/local/lib/nodejs/node-v10.22.0-linux-s390x/bin/* /usr/bin/
+wget https://nodejs.org/dist/v10.22.1/node-v10.22.1-linux-s390x.tar.gz
+sudo tar xzvf node-v10.22.1-linux-s390x.tar.gz -C /usr/local/lib/nodejs
+sudo ln -s /usr/local/lib/nodejs/node-v10.22.1-linux-s390x/bin/* /usr/bin/
 ```
 
 
@@ -103,20 +103,20 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
   cd $SOURCE_ROOT
   git clone https://github.com/elastic/kibana.git
   cd kibana
-  git checkout v7.9.1
+  git checkout v7.10.0
   ```
 
 * Apply source code patch:
 
   ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.9.1/patch/kibana_patch.diff
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.10.0/patch/kibana_patch.diff
   git apply kibana_patch.diff
   ```
 
 * Apply `register_git_hook.diff` (Only for RHEL 7.x)
 
   ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.9.1/patch/register_git_hook.diff
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.10.0/patch/register_git_hook.diff
   git apply register_git_hook.diff
   ```
 
@@ -141,14 +141,14 @@ _**Note:**_
 
 _Some test case failures can be ignored as they are seen on x86 also._
 
-_Tests case failures `lib/config.test.ts`, `verify_existing_node_builds_task.test.ts`, `download_node_builds_task.test.ts` and `extract_node_builds_task.test.ts` are not related to functionality and can be safely ignored._
+_Tests case failures `lib/config.test.ts`, `verify_existing_node_builds_task.test.ts`, `install/zip.test.js`, `download_node_builds_task.test.ts` and `extract_node_builds_task.test.ts` are not related to functionality and can be safely ignored._
 
 #### 7) Install Kibana
 
 ```bash
 cd $SOURCE_ROOT/kibana
 sudo mkdir /usr/share/kibana/
-sudo tar -xzf target/kibana-oss-7.9.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
+sudo tar -xzf target/kibana-oss-7.10.0-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
 sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
 
 sudo groupadd [username]
