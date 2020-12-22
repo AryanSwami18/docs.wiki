@@ -3,13 +3,14 @@
 Below versions of RabbitMQ is available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 18.04 has `3.6.10-1`
-* Ubuntu 20.04 has `3.8.2-0ubuntu1`
+* Ubuntu 20.04 has `3.8.2`
+* Ubuntu 20.10 has `3.8.5`
 * SLES 15 SP2 has `3.8.3-1.27`
 
 The instructions provided below specify the steps to build RabbitMQ version 3.8.9 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 8.1, 8.2)
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP1, 15 SP2)  
-*	Ubuntu (18.04, 20.04) 
+*	Ubuntu (18.04, 20.04, 20.10) 
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -38,12 +39,12 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-* RHEL 7.8
+* RHEL (7.8, 7.9)
   ```
   sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit xz xz-devel git wget tar make curl java-1.8.0-ibm java-1.8.0-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel fop hostname
   ```
 
-* Install make 4 or later (For RHEL 7)
+* Install make 4 or later (For RHEL 7.x)
     ```bash
     cd $SOURCE_ROOT
     wget https://ftp.gnu.org/gnu/make/make-4.2.tar.gz
@@ -54,11 +55,11 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     export PATH=/usr/local/bin/:$PATH
     ```
   
-* Build Python 3.8 (For RHEL 7)
+* Build Python 3.8 (For RHEL 7.x)
   
   Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
 
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
   ```
   sudo yum install -y sed  make glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl gcc openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils
   sudo alternatives --set python /usr/bin/python3
@@ -67,30 +68,32 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 * SLES (12 SP5, 15 SP1, 15 SP2)
   ```
   sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools
-	sudo ln -sf /usr/bin/python3 /usr/bin/python
+  sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
 * Ubuntu 18.04
   ```
   sudo apt-get update
-	sudo apt-get install -y locales ant  openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk libwxgtk3.0-dev xsltproc fop libxml2-utils 
-	sudo ln -sf /usr/bin/python3 /usr/bin/python
+  sudo apt-get install -y locales ant  openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk libwxgtk3.0-dev xsltproc fop libxml2-utils 
+  sudo ln -sf /usr/bin/python3 /usr/bin/python
   ``` 
-* Ubuntu 20.04
+* Ubuntu (20.04, 20.10)
   ```
   sudo apt-get update
-	sudo apt-get install -y locales ant  openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk xsltproc fop libxml2-utils
-	sudo ln -sf /usr/bin/python3 /usr/bin/python
+  sudo apt-get install -y locales ant  openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk xsltproc fop libxml2-utils
+  sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
 * Install Erlang 23.0
 	
   See this article for complete build/install instructions: [Building Erlang on Z](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang).
+  
+_**Note:** `For Ubuntu 20.10 Erlang 23.0 can be installed through repo directly like sudo apt-get install -y erlang`._
 
 #### 1.3) Set environment variables 
 
   ```bash
-  export PATH=$PATH:$ERL_TOP/bin
+  export PATH=$PATH:$ERL_TOP/bin   # Except Ubuntu 20.10
   sudo localedef -c -f UTF-8 -i en_US en_US.UTF-8
   export LC_ALL=en_US.UTF-8
   ```
