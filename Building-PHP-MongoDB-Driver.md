@@ -51,7 +51,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y which autoconf automake cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
   ```
 
-* SLES (12 SP5, 15 SP1)
+* SLES 12 SP5
+
+  ```bash
+  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php72 php72-devel php72-json php72-openssl pkg-config which gawk
+  ```
+
+* SLES 15 SP1
 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
