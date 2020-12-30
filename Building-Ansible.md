@@ -5,12 +5,13 @@ Below versions of Ansible are available in respective distributions at the time 
 * 	SLES 12 SP5 has `2.8.1-12.1`
 *	Ubuntu 18.04 has `2.5.1`
 *	Ubuntu 20.04 has `2.9.6`
+*	Ubuntu 20.04 has `2.9.9`
 
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_ 	 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,16 +20,16 @@ _**General Notes:**_
 
 ## Step 1: Install dependencies
 
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.8, 7.9)
 	
    ```shell
 	sudo yum install -y gcc libffi-devel make
    ```
 
-   * Python 3.8.x
-   -- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
+   * Python 3.9.x
+   -- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
 	
    ```shell
 	sudo yum install -y python3-devel python3-setuptools gcc libffi-devel make openssl-devel
@@ -39,8 +40,8 @@ _**General Notes:**_
     sudo zypper install -y libffi48-devel gcc make tar
    ```
 
-   * Python 3.8.x
-   -- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
+   * Python 3.9.x
+   -- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 	
 * SLES (15 SP1, 15 SP2)
    ```shell
