@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Couchbase version 6.0.4 on Linux on IBM Z for following distributions:
 
 * Ubuntu 18.04
-* RHEL (7.6, 7.7, 8.1)
+* RHEL (7.8, 8.1)
 * SLES 12 SP5
 
 _**General Notes:**_  
@@ -27,12 +27,12 @@ export PATH=/usr/lib/go-1.10/bin:$PATH
 ```
 
 
-*	RHEL (7.6, 7.7)
+*	RHEL (7.8)
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib/
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
 
-sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which makedepend
+sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which makedepend libtirpc-devel python3 python3-devel
 ```
 
 *   RHEL 8.1
@@ -44,7 +44,7 @@ export LD_RUN_PATH=/usr/lib:/usr/local/lib
 
 sudo subscription-manager repos --enable codeready-builder-for-rhel-8-s390x-rpms
 
-sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git hostname libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which imake
+sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git hostname libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which imake python3 python3-devel
 
 sudo ln -s /usr/bin/python2.7 /usr/bin/python
 ```
@@ -55,6 +55,11 @@ export LD_LIBRARY_PATH=/usr/lib64:/usr/local/lib64:/usr/local/lib/:/usr/lib/:$SO
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/root/couchbase/couchbase/build/kv_engine
 
 sudo zypper install -y autoconf automake cmake curl flex git-core libevent-2_0-5 libtool libxml2-tools libxslt-tools make libncurses6 ncurses-devel pkg-config libsnappy1 sqlite3 python python-xml ruby tar unixODBC wget xinetd libz1 zlib-devel gcc gcc-c++ patch which makedepend
+```
+*	**Install python3** (For SLES only)
+```
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.8.6/build_python3.sh
+bash build_python3.sh -y
 ```
 
 *	**Install Go v1.11.4** (For SLES only)
@@ -68,7 +73,7 @@ sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 go version
 ```
 
-**Note:** `python -V` should be `2.7.x`
+**Note:** `python -V` should be `2.7.x` and `python3 -V` should be `3.6+`
 
 *	For RHEL and SLES only:
 
@@ -84,7 +89,7 @@ go version
 	make && sudo make install
 	```
 
-	*	For RHEL (7.6, 7.7)
+	*	For RHEL 7.8
 	```bash
 	sudo mv /usr/bin/gcc /usr/bin/gcc-4.8.5
 	sudo mv /usr/bin/g++ /usr/bin/g++-4.8.5
@@ -376,7 +381,21 @@ cd $SOURCE_ROOT
 curl https://storage.googleapis.com/git-repo-downloads/repo > repo
 chmod a+x repo
 ```
+*	Patch repo file (for RHEL 8.1 and SLES 12 SP5 only)
 
+```
+cd $SOURCE_ROOT
+cat <<EOF | patch -p0
++++ repo
+@@ -29,6 +29,8 @@
+ import platform
+ import shlex
+ import subprocess
++import ssl
++ssl._create_default_https_context = ssl._create_unverified_context
+ import sys
+EOF
+```
 ## Step 3 : Build and test Couchbase
 
 #### 3.1) Clone Couchbase
@@ -391,6 +410,8 @@ git config --global user.name  your_name
 ../repo init -u git://github.com/couchbase/manifest -m released/couchbase-server/6.0.4.xml
 ../repo sync
 ```
+
+**_Note: `repo init` command might fail on first run. Please re-run the command to initialize the repo._** 
 
 #### 3.2) Patch Files
 
@@ -1218,7 +1239,6 @@ _**Note**: The following errors occur exclusive to Z. These are only problems wi
 	ep_testsuite_checkpoint.ephemeral.comp_passive
 	ep_testsuite_checkpoint.ephemeral.comp_active
 ```
-* _`memcached-hostutils-test` fails on RHEL 7.7 due to a bug in the test code that sometimes causes a port name string to be interpreted as a number, which results in an exception being thrown._
 * _`cbsasl-password-database` fails on Ubuntu 18.04 as the cyrpto algorithm being tested -- `HMAC (SHA512)` -- is not distributed in Ubuntu 18.04._
 * _`memcached-auditconfig-test` fails when json does not throw an exception when creating a string on a non-existant component._
 * _`memcached_testapp.default.TransportProtocols/LegacyUsersTest` fails on Ubuntu 18.04, as `SCRAM-SH1` is no longer distributed._
