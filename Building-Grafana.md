@@ -5,7 +5,7 @@ Below versions of Grafana are available in respective distributions at the time 
 * RHEL 8.1 have `6.2.2`
 * RHEL 8.2, 8.3 have `6.3.6`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.3.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.3.5 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1, 15 SP2)
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.3.1/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.3.5/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -72,13 +72,20 @@ export SOURCE_ROOT=/<source_root>/
    ```bash
       sudo yum install -y devtoolset-7 devtoolset-7-libatomic-devel.s390x
       scl enable devtoolset-7 bash
-    ```
+    ```  
 
-* Install Go
+* Install Go v1.15.5  
 
-  Follow the [Go Recipe](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.  
+   ```bash
+    cd $SOURCE_ROOT
+    wget https://dl.google.com/go/go1.15.5.linux-s390x.tar.gz
+    chmod ugo+r go1.15.5.linux-s390x.tar.gz
+    sudo tar -C /usr/local -xf go1.15.5.linux-s390x.tar.gz
+    export PATH=/usr/local/go/bin:$PATH
+  ```  
 
-* Install Nodejs
+  
+* Install Nodejs  
 
   ```bash
   cd $SOURCE_ROOT
@@ -87,9 +94,9 @@ export SOURCE_ROOT=/<source_root>/
   sudo tar -C /usr/local -xf node-v12.19.1-linux-s390x.tar.xz
   export PATH=$PATH:/usr/local/node-v12.19.1-linux-s390x/bin
   node -v
-  ```
+  ```  
 
-### Step 3: Build Grafana backend
+### Step 3: Build Grafana backend  
 
 ```bash
 export GOPATH=$SOURCE_ROOT
@@ -97,7 +104,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v7.3.1
+git checkout v7.3.5
 make deps-go
 make build-go
 ```
@@ -117,7 +124,7 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
   ```bash
   cd $GOPATH/src/github.com/grafana/grafana
-  wget -O datasource.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.3.1/patch/datasource.test.ts.patch
+  wget -O datasource.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.3.5/patch/datasource.test.ts.patch
   patch --ignore-whitespace public/app/plugins/datasource/cloudwatch/specs/datasource.test.ts < datasource.test.ts.patch
   ```
 
