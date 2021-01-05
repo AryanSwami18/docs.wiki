@@ -1,9 +1,8 @@
-# Building V8 8.6
+# Building V8
 
-The instructions provided below specify the steps to build [V8 JavaScript](https://developers.google.com/v8/intro) engine version 8.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [V8 JavaScript](https://developers.google.com/v8/intro) engine version 8.7 on Linux on IBM Z for following distributions:
 
-* Ubuntu 18.04
-* Ubuntu 20.04
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_
 
@@ -38,7 +37,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo -E DEBIAN_FRONTEND=noninteractive apt-get install -y python python3 curl pkg-config libnss3-dev libcups2-dev git vim libglib2.0-dev libpango1.0-dev libgconf2-dev libgnome-keyring-dev libatk1.0-dev libgtk-3-dev wget clang g++ gcc ninja-build gcc-multilib g++-multilib tzdata
     sudo dpkg-reconfigure --frontend noninteractive tzdata
     ```    
-  * Ubuntu 20.04
+  * Ubuntu (20.04, 20.10)
     ```
     sudo apt-get update
     sudo -E DEBIAN_FRONTEND=noninteractive apt-get install -y python python3 curl pkg-config libnss3-dev libcups2-dev git vim libglib2.0-dev libpango1.0-dev libgconf2-dev gnome-keyring libatk1.0-dev libgtk-3-dev wget clang g++ gcc ninja-build gcc-multilib g++-multilib tzdata re2c bison flex texinfo
@@ -100,7 +99,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     fetch v8
     cd v8/
-    git checkout 8.6.395.23
+    git checkout 8.7.220.29
     gclient sync
     mkdir out/s390x.release
     gn gen out/s390x.release --args='is_component_build=false target_cpu="s390x" v8_target_cpu="s390x" use_goma=false goma_dir="None" v8_enable_backtrace=true v8_enable_disassembler=true v8_enable_object_print=true v8_enable_verify_heap=true'
@@ -120,4 +119,3 @@ export SOURCE_ROOT=/<source_root>/
 ## References
 
 - [Official website for the V8 JavaScript engine](https://developers.google.com/v8/intro)
-
