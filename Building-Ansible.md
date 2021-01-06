@@ -5,7 +5,7 @@ Below versions of Ansible are available in respective distributions at the time 
 * 	SLES 12 SP5 has `2.8.1-12.1`
 *	Ubuntu 18.04 has `2.5.1`
 *	Ubuntu 20.04 has `2.9.6`
-*	Ubuntu 20.04 has `2.9.9`
+*	Ubuntu 20.10 has `2.9.9`
 
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
