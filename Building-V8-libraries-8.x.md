@@ -19,7 +19,7 @@ If you want to build V8 using manual steps, go to Step 2.
 Use the following commands to build V8 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/V8JavaScript). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/V8JavaScript/8.6/build_v8.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/V8JavaScript/8.7/build_v8.sh
 # Build V8
 bash build_v8.sh   [Provide -t option for executing build with tests]
 ```
