@@ -3,9 +3,9 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.1, 8.2, 8.3)  has `10.3.17`
-*    SLES (12 SP5, 15 SP1) has `10.2.32`
-*    SLES (15 SP2) has `10.4.14`
+*    RHEL (8.1, 8.2, 8.3) has `10.3.27`
+*    SLES (12 SP5, 15 SP1) has `10.2.36`
+*    SLES (15 SP2) has `10.4.17`
 *    Ubuntu (18.04) has `10.1.47`
 *    Ubuntu (20.04, 20.10) has `10.3.25`
 
