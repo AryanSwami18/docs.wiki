@@ -52,16 +52,18 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     
   * SLES (12.5)
     ```bash
+    export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
     sudo zypper -n install gcc gcc-c++ git-core cmake ncurses-devel libopenssl-devel \
         libcurl-devel protobuf-devel patch which automake autoconf libtool libelf-devel \
-        kernel-default-devel
+        "kernel-default-devel=${KERNEL_VERSION}"
     ```
 
   * SLES (15.1, 15.2)
     ```bash
+    export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
     sudo zypper -n install gcc gcc-c++ git-core cmake libjq-devel ncurses-devel yaml-cpp-devel \
         libopenssl-devel libcurl-devel c-ares-devel protobuf-devel patch which automake autoconf \
-        libtool libelf-devel kernel-default-devel
+        libtool libelf-devel "kernel-default-devel=${KERNEL_VERSION}"
     ```
 
   * Install CMake v3.7.2 (Only for RHEL 7.x)
