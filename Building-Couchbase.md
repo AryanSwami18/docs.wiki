@@ -394,6 +394,8 @@ cat <<EOF | patch -p0
 +import ssl
 +ssl._create_default_https_context = ssl._create_unverified_context
  import sys
+
+
 EOF
 ```
 ## Step 3 : Build and test Couchbase
