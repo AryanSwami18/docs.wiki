@@ -2,7 +2,6 @@
 
 Below versions of Apache JMeter are available in respective distributions at the time of creation of these instructions:
 
-*    Ubuntu 16.04 has `2.11-5`
 *    Ubuntu 18.04 has `2.13-3`
 *    Ubuntu 20.04 has `2.13-4`
 
@@ -14,28 +13,17 @@ Apache Jmeter binaries are available and can be downloaded from [here](https://a
 
 #### 1. Install Java   
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
   ```bash
   sudo yum install -y java-11-openjdk java-11-openjdk-devel
   ```
 
-* SLES (12 SP4)
-  ```bash
-  sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel
-  ```
-  
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP1, 15 SP2)
   ```bash
   sudo zypper install -y java-11-openjdk java-11-openjdk-devel
   ```
-
-* Ubuntu (16.04)
-   ```bash
-   sudo apt-get update
-   sudo apt-get install -y openjdk-8-jdk openjdk-8-jdk-headless 
-  ``` 
   
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
    ```bash
    sudo apt-get update
    sudo apt-get install -y openjdk-11-jdk openjdk-11-jdk-headless
