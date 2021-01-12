@@ -9,7 +9,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
 
 #### Step 1: Install Dependencies
 
-  * RHEL (7.6, 7.7, 7.8)	   
+  * RHEL (7.8, 7.9)	   
       
 	* With IBM SDK
 	  ```shell
@@ -23,7 +23,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
 	  
 	  * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)
 		
-  * RHEL (8.1, 8.2)
+  * RHEL (8.1, 8.2, 8.3)
 	
     * With IBM SDK
       ```shell
@@ -55,7 +55,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
        * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
 	  
 
-  * Ubuntu (18.04, 20.04)
+  * Ubuntu (18.04, 20.04, 20.10)
     
     * With IBM SDK
 	    ```shell  
