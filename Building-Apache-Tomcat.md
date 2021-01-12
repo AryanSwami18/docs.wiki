@@ -2,9 +2,9 @@
 
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.7, 7.8, 7.9) have `7.0.76`
-*    SLES 12 SP5 has `9.0.36-3.50.1`
-*    SLES 15 SP1 has `9.0.36-4.44.3`
+*    RHEL (7.8, 7.9) have `7.0.76`
+*    SLES 12 SP5 has `9.0.36-3.58.1`
+*    SLES 15 SP1 has `9.0.36-4.50.2`
 *    Ubuntu 18.04 has `9.0.16-3ubuntu0.18.04.1`
 *    Ubuntu 20.04 has `9.0.31-1` 
 *    Ubuntu 20.10 has `9.0.37-3`
@@ -17,7 +17,7 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 
 #### 1. Install Java
 
-*   RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
     *   With OpenJDK11:  
         ```shell
