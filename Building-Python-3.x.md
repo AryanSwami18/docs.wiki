@@ -8,7 +8,7 @@ Below versions of Python are available in respective distributions at the time o
 * Ubuntu 20.04 has `3.8.5`
 * Ubuntu 20.10 has `3.8.6`
 
-The instructions provided below specify the steps to build Python version 3.9.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Python version 3.9.1 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
@@ -27,7 +27,7 @@ _**General Notes:**_
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.0/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.1/build_python3.sh
 
    # Build Python
    bash build_python3.sh   
@@ -88,25 +88,25 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.4) Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.9.0/Python-3.9.0.tgz
-tar -xzf Python-3.9.0.tgz
+wget https://www.python.org/ftp/python/3.9.1/Python-3.9.1.tgz
+tar -xzf Python-3.9.1.tgz
 ```
 
 #### 1.5) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.9.0
+cd $SOURCE_ROOT/Python-3.9.1
 ./configure --prefix=<build-location> --exec-prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.9.0
+cd $SOURCE_ROOT/Python-3.9.1
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
 #### 1.6) Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.9.0
+cd $SOURCE_ROOT/Python-3.9.1
 make
 sudo make install
 ```
@@ -119,7 +119,7 @@ python3 -V
 ## Step 2: Testing (Optional)
 #### 2.1) Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.9.0
+cd $SOURCE_ROOT/Python-3.9.1
 make test
 ```
 _**Note: Following test cases have been observed to fail intermittently. They should pass on rerun.**_
@@ -133,15 +133,17 @@ _**Note: Following test cases have been observed to fail intermittently. They sh
 *  `test_threading`
 *  `test_tcl`
 *  `test_subprocess`
+*  `test_io`
+*  `test_decimal`
 
 #### 2.2) Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.9.0
+cd $SOURCE_ROOT/Python-3.9.1
 ./python Lib/test/regrtest.py -v test_<suite_name>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.9.0
+cd $SOURCE_ROOT/Python-3.9.1
 ./python Lib/test/regrtest.py -v test_posix
 ```
 
