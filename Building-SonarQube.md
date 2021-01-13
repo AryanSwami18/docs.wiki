@@ -1,10 +1,10 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 8.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 8.4.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
-* Ubuntu (16.04, 18.04, 20.04)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* SLES (12 SP5, 15 SP1, 15 SP2)
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_  
 *  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -22,7 +22,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.4/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.4.1/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh   [Provide -t option for executing build with tests, -j OpenJDK to build with OpenJDK]
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```  
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
     With OpenJDK:
 	```
@@ -47,7 +47,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
 	*  Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
 
- *	SLES (12 SP5, 15 SP1)
+ *	SLES (12 SP5, 15 SP1, 15 SP2)
 
     With OpenJDK:
 	```
@@ -60,9 +60,9 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
     *  Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
 
-*	Ubuntu (16.04, 18.04, 20.04)
+*	Ubuntu (18.04, 20.04, 20.10)
 
-    With OpenJDK (except Ubuntu 16.04):
+    With OpenJDK:
 	```
     sudo apt-get update
     sudo apt-get install -y wget git openjdk-11-jdk unzip
@@ -77,13 +77,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
-* _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 11.0.4_11 OpenJ9 (build openj9-0.15.1)._
+* _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 11.0.8_10 OpenJ9 (build openj9-0.21.0)._
 
-### Step 2: Download and extract SonarQube 8.4.0.35506 and sonar-scanner-cli 4.4.0
+### Step 2: Download and extract SonarQube 8.4.1.35646 and sonar-scanner-cli 4.4.0
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.4.0.35506.zip
-unzip sonarqube-8.4.0.35506.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.4.1.35646.zip
+unzip sonarqube-8.4.1.35646.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.4.0.2170-linux.zip
 unzip sonar-scanner-cli-4.4.0.2170-linux.zip
 ```
@@ -92,9 +92,9 @@ unzip sonar-scanner-cli-4.4.0.2170-linux.zip
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo useradd -r -g sonarqube [username]
-sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.4.0.35506
-cd $SOURCE_ROOT/sonarqube-8.4.0.35506/lib/
-java -jar sonar-application-8.4.0.35506.jar
+sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.4.1.35646
+cd $SOURCE_ROOT/sonarqube-8.4.1.35646/lib/
+java -jar sonar-application-8.4.1.35646.jar
 ```
 _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
