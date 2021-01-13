@@ -1,10 +1,10 @@
 # Building HBase
 
-The instructions provided below specify the steps to build HBase version 2.2.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HBase version 2.3.3 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_  
 
@@ -19,7 +19,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 1.1) Install dependencies
 
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.8, 7.9)
   * With OpenJDK
 
     ```bash
@@ -32,7 +32,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     * Download and install AdoptOpenJDK 8 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
   * With OpenJDK
 
     ```bash
@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     * Download and install AdoptOpenJDK 8 with OpenJ9 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
 
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
   * With OpenJDK
 
     ```bash
@@ -96,7 +96,7 @@ export PATH=$SOURCE_ROOT/apache-maven-3.3.9/bin:$PATH #(for SLES and RHEL 7.x)
 cd $SOURCE_ROOT
 git clone git://github.com/apache/hbase.git
 cd hbase
-git checkout rel/2.2.5
+git checkout rel/2.3.3
 ```
   
 ### 1.5) Build Protobuf [2.5.0](https://github.com/linux-on-ibm-z/docs/wiki/Building-Google-Protobuf-2.5.0) till step no.5 and install the Maven artifacts as follows
@@ -105,7 +105,7 @@ git checkout rel/2.2.5
 mvn install:install-file -DgroupId=com.google.protobuf -DartifactId=protoc -Dversion=2.5.0 -Dclassifier=linux-s390_64 -Dpackaging=exe -Dfile=/<v2.5.0 build location>protobuf/src/.libs/protoc
 ```
 
-### 1.6) Build Protobuf 3.5.1
+### 1.6) Build Protobuf 3.11.4
 
 For installing dependencies please follow Step 2: Install the build dependencies from [Building 3.x Protobuf](https://github.com/linux-on-ibm-z/docs/wiki/Building-ProtoBuf-3.x)
   
@@ -113,43 +113,18 @@ For installing dependencies please follow Step 2: Install the build dependencies
 cd $SOURCE_ROOT
 git clone https://github.com/protocolbuffers/protobuf.git
 cd protobuf
-git checkout v3.5.1
+git checkout v3.11.4
 git submodule update --init --recursive
-```
-
-Edit following file:
-
-```diff
---- a/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
-+++ b/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h
-@@ -146,6 +146,14 @@ inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) {
-   return __atomic_load_n(ptr, __ATOMIC_RELAXED);
- }
-
-+inline Atomic64 Release_CompareAndSwap(volatile Atomic64* ptr,
-+                                       Atomic64 old_value,
-+                                       Atomic64 new_value) {
-+  __atomic_compare_exchange_n(ptr, &old_value, new_value, false,
-+                              __ATOMIC_RELEASE, __ATOMIC_ACQUIRE);
-+  return old_value;
-+}
-+
- #endif // defined(__LP64__)
-
- }  // namespace internal
-```
-
-```bash
 ./autogen.sh
 ./configure
 make
-mvn install:install-file -DgroupId=com.google.protobuf -DartifactId=protoc -Dversion=3.5.1-1 -Dclassifier=linux-s390_64 -Dpackaging=exe -Dfile=/<SOURCE_ROOT>/protobuf/src/.libs/protoc
+mvn install:install-file -DgroupId=com.google.protobuf -DartifactId=protoc -Dversion=3.11.4 -Dclassifier=linux-s390_64 -Dpackaging=exe -Dfile=/<SOURCE_ROOT>/protobuf/src/.libs/protoc
 ```
 
 ### 1.7) Build HBase
 
 ```bash
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<v3.5.1_source_path>/src/.libs:<v2.5.0_source_path>/src/.libs
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:<v3.11.4_source_path>/src/.libs:<v2.5.0_source_path>/src/.libs
 cd $SOURCE_ROOT/hbase
 mvn package -DskipTests
 ```
@@ -189,38 +164,6 @@ _**Note:** Following test failures are observed on s390x_
   * `org.apache.hadoop.hbase.filter.TestMultipleColumnPrefixFilter`
   * `org.apache.hadoop.hbase.coprocessor.TestSecureExport`
   * `org.apache.hadoop.hbase.regionserver.TestStripeStoreFileManager`
-
-Some stubborn test cases timeout despite increasing values suggested above. These are:
-
-* `org.apache.hadoop.hbase.types.TestCopyOnWriteMaps`
-* `org.apache.hadoop.hbase.procedure2.store.TestProcedureStoreTracker`
-* `org.apache.hadoop.hbase.snapshot.TestExportSnapshotWithTemporaryDirectory`
-* `org.apache.hadoop.hbase.regionserver.TestMemStoreLAB`
-* `org.apache.hadoop.hbase.util.TestAvlUtil`
-* `org.apache.hadoop.hbase.regionserver.TestMetricsTableAggregate`
-* `org.apache.hadoop.hbase.snapshot.TestSnapshotManifest`
-
-Such test cases can be modified to run as `IntegrationTests` to allow for more resources. As an example,
-
-```diff
---- a/hbase-common/src/test/java/org/apache/hadoop/hbase/types/TestCopyOnWriteMaps.java
-+++ b/hbase-common/src/test/java/org/apache/hadoop/hbase/types/TestCopyOnWriteMaps.java
-@@ -30,12 +30,13 @@ import java.util.concurrent.ThreadLocalRandom;
- import org.apache.hadoop.hbase.HBaseClassTestRule;
- import org.apache.hadoop.hbase.testclassification.MiscTests;
- import org.apache.hadoop.hbase.testclassification.SmallTests;
-+import org.apache.hadoop.hbase.testclassification.IntegrationTests;
- import org.junit.Before;
- import org.junit.ClassRule;
- import org.junit.Test;
- import org.junit.experimental.categories.Category;
- 
--@Category({ MiscTests.class, SmallTests.class })
-+@Category({ MiscTests.class, IntegrationTests.class })
- public class TestCopyOnWriteMaps {
-   @ClassRule
-   public static final HBaseClassTestRule CLASS_RULE =
-```
 
 * Tests which are failing with AdoptOpenJDK consistently (which are also observed on x86)
   * `org.apache.hadoop.hbase.snapshot.TestExportSnapshotNoCluster`
@@ -299,17 +242,17 @@ ant jar
 
 _**Note:** There are some test case failures. The library file is created in `/<source_root>/jffi-1.2.0/build/jni/libjffi-1.2.so`_
 
-### 2.4) Add `libjffi-1.2.so` to `jruby-complete-9.1.13.0.jar` for s390x
+### 2.4) Add `libjffi-1.2.so` to `jruby-complete-9.1.17.0.jar` for s390x
 
 ```bash
 mkdir $SOURCE_ROOT/jar_tmp
-cp ~/.m2/repository/org/jruby/jruby-complete/9.1.13.0/jruby-complete-9.1.13.0.jar $SOURCE_ROOT/jar_tmp
+cp ~/.m2/repository/org/jruby/jruby-complete/9.1.17.0/jruby-complete-9.1.17.0.jar $SOURCE_ROOT/jar_tmp
 cd $SOURCE_ROOT/jar_tmp
-jar xf jruby-complete-9.1.13.0.jar
+jar xf jruby-complete-9.1.17.0.jar
 mkdir jni/s390x-Linux
 cp $SOURCE_ROOT/jffi-1.2.0/build/jni/libjffi-1.2.so jni/s390x-Linux
-jar uf jruby-complete-9.1.13.0.jar jni/s390x-Linux/libjffi-1.2.so
-mv jruby-complete-9.1.13.0.jar ~/.m2/repository/org/jruby/jruby-complete/9.1.13.0/jruby-complete-9.1.13.0.jar
+jar uf jruby-complete-9.1.17.0.jar jni/s390x-Linux/libjffi-1.2.so
+mv jruby-complete-9.1.17.0.jar ~/.m2/repository/org/jruby/jruby-complete/9.1.17.0/jruby-complete-9.1.17.0.jar
 ```
 
 ### 2.5) Start HBase shell
