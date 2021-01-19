@@ -29,10 +29,10 @@ export PATH=/usr/lib/go-1.10/bin:$PATH
 
 *	RHEL (7.8)
 ```bash
-export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib/
+export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
 
-sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which makedepend libtirpc-devel python3 python3-devel
+sudo yum install -y diffutils autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which makedepend libtirpc-devel python3 python3-devel
 ```
 
 *   RHEL 8.1
@@ -44,7 +44,7 @@ export LD_RUN_PATH=/usr/lib:/usr/local/lib
 
 sudo subscription-manager repos --enable codeready-builder-for-rhel-8-s390x-rpms
 
-sudo yum install -y autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git hostname libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which imake python3 python3-devel
+sudo yum install -y diffutils autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git hostname libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which imake libtirpc-devel python3 python3-devel
 
 sudo ln -s /usr/bin/python2.7 /usr/bin/python
 ```
@@ -54,7 +54,7 @@ sudo ln -s /usr/bin/python2.7 /usr/bin/python
 export LD_LIBRARY_PATH=/usr/lib64:/usr/local/lib64:/usr/local/lib/:/usr/lib/:$SOURCE_ROOT/couchbase/install/lib/:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/root/couchbase/couchbase/build/kv_engine
 
-sudo zypper install -y autoconf automake cmake curl flex git-core libevent-2_0-5 libtool libxml2-tools libxslt-tools make libncurses6 ncurses-devel pkg-config libsnappy1 sqlite3 python python-xml ruby tar unixODBC wget xinetd libz1 zlib-devel gcc gcc-c++ patch which makedepend
+sudo zypper install -y autoconf automake cmake curl flex git-core libevent-2_0-5 libtool libxml2-tools libxslt-tools make libncurses6 ncurses-devel pkg-config libsnappy1 sqlite3 python python-xml ruby tar unixODBC wget xinetd libz1 zlib-devel gcc gcc-c++ patch which makedepend libtirpc-devel
 ```
 *	**Install python3** (For SLES only)
 ```
@@ -62,12 +62,12 @@ wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/
 bash build_python3.sh -y
 ```
 
-*	**Install Go v1.11.4** (For SLES only)
+*	**Install Go v1.14** (For SLES only)
 ```bash
 cd $SOURCE_ROOT
-wget https://storage.googleapis.com/golang/go1.11.4.linux-s390x.tar.gz
-chmod ugo+r go1.11.4.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.11.4.linux-s390x.tar.gz
+wget https://storage.googleapis.com/golang/go1.14.linux-s390x.tar.gz
+chmod ugo+r go1.14.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.14.linux-s390x.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 go version
@@ -234,9 +234,10 @@ go version
 ```bash
 cd $SOURCE_ROOT
 wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.6.16/linux/s390x/ibm-java-s390x-sdk-8.0-6.16.bin 
-wget https://raw.githubusercontent.com/zos-spark/scala-workbench/master/files/installer.properties.java tail -n +3 installer.properties.java | tee installer.properties 
+wget https://raw.githubusercontent.com/zos-spark/scala-workbench/master/files/installer.properties.java 
+tail -n +3 installer.properties.java | tee installer.properties 
 chmod +x ibm-java-s390x-sdk-8.0-6.16.bin 
-./ibm-java-s390x-sdk-8.0-6.16.bin -r installer.properties  
+sudo ./ibm-java-s390x-sdk-8.0-6.16.bin -r installer.properties  
 export JAVA_HOME=/opt/ibm/java
 export PATH=$JAVA_HOME/bin:$PATH
 java -version 
@@ -310,7 +311,7 @@ export BOOST_INCLUDE_DIR=$SOURCE_ROOT/boost_1_69_0/boost  #For RHEL & SLES only
 	 // the common platforms).
 	+#define FLATBUFFERS_LITTLEENDIAN 0
 	 #if !defined(FLATBUFFERS_LITTLEENDIAN)
-		#if defined(__GNUC__) || defined(__clang__)
+	 #if defined(__GNUC__) || defined(__clang__)
 	 #ifdef __BIG_ENDIAN__
 	EOF
 	```
@@ -328,6 +329,9 @@ export BOOST_INCLUDE_DIR=$SOURCE_ROOT/boost_1_69_0/boost  #For RHEL & SLES only
 *	Install  ICU 54.1
 
 ```bash
+export PATH=$PATH:/usr/local/go/bin
+export PATH=$PATH:$SOURCE_ROOT/json
+export PATH=$PATH:$SOURCE_ROOT/flatbuffers
 cd $SOURCE_ROOT
 git clone https://github.com/couchbasedeps/icu4c.git
 cd icu4c/source && git checkout r54.1
@@ -362,7 +366,7 @@ cd $SOURCE_ROOT
 git clone https://github.com/couchbasedeps/v8.git
 cd v8
 git checkout 5.9-couchbase
-make -j$(cat /proc/cpuinfo | grep processor | wc -l) s390x.release GYPFLAGS+="-Dcomponent=shared_library -Dv8_enable_backtrace=1 -Dv8_use_snapshot='true' -Dclang=0 -Dv8_use_external_startup_data=0 -Dv8_enable_i18n_support=0 -Dtest_isolation_mode=noop -Dwerror=" PYTHONPATH=`pwd`/third_party/argparse-1.4.0
+make -j$(cat /proc/cpuinfo | grep processor | wc -l) s390x.release GYPFLAGS+="-Dcomponent=shared_library -Dv8_enable_backtrace=1 -Dv8_use_snapshot='true' -Dclang=0 -Dv8_use_external_startup_data=0 -Dv8_enable_i18n_support=0 -Dtest_isolation_mode=noop" PYTHONPATH=`pwd`/third_party/argparse-1.4.0
 sudo cp -vR include/* /usr/local/include/
 sudo chmod 644 /usr/local/include/libplatform/libplatform.h
 sudo chmod 644 /usr/local/include/v8*h
@@ -371,13 +375,14 @@ sudo chmod -f 755 /usr/local/lib/libv8*.so
 ```
 
 
-
 ## Step 2 : Download the Repo tool
 
 *	Download the Repo tool and ensure that it has execute permissions
 
 ```bash
 cd $SOURCE_ROOT
+export JAVA_HOME=/opt/ibm/java-s390x-80 (for RHEL 8.1 only)
+export OPENSSL_DIR=$SOURCE_ROOT/couchbase/openssl-1.0.2h (for RHEL only)
 curl https://storage.googleapis.com/git-repo-downloads/repo > repo
 chmod a+x repo
 ```
@@ -973,7 +978,7 @@ EOF
 *	In the following, substitute the actual directory for $SOURCE_ROOT
 
 ```diff
-@@ -3,7 +3,7 @@
+@@ -3,3 +3,3 @@
  #
  #  NLOHMANN_JSON_INCLUDE_DIR
 
@@ -1028,7 +1033,7 @@ EOF
 
 ```
 
-23. `$SOURCE_ROOT/couchbase/sigar/src/CMakeLists.txt`
+23. `$SOURCE_ROOT/couchbase/sigar/src/CMakeLists.txt` (For RHEL)
 
 ```bash
 cd $SOURCE_ROOT
@@ -1133,7 +1138,7 @@ sudo cp libcrc32_s390x.a /usr/local/lib64/
 
 ```bash
 cd $SOURCE_ROOT/couchbase/godeps/src/golang.org/x/
-mv sys sys_ORIG
+sudo mv sys sys_ORIG
 git clone https://github.com/golang/sys.git
 ```
 
@@ -1194,6 +1199,8 @@ export CPATH=$SOURCE_ROOT/libtirpc-1.1.4/tirpc
 
 ```bash
 cd $SOURCE_ROOT/couchbase/
+export PATH=$PATH:/usr/local/bin:$SOURCE_ROOT/boost_1_69_0/boost:/usr/local/go/bin (For SLES)
+export PATH=$PATH:/usr/local/bin (For Ubuntu)
 make
 ```		
 
