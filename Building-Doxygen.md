@@ -2,18 +2,19 @@
 
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.6, 7.7, 7.8) has `1.8.5`
-* RHEL (8.1,8.2) has `1.8.14`
+* RHEL (7.8, 7.9) has `1.8.5`
+* RHEL (8.1, 8.2, 8.3) has `1.8.14`
 * SLES 12 SP5 has `1.8.6`
 * SLES (15 SP1, 15 SP2) has `1.8.14`
 * Ubuntu 18.04 has `1.8.13`
 * Ubuntu 20.04 has `1.8.17`
+* Ubuntu 20.10 has `1.8.18`
 
-The instructions provided below specify the steps to build Doxygen version 1.8.20 on Linux on IBM Z for
+The instructions provided below specify the steps to build Doxygen version 1.9.0 on Linux on IBM Z for
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_
 
@@ -27,7 +28,7 @@ _**General Notes:**_
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-  * RHEL (7.6, 7.7, 7.8)
+  * RHEL (7.8, 7.9)
     ```sh
 	sudo subscription-manager repos --enable=rhel-7-server-for-system-z-devtools-rpms
 	sudo yum install -y git flex bison texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan qt-devel ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x devtoolset-7
@@ -45,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
 	export PATH=$PATH:/usr/local/bin
     ```
 
-  * RHEL (8.1,8.2)
+  * RHEL (8.1, 8.2, 8.3)
     ```sh
 	sudo yum install -y git flex bison gcc gcc-c++ texlive-bibtex-bin make perl-Test-Simple.noarch openssl wget tar cpan python3-qt5-devel.s390x doxygen-latex.s390x ghostscript texlive unzip texlive-epstopdf.noarch texlive.s390x python3-argh.noarch cmake unzip diffutils
     ```
@@ -59,12 +60,12 @@ export SOURCE_ROOT=/<source_root>/
 
   * SLES 15 SP1
     ```sh
-    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3 gzip
+    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3
     ```
   
   * SLES 15 SP2
     ```sh
-    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python3-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3 gzip
+    sudo zypper install -y git gcc-locale  gcc7-locale glibc-locale libstdc++6-locale flex bison gcc gcc-c++ python3-xml libxml2-tools libxml2-devel texlive-bibtex-bin make perl-Test-Simple.noarch  openssl wget tar libqt5-qttools-devel ghostscript texlive unzip graphviz perl perl-YAML zip texlive* cmake python3
     ```
     
   * Ubuntu 18.04
@@ -73,7 +74,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git cmake python flex bison qt5-default build-essential texlive libc6 libclang1-3.* libgcc1 libstdc++6 doxygen-doc doxygen-gui doxygen-latex graphviz libxml2-utils
     ```
 
-  * Ubuntu 20.04
+  * Ubuntu 20.04, 20.10
     ```sh
     sudo apt-get update
     sudo apt-get install -y git cmake python flex bison qt5-default build-essential texlive libc6 libclang1 libgcc1 libstdc++6 doxygen-doc doxygen-gui doxygen-latex graphviz libxml2-utils
@@ -142,7 +143,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   git clone git://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_8_20
+  git checkout Release_1_9_0
   ```
 
 #### 1.5) Create a build directory
@@ -167,10 +168,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * For RHEL and and SLES only
   ```sh
-  wget  http://doxygen.nl/files/doxygen_manual-1.8.20.pdf.zip
-  unzip  doxygen_manual-1.8.20.pdf.zip
+  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.0.pdf.zip
+  unzip  doxygen_manual-1.9.0.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.8.20.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.9.0.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
@@ -179,8 +180,5 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT/doxygen/build
   make tests
   ```  
-**Note:** 
-* _For SLES (15 SP1, 15 SP2) set LANG="en_US.utf-8"._
-
 ### References:
 https://github.com/doxygen/doxygen
