@@ -16,7 +16,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 1. Install Java
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
   ```
   sudo yum install -y java-1.8.0-openjdk-devel net-tools wget tar
   ```
@@ -31,7 +31,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   sudo zypper install -y java-1_8_0-openjdk-devel wget tar gzip net-tools-deprecated
   ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
   ```
   sudo apt-get update
   sudo apt-get install -y openjdk-8-jdk net-tools wget tar
@@ -39,7 +39,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 
 #### 2. Set JAVA_HOME
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java
   ```
@@ -49,7 +49,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
   export JAVA_HOME=/usr/lib64/jvm/java-openjdk
   ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
   ```bash
   export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
   ```
