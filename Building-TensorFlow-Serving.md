@@ -1,6 +1,6 @@
 # Building TensorFlow Serving
 
-The instructions provided here specify the steps to build TensorFlow Serving version 2.2.0 on Linux on IBM Z for the following distributions:
+The instructions provided here specify the steps to build TensorFlow Serving version 2.4.0 on Linux on IBM Z for the following distributions:
 
 * Ubuntu (18.04, 20.04)
 
@@ -18,7 +18,7 @@ TensorFlow Serving can be built manually using STEP 1.2.
 Use the following commands to build TensorFlow Serving using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/TensorflowServing/). Please ensure `wget` is installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.2.0/build_tensorflow_serving.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.4.0/build_tensorflow_serving.sh
 
 bash build_tensorflow_serving.sh    [Provide -t option for executing build with tests]
 ```
@@ -31,20 +31,14 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
  export SOURCE_ROOT=/<source_root>/
  ```
 
-  * Ubuntu (18.04)
+  * Ubuntu (18.04, 20.04)
  ```shell
   sudo apt-get update
-  sudo apt-get install sudo wget libhdf5-dev python3-dev python3-pip pkg-config unzip openjdk-11-jdk zip libssl-dev git python3-numpy libblas-dev liblapack-dev python3-scipy gfortran swig cython3 automake libtool -y
+  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran cython3 -y
   sudo ldconfig
-  sudo pip3 install --no-cache-dir numpy==1.16.2 future wheel backports.weakref portpicker futures h5py==2.10.0 setuptools pybind11
- ```
-
-   * Ubuntu (20.04)
- ```shell
-  sudo apt-get update
-  sudo apt-get install sudo wget libhdf5-dev python3-dev python3-pip pkg-config unzip openjdk-11-jdk zip libssl-dev git python3-numpy libblas-dev liblapack-dev python3-scipy gfortran swig cython3 automake libtool -y
-  sudo ldconfig
-  sudo pip3 install --no-cache-dir numpy==1.16.2 future wheel backports.weakref portpicker futures h5py setuptools pybind11
+  sudo pip3 install --upgrade pip
+  sudo pip3 install numpy wheel scipy portpicker protobuf==3.13.0
+  sudo pip3 install keras_preprocessing --no-deps
  ```
 
   * Ensure `/usr/bin/python` points to Python3 to build TensorFlow in a Python3 environment
@@ -52,20 +46,22 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
    sudo ln -sf /usr/bin/python3 /usr/bin/python
  ```
 
-
   * Install grpcio
  ```shell
   export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
   sudo -E pip3 install grpcio
   ```
 
-  * Build Bazel -- Instructions for building Bazel can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel).
-  * Build TensorFlow -- Instructions for building Tensorflow can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Tensorflow).
+  * Build Bazel v3.4.1 -- Instructions for building Bazel can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel/e7e5d7e616a01cf6577e6156eb484a18e650103c).
+    _**Note:** Bazel community has not officially supported Ubuntu 20.04 yet, but you could still follow the building instruction above to build Bazel on Ubuntu 20.04. Please note that if you intend to use the build script of bazel on Ubuntu 20.04, you will need to edit line 231 to change `"ubuntu-18.04"` into `"ubuntu-18.04" | "ubuntu-20.04"`._
+
+  * Build TensorFlow v2.4.0 -- Instructions for building Tensorflow can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Tensorflow).
 
 #### 1.3)  Install BoringSSL
 * Download source code and apply patch for s390x support
 
   ```shell
+  cd $SOURCE_ROOT
   wget https://github.com/google/boringssl/archive/7f634429a04abc48e2eb041c81c5235816c96514.tar.gz
   tar -zxvf 7f634429a04abc48e2eb041c81c5235816c96514.tar.gz
   mv boringssl-7f634429a04abc48e2eb041c81c5235816c96514/ boringssl/
@@ -82,13 +78,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone https://github.com/tensorflow/serving
   cd serving
-  git checkout 2.2.0
+  git checkout 2.4.0
   ```
 
 * Apply patches
 
   ```shell
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.2.0/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.4.0/patch"
   wget -O tfs_patch.diff $PATCH_URL/tfs_patch.diff
   sed -i "s?source_root?$SOURCE_ROOT?" tfs_patch.diff
   git apply tfs_patch.diff
@@ -105,14 +101,14 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   ```shell
   cd $SOURCE_ROOT/serving
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build  --local_resources 5000,1.0,1.0 --verbose_failures --host_javabase="@local_jdk//:jdk" -c opt tensorflow_serving/...
+  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build --verbose_failures --host_javabase="@local_jdk//:jdk" -c opt tensorflow_serving/...
   ```
 
   * _To build tensorflow_model_server target:_
 
   ```shell
   cd $SOURCE_ROOT/serving
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build  --local_resources 5000,1.0,1.0 --verbose_failures --host_javabase="@local_jdk//:jdk" -c opt tensorflow_serving/model_servers:tensorflow_model_server
+  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build --verbose_failures --host_javabase="@local_jdk//:jdk" -c opt tensorflow_serving/model_servers:tensorflow_model_server
   ```
    **Note:** TensorFlow Serving build is resource intensive operation. If build continues to fail try increasing the swap space and reduce the number of concurrent jobs by specifying `--jobs=n` in the build command above, where `n` is the number of concurrent jobs.
 
@@ -124,40 +120,16 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   tensorflow_model_server --version
   ```
 
-#### 1.5)  Build and Install TensorFlow Serving API
+#### 1.5)  Install TensorFlow Serving API
 
-   There are two ways of installing TensorFlow Serving API:
-
-  * _Using the compiled source tree from above:_
-
-  ```shell
-  cd $SOURCE_ROOT/serving
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build  --verbose_failures //tensorflow_serving/tools/pip_package:build_pip_package
-  bazel-bin/tensorflow_serving/tools/pip_package/build_pip_package /tmp/tfserving_wheel
-  sudo pip3 --no-cache-dir install --upgrade /tmp/tfserving_wheel/tensorflow_serving_api-*.whl
-  ```
-
-  * _Using the Python Package Index:_
   ```bash
- sudo pip3 install tensorflow-serving-api==2.2.0
- ```
-
-  **Note:** In case an error is observed during install, you can
- * _Upgrade cython and uninstall enum34:_
-
- ```bash
- sudo pip3 install --upgrade cython && sudo pip3 uninstall -y enum34
- ```
-
- * _Reinstall:_
- ```bash
- sudo pip3 --no-cache-dir install --upgrade /tmp/tfserving_wheel/tensorflow_serving_api-*.whl
- ```
+ sudo pip3 install tensorflow-serving-api==2.4.0
+  ```
 
 ## Step 2: Verify TensorFlow Serving (Optional)
 * Run TensorFlow Serving from command Line
 
-```bash
+  ```bash
    tensorflow_model_server --rest_api_port=8501 --model_name=<model_name> --model_base_path=<model_path> &
    curl -d '{"instances": [1.0, 2.0, 5.0]}'     -X POST http://localhost:8501/v1/models/<model_name>:predict
    ```
@@ -171,7 +143,8 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   Output should look like:
   ```
   {
-      "predictions": [2.5, 3.0, 4.5]
+      "predictions": [2.5, 3.0, 4.5
+      ]
   }
   ```
 
@@ -183,13 +156,19 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   cd $SOURCE_ROOT/serving
    bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --host_javabase="@local_jdk//:jdk" --test_tag_filters=-gpu,-benchmark-test -k --build_tests_only --test_output=errors --verbose_failures -c opt tensorflow_serving/...
   ```
-  **Note:** `tensorflow_model_server_test`, `tflite_session_test` and `saved_model_bundle_factory_test` testcases require model files to be regenerated on s390x.  For `tflite`, create and use a new model file using:
+  **Note:** `tensorflow_model_server_test`, `tflite_session_test` and `saved_model_bundle_factory_test` testcases require model files to be regenerated on s390x.  For `tflite`, create and use new model files using (Please modify the python library path based on your local environment and python version):
   ```bash
+  cd $SOURCE_ROOT/tensorflow
+  bazel build --host_javabase="@local_jdk//:jdk" //tensorflow/lite/tools/signature:signature_def_utils
+  cp -r bazel-bin/tensorflow/lite/tools/signature/* tensorflow/lite/tools/signature/
+  sudo ln -s $SOURCE_ROOT/tensorflow/tensorflow/lite/tools /usr/local/lib/python3.6/dist-packages/tensorflow/lite/tools
+
   sudo rm -rf /tmp/saved_model_half_plus_two*
   sudo python $SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata/saved_model_half_plus_two.py
   sudo cp /tmp/saved_model_half_plus_two_tflite/model.tflite $SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata/saved_model_half_plus_two_tflite/00000123/
+  sudo cp /tmp/saved_model_half_plus_two_tflite_with_sigdef/model.tflite $SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata/saved_model_half_plus_two_tflite_with_sigdef/00000123/
   ```
-  Saved model used by  `tensorflow_model_server_test` can be regenerated using [this](https://github.com/tensorflow/text/blob/master/oss_scripts/model_server/save_models.py) script.  A known [issue](https://github.com/tensorflow/tensorflow/issues/41652) exists which outlines the underline cause of this testcase failure.
+  Please note that the test case `tensorflow_model_server_test` may still fail after regenerating the models. A known [issue](https://github.com/tensorflow/tensorflow/issues/41652) exists which outlines the underline cause of this testcase failure.
 
 ## References:
    https://www.tensorflow.org/tfx/guide/serving
