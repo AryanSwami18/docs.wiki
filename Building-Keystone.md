@@ -38,7 +38,7 @@ bash build_keystone.sh
 * RHEL (7.8, 7.9)
 
   ```bash
-  sudo yum install -y gcc git python3-setuptools curl sqlite-devel openldap-devel python3-devel libxslt-devel \
+  sudo yum install -y gcc gcc-c++ git python3-setuptools curl sqlite-devel openldap-devel python3-devel libxslt-devel \
       net-tools libffi-devel which httpd httpd-devel mariadb-server postgresql-devel mariadb-devel bzip2-devel patch \
       python3-pip make redhat-rpm-config wget
   ```
@@ -46,7 +46,7 @@ bash build_keystone.sh
 * RHEL (8.1, 8.2, 8.3)
   
   ```bash
-  sudo yum install -y gcc git python3-setuptools python3-lxml curl python3-ldap sqlite-devel openldap-devel \
+  sudo yum install -y gcc gcc-c++ git python3-setuptools python3-lxml curl python3-ldap sqlite-devel openldap-devel \
       python3-devel libxslt-devel openssl-devel net-tools libffi-devel which openssl httpd httpd-devel mariadb-server 
       postgresql-devel mariadb-devel bzip2-devel patch python3-pip make redhat-rpm-config
   ```
@@ -63,7 +63,7 @@ bash build_keystone.sh
 * SLES (15 SP1, 15 SP2)
 
   ```bash
-  sudo zypper install -y wget tar gzip gcc git-core curl openldap2-devel libffi-devel python3-devel libxslt-devel which apache2 \
+  sudo zypper install -y wget tar gzip gcc gcc-c++ git-core curl openldap2-devel libffi-devel python3-devel libxslt-devel which apache2 \
       apache2-devel mariadb postgresql-devel make cyrus-sasl-devel python3-setuptools python3-lxml openssl \
       openssl-devel net-tools libpcre1 libmariadb-devel gawk patch python3-pip postgresql12-server-devel
   ```
