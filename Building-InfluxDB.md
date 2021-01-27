@@ -6,7 +6,7 @@ Below version of [InfluxDB](https://www.influxdata.com/products/influxdb/) is av
 *   Ubuntu 20.04, 20.10 have `1.6.4`
 
 
-The DRAFT instructions provided below specify the steps to build InfluxDB version 2.0.2 on Linux on IBM Z for the following distributions:
+The DRAFT instructions provided below specify the steps to build InfluxDB version 2.0.3 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP1, 15 SP2)
 *   Ubuntu (18.04, 20.04, 20.10)
@@ -24,7 +24,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build script. Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.2/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.3/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -43,6 +43,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y git gcc gcc-c++ wget bzr protobuf tar curl patch pkgconfig make llvm-toolset-7
 
     scl enable llvm-toolset-7 bash
+    export LIBCLANG_PATH=/opt/rh/llvm-toolset-7/root/usr/lib64
     clang --version
     ```
 
@@ -84,9 +85,9 @@ export SOURCE_ROOT=/<source_root>/
 *   Install CMake (SLES 12 SP5 only)
     ```bash
     cd $SOURCE_ROOT
-    wget https://github.com/Kitware/CMake/releases/download/v3.18.3/cmake-3.18.3.tar.gz
-    tar -xzf cmake-3.18.3.tar.gz
-    cd cmake-3.18.3
+    wget https://github.com/Kitware/CMake/releases/download/v3.19.2/cmake-3.19.2.tar.gz
+    tar -xzf cmake-3.19.2.tar.gz
+    cd cmake-3.19.2
     ./bootstrap
     make
     sudo make install
@@ -97,6 +98,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     git clone https://github.com/llvm/llvm-project.git
     cd llvm-project
+    git checkout llvmorg-11.0.1
     mkdir build
     cd build
     cmake -DLLVM_ENABLE_PROJECTS=clang -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" ../llvm
@@ -107,9 +109,9 @@ export SOURCE_ROOT=/<source_root>/
 
 *   Install NodeJS (RHEL 7.x and Ubuntu 18.04 only)
     ```bash
-    wget https://nodejs.org/download/release/v14.8.0/node-v14.8.0-linux-s390x.tar.xz
-    VERSION=v14.8.0
-    DISTRO=linux-s390x
+ 	NODE_VERSION=v14.15.4
+	NODE_DISTRO=linux-s390x
+	wget https://nodejs.org/download/release/${NODE_VERSION}/node-${NODE_VERSION}-linux-s390x.tar.xz
     sudo mkdir -p /usr/local/lib/nodejs
     sudo tar -xJf node-$VERSION-$DISTRO.tar.xz -C /usr/local/lib/nodejs
     export PATH=/usr/local/lib/nodejs/node-$VERSION-$DISTRO/bin:$PATH
@@ -134,10 +136,10 @@ export SOURCE_ROOT=/<source_root>/
     source $HOME/.cargo/env
     ```
 
-*   Install Go 1.15.4
+*   Install Go 1.15.6
     ```bash
-    wget https://golang.org/dl/go1.15.4.linux-s390x.tar.gz
-    sudo tar -C /usr/local -xzf go1.15.4.linux-s390x.tar.gz
+    wget https://golang.org/dl/go1.15.6.linux-s390x.tar.gz
+    sudo tar -C /usr/local -xzf go1.15.6.linux-s390x.tar.gz
     export PATH=/usr/local/go/bin:$PATH
     export PATH=$(go env GOPATH)/bin:$PATH
 
@@ -171,8 +173,8 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.0.2
-    wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.2/patch/influxdb.diff
+    git checkout v2.0.3
+    wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.3/patch/influxdb.diff
     git apply influxdb.diff
     export NODE_OPTIONS=--max_old_space_size=4096
     make
@@ -186,7 +188,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Should output
     ```bash
-    Influx CLI v2.0.2 (git: 84496e507a) build_date: 2020-12-02T14:55:53Z
+    Influx CLI v2.0.3 (git: fe04d346df) build_date: 2021-01-07T21:13:26Z
     ```
 
 #### Step 4: Test (optional)
