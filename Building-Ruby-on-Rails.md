@@ -5,11 +5,11 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 18.04 has `4.2.10-0`
   * Ubuntu 20.04 has `5.2.3`
   * Ubuntu 20.10 has `5.2.4.3`
-  * SLES 15 SP1 and SLES 15 SP2 have `5.1.4`
+  * SLES 15 SP2 has `5.2.3`
 
-The instructions provided below specify the steps to build Rails version 6.1.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Rails version 6.1.1 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_   
@@ -51,7 +51,7 @@ _**General Notes:**_
        sudo zypper install -y patch make gcc
        ```
 
-   * SLES (15 SP1, 15 SP2)
+   * SLES 15 SP2
        ```
        sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch tar gzip
        ```
@@ -64,15 +64,15 @@ _**General Notes:**_
 
 #### 2.2) Install Ruby on Rails via gem
 
-       gem install rails -v 6.1.0              # For RHEL and SLES 12.x
-       sudo gem install rails -v 6.1.0         # For Ubuntu and SLES 15.x
-       sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.1.0/exe/rails /usr/bin/rails   # For SLES 15.x
+       gem install rails -v 6.1.1              # For RHEL and SLES 12.x
+       sudo gem install rails -v 6.1.1         # For Ubuntu and SLES 15.x
+       sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.1.1/exe/rails /usr/bin/rails   # For SLES 15.x
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 6.1.0
+       Rails 6.1.1
 
 ## References:	 
 * http://rubyonrails.org/
