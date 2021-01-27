@@ -1,8 +1,8 @@
 # Building ScyllaDB
 
-The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.2.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.2.2 on Linux on IBM Z for the following distributions:
 
-* RHEL 7.8, 7.9, 8.1, 8.2, 8.3
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * Ubuntu 18.04
 
 Ensure that the kernel you are using is the latest available.
@@ -21,7 +21,7 @@ If you want to build ScyllaDB manually, go to STEP 9.
 Use the following commands to build ScyllaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ScyllaDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.1/build_scylladb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.2/build_scylladb.sh
 
 bash build_scylladb.sh [-t] [-y] -z <target>
 ```
@@ -44,7 +44,7 @@ export PREFIX=/usr/local                  # /<prefix>/
 
 #### 2.1 Prepare for installation
 
-* RHEL 7.8, 7.9
+* RHEL (7.8, 7.9)
 
   Downgrade broken glibc version if installed.
    ```
@@ -138,7 +138,7 @@ ScyllaDB requires GCC 10 or higher.
   sudo make install
 
   cd "$SOURCE_ROOT"
-  URL=https://ftpmirror.gnu.org/gcc/gcc-10.2.0/gcc-10.2.0.tar.gz
+  URL=https://ftp.gnu.org/gnu/gcc/gcc-10.2.0/gcc-10.2.0.tar.gz
   curl -sSL $URL | tar xzf - || error "GCC 10.2.0"
 
   cd gcc-10.2.0
@@ -241,7 +241,7 @@ ScyllaDB requires GCC 10 or higher.
   URL=https://github.com/facebook/zstd/releases/download/v1.4.5/zstd-1.4.5.tar.gz
   curl -sSL $URL | tar xzf - || error "zstd 1.4.5"
   cd zstd-1.4.5
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.1/patch/
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.2/patch/
   curl -sSL ${URL}/zstd.diff | patch -p1 || error "zstd.diff"
   cd lib
   make
@@ -438,7 +438,7 @@ ScyllaDB requires GCC 10 or higher.
   URL=https://github.com/antlr/antlr3/archive/3.5.2.tar.gz
   curl -sSL $URL | tar xzf -
   cd antlr3-3.5.2
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.1/patch/
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.2/patch/
   curl -sSL ${URL}/antlr3.diff | patch -p1 || error "antlr3.diff"
 
   sudo cp runtime/Cpp/include/antlr3* ${PREFIX}/include/
@@ -524,16 +524,16 @@ ScyllaDB requires GCC 10 or higher.
 
 #### 8.2 Checkout and Patch
 
-The following commands will clone the repository for v4.2.1, initialize its submodules and apply the patches.
+The following commands will clone the repository for v4.2.2, initialize its submodules and apply the patches.
 
 ```
   cd "$SOURCE_ROOT"
   git clone https://github.com/scylladb/scylla.git
   cd scylla
-  git checkout scylla-4.2.1
+  git checkout scylla-4.2.2
   git submodule update --init --recursive
 
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.1/patch/                                                     
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.2/patch/                                                     
 
   curl -sSL ${URL}/seastar.diff | patch -d seastar -p1 || echo "Error"
   curl -sSL ${URL}/scylla.diff | patch -p1 || echo "Error"
