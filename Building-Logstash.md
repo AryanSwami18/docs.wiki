@@ -1,6 +1,6 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Logstash 7.10.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Logstash 7.10.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES 12 SP5
@@ -18,7 +18,7 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.10.0/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.10.1/build_logstash.sh
 
 # Build Logstash
 bash build_logstash.sh [Provide -j AdoptJDK11_openj9 to run with AdoptOpenJDK 11 (With OpenJ9)]
@@ -108,10 +108,10 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.10.0-linux-aarch64.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.10.1-linux-aarch64.tar.gz
 
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-oss-7.10.0-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-oss-7.10.1-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 
 sudo groupadd [username]
@@ -122,7 +122,7 @@ sudo chown [username]:[username] -R /usr/share/logstash/
 
 ```bash
 > logstash -V
-> logstash 7.10.0
+> logstash 7.10.1
 ```  
 
 ## References:
