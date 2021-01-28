@@ -12,10 +12,16 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
-  
+
+  * With OpenJDK 11
+
+    ```bash
+    sudo yum install -y java-11-openjdk-devel
+    ```
+
 * Ubuntu (18.04, 20.04, 20.10)
   * With AdoptOpenJDK 11
-    * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11). 
+    * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
   * With OpenJDK 11
 
@@ -23,7 +29,7 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
     sudo apt-get update
     sudo apt-get install -y openjdk-11-jdk
     ```
-_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.9+11.1` was used while verifying these instructions.
+_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.9+11` was used while verifying these instructions.
 
 ## Step 2: Set Environment Variables
 
@@ -43,13 +49,13 @@ export SOURCE_ROOT=/<source_root>/
 * Standalone Mode
 
 ```bash
-sh $SOURCE_ROOT/<wildfly-<version_binary_folder>bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+sh $SOURCE_ROOT/<wildfly-<version>_binary_folder>/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0
 ```
 
 * Domain Mode
 
 ```bash
-sh $SOURCE_ROOT/<wildfly-<version>_binary_folder>bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
+sh $SOURCE_ROOT/<wildfly-<version>_binary_folder>/bin/domain.sh -b 0.0.0.0 -bmanagement 0.0.0.0
 ```
 
 _**Note:**_ If the server fails to start on with the error `WFLYCTL0113: '' is an invalid value for parameter instance-id. Values must have a minimum length of 1 characters`, make sure the `hostname` command is installed and the environment variable is set via ```export HOSTNAME=`hostname` ```
