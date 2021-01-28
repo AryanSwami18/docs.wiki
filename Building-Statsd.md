@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build Statsd version 0.9.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* Ubuntu (18.04, 20.04)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -31,23 +31,23 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
   
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.8, 7.9)
   ```bash
    sudo yum install -y git wget tar unzip hostname make gcc-c++
   ```
   
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
   ```bash
    sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python2 nmap procps
   ```
   
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
   ```bash
    sudo apt-get update
    sudo apt-get install -y git wget tar unzip hostname python g++ make
   ```
   
-* Install GCC  (For RHEL 7.6, 7.7 and 7.8)
+* Install GCC  (For RHEL 7.8 and 7.9)
   ```bash
   sudo yum install -y wget tar make flex gcc gcc-c++ binutils-devel bzip2
   cd $SOURCE_ROOT
@@ -84,7 +84,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 * Install required npm dependencies
   ```bash
-  sudo alternatives --set python /usr/bin/python2 (For RHEL 8.1 and RHEL 8.2 only)
+  sudo alternatives --set python /usr/bin/python2 (For RHEL 8.1, RHEL 8.2 and RHEL 8.3 only)
   npm install
   ```		
 _**Note:**_ User can run `npm audit fix` command to automatically install compatible updates to vulnerable dependencies.
