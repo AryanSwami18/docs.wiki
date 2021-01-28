@@ -12,7 +12,7 @@ _**Note:** Apache Storm(v2.2.0) was verified at the time of creation of these in
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.8, 7.9)
   ```
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel curl java-1.8.0-openjdk-devel gcc-c++ make which zlib-devel procps tar wget python xz diffutils
   ```
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
       sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
       ```	
 
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
   ```bash
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel java-1.8.0-openjdk-devel curl gcc-c++ make which zlib-devel procps tar wget python3 diffutils xz
   sudo ln /usr/bin/python3 /usr/bin/python 
@@ -59,12 +59,12 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -sf /usr/bin/gcc /usr/bin/cc
   ```
 
-* SLES (15 SP1, 15 SP2)
+* SLES (15 SP2)
   ```bash
   sudo zypper install -y unzip snappy-devel libzip5 bzip2 curl gcc-c++ make which zlib-devel tar wget python gzip
   ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
   ```bash
   sudo apt update
   sudo apt-get install -y libsnappy-dev libbz2-dev curl gcc-7 g++-7 make libz-dev tar wget lbzip2 python gnupg2
