@@ -7,7 +7,7 @@ Below versions of Docker Distribution are available in respective distributions 
 
 The instructions provided below specify the steps to build Docker Distribution version v2.7.1 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_  
@@ -25,7 +25,7 @@ _**General Notes:**_
             sudo yum install -y git make wget tar gcc
        ```
 
-*	SLES (12 SP4, 12 SP5, 15 SP1)
+*	SLES (12 SP5, 15 SP2)
      
        ```bash
             sudo zypper install -y git-core make wget tar gcc
