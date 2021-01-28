@@ -2,16 +2,16 @@
 
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (8.1, 8.2) has `1.14.1`
+*    RHEL (8.1, 8.2, 8.3) has `1.14.1`
 *    Ubuntu 18.04 has `1.14.0`
-*    Ubuntu 20.04 has `1.18.0`
-*    SLES (15 SP1, 15 SP2) has `1.16.1`
+*    Ubuntu (20.04, 20.10) has `1.18.0`
+*    SLES 15 SP2 has `1.16.1`
 *    SLES 12 SP5 has `1.14.2`
 
 The instructions provided below specify the steps to build NGINX version 1.18.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04)
 
 _**General Notes:**_   
@@ -42,13 +42,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
   
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
     ```source-shell
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel diffutils
     ```
 
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 
     ```source-shell
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel gzip
