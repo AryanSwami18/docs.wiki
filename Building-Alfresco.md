@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 6.2 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP5, 15 SP1, 15 SP2)  
+*   RHEL (7.8, 8.1, 8.2)
+*   SLES (12 SP5, 15 SP2)  
 *   Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
@@ -38,7 +38,7 @@ bash build_alfresco.sh
   export SOURCE_ROOT=/<source_root>/
   ``` 
 
-  * RHEL (7.6, 7.7, 7.8)
+  * RHEL 7.8
     ```bash
     sudo yum install -y ant git gcc make sudo wget curl java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x unzip
     ```
@@ -46,7 +46,7 @@ bash build_alfresco.sh
 	  ```bash		
   	sudo yum install -y ant git gcc make sudo wget curl texinfo maven java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x unzip
   	```
-  * SLES (12 SP5, 15 SP1, 15 SP2)
+  * SLES (12 SP5, 15 SP2)
   	```bash		
 	  sudo zypper install -y ant awk texinfo git gcc make sudo wget curl java-1_8_0-openjdk-devel unzip
 	  ```  
@@ -59,16 +59,16 @@ bash build_alfresco.sh
 #### 2.1) Download and install Java
 ```bash
 cd $SOURCE_ROOT
-wget https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.7%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz
-tar -xf OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz
+wget https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.9%2B11_openj9-0.23.0/OpenJDK11U-jdk_s390x_linux_openj9_11.0.9_11_openj9-0.23.0.tar.gz
+tar -xf OpenJDK11U-jdk_s390x_linux_openj9_11.0.9_11_openj9-0.23.0.tar.gz
 sudo mkdir -p /usr/lib/jvm
-sudo cp -r jdk-11.0.7+10 /usr/lib/jvm/
+sudo cp -r jdk-11.0.9+11 /usr/lib/jvm/
 
 export PATH=/usr/sbin:$PATH  #Only for RHEL and SLES
-sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk-11.0.7+10/bin/java" 0
-sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk-11.0.7+10/bin/javac" 0
-sudo update-alternatives --set java "/usr/lib/jvm/jdk-11.0.7+10/bin/java"
-sudo update-alternatives --set javac "/usr/lib/jvm/jdk-11.0.7+10/bin/javac"
+sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk-11.0.9+11/bin/java" 0
+sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk-11.0.9+11/bin/javac" 0
+sudo update-alternatives --set java "/usr/lib/jvm/jdk-11.0.9+11/bin/java"
+sudo update-alternatives --set javac "/usr/lib/jvm/jdk-11.0.9+11/bin/javac"
 export JAVA_HOME="$(readlink -f /etc/alternatives/javac | sed 's:/bin/javac::')"
 ```
 
@@ -89,8 +89,8 @@ cd $SOURCE_ROOT
 git clone https://github.com/Alfresco/alfresco-docker-base-java
 cd alfresco-docker-base-java
 sed -i "s/centos/s390x\/clefos/g" Dockerfile
-cp $SOURCE_ROOT/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz .
-export java_filename='OpenJDK11U-jdk_s390x_linux_hotspot_11.0.7_10.tar.gz'
+cp $SOURCE_ROOT/OpenJDK11U-jdk_s390x_linux_openj9_11.0.9_11_openj9-0.23.0.tar.gz .
+export java_filename='OpenJDK11U-jdk_s390x_linux_openj9_11.0.9_11_openj9-0.23.0.tar.gz'
 docker build --build-arg JAVA_PKG="${java_filename}" -t alfresco/alfresco-base-java .
 ```
 
@@ -152,8 +152,8 @@ cp target/jffi-1.2.11-native.jar ~/.m2/repository/com/github/jnr/jffi/1.2.11
 sudo cp /lib64/libc-* /lib/  #Only for SLES 12 SP5 and RHEL 7.8
 
 #Revert to Adoptopenjdk 11
-sudo update-alternatives --set java "/usr/lib/jvm/jdk-11.0.7+10/bin/java"
-sudo update-alternatives --set javac "/usr/lib/jvm/jdk-11.0.7+10/bin/javac"
+sudo update-alternatives --set java "/usr/lib/jvm/jdk-11.0.9+11/bin/java"
+sudo update-alternatives --set javac "/usr/lib/jvm/jdk-11.0.9+11/bin/javac"
 export JAVA_HOME="$(readlink -f /etc/alternatives/javac | sed 's:/bin/javac::')"
 ```
 
