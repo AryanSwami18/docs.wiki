@@ -1,9 +1,13 @@
 # Building LuaJIT
 
+The following versions of LuaJIT are available in the respective distribution at the time of creation of these build instructions:
+
+* RHEL (8.1, 8.2, 8.3) has `2.1`
+
 The instructions provided below specify the steps to build LuaJIT version 2.1 on Linux on IBM Z for following distributions:
 
 * SLES (12 SP5, 15 SP2)
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9)
 * Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_  
@@ -20,7 +24,7 @@ _**General Notes:**_
     sudo zypper install git gcc make
     ```
 	
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)	
+* RHEL (7.8, 7.9)	
     ```bash
     sudo yum install gcc make git
 	```
