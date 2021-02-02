@@ -31,13 +31,53 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * RHEL (7.8, 8.1)
     ```sh
-    sudo yum install -y wget tar git gcc cmake gcc-c++ make lua-devel.s390x kernel-devel-$(uname -r) hostname patch elfutils-libelf-devel.s390x elfutils-libelf-devel-static.s390x glibc-static libstdc++-static automake
+    sudo yum install -y wget tar git gcc cmake gcc-c++ make bzip2 bzip2-devel lua-devel.s390x kernel-devel-$(uname -r) hostname patch elfutils-libelf-devel.s390x elfutils-libelf-devel-static.s390x glibc-static libstdc++-static automake
     ```
+    
 
   * SLES (12 SP5, 15 SP1)
     ```sh
-    sudo zypper install -y which gawk wget tar git gcc cmake make gcc-c++ lua51 lua51-devel kernel-default-devel patch libelf-devel glibc-devel-static automake
+    sudo zypper install -y which gawk wget tar git gcc cmake make gcc-c++ bzip2 bzip2-devel libz1 zlib-devel lua51 lua51-devel kernel-default-devel patch libelf-devel glibc-devel-static automake
     ```
+    
+    *	For RHEL 7.8 and SLES 12 SP5 only:
+
+	*	**gcc**(5.5.0)
+
+	```bash
+	cd $SOURCE_ROOT
+	wget http://ftp.gnu.org/gnu/gcc/gcc-5.5.0/gcc-5.5.0.tar.gz
+	tar -xzf gcc-5.5.0.tar.gz && cd gcc-5.5.0
+	./contrib/download_prerequisites
+	mkdir build && cd build/
+	../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/usr/local
+	make && sudo make install
+	```
+
+	*	For RHEL 7.8
+	```bash
+	sudo mv /usr/bin/gcc /usr/bin/gcc-4.8.5
+	sudo mv /usr/bin/g++ /usr/bin/g++-4.8.5
+	sudo mv /usr/bin/c++ /usr/bin/c++-4.8.5
+	sudo rm /usr/bin/cc
+	```
+
+	*	For RHEL and SLES
+	```bash
+	sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
+	sudo update-alternatives --install /usr/bin/gcc gcc /usr/local/bin/gcc 40
+	sudo update-alternatives --install /usr/bin/g++ g++ /usr/local/bin/g++ 40
+	sudo update-alternatives --install /usr/bin/c++ c++ /usr/local/bin/c++ 40
+	export CC=/usr/local/bin/s390x-ibm-linux-gnu-gcc
+	export CXX=/usr/local/bin/s390x-ibm-linux-gnu-g++
+	sudo /sbin/ldconfig
+	gcc --version
+	
+	sudo cp /usr/local/lib64/libstdc* /usr/lib64/
+    export PATH=/usr/local/bin:$PATH
+    export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
+	```
+	
     _**Note:**_
     * You may have to install a different (older) version of kernel-default-devel depending on what kernel is running.
         * First figure out which kernel version is running.
