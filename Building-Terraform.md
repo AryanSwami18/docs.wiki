@@ -1,10 +1,6 @@
 # Building Terraform
 
-Below versions of Terraform are available in respective distributions at the time creation of these build instructions:
-
-* SLES 15 SP2 has `0.12.19`
-
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.14.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 0.14.5 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
@@ -22,7 +18,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.14.4/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/0.14.5/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -79,7 +75,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   cd $GOPATH/src/github.com/hashicorp
   git clone https://github.com/hashicorp/terraform.git
   cd terraform
-  git checkout v0.14.4
+  git checkout v0.14.5
   go install .
 ```
 The `terraform` binary will be created in folder `$GOPATH/bin/`
