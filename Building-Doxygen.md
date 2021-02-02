@@ -34,7 +34,7 @@ export SOURCE_ROOT=/<source_root>/
 	sudo yum install -y git flex bison make wget unzip tar qt-devel texlive devtoolset-7
 
 	# Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
-	sudo scl enable devtoolset-7 bash
+	scl enable devtoolset-7 bash
 
 	# Install cmake 3.x
 	cd $SOURCE_ROOT
