@@ -216,7 +216,7 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Build the binaries and docker image for `typha`
   
   ```bash
-  ARCH=s390x GO_BUILD_VER=v0.39 image 
+  ARCH=s390x GO_BUILD_VER=v0.39 make image 
   ```
 
 ### 4.5) Build Felix
