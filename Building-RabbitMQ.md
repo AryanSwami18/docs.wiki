@@ -9,7 +9,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 
 The instructions provided below specify the steps to build RabbitMQ version 3.8.9 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*	SLES (12 SP5, 15 SP1, 15 SP2)  
+*	SLES (12 SP5, 15 SP2)  
 *	Ubuntu (18.04, 20.04, 20.10) 
 
 _**General Notes:**_  
@@ -65,7 +65,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo alternatives --set python /usr/bin/python3
   ```
 
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
   ```
   sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools
   sudo ln -sf /usr/bin/python3 /usr/bin/python
