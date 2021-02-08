@@ -8,7 +8,7 @@ Below versions of Carbon are available in respective distributions at the time o
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.7 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*    SLES (12 SP5, 15 SP1, 15 SP2)
+*    SLES (12 SP5, 15 SP2)
 *    Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -31,7 +31,7 @@ _**General Notes:**_
      ```
 	 * Build Python 3.8.x -- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)  
 	 
-*    SLES (15 SP1, 15 SP2)
+*    SLES 15 SP2
 
      ```
      sudo zypper install -y python3-devel python3-pip gcc curl libffi-devel python3-xml  
@@ -43,6 +43,7 @@ _**General Notes:**_
      sudo apt-get update
      sudo apt-get install -y python3-dev python3-pip python3-cairocffi python3-cairo gcc curl
      sudo ln -s /usr/bin/python3 /usr/bin/python
+     export LC_ALL=C.UTF-8
      ```
 
 ### Step 2: Install Carbon
