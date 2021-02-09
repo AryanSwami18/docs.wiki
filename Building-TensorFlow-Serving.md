@@ -37,7 +37,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran cython3 -y
   sudo ldconfig
   sudo pip3 install --upgrade pip
-  sudo pip3 install numpy wheel scipy portpicker protobuf==3.13.0
+  sudo pip3 install numpy==1.19.5 wheel scipy portpicker protobuf==3.13.0
   sudo pip3 install keras_preprocessing --no-deps
  ```
 
