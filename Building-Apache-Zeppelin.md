@@ -4,26 +4,13 @@
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-[Apache Zeppelin](https://zeppelin.apache.org/) binaries are available and can be downloaded from [here](https://mirrors.estointernet.in/apache/zeppelin/). To use these binaries, different Java flavors can be installed on mentioned distributions.
+[Apache Zeppelin](https://zeppelin.apache.org/) binaries are available and can be downloaded from [here](http://zeppelin.apache.org/download.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 ​
-#### Step 1: Install Java  
+#### Step 1: Install Java
 ```bash
  export SOURCE_ROOT=/<source_root>/
 ```
 	
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-​
-  * With Open JDK:
-    ```
-    sudo yum install -y java-1.8.0-openjdk-devel 
-    ```
-	
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9)  
-    ```shell
-    sudo apt-get -y install wget tar
-	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9)  from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).	
-​
 * Ubuntu (18.04, 20.04, 20.10)
 ​
   * With Open JDK
