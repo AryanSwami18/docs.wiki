@@ -90,7 +90,6 @@ export SOURCE_ROOT=/<source_root>/
     sudo /usr/sbin/update-alternatives --install /usr/bin/python python3 /usr/local/bin/python3.8 10
     sudo /usr/sbin/update-alternatives --display python3
     python3 -V
-    sudo python3 -m pip install cryptography
     ```
 
     For RHEL 8.x
@@ -110,12 +109,24 @@ export SOURCE_ROOT=/<source_root>/
     rm get-pip.py
     ```
 
+  * Install rustc
+  
+    ```bash
+    cd $SOURCE_ROOT
+    wget -O rustup-init.sh https://sh.rustup.rs
+    bash rustup-init.sh -y
+    export PATH=$PATH:$HOME/.cargo/bin
+    python3 -m pip install cryptography    # For RHEL7.x and SLES 
+    ```
+
+
     _**Note:**_
     Upgrading Python on RHEL (7.8, 7.9) breaks system tools like yum. So we will switch back to original Python after running tests.  
    
   * Install required Python modules   
  
     ```bash
+    
     sudo python3 -m pip install appdirs pyparsing packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv pillow
     sudo python3 -m pip install --upgrade six
     ```
