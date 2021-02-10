@@ -28,8 +28,7 @@ _**General Notes:**_
 
      ```
      sudo zypper install -y gcc curl libffi48-devel  
-     ```
-	 * Build Python 3.8.x -- Instructions for building Python 3.8.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)  
+     ```	  
 	 
 *    SLES 15 SP2
 
@@ -44,7 +43,9 @@ _**General Notes:**_
      sudo apt-get install -y python3-dev python3-pip python3-cairocffi python3-cairo gcc curl
      sudo ln -s /usr/bin/python3 /usr/bin/python
      export LC_ALL=C.UTF-8
-     ```
+     ```  
+     
+*   Build Python 3.9.x ( Only for RHEL 7.x and SLES 12 SP5) -- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)    
 
 ### Step 2: Install Carbon
 
