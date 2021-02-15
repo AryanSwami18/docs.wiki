@@ -168,8 +168,8 @@ sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/
 
     cd $SOURCE_ROOT
     wget https://github.com/llvm/llvm-project/releases/download/llvmorg-8.0.1/llvm-8.0.1.src.tar.xz
-    tar -xvf cfe-8.0.1.src.tar.xz
-    cd cfe-8.0.1.src/
+    tar -xf llvm-8.0.1.src.tar.xz
+    cd llvm-8.0.1.src/
     mkdir build && cd build
     cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=release ..
     make && sudo make install
@@ -211,7 +211,7 @@ Set the PATH and compiler environment variables.
 
 * RHEL (7.8, 7.9)
 ```bash
-export PATH=/opt/rh/devtoolset-7/root/usr/bin:$JAVA_HOME/bin:$SOURCE_ROOT/node-v14.15.1-linux-s390x/bin:$SOURCE_ROOT/apache-maven-3.3.9/bin:${PATH}
+export PATH=/opt/rh/llvm-toolset-7/root/usr/bin:/opt/rh/devtoolset-7/root/usr/bin:$JAVA_HOME/bin:$SOURCE_ROOT/node-v14.15.1-linux-s390x/bin:$SOURCE_ROOT/apache-maven-3.3.9/bin:${PATH}
 export CC=gcc
 export CXX=g++
 ```  
