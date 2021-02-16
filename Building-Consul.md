@@ -6,7 +6,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu 20.10 has `1.7.4`
 
-The instructions provided below specify the steps to build Consul v1.9.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.9.3 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build Consul v1.9.2 on Linu
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.9.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.9.3/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -78,7 +78,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.9.2
+git checkout v1.9.3
 make tools
 make dev
 ```
@@ -92,7 +92,7 @@ $GOPATH/bin/consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.9.2
+Consul v1.9.3
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -114,6 +114,12 @@ _**Note:**_ In case of unexpected test failures try running the test individuall
   go test -v <package_name> -run <failed_test_name>
   ```
   _**Note:**_ On RHEL 7.* distributions, The tests `TestTestCAAndLeaf_xc/TestTestCAAndLeaf_xc-ec-224` and `TestTestCAAndLeaf_xc/TestTestCAAndLeaf-ec-224` are known to fail. These tests also fail on x86_64 so the failures are not specific to s390x.
+
+  If you encounter a failure in `TestTakeReturn` under `github.com/hashicorp/consul/sdk/freeport`, changing ulimit to a larger number could make the test pass. For example:
+  ```
+  ulimit -n 2048
+  ```
+
 ## Step 3: Verification
 
 ### 3.1) Run Consul Agent
