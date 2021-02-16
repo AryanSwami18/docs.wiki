@@ -24,7 +24,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-*   SLES (12 SP5, 15 SP1, 15 SP2)
+*   SLES (12 SP5, 15 SP2)
 	
 	*   With OpenJDK 11
 		```shell
@@ -42,7 +42,7 @@ export SOURCE_ROOT=/<source_root>/
 	*   With OpenJDK 11
         ```shell
         sudo apt-get update	
-        sudo apt-get -y install ant git tar wget lsof openjdk-11-jre
+        sudo apt-get install -y ant git tar wget lsof openjdk-11-jdk
         ```
 		
 	*   With AdoptOpenJDK 11
@@ -52,10 +52,10 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
- _**Note:** At the time of creation of these build instructions, Apache Solr was verified with `OpenJDK 11 (build 11.0.9+11-LTS) on RHEL`, 
-`OpenJDK 11 (build 11.0.9.1+1-Ubuntu-0ubuuntu1) on Ubuntu`, `OpenJDK 11 (build 11.0.9+11-suse-3.48.1) on SLES 15 SPx`, 
-`OpenJDK 11 (build 11.0.9+11-suse-3.15.1) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.9.1+1)` 
-and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.9+11)`._
+ _**Note:** At the time of creation of these build instructions, Apache Solr 8.8.0 was verified with `OpenJDK 11 (build 11.0.10+9-LTS) on RHEL`, 
+`OpenJDK 11 (build 11.0.10+9-Ubuntu-0ubuntu1) on Ubuntu`, `OpenJDK 11 (build 11.0.10+9-suse-3.53.1) on SLES 15 SP2`, 
+`OpenJDK 11 (build 11.0.10+9-suse-3.18.2) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.10+9)` 
+and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.10+9, openj9-0.24.0)`._
 
   
 ## Step 2 : Set Environment Variables
@@ -70,14 +70,14 @@ and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.9+11)`._
 ## Step 3: Verification 
 
 #### 3.1) Start Solr and create a core
-Extract Apache Solr binary tar to `$SOURCE_ROOT` and follow steps given below.
+Extract Apache Solr binary tar to `$SOURCE_ROOT` and follow steps given below. 
+
 ```shell
 cd $SOURCE_ROOT/<Apache_Solr_binary_folder>/bin
 sudo chmod a+x solr
 ./solr start
 ./solr create -c sample
 ```
-
 #### 3.2) Expected Output 
 
 The`./solr start` command will start the Solr server on port 8983. The `./solr create -c sample` command should create a core and output:
