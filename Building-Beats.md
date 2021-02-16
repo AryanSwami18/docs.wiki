@@ -116,6 +116,8 @@ export SOURCE_ROOT=/<source_root>/
     wget -O rustup-init.sh https://sh.rustup.rs
     bash rustup-init.sh -y
     export PATH=$PATH:$HOME/.cargo/bin
+    rustup toolchain install 1.49.0
+    rustup default 1.49.0
     python3 -m pip install cryptography    # For RHEL7.x and SLES 
     ```
 
