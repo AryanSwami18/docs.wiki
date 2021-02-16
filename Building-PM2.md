@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ _**General Notes:**_
   sudo yum install -y wget tar xz
 ```
 
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 ```bash
   sudo zypper install -y wget tar xz
 ```
@@ -34,9 +34,9 @@ _**General Notes:**_
 ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v14.15.0/node-v14.15.0-linux-s390x.tar.xz
-  tar xf node-v14.15.0-linux-s390x.tar.xz
-  mv node-v14.15.0-linux-s390x nodejs
+  wget https://nodejs.org/dist/v14.15.4/node-v14.15.4-linux-s390x.tar.xz
+  tar xf node-v14.15.4-linux-s390x.tar.xz
+  mv node-v14.15.4-linux-s390x nodejs
   export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
 ```
 
@@ -72,4 +72,4 @@ _**Note:** The application server will be started and serving at `http://127.0.0
 ```
 
 ### References
-<http://pm2.keymetrics.io/>  
+<http://pm2.keymetrics.io/>
