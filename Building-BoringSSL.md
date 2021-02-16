@@ -20,7 +20,7 @@ If you want to build boringssl using manual steps, go to STEP 1.2.
 Use the following commands to build boringssl using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/BoringSSL). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/scripts/Jan2021/build_boringssl.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/build_boringssl.sh
 
 # Build boringssl
 bash build_boringssl.sh   [Provide -t option for executing build with tests]   
