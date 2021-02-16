@@ -1,11 +1,11 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.8  on Linux on IBM Z for the following distributions:  
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)  
-*	SLES (12 SP5, 15 SP1, 15 sp2)
-*	Ubuntu (18.04, 20.04)  
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 3.11.10  on Linux on IBM Z for the following distributions:  
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)  
+*   SLES (12 SP5, 15 SP2)
+*   Ubuntu (18.04, 20.04, 20.10)  
 
-The binary for Apache Cassandra version 3.11.8 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.6).
+The binary for Apache Cassandra version 3.11.10 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works only after replacing snappy-java and jna jars as mentioned in Step 2 and updating java parameters in step 1.6).
 Please note that starting of server as mentioned in Step 4 below is the only verification performed on the binary.  
 
 _**General Notes:**_  
@@ -21,69 +21,81 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/3.11.8/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/3.11.10/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -t option for executing build with tests]
 
-```		
+```
 If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2) Install dependencies
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```  
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.8, 7.9)
      ```bash
-     sudo yum install ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
+     sudo yum install ant junit ant-junit curl git which gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
      ```
     * With OpenJDK
          ```bash
-	     sudo yum install java-1.8.0-openjdk-devel.s390x
+         sudo yum install java-1.8.0-openjdk-devel.s390x
          ```
-    * With AdoptOpenJDK 8	 
+    * With AdoptOpenJDK 8
          *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
      
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
      ```bash
-     sudo yum install -y langpacks-en_GB.noarch curl git which gcc-c++ make automake autoconf libtool libstdc++-static tar wget patch words libXt-devel libX11-devel texinfo unzip python
+     sudo yum install langpacks-en_GB.noarch curl git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel unzip python2
      ```
    * With OpenJDK
      ```bash
-	 sudo yum install java-1.8.0-openjdk-devel.s390x
+     sudo yum install java-1.8.0-openjdk-devel.s390x
      ```
-   * With AdoptOpenJDK 8	 
-     *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
-	
-* SLES 12 SP5
-   * With OpenJDK
-     ```bash
-     sudo zypper install ant junit ant-junit git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
-     ```
-   * With AdoptOpenJDK 8	 
+   * With AdoptOpenJDK 8 
      *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
 
-* SLES (15 SP1, 15 SP2)
+   * If applicable, link /usr/bin/python to /usr/bin/python2
+    ```
+    sudo ln -sf /usr/bin/python2 /usr/bin/python
+    ```
+  
+* SLES 12 SP5
+     ```bash
+     sudo zypper install --no-recommends ant ant-junit junit curl git which make wget tar zip unzip words gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
+     ```
    * With OpenJDK
      ```bash
-     sudo zypper install ant junit ant-junit git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache java-1_8_0-openjdk-devel xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
+     sudo zypper install -y java-1_8_0-openjdk-devel
      ```
-   * With AdoptOpenJDK 8	 
+   * With AdoptOpenJDK 8 
+     *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
+
+* SLES (15 SP2)
+     ```bash
+     sudo zypper install --no-recommends ant junit ant-junit gzip curl git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache  xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python
+     ```
+   * With OpenJDK
+    ```bash
+    sudo zypper install -y java-1_8_0-openjdk-devel
+    ```
+   * With AdoptOpenJDK 8 
      *   Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
   
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
      ```bash
      sudo apt-get update
-     sudo apt-get install ant ant-optional junit git tar g++ make automake autoconf libtool  wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python
+     sudo apt-get install curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python
      ```
+
    * With OpenJDK
      ```bash
-	   sudo apt-get install openjdk-8-jre openjdk-8-jdk
-	   ```
-   * With AdoptOpenJDK 8	 
+      sudo apt-get install openjdk-8-jre openjdk-8-jdk
+     ```
+   * With AdoptOpenJDK 8 
      * Install AdoptOpenJDK 8 (With Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=hotspot#s390x_linux).
 
-#### 1.3) Install Ant (Only for RHEL 8.1 and RHEL 8.2)
+#### 1.3) Install Ant (Only for RHEL 8.x)
   ```bash
   cd $SOURCE_ROOT/
   export ANT_HOME=/opt/ant
@@ -93,7 +105,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   export PATH=$ANT_HOME/bin:$PATH
   ```
 
-#### 1.4) Build Libffi library (Only for SLES and Ubuntu 20.04)
+#### 1.4) Build Libffi library (Only for SLES, Ubuntu 20.04 and Ubuntu 20.10)
   ```bash
   wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
   tar xvfz libffi-3.2.1.tar.gz
@@ -110,7 +122,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   export JAVA_HOME=<path to Java>
   export ANT_OPTS="-Xms4G -Xmx4G"
   export PATH=$JAVA_HOME/bin:$PATH
-  export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH #Only for Ubuntu 20.04
+  export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH #Only for Ubuntu 20.04, 20.10
   export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH #Only for SLES
   ```
 
@@ -119,8 +131,9 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   cd $SOURCE_ROOT/
   git clone https://github.com/apache/cassandra.git
   cd cassandra
-  git checkout cassandra-3.11.8
+  git checkout cassandra-3.11.10
   ```
+  
 #### 1.7) Update build parameters to solve the "StackOverflow" error in execution
   ```bash
   sed -i 's/Xss256k/Xss32m/g' build.xml conf/jvm.options
@@ -173,26 +186,57 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   SASIIndexTest
   ```
 * Following test suite have intermittent failures
-    ``` bash
-    KeyCacheCqlTest
-    AntiCompactionTest
-    BatchlogManagerTest
-    UFIdentificationTest
-    UnfilteredRowIteratorsMergeTest
-    UUIDTypeTest
-    ```
+  ``` bash
+  BatchlogManagerTest
+  JsonTest
+  ViewTest
+  DateTieredCompactionStrategyTest
+  CassandraIndexTest
+  MigrationCoordinatorTest
+  CommitLogSegmentBackpressureTest
+  ```
+* Following test suite can pass with large timeout values
+```bash
+  TimeUUIDTypeTest
+  CompactionAwareWriterTest
+  AntiCompactionTest
+  PartitionImplementationTest
+  RangeTest
+```
 
-
-_**Note:** You may resolve other testcase failures by applying the following changes:_ 
+**Note:**                     
+1: You may resolve other testcase failures by applying the following changes: 
 ```bash
 echo "key_cache_size_in_mb: 12" >> "${SOURCE_ROOT}/cassandra/test/conf/cassandra.yaml"
 sed -i '/name="test.timeout"/ s/value.*/value="900000" \/>/' "${SOURCE_ROOT}/cassandra/build.xml"
+```
+Depending on the test results, you may increase the timeout value by changing the value in the second line. For example:
+The following statement will change the timeout value to be 4 hours.
+```bash
+sed -i '/name="test.timeout"/ s/value.*/value="14400000" \/>/' "${SOURCE_ROOT}/cassandra/build.xml"
+```
+
+2: In case of failure in org.apache.cassandra.io.sstable.IndexSummaryManagerTest, you can increase the timeout
+by applying the following changes:
+```bash
+sed -i 's/timeout =.*/timeout = 100000)/' ${SOURCE_ROOT}/cassandra/test/unit/org/apache/cassandra/io/sstable/IndexSummaryManagerTest.java
+```
+
+3: To run individual test, you can execute the following command to execute the test by testname:
+```bash
+ant test -Dtest.name=xxx
+```
+For example, if org.apache.cassandra.io.sstable.IndexSummaryManagerTest fails, you can execute the individual test by:
+
+```bash
+ant test -Dtest.name=IndexSummaryManagerTest
 ```
 
 ## Step 4: Start Cassandra Server(Optional)
 ```bash
 cassandra -f
 ```
+
 _**Note:** In case of an error `no permission to create directory /usr/local/cassandra/bin/../data/data`, Run below command._
 ```bash
    sudo chown -R "$USER" "/usr/local/cassandra"
@@ -202,7 +246,7 @@ Start an interactive client as follows in another session after the server is re
 
     cqlsh
     Connected to Test Cluster at 127.0.0.1:9042.
-    [cqlsh 5.0.1 | Cassandra 3.11.8-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
+    [cqlsh 5.0.1 | Cassandra 3.11.10-SNAPSHOT | CQL spec 3.4.4 | Native protocol v4]
     Use HELP for help.
     cqlsh>
 
@@ -231,4 +275,5 @@ Type in the following commands:
     
 If your session looks similar to what's above, congrats, your single node cluster is operational!
 ## References:
-http://cassandra.apache.org/
+http://cassandra.apache.org/              
+https://cassandra.apache.org/doc/latest/development/testing.html#unit-testing 
