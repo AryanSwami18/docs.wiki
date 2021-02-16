@@ -1,14 +1,14 @@
 # Building ScyllaDB
 
-The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.2.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.3.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* Ubuntu 18.04
+* Ubuntu (18.04, 20.04)
 
 Ensure that the kernel you are using is the latest available.
 
 _**General Notes:**_
-* _ScyllaDB and its dependencies are large projects and take a significant amount of time to build. The build can be sped up on large systems by increasing the `-j` parameter passed to make and/or ninja. The build was tested on a machine with 8 vCPUs and 32GB RAM._
+* _ScyllaDB and its dependencies are large projects and take a significant amount of time to build. The build can be sped up on large systems by increasing the `-j` parameter passed to make and/or ninja. The build was tested on a machine with 8 vCPUs and 32GB/16GB RAM. When building on a machine with 16GB RAM or less, a large swap file is needed._
 * _Building ScyllaDB takes a large amount of disk space. Ensure you have at least 75GB available on the filesystem you are using. Significantly more space will be necessary if you wish to add debug information to the test binaries._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 * _An installation directory `/<prefix>/` is referred to in these instructions, by default this is `/usr/local`._
@@ -21,7 +21,7 @@ If you want to build ScyllaDB manually, go to STEP 9.
 Use the following commands to build ScyllaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ScyllaDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.2/build_scylladb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.3.0/build_scylladb.sh
 
 bash build_scylladb.sh [-t] [-y] -z <target>
 ```
@@ -95,18 +95,18 @@ export PREFIX=/usr/local                  # /<prefix>/
     lua-devel patch systemd-devel valgrind-devel
   ```
 
-* Ubuntu 18.04
+* Ubuntu 18.04, 20.04
    ```
   sudo apt-get update >/dev/null
   sudo apt-get install -y software-properties-common
   sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
   sudo apt-get update >/dev/null
-  sudo apt-get install -y --no-install-recommends gcc-10 g++-10
+  sudo apt-get install -y --no-install-recommends gcc g++
   sudo apt-get install -y openjdk-8-jdk libaio-dev \
     systemtap-sdt-dev lksctp-tools xfsprogs \
     libyaml-dev openssl libevent-dev \
     libmpfr-dev libmpcdec-dev \
-    libssl1.0-dev libsystemd-dev libhwloc-dev \
+    libssl-dev libsystemd-dev libhwloc-dev \
     libsctp-dev libsnappy-dev libpciaccess-dev libxml2-dev xfslibs-dev \
     libgnutls28-dev libiconv-hook-dev mpi-default-dev libbz2-dev \
     libxslt-dev libjsoncpp-dev libc-ares-dev \
@@ -115,21 +115,19 @@ export PREFIX=/usr/local                  # /<prefix>/
     automake make git maven ninja-build \
     unzip bzip2 wget curl xz-utils texinfo \
     diffutils liblua5.3-dev libnuma-dev libunistring-dev \
-    pigz ragel rapidjson-dev stow patch locales valgrind
+    pigz ragel rapidjson-dev stow patch locales valgrind libudev-dev
    ```
 
 
 ### 3. Build GCC 10 and binutils:
 
-ScyllaDB requires GCC 10 or higher.
-
-  * On RHEL 7.x, 8.x:
+ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
 
 ```
   cd "$SOURCE_ROOT"
-  URL=http://ftpmirror.gnu.org/binutils/binutils-2.34.tar.gz
-  curl -sSL $URL | tar xzf - || error "binutils 10.2.0"
-  cd binutils-2.34
+  URL=http://ftpmirror.gnu.org/binutils/binutils-2.36.tar.gz
+  curl -sSL $URL | tar xzf - || error "binutils 2.36"
+  cd binutils-2.36
   mkdir objdir
   cd objdir
 
@@ -171,29 +169,10 @@ ScyllaDB requires GCC 10 or higher.
   export CC=${PREFIX}/bin/gcc
   export CXX=${PREFIX}/bin/g++
 ```
+### 4. Setup Python environment
 
-  * On Ubuntu 18.04:
+  * Build Python 3.8 (only on RHEL 7.x, Ubuntu(18.04, 20.04)):
 
-```
-  export PATH=${PREFIX}/bin${PATH:+:${PATH}}
-
-  LD_LIBRARY_PATH=${PREFIX}/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-  LD_LIBRARY_PATH+=:${PREFIX}/lib
-  LD_LIBRARY_PATH+=:/usr/lib64
-  export LD_LIBRARY_PATH
-
-  LD_RUN_PATH=${PREFIX}/lib64${LD_RUN_PATH:+:${LD_RUN_PATH}}
-  LD_RUN_PATH+=:${PREFIX}/lib
-  LD_RUN_PATH+=:/usr/lib64
-  export LD_RUN_PATH
-
-  export CC=/usr/bin/gcc-10
-  export CXX=/usr/bin/g++-10
-```
-
-### 4. Build and install common dependencies for all distributions
-
-  * Python 3.8 and the required modules:
 ```
   cd "$SOURCE_ROOT"
   URL="https://www.python.org/ftp/python/3.8.6/Python-3.8.6.tgz"
@@ -202,11 +181,20 @@ ScyllaDB requires GCC 10 or higher.
   ./configure
   make
   sudo make install
+```
+  * Update symblic link for Python 3.8 (only on RHEL 8.3):
+```
+  sudo update-alternatives --set python3 "/usr/bin/python3.8"
+```
+  * Install the required modules for Python 3.8:
+```
   pip3 install --user --upgrade pip
   pip3 install --user pyparsing colorama pyyaml cassandra-driver boto3 requests pytest
 ```
 
-  * Cmake 3.17.4:
+### 5. Build and install common dependencies for all distributions
+
+  * Cmake:
 ```
   cd "$SOURCE_ROOT"
   URL=https://github.com/Kitware/CMake/releases/download/v3.17.4/cmake-3.17.4.tar.gz
@@ -217,16 +205,7 @@ ScyllaDB requires GCC 10 or higher.
   sudo make install
 ```
 
-  * lz4 1.9.3:
-```
-  cd "$SOURCE_ROOT"
-  URL=https://github.com/lz4/lz4/archive/v1.9.3.tar.gz
-  curl -sSL $URL | tar xzf - || error "lz4 1.9.3"
-  cd lz4-1.9.3
-  sudo make install
-```
-
-  * xxHash 0.8.0:
+  * xxHash:
 ```
   cd "$SOURCE_ROOT"
   URL=https://github.com/Cyan4973/xxHash/archive/v0.8.0.tar.gz
@@ -235,20 +214,39 @@ ScyllaDB requires GCC 10 or higher.
   sudo make install
 ```
 
-  * zstd 1.4.5:
+  * zstd:
 ```
   cd "$SOURCE_ROOT"
   URL=https://github.com/facebook/zstd/releases/download/v1.4.5/zstd-1.4.5.tar.gz
   curl -sSL $URL | tar xzf - || error "zstd 1.4.5"
   cd zstd-1.4.5
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.2/patch/
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.3.0/patch/
   curl -sSL ${URL}/zstd.diff | patch -p1 || error "zstd.diff"
   cd lib
   make
   sudo make install
 ```
+  * cryptopp
+```
+  cd "$SOURCE_ROOT"
+  mkdir cryptopp
+  cd cryptopp
+  curl -skSLO https://www.cryptopp.com/cryptopp820.zip
+  unzip cryptopp820.zip
+  CXXFLAGS="-std=c++11 -g -O2" make
+  sudo make install
+```
+### 6. Build and install additional dependencies(only on RHEL 8.x and Ubuntu(18.04, 20.04)):
 
-### 5. Build and install additional dependencies for RHEL 7.x and 8.x:
+  * lz4 
+```
+  cd "$SOURCE_ROOT"
+  URL=https://github.com/lz4/lz4/archive/v1.9.3.tar.gz
+  curl -sSL $URL | tar xzf - || error "lz4 1.9.3"
+  cd lz4-1.9.3
+  sudo make install
+```
+### 7. Build and install additional dependencies(only on RHEL 7.x and 8.x):
 
   * Ragel
 ```
@@ -258,17 +256,6 @@ ScyllaDB requires GCC 10 or higher.
   cd ragel-6.10
   ./configure
   make -j 8
-  sudo make install
-```
-
-  * cryptopp
-```
-  cd "$SOURCE_ROOT"
-  mkdir cryptopp
-  cd cryptopp
-  curl -skSLO https://www.cryptopp.com/cryptopp820.zip
-  unzip cryptopp820.zip
-  CXXFLAGS="-std=c++11 -g -O2" make
   sudo make install
 ```
 
@@ -315,8 +302,7 @@ ScyllaDB requires GCC 10 or higher.
   ./configure
   sudo make install
 ```
-
-### 6. Build and install additional dependencies for RHEL 7.x:
+### 8. Build and install additional dependencies(only on RHEL 7.x):
 
   * Ninja
 ```
@@ -429,7 +415,7 @@ ScyllaDB requires GCC 10 or higher.
   sudo make install
 ```
 
-### 7. Build and install further dependencies common to all distributions
+### 9. Build and install further dependencies common to all distributions
 
   * Antlr
 ```
@@ -438,7 +424,7 @@ ScyllaDB requires GCC 10 or higher.
   URL=https://github.com/antlr/antlr3/archive/3.5.2.tar.gz
   curl -sSL $URL | tar xzf -
   cd antlr3-3.5.2
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.2/patch/
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.3.0/patch/
   curl -sSL ${URL}/antlr3.diff | patch -p1 || error "antlr3.diff"
 
   sudo cp runtime/Cpp/include/antlr3* ${PREFIX}/include/
@@ -451,12 +437,10 @@ ScyllaDB requires GCC 10 or higher.
   
   * Boost
 
-  Set the build environment
-  
-  On RHEL 7.x, 8.x: `TOOLSET=gcc`
+  Set up the build environment
 
-  On Ubuntu 18.04: `TOOLSET=gcc-10`
 ```
+  TOOLSET=gcc
   CENV=(PATH=$PATH LD_LIBRARY_PATH=$LD_LIBRARY_PATH LD_RUN_PATH=$LD_RUN_PATH CC=$CC CXX=$CXX)
 
   cd "$SOURCE_ROOT"
@@ -512,9 +496,9 @@ ScyllaDB requires GCC 10 or higher.
   sudo make install
 ```
 
-### 8. Build ScyllaDB
+### 10. Build ScyllaDB
 
-#### 8.1 On Ubuntu 18.04:
+#### 10.1 Adjust locale settings (only on Ubuntu(18.04, 20.04)):
 
 ```
   sudo locale-gen en_US.UTF-8
@@ -522,24 +506,29 @@ ScyllaDB requires GCC 10 or higher.
   unset LANGUAGE
 ```
 
-#### 8.2 Checkout and Patch
+#### 10.2 Checkout and Patch
 
-The following commands will clone the repository for v4.2.2, initialize its submodules and apply the patches.
+The following commands will clone the repository for v4.3.0, initialize its submodules and apply the patches.
 
 ```
   cd "$SOURCE_ROOT"
   git clone https://github.com/scylladb/scylla.git
   cd scylla
-  git checkout scylla-4.2.2
-  git submodule update --init --recursive
+  git checkout scylla-4.3.0
+  git submodule update --init --force --recursive
 
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.2.2/patch/                                                     
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.3.0/patch/                                                     
 
   curl -sSL ${URL}/seastar.diff | patch -d seastar -p1 || echo "Error"
   curl -sSL ${URL}/scylla.diff | patch -p1 || echo "Error"
 ```
 
-#### 8.3 Configure and compile ScyllaDB
+#### 10.3 Configure and compile ScyllaDB
+
+Customize the linking arguments (only on Ubuntu 20.04):
+```
+sudo sed -i 's/ -Wl,--gc-sections//g' ./configure.py
+```
 
 The following commands will build a release binary that is optimized for, and will only run, on the specified TARGET:
 
@@ -547,16 +536,25 @@ The following commands will build a release binary that is optimized for, and wi
   export PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig:${PKG_CONFIG_PATH}
   export PATH=$PATH:~/.local/bin/
   
+  #Fix warning about deprecated boost/function_output_iterator.hpp (Optional) 
+  sudo sed -i 's/boost\/function_output_iterator\.hpp/boost\/iterator\/function_output_iterator\.hpp/g' \
+    $PREFIX/include/boost/signals2/detail/null_output_iterator.hpp
+
   cflags="-I${PREFIX}/include -I${PREFIX}/include/boost -L${PREFIX}/lib -L${PREFIX}/lib64 "
 
-  ./configure.py --mode release --target ${TARGET} --debuginfo 1 \
-    --static-thrift --cflags "${cflags}" --ldflags="-Wl,--build-id=sha1" \
-    --compiler "${CXX}" --c-compiler "${CC}"
+  ./configure.py --mode="release" --target="${TARGET}" --debuginfo=1 \
+    --static-thrift --cflags="${cflags}" --ldflags="-Wl,--build-id=sha1" \
+    --compiler="${CXX}" --c-compiler="${CC}"
 
-  ninja -j 8
+  ninja build -j 8
+```
+Increase the request capacity in /proc/sys/fs/aio-max-nr for setting up Async I/O (only on Ubuntu 20.04):
+```
+sudo echo "fs.aio-max-nr = 1048576" >>/etc/sysctl.conf
+sudo sysctl -p
 ```
 
-### 9. Test ScyllaDB
+### 11. Test ScyllaDB
 
 Once ScyllaDB has been built you can run the tests. By default the tests will not contain debug information. To enable debug information add `--tests-debuginfo 1` to the `configure.py` parameters above. This will make the build significantly larger (10s of gigabytes).
 
@@ -565,11 +563,11 @@ Once ScyllaDB has been built you can run the tests. By default the tests will no
   ./test.py --mode release
 ```
 
-### 10. Performance Tuning
+### 12. Performance Tuning
 
 The performance tuning scripts that ship with ScyllaDB don't fully support LinuxONE at this stage. To maximize performance receive packet steering (RPS) should be enabled on network adapters.
 
-### 11. Run ScyllaDB
+### 13. Run ScyllaDB
 
 The `scylla` binary can be found at `/<source_root>/scylla/build/release/scylla`.
 
