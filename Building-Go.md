@@ -1,7 +1,7 @@
 # Building Go  
 
 Below versions of Go are available in respective distributions at the time of creation of these build instructions:   
-* RHEL (7.6, 7.7, 7.8) have `1.9.4`
+* RHEL (7.6, 7.7, 7.8, 7.9) have `1.9.4`
 * RHEL (8.1, 8.2, 8.3) have `1.14.12`
 * SLES 12 SP5 has `1.9.7`
 * SLES (15 SP1, 15 SP2) have `1.15.7`
