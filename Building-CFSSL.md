@@ -1,7 +1,7 @@
 # Building CFSSL
 
 Below version of [CFSSL](https://cfssl.org/) is available in respective distributions at the time of creation of these build instructions:
-*   Ubuntu 18.04 and 20.04 have `1.2.0`
+*   Ubuntu 18.04, 20.04 and 20.10 have `1.2.0`
 
 The instructions provided below specify the steps to build CFSSL version 1.5.0 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
