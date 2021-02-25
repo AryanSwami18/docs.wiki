@@ -14,20 +14,42 @@ Apache Jmeter binaries are available and can be downloaded from [here](https://a
 #### 1. Install Java   
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-  ```bash
-  sudo yum install -y java-11-openjdk java-11-openjdk-devel
-  ```
 
-* SLES (12 SP5, 15 SP1, 15 SP2)
-  ```bash
-  sudo zypper install -y java-11-openjdk java-11-openjdk-devel
-  ```
-  
+  * With Open JDK:
+    ```
+    sudo yum install -y java-11-openjdk java-11-openjdk-devel
+    ```
+  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+    ```shell
+    sudo apt-get -y install wget tar
+	```
+	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).	
+
+
+* SLES (12 SP5, 15 SP2)
+
+  * With Open JDK:
+    ```
+    sudo zypper install -y java-11-openjdk java-11-openjdk-devel
+    ```
+  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+    ```shell
+    sudo zypper install -y wget tar
+	  ```
+    * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).	
 * Ubuntu (18.04, 20.04, 20.10)
-   ```bash
-   sudo apt-get update
-   sudo apt-get install -y openjdk-11-jdk openjdk-11-jdk-headless
-  ```
+
+   * With Open JDK
+    ```
+    sudo apt-get update
+    sudo apt-get install -y openjdk-11-jdk openjdk-11-jdk-headless
+    ```
+	
+  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+    ```shell
+    sudo apt-get -y install wget tar 
+	```
+	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).
 
 #### 2. Set environment variables   
 
