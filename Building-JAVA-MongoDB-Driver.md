@@ -10,11 +10,11 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.1/driver/) for installation and usage of this driver. To use these Jars, Java needs be installed on mentioned distributions.
+MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.2/driver/) for installation and usage of this driver. To use these Jars, Java needs be installed on mentioned distributions.
 
-### 1.1) Install AdoptOpenJDK 11
+## Step 1: Install AdoptOpenJDK 11
 
-*   RHEL (7.7, 7.8, 7.9, 8.1, 8.2) , SLES (12 SP5, 15 SP1, 15 SP2) and Ubuntu (18.04, 20.04, 20.10)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3) , SLES (12 SP5, 15 SP2) and Ubuntu (18.04, 20.04, 20.10)
 
     * Please download and install the AdoptOpenJDK 11 (with HotSpot or OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
   
@@ -24,7 +24,7 @@ MongoDB Java Driver Jars are available and can be downloaded from [here](https:/
      export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-    _At the time of creating these instructions, MongoDB Java driver has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.7+10`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.7+10`)._
+    _At the time of creating these instructions, MongoDB Java driver has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.10+9`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.10+9`)._
 
 ## Step 2: Basic validation test
 
@@ -82,7 +82,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.1.1"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.2.0"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -119,7 +119,7 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:2, serverValue:4}] to localhost:27017
-{"_id": {"$oid": "5eebd1083dcb2c53676546bb"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.1.1"}}
+{"_id": {"$oid": "5eebd1083dcb2c53676546bb"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.2.0"}}
 {"_id": {"$oid": "5eebd1083dcb2c53676546bc"}, "line": 0}
 {"_id": {"$oid": "5eebd1083dcb2c53676546bd"}, "line": 1}
 {"_id": {"$oid": "5eebd1083dcb2c53676546be"}, "line": 2}
