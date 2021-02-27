@@ -1,7 +1,7 @@
 # Building CouchDB
 
 The instructions provided below specify the steps to build CouchDB version 3.1.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * Ubuntu (18.04, 20.04)
 
 ### _**General Note:**_
@@ -31,7 +31,7 @@ If the build completes successfully, go to STEP 2.2. In case of any errors, chec
 export SOURCE_ROOT=/<source_root>
 ```
 
-* RHEL (7.6, 7.7, 7.8)
+* RHEL (7.8, 7.9)
   ```bash
   sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel fop bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel
   ```
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>
   _**Note:**_
   * _Make sure to install at least mozjs60-devel-60.9.0-4 otherwise some of the tests will fail due to some bugs on s390x in earlier releases._
    
-* RHEL 8.2
+* RHEL (8.2, 8.3)
   ```bash
   sudo yum install -y autoconf flex flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch mozjs60-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python38 python38-devel git ncurses-devel glibc-common
   ```
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>
 * Ubuntu 18.04
   ```bash
   sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config ncurses-base g++-5 gcc-5 python python3 python3-pip python3-venv curl git patch wget tar make zip autoconf2.13 automake libicu-dev libcurl4-openssl-dev libncurses5-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-dev openjdk-8-jdk xsltproc fop libxml2-utils
+  sudo apt-get install -y build-essential pkg-config ncurses-base g++-5 gcc-5 python python3 python3-pip python3-venv hostname curl git patch wget tar make zip autoconf2.13 automake libicu-dev libcurl4-openssl-dev libncurses5-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-dev openjdk-8-jdk xsltproc fop libxml2-utils
 
   sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
   sudo ln -s /usr/bin/gcc-5 /usr/bin/gcc
@@ -64,7 +64,7 @@ export SOURCE_ROOT=/<source_root>
 * Ubuntu 20.04
   ```bash
   sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config ncurses-base g++ gcc python python3 python3-pip python3-venv curl git patch wget tar make zip libicu-dev libcurl4-openssl-dev libncurses5-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-gtk3-dev openjdk-8-jdk xsltproc fop libxml2-utils libmozjs-68-dev
+  sudo apt-get install -y build-essential pkg-config ncurses-base g++ gcc python python3 python3-pip python3-venv hostname curl git patch wget tar make zip libicu-dev libcurl4-openssl-dev libncurses5-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-gtk3-dev openjdk-8-jdk xsltproc fop libxml2-utils libmozjs-68-dev
   ```
 
 #### 1.3) Install git 2.16.0 (Only for RHEL 7.x)
@@ -184,7 +184,7 @@ export LD_LIBRARY_PATH=/usr/lib
     make
     ```
 
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
     ```bash
     ./configure --dev --spidermonkey-version 60
     make
