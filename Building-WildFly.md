@@ -29,7 +29,7 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
     sudo apt-get update
     sudo apt-get install -y openjdk-11-jdk
     ```
-_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.9+11` was used while verifying these instructions.
+_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.10+9` was used while verifying these instructions.
 
 ## Step 2: Set Environment Variables
 
