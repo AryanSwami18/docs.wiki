@@ -1,10 +1,10 @@
 # Building Falco
 
-The DRAFT instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.26.2 on Linux on IBM Z for following distributions:
+The DRAFT instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.27.0 on Linux on IBM Z for following distributions:
 
 *    Ubuntu (18.04, 20.04, 20.10)
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*    SLES (12 SP5, 15 SP1, 15 SP2)
+*    SLES (12 SP5, 15 SP2)
 
 _**General Notes:**_
 * _When following the steps below please use standard permission user unless otherwise specified._
@@ -18,7 +18,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.26.2/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.27.0/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -50,7 +50,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
         elfutils-libelf-devel diffutils which kernel-devel-$(uname -r) rpm-build createrepo
     ```
     
-  * SLES (12.5)
+  * SLES (12 SP5)
     ```bash
     export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
     sudo zypper -n install gcc gcc-c++ git-core cmake ncurses-devel libopenssl-devel \
@@ -58,7 +58,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
         "kernel-default-devel=${KERNEL_VERSION}"
     ```
 
-  * SLES (15.1, 15.2)
+  * SLES (15 SP2)
     ```bash
     export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
     sudo zypper -n install gcc gcc-c++ git-core cmake libjq-devel ncurses-devel yaml-cpp-devel \
@@ -87,12 +87,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     cd $SOURCE_ROOT
     git clone https://github.com/falcosecurity/falco.git
     cd falco
-    git checkout 0.26.2
+    git checkout 0.27.0
 
 #### 3.2) Download and apply the required patches
 
-    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.26.2/patch/lauxlib.h.patch
-    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.26.2/patch/falco.patch
+    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.27.0/patch/lauxlib.h.patch
+    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.27.0/patch/falco.patch
     git apply falco.patch
     
 #### 3.3) Patch kernel module makefile - remove -fdump-ipa-clones flag (Only on SLES 12 SP5)
@@ -140,7 +140,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
 * Output similar to following will be seen
    ```
-   Fri Oct 23 09:25:45 2020: Falco version 0.26.2 (driver version 2aa88dcf6243982697811df4c1b484bcbe9488a2)
+   Fri Oct 23 09:25:45 2020: Falco version 0.27.0 (driver version 2aa88dcf6243982697811df4c1b484bcbe9488a2)
    Fri Oct 23 09:25:45 2020: Falco initialized with configuration file /home/currency/src/falco/falco.yaml
    Fri Oct 23 09:25:45 2020: Loading rules from file /etc/falco/falco_rules.yaml:
    Fri Oct 23 09:25:45 2020: Loading rules from file /etc/falco/falco_rules.local.yaml:
