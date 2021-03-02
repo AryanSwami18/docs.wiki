@@ -2,13 +2,14 @@
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL 8.1 have `6.2.2`
-* RHEL 8.2, 8.3 have `6.3.6`
+* RHEL 8.1 has `6.2.2`
+* RHEL 8.2 has `6.3.6`
+* RHEL 8.3 has `6.7.4`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.3.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.4.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
 
 ## _**General Note:**_
@@ -25,7 +26,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.3.5/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.4.1/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -49,7 +50,8 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.8, 7.9)
 
   ```bash
-  sudo yum install -y make gcc tar wget git unzip scl-utils patch xz
+  sudo yum install -y make gcc tar wget git unzip scl-utils patch xz devtoolset-7 devtoolset-7-libatomic-devel.s390x
+  scl enable devtoolset-7 bash
   ``` 
 
 * RHEL (8.1, 8.2, 8.3)
@@ -64,35 +66,25 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y make gcc gcc-c++ wget tar git unzip xz gzip curl patch python which
   ```
 
-* Enable Software Collections: (Only for RHEL 7.x)
-
-     Grafana requires GCC >= 7. These are available via the 'software collections' packaging system. You can find out more about software collections [here](https://www.softwarecollections.org/en/.)
-     These commands will enable GCC 7. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
+* Make link to gcc (RHEL and SLES only)
 
    ```bash
-      sudo yum install -y devtoolset-7 devtoolset-7-libatomic-devel.s390x
-      scl enable devtoolset-7 bash
-    ```  
+  sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+  ```
 
-* Install Go v1.15.5  
+* Install Latest GO version 
 
-   ```bash
-    cd $SOURCE_ROOT
-    wget https://dl.google.com/go/go1.15.5.linux-s390x.tar.gz
-    chmod ugo+r go1.15.5.linux-s390x.tar.gz
-    sudo tar -C /usr/local -xf go1.15.5.linux-s390x.tar.gz
-    export PATH=/usr/local/go/bin:$PATH
-  ```  
+  - Instructions for building GO can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
   
 * Install Nodejs  
 
   ```bash
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v12.19.1/node-v12.19.1-linux-s390x.tar.xz
-  chmod ugo+r node-v12.19.1-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v12.19.1-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v12.19.1-linux-s390x/bin
+  wget https://nodejs.org/dist/v14.15.1/node-v14.15.1-linux-s390x.tar.xz
+  chmod ugo+r node-v14.15.1-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-v14.15.1-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-v14.15.1-linux-s390x/bin
   node -v
   ```  
 
@@ -104,7 +96,7 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone https://github.com/grafana/grafana.git
 cd grafana
-git checkout v7.3.5
+git checkout v7.4.1
 make deps-go
 make build-go
 ```
@@ -124,18 +116,18 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
   ```bash
   cd $GOPATH/src/github.com/grafana/grafana
-  wget -O datasource.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.3.5/patch/datasource.test.ts.patch
+  wget -O datasource.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.4.1/patch/datasource.test.ts.patch
   patch --ignore-whitespace public/app/plugins/datasource/cloudwatch/specs/datasource.test.ts < datasource.test.ts.patch
   ```
 
 * Install `yarn` & `node-sass` as needed
 
   ```bash
-  # For Ubuntu & RHEL 7
+  # For Ubuntu & RHEL 7.x
   sudo env PATH=$PATH npm install -g yarn
 
-  # For SLES & RHEL8
-  sudo chmod ugo+w -R /usr/local/node-v12.19.1-linux-s390x
+  # For SLES & RHEL 8.x
+  sudo chmod ugo+w -R /usr/local/node-v14.15.1-linux-s390x
   env PATH=$PATH npm install -g yarn node-sass
   ```
 
@@ -144,11 +136,9 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
   ```bash
   cd $GOPATH/src/github.com/grafana/grafana
   make deps-js
-  yarn run jest-ci -u            # Run the command to update the code changes
+  mkdir plugins-bundled/external
   make build-js
   ```
-
-
 
 _**Note:**_
 
@@ -166,7 +156,7 @@ _**Note:**_
 
 * Start Grafana server
   ```bash
-  grafana-server --homepath=<path_to_installed_home_dir_of_grafana>  
+  grafana-server --homepath=<path_to_installed_home_dir_of_grafana>
   ```
 
 _**Note:**_
@@ -193,10 +183,21 @@ _**Note:**_
 #### Test frontend
 
 ```shell
-make test-js
+yarn run test:ci -u
 ```
 
 Frontend tests should all pass
+
+_**Note:**_
+
+* The following error may occur: `"Error: ENOSPC: System limit for number of file watchers reached"`. If it does, you'll need to increase the number of max user watches for inotify. Append or change to a new max in the /etc/sysctl.conf file.
+
+```bash
+echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p
+
+# This will check if the value has been changed.
+cat /proc/sys/fs/inotify/max_user_watches
+```
 
 ## Reference
 
