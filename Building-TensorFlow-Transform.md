@@ -47,6 +47,8 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 #### 1.3)  Build and Install TensorFlow
 
   * Instructions for building TensorFlow can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-TensorFlow/70fbb3034b6e2fec86f728b8294b4b8aa1e53e71).
+  
+    _**Note:** numpy 1.19.5 version is needed to build Tensorflow v2.3.1, if you are following the Build Instructions please run `sudo pip3 install numpy==1.19.5` in step 1.2 Install the dependencies._
 
 #### 1.4)  Build and Install Apache Arrow 0.17.0
 
