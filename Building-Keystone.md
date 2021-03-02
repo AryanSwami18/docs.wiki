@@ -9,7 +9,7 @@ Below versions of Keystone are available in respective distributions at the time
 The instructions provided below specify the steps to build Keystone stable version 18.0.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
 
 _**General notes:**_
@@ -38,122 +38,88 @@ bash build_keystone.sh
 * RHEL (7.8, 7.9)
 
   ```bash
-  sudo yum install -y gcc gcc-c++ git python3-setuptools curl sqlite-devel openldap-devel python3-devel libxslt-devel \
-      net-tools libffi-devel which httpd httpd-devel mariadb-server postgresql-devel mariadb-devel bzip2-devel patch \
-      python3-pip make redhat-rpm-config wget
+  sudo yum install -y gcc gcc-c++ openssl.s390x httpd httpd-devel mariadb-server mariadb-devel sqlite-devel
   ```
   
+  * Build Python 3.9.x
+	-- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 * RHEL (8.1, 8.2, 8.3)
   
   ```bash
-  sudo yum install -y gcc gcc-c++ git python3-setuptools python3-lxml curl python3-ldap sqlite-devel openldap-devel \
-      python3-devel libxslt-devel openssl-devel net-tools libffi-devel which openssl httpd httpd-devel mariadb-server 
-      postgresql-devel mariadb-devel bzip2-devel patch python3-pip make redhat-rpm-config
+  sudo yum install -y python3-devel libffi-devel openssl-devel gcc make gcc-c++ python3-mod_wsgi.s390x httpd httpd-devel mariadb-devel  mariadb-server procps sqlite-devel.s390x
   ```
 
 * SLES (12 SP5)
 
   ```bash
-  sudo zypper install -y gcc gcc-c++ gdbm-devel git-core curl openldap2-devel libbz2-devel libdb-4_8-devel \
-      libffi-devel libffi48-devel libxslt-devel which apache2 apache2-devel libuuid-devel ncurses-devel readline-devel \
-      sqlite3-devel tk-devel xz-devel zlib-devel apache2-mod_wsgi mariadb postgresql-devel make cyrus-sasl-devel \
-      net-tools libpcre1 libmysqlclient-devel gawk patch tar
+  sudo zypper install -y apache2-mod_wsgi libopenssl-devel gcc make gawk apache2 apache2-devel mariadb libmariadb3 gcc-c++ libmysqld-devel
   ```
+  
+  * Build Python 3.9.x
+	-- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
-* SLES (15 SP1, 15 SP2)
+* SLES 15 SP2
 
   ```bash
-  sudo zypper install -y wget tar gzip gcc gcc-c++ git-core curl openldap2-devel libffi-devel python3-devel libxslt-devel which apache2 \
-      apache2-devel mariadb postgresql-devel make cyrus-sasl-devel python3-setuptools python3-lxml openssl \
-      openssl-devel net-tools libpcre1 libmariadb-devel gawk patch python3-pip postgresql12-server-devel
+   sudo zypper install -y libopenssl-devel libffi-devel gcc make python3-devel python3-pip gawk apache2  apache2-devel mariadb libmariadb-devel gcc-c++
   ```
 
 * Ubuntu (18.04, 20.04, 20.10)
 
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y libpq-dev build-essential libncurses-dev libapache2-mod-wsgi-py3 git wget cmake gcc make tar \
-      libpcre3-dev bison scons libboost-dev libboost-program-options-dev openssl dh-autoreconf libssl-dev \
-      python3-setuptools python3-lxml curl python3-ldap python3-dev libxslt-dev net-tools libffi-dev apache2-dev \
-      python3-mysqldb apache2 mysql-server python3-pkgconfig libsasl2-dev zlib1g-dev ed patch python3-pip
-  ```
+   ```bash
+    sudo apt-get update
+    sudo apt-get install -y python3-pip libffi-dev libssl-dev  mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2  apache2-dev
+   ```
 
-* Install openssl 1.1.1g (For SLES 12.x, SLES 15 SP1 and RHEL 7.x)
-
-  ```bash
-  cd $SOURCE_ROOT
-  wget https://www.openssl.org/source/old/1.1.1/openssl-1.1.1g.tar.gz
-  tar xvf openssl-1.1.1g.tar.gz
-  cd openssl-1.1.1g
-  ./config --prefix=/usr --openssldir=/usr
-  make
-  sudo make install
-  ```
-
-* Install python 3.8.5 (For SLES 12.x)
-
-  ```bash
-  cd $SOURCE_ROOT
-  wget "https://www.python.org/ftp/python/3.8.5/Python-3.8.5.tgz"
-  tar -xzvf "Python-3.8.5.tgz"
-  cd Python-3.8.5/
-  ./configure --prefix=/usr
-  make
-  sudo make install
-  ```
-
-* Install mod_wsgi (For SLES 12.x)
+* Install mod_wsgi (For RHEL 7.x and SLES 12.x)
 
   ```bash
   cd $SOURCE_ROOT
   wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.7.1.tar.gz
   tar -xvf 4.7.1.tar.gz
   cd mod_wsgi-4.7.1/
-  ./configure --with-apxs=/usr/bin/apxs2 --with-python=/usr/local/bin/python3
+  ./configure --with-apxs=/usr/bin/apxs2 --with-python=/usr/local/bin/python3 # For SLES
+  ./configure --with-apxs=/usr/bin/apxs --with-python=/usr/local/bin/python3  # For RHEL
   make
   sudo make install
+  sudo chmod 755 /usr/lib64/apache2/mod_wsgi.so 	# For SLES
+  sudo chmod 755 /usr/lib64/httpd/modules/mod_wsgi.so   # For RHEL
   ```
+
+## Step 2: Set Environmental Variables
+
+  * For RHEL 7.x, 8.x and SLES 12.x
+   ```bash
+     export PATH=/usr/local/bin:$PATH
+   ```
+  
 ## Step 3: Install additional python packages
 
 * RHEL (7.8, 7.9)
 
   ```bash
-  sudo pip3 install --upgrade setuptools
-  sudo pip3 install --ignore-installed ipaddress wheel
-  sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient==2.0.1
+  sudo -H pip3 install --upgrade pip
+  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient mod_wsgi
   ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL 8.x, SLES 12 SP5
 
   ```bash
-  sudo pip3 install --upgrade setuptools
-  sudo pip3 install --ignore-installed ipaddress wheel
-  sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient
+  sudo -H pip3 install --upgrade pip
+  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient
   ```
 
-* SLES (12 SP5)
+* SLES 15 SP2
 
   ```bash
-  sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
-  sudo ln -fs /usr/lib64/libpq.so.5 /usr/lib64/libpq.so
-  sudo pip3 install --upgrade setuptools
-  sudo pip3 install six tox cryptography mod_wsgi python-memcached python-openstackclient requests pika mysqlclient==2.0.1
+  sudo -H pip3 install --upgrade pip
+  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient mod_wsgi
   ```
-* SLES (15 SP1, 15 SP2)
-
+* Ubuntu (18.04, 20.04, 20.10)  
+  
   ```bash
-  sudo ln -fs /usr/lib/libpq.so.5 /usr/lib/libpq.so
-  sudo ln -fs /usr/lib64/libpq.so.5 /usr/lib64/libpq.so
-  sudo pip3 install --upgrade pip
-  sudo pip3 install --upgrade setuptools
-  sudo pip3 install six==1.11 tox cryptography mod_wsgi python-memcached python-openstackclient requests pika==0.10.0 mysqlclient python-ldap
-  ```
-
-* Ubuntu (18.04, 20.04, 20.10)
-
-  ```bash
-  sudo pip3 install --upgrade setuptools
-  sudo pip3 install six tox cryptography mod_wsgi python-memcached python-openstackclient requests pika
+  sudo -H pip3 install --upgrade pip
+  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient mod_wsgi 
   ```
 
 _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
@@ -210,33 +176,12 @@ Follow below instruction to create Keystone database and grant required privileg
   sudo mysql -e "GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'localhost'"
   ```
 
-## Step 6: Download source code
+## Step 6: Configure Keystone
 
 ```bash
-cd $SOURCE_ROOT
-git clone https://github.com/openstack/keystone.git
-cd keystone/
-git checkout 18.0.0
-```
-
-## Step 7: Install Keystone
-
-```bash
-sudo pip3 install --ignore-installed -r requirements.txt
-sudo pip3 install --ignore-installed -r test-requirements.txt
-sudo python3 setup.py install
-sudo tox -egenconfig
-```
-
-_**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
-
-## Step 8: Configure Keystone
-
-```bash
-sudo cp -r etc/ /etc/keystone
+sudo mkdir -p /etc/keystone/
 cd /etc/keystone/
-sudo mv keystone.conf.sample keystone.conf
-sudo mv logging.conf.sample logging.conf
+sudo wget -O keystone.conf https://docs.openstack.org/keystone/latest/_static/keystone.conf.sample
 export OS_KEYSTONE_CONFIG_DIR=/etc/keystone
 ```
 
@@ -253,7 +198,7 @@ export OS_KEYSTONE_CONFIG_DIR=/etc/keystone
   keystone-manage db_sync
   ```
 
-## Step 9: Initialize fernet key repository
+## Step 7: Initialize fernet key repository
 
 ```bash
 sudo groupadd keystone
@@ -266,7 +211,7 @@ sudo keystone-manage credential_setup --keystone-user keystone --keystone-group 
 
 _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
 
-## Step 10: Bootstrap the Identity service
+## Step 8: Bootstrap the Identity service
 
 ```bash
 keystone-manage bootstrap --bootstrap-password ADMIN_PASS \
@@ -276,22 +221,31 @@ keystone-manage bootstrap --bootstrap-password ADMIN_PASS \
 --bootstrap-region-id RegionOne
 ```
 
-## Step 11: Start Keystone service
+## Step 9: Start Keystone service
 
 Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Edit httpd.conf
   
-  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+  * RHEL (7.8, 7.9)
     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
       ServerName <KEYSTONE_HOST_IP>
       Include /etc/httpd/sites-enabled/
-      LoadModule wsgi_module /usr/local/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
+      LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi.so
       ```
+      
+   * RHEL (8.1, 8.2, 8.3)
+     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
+
+      ```apache
+      ServerName <KEYSTONE_HOST_IP>
+      Include /etc/httpd/sites-enabled/
+      LoadModule wsgi_module /usr/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
+      ```    
   
-  * SLES 15 SP1
+  * SLES 15 SP2
     * Add below content at end of **/etc/apache2/httpd.conf** file:
 
       ```apache
@@ -322,7 +276,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       Include /etc/apache2/sysconfig.d/include.conf
       ```
       
-  * Ubuntu (18.04)
+  * Ubuntu (18.04, 20.04, 20.10)
      * Add below content at end of **/etc/apache2/apache2.conf** file:
 
       ```apache
@@ -391,7 +345,7 @@ _**Note**_:
 * This command internally starts Keystone service
 * Comment ulimit section if required, in file `/usr/sbin/apache2ctl` and restart apache
 
-### Step 12: Verify Keystone installation
+### Step 10: Verify Keystone installation
 
 * Set variables
   
@@ -407,17 +361,23 @@ _**Note**_:
 
 * Create symlinks for RHEL 7.x / 8.x 
   
-  ```bash
-  sudo ln -s /usr/local/bin/keystone-wsgi-admin /bin/
-  sudo ln -s /usr/local/bin/keystone-wsgi-public /bin/
-  ```
+   ```bash
+   sudo ln -s /usr/local/bin/keystone-wsgi-admin /bin/
+   sudo ln -s /usr/local/bin/keystone-wsgi-public /bin/
+   ```
+ 
+ * Update PATH in `wsgi-keystone.conf` for SLES 12.x 
+  
+   ```bash
+   sudo sed -i 's/\/usr\/bin/\/usr\/local\/bin/g' /etc/apache2/sites-available/wsgi-keystone.conf
+   ```
   
  * Run any Keystone command and check if it succeeds. For example
   
-  ```bash
-  openstack service list
-  openstack token issue
-  ```
+   ```bash
+   openstack service list
+   openstack token issue
+   ```
 
 ### References:
 https://docs.openstack.org/project-install-guide/ocata/<br/>
