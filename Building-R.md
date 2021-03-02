@@ -4,12 +4,14 @@ Below versions of R are available in respective distributions at the time of cre
 
 * Ubuntu 18.04 has `3.4.4`
 * Ubuntu 20.04 has `3.6.3`
-* SLES 12 SP5 and 15 SP1  has `3.2.5`
+* Ubuntu 20.10 has `4.0.2`
+* SLES 12 SP5 has `3.2.5`
+* RHEL 8.1,RHEL 8.2,RHEL 8.3 has `4.0.3`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.4 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*	SLES (12 SP5, 15 SP1, 15 SP2)
-*	Ubuntu (18.04, 20.04)
+*	SLES (12 SP5, 15 SP2)
+*	Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -20,10 +22,10 @@ _**General Notes:**_
 
 If you want to build R manually, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.3/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.4/build_r.sh).  Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.3/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.4/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -j (AdoptJDK-HotSpot|AdoptJDK-OpenJ9|OpenJDK) -t option for executing build along with tests with specific java ] 
@@ -54,7 +56,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
  
-  * SLES (12 SP5, 15 SP1, 15 SP2)
+  * SLES (12 SP5, 15 SP2)
 
     * With OpenJDK:
 
@@ -71,7 +73,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
       
 
-  * Ubuntu (18.04, 20.04)  
+  * Ubuntu (18.04, 20.04, 20.10)  
 
     * With OpenJDK: 
     
@@ -86,7 +88,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
         ```
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-    _**Note:** At the time of creating these instructions, R has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.9.1+1`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.9.1+1`)._
+    _**Note:** At the time of creating these instructions, R has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.1.0+9`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.1.0+9`)._
 
 
   
@@ -103,8 +105,8 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-4/R-4.0.3.tar.gz
-  tar zxvf R-4.0.3.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.0.4.tar.gz
+  tar zxvf R-4.0.4.tar.gz
   ```
 
 #### 2.4) Build and Install R
@@ -112,7 +114,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-4.0.3/configure --with-x=no --with-pcre1
+  ../R-4.0.4/configure --with-x=no --with-pcre1
   make
   sudo make install
   ```
@@ -130,7 +132,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     make check
     ```
 
-  * For SLES (12 SP5, 15 SP1, 15 SP2)
+  * For SLES (12 SP5, 15 SP2)
 
     ```
     cd $SOURCE_ROOT/build
@@ -139,7 +141,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     make check
     ```
 
-  * For Ubuntu (18.04, 20.04)
+  * For Ubuntu (18.04, 20.04, 20.10)
 
     ```
     cd $SOURCE_ROOT/build
