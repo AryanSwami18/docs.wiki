@@ -87,10 +87,10 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx openssl libzip-devel libzip2 pkg-config oniguruma-devel git curl tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc10 gcc10-c++ make patch
     ```
 
-* SLES (15 SP1, 15 SP2)
+* SLES (15 SP2)
 
     ```bash
-    sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git curl tar sqlite3-devel zlib-devel gcc10 gcc10-c++ libzip5 postgresql12 nginx postgresql12-server-devel patch make
+    sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git curl tar sqlite3-devel zlib-devel gcc10 gcc10-c++ libzip5 postgresql12 nginx postgresql12-server-devel patch make gzip gawk
     ```
 
 * Ubuntu (18.04)
