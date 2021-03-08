@@ -98,7 +98,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     ```bash
     sudo apt-get update
 
-    sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc-10 g++-10 git curl tar make patch
+    sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc-8 g++-8 git curl tar make patch
     ```
 
 * Ubuntu (20.04, 20.10)
@@ -160,6 +160,15 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   ```bash
      sudo ln -s /usr/bin/gcc-10 /usr/bin/gcc
      sudo ln -s /usr/bin/g++-10 /usr/bin/g++
+     sudo ln -s /usr/bin/gcc /usr/bin/cc
+
+     cc --version
+  ```  
+  
+    * For Ubuntu 18.04
+  ```bash
+     sudo ln -s /usr/bin/gcc-8 /usr/bin/gcc
+     sudo ln -s /usr/bin/g++-8 /usr/bin/g++
      sudo ln -s /usr/bin/gcc /usr/bin/cc
 
      cc --version
