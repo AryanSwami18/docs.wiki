@@ -60,7 +60,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y make gcc gcc-c++ tar wget git unzip scl-utils patch xz which python2
   ``` 
 
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 
   ```bash
   sudo zypper install -y make gcc gcc-c++ wget tar git unzip xz gzip curl patch python which
@@ -148,9 +148,6 @@ _**Note:**_
    sudo chown -R $(whoami):$(whoami) ~/.npm
    sudo chown -R $(whoami):$(whoami) ~/.config
   ```
-
-* In case of an error `Error: setuid user id does not exist` when installing `yarn` on SLES 15 SP1.
-   Open `/path/to/uid-number.js` and replace `uidSupport = process.getuid && process.setuid` with `uidSupport = false`
 
 ### Step 5: Start Grafana server
 
