@@ -5,13 +5,13 @@ Below versions of OCaml are available in respective distributions at the time of
 *    RHEL (7.8, 7.9) has `4.05.0`
 *    RHEL (8.1, 8.2, 8.3) has `4.07.0`
 *    SLES 12 SP5 has `4.03.0` 
-*    SLES (15 SP1, 15 SP2) has `4.05.0`
+*    SLES 15 SP2 has `4.05.0`
 *    Ubuntu 18.04 has `4.05.0`
 *    Ubuntu (20.04, 20.10) has `4.08.1`
 
-The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.11.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.12.0 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*    SLES (12 SP5, 15 SP1, 15 SP2)
+*    SLES (12 SP5, 15 SP2)
 *    Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_  
@@ -24,53 +24,64 @@ _**General Notes:**_
 
 #### 1. Ensure that GCC and GNU make are installed and up to date:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9)
   ```shell
-  sudo yum install -y gcc make git
+  sudo yum install -y gcc make git awk sed diff
   ```
-
-* SLES (12 SP5, 15 SP1, 15 SP2) 
+* RHEL (8.1, 8.2, 8.3)
   ```shell
-  sudo zypper install -y gcc make git awk
+  sudo yum install -y gcc make git gawk sed diffutils
+  ```
+* SLES (12 SP5, 15 SP2) 
+  ```shell
+  sudo zypper install -y gcc make git gawk sed diffutils
   ```
 
 * Ubuntu (18.04, 20.04, 20.10)
   ```shell
   sudo apt-get update
-  sudo apt-get -y install gcc make git
+  sudo apt-get -y install gcc make git gawk sed diffutils
   ```
 
 #### 2. Download the OCaml source and navigate into the top-level directory:
   ```shell
+  cd /<source_root>/
   git clone git://github.com/ocaml/ocaml.git
   cd ocaml
-  git checkout 4.11.1
+  git checkout 4.12.0
   ```
 
 ## Build and Install
 
 #### 1. Configure the build by issuing this command:
   ```shell
-  ./configure
+  ./configure --enable-ocamltest
   ```
 
-#### 2. Build the OCaml bytecode compiler:
+#### 2. Build the bytecode, native-code and fast versions of OCaml compilers:
   ```shell
-  make world
+  make
   ```
 
-#### 3. Build the native-code compiler, then use it to compile fast versions of the OCaml compilers:
+#### 3. Run the test suits (Optional):
   ```shell
-  make opt
-  make opt.opt
+  make tests
   ```
 
 #### 4. Install the OCaml system:
   ```shell
-  umask 022
   sudo make install
+  ```
+#### 5. Validate installation (Optional):
+  ```shell
+  ocaml --version
+  ```
+  The output should be:
+  ```shell
+  The OCaml toplevel, version 4.12.0
   ```
   
 # References  
   http://ocaml.org  
   http://caml.inria.fr/ocaml/release.en.html
+  https://ocaml.org/releases/4.12/notes/INSTALL.adoc
