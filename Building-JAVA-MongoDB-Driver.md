@@ -17,7 +17,7 @@ MongoDB Java Driver Jars are available and can be downloaded from [here](https:/
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3) , SLES (12 SP5, 15 SP2) and Ubuntu (18.04, 20.04, 20.10)
 
     * Please download and install the AdoptOpenJDK 11 (with HotSpot or OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
-  
+
 
     ```bash
      export JAVA_HOME=/<Path to AdoptOpenJDK>/
@@ -44,15 +44,15 @@ mongo --host localhost --port 27017
 ```
 
 ```shell
-MongoDB shell version v4.2.8
+MongoDB shell version v4.2.2
 connecting to: mongodb://localhost:27017/?compressors=disabled&gssapiServiceName=mongodb
-Implicit session: session { "id" : UUID("69249ec9-21de-4257-9129-c96f2bfbdab0") }
-MongoDB server version: 4.2.8
+Implicit session: session { "id" : UUID("cf23906d-ee9f-4bdf-8023-e99f1e059002") }
+MongoDB server version: 4.2.2
 ...
-MongoDB Enterprise >
+>
 ```
 
-### 2.2) The test code
+### 2.2) Create test program
 
 Create a file named `test.java` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them.  
 **Note:** If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
@@ -82,7 +82,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.2.0"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.2.1"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -119,13 +119,13 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:2, serverValue:4}] to localhost:27017
-{"_id": {"$oid": "5eebd1083dcb2c53676546bb"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.2.0"}}
-{"_id": {"$oid": "5eebd1083dcb2c53676546bc"}, "line": 0}
-{"_id": {"$oid": "5eebd1083dcb2c53676546bd"}, "line": 1}
-{"_id": {"$oid": "5eebd1083dcb2c53676546be"}, "line": 2}
+{"_id": {"$oid": "6038169345b71e79c36c1166"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.2.1"}}
+{"_id": {"$oid": "6038169345b71e79c36c1167"}, "line": 0}
+{"_id": {"$oid": "6038169345b71e79c36c1168"}, "line": 1}
+{"_id": {"$oid": "6038169345b71e79c36c1169"}, "line": 2}
 ```
 
-**Note:** If you are getting SLF4J warning, add SLF4J to your classpath to see missing logs. 
+**Note:** If you are getting SLF4J warning, add [SLF4J](http://www.slf4j.org/download.html) to your classpath to see missing logs.
 ```bash
 #Set classpath
 export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:<Path to slf4j-api jar>:<Path to slf4j-simple jar>
@@ -133,6 +133,5 @@ export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core 
 
 ## References:
 
-[Java MongoDB Driver Document](https://docs.mongodb.com/ecosystem/drivers/java/)  
+[Java MongoDB Driver Documentation](https://docs.mongodb.com/ecosystem/drivers/java/)
 [Java MongoDB Driver GitHub](https://github.com/mongodb/mongo-java-driver)
-
