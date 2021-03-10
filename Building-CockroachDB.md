@@ -1,9 +1,9 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build CockroachDB version 20.1.7 on Linux on IBM Z for the following distributions:
-*   Ubuntu (18.04, 20.04)
-*   SLES (12 SP5, 15 SP1, 15 SP2)
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+The instructions provided below specify the steps to build CockroachDB version 20.2.5 on Linux on IBM Z for the following distributions:
+*   Ubuntu (18.04, 20.04, 20.10)
+*   SLES (12 SP5, 15 SP2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build script. Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.2.5/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -31,7 +31,7 @@ _**General Notes:**_
    export SOURCE_ROOT=/<source_root>/
    ```
 
-   * Ubuntu (18.04, 20.04)
+   * Ubuntu (18.04, 20.04, 20.10)
    ```shell
    sudo apt-get update && sudo apt-get -y install g++ autoconf automake cmake wget libncurses5-dev bison xz-utils patch git curl
    ```
@@ -45,7 +45,7 @@ _**General Notes:**_
    sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-7 100
    ```
 
-   * SLES (15 SP1, 15 SP2)
+   * SLES (15 SP2)
    ```
    sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz gcc-c++ git python curl
    ```
@@ -55,18 +55,19 @@ _**General Notes:**_
    sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
-   * RHEL (7.6, 7.7, 7.8)
+   * RHEL (7.8, 7.9)
    ```bash
+   sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
    sudo yum install -y git autoconf automake wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel gcc-c++ curl diffutils
    ```
 
-   * RHEL (8.1, 8.2)
+   * RHEL (8.1, 8.2, 8.3)
    ```bash
    sudo yum install -y gcc-c++ autoconf cmake git wget make ncurses-devel curl xz diffutils bison
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
-#### 1.3) Build and install CMake (Only for RHEL 7.x)
+#### 1.3) Build and install CMake (Only for RHEL 7.x and SLES 12 SP5)
 
    ```bash
    cd $SOURCE_ROOT
@@ -79,34 +80,23 @@ _**General Notes:**_
    cmake --version
    ```
 
-#### 1.4) Build and install GCC (Only for RHEL 7.x)
+#### 1.4) Enable Software Collections: (Only for RHEL 7.x)
 
-   ```bash
-   cd $SOURCE_ROOT
-   wget https://ftpmirror.gnu.org/gcc/gcc-7.5.0/gcc-7.5.0.tar.xz
-   tar -xf gcc-7.5.0.tar.xz
-   cd gcc-7.5.0
-   ./contrib/download_prerequisites
-   mkdir objdir
-   cd objdir/
-   ../configure --prefix=/opt/gcc --enable-languages=c,c++ --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu --enable-threads=posix --with-system-zlib --disable-multilib
-   make
-   sudo make install
-   sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-   sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
-   sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
-   export PATH=/opt/gcc/bin:"$PATH"
-   export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
-   sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
-   gcc -v
+   requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections
+   here: https://www.softwarecollections.org/en/.
+   
+   Following command will enable GCC 7. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
+   
+   ```
+   scl enable devtoolset-7 bash
    ```
 
-#### 1.5) Install Go 1.13.11
+#### 1.5) Install Go 1.13.15
 
    ```bash
    cd $SOURCE_ROOT
-   wget https://storage.googleapis.com/golang/go1.13.11.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.13.11.linux-s390x.tar.gz
+   wget https://storage.googleapis.com/golang/go1.13.15.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.13.15.linux-s390x.tar.gz
    export PATH=/usr/local/go/bin:$PATH
    ```
 
@@ -147,43 +137,28 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v20.1.7
+   git checkout v20.2.5
    git submodule update --init --recursive # Fetch the submodules
    ```
 
-*  Apply patches to code using below command:
+*  Apply patches to code using below commands:
 
    ```bash
    cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/cockroach.diff | git apply
+	curl -sSL https://github.com/cockroachdb/cockroach/commit/0de1fd4d19b9cf39ea2c4cce668714c8ec9394b4.patch | git apply -
+	curl -sSL https://github.com/ianlancetaylor/cgosymbolizer/commit/d43e30eacb43da92f28d523438f977af0a7b6072.patch | git apply --directory=vendor/github.com/ianlancetaylor/cgosymbolizer -
+	curl -sSL https://github.com/apache/arrow/commit/aca707086160afd92da62aa2f9537a284528e48a.patch | git apply --directory=vendor/github.com/apache/arrow --exclude '**/array/bufferbuilder_numeric_test.go' -
+	curl -sSL https://github.com/cockroachdb/snappy/commit/060abe547466cfd7cec09e53846e9e205d019045.patch | git apply --directory=c-deps/snappy -
    ```
-
-*  Apply patches to `c-deps/snappy` using below command:
-
-   ```bash
-   cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/storage.diff | git apply
-   ```
-
-*  Apply patches to vendor files using below command:
-
-   ```bash
-   cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach/vendor
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/vendor.diff | git apply
-   ```
-
-*  Apply patch to rocksdb files using below command (only for RHEL 7.x):
-
-  ```bash
-  cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach/
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.1.7/patch/rocksdb.diff | git apply
-  ```
 
 *  Build and install
    ```bash
    cd $(go env GOPATH)/src/github.com/cockroachdb/cockroach
    make build
    sudo env GOPATH=$GOPATH PATH=$PATH make install
+   sudo mkdir -p /usr/local/lib/cockroach
+   sudo cp lib/libgeos.so /usr/local/lib/cockroach/
+   sudo cp lib/libgeos_c.so /usr/local/lib/cockroach/
    ```
 
 ### Step 2: Testing (Optional)
@@ -192,12 +167,48 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb/cockroach
    make test
    ```
+   There are currently known test failures on s390x.
+
+   Many tests check for exact floating point values however due to optimizations on the s390x platform that cause small differences, tests in these packages will fail.
+
+   * github.com/cockroachdb/cockroach/pkg/ccl/logictestccl
+   * github.com/cockroachdb/cockroach/pkg/geo
+   * github.com/cockroachdb/cockroach/pkg/geo/geogfn
+   * github.com/cockroachdb/cockroach/pkg/geo/geoindex
+   * github.com/cockroachdb/cockroach/pkg/geo/geomfn
+   * github.com/cockroachdb/cockroach/pkg/sql/logictest
+   * github.com/cockroachdb/cockroach/pkg/sql/opt/exec/execbuilder
+   * github.com/cockroachdb/cockroach/pkg/sql/opt/memo
+   * github.com/cockroachdb/cockroach/pkg/sql/sem/tree
+   * github.com/cockroachdb/cockroach/pkg/sql/sem/tree/eval_test
+   * github.com/cockroachdb/cockroach/pkg/geo/geogfn
+   * github.com/cockroachdb/cockroach/pkg/geo/geographiclib
+
+   Tests in these packages fail because CPU information is reported in a platform dependent format. Ref. https://groups.google.com/g/cockroach-db/c/NNVvOUrMBik
+
+   * github.com/cockroachdb/cockroach/pkg/server
+   * github.com/cockroachdb/cockroach/pkg/server/diagnostics
+
+   Tests in these packages fail because of platform dependent filenames in the stack traces.
+
+   * github.com/cockroachdb/cockroach/pkg/sql
+   * github.com/cockroachdb/cockroach/pkg/util/log
+
+   Tests in this package fail due to platform dependent hash function values.
+
+   * github.com/cockroachdb/cockroach/pkg/sql/colexec
+
+   These specific tests in the `github.com/cockroachdb/cockroach/pkg/sql/logictest` package fail because the binary encoding of the sql plan is platform dependent but the plan is correct and is decoded correctly.
+
+   * github.com/cockroachdb/cockroach/pkg/sql/logictest
+       * TestLogic/5node/dist_vectorize
+       * TestLogic/5node/explain_analyze_plans
+       * TestLogic/5node-disk/dist_vectorize
+       * TestLogic/5node-spec-planning/explain_analyze_plans
 
    _**Note:**_
 
-   _1.`TestReportUsage` under `github.com/cockroachdb/cockroach/pkg/server` test can be ignored according to a discussion thread [here](https://groups.google.com/g/cockroach-db/c/NNVvOUrMBik)._
-
-   _2. Some test cases might experience time out problem. They should pass after increasing the timeout and run the test again. To run individual test with an increased time out. For example, `github.com/cockroachdb/cockroach/pkg/sql/logictest ` could fail due to timeout, we do the following:_
+   _1. Some test cases might experience time out problem. They should pass after increasing the timeout and run the test again. To run individual test with an increased time out. For example, `github.com/cockroachdb/cockroach/pkg/sql/logictest ` could fail due to timeout, we do the following:_
 
    ```
    cd $(go env GOPATH)/src/github.com/cockroachdb/cockroach/pkg/sql/logictest
@@ -213,14 +224,14 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:    v20.1.7-dirty
-Build Time:   2020/10/15 17:42:55
-Distribution: CCL
-Platform:     linux s390x (s390x-linux-gnu)
-Go Version:   go1.13.11
-C Compiler:   gcc 7.5.0
-Build SHA-1:  406792b58d32dc053008cc129b409252798f509c
-Build Type:   development
+Build Tag:        v20.2.5-dirty
+Build Time:       2021/02/22 23:39:50
+Distribution:     CCL
+Platform:         linux s390x (s390x-linux-gnu)
+Go Version:       go1.13.15
+C Compiler:       gcc 10.2.0
+Build Commit ID:  162c5ac4968cf31c0ed54cd29aa8aeccd66247bb
+Build Type:       development
 ```
 
 Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-cluster.html) link to start a local cluster and CockroachDB SQL.
