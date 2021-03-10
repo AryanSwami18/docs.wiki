@@ -1,11 +1,11 @@
 # Building Docker Compose
 Below versions of [Docker Compose](https://docs.docker.com/compose/) are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 18.04  have `1.17.1`
+*    Ubuntu 18.04  has `1.17.1`
 *    Ubuntu (20.04, 20.10)  have `1.25.0`
-*    SLES 12 SP5   have `1.2.0`
+*    SLES 12 SP5   has `1.2.0`
 
-The instructions provided below specify the steps to build Docker Compose version 1.28.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Docker Compose version 1.28.5 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP2)
 *   Ubuntu (18.04, 20.04, 20.10)
@@ -50,9 +50,9 @@ _**General Notes:**_
 #### 1.2) Install docker-compose
 ```bash
     sudo pip3 install cryptography==3.3.2
-    sudo pip3 install docker-compose==1.28.4
+    sudo pip3 install docker-compose==1.28.5
 ```
-_**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
+_**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL 7.x or SLES 12 SP5, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
 #### 1.3) To verify the Docker Compose installation
 ```bash
