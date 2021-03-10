@@ -34,9 +34,9 @@ _**General Notes:**_
 ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v14.15.4/node-v14.15.4-linux-s390x.tar.xz
-  tar xf node-v14.15.4-linux-s390x.tar.xz
-  mv node-v14.15.4-linux-s390x nodejs
+  wget https://nodejs.org/dist/v14.16.0/node-v14.16.0-linux-s390x.tar.xz
+  tar xf node-v14.16.0-linux-s390x.tar.xz
+  mv node-v14.16.0-linux-s390x nodejs
   export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
 ```
 
