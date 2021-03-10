@@ -1,9 +1,9 @@
 # Building Scope
 
 The instructions provided below specify the steps to build [Scope](https://github.com/weaveworks/scope) version 1.13.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*    SLES (12 SP4, 12 SP5, 15 SP1)
-*    Ubuntu (16.04, 18.04, 20.04)
+*    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*    SLES (12 SP5, 15 SP2)
+*    Ubuntu (18.04, 20.04, 20.10)
 
 
 _**General Notes:**_ 	 
@@ -14,42 +14,41 @@ _**General Notes:**_
 * _Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix._
 
 ## Step 1: Install dependencies  
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
     ```shell
     sudo yum install -y tar gcc git wget make patch.s390x
     ```
       
-* SLES (12 SP4, 12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP2)
     ```shell
-    sudo zypper install -y docker tar gcc git wget make patch awk
+    sudo zypper install -y tar gcc git wget make patch awk
     ```
   
-* Ubuntu (16.04, 18.04, 20.04)
+* Ubuntu (18.04, 20.04, 20.10)
     ```shell
     sudo apt-get update
     sudo apt-get install -y tar gcc git wget make patch
     ```
       
-* Docker packages are provided for SLES, Ubuntu and RHEL (7.5 or higher) in their respective repositories. Instructions for installing Docker on RHEL(7.3) can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html). You may use the same instructions for RHEL (7.6, 7.7, 7.8, 8.1, 8.2) as the binaries are expected to be compatible. More information about Docker CE can be found [here](https://docs.docker.com/install/).  
+* Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/get-docker/)..  
 
 ## Step 2: Install Go
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
     ```shell
     sudo yum install golang
     ```
     
-* SLES (15 SP1)
+* SLES 15 SP2
     ```shell
-    sudo zypper install go1.14
-    export PATH=/usr/lib64/go/1.14/bin:$PATH
+    sudo zypper install go1.15
     ```
     
-* Ubuntu (20.04)
+* Ubuntu (20.04. 20.10)
     ```shell
     sudo apt-get install golang
     ```
     
-* RHEL (7.6, 7.7, 7.8), SLES (12 SP4, 12 SP5), Ubuntu (16.04, 18.04)
+* RHEL (7.8, 7.9), SLES 12 SP5 and Ubuntu 18.04
 
     Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
     
@@ -82,18 +81,30 @@ _**Note :**_ _Use tab space for allignment_
 
 *  Create patch `backend_Dockerfile.diff` with following content:
 ```diff
+diff --git a/backend/Dockerfile b/backend/Dockerfile
+index dd5cf663..4a49cd83 100644
+--- a/backend/Dockerfile
++++ b/backend/Dockerfile
 @@ -1,4 +1,4 @@
 -FROM golang:1.13.9
 +FROM s390x/golang:1.13.9-stretch
  ENV SCOPE_SKIP_UI_ASSETS true
  RUN set -eux; \
     export arch_val="$(dpkg --print-architecture)"; \
-@@ -34,6 +34,12 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
+@@ -21,7 +21,6 @@ RUN go clean -i net && \
+                github.com/fzipp/gocyclo \
+                golang.org/x/lint/golint \
+                github.com/kisielk/errcheck \
+-               github.com/fatih/hclfmt \
+                github.com/mjibson/esc \
+                github.com/client9/misspell/cmd/misspell && \
+        chmod a+wr --recursive /usr/local/go && \
+@@ -34,6 +33,12 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
       curl -fsSL -o shfmt https://github.com/mvdan/sh/releases/download/v1.3.0/shfmt_v1.3.0_linux_amd64 && \
       chmod +x shfmt && \
       mv shfmt /usr/bin; \
 +   elif [ "$arch_val" = "s390x" ]; then \
-+       git clone https://github.com/mvdan/sh.git $GOPATH/src/github.com/mvdan/sh && \
++        git clone https://github.com/mvdan/sh.git $GOPATH/src/github.com/mvdan/sh && \
 +        cd $GOPATH/src/github.com/mvdan/sh && \
 +        git checkout v1.3.0 && \
 +        go get -d -t ./... && \
@@ -101,7 +112,7 @@ _**Note :**_ _Use tab space for allignment_
     fi;
 
  RUN pip install yapf==0.16.2 flake8==3.3.0 requests==2.19.1
-@@ -47,6 +53,8 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
+@@ -47,6 +52,8 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
          curl -fsSLO https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKERVERSION}.tgz; \
      elif [ "$arch_val" = "ppc64el" ]; then \
          curl -fsSLO https://download.docker.com/linux/static/stable/ppc64le/docker-${DOCKERVERSION}.tgz; \
@@ -147,6 +158,27 @@ Apply patch using command mention below:
 ```shell
 patch --ignore-whitespace probe/endpoint/dns_snooper_others.go < dns_snooper_others.go.diff
 ```
+
+*  Create patch `hcl_patch.diff` with following content:
+```diff
+diff --git a/tools/build/golang/Dockerfile b/tools/build/golang/Dockerfile
+index df97b2c8..ded8ad33 100644
+--- a/tools/build/golang/Dockerfile
++++ b/tools/build/golang/Dockerfile
+@@ -25,7 +25,6 @@ RUN go clean -i net && \
+ RUN go get -tags netgo \
+                github.com/FiloSottile/gvt \
+                github.com/client9/misspell/cmd/misspell \
+-               github.com/fatih/hclfmt \
+                github.com/fzipp/gocyclo \
+                github.com/gogo/protobuf/gogoproto \
+                github.com/gogo/protobuf/protoc-gen-gogoslick \
+```
+Apply patch using command mention below:
+```shell
+patch --ignore-whitespace tools/build/golang/Dockerfile < hcl_patch.diff
+```
+
 * Build
 ```shell
 cd $GOPATH/src/github.com/weaveworks/scope
