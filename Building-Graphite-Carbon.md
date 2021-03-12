@@ -51,6 +51,7 @@ _**General Notes:**_
 
 ```
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
+sudo pip3 install --upgrade pip  # Only for RHEL 8.x and Ubuntu 18.04
 sudo pip3 install -U setuptools
 sudo pip3 install wheel # Only for RHEL and SLES 
 sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.7
