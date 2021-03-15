@@ -7,7 +7,7 @@ Below version of [InfluxDB](https://www.influxdata.com/products/influxdb/) is av
 *   SLES 15 SP2 has `1.7.8`
 
 
-The DRAFT instructions provided below specify the steps to build InfluxDB version 2.0.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build InfluxDB version 2.0.4 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP2)
 *   Ubuntu (18.04, 20.04, 20.10)
