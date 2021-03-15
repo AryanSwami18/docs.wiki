@@ -2,7 +2,8 @@
 
 Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
 
-*  RHEL (8.1, 8.2, 8.3) have `2.9.17`
+*  RHEL (7.8, 7.9) have `2.9.11`
+*  RHEL (8.1, 8.2, 8.3) have `2.9.18`
 * 	SLES 12 SP5 has `2.8.1-12.1`
 *	Ubuntu 18.04 has `2.5.1`
 *	Ubuntu 20.04 has `2.9.6`
