@@ -3,8 +3,7 @@
 Below versions of Go are available in respective distributions at the time of creation of these build instructions:   
 * RHEL (7.6, 7.7, 7.8, 7.9) have `1.9.4`
 * RHEL (8.1, 8.2, 8.3) have `1.14.12`
-* SLES 12 SP5 has `1.9.7`
-* SLES (15 SP1, 15 SP2) have `1.15.7`
+* SLES (15 SP1, 15 SP2) have `1.16`
 * Ubuntu 18.04 has `1.10.4`
 * Ubuntu 20.04 has `1.14.3`
 * Ubuntu 20.10 has `1.15.2`
@@ -25,7 +24,7 @@ If you want to build Go using manual steps, go to STEP 2.
 Use the following commands to build Go using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Go). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.15.8/build_go.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.16.2/build_go.sh
 
 # Build Go
 bash build_go.sh
