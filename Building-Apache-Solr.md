@@ -5,7 +5,7 @@
 
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
-Apache Solr binaries are available and can be downloaded from [here](https://lucene.apache.org/solr/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
+Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 ## Step 1: Install Dependencies
 ```bash
@@ -88,4 +88,4 @@ Access the Solr Admin Console at: `http://HOST_IP:8983/solr/`
 
 ### References:
 
-[Apache Solr Homepage](http://lucene.apache.org/solr) - Details of Apache Solr can be found here.
+[Apache Solr Homepage](https://solr.apache.org/) - Details of Apache Solr can be found here.
