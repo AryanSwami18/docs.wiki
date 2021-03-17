@@ -6,7 +6,7 @@ The instructions provided below specify the steps to build [Marathon](https://me
 *	Ubuntu (18.04, 20.04)
 
 
-_**General Notes:**_   
+_**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
@@ -30,11 +30,11 @@ If you want to build Marathon using manual steps, go to STEP 3.
 
 Use the following commands to build Marathon using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Marathon). Please make sure you have wget installed.
 
-```  
+```
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Marathon/1.8.222/build_marathon.sh
 
 # Build marathon
-bash build_marathon.sh   [Provide -o option for executing build using OpenJDK]   
+bash build_marathon.sh   [Provide -o option for executing build using OpenJDK]
 ```
 
 If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 3 to follow manual build steps.
@@ -45,9 +45,9 @@ Marathon can be built from source or can be installed using pre-built package
 
 ```bash
   export SOURCE_ROOT=/<source_root>/
-  ```  
+  ```
 
-#### 3.1) Build from source  
+#### 3.1) Build from source
 
 * Install dependencies
 
@@ -55,16 +55,16 @@ Marathon can be built from source or can be installed using pre-built package
 
 		* With IBM-SDK
 		```bash
-		sudo yum install git tar wget java-1.8.0-ibm-devel patch which 
+		sudo yum install git tar wget java-1.8.0-ibm-devel patch which
 		```
-	
+
 		* With OpenJDK
 		```bash
 		sudo yum install git tar wget java-1.8.0-openjdk-devel patch which
 		```
 
 	* RHEL (8.1, 8.2)
-	
+
 		* With OpenJDK
 		```bash
 		sudo yum install git tar wget java-1.8.0-openjdk-devel patch which
@@ -74,7 +74,7 @@ Marathon can be built from source or can be installed using pre-built package
 
 		* With IBM-SDK
 		```bash
-		sudo zypper install git wget tar java-1_8_0-ibm-devel patch which 
+		sudo zypper install git wget tar java-1_8_0-ibm-devel patch which
 		```
 
 		* With OpenJDK
@@ -87,7 +87,7 @@ Marathon can be built from source or can be installed using pre-built package
 		* With IBM-SDK
 		```bash
 		sudo apt-get install git tar wget patch
-		```  
+		```
 		To install IBM Java 8, download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per given in the link.
 
 		* With OpenJDK
@@ -102,11 +102,11 @@ export JAVA_TOOL_OPTIONS='-Xmx2048M'
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-* Install sbt 
+* Install sbt
 ```bash
 cd $SOURCE_ROOT
-wget https://github.com/sbt/sbt/releases/download/v1.1.1/sbt-1.1.1.tgz
-tar -zxvf sbt-1.1.1.tgz
+wget https://github.com/sbt/sbt/releases/download/v1.2.7/sbt-1.2.7.tgz
+tar -zxvf sbt-1.2.7.tgz
 export PATH=$PWD/sbt/bin:$PATH
 ```
 
@@ -116,11 +116,9 @@ cd $SOURCE_ROOT
 git clone https://github.com/mesosphere/marathon.git
 cd marathon
 git checkout v1.8.222
-sed -i -e 's/1.1.0/1.1.1/g' project/build.properties		# Due to https://github.com/sbt/sbt/issues/3894
-sed -i -e 's/2.12.4/2.12.6/g' build.sbt				# Only for OpenJDK
 sbt stage
 ```
-Launcher script and libs will be available at `$SOURCE_ROOT/marathon/target/universal/stage`.  
+Launcher script and libs will be available at `$SOURCE_ROOT/marathon/target/universal/stage`.
 _**NOTE:** If build fails with error `Cannot allocate memory` or `Failed to allocate default memory space` set the below sbt parameter and build again._
    ```bash
    export SBT_OPTS="-Xmx2g"
@@ -131,7 +129,7 @@ _**NOTE:** If build fails with error `Cannot allocate memory` or `Failed to allo
 ```bash
 sbt universal:packageZipTarball
 ```
-The packaged Marathon tarball will be available at `$SOURCE_ROOT/marathon/target/universal/marathon-1.8.222.tgz`.  
+The packaged Marathon tarball will be available at `$SOURCE_ROOT/marathon/target/universal/marathon-1.8.222.tgz`.
 
 
 #### 3.2) Install from [pre-built](https://downloads.mesosphere.io/marathon/builds/1.8.222-86475ddac/marathon-1.8.222-86475ddac.tgz) package
@@ -139,12 +137,12 @@ The packaged Marathon tarball will be available at `$SOURCE_ROOT/marathon/target
 * Install dependencies.
 	* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
 	```bash
-	sudo yum install tar wget 
+	sudo yum install tar wget
 	```
 
 	* SLES (12 SP5. 15 SP1)
 	```bash
-	sudo zypper install wget tar 
+	sudo zypper install wget tar
 	```
 
 	* Ubuntu (18.04, 20.04)
@@ -159,9 +157,9 @@ wget https://downloads.mesosphere.io/marathon/builds/1.8.222-86475ddac/marathon-
 mkdir marathon/
 tar xzf marathon-1.8.222-86475ddac.tgz -C marathon/ --strip-components=1
 rm marathon-1.8.222-86475ddac.tgz
-```  
-  
-## Step 4: Start Marathon  
+```
+
+## Step 4: Start Marathon
 
 #### 4.1) Start the Zookeeper service
 ```bash
@@ -174,19 +172,19 @@ sudo env PATH=$PATH ./bin/zkServer.sh start
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
 mesos-local --ip=<ip_address>
-```  
+```
 
 #### 4.3) Start Marathon master
 
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib:/usr/lib
 cd $SOURCE_ROOT/marathon
-```  
+```
 
 * If you built and installed using the script or manually:
 ```bash
 sbt 'run --master <ip_address>:5050 --zk zk://<ip_address>:2181/marathon'
-```  
+```
 
 * If you installed using the pre-built package:
 ```bash
