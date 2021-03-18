@@ -5,11 +5,12 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 18.04 has `3.4.4`
 * Ubuntu 20.04 has `3.6.3`
 * Ubuntu 20.10 has `4.0.2`
-* SLES 12 SP5 has `3.2.5`
-* RHEL 8.1,RHEL 8.2,RHEL 8.3 has `4.0.3`
+* SLES 12 SP5, has `3.2.5`
+* SLES 15 SP2, has `3.5.0`
+* RHEL 8.1,RHEL 8.2,RHEL 8.3 has `4.0.4`
 
 The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.4 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*	RHEL (7.8, 7.9)
 *	SLES (12 SP5, 15 SP2)
 *	Ubuntu (18.04, 20.04, 20.10)
 
@@ -39,7 +40,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 #### 2.1) Install dependencies
 
 
-  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)  
+  * RHEL (7.8, 7.9)  
 
     * With OpenJDK:
 
@@ -123,7 +124,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 
 #### 3.1) Execute test cases
 
-  * For RHEL (7.8, 7.9, 8.1, 8.2. 8.3)
+  * For RHEL (7.8, 7.9)
 
     ```
     cd $SOURCE_ROOT/build
