@@ -11,9 +11,9 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build Hbase using script
+## Step 1: Build HBase using script
 
-If you want to build Hbase using manual steps, go to Step 2.
+If you want to build HBase using manual steps, go to Step 2.
 
 Use the following commands to build Hbase using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HBase ). Please make sure you have wget installed.
 
