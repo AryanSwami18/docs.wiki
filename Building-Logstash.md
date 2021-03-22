@@ -35,7 +35,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
   ```bash
-  sudo yum install -y ant gcc java-1.8.0-openjdk make tar wget
+  sudo yum install -y ant gcc java-1.8.0-openjdk-devel make tar wget
   ```
 
 * SLES 12 SP5
