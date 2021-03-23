@@ -101,7 +101,14 @@ sudo zypper install -y unzip xz libuuid-devel curl wget git make gcc9 gcc9-c++ p
 
 #### 3.2) Download(or Install) required binaries(packages)
 
-* GO (Only for SLES 12 SP5): Follow the [instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install GO
+* Go 1.15.10 (Only for SLES 12 SP5):
+```
+cd $SOURCE_ROOT
+wget https://golang.org/dl/go1.15.10.linux-s390x.tar.gz
+sudo tar -C /usr/local -xvzf go1.15.10.linux-s390x.tar.gz
+export PATH=/usr/local/go/bin:$PATH
+sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+```
 
 * Install Python 3.8.x (Only for RHEL 7.x and SLES)
 
