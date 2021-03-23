@@ -6,7 +6,7 @@ Below versions of cAdvisor are available in respective distributions at the time
 
 The instructions provided below specify the steps to build cAdvisor version 0.37.0 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_   
@@ -35,26 +35,27 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 	
   * RHEL (7.8, 7.9) 
     ```sh
-    sudo yum install -y curl git gcc patch
+    sudo yum install -y wget curl git gcc patch make
     ```
     
   * RHEL (8.1, 8.2, 8.3) 
     ```sh
-    sudo yum install -y curl git patch
+    sudo yum install -y curl git patch make
     ```
 
-  * SLES (12 SP5, 15 SP1, 15 SP2)
+  * SLES (12 SP5, 15 SP2)
     ```sh
-    sudo zypper install -y curl git wget tar gcc patch
+    sudo zypper install -y curl git wget tar gcc patch make
     ```
     
   * Ubuntu (18.04, 20.04, 20.10)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y curl git patch
+    sudo apt-get install -y wget curl git patch make
     
     ```
-  * Install Go v1.15.x 
+
+  * Install Go v1.16.x 
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 ### Step 3: Export GO path
