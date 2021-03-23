@@ -72,11 +72,9 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
   ```
 
-* Install Latest GO version 
+* Install Latest GO version
+   - Instructions for building GO can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
-  - Instructions for building GO can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
-
-  
 * Install Nodejs  
 
   ```bash
@@ -94,9 +92,8 @@ export SOURCE_ROOT=/<source_root>/
 export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
-git clone https://github.com/grafana/grafana.git
+git clone -b v7.4.1 https://github.com/grafana/grafana.git
 cd grafana
-git checkout v7.4.1
 make deps-go
 make build-go
 ```
