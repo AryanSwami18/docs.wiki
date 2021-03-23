@@ -82,7 +82,7 @@ export SOURCE_ROOT=/<source_root>/
   * With OpenJDK 11
 
     ```bash
-    sudo zypper install -y java-11-openjdk-devel
+    sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
 
 * Ubuntu (18.04, 20.04, 20.10)
