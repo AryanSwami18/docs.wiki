@@ -3,9 +3,9 @@
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `7.0.76`
-*    SLES 12 SP5 has `9.0.36-3.58.1`
-*    SLES 15 SP2 has `9.0.36-3.18.1`
-*    Ubuntu 18.04 has `9.0.16-3ubuntu0.18.04.1`
+*    SLES 12 SP5 has `9.0.36`
+*    SLES 15 SP2 has `9.0.36`
+*    Ubuntu 18.04 has `9.0.16`
 *    Ubuntu 20.04 has `9.0.31-1` 
 *    Ubuntu 20.10 has `9.0.37-3`
 
@@ -26,9 +26,9 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 	
     *   With AdoptOpenJDK11:
 
-        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10_openj9-0.21.0/OpenJDK11U-jdk_s390x_linux_openj9_11.0.8_10_openj9-0.21.0.tar.gz).
+        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
 
-        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.8_10.tar.gz).
+        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 *   SLES (12 SP5, 15 SP2)
 	
@@ -39,9 +39,9 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 
     *   With AdoptOpenJDK11:
 
-        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10_openj9-0.21.0/OpenJDK11U-jdk_s390x_linux_openj9_11.0.8_10_openj9-0.21.0.tar.gz).
+        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
 
-        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.8_10.tar.gz).
+        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
     
 *   Ubuntu (18.04, 20.04, 20.10)
 
@@ -53,9 +53,11 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
     
     *   With AdoptOpenJDK11:
 
-        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10_openj9-0.21.0/OpenJDK11U-jdk_s390x_linux_openj9_11.0.8_10_openj9-0.21.0.tar.gz).
+        * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
 
-        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.8_10.tar.gz).
+        * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+	
+_**Note:** At the time of creation of these build instructions, Apache Tomcat was verified with AdoptOpenJDK 11 version (build 11.0.10+9)._
 
 
 #### 2. Set environment variables
