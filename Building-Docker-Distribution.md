@@ -34,12 +34,18 @@ _**General Notes:**_
 *	Ubuntu 18.04
 
        ```bash
-       sudo apt-get install -y git make
+       sudo apt-get install -y git make gcc
        ```   
 	   
-*   Install Go
+*   Install Go 1.15.10:
+       ```bash
+       cd $SOURCE_ROOT
+       wget https://golang.org/dl/go1.15.10.linux-s390x.tar.gz
+       sudo tar -C /usr/local -xvzf go1.15.10.linux-s390x.tar.gz
+       export PATH=/usr/local/go/bin:$PATH
+       sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc   # For RHEL and SLES only
+       ```
 
-    Follow the [Go build instructions](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) to install Golang.
 #### 1.2) Get the source (checkout v2.7.1 release)
 *	Create a distribution directory and clone the source code there.
        ```bash
