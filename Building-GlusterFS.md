@@ -1,15 +1,15 @@
 # Building GlusterFS
 
-Below versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
+Following versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.1, 8.2) - `6.0`
-* Ubuntu 18.04 - `3.13.2`
-* Ubuntu 20.04 - `7.2`
+* RHEL (8.1, 8.2, 8.3) has `6.0`
+* Ubuntu 18.04 has `3.13.2`
+* Ubuntu 20.04 has `7.2`
 
-The instructions provided below specify the steps to build GlusterFS 8.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build GlusterFS 9.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04)
 
 ## _**General Notes:**_
@@ -19,7 +19,7 @@ The instructions provided below specify the steps to build GlusterFS 8.0 on Linu
 * _For Openssl build on SLES 15.x, latest kernel version is needed._
 
 
-## Building and Installing GlusterFS
+## Build and Install GlusterFS
 
 ### Step 1: Build using script
 
@@ -28,7 +28,7 @@ If you want to build GlusterFS using manual steps, go to Step 2.
 Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/8.0/build_glusterfs.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/9.0/build_glusterfs.sh
 # Build GlusterFS
 bash build_glusterfs.sh   [Provide -h option to check usage]
 ```
@@ -41,15 +41,15 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL=https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS/8.0/patch
+  export PATCH_URL=https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS/9.0/patch
   ```
 
-* RHEL (7.8)
+* RHEL (7.8, 7.9)
 
   ```bash
-  yum install -y autoconf automake bison bzip2 flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel libibverbs-devel librdmacm-devel libtool libxml2-devel libuuid-devel lvm2 make pkgconfig python python3 readline-devel wget zlib-devel
+  yum install -y autoconf automake bison bzip2 curl flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel libibverbs-devel librdmacm-devel libtool libxml2-devel libuuid-devel lvm2 make pkgconfig python python3 readline-devel wget zlib-devel patch which
   ```
-  
+
   * Build urcu
 
     ```bash
@@ -61,7 +61,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     make
     make install
     ```
-  
+
   * Build openssl
 
     ```bash
@@ -76,14 +76,14 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     export PATH=/usr/local/bin:$PATH
     ```
 
-* RHEL (8.1, 8.2)
+* RHEL (8.1, 8.2, 8.3)
 
   ```bash
-  yum install -y autoconf automake bison bzip2 flex fuse-devel gcc-c++ git glib2-devel libacl-devel libaio-devel libibverbs-devel librdmacm-devel libtool libxml2-devel libuuid-devel lvm2 make openssl-devel pkgconfig python3 readline-devel wget zlib-devel wget tar gzip libtirpc-devel rpcgen userspace-rcu-devel diffutils
+  yum install -y autoconf automake bison bzip2 flex fuse-devel gcc-c++ git glib2-devel libacl-devel libaio-devel libibverbs-devel librdmacm-devel libtool libxml2-devel libuuid-devel lvm2 make openssl-devel pkgconfig python3 readline-devel wget zlib-devel tar gzip libtirpc-devel patch rpcgen userspace-rcu-devel which diffutils
   ```
 
-  * Build GCC 
-   
+  * Build GCC
+
     ```bash
     cd $SOURCE_ROOT
     wget https://ftpmirror.gnu.org/gcc/gcc-7.5.0/gcc-7.5.0.tar.xz
@@ -92,8 +92,8 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     ./contrib/download_prerequisites
     mkdir objdir
     cd objdir
-    ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \    
-           --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu --enable-threads=posix    
+    ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
+           --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu --enable-threads=posix
            --with-system-zlib --disable-multilib
     make -j 8
     make install
@@ -102,11 +102,11 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     ln -sf /opt/gcc/bin/g++ /usr/bin/c++
     export PATH=/opt/gcc/bin:"$PATH"
     ```
-  
+
 * SLES (12 SP5)
 
   ```bash
-  zypper install -y autoconf automake bison cmake flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel librdmacm1 libtool libuuid-devel libxml2-devel lvm2 make pkg-config python2 rdma-core-devel readline-devel zlib-devel which
+  zypper install -y autoconf automake bison cmake flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel librdmacm1 libtool libuuid-devel libxml2-devel lvm2 make pkg-config python2 rdma-core-devel readline-devel zlib-devel which patch gawk wget
   ```
 
   * Build urcu
@@ -135,10 +135,10 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     export PATH=/usr/local/bin:$PATH
     ```
 
-* SLES (15 SP1)
+* SLES (15 SP2)
 
   ```bash
-  zypper install -y autoconf automake bison cmake flex fuse-devel gcc git glib2-devel libacl-devel libaio-devel librdmacm1 libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 python3-xattr rdma-core-devel readline-devel zlib-devel which gawk
+  zypper install -y autoconf automake bison cmake flex fuse-devel gcc git-core glib2-devel libacl-devel libaio-devel librdmacm1 libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 python3-xattr rdma-core-devel readline-devel zlib-devel which gawk dmraid
   ```
 
   * Build openssl
@@ -159,11 +159,11 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
   ```bash
   apt-get update
-  apt-get install -y autoconf automake bison flex gcc git libacl1-dev libaio-dev libfuse-dev libglib2.0-dev libibverbs-dev librdmacm-dev libreadline-dev libtool liburcu-dev libxml2-dev lvm2 make openssl pkg-config python3 uuid-dev zlib1g-dev
+  apt-get install -y autoconf automake bison curl flex gcc git libacl1-dev libaio-dev libfuse-dev libglib2.0-dev libibverbs-dev librdmacm-dev libreadline-dev libtool liburcu-dev libxml2-dev lvm2 make openssl pkg-config python3 uuid-dev zlib1g-dev patch wget
   ```
 
-  * Build openssl  
-  
+  * Build openssl
+
     ```bash
     cd $SOURCE_ROOT
     wget https://www.openssl.org/source/old/1.1.1/openssl-1.1.1d.tar.gz
@@ -176,14 +176,14 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     export PATH=/usr/local/bin:$PATH
     ```
 
-* Ubuntu (20.04)
+* Ubuntu 20.04
   ```bash
   apt-get update
-  apt-get install -y autoconf automake bison flex gcc-c++ git libacl1-dev libaio-dev libfuse-dev libglib2.0-dev libibverbs-dev librdmacm-dev libreadline-dev libssl-dev libtool liburcu-dev libxml2-dev lvm2 make openssl pkg-config python3 uuid-dev zlib1g-dev
+  apt-get install -y autoconf automake bison curl flex gcc g++ git libacl1-dev libaio-dev libfuse-dev libglib2.0-dev libibverbs-dev librdmacm-dev libreadline-dev libssl-dev libtool liburcu-dev libxml2-dev lvm2 make openssl pkg-config python3 uuid-dev zlib1g-dev patch wget bash
   ```
 
-  * Build GCC 
-   
+  * Build GCC
+
     ```bash
     cd $SOURCE_ROOT
     wget https://ftpmirror.gnu.org/gcc/gcc-7.5.0/gcc-7.5.0.tar.xz
@@ -192,8 +192,8 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
     ./contrib/download_prerequisites
     mkdir objdir
     cd objdir
-    ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \    
-           --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu --enable-threads=posix    
+    ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
+           --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu --enable-threads=posix
            --with-system-zlib --disable-multilib
     make -j 8
     make install
@@ -213,30 +213,38 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone https://github.com/gluster/glusterfs
   cd glusterfs
-  git checkout v8.0
+  git checkout v9.0
   ./autogen.sh
   ./configure --enable-gnfs                                              # For RHEL, SLES 15.x and Ubuntu
   ./configure --enable-gnfs --disable-events                             # For SLES 12 SP5
   ```
 
 * Patch `xlators/performance/io-threads/src/io-threads.h`: (**For RHEL 8.x, SLES and Ubuntu only**)
-  
+
   _This patch fixes the `./tests/features/fuse-lru-limit.t`, `./tests/features/weighted-rebalance.t`, `./tests/basic/ec/ec-1468261.t` test case failures._
   ```bash
   cd $SOURCE_ROOT/glusterfs
-  wget -O - $PATCH_URL/io-threads.h.diff 
-  git apply io-threads.h.diff 
+  wget -O - $PATCH_URL/io-threads.h.diff
+  git apply io-threads.h.diff
   ```
 
 * Patch `xlators/features/bit-rot/src/stub/bit-rot-stub.c`:
-  
+
   _This patch fixes the `./tests/bitrot/bug-1207627-bitrot-scrub-status.t` test case failure._
   ```bash
   cd $SOURCE_ROOT/glusterfs
-  wget -O - $PATCH_URL/bit-rot-stub.c.diff 
-  git apply bit-rot-stub.c.diff 
+  wget -O - $PATCH_URL/bit-rot-stub.c.diff
+  git apply bit-rot-stub.c.diff
   ```
 
+* Patch `xlators/nfs/server/src/nfs.c`: (**For RHEL 8.x only**)
+
+  _This patch fixes the `./tests/bugs/glusterd/optimized-basic-testcases.t` test case failure and crash in libtirpc library._
+  ```bash
+  cd $SOURCE_ROOT/glusterfs
+  wget -O - $PATCH_URL/nfs.c.diff
+  git apply nfs.c.diff
+  ```
 * Build and install
 
   ```bash
@@ -249,25 +257,28 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 #### 4.1) Install the testing dependencies
 
-* RHEL (7.8)
-  
+* RHEL (7.8, 7.9)
+
   ```bash
-  yum install -y acl attr bc bind-utils boost-devel docbook-style-xsl expat-devel gcc-c++ gdb net-tools nfs-utils psmisc vim xfsprogs yajl popt-devel python3-pip python3-devel
+  yum install -y acl attr bc bind-utils boost-devel docbook-style-xsl expat-devel gcc-c++ gdb net-tools nfs-utils psmisc pyxattr vim xfsprogs yajl popt-devel python3-pip python3-devel
+  ln -s /usr/local/lib/libgfchangelog.so.0 /lib64/libgfchangelog.so   # For RHEL 7.9 only
+  ldconfig /usr/local/lib   # For RHEL 7.9 only
+  export LANG=en_US.UTF-8   # For RHEL 7.9 only
   ```
 
-* RHEL (8.1, 8.2)
-  
+* RHEL (8.1, 8.2, 8.3)
+
   ```bash
   yum install -y acl attr bc bind-utils boost-devel docbook-style-xsl expat-devel gcc-c++ gdb net-tools nfs-utils psmisc vim xfsprogs yajl redhat-rpm-config python3-devel python3-pyxattr python3-prettytable perl-Test-Harness popt-devel
   ```
-  
+
 * SLES 12 SP5
 
   ```bash
   zypper install -y acl attr bc bind-utils boost-devel gcc-c++ gdb libexpat-devel libxml2-tools net-tools nfs-utils psmisc vim xfsprogs python3-xattr popt-devel python3-pip
   ```
-  
-* SLES (15 SP1)
+
+* SLES (15 SP2)
 
   ```bash
   zypper install -y acl attr bc bind-utils gdb libxml2-tools net-tools-deprecated nfs-utils psmisc thin-provisioning-tools vim xfsprogs python3-xattr python3-PrettyTable libselinux-devel selinux-tools thin-provisioning-tools popt-devel python3-xattr
@@ -306,7 +317,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   ```
 
 * Build DBENCH (For RHEL and SLES only)
-  
+
   ```bash
   cd $SOURCE_ROOT
   git clone https://github.com/sahlberg/dbench
@@ -319,7 +330,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   ```
 
 * Build thin-provisioning-tools (For RHEL and SLES 12 SP5 only)
-  
+
   ```bash
   cd $SOURCE_ROOT
   git clone https://github.com/jthornber/thin-provisioning-tools
@@ -341,23 +352,25 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   ./configure
   make install
   ```
-  
+
 #### 4.2) Patch and run tests
 
 * The following patch fixes the test cases listed below that fail due to hardcoded hash values for little-endian systems:
   * `./tests/bugs/posix/bug-1619720.t`
   * `./tests/bugs/replicate/bug-1655854-support-dist-to-rep3-arb-conversion.t`
+  * `./tests/bugs/distribute/bug-1600379.t`
   * `./tests/bugs/glusterd/bug-1699339.t`
   * `./tests/bugs/distribute/bug-1786679.t`
   * `./tests/bugs/glusterfs/bug-902610.t`
   * `./tests/basic/changelog/changelog-rename.t`
   * `./tests/basic/distribute/dir-heal.t`
+  * `./tests/basic/distribute/spare_file_rebalance.t`
   * `./tests/basic/namespace.t`
 
   ```bash
   cd $SOURCE_ROOT/glusterfs
-  wget -O - $PATCH_URL/hash-tests.diff 
-  git apply hash-tests.diff 
+  wget -O - $PATCH_URL/hash-tests.diff
+  git apply hash-tests.diff
   ```
 
 * The following patch fixes test cases failing due to system configuration:
@@ -370,24 +383,24 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
   ```bash
   cd $SOURCE_ROOT/glusterfs
-  wget -O - $PATCH_URL/test-patch.diff 
-  git apply test-patch.diff 
+  wget -O - $PATCH_URL/test-patch.diff
+  git apply test-patch.diff
   ```
 
 * Patch `run-tests.sh` for SLES 12 SP5 only, see this [issue](https://github.com/gluster/glusterfs/issues/531).)
 
   ```bash
   cd $SOURCE_ROOT/glusterfs
-  wget -O - $PATCH_URL/run-tests.sh.diff 
-  git apply run-tests.sh.diff 
+  wget -O - $PATCH_URL/run-tests.sh.diff
+  git apply run-tests.sh.diff
   ```
 
 * Run the test cases
 
   ```bash
   cd $SOURCE_ROOT/glusterfs
-  export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH   #For SLES 15 SP1 Only
-  ldconfig                                                   #For SLES 15 SP1 Only
+  export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH   #For SLES 15 SP2 Only
+  ldconfig                                                   #For SLES 15 SP2 Only
   ./run-tests.sh
   ```
 
@@ -416,7 +429,7 @@ _**Note:**_
 * _The following test cases fail if the file system is of type `ext4`. See [issue](https://github.com/gluster/project-infrastructure/issues/20#issuecomment-598162061)_
   * `./tests/bugs/posix/bug-990028.t`
 
-* The test case `./tests/basic/gfapi/gfapi-copy-file-range.t` fails for SLES (12 SP5, 15 SP1) on both `x86_64` and `s390x` due to a system call failure. This is beacuse of the unsupported `xfs reflink`, it can be enabled via `echo 'Y' > /sys/module/xfs/parameters/allow_unsupported`.
+* The test case `./tests/basic/gfapi/gfapi-copy-file-range.t` fails for SLES (12 SP5, 15 SP2) on both `x86_64` and `s390x` due to a system call failure. This is beacuse of the unsupported `xfs reflink`, it can be enabled via `echo 'Y' > /sys/module/xfs/parameters/allow_unsupported`.
 
 * _The following test cases fail on Ubuntu if the `nobody` group is missing. The group can be added through the following command `groupadd --non-unique --gid $(getent group nogroup | awk -F : -e '{print $3}') nobody`:_
   * `./tests/bugs/rpc/bug-954057.t`
@@ -428,8 +441,6 @@ _**Note:**_
 
 * _Tests under `./tests/bugs/snapshot` require the snapd service to be stopped (`systemctl stop snapd`) if installed:._
 
-* _Refer to this [issue](https://github.com/gluster/glusterfs/issues/1009), some of the mentioned test cases are failing on `RHEL 8.x`, failing test cases will pass in next release._
-
 * _Certain test cases timeout in `run-tests.sh`. They pass when run individually through `prove -vf <testcase>`. Following are few of the known test cases that fail due to timeout._
   * `./tests/basic/afr/entry-self-heal.t`
   * `./tests/basic/afr/split-brain-healing-ctime.t`
@@ -437,6 +448,8 @@ _**Note:**_
   * `./tests/basic/afr/gfid-mismatch-resolution-with-cli.t`
 
 * The test case `./tests/basic/ctime/ctime-utimesat.t` passes but very rarely.
+
+* Certain test cases such as `./tests/basic/afr/split-brain-healing.t` will pass upon rerun or rebooting the system.
 
 * _Additional information on the GlusterFS test framework can be found [here](https://github.com/gluster/glusterfs/tree/master/tests#regression-tests-framework-for-glusterfs )._
 
@@ -452,6 +465,6 @@ Refer [Documentation](http://docs.gluster.org/en/latest/Quick-Start-Guide/Quicks
 
 ## Reference
 
-<https://www.gluster.org/>  
-<https://github.com/gluster/glusterfs>  
+<https://www.gluster.org/>
+<https://github.com/gluster/glusterfs>
 <http://docs.gluster.org/en/latest/Developer-guide/Building-GlusterFS/>
