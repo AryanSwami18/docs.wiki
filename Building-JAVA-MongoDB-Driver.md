@@ -3,6 +3,7 @@
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu (18.04, 20.04, 20.10) has `3.6.3`
+* RHEL (7.8, 7.9) has `3.6.3`
 
 _**General Notes:**_
 
@@ -82,7 +83,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.2.1"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.2.2"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -119,7 +120,7 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:2, serverValue:4}] to localhost:27017
-{"_id": {"$oid": "6038169345b71e79c36c1166"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.2.1"}}
+{"_id": {"$oid": "6038169345b71e79c36c1166"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.2.2"}}
 {"_id": {"$oid": "6038169345b71e79c36c1167"}, "line": 0}
 {"_id": {"$oid": "6038169345b71e79c36c1168"}, "line": 1}
 {"_id": {"$oid": "6038169345b71e79c36c1169"}, "line": 2}
