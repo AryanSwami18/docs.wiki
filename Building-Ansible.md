@@ -4,7 +4,8 @@ Below versions of Ansible are available in respective distributions at the time 
 
 *  RHEL (7.8, 7.9) have `2.9.11`
 *  RHEL (8.1, 8.2, 8.3) have `2.9.18`
-* 	SLES 12 SP5 has `2.8.1-12.1`
+* 	SLES 12 SP5 has `2.8.1`
+*  SLES 15 SP2 has `2.9.6`
 *	Ubuntu 18.04 has `2.5.1`
 *	Ubuntu 20.04 has `2.9.6`
 *	Ubuntu 20.10 has `2.9.9`
