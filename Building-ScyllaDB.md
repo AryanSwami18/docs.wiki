@@ -231,8 +231,9 @@ ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
   cd "$SOURCE_ROOT"
   mkdir cryptopp
   cd cryptopp
-  curl -skSLO https://www.cryptopp.com/cryptopp820.zip
-  unzip cryptopp820.zip
+  curl -ksSLO https://github.com/weidai11/cryptopp/archive/refs/tags/CRYPTOPP_8_2_0.zip
+  unzip CRYPTOPP_8_2_0.zip
+  cd cryptopp-CRYPTOPP_8_2_0
   CXXFLAGS="-std=c++11 -g -O2" make
   sudo make install
 ```
