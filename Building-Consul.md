@@ -6,7 +6,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu 20.10 has `1.7.4`
 
-The instructions provided below specify the steps to build Consul v1.9.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.9.4 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build Consul v1.9.3 on Linu
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.9.3/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.9.4/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -78,7 +78,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.9.3
+git checkout v1.9.4
 make tools
 make dev
 ```
@@ -92,7 +92,8 @@ $GOPATH/bin/consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.9.3
+Consul v1.9.4
+Revision 10bb6cb3b+CHANGES
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -119,6 +120,8 @@ _**Note:**_ In case of unexpected test failures try running the test individuall
   ```
   ulimit -n 2048
   ```
+
+  _**Note:**_ Some tests like TestConnectCAConfig_UpdateSecondary, TestAutopilot_MinQuorum and TestStateStore_GC might fail. Re-run these tests individually and they should pass.
 
 ## Step 3: Verification
 
@@ -163,45 +166,45 @@ _**Note:**_ In case of unexpected test failures try running the test individuall
 
 * You will get output similar to this:
 
-  ```json
-   [
-      {
-         "ID": "deb934e4-30b8-78dd-729b-b2997babd1b8",
-         "Node": "nodename",
-         "Address": "127.0.0.1",
-         "Datacenter": "dc1",
-         "TaggedAddresses": {
-             "lan": "127.0.0.1",
-             "lan_ipv4": "127.0.0.1",
-             "wan": "127.0.0.1",
-             "wan_ipv4": "127.0.0.1"
-         },
-         "NodeMeta": {
-             "consul-network-segment": ""
-         },
-         "ServiceKind": "",
-         "ServiceID": "web",
-         "ServiceName": "web",
-         "ServiceTags": [
-             "rails"
-         ],
-         "ServiceAddress": "",
-         "ServiceWeights": {
-             "Passing": 1,
-             "Warning": 1
-         },
-         "ServiceMeta": {},
-         "ServicePort": 80,
-         "ServiceEnableTagOverride": false,
-         "ServiceProxy": {
-             "MeshGateway": {},
-             "Expose": {}
-         },
-         "ServiceConnect": {},
-         "CreateIndex": 12,
-         "ModifyIndex": 12
+  ```
+  [
+     {
+	"ID": "61c9bf66-3dc0-3019-bcff-4d145b516419",
+		"Node": "additive1.fyre.ibm.com",
+		"Address": "127.0.0.1",
+		"Datacenter": "dc1",
+		"TaggedAddresses": {
+			"lan": "127.0.0.1",
+			"lan_ipv4": "127.0.0.1",
+			"wan": "127.0.0.1",
+			"wan_ipv4": "127.0.0.1"
+		},
+		"NodeMeta": {
+			"consul-network-segment": ""
+		},
+		"ServiceKind": "",
+		"ServiceID": "web",
+		"ServiceName": "web",
+		"ServiceTags": [
+			"web_service"
+		],
+		"ServiceAddress": "",
+		"ServiceWeights": {
+			"Passing": 1,
+			"Warning": 1
+		},
+		"ServiceMeta": {},
+		"ServicePort": 80,
+		"ServiceEnableTagOverride": false,
+		"ServiceProxy": {
+			"MeshGateway": {},
+			"Expose": {}
+		},
+		"ServiceConnect": {},
+		"CreateIndex": 14,
+		"ModifyIndex": 14
       }
-   ]
+  ]
   ```
 
 **Note:** To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html).
