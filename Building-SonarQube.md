@@ -1,6 +1,6 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 8.7.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 8.7.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
@@ -22,7 +22,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.7.0/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.7.1/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh   [Provide -t option for executing build with tests, -j OpenJDK to build with OpenJDK]
@@ -79,11 +79,11 @@ _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
 * _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 11.0.10+9 OpenJ9 (build openj9-11.0.10+9)._
 
-### Step 2: Download and extract SonarQube 8.7.0.41497 and sonar-scanner-cli 4.6.0
+### Step 2: Download and extract SonarQube 8.7.1.42226 and sonar-scanner-cli 4.6.0
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.7.0.41497.zip
-unzip sonarqube-8.7.0.41497.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.7.1.42226.zip
+unzip sonarqube-8.7.1.42226
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.6.0.2311-linux.zip
 unzip sonar-scanner-cli-4.6.0.2311-linux.zip
 ```
@@ -92,9 +92,9 @@ unzip sonar-scanner-cli-4.6.0.2311-linux.zip
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.7.0.41497
-cd $SOURCE_ROOT/sonarqube-8.7.0.41497/lib/
-java -jar sonar-application-8.7.0.41497.jar
+sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.7.1.42226
+cd $SOURCE_ROOT/sonarqube-8.7.1.42226/lib/
+java -jar sonar-application-8.7.1.42226.jar
 ```
 _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
