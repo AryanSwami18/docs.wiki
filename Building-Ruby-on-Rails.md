@@ -48,12 +48,12 @@ _**General Notes:**_
 
    * SLES 12 SP5
        ```
-       sudo zypper install -y patch make gcc
+       sudo zypper install -y patch make gcc shared-mime-info
        ```
 
    * SLES 15 SP2
        ```
-       sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch tar gzip
+       sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch tar gzip shared-mime-info
        ```
 
    * Ubuntu (18.04, 20.04, 20.10)
@@ -64,6 +64,7 @@ _**General Notes:**_
 
 #### 2.2) Install Ruby on Rails via gem
 
+       sudo gem install rake                   # For Ubuntu
        gem install rails -v 6.1.3              # For RHEL and SLES 12.x
        sudo gem install rails -v 6.1.3         # For Ubuntu and SLES 15.x
        sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.1.3/exe/rails /usr/bin/rails   # For SLES 15.x
