@@ -6,7 +6,7 @@ Below versions of Grafana are available in respective distributions at the time 
 * RHEL 8.2 has `6.3.6`
 * RHEL 8.3 has `6.7.4`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.4.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.4.3 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.4.1/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.4.3/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -38,7 +38,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-```  
+```
 
 * Ubuntu (18.04, 20.04, 20.10)
 
@@ -52,13 +52,13 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   sudo yum install -y make gcc tar wget git unzip scl-utils patch xz devtoolset-7 devtoolset-7-libatomic-devel.s390x
   scl enable devtoolset-7 bash
-  ``` 
+  ```
 
 * RHEL (8.1, 8.2, 8.3)
 
   ```bash
   sudo yum install -y make gcc gcc-c++ tar wget git unzip scl-utils patch xz which python2
-  ``` 
+  ```
 
 * SLES (12 SP5, 15 SP2)
 
@@ -75,24 +75,24 @@ export SOURCE_ROOT=/<source_root>/
 * Install Latest GO version
    - Instructions for building GO can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
-* Install Nodejs  
+* Install Nodejs
 
   ```bash
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v14.15.1/node-v14.15.1-linux-s390x.tar.xz
-  chmod ugo+r node-v14.15.1-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v14.15.1-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v14.15.1-linux-s390x/bin
+  wget https://nodejs.org/dist/v14.16.0/node-v14.16.0-linux-s390x.tar.xz
+  chmod ugo+r node-v14.16.0-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-v14.16.0-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-v14.16.0-linux-s390x/bin
   node -v
-  ```  
+  ```
 
-### Step 3: Build Grafana backend  
+### Step 3: Build Grafana backend
 
 ```bash
 export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
-git clone -b v7.4.1 https://github.com/grafana/grafana.git
+git clone -b v7.4.3 https://github.com/grafana/grafana.git
 cd grafana
 make deps-go
 make build-go
@@ -113,19 +113,15 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 
   ```bash
   cd $GOPATH/src/github.com/grafana/grafana
-  wget -O datasource.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.4.1/patch/datasource.test.ts.patch
+  wget -O datasource.test.ts.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/7.4.3/patch/datasource.test.ts.patch
   patch --ignore-whitespace public/app/plugins/datasource/cloudwatch/specs/datasource.test.ts < datasource.test.ts.patch
   ```
 
-* Install `yarn` & `node-sass` as needed
+* Install `yarn`
 
   ```bash
-  # For Ubuntu & RHEL 7.x
-  sudo env PATH=$PATH npm install -g yarn
-
-  # For SLES & RHEL 8.x
-  sudo chmod ugo+w -R /usr/local/node-v14.15.1-linux-s390x
-  env PATH=$PATH npm install -g yarn node-sass
+  sudo chmod ugo+w -R /usr/local/node-v14.16.0-linux-s390x
+  npm install -g yarn
   ```
 
 * Build Grafana frontend
@@ -135,15 +131,6 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
   make deps-js
   mkdir plugins-bundled/external
   make build-js
-  ```
-
-_**Note:**_
-
-* In case of an error `An unexpected error occurred: "EACCES: permission denied, scandir '/home/<user_name>/.config/yarn/link'".` Run below commands (only for Ubuntu).
-
-  ```bash
-   sudo chown -R $(whoami):$(whoami) ~/.npm
-   sudo chown -R $(whoami):$(whoami) ~/.config
   ```
 
 ### Step 5: Start Grafana server
