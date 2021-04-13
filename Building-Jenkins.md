@@ -7,16 +7,11 @@ _**General Notes:**_
 
 Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
 	* With IBM SDK 
 		```
 		sudo yum install -y java-1.8.0-ibm tar wget
-		```
-
-	* With OpenJDK
-		```
-		sudo yum install -y java-1.8.0-openjdk tar wget
 		```
 
 	* With AdoptOpenJDK8 (Eclipse OpenJ9)
@@ -32,7 +27,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	SLES (12 SP5, 15 SP1, 15 SP2)
+*	SLES (12 SP5, 15 SP2)
 
 	* With IBM SDK
 
@@ -40,12 +35,6 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		sudo zypper install -y java-1_8_0-ibm tar wget dejavu-fonts gawk
 		```
 
-	* With OpenJDK
-
-		```
-		sudo zypper install -y java-1_8_0-openjdk tar wget dejavu-fonts gawk
-		```
-
 	* With AdoptOpenJDK8 (Eclipse OpenJ9)
 
 		```
@@ -60,7 +49,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	Ubuntu (18.04, 20.04)
+*	Ubuntu (18.04, 20.04, 20.10)
 
 	* With IBM SDK
 
@@ -69,13 +58,6 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		sudo apt-get install -y wget
 		```
 		* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
-
-	* With OpenJDK
-
-		```
-		sudo apt-get update
-		sudo apt-get install -y wget openjdk-8-jdk
-		```
 
 	* With AdoptOpenJDK8 (Eclipse OpenJ9)
 
