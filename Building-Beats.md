@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.10.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.11.2 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES 12 SP5
@@ -18,7 +18,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.10.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.11.2/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -61,13 +61,13 @@ export SOURCE_ROOT=/<source_root>/
   python3 -V
   ```
 
-### 2.1) Install and configure python
+### 2.1) Install and configure Python
 
   * Build and Install OpenSSL (For RHEL 7.x and SLES)
     ```bash
     cd $SOURCE_ROOT
     wget https://www.openssl.org/source/openssl-1.1.1h.tar.gz
-    tar -xzvf openssl-1.1.1h.tar.gz
+    tar -xzf openssl-1.1.1h.tar.gz
     cd openssl-1.1.1h
     ./config --prefix=/usr/local --openssldir=/usr/local
     make
@@ -75,19 +75,19 @@ export SOURCE_ROOT=/<source_root>/
     sudo ldconfig /usr/local/lib64
     export PATH=/usr/local/bin:$PATH
     export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
-    export LD_LIBRARY_PATH="/usr/local/lib/ /usr/local/lib64/"
+    export LD_LIBRARY_PATH="/usr/local/lib/:/usr/local/lib64/"
     export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
     ```
-    
-  * Python 3.8.6 (For RHEL and SLES)
-    Python >= 3.7 is required for running tests. We will install Python 3.8.6 from source in `/usr/local`. 
+
+  * Python 3.9.2 (For RHEL and SLES)
+    Python >= 3.7 is required for running tests. We will install Python 3.9.2 from source in `/usr/local`.
     Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x ).
 
     After installing Python in `/usr/local`, set the newly installed Python as default.
 
-    For RHEL 7.x and SLES 
+    For RHEL 7.x and SLES
     ```bash
-    sudo /usr/sbin/update-alternatives --install /usr/bin/python python3 /usr/local/bin/python3.8 10
+    sudo /usr/sbin/update-alternatives --install /usr/bin/python python3 /usr/local/bin/python3.9 10
     sudo /usr/sbin/update-alternatives --display python3
     python3 -V
     ```
@@ -95,14 +95,14 @@ export SOURCE_ROOT=/<source_root>/
     For RHEL 8.x
     ```bash
     export PATH=/usr/local/bin:$PATH
-    sudo /usr/sbin/update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.8 10
-    sudo /usr/sbin/update-alternatives --set python3 /usr/local/bin/python3.8
+    sudo /usr/sbin/update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.9 10
+    sudo /usr/sbin/update-alternatives --set python3 /usr/local/bin/python3.9
     sudo /usr/sbin/update-alternatives --display python3
     python3 -V
     ```
-    
+
   * Install pip
-  
+
     ```bash
     wget https://bootstrap.pypa.io/get-pip.py
     sudo python3 get-pip.py
@@ -110,7 +110,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
   * Install rustc
-  
+
     ```bash
     cd $SOURCE_ROOT
     wget -O rustup-init.sh https://sh.rustup.rs
@@ -118,30 +118,30 @@ export SOURCE_ROOT=/<source_root>/
     export PATH=$PATH:$HOME/.cargo/bin
     rustup toolchain install 1.49.0
     rustup default 1.49.0
-    python3 -m pip install cryptography    # For RHEL7.x and SLES 
+    python3 -m pip install cryptography    # For RHEL7.x and SLES
     ```
 
 
     _**Note:**_
     Upgrading Python on RHEL (7.8, 7.9) breaks system tools like yum. So we will switch back to original Python after running tests.  
-   
+
   * Install required Python modules   
- 
+
     ```bash
-    
+
     sudo python3 -m pip install appdirs pyparsing packaging setuptools wheel PyYAML termcolor ordereddict nose-timer MarkupSafe virtualenv pillow
     sudo python3 -m pip install --upgrade six
     ```
     If sudo cannot find python path, add installed python path (like /usr/local/bin) to sudoers file
     Open file using `visudo` and append path to `secure_path`
-   
+
 ### 2.2) Install Go
 
    ```bash
    cd $SOURCE_ROOT/
-   wget https://dl.google.com/go/go1.14.7.linux-s390x.tar.gz
-   chmod ugo+r go1.14.7.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.14.7.linux-s390x.tar.gz
+   wget https://dl.google.com/go/go1.14.15.linux-s390x.tar.gz
+   chmod ugo+r go1.14.15.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.14.15.linux-s390x.tar.gz
    export PATH=$PATH:/usr/local/go/bin
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
    go version
@@ -150,7 +150,8 @@ export SOURCE_ROOT=/<source_root>/
 ### 2.3) Set default permissions
 
 ```bash
-export GOPATH=$SOURCE_ROOT/
+mkdir $SOURCE_ROOT/go
+export GOPATH=$SOURCE_ROOT/go
 export PATH=$GOPATH/bin:$PATH
 ```
 
@@ -185,7 +186,7 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v7.10.1
+git checkout v7.11.2
 ```
 
 ### 3.2) Compile, test and generate configuration files for Beats
@@ -200,7 +201,7 @@ The following patch fixes the `can't load package` error with `make fmt` and `Ex
 Download the files and apply them by executing the following commands:
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.10.1/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.11.2/patch
 wget $PATCH_URL/beats.patch -O - | git apply
 ```
 
@@ -227,7 +228,7 @@ mage test
 ```
 
 * Adding to usr/bin
-  
+
 ```bash
 sudo cp "./<beat_name>" /usr/bin/
 ```
@@ -254,7 +255,7 @@ _**Notes:**_
 * We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
 
 * Unit test failures with traceback containing internal/syscall/unix.GetRandom
-Although primarly seen on RHEL systems, executing a beat or generating unittests will block indefinitely.  The issue occurs when the system doesn't have enough entropy and `/dev/random` will block until it does.  The entropy available should be between 3000 and 3200.  To check execute `cat /proc/sys/kernel/random/entropy_avail`.  To improve entropy you can run rngd:
+Although primarily seen on RHEL systems, executing a beat or generating unittests will block indefinitely.  The issue occurs when the system doesn't have enough entropy and `/dev/random` will block until it does.  The entropy available should be between 3000 and 3200.  To check execute `cat /proc/sys/kernel/random/entropy_avail`.  To improve entropy you can run rngd:
 
   ```bash
   sudo yum install -y rng-tools
@@ -263,10 +264,11 @@ Although primarly seen on RHEL systems, executing a beat or generating unittests
   ```
 
 * There maybe a few test failures as below, which are also observed on x86.
+  * `test_base.Test.test_input_id`
   * `test_base.Test.test_read_events_with_existing_registry`
-  * `test_base.Test.test_start_with_selected_journal_file_with_cursor_fallback`
   * `test_base.Test.test_read_events_with_include_matches`
   * `test_base.Test.test_start_with_selected_journal_file`
+  * `test_base.Test.test_start_with_selected_journal_file_with_cursor_fallback`
   * `test_umask.TestUmask.test_output_file_perms`
 
 * Certain test cases fail occasionally:
@@ -313,5 +315,5 @@ or disable strict permission and ownership check from commandline
 
 ## Reference
 
-<https://github.com/elastic/beats/blob/v7.10.1/CONTRIBUTING.md>  
-<https://www.elastic.co/guide/en/beats/auditbeat/7.10/running-on-docker.html>  
+<https://github.com/elastic/beats/blob/v7.11.2/CONTRIBUTING.md>
+<https://www.elastic.co/guide/en/beats/auditbeat/7.11/running-on-docker.html>
