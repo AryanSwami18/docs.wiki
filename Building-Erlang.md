@@ -7,7 +7,7 @@ Below versions of Erlang are available in respective distributions at the time o
 *   Ubuntu 20.10 has `23.0`
 *   SLES 15 SP2 has  `22.2.2`
 
-The instructions provided below specify the steps to build Erlang version 23.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Erlang version 23.3 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP2)
 *   Ubuntu (18.04, 20.04, 20.10)
@@ -25,7 +25,7 @@ If you want to build erlang using manual steps, go to STEP 1.2.
 Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/23.2/build_erlang.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/23.3/build_erlang.sh
 
 # Build erlang
 bash build_erlang.sh   [Provide -t option for executing build with tests]
@@ -96,9 +96,9 @@ export SOURCE_ROOT=/<source_root>/
  
 ```
 cd $SOURCE_ROOT
-wget http://erlang.org/download/otp_src_23.2.tar.gz
-tar -xzf otp_src_23.2.tar.gz
-cd otp_src_23.2
+wget http://erlang.org/download/otp_src_23.3.tar.gz
+tar -xzf otp_src_23.3.tar.gz
+cd otp_src_23.3
 ./configure --prefix=/usr
 make
 sudo make install
@@ -111,9 +111,9 @@ erl --version
 ```
 You should see a shell shown below:
 ```
-Erlang/OTP 23 [erts-11.1.4] [source] [64-bit] [smp:2:2] [ds:2:2:10] [async-threads:1]
+Erlang/OTP 23 [erts-11.2] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1]
 
-Eshell V11.1.4  (abort with ^G)
+Eshell V11.2  (abort with ^G)
 1>
 ```
 _**Note:**_ To exit from the shell type \<CTRL\>-G, and then once User switch command is displayed, type q to exit.
