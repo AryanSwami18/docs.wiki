@@ -4,7 +4,7 @@
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES 15 SP2 has `1.1.33`
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.36 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.38 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *    SLES (12 SP5, 15 SP2)
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.36/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.38/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -96,7 +96,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.9+11` was used while verifying these instructions.
+_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.10+9` was used while verifying these instructions.
 
 ##### 2.2) Set JAVA_HOME
 
@@ -159,15 +159,15 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.36.Final
+ git checkout netty-tcnative-parent-2.0.38.Final
 ```
 
 ### Step 4: Build netty-tcnative
 ```shell
  cd $SOURCE_ROOT/netty-tcnative
  #Replace boringssl source code link to the one supported on s390x.
- sed -i '62,62 s/chromium-stable/patch-s390x-Aug2019/g' pom.xml
- sed -i '66,66 s/3743aafdacff2f7b083615a043a37101f740fa53/fded602587cc553802e5d73541734c7be2dbfe98/g' pom.xml
+ sed -i '62,62 s/chromium-stable/patch-s390x-Jan2021/g' pom.xml
+ sed -i '66,66 s/1607f54fed72c6589d560254626909a64124f091/d83fd4af80af244ac623b99d8152c2e53287b9ad/g' pom.xml
  sed -i '85,85 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g'  boringssl-static/pom.xml
  ./mvnw clean install
 ```
