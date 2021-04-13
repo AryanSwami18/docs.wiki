@@ -1,6 +1,6 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build CockroachDB version 20.2.5 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build CockroachDB version 20.2.7 on Linux on IBM Z for the following distributions:
 *   Ubuntu (18.04, 20.04, 20.10)
 *   SLES (12 SP5, 15 SP2)
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build script. Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.2.5/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.2.7/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -137,7 +137,7 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v20.2.5
+   git checkout v20.2.7
    git submodule update --init --recursive # Fetch the submodules
    ```
 
@@ -181,7 +181,6 @@ _**General Notes:**_
    * github.com/cockroachdb/cockroach/pkg/sql/opt/memo
    * github.com/cockroachdb/cockroach/pkg/sql/sem/tree
    * github.com/cockroachdb/cockroach/pkg/sql/sem/tree/eval_test
-   * github.com/cockroachdb/cockroach/pkg/geo/geogfn
    * github.com/cockroachdb/cockroach/pkg/geo/geographiclib
 
    Tests in these packages fail because CPU information is reported in a platform dependent format. Ref. https://groups.google.com/g/cockroach-db/c/NNVvOUrMBik
