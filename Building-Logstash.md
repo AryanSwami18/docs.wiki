@@ -1,6 +1,6 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build Logstash 7.10.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Logstash 7.11.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES 12 SP5
@@ -18,7 +18,7 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.10.1/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.11.2/build_logstash.sh
 
 # Build Logstash
 bash build_logstash.sh [Provide -j AdoptJDK11_openj9 to run with AdoptOpenJDK 11 (With OpenJ9)]
@@ -35,27 +35,27 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
   ```bash
-  sudo yum install -y ant gcc java-1.8.0-openjdk-devel make tar wget
+  sudo yum install -y curl ant gcc java-1.8.0-openjdk make tar wget
   ```
 
 * SLES 12 SP5
 
   ```bash
-  sudo zypper install -y ant gawk gcc java-1_8_0-openjdk-devel make tar wget
+  sudo zypper install -y curl ant gawk gcc java-1_8_0-openjdk-devel make tar wget
   ```
 
 * Ubuntu (18.04, 20.04)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y gzip make tar wget libjffi-jni
+  sudo apt-get install -y gzip make tar curl wget libjffi-jni
   export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/:$LD_LIBRARY_PATH
   ```
 
-## 3) Set Environment Variables (For RHEL and SLES)
+## 3) Set Environment Variables for Java 8 (For RHEL and SLES)
 
 ```bash  
-export JAVA_HOME=<Path to Java>
+export JAVA_HOME=<Path to JDK 8>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
@@ -67,7 +67,7 @@ wget https://github.com/jnr/jffi/archive/jffi-1.2.23.tar.gz
 tar -xzvf jffi-1.2.23.tar.gz
 cd jffi-jffi-1.2.23
 ant
-export LD_LIBRARY_PATH=$SOURCE_ROOT/jffi-jffi-1.2.23/build/jni/:$SOURCE_ROOT/jffi-jffi-1.2.23/build/jni/libffi-s390x-linux/.libs:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=$SOURCE_ROOT/jffi-jffi-1.2.23/build/jni/:$SOURCE_ROOT/jffi-jffi-1.2.23/build/jni/libffi-s390x-linux/.libs:$LD_LIBRARY_PATH             
 ```
 
 ## 5) Install Java 11
@@ -96,9 +96,9 @@ export LD_LIBRARY_PATH=$SOURCE_ROOT/jffi-jffi-1.2.23/build/jni/:$SOURCE_ROOT/jff
   * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
     * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).  
 
-_**Note:** At the time of creation of these build instructions, Logstash was verified with AdoptOpenJDK 11 version (build 11.0.8+10)._
+_**Note:** At the time of creation of these build instructions, Logstash was verified with `OpenJDK 11 (build 11.0.10+9)` and `AdoptOpenJDK 11 (build 11.0.10+9)` on all above distributions._
 
-## 6) Set the environment variables
+## 6) Set the environment variables for Java 11
 ```bash
 export JAVA_HOME=/<Path to JDK 11>/
 export PATH=$JAVA_HOME/bin:$PATH
@@ -108,23 +108,26 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.10.1-linux-aarch64.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.11.2-linux-aarch64.tar.gz
 
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-oss-7.10.1-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-oss-7.11.2-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 
-sudo groupadd [username]
-sudo chown [username]:[username] -R /usr/share/logstash/
+sudo groupadd elastic
+sudo chown "$(whoami)":elastic -R /usr/share/logstash/
 ```
 
 ## 8) Verify
-
 ```bash
-> logstash -V
-> logstash 7.10.1
-```  
-
+logstash -V
+```
+Should output:
+```bash
+Using JAVA_HOME defined java: <Path to JDK 11>
+WARNING, using JAVA_HOME while Logstash distribution comes with a bundled JDK
+logstash 7.11.2
+```
 ## References:
 
 <https://www.elastic.co/products/logstash>  
