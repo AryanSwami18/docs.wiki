@@ -28,7 +28,7 @@ _**General Notes:**_
 *	SLES (12 SP5, 15 SP2)
      
        ```bash
-       sudo zypper install -y git-core make wget tar gcc
+       sudo zypper install -y git-core make wget tar gcc gzip
        ```
 
 *	Ubuntu 18.04
