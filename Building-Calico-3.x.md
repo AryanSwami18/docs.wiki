@@ -2,8 +2,8 @@
 
 The instructions specify the steps to build `Calico` version [v3.15.1](https://docs.projectcalico.org/v3.15/release-notes/) on Linux on IBM Z for following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1)
+* RHEL (7.8, 8.1, 8.2)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -38,13 +38,13 @@ source $HOME/setenv.sh    #Source environment file
 
 ## Step 2: Install the system dependencies
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 8.1, 8.2)
 
   ```bash
   sudo yum install -y curl git wget tar gcc glibc-static.s390x make which patch
   ```
 
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP2)
 
   ```bash
   sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch
@@ -54,7 +54,7 @@ source $HOME/setenv.sh    #Source environment file
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y patch git curl tar gcc wget make
+  sudo apt-get install -y patch git curl tar gcc wget make clang
   ```
 
 * _Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/get-docker/)._
@@ -66,7 +66,7 @@ source $HOME/setenv.sh    #Source environment file
   export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.15.1/patch
   ```
 
-### 3.1) Install Go 1.14.2
+### 3.1) Install GO 1.15.10
 
 Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
   
@@ -216,7 +216,7 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Build the binaries and docker image for `typha`
   
   ```bash
-  ARCH=s390x GO_BUILD_VER=v0.39 make image 
+  ARCH=s390x GO_BUILD_VER=v0.39 image 
   ```
 
 ### 4.5) Build Felix
@@ -435,7 +435,7 @@ make[1]: Leaving directory '/home/test/go/src/github.com/projectcalico/node'
 
 _**Note:**_
 
-* Certain tests fail for RHEL (7.6, 7.7, 7.8, 8.1, 8.2), this might be due to `firewalld` service being active. Stop the firewall, restart docker and then rerun the tests.
+* Certain tests fail for RHEL (7.8, 8.1, 8.2), this might be due to `firewalld` service being active. Stop the firewall, restart docker and then rerun the tests.
 * There is a single failure `tests.st.bgp.test_ipip.TestIPIP.test_issue_1584_0_bird` for both s390x and intel with Ubuntu 20.04.
 * There are intermittent test failures. To run a subset of failed tests, you can refer to [here](https://github.com/projectcalico/node#how-can-i-run-a-subset-of-the-tests) for more information
 
