@@ -5,6 +5,7 @@ Following versions of GlusterFS are available in respective distributions at the
 * RHEL (8.1, 8.2, 8.3) has `6.0`
 * Ubuntu 18.04 has `3.13.2`
 * Ubuntu 20.04 has `7.2`
+* SLES 15 SP2 has `3.12.3`
 
 The instructions provided below specify the steps to build GlusterFS 9.0 on Linux on IBM Z for following distributions:
 
