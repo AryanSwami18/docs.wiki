@@ -5,7 +5,7 @@ Below versions of Erlang are available in respective distributions at the time o
 *   Ubuntu 18.04 has `20.2.2`
 *   Ubuntu 20.04 has `22.2`
 *   Ubuntu 20.10 has `23.0`
-*   SLES 15 SP2 has  `22.2.2`
+*   SLES 15 SP2 has  `22.2.7`
 
 The instructions provided below specify the steps to build Erlang version 23.3 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
@@ -123,7 +123,7 @@ _**Note:**_ To exit from the shell type \<CTRL\>-G, and then once User switch co
 #### 2.1) Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_23.2
+cd $SOURCE_ROOT/otp_src_23.3
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
