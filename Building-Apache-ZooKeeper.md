@@ -21,7 +21,7 @@ Apache ZooKeeper binaries are available and can be downloaded from [here](https:
   sudo yum install -y java-11-openjdk
   ```
   
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 
   ```bash
   sudo zypper install -y java-11-openjdk-devel
