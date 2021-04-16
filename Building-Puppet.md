@@ -6,13 +6,11 @@ Below versions of Puppet are available in respective distributions at the time o
 * RHEL (8.1, 8.2, 8.3) has `6.19.0`
 * Ubuntu 18.04 has `5.4.0`
 * Ubuntu 20.04 has `5.5.10`
-* Ubuntu 20.10 has `5.5.19`
 
 Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.5.0`, includes Puppet Server version `7.1.0` and Puppet Agent version `7.5.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
 The instructions provided below specify the steps to build Puppet Server 7.1.0 on Linux on IBM Z for the following distributions
-* RHEL (7.8, 7.9)
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * Ubuntu 18.04
 
 The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.5.0 on Linux on IBM Z for the following distributions
@@ -71,13 +69,13 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 #### 2.2) Install Java
-* RHEL (7.8, 7.9)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
   * With OpenJDK 11
     ```bash
-    sudo yum install java-11-openjdk-devel
+    sudo yum install -y java-11-openjdk-devel
     ```
 
 * Ubuntu 18.04
