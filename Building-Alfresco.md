@@ -67,8 +67,8 @@ sudo cp -r jdk-11.0.10+9 /usr/lib/jvm/
 export PATH=/usr/sbin:$PATH  #Only for RHEL and SLES
 sudo update-alternatives --install "/usr/bin/java" "java" "/usr/lib/jvm/jdk-11.0.10+9/bin/java" 40
 sudo update-alternatives --install "/usr/bin/javac" "javac" "/usr/lib/jvm/jdk-11.0.10+9/bin/javac" 40
-sudo update-alternatives --set java "/usr/lib/jvm/jdk-11.0.9+11/bin/java"
-sudo update-alternatives --set javac "/usr/lib/jvm/jdk-11.0.9+11/bin/javac"
+sudo update-alternatives --set java "/usr/lib/jvm/jdk-11.0.10+9/bin/java"
+sudo update-alternatives --set javac "/usr/lib/jvm/jdk-11.0.10+9/bin/javac"
 export JAVA_HOME="$(readlink -f /etc/alternatives/javac | sed 's:/bin/javac::')"
 ```
 
