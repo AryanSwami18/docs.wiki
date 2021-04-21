@@ -177,8 +177,14 @@ RUBYOPT='-W0' PUPPETSERVER_HEAP_SIZE=6G lein test # to run the clojure test suit
 
 **_Note:_** *This command uses a heap size of 6GB. Please ensure that adequate system memory is available. See https://puppet.com/docs/puppet/7.5/server/dev_running_from_source.html#running-tests for more information about running the tests.*
 
-All tests should pass.
+_**Note:** Following test case errors are observed both on s390x and amd64_
+* Tests which are failing on RHEL (8.1, 8.2, 8.3) with OpenJDK 11 consistently
 
+  * `puppetlabs.puppetserver.ruby.http-client-test/https-tls-defaults`: This test case error is similar to a [known issue](https://puppet.com/docs/puppetserver/5.3/ssl_server_certificate_change_and_virtual_ips.html) which occurs when Puppet server makes multiple outbound HTTPS requests.
+
+  * `puppetlabs.services.certificate-authority.certificate-authority-int-test/double-encoded-request-not-allowed`: This test case error is realted to using an untrusted SSL certificate.
+
+_**Note:** In some cases (especially for RHEL 7 installations) you might see massive errors in the log similar to `Failed to load feature test for posix: can't find user for 0` or `Puppet::Error: Cannot determine basic system flavour`, this is a [known issue](https://puppet.com/docs/pe/2021.0/osp/server/known_issues.html#tmp-directory-mounted-noexec) caused by `JRuby`. To work around this issue, you can either mount the `/tmp` directory without `noexec`, or choose a different temporary directory, as indicated in the issue link._
 #### 2.12) Firewall configuration
 
 The Puppet server runs on TCP port 8140. This port needs to be open on your server firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the server.
