@@ -6,7 +6,7 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 *  Ubuntu 20.04 has `1.16.1`
 *  Ubuntu 20.10 has `1.17.0`
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.17.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build C MongoDB Driver version 1.17.5 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	Ubuntu (18.04, 20.04, 20.10)
 
@@ -53,9 +53,9 @@ _**General Notes:**_
 #### 1.2) Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.4/mongo-c-driver-1.17.4.tar.gz
-tar -xzf mongo-c-driver-1.17.4.tar.gz
-cd mongo-c-driver-1.17.4
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.5/mongo-c-driver-1.17.5.tar.gz
+tar -xzf mongo-c-driver-1.17.5.tar.gz
+cd mongo-c-driver-1.17.5
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -91,7 +91,7 @@ Instructions to install MongoDB can be found on their official website [here](ht
 #### 2.2) The Test Code
 
   Create a file named `test.c` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them.
-  If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.  
+  If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
   ```
 #include <bson.h>
 #include <mongoc.h>
@@ -130,7 +130,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.17.4");
+    BSON_APPEND_UTF8 (doc, "version", "1.17.5");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -188,7 +188,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.17.4" }
+  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.17.5" }
   { "_id" : { "$oid" : "5c7597cb48fe2f36445bf923" }, "line" : "0" }
   { "_id" : { "$oid" : "5c7597cb48fe2f36445bf924" }, "line" : "1" }
   { "_id" : { "$oid" : "5c7597cb48fe2f36445bf925" }, "line" : "2" }
