@@ -7,10 +7,10 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 20.10 has `1.7.4-1`
 
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.9.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.9.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP1)
+* SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
 
 _**General Notes:**_
@@ -29,13 +29,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.8, 7.9)
 
   ```bash
-  sudo yum install -y which autoconf automake bison cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget
+  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig
   ```
 
   * Install PHP
   Enable Software Collections: (Only for RHEL)
 
-  MongoDB Driver PHP requires PHP 5.6 or higher. This is available on RHEL 7.x via the 'software collections' packaging system. You can find out more about software collections here: <https://www.softwarecollections.org/en/>.
+  MongoDB Driver PHP requires PHP 7.0 or higher. This is available on RHEL 7.x via the 'software collections' packaging system. You can find out more about software collections here: <https://www.softwarecollections.org/en/>.
 
   These commands will enable PHP 7.2. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
 
@@ -48,7 +48,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (8.1, 8.2, 8.3)
 
   ```bash
-  sudo yum install -y which autoconf automake cyrus-sasl-devel gcc libtool libxml2-devel make openssl-devel pkgconfig tar wget php php-devel php-json php-pear
+  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig php php-devel php-json php-pear
   ```
 
 * SLES 12 SP5
@@ -57,10 +57,10 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php72 php72-devel php72-json php72-openssl pkg-config which gawk
   ```
 
-* SLES 15 SP1
+* SLES 15 SP2
 
   ```bash
-  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
+  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config gawk
   ```
 
 * Ubuntu (18.04, 20.04, 20.10)
@@ -75,24 +75,24 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.9.0
+  sudo env PATH=$PATH pecl install mongodb-1.9.1
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.9.0
+  sudo pecl install mongodb-1.9.1
   ```
 
   **Note:**
-  * If you encounter this error: `Connection to 'pecl.php.net:443' failed: Unable to find the socket transport "ssl"`,  
+  * If you encounter this error: `Connection to 'pecl.php.net:443' failed: Unable to find the socket transport "ssl"`,
     please run this command prior to running pecl:
 
     ```bash
     sudo sed -i 's|$PHP -C -n -q |$PHP -C -q |' `which pecl`
     ```
 
-  * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.16.0) of the libraries, if they aren't present.
+  * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.17.4) of the libraries, if they aren't present.
 
 ### 1.3) Enable PHP extension
 
@@ -109,14 +109,14 @@ Instructions to install MongoDB can be found on their official website [here](ht
 
 To run this test, MongoDB must be running on the default port, 27017.
 The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
-  
+
 Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
 
 ```shell
 mongod > /tmp/mongodb.log &
 mongo --host localhost --port 27017
 ```
-  
+
 ```shell
 MongoDB shell version v4.0.6
 connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
@@ -130,7 +130,7 @@ Welcome to the MongoDB shell.
 ### 2.2) The test code
 
 Create a file named `test.php` with the content shown below.
-If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.  
+If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
 
 ```php
 <?php
@@ -265,8 +265,8 @@ object(stdClass)#5 (1) {
 }
 ```
 
-## References: 
+## References:
 
-MongoDB PHP Driver Overview - [https://docs.mongodb.com/ecosystem/drivers/php/](https://docs.mongodb.com/ecosystem/drivers/php)  
-MongoDB PHP Driver Documentation - [https://secure.php.net/manual/en/set.mongodb.php](https://secure.php.net/manual/en/set.mongodb.php)  
+MongoDB PHP Driver Overview - [https://docs.mongodb.com/ecosystem/drivers/php/](https://docs.mongodb.com/ecosystem/drivers/php)
+MongoDB PHP Driver Documentation - [https://secure.php.net/manual/en/set.mongodb.php](https://secure.php.net/manual/en/set.mongodb.php)
 MongoDB PHP Driver GitHub - [https://github.com/mongodb/mongo-php-driver](https://github.com/mongodb/mongo-php-driver)
