@@ -4,12 +4,12 @@ Below versions of Ruby are available in respective distributions at the time of 
 
 *    RHEL (7.8, 7.9) have `2.0.0.648`
 *    RHEL (8.1, 8.2, 8.3) have `2.5.5`
-*    SLES 12 SP5  has `2.1-1.6`  
-*    SLES 15 SP2 has `2.5-1.21`  
+*    SLES 12 SP5  has `2.1-1.6`
+*    SLES 15 SP2 has `2.5-1.21`
 *    Ubuntu 18.04 has `2.5.1`
 *    Ubuntu (20.04, 20.10) has `2.7.0`
 
-The instructions provided below specify the steps to build Ruby version 3.0.0 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build Ruby version 3.0.1 on Linux on IBM Z following distributions:
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *    SLES (12 SP5, 15 SP2)
 *    Ubuntu (18.04, 20.04, 20.10)
@@ -26,85 +26,79 @@ _**General Notes:**_
 If you want to build Ruby using manual steps, go to STEP 2.
 
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
-    
+
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.0.0/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.0.1/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
 
-```	
-	
+```
+
 If the build completes successfully, go to STEP 7. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ### 2.   Install dependencies
-  ```
+  ```bash
   export SOURCE_ROOT=/<source_root>/
-  ```  
+  ```
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-    
-  ```
-  sudo yum install -y bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite-devel gcc make wget tar
-  ```
-  
-* SLES 12 SP5
-    
-  ```
-  sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar
-  ```  
-  
-* SLES 15 SP2
 
+  ```bash
+  sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar
   ```
-  sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget tar gawk gzip
-  ```  
-  
+
+* SLES (12 SP5, 15 SP2)
+
+  ```bash
+  sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk
+  ```
+
 * Ubuntu (18.04, 20.04, 20.10)
 
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y gcc make wget tar bison flex openssl libssl-dev libdb-dev libgdbm-dev libreadline-dev
   ```
-  sudo apt-get install -y gcc make wget tar bzip2 subversion bison flex openssl libssl-dev
-  ``` 
-  
-	
-### 3. Download Ruby 3.0.0 source code 
 
- ```
- cd $SOURCE_ROOT
- wget http://cache.ruby-lang.org/pub/ruby/3.0/ruby-3.0.0.tar.gz
- tar zxf ruby-3.0.0.tar.gz
- cd ruby-3.0.0
- ```
+
+### 3. Download Ruby 3.0.1 source code
+```bash
+cd $SOURCE_ROOT
+wget http://cache.ruby-lang.org/pub/ruby/3.0/ruby-3.0.1.tar.gz
+tar zxf ruby-3.0.1.tar.gz
+cd ruby-3.0.1
+```
 
 ### 4. Configure and Build Ruby
- ```
- ./configure
- make
- ```
+```bash
+./configure
+make
+```
 
 ### 5. Install Ruby
- ```
- sudo -E make install
- ```
+```bash
+sudo make install
+```
    _**Note:** Add `/usr/local/bin` to PATH environment variable if not already present_
 
-### 6. Test the results (optional) 
- ```
- make test
- ```
+### 6. Test the results (optional)
+```bash
+make test
+```
    _**Note:** The tests should not report any failures_
 
 
 ### 7. Verify Ruby
- ```
- ruby -v
- gem env
- ```
+```bash
+ruby -v
+gem env
+```
    _**Note:** Rubygems support is contained as part of this build, so `gem env` should work_
 
 ## References
 
-https://github.com/ruby/ruby  
-http://www.ruby-lang.org  
-http://www.ruby-lang.org/en/downloads  
+https://github.com/ruby/ruby
+http://www.ruby-lang.org
+http://www.ruby-lang.org/en/downloads
 http://en.wikipedia.org/wikiRubyGems
