@@ -3,8 +3,9 @@
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu (18.04, 20.04) has `0.27.1`
+*    Ubuntu (20.10) has `0.35.0`
 
-The instructions provided below specify the steps to build cAdvisor version 0.37.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build cAdvisor version 0.37.5 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
@@ -21,7 +22,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.37.0/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.37.5/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
@@ -40,12 +41,12 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     
   * RHEL (8.1, 8.2, 8.3) 
     ```sh
-    sudo yum install -y curl git patch make
+    sudo yum install -y curl git patch make 
     ```
 
   * SLES (12 SP5, 15 SP2)
     ```sh
-    sudo zypper install -y curl git wget tar gcc patch make
+    sudo zypper install -y curl git wget tar gcc patch make 
     ```
     
   * Ubuntu (18.04, 20.04, 20.10)
@@ -58,25 +59,25 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
   * Install Go v1.16.x 
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
-### Step 3: Export GO path
+### Step 3: Set environment variables
 ```sh
 export GOPATH=$SOURCE_ROOT
 export PATH=$PATH:$GOPATH/bin
 ```
 
-### Step 4: Checkout the source code from github
+### Step 4: Clone the source code
 ```sh
 mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
-cd "${GOPATH}/src/github.com/google/cadvisor/
-git checkout v0.37.0
+cd $GOPATH/src/github.com/google/cadvisor/
+git checkout v0.37.5
 ```
 
 ### Step 5: Apply patches
   ```
-  cd "${GOPATH}/src/github.com/google/cadvisor/cmd"
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.37.0/patch"
+  cd $GOPATH/src/github.com/google/cadvisor/cmd
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.37.5/patch"
   curl -o "go_mod.patch" $PATCH_URL/go_mod.patch
   curl -o "go_sum.patch" $PATCH_URL/go_sum.patch
   patch --ignore-whitespace go.mod < go_mod.patch
@@ -85,13 +86,11 @@ git checkout v0.37.0
 	
 ### Step 6: Build cAdvisor
 ```sh
-cd "${GOPATH}/src/github.com/google/cadvisor/"
+cd $GOPATH/src/github.com/google/cadvisor/
 sed -i "s|-short -race|-short|" Makefile
 make build
-sudo cp ${GOPATH}/src/github.com/google/cadvisor/cadvisor /usr/bin/
+sudo cp $GOPATH/src/github.com/google/cadvisor/cadvisor /usr/bin/
 ```
-  _**Note:**_ 
-To remove race flag in make file used sed command 
 
 ### Step 7: Run unit tests (Optional)  
 ```sh
