@@ -9,8 +9,8 @@ Below versions of R are available in respective distributions at the time of cre
 * SLES 15 SP2, has `3.5.0`
 * RHEL 8.1,RHEL 8.2,RHEL 8.3 has `4.0.4`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.4 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9)
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.5 on Linux on IBM Z for following distributions:
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP2)
 *	Ubuntu (18.04, 20.04, 20.10)
 
@@ -23,10 +23,10 @@ _**General Notes:**_
 
 If you want to build R manually, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.4/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.5/build_r.sh).  Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.4/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.5/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -j (AdoptJDK-HotSpot|AdoptJDK-OpenJ9|OpenJDK) -t option for executing build along with tests with specific java ] 
@@ -40,7 +40,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 #### 2.1) Install dependencies
 
 
-  * RHEL (7.8, 7.9)  
+  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
     * With OpenJDK:
 
@@ -106,8 +106,8 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-4/R-4.0.4.tar.gz
-  tar zxvf R-4.0.4.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.0.5.tar.gz
+  tar zxvf R-4.0.5.tar.gz
   ```
 
 #### 2.4) Build and Install R
@@ -115,7 +115,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-4.0.4/configure --with-x=no --with-pcre1
+  ../R-4.0.5/configure --with-x=no --with-pcre1
   make
   sudo make install
   ```
@@ -124,7 +124,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 
 #### 3.1) Execute test cases
 
-  * For RHEL (7.8, 7.9)
+  * For RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
     ```
     cd $SOURCE_ROOT/build
