@@ -11,7 +11,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.2/driver/) for installation and usage of this driver. To use these Jars, Java needs be installed on mentioned distributions.
+MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.2/driver/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
 
 ## Step 1: Install AdoptOpenJDK 11
 
@@ -37,18 +37,20 @@ Instructions to install MongoDB can be found on their official website [here](ht
 To run this test, MongoDB must be running on the default port, 27017.
 The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
 
-Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
+Issue the following commands to start mongod and to check if it is up, connect to it with the MongoDB shell.
 
 ```shell
-mongod --dbpath /var/lib/mongo --logpath /var/log/mongodb/mongod.log --bind_ip_all --fork
+sudo mkdir -p /var/lib/mongo
+sudo mongod --dbpath /var/lib/mongo --logpath /var/log/mongodb/mongod.log --bind_ip_all --fork
 mongo --host localhost --port 27017
 ```
+The output should be similar to:
 
 ```shell
-MongoDB shell version v4.2.2
+MongoDB shell version v4.4.5
 connecting to: mongodb://localhost:27017/?compressors=disabled&gssapiServiceName=mongodb
-Implicit session: session { "id" : UUID("cf23906d-ee9f-4bdf-8023-e99f1e059002") }
-MongoDB server version: 4.2.2
+Implicit session: session { "id" : UUID("7663eb3e-1910-46ae-9da6-584b43e06933") }
+MongoDB server version: 4.4.5
 ...
 >
 ```
@@ -83,7 +85,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.2.2"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.2.3"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -111,25 +113,25 @@ public class test {
 
 ```bash
 #Set Java classpath
-export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>
+export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:.
 javac -verbose test.java
-java test.java
+java test
 ```
 
 Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:2, serverValue:4}] to localhost:27017
-{"_id": {"$oid": "6038169345b71e79c36c1166"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.2.2"}}
-{"_id": {"$oid": "6038169345b71e79c36c1167"}, "line": 0}
-{"_id": {"$oid": "6038169345b71e79c36c1168"}, "line": 1}
-{"_id": {"$oid": "6038169345b71e79c36c1169"}, "line": 2}
+{"_id": {"$oid": "607f371f29226a0ca191791c"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.2.3"}}
+{"_id": {"$oid": "607f371f29226a0ca191791d"}, "line": 0}
+{"_id": {"$oid": "607f371f29226a0ca191791e"}, "line": 1}
+{"_id": {"$oid": "607f371f29226a0ca191791f"}, "line": 2}
 ```
 
 **Note:** If you are getting SLF4J warning, add [SLF4J](http://www.slf4j.org/download.html) to your classpath to see missing logs.
 ```bash
 #Set classpath
-export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:<Path to slf4j-api jar>:<Path to slf4j-simple jar>
+export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:<Path to slf4j-api jar>:<Path to slf4j-simple jar>:.
 ```
 
 ## References:
