@@ -1,8 +1,8 @@
 # Building Marathon
 
 The instructions provided below specify the steps to build [Marathon](https://mesosphere.github.io/marathon) version 1.8.222 on Linux on IBM Z for the following distributions:
-*	RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*	SLES (12 SP5, 15 SP1)
+*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*	SLES (12 SP5, 15 SP2)
 *	Ubuntu (18.04, 20.04)
 
 
@@ -17,12 +17,12 @@ Apache Mesos is a pre-requisite for using Marathon.
 If you want to build and install Apache Mesos using manual steps, please refer to the build instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Mesos). Otherwise, use the following commands to use the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheMesos/). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheMesos/1.9.0/build_mesos.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheMesos/1.11.0/build_mesos.sh
 
 # Build mesos
-bash build_mesos.sh   [Provide -o option for executing build using OpenJDK]
+bash build_mesos.sh   [Provide `-j openjdk` option for executing build using OpenJDK]
 ```
-* _Note:_ The script installs mesos in the `/usr/share/` directory. Marathon is verified using Mesos v1.9.0 at the time of creation of these build instructions.
+* _Note:_ The script installs mesos in the `/usr/share/` directory. Marathon is verified using Mesos v1.11.0 at the time of creation of these build instructions.
 
 ### Step 2: Build using script
 
@@ -51,7 +51,7 @@ Marathon can be built from source or can be installed using pre-built package
 
 * Install dependencies
 
-	* RHEL (7.6, 7.7, 7.8)
+	* RHEL (7.8, 7.9)
 
 		* With IBM-SDK
 		```bash
@@ -63,14 +63,14 @@ Marathon can be built from source or can be installed using pre-built package
 		sudo yum install git tar wget java-1.8.0-openjdk-devel patch which
 		```
 
-	* RHEL (8.1, 8.2)
+	* RHEL (8.1, 8.2, 8.3)
 
 		* With OpenJDK
 		```bash
 		sudo yum install git tar wget java-1.8.0-openjdk-devel patch which
 		```
 
-	* SLES (12 SP5, 15 SP1)
+	* SLES (12 SP5, 15 SP2)
 
 		* With IBM-SDK
 		```bash
@@ -135,12 +135,12 @@ The packaged Marathon tarball will be available at `$SOURCE_ROOT/marathon/target
 #### 3.2) Install from [pre-built](https://downloads.mesosphere.io/marathon/builds/1.8.222-86475ddac/marathon-1.8.222-86475ddac.tgz) package
 
 * Install dependencies.
-	* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+	* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 	```bash
 	sudo yum install tar wget
 	```
 
-	* SLES (12 SP5. 15 SP1)
+	* SLES (12 SP5, 15 SP2)
 	```bash
 	sudo zypper install wget tar
 	```
