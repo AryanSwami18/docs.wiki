@@ -1,6 +1,6 @@
 # Building ScyllaDB
 
-The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.3.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.4.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * Ubuntu (18.04, 20.04)
@@ -21,7 +21,7 @@ If you want to build ScyllaDB manually, go to STEP 9.
 Use the following commands to build ScyllaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ScyllaDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.3.0/build_scylladb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.4.1/build_scylladb.sh
 
 bash build_scylladb.sh [-t] [-y] -z <target>
 ```
@@ -68,7 +68,7 @@ export PREFIX=/usr/local                  # /<prefix>/
     libatomic libatomic_ops-devel perl-devel \
     automake make git gcc gcc-c++ maven \
     unzip bzip2 wget curl xz-devel texinfo \
-    libffi-devel hwloc-devel libpciaccess-devel libxml2-devel \
+    libffi-devel libpciaccess-devel libxml2-devel \
     libtool diffutils libtool-ltdl-devel trousers-devel \
     libunistring-devel libicu-devel readline-devel \
     lua-devel patch systemd-devel valgrind-devel
@@ -89,7 +89,7 @@ export PREFIX=/usr/local                  # /<prefix>/
     python38-setuptools python38-requests \
     make automake git maven ant ninja-build \
     unzip bzip2 wget curl xz-devel texinfo \
-    libffi-devel hwloc-devel libpciaccess-devel libxml2-devel \
+    libffi-devel libpciaccess-devel libxml2-devel \
     libtool diffutils libtool-ltdl-devel trousers-devel p11-kit-devel \
     libunistring-devel libicu-devel readline-devel \
     lua-devel patch systemd-devel valgrind-devel
@@ -106,9 +106,9 @@ export PREFIX=/usr/local                  # /<prefix>/
     systemtap-sdt-dev lksctp-tools xfsprogs \
     libyaml-dev openssl libevent-dev \
     libmpfr-dev libmpcdec-dev \
-    libssl-dev libsystemd-dev libhwloc-dev \
+    libssl-dev libsystemd-dev \
     libsctp-dev libsnappy-dev libpciaccess-dev libxml2-dev xfslibs-dev \
-    libgnutls28-dev libiconv-hook-dev mpi-default-dev libbz2-dev \
+    libgnutls28-dev libiconv-hook-dev liblzma-dev libbz2-dev \
     libxslt-dev libjsoncpp-dev libc-ares-dev \
     libprotobuf-dev protobuf-compiler libcrypto++-dev \
     libtool perl ant libffi-dev \
@@ -121,7 +121,7 @@ export PREFIX=/usr/local                  # /<prefix>/
 
 ### 3. Build GCC 10 and binutils:
 
-ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
+ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
 
 ```
   cd "$SOURCE_ROOT"
@@ -220,7 +220,7 @@ ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
   URL=https://github.com/facebook/zstd/releases/download/v1.4.5/zstd-1.4.5.tar.gz
   curl -sSL $URL | tar xzf - || error "zstd 1.4.5"
   cd zstd-1.4.5
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.3.0/patch/
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.4.1/patch/
   curl -sSL ${URL}/zstd.diff | patch -p1 || error "zstd.diff"
   cd lib
   make
@@ -237,6 +237,17 @@ ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
   CXXFLAGS="-std=c++11 -g -O2" make
   sudo make install
 ```
+
+  * hwloc
+```
+  cd "$SOURCE_ROOT"
+  URL=https://download.open-mpi.org/release/hwloc/v2.4/hwloc-2.4.1.tar.gz
+  curl -sSL $URL | tar xzf - || error "hwloc 2.4.1"
+  cd hwloc-2.4.1
+  ./configure
+  sudo make install
+```
+
 ### 6. Build and install additional dependencies(only on RHEL 8.x and Ubuntu(18.04, 20.04)):
 
   * lz4 
@@ -303,6 +314,7 @@ ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
   ./configure
   sudo make install
 ```
+
 ### 8. Build and install additional dependencies(only on RHEL 7.x):
 
   * Ninja
@@ -425,7 +437,7 @@ ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
   URL=https://github.com/antlr/antlr3/archive/3.5.2.tar.gz
   curl -sSL $URL | tar xzf -
   cd antlr3-3.5.2
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.3.0/patch/
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.4.1/patch/
   curl -sSL ${URL}/antlr3.diff | patch -p1 || error "antlr3.diff"
 
   sudo cp runtime/Cpp/include/antlr3* ${PREFIX}/include/
@@ -445,7 +457,7 @@ ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
   CENV=(PATH=$PATH LD_LIBRARY_PATH=$LD_LIBRARY_PATH LD_RUN_PATH=$LD_RUN_PATH CC=$CC CXX=$CXX)
 
   cd "$SOURCE_ROOT"
-  URL=https://dl.bintray.com/boostorg/release/1.74.0/source/boost_1_74_0.tar.gz
+  URL=https://boostorg.jfrog.io/artifactory/main/release/1.74.0/source/boost_1_74_0.tar.gz
   curl -sSL $URL | tar xzf -
   cd boost_1_74_0
 
@@ -509,27 +521,22 @@ ScyllaDB v4.3.0 requires GCC 10.1.1 or higher.
 
 #### 10.2 Checkout and Patch
 
-The following commands will clone the repository for v4.3.0, initialize its submodules and apply the patches.
+The following commands will clone the repository for v4.4.1, initialize its submodules and apply the patches.
 
 ```
   cd "$SOURCE_ROOT"
   git clone https://github.com/scylladb/scylla.git
   cd scylla
-  git checkout scylla-4.3.0
+  git checkout scylla-4.4.1
   git submodule update --init --force --recursive
 
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.3.0/patch/                                                     
+  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.4.1/patch/                                                     
 
   curl -sSL ${URL}/seastar.diff | patch -d seastar -p1 || echo "Error"
   curl -sSL ${URL}/scylla.diff | patch -p1 || echo "Error"
 ```
 
 #### 10.3 Configure and compile ScyllaDB
-
-Customize the linking arguments (only on Ubuntu 20.04):
-```
-sudo sed -i 's/ -Wl,--gc-sections//g' ./configure.py
-```
 
 The following commands will build a release binary that is optimized for, and will only run, on the specified TARGET:
 
@@ -541,17 +548,17 @@ The following commands will build a release binary that is optimized for, and wi
   sudo sed -i 's/boost\/function_output_iterator\.hpp/boost\/iterator\/function_output_iterator\.hpp/g' \
     $PREFIX/include/boost/signals2/detail/null_output_iterator.hpp
 
-  cflags="-I${PREFIX}/include -I${PREFIX}/include/boost -L${PREFIX}/lib -L${PREFIX}/lib64 "
+  cflags="-I${PREFIX}/include -I${PREFIX}/include/boost -L${PREFIX}/lib -L${PREFIX}/lib64 -fcoroutines "
 
   ./configure.py --mode="release" --target="${TARGET}" --debuginfo=1 \
-    --static-thrift --cflags="${cflags}" --ldflags="-Wl,--build-id=sha1" \
+    --static-thrift --cflags="${cflags}" --ldflags="-Wl,--build-id=sha1 " \
     --compiler="${CXX}" --c-compiler="${CC}"
 
   ninja build -j 8
 ```
 Increase the request capacity in /proc/sys/fs/aio-max-nr for setting up Async I/O (only on Ubuntu 20.04):
 ```
-sudo echo "fs.aio-max-nr = 1048576" >>/etc/sysctl.conf
+echo "fs.aio-max-nr = 1048576" |& sudo tee /etc/sysctl.conf
 sudo sysctl -p
 ```
 
