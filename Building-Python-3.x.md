@@ -1,14 +1,14 @@
 # Building Python 3.9.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES (12 SP5, 15 SP2) has `3.6.12` 
+* SLES (12 SP5, 15 SP2) has `3.6.13`
 * RHEL (7.8, 7.9) have `3.6.8`
 * RHEL (8.1, 8.2, 8.3) have `3.8.3`
 * Ubuntu 18.04 has `3.8.0`
 * Ubuntu 20.04 has `3.9.0`
 * Ubuntu 20.10 has `3.9.0`
 
-The instructions provided below specify the steps to build Python version 3.9.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Python version 3.9.4 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 20.10)
@@ -27,7 +27,7 @@ _**General Notes:**_
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.2/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.4/build_python3.sh
 
    # Build Python
    bash build_python3.sh   
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL (8.1, 8.2, 8.3)
     ```bash
-	sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb libffi-devel libuuid make ncurses openssl readline sqlite tar tk wget xz xz zlib-devel glibc-langpack-en diffutils xz-devel
+    sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libnsl2-devel libuuid-devel make ncurses ncurses-devel openssl openssl-devel readline-devel sqlite-devel tar tk-devel wget xz zlib-devel glibc-langpack-en diffutils xz-devel
     ```
 
 *   SLES 12 SP5
@@ -80,7 +80,7 @@ export SOURCE_ROOT=/<source_root>/
      export PATH=/usr/local/bin:$PATH
 
      export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
-     export LD_LIBRARY_PATH="/usr/local/lib/ /usr/local/lib64/"
+     export LD_LIBRARY_PATH="/usr/local/lib/:/usr/local/lib64/"
      export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
 
    ```
@@ -88,25 +88,25 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.4) Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.9.2/Python-3.9.2.tgz
-tar -xzf Python-3.9.2.tgz
+wget https://www.python.org/ftp/python/3.9.4/Python-3.9.4.tgz
+tar -xzf Python-3.9.4.tgz
 ```
 
 #### 1.5) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.9.2
+cd $SOURCE_ROOT/Python-3.9.4
 ./configure --prefix=<build-location> --exec-prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.9.2
+cd $SOURCE_ROOT/Python-3.9.4
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
 #### 1.6) Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.9.2
+cd $SOURCE_ROOT/Python-3.9.4
 make
 sudo make install
 ```
@@ -119,34 +119,27 @@ python3 -V
 ## Step 2: Testing (Optional)
 #### 2.1) Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.9.2
+cd $SOURCE_ROOT/Python-3.9.4
 make test
 ```
 _**Note: Following test cases have been observed to fail intermittently. They should pass on rerun.**_
 *  `test_generators`
 *  `test_multiprocessing_fork`
-*  `test_multiprocessing_forkserver` 
+*  `test_multiprocessing_forkserver`
 *  `test_multiprocessing_spawn`
 *  `test_pdb`
-*  `test_regrtest` 
+*  `test_regrtest`
 *  `test_signal `
 *  `test_threading`
-*  `test_tcl`
-*  `test_subprocess`
-*  `test_io`
-*  `test_decimal`
-
-_**Note:**_
-   _1. It is expected that `test_ssl` fails on Ubuntu 20.04 and Ubuntu 20.10. There is an open issue on python's bug tracker at https://bugs.python.org/issue41561_
 
 #### 2.2) Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.9.2
+cd $SOURCE_ROOT/Python-3.9.4
 ./python Lib/test/regrtest.py -v test_<suite_name>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.9.2
+cd $SOURCE_ROOT/Python-3.9.4
 ./python Lib/test/regrtest.py -v test_posix
 ```
 
