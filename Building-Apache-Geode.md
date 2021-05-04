@@ -12,20 +12,20 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
   
   ```bash
-  sudo yum install -y wget unzip tar java-11-openjdk-devel
+  sudo yum install -y wget unzip tar java-1.8.0-openjdk-devel
   ```
 
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 
   ```bash
-  sudo zypper install -y wget unzip which tar gzip java-11-openjdk-devel
+  sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
   
   ```bash
   sudo apt-get update
-  sudo apt-get install -y wget unzip tar openjdk-11-jdk
+  sudo apt-get install -y wget unzip tar openjdk-8-jdk
   ```
 
 ## Step 2: Set Environment Variables
@@ -127,7 +127,7 @@ Write a client application using gradle in different terminal.
   gradle run
   ```
   
-  Gradle build is successfull as the application will connect to the running cluster, create a local cache, put data in the cache, and print the cached data to the console:
+  Gradle build is successful as the application will connect to the running cluster, create a local cache, put data in the cache, and print the cached data to the console:
 
   ```bash
   key = 1, value = Hello
@@ -143,4 +143,4 @@ Write a client application using gradle in different terminal.
 ## References:
 
 <https://geode.apache.org>  
-<https://github.com/apache/geode/blob/rel/v1.13.1/README.md>  
+<https://github.com/apache/geode/blob/rel/v1.13.2/README.md>  
