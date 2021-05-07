@@ -257,7 +257,7 @@ export PATH=$PATH:`pwd`
 *	Install Boost 1.69.0
 ```bash
 cd $SOURCE_ROOT
-wget https://dl.bintray.com/boostorg/release/1.69.0/source/boost_1_69_0.tar.gz
+wget https://boostorg.jfrog.io/artifactory/main/release/1.69.0/source/boost_1_69_0.tar.gz
 tar -xzf boost_1_69_0.tar.gz
 sudo ln -s $SOURCE_ROOT/boost_1_69_0/boost /usr/include/boost
 export BOOST_INCLUDE_DIR=$SOURCE_ROOT/boost_1_69_0/boost  #For RHEL & SLES only
