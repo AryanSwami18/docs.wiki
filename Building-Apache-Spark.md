@@ -59,7 +59,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 2.2) Install Java (AdoptOpenJDK 8 and 11)
 
-  Install OpenJDK 8 (required for LevelDB JNI and Zstd JNI).
+  Install AdoptOpenJDK 8 (required for LevelDB JNI and Zstd JNI).
 
   ```bash
   curl -SL -o jdk8.tar.gz "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u265-b01_openj9-0.21.0/OpenJDK8U-jdk_s390x_linux_openj9_linuxXL_8u265b01_openj9-0.21.0.tar.gz"
@@ -67,10 +67,10 @@ export SOURCE_ROOT=/<source_root>/
   sudo tar -zxvf jdk8.tar.gz -C /opt/openjdk/8/ --strip-components 1
   ```
 
-  Install OpenJDK 11.
+  Install AdoptOpenJDK 11.
 
   ```bash
-  sudo mkdir -p /opt/openjdk/jdk11/
+  sudo mkdir -p /opt/openjdk/11/
   curl -SL -o jdk11.tar.gz "https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.8%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.8_10.tar.gz"
   sudo tar -zxvf jdk11.tar.gz -C /opt/openjdk/11/ --strip-components 1
   export JAVA_HOME=/opt/openjdk/11/
@@ -141,17 +141,38 @@ export SOURCE_ROOT=/<source_root>/
 Install SBT (Scala build tool).
 
 ```bash
+cd "${SOURCE_ROOT}"
 wget -O sbt.tgz https://github.com/sbt/sbt/releases/download/v1.3.13/sbt-1.3.13.tgz
 tar -zxvf sbt.tgz
 export PATH="${PATH}:${SOURCE_ROOT}/sbt/bin/"
 ```
 
-Build Zstd-JNI.
+Build SBT-JNI 
+
+```bash
+cd "${SOURCE_ROOT}"
+git clone https://github.com/joprice/sbt-jni.git
+cd sbt-jni/ && git checkout v0.2.0
+sbt compile package && sbt +publishLocal
+```
+
+Clone Zstd-JNI Source.
 
 ```bash
 cd "${SOURCE_ROOT}"
 git clone -b v1.4.5-4 https://github.com/luben/zstd-jni.git
 cd zstd-jni
+```
+
+Apply patch use locally published sbt-jni plugin 
+```bash
+cd "${SOURCE_ROOT}"/zstd-jni
+wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.0.1/patch/ZstdBuild.diff" | git apply
+```
+
+Build Zstd-JNI
+```bash
+cd "${SOURCE_ROOT}"/zstd-jni
 JAVA_HOME="/opt/openjdk/8/" PATH="/opt/openjdk/8/bin/:${PATH}" sbt compile package
 export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${SOURCE_ROOT}/zstd-jni/target/classes/linux/s390x/"
 ```
