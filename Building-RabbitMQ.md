@@ -119,7 +119,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 #### 1.6) Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://dl.bintray.com/rabbitmq/all/rabbitmq-server/3.8.14/rabbitmq-server-3.8.14.tar.xz
+  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.8.14/rabbitmq-server-3.8.14.tar.xz
   tar -xf rabbitmq-server-3.8.14.tar.xz
   cd rabbitmq-server-3.8.14
   sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.21.1/hex-0.21.1/ebin/
