@@ -138,14 +138,14 @@ cd mysql-server
 git checkout mysql-8.0.23
 mkdir build
 cd build
-```
+wget https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73_0.tar.bz2 -O boost_1_73_0.tar.gz
+```  
 
 #### 3.2) Configure, build and install MySQL
 
 *   RHEL (7.x)
     ```shell
-	wget https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.gz
-    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++
+    cmake .. -DDOWNLOAD_BOOST=0 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++
     make
     sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/  
     ```
@@ -153,14 +153,14 @@ cd build
 *   RHEL (8.1, 8.2, 8.3)
     ```shell
     
-	cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++
+	cmake .. -DDOWNLOAD_BOOST=0 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++
     make
 	sudo make install
     ```
 
 *   SLES and Ubuntu
     ```
-    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
+    cmake .. -DDOWNLOAD_BOOST=0 -DWITH_BOOST=. -DWITH_SSL=system
     make
     sudo make install
     ```
