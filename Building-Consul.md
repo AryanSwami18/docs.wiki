@@ -4,13 +4,13 @@ The following version of Consul are available in the respective distribution at 
 
 * Ubuntu 18.04 has `0.6.4`
 * Ubuntu 20.04 has `1.5.2`
-* Ubuntu 20.10 has `1.7.4`
+* Ubuntu 21.04 has `1.7.4`
 
-The instructions provided below specify the steps to build Consul v1.9.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.9.5 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
 ***General Notes:***
 
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build Consul v1.9.4 on Linu
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.9.4/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.9.5/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -41,9 +41,9 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-  
+
   ```bash
-  sudo yum install -y curl gcc git make wget
+  sudo yum install -y curl gcc git make wget diffutils procps-ng
   ```
 
 * SLES (12 SP5, 15 SP2)
@@ -52,21 +52,15 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install -y curl gcc git-core make wget awk
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y curl gcc git make wget
   ```
 
-* Install Go 1.15.7
-  ```bash
-  cd $SOURCE_ROOT
-  wget https://golang.org/dl/go1.15.7.linux-s390x.tar.gz
-  sudo tar -C /usr/local -xvzf go1.15.7.linux-s390x.tar.gz
-  export PATH=/usr/local/go/bin:$PATH
-  sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc    # For RHEL and SLES only
-  ```
+* Install Latest Go version
+   - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 ### 1.3) Get the source code and build Consul
 
@@ -78,22 +72,24 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.9.4
+git checkout v1.9.5
 make tools
 make dev
+
+sudo ln -sf $GOPATH/bin/consul /usr/bin/consul
 ```
 
 ### 1.4) Verifying the installation
 
 ```bash
-$GOPATH/bin/consul -v
+consul -v
 ```
 
 You will get a similar output to this:
 
 ```bash
-Consul v1.9.4
-Revision 10bb6cb3b+CHANGES
+Consul v1.9.5
+Revision 3c1c22679
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -102,26 +98,23 @@ Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use p
 ### 2.1) Run test cases (Optional)
 
 ```bash
-sudo sysctl -w net.ipv6.conf.all.disable_ipv6=0
-sudo sysctl -w net.ipv6.conf.default.disable_ipv6=0
 cd $GOPATH/src/github.com/hashicorp/consul/
 make test
 ```
 The `make test` command will run the tests.
 
-_**Note:**_ In case of unexpected test failures try running the test individually using command: 
-
+_**Note:**_
+  _1. Following tests are failing on s390x and x86:_
+  `TestCheckTCPPassing`
+  `TestDynamicTLSConfig`
+  _2. If you encounter a failure in `TestTakeReturn` under `github.com/hashicorp/consul/sdk/freeport`, changing ulimit to a larger number could make the test pass. For example:_
+  ```bash
+  ulimit -n 2048
+  ```
+  _3. Some tests like `TestConnectCAConfig_GetSetForceNoCrossSigning`, `TestConnectCAConfig_TriggerRotation` and `TestServiceManager_PersistService_API` might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
   ```bash
   go test -v <package_name> -run <failed_test_name>
   ```
-  _**Note:**_ On RHEL 7.* distributions, The tests `TestTestCAAndLeaf_xc/TestTestCAAndLeaf_xc-ec-224` and `TestTestCAAndLeaf_xc/TestTestCAAndLeaf-ec-224` are known to fail. These tests also fail on x86_64 so the failures are not specific to s390x.
-
-  If you encounter a failure in `TestTakeReturn` under `github.com/hashicorp/consul/sdk/freeport`, changing ulimit to a larger number could make the test pass. For example:
-  ```
-  ulimit -n 2048
-  ```
-
-  _**Note:**_ Some tests like TestConnectCAConfig_UpdateSecondary, TestAutopilot_MinQuorum and TestStateStore_GC might fail. Re-run these tests individually and they should pass.
 
 ## Step 3: Verification
 
@@ -130,14 +123,12 @@ _**Note:**_ In case of unexpected test failures try running the test individuall
 * Start the Consul agent in development mode
 
   ```bash
-  cd $GOPATH/bin
   nohup consul agent -dev &
   ```
 
 * Check the members of the Consul cluster
 
   ```bash
-  cd $GOPATH/bin
   consul members
   ```
 
@@ -146,7 +137,6 @@ _**Note:**_ In case of unexpected test failures try running the test individuall
 * Define a service named "web" running on port 80. Additionally, we'll give it a tag we can use as an additional way to query the service:
 
   ```bash
-  cd $GOPATH/bin
   sudo mkdir /etc/consul.d
   echo '{"service": {"name": "web", "tags": ["web_service"], "port": 80}}' | sudo tee /etc/consul.d/web.json
   ```
@@ -154,7 +144,6 @@ _**Note:**_ In case of unexpected test failures try running the test individuall
 * Restart the agent, providing the configuration directory
 
   ```bash
-  cd $GOPATH/bin
   nohup consul agent -dev -config-dir=/etc/consul.d &
   ```
 
@@ -211,6 +200,6 @@ _**Note:**_ In case of unexpected test failures try running the test individuall
 
 ### References:
 
-[Consul Source Code](https://github.com/hashicorp/consul)  
-[Consul Website](https://www.consul.io/)  
+[Consul Source Code](https://github.com/hashicorp/consul)
+[Consul Website](https://www.consul.io/)
 [Consul Getting Started](https://learn.hashicorp.com/consul/?track=getting-started#getting-started)
