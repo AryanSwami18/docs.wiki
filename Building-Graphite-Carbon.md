@@ -3,13 +3,13 @@
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
 *	Ubuntu 18.04 has `1.0.2-1`
 *	Ubuntu 20.04 has `1.1.4-2`
-*    Ubuntu 20.10 has `1.1.7-1`
+*       Ubuntu 21.04 has `1.1.7-1`
 
-The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.8 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *    SLES (12 SP5, 15 SP2)
-*    Ubuntu (18.04, 20.04)
+*    Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 
@@ -36,7 +36,7 @@ _**General Notes:**_
      sudo zypper install -y python3-devel python3-pip gcc curl libffi-devel python3-xml  
      ```
 
-*    Ubuntu (18.04, 20.04)
+*    Ubuntu 18.04
 
      ```
      sudo apt-get update
@@ -44,19 +44,29 @@ _**General Notes:**_
      sudo ln -s /usr/bin/python3 /usr/bin/python
      export LC_ALL=C.UTF-8
      ```  
+
+*    Ubuntu (20.04, 21.04)
+
+     ```
+     sudo apt-get update
+     sudo apt-get install -y python3-dev python3-pip python3-cairocffi python3-cairo gcc curl python3-testresources
+     sudo ln -s /usr/bin/python3 /usr/bin/python
+     export LC_ALL=C.UTF-8
+     ```
+
      
-*   Build Python 3.9.x ( Only for RHEL 7.x and SLES 12 SP5) -- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)    
+*   Build Python 3.9.x ( Only for SLES 12 SP5) -- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
 ### Step 2: Install Carbon
 
 ```
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
-sudo pip3 install --upgrade pip  # Only for RHEL 8.x and Ubuntu 18.04
+sudo pip3 install --upgrade pip  # Only for RHEL and Ubuntu 18.04
 sudo pip3 install -U setuptools
 sudo pip3 install wheel # Only for RHEL and SLES 
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.7
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.7
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.7
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.8
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.8
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.8
 ```
 
 _**Note:**_  
