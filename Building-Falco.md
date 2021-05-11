@@ -1,8 +1,8 @@
 # Building Falco
 
-The DRAFT instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.27.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.28.0 on Linux on IBM Z for following distributions:
 
-*    Ubuntu (18.04, 20.04, 20.10)
+*    Ubuntu (18.04, 20.04)
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *    SLES (12 SP5, 15 SP2)
 
@@ -18,7 +18,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.27.0/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.28.0/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -30,7 +30,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   export SOURCE_ROOT=/<source_root>/
   ```
 
-  * Ubuntu (18.04, 20.04, 20.10)
+  * Ubuntu (18.04, 20.04)
     ```bash
     sudo apt-get update
 
@@ -87,12 +87,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     cd $SOURCE_ROOT
     git clone https://github.com/falcosecurity/falco.git
     cd falco
-    git checkout 0.27.0
+    git checkout 0.28.0
 
 #### 3.2) Download and apply the required patches
 
-    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.27.0/patch/lauxlib.h.patch
-    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.27.0/patch/falco.patch
+    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.28.0/patch/lauxlib.h.patch
+    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.28.0/patch/falco.patch
     git apply falco.patch
     
 #### 3.3) Patch kernel module makefile - remove -fdump-ipa-clones flag (Only on SLES 12 SP5)
@@ -140,7 +140,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
 * Output similar to following will be seen
    ```
-   Fri Oct 23 09:25:45 2020: Falco version 0.27.0 (driver version 2aa88dcf6243982697811df4c1b484bcbe9488a2)
+   Fri Oct 23 09:25:45 2020: Falco version 0.28.0 (driver version 2aa88dcf6243982697811df4c1b484bcbe9488a2)
    Fri Oct 23 09:25:45 2020: Falco initialized with configuration file /home/currency/src/falco/falco.yaml
    Fri Oct 23 09:25:45 2020: Loading rules from file /etc/falco/falco_rules.yaml:
    Fri Oct 23 09:25:45 2020: Loading rules from file /etc/falco/falco_rules.local.yaml:
