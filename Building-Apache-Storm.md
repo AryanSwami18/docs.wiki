@@ -82,35 +82,6 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ## Step 3: Create rocksdbjni-5.18.4.jar for s390x
 
-*   Build and Create ZSTD jni Jar
-
-    * RHEL 
-	  ```
-	  curl https://bintray.com/sbt/rpm/rpm | sudo tee /etc/yum.repos.d/bintray-sbt-rpm.repo
-	  sudo yum install -y sbt
-	  ```
-	* SLES 
-	  ```
-	  cd $SOURCE_ROOT
-	  wget https://github.com/sbt/sbt/releases/download/v1.2.8/sbt-1.2.8.zip
-	  unzip sbt-1.2.8.zip
-	  export PATH=$PATH:$SOURCE_ROOT/sbt/bin/
-	  ```
-	* Ubuntu  
-	  ```
-	  echo "deb https://dl.bintray.com/sbt/debian /" | sudo tee -a /etc/apt/sources.list.d/sbt.list
-	  sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 2EE0EA64E40A89B84B2DF73499E82A75642AC823
-	  sudo apt-get update
-	  sudo apt-get install sbt
-
-	  cd $SOURCE_ROOT
-	  git clone https://github.com/luben/zstd-jni.git
-	  cd zstd-jni
-	  git checkout v1.3.8-2
-	  sbt compile test package
-	  export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/zstd-jni/target/classes/linux/s390x/
-	  ```
-	
 *   Build and Create Rocksdb Jar 
 
     ```bash
