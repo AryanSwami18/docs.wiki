@@ -7,12 +7,12 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    SLES 12 SP5  has `2.1-1.6`
 *    SLES 15 SP2 has `2.5-1.21`
 *    Ubuntu 18.04 has `2.5.1`
-*    Ubuntu (20.04, 20.10) has `2.7.0`
+*    Ubuntu (20.04, 21.04) has `2.7.0`
 
 The instructions provided below specify the steps to build Ruby version 3.0.1 on Linux on IBM Z following distributions:
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *    SLES (12 SP5, 15 SP2)
-*    Ubuntu (18.04, 20.04, 20.10)
+*    Ubuntu (18.04, 20.04, 21.04)
 
 
 _**General Notes:**_
@@ -54,7 +54,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
   ```bash
   sudo apt-get update
