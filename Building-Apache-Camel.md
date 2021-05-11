@@ -1,90 +1,67 @@
 # Building Apache Camel
 
-#### _General Notes:_  
+#### _General Notes:_
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-[Apache Camel](https://camel.apache.org/) binaries are available and can be downloaded from [here](https://repository.apache.org/content/repositories/releases/org/apache/camel/apache-camel). To use these binaries, different Java flavors can be installed on mentioned distributions.
+[Apache Camel](https://camel.apache.org/) binary releases are available [here](https://camel.apache.org/releases/release-3.9.0/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-#### 1. Install Java  
-```bash
- export SOURCE_ROOT=/<source_root>/
-```
+#### 1. Install Java
 	
-* RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
+* RHEL (7.7, 7.8, 7.9, 8.1, 8.2)
 
   * With Open JDK:
     ```
-    sudo yum install -y wget tar java-11-openjdk java-11-openjdk-devel
+    sudo yum install -y java-11-openjdk java-11-openjdk-devel maven
     ```
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+  * With AdoptOpenJDK 11
     ```shell
-    sudo apt-get -y install wget tar
+    sudo yum install -y wget tar maven
 	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).	
+	* Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-* SLES 12 SP4
-
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
-    ```shell
-    sudo zypper install -y wget tar gzip which
-	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).
-		
-	
-* SLES 15 SP1
+* SLES (12 SP5, 15 SP2)
 
   * With Open JDK:
     ```
-    sudo zypper install -y wget tar gzip which java-11-openjdk
+    sudo zypper install -y  java-11-openjdk java-11-openjdk-devel maven
     ```
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+  * With AdoptOpenJDK 11
     ```shell
-    sudo zypper install -y wget tar gzip which
+    sudo zypper install -y wget tar maven
 	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).
-		
-	
-* Ubuntu 16.04
+	* Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
-    ```shell
-    sudo apt-get -y install wget tar
-	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).
-		
-* Ubuntu (18.04, 19.10)
+
+* Ubuntu (18.04, 20.04)
 
   * With Open JDK
     ```
     sudo apt-get update
-    sudo apt-get install -y wget tar maven openjdk-11-jdk
+    sudo apt-get install -y openjdk-11-jdk maven
     ```
 	
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+  * With AdoptOpenJDK 11
     ```shell
     sudo apt-get -y install wget tar maven
 	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).
-		
-#### 2.  Install Maven   
+	* Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
-To execute Apache camel use cases, Maven 3.6.x or above need to be installed. Follow below mentioned steps for Ubuntu 16.04, RHEL and SLES.
-  ```bash
-  cd $SOURCE_ROOT
-  wget https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.6.3/apache-maven-3.6.3-bin.tar.gz
-  tar -xvzf apache-maven-3.6.3-bin.tar.gz
-  export M2_HOME=$SOURCE_ROOT/apache-maven-3.6.3				
-  export PATH=$M2_HOME/bin:$PATH	
-  ```
-
-#### 3. Set environment variables
+#### 2. Set environment variables
 
   ```bash
   export JAVA_HOME=<path to java>
-  export MAVEN_OPTS="-Xms2048m -Xmx3584m"
   export PATH=$JAVA_HOME/bin:$PATH
   ```
 
+#### 3. Use required camel jars
+To use the camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-3.9.0/). There are also few [examples](https://github.com/apache/camel-examples/tree/main/examples#readme) available to refer.
+
+_Note:_ Apache Component references provides various references that offers services for messaging, sending data, notifications and various other services that can not only resolve easy messaging and transferring data but also provide securing of data. However few components such as Deep Java Library, camel-kudu are not supported on s390x.
+
+If you want to build camel from source, refer official [documentation](https://camel.apache.org/manual/latest/building.html)
+
 ## References:
 http://camel.apache.org/
+https://camel.apache.org/components/latest/
+https://camel.apache.org/docs/
+https://camel.apache.org/releases/release-3.9.0/
