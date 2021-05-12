@@ -3,7 +3,7 @@
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
 *	Ubuntu 18.04 has `1.0.2-1`
 *	Ubuntu 20.04 has `1.1.4-2`
-*       Ubuntu 21.04 has `1.1.7-1`
+*	Ubuntu 21.04 has `1.1.7-1`
 
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.8 on Linux on IBM Z for following distributions:
 
@@ -75,7 +75,7 @@ _**Note:**_
 
 ### Step 3: Configure and Start Carbon
 
-Please refer to the [documentation](https://graphite.readthedocs.io) for instructions. 
+Please refer to the [documentation](https://graphite.readthedocs.io) for instructions.
 
 ### References:
 https://github.com/graphite-project/carbon
