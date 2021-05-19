@@ -40,17 +40,17 @@ export SOURCE_ROOT=/<source_root>/
   * With IBM SDK
 
     ```bash
-    sudo zypper install -y git wget tar make gcc ant java-1_8_0-ibm-devel
+    sudo zypper install -y git wget tar make gcc ant gawk java-1_8_0-ibm-devel
     ```
   * With OpenJDK
 
     ```bash
-    sudo zypper install -y git wget tar make gcc ant java-1_8_0-openjdk-devel
+    sudo zypper install -y git wget tar make gcc ant gawk java-1_8_0-openjdk-devel
     ```
   * With AdoptOpenJDK
 
     ```bash
-    sudo zypper install -y git wget tar make gcc ant
+    sudo zypper install -y git wget tar make gcc ant gawk
     ```
     * Download and install AdoptOpenJDK 8 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8#s390x_linux).
 
