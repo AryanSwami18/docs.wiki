@@ -6,10 +6,10 @@ Below versions of Apache Tomcat are available in respective distributions at the
 *    SLES 12 SP5 has `9.0.36`
 *    SLES 15 SP2 has `9.0.36`
 *    Ubuntu 18.04 has `9.0.16`
-*    Ubuntu 20.04 has `9.0.31-1` 
-*    Ubuntu 20.10 has `9.0.37-3`
+*    Ubuntu 20.04 has `9.0.31-1`
+*    Ubuntu 21.04 has `9.0.43-1`
 
-#### _General Notes:_  
+#### _General Notes:_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
@@ -19,11 +19,11 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
 
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
-    *   With OpenJDK11:  
+    *   With OpenJDK11:
         ```shell
         sudo yum install -y java-11-openjdk-devel
         ```
-	
+
     *   With AdoptOpenJDK11:
 
         * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
@@ -31,8 +31,8 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
         * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 *   SLES (12 SP5, 15 SP2)
-	
-    *   With OpenJDK11:  
+
+    *   With OpenJDK11:
         ```shell
         sudo zypper install -y java-11-openjdk-devel
         ```
@@ -42,22 +42,22 @@ Apache Tomcat binaries are available and can be downloaded from [here](http://to
         * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
 
         * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-    
-*   Ubuntu (18.04, 20.04, 20.10)
+
+*   Ubuntu (18.04, 20.04, 21.04)
 
     *	With OpenJDK11:
         ```shell
         sudo apt-get update
         sudo apt-get install -y openjdk-11-jdk
         ```
-    
+
     *   With AdoptOpenJDK11:
 
         * Download and install AdoptOpenJDK 11 (with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9).
 
         * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-	
-_**Note:** At the time of creation of these build instructions, Apache Tomcat was verified with AdoptOpenJDK 11 version (build 11.0.10+9)._
+
+_**Note:** At the time of creation of these build instructions, Apache Tomcat was verified with AdoptOpenJDK 11 version (build 11.0.11+9)._
 
 
 #### 2. Set environment variables
@@ -67,8 +67,8 @@ export JAVA_HOME=<Path to Java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-#### 3. Start server  
- 
+#### 3. Start server
+
 To start the server, extract the binary tar to `/<source_root>/` and follow steps given below:
 ```shell
 cd /<source_root>/<apache_tomcat_binary_folder>/
