@@ -1,14 +1,13 @@
-
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES 15 SP2 has `1.1.33`
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.38 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.39 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *    SLES (12 SP5, 15 SP2)
-*    Ubuntu (18.04, 20.04, 20.10)
+*    Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -22,7 +21,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.38/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.39/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -38,7 +37,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.8, 7.9)
     ```shell
     sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-    sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang maven
+    sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang
     ```
 
 * RHEL (8.1, 8.2, 8.3)
@@ -57,7 +56,7 @@ export SOURCE_ROOT=/<source_root>/
     ```shell
     sudo zypper install -y awk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip
     ```
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget maven
@@ -85,7 +84,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
@@ -126,7 +125,7 @@ scl enable devtoolset-7 bash
  export PATH=$SOURCE_ROOT/ninja:$PATH
 ```
 
-##### 2.5) Install `maven` (only for SLES)
+##### 2.5) Install `maven` (Only for SLES and RHEL 7.x)
 ```shell
  cd $SOURCE_ROOT
  wget http://www.eu.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
@@ -138,10 +137,10 @@ scl enable devtoolset-7 bash
 ```shell
  cd $SOURCE_ROOT
  wget https://storage.googleapis.com/golang/go1.13.1.linux-s390x.tar.gz
- tar -xzf go1.13.1.linux-s390x.tar.gz
- export PATH=$SOURCE_ROOT/go/bin:$PATH
- export GOROOT=$SOURCE_ROOT/go
- export GOPATH=$SOURCE_ROOT/go/bin
+ sudo tar -C /usr/local -xzf go1.13.1.linux-s390x.tar.gz
+ export PATH=/usr/local/go/bin:$PATH
+ export GOROOT=/usr/local/go
+ export GOPATH=/usr/local/go/bin
 ```
 
 ##### 2.7) Install CMake 3.7.2 (Only for RHEL 7.x)
@@ -159,7 +158,7 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.38.Final
+ git checkout netty-tcnative-parent-2.0.39.Final
 ```
 
 ### Step 4: Build netty-tcnative
