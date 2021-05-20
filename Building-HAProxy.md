@@ -2,18 +2,19 @@
 
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.1, 8.2) has `1.8.23`
+*   RHEL (8.1, 8.2, 8.3) have `1.8.23`
 *   SLES 12 SP5 has `1.6.15`
-*   SLES (15 SP1, 15 SP2) has `2.0.14`
+*   SLES 15 SP2 has `2.0.14`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 20.04 has `2.0.13`
+*   Ubuntu 21.04 has `2.2.9`
 
-The instructions provided below specify the steps to build HAProxy version 2.2.0 on Linux on IBM Z for following distributions:
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP5, 15 SP1, 15 SP2)
-*   Ubuntu (18.04, 20.04)
+The instructions provided below specify the steps to build HAProxy version 2.3.10 on Linux on IBM Z for following distributions:
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*   SLES (12 SP5, 15 SP2)
+*   Ubuntu (18.04, 20.04, 21.04)
 
-_**General Notes:**_ 	 
+_**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
@@ -26,7 +27,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2)
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.2.0/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.3.10/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -39,29 +40,29 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
     ```bash
-    sudo yum install -y wget xz tar make gcc unzip curl
+    sudo yum install -y gcc gzip make tar wget
     ```
 
-*   SLES (12 SP5, 15 SP1, 15 SP2)
+*   SLES (12 SP5, 15 SP2)
     ```bash
-    sudo zypper install -y curl unzip awk gcc gzip make tar wget
+    sudo zypper install -y awk gcc gzip make tar wget
     ```
 
-*   Ubuntu (18.04, 20.04)
+*   Ubuntu (18.04, 20.04, 21.04)
     ```bash
     sudo apt-get update
-    sudo apt-get install gcc gzip make tar wget
+    sudo apt-get install -y gcc gzip make tar wget
     ```
-  
+
 #### 1.3) Download HAProxy source package
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.2/src/haproxy-2.2.0.tar.gz
-tar xzvf haproxy-2.2.0.tar.gz
-cd haproxy-2.2.0
+wget https://www.haproxy.org/download/2.3/src/haproxy-2.3.10.tar.gz
+tar xzvf haproxy-2.3.10.tar.gz
+cd haproxy-2.3.10
 ```
 
 #### 1.4) Build and Install HAProxy
@@ -70,12 +71,13 @@ cd haproxy-2.2.0
 make TARGET=linux-glibc
 sudo make install
 ```
-_**Note:** For more advanced build options, please visit the installation [documention](https://github.com/haproxy/haproxy/blob/v2.1.0/INSTALL) for HAProxy._
+_**Note:** For more advanced build options, please visit the installation [documention](https://github.com/haproxy/haproxy/blob/v2.3.0/INSTALL) for HAProxy._
 
 ```
 > haproxy -v
-> HA-Proxy version 2.2.0 2020/07/07 - https://haproxy.org/
+> HA-Proxy version 2.3.10-4764f0e 2021/04/23 - https://haproxy.org/
 ```
+_**Note:** If you encounters `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
 
 ## Step 2: Testing - Simple Round-Robin Load Balancing Test
 
@@ -103,7 +105,7 @@ serve('0.0.0.0', 9000);
 serve('0.0.0.0', 9001);
 serve('0.0.0.0', 9002);
 ```
-_**Note:** For RHEL 7, download Node.js v8.17.0 from [here](https://nodejs.org/dist/latest-v8.x/). For RHEL 8, SLES and Ubuntu, you may install Node.js in their own respective repo._  
+_**Note:** You can download the latest Node.js binaries from [here](https://nodejs.org/en/download/). For RHEL 8, SLES and Ubuntu, you may also install Node.js in their own respective repo._
 
 #### 2.2) Create a config file `haproxy.cfg` to serve as the configuration file for this test
 
@@ -129,7 +131,8 @@ backend neo4j
     balance roundrobin
     option forwardfor
     http-request set-header X-Forwarded-Port %[dst_port]
-    option httpchk HEAD / HTTP/1.1\r\nHost:localhost
+    option httpchk HEAD / HTTP/1.1
+    http-check send meth HEAD ver HTTP/1.1 hdr Host localhost
     server s1 127.0.0.1:9000 maxconn 32
     server s2 127.0.0.1:9001 maxconn 32
     server s3 127.0.0.1:9002 maxconn 32
@@ -146,12 +149,12 @@ _**Note:** This assumes that `server.js` from Step 2.1 is being run on the same 
 haproxy -f haproxy.cfg
 ```
 _**Note:** This will normally need to be done as root, or HAProxy will not have authority to access one or more ports, such as 80 and 8080._
-```
-node server.js   (For RHEL/SLES)
-nodejs server.js (For Ubuntu)
+
+```bash
+node server.js
 ```
 
-#### 2.4) Navigate to the URL address of the server running HAProxy 
+#### 2.4) Navigate to the URL address of the server running HAProxy
 
 The browser displays the webpage from the list of servers in `haproxy.cfg`. If the browser is refreshed, it should cycle through the provided servers `server.js` in a round-robin fashion.
 
