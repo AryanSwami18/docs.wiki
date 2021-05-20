@@ -40,7 +40,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
        * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
 	  
   
-  * SLES (12 SP5, 15 SP1, 15 SP2)
+  * SLES (12 SP5, 15 SP2)
     
     * With IBM SDK
       ```shell
@@ -55,7 +55,7 @@ Apache Kafka binaries are available and can be downloaded from [here](https://ka
        * Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8-openj9#s390x_linux)       
 	  
 
-  * Ubuntu (18.04, 20.04, 20.10)
+  * Ubuntu (18.04, 20.04, 21.04)
     
     * With IBM SDK
 	    ```shell  
