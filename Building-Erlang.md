@@ -4,13 +4,13 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *   Ubuntu 18.04 has `20.2.2`
 *   Ubuntu 20.04 has `22.2`
-*   Ubuntu 20.10 has `23.0`
+*   Ubuntu 20.04 has `23.2.6`
 *   SLES 15 SP2 has  `22.2.7`
 
 The instructions provided below specify the steps to build Erlang version 23.3 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP2)
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -77,7 +77,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel autoconf flex gawk libopenssl-1_1-devel libxml2-devel gzip libxslt-tools java-11-openjdk-devel
         ```
 
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04, 21.04)
     
     *   With AdoptJDK11
         ```bash
