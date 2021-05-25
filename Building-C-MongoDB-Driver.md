@@ -22,7 +22,7 @@ _**General Notes:**_
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-  * RHEL (7.8, 7.9)
+  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
     ```
     sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig tar wget
     ```
@@ -38,11 +38,6 @@ _**General Notes:**_
       make
       sudo make install
       ```
-
-  * RHEL (8.1, 8.2, 8.3)
-    ```
-    sudo yum install -y cyrus-sasl-devel gcc-c++ cmake make openssl-devel pkgconfig tar wget
-    ```
 
   * Ubuntu (18.04, 20.04, 20.10)
     ```
