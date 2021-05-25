@@ -36,6 +36,15 @@ export SOURCE_ROOT=/<source_root>/
 	# Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
 	scl enable devtoolset-7 bash
 
+    ```
+
+  * RHEL (8.1, 8.2, 8.3)
+    ```sh
+	sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils
+    ```
+
+  * Install cmake (Only for RHEL)
+    ```sh	
 	# Install cmake 3.x
 	cd $SOURCE_ROOT
 	wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
@@ -44,11 +53,6 @@ export SOURCE_ROOT=/<source_root>/
 	./configure --prefix=/usr/local
 	make && sudo make install
 	export PATH=$PATH:/usr/local/bin
-    ```
-
-  * RHEL (8.1, 8.2, 8.3)
-    ```sh
-	sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive cmake diffutils
     ```
 
   * SLES 12 SP5
