@@ -19,7 +19,7 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
     sudo yum install -y java-11-openjdk-devel
     ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
@@ -29,7 +29,7 @@ WildFly binaries are available and can be downloaded from [here](https://wildfly
     sudo apt-get update
     sudo apt-get install -y openjdk-11-jdk
     ```
-_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.10+9` was used while verifying these instructions.
+_**Note:**_ AdoptOpenJDK 11 version `11.0.11+9` was used while verifying these instructions.
 
 ## Step 2: Set Environment Variables
 
