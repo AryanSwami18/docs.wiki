@@ -8,7 +8,7 @@ Below versions of Ansible are available in respective distributions at the time 
 *  SLES 15 SP2 has `2.9.6`
 *	Ubuntu 18.04 has `2.5.1`
 *	Ubuntu 20.04 has `2.9.6`
-*	Ubuntu 20.04 has `2.10.7`
+*	Ubuntu 21.04 has `2.10.7`
 
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
@@ -54,7 +54,7 @@ _**General Notes:**_
 * Ubuntu (18.04, 20.04, 21.04)
    ```shell
    sudo apt-get update -y
-   sudo apt-get install -y python3-dev python3-pip gcc libffi-dev libssl-dev
+   sudo apt-get install -y python3-dev python3-markupsafe python3-pip gcc libffi-dev libssl-dev
    ```
 
 ## Step 2: Install Ansible
