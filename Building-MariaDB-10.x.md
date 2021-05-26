@@ -7,12 +7,12 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 *    SLES (12 SP5) has `10.2.36`
 *    SLES (15 SP2) has `10.4.17`
 *    Ubuntu (18.04) has `10.1.48`
-*    Ubuntu (20.04, 20.10) has `10.3.29`
+*    Ubuntu (20.04) has `10.3.29`
 
-The instructions provided below specify the steps to build MariaDB v10.5.9 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v10.5.10 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,7 +26,7 @@ _**General Notes:**_
    Use the following commands to build mariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.5.9/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.5.10/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -44,7 +44,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     ```
 *   RHEL (8.1, 8.2, 8.3)
     ```bash
-    sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname
+    sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname libarchive
     ```
 *   SLES (12 SP5)
     ```bash
@@ -56,7 +56,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     sudo zypper install -y which git gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel libboost_program_options-devel check-devel gawk pam-devel patch hostname
     ```
 
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04, 21.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev
@@ -68,7 +68,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.5.9
+   git checkout mariadb-10.5.10
    ```
 
 **3.2** Build and install
@@ -115,10 +115,10 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    ```
    The output should look similar to this:
    ```bash
-   bin/mysqladmin  Ver 9.1 Distrib 10.5.9-MariaDB, for Linux on s390x
+   bin/mysqladmin  Ver 9.1 Distrib 10.5.10-MariaDB, for Linux on s390x
    Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
-   Server version          10.5.9-MariaDB
+   Server version          10.5.10-MariaDB
    Protocol version        10
    Connection              Localhost via UNIX socket
    UNIX socket             /tmp/mysql.sock
@@ -143,7 +143,7 @@ _**Note:** All test cases should pass successfully._
    cd $SOURCE_ROOT
    git clone git://github.com/codership/galera.git
    cd galera
-   git checkout release_26.4.7
+   git checkout release_26.4.8
    git submodule init
    git submodule update
    ```
@@ -181,7 +181,7 @@ The exact configuration values will be different for each installation. The foll
 
 
 ## References
-[https://mariadb.org/get-involved/getting-started-for-developers/get-code-build-test/](https://mariadb.org/get-involved/getting-started-for-developers/get-code-build-test/)
-[https://mariadb.com/kb/en/library/generic-build-instructions/](https://mariadb.com/kb/en/library/generic-build-instructions/)
-[https://mariadb.com](https://mariadb.com)
+[https://mariadb.org/get-involved/getting-started-for-developers/get-code-build-test/](https://mariadb.org/get-involved/getting-started-for-developers/get-code-build-test/)</br>
+[https://mariadb.com/kb/en/library/generic-build-instructions/](https://mariadb.com/kb/en/library/generic-build-instructions/) </br>
+[https://mariadb.com](https://mariadb.com)</br>
 [https://galeracluster.com](https://galeracluster.com)
