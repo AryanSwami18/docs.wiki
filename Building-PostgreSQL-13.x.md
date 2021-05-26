@@ -3,18 +3,18 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `9.2.24`
-* RHEL 8.1 has `10.6`
-* RHEL (8.2, 8.3) has `10.14`
-* SLES 12 SP5 has `10.15`
-* SLES (15 SP2) has `12.5` 
-* Ubuntu 18.04 has `10.15`
-* Ubuntu (20.04, 20.10) has `12.5`
+* RHEL (8.1, 8.2, 8.3) has `10.15`
+* SLES 12 SP5 has `12.0.1-4.4.1`
+* SLES (15 SP2) has `13-4.6.7`
+* Ubuntu 18.04 has `10.12-0`
+* Ubuntu 20.04 has `12.2-4`
+* Ubuntu 21.04 has `13.2-1`
 
 
-The instructions provided below specify the steps to build PostgreSQL version 13.2 on Linux on IBM Z for
+The instructions provided below specify the steps to build PostgreSQL version 13.3 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/13.2/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/13.3/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -56,7 +56,7 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk gzip
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev
@@ -75,14 +75,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v13.2/postgresql-13.2.tar.gz
-  tar xf postgresql-13.2.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v13.3/postgresql-13.3.tar.gz
+  tar xf postgresql-13.3.tar.gz
   ```
 
 #### 2.4) Build and Install PostgreSQL
 
   ```
-  cd $SOURCE_ROOT/postgresql-13.2
+  cd $SOURCE_ROOT/postgresql-13.3
   ./configure
   make
   make check
