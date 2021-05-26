@@ -4,13 +4,13 @@ Below versions of Ruby on Rails are available in respective distributions at the
 
   * Ubuntu 18.04 has `4.2.10`
   * Ubuntu 20.04 has `5.2.3`
-  * Ubuntu 20.10 has `5.2.4.3`
+  * Ubuntu 21.04 has `6.0.3.5`
   * SLES 15 SP2 has `5.1.4`
 
-The instructions provided below specify the steps to build Rails version 6.1.3.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Rails version 6.1.3.2 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -56,24 +56,31 @@ _**General Notes:**_
        sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch tar gzip shared-mime-info
        ```
 
-   * Ubuntu (18.04, 20.04, 20.10)
+   * Ubuntu (18.04, 20.04)
        ```
        sudo apt-get update
        sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch
        ```
+       
+   * Ubuntu 21.04
+       ```
+       sudo apt-get update
+       sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch ruby-nokogiri
+       ```    
+   
 
 #### 2.2) Install Ruby on Rails via gem
 
        sudo gem install rake                   # For Ubuntu
-       gem install rails -v 6.1.3.1              # For RHEL and SLES 12.x
-       sudo gem install rails -v 6.1.3.1         # For Ubuntu and SLES 15.x
-       sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.1.3.1/exe/rails /usr/bin/rails   # For SLES 15.x
+       gem install rails -v 6.1.3.2              # For RHEL and SLES 12.x
+       sudo gem install rails -v 6.1.3.2         # For Ubuntu and SLES 15.x
+       sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.1.3.2/exe/rails /usr/bin/rails   # For SLES 15.x
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 6.1.3.1
+       Rails 6.1.3.2
 
 ## References:	 
 * http://rubyonrails.org/
