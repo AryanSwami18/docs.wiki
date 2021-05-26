@@ -49,9 +49,9 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	Ubuntu (18.04, 20.04, 20.10)
+*	Ubuntu (18.04, 20.04, 21.04)
 
-	* With IBM SDK
+	* With IBM SDK (Except Ubuntu 21.04)
 
 		```
 		sudo apt-get update
