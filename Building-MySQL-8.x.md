@@ -3,11 +3,11 @@
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
 *	RHEL (8.1, 8.2, 8.3) has `8.0.21`
-*	Ubuntu 18.04 has `5.7.33` 
-*	Ubuntu (20.04, 20.10) has `8.0.23`
+*	Ubuntu 18.04 has `5.7.34` 
+*	Ubuntu (20.04, 20.10) has `8.0.25`
 
 
-The instructions provided below specify the steps to build MySQL version 8.0.23 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MySQL version 8.0.25 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP2)
 *	Ubuntu 18.04
@@ -25,7 +25,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.23/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.25/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -39,84 +39,21 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL (7.8, 7.9)
     ```shell
-    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen
+    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen llvm-toolset-7-cmake devtoolset-7-gcc devtoolset-7-gcc-c++
+    sudo ln -s /opt/rh/llvm-toolset-7/root/bin/cmake /usr/local/bin/cmake
     ```
 
-    *   Install GCC 7.3.0
-        ```
-        cd $SOURCE_ROOT
-        wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-7.3.0/gcc-7.3.0.tar.gz
-        tar -xzf gcc-7.3.0.tar.gz
-        cd gcc-7.3.0/
-        ./contrib/download_prerequisites
-        mkdir build
-        cd build
-        ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
-        make
-        sudo make install
-        sudo cp /usr/local/lib64/libstdc* /usr/lib64/
-        ```
-
-        Set the environment variable.
-        ```shell
-        export PATH=/usr/local/bin:$PATH
-        export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
-        ```
-        **Note:** You may need to set `LD_LIBRARY_PATH` if you plan on using superuser commands.
-
-
-    *   Install CMake 3.5.2
-        ```
-        cd $SOURCE_ROOT
-        wget https://cmake.org/files/v3.5/cmake-3.5.2.tar.gz
-        tar -xzf cmake-3.5.2.tar.gz
-        cd cmake-3.5.2
-        ./bootstrap
-        make
-        sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/
-        ```
-		
 *   RHEL (8.1, 8.2, 8.3)
     ```shell
-    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel
+    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive
     ```
 	
 *   SLES 12 SP5
     ```shell
-    sudo zypper install -y cmake bison gcc gcc-c++ git ncurses-devel openssl openssl-devel pkg-config gawk doxygen tar
+    sudo zypper install -y cmake bison gcc gcc-c++ git ncurses-devel openssl openssl-devel pkg-config gawk doxygen tar gcc7 gcc7-c++
     ```
 
-    *   Install GCC 7.3.0
-        ```
-        cd $SOURCE_ROOT
-        wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-7.3.0/gcc-7.3.0.tar.gz
-        tar -xzf gcc-7.3.0.tar.gz
-        cd gcc-7.3.0/
-        ./contrib/download_prerequisites
-        mkdir build
-        cd build
-        ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
-        make
-        sudo make install
-        sudo cp /usr/local/lib64/libstdc* /usr/lib64/
-        ```
-
-        Set the environment variable.
-        ```shell
-        export PATH=/usr/local/bin:$PATH
-        export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
-        ```
-
-        Create Symbol Link with new version of GCC as follows:
-        ```
-        sudo ln -sf /usr/local/bin/gcc /usr/bin/gcc
-        sudo ln -sf /usr/local/bin/g++ /usr/bin/g++
-        sudo ln -sf /usr/bin/gcc /usr/bin/cc
-        sudo ln -sf /usr/local/bin/g++ /usr/bin/c++
-        ```
-        **Note:** You may need to set `LD_LIBRARY_PATH` if you plan on using superuser commands.
-
-*   SLES (15 SP1, 15 SP2)
+*   SLES 15 SP2
     ```
     sudo zypper install -y cmake bison gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkg-config gawk doxygen
     ```
@@ -135,7 +72,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.23
+git checkout mysql-8.0.25
 mkdir build
 cd build
 wget https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73_0.tar.bz2 -O boost_1_73_0.tar.gz
@@ -145,7 +82,7 @@ wget https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73
 
 *   RHEL (7.x)
     ```shell
-    cmake .. -DDOWNLOAD_BOOST=0 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++
+    cmake .. -DDOWNLOAD_BOOST=0 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/opt/rh/devtoolset-7/root/bin/gcc -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-7/root/bin/g++
     make
     sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/  
     ```
