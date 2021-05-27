@@ -63,7 +63,7 @@ _**General Notes:**_
 
    * RHEL (8.1, 8.2, 8.3)
    ```bash
-   sudo yum install -y gcc-c++ autoconf cmake git wget make ncurses-devel curl xz diffutils bison
+   sudo yum install -y gcc-c++ autoconf libarchive cmake git wget make ncurses-devel curl xz diffutils bison
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
@@ -223,7 +223,7 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v20.2.5-dirty
+Build Tag:        v20.2.7-dirty
 Build Time:       2021/02/22 23:39:50
 Distribution:     CCL
 Platform:         linux s390x (s390x-linux-gnu)
@@ -236,7 +236,7 @@ Build Type:       development
 Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-cluster.html) link to start a local cluster and CockroachDB SQL.
 
 #### References:
-https://www.cockroachlabs.com/docs
-https://www.cockroachlabs.com/docs/stable/learn-cockroachdb-sql.html#before-you-begin
-https://github.com/cockroachdb/cockroach
-https://wiki.crdb.io/wiki/spaces/CRDB/pages/181338446/Getting+and+building+from+source
+https://www.cockroachlabs.com/docs  
+https://www.cockroachlabs.com/docs/stable/learn-cockroachdb-sql.html#before-you-begin  
+https://github.com/cockroachdb/cockroach  
+https://wiki.crdb.io/wiki/spaces/CRDB/pages/181338446/Getting+and+building+from+source  
