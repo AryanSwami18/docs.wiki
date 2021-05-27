@@ -34,7 +34,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
    ```
-   sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc openssl-devel openssl tar curl libcurl-devel krb5-devel make patch
+   sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make patch
    ```
 
 *  SLES (12 SP5, 15 SP1, 15 SP2)
