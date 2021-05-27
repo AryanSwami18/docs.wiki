@@ -46,8 +46,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * RHEL (8.1, 8.2, 8.3)
     ```bash
-    sudo dnf install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch ncurses-devel libtool \
-        elfutils-libelf-devel diffutils which kernel-devel-$(uname -r) rpm-build createrepo
+    sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch ncurses-devel libtool \
+        elfutils-libelf-devel diffutils which kernel-devel-$(uname -r) rpm-build createrepo libarchive
     ```
     
   * SLES (12 SP5)
