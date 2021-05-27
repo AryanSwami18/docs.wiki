@@ -71,7 +71,7 @@ export PREFIX=/usr/local                  # /<prefix>/
     libffi-devel libpciaccess-devel libxml2-devel \
     libtool diffutils libtool-ltdl-devel trousers-devel \
     libunistring-devel libicu-devel readline-devel \
-    lua-devel patch systemd-devel valgrind-devel
+    lua-devel patch systemd-devel valgrind-devel net-tools
    ```
 
 * RHEL 8.x
