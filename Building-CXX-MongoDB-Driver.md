@@ -37,7 +37,7 @@ _**General Notes:**_
     
 * RHEL (8.1, 8.2, 8.3)
   ```shell
-  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget diffutils cmake python3
+  sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget diffutils cmake python3 libarchive
   ```
   
 * SLES (12 SP5, 15 SP1, 15 SP2)
