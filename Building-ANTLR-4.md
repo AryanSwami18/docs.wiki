@@ -85,7 +85,7 @@ source /opt/rh/devtoolset-7/enable
 
 * RHEL (8.1, 8.2, 8.3)
 ```bash
-sudo yum install -y unzip xz libuuid-devel curl wget git make gcc gcc-c++ python2 python3.8 cmake clang
+sudo yum install -y unzip xz libuuid-devel curl wget git make gcc gcc-c++ python2 python3.8 cmake clang libarchive
 ```
 
 * UBUNTU (18.04, 20.04, 20.10)
