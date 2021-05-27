@@ -1,3 +1,4 @@
+
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
@@ -42,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
 
 * RHEL (8.1, 8.2, 8.3)
     ```shell
-    sudo yum install -y ninja-build cmake perl gcc gcc-c++ openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang
+    sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang
     ```
 
 * SLES 12 SP5
