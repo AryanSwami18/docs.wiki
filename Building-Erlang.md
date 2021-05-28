@@ -4,7 +4,7 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *   Ubuntu 18.04 has `20.2.2`
 *   Ubuntu 20.04 has `22.2`
-*   Ubuntu 20.04 has `23.2.6`
+*   Ubuntu 21.04 has `23.2.6`
 *   SLES 15 SP2 has  `22.2.7`
 
 The instructions provided below specify the steps to build Erlang version 23.3 on Linux on IBM Z for following distributions:
