@@ -42,7 +42,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   * RHEL (8.1, 8.2, 8.3)
     ```sh
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config libtool wget patch \
-        curl elfutils-libelf-devel kernel-devel-$(uname -r) glibc-static libstdc++-static kmod
+        curl elfutils-libelf-devel kernel-devel-$(uname -r) glibc-static libstdc++-static kmod libarchive
     ```  
 
   * SLES (12 SP5)
