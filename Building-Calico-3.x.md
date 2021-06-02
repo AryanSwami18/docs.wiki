@@ -41,7 +41,7 @@ source $HOME/setenv.sh    #Source environment file
 * RHEL (7.8, 8.1, 8.2)
 
   ```bash
-  sudo yum install -y curl git wget tar gcc glibc-static.s390x make which patch
+  sudo yum install -y curl git wget tar gcc make which patch
   ```
 
 * SLES (12 SP5, 15 SP2)
@@ -216,7 +216,7 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
 * Build the binaries and docker image for `typha`
   
   ```bash
-  ARCH=s390x GO_BUILD_VER=v0.39 image 
+  ARCH=s390x make GO_BUILD_VER=v0.39 image 
   ```
 
 ### 4.5) Build Felix
