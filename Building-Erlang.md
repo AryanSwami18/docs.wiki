@@ -2,21 +2,22 @@
 
 Below versions of Erlang are available in respective distributions at the time of creation of these build instructions:
 
+*   RHEL(8.1, 8.2, 8.3) have `22.0.7`
 *   Ubuntu 18.04 has `20.2.2`
-*   Ubuntu 20.04 has `22.2`
+*   Ubuntu 20.04 has `22.2.7`
 *   Ubuntu 21.04 has `23.2.6`
 *   SLES 15 SP2 has  `22.2.7`
 
-The instructions provided below specify the steps to build Erlang version 23.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Erlang version 24.0 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP2)
 *   Ubuntu (18.04, 20.04, 21.04)
 
-_**General Notes:**_ 	 
+_**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
-*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._ 
+*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and Install Erlang 
+## Step 1: Build and Install Erlang
 
 #### 1.1) Build using script
 
@@ -25,11 +26,11 @@ If you want to build erlang using manual steps, go to STEP 1.2.
 Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/23.3/build_erlang.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/24.0/build_erlang.sh
 
 # Build erlang
-bash build_erlang.sh   [Provide -t option for executing build with tests]
-```	
+bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { AdoptJDK11_OPENJ9, AdoptJDK11_HOTSPOT, OpenJDK11 }]
+```
 
 If the build completes successfully, go to STEP 1.4. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
@@ -39,7 +40,7 @@ export SOURCE_ROOT=/<source_root>/
 ```
  
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-	
+
     *   With AdoptJDK11
         ```
         sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
@@ -96,9 +97,9 @@ export SOURCE_ROOT=/<source_root>/
  
 ```
 cd $SOURCE_ROOT
-wget http://erlang.org/download/otp_src_23.3.tar.gz
-tar -xzf otp_src_23.3.tar.gz
-cd otp_src_23.3
+wget http://erlang.org/download/otp_src_24.0.tar.gz
+tar -xzf otp_src_24.0.tar.gz
+cd otp_src_24.0
 ./configure --prefix=/usr
 make
 sudo make install
@@ -111,41 +112,22 @@ erl --version
 ```
 You should see a shell shown below:
 ```
-Erlang/OTP 23 [erts-11.2] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1]
+Erlang/OTP 24 [erts-12.0] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
 
-Eshell V11.2  (abort with ^G)
+Eshell V12.0  (abort with ^G)
 1>
 ```
 _**Note:**_ To exit from the shell type \<CTRL\>-G, and then once User switch command is displayed, type q to exit.
-
 
 ## Step 2: Testing
 #### 2.1) Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_23.3
+cd $SOURCE_ROOT/otp_src_24.0
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
 $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
-```
-_**Note:**_ *Based on your timezone, 2 test cases could fail in the `time_SUITE` test suite. The test suite checks the output of `date +%Z`, and if it starts with "SAST", the test assumes that the time zone is UTC+2 all year; otherwise it assumes UTC+1 in the winter and UTC+2 in the summer (northern hemisphere). 
-They can be fixed by editing the file `$SOURCE_ROOT/otp/erts/emulator/test/time_SUITE.erl`.*
-
-For example: If your timezone is EST, add the following changes to `time_SUITE.erl`.
-  
-```diff
-@@ -865,8 +865,8 @@ test_data() ->
-        case os:type() of
-            {unix,_} ->
-                case os:cmd("date '+%Z'") of
--                   "SAST"++_ ->
--                       {2,2};
-+                   "EST"++_ ->
-+                       {-5,-4};
-                    _ ->
-                        {?timezone,?dst_timezone}
-                end;
 ```
  
 ## References:
