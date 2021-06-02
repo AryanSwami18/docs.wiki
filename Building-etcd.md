@@ -3,15 +3,16 @@
 Below versions of etcd are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 18.04 has `3.2.17`
-* Ubuntu (20.04, 20.10) has `3.2.26`
-* RHEL (7.8, 7.9) have `3.2.28`
+* Ubuntu 20.04 has `3.2.26`
+* Ubuntu 21.04 has `3.3.25`
+* RHEL (7.8, 7.9) have `3.2.32`
 * SLES 15 SP2 has `3.4.3`
 
-The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.15 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [etcd](https://coreos.com/etcd/) version 3.4.16 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
 
 _**General Notes:**_ 	 
@@ -26,7 +27,7 @@ _**General Notes:**_
    Use the following commands to build etcd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/etcd). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.15/build_etcd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/etcd/3.4.16/build_etcd.sh
 
    # Build etcd
    bash build_etcd.sh   [Provide -t option for executing build with tests]
@@ -51,7 +52,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
    sudo zypper install curl git wget tar gcc which gzip
   ```
     
-* Ubuntu (18.04, 20.10)
+* Ubuntu (18.04, 21.04)
   ```bash
    sudo apt-get update
    sudo apt-get install git curl wget tar gcc
@@ -80,7 +81,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT/src/github.com/etcd-io
     git clone http://github.com/etcd-io/etcd
     cd etcd
-    git checkout v3.4.15
+    git checkout v3.4.16
  ```
 #### Step 5: Set GOPATH and ETCD_DATA_DIR   
  ```bash
@@ -115,7 +116,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
  ```  
  The output should contain the version info of etcd:
  ```bash
- 2021-03-08 21:15:45.270236 I | etcdmain: etcd Version: 3.4.15
+ 2021-03-08 21:15:45.270236 I | etcdmain: etcd Version: 3.4.16
  ``` 
 
 *    Command to use with config file 
