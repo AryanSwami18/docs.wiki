@@ -4,11 +4,11 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 
 * RHEL (7.8, 7.9) has `9.2.24`
 * RHEL (8.1, 8.2, 8.3) has `10.15`
-* SLES 12 SP5 has `12.0.1-4.4.1`
-* SLES (15 SP2) has `13-4.6.7`
-* Ubuntu 18.04 has `10.12-0`
-* Ubuntu 20.04 has `12.2-4`
-* Ubuntu 21.04 has `13.2-1`
+* SLES 12 SP5 has `12.7`
+* SLES 15 SP2 has `12.6`
+* Ubuntu 18.04 has `10.17`
+* Ubuntu 20.04 has `12.7`
+* Ubuntu 21.04 has `13.2`
 
 
 The instructions provided below specify the steps to build PostgreSQL version 13.3 on Linux on IBM Z for
