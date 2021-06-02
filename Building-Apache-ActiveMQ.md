@@ -2,7 +2,8 @@
 
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu 18.04 has `5.15.8`
-*   Ubuntu (20.04, 20.10) have `5.15.11`
+*   Ubuntu 20.04 has `5.15.11`
+*   Ubuntu 21.04 has `5.16.1`
 
 ### **_General Notes:_**
 
@@ -17,41 +18,83 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 #### 1. Install Java
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-  ```
-  sudo yum install -y java-1.8.0-openjdk-devel net-tools wget tar
-  ```
+  * With IBM SDK
+    ```bash
+    sudo yum install -y java-1.8.0-ibm-devel net-tools wget tar
+    ```
 
-* SLES 12 SP5
-  ```
-  sudo zypper install -y java-1_8_0-openjdk-devel net-tools wget tar gzip
-  ```
+  * With OpenJDK
+    ```bash
+    sudo yum install -y java-1.8.0-openjdk-devel net-tools wget tar
+    ```
 
-* SLES 15 SP2
-  ```
-  sudo zypper install -y java-1_8_0-openjdk-devel wget tar gzip net-tools-deprecated
-  ```
+  * With AdoptOpenJDK (OpenJDK8 with OpenJ9)
+    ```bash
+    sudo yum install -y net-tools wget tar
+    ```
 
-* Ubuntu (18.04, 20.04, 20.10)
-  ```
-  sudo apt-get update
-  sudo apt-get install -y openjdk-8-jdk net-tools wget tar
-  ```
+    Download [AdoptOpenJDK 8 with OpenJ9](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
+
+* SLES (12 SP5, 15 SP2)
+  * With IBM SDK
+    ```bash
+    sudo zypper install --auto-agree-with-licenses -y java-1_8_0-ibm-devel net-tools wget tar gzip
+    ```
+
+  * With OpenJDK
+    ```bash
+    sudo zypper install -y java-1_8_0-openjdk-devel net-tools wget tar gzip
+    ```
+
+  * With AdoptOpenJDK (OpenJDK8 with OpenJ9)
+    ```bash
+    sudo zypper install -y net-tools wget tar gzip
+    ```
+
+    Download [AdoptOpenJDK 8 with OpenJ9](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
+
+* Ubuntu (18.04, 20.04, 21.04)
+  * With IBM SDK
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y net-tools wget tar
+    ```
+
+     Download [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) SDK and follow the instructions as per given in the link. Update `JAVA_HOME` and `PATH` accordingly.
+
+  * With OpenJDK
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y openjdk-8-jdk net-tools wget tar
+    ```
+
+  * With AdoptOpenJDK (OpenJDK8 with OpenJ9)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y net-tools wget tar
+    ```
+
+    Download [AdoptOpenJDK 8 with OpenJ9](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
 #### 2. Set JAVA_HOME
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* Set environment variables only for OpenJDK:
   ```bash
-  export JAVA_HOME=/usr/lib/jvm/java
+  export JAVA_HOME=/usr/lib/jvm/java-1.8.0                    # Only for RHEL
+  export JAVA_HOME=/usr/lib64/jvm/java-1.8.0                  # Only for SLES
+  export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x      # Only for Ubuntu
   ```
 
-* SLES (12 SP5, 15 SP2)
+* Set environment variables only for IBM SDK:
   ```bash
-  export JAVA_HOME=/usr/lib64/jvm/java-openjdk
+  export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm                      # Only for RHEL
+  export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm                    # Only for SLES
+  export JAVA_HOME=/<Path to IBM SDK>/                              # Only for Ubuntu
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Set environment variables only for AdoptOpenJdk 8 (with OpenJ9):
   ```bash
-  export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-s390x
+  export JAVA_HOME=/<Path to JDK>/
   ```
 
 #### 3. Start ActiveMQ
@@ -90,7 +133,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    2021-01-26 20:54:43,073 | INFO  | Apache ActiveMQ 5.16.1 (localhost, ID:39235-1611694482911-0:1) is starting | org.apache.activemq.broker.BrokerService | main
+    2021-05-07 13:30:21,853 | INFO  | Apache ActiveMQ 5.16.2 (localhost, ID:ec46827ed0e4-41601-1620394221695-0:1) is starting | org.apache.activemq.broker.BrokerService | main
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
@@ -109,6 +152,6 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
     ```
 
 ## References:
-http://activemq.apache.org/getting-started.html   
-http://activemq.apache.org/web-samples.html   
-http://activemq.apache.org/examples.html    
+http://activemq.apache.org/getting-started.html
+http://activemq.apache.org/web-samples.html
+http://activemq.apache.org/examples.html
