@@ -15,6 +15,8 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
+_**Note:** Apache Tomcat(v10.0.6) was verified at the time of creation of these instructions
+
 #### 1. Install Java
 
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
