@@ -5,7 +5,7 @@
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 [Apache Zeppelin](https://zeppelin.apache.org/) binaries are available and can be downloaded from [here](http://zeppelin.apache.org/download.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
-​
+
 _**Note:** Apache Zeppelin(v0.9.0) was verified at the time of creation of these instructions_
 
 #### Step 1: Install Java
