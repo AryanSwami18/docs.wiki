@@ -7,6 +7,8 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
+_**Note:** Apache Solr(v8.8.2) was verified at the time of creation of these instructions_
+
 ## Step 1: Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
