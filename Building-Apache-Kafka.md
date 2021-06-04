@@ -7,6 +7,8 @@ _**General Notes:**_
 
 Apache Kafka binaries are available and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
+_**Note:** Apache Kafka(v2.8.0) was verified at the time of creation of these instructions_
+
 #### Step 1: Install Dependencies
 
   * RHEL (7.8, 7.9)	   
