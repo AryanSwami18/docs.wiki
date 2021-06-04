@@ -6,6 +6,7 @@ _**General Notes:**_
 
 Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). Following are the dependencies to be installed. 
  
+Note: Apache Ignite(v2.10.0) was verified at the time of creation of these instructions
 
 ####  1. Install Java (RHEL(7.8, 7.9, 8.1, 8.2, 8.3), SLES(12 SP5, 15 SP2), Ubuntu(18.04, 20.04, 20.10))
   * Download and install AdoptOpenJDK 11 from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux)  
