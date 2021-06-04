@@ -15,7 +15,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v10.0.6) was verified at the time of creation of these instructions
+_**Note:** Apache Tomcat(v10.0.6) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 
