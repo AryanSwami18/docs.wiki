@@ -5,6 +5,8 @@ Latest builds for Ubuntu and RHEL are available [here](http://pkg.jenkins.io/).
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
+_**Note:** Jenkins(v2.277.4) was verified at the time of creation of these instructions_
+
 Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
