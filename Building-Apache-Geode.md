@@ -7,6 +7,8 @@ _**General Notes:**_
 
 Apache Geode binaries are available and can be downloaded from [here](https://geode.apache.org/releases/). To use these binaries, Java needs to be installed on mentioned distributions.
 
+_**Note:** Apache Geode(v1.13.2) was verified at the time of creation of these instructions_
+
 ## Step 1: Install Prerequisites  
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
