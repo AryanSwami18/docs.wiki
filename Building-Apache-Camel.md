@@ -7,6 +7,8 @@
 
 [Apache Camel](https://camel.apache.org/) binary releases are available [here](https://camel.apache.org/releases/release-3.9.0/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
+_**Note:** Apache Camel(v3.9.0) was verified at the time of creation of these instructions_
+
 #### 1. Install Java
 
 ```bash
