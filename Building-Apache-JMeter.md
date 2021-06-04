@@ -11,6 +11,8 @@ Below versions of Apache JMeter are available in respective distributions at the
 
 Apache Jmeter binaries are available and can be downloaded from [here](https://archive.apache.org/dist/jmeter/binaries/). To use these binaries, Java needs to be installed on mentioned distributions.
 
+Note: Apache JMeter(v5.4.1) was verified at the time of creation of these instructions
+
 #### 1. Install Java   
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
