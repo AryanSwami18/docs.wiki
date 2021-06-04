@@ -13,6 +13,8 @@ _**General Notes:**_
 
 MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.2/driver/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
 
+_**Note:** MongoDB Java Driver(v4.2.3) was verified at the time of creation of these instructions_
+
 ## Step 1: Install AdoptOpenJDK 11
 
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3) , SLES (12 SP5, 15 SP2) and Ubuntu (18.04, 20.04, 20.10)
