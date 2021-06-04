@@ -32,10 +32,16 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo apt update && sudo apt install -y zlib1g-dev
   ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5)
 
   ```shell
   sudo zypper install -y gzip awk
+  ```
+  
+* SLES (15 SP2)
+
+  ```shell
+  sudo zypper install -y gzip awk zlib-devel
   ```
 
 * Build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
