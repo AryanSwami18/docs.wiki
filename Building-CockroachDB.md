@@ -1,7 +1,7 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build CockroachDB version 20.2.7 on Linux on IBM Z for the following distributions:
-*   Ubuntu (18.04, 20.04, 20.10)
+The instructions provided below specify the steps to build CockroachDB version 21.1.1 on Linux on IBM Z for the following distributions:
+*   Ubuntu (18.04, 20.04, 21.04)
 *   SLES (12 SP5, 15 SP2)
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build script. Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/20.2.7/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.1.1/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -31,7 +31,7 @@ _**General Notes:**_
    export SOURCE_ROOT=/<source_root>/
    ```
 
-   * Ubuntu (18.04, 20.04, 20.10)
+   * Ubuntu (18.04, 20.04, 21.04)
    ```shell
    sudo apt-get update && sudo apt-get -y install g++ autoconf automake cmake wget libncurses5-dev bison xz-utils patch git curl
    ```
@@ -91,12 +91,12 @@ _**General Notes:**_
    scl enable devtoolset-7 bash
    ```
 
-#### 1.5) Install Go 1.13.15
+#### 1.5) Install Go 1.15.6
 
    ```bash
    cd $SOURCE_ROOT
-   wget https://storage.googleapis.com/golang/go1.13.15.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.13.15.linux-s390x.tar.gz
+   wget https://storage.googleapis.com/golang/go1.15.6.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.15.6.linux-s390x.tar.gz
    export PATH=/usr/local/go/bin:$PATH
    ```
 
@@ -137,7 +137,7 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v20.2.7
+   git checkout v21.1.1
    git submodule update --init --recursive # Fetch the submodules
    ```
 
@@ -145,10 +145,7 @@ _**General Notes:**_
 
    ```bash
    cd $SOURCE_ROOT/src/github.com/cockroachdb/cockroach
-	curl -sSL https://github.com/cockroachdb/cockroach/commit/0de1fd4d19b9cf39ea2c4cce668714c8ec9394b4.patch | git apply -
-	curl -sSL https://github.com/ianlancetaylor/cgosymbolizer/commit/d43e30eacb43da92f28d523438f977af0a7b6072.patch | git apply --directory=vendor/github.com/ianlancetaylor/cgosymbolizer -
-	curl -sSL https://github.com/apache/arrow/commit/aca707086160afd92da62aa2f9537a284528e48a.patch | git apply --directory=vendor/github.com/apache/arrow --exclude '**/array/bufferbuilder_numeric_test.go' -
-	curl -sSL https://github.com/cockroachdb/snappy/commit/060abe547466cfd7cec09e53846e9e205d019045.patch | git apply --directory=c-deps/snappy -
+   curl -sSL https://github.com/apache/arrow/commit/aca707086160afd92da62aa2f9537a284528e48a.patch | git apply --directory=vendor/github.com/apache/arrow --exclude '**/array/bufferbuilder_numeric_test.go' -
    ```
 
 *  Build and install
@@ -159,8 +156,10 @@ _**General Notes:**_
    sudo mkdir -p /usr/local/lib/cockroach
    sudo cp lib/libgeos.so /usr/local/lib/cockroach/
    sudo cp lib/libgeos_c.so /usr/local/lib/cockroach/
-   ```
-
+   ```  
+   
+  _**Note:** The warning `'bazel' not found (brew install bazel for macs)` is issued if bazel is not installed on the system. It is observed that bazel is not a strict requirement and doesn't affect any functionality for the mentioned release._   
+  
 ### Step 2: Testing (Optional)
 
    ```bash
@@ -174,6 +173,7 @@ _**General Notes:**_
    * github.com/cockroachdb/cockroach/pkg/ccl/logictestccl
    * github.com/cockroachdb/cockroach/pkg/geo
    * github.com/cockroachdb/cockroach/pkg/geo/geogfn
+   * github.com/cockroachdb/cockroach/pkg/geo/geographiclib  
    * github.com/cockroachdb/cockroach/pkg/geo/geoindex
    * github.com/cockroachdb/cockroach/pkg/geo/geomfn
    * github.com/cockroachdb/cockroach/pkg/sql/logictest
@@ -181,21 +181,15 @@ _**General Notes:**_
    * github.com/cockroachdb/cockroach/pkg/sql/opt/memo
    * github.com/cockroachdb/cockroach/pkg/sql/sem/tree
    * github.com/cockroachdb/cockroach/pkg/sql/sem/tree/eval_test
-   * github.com/cockroachdb/cockroach/pkg/geo/geographiclib
-
-   Tests in these packages fail because CPU information is reported in a platform dependent format. Ref. https://groups.google.com/g/cockroach-db/c/NNVvOUrMBik
-
-   * github.com/cockroachdb/cockroach/pkg/server
-   * github.com/cockroachdb/cockroach/pkg/server/diagnostics
-
+   
    Tests in these packages fail because of platform dependent filenames in the stack traces.
-
+	
    * github.com/cockroachdb/cockroach/pkg/sql
-   * github.com/cockroachdb/cockroach/pkg/util/log
+   * github.com/cockroachdb/cockroach/pkg/util/log/logcrash
 
    Tests in this package fail due to platform dependent hash function values.
 
-   * github.com/cockroachdb/cockroach/pkg/sql/colexec
+   * github.com/cockroachdb/cockroach/pkg/sql/colflow
 
    These specific tests in the `github.com/cockroachdb/cockroach/pkg/sql/logictest` package fail because the binary encoding of the sql plan is platform dependent but the plan is correct and is decoded correctly.
 
@@ -223,13 +217,13 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v20.2.7-dirty
-Build Time:       2021/02/22 23:39:50
+Build Tag:        v21.1.1-dirty
+Build Time:       2021/05/28 06:40:04
 Distribution:     CCL
 Platform:         linux s390x (s390x-linux-gnu)
-Go Version:       go1.13.15
-C Compiler:       gcc 10.2.0
-Build Commit ID:  162c5ac4968cf31c0ed54cd29aa8aeccd66247bb
+Go Version:       go1.15.6
+C Compiler:       gcc 7.5.0
+Build Commit ID:  f6630b3f524f3a5e52b330220037af01369b1ff2
 Build Type:       development
 ```
 
