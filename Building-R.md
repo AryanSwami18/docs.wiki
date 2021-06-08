@@ -4,15 +4,16 @@ Below versions of R are available in respective distributions at the time of cre
 
 * Ubuntu 18.04 has `3.4.4`
 * Ubuntu 20.04 has `3.6.3`
-* Ubuntu 20.10 has `4.0.2`
+* Ubuntu 21.04 has `4.0.4`
 * SLES 12 SP5, has `3.2.5`
 * SLES 15 SP2, has `3.5.0`
-* RHEL 8.1,RHEL 8.2,RHEL 8.3 has `4.0.4`
+* RHEL 8.1 has `4.0.5`
+* RHEL 8.2,RHEL 8.3 has `4.0.4`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.0.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.1.0 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP2)
-*	Ubuntu (18.04, 20.04, 20.10)
+*	Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -23,10 +24,10 @@ _**General Notes:**_
 
 If you want to build R manually, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.5/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.1.0/build_r.sh).  Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.0.5/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.1.0/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -j (AdoptJDK-HotSpot|AdoptJDK-OpenJ9|OpenJDK) -t option for executing build along with tests with specific java ] 
@@ -62,19 +63,19 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     * With OpenJDK:
 
       ```
-      sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-11-openjdk java-11-openjdk-devel
+      sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo java-11-openjdk java-11-openjdk-devel texlive-ae texlive-fancyvrb
       ```
 
     * With AdoptOpenJDK 11:
 
       ```
-      sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo  
+      sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo texlive-ae texlive-fancyvrb
       ```
 
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
       
 
-  * Ubuntu (18.04, 20.04, 20.10)  
+  * Ubuntu (18.04, 20.04, 21.04)  
 
     * With OpenJDK: 
     
@@ -106,8 +107,8 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-4/R-4.0.5.tar.gz
-  tar zxvf R-4.0.5.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.1.0.tar.gz
+  tar zxvf R-4.1.0.tar.gz
   ```
 
 #### 2.4) Build and Install R
@@ -115,7 +116,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-4.0.5/configure --with-x=no --with-pcre1
+  ../R-4.1.0/configure --with-x=no --with-pcre1
   make
   sudo make install
   ```
@@ -142,7 +143,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     make check
     ```
 
-  * For Ubuntu (18.04, 20.04, 20.10)
+  * For Ubuntu (18.04, 20.04, 21.04)
 
     ```
     cd $SOURCE_ROOT/build
