@@ -4,11 +4,11 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 
 *  Ubuntu 18.04 has `1.9.2`
 *  Ubuntu 20.04 has `1.16.1`
-*  Ubuntu 20.10 has `1.17.0`
+*  Ubuntu 21.04 has `1.17.3`
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.17.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build C MongoDB Driver version 1.17.6 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*	Ubuntu (18.04, 20.04, 20.10)
+*	Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 
@@ -39,7 +39,7 @@ _**General Notes:**_
       sudo make install
       ```
 
-  * Ubuntu (18.04, 20.04, 20.10)
+  * Ubuntu (18.04, 20.04, 21.04)
     ```
     sudo apt-get update
     sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget
@@ -48,9 +48,9 @@ _**General Notes:**_
 #### 1.2) Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.5/mongo-c-driver-1.17.5.tar.gz
-tar -xzf mongo-c-driver-1.17.5.tar.gz
-cd mongo-c-driver-1.17.5
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.6/mongo-c-driver-1.17.6.tar.gz
+tar -xzf mongo-c-driver-1.17.6.tar.gz
+cd mongo-c-driver-1.17.6
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
