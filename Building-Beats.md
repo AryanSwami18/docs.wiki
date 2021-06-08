@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.11.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.12.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES 12 SP5
@@ -18,7 +18,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.11.2/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.12.1/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -54,7 +54,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y git curl make wget tar gcc libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev libffi-dev libpython3-dev python3.8 python3.8-dev python3.8-venv python3.8-distutils python3-lib2to3  
+  sudo apt-get install -y git curl make wget tar gcc libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev libffi-dev libpython3-dev python3.8 python3.8-dev python3.8-venv python3.8-distutils python3-lib2to3
   sudo /usr/bin/update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 10
   sudo /usr/bin/update-alternatives --set python3 /usr/bin/python3.8
   sudo /usr/bin/update-alternatives --display python3
@@ -79,8 +79,8 @@ export SOURCE_ROOT=/<source_root>/
     export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
     ```
 
-  * Python 3.9.2 (For RHEL and SLES)
-    Python >= 3.7 is required for running tests. We will install Python 3.9.2 from source in `/usr/local`.
+  * Python 3.9.4 (For RHEL and SLES)
+    Python >= 3.7 is required for running tests. We will install Python 3.9.4 from source in `/usr/local`.
     Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x ).
 
     After installing Python in `/usr/local`, set the newly installed Python as default.
@@ -138,10 +138,10 @@ export SOURCE_ROOT=/<source_root>/
 ### 2.2) Install Go
 
    ```bash
-   cd $SOURCE_ROOT/
-   wget https://dl.google.com/go/go1.14.15.linux-s390x.tar.gz
-   chmod ugo+r go1.14.15.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.14.15.linux-s390x.tar.gz
+   cd $SOURCE_ROOT
+   wget https://dl.google.com/go/go1.15.8.linux-s390x.tar.gz
+   chmod ugo+r go1.15.8.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.15.8.linux-s390x.tar.gz
    export PATH=$PATH:/usr/local/go/bin
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
    go version
@@ -186,7 +186,7 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v7.11.2
+git checkout v7.12.1
 ```
 
 ### 3.2) Compile, test and generate configuration files for Beats
@@ -201,7 +201,7 @@ The following patch fixes the `can't load package` error with `make fmt` and `Ex
 Download the files and apply them by executing the following commands:
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.11.2/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.12.1/patch
 wget $PATCH_URL/beats.patch -O - | git apply
 ```
 
@@ -263,6 +263,13 @@ Although primarily seen on RHEL systems, executing a beat or generating unittest
   chkconfig rngd on
   ```
 
+* There are a number of test failures in metricbeat and they are currently being investigated:
+  * `github.com/elastic/beats/v7/metricbeat/module/etcd/metrics`
+  * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/proxy`
+  * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/scheduler`
+  * `github.com/elastic/beats/v7/metricbeat/mb/testing/data`
+  * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/apiserver`
+
 * There maybe a few test failures as below, which are also observed on x86.
   * `test_base.Test.test_input_id`
   * `test_base.Test.test_read_events_with_existing_registry`
@@ -315,5 +322,5 @@ or disable strict permission and ownership check from commandline
 
 ## Reference
 
-<https://github.com/elastic/beats/blob/v7.11.2/CONTRIBUTING.md>
+<https://github.com/elastic/beats/blob/v7.12.1/CONTRIBUTING.md>
 <https://www.elastic.co/guide/en/beats/auditbeat/7.11/running-on-docker.html>
