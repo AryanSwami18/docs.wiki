@@ -1,6 +1,6 @@
 # Building Kibana
 
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.11.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.12.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES 15 SP2
@@ -20,13 +20,13 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.11.2/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.12.1/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh
 ```
 
-If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 12. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ### 2) Install build dependencies
 
@@ -37,66 +37,86 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.8, 7.9)
 
   ```bash
-  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python tar wget zlib-devel patch curl pixman-devel.s390x cairo cairo-devel cairomm-devel libjpeg-turbo-devel pango pango-devel pangomm pangomm-devel giflib-devel
+  sudo yum install -y curl git devtoolset-7-gcc-c++ devtoolset-7-gcc gzip make python3 java-11-openjdk-devel unzip zip tar wget patch xz
+  scl enable devtoolset-7 bash
   ```
-
-  * Install GCC 4.9.4 for Node.js
-
-    ```bash
-    cd $SOURCE_ROOT
-    wget http://ftp.gnu.org/gnu/gcc/gcc-4.9.4/gcc-4.9.4.tar.gz
-    tar xzf gcc-4.9.4.tar.gz
-    cd gcc-4.9.4/
-    ./contrib/download_prerequisites
-    mkdir build
-    cd build/
-    ../configure --enable-shared --disable-multilib --enable-threads=posix --with-system-zlib --enable-languages=c,c++
-    make
-    sudo make install
-    export PATH=/usr/local/bin:$PATH
-    export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
-    rm -rf $SOURCE_ROOT/gcc-4.9.4
-    ```
 
 * RHEL (8.1, 8.2, 8.3)
 
   ```bash
-  sudo yum install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl pkgconf-pkg-config pixman-devel.s390x cairo cairo-devel cairomm-devel libjpeg-turbo-devel pango pango-devel pangomm pangomm-devel giflib-devel xz
+  sudo yum install -y curl git gcc-c++ gzip make python2 python3 java-11-openjdk-devel unzip zip tar wget patch xz
+  sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
 * SLES 15 SP2
 
   ```bash
-  sudo zypper install -y autoconf automake bzip2 gcc-c++ git gzip libtool make openssl-devel python2 tar wget zlib-devel curl libjpeg8-devel libpixman-1-0-devel cairomm1_0-devel pangomm1_4-devel pkg-config giflib-devel xz
+  sudo zypper install -y curl git gcc-c++ gzip make python python3 java-11-openjdk-devel unzip zip tar wget patch xz which gawk
   ```
 
  * Ubuntu (18.04, 20.04)
 
    ```bash
    sudo apt-get update
-   sudo apt-get install -y curl git g++ gzip libssl-dev make python tar wget patch pkg-config libpixman-1-dev libcairo2-dev libpangocairo-1.0-0 libpango1.0-dev libjpeg-dev libre2-dev xz-utils
+   sudo apt-get install -y curl git g++ gzip make python python3 openjdk-11-jdk unzip zip tar wget patch xz-utils
    ```
 
-#### 3) Install Node.js
+#### 3) Set JAVA_HOME environment variable
+
+```bash
+export JAVA_HOME=<path to java>
+export PATH=$JAVA_HOME/bin:$PATH
+```
+
+#### 4) Install Bazel
+```bash
+cd $SOURCE_ROOT
+mkdir bazel && cd bazel
+wget https://github.com/bazelbuild/bazel/releases/download/4.0.0/bazel-4.0.0-dist.zip
+unzip bazel-4.0.0-dist.zip
+chmod -R +w .
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.0.0/patch/bazel.patch | patch -p1
+bash ./compile.sh
+export PATH=$PATH:$SOURCE_ROOT/bazel/output/
+```
+
+#### 5) Install Latest Go version
+
+* Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+
+#### 6) Build Bazelisk binary
+
+```bash
+cd $SOURCE_ROOT
+git clone https://github.com/bazelbuild/bazelisk.git
+cd bazelisk
+git checkout v1.7.5
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.12.1/patch/bazelisk_patch.diff | git apply --ignore-whitespace
+export USE_BAZEL_VERSION=$SOURCE_ROOT/bazel/output/bazel
+go build && ./bazelisk build --config=release //:bazelisk-linux-s390x
+```
+
+#### 7) Install Node.js
 
 ```bash
 cd $SOURCE_ROOT
 sudo mkdir -p /usr/local/lib/nodejs
-wget https://nodejs.org/dist/v14.16.0/node-v14.16.0-linux-s390x.tar.xz
-sudo tar xf node-v14.16.0-linux-s390x.tar.xz -C /usr/local/lib/nodejs
-sudo ln -sf /usr/local/lib/nodejs/node-v14.16.0-linux-s390x/bin/* /usr/bin/
+wget https://nodejs.org/dist/v14.16.1/node-v14.16.1-linux-s390x.tar.xz
+sudo tar xf node-v14.16.1-linux-s390x.tar.xz -C /usr/local/lib/nodejs
+export PATH=/usr/local/lib/nodejs/node-v14.16.1-linux-s390x/bin:$PATH
 ```
 
-
-#### 4) Install Yarn
+#### 8) Install Yarn and patch Bazelisk
 
 ```bash
-cd $SOURCE_ROOT
-curl -o- -L https://yarnpkg.com/install.sh | bash
-export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
+sudo chmod ugo+w -R /usr/local/lib/nodejs/node-v14.16.1-linux-s390x
+npm install -g yarn @bazel/bazelisk@1.7.5
+BAZELISK_DIR=/usr/local/lib/nodejs/node-v14.16.1-linux-s390x/lib/node_modules/@bazel/bazelisk
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.12.1/patch/bazelisk.js.diff | patch $BAZELISK_DIR/bazelisk.js
+cp $SOURCE_ROOT/bazelisk/bazel-out/s390x-opt-*/bin/bazelisk-linux_s390x $BAZELISK_DIR
 ```
 
-#### 5) Installing Kibana
+#### 9) Build and install Kibana
 
 * Download Kibana
 
@@ -104,7 +124,7 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
   cd $SOURCE_ROOT
   git clone https://github.com/elastic/kibana.git
   cd kibana
-  git checkout v7.11.2
+  git checkout v7.12.1
   ```
 
 * Build `re2`
@@ -124,16 +144,7 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
 
   ```bash
   cd $SOURCE_ROOT/kibana
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.11.2/patch/kibana_patch.diff
-  git apply kibana_patch.diff
-  ```
-
-* Apply `register_git_hook.diff` (Only for RHEL 7.x)
-
-  ```bash
-  cd $SOURCE_ROOT/kibana
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.11.2/patch/register_git_hook.diff
-  git apply register_git_hook.diff
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/7.12.1/patch/kibana_patch.diff | git apply
   ```
 
 * Bootstrap Kibana
@@ -150,30 +161,49 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
   yarn build --skip-os-packages --oss
   ```
 
-#### 6) Test (Optional)
+#### 10) Test (Optional)
 ```bash
 cd $SOURCE_ROOT/kibana
 yarn test:jest
 ```
 _**Note:**_
 
-_Some test case failures can be ignored as they are seen on x86 also._
+* _The following test case failures can be ignored as they are seen on x86 also._
+  `packages/kbn-dev-utils/src/tooling_log/tooling_log_text_writer.test.ts`
+  `packages/kbn-optimizer/src/optimizer/cache_keys.test.ts`
+  `packages/kbn-pm/src/utils/link_project_executables.test.ts`
+  `packages/kbn-pm/src/utils/projects_tree.test.ts`
+  `packages/kbn-test/src/functional_tests/cli/run_tests/cli.test.js`
+  `packages/kbn-test/src/functional_tests/cli/start_servers/cli.test.js`
+  `packages/kbn-test/src/functional_tests/lib/run_cli.test.js`
+  `src/core/server/logging/layouts/pattern_layout.test.ts`
+  `src/dev/cli_dev_mode/optimizer.test.ts`
+  `src/dev/i18n/extract_default_translations.test.js`
+  `src/dev/i18n/extractors/html.test.js`
+  `src/dev/i18n/utils/utils.test.js`
 
-_Tests case failures `lib/config.test.ts`, `verify_existing_node_builds_task.test.ts`, `install/zip.test.js`, `download_node_builds_task.test.ts` and `extract_node_builds_task.test.ts` are not related to functionality and can be safely ignored._
+* _The following test case failures are not related to functionality and can be safely ignored._
+  `src/cli_plugin/install/zip.test.js`
+  `src/dev/build/lib/config.test.ts`
+  `src/dev/build/tasks/nodejs/download_node_builds_task.test.ts`
+  `src/dev/build/tasks/nodejs/extract_node_builds_task.test.ts`
+  `src/dev/build/tasks/nodejs/verify_existing_node_builds_task.test.ts`
+  `x-pack/plugins/reporting/server/export_types/printable_pdf/lib/pdf/index.test.ts`
+  `x-pack/plugins/reporting/server/routes/diagnostic/browser.test.ts`
 
-#### 7) Install Kibana
+#### 11) Install Kibana
 
 ```bash
 cd $SOURCE_ROOT/kibana
 sudo mkdir /usr/share/kibana/
-sudo tar -xzf target/kibana-oss-7.11.2-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
+sudo tar -xzf target/kibana-oss-7.12.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
 sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
 
 sudo groupadd [username]
 sudo chown [username]:[username] -R /usr/share/kibana/
 ```
 
-#### 8) Start Kibana
+#### 12) Start Kibana
 
 Kibana requires an Elasticsearch instance to be running.
 
@@ -189,8 +219,8 @@ Open your browser and go to `https://<HOST_IP>:5601` to make sure the Kibana ins
 _**Note:**_
 
 * _In order to access Kibana server through web browser, you might need to change `server.host` field in `$KIBANA_HOME/config/kibana.yml` to `0.0.0.0`. See [here](https://discuss.elastic.co/t/how-to-access-kibana-from-remote-machines/98487/10) for more information_
-* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/7.8/settings.html)_
+* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/7.12/settings.html)_
 
 ## References
 
-<https://www.elastic.co/products/kibana>  
+<https://www.elastic.co/products/kibana>
