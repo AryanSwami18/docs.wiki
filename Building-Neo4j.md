@@ -16,7 +16,7 @@ _**Note:** Neo4j(v4.2.4) was verified at the time of creation of these instructi
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
   
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
