@@ -3,14 +3,15 @@
 Below version of [InfluxDB](https://www.influxdata.com/products/influxdb/) is available in respective distributions at the time of creation of these build instructions:
 
 *   Ubuntu 18.04 have `1.1.1`
-*   Ubuntu 20.04, 20.10 have `1.6.4`
+*   Ubuntu 20.04 have `1.6.4`
+*   Ubuntu 21.04 have `1.6.7`
 *   SLES 15 SP2 has `1.7.8`
 
 
-The instructions provided below specify the steps to build InfluxDB version 2.0.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build InfluxDB version 2.0.6 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP2)
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +26,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build script. Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.4/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.6/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -140,7 +141,7 @@ export SOURCE_ROOT=/<source_root>/
     source $HOME/.cargo/env
     ```
 
-*   Install Go 1.15.8 - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+*   Install Go 1.16.3 - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
 
 #### Step 3: Build and install InfluxDB
 
@@ -168,8 +169,8 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.0.4
-    wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.4/patch/influxdb.diff
+    git checkout v2.0.6
+    wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.6/patch/influxdb.diff
     git apply influxdb.diff
     export NODE_OPTIONS=--max_old_space_size=4096
     make
@@ -183,7 +184,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    Influx CLI v2.0.4 (git: 4e7a59bb9a) build_date: 2021-02-17T20:14:40Z
+    Influx CLI v2.0.6 (git: 4db98b4c9a) build_date: 2021-05-26T16:15:44Z
     ```
 
 #### Step 4: Test (optional)
