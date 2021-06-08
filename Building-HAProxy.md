@@ -2,14 +2,14 @@
 
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.1, 8.2, 8.3) have `1.8.23`
+*   RHEL (8.1, 8.2, 8.3) have `1.8.27`
 *   SLES 12 SP5 has `1.6.15`
 *   SLES 15 SP2 has `2.0.14`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 20.04 has `2.0.13`
 *   Ubuntu 21.04 has `2.2.9`
 
-The instructions provided below specify the steps to build HAProxy version 2.3.10 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 2.4.0 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *   SLES (12 SP5, 15 SP2)
 *   Ubuntu (18.04, 20.04, 21.04)
@@ -27,7 +27,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2)
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.3.10/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.4.0/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -60,9 +60,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.3/src/haproxy-2.3.10.tar.gz
-tar xzvf haproxy-2.3.10.tar.gz
-cd haproxy-2.3.10
+wget https://www.haproxy.org/download/2.4/src/haproxy-2.4.0.tar.gz
+tar xzvf haproxy-2.4.0.tar.gz
+cd haproxy-2.4.0
 ```
 
 #### 1.4) Build and Install HAProxy
@@ -71,11 +71,11 @@ cd haproxy-2.3.10
 make TARGET=linux-glibc
 sudo make install
 ```
-_**Note:** For more advanced build options, please visit the installation [documention](https://github.com/haproxy/haproxy/blob/v2.3.0/INSTALL) for HAProxy._
+_**Note:** For more advanced build options, please visit the installation [documention](https://github.com/haproxy/haproxy/blob/v2.4.0/INSTALL) for HAProxy._
 
 ```
 > haproxy -v
-> HA-Proxy version 2.3.10-4764f0e 2021/04/23 - https://haproxy.org/
+> HA-Proxy version 2.4.0-6cbbecf 2021/05/14 - https://haproxy.org/
 ```
 _**Note:** If you encounters `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
 
