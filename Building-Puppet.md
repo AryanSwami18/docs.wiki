@@ -7,13 +7,13 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 18.04 has `5.4.0`
 * Ubuntu 20.04 has `5.5.10`
 
-Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.5.0`, includes Puppet Server version `7.1.0` and Puppet Agent version `7.5.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
+Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.6.1`, includes Puppet Server version `7.1.2` and Puppet Agent version `7.6.1`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
-The instructions provided below specify the steps to build Puppet Server 7.1.0 on Linux on IBM Z for the following distributions
+The instructions provided below specify the steps to build Puppet Server 7.1.2 on Linux on IBM Z for the following distributions
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * Ubuntu 18.04
 
-The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.5.0 on Linux on IBM Z for the following distributions
+The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.6.1 on Linux on IBM Z for the following distributions
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * Ubuntu (18.04, 20.04)
 * SLES (12 SP5, 15 SP2)
@@ -30,7 +30,7 @@ If you want to build Puppet Server using manual steps, go to STEP 2. If you want
 Use the following commands to build Puppet using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Puppet). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/7.5.0/build_puppet.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/7.6.1/build_puppet.sh
 
 # Build Puppet Server
 bash build_puppet.sh -s server [-j Java to be used from {AdoptJDK11_hotspot, OpenJDK11}]
@@ -147,7 +147,7 @@ sudo mv lein /usr/bin/
 
 ```bash
 cd $SOURCE_ROOT
-git clone --recursive --branch 7.1.0 git://github.com/puppetlabs/puppetserver
+git clone --recursive --branch 7.1.2 git://github.com/puppetlabs/puppetserver
 cd puppetserver
 ```
 
@@ -175,7 +175,7 @@ cd $SOURCE_ROOT/puppetserver
 RUBYOPT='-W0' PUPPETSERVER_HEAP_SIZE=6G lein test # to run the clojure test suite
 ```
 
-**_Note:_** *This command uses a heap size of 6GB. Please ensure that adequate system memory is available. See https://puppet.com/docs/puppet/7.5/server/dev_running_from_source.html#running-tests for more information about running the tests.*
+**_Note:_** *This command uses a heap size of 6GB. Please ensure that adequate system memory is available. See https://puppet.com/docs/puppet/7.6/server/dev_running_from_source.html#running-tests for more information about running the tests.*
 
 _**Note:** Following test case errors are observed both on s390x and amd64_
 * Tests which are failing on RHEL (8.1, 8.2, 8.3) with OpenJDK 11 consistently
@@ -199,13 +199,13 @@ RUBYOPT='-W0' lein run -c dev/puppetserver.conf
 ```
 The output should contain logs similar to:
 ```bash
-2021-03-30 11:39:06,098 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 7.1.0
-2021-03-30 11:39:06,099 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 7.1.0
+2021-03-30 11:39:06,098 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 7.1.2
+2021-03-30 11:39:06,099 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 7.1.2
 ```
 
-See https://puppet.com/docs/puppet/7.5/server/configuration.html for more information about configuration options.
+See https://puppet.com/docs/puppet/7.6/server/configuration.html for more information about configuration options.
 
-**_Note:_** *You can set the autosign option to `true` (`puppet config set autosign true`) to allow the server to sign incoming certificates for testing purposes. This option should not be set to `true` in production environments. See https://puppet.com/docs/puppet/7.5/configuration.html#autosign for more details.*
+**_Note:_** *You can set the autosign option to `true` (`puppet config set autosign true`) to allow the server to sign incoming certificates for testing purposes. This option should not be set to `true` in production environments. See https://puppet.com/docs/puppet/7.6/configuration.html#autosign for more details.*
 
 ## Step 3: Install Puppet Agent
 
@@ -251,14 +251,14 @@ cd ruby-2.7.2
 
 ```bash
 sudo -E env PATH="$PATH" gem install bundler rake-compiler
-sudo -E env PATH="$PATH" gem install puppet -v 7.5.0
+sudo -E env PATH="$PATH" gem install puppet -v 7.6.1
 ```
 
 #### 3.4) Configure Puppet Agent
 
 In order to connect Puppet agent to the server it may be necessary to configure Puppet agent.
 
-If you are running the server and agent separately, you may need to edit the `puppet.conf` file on both nodes. In general, value of the `server` attribute on the Puppet agent node should match either the `certname` attribute or the `dns_alt_names` attribute on the Puppet server node, value of the `certname` attribute on the Puppet agent node is usually set to the node's fully-qualified domain name. It may also be necessary to generate and sign a certificate for the Puppet agent. See https://puppet.com/docs/puppet/7.5/install_agents.html#configure_server_setting, https://puppet.com/docs/puppet/7.5/config_file_main.html and https://puppet.com/docs/puppet/7.5/man/agent.html for instructions for how to do this.
+If you are running the server and agent separately, you may need to edit the `puppet.conf` file on both nodes. In general, value of the `server` attribute on the Puppet agent node should match either the `certname` attribute or the `dns_alt_names` attribute on the Puppet server node, value of the `certname` attribute on the Puppet agent node is usually set to the node's fully-qualified domain name. It may also be necessary to generate and sign a certificate for the Puppet agent. See https://puppet.com/docs/puppet/7.6/install_agents.html#configure_server_setting, https://puppet.com/docs/puppet/7.6/config_file_main.html and https://puppet.com/docs/puppet/7.6/man/agent.html for instructions for how to do this.
 
 If you are running both the server and agent on the same host for testing you may be able to skip this step. The server and agent should use the same certificate automatically.
 
@@ -268,7 +268,7 @@ Verify Puppet agent installation:
 ```bash
 puppet agent --version
 ```
-The output should be:  `7.5.0`
+The output should be:  `7.6.1`
 
 The following command will run Puppet agent in test mode using the default configuration file. This test requires a Puppet server to connect to.
 
@@ -276,7 +276,7 @@ The following command will run Puppet agent in test mode using the default confi
 puppet agent -t
 ```
 
-**_Note:_** *You may encounter a `puppet: command not found` error message on SLES 15 SP2, run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.5.0/gems/puppet-7.5.0/bin/puppet /usr/local/bin/puppet`*
+**_Note:_** *You may encounter a `puppet: command not found` error message on SLES 15 SP2, run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.5.0/gems/puppet-7.6.1/bin/puppet /usr/local/bin/puppet`*
 
 ## References:
 
