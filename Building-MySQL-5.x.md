@@ -2,9 +2,9 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	Ubuntu (18.04) has `5.7.33`
+*	Ubuntu (18.04) has `5.7.34`
 
-The instructions provided below specify the steps to build MySQL version 5.7.33 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MySQL version 5.7.34 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9)
 *	SLES (12 SP5)
 
@@ -21,7 +21,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.33/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.34/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -52,7 +52,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-5.7.33
+git checkout mysql-5.7.34
 mkdir build
 cd build
 ```
@@ -62,7 +62,7 @@ cd build
 ```shell
  cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
  ```
- **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/5.7/ensource-configuration-options.html).
+ **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/5.7/en/source-configuration-options.html).
 
 #### 3.3) Build and Install MySQL
 
