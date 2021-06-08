@@ -90,6 +90,7 @@ git clone https://github.com/Alfresco/alfresco-docker-base-java
 cd alfresco-docker-base-java
 git checkout 178324f2dd7f5b010cd93a17a414cd82d916d9b5
 sed -i "s/centos:7.9.2009/s390x\/clefos:7.7.1908/g" centos-7/Dockerfile
+(cd centos-7 && docker build -t centos-7 .)
 cp $SOURCE_ROOT/OpenJDK11U-jdk_s390x_linux_openj9_11.0.10_9_openj9-0.24.0.tar.gz .
 export java_filename='OpenJDK11U-jdk_s390x_linux_openj9_11.0.10_9_openj9-0.24.0.tar.gz'
 docker build -t alfresco/alfresco-base-java . --build-arg CENTOS_MAJOR=7 --build-arg JAVA_PKG="${java_filename}" --no-cache
@@ -163,7 +164,7 @@ cp target/jffi-1.2.16-native.jar ~/.m2/repository/com/github/jnr/jffi/1.2.16
 ```bash
 cd $SOURCE_ROOT/jffi
 git checkout .
-git checkout jffi-1.2.22
+git checkout 1.2.11
 curl https://github.com/jnr/jffi/commit/e2c2a92d88b78b82f8803d7b16a19898ffdc8652.patch  | git apply
 ant jar && ant archive-platform-jar && mvn package
 mkdir -p ~/.m2/repository/com/github/jnr/jffi/1.2.11
@@ -224,6 +225,7 @@ sed -i "s/11.0.8-openjdk-centos-7-d292b7de4cfb/latest/g" search-services/packagi
 cd $SOURCE_ROOT/SearchServices/search-services
 mvn clean install -DskipTests=true
 cd packaging/target/docker-resources/
+sed -i 's/YourKit-JavaProfiler-2019.8-docker/YourKit-JavaProfiler-2021.3-docker/g' Dockerfile
 docker build -t alfresco/alfresco-search-services:2.0.1 .
 ```
 
