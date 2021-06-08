@@ -233,11 +233,11 @@ go version
 
 ```bash
 cd $SOURCE_ROOT
-wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.6.16/linux/s390x/ibm-java-s390x-sdk-8.0-6.16.bin 
+wget http://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/8.0.6.31/linux/s390x/ibm-java-s390x-sdk-8.0-6.31.bin 
 wget https://raw.githubusercontent.com/zos-spark/scala-workbench/master/files/installer.properties.java 
 tail -n +3 installer.properties.java | tee installer.properties 
-chmod +x ibm-java-s390x-sdk-8.0-6.16.bin 
-sudo ./ibm-java-s390x-sdk-8.0-6.16.bin -r installer.properties  
+chmod +x ibm-java-s390x-sdk-8.0-6.31.bin 
+sudo ./ibm-java-s390x-sdk-8.0-6.31.bin -r installer.properties  
 export JAVA_HOME=/opt/ibm/java
 export PATH=$JAVA_HOME/bin:$PATH
 java -version 
