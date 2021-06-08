@@ -2,9 +2,9 @@
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL 8.1 has `6.2.2`
-* RHEL 8.2 has `6.3.6`
-* RHEL 8.3 has `6.7.4`
+* RHEL 8.1 has `7.3.6`
+* RHEL 8.2 has `7.3.6`
+* RHEL 8.3 has `7.3.6`
 * SLES 15 SP2 has `7.1.5`
 
 The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 7.5.7 on Linux on IBM Z for following distributions:
@@ -88,6 +88,8 @@ mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
 git clone -b v7.5.7 https://github.com/grafana/grafana.git
 cd grafana
+# Fix wrong target version when compiling https://github.com/grafana/grafana/issues/34887
+sudo sed -i 's/7.5.6/7.5.7/g' ./package.json
 make deps-go
 make build-go
 ```
