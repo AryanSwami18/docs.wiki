@@ -8,13 +8,13 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * SLES 15 SP2 has `12.6`
 * Ubuntu 18.04 has `10.17`
 * Ubuntu 20.04 has `12.7`
-* Ubuntu 21.04 has `13.2`
+* Ubuntu 21.04 has `13.3`
 
 
 The instructions provided below specify the steps to build PostgreSQL version 13.3 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -56,7 +56,7 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk gzip
   ```
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04)
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev
