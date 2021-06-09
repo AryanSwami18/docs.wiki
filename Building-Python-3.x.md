@@ -5,13 +5,12 @@ Below versions of Python are available in respective distributions at the time o
 * RHEL (7.8, 7.9) have `3.6.8`
 * RHEL (8.1, 8.2, 8.3) have `3.8.3`
 * Ubuntu 18.04 has `3.8.0`
-* Ubuntu 20.04 has `3.9.0`
-* Ubuntu 21.04 has `3.9.4`
+* Ubuntu (20.04, 21.04) has `3.9.5`
 
 The instructions provided below specify the steps to build Python version 3.9.5 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu 18.04
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -30,11 +29,10 @@ _**General Notes:**_
    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.5/build_python3.sh
 
    # Build Python
-   bash build_python3.sh   
+   bash build_python3.sh  [Provide -t option for executing build with tests] 
    ```
 
-If the build completes successfully, go to STEP 1.6. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
-
+If the build completes successfully, go to STEP 1.7. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 #### 1.2) Install dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -54,15 +52,15 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel gzip
     ```
 
-*   SLES (15 SP2)
+*   SLES 15 SP2
     ```bash
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel gzip
     ```
 
-*   Ubuntu (18.04, 20.04, 21.04)
+*   Ubuntu 18.04
     ```bash
     sudo apt-get update
-    sudo apt-get install -y gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev
+    sudo apt-get install -y gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev 
     ```
 
 #### 1.3) Build additional dependencies
