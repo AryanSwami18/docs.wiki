@@ -153,6 +153,6 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
     ```
 
 ## References:
-http://activemq.apache.org/getting-started.html
-http://activemq.apache.org/web-samples.html
+http://activemq.apache.org/getting-started.html<br>
+http://activemq.apache.org/web-samples.html<br>
 http://activemq.apache.org/examples.html
