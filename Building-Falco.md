@@ -53,9 +53,14 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   * SLES (12 SP5)
     ```bash
     export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
-    sudo zypper -n install gcc gcc-c++ git-core cmake ncurses-devel libopenssl-devel \
+    sudo zypper -n install gcc7 gcc7-c++ git-core cmake ncurses-devel libopenssl-devel \
         libcurl-devel protobuf-devel patch which automake autoconf libtool libelf-devel \
         "kernel-default-devel=${KERNEL_VERSION}"
+        
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 40
+    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
     ```
 
   * SLES (15 SP2)
