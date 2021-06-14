@@ -7,8 +7,7 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 21.04 has `4.0.4`
 * SLES 12 SP5, has `3.2.5`
 * SLES 15 SP2, has `3.5.0`
-* RHEL 8.1 has `4.0.5`
-* RHEL 8.2,RHEL 8.3 has `4.0.4`
+* RHEL (8.1, 8.2, 8.3) have `4.0.5`
 
 The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.1.0 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
