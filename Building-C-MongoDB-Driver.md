@@ -125,7 +125,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.17.5");
+    BSON_APPEND_UTF8 (doc, "version", "1.17.6");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -183,7 +183,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.17.5" }
+  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.17.6" }
   { "_id" : { "$oid" : "5c7597cb48fe2f36445bf923" }, "line" : "0" }
   { "_id" : { "$oid" : "5c7597cb48fe2f36445bf924" }, "line" : "1" }
   { "_id" : { "$oid" : "5c7597cb48fe2f36445bf925" }, "line" : "2" }
