@@ -36,7 +36,7 @@ _**Note:** Apache ActiveMQ(v5.16.2) was verified at the time of creation of thes
 
     Download [AdoptOpenJDK 8 with OpenJ9](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
-* SLES (12 SP5, 15 SP2)
+* SLES 12 SP5
   * With IBM SDK
     ```bash
     sudo zypper install --auto-agree-with-licenses -y java-1_8_0-ibm-devel net-tools wget tar gzip
@@ -50,6 +50,24 @@ _**Note:** Apache ActiveMQ(v5.16.2) was verified at the time of creation of thes
   * With AdoptOpenJDK (OpenJDK8 with OpenJ9)
     ```bash
     sudo zypper install -y net-tools wget tar gzip
+    ```
+
+    Download [AdoptOpenJDK 8 with OpenJ9](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
+
+* SLES 15 SP2
+  * With IBM SDK
+    ```bash
+    sudo zypper install --auto-agree-with-licenses -y java-1_8_0-ibm-devel net-tools-deprecated wget tar gzip
+    ```
+
+  * With OpenJDK
+    ```bash
+    sudo zypper install -y java-1_8_0-openjdk-devel net-tools-deprecated wget tar gzip
+    ```
+
+  * With AdoptOpenJDK (OpenJDK8 with OpenJ9)
+    ```bash
+    sudo zypper install -y net-tools-deprecated wget tar gzip
     ```
 
     Download [AdoptOpenJDK 8 with OpenJ9](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
