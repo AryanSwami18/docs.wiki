@@ -17,6 +17,8 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
+_**Note:** Go v1.16.5 was verified at the time of creation of these instructions_
+
 ### 1) Build using script
 
 If you want to build Go using manual steps, go to STEP 2.
