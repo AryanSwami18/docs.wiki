@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 4.0.0 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 4.1.0 on Linux on IBM Z:
 
 * Ubuntu (18.04)
 
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.0.0/build_bazel.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.1.0/build_bazel.sh
 
    # Build Bazel
    bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -46,18 +46,18 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 
 #### 1.3) Build
 
-* Download Bazel 4.0.0 distribution archive:
+* Download Bazel 4.1.0 distribution archive:
   ```shell
    cd $SOURCE_ROOT
    mkdir bazel && cd bazel
-   wget https://github.com/bazelbuild/bazel/releases/download/4.0.0/bazel-4.0.0-dist.zip
-   unzip bazel-4.0.0-dist.zip
+   wget https://github.com/bazelbuild/bazel/releases/download/4.1.0/bazel-4.1.0-dist.zip
+   unzip bazel-4.1.0-dist.zip
    chmod -R +w .
   ```
 
 * Apply the patches:
   ```shell
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.0.0/patch/bazel.patch | git apply
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.1.0/patch/bazel.patch | git apply
   ```
 
   **_Note_**: _Netty and netty-tcnative jar are needed to fix test case failures related to remote execution. If remote execution functionality is not required then directly go to `Build Bazel` section._
@@ -69,7 +69,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
    git clone https://github.com/netty/netty-tcnative.git
    cd netty-tcnative
    git checkout netty-tcnative-parent-2.0.24.Final
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.0.0/patch/netty-tcnative.patch | git apply
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.1.0/patch/netty-tcnative.patch | git apply
    mvn install
    ```
 
@@ -87,7 +87,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
    cp $SOURCE_ROOT/netty-tcnative/boringssl-static/target/netty-tcnative-boringssl-static-2.0.24.Final-linux-s390_64.jar $SOURCE_ROOT/bazel/third_party/netty_tcnative/netty-tcnative-boringssl-static-2.0.24.Final.jar
    cp $SOURCE_ROOT/netty/all/target/netty-all-4.1.48.Final.jar $SOURCE_ROOT/bazel/third_party/netty/
    cd $SOURCE_ROOT/bazel
-   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.0.0/patch/bazel-netty.patch | git apply
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.1.0/patch/bazel-netty.patch | git apply
    ```
 
 * Build Bazel:
@@ -99,12 +99,12 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Bazel version:
    ```shell
    bazel --version
-   bazel 4.0.0- (@non-git)
+   bazel 4.1.0- (@non-git)
    ```
 
 **_Note_**: _While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space`, apply the patch and rebuild Bazel as mentioned below._
    ```bash
-   curl -o compile.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.0.0/patch/compile.patch
+   curl -o compile.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.1.0/patch/compile.patch
    patch --ignore-whitespace $SOURCE_ROOT/bazel/scripts/bootstrap/compile.sh < compile.patch
    cd $SOURCE_ROOT/bazel/
    bash ./compile.sh
@@ -132,16 +132,11 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   _**Note:**_
   _1. Following tests are failing on s390x and x86:_
      `//src/java_tools/import_deps_checker/javatests/com/google/devtools/build/importdeps:string_annotation_value_test`
-     `//src/test/java/com/google/devtools/build/lib/shell:CommandUsingLinuxSandboxTest`
      `//src/test/shell/bazel:bazel_bootstrap_distfile_test`
      `//src/test/shell/bazel:bazel_determinism_test`
-     `//src/test/shell/bazel:bazel_spawnstats_test`
-     `//src/test/shell/bazel:external_integration_test`
      `//src/test/shell/bazel:python_version_test`
      `//src/test/shell/bazel:srcs_test`
-     `//src/test/shell/bazel:starlark_repository_test`
-     `//src/test/shell/integration:build_event_stream_test`
-     `//src/test/shell/integration:test_test`
+     `//src/test/shell/bazel:workspace_resolved_test`
 
   _2. Some tests from below modules failed to build on both s390x and x86:_
      `//src/java_tools/import_deps_checker/javatests/com/google/devtools/build/importdeps`
@@ -156,5 +151,5 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ## References:
    http://bazel.io/
    https://bazel.build/basics/getting_started.html
-   https://docs.bazel.build/versions/4.0.0/install-compile-source.html
+   https://docs.bazel.build/versions/4.1.0/install-compile-source.html
    https://github.com/bazelbuild/bazel/issues/8833#issuecomment-629039759
