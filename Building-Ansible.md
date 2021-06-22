@@ -68,4 +68,4 @@ sudo pip3 install ansible
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
 ## References
-https://github.com/ansible/ansible </br>https://pypi.org/project/ansible/
+https://github.com/ansible/ansible<br />https://pypi.org/project/ansible/
