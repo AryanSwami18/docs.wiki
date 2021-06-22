@@ -1,49 +1,62 @@
 # Building PM2
 
 The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** PM2(v4.5.6) was verified at the time of creation of these instructions_
+_**Note:** PM2(v5.1.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install PM2
 ### 1.1) Install dependencies
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9)
 ```bash
   sudo yum install -y wget tar xz
 ```
 
-* SLES (12 SP5, 15 SP2)
+* RHEL (8.2, 8.3, 8.4)
 ```bash
-  sudo zypper install -y wget tar xz
+  sudo yum install -y wget tar xz npm
 ```
 
-* Ubuntu(18.04, 20.04, 20.10)
+* SLES (12 SP5, 15 SP2)
+```bash
+  sudo zypper install -y wget tar xz npm14
+```
+
+* Ubuntu(18.04)
 
 ```bash
   sudo apt-get update
   sudo apt-get install -y wget tar xz-utils
 ```
 
-* Install Node.js
+* Ubuntu(20.04, 21.04)
+
+```bash
+  sudo apt-get update
+  sudo apt-get install -y wget tar xz-utils npm
+```
+
+* Install Node.js  (For RHEL 7.x and Ubuntu 18.04)
 ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v14.16.0/node-v14.16.0-linux-s390x.tar.xz
-  tar xf node-v14.16.0-linux-s390x.tar.xz
-  mv node-v14.16.0-linux-s390x nodejs
+  wget https://nodejs.org/dist/v16.3.0/node-v16.3.0-linux-s390x.tar.xz
+  tar xf node-v16.3.0-linux-s390x.tar.xz
+  mv node-v16.3.0-linux-s390x nodejs
   export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
 ```
 
 ### 1.2) Install PM2
 ```bash
-  npm install pm2 -g
+  npm install pm2 -g           # For RHEL 7.x, 8.x and Ubuntu 18.04
+  sudo npm install pm2 -g      # For SLES 12-SP5, SLES 15-SP2 and Ubuntu 20.04, 21.04
 ```
 
 ## Step 2: Verification(Optional)
