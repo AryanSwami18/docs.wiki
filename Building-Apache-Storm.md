@@ -1,6 +1,6 @@
 # Apache Storm
 
-#### _General Notes:_  
+#### _General Notes:_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
@@ -8,7 +8,7 @@ Apache Storm binaries are available and can be downloaded from [here](https://st
 
 _**Note:** Apache Storm(v2.2.0) was verified at the time of creation of these instructions_
 
-## Step 1: Install dependencies 
+## Step 1: Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -17,7 +17,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel curl java-1.8.0-openjdk-devel gcc-c++ make which zlib-devel procps tar wget python xz diffutils
   ```
    
-  * Build GCC 7.3.0:  
+  * Build GCC 7.3.0:
 
       ```
       cd $SOURCE_ROOT
@@ -43,17 +43,17 @@ export SOURCE_ROOT=/<source_root>/
       export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
       sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
       sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
-      ```	
+      ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.3, 8.4)
   ```bash
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel java-1.8.0-openjdk-devel curl gcc-c++ make which zlib-devel procps tar wget python3 diffutils xz
-  sudo ln /usr/bin/python3 /usr/bin/python 
+  sudo ln /usr/bin/python3 /usr/bin/python
   ```
 
 * SLES (12 SP5)
-  ``` 
-  sudo zypper install -y unzip snappy-devel libzip2 bzip2 curl  gcc7 gcc7-c++ make which zlib-devel tar wget python
+  ```
+  sudo zypper install -y unzip snappy-devel libzip2 bzip2 curl gcc7 gcc7-c++ make which zlib-devel tar wget python
   sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
   sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
   sudo ln -sf /usr/bin/gcc /usr/bin/cc
@@ -64,11 +64,11 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y unzip snappy-devel libzip5 bzip2 curl gcc-c++ make which zlib-devel tar wget python gzip
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
   ```bash
   sudo apt update
   sudo apt-get install -y libsnappy-dev libbz2-dev curl gcc-7 g++-7 make libz-dev tar wget lbzip2 python gnupg2
-  sudo ln -sf /usr/bin/python2 /usr/bin/python ( Ubuntu 20.04 only)
+  sudo ln -sf /usr/bin/python2 /usr/bin/python  # For Ubuntu (20.04, 21.04) only
   sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
   sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
   sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
@@ -76,13 +76,13 @@ export SOURCE_ROOT=/<source_root>/
   ```
 ## Step 2: Set environment variables
 ```bash
-export JAVA_HOME=<path to java>          
+export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
-``` 
+```
 
 ## Step 3: Create rocksdbjni-5.18.4.jar for s390x
 
-*   Build and Create Rocksdb Jar 
+*   Build and Create Rocksdb Jar
 
     ```bash
 	cd $SOURCE_ROOT
@@ -100,7 +100,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 *   Run Apache Zookeeper
 
     Apache ZooKeeper binaries are available and can be downloaded from [here](https://zookeeper.apache.org/releases.html).
-	
+
     To start the server, extract binary tar to $SOURCE_ROOT and follow steps given below.
 
 	```bash
@@ -110,7 +110,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 	bin/zkServer.sh start
 	bin/zkCli.sh
 	```
-	_**Note:**_ 
+	_**Note:**_
 	* _If encountering error message 'Starting zookeeper ... FAILED TO START', please check whether 'ps' command is enabled in bash._
 	* _User can rename existing sample config file or create their own zoo.cfg._
 
@@ -139,7 +139,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 		+ - 6702
 		+ - 6703
 		```
-		_**Note:**_ 
+		_**Note:**_
 		_The port is configured by ui.port. Please provide <port_no> of your choice. It is set to 8080 by default._
 	
    *   Replace Rocksdbjni Jar.
@@ -159,7 +159,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 		nohup bin/storm supervisor &
 		nohup bin/storm ui &
 		```
-		_**Note:**_ 
+		_**Note:**_
 		_The UI can be accessed by navigating your web browser to http://<ip_address>:{ui port}._
 	
 ## References:
