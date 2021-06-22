@@ -3,17 +3,16 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `9.2.24`
-* RHEL (8.1, 8.2, 8.3) has `10.15`
-* SLES 12 SP5 has `10.17`
-* SLES (15 SP1, 15 SP2) has `12.6`
+* RHEL (8.2, 8.3, 8.4) has `10.17`
+* SLES (12 SP5, 15 SP2) has `12.7`
 * Ubuntu 18.04 has `10.17`
-* Ubuntu (20.04, 20.10) has `12.7`
-
+* Ubuntu 20.04 has `12.7`
+* Ubuntu 21.04 has `13.3`
 
 The instructions provided below specify the steps to build PostgreSQL version 12.4 on Linux on IBM Z for
-* RHEL( 7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL( 7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES 12 SP5
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -39,14 +38,14 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
   export SOURCE_ROOT=/<source_root>/
   PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/12.4/patch"
-  ```  
+  ```
   
 * RHEL (7.8, 7.9)
   ```
   sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex curl patch
   ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.3, 8.4)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils curl patch
   ```
@@ -56,7 +55,7 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk curl patch
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04)
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev curl patch
@@ -98,7 +97,7 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   export PATH=$PATH:/usr/local/pgsql/bin
-  ``` 
+  ```
 
 ## Step 3: Set up PostgreSQL server (Optional)
 #### 3.1) Create PostgreSQL data directory to store data and make postgres user as the owner
@@ -114,7 +113,7 @@ If the build completes successfully, follow the notes at the end of the script a
   su postgres -s /bin/bash
   cd /home/postgres/
   /usr/local/pgsql/bin/initdb -D /usr/local/pgsql/data/
-  ```	
+  ```
 
   _**Note:** Please make sure the directory `/usr/local/` has sufficient read and execute permissions when initializing._
 
@@ -125,5 +124,5 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
 
 ## References:
-https://www.postgresql.org/   
-https://github.com/postgres/postgres.git
+* https://www.postgresql.org/   
+* https://github.com/postgres/postgres.git
