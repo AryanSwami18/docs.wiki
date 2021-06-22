@@ -3,12 +3,12 @@
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu (18.04, 20.04) has `0.27.1`
-*    Ubuntu (20.10) has `0.35.0`
+*    Ubuntu (21.04) has `0.38.7`
 
 The instructions provided below specify the steps to build cAdvisor version 0.37.5 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo yum install -y wget curl git gcc patch make
     ```
     
-  * RHEL (8.1, 8.2, 8.3) 
+  * RHEL (8.2, 8.3, 8.4) 
     ```sh
     sudo yum install -y curl git patch make 
     ```
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo zypper install -y curl git wget tar gcc patch make 
     ```
     
-  * Ubuntu (18.04, 20.04, 20.10)
+  * Ubuntu (18.04, 20.04, 21.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y wget curl git patch make
