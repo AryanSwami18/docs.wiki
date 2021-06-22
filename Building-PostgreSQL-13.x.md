@@ -3,16 +3,15 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `9.2.24`
-* RHEL (8.1, 8.2, 8.3) has `10.15`
-* SLES 12 SP5 has `12.7`
-* SLES 15 SP2 has `12.6`
+* RHEL (8.2, 8.3, 8.4) has `10.17`
+* SLES (12 SP5, 15 SP2) has `12.7`
 * Ubuntu 18.04 has `10.17`
 * Ubuntu 20.04 has `12.7`
 * Ubuntu 21.04 has `13.3`
 
 
 The instructions provided below specify the steps to build PostgreSQL version 13.3 on Linux on IBM Z for
-* RHEL(7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL(7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04)
 
@@ -39,14 +38,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   export SOURCE_ROOT=/<source_root>/
-  ```  
+  ```
   
 * RHEL (7.8, 7.9)
   ```
   sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex
   ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.3, 8.4)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
   ```
@@ -94,7 +93,7 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   export PATH=$PATH:/usr/local/pgsql/bin
-  ``` 
+  ```
 
 ## Step 3: Set up PostgreSQL server (Optional)
 #### 3.1) Create PostgreSQL data directory to store data and make postgres user as the owner
@@ -110,7 +109,7 @@ If the build completes successfully, follow the notes at the end of the script a
   su postgres -s /bin/bash
   cd /home/postgres/
   /usr/local/pgsql/bin/initdb -D /usr/local/pgsql/data/
-  ```	
+  ```
 
   _**Note:** Please make sure the directory `/usr/local/` has sufficient read and execute permissions when initializing._
 
@@ -121,5 +120,5 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
 
 ## References:
-https://www.postgresql.org/   
-https://github.com/postgres/postgres.git
+* https://www.postgresql.org/
+* https://github.com/postgres/postgres.git
