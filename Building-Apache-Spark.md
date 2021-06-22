@@ -1,11 +1,11 @@
 
 # Building Apache Spark
 
-The instructions provided below specify the steps to build Apache Spark version 3.0.1 in Standalone Mode on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Apache Spark version 3.1.1 in Standalone Mode on Linux on IBM Z for the following distributions:
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-* SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (18.04, 20.04)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* SLES (12 SP5, 15 SP2)
+* Ubuntu (18.04, 20.04, 21.04)
 
 Limitation: Arrow, Hive and ORC do not currently fully support big-endian systems. The use of these components should be avoided if possible.
 
@@ -22,7 +22,7 @@ If you want to build Spark using manual steps, go to STEP 2.
 Use the following commands to build Spark using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheSpark). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.0.1/build_spark.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.1.1/build_spark.sh
 
 # Build Spark
 bash build_spark.sh   [Provide -h option to print help menu]
@@ -38,20 +38,20 @@ If the build completes successfully, go to STEP 4. In case of error, check logs 
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
-  sudo yum install -y wget tar git libtool autoconf make
+  sudo yum install -y wget tar git libtool autoconf make Python3
   ```
 
-* SLES (12 SP5, 15 SP1, 15 SP2)
+* SLES (12 SP5, 15 SP2)
 
   ```bash
   sudo zypper install -y wget tar git libtool autoconf gcc make  gcc-c++ zip unzip gzip gawk
   ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 21.04)
 
   ```bash
   sudo apt-get install -y wget tar git libtool autoconf build-essential
@@ -136,48 +136,7 @@ export SOURCE_ROOT=/<source_root>/
   export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${LEVELDBJNI_HOME}/META-INF/native/linux64/s390x"
   ```
 
-### 2.5) Build Zstd-JNI
-
-Install SBT (Scala build tool).
-
-```bash
-cd "${SOURCE_ROOT}"
-wget -O sbt.tgz https://github.com/sbt/sbt/releases/download/v1.3.13/sbt-1.3.13.tgz
-tar -zxvf sbt.tgz
-export PATH="${PATH}:${SOURCE_ROOT}/sbt/bin/"
-```
-
-Build SBT-JNI 
-
-```bash
-cd "${SOURCE_ROOT}"
-git clone https://github.com/joprice/sbt-jni.git
-cd sbt-jni/ && git checkout v0.2.0
-sbt compile package && sbt +publishLocal
-```
-
-Clone Zstd-JNI Source.
-
-```bash
-cd "${SOURCE_ROOT}"
-git clone -b v1.4.5-4 https://github.com/luben/zstd-jni.git
-cd zstd-jni
-```
-
-Apply patch use locally published sbt-jni plugin 
-```bash
-cd "${SOURCE_ROOT}"/zstd-jni
-wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.0.1/patch/ZstdBuild.diff" | git apply
-```
-
-Build Zstd-JNI
-```bash
-cd "${SOURCE_ROOT}"/zstd-jni
-JAVA_HOME="/opt/openjdk/8/" PATH="/opt/openjdk/8/bin/:${PATH}" sbt compile package
-export LD_LIBRARY_PATH="${LD_LIBRARY_PATH}:${SOURCE_ROOT}/zstd-jni/target/classes/linux/s390x/"
-```
-
-### 2.6) Set Environment Variables
+### 2.5) Set Environment Variables
 
 ```bash
 export MAVEN_OPTS="-Xmx3g -XX:ReservedCodeCacheSize=1024m"
@@ -189,7 +148,7 @@ export MAVEN_OPTS="-Xmx3g -XX:ReservedCodeCacheSize=1024m"
 
 ```bash
 cd "${SOURCE_ROOT}"
-git clone -b v3.0.1 https://github.com/apache/spark.git
+git clone -b v3.1.1 https://github.com/apache/spark.git
 cd spark
 ```
 
@@ -198,24 +157,25 @@ cd spark
 ```bash
 cd "${SOURCE_ROOT}/spark"
 for f in \
-    ColumnarBatchSuite \
-    EventTimeWatermarkSuite \
-    FileBasedDataSourceSuite \
-    FileStreamSourceSuite \
-    FlatMapGroupsWithStateSuite \
-    Hashes \
-    ReadSchemaSuite \
-    RecordBinaryComparatorSuite \
-    RowEncoderSuite \
-    StatsdSinkSuite \
-    StreamSuite \
-    StreamingAggregationSuite \
-    StreamingJoinSuite \
-    SQLQuerySuite \
-    SQLQuerySuite-Orc \
-    UnsafeMapSuite
+     AdaptiveQueryExecSuite \
+     CoalesceShufflePartitionsSuite \
+     ColumnarBatchSuite \
+     EventTimeWatermarkSuite \
+     FileBasedDataSourceSuite \
+     FileStreamSourceSuite \
+     FlatMapGroupsWithStateSuite \
+     ReadSchemaSuite \
+     SQLQuerySuite \
+     SQLQueryTestSuite \
+     StateStoreCompatibilitySuite \
+     StatsdSinkSuite \
+     StreamingAggregationSuite \
+     StreamingJoinSuite \
+     StreamingStateStoreFormatCompatibilitySuite \
+     StreamSuite \
+     SubquerySuite
 do
-    wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.0.1/patch/${f}.diff" | git apply
+    wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.1.1/patch/${f}.diff" | git apply
 done
 ```
 
@@ -226,24 +186,22 @@ The Arrow and ORC components do not currently support big-endian systems. Run th
 ```bash
 cd "${SOURCE_ROOT}/spark"
 for f in \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ArrowColumnVectorSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowWriterSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFsSuite.scala \
     sql/catalyst/src/test/scala/org/apache/spark/sql/util/ArrowUtilsSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV1FilterSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowWriterSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcFilterSuite.scala \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcPartitionDiscoverySuite.scala \
-    sql/core/v2.3/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcFilterSuite.scala \
-    sql/core/v1.2/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcFilterSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV1SchemaPruningSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcSourceSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV2SchemaPruningSuite.scala \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcQuerySuite.scala \
-    sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcFilterSuite.scala \
-    sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala  \
-    sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcHadoopFsRelationSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcSourceSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV1FilterSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV1SchemaPruningSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV2SchemaPruningSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFsSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ArrowColumnVectorSuite.scala \
     sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcPartitionDiscoverySuite.scala \
+    sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala \
     sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcSourceSuite.scala \
+    sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcHadoopFsRelationSuite.scala \
     sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/OrcReadBenchmark.scala
 do
     mv "${f}" "${f}.orig"
@@ -287,6 +245,6 @@ cd "${SOURCE_ROOT}/spark"
 
 ## References
 
-<https://spark.apache.org/3.0.1/latest/building-spark.html>
-<https://spark.apache.org/3.0.1/latest/spark-standalone.html>
+<https://spark.apache.org/3.1.1/latest/building-spark.html>
+<https://spark.apache.org/3.1.1/latest/spark-standalone.html>
 <https://spark.apache.org/developer-tools.html#individual-tests>
