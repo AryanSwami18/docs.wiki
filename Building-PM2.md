@@ -55,8 +55,8 @@ _**Note:** PM2(v5.1.0) was verified at the time of creation of these instruction
 
 ### 1.2) Install PM2
 ```bash
-  npm install pm2 -g           # For RHEL 7.x, 8.x and Ubuntu 18.04
-  sudo npm install pm2 -g      # For SLES 12-SP5, SLES 15-SP2 and Ubuntu 20.04, 21.04
+  npm install pm2 -g           # For RHEL 7.x and Ubuntu 18.04
+  sudo npm install pm2 -g      # For RHEL 8.x, SLES 12-SP5, SLES 15-SP2 and Ubuntu 20.04, 21.04
 ```
 
 ## Step 2: Verification(Optional)
