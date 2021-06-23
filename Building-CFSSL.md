@@ -85,12 +85,13 @@ export SOURCE_ROOT=/<source_root>/
     export GO111MODULE=on
     ```
     
-  * Run `test.sh`  
+  * Run `test.sh`
     ```bash
     ./test.sh
     ```
 _Note:_
 * There is a test failure `github.com/cloudflare/cfssl/api/generator` which can be ignored as it appears on x86 also.
+* Test case `TestRemoteMutualTLS` and `TestRemoteTLSS` can be ignored as it appears on x86 also. 
 
 #### References:
 [https://github.com/cloudflare/cfssl](https://github.com/cloudflare/cfssl)
