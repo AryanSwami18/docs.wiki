@@ -1,7 +1,7 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.12.3 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+The instructions provided below specify the steps to build Fluentd 1.13.0 on Linux on IBM Z for the following distributions:
+*	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *	SLES (12 SP5, 15 SP2)
 *	Ubuntu (18.04, 20.04, 21.04)
 
@@ -17,7 +17,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.12.3/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.13.0/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh
@@ -32,13 +32,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo apt update && sudo apt install -y zlib1g-dev
   ```
 
-* SLES (12 SP5)
-
-  ```shell
-  sudo zypper install -y gzip awk
-  ```
-  
-* SLES (15 SP2)
+* SLES (12 SP5, 15 SP2)
 
   ```shell
   sudo zypper install -y gzip awk zlib-devel
@@ -46,7 +40,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 * Build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
 
-#### 1.3) Setup the GEM_HOME and PATH environment for a standard user (For RHEL and SLES)
+#### 1.3) Setup the GEM_HOME and PATH environment for a standard user (For RHEL)
 
   ```shell
   export GEM_HOME=${HOME}/.gem/ruby
@@ -57,20 +51,20 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 Fluentd is a gem based product, so the rubygem install process will automatically build the necessary native parts
 
-* RHEL and SLES
+* RHEL 
 
   ```shell
-  gem install fluentd -v 1.12.3
-  gem install webrick async
+  gem install fluentd -v 1.13.0
   ```
 
-* Ubuntu
+* Ubuntu & SLES
 
   ```shell
-  sudo gem install fluentd -v 1.12.3
-  gem install webrick async
+  sudo gem install fluentd -v 1.13.0
   ```
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
+
+_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.13.0`._
 
 ## Step 2: Testing (Optional)
 #### 2.1) Quick test of the fluentd installation
@@ -84,7 +78,7 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2020-06-29 10:49:07.178197504 +0000 debug.test: {"json":"message"}
+  2021-06-02 13:56:33.141501370 +0000 debug.test: {"json":"message"}
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
