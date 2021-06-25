@@ -14,6 +14,8 @@ _**Note:** Apache Kafka(v2.8.0) with scala 2.13 was verified at the time of crea
   ```shell
     export SOURCE_ROOT=/<source_root>/
   ```
+  Extract Apache Kafka binary tar to `$SOURCE_ROOT` and follow steps given below.
+
   * RHEL (7.8, 7.9)	   
 
     * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9)
@@ -123,7 +125,7 @@ _Building rocksdbjni require java 8. It can be installed from [here](https://ado
  * Replace Rocksdbjni jar
  
    ```
-   cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka_2.13-2.8.0/libs/rocksdbjni-5.18.4.jar
+   cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar <path to Apache Kafka download directory>/libs/rocksdbjni-5.18.4.jar
    ```
 
 ## Step 3: Set environment variables
@@ -135,20 +137,9 @@ _Building rocksdbjni require java 8. It can be installed from [here](https://ado
     export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-## Step 4: Download and launch the two single node servers
-Extract Apache Kafka binary tar to `$SOURCE_ROOT` and follow steps given below.
+## Step 4: Verification
 
-### 4.1) Start the Kafka server
-
-  ```shell
-  cd $SOURCE_ROOT/<apache-kafka-binary-directory>/
-  bin/zookeeper-server-start.sh config/zookeeper.properties &  
-  bin/kafka-server-start.sh config/server.properties &  
-  ```
-
-### 4.2) Verification
-
-Follow official quickstart guide given [here](https://kafka.apache.org/quickstart) to verify the installation.	
+Follow official quickstart guide given [here](https://kafka.apache.org/quickstart#quickstart_startserver) to verify the installation.	
 
 ## References:
 http://kafka.apache.org/  
