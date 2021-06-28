@@ -6,9 +6,9 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu 21.04 has `1.7.4`
 
-The instructions provided below specify the steps to build Consul v1.9.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.9.6 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 21.04)
 
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build Consul v1.9.5 on Linu
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.9.5/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.9.6/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -40,7 +40,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng
@@ -72,7 +72,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.9.5
+git checkout v1.9.6
 make tools
 make dev
 
@@ -88,8 +88,8 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.9.5
-Revision 3c1c22679
+Consul v1.9.6
+Revision bbcbb733b+CHANGES
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -104,9 +104,11 @@ make test
 The `make test` command will run the tests.
 
 _**Note:**_
-  _1. Following tests are failing on s390x and x86:_
-  `TestCheckTCPPassing`
-  `TestDynamicTLSConfig`
+  _1. Following tests are failing on s390x and x86:_<br/>
+  ```bash
+  TestCheckTCPPassing
+  TestDynamicTLSConfig
+  ```
   _2. If you encounter a failure in `TestTakeReturn` under `github.com/hashicorp/consul/sdk/freeport`, changing ulimit to a larger number could make the test pass. For example:_
   ```bash
   ulimit -n 2048
@@ -200,6 +202,6 @@ _**Note:**_
 
 ### References:
 
-[Consul Source Code](https://github.com/hashicorp/consul)
-[Consul Website](https://www.consul.io/)
+[Consul Source Code](https://github.com/hashicorp/consul)<br/>
+[Consul Website](https://www.consul.io/)<br/>
 [Consul Getting Started](https://learn.hashicorp.com/consul/?track=getting-started#getting-started)
