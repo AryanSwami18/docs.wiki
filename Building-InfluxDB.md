@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES (12 SP5)
     ```bash
-    sudo zypper install -y git gcc7 gcc7-c++ wget bzr protobuf-devel tar gzip curl patch pkg-config nodejs10 make bzip2 cmake libarchive13 libopenssl-devel unzip zip
+    sudo zypper install -y git gcc7 gcc7-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs10 make bzip2 cmake libarchive13 libopenssl-devel unzip zip
 
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
@@ -71,7 +71,7 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES (15 SP2)
     ```bash
-    sudo zypper install -y git gcc gcc-c++ wget bzr protobuf-devel tar gzip curl patch pkg-config nodejs10 make clang
+    sudo zypper install -y git gcc gcc-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs10 make clang
     ```
 
 *   Ubuntu 18.04
@@ -100,6 +100,7 @@ export SOURCE_ROOT=/<source_root>/
 
 *   Install Clang (SLES 12 SP5 only)
     ```bash
+    cd $SOURCE_ROOT
     git clone https://github.com/llvm/llvm-project.git
     cd llvm-project
     git checkout llvmorg-11.0.1
