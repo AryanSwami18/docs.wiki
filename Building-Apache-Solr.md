@@ -7,13 +7,13 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr(v8.8.2) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr(v8.9.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
 	*   With OpenJDK 11 
 		```shell
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).  
 
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04, 21.04)
 
 	*   With OpenJDK 11
         ```shell
@@ -54,10 +54,10 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
- _**Note:** At the time of creation of these build instructions, Apache Solr 8.8.2 was verified with `OpenJDK 11 (build 11.0.10+9-LTS) on RHEL`, 
-`OpenJDK 11 (build 11.0.10+9-Ubuntu-0ubuntu1) on Ubuntu`, `OpenJDK 11 (build 11.0.10+9-suse-3.53.1) on SLES 15 SP2`, 
-`OpenJDK 11 (build 11.0.10+9-suse-3.18.2) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.10+9)` 
-and `AdoptOpenJDK 11 with OpenJ9 (build 11.0.10+9, openj9-0.24.0)`._
+ _**Note:** At the time of creation of these build instructions, Apache Solr 8.9.0 was verified with `OpenJDK 11 (build 11.0.11+9-LTS) on RHEL`, 
+`OpenJDK 11 (build 11.0.11+9-Ubuntu-0ubuntu2) on Ubuntu`, `OpenJDK 11 (build 11.0.10+9-suse-3.53.1-s390x) on SLES 15 SP2`, 
+`OpenJDK 11 (build 11.0.9+11-suse-3.15.1-s390x) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.11+9)` 
+and `AdoptOpenJDK 11 with OpenJ9(build 11.0.11+9 ,openj9-0.26.0)`._
 
   
 ## Step 2 : Set Environment Variables
