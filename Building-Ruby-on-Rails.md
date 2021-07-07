@@ -7,8 +7,8 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 21.04 has `6.0.3.5`
   * SLES 15 SP2 has `5.1.4`
 
-The instructions provided below specify the steps to build Rails version 6.1.3.2 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+The instructions provided below specify the steps to build Rails version 6.1.4 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 21.04)
 
@@ -28,7 +28,7 @@ _**General Notes:**_
        export PATH=$HOME/.gem/ruby/bin:$PATH
     ```
 
-  * RHEL (8.1, 8.2, 8.3)
+  * RHEL (8.2, 8.3, 8.4)
     ```
        export PATH=$HOME/bin:$PATH
     ```
@@ -40,7 +40,7 @@ _**General Notes:**_
        sudo yum install -y patch make gcc
        ```
 
-   * RHEL (8.1, 8.2, 8.3)
+   * RHEL (8.2, 8.3, 8.4)
        ```
        sudo yum groupinstall -y 'Development Tools'
        sudo yum install -y zlib zlib-devel ruby-devel patch
@@ -72,15 +72,15 @@ _**General Notes:**_
 #### 2.2) Install Ruby on Rails via gem
 
        sudo gem install rake                   # For Ubuntu
-       gem install rails -v 6.1.3.2              # For RHEL and SLES 12.x
-       sudo gem install rails -v 6.1.3.2         # For Ubuntu and SLES 15.x
-       sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.1.3.2/exe/rails /usr/bin/rails   # For SLES 15.x
+       gem install rails -v 6.1.4              # For RHEL and SLES 12.x
+       sudo gem install rails -v 6.1.4         # For Ubuntu and SLES 15.x
+       sudo ln -sf /usr/lib64/ruby/gems/2.5.0/gems/railties-6.1.4/exe/rails /usr/bin/rails   # For SLES 15.x
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 6.1.3.2
+       Rails 6.1.4
 
 ## References:	 
 * http://rubyonrails.org/
