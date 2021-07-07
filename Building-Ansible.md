@@ -3,12 +3,12 @@
 Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
 
 *  RHEL (7.8, 7.9) have `2.9.11`
-*  RHEL (8.2, 8.3, 8.4) have `2.9.21`
-* 	SLES 12 SP5 has `2.8.1`
-*  SLES 15 SP2 has `2.9.6`
-*	Ubuntu 18.04 has `2.5.1`
-*	Ubuntu 20.04 has `2.9.6`
-*	Ubuntu 21.04 has `2.10.7`
+*  RHEL (8.2, 8.3, 8.4) have `2.9.23`
+*  SLES 12 SP5 has `2.8.1`
+*  SLES 15 SP2 has `2.9.21`
+*  Ubuntu 18.04 has `2.5.1`
+*  Ubuntu 20.04 has `2.9.6`
+*  Ubuntu 21.04 has `2.10.7`
 
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
@@ -68,4 +68,4 @@ sudo pip3 install ansible
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
 ## References
-https://github.com/ansible/ansible<br />https://pypi.org/project/ansible/
+https://github.com/ansible/ansible <br />https://pypi.org/project/ansible/
