@@ -137,6 +137,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
      `//src/test/shell/bazel:python_version_test`
      `//src/test/shell/bazel:srcs_test`
      `//src/test/shell/bazel:workspace_resolved_test`
+     `//src/test/shell/bazel:external_integration_test`
 
   _2. Some tests from below modules failed to build on both s390x and x86:_
      `//src/java_tools/import_deps_checker/javatests/com/google/devtools/build/importdeps`
@@ -149,7 +150,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
     `//src/test/shell/integration:process_wrapper_test`
 
 ## References:
-   http://bazel.io/
-   https://bazel.build/basics/getting_started.html
-   https://docs.bazel.build/versions/4.1.0/install-compile-source.html
-   https://github.com/bazelbuild/bazel/issues/8833#issuecomment-629039759
+   - http://bazel.io/
+   - https://bazel.build/basics/getting_started.html
+   - https://docs.bazel.build/versions/4.1.0/install-compile-source.html
+   - https://github.com/bazelbuild/bazel/issues/8833#issuecomment-629039759
