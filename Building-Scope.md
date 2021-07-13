@@ -61,19 +61,33 @@ _**General Notes:**_
 *  Create patch `backend_Dockerfile.diff` with following content:
 ```diff
 diff --git a/backend/Dockerfile b/backend/Dockerfile
-index 14cac7438..ea9d016af 100644
+index 14cac7438..187921e9d 100644
 --- a/backend/Dockerfile
 +++ b/backend/Dockerfile
 @@ -14,7 +14,7 @@ RUN set -eux; \
  RUN go clean -i net && \
-        go install -tags netgo std && \
+ 	go install -tags netgo std && \
     export arch_val="$(dpkg --print-architecture)"; \
 -   if [ "$arch_val" != "ppc64el" ]; then \
 +   if [ "$arch_val" != "ppc64el" ] && [ "$arch_val" != "s390x" ]; then \
-        go install -race -tags netgo std; \
+ 	go install -race -tags netgo std; \
     fi; \
      go get -tags netgo \
-@@ -43,6 +43,8 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
+@@ -32,6 +32,13 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
+      curl -fsSL -o shfmt https://github.com/mvdan/sh/releases/download/v1.3.0/shfmt_v1.3.0_linux_amd64 && \
+      chmod +x shfmt && \
+      mv shfmt /usr/bin; \
++   elif [ "$arch_val" = "s390x" ]; then \
++        git clone https://github.com/mvdan/sh.git $GOPATH/src/github.com/mvdan/sh && \
++        cd $GOPATH/src/github.com/mvdan/sh && \
++        git checkout v1.3.0 && \
++        go mod init && \
++        go get -d -t ./... && \
++        go install ./... ;  \
+    fi;
+ 
+ # Install Docker (client only)
+@@ -43,6 +50,8 @@ RUN export arch_val="$(dpkg --print-architecture)"; \
          curl -fsSLO https://download.docker.com/linux/static/stable/x86_64/docker-${DOCKERVERSION}.tgz; \
      elif [ "$arch_val" = "ppc64el" ]; then \
          curl -fsSLO https://download.docker.com/linux/static/stable/ppc64le/docker-${DOCKERVERSION}.tgz; \
@@ -83,6 +97,7 @@ index 14cac7438..ea9d016af 100644
          echo "No Docker client found for architecture $(arch_val)." && \
          exit 1; \
 ```
+
 Apply patch using command mention below:
 ```shell
 patch --ignore-whitespace backend/Dockerfile < backend_Dockerfile.diff
@@ -111,7 +126,7 @@ patch --ignore-whitespace probe/endpoint/dns_snooper_others.go < dns_snooper_oth
 cd $GOPATH/src/github.com/weaveworks/scope
 make
 ```
-As part of build process following images are gererated:
+As part of build process following images are generated:
 ```bash
 weaveworks/scope:latest
 weaveworks/cloud-agent:latest
