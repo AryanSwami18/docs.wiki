@@ -1,5 +1,10 @@
 # Building CXX MongoDB Driver
 
+Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
+
+* Ubuntu 18.04 has `1.1.2`
+* Ubuntu (20.04, 21.04) has `1.1.3`
+
 The instructions provided below specify the steps to build CXX MongoDB Driver 3.6.5 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
