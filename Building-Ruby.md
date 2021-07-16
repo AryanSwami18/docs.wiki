@@ -98,7 +98,7 @@ gem env
 
 ## References
 
-https://github.com/ruby/ruby
-http://www.ruby-lang.org
-http://www.ruby-lang.org/en/downloads
-http://en.wikipedia.org/wikiRubyGems
+ - https://github.com/ruby/ruby
+ - http://www.ruby-lang.org
+ - http://www.ruby-lang.org/en/downloads
+ - http://en.wikipedia.org/wikiRubyGems
