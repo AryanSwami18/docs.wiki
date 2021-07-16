@@ -3,7 +3,7 @@
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `2.0.0.648`
-*    RHEL (8.1, 8.2, 8.3, 8.4) have `2.5.5`
+*    RHEL (8.1, 8.2, 8.3, 8.4) have `2.5.9`
 *    SLES 12 SP5  has `2.1-1.6`
 *    SLES 15 SP2 has `2.5-1.21`
 *    Ubuntu 18.04 has `2.5.1`
