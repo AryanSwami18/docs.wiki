@@ -7,11 +7,11 @@ _**General Notes:**_
 
 Neo4j binaries are available and can be downloaded from [here](https://neo4j.com/download/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Neo4j(v4.2.7) was verified at the time of creation of these instructions_
+_**Note:** Neo4j(v4.3.1) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install Java
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
@@ -39,7 +39,9 @@ To start the server, extract binary tar to `$SOURCE_ROOT` and follow steps given
 
    ```shell
 	 cd $SOURCE_ROOT/<Neo4j_binary_folder>/
-	 bin/neo4j start | status | stop
+	 bin/neo4j start
+	 bin/neo4j status
+	 bin/neo4j stop
    ```
 
 ### References:
