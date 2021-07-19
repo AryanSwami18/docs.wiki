@@ -1,18 +1,18 @@
 # Building CFSSL
 
 Below version of [CFSSL](https://cfssl.org/) is available in respective distributions at the time of creation of these build instructions:
-*   Ubuntu 18.04, 20.04 and 20.10 have `1.2.0`
+*   Ubuntu 18.04, 20.04 and 21.04 have `1.2.0`
 
-The instructions provided below specify the steps to build CFSSL version 1.5.0 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+The instructions provided below specify the steps to build CFSSL version 1.6.0 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *   SLES (12 SP5, 15 SP2)
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_  
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Building and Installing CFSSL
+### Build and Install CFSSL
 
 #### Step 1: Build using script
 
@@ -21,7 +21,7 @@ If you want to build CFSSL using manual steps, go to Step 2.
 Use the following commands to build CFSSL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CFSSL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CFSSL/1.5.0/build_cfssl.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CFSSL/1.6.0/build_cfssl.sh
 # Build CFSSL
 bash build_cfssl.sh   [Provide -t option for executing build with tests]
 ```
@@ -33,17 +33,17 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
     ```
     sudo yum install -y git gcc make wget curl tar
     ```
 
 *   SLES (12 SP5, 15 SP2)
     ```
-    sudo zypper install -y git gcc make wget curl tar
+    sudo zypper install -y git gcc make wget curl tar gzip
     ```
 
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04, 21.04)
     ```
     sudo apt-get install -y git gcc make wget curl tar
     ```
@@ -71,7 +71,7 @@ export SOURCE_ROOT=/<source_root>/
     go get -u github.com/cloudflare/cfssl/cmd/cfssl
     go get -u github.com/cloudflare/cfssl/cmd/cfssljson
     cd $GOPATH/src/github.com/cloudflare/cfssl
-    git checkout v1.5.0
+    git checkout v1.6.0
     ```
     The tools will be installed in `$GOPATH/bin`.
 
@@ -90,8 +90,7 @@ export SOURCE_ROOT=/<source_root>/
     ./test.sh
     ```
 _Note:_
-* There is a test failure `github.com/cloudflare/cfssl/api/generator` which can be ignored as it appears on x86 also.
-* Test case `TestRemoteMutualTLS` and `TestRemoteTLSS` can be ignored as it appears on x86 also. 
+* There is a test failure `github.com/cloudflare/cfssl/signer/remote` which can be ignored as it appears on x86 also.
 
 #### References:
 [https://github.com/cloudflare/cfssl](https://github.com/cloudflare/cfssl)
