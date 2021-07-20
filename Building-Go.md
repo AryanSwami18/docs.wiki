@@ -4,6 +4,7 @@ Below versions of Go are available in respective distributions at the time of cr
 * RHEL (7.8, 7.9) have `1.9.4`
 * RHEL (8.1, 8.2, 8.3, 8.4) have `1.15.7`
 * SLES 15 SP2 has `1.16.3`
+* SLES 15 SP3 has `1.16.5`
 * Ubuntu 18.04 has `1.13.8`
 * Ubuntu 20.04 has `1.14.3`
 * Ubuntu 21.04 has `1.16.2`
