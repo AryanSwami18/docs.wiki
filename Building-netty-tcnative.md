@@ -2,12 +2,12 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES 15 SP2 has `1.1.33`
+*    SLES (15 SP2, 15 SP3) has `1.1.33`
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.39 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.40 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*    SLES (12 SP5, 15 SP2)
+*    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*    SLES (12 SP5, 15 SP2, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.39/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.40/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang
     ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.3, 8.4)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang
     ```
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
-* SLES 15 SP2
+* SLES (15 SP2, 15 SP3)
     ```shell
     sudo zypper install -y awk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip
     ```
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ##### 2.1) Install Java
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
@@ -75,7 +75,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y java-11-openjdk-devel
     ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
   * With AdoptOpenJDK 11
     * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
@@ -96,7 +96,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.10+9` was used while verifying these instructions.
+_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.11+9` was used while verifying these instructions.
 
 ##### 2.2) Set JAVA_HOME
 
@@ -137,8 +137,8 @@ scl enable devtoolset-7 bash
 ##### 2.6) Install Go (Only for SLES)
 ```shell
  cd $SOURCE_ROOT
- wget https://storage.googleapis.com/golang/go1.13.1.linux-s390x.tar.gz
- sudo tar -C /usr/local -xzf go1.13.1.linux-s390x.tar.gz
+ wget https://storage.googleapis.com/golang/go1.16.3.linux-s390x.tar.gz
+ sudo tar -C /usr/local -xzf go1.16.3.linux-s390x.tar.gz
  export PATH=/usr/local/go/bin:$PATH
  export GOROOT=/usr/local/go
  export GOPATH=/usr/local/go/bin
@@ -159,7 +159,7 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.39.Final
+ git checkout netty-tcnative-parent-2.0.40.Final
 ```
 
 ### Step 4: Build netty-tcnative
@@ -168,7 +168,8 @@ scl enable devtoolset-7 bash
  #Replace boringssl source code link to the one supported on s390x.
  sed -i '62,62 s/chromium-stable/patch-s390x-Jan2021/g' pom.xml
  sed -i '66,66 s/1607f54fed72c6589d560254626909a64124f091/d83fd4af80af244ac623b99d8152c2e53287b9ad/g' pom.xml
- sed -i '85,85 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g'  boringssl-static/pom.xml
+ sed -i '54,54 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g' boringssl-static/pom.xml
+ sed -i '55,55 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
  ./mvnw clean install
 ```
 
@@ -179,5 +180,5 @@ export LD_LIBRARY_PATH=$SOURCE_ROOT/netty-tcnative/openssl-dynamic/target/native
 
 
 ### References:
-http://netty.io/wiki/forked-tomcat-native.html
-https://github.com/netty/netty-tcnative
+ - http://netty.io/wiki/forked-tomcat-native.html
+ - https://github.com/netty/netty-tcnative
