@@ -4,11 +4,13 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 
 * Ubuntu 18.04 has `3.6.10-1`
 * Ubuntu 20.04 has `3.8.2`
+* Ubuntu 21.04 has `3.8.9-1`
 * SLES 15 SP2 has `3.8.3-1.27`
+* SLES 15 SP3 has `3.8.11-1.26`
 
-The instructions provided below specify the steps to build RabbitMQ version 3.8.16 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*	SLES (12 SP5, 15 SP2)  
+The instructions provided below specify the steps to build RabbitMQ version 3.8.18 on Linux on IBM Z for the following distributions:
+*	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*	SLES (12 SP5, 15 SP2, 15 SP3)  
 *	Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_  
@@ -24,7 +26,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
     
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.8.16/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.8.18/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh 
@@ -58,13 +60,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   
   Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.3, 8.4)
   ```
   sudo yum install -y sed  make glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl gcc openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils
   sudo alternatives --set python /usr/bin/python3
   ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
   ```
   sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools
   sudo ln -sf /usr/bin/python3 /usr/bin/python
@@ -119,9 +121,9 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 #### 1.6) Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.8.16/rabbitmq-server-3.8.16.tar.xz
-  tar -xf rabbitmq-server-3.8.16.tar.xz
-  cd rabbitmq-server-3.8.16
+  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.8.18/rabbitmq-server-3.8.18.tar.xz
+  tar -xf rabbitmq-server-3.8.18.tar.xz
+  cd rabbitmq-server-3.8.18
   sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.21.2/hex-0.21.2/ebin/
   make 
   sudo env PATH=$PATH make install   # For RHEL and SLES
@@ -132,7 +134,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 
 #### 2.1) Running RabbitMQ from source(Optional)
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-3.8.16
+  cd $SOURCE_ROOT/rabbitmq-server-3.8.18
   sudo env PATH=$PATH make run-broker
   ```
 
@@ -146,10 +148,10 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-3.8.16
+    cd $SOURCE_ROOT/rabbitmq-server-3.8.18
     sudo ln -s $PWD/plugins deps/rabbit/plugins
-    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.8.16/deps/rabbit/
-    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.8.16/deps/rabbit/
+    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.8.18/deps/rabbit/
+    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.8.18/deps/rabbit/
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server 
     ```  
