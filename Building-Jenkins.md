@@ -5,11 +5,11 @@ Latest builds for Ubuntu and RHEL are available [here](http://pkg.jenkins.io/).
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-_**Note:** Jenkins(v2.277.4) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.289.2) was verified at the time of creation of these instructions_
 
 Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
 	* With IBM SDK 
 		```
@@ -29,7 +29,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
 
-*	SLES (12 SP5, 15 SP2)
+*	SLES (12 SP5, 15 SP2, 15SP3)
 
 	* With IBM SDK
 
@@ -53,7 +53,7 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 
 *	Ubuntu (18.04, 20.04, 21.04)
 
-	* With IBM SDK (Except Ubuntu 21.04)
+	* With IBM SDK
 
 		```
 		sudo apt-get update
@@ -89,10 +89,9 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 	```
 
 
-**_Note:_** _Open http://<ip_address>:8080 in your browser to access Web UI._
+**_Note:_** _Open http://<ip_address>:8080 in your browser to access Web UI. Make sure firewall isn't blocking this port._
 
 
 ### References:
-https://github.com/jenkinsci/jenkins.git
-
-https://jenkins.io/doc/book/installing/#war-file
+ - https://github.com/jenkinsci/jenkins.git
+ - https://jenkins.io/doc/book/installing/#war-file
