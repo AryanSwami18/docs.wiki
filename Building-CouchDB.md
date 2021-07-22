@@ -1,7 +1,7 @@
 # Building CouchDB
 
 The instructions provided below specify the steps to build CouchDB version 3.1.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * Ubuntu (18.04, 20.04)
 
 ### _**General Note:**_
@@ -35,15 +35,8 @@ export SOURCE_ROOT=/<source_root>
   ```bash
   sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel fop bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel
   ```
-    
-* RHEL 8.1
-  ```bash
-  sudo yum install -y autoconf flex flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch mozjs60-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python36-devel git ncurses-devel glibc-common
-  ```
-  _**Note:**_
-  * _Make sure to install at least mozjs60-devel-60.9.0-4 otherwise some of the tests will fail due to some bugs on s390x in earlier releases._
-   
-* RHEL (8.2, 8.3)
+       
+* RHEL (8.2, 8.3, 8.4)
   ```bash
   sudo yum install -y autoconf flex flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch mozjs60-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python38 python38-devel git ncurses-devel glibc-common
   ```
@@ -91,7 +84,7 @@ export SOURCE_ROOT=/<source_root>
 
 #### 1.5) Install needed python packages
 ```bash
-sudo pip3 install --upgrade sphinx sphinx_rtd_theme nose requests hypothesis virtualenv
+sudo pip3 install --upgrade wheel sphinx==3.5.4 sphinx_rtd_theme docutils==0.16 nose requests hypothesis virtualenv
 ```
 
 #### 1.6) Install Erlang
@@ -140,18 +133,18 @@ sudo pip3 install --upgrade sphinx sphinx_rtd_theme nose requests hypothesis vir
   wget http://ftp.mozilla.org/pub/mozilla.org/js/js185-1.0.0.tar.gz
   tar zxf js185-1.0.0.tar.gz
   export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.1/patch"
-  curl -o jsval.h.diff $PATCH_URL/jsval.h.diff 
-  patch "$SOURCE_ROOT/js-1.8.5/js/src/jsval.h" jsval.h.diff 
-  curl -o jsvalue.h.diff $PATCH_URL/jsvalue.h.diff 
+  curl -o jsval.h.diff $PATCH_URL/jsval.h.diff
+  patch "$SOURCE_ROOT/js-1.8.5/js/src/jsval.h" jsval.h.diff
+  curl -o jsvalue.h.diff $PATCH_URL/jsvalue.h.diff
   patch "$SOURCE_ROOT/js-1.8.5/js/src/jsvalue.h" jsvalue.h.diff
-  curl -o Makefile.in.diff $PATCH_URL/Makefile.in.diff 
-  patch "$SOURCE_ROOT/js-1.8.5/js/src/Makefile.in" Makefile.in.diff  
+  curl -o Makefile.in.diff $PATCH_URL/Makefile.in.diff
+  patch "$SOURCE_ROOT/js-1.8.5/js/src/Makefile.in" Makefile.in.diff
   ```
 
 * Prepare the source code
   ```bash
-  cd $SOURCE_ROOT/js-1.8.5/js/src  
-  autoconf2.13                  
+  cd $SOURCE_ROOT/js-1.8.5/js/src
+  autoconf2.13
   ```
 
 * Configure, build & install SpiderMonkey
@@ -175,6 +168,11 @@ git checkout 3.1.1
 
 ```bash
 cd $SOURCE_ROOT/couchdb
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.1/patch"
+curl -o logfile-uploader.py.diff $PATCH_URL/logfile-uploader.py.diff
+patch "$SOURCE_ROOT/couchdb/build-aux/logfile-uploader.py" logfile-uploader.py.diff
+curl -o show-test-results.py.diff $PATCH_URL/show-test-results.py.diff
+patch "$SOURCE_ROOT/couchdb/build-aux/show-test-results.py" show-test-results.py.diff
 export LD_LIBRARY_PATH=/usr/lib
 ```
 
@@ -184,7 +182,7 @@ export LD_LIBRARY_PATH=/usr/lib
     make
     ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.3, 8.4)
     ```bash
     ./configure --dev --spidermonkey-version 60
     make
