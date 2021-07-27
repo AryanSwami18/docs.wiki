@@ -1,9 +1,9 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 8.9 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 9.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_  
@@ -22,7 +22,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/8.9/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/9.0/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh   [Provide -t option for executing build with tests, -j OpenJDK to build with OpenJDK]
@@ -33,8 +33,8 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 #### 1.2) Install dependencies
   ```bash
   export SOURCE_ROOT=/<source_root>/
-  ```  
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+  ```
+*	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
     With OpenJDK:
 	```
@@ -47,12 +47,12 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	```
 	*  Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
 
- *	SLES (12 SP5, 15 SP2)
+ *	SLES (12 SP5, 15 SP2, 15 SP3)
 
     With OpenJDK:
 	```
     sudo zypper install -y git wget unzip java-11-openjdk-devel which gzip tar curl xz
-	```    
+	```
 
     With AdoptOpenJDK 11 with OpenJ9:
 	```
@@ -77,13 +77,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
-* _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 11.0.10+9 OpenJ9 (build openj9-11.0.10+9)._
+* _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 11.0.11+9 OpenJ9 (build openj9-11.0.11+9)._
 
-### Step 2: Download and extract SonarQube 8.9.0.43852 and sonar-scanner-cli 4.6.2.2472
+### Step 2: Download and extract SonarQube 9.0.0.45539 and sonar-scanner-cli 4.6.2.2472
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-8.9.0.43852.zip
-unzip sonarqube-8.9.0.43852.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-9.0.0.45539.zip
+unzip sonarqube-9.0.0.45539.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.6.2.2472-linux.zip
 unzip sonar-scanner-cli-4.6.2.2472-linux.zip
 ```
@@ -92,9 +92,9 @@ unzip sonar-scanner-cli-4.6.2.2472-linux.zip
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-8.9.0.43852
-cd $SOURCE_ROOT/sonarqube-8.9.0.43852/lib/
-java -jar sonar-application-8.9.0.43852.jar
+sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-9.0.0.45539
+cd $SOURCE_ROOT/sonarqube-9.0.0.45539/lib/
+java -jar sonar-application-9.0.0.45539.jar
 ```
 _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
@@ -114,7 +114,7 @@ git clone https://github.com/SonarSource/sonar-scanning-examples.git
 Scanner for java using gradle only needs sonarqube, The default username and password for sonarqube is admin and admin:
 ```
 cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner-gradle
-./gradlew -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonarqube 
+./gradlew -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonarqube
 ```
 
 For other languages, you can follow the following. For instance, for python, you can do:
@@ -131,5 +131,5 @@ _**Note:**_
 
 ## References:
 * https://docs.sonarqube.org/display/SONAR/Documentation
-* https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/                                         
+* https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/                                       
 * https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-gradle/
