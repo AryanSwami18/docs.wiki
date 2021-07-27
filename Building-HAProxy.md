@@ -4,14 +4,14 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 *   RHEL (8.2, 8.3, 8.4) have `1.8.27`
 *   SLES 12 SP5 has `1.6.15`
-*   SLES 15 SP2 has `2.0.14`
+*   SLES (15 SP2, 15 SP3) has `2.0.14`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 20.04 has `2.0.13`
 *   Ubuntu 21.04 has `2.2.9`
 
-The instructions provided below specify the steps to build HAProxy version 2.4.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build HAProxy version 2.4.2 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-*   SLES (12 SP5, 15 SP2)
+*   SLES (12 SP5, 15 SP2, 15 SP3)
 *   Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
@@ -22,17 +22,17 @@ _**General Notes:**_
 
 #### 1.1) Build using script
 
-If you want to build haproxy using manual steps, go to STEP 1.2)
+If you want to build haproxy using manual steps, go to STEP 1.2
 
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.4.1/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.4.2/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
 ```
-If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2) to follow manual build steps.
+If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 
 #### 1.2) Install the build dependencies
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc gzip make tar wget
     ```
 
-*   SLES (12 SP5, 15 SP2)
+*   SLES (12 SP5, 15 SP2, 15 SP3)
     ```bash
     sudo zypper install -y awk gcc gzip make tar wget
     ```
@@ -60,9 +60,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.4/src/haproxy-2.4.1.tar.gz
-tar xzvf haproxy-2.4.1.tar.gz
-cd haproxy-2.4.1
+wget https://www.haproxy.org/download/2.4/src/haproxy-2.4.2.tar.gz
+tar xzvf haproxy-2.4.2.tar.gz
+cd haproxy-2.4.2
 ```
 
 #### 1.4) Build and Install HAProxy
@@ -71,17 +71,17 @@ cd haproxy-2.4.1
 make TARGET=linux-glibc
 sudo make install
 ```
-_**Note:** For more advanced build options, please visit the installation [documention](https://github.com/haproxy/haproxy/blob/v2.4.1/INSTALL) for HAProxy._
+_**Note:** For more advanced build options, please visit the installation [documention](https://github.com/haproxy/haproxy/blob/v2.4.0/INSTALL) for HAProxy._
 
 ```
 haproxy -v
 ```
 You will get output similar to this:
 ```
-HAProxy version 2.4.1-1ce7d49 2021/06/17 - https://haproxy.org/
+HAProxy version 2.4.2-553dee3 2021/07/07 - https://haproxy.org/
 ```
 
-_**Note:** If you encounters `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
+_**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
 
 ## Step 2: Testing - Simple Round-Robin Load Balancing Test
 
