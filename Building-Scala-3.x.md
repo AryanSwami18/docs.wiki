@@ -3,12 +3,13 @@
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
 *   Ubuntu (18.04, 20.04, 21.04) has `2.11.12-4`
-*   RHEL (8.1, 8.2, 8.3) has `2.10.6`
+*   RHEL (8.2, 8.3, 8.4) has `2.10.6`
+*   SLES (15 SP2, 15 SP3) has `2.10.7`
 
 The instructions provided below specify the steps to build Scala version 3.0.0 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*   SLES (12 SP5, 15 SP2) 
+*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*   SLES (12 SP5, 15 SP2, 15 SP3) 
 *   Ubuntu (18.04, 20.04, 21.04) 
 
 _**General Notes:**_ 	
@@ -24,7 +25,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3) 
+*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4) 
 
 
     *   With OpenJDK
@@ -40,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
         
-*   SLES (12 SP5, 15 SP2) 
+*   SLES (12 SP5, 15 SP2, 15 SP3) 
 
     *   With OpenJDK
 
@@ -72,8 +73,8 @@ export SOURCE_ROOT=/<source_root>/
         *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
 
 _**Note:** At the time of creation of these build instructions, Scala 3.0.0 was verified with `OpenJDK 11 (build 11.0.11+9-LTS) on RHEL`, 
-`OpenJDK 11 (build 11.0.11+9-Ubuntu) on Ubuntu`, `OpenJDK 11 (build 11.0.10+9-suse-3.53.1) on SLES 15 SP2`, 
-`OpenJDK 11 (build 11.0.10+9-suse-3.18.2) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.10+9)` 
+`OpenJDK 11 (build 11.0.11+9-Ubuntu) on Ubuntu`, `OpenJDK 11 (build 11.0.11+9-suse-3.56.1) on SLES 15 SP2 & SLES 15 SP3`, 
+`OpenJDK 11 (build 11.0.11+9-suse-3.15.1) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.11+9)` 
 and `AdoptOpenJDK 11 with OpenJ9 (build openj9-0.26.0)`._
 
 #### 1.2) Set Environment Variables
@@ -87,9 +88,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/lampepfl/dotty/releases/download/3.0.0/scala3-3.0.0.tar.gz
-tar -xvf scala3-3.0.0.tar.gz
-export PATH=$SOURCE_ROOT/scala3-3.0.0/bin:$PATH
+wget https://github.com/lampepfl/dotty/releases/download/3.0.1/scala3-3.0.1.tar.gz
+tar -xvf scala3-3.0.1.tar.gz
+export PATH=$SOURCE_ROOT/scala3-3.0.1/bin:$PATH
 ```  
 
 Check Scala version by using the following command
@@ -99,12 +100,12 @@ scala -version
 scalac -version
 ```
 ```
-Scala compiler version 3.0.0 -- Copyright 2002-2021, LAMP/EPFL.
+Scala compiler version 3.0.1 -- Copyright 2002-2021, LAMP/EPFL.
 ```
 
 ## Step 2: [Optional] Testing Scala Sample Program
     
-#### 2.1) Create at test program
+#### 2.1) Create a test program
 
 Create a test file called `Hello.scala` using below command:
 
@@ -142,6 +143,5 @@ Hello, world!
 
 
 ## References    
-http://www.scala-lang.org/
-
-https://docs.scala-lang.org/scala3/book/taste-hello-world.html
+- http://www.scala-lang.org/
+- https://docs.scala-lang.org/scala3/book/taste-hello-world.html
