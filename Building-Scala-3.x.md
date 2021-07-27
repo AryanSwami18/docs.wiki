@@ -6,7 +6,7 @@ Below versions of Scala are available in respective distributions  at the time o
 *   RHEL (8.2, 8.3, 8.4) has `2.10.6`
 *   SLES (15 SP2, 15 SP3) has `2.10.7`
 
-The instructions provided below specify the steps to build Scala version 3.0.0 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build Scala version 3.0.1 on Linux on IBM Z Systems for following distributions:
 
 *   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *   SLES (12 SP5, 15 SP2, 15 SP3) 
