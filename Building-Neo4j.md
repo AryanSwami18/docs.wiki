@@ -14,17 +14,17 @@ _**Note:** Neo4j(v4.3.1) was verified at the time of creation of these instructi
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
    * With AdoptOpenJDK 11
-      * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+      * Download and install AdoptOpenJDK 11 (Eclipse HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
   
 * Ubuntu (18.04, 20.04, 21.04)
 
    * With AdoptOpenJDK 11
-      * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
+      * Download and install AdoptOpenJDK 11 (Eclipse HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
 	  
 * SLES (12 SP5, 15 SP2)
 
    * With AdoptOpenJDK 11
-      * Download and install AdoptOpenJDK 11 (Eclipse OpenJ9 or HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+      * Download and install AdoptOpenJDK 11 (Eclipse HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
 
 ## Step 2: Set Environment variables
 
