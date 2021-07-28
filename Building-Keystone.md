@@ -4,18 +4,20 @@ Below versions of Keystone are available in respective distributions at the time
 
 * Ubuntu 18.04 has `13.0.4`
 * Ubuntu 20.04 has `17.0.0`
-* Ubuntu 20.10 has `18.0.0`
+* Ubuntu 21.04 has `19.0.0`
 
-The instructions provided below specify the steps to build Keystone stable version 18.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Keystone latest version on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* RHEL (7.8, 7.9, 8.1, 8.2, 8.3, 8.4)
+* SLES (12 SP5, 15 SP2, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04)
 
 _**General notes:**_
 
 * When following the steps below please use a standard permission user unless otherwise specified
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
+
+_**Note**: Keystone(v19.0.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Build using script
 
@@ -24,7 +26,7 @@ If you want to build and install Keystone using manual steps, go to step 2.
 Use the following commands to build Keystone using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Keystone). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/18.0.0/build_keystone.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/build_keystone.sh
 
 # Run bash build_keystone.sh -h to see all available options
 bash build_keystone.sh
@@ -43,7 +45,7 @@ bash build_keystone.sh
   
   * Build Python 3.9.x
 	-- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.1, 8.2, 8.3, 8.4)
   
   ```bash
   sudo yum install -y python3-devel libffi-devel openssl-devel gcc make gcc-c++ python3-mod_wsgi.s390x httpd httpd-devel mariadb-devel  mariadb-server procps sqlite-devel.s390x
@@ -58,13 +60,13 @@ bash build_keystone.sh
   * Build Python 3.9.x
 	-- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
-* SLES 15 SP2
+* SLES (15 SP2, 15 SP3)
 
   ```bash
    sudo zypper install -y libopenssl-devel libffi-devel gcc make python3-devel python3-pip gawk apache2  apache2-devel mariadb libmariadb-devel gcc-c++
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
    ```bash
     sudo apt-get update
@@ -99,23 +101,23 @@ bash build_keystone.sh
 
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient mod_wsgi
+  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone mysqlclient mod_wsgi
   ```
 
 * RHEL 8.x, SLES 12 SP5
 
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient
+  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone mysqlclient
   ```
 
-* SLES 15 SP2
+* SLES (15 SP2, 15 SP3)
 
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient mod_wsgi
+  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone mysqlclient mod_wsgi
   ```
-* Ubuntu (18.04, 20.04, 20.10)  
+* Ubuntu (18.04, 20.04, 21.04)  
   
   ```bash
   sudo -H pip3 install --upgrade pip
@@ -236,7 +238,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi.so
       ```
       
-   * RHEL (8.1, 8.2, 8.3)
+   * RHEL (8.1, 8.2, 8.3, 8.4)
      * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
@@ -245,7 +247,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       LoadModule wsgi_module /usr/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
       ```    
   
-  * SLES 15 SP2
+  * SLES (15 SP2, 15 SP3)
     * Add below content at end of **/etc/apache2/httpd.conf** file:
 
       ```apache
@@ -276,7 +278,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       Include /etc/apache2/sysconfig.d/include.conf
       ```
       
-  * Ubuntu (18.04, 20.04, 20.10)
+  * Ubuntu (18.04, 20.04, 21.04)
      * Add below content at end of **/etc/apache2/apache2.conf** file:
 
       ```apache
@@ -286,29 +288,29 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Add wsgi-keystone.conf
 
-  * RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3, 8.4)
 
     ```bash
     sudo mkdir -p /etc/httpd/sites-available
     sudo mkdir -p /etc/httpd/sites-enabled
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/18.0.0/conf/rhel-wsgi-keystone.conf
+    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/conf/rhel-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/httpd/sites-available/
     ```
     
 
-  * SLES (12 SP4, 12 SP5, 15 SP1)
+  * SLES (12 SP5, 15 SP2, 15 SP3)
 
     ```bash
     sudo mkdir -p /etc/apache2/sites-available
     sudo mkdir -p /etc/apache2/sites-enabled
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/18.0.0/conf/sles-wsgi-keystone.conf
+    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/conf/sles-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
     ```
 
-  * Ubuntu (18.04, 20.04, 20.10)
+  * Ubuntu (18.04, 20.04, 21.04)
 
     ```bash
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/18.0.0/conf/ubuntu-wsgi-keystone.conf
+    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/conf/ubuntu-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
     ```
 
@@ -380,5 +382,5 @@ _**Note**_:
    ```
 
 ### References:
-https://docs.openstack.org/project-install-guide/ocata/<br/>
-http://docs.openstack.org/developer/keystone/installing.html
+* https://docs.openstack.org/keystone/wallaby/install/
+* https://docs.openstack.org/keystone/latest/
