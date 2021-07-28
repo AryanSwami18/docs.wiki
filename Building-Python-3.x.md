@@ -3,6 +3,7 @@
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * SLES (12 SP5, 15 SP2) has `3.6.13`
 * SLES 15 SP3 has `3.9.4`
+* RHEL (7.8, 7.9) have `3.6.8`
 * RHEL (8.2, 8.3, 8.4) have `3.9.2`
 * Ubuntu 18.04 has `3.8.0`
 * Ubuntu (20.04, 21.04) has `3.9.5`
