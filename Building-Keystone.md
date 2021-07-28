@@ -8,7 +8,7 @@ Below versions of Keystone are available in respective distributions at the time
 
 The instructions provided below specify the steps to build Keystone latest version on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04)
 
@@ -45,7 +45,7 @@ bash build_keystone.sh
   
   * Build Python 3.9.x
 	-- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
-* RHEL (8.1, 8.2, 8.3, 8.4)
+* RHEL (8.2, 8.3, 8.4)
   
   ```bash
   sudo yum install -y python3-devel libffi-devel openssl-devel gcc make gcc-c++ python3-mod_wsgi.s390x httpd httpd-devel mariadb-devel  mariadb-server procps sqlite-devel.s390x
@@ -238,7 +238,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi.so
       ```
       
-   * RHEL (8.1, 8.2, 8.3, 8.4)
+   * RHEL (8.2, 8.3, 8.4)
      * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
@@ -288,7 +288,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Add wsgi-keystone.conf
 
-  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3, 8.4)
+  * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
     ```bash
     sudo mkdir -p /etc/httpd/sites-available
