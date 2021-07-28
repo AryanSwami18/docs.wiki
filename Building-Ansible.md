@@ -6,6 +6,7 @@ Below versions of Ansible are available in respective distributions at the time 
 *  RHEL (8.2, 8.3, 8.4) have `2.9.23`
 *  SLES 12 SP5 has `2.8.1`
 *  SLES 15 SP2 has `2.9.21`
+*  SLES 15 SP3 has `2.9.6`
 *  Ubuntu 18.04 has `2.5.1`
 *  Ubuntu 20.04 has `2.9.6`
 *  Ubuntu 21.04 has `2.10.7`
@@ -13,7 +14,7 @@ Below versions of Ansible are available in respective distributions at the time 
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
@@ -21,7 +22,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v4.1.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v4.2.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -48,7 +49,7 @@ _**Note:** Ansible(v4.1.0) was verified at the time of creation of these instruc
    * Python 3.9.x
    -- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
-* SLES 15 SP2
+* SLES (15 SP2, 15 SP3)
    ```shell
    sudo zypper install -y python3-devel python3-pip gcc libffi-devel make openssl-devel
    ```
@@ -68,4 +69,5 @@ sudo pip3 install ansible
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
 ## References
-https://github.com/ansible/ansible <br />https://pypi.org/project/ansible/
+* https://github.com/ansible/ansible
+* https://pypi.org/project/ansible/
