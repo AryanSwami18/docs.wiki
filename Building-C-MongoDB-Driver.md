@@ -6,8 +6,8 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 *  Ubuntu 20.04 has `1.16.1`
 *  Ubuntu 21.04 has `1.17.3`
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.17.6 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+The instructions provided below specify the steps to build C MongoDB Driver version 1.18.0 on Linux on IBM Z for following distributions:
+*	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *	Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
@@ -22,7 +22,7 @@ _**General Notes:**_
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+  * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
     ```
     sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig tar wget
     ```
@@ -48,9 +48,9 @@ _**General Notes:**_
 #### 1.2) Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.6/mongo-c-driver-1.17.6.tar.gz
-tar -xzf mongo-c-driver-1.17.6.tar.gz
-cd mongo-c-driver-1.17.6
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.18.0/mongo-c-driver-1.18.0.tar.gz
+tar -xzf mongo-c-driver-1.18.0.tar.gz
+cd mongo-c-driver-1.18.0
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -125,7 +125,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.17.6");
+    BSON_APPEND_UTF8 (doc, "version", "1.18.0");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -183,14 +183,14 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf922" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.17.6" }
-  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf923" }, "line" : "0" }
-  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf924" }, "line" : "1" }
-  { "_id" : { "$oid" : "5c7597cb48fe2f36445bf925" }, "line" : "2" }
+  { "_id" : { "$oid" : "60f6b29104cba04f1f72d7e2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.18.0" }
+{ "_id" : { "$oid" : "60f6b29104cba04f1f72d7e3" }, "line" : "0" }
+{ "_id" : { "$oid" : "60f6b29104cba04f1f72d7e4" }, "line" : "1" }
+{ "_id" : { "$oid" : "60f6b29104cba04f1f72d7e5" }, "line" : "2" }
   ```
 
   _**Note:**_ More examples can be found [here](http://mongoc.org/libmongoc/current/tutorial.html#starting-mongodb) on the official mongoc tutorial page.
 
 ### References:
-[MongoDB C Driver](http://mongoc.org/)
-[MongoDB C Driver Installation](http://mongoc.org/libmongoc/current/installing.html)
+ - [MongoDB C Driver](http://mongoc.org/)
+ - [MongoDB C Driver Installation](http://mongoc.org/libmongoc/current/installing.html)
