@@ -2,7 +2,7 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	Ubuntu (18.04) has `5.7.34`
+*	Ubuntu (18.04) has `5.7.35`
 
 The instructions provided below specify the steps to build MySQL version 5.7.34 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9)
@@ -91,5 +91,5 @@ rm -rf mysql-server
 ```
 
 ### References:
-[https://dev.mysql.com/doc/refman/5.7/en/](https://dev.mysql.com/doc/refman/5.7/en/) - MySQL 5.7 Reference Manual  
-[https://dev.mysql.com/doc/refman/5.7/en/source-installation.html](https://dev.mysql.com/doc/refman/5.7/en/source-installation.html) - Installing MySQL from Source
+- [https://dev.mysql.com/doc/refman/5.7/en/](https://dev.mysql.com/doc/refman/5.7/en/) - MySQL 5.7 Reference Manual  
+- [https://dev.mysql.com/doc/refman/5.7/en/source-installation.html](https://dev.mysql.com/doc/refman/5.7/en/source-installation.html) - Installing MySQL from Source
