@@ -2,13 +2,13 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.1, 8.2, 8.3) has `8.0.21`
-*	Ubuntu 18.04 has `5.7.34` 
-*	Ubuntu (20.04, 20.10) has `8.0.25`
+*	RHEL (8.2, 8.3) has `8.0.21`
+*	Ubuntu 18.04 has `5.7.35` 
+*	Ubuntu (20.04, 21.04) has `8.0.26`
 
 
 The instructions provided below specify the steps to build MySQL version 8.0.25 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*	RHEL (7.8, 7.9, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP2)
 *	Ubuntu 18.04
 
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo ln -s /opt/rh/llvm-toolset-7/root/bin/cmake /usr/local/bin/cmake
     ```
 
-*   RHEL (8.1, 8.2, 8.3)
+*   RHEL (8.2, 8.3)
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive
     ```
@@ -87,7 +87,7 @@ wget https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73
     sudo make install -e LD_LIBRARY_PATH=/usr/local/lib64/  
     ```
 	
-*   RHEL (8.1, 8.2, 8.3)
+*   RHEL (8.2, 8.3)
     ```shell
     
 	cmake .. -DDOWNLOAD_BOOST=0 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++
@@ -117,5 +117,5 @@ Refer to this [guide](https://dev.mysql.com/doc/refman/8.0/en/postinstallation.h
 
 ### References:
 
-[https://dev.mysql.com/doc/refman/8.0/en/](https://dev.mysql.com/doc/refman/8.0/en/) - MySQL 8.0 Reference Manual  
-[https://dev.mysql.com/doc/refman/8.0/en/source-installation.html](https://dev.mysql.com/doc/refman/8.0/en/source-installation.html) - Installing MySQL from Source
+- [https://dev.mysql.com/doc/refman/8.0/en/](https://dev.mysql.com/doc/refman/8.0/en/) - MySQL 8.0 Reference Manual  
+- [https://dev.mysql.com/doc/refman/8.0/en/source-installation.html](https://dev.mysql.com/doc/refman/8.0/en/source-installation.html) - Installing MySQL from Source
