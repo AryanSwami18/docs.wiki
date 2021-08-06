@@ -217,6 +217,7 @@ Elasticsearch Curator can be used to curate, or manage, Elasticsearch indices an
 ### 2) Install Elasticsearch Curator
 
 ```bash
+  sudo pip3 install elasticsearch==7.13.4
   sudo pip3 install elasticsearch-curator==5.8.4
 ```
 _**Note:**_
@@ -234,6 +235,5 @@ _**Note:**_
 * _In case an error related to ASCII encoding is thrown by Click, ensure your locale is correctly set. For more details, refer [this](https://www.elastic.co/guide/en/elasticsearch/client/curator/current/faq_unicode.html)._
 
 ## References:
-
-<https://www.elastic.co/products/elasticsearch>
-<https://www.elastic.co/guide/en/elasticsearch/client/curator/5.x/index.html>
+- <https://www.elastic.co/products/elasticsearch>
+- <https://www.elastic.co/guide/en/elasticsearch/client/curator/5.x/index.html>
