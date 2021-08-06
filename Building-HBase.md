@@ -124,7 +124,7 @@ export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PA
 
 ```bash
 cd $SOURCE_ROOT
-wget https://httpd-mirror.sergal.org/apache/hbase/2.3.5/hbase-2.3.5-bin.tar.gz
+wget https://archive.apache.org/dist/hbase/2.3.5/hbase-2.3.5-bin.tar.gz
 tar xvf hbase-2.3.5-bin.tar.gz
 ```
 
@@ -182,6 +182,6 @@ Took 0.0203 seconds
 If your session looks similar to the above, congrats, your standalone HBase server is operational!
 ## References
 
-<https://hbase.apache.org/>
-<https://github.com/apache/hbase>
-<https://hbase.apache.org/book.html#quickstart>
+* <https://hbase.apache.org/>
+* <https://github.com/apache/hbase>
+* <https://hbase.apache.org/book.html#quickstart>
