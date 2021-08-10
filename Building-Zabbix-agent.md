@@ -8,8 +8,8 @@ Below versions of Zabbix agent are available in respective distributions at the 
 *   RHEL 8.x has `4.0.29`
 
 The instructions provided below specify the steps to build Zabbix agent version 5.2.6 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*    SLES (12 SP5, 15 SP2)
+*    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*    SLES (12 SP5, 15 SP2, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.04)
 
 
@@ -39,19 +39,19 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9, 8.3)
+* RHEL (7.8, 7.9, 8.3, 8.4)
   
   ```
   sudo yum install -y tar wget make gcc pcre-devel
   ```
 
-* RHEL (8.1, 8.2)
+* RHEL (8.2)
   
   ```
   sudo yum install -y tar wget make gcc-8.3.1-5.1.el8 pcre-devel
   ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
 
   ```
   sudo zypper install -y tar wget make gcc awk pcre-devel
