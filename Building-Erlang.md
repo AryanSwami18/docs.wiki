@@ -2,7 +2,7 @@
 
 Below versions of Erlang are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL(8.1, 8.2, 8.3, 8.4) have `22.0.7`
+*   RHEL(8.2, 8.3, 8.4) have `22.0.7`
 *   Ubuntu 18.04 has `20.2.2`
 *   Ubuntu 20.04 has `22.2.7`
 *   Ubuntu 21.04 has `23.2.6`
@@ -10,7 +10,7 @@ Below versions of Erlang are available in respective distributions at the time o
 *   SLES 15 SP3 has  `22.3.1`
 
 The instructions provided below specify the steps to build Erlang version 24.0 on Linux on IBM Z for following distributions:
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3, 8.4)
+*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *   SLES (12 SP5, 15 SP2, 15 SP3)
 *   Ubuntu (18.04, 20.04, 21.04)
 
@@ -40,7 +40,7 @@ If the build completes successfully, go to STEP 1.4. In case of error, check `lo
 export SOURCE_ROOT=/<source_root>/
 ```
  
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3, 8.4)
+*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
     *   With AdoptJDK11
         ```
@@ -132,5 +132,5 @@ $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
 ```
  
 ## References:
-[https://github.com/erlang/otp/wiki/Running-tests](https://github.com/erlang/otp/wiki/Running-tests)  
-[http://erlang.org/doc/installation_guide/INSTALL.html](http://erlang.org/doc/installation_guide/INSTALL.html)
+- [https://github.com/erlang/otp/wiki/Running-tests](https://github.com/erlang/otp/wiki/Running-tests)  
+- [http://erlang.org/doc/installation_guide/INSTALL.html](http://erlang.org/doc/installation_guide/INSTALL.html)
