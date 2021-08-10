@@ -8,7 +8,7 @@ Below versions of Zabbix server are available in respective distributions at the
 *   RHEL 8.x has `4.0.29`
 
 The instructions provided below specify the steps to build Zabbix server version 5.2.6 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *    SLES (12 SP5, 15 SP2)
 *    Ubuntu (18.04, 20.04, 21.04)
 
@@ -40,40 +40,59 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
  * RHEL (7.8, 7.9)
 
    ```bash
-    sudo yum install -y initscripts httpd tar wget curl vim gcc pcre pcre-devel make net-snmp net-snmp-devel httpd-devel mariadb mariadb-server mariadb-devel mariadb-libs git libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel libevent-devel sqlite-devel policycoreutils-python
+    sudo yum install -y initscripts httpd tar wget curl vim gcc pcre pcre-devel make net-snmp net-snmp-devel httpd-devel mariadb mariadb-server mariadb-devel mariadb-libs git libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel libevent-devel sqlite-devel policycoreutils-python libyaml-devel perl-IPC-Run3
     sudo yum install -y bzip2-devel curl-devel enchant-devel gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel sqlite-devel libXpm-devel libxslt-devel recode-devel readline-devel openssl-devel gdbm-devel libdb-devel openldap openldap-devel autoconf automake patch curl pkgconfig libtool gcc-c++ bison openssl aspell
+    curl -L http://cpanmin.us | sudo perl - --self-upgrade
+    sudo /usr/local/bin/cpanm YAML::XS
+    sudo /usr/local/bin/cpanm Path::Tiny
    ```
 
- * RHEL (8.1, 8.2, 8.3)
-
+ * RHEL (8.2, 8.3, 8.4)
+   
     ```bash
-     sudo yum install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mysql-devel php-mysqlnd mysql-libs git httpd php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel pcre-devel policycoreutils-python-utils 
-   ```
+    sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
+    sudo yum install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel mariadb mariadb-server mysql-devel php-mysqlnd mysql-libs git httpd php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel pcre-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny
+    sudo yum groupinstall -y 'Development Tools'
+    ```
 
  * SLES 12 SP5
 
-   ```
-    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php72 php72 php72-mysql php72-xmlreader php72-xmlwriter php72-gd php72-bcmath php72-mbstring php72-ctype php72-sockets php72-gettext php72-ldap libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 libevent-devel pcre-devel
-   ```
+    ```bash
+    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php72 php72 php72-mysql php72-xmlreader php72-xmlwriter php72-gd php72-bcmath php72-mbstring php72-ctype php72-sockets php72-gettext php72-ldap libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 libevent-devel pcre-devel automake libyaml-devel perl-YAML-LibYAML perl-IPC-Run3 cmake
+    curl -L http://cpanmin.us | sudo perl - --self-upgrade
+    sudo cpanm Path::Tiny
+    ```
  * SLES 15 SP2
 
-   ```
-    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2  libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel awk gzip
-   ```
+    ```bash
+    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3
+    ```
 
 * Ubuntu (18.04)
 
-   ```bash
+    ```bash
     sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.2-xml php7.2-gd php-bcmath php-mbstring php7.2-ldap libevent-dev libpcre3-dev
-   ```
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.2-xml php7.2-gd php-bcmath php-mbstring php7.2-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
+    ```
 
 * Ubuntu (20.04, 21.04)
 
-   ```bash
+    ```bash
     sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.4-xml php7.4-gd php-bcmath php-mbstring php7.4-ldap libevent-dev libpcre3-dev
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.4-xml php7.4-gd php-bcmath php-mbstring php7.4-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
    ```
+  
+ * ####  Build and install cmocka ( SLES and RHEL 7.x)
+    ```bash
+    cd "$SOURCE_ROOT"
+    git clone https://gitlab.com/cmocka/cmocka.git
+    cd cmocka
+    git checkout cmocka-1.1.5
+    mkdir -p build
+    cd build
+    cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+    sudo make install
+    ```
 
  * ####  Other dependencies RHEL 7.x   
 
@@ -193,7 +212,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         cd /etc/httpd/conf/
         sudo chmod 766 httpd.conf
         echo "ServerName localhost" >> httpd.conf
-        echo "AddType application/x-httpd-php .php" >> httpd.conf  # (RHEL 7.x)
+        echo "AddType application/x-httpd-php .php" >> httpd.conf
         echo "<Directory />" >> httpd.conf
         echo "DirectoryIndex index.php" >> httpd.conf
         echo "</Directory>" >> httpd.conf
@@ -254,33 +273,46 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
     ```bash
     cd $SOURCE_ROOT
-    wget https://cdn.zabbix.com/zabbix/sources/stable/5.2/zabbix-5.2.6.tar.gz
-    tar -xzf zabbix-5.2.6.tar.gz
+    git clone https://github.com/zabbix/zabbix.git
+    cd zabbix
+    git checkout 5.2.6
+    ./bootstrap.sh tests
     ```
 
  * Patch source
 
     ```bash
-    cd $SOURCE_ROOT/zabbix-5.2.6
+    cd $SOURCE_ROOT/zabbix
     sed -i '94s/field_size/new_field_size/' src/zabbix_server/preprocessor/preprocessing.c
     sed -i '94i\ \t\t\t\tzbx_uint32_t new_field_size = (zbx_uint32_t)field_size;' src/zabbix_server/preprocessor/preprocessing.c
+   
+    sed -i '172s/is_uint64/is_uint32/' tests/libs/zbxhistory/zbx_history_get_values.c
+    sed -i '121s/is_uint64/is_uint32/' tests/mocks/valuecache/valuecache_mock.c
     ```
 
  * Build and install Zabbix server
 
     ```bash
-    cd $SOURCE_ROOT/zabbix-5.2.6
-    ./configure --enable-server --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
+    cd $SOURCE_ROOT/zabbix
+    ./configure --enable-server --enable-agent --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
     make
+    make dbschema
     sudo make install
     ```
+   
+ * Run Tests (optional)
+    ```bash
+    cd $SOURCE_ROOT/zabbix
+    make tests
+    ```
+    
 
 *  Install Zabbix web interface
 
     * Ubuntu
 
         ```bash
-        cd $SOURCE_ROOT/zabbix-5.2.6/ui/
+        cd $SOURCE_ROOT/zabbix/ui/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         sudo chown -R www-data:www-data /var/www/html/zabbix/conf
@@ -289,7 +321,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     * RHEL
 
         ```bash
-        cd $SOURCE_ROOT/zabbix-5.2.6/ui/
+        cd $SOURCE_ROOT/zabbix/ui/
         sudo mkdir -p /var/www/html/zabbix
         sudo cp -rf * /var/www/html/zabbix/
         sudo chown -R apache:apache /var/www/html/zabbix/conf
@@ -298,7 +330,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     * SLES
 
         ```bash
-        cd $SOURCE_ROOT/zabbix-5.2.6/ui/
+        cd $SOURCE_ROOT/zabbix/ui/
         sudo mkdir -p /srv/www/htdocs/zabbix
         sudo cp -rf * /srv/www/htdocs/zabbix
         sudo chown -R wwwrun:www /srv/www/htdocs/zabbix/conf
@@ -316,8 +348,8 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
       ```
       
     * SLES
-        ```bash
-        sudo service apache2 start
+      ```bash
+      sudo service apache2 start
       sudo service mariadb start
       ```
 
@@ -351,10 +383,15 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
  * Populate database with initial load
 
     ```bash
-    cd $SOURCE_ROOT/zabbix-5.2.6/database/mysql
+    cd $SOURCE_ROOT/zabbix/database/mysql
     mysql -uzabbix zabbix < schema.sql
     mysql -uzabbix zabbix < images.sql
     mysql -uzabbix zabbix < data.sql
+    ```
+     
+ * Turn off javascript pre-processing to circumvent crash due to duktape module
+    ```bash
+    sudo mysql -e "update zabbix.items set status=1 where itemid in (select itemid from zabbix.item_preproc where type=21)"
     ```
 
 ## Step 6: Change php.ini file
@@ -466,7 +503,8 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
        
           ```bash
           sudo su
-          setenforce 0 && sed -i 's/^SELINUX=.*/SELINUX=permissive/g' /etc/selinux/config  # disable SELinux
+          # disable SELinux
+          setenforce 0 && sed -i 's/^SELINUX=.*/SELINUX=permissive/g' /etc/selinux/config
           exit
           ```
       
@@ -474,10 +512,12 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
       
           ```bash
           sudo su
-          setenforce 1 && sed -i 's/^SELINUX=.*/SELINUX=enforcing/g' /etc/selinux/config  # re-enable SELinux
+          # re-enable SELinux
+          setenforce 1 && sed -i 's/^SELINUX=.*/SELINUX=enforcing/g' /etc/selinux/config
           exit
-          sudo grep "denied.*zabbix" /var/log/audit/audit.log | audit2allow -M zabbix_policy  # create a policy with exceptions for the things zabbix needed.
-          sudo semodule -i zabbix_policy.pp  # apply the policy
+          # create a policy with exceptions for the things zabbix needed and apply it
+          sudo grep "denied.*zabbix" /var/log/audit/audit.log | audit2allow -M zabbix_policy
+          sudo semodule -i zabbix_policy.pp
           ```
     
     *  If you get an error 'DBType not set' after setup, click retry to reload config file. To avoid the error, wait 5 seconds before clicking 'finish' at the end.
@@ -490,6 +530,5 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
           ```
 
 #### Reference:
-https://www.zabbix.com/documentation/5.2/manual/installation
-
-https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/
+ - https://www.zabbix.com/documentation/5.2/manual/installation
+ - https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/
