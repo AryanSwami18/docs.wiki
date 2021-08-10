@@ -3,18 +3,18 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `5.4.16`
-* RHEL (8.1, 8.2, 8.3) has `7.2.24`
+* RHEL (8.2, 8.3, 8.4) has `7.2.24`
 * SLES 12 SP5 has `7.0.7`
-* SLES 15 SP2 has `7.4.6`
+* SLES (15 SP2, 15 SP3) has `7.4.6`
 * Ubuntu (18.04) has `7.2+60`
 * Ubuntu (20.04) has `7.4+75`
-* Ubuntu (20.10) has `7.4+76`
+* Ubuntu (21.04) has `7.4+76`
 
-The instructions provided below specify the steps to build PHP v8.0.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build PHP v8.0.8 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* SLES (12 SP5, 15 SP2, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04)
 
 
 _**General Notes:**_
@@ -31,7 +31,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.0.3/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.0.8/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -46,7 +46,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     export SOURCE_ROOT=/<source_root>/
 
     PACKAGE_NAME="PHP"
-    PACKAGE_VERSION="8.0.3"
+    PACKAGE_VERSION="8.0.8"
 
     PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
@@ -72,7 +72,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     sudo zypper install -y autoconf libtool wget libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git curl tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc10 gcc10-c++ make patch
     ```
 
-* SLES (15 SP2)
+* SLES (15 SP2, 15 SP3)
 
     ```bash
     sudo zypper install -y autoconf wget libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git curl tar sqlite3-devel zlib-devel gcc10 gcc10-c++ libzip5 postgresql12 nginx postgresql12-server-devel patch make gzip gawk
@@ -90,18 +90,18 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev git gcc-10 g++-10 curl tar make patch
     ```
 
-* Ubuntu (20.04, 20.10)
+* Ubuntu (20.04, 21.04)
 
     ```bash
     sudo apt-get update
 
-    sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline8 libreadline-dev libzip-dev libzip5 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc-10 g++-10 git curl tar gcc make patch
+    sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline8 libreadline-dev libzip-dev nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc-10 g++-10 git curl tar gcc make patch
     ```
 
 ### 2.2) Set up GCC 10
-* Build GCC 10.2.0 and update alternative for cc (Only on RHEL 7.x)
+* Build GCC 10.3.0 and update alternative for cc (Only on RHEL 7.x)
 ```bash
-    ver=10.2.0
+    ver=10.3.0
 
     cd "$SOURCE_ROOT"
     wget http://ftp.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-${ver}/gcc-${ver}.tar.gz
@@ -289,7 +289,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
      sudo systemctl disable firewalld
      sudo systemctl mask --now firewalld
     ```
-  * Test socket_import_stream-3.phpt, socket_export_stream-3.phpt, bug80067.phpt, bug64267 fail intermittently on RHEL 8.x, rerun the tests and they will pass. 
+  * Test socket_import_stream-3.phpt, socket_export_stream-3.phpt, bug80067.phpt, bug64267 fail intermittently on RHEL 8.x, rerun the tests and they will pass.
 
   * Test bug73594.phpt is a known issue. For more [info](https://bugs.php.net/bug.php?id=80792).
 
@@ -317,13 +317,13 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   ```
   The output should be similar to:
   ```bash
-    PHP 8.0.3 (cli) (built: Mar 17 2021 15:49:54) ( NTS )
+    PHP 8.0.8 (cli) (built: Mar 17 2021 15:49:54) ( NTS )
     Copyright (c) The PHP Group
-    Zend Engine v4.0.3, Copyright (c) Zend Technologies
+    Zend Engine v4.0.8, Copyright (c) Zend Technologies
   ```
 ### References:
 
-[PHP Website](https://www.php.net/)  
-[PHP Wiki](https://wiki.php.net)  
-[PHP Source Code](https://github.com/php/php-src)
-[PHP Installation Guide] (https://www.php.net/manual/en/install.unix.debian.php)
+- [PHP Website](https://www.php.net/)
+- [PHP Wiki](https://wiki.php.net)
+- [PHP Source Code](https://github.com/php/php-src)
+- [PHP Installation Guide](https://www.php.net/manual/en/install.unix.debian.php)
