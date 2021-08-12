@@ -6,12 +6,12 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 20.04 has `3.6.3`
 * Ubuntu 21.04 has `4.0.4`
 * SLES 12 SP5, has `3.2.5`
-* SLES 15 SP2, has `3.5.0`
-* RHEL (8.1, 8.2, 8.3) have `4.0.5`
+* SLES 15 SP2,15 SP3 has `3.5.0`
+* RHEL (8.2, 8.3, 8.4) have `4.1.0`
 
 The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.1.0 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*	SLES (12 SP5, 15 SP2)
+*	RHEL (7.8, 7.9)
+*	SLES (12 SP5, 15 SP2, 15 SP3)
 *	Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
@@ -40,7 +40,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 #### 2.1) Install dependencies
 
 
-  * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+  * RHEL (7.8, 7.9)
 
     * With OpenJDK:
 
@@ -57,7 +57,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
       * Download and install AdoptOpenJDK 11 (With Hotspot and OpenJ9 - Normal Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
 
  
-  * SLES (12 SP5, 15 SP2)
+  * SLES (12 SP5, 15 SP2, 15 SP3)
 
     * With OpenJDK:
 
@@ -124,7 +124,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 
 #### 3.1) Execute test cases
 
-  * For RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+  * For RHEL (7.8, 7.9)
 
     ```
     cd $SOURCE_ROOT/build
@@ -133,7 +133,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     make check
     ```
 
-  * For SLES (12 SP5, 15 SP2)
+  * For SLES (12 SP5, 15 SP2, 15 SP3)
 
     ```
     cd $SOURCE_ROOT/build
@@ -160,4 +160,4 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
 
 ## References
-https://www.r-project.org/
+- https://www.r-project.org/
