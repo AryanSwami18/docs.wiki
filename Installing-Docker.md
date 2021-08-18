@@ -1,5 +1,7 @@
 # Installing Docker
 
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information on installation of Docker.
+
 The instructions provided below specify the steps to install Docker on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *   SLES (12 SP5, 15 SP2)
