@@ -3,10 +3,9 @@
 Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
 
 *  RHEL (7.8, 7.9) have `2.9.11`
-*  RHEL (8.2, 8.3, 8.4) have `2.9.23`
+*  RHEL (8.2, 8.3, 8.4) have `2.9.24`
 *  SLES 12 SP5 has `2.8.1`
-*  SLES 15 SP2 has `2.9.21`
-*  SLES 15 SP3 has `2.9.6`
+*  SLES (15 SP2, 15 SP3) have `2.9.6`
 *  Ubuntu 18.04 has `2.5.1`
 *  Ubuntu 20.04 has `2.9.6`
 *  Ubuntu 21.04 has `2.10.7`
@@ -22,7 +21,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v4.2.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v4.4.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -69,5 +68,5 @@ sudo pip3 install ansible
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
 ## References
-* https://github.com/ansible/ansible
-* https://pypi.org/project/ansible/
+- https://github.com/ansible/ansible
+- https://pypi.org/project/ansible/
