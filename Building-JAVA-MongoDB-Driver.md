@@ -2,7 +2,7 @@
 
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (18.04, 20.04, 20.10) has `3.6.3`
+* Ubuntu (18.04, 20.04) has `3.6.3`
 * RHEL (7.8, 7.9) has `3.6.3`
 
 _**General Notes:**_
@@ -49,10 +49,10 @@ mongo --host localhost --port 27017
 The output should be similar to:
 
 ```shell
-MongoDB shell version v4.4.5
-connecting to: mongodb://localhost:27017/?compressors=disabled&gssapiServiceName=mongodb
-Implicit session: session { "id" : UUID("7663eb3e-1910-46ae-9da6-584b43e06933") }
-MongoDB server version: 4.4.5
+MongoDB shell version v4.4.0
+connecting to: mongodb://localhost:27017/
+MongoDB server version: 4.4.0
+Welcome to the MongoDB shell.
 ...
 >
 ```
