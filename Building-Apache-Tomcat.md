@@ -4,7 +4,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 *    RHEL (7.8, 7.9) have `7.0.76`
 *    SLES 12 SP5 has `9.0.36`
-*    SLES 15 SP2 has `9.0.36`
+*    SLES (15 SP2, 15 SP3) has `9.0.36`
 *    Ubuntu 18.04 has `9.0.16`
 *    Ubuntu 20.04 has `9.0.31-1`
 *    Ubuntu 21.04 has `9.0.43-1`
@@ -15,7 +15,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v10.0.7) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat(v10.0.10) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 
@@ -32,7 +32,7 @@ _**Note:** Apache Tomcat(v10.0.7) was verified at the time of creation of these 
 
         * Download and install AdoptOpenJDK 11 (with hotspot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-*   SLES (12 SP5, 15 SP2)
+*   SLES (12 SP5, 15 SP2, 15 SP3)
 
     *   With OpenJDK11:
         ```shell
