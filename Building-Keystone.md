@@ -10,14 +10,16 @@ The instructions provided below specify the steps to build Keystone latest versi
 
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu 18.04
 
 _**General notes:**_
 
 * When following the steps below please use a standard permission user unless otherwise specified
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
 
-_**Note**: Keystone(v19.0.0) was verified at the time of creation of these instructions_
+_**Note**:_ 
+* _Keystone(v19.0.0) was verified at the time of creation of these instructions_
+* _For Ubuntu 20.04, v19.0.0 can be installed via Ubuntu Cloud Archive. Refer [this](https://docs.openstack.org/install-guide/environment-packages-ubuntu.html) for more details._
 
 ## Step 1: Build using script
 
@@ -66,7 +68,7 @@ bash build_keystone.sh
    sudo zypper install -y libopenssl-devel libffi-devel gcc make python3-devel python3-pip gawk apache2  apache2-devel mariadb libmariadb-devel gcc-c++
   ```
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu 18.04
 
    ```bash
     sudo apt-get update
@@ -117,7 +119,7 @@ bash build_keystone.sh
   sudo -H pip3 install --upgrade pip
   sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone mysqlclient mod_wsgi
   ```
-* Ubuntu (18.04, 20.04, 21.04)  
+* Ubuntu 18.04
   
   ```bash
   sudo -H pip3 install --upgrade pip
@@ -278,7 +280,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       Include /etc/apache2/sysconfig.d/include.conf
       ```
       
-  * Ubuntu (18.04, 20.04, 21.04)
+  * Ubuntu 18.04
      * Add below content at end of **/etc/apache2/apache2.conf** file:
 
       ```apache
@@ -307,7 +309,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
     sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
     ```
 
-  * Ubuntu (18.04, 20.04, 21.04)
+  * Ubuntu 18.04
 
     ```bash
     curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/conf/ubuntu-wsgi-keystone.conf
