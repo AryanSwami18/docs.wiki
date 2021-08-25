@@ -1,5 +1,7 @@
 # Building etcd
 
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 Below versions of etcd are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 18.04 has `3.2.17`
