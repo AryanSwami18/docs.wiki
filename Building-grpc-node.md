@@ -1,5 +1,5 @@
 # Building grpc-node
-These instructions will not be maintained. Binaries for grpc-node v1.24.3 and above are available through npm repository. More info [here](https://www.npmjs.com/package/grpc).    
+These instructions will not be maintained. Binaries for the latest versions are available through npm repository. More info [here](https://www.npmjs.com/package/@grpc/grpc-js).
 
 The DRAFT instructions provided below specify the steps to build [grpc-node](https://grpc.io/) v1.24.2 on Linux on IBM Z for following distributions:
 * RHEL (7.5, 7.6, 7.7)
