@@ -75,6 +75,20 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo apt-get install -y git cmake build-essential pkg-config autoconf wget patch libtool \
        curl libelf-dev linux-headers-$(uname -r) kmod libgrpc++-dev protobuf-compiler-grpc
     ```
+    
+  * Install CMake v3.7.2 (Only for RHEL 7.x)
+    ```sh
+    cd $SOURCE_ROOT
+    wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
+    tar xzf cmake-3.7.2.tar.gz
+    cd cmake-3.7.2
+    ./configure --prefix=/usr/
+    ./bootstrap --system-curl --parallel=16
+    make -j16
+    sudo make install
+    export PATH=/usr/local/bin:$PATH
+    cmake --version
+    ```
 
 ## Step 3: Download source code
 ```sh
@@ -133,6 +147,6 @@ _**Note:**_
 * _Refer to [this](https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-for-Linux#user-content-use-sysdig-as-non-root) for more information on running Sysdig as a non-root user._
 
 ## Reference:
-http://www.sysdig.com/
+- http://www.sysdig.com/
 
-https://github.com/draios/sysdig
+- https://github.com/draios/sysdig
