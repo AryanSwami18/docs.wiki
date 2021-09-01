@@ -2,7 +2,7 @@
 
 The instructions specify the steps to build `Calico` version [v3.18.1](https://docs.projectcalico.org/archive/v3.18/about/about-calico) on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3)
 * SLES (12 SP5, 15 SP2)
 * Ubuntu (18.04, 20.04, 21.04)
 
@@ -39,7 +39,7 @@ source $HOME/setenv.sh    #Source environment file
 
 ## Step 2: Install the system dependencies
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.3)
 
   ```bash
   sudo yum install -y curl git wget tar gcc glibc-static.s390x make which patch
