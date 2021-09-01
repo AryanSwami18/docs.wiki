@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.13.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.13.3 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *	SLES (12 SP5, 15 SP2, 15 SP3)
 *	Ubuntu (18.04, 20.04, 21.04)
@@ -17,7 +17,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.13.2/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.13.3/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh
@@ -54,17 +54,17 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL 
 
   ```shell
-  gem install fluentd -v 1.13.2
+  gem install fluentd -v 1.13.3
   ```
 
 * Ubuntu & SLES
 
   ```shell
-  sudo gem install fluentd -v 1.13.2
+  sudo gem install fluentd -v 1.13.3
   ```
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
-_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.13.2`._
+_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.13.3`._
 
 ## Step 2: Testing (Optional)
 #### 2.1) Quick test of the fluentd installation
@@ -89,4 +89,4 @@ This test is to setup/install a config directory, then start a fluent process wh
  _**Note:** Typing `fluentd -help` gives an outline of `fluentd` commands available. If it throws error `fluentd command not found`, set `fluentd` binary path to PATH environment variable._
 
 ## References:
-https://github.com/fluent/fluentd
+- https://github.com/fluent/fluentd
