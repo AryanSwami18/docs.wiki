@@ -1,8 +1,7 @@
 # Building Python 3.9.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES (12 SP5, 15 SP2) has `3.6.13`
-* SLES 15 SP3 has `3.9.4`
+* SLES (12 SP5, 15 SP2, 15 SP3) has `3.6.13`
 * RHEL (7.8, 7.9) have `3.6.8`
 * RHEL (8.2, 8.3, 8.4) have `3.9.2`
 * Ubuntu 18.04 has `3.8.0`
@@ -143,5 +142,5 @@ cd $SOURCE_ROOT/Python-3.9.6
 ```
 
 ## References:
-[Release notes for Python 3.9](https://docs.python.org/3.9/whatsnew/3.9.html)  
-https://github.com/python/cpython#testing
+- [Release notes for Python 3.9](https://docs.python.org/3.9/whatsnew/3.9.html)  
+- https://github.com/python/cpython#testing
