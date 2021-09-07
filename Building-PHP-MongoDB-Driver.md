@@ -4,14 +4,14 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 18.04 has `1.3.4`
 * Ubuntu 20.04 has `1.6.1`
-* Ubuntu 20.10 has `1.7.4-1`
+* Ubuntu 21.04 has `1.9.0-1`
 
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.9.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.10.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* SLES (12 SP5, 15 SP2, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   source /opt/rh/rh-php72/enable
   ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.3, 8.4)
 
   ```bash
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig php php-devel php-json php-pear
@@ -57,13 +57,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php72 php72-devel php72-json php72-openssl pkg-config which gawk
   ```
 
-* SLES 15 SP2
+* SLES (15 SP2, 15 SP3)
 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config gawk
   ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04)
 
   ```bash
   sudo apt-get update
@@ -75,13 +75,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.9.1
+  sudo env PATH=$PATH pecl install mongodb-1.10.0
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.9.1
+  sudo pecl install mongodb-1.10.0
   ```
 
   **Note:**
@@ -118,10 +118,10 @@ mongo --host localhost --port 27017
 ```
 
 ```shell
-MongoDB shell version v4.0.6
+MongoDB shell version v4.0.9
 connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
 Implicit session: session { "id" : UUID("2346a634-5bd8-4047-8927-fd5a09a88878") }
-MongoDB server version: 4.0.6
+MongoDB server version: 4.0.9
 Welcome to the MongoDB shell.
 ...
 >
@@ -198,13 +198,11 @@ php test.php
 Executing the script should produce output similar to this:
 
 ```bash
-array(0) {
-}
 array(1) {
   [0]=>
-  object(MongoDB\Driver\Server)#3 (10) {
+  object(MongoDB\Driver\Server)#4 (10) {
     ["host"]=>
-    string(21) "localhost"
+    string(9) "localhost"
     ["port"]=>
     int(27017)
     ["type"]=>
@@ -219,8 +217,8 @@ array(1) {
     bool(false)
     ["is_passive"]=>
     bool(false)
-    ["last_is_master"]=>
-    array(11) {
+    ["last_hello_response"]=>
+    array(10) {
       ["ismaster"]=>
       bool(true)
       ["maxBsonObjectSize"]=>
@@ -230,18 +228,16 @@ array(1) {
       ["maxWriteBatchSize"]=>
       int(100000)
       ["localTime"]=>
-      object(MongoDB\BSON\UTCDateTime)#4 (1) {
+      object(MongoDB\BSON\UTCDateTime)#3 (1) {
         ["milliseconds"]=>
-        string(13) "1579636821224"
+        string(13) "1629821518626"
       }
       ["logicalSessionTimeoutMinutes"]=>
       int(30)
-      ["connectionId"]=>
-      int(15039)
       ["minWireVersion"]=>
       int(0)
       ["maxWireVersion"]=>
-      int(8)
+      int(7)
       ["readOnly"]=>
       bool(false)
       ["ok"]=>
@@ -259,7 +255,7 @@ object(stdClass)#8 (1) {
   ["x"]=>
   int(2)
 }
-object(stdClass)#5 (1) {
+object(stdClass)#9 (1) {
   ["ok"]=>
   float(1)
 }
@@ -267,6 +263,6 @@ object(stdClass)#5 (1) {
 
 ## References:
 
-MongoDB PHP Driver Overview - [https://docs.mongodb.com/ecosystem/drivers/php/](https://docs.mongodb.com/ecosystem/drivers/php)
-MongoDB PHP Driver Documentation - [https://secure.php.net/manual/en/set.mongodb.php](https://secure.php.net/manual/en/set.mongodb.php)
-MongoDB PHP Driver GitHub - [https://github.com/mongodb/mongo-php-driver](https://github.com/mongodb/mongo-php-driver)
+- MongoDB PHP Driver Overview - [https://docs.mongodb.com/ecosystem/drivers/php/](https://docs.mongodb.com/ecosystem/drivers/php)
+- MongoDB PHP Driver Documentation - [https://secure.php.net/manual/en/set.mongodb.php](https://secure.php.net/manual/en/set.mongodb.php)
+- MongoDB PHP Driver GitHub - [https://github.com/mongodb/mongo-php-driver](https://github.com/mongodb/mongo-php-driver)
