@@ -64,9 +64,11 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
 ### Step 3: Download the source code and build the jar files
    ```
     cd $SOURCE_ROOT
+    wget -O scala-2.13.3.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/2.8.0/patch/scala-2.13.3.patch
     git clone https://github.com/apache/kafka.git
     cd kafka
     git checkout 2.8.0
+    git apply $SOURCE_ROOT/scala-2.13.3.patch
     ./gradlew jar
    ```
       	
@@ -157,8 +159,8 @@ _Building rocksdbjni requires java 8. It can be installed from [here](https://ad
  
    ```
    cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $HOME/.gradle/caches/modules-2/files-2.1/org.rocksdb/rocksdbjni/5.18.4/def7af83920ad2c39eb452f6ef9603777d899ea0/rocksdbjni-5.18.4.jar
-   cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka/streams/examples/build/dependant-libs-2.13.5/rocksdbjni-5.18.4.jar
-   cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka/streams/build/dependant-libs-2.13.5/rocksdbjni-5.18.4.jar
+   cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka/streams/examples/build/dependant-libs-2.13.3/rocksdbjni-5.18.4.jar
+   cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka/streams/build/dependant-libs-2.13.3/rocksdbjni-5.18.4.jar
    ```
 
 ### Step 5: Set environment variables
