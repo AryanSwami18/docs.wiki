@@ -1,15 +1,15 @@
 # Building MariaDB Connector/ODBC
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
-* SLES (15 SP1, 15 SP2) have `3.0.2`
-* RHEL (8.1, 8.2, 8.3)  have `3.0.7`
+* SLES (15 SP2, 15 SP3) have `3.0.2`
+* RHEL (8.2, 8.3, 8.4)  have `3.0.7`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.11 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP1, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.13 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* SLES (12 SP5, 15 SP2, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04)
 
-_**General Notes:**_      
+_**General Notes:**_
 * _When following the steps below, please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
@@ -23,7 +23,7 @@ If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.11/build_mariadb_connector_odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.13/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
 bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
@@ -32,20 +32,33 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ### Step 2: Install dependencies
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* MariaDB ODBC connector requires minimum MariaDB version 10.2.7. Instructions to build mariadb are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-MariaDB-10.x) (Only for RHEL 7.x and ubuntu 18.04)
+
+* RHEL (8.2, 8.3, 8.4)
    ```
    sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make patch
    ```
 
-*  SLES (12 SP5, 15 SP1, 15 SP2)
+* RHEL (7.8, 7.9)
+   ```
+   sudo yum install -y unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make patch
+   ```
+
+*  SLES (12 SP5, 15 SP2, 15 SP3)
    ```
    sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel pcre-devel patch
    ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (20.04, 21.04)
    ```
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev git cmake gcc libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
+   ```
+
+* Ubuntu (18.04)
+   ```
+   sudo apt-get update
+   sudo apt-get install -y unixodbc-dev git cmake gcc libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
    ```
 
 ### Step 3: Build and install MariaDB Connector/ODBC
@@ -55,17 +68,16 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
-   git checkout 3.1.11
+   git checkout 3.1.13
    git submodule init
    git submodule update
    ```
 * Apply patches needed for build
    ```shell
-    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.11/patch"
-    curl -sSL ${PATCH_URL}/odbc.patch | patch -p1 || echo "Error"
+    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.13/patch"
     curl -SL -o mariadb_stmt.c.patch $PATCH_URL/mariadb_stmt.c.patch
     patch -l $SOURCE_ROOT/mariadb-connector-odbc/libmariadb/libmariadb/mariadb_stmt.c mariadb_stmt.c.patch
-    rm -rf *.patch
+    rm -rf mariadb_stmt.c.patch
    ```
 * Build and install
    *  For RHEL and SLES
@@ -85,10 +97,18 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    ```
 ### Step 4: Testing (Optional)
 #### 4.1) Start MariaDB server and configure for testing 
-* Start MariaDB server  
+* Start MariaDB server 
+
+   * RHEL 8.x, SLES and Ubuntu 20.x
    ```shell
    sudo mysql_install_db --user=mysql
    sudo mysqld_safe --user=mysql &
+  ```
+   
+   * RHEL 7.x and Ubuntu 18.04
+   ```shell
+   export PATH=/usr/local/mysql/bin/:$PATH
+   sudo env PATH=$PATH mysqld_safe --user=mysql &
   ```
 
 * Create the following softlink
@@ -106,8 +126,16 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    ```
 
 * Update root plugin and create test database (Only Ubuntu)
+
+   * Ubuntu 20.x
    ```shell
    sudo mysql -u root -e "USE mysql; UPDATE user SET plugin='mysql_native_password' WHERE User='root'; FLUSH PRIVILEGES;"
+   mysql -u root -e "CREATE DATABASE IF NOT EXISTS test;"
+   ```
+
+   * Ubuntu 18.04
+   ```shell
+   sudo env PATH=$PATH mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD('');"
    mysql -u root -e "CREATE DATABASE IF NOT EXISTS test;"
    ```
 
@@ -116,7 +144,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 * Set password for root@localhost
     ```shell
-   sudo mysql -u root -e "SET PASSWORD FOR 'root'@'localhost' = PASSWORD('rootpass');"
+   sudo env PATH=$PATH mysql -u root -e "SET PASSWORD FOR 'root'@'localhost' = PASSWORD('rootpass');"
     ```  
 * Set the environment variables
     ```shell
@@ -179,8 +207,9 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    cd $SOURCE_ROOT/mariadb-connector-odbc/test
    ctest
    ```
-_**Note**: `odbc_connstring` is expected to fail for RHEL (7.8, 7.9). This failure is not specific to IBM Z and can be ignored._  
-_**Note**: `odbc_prepare` may fail based on your --secure-file-priv option in your MariaDB configuration._
+**Note**
+* `odbc_connstring` is expected to fail for RHEL (7.8, 7.9). This [issue](https://jira.mariadb.org/browse/ODBC-338) is known as this test case fails on intel as well as ibm Z
+* `odbc_prepare` may fail based on your --secure-file-priv option in your MariaDB configuration.
 
 ## References:
-[MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/)
+- https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/
