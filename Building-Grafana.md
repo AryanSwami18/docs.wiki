@@ -6,11 +6,12 @@ Below versions of Grafana are available in respective distributions at the time 
 * RHEL 8.3 has `7.3.6`
 * RHEL 8.4 has `7.3.6`
 * SLES 15 SP2 has `7.1.5`
+* SLES 15 SP3 has `7.3.1`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 8.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 8.1.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04)
 
 ## _**General Note:**_
@@ -27,7 +28,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/8.0.3/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/8.1.2/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -54,7 +55,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y make gcc tar wget git patch xz curl
   ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
 
   ```bash
   sudo zypper install -y make gcc wget tar git xz gzip curl patch
@@ -67,16 +68,21 @@ export SOURCE_ROOT=/<source_root>/
   ```
 
 * Install Latest GO version
+   - For SLES(15 SP3)
+   
+      ```bash
+      sudo zypper install -y go1.16
+      ```
    - Instructions for building GO can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 * Install Nodejs
 
   ```bash
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v16.3.0/node-v16.3.0-linux-s390x.tar.xz
-  chmod ugo+r node-v16.3.0-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v16.3.0-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v16.3.0-linux-s390x/bin
+  wget https://nodejs.org/dist/v16.8.0/node-v16.8.0-linux-s390x.tar.xz
+  chmod ugo+r node-v16.8.0-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-v16.8.0-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-v16.8.0-linux-s390x/bin
   node -v
   ```
 
@@ -86,7 +92,7 @@ export SOURCE_ROOT=/<source_root>/
 export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
-git clone -b v8.0.3 https://github.com/grafana/grafana.git
+git clone -b v8.1.2 https://github.com/grafana/grafana.git
 cd grafana
 make deps-go
 make build-go
@@ -106,7 +112,7 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
 * Install `yarn`
 
   ```bash
-  sudo chmod ugo+w -R /usr/local/node-v16.3.0-linux-s390x
+  sudo chmod ugo+w -R /usr/local/node-v16.8.0-linux-s390x
   npm install -g yarn
   ```
 
@@ -170,6 +176,5 @@ cat /proc/sys/fs/inotify/max_user_watches
 ```
 
 ## Reference
-
-<https://grafana.com/docs/grafana/latest/administration/configuration/><br/>
-<http://grafana.org>
+- <https://grafana.com/docs/grafana/latest/administration/configuration/>
+- <http://grafana.org>
