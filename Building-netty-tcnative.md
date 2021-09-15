@@ -4,7 +4,7 @@
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES (15 SP2, 15 SP3) has `1.1.33`
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.40 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.41 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *    SLES (12 SP5, 15 SP2, 15 SP3)
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.40/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.41/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -96,7 +96,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.11+9` was used while verifying these instructions.
+_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.12+7` was used while verifying these instructions.
 
 ##### 2.2) Set JAVA_HOME
 
@@ -159,7 +159,7 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.40.Final
+ git checkout netty-tcnative-parent-2.0.41.Final
 ```
 
 ### Step 4: Build netty-tcnative
@@ -180,5 +180,5 @@ export LD_LIBRARY_PATH=$SOURCE_ROOT/netty-tcnative/openssl-dynamic/target/native
 
 
 ### References:
- - http://netty.io/wiki/forked-tomcat-native.html
- - https://github.com/netty/netty-tcnative
+- http://netty.io/wiki/forked-tomcat-native.html
+- https://github.com/netty/netty-tcnative
