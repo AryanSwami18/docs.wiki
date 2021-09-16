@@ -40,25 +40,44 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/0.48.1/patch
   ```
 
-*	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*	RHEL (7.8, 7.9)
 	 ```bash
-	 sudo yum install -y git make curl
+	 sudo yum install -y make curl tar wget
+	 ```
+
+	* Build Git 
+		```bash
+		sudo yum groupinstall "Development Tools"
+		sudo yum install -y gettext-devel openssl-devel perl-devel perl-CPAN zlib-devel curl-devel
+		wget https://github.com/git/git/archive/refs/tags/v2.26.3.tar.gz
+		tar -xvzf v2.26.3.tar.gz
+		cd git-2.26.3
+		make configure
+		./configure --prefix=/usr/local
+		sudo make install
+		export PATH=/usr/local/bin:$PATH
+		```
+		_**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which commit SHA is not generated properly_ 
+
+*	RHEL (8.2, 8.3, 8.4)
+	 ```bash
+	 sudo yum install -y git make curl wget
 	 ```
 
 *	SLES (12 SP5, 15 SP2, 15 SP3)
 	 ```bash
-	 sudo zypper install -y git make curl
+	 sudo zypper install -y git make curl which wget
 	 ```
 
 *	Ubuntu (18.04, 20.04, 21.04)
 	 ```bash
 	 sudo apt-get update
-	 sudo apt-get install -y git make curl
+	 sudo apt-get install -y git make curl wget
 	 ```
 
 ### 2.1) Install Go
 
-Instructions for building latest Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+- Instructions for building latest Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
 
 ### Step 3: Build NGINX Ingress Controller
@@ -157,5 +176,5 @@ NGINX Ingress controller
 ```
 
 ### References:
-*	[NGINX Ingress Controller GitHub](https://github.com/kubernetes/ingress-nginx)
-*	[Installation guide](https://kubernetes.github.io/ingress-nginx/deploy/)
+-	[NGINX Ingress Controller GitHub](https://github.com/kubernetes/ingress-nginx)
+-	[Installation guide](https://kubernetes.github.io/ingress-nginx/deploy/)
