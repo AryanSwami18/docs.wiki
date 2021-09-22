@@ -1,34 +1,34 @@
 # Building Jenkins
 
-Latest builds for Ubuntu and RHEL are available [here](http://pkg.jenkins.io/).
+Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.303.1)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-_**Note:** Jenkins(v2.289.2) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.303.1) was verified at the time of creation of these instructions_
 
-Download binary for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
+Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
 *	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
 	* With IBM SDK 
 		```
 		sudo yum install -y java-1.8.0-ibm tar wget
-		```
-
-	* With AdoptOpenJDK8 (Eclipse OpenJ9)
-		```
-		sudo yum install -y tar wget curl fontconfig
-		```
-
-		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
-
-	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
+		``` 	
+		
+    * With  IBM Semeru (a.k.a. AdoptOpenjdk openj9 variant previously) 
 		```
 		sudo yum install -y tar wget curl fontconfig
 		```
-		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
+		* Download and install Semeru Runtimes (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+		
+    * With Eclipse Temurin (a.k.a. AdoptOpenjdk hotspot variant previously)
+		```
+		sudo yum install -y tar wget curl fontconfig
+		```
+		* Download and install Eclipse Temurin (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
+	
 *	SLES (12 SP5, 15 SP2, 15SP3)
 
 	* With IBM SDK
@@ -37,19 +37,17 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		sudo zypper install -y java-1_8_0-ibm tar wget dejavu-fonts gawk
 		```
 
-	* With AdoptOpenJDK8 (Eclipse OpenJ9)
-
+	* With IBM Semeru (a.k.a. AdoptOpenjdk openj9 variant previously)
 		```
-		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
+		sudo yum install -y tar wget curl fontconfig
 		```
-		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
-
-	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
-
+		* Download and install Semeru Runtimes (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+		
+	* With Eclipse Temurin (a.k.a. AdoptOpenjdk hotspot variant previously)
 		```
-		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
+		sudo yum install -y tar wget curl fontconfig
 		```
-		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
+		* Download and install Eclipse Temurin (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 *	Ubuntu (18.04, 20.04, 21.04)
 
@@ -61,21 +59,17 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 		```
 		* Download and install IBM Java 8 from [here](https://developer.ibm.com/javasdk/downloads/sdk8/).
 
-	* With AdoptOpenJDK8 (Eclipse OpenJ9)
-
+    * With IBM Semeru (a.k.a. AdoptOpenjdk openj9 variant previously)
 		```
-		sudo apt-get update
-		sudo apt-get install -y tar wget libfontconfig1
+		sudo yum install -y tar wget curl fontconfig
 		```
-		* Download and install AdoptOpenJDK (OpenJDK8 with Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk8&jvmVariant=openj9#s390x_linux).
-
-	* With AdoptOpenJDK11 (Hotspot or Eclipse OpenJ9)
-
+		* Download and install Semeru Runtimes (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+    
+	* With Eclipse Temurin (a.k.a. AdoptOpenjdk hotspot variant previously)
 		```
-		sudo apt-get update
-		sudo apt-get install -y tar wget libfontconfig1
+		sudo yum install -y tar wget curl fontconfig
 		```
-		* Download and install AdoptOpenJDK (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=hotspot#s390x_linux).
+		* Download and install Eclipse Temurin (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * #### Set environment variables
 	```bash
@@ -93,5 +87,5 @@ Download binary for Jenkins latest version from [here](https://jenkins.io/downlo
 
 
 ### References:
- - https://github.com/jenkinsci/jenkins.git
- - https://jenkins.io/doc/book/installing/#war-file
+- https://github.com/jenkinsci/jenkins.git
+- https://jenkins.io/doc/book/installing/#war-file
