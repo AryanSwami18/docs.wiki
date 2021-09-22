@@ -2,19 +2,19 @@
 
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.8, 7.9) has `1.8.5`
-* RHEL (8.1, 8.2, 8.3) has `1.8.14`
+* RHEL (7.8, 7.9) have `1.8.5`
+* RHEL (8.2, 8.3, 8.4) have `1.8.14`
 * SLES 12 SP5 has `1.8.6`
-* SLES 15 SP2 has `1.8.14`
+* SLES (15 SP2, 15 SP3) have `1.8.14`
 * Ubuntu 18.04 has `1.8.13`
 * Ubuntu 20.04 has `1.8.17`
-* Ubuntu 20.10 has `1.8.18`
+* Ubuntu 21.04 has `1.9.1`
 
-The instructions provided below specify the steps to build Doxygen version 1.9.1 on Linux on IBM Z for
+The instructions provided below specify the steps to build Doxygen version 1.9.2 on Linux on IBM Z for
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* SLES (12 SP5, 15 SP2, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 
@@ -38,7 +38,7 @@ export SOURCE_ROOT=/<source_root>/
 
     ```
 
-  * RHEL (8.1, 8.2, 8.3)
+  * RHEL (8.2, 8.3, 8.4)
     ```sh
 	sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils
     ```
@@ -62,15 +62,21 @@ export SOURCE_ROOT=/<source_root>/
 
     Update the symlinks `/usr/bin/g++` and `/usr/bin/c++` so they are pointing to `/usr/bin/g++-8`.
 
-  * SLES 15 SP2
+  * SLES (15 SP2, 15 SP3)
     ```sh
     sudo zypper install -y git flex bison wget unzip gcc gcc-c++ libxml2-devel texlive-bibtex-bin make libqt5-qttools-devel cmake
     ```
 
-  * Ubuntu (18.04, 20.04, 20.10)
+  * Ubuntu (18.04, 20.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential texlive libxml2-utils cmake
+    ```
+    
+  * Ubuntu 21.04
+    ```sh
+    sudo apt-get update
+    sudo apt-get install -y git flex bison wget unzip python qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential texlive libxml2-utils cmake
     ```
 
 #### 1.2) Download source code
@@ -78,7 +84,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   git clone git://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_9_1
+  git checkout Release_1_9_2
   ```
 
 #### 1.3) Create a build directory
@@ -96,10 +102,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * Download manual and install
   ```sh
-  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.1.pdf.zip
-  unzip  doxygen_manual-1.9.1.pdf.zip
+  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.2.pdf.zip
+  unzip  doxygen_manual-1.9.2.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.9.1.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.9.2.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
@@ -110,4 +116,4 @@ export SOURCE_ROOT=/<source_root>/
   ```
   All tests should pass.
 ### References:
-https://github.com/doxygen/doxygen
+- https://github.com/doxygen/doxygen
