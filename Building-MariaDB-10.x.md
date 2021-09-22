@@ -4,14 +4,14 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 
 *    RHEL (7.8, 7.9) has `5.5.68`
 *    RHEL (8.2, 8.3, 8.4) has `10.3.28`
-*    SLES (12 SP5) has `10.2.39`
-*    SLES (15 SP2) has `10.4.20`
-*    SLES (15 SP3) has `10.5.11`
+*    SLES (12 SP5) has `10.2.40`
+*    SLES (15 SP2) has `10.4.21`
+*    SLES (15 SP3) has `10.5.12`
 *    Ubuntu (18.04) has `10.1.48`
-*    Ubuntu (20.04) has `10.3.30`
+*    Ubuntu (20.04) has `10.3.31`
 *    Ubuntu (21.04) has `10.5.12`
 
-The instructions provided below specify the steps to build MariaDB v10.6.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v10.6.4 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04)
@@ -28,7 +28,7 @@ _**General Notes:**_
    Use the following commands to build mariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.6.3/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.6.4/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
   ```
 *   RHEL (7.8, 7.9)
     ```bash
-    sudo yum install -y which xz gcc gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel patch hostname
+    sudo yum install -y gcc gcc-c++ make wget curl tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl libpcre3-dev pam-devel patch hostname 
     ```
     * Build Git 
     ```bash
@@ -64,7 +64,7 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
     ```
 *   SLES (12 SP5)
     ```bash
-    sudo zypper install -y git xz which gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel check-devel gawk pam-devel patch
+    sudo zypper install -y git gcc gcc-c++ make which wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel check-devel gawk pam-devel patch
     ```
 *   SLES (15 SP2, 15 SP3)
     ```bash
@@ -82,7 +82,7 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.6.3
+   git checkout mariadb-10.6.4
    ```
 
 **3.2** Build and install
@@ -129,16 +129,16 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
    ```
    The output should look similar to this:
    ```bash
-   mysqladmin  Ver 9.1 Distrib 10.6.3-MariaDB, for Linux on s390x
-   Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+ bin/mysqladmin  Ver 9.1 Distrib 10.6.4-MariaDB, for Linux on s390x
+ Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+ 
+ Server version          10.6.4-MariaDB
+ Protocol version        10
+ Connection              Localhost via UNIX socket
+ UNIX socket             /tmp/mysql.sock
+ Uptime:                 6 sec
 
-   Server version          10.6.3-MariaDB
-   Protocol version        10
-   Connection              Localhost via UNIX socket
-   UNIX socket             /tmp/mysql.sock
-   Uptime:                 1 min 21 sec
-
-   Threads: 1  Questions: 1  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.012
+ Threads: 1  Questions: 1  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.166
   ```
 
 ### Step 4: Execute MariaDB test cases(Optional)
@@ -172,22 +172,29 @@ _**Note:** All test cases should pass successfully._
    sudo make install
    ```
 
-The MariaDB configuration file, for example /etc/mysql/conf.d/galera.cnf,  needs to be updated as well.
+The MariaDB configuration file, for example /etc/my.cnf,  needs to be updated as well.
 The exact configuration values will be different for each installation. The following is an example for a two-node cluster:
    ```ini
-   [mysqld]
-   binlog_format=row
-   innodb_autoinc_lock_mode=2
-   query_cache_size=0
-   wsrep_provider=/usr/local/lib/libgalera_smm.so
-   wsrep_cluster_address='gcomm://192.168.0.101,192.168.0.102'
-   wsrep_cluster_name='mariacluster'
-   wsrep_node_address='192.168.0.101'
-   wsrep_node_name='dbnode1'
-   wsrep_sst_method=rsync
-   wsrep_sst_auth=root:rootpw
-   ```
-
+[mysqld]
+user=mysql
+binlog_format=ROW
+bind-address=0.0.0.0
+default_storage_engine=innodb
+innodb_autoinc_lock_mode=2
+innodb_flush_log_at_trx_commit=0
+innodb_buffer_pool_size=122M
+wsrep_provider=/usr/local/lib/libgalera_smm.so
+wsrep_on=1
+wsrep_debug=1
+wsrep_provider_options="gcache.size=300M; gcache.page_size=300M"
+wsrep_cluster_name="example_cluster"
+wsrep_node_name='dbnode1'
+wsrep_cluster_address='gcomm://<node1>,<node2>'
+wsrep_node_address=<node1>
+wsrep_node_incoming_address=<node2>
+wsrep_sst_method=rsync
+ ```
+ Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.6.4/support-files/wsrep.cnf.sh) for more configuration details. </br>
  MariaDB is now ready for clustering. Refer to following tutorials and documentation for more information on setting up and configuring a Galera cluster:
 
 
