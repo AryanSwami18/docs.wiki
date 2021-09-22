@@ -1,9 +1,9 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build CockroachDB version 21.1.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.1.7 on Linux on IBM Z for the following distributions:
 *   Ubuntu (18.04, 20.04, 21.04)
-*   SLES (12 SP5, 15 SP2)
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*   SLES (12 SP5, 15 SP2, 15 SP3)
+*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -15,10 +15,10 @@ _**General Notes:**_
 
    If you'd like to build CockroachDB using the manual steps, please go to STEP 1.2.
 
-   Use the following commands to build CockroachDB using the build script. Please make sure you have wget installed.
+   Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.1.1/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.1.7/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -33,21 +33,21 @@ _**General Notes:**_
 
    * Ubuntu (18.04, 20.04, 21.04)
    ```shell
-   sudo apt-get update && sudo apt-get -y install g++ autoconf automake cmake wget libncurses5-dev bison xz-utils patch git curl
+   sudo apt-get update && sudo apt-get -y install g++ autoconf automake cmake wget libncurses5-dev bison xz-utils patch git curl ccache
    ```
 
    * SLES (12 SP5)
    ```bash
-   sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz python gcc7-c++ zlib-devel bzip2 curl git
+   sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz python gcc7-c++ zlib-devel bzip2 curl git ccache
 
    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 100
    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 100
    sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-7 100
    ```
 
-   * SLES (15 SP2)
+   * SLES (15 SP2, 15 SP3)
    ```
-   sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz gcc-c++ git python curl
+   sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz gcc-c++ git python curl ccache
    ```
 
    * If applicable, link `/usr/bin/s390x-linux-gnu-gcc` to `/usr/bin/gcc` on SLES
@@ -58,12 +58,12 @@ _**General Notes:**_
    * RHEL (7.8, 7.9)
    ```bash
    sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-   sudo yum install -y git autoconf automake wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel gcc-c++ curl diffutils
+   sudo yum install -y git autoconf automake wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel gcc-c++ curl diffutils gettext-devel
    ```
 
-   * RHEL (8.1, 8.2, 8.3)
+   * RHEL (8.2, 8.3, 8.4)
    ```bash
-   sudo yum install -y gcc-c++ autoconf libarchive cmake git wget make ncurses-devel curl xz diffutils bison
+   sudo yum install -y gcc-c++ autoconf libarchive cmake git wget make ncurses-devel curl xz diffutils bison ccache
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
@@ -80,7 +80,21 @@ _**General Notes:**_
    cmake --version
    ```
 
-#### 1.4) Enable Software Collections: (Only for RHEL 7.x)
+#### 1.4) Build and install Git (Only for RHEL 7.x)
+
+   ```bash
+   cd $SOURCE_ROOT
+   wget https://github.com/git/git/archive/refs/tags/v2.27.1.tar.gz
+   tar -xvzf v2.27.1.tar.gz
+   cd git-2.27.1
+   make configure
+   ./configure --prefix=/usr
+   make
+   sudo make install
+   git --version
+   ```
+
+#### 1.5) Enable Software Collections: (Only for RHEL 7.x)
 
    requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections
    here: https://www.softwarecollections.org/en/.
@@ -91,16 +105,16 @@ _**General Notes:**_
    scl enable devtoolset-7 bash
    ```
 
-#### 1.5) Install Go 1.15.6
+#### 1.6) Install Go 1.15.14
 
    ```bash
    cd $SOURCE_ROOT
-   wget https://storage.googleapis.com/golang/go1.15.6.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.15.6.linux-s390x.tar.gz
+   wget https://storage.googleapis.com/golang/go1.15.14.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.15.14.linux-s390x.tar.gz
    export PATH=/usr/local/go/bin:$PATH
    ```
 
-#### 1.6) Install Nodejs and yarn
+#### 1.7) Install Nodejs and yarn
 
    ```bash
    cd $SOURCE_ROOT
@@ -118,7 +132,7 @@ _**General Notes:**_
    env PATH=$PATH npm install -g yarn
    ```
 
-#### 1.7) Change the ownership of .config (Only for Ubuntu)
+#### 1.8) Change the ownership of .config (Only for Ubuntu)
 
    ```bash
    cd
@@ -126,7 +140,7 @@ _**General Notes:**_
    sudo chown -R $(whoami):$(whoami) .config
    ```
 
-#### 1.8) Build and Install CockroachDB
+#### 1.9) Build and Install CockroachDB
 
 *  Download source code
 
@@ -137,7 +151,7 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v21.1.1
+   git checkout v21.1.7
    git submodule update --init --recursive # Fetch the submodules
    ```
 
@@ -196,8 +210,9 @@ _**General Notes:**_
    * github.com/cockroachdb/cockroach/pkg/sql/logictest
        * TestLogic/5node/dist_vectorize
        * TestLogic/5node/explain_analyze_plans
+       * TestLogic/5node/distsql_stats
        * TestLogic/5node-disk/dist_vectorize
-       * TestLogic/5node-spec-planning/explain_analyze_plans
+       * TestLogic/5node-metadata/distsql_stats
 
    _**Note:**_
 
@@ -217,20 +232,19 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v21.1.1-dirty
-Build Time:       2021/05/28 06:40:04
+Build Tag:        v21.1.7-dirty
+Build Time:       2021/09/01 13:35:27
 Distribution:     CCL
-Platform:         linux s390x (s390x-linux-gnu)
-Go Version:       go1.15.6
-C Compiler:       gcc 7.5.0
-Build Commit ID:  f6630b3f524f3a5e52b330220037af01369b1ff2
+Platform:         linux s390x (s390x-redhat-linux)
+Go Version:       go1.15.14
+C Compiler:       gcc 7.3.1 20180303 (Red Hat 7.3.1-5)
+Build Commit ID:  1fac61a6cd5bc3385e9378963622559e65667085
 Build Type:       development
 ```
 
 Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-cluster.html) link to start a local cluster and CockroachDB SQL.
 
 #### References:
-https://www.cockroachlabs.com/docs  
-https://www.cockroachlabs.com/docs/stable/learn-cockroachdb-sql.html#before-you-begin  
-https://github.com/cockroachdb/cockroach  
-https://wiki.crdb.io/wiki/spaces/CRDB/pages/181338446/Getting+and+building+from+source  
+- https://www.cockroachlabs.com/docs/stable/learn-cockroachdb-sql.html#before-you-begin  
+- https://github.com/cockroachdb/cockroach  
+- https://wiki.crdb.io/wiki/spaces/CRDB/pages/181338446/Getting+and+building+from+source  
