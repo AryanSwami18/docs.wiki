@@ -6,14 +6,14 @@
 
 [Apache Zeppelin](https://zeppelin.apache.org/) binaries are available and can be downloaded from [here](http://zeppelin.apache.org/download.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Zeppelin(v0.9.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Zeppelin(v0.10.0) was verified at the time of creation of these instructions_
 
 #### Step 1: Install Java
 ```bash
  export SOURCE_ROOT=/<source_root>/
 ```
 	
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04)
 ​
   * With Open JDK
     ```
@@ -47,4 +47,4 @@ bin/zeppelin-daemon.sh stop       # Stop the server
 _**Note:**_ In order to access Zeppelin UI through web browser, you might need to change `ZEPPELIN_ADDR` to `0.0.0.0` by `export ZEPPELIN_ADDR="0.0.0.0"`.
 ​
 ### References
-* https://zeppelin.apache.org/ 
+* https://zeppelin.apache.org/
