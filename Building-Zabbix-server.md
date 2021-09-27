@@ -4,12 +4,13 @@ Below versions of Zabbix server are available in respective distributions at the
 
 *   Ubuntu 18.04 has `3.0.12`
 *   Ubuntu 20.04 has `4.0.17`
-*   Ubuntu 21.04 has `5.2.6`
+*   Ubuntu 21.04 has `5.0.8`
 *   RHEL 8.x has `4.0.29`
+*   SLES 15 SP2 and 15 SP3 has `3.0.31`
 
-The instructions provided below specify the steps to build Zabbix server version 5.2.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 5.0.15 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-*    SLES (12 SP5, 15 SP2)
+*    SLES (12 SP5, 15 SP2, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
@@ -25,7 +26,7 @@ If you want to build zabbix server using manual steps, go to STEP 2.
 Use the following commands to build zabbix server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.2.6/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.15/build_zabbixserver.sh
 
 # Build zabbix server
 bash build_zabbixserver.sh
@@ -62,7 +63,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     curl -L http://cpanmin.us | sudo perl - --self-upgrade
     sudo cpanm Path::Tiny
     ```
- * SLES 15 SP2
+ * SLES (15 SP2, 15 SP3)
 
     ```bash
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3
@@ -275,7 +276,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 5.2.6
+    git checkout 5.0.15
     ./bootstrap.sh tests
     ```
 
@@ -287,7 +288,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sed -i '94i\ \t\t\t\tzbx_uint32_t new_field_size = (zbx_uint32_t)field_size;' src/zabbix_server/preprocessor/preprocessing.c
    
     sed -i '172s/is_uint64/is_uint32/' tests/libs/zbxhistory/zbx_history_get_values.c
-    sed -i '121s/is_uint64/is_uint32/' tests/mocks/valuecache/valuecache_mock.c
+    sed -i '120s/is_uint64/is_uint32/' tests/mocks/valuecache/valuecache_mock.c
     ```
 
  * Build and install Zabbix server
@@ -404,6 +405,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/7.2/apache2/php.ini
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/7.2/apache2/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/7.2/apache2/php.ini
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/7.2/apache2/php.ini
         ```
 
 * Ubuntu (20.04, 21.04)
@@ -414,7 +416,8 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/7.4/apache2/php.ini
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/7.4/apache2/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/7.4/apache2/php.ini
-        ```
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/7.4/apache2/php.ini
+        ``` 
 
  * RHEL (7.x)
 
@@ -424,6 +427,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /usr/local/lib/php.ini
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /usr/local/lib/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /usr/local/lib/php.ini
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/php.ini
         ```
        
  * RHEL (8.x)
@@ -434,6 +438,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php.ini
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php.ini
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php.ini
         ```
 
  *  SLES
@@ -530,5 +535,5 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
           ```
 
 #### Reference:
- - https://www.zabbix.com/documentation/5.2/manual/installation
- - https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/
+- https://www.zabbix.com/documentation/5.0/manual/installation
+- https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/
