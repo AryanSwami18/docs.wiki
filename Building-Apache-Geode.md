@@ -7,7 +7,7 @@ _**General Notes:**_
 
 Apache Geode binaries are available and can be downloaded from [here](https://geode.apache.org/releases/). To use these binaries, Java needs to be installed on mentioned distributions.
 
-_**Note:** Apache Geode(v1.13.3) was verified at the time of creation of these instructions_
+_**Note:** Apache Geode(v1.14.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Prerequisites  
 
@@ -17,7 +17,7 @@ _**Note:** Apache Geode(v1.13.3) was verified at the time of creation of these i
   sudo yum install -y wget unzip tar java-1.8.0-openjdk-devel
   ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
 
   ```bash
   sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
@@ -143,6 +143,5 @@ Write a client application using gradle in different terminal.
   ```
 
 ## References:
-
-<https://geode.apache.org>  
-<https://github.com/apache/geode/blob/rel/v1.13.2/README.md>  
+- https://geode.apache.org
+- https://github.com/apache/geode/blob/rel/v1.14.0/README.md
