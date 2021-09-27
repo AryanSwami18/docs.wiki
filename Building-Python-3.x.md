@@ -1,13 +1,14 @@
 # Building Python 3.9.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* SLES (12 SP5, 15 SP2, 15 SP3) has `3.6.13`
 * RHEL (7.8, 7.9) have `3.6.8`
 * RHEL (8.2, 8.3, 8.4) have `3.9.2`
+* SLES (12 SP5, 15 SP2) have `3.6.13`
+* SLES 15 SP3 has `3.9.4`
 * Ubuntu 18.04 has `3.8.0`
-* Ubuntu (20.04, 21.04) has `3.9.5`
+* Ubuntu (20.04, 21.04) have `3.9.5`
 
-The instructions provided below specify the steps to build Python version 3.9.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Python version 3.9.7 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04)
@@ -26,7 +27,7 @@ _**General Notes:**_
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.6/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.7/build_python3.sh
 
    # Build Python
    bash build_python3.sh  [Provide -t option for executing build with tests] 
@@ -54,7 +55,7 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES (15 SP2, 15 SP3)
     ```bash
-    sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel gzip
+    sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel gzip timezone
     ```
 
 *   Ubuntu (18.04, 20.04, 21.04)
@@ -86,38 +87,43 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.4) Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.9.6/Python-3.9.6.tgz
-tar -xzf Python-3.9.6.tgz
+wget https://www.python.org/ftp/python/3.9.7/Python-3.9.7.tgz
+tar -xzf Python-3.9.7.tgz
 ```
 
 #### 1.5) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.9.6
+cd $SOURCE_ROOT/Python-3.9.7
 ./configure --prefix=<build-location> --exec-prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.9.6
+cd $SOURCE_ROOT/Python-3.9.7
 ./configure --prefix=/usr/local --exec-prefix=/usr/local
 ```
 
 #### 1.6) Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.9.6
+cd $SOURCE_ROOT/Python-3.9.7
 make
 sudo make install
+
+sudo cp -f /etc/python3start /etc/pythonstart  #Only on SLES 12 SP5 if file `/etc/pythonstart` does not exist
 ```
 
-#### 1.7) Verify Python3
+#### 1.7) Verify Python3 version
 ```
 python3 -V
 ```
-
+The output should be:
+```bash
+Python 3.9.7
+```
 ## Step 2: Testing (Optional)
 #### 2.1) Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.9.6
+cd $SOURCE_ROOT/Python-3.9.7
 make test
 ```
 _**Note: Following test cases have been observed to fail intermittently. They should pass on rerun.**_
@@ -132,15 +138,16 @@ _**Note: Following test cases have been observed to fail intermittently. They sh
 
 #### 2.2) Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.9.6
-./python Lib/test/regrtest.py -v test_<suite_name>
+cd $SOURCE_ROOT/Python-3.9.7
+make test TESTOPTS="-v test_<suite_name>"
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.9.6
-./python Lib/test/regrtest.py -v test_posix
+cd $SOURCE_ROOT/Python-3.9.7
+make test TESTOPTS="-v test_pdb"
 ```
 
 ## References:
 - [Release notes for Python 3.9](https://docs.python.org/3.9/whatsnew/3.9.html)  
 - https://github.com/python/cpython#testing
+- https://www.python.org
