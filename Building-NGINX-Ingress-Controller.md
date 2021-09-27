@@ -1,4 +1,5 @@
 # Building NGINX Ingress Controller
+These instructions will not be maintained. Images for Nginx Ingress Controller v1.0.1 and above are available [here](https://github.com/kubernetes/ingress-nginx/releases). Refer document [here](https://kubernetes.github.io/ingress-nginx/deploy/#bare-metal) for deployment.
 
 The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 0.48.1 on Linux on IBM Z for following distributions:
 
