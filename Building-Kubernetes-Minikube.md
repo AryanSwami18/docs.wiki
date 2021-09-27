@@ -1,13 +1,13 @@
 # Building Kubernetes Minikube
 
-[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.21.0 on Linux on IBM Z.
+[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.23.0 on Linux on IBM Z.
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-   * Instructions to install Docker can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Installing-Docker)
+   * Instructions to install Docker can be found [here](https://docs.docker.com/engine/install/#server)
      * Docker needs to be configured correctly with systemd for minikube to successfully start.
      * Information on configuring the docker systemd unit files to map to the binaries can be found [here](https://docs.docker.com/config/daemon/systemd/)
 
@@ -19,7 +19,7 @@ _**General Notes:**_
      sudo yum install wget curl conntrack
      ```
 
-   * SLES (12 SP5, 15 SP2)
+   * SLES (12 SP5, 15 SP2, 15 SP3)
 
      ```bash
      sudo zypper install wget curl conntrack-tools
@@ -35,8 +35,8 @@ _**General Notes:**_
 ## Step 2: Install Minikube and Kubectl
 
 ```bash
-export KUBERNETES_VERSION=`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`
-curl -LO https://github.com/kubernetes/minikube/releases/download/v1.21.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
+export KUBERNETES_VERSION=v1.21.0
+curl -LO https://github.com/kubernetes/minikube/releases/download/v1.23.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
 curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
 ```
 
@@ -98,12 +98,16 @@ For additional insight into your cluster state, minikube bundles the Kubernetes 
 minikube dashboard --url
 ```
 
-If accessing the dashboard remotely, a local proxy server needs to be started:
+The dashboard can also be accessed using Nodeport as below:
 ```bash
-kubectl proxy --address='0.0.0.0' --disable-filter=true &
-```
-The dashboard can then be accessed via `http://<host_ip>:8001/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/`.
+kubectl -n kubernetes-dashboard edit service kubernetes-dashboard
+``` 
+_Change `type: ClusterIP` to `type: NodePort` and save file._
 
+```bash
+kubectl -n kubernetes-dashboard get service kubernetes-dashboard
+```
+_Use the port number from output to view the dashboard at `http://<host_ip>:<port>`_.
 
 ## Step 4: Sample application deployment (optional)
 
@@ -118,12 +122,12 @@ chmod a+x ~/.docker/cli-plugins/docker-buildx
 git clone https://github.com/kubernetes/kubernetes.git
 cd kubernetes/test/images/
 make all WHAT=echoserver
-docker tag gcr.io/kubernetes-e2e-test-images/echoserver:2.3-linux-s390x echoserver:2.3
+docker tag k8s.gcr.io/e2e-test-images/echoserver:2.4-linux-s390x echoserver:2.4
 ```
 
 ### 4.2) Create a sample deployment:
 ```bash
-kubectl create deployment hello-minikube --image=echoserver:2.3
+kubectl create deployment hello-minikube --image=echoserver:2.4
 kubectl expose deployment hello-minikube --type=NodePort --port=8080
 ```
 
@@ -144,7 +148,7 @@ You can see the application's response using `curl` via the URL listed.
 To access a LoadBalancer deployment, use the `minikube tunnel` command. Here is an example deployment:
 
 ```bash
-kubectl create deployment balanced --image=echoserver:2.3
+kubectl create deployment balanced --image=echoserver:2.4
 kubectl expose deployment balanced --type=LoadBalancer --port=8080
 ```
 
@@ -162,5 +166,5 @@ You can see the application's response using `curl` via `http://<host_ip>:<port>
 
 ## References
 
-<https://github.com/kubernetes/minikube.git>  
-<https://minikube.sigs.k8s.io/docs/start/>
+* <https://github.com/kubernetes/minikube.git>  
+* <https://minikube.sigs.k8s.io/docs/start/>
