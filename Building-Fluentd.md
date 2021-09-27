@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build Fluentd 1.13.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build Fluentd 1.14.0 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 *	SLES (12 SP5, 15 SP2, 15 SP3)
 *	Ubuntu (18.04, 20.04, 21.04)
@@ -17,7 +17,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.13.3/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.14.0/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh
@@ -54,17 +54,17 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL 
 
   ```shell
-  gem install fluentd -v 1.13.3
+  gem install fluentd -v 1.14.0
   ```
 
 * Ubuntu & SLES
 
   ```shell
-  sudo gem install fluentd -v 1.13.3
+  sudo gem install fluentd -v 1.14.0
   ```
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
-_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.13.3`._
+_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.14.0`._
 
 ## Step 2: Testing (Optional)
 #### 2.1) Quick test of the fluentd installation
@@ -72,9 +72,9 @@ _**Note:** In case of error `gem command not found` on SLES, run above command a
 This test is to setup/install a config directory, then start a fluent process which is put into the background. Finally a message is piped to `fluent-cat`
 
   ```shell
-  fluentd --setup ./fluent
-	fluentd -c ./fluent/fluent.conf -vv &
-	echo '{"json":"message"}' | fluent-cat debug.test
+  fluentd -s conf
+  fluentd -c conf/fluent.conf &
+  echo '{"json":"message"}' | fluent-cat debug.test
   ```
   This should display similar to the following:
   ```shell
