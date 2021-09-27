@@ -10,7 +10,7 @@ Below versions of PHP are available in respective distributions at the time of c
 * Ubuntu (20.04) has `7.4+75`
 * Ubuntu (21.04) has `7.4+76`
 
-The instructions provided below specify the steps to build PHP v8.0.8 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build PHP v8.0.10 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
@@ -31,7 +31,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.0.8/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.0.10/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -46,7 +46,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     export SOURCE_ROOT=/<source_root>/
 
     PACKAGE_NAME="PHP"
-    PACKAGE_VERSION="8.0.8"
+    PACKAGE_VERSION="8.0.10"
 
     PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
@@ -317,9 +317,9 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   ```
   The output should be similar to:
   ```bash
-    PHP 8.0.8 (cli) (built: Mar 17 2021 15:49:54) ( NTS )
+    PHP 8.0.10 (cli) (built: Sep 21 2021 13:30:56) ( NTS )
     Copyright (c) The PHP Group
-    Zend Engine v4.0.8, Copyright (c) Zend Technologies
+    Zend Engine v4.0.10, Copyright (c) Zend Technologies
   ```
 ### References:
 
