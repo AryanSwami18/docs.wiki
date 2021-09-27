@@ -7,7 +7,7 @@ _**General Notes:**_
 
 Neo4j binaries are available and can be downloaded from [here](https://neo4j.com/download/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Neo4j(v4.3.1) was verified at the time of creation of these instructions_
+_**Note:** Neo4j(v4.3.3) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install Java
 
@@ -21,7 +21,7 @@ _**Note:** Neo4j(v4.3.1) was verified at the time of creation of these instructi
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
 	  
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
 
    * With AdoptOpenJDK 11
       * Download and install AdoptOpenJDK 11 (Eclipse HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
@@ -30,8 +30,8 @@ _**Note:** Neo4j(v4.3.1) was verified at the time of creation of these instructi
 
    ```shell
      export SOURCE_ROOT=/<source_root>/
-	 export JAVA_HOME=<path to installed java>
-	 export PATH=$JAVA_HOME/bin:$PATH
+     export JAVA_HOME=<path to installed java>
+     export PATH=$JAVA_HOME/bin:$PATH
    ```
 
 ## Step 3: Start server
@@ -40,9 +40,9 @@ To start the server, extract binary tar to `$SOURCE_ROOT` and follow steps given
    ```shell
 	 cd $SOURCE_ROOT/<Neo4j_binary_folder>/
 	 bin/neo4j start
-	 bin/neo4j status
+	 bin/neo4j status 
 	 bin/neo4j stop
    ```
 
 ### References:
-https://neo4j.com/
+- https://neo4j.com/
