@@ -22,7 +22,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		```
 		* Download and install IBM Semeru Runtime (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 		
-    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hostpot)
+    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 		```
 		sudo yum install -y tar wget curl fontconfig
 		```
@@ -43,7 +43,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		```
 		* Download and install IBM Semeru Runtime (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 		
-	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hostpot)
+	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 		```
 		sudo yum install -y tar wget curl fontconfig
 		```
@@ -65,7 +65,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		```
 		* Download and install IBM Semeru Runtime (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
     
-	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hostpot)
+	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 		```
 		sudo yum install -y tar wget curl fontconfig
 		```
