@@ -29,7 +29,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 	
-*	SLES (12 SP5, 15 SP2, 15SP3)
+*	SLES (12 SP5, 15 SP2, 15 SP3)
 
 	* With IBM SDK
 
@@ -39,13 +39,13 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9) 
 		```
-		sudo yum install -y tar wget curl fontconfig
+		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
 		```
 		* Download and install IBM Semeru Runtime (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 		
 	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 		```
-		sudo yum install -y tar wget curl fontconfig
+		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
 		```
 		* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
@@ -61,13 +61,15 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 
     * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9) 
 		```
-		sudo yum install -y tar wget curl fontconfig
+		 sudo apt-get update
+		 sudo apt-get install -y tar wget libfontconfig1
 		```
 		* Download and install IBM Semeru Runtime (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
     
 	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 		```
-		sudo yum install -y tar wget curl fontconfig
+		 sudo apt-get update
+		 sudo apt-get install -y tar wget libfontconfig1
 		```
 		* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
