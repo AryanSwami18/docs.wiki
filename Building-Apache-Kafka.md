@@ -19,12 +19,21 @@ If you want to build Apache Kafka using manual steps, go to STEP 2.
 
 Use the following commands to build Apache Kafka using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheKafka). Please make sure you have `wget` installed.
 
-```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/2.8.0/build_kafka.sh
+* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot, also the recommended runtime)
+  ```bash
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/2.8.0/build_kafka_AdoptiumTemurin.sh
 
-# Build Apache Kafka
-bash build_kafka.sh
-```
+  # Build Apache Kafka
+  bash build_kafka_AdoptiumTemurin.sh
+  ```
+  
+  Alternatively, you can use IBM Semeru Runtime (previously known as AdoptOpenJDK openj9) Java
+  ```bash
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/2.8.0/build_kafka_IBMSemeru.sh
+
+  # Build Apache Kafka
+  bash build_kafka_IBMSemeru.sh
+  ```
 
 If the build completes successfully, go to STEP 6 for test execution. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
@@ -35,31 +44,55 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
   ```
 
   * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-    
+  
+    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot, also the recommended runtime)
       ```shell
-        sudo yum install -y wget tar git curl
+        sudo yum install -y wget tar git curl ca-certificates
       ```
-    * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 Large Heap)
-        * Download and Install AdoptOpenJDK from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux)
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+	
+    * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+      ```shell
+        sudo yum install -y wget tar git curl ca-certificates
+      ```
+        * Download and Install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 Large Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux)
+
+
 	
   * SLES (12 SP5, 15 SP2, 15 SP3)
-
+  
+    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
       ```shell
         sudo zypper install -y wget tar git curl
       ```
-    * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 Large Heap) 
-      * Download and Install AdoptOpenJDK from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux)
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+  
+    * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+      ```shell
+        sudo zypper install -y wget tar git curl
+      ```
+        * Download and Install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 Large Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux)
+
  
   * Ubuntu (18.04, 20.04, 21.04)
-
+  
+    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
       ```shell
         sudo apt-get update
         sudo apt-get -y install wget tar git curl
       ```
-    * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 Large Heap)  
-       * Download and Install AdoptOpenJDK from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux)
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-  _**Note:**_ _At the time of creation of these build instructions, Apache Kafka was verified with AdoptOpenJDK 11 version (jdk-11.0.10+9_openj9-0.24.0)._
+    * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+      ```shell
+        sudo apt-get update
+        sudo apt-get -y install wget tar git curl
+      ```
+        * Download and Install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 Large Heap) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux)
+
+  _**Note:**_ 
+  * _At the time of creation of these build instructions, Apache Kafka was verified with JDK 11 version (Temurin-11.0.12+7) and (jdk-11.0.10+9_openj9-0.24.0)._
+  * _Eclipse Adoptium Temurin Runtime Java is Recommended._
 		
 ### Step 3: Download the source code and build the jar files
    ```
@@ -191,7 +224,7 @@ _Building rocksdbjni requires java 8. It can be installed from [here](https://ad
 
 ### Step 7: Verification
 
-Follow official quickstart guide given [here](https://kafka.apache.org/quickstart#quickstart_startserver) to verify the installation.	
+Follow official quickstart guide given [here](https://kafka.apache.org/quickstart#quickstart_startserver) to verify the installation.
 
 ## References:
 - http://kafka.apache.org/
