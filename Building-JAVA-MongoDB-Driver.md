@@ -2,7 +2,7 @@
 
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (18.04, 20.04) has `3.6.3`
+* Ubuntu (18.04, 20.04, 21.04) has `3.6.3`
 * RHEL (7.8, 7.9) has `3.6.3`
 
 _**General Notes:**_
@@ -11,56 +11,67 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer instructions [here](https://mongodb.github.io/mongo-java-driver/4.3/driver/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
+MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer to instructions [here](https://mongodb.github.io/mongo-java-driver/4.3/driver/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
 
-_**Note:** MongoDB Java Driver(v4.3.0) was verified at the time of creation of these instructions_
+_**Note:** MongoDB Java Driver (v4.3.1) was verified at the time of creation of these instructions._
 
-## Step 1: Install AdoptOpenJDK 11
+## Step 1: Install JAVA
 
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4) , SLES (12 SP5, 15 SP2, 15 SP3) and Ubuntu (18.04, 20.04)
+*   RHEL (7.8, 7.9, 8.2, 8.4) , SLES (12 SP5, 15 SP2, 15 SP3) and Ubuntu (18.04, 20.04, 21.04)
 
-    * Please download and install the AdoptOpenJDK 11 (with HotSpot or OpenJ9) binary from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
+    *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
+        * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+    *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+    
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
     ```bash
-     export JAVA_HOME=/<Path to AdoptOpenJDK>/
-     export PATH=$JAVA_HOME/bin:$PATH
+    export JAVA_HOME=/<Path to Java installation directory>/
+    export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-    _At the time of creating these instructions, MongoDB Java driver has been verified with AdoptOpenJDK 11 with Hotspot (`build 11.0.11+9`) and AdoptOpenJDK 11 with OpenJ9 (`build 11.0.11+9`)._
+    _At the time of creating these instructions, MongoDB Java driver has been verified with IBM Semeru Runtime (`build 11.0.12+7`) and Eclipse Adoptium Temurin Runtime (`build 11.0.12+7`)._
 
 ## Step 2: Basic validation test
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB Java Driver is working as expected, and can connect to, modify and query a MongoDB server.
-Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
+Instructions to install MongoDB and MongoDB Shell (`mongosh`) can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
-### 2.1) Starting MongoDB
+### 2.1) Start MongoDB
 
 To run this test, MongoDB must be running on the default port, 27017.
 The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
 
-Issue the following commands to start mongod and to check if it is up, connect to it with the MongoDB shell.
+Issue the following commands to start a MongoDB server: 
 
 ```shell
 sudo mkdir -p /var/lib/mongo
+sudo mkdir -p /var/log/mongodb
 sudo mongod --dbpath /var/lib/mongo --logpath /var/log/mongodb/mongod.log --bind_ip_all --fork
-mongo --host localhost --port 27017
 ```
+Issue the following command to check if the MongoDB Server is up, connect to it with the MongoDB shell (`mongosh`):
+
+```shell
+mongosh --host <hostname or IP address> --port 27017
+```
+
 The output should be similar to:
 
 ```shell
-MongoDB shell version v4.4.0
-connecting to: mongodb://localhost:27017/
-MongoDB server version: 4.4.0
-Welcome to the MongoDB shell.
+Current Mongosh Log ID:	6143c514bb3a652dec4d1134
+Connecting to:		mongodb://<hostname or IP address>:27017/?directConnection=true
+Using MongoDB:		5.0.2
+Using Mongosh:		1.0.6
 ...
->
+test>
 ```
 
 ### 2.2) Create test program
 
 Create a file named `test.java` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them.  
-**Note:** If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
+**Note:** If you are connecting to a remote server, you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
 
 ```java
 import java.util.ArrayList;
@@ -87,7 +98,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.3.0"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.3.1"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -123,11 +134,11 @@ java test
 Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
 ```json
-[main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:2, serverValue:4}] to localhost:27017
-{"_id": {"$oid": "60fe54518125f85e7e1d4814"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.3.0"}}
-{"_id": {"$oid": "60fe54518125f85e7e1d4815"}, "line": 0}
-{"_id": {"$oid": "60fe54518125f85e7e1d4816"}, "line": 1}
-{"_id": {"$oid": "60fe54518125f85e7e1d4817"}, "line": 2}
+[main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:3, serverValue:6}] to localhost:27017
+{"_id": {"$oid": "614352fd6475bb332023dce8"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.3.1"}}
+{"_id": {"$oid": "614352fd6475bb332023dce9"}, "line": 0}
+{"_id": {"$oid": "614352fd6475bb332023dcea"}, "line": 1}
+{"_id": {"$oid": "614352fd6475bb332023dceb"}, "line": 2}
 ```
 
 **Note:** If you are getting SLF4J warning, add [SLF4J](http://www.slf4j.org/download.html) to your classpath to see missing logs.
@@ -135,8 +146,9 @@ Executing the test program should produce output similar to this (the Object Ids
 #Set classpath
 export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:<Path to slf4j-api jar>:<Path to slf4j-simple jar>:.
 ```
-
 ## References:
 
-* [Java MongoDB Driver Documentation](https://docs.mongodb.com/ecosystem/drivers/java/)
-* [Java MongoDB Driver GitHub](https://github.com/mongodb/mongo-java-driver)
+- [MongoDB Java Driver Documentation](https://docs.mongodb.com/ecosystem/drivers/java/)
+- [MongoDB Java Driver GitHub](https://github.com/mongodb/mongo-java-driver)
+- [MongoDB Java Driver Compatibility](https://docs.mongodb.com/drivers/java/sync/current/compatibility/)
+- [MongoDB Java Driver Quick Start](https://mongodb.github.io/mongo-java-driver/4.3/driver/getting-started/quick-start/)
