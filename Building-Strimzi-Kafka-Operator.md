@@ -1,0 +1,572 @@
+# Building Strimzi Kafka Operator
+
+The instructions provided below specify the steps to build or install Strimzi Kafka Operator 0.25.0 on Linux on IBM Z for following distributions:
+
+* RHEL (7.8, 7.9, 8.2, 8.4)
+* SLES (12 SP5, 15 SP2, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04)
+
+## _**General Notes:**_
+
+* _When following the steps below please use a standard permission user unless otherwise specified_
+* _Directory `/<source root>/` and `/<s390x_jni_jar_dir>/` will be referred to in these instructions, these are temporary writable directories anywhere you'd like to place them_
+
+## Step 1: Build and Deploy Strimzi Kafka Operator
+
+### Step 1.1: Build environment set up
+
+* Set environment variables:
+
+`DOCKERHUB_USER` and `DOCKERHUB_PASS` environment variables should be set to your username and password (token) on Docker Hub, since Docker has set pull rate limits for anonymous users.
+
+  ```bash
+  export DOCKERHUB_USER=your_username_on_dockerhub  #username on docker.io
+  export DOCKERHUB_PASS=your_password_on_dockerhub  #password on docker.io
+  ```
+
+If you want the built strimzi docker images to be pushed onto a specified docker registry automatically, `DOCKER_REGISTRY` and `DOCKER_ORG` environment variables should be set to the docker registry URL (and port) and username on that registry. `REGISTRY_PASS` environment variable should also be set to the password on that Docker Registry for `DOCKER_ORG` if the registry requires authentication.
+
+  ```bash
+  export DOCKER_REGISTRY=docker_registry_name       #defaults to docker.io if unset
+  export DOCKER_ORG=your_organization_name          #username (organization name) on DOCKER_REGISTRY
+  export REGISTRY_PASS=your_password_on_registry    #password (if needed) on DOCKER_REGISTRY
+  ```
+
+* Ensure the current user belongs to group `docker`:
+
+Use the below command to add group `docker` if it does not exist:
+  ```bash
+  sudo groupadd docker
+  ```
+Use the below command to add current user to group `docker` if it has not been done:
+  ```bash
+  sudo usermod -aG docker $USER && newgrp docker
+  ```
+
+### Step 1.2: Build using script
+
+If you want to build Strimzi Kafka Operator using manual steps, go to Step 1.3.
+
+Use the following commands to build Strimzi Kafka Operator using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/strimzi-kafka-operator). Please make sure you have wget installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/strimzi-kafka-operator/0.25.0/build_strimzi.sh
+# Build Strimzi Kafka Operator
+bash build_strimzi.sh [Provide -p option if the built docker images should be pushed onto a specified registry, provide -i option if you are using an insecure private docker registry, provide -h option to check usage]
+```
+
+If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.3 to follow manual build steps.
+
+### Step 1.3: Install the dependencies
+
+* Set environment variables:
+
+  ```bash
+  export SOURCE_ROOT=/<source_root>/
+  export PREFIX=/usr/local
+  export PATCH_URL=https://github.com/linux-on-ibm-z/scripts/tree/master/strimzi-kafka-operator/0.25.0/patch
+  export CURPATH=$PATH
+  export S390X_JNI_JAR_DIR=/<s390x_jni_jar_dir>/
+  ```
+
+* RHEL (7.8, 7.9)
+
+  ```bash
+  sudo yum install -y yum-utils
+  sudo yum-config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+  sudo yum-config-manager --enable docker-ce-stable
+  sudo yum install -y git make autoconf gcc gcc-c++ docker-ce tar wget patch curl conntrack ruby bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel bzip2
+  ```
+
+* RHEL (8.2, 8.4)
+
+  ```bash
+  sudo yum remove -y podman buildah
+  sudo yum install -y yum-utils
+  sudo yum-config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+  sudo yum install -y git make gcc gcc-c++ ghc ghc-Cabal ghc-Cabal-devel zlib-devel docker-ce docker-ce-cli containerd.io tar wget patch maven ruby curl conntrack hostname unzip procps snappy binutils bzip2 bzip2-devel which diffutils
+  ```
+
+* SLES (12 SP5)
+
+  ```bash
+  sudo zypper install -y git gcc7 gcc7-c++ make autoconf tar wget patch curl which conntrack-tools ghc cabal-install docker-20.10.6_ce-98.66.1 bison flex libopenssl-devel readline-devel gdbm-devel gawk
+  update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
+  update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
+  update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 40
+  update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
+  ```
+
+* SLES (15 SP2)
+
+  ```bash
+  sudo zypper install -y git gcc gcc-c++ make tar wget patch curl which ruby conntrack-tools ghc docker-20.10.6_ce-6.49.3
+  ```
+
+* SLES (15 SP3)
+
+  ```bash
+  sudo zypper install -y git gcc gcc-c++ make tar wget patch curl which ruby conntrack-tools libatomic1 docker-20.10.6_ce-6.49.3
+  ```
+
+* Ubuntu (18.04)
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y git make gcc-7 g++-7 docker.io tar wget patch ruby curl conntrack cabal-install
+  update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
+  update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
+  update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 40
+  update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
+  ```
+
+* Ubuntu (20.04, 21.04)
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y apt-utils
+  sudo apt-get install -y git make gcc-7 g++-7 docker.io tar wget patch ruby curl conntrack shellcheck
+  update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
+  update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
+  update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 40
+  update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
+  ```
+
+### Step 1.4: Build Ruby 2.5.9 (Only on RHEL 7.x and SLES 12 SP5)
+  ```bash
+    cd $SOURCE_ROOT
+    wget https://github.com/ruby/ruby/archive/refs/tags/v2_5_9.tar.gz
+    tar xvf v2_5_9.tar.gz
+    cd ruby-2_5_9
+    autoconf
+    ./configure --prefix=$PREFIX
+    make
+    sudo make install
+
+    sudo mv /usr/bin/ruby /usr/bin/ruby.old  (if /usr/bin/ruby exists)
+    sudo mv /usr/bin/gem /usr/bin/gem.old    (if /usr/bin/gem exists)
+
+    sudo update-alternatives --install /usr/bin/ruby ruby /usr/local/bin/ruby 40
+    sudo update-alternatives --install /usr/bin/gem gem /usr/local/bin/gem 40
+  ```
+### Step 1.5: Build GCC 7.3.0 (Only on RHEL 7.x)
+  ```bash
+    cd $SOURCE_ROOT
+    url=http://ftp.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-7.3.0/gcc-7.3.0.tar.gz
+    curl -sSL $url | tar xzf -
+
+    cd gcc-7.3.0
+    ./contrib/download_prerequisites
+    mkdir build-gcc; cd build-gcc
+    ../configure --enable-languages=c,c++ --disable-multilib
+    make -j$(nproc)
+    sudo make install
+
+    sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc-7 40
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/local/bin/gcc-7 40
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/local/bin/g++-7 40
+    sudo update-alternatives --install /usr/bin/c++ c++ /usr/local/bin/g++-7 40
+  ```
+### Step 1.6: Build OpenSSL and set up environment variables (Only on RHEL 7.x and SLES 12 SP5)
+  ```bash
+    cd $SOURCE_ROOT
+    wget https://www.openssl.org/source/old/1.1.1/openssl-1.1.1g.tar.gz
+    tar xvf openssl-1.1.1g.tar.gz
+    cd openssl-1.1.1g
+    ./config --prefix=${PREFIX}
+    make
+    sudo make install
+
+    sudo mkdir -p /usr/local/etc/openssl
+    cd /usr/local/etc/openssl
+    sudo wget https://curl.se/ca/cacert.pem
+
+    PATH=${PREFIX}/bin${PATH:+:${PATH}}
+    export PATH
+    PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig:${PREFIX}/lib64/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}
+    export PKG_CONFIG_PATH
+    LD_LIBRARY_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+    export LD_LIBRARY_PATH
+    LD_RUN_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_RUN_PATH:+:${LD_RUN_PATH}}
+    export LD_RUN_PATH
+    export SSL_CERT_FILE=/usr/local/etc/openssl/cacert.pem
+  ```
+### Step 1.7: Build rocksdbjni-5.18.4.jar locally
+* Install AdoptOpenJDK8 + OpenJ9 with Large heap
+  ```bash
+  cd $SOURCE_ROOT
+  wget https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08_openj9-0.24.0/OpenJDK8U-jdk_s390x_linux_openj9_linuxXL_8u282b08_openj9-0.24.0.tar.gz
+  sudo tar zxf OpenJDK8U-jdk_s390x_linux_openj9_linuxXL_8u282b08_openj9-0.24.0.tar.gz -C /opt/
+  export JAVA_HOME=/opt/jdk8u282-b08
+  export PATH=$JAVA_HOME/bin:$CURPATH
+  ```
+* Build and Create rocksdbjni-5.18.4.jar for s390x
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/facebook/rocksdb.git
+  cd rocksdb
+  git checkout v5.18.4
+  sed -i '1656s/ARCH/MACHINE/g' Makefile
+  PORTABLE=1 make shared_lib
+  make rocksdbjava
+  mkdir -p $S390X_JNI_JAR_DIR
+  # Store rocksdbjni.jar in a temporary directory
+  cp -f java/target/rocksdbjni-5.18.4-linux64.jar $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar
+  sha1sum $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar > $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar.sha1
+  sed -i "s/ .*$//g" $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar.sha1
+  ```
+### Step 1.8: Build zstd-jni-1.4.5-6.jar locally
+* Install SBT
+  ```bash
+  cd $SOURCE_ROOT
+  get -O sbt.tgz https://github.com/sbt/sbt/releases/download/v1.3.13/sbt-1.3.13.tgz
+  tar -zxvf sbt.tgz
+  export PATH=${PATH}:$SOURCE_ROOT/sbt/bin/
+  ```
+* Build SBT-JNI
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/joprice/sbt-jni.git
+  cd sbt-jni/ && git checkout v0.2.0
+  sbt compile package && sbt +publishLocal
+  ```
+* Build Zstd JNI for s390x
+  ```bash
+  cd $SOURCE_ROOT
+  git clone -b v1.4.5-6 https://github.com/luben/zstd-jni.git
+  cd zstd-jni
+  wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.0.1/patch/ZstdBuild.diff" | git apply
+  sbt compile package
+  # Store zstd-jni.jar in a temporary directory
+  cp -f target/zstd-jni-1.4.5-6.jar $S390X_JNI_JAR_DIR/zstd-jni-1.4.5-6.jar
+  sha1sum $S390X_JNI_JAR_DIR/zstd-jni-1.4.5-6.jar > $S390X_JNI_JAR_DIR/zstd-jni-1.4.5-6.jar.sha1
+  sed -i "s/ .*$//g" $S390X_JNI_JAR_DIR/zstd-jni-1.4.5-6.jar.sha1
+  
+  export PATH=$CURPATH
+  ```
+### Step 1.9: Install Maven (Only on SLES, Ubuntu and RHEL 7.x)
+  ```bash
+  cd $SOURCE_ROOT
+  wget https://archive.apache.org/dist/maven/maven-3/3.8.2/binaries/apache-maven-3.8.2-bin.tar.gz
+  tar -zxf apache-maven-3.8.2-bin.tar.gz
+  export PATH=$SOURCE_ROOT/apache-maven-3.8.2/bin:$PATH
+  ```
+### Step 1.10: Start docker service
+  ```bash
+  sudo service docker start
+  ```
+If the built Strimzi images will be pushed to an insecure private docker registry, please create or edit `/etc/docker/daemon.json` with super user permission, and add the following lines in it:
+  ```bash
+  {
+    "insecure-registries": ["__PUT_DOCKER_REGISTRY_NAME_HERE__"]
+  }
+  ```
+Please remember to replace the above string `__PUT_DOCKER_REGISTRY_NAME_HERE__` with the value of environment variable `$DOCKER_REGISTRY`. Then restart docker service with the below command:
+  ```bash
+  sudo service docker restart
+  ```
+Since the building process will pull images from Docker Hub, you should increase pull rate limits by loginning to docker.io with the below command:
+  ```bash
+  docker login --username=$DOCKERHUB_USER --password=$DOCKERHUB_PASS
+  ```
+If the docker registry where the built Strimzi images would be pushed to also requires authentication, you could run the below command to login to it:
+  ```bash
+  docker login --username=$DOCKER_ORG --password=$REGISTRY_PASS $DOCKER_REGISTRY
+  ```
+Next, install `buildx` for docker (Only on Ubuntu and SLES):
+  ```bash
+  cd $SOURCE_ROOT
+  wget https://github.com/docker/buildx/releases/download/v0.6.1/buildx-v0.6.1.linux-s390x
+  mkdir -p ~/.docker/cli-plugins
+  mv buildx-v0.6.1.linux-s390x ~/.docker/cli-plugins/docker-buildx
+  chmod a+x ~/.docker/cli-plugins/docker-buildx
+  ```        
+### Step 1.11: Build Shellcheck (Only on RHEL 8.x, Ubuntu 18.04 and SLES (12 SP5, 15 SP2))
+* Install GCC 10.2 (Only on RHEL 8.2)
+  ```bash
+  sudo yum install -y gcc-toolset-10
+  source /opt/rh/gcc-toolset-10/enable
+  ```
+* Build cabal-install (Only on RHEL 8.x and SLES 15 SP2)
+  ```bash
+  cd $SOURCE_ROOT
+  wget https://downloads.haskell.org/~cabal/cabal-install-2.0.0.1/cabal-install-2.0.0.1.tar.gz
+  tar -xvf cabal-install-2.0.0.1.tar.gz
+  cd cabal-install-2.0.0.1
+  ./bootstrap.sh
+  ```
+* Build Shellcheck
+  ```bash
+  export PATH=$HOME/.cabal/bin:$PATH
+  cabal --version
+  cabal update
+
+  git clone https://github.com/koalaman/shellcheck.git
+  cd shellcheck/
+  git checkout v0.7.2
+  cabal install
+  cabal test 
+  shellcheck --version
+  ```
+### Step 1.12: Run Shellcheck in docker container (Only on RHEL 7.x and SLES 15 SP3)
+  ```bash
+  cd $SOURCE_ROOT
+  mkdir shellcheck_docker
+  cd shellcheck_docker
+  wget --no-check-certificate $PATCH_URL/shellcheck.Dockerfile
+  docker build -t local/shellcheck-ubuntu:latest -f ./shellcheck.Dockerfile .
+
+  echo "docker run --rm -v \$(pwd):/opt/project local/shellcheck-ubuntu:latest /usr/bin/shellcheck \"\$@\"" > shellcheck.sh
+  chmod +x shellcheck.sh
+  sudo mv shellcheck.sh /usr/bin/
+  sudo ln -s /usr/bin/shellcheck.sh /usr/bin/shellcheck
+  shellcheck --version
+  ```
+
+### Step 1.13: Install Java 11
+* RHEL (7.8, 7.9, 8.2, 8.4)
+  * With OpenJDK:
+    ```
+    sudo yum install -y java-11-openjdk java-11-openjdk-devel
+    ```
+  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+	  * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).	
+
+* SLES (12 SP5, 15 SP2, 15 SP3)
+  * With OpenJDK:
+    ```
+    sudo zypper install -y java-11-openjdk java-11-openjdk-devel
+    ```
+   * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+	   * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).
+
+* Ubuntu (18.04, 20.04, 21.04)
+  * With OpenJDK
+    ```
+    sudo apt-get install -y openjdk-11-jdk
+    ```
+	
+  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
+    * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).  
+
+_**Note:** At the time of creation of these build instructions, Strimzi was verified with `OpenJDK 11 (build 11.0.12+7-LTS)` and `AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot) (build 11.0.12+7)` on all above distributions._
+
+* Set the environment variables for Java 11
+  ```bash
+  export JAVA_HOME=/<Path to JDK 11>/
+  export PATH=$JAVA_HOME/bin:$PATH
+  ```
+### Step 1.14: Install Helm
+  ```bash
+  cd $SOURCE_ROOT
+  curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3
+  chmod 700 get_helm.sh
+  ./get_helm.sh
+  ```
+### Step 1.15: Install Yq
+  ```bash
+  cd $SOURCE_ROOT
+  curl -fsSL -o yq_linux_s390x.tar.gz https://github.com/mikefarah/yq/releases/download/v4.11.1/yq_linux_s390x.tar.gz
+  tar xf yq_linux_s390x.tar.gz
+  chmod +x yq_linux_s390x
+  sudo mv yq_linux_s390x /usr/local/bin/yq
+  ```
+### Step 1.16: Install asciidoctor and asciidoctor-pdf
+  ```bash
+  cd $SOURCE_ROOT
+  sudo gem install asciidoctor
+  sudo gem install asciidoctor-pdf
+  ```
+### Step 1.17: Install minikube with docker driver
+* Install minikube and kubectl binaries
+  ```bash
+  cd $SOURCE_ROOT
+  export KUBERNETES_VERSION=`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`
+  curl -LO https://github.com/kubernetes/minikube/releases/download/v1.22.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
+  curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
+  ```
+* Build kicbase:latest image locally
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/kubernetes/minikube.git
+  cd minikube
+  git checkout v1.22.0
+  docker build -t local/kicbase:latest -f ./deploy/kicbase/Dockerfile .
+  ```
+* Set up the environment for minikube service 
+  ```bash
+  sudo setenforce 0  (Only on RHEL)
+  ```
+### Step 1.18: Build kaniko-executor docker image locally
+  ```bash
+  cd $SOURCE_ROOT
+  wget --no-check-certificate $PATCH_URL/kaniko.diff
+  git clone https://github.com/GoogleContainerTools/kaniko.git
+  cd kaniko/
+  git checkout v1.6.0
+  patch -p1 < $SOURCE_ROOT/kaniko.diff
+  docker buildx build --platform linux/s390x --load --build-arg GOARCH=s390x -t local/kaniko-project/executor:v1.6.0 -f ./deploy/Dockerfile .
+  ```
+### Step 1.19: Build Strimzi-kafka-operator binaries and docker images
+* Download the source and patches
+  ```bash
+  cd $SOURCE_ROOT
+  wget --no-check-certificate $PATCH_URL/operator.diff
+  wget --no-check-certificate $PATCH_URL/incompatible_types.diff   (Only when using AdoptOpenJDK 11 with Eclipse OpenJ9)
+  git clone https://github.com/strimzi/strimzi-kafka-operator.git
+  cd strimzi-kafka-operator/
+  git checkout 0.25.0
+  ```
+* Apply patches
+  ```bash
+  patch -p1 < $SOURCE_ROOT/operator.diff
+  patch -p1 < $SOURCE_ROOT/incompatible_types.diff   (Only when using AdoptOpenJDK 11 with Eclipse OpenJ9)
+  ```
+* Set up environment vairables for building docker images
+  ```bash
+  export DOCKER_TAG=0.25.0
+  export DOCKER_BUILDX=buildx
+  export DOCKER_BUILD_ARGS="--platform linux/s390x --load"
+  ```
+* Build the binaries and docker images, push images to your repository
+  ```bash
+  make clean
+  #Skip the tests run during the build
+  make MVN_ARGS='-DskipTests -DskipITs' all
+  ```
+  Once this completes, you should have the following new repositories under your username (organization name) on that registry:
+  <ol>
+  <li>$DOCKER_REGISTRY/$DOCKER_ORG/jmxtrans</li>
+  <li>$DOCKER_REGISTRY/$DOCKER_ORG/kafka</li>
+  <li>$DOCKER_REGISTRY/$DOCKER_ORG/kaniko-executor</li>
+  <li>$DOCKER_REGISTRY/$DOCKER_ORG/operator</li>
+  <li>$DOCKER_REGISTRY/$DOCKER_ORG/test-client</li>
+  </ol>  
+  
+  If you do not want to push images to your repository after building them locally, you can use the below command instead:
+
+  ```bash
+  make MVN_ARGS='-DskipTests -DskipITs' docker_build
+  ```
+* If you choose to push the built images to your registry in the above step, you could update the following deployment configuration files as well, so that the newly built images will be pulled from your repositories rather than the official Strimzi repositories when being deployed in a Kubernetes (Minikube) cluster:
+  ```bash
+  sed -Ei -e "s#(image|value): quay.io/strimzi/([a-z0-9-]+):latest#\1: $DOCKER_REGISTRY/$DOCKER_ORG/\2:latest#" \
+        -e "s#(image|value): quay.io/strimzi/([a-zA-Z0-9-]+:[0-9.]+)#\1: $DOCKER_REGISTRY/$DOCKER_ORG/\2#" \
+        -e "s#([0-9.]+)=quay.io/strimzi/([a-zA-Z0-9-]+:[a-zA-Z0-9.-]+-kafka-[0-9.]+)#\1=$DOCKER_REGISTRY/$DOCKER_ORG/\2#" \
+        packaging/install/cluster-operator/060-Deployment-strimzi-cluster-operator.yaml
+  ```
+
+### Step 1.20: Build Strimzi-kafka-bridge binary and docker image
+  ```bash
+  cd $SOURCE_ROOT
+  wget --no-check-certificate $PATCH_URL/bridge.diff
+  export DOCKER_TAG=0.20.2
+  git clone https://github.com/strimzi/strimzi-kafka-bridge.git
+  cd strimzi-kafka-bridge/
+  git checkout 0.20.2
+  patch -p1 < $SOURCE_ROOT/bridge.diff
+  make all  #When you want to push the image to your registry
+  make java_package docker_build  #When you only want to build the image
+  ```
+
+## Step 2: Run the test cases (optional)
+
+### Step 2.1: Set up environment variables
+  ```bash
+  export TEST_CLUSTER=minikube
+  export DOCKER_TAG=0.25.0
+  ```
+
+### Step 2.2: Replace JNI Jar files with their s390x peers
+  ```bash
+  cp -f $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar topic-operator/target/lib/org.rocksdb.rocksdbjni-5.18.4.jar
+  cp -f $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar $HOME/.m2/repository/org/rocksdb/rocksdbjni/5.18.4/rocksdbjni-5.18.4.jar
+  cp -f $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar.sha1 $HOME/.m2/repository/org/rocksdb/rocksdbjni/5.18.4/rocksdbjni-5.18.4.jar.sha1
+  cp -f $S390X_JNI_JAR_DIR/zstd-jni-1.4.5-6.jar $HOME/.m2/repository/com/github/luben/zstd-jni/1.4.5-6/zstd-jni-1.4.5-6.jar
+  cp -f $S390X_JNI_JAR_DIR/zstd-jni-1.4.5-6.jar.sha1 $HOME/.m2/repository/com/github/luben/zstd-jni/1.4.5-6/zstd-jni-1.4.5-6.jar.sha1
+  ```
+
+### Step 2.3: Start minikube service
+```bash
+minikube start --driver docker --base-image=local/kicbase:latest --memory=4096
+```
+_**Note:** 2GB default memory isn't always enough, so you need to use `--memory=4096` argument to provide a larger memory space to `minikube start` command._
+_**Note:** You will have to provide `--insecure-registry __PUT_DOCKER_REGISTRY_NAME_HERE__` option to `minikube start` command if you are using an insecure private docker registry. Please remember to replace the above string `__PUT_DOCKER_REGISTRY_NAME_HERE__` with the value of environment variable `$DOCKER_REGISTRY`._ 
+### Step 2.4: Run the test suite
+  
+  Use the following commands to run the test suite:
+  ```bash
+  cd $SOURCE_ROOT/strimzi-kafka-operator
+  mvn test
+  ```
+_**Note:**_The built Strimzi images should be pushed to your specified docker registry before running the test suite.__
+_**Note:**_The following test failures are observed both on Intel and s390x.__
+* The following is a list of test modules which would fail intermittently but will pass after rerun:
+
+  * `api` (Test cases such as `ApiEvolutionCrdIT.kafkaApiEvolution` in this module would fail intermittently)
+  * `api-conversion` (Test cases such as `CrdUpgradeCommandIT.testCrdUpgradeWithConvertedResources` in this module would fail intermittently)
+  * `topic-operator` (Test cases such as `TopicOperatorMockTest.testCreatedWithDifferentTopicNameInKube`, `TopicOperatorMockTest.testCreatedWithoutTopicNameInKube` and `TopicOperatorMockTest.testReconciliationPaused` in this module would fail intermittently)
+  * `cluster-operator` (Test cases such as `KafkaConnectApiTest.test(VertxTestContext)`, `KafkaAssemblyOperatorMockTest.testReconcileResumePartialRoll` and `KafkaAssemblyOperatorMockTest.testReconcileReplacesAllDeletedSecrets` in this module would fail intermittently)
+
+Increase the **memory space** and the **number of CPU cores** allocated to `minikube` service to higher values (for example providing `--cpus=4 --memory=8192` arguments to `minikube start` command ) would be helpful to reduce the intermittent failure of these modules.
+
+## Step 3: Deploy the Kafka Cluster Operator on Kubernetes or Minikube (Optional)
+* Please ensure the built Strimzi images have been pushed to your specified docker registry before performing this step.
+* The original installation files assume you're installing into the namespace `myproject`. If you wish to use a different one, you'll need to replace it in the installation files using the below command. 
+  ```bash
+  sed -Ei "s/myproject/<desired_namespace>/g" packaging/install/cluster-operator/*RoleBinding*.yaml
+  ```
+* If you want to deploy the Operator in minikube and minikube has not been started yet, please follow the instructions in Step 2.3 to start it with appropriate arguments.
+* Then create the namespace and deploy the Cluster Operator by running the following commands (replace `myproject` with your desired namespace if necessary):
+  ```bash
+  kubectl create ns myproject
+  kubectl -n myproject create -f packaging/install/cluster-operator
+  ```
+  After that, you could use the below command to view the pods in this namespace:
+  ```bash
+  kubectl get pods --namespace=myproject
+  ```
+  The outputs should look similar to this:
+  ```bash
+  NAME                                        READY   STATUS    RESTARTS   AGE
+  strimzi-cluster-operator-5ddc7469fc-4ljff   1/1     Running   0          101s
+  ```
+  You could also use the below command to further look into this newly created cluster operator pod.
+  ```bash
+  kubectl describe pods strimzi-cluster-operator-5ddc7469fc-4ljff --namespace=myproject
+  ```
+* Finally, you can deploy the cluster custom resource with:
+  ```bash
+  kubectl -n myproject create -f packaging/examples/kafka/kafka-ephemeral.yaml 
+  ```
+  This will then give you a small ephemeral Apache Kafka Cluster with three nodes each for Apache Zookeeper and Apache Kafka. You now need to wait while Kubernetes (Minikube) starts the required pods, services and so on.
+  After a while, you could use the below command to view the pods in this namespace:
+  ```bash
+  kubectl get pods --namespace=myproject
+  ```
+  The outputs should look similar to this:
+  ```bash
+  NAME                                          READY   STATUS    RESTARTS   AGE
+  my-cluster-entity-operator-7b6c8bf49b-vp957   3/3     Running   0          43s
+  my-cluster-kafka-0                            1/1     Running   0          67s
+  my-cluster-kafka-1                            1/1     Running   0          67s
+  my-cluster-kafka-2                            1/1     Running   0          67s
+  my-cluster-zookeeper-0                        1/1     Running   0          101s
+  my-cluster-zookeeper-1                        1/1     Running   0          101s
+  my-cluster-zookeeper-2                        1/1     Running   0          101s
+  strimzi-cluster-operator-5ddc7469fc-4ljff     1/1     Running   0          6m26s
+  ```
+  You could also use the below command to further look into each pod.
+  ```bash
+  kubectl describe pods __NAME_OF_A_SPECIFIC_POD__ --namespace=myproject
+  ```
+
+## Step 4: Evaluate the functionality of Strimzi Kafka Operator (Optional)
+
+Refer to [Documentation](https://strimzi.io/docs/operators/latest/quickstart.html) for instructions to evaluate the functionality of Strimzi and access the Kafka cluster to send and receive messages.
+
+## Reference
+
+* <https://strimzi.io/>
+* <https://github.com/strimzi/strimzi-kafka-operator>
+* <https://github.com/strimzi/strimzi-kafka-operator/blob/main/development-docs/DEV_GUIDE.md>
+* <https://github.com/strimzi/strimzi-kafka-operator/blob/main/development-docs/TESTING.md>
+* <https://strimzi.io/docs/operators/latest/quickstart.html>
