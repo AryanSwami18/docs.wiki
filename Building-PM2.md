@@ -9,12 +9,12 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** PM2(v5.1.1) was verified at the time of creation of these instructions_
+_**Note:** PM2(v5.1.2) was verified at the time of creation of these instructions_
 
 ## Step 1: Install PM2
 ### 1.1) Install dependencies
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4)
 ```bash
   sudo yum install -y wget tar xz
 ```
@@ -81,4 +81,4 @@ _**Note:** The application server will be started and serving at `http://127.0.0
 ```
 
 ### References
-<http://pm2.keymetrics.io/>
+- <http://pm2.keymetrics.io/>
