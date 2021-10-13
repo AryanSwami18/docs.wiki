@@ -4,9 +4,9 @@
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES (15 SP2, 15 SP3) has `1.1.33`
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.41 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.43 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*    RHEL (7.8, 7.9, 8.2, 8.4)
 *    SLES (12 SP5, 15 SP2, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.04)
 
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.41/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.43/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang
     ```
 
-* RHEL (8.2, 8.3, 8.4)
+* RHEL (8.2, 8.4)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang
     ```
@@ -65,38 +65,27 @@ export SOURCE_ROOT=/<source_root>/
 
 ##### 2.1) Install Java
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-  * With AdoptOpenJDK 11
-    * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
+* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9). 
+    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+		
+* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+	* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-  * With OpenJDK 11
-
+* With OpenJDK 11
+  * RHEL (7.8, 7.9, 8.2, 8.4)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-
-* SLES (12 SP5, 15 SP2, 15 SP3)
-  * With AdoptOpenJDK 11
-    * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
-
-  * With OpenJDK 11
-
+  * SLES (12 SP5, 15 SP2, 15 SP3)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-
-* Ubuntu (18.04, 20.04, 21.04)
-  * With AdoptOpenJDK 11
-    * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
-
-  * With OpenJDK 11
-
+  * Ubuntu (18.04, 20.04, 21.04)
     ```bash
-    sudo apt-get update
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ AdoptOpenJDK 11 version `jdk-11.0.12+7` was used while verifying these instructions.
+_**Note:**_ Version `jdk-11.0.12+7` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
 
 ##### 2.2) Set JAVA_HOME
 
@@ -159,7 +148,7 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.41.Final
+ git checkout netty-tcnative-parent-2.0.43.Final
 ```
 
 ### Step 4: Build netty-tcnative
