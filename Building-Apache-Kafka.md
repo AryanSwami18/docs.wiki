@@ -225,6 +225,7 @@ _Building rocksdbjni requires java 8. It can be installed from [here](https://ad
 ### Step 7: Verification
 
 Follow official quickstart guide given [here](https://kafka.apache.org/quickstart#quickstart_startserver) to verify the installation.
+Follow instructions given [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Kafka-Exporter) for using Kafka Exporter with Kafka 2.8.0
 
 ## References:
 - http://kafka.apache.org/
