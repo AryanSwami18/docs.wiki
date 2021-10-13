@@ -1,3 +1,3 @@
 * [[Building Strimzi Kafka Bridge]]
-* [[Building Strimzi Kafka OAuth]]
+* [Download Strimzi Kafka OAuth](https://github.com/strimzi/strimzi-kafka-operator/releases)
 * [[Building Strimzi Kafka Operator]]
