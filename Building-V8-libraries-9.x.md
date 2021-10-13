@@ -1,6 +1,6 @@
 # Building V8
 
-The instructions provided below specify the steps to build [V8 JavaScript](https://developers.google.com/v8/intro) engine version 9.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [V8 JavaScript](https://developers.google.com/v8/intro) engine version 9.4 on Linux on IBM Z for following distributions:
 
 * Ubuntu (18.04, 20.04)
 
@@ -19,7 +19,7 @@ If you want to build V8 using manual steps, go to Step 2.
 Use the following commands to build V8 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/V8JavaScript). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/V8JavaScript/9.2/build_v8.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/V8JavaScript/9.4/build_v8.sh
 # Build V8
 bash build_v8.sh   [Provide -t option for executing build with tests]
 ```
@@ -55,20 +55,22 @@ export SOURCE_ROOT=/<source_root>/
     export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
     gclient
     ```
-    _**Note: You may encounter the following error when running a `gclient` command:
+
+    _Note: You may encounter the following error when running a `gclient` command:_
     ```
+    failed to resolve infra/3pp/tools/git/linux-s390x@version:2@2.33.0.chromium.6 (line 27): no such package: infra/3pp/tools/git/linux-s390x
     failed to resolve infra/3pp/tools/cpython/linux-s390x@version:2@2.7.18.chromium.39 (line 21): no such package: infra/3pp/tools/cpython/linux-s390x
     failed to resolve infra/3pp/tools/cpython3/linux-s390x@version:2@3.8.10.chromium.20 (line 24): no such package: infra/3pp/tools/cpython3/linux-s390x
     $SOURCE_ROOT/depot_tools/bootstrap_python3: line 32: bootstrap-2@3.8.10.chromium.20_bin/python3/bin/python3: No such file or directory
     ```
-    This error is caused by CIPD not supporting s390x architecture. It is only related to `depot_tools` and will not affect V8 functionality, so it could be safely ignored.**_
+    _This error is caused by CIPD not supporting s390x architecture. It is only related to `depot_tools` and will not affect V8 functionality, so it could be safely ignored._
 
   * Install gn
     ```bash
     cd $SOURCE_ROOT
     git clone https://gn.googlesource.com/gn
     cd gn
-    git checkout eea3906
+    git checkout de86ec4
     python build/gen.py
     ninja -C out
     out/gn_unittests
@@ -80,10 +82,9 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 fetch v8
 cd v8/
-git checkout 9.2.230.22
+git checkout 9.4.146.16
 gclient sync
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/V8JavaScript/9.2/patch/install-build-deps.diff | patch build/install-build-deps.sh
-curl -sSL https://github.com/v8/v8/commit/0d0a8b3ff979af5a87ec69689933b7565adb1e20.diff | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/V8JavaScript/9.4/patch/install-build-deps.diff | patch build/install-build-deps.sh
 ```
 
 ### Step 4: Build V8
@@ -98,7 +99,7 @@ ninja -C $SOURCE_ROOT/v8/out/s390x.release
   * Verify V8 embedding
     ```bash
     >> cd $SOURCE_ROOT/v8
-    >> curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/V8JavaScript/9.2/patch/mb_config.diff | patch infra/mb/mb_config.pyl
+    >> curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/V8JavaScript/9.4/patch/mb_config.diff | patch infra/mb/mb_config.pyl
     >> tools/dev/v8gen.py s390x.release.sample
     >> ninja -C out.gn/s390x.release.sample v8_monolith
     >> g++ -I. -Iinclude samples/hello-world.cc -o hello_world -lv8_monolith -Lout.gn/s390x.release.sample/obj/ -pthread -std=c++14
@@ -119,6 +120,7 @@ ninja -C $SOURCE_ROOT/v8/out/s390x.release
 cd $SOURCE_ROOT/v8
 tools/run-tests.py --time --progress=dots --outdir=out/s390x.release
 ```
+_**Note**: The test case `wasm-spec-tests/skip-stack-guard-page` is expected to fail on s390x at this moment while there is an ongoing effort from V8 development team to fully support liftoff on s390x, and the failure could be safely ignored_
 
 ### Step 6: Start Shell
 ```bash
