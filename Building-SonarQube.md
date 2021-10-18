@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/display/SONAR/Documentation) 9.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04)
 
@@ -34,50 +34,48 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-*	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*	RHEL (7.8, 7.9, 8.2, 8.4)
 
-    With OpenJDK:
-	```
-	sudo yum install -y git wget unzip java-11-openjdk-devel which
-	```
+	* With OpenJDK
+		```
+		sudo yum install -y git wget unzip java-11-openjdk-devel which net-tools
+		```
 
-    With AdoptOpenJDK 11 with OpenJ9:
-	```
-	sudo yum install -y wget git unzip tar which
-	```
-	*  Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
+     * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9) 
+		```
+		sudo yum install -y wget git unzip tar which net-tools
+		```
+       *  Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
  *	SLES (12 SP5, 15 SP2, 15 SP3)
 
-    With OpenJDK:
-	```
-    sudo zypper install -y git wget unzip java-11-openjdk-devel which gzip tar curl xz
-	```
-
-    With AdoptOpenJDK 11 with OpenJ9:
-	```
-    sudo zypper install -y git wget unzip tar which gzip tar curl xz
-	```
-    *  Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
+	* With OpenJDK
+		```
+    		sudo zypper install -y git wget unzip java-11-openjdk-devel which gzip tar curl xz net-tools
+		```
+    * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9) 
+		```
+    		sudo zypper install -y git wget unzip tar which gzip tar curl xz net-tools
+		```
+       *  Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 *	Ubuntu (18.04, 20.04, 21.04)
-
-    With OpenJDK:
-	```
-    sudo apt-get update
-    sudo apt-get install -y wget git openjdk-11-jdk unzip tar curl
-	```
-
-    With AdoptOpenJDK 11 with OpenJ9:
-	```
-    sudo apt-get update
-    sudo apt-get install -y wget git unzip tar curl
-	```
-    *  Download and install AdoptOpenJDK 11 (With OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
+	
+	* With OpenJDK
+		```
+    		sudo apt-get update
+    		sudo apt-get install -y wget git openjdk-11-jdk unzip tar curl net-tools
+		```
+	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9) 
+		```
+    		sudo apt-get update
+    		sudo apt-get install -y wget git unzip tar curl net-tools
+		```
+       *  Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
-* _At the time of creating these build instructions, SonarQube was verified with: AdoptOpenJDK 11.0.11+9 OpenJ9 (build openj9-11.0.11+9)._
+* _At the time of creating these build instructions, SonarQube was verified with: IBM Semeru Runtime Open Edition 11.0.12.0 (build 11.0.12+7)._
 
 ### Step 2: Download and extract SonarQube 9.0.0.45539 and sonar-scanner-cli 4.6.2.2472
 ```bash
@@ -113,7 +111,7 @@ git clone https://github.com/SonarSource/sonar-scanning-examples.git
 
 Scanner for java using gradle only needs sonarqube, The default username and password for sonarqube is admin and admin:
 ```
-cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner-gradle
+cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner-gradle/gradle-basic
 ./gradlew -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonarqube
 ```
 
@@ -130,6 +128,6 @@ _**Note:**_
 * _`nodejs` is required to run scanner for JavaScript, Download latest stable Node.js from [here](https://nodejs.org/dist/latest-v10.x/). make sure that GCC  > 4.9.4 is installed to use Node.js_
 
 ## References:
-* https://docs.sonarqube.org/display/SONAR/Documentation
-* https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/                                       
-* https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-gradle/
+- https://docs.sonarqube.org/display/SONAR/Documentation
+- https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/                                       
+- https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-gradle/
