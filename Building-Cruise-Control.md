@@ -102,7 +102,7 @@ cd $SOURCE_ROOT/cruise-control
 
 ### Step 6: Verification
 
-Follow official quickstart guide given [here](https://github.com/linkedin/cruise-control#quick-start) to verify the installation. The Cruise Control server requires connection to one or more Apache Kafka servers, instructions for building Apache Kafka 2.8.0 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Kafka/b2cd583a0bde6eb3f1555d42e080805529801e79)
+Follow official quickstart guide given [here](https://github.com/linkedin/cruise-control#quick-start) to verify the installation. The Cruise Control server requires connection to one or more Apache Kafka servers, instructions for building Apache Kafka 2.8.0 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Kafka/22c065973ab007118562c43ccd4dfd803720acdd)
 
 _**Notes:**_
 * _The default capacity configuration file (`config/capacityJBOD.json`) assumes that at least two Kafka brokers should be present, so you might need to modify the Kafka server configuration accordingly. Please check the [wiki page](https://github.com/linkedin/cruise-control/wiki/Configurations) for more configuration options._
