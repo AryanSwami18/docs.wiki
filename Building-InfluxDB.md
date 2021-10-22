@@ -8,8 +8,8 @@ Below version of [InfluxDB](https://www.influxdata.com/products/influxdb/) is av
 *   SLES (15 SP2, 15 SP3) has `1.7.8`
 
 
-The instructions provided below specify the steps to build InfluxDB version 2.0.7 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+The instructions provided below specify the steps to build InfluxDB version 2.0.9 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.2, 8.4)
 *   SLES (12 SP5, 15 SP2, 15 SP3)
 *   Ubuntu (18.04, 20.04, 21.04)
 
@@ -26,7 +26,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build script. Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.7/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.9/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -49,10 +49,9 @@ export SOURCE_ROOT=/<source_root>/
     clang --version
     ```
 
-*   RHEL (8.2, 8.3, 8.4)
+*   RHEL (8.2, 8.4)
     ```bash
-    sudo yum install -y clang git gcc gcc-c++ wget protobuf tar curl patch pkg-config make nodejs python38
-
+    sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python38
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
@@ -76,7 +75,7 @@ export SOURCE_ROOT=/<source_root>/
     
 *   SLES 15 SP3
     ```bash
-    sudo zypper install -y git gcc gcc-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs10 make clang7 go1.16
+    sudo zypper install -y git gcc gcc-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs10 make clang7 
     ```
 
 *   Ubuntu 18.04
@@ -116,6 +115,15 @@ export SOURCE_ROOT=/<source_root>/
     sudo make install
     clang -v
     ```
+    
+*   Install Protobuf (SLES 12 SP5 and RHEL 7.x only)
+    ```bash
+    cd $SOURCE_ROOT
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Protobuf/3.14.0/build_protobuf.sh
+    bash build_protobuf.sh -y
+    protoc --version
+    ```
+
 
 *   Install NodeJS (RHEL 7.x and Ubuntu 18.04 only)
     ```bash
@@ -148,8 +156,14 @@ export SOURCE_ROOT=/<source_root>/
     rustup default 1.53.0
     ```
 
-*   Install Go 1.16.5 (RHEL, SLES(12 SP5, 15 SP2), Ubuntu)<br/>
-Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+*   Install Go 1.17.1
+    Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
+    ```bash
+	#set GOPATH as 
+	export GOPATH=$HOME/go
+	export PATH=$PATH:$GOPATH/bin
+    ```
+
 
 #### Step 3: Build and Install InfluxDB
 
@@ -177,8 +191,8 @@ Instructions for building Go can be found [here](https://github.com/linux-on-ibm
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.0.7
-    wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.7/patch/influxdb.diff
+    git checkout v2.0.9
+    wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.0.9/patch/influxdb.diff
     git apply influxdb.diff
     export NODE_OPTIONS=--max_old_space_size=4096
     make
@@ -192,23 +206,14 @@ Instructions for building Go can be found [here](https://github.com/linux-on-ibm
     ```
     Output should be similar to:
     ```bash
-    Influx CLI v2.0.7 (git: 2a45f0c037) build_date: 2021-07-16T05:47:01Z
+    Influx CLI v2.0.9 (git: d1233b7951) build_date: 2021-10-14T15:10:29Z
     ```
 
 #### Step 4: Test (optional)
 ```bash
+cd $SOURCE_ROOT/influxdb
 go test ./...
 ```
-_**Note:**_
-
-  _1. The following tests are known to fail due to fused multiply-add enabled on s390x.  They can be ignored as this does not affect any functionality._
-```
-github.com/influxdata/influxdb/v2/influxql/query
-github.com/influxdata/influxdb/v2/query/stdlib/testing
-```
-  _2. In case of unexpected test failures, try running the test individually._
-  
-
 
 #### References:
 - https://github.com/influxdata/influxdb/blob/master/CONTRIBUTING.md#build-and-test
