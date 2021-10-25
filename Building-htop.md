@@ -57,7 +57,7 @@ If the build completes successfully, go to STEP 7. In case of error, check logs 
 * Ubuntu (18.04)
     
   ```sh
-   sudo apt-get install gcc make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev 
+   sudo apt-get install gcc make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev autoconf
   ```
 
 * Ubuntu (20.04, 21.04)
