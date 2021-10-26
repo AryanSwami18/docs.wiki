@@ -3,9 +3,9 @@
 Below version of [CFSSL](https://cfssl.org/) is available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu 18.04, 20.04 and 21.04 have `1.2.0`
 
-The instructions provided below specify the steps to build CFSSL version 1.6.0 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-*   SLES (12 SP5, 15 SP2)
+The instructions provided below specify the steps to build CFSSL version 1.6.1 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.2, 8.4)
+*   SLES (12 SP5, 15 SP2, 15 SP3)
 *   Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_  
@@ -21,7 +21,7 @@ If you want to build CFSSL using manual steps, go to Step 2.
 Use the following commands to build CFSSL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CFSSL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CFSSL/1.6.0/build_cfssl.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CFSSL/1.6.1/build_cfssl.sh
 # Build CFSSL
 bash build_cfssl.sh   [Provide -t option for executing build with tests]
 ```
@@ -33,12 +33,12 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*   RHEL (7.8, 7.9, 8.2, 8.4)
     ```
     sudo yum install -y git gcc make wget curl tar
     ```
 
-*   SLES (12 SP5, 15 SP2)
+*   SLES (12 SP5, 15 SP2, 15 SP3)
     ```
     sudo zypper install -y git gcc make wget curl tar gzip
     ```
@@ -71,7 +71,7 @@ export SOURCE_ROOT=/<source_root>/
     go get -u github.com/cloudflare/cfssl/cmd/cfssl
     go get -u github.com/cloudflare/cfssl/cmd/cfssljson
     cd $GOPATH/src/github.com/cloudflare/cfssl
-    git checkout v1.6.0
+    git checkout v1.6.1
     ```
     The tools will be installed in `$GOPATH/bin`.
 
@@ -90,7 +90,7 @@ export SOURCE_ROOT=/<source_root>/
     ./test.sh
     ```
 _Note:_
-* There is a test failure `github.com/cloudflare/cfssl/signer/remote` which can be ignored as it appears on x86 also.
+* There is a test failure `github.com/cloudflare/cfssl/bundler` which can be ignored as it appears on x86 also.
 
 #### References:
-[https://github.com/cloudflare/cfssl](https://github.com/cloudflare/cfssl)
+- [https://github.com/cloudflare/cfssl](https://github.com/cloudflare/cfssl)
