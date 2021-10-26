@@ -9,7 +9,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    Ubuntu 20.04 has `2.4.41`
 *    Ubuntu 21.04 has `2.4.46`
 
-The instructions provided below specify the steps to build Apache HTTP Server version 2.4.49 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Apache HTTP Server version 2.4.51 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.2, 8.4)
 *	SLES (12 SP5, 15 SP2, 15 SP3)
 *	Ubuntu (18.04, 20.04, 21.04)
@@ -25,7 +25,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.49/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.51/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone git://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.49
+git checkout 2.4.51
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone git://github.com/apache/apr.git
