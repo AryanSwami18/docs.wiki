@@ -6,7 +6,7 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm(v2.2.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm(v2.3.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 ```
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
       sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
       ```
 
-* RHEL (8.2, 8.3, 8.4)
+* RHEL (8.2, 8.4)
   ```bash
   sudo yum install -y snappy snappy-devel bzip2 bzip2-devel java-1.8.0-openjdk-devel curl gcc-c++ make which zlib-devel procps tar wget python3 diffutils xz
   sudo ln /usr/bin/python3 /usr/bin/python
@@ -59,7 +59,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -sf /usr/bin/gcc /usr/bin/cc
   ```
 
-* SLES (15 SP2)
+* SLES (15 SP2, 15 SP3)
   ```bash
   sudo zypper install -y unzip snappy-devel libzip5 bzip2 curl gcc-c++ make which zlib-devel tar wget python gzip
   ```
@@ -163,6 +163,5 @@ export PATH=$JAVA_HOME/bin:$PATH
 		_The UI can be accessed by navigating your web browser to http://<ip_address>:{ui port}._
 	
 ## References:
-* http://storm.apache.org/releases/current/index.html
-* https://github.com/apache/storm/blob/v2.2.0/DEVELOPER.md
-   
+- http://storm.apache.org/releases/current/index.html
+- https://github.com/apache/storm/blob/v2.3.0/DEVELOPER.md
