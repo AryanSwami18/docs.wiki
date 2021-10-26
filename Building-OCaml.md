@@ -3,15 +3,15 @@
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `4.05.0`
-*    RHEL (8.2, 8.3, 8.4) has `4.07.0`
+*    RHEL (8.2, 8.4) has `4.07.0`
 *    SLES 12 SP5 has `4.03.0` 
 *    SLES (15 SP2, 15 SP3) has `4.05.0`
 *    Ubuntu 18.04 has `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
 *    Ubuntu 21.04 has `4.11.1`
 
-The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.13.0 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.13.1 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.2, 8.4)
 *    SLES (12 SP5, 15 SP2, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.04)
 
@@ -29,7 +29,7 @@ _**General Notes:**_
   ```shell
   sudo yum install -y gcc make git awk sed diff
   ```
-* RHEL (8.2, 8.3, 8.4)
+* RHEL (8.2, 8.4)
   ```shell
   sudo yum install -y gcc make git gawk sed diffutils
   ```
@@ -49,7 +49,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone git://github.com/ocaml/ocaml.git
   cd ocaml
-  git checkout 4.13.0
+  git checkout 4.13.1
   ```
 
 ## Build and Install
@@ -79,10 +79,10 @@ _**General Notes:**_
   ```
   The output should be:
   ```shell
-  The OCaml toplevel, version 4.13.0
+  The OCaml toplevel, version 4.13.1
   ```
   
-# References
+# References  
  - http://ocaml.org
  - http://caml.inria.fr/ocaml/release.en.html
  - https://ocaml.org/releases/4.13/notes/INSTALL.adoc
