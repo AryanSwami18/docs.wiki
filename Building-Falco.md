@@ -54,7 +54,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     ```bash
     export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
     sudo zypper -n install gcc7 gcc7-c++ git-core cmake ncurses-devel libopenssl-devel \
-        libcurl-devel protobuf-devel patch which automake autoconf libtool libelf-devel \
+        libcurl-devel protobuf-devel=2.6.1-7.3.16 patch which automake autoconf libtool libelf-devel \
         "kernel-default-devel=${KERNEL_VERSION}"
         
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
