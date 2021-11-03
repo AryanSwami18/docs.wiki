@@ -9,7 +9,7 @@ Below versions of htop are available in respective distributions at the time of 
 *    Ubuntu 20.04 has `2.2.0`
 *    Ubuntu 21.04 has `3.0.5`
 
-The instructions provided below specify the steps to build htop v3.1.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build htop v3.1.1 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.2, 8.4)
 *    SLES (12 SP5, 15 SP2, 15 SP3)
 *    Ubuntu (18.04, 20.04, 20.04)
@@ -27,7 +27,7 @@ If you want to build htop using manual steps, go to STEP 2.
 Use the following commands to build htop using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Htop). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Htop/3.1.0/build_htop.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Htop/3.1.1/build_htop.sh
 
 # Build htop
 bash build_htop.sh
@@ -39,31 +39,31 @@ If the build completes successfully, go to STEP 7. In case of error, check logs 
 * RHEL (7.8, 7.9)
     
   ```sh
-   sudo yum install ncurses ncurses-devel gcc make wget tar xz autoconf libtool 
+   sudo yum install -y ncurses ncurses-devel gcc git make wget tar xz autoconf libtool 
   ```
   
 * RHEL (8.2, 8.4)
     
   ```sh
-   sudo yum install ncurses ncurses-devel gcc make wget tar automake
+   sudo yum install -y ncurses ncurses-devel gcc git make wget tar automake
   ```
 
 * SLES (12 SP5, 15 SP2, 15 SP3)
     
   ```sh
-   sudo zypper install ncurses ncurses-devel gcc make wget tar awk autoconf libtool xz
+   sudo zypper install -y ncurses ncurses-devel gcc git make wget tar awk autoconf libtool xz
   ```
 
 * Ubuntu (18.04)
     
   ```sh
-   sudo apt-get install gcc make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev autoconf
+   sudo apt-get install -y gcc git make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev autoconf
   ```
 
 * Ubuntu (20.04, 21.04)
     
   ```sh
-   sudo apt-get install gcc make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev automake
+   sudo apt-get -y install gcc git make wget tar libncursesw5 libcunit1-ncurses libncursesw5-dev automake
   ```
   
 ### 3. Install automake 1.16.5 (For RHEL 7.x, SLES, Ubuntu 18.04)
@@ -78,14 +78,14 @@ If the build completes successfully, go to STEP 7. In case of error, check logs 
     export PATH=/usr/local/bin:$PATH
 ```
 
-### 4. Download and unpack the htop 3.1.0 source code
+### 4. Download and unpack the htop 3.1.1 source code
 ```
     cd /<source_root>/
     git clone https://github.com/htop-dev/htop.git
     cd htop
-    git checkout 3.1.0
+    git checkout 3.1.1
 ```
-### 5. Configure and build htop-3.1.0
+### 5. Configure and build htop-3.1.1
 ```
     ./autogen.sh
     ./configure
