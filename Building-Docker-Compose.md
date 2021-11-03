@@ -1,3 +1,5 @@
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 # Building Docker Compose
 Below versions of [Docker Compose](https://docs.docker.com/compose/) are available in respective distributions at the time of creation of these build instructions:
 
@@ -61,5 +63,5 @@ _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL 7.x or S
 ```
 
 ## References:
-  https://github.com/docker/compose
- <br />https://docs.docker.com/compose/
+* https://github.com/docker/compose
+* https://docs.docker.com/compose/
