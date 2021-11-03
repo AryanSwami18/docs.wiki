@@ -97,11 +97,12 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
 ### Step 3: Download the source code and build the jar files
    ```
     cd $SOURCE_ROOT
-    wget -O scala-2.13.3.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/2.8.0/patch/scala-2.13.3.patch
+    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/2.8.0/patch"
     git clone https://github.com/apache/kafka.git
     cd kafka
     git checkout 2.8.0
-    git apply $SOURCE_ROOT/scala-2.13.3.patch
+    curl -sSL $PATCH_URL/scala-2.13.3.patch | git apply
+    curl -sSL $PATCH_URL/IBMSemeru.patch | git apply               (Only for IBM Semeru Runtime Java)
     ./gradlew jar
    ```
       	
@@ -185,8 +186,9 @@ _Building rocksdbjni requires java 8. It can be installed from [here](https://ad
   cd rocksdb
   git checkout v5.18.4
   sed -i '1656s/ARCH/MACHINE/g' Makefile
+  export DEBUG_LEVEL=0
   PORTABLE=1 make shared_lib
-  make rocksdbjava
+  make -j8 rocksdbjava
   ```
  * Replace Rocksdbjni jar
  
@@ -194,6 +196,8 @@ _Building rocksdbjni requires java 8. It can be installed from [here](https://ad
    cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $HOME/.gradle/caches/modules-2/files-2.1/org.rocksdb/rocksdbjni/5.18.4/def7af83920ad2c39eb452f6ef9603777d899ea0/rocksdbjni-5.18.4.jar
    cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka/streams/examples/build/dependant-libs-2.13.3/rocksdbjni-5.18.4.jar
    cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka/streams/build/dependant-libs-2.13.3/rocksdbjni-5.18.4.jar
+   cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka/streams/streams-scala/build/dependant-libs-2.13.3/rocksdbjni-5.18.4.jar
+   cp $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4-linux64.jar $SOURCE_ROOT/kafka/streams/test-utils/build/dependant-libs-2.13.3/rocksdbjni-5.18.4.jar
    ```
 
 ### Step 5: Set environment variables
