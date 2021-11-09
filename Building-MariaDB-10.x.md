@@ -3,7 +3,7 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.2, 8.3, 8.4) has `10.3.28`
+*    RHEL (8.2, 8.4) has `10.3.28`
 *    SLES (12 SP5) has `10.2.40`
 *    SLES (15 SP2) has `10.4.21`
 *    SLES (15 SP3) has `10.5.12`
@@ -12,7 +12,7 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 *    Ubuntu (21.04) has `10.5.12`
 
 The instructions provided below specify the steps to build MariaDB v10.6.4 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04)
 
@@ -58,7 +58,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     ```
 _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cmake throws error while updating submodules_    
 
-*   RHEL (8.2, 8.3, 8.4)
+*   RHEL (8.2, 8.4)
     ```bash
     sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname libarchive
     ```
@@ -88,6 +88,8 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
 **3.2** Build and install
    ```bash
 	git submodule update --init --recursive
+	#Fix PCRE download link in cmake/pcre.cmake file
+	sed -i 's#http://ftp.pcre.org/pub/pcre/pcre2-10.37.zip#https://github.com/PhilipHazel/pcre2/releases/download/pcre2-10.37/pcre2-10.37.zip#g' cmake/pcre.cmake
 	mkdir $SOURCE_ROOT/build_mariadb
 	cd $SOURCE_ROOT/build_mariadb
 	cmake $SOURCE_ROOT/server
@@ -194,15 +196,13 @@ wsrep_node_address=<node1>
 wsrep_node_incoming_address=<node2>
 wsrep_sst_method=rsync
  ```
- Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.6.4/support-files/wsrep.cnf.sh) for more configuration details. </br>
- MariaDB is now ready for clustering. Refer to following tutorials and documentation for more information on setting up and configuring a Galera cluster:
-
-
-* [MariaDB documentation ](https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/)
+ Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.6.4/support-files/wsrep.cnf.sh) for more configuration details. 
+ MariaDB is now ready for clustering. Refer to following tutorials and documentation for more information on setting up and configuring a Galera cluster
+- [MariaDB documentation ](https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/)
 
 
 ## References
-* [https://mariadb.org/get-involved/getting-started-for-developers/get-code-build-test/](https://mariadb.org/get-involved/getting-started-for-developers/get-code-build-test/)
-* [https://mariadb.com/kb/en/library/generic-build-instructions/](https://mariadb.com/kb/en/library/generic-build-instructions/)
-* [https://mariadb.com](https://mariadb.com)
-* [https://galeracluster.com](https://galeracluster.com)
+-  [https://mariadb.org/get-involved/getting-started-for-developers/get-code-build-test/](https://mariadb.org/get-involved/getting-started-for-developers/get-code-build-test/)
+-  [https://mariadb.com/kb/en/library/generic-build-instructions/](https://mariadb.com/kb/en/library/generic-build-instructions/) 
+-  [https://mariadb.com](https://mariadb.com)
+-  [https://galeracluster.com](https://galeracluster.com)
