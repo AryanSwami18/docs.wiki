@@ -3,14 +3,15 @@
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
 *   Ubuntu (18.04, 20.04, 21.04) has `2.11.12-4`
-*   RHEL (8.2, 8.3, 8.4) has `2.10.6`
+*   Ubuntu 21.10 has `2.11.12-5`
+*   RHEL (8.2, 8.4) has `2.10.6`
 *   SLES (15 SP2, 15 SP3) has `2.10.7`
 
-The instructions provided below specify the steps to build Scala version 3.0.1 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build Scala version 3.1.0 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*   RHEL (7.8, 7.9, 8.2, 8.4)
 *   SLES (12 SP5, 15 SP2, 15 SP3) 
-*   Ubuntu (18.04, 20.04, 21.04) 
+*   Ubuntu (18.04, 20.04, 21.04, 21.10) 
 
 _**General Notes:**_ 	
 
@@ -25,7 +26,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4) 
+*   RHEL (7.8, 7.9, 8.2, 8.4) 
 
 
     *   With OpenJDK
@@ -33,13 +34,23 @@ export SOURCE_ROOT=/<source_root>/
         ```shell  
         sudo yum install -y java-11-openjdk java-11-openjdk-devel wget
         ```  
-              
-    *   With AdoptOpenJDK
+        
+    * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    
+       ```shell  
+       sudo yum install -y tar wget
+       ```    
+       * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads). 
+       
+       
+    *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 
         ```shell  
         sudo yum install -y tar wget
         ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+        *   Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        
+    
         
 *   SLES (12 SP5, 15 SP2, 15 SP3) 
 
@@ -49,14 +60,24 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y java-11-openjdk java-11-openjdk-devel wget
         ```
 
-    *   With AdoptOpenJDK
+    *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
         ```shell
         sudo zypper install -y tar wget gzip
         ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
- 
-*   Ubuntu (18.04, 20.04, 21.04)
+        *   Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+     
+     
+     *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+
+         ```shell
+         sudo zypper install -y tar wget gzip
+         ```
+         *   Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+         
+        
+        
+*   Ubuntu (18.04, 20.04, 21.04, 21.10)
  
     *   With OpenJDK
 
@@ -64,18 +85,24 @@ export SOURCE_ROOT=/<source_root>/
         sudo apt-get update
         sudo apt-get install -y wget openjdk-11-jdk openjdk-11-jdk-headless
         ```  
-    *   With AdoptOpenJDK
+    *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
     
-        ```
+        ```shell 
         sudo apt-get update
         sudo apt-get install -y wget tar gzip
         ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or with OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+        *   Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        
+    *  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+      
+       ```shell 
+       sudo apt-get update
+       sudo apt-get install -y wget tar gzip
+       ```
+       *   Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+       
 
-_**Note:** At the time of creation of these build instructions, Scala 3.0.0 was verified with `OpenJDK 11 (build 11.0.11+9-LTS) on RHEL`, 
-`OpenJDK 11 (build 11.0.11+9-Ubuntu) on Ubuntu`, `OpenJDK 11 (build 11.0.11+9-suse-3.56.1) on SLES 15 SP2 & SLES 15 SP3`, 
-`OpenJDK 11 (build 11.0.11+9-suse-3.15.1) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.11+9)` 
-and `AdoptOpenJDK 11 with OpenJ9 (build openj9-0.26.0)`._
+_**Note:** At the time of creation of these build instructions, Scala 3.1.0 was verified with `OpenJDK 11 (build 11.0.13+8-LTS) `,  `Eclipse Adoptium Temurin Runtime-11.0.13+8 (build 11.0.13+8)` and `IBM Semeru Runtime Open Edition 11.0.13.0 (build 11.0.13+8)`._
 
 #### 1.2) Set Environment Variables
       
@@ -88,9 +115,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/lampepfl/dotty/releases/download/3.0.1/scala3-3.0.1.tar.gz
-tar -xvf scala3-3.0.1.tar.gz
-export PATH=$SOURCE_ROOT/scala3-3.0.1/bin:$PATH
+wget https://github.com/lampepfl/dotty/releases/download/3.1.0/scala3-3.1.0.tar.gz
+tar -xvf scala3-3.1.0.tar.gz
+export PATH=$SOURCE_ROOT/scala3-3.1.0/bin:$PATH
 ```  
 
 Check Scala version by using the following command
@@ -100,7 +127,7 @@ scala -version
 scalac -version
 ```
 ```
-Scala compiler version 3.0.1 -- Copyright 2002-2021, LAMP/EPFL.
+Scala compiler version 3.1.0 -- Copyright 2002-2021, LAMP/EPFL.
 ```
 
 ## Step 2: [Optional] Testing Scala Sample Program
