@@ -3,14 +3,15 @@
 Below versions of Keystone are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 18.04 has `13.0.4`
-* Ubuntu 20.04 has `17.0.0`
+* Ubuntu 20.04 has `17.0.1`
 * Ubuntu 21.04 has `19.0.0`
+* Ubuntu 21.10 has `20.0.0`
 
 The instructions provided below specify the steps to build Keystone latest version on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu 18.04
+* Ubuntu (18.04, 21.04)
 
 _**General notes:**_
 
@@ -18,8 +19,8 @@ _**General notes:**_
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
 
 _**Note**:_ 
-* _Keystone(v19.0.0) was verified at the time of creation of these instructions_
-* _For Ubuntu 20.04, v19.0.0 can be installed via Ubuntu Cloud Archive. Refer [this](https://docs.openstack.org/install-guide/environment-packages-ubuntu.html) for more details._
+* _Keystone(v20.0.0) was verified at the time of creation of these instructions_
+* _For Ubuntu 20.04, v20.0.0 can be installed via Ubuntu Cloud Archive. Refer [this](https://docs.openstack.org/install-guide/environment-packages-ubuntu.html) for more details._
 
 ## Step 1: Build using script
 
@@ -28,7 +29,7 @@ If you want to build and install Keystone using manual steps, go to step 2.
 Use the following commands to build Keystone using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Keystone). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/build_keystone.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/20.0.0/build_keystone.sh
 
 # Run bash build_keystone.sh -h to see all available options
 bash build_keystone.sh
@@ -47,13 +48,13 @@ bash build_keystone.sh
   
   * Build Python 3.9.x
 	-- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
-* RHEL (8.2, 8.3, 8.4)
+* RHEL (8.2, 8.4)
   
   ```bash
   sudo yum install -y python3-devel libffi-devel openssl-devel gcc make gcc-c++ python3-mod_wsgi.s390x httpd httpd-devel mariadb-devel  mariadb-server procps sqlite-devel.s390x
   ```
 
-* SLES (12 SP5)
+* SLES 12 SP5
 
   ```bash
   sudo zypper install -y apache2-mod_wsgi libopenssl-devel gcc make gawk apache2 apache2-devel mariadb libmariadb3 gcc-c++ libmysqld-devel
@@ -68,20 +69,28 @@ bash build_keystone.sh
    sudo zypper install -y libopenssl-devel libffi-devel gcc make python3-devel python3-pip gawk apache2  apache2-devel mariadb libmariadb-devel gcc-c++
   ```
 
-* Ubuntu 18.04
+* Ubuntu 18.04 
 
    ```bash
     sudo apt-get update
     sudo apt-get install -y python3-pip libffi-dev libssl-dev  mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2  apache2-dev
+   ```
+  
+ * Ubuntu 21.04
+
+   ```bash
+    sudo apt-get update
+    sudo apt-get install -y python3-pip libffi-dev libssl-dev  mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2  apache2-dev
+    sudo apt-get install -y mariadb-server 
    ```
 
 * Install mod_wsgi (For RHEL 7.x and SLES 12.x)
 
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.7.1.tar.gz
-  tar -xvf 4.7.1.tar.gz
-  cd mod_wsgi-4.7.1/
+  wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.9.0.tar.gz
+  tar -xvf 4.9.0.tar.gz
+  cd mod_wsgi-4.9.0/
   ./configure --with-apxs=/usr/bin/apxs2 --with-python=/usr/local/bin/python3 # For SLES
   ./configure --with-apxs=/usr/bin/apxs --with-python=/usr/local/bin/python3  # For RHEL
   make
@@ -119,14 +128,14 @@ bash build_keystone.sh
   sudo -H pip3 install --upgrade pip
   sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone mysqlclient mod_wsgi
   ```
-* Ubuntu 18.04
+* Ubuntu (18.04, 21.04)
   
   ```bash
   sudo -H pip3 install --upgrade pip
   sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient mod_wsgi 
   ```
 
-_**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
+  _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
 
 ## Step 4: Configure and start MariaDB server
 
@@ -137,26 +146,21 @@ _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails
     sudo /usr/bin/mysql_install_db --user=mysql
     ```
 
-  * Ubuntu 
+  * Ubuntu 18.04
 
     ```bash
     sudo mkdir -p /var/lib/mysql/data
     sudo chown -R mysql:mysql /var/lib/mysql/data
     sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
+    sudo mkdir -p /var/log/mysql
+    sudo mkdir -p /var/run/mysqld
+    sudo chown -R mysql:mysql /var/run/mysqld
     ```
-
-* Configure Log folder for Ubuntu
-
-  ```bash
-  sudo mkdir -p /var/log/mysql
-  sudo mkdir -p /var/run/mysqld
-  sudo chown -R mysql:mysql /var/run/mysqld
-  ```
-
-* Start MariaDB service
+  
+* Start MariaDB service 
 
   ```bash
-  sudo /usr/bin/mysqld_safe --user=mysql &
+  sudo /usr/bin/mysqld_safe --user=mysql & 
   ```
 
 ## Step 5: Create user and grant privileges on Keystone database
@@ -185,7 +189,7 @@ Follow below instruction to create Keystone database and grant required privileg
 ```bash
 sudo mkdir -p /etc/keystone/
 cd /etc/keystone/
-sudo wget -O keystone.conf https://docs.openstack.org/keystone/latest/_static/keystone.conf.sample
+sudo wget -O keystone.conf https://docs.openstack.org/keystone/xena/_static/keystone.conf.sample
 export OS_KEYSTONE_CONFIG_DIR=/etc/keystone
 ```
 
@@ -240,7 +244,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi.so
       ```
       
-   * RHEL (8.2, 8.3, 8.4)
+   * RHEL (8.2, 8.4)
      * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
@@ -280,7 +284,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       Include /etc/apache2/sysconfig.d/include.conf
       ```
       
-  * Ubuntu 18.04
+  * Ubuntu (18.04 , 21.04)
      * Add below content at end of **/etc/apache2/apache2.conf** file:
 
       ```apache
@@ -290,12 +294,12 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Add wsgi-keystone.conf
 
-  * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+  * RHEL (7.8, 7.9, 8.2, 8.4)
 
     ```bash
     sudo mkdir -p /etc/httpd/sites-available
     sudo mkdir -p /etc/httpd/sites-enabled
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/conf/rhel-wsgi-keystone.conf
+    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/20.0.0/conf/rhel-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/httpd/sites-available/
     ```
     
@@ -305,14 +309,14 @@ Follow below instructions to enable wsgi to serve Keystone requests
     ```bash
     sudo mkdir -p /etc/apache2/sites-available
     sudo mkdir -p /etc/apache2/sites-enabled
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/conf/sles-wsgi-keystone.conf
+    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/20.0.0/conf/sles-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
     ```
 
-  * Ubuntu 18.04
+  * Ubuntu (18.04, 21.04)
 
     ```bash
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/19.0.0/conf/ubuntu-wsgi-keystone.conf
+    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/20.0.0/conf/ubuntu-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
     ```
 
@@ -384,5 +388,5 @@ _**Note**_:
    ```
 
 ### References:
-* https://docs.openstack.org/keystone/wallaby/install/
-* https://docs.openstack.org/keystone/latest/
+- https://docs.openstack.org/keystone/xena/install/
+- https://docs.openstack.org/keystone/latest/
