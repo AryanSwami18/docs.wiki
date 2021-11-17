@@ -1,7 +1,7 @@
 # Building CouchDB
 
-The instructions provided below specify the steps to build CouchDB version 3.1.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+The instructions provided below specify the steps to build CouchDB version 3.2.0 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.2, 8.4)
 * Ubuntu (18.04, 20.04)
 
 ### _**General Note:**_
@@ -17,7 +17,7 @@ The instructions provided below specify the steps to build CouchDB version 3.1.1
    Use the following commands to build CouchDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CouchDB). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.1/build_couchdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.2.0/build_couchdb.sh
 
    # Build CouchDB
    bash build_couchdb.sh   [Provide -t option for executing build with tests]
@@ -36,7 +36,7 @@ export SOURCE_ROOT=/<source_root>
   sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel fop bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel
   ```
        
-* RHEL (8.2, 8.3, 8.4)
+* RHEL (8.2, 8.4)
   ```bash
   sudo yum install -y autoconf flex flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch mozjs60-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python38 python38-devel git ncurses-devel glibc-common
   ```
@@ -132,7 +132,7 @@ sudo pip3 install --upgrade wheel sphinx==3.5.4 sphinx_rtd_theme docutils==0.16 
   cd $SOURCE_ROOT
   wget http://ftp.mozilla.org/pub/mozilla.org/js/js185-1.0.0.tar.gz
   tar zxf js185-1.0.0.tar.gz
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.1/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.2.0/patch"
   curl -o jsval.h.diff $PATCH_URL/jsval.h.diff
   patch "$SOURCE_ROOT/js-1.8.5/js/src/jsval.h" jsval.h.diff
   curl -o jsvalue.h.diff $PATCH_URL/jsvalue.h.diff
@@ -161,64 +161,106 @@ sudo pip3 install --upgrade wheel sphinx==3.5.4 sphinx_rtd_theme docutils==0.16 
 cd $SOURCE_ROOT
 git clone https://github.com/apache/couchdb.git
 cd couchdb
-git checkout 3.1.1
+git checkout 3.2.0
 ```
 
-#### 1.11) build CouchDB
+#### 1.11) Build CouchDB
 
 ```bash
 cd $SOURCE_ROOT/couchdb
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.1.1/patch"
-curl -o logfile-uploader.py.diff $PATCH_URL/logfile-uploader.py.diff
-patch "$SOURCE_ROOT/couchdb/build-aux/logfile-uploader.py" logfile-uploader.py.diff
-curl -o show-test-results.py.diff $PATCH_URL/show-test-results.py.diff
-patch "$SOURCE_ROOT/couchdb/build-aux/show-test-results.py" show-test-results.py.diff
 export LD_LIBRARY_PATH=/usr/lib
 ```
 
 * Ubuntu 20.04
     ```bash
-    ./configure --dev --spidermonkey-version 68
-    make
+    ./configure  --spidermonkey-version 68
+    make release
     ```
 
-* RHEL (8.2, 8.3, 8.4)
+* RHEL (8.2, 8.4)
     ```bash
-    ./configure --dev --spidermonkey-version 60
-    make
+    ./configure  --spidermonkey-version 60
+    make release
     ```
 
 * Everything else
     ```bash
-    ./configure --dev
-    make
+    ./configure 
+    make release
     ```
+
+#### 1.12) Add user to CouchDB group 
+
+```bash
+sudo groupadd couchdb 
+sudo usermod -aG couchdb $(whoami)
+```
+
+#### 1.13) Copy couchdb folder to default location
+
+```bash
+sudo cp -r "${SOURCE_ROOT}/couchdb/rel/couchdb" /opt/
+```
+
+#### 1.14) Add Permissions
+
+```bash
+sudo chown "$(whoami)":couchdb -R /opt/couchdb
+sudo find /opt/couchdb -type d -exec chmod 0770 {} \;
+chmod 0644 /opt/couchdb/etc/*
+```
+
+
+#### 1.15) Create Admin user
+
+```bash
+sed -i 's/;admin = mysecretpassword/admin = mysecretpassword/' /opt/couchdb/etc/local.ini
+```
   
-  _**Notes:**_
-  * `--dev` is equivalent to `-c --disable-docs --disable-fauxton`
-  * If a release build is wanted instead of a dev one, remove `--dev` from configure and use `make release` instead of `make`.
 
 ## Step 2: Testing (Optional)
 #### 2.1) Run all test cases
 * Reconfigure for testing. Make sure to append the correct spidermonkey version flag as well if needed.
+
 ```bash
 cd $SOURCE_ROOT/couchdb
+```
+* Ubuntu 20.04
+
+```
+./configure -c  --prefix=/usr --with-js-lib=/usr/lib --with-js-include=/usr/include/mozjs-68  --spidermonkey-version 68 
+make check |& tee couchdb_test_results.log
+```
+* RHEL (8.2, 8.4)
+
+```
+./configure -c  --prefix=/usr --with-js-lib=/usr/lib --with-js-include=/usr/include/mozjs-60  --spidermonkey-version 60
+make check |& tee couchdb_test_results.log
+```
+* Everything else
+
+```
 ./configure -c
 make check |& tee couchdb_test_results.log
 ```
 
 #### 2.2) Start the CouchDB server
 ```bash
-$SOURCE_ROOT/couchdb/dev/run &
+/opt/couchdb/bin/couchdb &
 ```
-   _**Note:**_
-        _In case of an error `/usr/bin/env: python3: No such file or directory` on RHEL run command as `sudo env PATH=$PATH $SOURCE_ROOT/couchdb/dev/run &`_
+_**Note:**_
+        _In case of an error `/usr/bin/env: python3: No such file or directory` on RHEL run command as `sudo env PATH=$PATH /opt/couchdb/bin/couchdb &`_
 
 #### 2.3) Make sure it's up and running
-* Verify that the server is up and running by using the `curl http://127.0.0.1:15984/` command. The output should be similar to the following:
+* Verify that the server is up and running by using the `curl http://127.0.0.1:5984/` command. The output should be similar to the following:
 ```bash
-{"couchdb":"Welcome","version":"3.1.1","git_sha":"ce596c6","uuid":"c0fea5556fff03e8f1a1330904dfe7a6","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
+{"couchdb":"Welcome","version":"3.2.0","git_sha":"efb409b","uuid":"af6ddeaed4faa405eb35b95a5abb0cb6","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
 ```
+* To load Fauxton in your browser, visit:`http://127.0.0.1:5984/_utils/`
+and log in with temporary credentials user:`admin` password:`mysecretpassword`.
+
+ _**Note:**_
+        _To Connect CouchDB From A Different Machine Stop your CouchDB server and edit the /opt/couchdb/etc/local.ini file. Change the bind_address from `127.0.0.1` to `0.0.0.0`_
 
 ### References:
-[CouchDB 3.1.1 Documentation](http://docs.couchdb.org/en/3.1.1/index.html)
+- [CouchDB 3.2.0 Documentation](http://docs.couchdb.org/en/3.2.0/index.html)
