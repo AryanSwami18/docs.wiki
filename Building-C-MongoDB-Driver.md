@@ -3,14 +3,15 @@
 Below versions of C MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
 *  RHEL 7.8, 7.9 have `1.9.2`
-*  RHEL 8.2, 8.3, 8.4 have `1.19.1`
+*  RHEL 8.2, 8.3, 8.4 have `1.19.2`
 *  Ubuntu 18.04 has `1.9.2`
 *  Ubuntu 20.04 has `1.16.1`
 *  Ubuntu 21.04 has `1.17.3`
+*  Ubuntu 21.10 has `1.18.0`
 
-The instructions provided below specify the steps to build C MongoDB Driver version 1.19.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build C MongoDB Driver version 1.19.2 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9)
-*	Ubuntu (18.04, 20.04, 21.04)
+*	Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
 
@@ -41,7 +42,7 @@ _**General Notes:**_
       sudo make install
       ```
 
-  * Ubuntu (18.04, 20.04, 21.04)
+  * Ubuntu (18.04, 20.04, 21.04, 21.10)
     ```
     sudo apt-get update
     sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget
@@ -50,9 +51,9 @@ _**General Notes:**_
 #### 1.2) Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.19.1/mongo-c-driver-1.19.1.tar.gz
-tar -xzf mongo-c-driver-1.19.1.tar.gz
-cd mongo-c-driver-1.19.1
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.19.2/mongo-c-driver-1.19.2.tar.gz
+tar -xzf mongo-c-driver-1.19.2.tar.gz
+cd mongo-c-driver-1.19.2
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -127,7 +128,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.19.1");
+    BSON_APPEND_UTF8 (doc, "version", "1.19.2");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -185,7 +186,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-  { "_id" : { "$oid" : "60f6b29104cba04f1f72d7e2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.19.1" }
+  { "_id" : { "$oid" : "60f6b29104cba04f1f72d7e2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.19.2" }
 { "_id" : { "$oid" : "60f6b29104cba04f1f72d7e3" }, "line" : "0" }
 { "_id" : { "$oid" : "60f6b29104cba04f1f72d7e4" }, "line" : "1" }
 { "_id" : { "$oid" : "60f6b29104cba04f1f72d7e5" }, "line" : "2" }
