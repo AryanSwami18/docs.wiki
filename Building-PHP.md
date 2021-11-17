@@ -3,18 +3,19 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `5.4.16`
-* RHEL (8.2, 8.3, 8.4) has `7.2.24`
+* RHEL (8.2, 8.4) has `7.2.24`
 * SLES 12 SP5 has `7.0.7`
 * SLES (15 SP2, 15 SP3) has `7.4.6`
 * Ubuntu (18.04) has `7.2+60`
 * Ubuntu (20.04) has `7.4+75`
 * Ubuntu (21.04) has `7.4+76`
+* Ubuntu (21.10) has `8.0+82`
 
-The instructions provided below specify the steps to build PHP v8.0.10 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build PHP v8.0.11 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 
 _**General Notes:**_
@@ -31,7 +32,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.0.10/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.0.11/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -46,7 +47,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     export SOURCE_ROOT=/<source_root>/
 
     PACKAGE_NAME="PHP"
-    PACKAGE_VERSION="8.0.10"
+    PACKAGE_VERSION="8.0.11"
 
     PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
@@ -90,7 +91,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
     sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev git gcc-10 g++-10 curl tar make patch
     ```
 
-* Ubuntu (20.04, 21.04)
+* Ubuntu (20.04, 21.04, 21.10)
 
     ```bash
     sudo apt-get update
@@ -317,9 +318,9 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   ```
   The output should be similar to:
   ```bash
-    PHP 8.0.10 (cli) (built: Sep 21 2021 13:30:56) ( NTS )
+    PHP 8.0.11 (cli) (built: Oct 21 2021 17:04:06) ( NTS )
     Copyright (c) The PHP Group
-    Zend Engine v4.0.10, Copyright (c) Zend Technologies
+    Zend Engine v4.0.11, Copyright (c) Zend Technologies
   ```
 ### References:
 
