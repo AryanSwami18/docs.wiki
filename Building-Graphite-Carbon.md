@@ -18,7 +18,12 @@ _**General Notes:**_
 
 ### Step 1: Install dependencies
 
-*    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*    RHEL (7.8, 7.9)
+     ```
+     sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel
+     ```
+
+*    RHEL (8.1, 8.2, 8.3)
 
      ```
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel python3 python3-pip python3-devel
@@ -55,13 +60,13 @@ _**General Notes:**_
      ```
 
      
-*   Build Python 3.9.x ( Only for SLES 12 SP5) -- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
+*   Build Python 3.9.x ( Only for SLES 12 SP5 and RHEL7.x) -- Instructions for building Python 3.9.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)    
 
 ### Step 2: Install Carbon
 
 ```
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
-sudo pip3 install --upgrade pip  # Only for RHEL and Ubuntu 18.04
+sudo pip3 install --upgrade pip  # Only for RHEL, SLES and Ubuntu 18.04 
 sudo pip3 install -U setuptools
 sudo pip3 install wheel # Only for RHEL and SLES 
 sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.8
@@ -75,9 +80,8 @@ _**Note:**_
 
 ### Step 3: Configure and Start Carbon
 
-Please refer to the [documentation](https://graphite.readthedocs.io) for instructions.
+Please refer to the [documentation](https://graphite.readthedocs.io) for instructions. 
 
 ### References:
-https://github.com/graphite-project/carbon
-
-https://graphite.readthedocs.io/en/latest/
+* https://github.com/graphite-project/carbon
+* https://graphite.readthedocs.io/en/latest/
