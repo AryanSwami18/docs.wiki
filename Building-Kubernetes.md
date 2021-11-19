@@ -1,5 +1,7 @@
 # Building Kubernetes
 
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 The instructions provided below specify the steps to build Kubernetes version v1.5.7 on Linux on IBM Z for the following distributions:
 * RHEL (7.1, 7.2, 7.3)
 * SLES (12, 12 SP1, 12 SP2)
