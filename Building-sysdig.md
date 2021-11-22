@@ -97,6 +97,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     git clone https://github.com/draios/sysdig.git
     cd sysdig
     git checkout 0.27.1
+    sed -i 's/master/main/g' CMakeListsGtestInclude.cmake
     mkdir build
 ```
 
