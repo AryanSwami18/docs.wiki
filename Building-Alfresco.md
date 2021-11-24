@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 7.0.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*   RHEL (7.8, 7.9, 8.2)
 *   SLES (12 SP5, 15 SP2)
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -42,7 +42,7 @@ bash build_alfresco.sh
     ```bash
     sudo yum install -y git gcc make java-1.8.0-openjdk-devel wget ant iptables-services procps-ng xz texinfo curl patch
     ```
-  * RHEL (8.1, 8.2, 8.3)
+  * RHEL 8.2
     ```bash
     sudo yum install -y git gcc maven make java-1.8.0-openjdk-devel wget ant iptables-services procps-ng xz curl patch
     ```
@@ -50,7 +50,7 @@ bash build_alfresco.sh
     ```bash
     sudo zypper install -y git gcc make java-1_8_0-openjdk-devel wget ant iptables procps xz curl patch awk
     ```
-  * Ubuntu (18.04, 20.04, 20.10)
+  * Ubuntu (18.04, 20.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y git gcc maven make openjdk-8-jdk wget ant iptables procps xz-utils curl patch
@@ -273,5 +273,4 @@ docker-compose up
 ```
 
 ### Reference:
-
-https://www.alfresco.com/
+- https://www.alfresco.com/
