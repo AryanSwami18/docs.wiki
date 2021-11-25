@@ -1,9 +1,9 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.1.7 on Linux on IBM Z for the following distributions:
-*   Ubuntu (18.04, 20.04, 21.04)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.1.11 on Linux on IBM Z for the following distributions:
+*   Ubuntu (18.04, 20.04, 21.04, 21.10)
 *   SLES (12 SP5, 15 SP2, 15 SP3)
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*   RHEL (7.8, 7.9, 8.2, 8.4)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.1.7/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.1.11/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -31,18 +31,19 @@ _**General Notes:**_
    export SOURCE_ROOT=/<source_root>/
    ```
 
-   * Ubuntu (18.04, 20.04, 21.04)
+   * Ubuntu (18.04, 20.04, 21.04, 21.10)
    ```shell
-   sudo apt-get update && sudo apt-get -y install g++ autoconf automake cmake wget libncurses5-dev bison xz-utils patch git curl ccache
+   sudo apt-get update && sudo apt-get -y install g++ autoconf automake cmake wget libncurses5-dev bison xz-utils patch git curl ccache python
    ```
 
    * SLES (12 SP5)
    ```bash
-   sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz python gcc7-c++ zlib-devel bzip2 curl git ccache
+   sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz python gcc7-c++ zlib-devel bzip2 curl git ccache which
 
    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 100
    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 100
    sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-7 100
+   sudo ln -f -s /usr/bin/gcc /usr/bin/cc
    ```
 
    * SLES (15 SP2, 15 SP3)
@@ -58,12 +59,12 @@ _**General Notes:**_
    * RHEL (7.8, 7.9)
    ```bash
    sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-   sudo yum install -y git autoconf automake wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel gcc-c++ curl diffutils gettext-devel
+   sudo yum install -y git autoconf automake wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel gcc-c++ curl diffutils gettext-devel python
    ```
 
-   * RHEL (8.2, 8.3, 8.4)
+   * RHEL (8.2, 8.4)
    ```bash
-   sudo yum install -y gcc-c++ autoconf libarchive cmake git wget make ncurses-devel curl xz diffutils bison ccache
+   sudo yum install -y gcc-c++ autoconf libarchive cmake git wget make ncurses-devel curl xz diffutils bison ccache python2
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
@@ -96,7 +97,7 @@ _**General Notes:**_
 
 #### 1.5) Enable Software Collections: (Only for RHEL 7.x)
 
-   requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections
+   CockroachDB requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections
    here: https://www.softwarecollections.org/en/.
    
    Following command will enable GCC 7. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
@@ -151,7 +152,7 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v21.1.7
+   git checkout v21.1.11
    git submodule update --init --recursive # Fetch the submodules
    ```
 
@@ -232,13 +233,13 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v21.1.7-dirty
-Build Time:       2021/09/01 13:35:27
+Build Tag:        v21.1.11-dirty
+Build Time:       2021/11/10 14:04:14
 Distribution:     CCL
 Platform:         linux s390x (s390x-redhat-linux)
 Go Version:       go1.15.14
 C Compiler:       gcc 7.3.1 20180303 (Red Hat 7.3.1-5)
-Build Commit ID:  1fac61a6cd5bc3385e9378963622559e65667085
+Build Commit ID:  55f6c679a1b87113bea998e15f991007a13c412f
 Build Type:       development
 ```
 
