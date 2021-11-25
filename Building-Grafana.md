@@ -2,17 +2,17 @@
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL 8.2 has `7.3.6`
-* RHEL 8.3 has `7.3.6`
-* RHEL 8.4 has `7.3.6`
+* RHEL 8.2 has `7.5.9`
+* RHEL 8.3 has `7.5.9`
+* RHEL 8.4 has `7.5.9`
 * SLES 15 SP2 has `7.1.5`
 * SLES 15 SP3 has `7.3.1`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 8.1.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 8.2.3 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 ## _**General Note:**_
 
@@ -28,7 +28,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/8.1.4/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/8.2.3/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
   ```bash
   sudo apt-get update
@@ -92,8 +92,9 @@ export SOURCE_ROOT=/<source_root>/
 export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/grafana
 cd $GOPATH/src/github.com/grafana
-git clone -b v8.1.4 https://github.com/grafana/grafana.git
+git clone -b v8.2.3 https://github.com/grafana/grafana.git
 cd grafana
+make gen-go
 make deps-go
 make build-go
 ```
@@ -122,6 +123,7 @@ sudo cp $GOPATH/src/github.com/grafana/grafana/bin/linux-s390x/grafana-cli /usr/
   cd $GOPATH/src/github.com/grafana/grafana
   make deps-js
   mkdir plugins-bundled/external
+  export NODE_OPTIONS="--max-old-space-size=8192"
   make build-js
   ```
 _**Notes:**_
