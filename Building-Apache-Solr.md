@@ -7,57 +7,63 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr(v8.9.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr(v8.10.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*   RHEL (7.8, 7.9, 8.2, 8.4)
+    ```shell
+	sudo yum install -y git tar wget lsof
+    ```
 
 	*   With OpenJDK 11 
 		```shell
-		sudo yum install -y git java-11-openjdk tar wget lsof
+		sudo yum install -y git java-11-openjdk
 		```
 
-	*   With AdoptOpenJDK 11
-        ```shell
-        sudo yum install -y git tar wget lsof
-        ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
+	*   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+          * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-*   SLES (12 SP5, 15 SP2)
-	
+
+	*   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+          * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+
+*   SLES (12 SP5, 15 SP2, 15 SP3)
+    ```shell
+	sudo zypper install -y git tar wget gzip gawk lsof
+    ```
+
 	*   With OpenJDK 11
-		```shell
-		sudo zypper install -y --auto-agree-with-licenses git java-11-openjdk tar wget gzip gawk lsof
-		```
+	    ```shell
+	    sudo zypper install -y --auto-agree-with-licenses java-11-openjdk
+	    ```
 	
-	*   With AdoptOpenJDK 11
-        ```shell
-        sudo zypper install -y git tar wget gzip gawk lsof
-        ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).  
+	*   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+          * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+	*   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+          * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).  
 
 *   Ubuntu (18.04, 20.04, 21.04)
+    ```shell
+	sudo apt-get update
+	sudo apt-get install -y ant git tar wget lsof
+    ``` 
 
-	*   With OpenJDK 11
-        ```shell
-        sudo apt-get update	
-        sudo apt-get install -y ant git tar wget lsof openjdk-11-jdk
-        ```
-		
-	*   With AdoptOpenJDK 11
-        ```shell
-        sudo apt-get update
-        sudo apt-get install -y ant git tar wget lsof
-        ```
-        *   Download and install AdoptOpenJDK 11 (with HotSpot or OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
+   *   With OpenJDK 11
+       ```shell
+	   sudo apt-get install -y openjdk-11-jdk
+       ```
 
- _**Note:** At the time of creation of these build instructions, Apache Solr 8.9.0 was verified with `OpenJDK 11 (build 11.0.11+9-LTS) on RHEL`, 
-`OpenJDK 11 (build 11.0.11+9-Ubuntu-0ubuntu2) on Ubuntu`, `OpenJDK 11 (build 11.0.10+9-suse-3.53.1-s390x) on SLES 15 SP2`, 
-`OpenJDK 11 (build 11.0.9+11-suse-3.15.1-s390x) on SLES 12 SP5`, `AdoptOpenJDK 11 with HotSpot (build 11.0.11+9)` 
-and `AdoptOpenJDK 11 with OpenJ9(build 11.0.11+9 ,openj9-0.26.0)`._
+   *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+          * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+   *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+          * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).  
+
+ _**Note:** At the time of creation of these build instructions, Apache Solr 8.10.0 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.12 (build 11.0.12+7) ._
 
   
 ## Step 2 : Set Environment Variables
@@ -90,4 +96,4 @@ Access the Solr Admin Console at: `http://HOST_IP:8983/solr/`
 
 ### References:
 
-[Apache Solr Homepage](https://solr.apache.org/) - Details of Apache Solr can be found here.
+- https://solr.apache.org/
