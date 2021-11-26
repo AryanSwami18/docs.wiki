@@ -3,7 +3,7 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.2, 8.3, 8.4) has `10.3.28`
+*    RHEL (8.2, 8.4) has `10.3.28`
 *    SLES (12 SP5) has `10.2.40`
 *    SLES (15 SP2) has `10.4.21`
 *    SLES (15 SP3) has `10.5.12`
@@ -13,7 +13,7 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 *    Ubuntu (21.10) has `10.5.12`
 
 The instructions provided below specify the steps to build MariaDB v10.6.5 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04, 21.10)
 
@@ -59,7 +59,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     ```
 _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cmake throws error while updating submodules_    
 
-*   RHEL (8.2,8.3, 8.4)
+*   RHEL (8.2, 8.4)
     ```bash
     sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname libarchive
     ```
