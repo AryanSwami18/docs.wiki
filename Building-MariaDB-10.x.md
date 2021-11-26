@@ -3,18 +3,19 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.2, 8.4) has `10.3.28`
+*    RHEL (8.2, 8.3, 8.4) has `10.3.28`
 *    SLES (12 SP5) has `10.2.40`
 *    SLES (15 SP2) has `10.4.21`
 *    SLES (15 SP3) has `10.5.12`
 *    Ubuntu (18.04) has `10.1.48`
 *    Ubuntu (20.04) has `10.3.31`
 *    Ubuntu (21.04) has `10.5.12`
+*    Ubuntu (21.10) has `10.5.12`
 
-The instructions provided below specify the steps to build MariaDB v10.6.4 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.4)
+The instructions provided below specify the steps to build MariaDB v10.6.5 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +29,7 @@ _**General Notes:**_
    Use the following commands to build mariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.6.4/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.6.5/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -58,7 +59,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     ```
 _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cmake throws error while updating submodules_    
 
-*   RHEL (8.2, 8.4)
+*   RHEL (8.2,8.3, 8.4)
     ```bash
     sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname libarchive
     ```
@@ -70,7 +71,7 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
     ```bash
     sudo zypper install -y which git gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel libboost_program_options-devel check-devel gawk pam-devel patch hostname
     ```
-*   Ubuntu (18.04, 20.04, 21.04)
+*   Ubuntu (18.04, 20.04, 21.04, 21.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev
@@ -82,7 +83,7 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.6.4
+   git checkout mariadb-10.6.5
    ```
 
 **3.2** Build and install
@@ -131,10 +132,10 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
    ```
    The output should look similar to this:
    ```bash
- bin/mysqladmin  Ver 9.1 Distrib 10.6.4-MariaDB, for Linux on s390x
+ bin/mysqladmin  Ver 9.1 Distrib 10.6.5-MariaDB, for Linux on s390x
  Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
  
- Server version          10.6.4-MariaDB
+ Server version          10.6.5-MariaDB
  Protocol version        10
  Connection              Localhost via UNIX socket
  UNIX socket             /tmp/mysql.sock
