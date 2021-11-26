@@ -75,7 +75,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y yum-utils
   sudo yum-config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
   sudo yum-config-manager --enable docker-ce-stable
-  sudo yum install -y git make autoconf gcc gcc-c++ docker-ce tar wget patch curl conntrack ruby bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel bzip2
+  sudo yum install -y git make autoconf gcc gcc-c++ docker-ce tar wget patch curl conntrack ruby bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel bzip2 unzip
   ```
 
 * RHEL (8.2, 8.4)
@@ -90,7 +90,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * SLES (12 SP5)
 
   ```bash
-  sudo zypper install -y git gcc7 gcc7-c++ make autoconf tar wget patch curl which conntrack-tools ghc cabal-install docker-20.10.6_ce-98.66.1 bison flex libopenssl-devel readline-devel gdbm-devel gawk
+  sudo zypper install -y git gcc7 gcc7-c++ make autoconf tar wget patch curl which zip unzip ruby conntrack-tools ghc cabal-install docker-20.10.6_ce-98.66.1 bison flex libopenssl-devel readline-devel gdbm-devel gawk
   update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
   update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
   update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 40
@@ -100,13 +100,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * SLES (15 SP2)
 
   ```bash
-  sudo zypper install -y git gcc gcc-c++ make tar wget patch curl which ruby conntrack-tools ghc docker-20.10.6_ce-6.49.3
+  sudo zypper install -y git gcc gcc-c++ make tar wget patch curl which zip unzip ruby conntrack-tools ghc docker-20.10.6_ce-6.49.3
   ```
 
 * SLES (15 SP3)
 
   ```bash
-  sudo zypper install -y git gcc gcc-c++ make tar wget patch curl which ruby conntrack-tools libatomic1 docker-20.10.6_ce-6.49.3
+  sudo zypper install -y git gcc gcc-c++ make tar wget patch curl which zip unzip ruby conntrack-tools libatomic1 docker-20.10.6_ce-6.49.3
   ```
 
 * Ubuntu (18.04)
@@ -160,10 +160,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
     make -j$(nproc)
     sudo make install
 
-    sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc-7 40
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/local/bin/gcc-7 40
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/local/bin/g++-7 40
-    sudo update-alternatives --install /usr/bin/c++ c++ /usr/local/bin/g++-7 40
+    sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
   ```
 ### Step 1.6: Build OpenSSL and set up environment variables (Only on RHEL 7.x and SLES 12 SP5)
   ```bash
@@ -263,7 +260,7 @@ Please remember to replace the above string `__PUT_DOCKER_REGISTRY_NAME_HERE__` 
   ```bash
   sudo service docker restart
   ```
-Since the building process will pull images from Docker Hub, you should increase pull rate limits by loginning to docker.io with the below command:
+Since the building process will pull images from Docker Hub, you need to login to docker.io with the below command to increase pull rate limits:
   ```bash
   docker login --username=$DOCKERHUB_USER --password=$DOCKERHUB_PASS
   ```
@@ -299,6 +296,7 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
   cabal --version
   cabal update
 
+  cd $SOURCE_ROOT
   git clone https://github.com/koalaman/shellcheck.git
   cd shellcheck/
   git checkout v0.7.2
@@ -418,9 +416,10 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
 * Apply patches
   ```bash
   patch -p1 < $SOURCE_ROOT/operator.diff
+  sed -i 's/"$code" == "404"/"$code" == "404" || "$code" == "000"/g' docker-images/build.sh  (Only on SLES 12 SP5)
   patch -p1 < $SOURCE_ROOT/incompatible_types.diff   (Only when using AdoptOpenJDK 11 with Eclipse OpenJ9)
   ```
-* Set up environment vairables for building docker images
+* Set up environment variables for building docker images
   ```bash
   export DOCKER_TAG=0.25.0
   export DOCKER_BUILDX=buildx
@@ -433,15 +432,13 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
   make MVN_ARGS='-DskipTests -DskipITs' all
   ```
   Once this completes, you should have the following new repositories under your username (organization name) on that registry:
-  <ol>
-  <li>$DOCKER_REGISTRY/$DOCKER_ORG/jmxtrans</li>
-  <li>$DOCKER_REGISTRY/$DOCKER_ORG/kafka</li>
-  <li>$DOCKER_REGISTRY/$DOCKER_ORG/kaniko-executor</li>
-  <li>$DOCKER_REGISTRY/$DOCKER_ORG/operator</li>
-  <li>$DOCKER_REGISTRY/$DOCKER_ORG/test-client</li>
-  </ol>  
+  *  `$DOCKER_REGISTRY/$DOCKER_ORG/jmxtrans`
+  *  `$DOCKER_REGISTRY/$DOCKER_ORG/kafka`
+  *  `$DOCKER_REGISTRY/$DOCKER_ORG/kaniko-executor`
+  *  `$DOCKER_REGISTRY/$DOCKER_ORG/operator`
+  *  `$DOCKER_REGISTRY/$DOCKER_ORG/test-client` 
   
-  If you do not want to push images to your repository after building them locally, you can use the below command instead:
+  <br>If you do not want to push images to your repository after building them locally, you can use the below command instead:
 
   ```bash
   make MVN_ARGS='-DskipTests -DskipITs' docker_build
@@ -467,7 +464,7 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
   make java_package docker_build  #When you only want to build the image
   ```
 
-## Step 2: Run the test cases (optional)
+## Step 2: Run unit tests and integration tests (optional)
 
 ### Step 2.1: Set up environment variables
   ```bash
@@ -488,8 +485,9 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
 ```bash
 minikube start --driver docker --base-image=local/kicbase:latest --memory=4096
 ```
-_**Note:** 2GB default memory isn't always enough, so you need to use `--memory=4096` argument to provide a larger memory space to `minikube start` command._
-_**Note:** You will have to provide `--insecure-registry __PUT_DOCKER_REGISTRY_NAME_HERE__` option to `minikube start` command if you are using an insecure private docker registry. Please remember to replace the above string `__PUT_DOCKER_REGISTRY_NAME_HERE__` with the value of environment variable `$DOCKER_REGISTRY`._ 
+_**Note:**_2GB default memory isn't always enough, so you need to use `--memory=4096` argument to provide a larger memory space to `minikube start` command.__
+
+_**Note:**_You will have to provide `--insecure-registry __PUT_DOCKER_REGISTRY_NAME_HERE__` option to `minikube start` command if you are using an insecure private docker registry. Please remember to replace the above string `__PUT_DOCKER_REGISTRY_NAME_HERE__` with the value of environment variable `$DOCKER_REGISTRY`.__ 
 ### Step 2.4: Run the test suite
   
   Use the following commands to run the test suite:
@@ -498,18 +496,205 @@ _**Note:** You will have to provide `--insecure-registry __PUT_DOCKER_REGISTRY_N
   mvn test
   ```
 _**Note:**_The built Strimzi images should be pushed to your specified docker registry before running the test suite.__
-_**Note:**_The following test failures are observed both on Intel and s390x.__
-* The following is a list of test modules which would fail intermittently but will pass after rerun:
+
+_**Note:**_The following is a list of test modules which would fail intermittently but will pass after rerun:__
 
   * `api` (Test cases such as `ApiEvolutionCrdIT.kafkaApiEvolution` in this module would fail intermittently)
   * `api-conversion` (Test cases such as `CrdUpgradeCommandIT.testCrdUpgradeWithConvertedResources` in this module would fail intermittently)
   * `topic-operator` (Test cases such as `TopicOperatorMockTest.testCreatedWithDifferentTopicNameInKube`, `TopicOperatorMockTest.testCreatedWithoutTopicNameInKube` and `TopicOperatorMockTest.testReconciliationPaused` in this module would fail intermittently)
-  * `cluster-operator` (Test cases such as `KafkaConnectApiTest.test(VertxTestContext)`, `KafkaAssemblyOperatorMockTest.testReconcileResumePartialRoll` and `KafkaAssemblyOperatorMockTest.testReconcileReplacesAllDeletedSecrets` in this module would fail intermittently)
+  * `cluster-operator` (Test cases such as `ConnectorMockTest.testConnectorRestartTaskFail`, `KafkaConnectApiTest.test(VertxTestContext)`, `KafkaAssemblyOperatorMockTest.testReconcileResumePartialRoll` and `KafkaAssemblyOperatorMockTest.testReconcileReplacesAllDeletedSecrets` in this module would fail intermittently)
 
 Increase the **memory space** and the **number of CPU cores** allocated to `minikube` service to higher values (for example providing `--cpus=4 --memory=8192` arguments to `minikube start` command ) would be helpful to reduce the intermittent failure of these modules.
 
-## Step 3: Deploy the Kafka Cluster Operator on Kubernetes or Minikube (Optional)
-* Please ensure the built Strimzi images have been pushed to your specified docker registry before performing this step.
+## Step 3: Run system tests (optional)
+* Please ensure the Strimzi images built in Step 1 have been pushed to your specified docker registry before performing this step.
+* Please follow the instructions in Step 2.2 and Step 2.3 to replace JNI Jar files and start minikube service.
+### Step 3.1: Build and push keycloak-operator image to your registry
+  ```bash
+  cd $SOURCE_ROOT
+  wget --no-check-certificate $PATCH_URL/keycloak-operator.diff
+  git clone https://github.com/keycloak/keycloak-operator.git
+  cd keycloak-operator
+  git checkout 11.0.1
+  sed -i "s/YOUR_OWN_REPO/${DOCKER_REGISTRY}/g" ${SOURCE_ROOT}/keycloak-operator.diff
+  patch -p1 < ${SOURCE_ROOT}/keycloak-operator.diff
+  docker buildx build --platform linux/s390x --push --tag ${DOCKER_REGISTRY}/keycloak/keycloak-operator:11.0.1 .
+  ```
+### Step 3.2: Prepare keycloak-operator.yaml
+  ```bash
+  cd $SOURCE_ROOT/strimzi-kafka-operator/
+  mkdir -p packaging/examples/keycloak && cd packaging/examples/keycloak
+  wget --no-check-certificate $PATCH_URL/keycloak-operator.yaml
+  mv keycloak-operator.yaml operator.yaml
+  sed -i "s/YOUR_OWN_REPO/${DOCKER_REGISTRY}/g" operator.yaml
+  ```
+### Step 3.3: Build and push keycloak related images to your registry
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/keycloak/keycloak-containers.git
+  #Build and push keycloak image
+  cd keycloak-containers
+  git checkout 11.0.1
+  cd server
+  docker buildx build --platform linux/s390x --push --tag ${DOCKER_REGISTRY}/keycloak/keycloak:11.0.1 .
+  #Build and push keycloak-init-container image
+  cd ..
+  git checkout a03d3e8c54c3ad364d4ee912fca0298bc5a7099c
+  cd keycloak-init-container
+  docker buildx build --platform linux/s390x --push --tag ${DOCKER_REGISTRY}/keycloak/keycloak-init-container:master .
+  ```
+### Step 3.4: Build and push strimzi-examples images to your registry
+  ```bash
+  cd $SOURCE_ROOT
+  export DOCKER_ORG=strimzi-examples
+  export DOCKER_TAG=latest
+  git clone https://github.com/strimzi/client-examples.git
+  cd client-examples
+  make all
+  ```
+### Step 3.5: Install Golang
+Please follow the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-go) to install Golang binaries.
+
+### Step 3.6: Build and push open-policy-agent image to your registry
+* Download wasmtime lib
+  ```bash
+  cd $SOURCE_ROOT
+  USER_LIB_PATH="/usr/lib/"   #Only on Ubuntu
+  USER_LIB_PATH="/usr/lib64/" #Only on RHEL and SLES
+  wget https://github.com/bytecodealliance/wasmtime/releases/download/v0.31.0/wasmtime-v0.31.0-s390x-linux-c-api.tar.xz
+  tar xvf wasmtime-v0.31.0-s390x-linux-c-api.tar.xz
+  sudo cp wasmtime-v0.31.0-s390x-linux-c-api/lib/libwasmtime.so $USER_LIB_PATH  #Only on SLES (12 SP5, 15 SP2) and Ubuntu 18.04
+  sudo cp wasmtime-v0.31.0-s390x-linux-c-api/lib/libwasmtime.a $USER_LIB_PATH   #Only on RHEL 8.x, SLES 15 SP3 and Ubuntu 20.04
+  # Note: libwasmtime.* files do not need to be copied to $USER_LIB_PATH On RHEL 7.x and Ubuntu 21.04.
+  ```
+* Build opa-wasm-builder toolchain image and opa_linux_s390x binary
+  ```bash
+  cd $SOURCE_ROOT
+  wget --no-check-certificate $PATCH_URL/opa.diff
+  git clone https://github.com/open-policy-agent/opa.git
+  cd opa && git checkout v0.34.0
+  patch -p1 < ${SOURCE_ROOT}/opa.diff
+  cd wasm && make builder && make all
+  cd .. && make generate
+  make ci-build-linux #Only on RHEL 8.x, SLES and Ubuntu (18.04, 20.04)
+  make build-linux    #Only on RHEL 7.x and Ubuntu 21.04
+  ```
+* Apply patch for open-policy-agent image (Only on SLES (12 SP5, 15 SP2) and Ubuntu 18.04)
+  ```bash
+  cd $SOURCE_ROOT
+  wget --no-check-certificate $PATCH_URL/opa_dockerfile.diff
+  cd opa && patch -p1 < ${SOURCE_ROOT}/opa_dockerfile.diff
+  cp $SOURCE_ROOT/wasmtime-v0.31.0-s390x-linux-c-api/lib/libwasmtime.so .
+  ```
+* Build and push open-policy-agent image
+  ```bash
+  cd $SOURCE_ROOT/opa
+  make image-s390x
+  docker tag openpolicyagent/opa:0.34.0 ${DOCKER_REGISTRY}/openpolicyagent/opa:latest
+  docker push ${DOCKER_REGISTRY}/openpolicyagent/opa:latest
+  ```
+### Step 3.7: Apply patches for system tests
+  ```bash
+  cd $SOURCE_ROOT
+  export DOCKER_ORG=your_organization_name    #username (organization name) on DOCKER_REGISTRY
+  wget --no-check-certificate $PATCH_URL/systemtests.diff
+  sed -i "s/YOUR_OWN_REPO/${DOCKER_REGISTRY}/g" systemtests.diff
+  sed -i "s/YOUR_OWN_ORG/${DOCKER_ORG}/g" systemtests.diff
+  cd strimzi-kafka-operator/
+  patch -p1 < ${SOURCE_ROOT}/systemtests.diff
+  ```
+### Step 3.8: Build previous release of Strimzi-kafka-operator
+* Download the source and patches
+  ```bash
+  cd $SOURCE_ROOT
+  export PRE_PACKAGE_VERSION=0.24.0
+  mkdir -p system_test/${PRE_PACKAGE_VERSION}
+  cd system_test/${PRE_PACKAGE_VERSION}
+  wget --no-check-certificate $PATCH_URL/operator_${PRE_PACKAGE_VERSION}.diff
+  wget --no-check-certificate $PATCH_URL/incompatible_types_${PRE_PACKAGE_VERSION}.diff  (Only when using AdoptOpenJDK 11 with Eclipse OpenJ9)
+  git clone https://github.com/strimzi/strimzi-kafka-operator.git
+  cd strimzi-kafka-operator/
+  git checkout $PRE_PACKAGE_VERSION
+  ```
+* Apply patches
+  ```bash
+  patch -p1 < ../operator_${PRE_PACKAGE_VERSION}.diff
+  sed -i 's/"$code" == "404"/"$code" == "404" || "$code" == "000"/g' docker-images/build.sh  (Only on SLES 12 SP5)
+  patch -p1 < ../incompatible_types_${PRE_PACKAGE_VERSION}.diff  (Only when using AdoptOpenJDK 11 with Eclipse OpenJ9)
+  ```
+* Set up environment variables for building docker images
+  ```bash
+  export DOCKER_TAG=$PRE_PACKAGE_VERSION
+  ```
+* Build the binaries and docker images, push images to your repository
+  ```bash
+  #Skip the tests run during the build
+  make MVN_ARGS='-DskipTests -DskipITs' all
+  ```
+### Step 3.9: Build previous release of Strimzi-kafka-bridge
+  ```bash
+  cd $SOURCE_ROOT/system_test/${PRE_PACKAGE_VERSION}
+  export PRE_BRIDGE_VERSION=0.20.1
+  wget --no-check-certificate $PATCH_URL/bridge_${PRE_BRIDGE_VERSION}.diff
+  export DOCKER_TAG=$PRE_BRIDGE_VERSION
+  git clone https://github.com/strimzi/strimzi-kafka-bridge.git
+  cd strimzi-kafka-bridge/
+  git checkout $PRE_BRIDGE_VERSION
+  patch -p1 < ../bridge_${PRE_BRIDGE_VERSION}.diff
+  make all
+  ```
+### Step 3.10: Run the test suite
+* Please follow the instructions in Step 2.1 to set up environment variables.  
+* Use the following commands to execute a group of system tests (for example `oauth` group):
+  ```bash
+  cd $SOURCE_ROOT/strimzi-kafka-operator
+  mvn verify -Dgroups=oauth
+  ```
+  _**Note:** Please refer to [Documentation](https://github.com/strimzi/strimzi-kafka-operator/blob/main/development-docs/TESTING.md) to check which group tags could be used when running system tests._
+* Use the following commands to run an individual system test:
+  ```bash
+  cd $SOURCE_ROOT/strimzi-kafka-operator
+  mvn verify -pl systemtest -Dit.test=StrimziUpgradeST#testUpgradeKafkaWithoutVersion
+  ```
+_**Note:**_The following is a list of test cases which would fail intermittently but will pass after rerun:__
+  
+  *  AlternativeReconcileTriggersST.testAddingAndRemovingJbodVolumes
+  *  DynamicConfigurationSharedST.testDynConfiguration
+  *  KafkaRollerST.testKafkaTopicRFLowerThanMinInSyncReplicas
+  *  KafkaUpgradeDowngradeST.testUpgradeWithNoMessageAndProtocolVersionsSet
+  *  StrimziUpgradeST.testUpgradeAcrossVersionsWithNoKafkaVersion
+  *  OauthTlsST.testProducerConsumerConnect
+  *  SecurityST.testCaRenewalBreakInMiddle
+  *  SecurityST.testCertificates
+  *  SecurityST.testOwnerReferenceOfCASecrets
+  *  TopicST.testCreateTopicViaAdminClient
+
+_**Note:**_The following test failures or errors are observed both on Intel and s390x.__
+
+  *  HttpBridgeCorsST.testCorsOriginAllowed
+  *  NetworkPoliciesST.testNetworkPoliciesWithPlainListener
+  *  NetworkPoliciesST.testNetworkPoliciesWithTlsListener
+  *  ConnectBuilderST.setup
+  *  KafkaST.testRegenerateCertExternalAddressChange
+  *  ListenersST.testCustomCertLoadBalancerAndTlsRollingUpdate
+  *  ListenersST.testCustomChainCertificatesForLoadBalancer
+  *  ListenersST.testCustomSoloCertificatesForLoadBalancer
+  *  ListenersST.testLoadBalancer
+  *  ListenersST.testLoadBalancerTls
+  *  MultipleListenersST.testMultipleLoadBalancers
+  *  NamespaceDeletionRecoveryST.testTopicAvailable
+  *  NamespaceDeletionRecoveryST.testTopicNotAvailable
+  *  QuotasST.testKafkaQuotasPluginIntegration
+  *  AllNamespacesST.setup
+  *  SingleNamespaceST.setup
+  *  SpecificST.testLoadBalancerIpOverride
+  *  SpecificST.testLoadBalancerSourceRanges
+  *  SpecificST.testRackAware
+  *  SpecificST.testRackAwareConnectCorrectDeployment
+  *  SpecificST.testRackAwareConnectWrongDeployment
+  *  TopicScalabilityST.testBigAmountOfTopicsCreatingViaK8s
+## Step 4: Deploy the Kafka Cluster Operator on Kubernetes or Minikube (Optional)
+* Please ensure the Strimzi images built in Step 1 have been pushed to your specified docker registry before performing this step.
 * The original installation files assume you're installing into the namespace `myproject`. If you wish to use a different one, you'll need to replace it in the installation files using the below command. 
   ```bash
   sed -Ei "s/myproject/<desired_namespace>/g" packaging/install/cluster-operator/*RoleBinding*.yaml
@@ -559,7 +744,7 @@ Increase the **memory space** and the **number of CPU cores** allocated to `mini
   kubectl describe pods __NAME_OF_A_SPECIFIC_POD__ --namespace=myproject
   ```
 
-## Step 4: Evaluate the functionality of Strimzi Kafka Operator (Optional)
+## Step 5: Evaluate the functionality of Strimzi Kafka Operator (Optional)
 
 Refer to [Documentation](https://strimzi.io/docs/operators/latest/quickstart.html) for instructions to evaluate the functionality of Strimzi and access the Kafka cluster to send and receive messages.
 
