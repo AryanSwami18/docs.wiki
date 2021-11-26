@@ -3,7 +3,7 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `9.2.24`
-* RHEL (8.2, 8.4) has `10.17`
+* RHEL (8.2, 8.4, 8.5) has `10.17`
 * SLES 12 SP5 has `12.7`
 * SLES (15 SP2, 15 SP3) has `13.3`
 * Ubuntu 18.04 has `10.19`
@@ -12,8 +12,8 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * Ubuntu 21.10 has `13.5`
 
 
-The instructions provided below specify the steps to build PostgreSQL version 14.0 on Linux on IBM Z for
-* RHEL(7.8, 7.9, 8.2, 8.4)
+The instructions provided below specify the steps to build PostgreSQL version 14.1 on Linux on IBM Z for
+* RHEL(7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04, 21.10)
 
@@ -28,7 +28,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.0/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.1/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -47,7 +47,7 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex
   ```
 
-* RHEL (8.2, 8.4)
+* RHEL (8.2, 8.4, 8.5)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
   ```
@@ -76,20 +76,20 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v14.0/postgresql-14.0.tar.gz
-  tar xf postgresql-14.0.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v14.1/postgresql-14.1.tar.gz
+  tar xf postgresql-14.1.tar.gz
   ```
 
 #### 2.4) Build and Install PostgreSQL
 
   ```
-  cd $SOURCE_ROOT/postgresql-14.0
+  cd $SOURCE_ROOT/postgresql-14.1
   ./configure
   make
   make check
   sudo make install
   ```
-  _**Note:** Before you run `make check` make sure LANG environment variable is *not* set. `unset LANG` if it is already set.
+  _**Note:** Before you run `make check` make sure LANG environment variable is *not* set. `unset LANG` if it is already set._
 
 #### 2.5) Update the PATH variable
 
