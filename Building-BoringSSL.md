@@ -2,16 +2,16 @@
 
 The instructions provided below specify the steps to build [BoringSSL](https://github.com/google/boringssl) on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3) 
+* RHEL (7.8, 7.9, 8.2) 
 * SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
   * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Building and Installing BoringSSL
+## Step 1: Build and Install BoringSSL
 
 #### 1.1) Build using script
 
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y wget tar make gcc gcc-c++ bzip2 zlib zlib-devel git devtoolset-7
     scl enable devtoolset-7 bash
     ```
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2)
     ```
     sudo yum install -y wget tar make gcc gcc-c++ bzip2 zlib zlib-devel git xz diffutils cmake
     ```
@@ -50,14 +50,14 @@ export SOURCE_ROOT=/<source_root>/
     sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
-    sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc	
+    sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     ```
 
 * SLES 15 SP2
     ```
     sudo zypper install -y wget git tar cmake zlib-devel gcc gcc-c++
-	sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-    ```   		
+    sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+    ```   
 
 * Ubuntu 18.04  
     ```
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y build-essential wget make tar git cmake gcc-7 g++-7
     ```
 
-* Ubuntu (20.04, 20.10)
+* Ubuntu (20.04, 21.10)
     ```
     sudo apt-get update
     sudo apt-get install -y wget tar make gcc g++ cmake git
@@ -90,7 +90,7 @@ export SOURCE_ROOT=/<source_root>/
     tar -xzf go1.15.7.linux-s390x.tar.gz
     export PATH=$SOURCE_ROOT/go/bin:$PATH
     export GOROOT=$SOURCE_ROOT/go
-	export GOPATH=$SOURCE_ROOT/go/bin
+    export GOPATH=$SOURCE_ROOT/go/bin
     go version
     ```
  
@@ -103,7 +103,14 @@ cd boringssl
 git checkout patch-s390x-Jan2021
 ```
 
-#### 1.4) Build BoringSSL
+#### 1.4) Add GCC patch  (Only for ubuntu 21.10)
+
+```
+curl -o gcc_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/patch/gcc_patch.diff 
+cp gcc_patch.diff /tmp/gcc_patch.diff
+```
+
+#### 1.5) Build BoringSSL
 
 ```
 cd $SOURCE_ROOT/boringssl
@@ -122,4 +129,4 @@ go run util/all_tests.go
 
 ## Reference:
 
-https://github.com/google/boringssl
+- https://github.com/google/boringssl
