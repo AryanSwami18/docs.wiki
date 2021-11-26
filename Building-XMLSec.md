@@ -3,17 +3,18 @@
 Below versions of XMLSec are available in respective distributions:
 
 *    RHEL (7.8, 7.9) has `1.2.20`
-*    RHEL (8.2, 8.3, 8.4) has `1.2.25`
+*    RHEL (8.2, 8.4) has `1.2.25`
 *    SLES (12 SP5, 15 SP2, 15 SP3) has `1.2.28`
 *    Ubuntu 18.04 has `1.2.25`
 *    Ubuntu 20.04 has `1.2.28`
 *    Ubuntu 21.04 has `1.2.31`
+*    Ubuntu 21.10 has `1.2.32`
 
-The instructions provided below specify the steps to build XMLSec 1.2.32 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build XMLSec 1.2.33 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*    RHEL (7.8, 7.9, 8.2, 8.4)
 *    SLES (12 SP5, 15 SP2, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.04)
+*    Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
 
@@ -24,48 +25,72 @@ _**General Notes:**_
 
 #### 1) Install dependencies
 
-*   RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*   RHEL (7.8, 7.9)
     ```shell
-    sudo yum install git make libtool libxslt-devel libtool-ltdl-devel
+    sudo yum install git make libtool libxslt-devel libtool-ltdl-devel diffutils devtoolset-7 
+    ```
+
+*   RHEL (8.2, 8.4)
+    ```shell
+    sudo yum install git make libtool libxslt-devel libtool-ltdl-devel diffutils 
     ```
     
-*   SLES (12 SP5, 15 SP2, 15 SP3)
+*   SLES 12 SP5
     ```shell
-    sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel
+    sudo zypper install -y git-core make libtool libxslt-devel libopenssl-devel gawk gcc7 gcc7-c++
+    sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
+    sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
+    sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
-    
-*  Ubuntu (18.04, 20.04, 21.04)
+
+*   SLES (15 SP2, 15 SP3)
+    ```shell
+    sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel gawk
+    ```
+
+*  Ubuntu (18.04, 20.04, 21.04, 21.10)
    ```shell
    sudo apt-get update
    sudo apt-get install git make libtool libxslt1-dev autoconf libssl-dev libtool-bin pkg-config
     ```
-    
-#### 2) Get the source code
+
+#### 2) Enable Software Collections: (Only for RHEL 7.x)
+
+   Xmlsec requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections
+   here: https://www.softwarecollections.org/en/.
+   
+   Following command will enable GCC 7. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
+   
+   ```
+   scl enable devtoolset-7 bash
+   ```
+ 
+#### 3) Get the source code
    ```shell
      export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
      cd /<source_root>/
      git clone git://github.com/lsh123/xmlsec.git
      cd xmlsec
-     git checkout xmlsec-1_2_32
+     git checkout xmlsec-1_2_33
    ```
    
-#### 3) Generate and then run the configuration
+#### 4) Generate and then run the configuration
    ```
      ./autogen.sh
    ```
    
-#### 4) Build and (_optionally_) test
+#### 5) Build and (_optionally_) test
    ```shell
      make
      make check
    ```
    
-#### 5) Install XMLSec and verify the installation
+#### 6) Install XMLSec and verify the installation
    ```shell
      sudo make install
      xmlsec1 --version
    ```
- 
+   
 ### References:
- - https://www.aleksey.com/xmlsec/
- - https://github.com/lsh123/xmlsec
+- https://www.aleksey.com/xmlsec/ 
+- https://github.com/lsh123/xmlsec
