@@ -7,31 +7,51 @@ _**General Notes:**_
 
 WildFly binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** WildFly(v24.0.1) was verified at the time of creation of these instructions_
+_**Note:** WildFly(v25.0.1) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Java
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-  * With AdoptOpenJDK 11
-    * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
+*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
-  * With OpenJDK 11
+    *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+        ```
+        sudo yum install -y tar wget
+        ```
+        * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+	
+    *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+        ```
+        sudo yum install -y tar wget
+        ```
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+	
+    *   With OpenJDK 11
+        ```
+        sudo yum install -y java-11-openjdk-devel
+        ```
+  
+*   Ubuntu (18.04, 20.04, 21.04, 21.10)
 
-    ```bash
-    sudo yum install -y java-11-openjdk-devel
-    ```
+    *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+        ```
+        sudo apt-get update
+        sudo apt-get install -y tar wget
+        ```
+        * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+	
+    *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+        ```
+        sudo apt-get update
+        sudo apt-get install -y tar wget
+        ```
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+		
+    * With OpenJDK 11
+        ```
+        sudo apt-get update
+        sudo apt-get install -y openjdk-11-jdk
+        ```
 
-* Ubuntu (18.04, 20.04, 21.04)
-  * With AdoptOpenJDK 11
-    * Download and install AdoptOpenJDK 11 (Hotspot or Eclipse OpenJ9) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11).
-
-  * With OpenJDK 11
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y openjdk-11-jdk
-    ```
-_**Note:**_ AdoptOpenJDK 11 version `11.0.11+9` was used while verifying these instructions.
 
 ## Step 2: Set Environment Variables
 
