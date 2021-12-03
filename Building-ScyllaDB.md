@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.4.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2)
 * Ubuntu (18.04, 20.04)
 
 Ensure that the kernel you are using is the latest available.
@@ -182,10 +182,7 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   make
   sudo make install
 ```
-  * Update symblic link for Python 3.8 (only on RHEL 8.3):
-```
-  sudo update-alternatives --set python3 "/usr/bin/python3.8"
-```
+ 
   * Install the required modules for Python 3.8:
 ```
   pip3 install --user --upgrade pip
