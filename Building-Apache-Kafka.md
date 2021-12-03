@@ -146,5 +146,8 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
 
 Follow official quickstart guide given [here](https://kafka.apache.org/quickstart#quickstart_startserver) to verify the installation.
 
+_**Note:**_
+  * _You might need to add the arguments `--partitions 1 --replication-factor 1` when running Step 3 of the quickstart guide to create new topics. It is a known issue that has been reported to the Kafka community [here](https://issues.apache.org/jira/browse/KAFKA-13347)._
+
 ## References:
 - http://kafka.apache.org/
