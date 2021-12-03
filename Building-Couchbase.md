@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build Couchbase version 6.0.4 on Linux on IBM Z for following distributions:
 
 * Ubuntu 18.04
-* RHEL (7.8, 8.1)
+* RHEL 7.8
 * SLES 12 SP5
 
 _**General Notes:**_  
@@ -27,26 +27,12 @@ export PATH=/usr/lib/go-1.10/bin:$PATH
 ```
 
 
-*	RHEL (7.8)
+*	RHEL 7.8
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
 
 sudo yum install -y diffutils autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git java-1.8.0-ibm java-1.8.0-ibm-devel libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python python-devel ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which makedepend libtirpc-devel python3 python3-devel
-```
-
-*   RHEL 8.1
-
-```bash
-export LD_LIBRARY_PATH=/usr/local/lib64/:/usr/lib64:/usr/local/lib/:/usr/lib
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOURCE_ROOT/couchbase/build/kv_engine
-export LD_RUN_PATH=/usr/lib:/usr/local/lib
-
-sudo subscription-manager repos --enable codeready-builder-for-rhel-8-s390x-rpms
-
-sudo yum install -y diffutils autoconf automake bzip2 bzip2-devel check check-devel cmake curl flex git hostname libcurl-devel libevent-devel libtool libxml2-devel libxslt-devel make ncurses-devel pkgconfig python2 ruby ruby-devel snappy-devel sqlite-devel subversion tar unixODBC wget xinetd golang patch gcc gcc-c++ which imake libtirpc-devel python3 python3-devel
-
-sudo ln -s /usr/bin/python2.7 /usr/bin/python
 ```
 
 *	SLES 12 SP5
@@ -97,15 +83,6 @@ go version
 	sudo rm /usr/bin/cc
 	```
 
-	*	For RHEL 8.1
-	```bash
-	sudo mv /usr/bin/gcc /usr/bin/gcc-8.3.1
-	sudo mv /usr/bin/g++ /usr/bin/g++-8.3.1
-	sudo mv /usr/bin/c++ /usr/bin/c++-8.3.1
-	sudo rm /usr/bin/cc
-	```
-
-
 	*	For SLES
 	```bash
 	sudo rm /usr/bin/gcc
@@ -153,17 +130,6 @@ go version
 	 make depend
 	 make && sudo make install
 	```
-
-	* RHEL 8.1
-
-	```bash
-	  sudo mv /usr/lib64/libcrypto.so /usr/lib64/backlibcrypto.soback
-	  sudo mv /usr/lib64/libssl.so /usr/lib64/backlibssl.soback
-	  sudo ln -s /usr/lib/libcrypto.so.1.0.0 /usr/lib64/libcrypto.so
-	  sudo ln -s /usr/lib/libssl.so.1.0.0 /usr/lib64/libssl.so
-	  export OPENSSL_DIR=$SOURCE_ROOT/couchbase/openssl-1.0.2h
-	```
-
 
 *	**cmake**(3.14.5)(For RHEL only)
 
@@ -229,7 +195,7 @@ go version
 	hash -r
 	```
 
-*   Install Java (Ubuntu 18.04, SLES 12 SP5 & RHEL 8.x Only)
+*   Install Java (Ubuntu 18.04 & SLES 12 SP5 Only)
 
 ```bash
 cd $SOURCE_ROOT
@@ -381,12 +347,11 @@ sudo chmod -f 755 /usr/local/lib/libv8*.so
 
 ```bash
 cd $SOURCE_ROOT
-export JAVA_HOME=/opt/ibm/java-s390x-80 (for RHEL 8.1 only)
 export OPENSSL_DIR=$SOURCE_ROOT/couchbase/openssl-1.0.2h (for RHEL only)
 curl https://storage.googleapis.com/git-repo-downloads/repo > repo
 chmod a+x repo
 ```
-*	Patch repo file (for RHEL 8.1 and SLES 12 SP5 only)
+*	Patch repo file (for SLES 12 SP5 only)
 
 ```
 cd $SOURCE_ROOT
@@ -1009,55 +974,6 @@ cat <<EOF | patch -p0
 EOF
 ```
 
-*	Patch the following files using the in-line scripts as shown (RHEL 8.x only)
-
-22. `$SOURCE_ROOT/couchbase/tlm/cmake/Modules/FindCouchbaseLibevent.cmake`
-
-```bash
-cd $SOURCE_ROOT
-cat << EOF | patch -p0 -F3
-+++ couchbase/tlm/cmake/Modules/FindCouchbaseLibevent.cmake
-@@ -44,7 +44,10 @@
-     get_filename_component(${_dirname} ${resolved} DIRECTORY)
-   endif ()
- endmacro(get_directory _dirname filename)
--
-+set(LIBEVENT_INCLUDE_DIR /usr/include)
-+set(LIBEVENT_EXTRA_LIB /usr/lib64/libevent_extra.so)
-+set(LIBEVENT_CORE_LIB /usr/lib64/libevent_core.so)
-+set(LIBEVENT_THREAD_LIB /usr/lib64/libevent_pthreads.so)
- set(_libevent_exploded ${CMAKE_BINARY_DIR}/tlm/deps/libevent.exploded)
- set(_libevent_library_dir ${CMAKE_INSTALL_PREFIX})
-
-EOF
-
-```
-
-23. `$SOURCE_ROOT/couchbase/sigar/src/CMakeLists.txt` (For RHEL)
-
-```bash
-cd $SOURCE_ROOT
-cat << EOF | patch -p0 -F3
-+++ couchbase/sigar/src/CMakeLists.txt
-@@ -11,11 +11,13 @@
-   # Fedora 28+ has removed Sun RPC interface from glibc
-   # https://fedoraproject.org/wiki/Changes/SunRPCRemoval
-   CHECK_INCLUDE_FILES(rpc/rpc.h HAVE_RPC_RPC_H)
-+  SET(HAVE_RPC_RPC_H False)
-   IF(NOT HAVE_RPC_RPC_H)
-     INCLUDE(FindPkgConfig)
-     PKG_SEARCH_MODULE(TIRPC libtirpc)
-+    SET(TIRPC_FOUND True)
-     IF(TIRPC_FOUND)
--      SET(SIGAR_LINK_FLAGS \${TIRPC_LDFLAGS})
-+      SET(SIGAR_LINK_FLAGS /usr/lib64/libtirpc.so)
-       INCLUDE_DIRECTORIES(${TIRPC_INCLUDE_DIRS})
-     ENDIF(TIRPC_FOUND)
-   ENDIF(NOT HAVE_RPC_RPC_H)
-EOF
-```
-
-
 #### 3.3)  Replace Boltdb package
 
 
@@ -1179,22 +1095,6 @@ sudo chmod -f 755  /usr/local/go/pkg/linux_s390x/goyacc
 sudo ln -sf /usr/local/go/pkg/linux_s390x/goyacc /usr/local/go/pkg/linux_s390x/yacc
 ```
 
-#### 3.8)  Install  libtirpc (RHEL 8.x only)
-
-```bash
-cd $SOURCE_ROOT
-curl -LO https://sourceforge.net/projects/libtirpc/files/libtirpc/1.1.4/libtirpc-1.1.4.tar.bz2/download
-mv download libtirpc-1.1.4.tar.bz2
-tar -xf libtirpc-1.1.4.tar.bz2
-cd libtirpc-1.1.4/
-./configure
-make
-sudo make install
-sudo cp -P /usr/lib64/libtirpc.* /usr/lib
-sudo cp $SOURCE_ROOT/libtirpc-1.1.4/tirpc/rpc/* /usr/include/rpc
-export CPATH=$SOURCE_ROOT/libtirpc-1.1.4/tirpc
-```
-
 ## Step 4 :  Build Couchbase
 
 ```bash
@@ -1313,4 +1213,4 @@ _**Note**: The following errors occur exclusive to Z. These are only problems wi
 
 
 #### References:
-http://www.couchbase.com/nosql-databases/couchbase-server
+- http://www.couchbase.com/nosql-databases/couchbase-server
