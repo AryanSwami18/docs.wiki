@@ -68,7 +68,7 @@ export SOURCE_ROOT=/<source_root>/
 * Ubuntu (20.04, 21.10)
     ```
     sudo apt-get update
-    sudo apt-get install -y wget tar make gcc g++ cmake git
+    sudo apt-get install -y wget tar make gcc g++ cmake git curl
     ```
 
 * Build Cmake 3.7.2 (Only for RHEL 7.x)
