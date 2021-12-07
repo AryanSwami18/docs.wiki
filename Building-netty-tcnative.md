@@ -60,7 +60,7 @@ export SOURCE_ROOT=/<source_root>/
 * Ubuntu (18.04, 20.04, 21.04, 21.10)
     ```shell
     sudo apt-get update
-    sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget maven
+    sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget maven curl
     ```
 
 ##### 2.1) Install Java
