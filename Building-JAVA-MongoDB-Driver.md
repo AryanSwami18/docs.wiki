@@ -2,7 +2,7 @@
 
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (18.04, 20.04, 21.04) has `3.6.3`
+* Ubuntu (18.04, 20.04, 21.04, 21.10) has `3.6.3`
 * RHEL (7.8, 7.9) has `3.6.3`
 
 _**General Notes:**_
@@ -13,11 +13,11 @@ _**General Notes:**_
 
 MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer to instructions [here](https://mongodb.github.io/mongo-java-driver/4.3/driver/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
 
-_**Note:** MongoDB Java Driver (v4.3.1) was verified at the time of creation of these instructions._
+_**Note:** MongoDB Java Driver (v4.3.4) was verified at the time of creation of these instructions._
 
 ## Step 1: Install JAVA
 
-*   RHEL (7.8, 7.9, 8.2, 8.4) , SLES (12 SP5, 15 SP2, 15 SP3) and Ubuntu (18.04, 20.04, 21.04)
+*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5) , SLES (12 SP5, 15 SP2, 15 SP3) and Ubuntu (18.04, 20.04, 21.04, 21.10)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
@@ -60,7 +60,7 @@ mongosh --host <hostname or IP address> --port 27017
 The output should be similar to:
 
 ```shell
-Current Mongosh Log ID:	6143c514bb3a652dec4d1134
+Current Mongosh Log ID:	61a4e5f5f2d1071b57593ed7
 Connecting to:		mongodb://<hostname or IP address>:27017/?directConnection=true
 Using MongoDB:		5.0.2
 Using Mongosh:		1.0.6
@@ -98,7 +98,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.3.1"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.3.4"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -134,17 +134,17 @@ java test
 Executing the test program should produce output similar to this (the Object Ids will vary, but typically will be consecutive):
 
 ```json
-[main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:3, serverValue:6}] to localhost:27017
-{"_id": {"$oid": "614352fd6475bb332023dce8"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.3.1"}}
-{"_id": {"$oid": "614352fd6475bb332023dce9"}, "line": 0}
-{"_id": {"$oid": "614352fd6475bb332023dcea"}, "line": 1}
-{"_id": {"$oid": "614352fd6475bb332023dceb"}, "line": 2}
+[main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:3, serverValue:67}] to localhost:27017
+{"_id": {"$oid": "61a4efc68b107a23be1fd67a"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.3.1"}}
+{"_id": {"$oid": "61a4efc68b107a23be1fd67b"}, "line": 0}
+{"_id": {"$oid": "61a4efc68b107a23be1fd67c"}, "line": 1}
+{"_id": {"$oid": "61a4efc68b107a23be1fd67d"}, "line": 2}
 ```
 
 **Note:** If you are getting SLF4J warning, add [SLF4J](http://www.slf4j.org/download.html) to your classpath to see missing logs.
 ```bash
 #Set classpath
-export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:<Path to slf4j-api jar>:<Path to slf4j-simple jar>:.
+export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:<Path to slf4j-api jar>:<Path to slf4j-simple jar>
 ```
 ## References:
 
