@@ -3,13 +3,13 @@
 Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 18.04 has `1.1.2`
-* Ubuntu (20.04, 21.04) has `1.1.3`
+* Ubuntu (20.04, 21.04, 21.10) has `1.1.3`
 
-The instructions provided below specify the steps to build CXX MongoDB Driver 3.6.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build CXX MongoDB Driver 3.6.6 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 21.04)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP2, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_ 
  
@@ -17,7 +17,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver 3.6.5
+### Step 1: Build and Install CXX MongoDB Driver 3.6.6
 
 #### 1.1) Install dependencies	
   ```
@@ -40,28 +40,28 @@ _**General Notes:**_
     sudo make install
     ```
     
-* RHEL (8.2, 8.3, 8.4)
+* RHEL (8.2, 8.4, 8.5)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ git make openssl-devel pkgconfig snappy tar wget diffutils cmake python3 libarchive
   ```
   
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP2, 15 SP3)
   ```shell
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ git make libopenssl-devel pkg-config snappy-devel tar wget gzip
   ```
   
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc g++ git libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget python3
   ```
-
+  
 #### 1.2) Build and Install MongoDB C Driver
   ```shell
   cd $SOURCE_ROOT
-  wget https://github.com/mongodb/mongo-c-driver/releases/download/1.17.2/mongo-c-driver-1.17.2.tar.gz
-  tar -xzvf mongo-c-driver-1.17.2.tar.gz
-  cd mongo-c-driver-1.17.2
+  wget https://github.com/mongodb/mongo-c-driver/releases/download/1.19.2/mongo-c-driver-1.19.2.tar.gz
+  tar -xzvf mongo-c-driver-1.19.2.tar.gz
+  cd mongo-c-driver-1.19.2
   mkdir cmake-build
   cd cmake-build
   cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -74,18 +74,12 @@ _**General Notes:**_
   cd $SOURCE_ROOT
   git clone https://github.com/mongodb/mongo-cxx-driver.git
   cd mongo-cxx-driver
-  git checkout r3.6.5
+  git checkout r3.6.6
   cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
-  ```
-
-  If you are using the default MNMLSTC polyfill and are installing to a directory requiring root permissions, you should install the polyfill with `sudo` before running `make` so you don’t have to run all of make with sudo:
-  ```shell
   sudo make EP_mnmlstc_core
-  ```
-
-  Once MNMLSTC is installed, or if you are using a different polyfill, build and install the driver:
-  ```shell
+  #Apply this patch to fix build error with Glibc 2.34(Only for Ubuntu 21.10)
+  sed -i "s/static constexpr std::size_t sigStackSize = 32768 >= MINSIGSTKSZ ? 32768 : MINSIGSTKSZ;/static constexpr std::size_t sigStackSize = 32768;/g" $SOURCE_ROOT/mongo-cxx-driver/src/third_party/catch/include/catch.hpp #Only to be applied for Ubuntu:21.10
   make
   sudo make install
   ```
