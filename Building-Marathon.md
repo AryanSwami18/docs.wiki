@@ -1,5 +1,8 @@
 # Building Marathon
 
+
+**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+
 The instructions provided below specify the steps to build [Marathon](https://mesosphere.github.io/marathon) version 1.8.222 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
 *	SLES (12 SP5, 15 SP2)
