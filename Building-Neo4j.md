@@ -1,5 +1,7 @@
 # Building Neo4j
 
+**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+
 _**General Notes:**_      
 * _When following the steps below, please use a standard permission user unless otherwise specified._
 
