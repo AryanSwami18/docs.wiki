@@ -1,5 +1,7 @@
 # Building TensorFlow
 
+**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+
 The instructions provided below specify the steps to build TensorFlow version 2.5.0 on Linux on IBM Z for the following distributions:
 
 * Ubuntu (18.04, 20.04, 21.04)
