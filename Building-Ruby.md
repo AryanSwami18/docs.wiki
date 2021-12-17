@@ -1,5 +1,7 @@
 # Building Ruby
 
+**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `2.0.0.648`
