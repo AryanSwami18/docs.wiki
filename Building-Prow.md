@@ -1,5 +1,7 @@
 # Building Prow
 
+**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+
 The DRAFT instructions provided below specify the steps to build [Prow](https://github.com/kubernetes/test-infra/tree/master/prow) on Linux on IBM Z for the following distribution:
 
 * Ubuntu 18.04
