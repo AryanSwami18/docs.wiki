@@ -152,17 +152,11 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
       Clone the `projectcalico/go-build` github repository.
 
   		```bash
-        rm -rf $GOPATH/src/github.com/projectcalico/go-build
-  		git clone -b v0.49 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
-        cd $GOPATH/src/github.com/projectcalico/go-build
+      rm -rf $GOPATH/src/github.com/projectcalico/go-build
+      git clone -b v0.49 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
+      cd $GOPATH/src/github.com/projectcalico/go-build
+      curl -s $PATCH_URL/Dockerfile.s390x.v0.49 | git apply -
   		```
-
-  		Download the modified `Dockerfile.s390x`.
-
-  		```bash
-  		curl -o "Dockerfile.s390x" $PATCH_URL/Dockerfile.s390x.v0.49
-  		```
-
   		Then build `calico/go-build:v0.49` image:
 
   		```bash
