@@ -1,6 +1,6 @@
 # Building Apache Camel
 
-**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+_**ATTENTION!!! This package uses Log4j. Please see details [here](https://camel.apache.org/blog/2021/12/log4j2/), for the updates on security vulnerabilities.**_
 
 #### _General Notes:_
 * _When following the steps below please use a standard permission user unless otherwise specified._
