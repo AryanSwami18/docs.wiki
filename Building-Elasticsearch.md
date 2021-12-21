@@ -1,7 +1,7 @@
 # Building Elasticsearch
 
 
-**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+_**ATTENTION!!! This package uses Log4j. Please see details [here](https://discuss.elastic.co/t/apache-log4j2-remote-code-execution-rce-vulnerability-cve-2021-44228-esa-2021-31/291476), for the updates on security vulnerabilities.**_
 
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
