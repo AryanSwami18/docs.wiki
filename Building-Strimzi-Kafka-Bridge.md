@@ -1,7 +1,6 @@
 # Building Strimzi Kafka Bridge
 
-
-**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+_**ATTENTION!!! This package uses Log4j. Please see details [here](https://strimzi.io/blog/2021/12/14/strimzi-and-log4shell/), for the updates on security vulnerabilities.**_
 
 The instructions provided below specify the steps to build or install Strimzi Kafka Bridge 0.20.2 on Linux on IBM Z for following distributions:
 
