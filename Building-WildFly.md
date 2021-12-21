@@ -1,7 +1,7 @@
 # Building WildFly
 
 
-**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+_**ATTENTION!!! This package uses Log4j. Please see details [here](https://www.wildfly.org/news/2021/12/13/Log4j-CVEs/), for the updates on security vulnerabilities.**_
 
 _**General Notes:**_
 
