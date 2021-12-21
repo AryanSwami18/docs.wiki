@@ -1,6 +1,6 @@
 # Building Apache ActiveMQ
 
-**ATTENTION: Please note that the verified version of this package is currently using an older version of log4j which has the security vulnerabilities. Please see [here](https://logging.apache.org/log4j/2.x/security.html) for more details.**
+_**ATTENTION!!! This package uses Log4j. Please see details [here](https://activemq.apache.org/news/cve-2021-44228), for the updates on security vulnerabilities.**_
 
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu 18.04 has `5.15.8`
