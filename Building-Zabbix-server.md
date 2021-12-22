@@ -5,13 +5,14 @@ Below versions of Zabbix server are available in respective distributions at the
 *   Ubuntu 18.04 has `3.0.12`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 21.04 has `5.0.8`
+*   Ubuntu 21.10 has `5.0.8`
 *   RHEL 8.x has `4.0.29`
 *   SLES 15 SP2 and 15 SP3 has `3.0.31`
 
-The instructions provided below specify the steps to build Zabbix server version 5.0.15 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+The instructions provided below specify the steps to build Zabbix server version 5.0.17 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.2, 8.4)
 *    SLES (12 SP5, 15 SP2, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.04)
+*    Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
 
@@ -26,7 +27,7 @@ If you want to build zabbix server using manual steps, go to STEP 2.
 Use the following commands to build zabbix server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.15/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.17/build_zabbixserver.sh
 
 # Build zabbix server
 bash build_zabbixserver.sh
@@ -48,7 +49,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo /usr/local/bin/cpanm Path::Tiny
    ```
 
- * RHEL (8.2, 8.3, 8.4)
+ * RHEL (8.2, 8.4)
    
     ```bash
     sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
@@ -82,7 +83,14 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo apt-get update
     sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.4-xml php7.4-gd php-bcmath php-mbstring php7.4-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
    ```
-  
+   
+* Ubuntu 21.10
+
+    ```bash
+    sudo apt-get update
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.0-xml php8.0-gd php-bcmath php-mbstring php8.0-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
+   ```
+   
  * ####  Build and install cmocka ( SLES and RHEL 7.x)
     ```bash
     cd "$SOURCE_ROOT"
@@ -276,7 +284,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 5.0.15
+    git checkout 5.0.17
     ./bootstrap.sh tests
     ```
 
@@ -284,9 +292,6 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
     ```bash
     cd $SOURCE_ROOT/zabbix
-    sed -i '94s/field_size/new_field_size/' src/zabbix_server/preprocessor/preprocessing.c
-    sed -i '94i\ \t\t\t\tzbx_uint32_t new_field_size = (zbx_uint32_t)field_size;' src/zabbix_server/preprocessor/preprocessing.c
-   
     sed -i '172s/is_uint64/is_uint32/' tests/libs/zbxhistory/zbx_history_get_values.c
     sed -i '120s/is_uint64/is_uint32/' tests/mocks/valuecache/valuecache_mock.c
     ```
@@ -374,7 +379,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo mysql -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
         ```
       
-    * RHEL, SLES, Ubuntu (18.04, 21.04)
+    * RHEL, SLES, Ubuntu (18.04, 21.04, 21.10)
        ```bash
         sudo mysql -e "create user 'zabbix'@'localhost'"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -417,6 +422,17 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/7.4/apache2/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/7.4/apache2/php.ini
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/7.4/apache2/php.ini
+        ``` 
+
+* Ubuntu (21.10)
+
+    * `/etc/php/8.0/apache2/php.ini`
+
+        ```bash
+        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/8.0/apache2/php.ini
+        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/8.0/apache2/php.ini
+        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.0/apache2/php.ini
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.0/apache2/php.ini
         ``` 
 
  * RHEL (7.x)
