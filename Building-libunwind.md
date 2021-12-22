@@ -1,10 +1,10 @@
 # Building libunwind
 
-The instructions provided below specify the steps to build libunwind v1.5.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build libunwind v1.6.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP2, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 General Notes:
 
@@ -18,55 +18,87 @@ General Notes:
 * RHEL (7.8, 7.9)
 
 ```bash
-sudo yum install automake gcc git make texinfo libtool gcc-c++
+sudo yum install automake git make texinfo libtool bzip2
 ```
 
-* RHEL (8.1, 8.2, 8.3)
+     * Build and install gcc 9.2.0
+
+     ```
+     sudo yum install -y hostname tar zip gcc-c++ unzip python3 cmake curl wget gcc vim patch binutils-devel tcl gettext
+     GCC_VERSION=9.2.0
+     wget https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.gz
+     tar -xf gcc-${GCC_VERSION}.tar.gz
+     cd gcc-${GCC_VERSION}
+     ./contrib/download_prerequisites
+     mkdir objdir
+     cd objdir
+     ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
+          --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
+          --enable-threads=posix --with-system-zlib --disable-multilib
+     make -j $(nproc)
+     sudo make install
+     sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+     sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
+     sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
+     export PATH=/opt/gcc/bin:"$PATH"
+     export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
+     export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/${GCC_VERSION}/include
+     export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/${GCC_VERSION}/include
+     sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
+     sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
+     ```
+
+* RHEL (8.2, 8.4, 8.5)
 
 ```bash
 sudo yum install automake gcc git make libtool gcc-c++
 ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES 12 SP5
+
+```bash
+sudo zypper install -y automake gcc7 git make texinfo libtool pkg-config gcc7-c++
+sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+sudo ln -s /usr/bin/gcc-7 /usr/bin/gcc
+sudo ln -s /usr/bin/g++-7 /usr/bin/g++
+sudo ln -s /usr/bin/gcc /usr/bin/cc
+```
+
+* SLES (15 SP2, 15 SP3)
 
 ```bash
 sudo zypper install automake gcc git make texinfo libtool pkg-config gcc-c++
 ```
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 ```bash
 sudo apt-get update
 sudo apt-get install automake gcc g++ git make texinfo libtool libltdl-dev pkg-config
 ```
 
-### 1.2) Download libunwind
+### 1.2) Build and install Libunwind
 
 ```bash
 cd /<source_root>/
-git clone -b v1.5.0 https://github.com/libunwind/libunwind
+git clone -b v1.6.2 https://github.com/libunwind/libunwind
 cd libunwind
+autoreconf -i
+./configure
+make
+sudo make install
 ```
 
-### 1.3) Build and test libunwind
+### 1.3) Run Unit and Performance Tests (Optional)
 
 ```bash
-cd /<source_root>/
-./autogen.sh
-./configure
+cd /<source_root>/libunwind
 make check
+cd /<source_root>/libunwind/tests
+make perf
 ```
 
 _**Note:** Some testcases may fail on the first attempt but rerunning `make check` addresses those issues._
-
-_**Note:** The test case test-ptrace passes RHEL 7.x and SLES 12.x, however it may fail on other distros depending on the linux kernel version, g++/gcc version or the glibc version. It is a known issue tracked [here](https://github.com/libunwind/libunwind/issues/111)._
-
-### 1.4) Install libunwind
-
-```bash
-cd /<source_root>/
-sudo make install
-```
 
 ## References
 
