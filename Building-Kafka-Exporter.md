@@ -15,11 +15,11 @@ The instructions provided below specify the steps to build [Kafka Exporter](http
 
 Kafka Exporter binaries are available and can be downloaded from [here](https://github.com/danielqsj/kafka_exporter/releases).
 
-_**Note:** Kafka Exporter(v1.4.1) was verified with Apache Kafka 2.8.0, at the time of creation of these instructions_
+_**Note:** Kafka Exporter(v1.4.1) was verified at the time of creation of these instructions_
 
 ## 1. Start Apache Kafka
 
-* Build Apache Kafka -- Instructions for building Apache Kafka can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Kafka)
+* Build Apache Kafka 3.0.0 -- Instructions for building Apache Kafka can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Kafka/698543449974c5a433a7802f3abdb12bfb72caa6)
 
 * Start Apache Kafka -- Follow official quickstart guide given [here](https://kafka.apache.org/quickstart#quickstart_startserver) to start Apache Kafka
 
