@@ -1,7 +1,5 @@
 # Building ANTLR v4.9.3
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 Below versions of [ANTLR (ANother Tool for Language Recognition)](https://www.antlr.org) version 4 are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 18.04 has ANTLR `4.7.2-1`
