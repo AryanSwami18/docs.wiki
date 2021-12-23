@@ -1,7 +1,5 @@
 # Building Puppet
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://puppet.com/blog/puppet-response-to-remote-code-execution-vulnerability-cve-2021-44228/), for the updates on security vulnerabilities.**_
-
 Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `3.6.2`
