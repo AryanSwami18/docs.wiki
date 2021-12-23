@@ -1,8 +1,6 @@
 
 # Building netty-tcnative
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES (15 SP2, 15 SP3) has `1.1.33`
 
