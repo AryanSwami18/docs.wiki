@@ -1,5 +1,3 @@
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 Apache Cassandra is a scalable and fault-tolerant distributed NoSQL database with support for column indexes and denormalized collections. The stable release of Cassandra has been built and tested on Linux on z Systems.
 
 ## Building Cassandra 2.0.14 with IBM Java 1.7
