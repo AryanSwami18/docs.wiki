@@ -1,7 +1,5 @@
 # Building Ruby on Rails
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 Below versions of Ruby on Rails are available in respective distributions at the time of creation of these build instructions:
 
   * Ubuntu 18.04 has `4.2.10`
