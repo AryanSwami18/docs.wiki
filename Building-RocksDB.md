@@ -34,23 +34,23 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   export PREFIX=/usr/local
-  export PATCH_URL=https://github.com/linux-on-ibm-z/scripts/tree/master/RocksDB/v6.22.1/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RocksDB/v6.22.1/patch
   ```
 
 * RHEL (7.8, 7.9)
   ```bash
   sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms || true
-  sudo yum install -y git patch snappy snappy-devel zlib zlib-devel bzip2 bzip2-devel lz4-devel devtoolset-8-gcc-c++ devtoolset-8-gcc make python3 perl curl wget libarchive diffutils which openssl openssl-devel gzip file procps
+  sudo yum install -y git patch snappy-devel zlib-devel bzip2 bzip2-devel lz4-devel devtoolset-8-gcc-c++ devtoolset-8-gcc devtoolset-8-binutils make python3 perl curl wget libarchive diffutils which openssl openssl-devel gzip file procps
   ```
 
 * RHEL (8.2, 8.4)
   ```bash
-  sudo yum install -y git patch snappy snappy-devel zlib zlib-devel bzip2 bzip2-devel lz4-devel libzstd-devel libasan gcc-c++ make python3 perl cmake curl wget libarchive diffutils which openssl openssl-devel gzip file procps
+  sudo yum install -y git patch snappy-devel zlib-devel bzip2 bzip2-devel lz4-devel libzstd-devel libasan gcc-c++ binutils make python3 perl cmake curl wget libarchive diffutils which openssl openssl-devel gzip file procps
   ```
 
 * SLES (12 SP5)
   ```bash
-  sudo zypper install -y git patch libsnappy1 snappy-devel libz1 zlib-devel bzip2 libbz2-devel liblz4-devel libzstd-devel gcc7-c++ make python3 perl curl wget diffutils which openssl openssl-devel awk gzip file procps
+  sudo zypper install -y git patch libsnappy1 snappy-devel libz1 zlib-devel bzip2 libbz2-devel liblz4-devel libzstd-devel gcc7-c++ binutils make python3 perl curl wget diffutils which openssl openssl-devel awk gzip file procps
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 100
   sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 100
   sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-7 100
@@ -59,13 +59,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 * SLES (15 SP2, 15 SP3)
   ```bash
-  sudo zypper install -y git patch libsnappy1 snappy-devel libz1 zlib-devel bzip2 libbz2-devel liblz4-devel libzstd-devel gcc-c++ make python3 perl cmake curl wget diffutils which openssl openssl-devel awk gzip file procps
+  sudo zypper install -y git patch libsnappy1 snappy-devel libz1 zlib-devel bzip2 libbz2-devel liblz4-devel libzstd-devel gcc-c++ binutils make python3 perl cmake curl wget diffutils which openssl openssl-devel awk gzip file procps
   ```
 
 * Ubuntu (18.04, 20.04, 21.04)
   ```bash
   sudo apt-get update
-  sudo apt-get install -y tzdata git patch libsnappy-dev zlib1g-dev libbz2-dev liblz4-dev libzstd-dev g++ make python3 perl cmake curl wget libarchive-dev diffutils openssl gzip file procps
+  sudo apt-get install -y tzdata git patch libsnappy-dev zlib1g-dev libbz2-dev liblz4-dev libzstd-dev g++ binutils make python3 perl cmake curl wget libarchive-dev diffutils openssl gzip file procps
   ```
 
 ### Step 1.3: Enable GCC 8 from Software Collections: (Only for RHEL 7.x)
