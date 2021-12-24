@@ -22,7 +22,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v4.8.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v5.0.1) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -31,9 +31,6 @@ _**Note:** Ansible(v4.8.0) was verified at the time of creation of these instruc
    ```shell
 	sudo yum install -y gcc libffi-devel openssl-devel
    ```
-
-   * Python 3.10.x
-   -- Instructions for building Python 3.10.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
 * RHEL (8.2, 8.4, 8.5)
 
@@ -46,33 +43,28 @@ _**Note:** Ansible(v4.8.0) was verified at the time of creation of these instruc
    sudo zypper install -y libffi48-devel openssl-devel gcc make gzip
    ```
 
-   * Python 3.10.x
-   -- Instructions for building Python 3.10.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
-
-* SLES 15 SP2
+* SLES (15 SP2, 15 SP3)
    ```shell
-   sudo zypper install -y python3-devel python3-pip gcc libffi-devel make openssl-devel
+   sudo zypper install -y gcc libffi-devel make openssl-devel wget
    ```
-   
-* SLES 15 SP3
-   ```shell
-   sudo zypper install -y python3-devel python3-pip gcc libffi-devel make openssl-devel glibc-locale
-   ```
-   
-* Ubuntu (18.04)
+ 
+* Ubuntu 18.04
    ```shell
    sudo apt-get update
    sudo apt-get install -y python3.8-dev python3.8 python3-markupsafe python3-pip gcc libffi-dev libssl-dev
    sudo ln -s /usr/bin/python3.8 /usr/bin/python
    python --version
    ```
+   
+* Install Python version `3.10.x` (RHEL 7.x, SLES)
+
+    * Instructions for building Python 3.10.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
 ## Step 2: Install Ansible
 
 ```shell
 sudo pip3 install cryptography==3.3.2
-sudo -E LANG=en_US.UTF-8 pip3 install ansible  # Only For SLES 15 SP3
-sudo pip3 install ansible                      # For RHEL, SLES (12 SP5, 15 SP2)
+sudo pip3 install ansible                      # For RHEL, SLES 
 sudo python -m pip install ansible             # For Ubuntu
 ```
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
