@@ -1,9 +1,9 @@
 # Building Falco
 
-The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.29.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.30.0 on Linux on IBM Z for following distributions:
 
-*    Ubuntu (18.04, 20.04, 21.04)
-*    RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+*    Ubuntu (18.04, 20.04, 21.04, 21.10)
+*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP2, 15 SP3)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.29.1/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.30.0/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -30,7 +30,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   export SOURCE_ROOT=/<source_root>/
   ```
 
-  * Ubuntu (18.04, 20.04, 21.04)
+  * Ubuntu (18.04, 20.04, 21.04, 21.10)
     ```bash
     sudo apt-get update
 
@@ -40,11 +40,14 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * RHEL (7.8, 7.9)
     ```bash
-    sudo yum install -y gcc gcc-c++ git make autoconf automake pkgconfig patch ncurses-devel libtool glibc-static \
-        libstdc++-static elfutils-libelf-devel kernel-devel-$(uname -r) rpm-build createrepo curl libcurl-devel
+    sudo yum install -y git make autoconf automake pkgconfig patch ncurses-devel libtool glibc-static \
+        libstdc++-static elfutils-libelf-devel devtoolset-7-gcc-c++ devtoolset-7-gcc kernel-devel-$(uname -r) rpm-build createrepo curl libcurl-devel
+
+    #Switch to GCC 7
+    source /opt/rh/devtoolset-7/enable
     ```
 
-  * RHEL (8.2, 8.3, 8.4)
+  * RHEL (8.2, 8.4, 8.5)
     ```bash
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch ncurses-devel libtool \
         elfutils-libelf-devel diffutils which kernel-devel-$(uname -r) rpm-build createrepo libarchive
@@ -92,12 +95,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     cd $SOURCE_ROOT
     git clone https://github.com/falcosecurity/falco.git
     cd falco
-    git checkout 0.29.1
+    git checkout 0.30.0
 
 #### 3.2) Download and apply the required patches
 
-    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.29.1/patch/lauxlib.h.patch
-    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.29.1/patch/falco.patch
+    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.30.0/patch/lauxlib.h.patch
+    curl -SLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.30.0/patch/falco.patch
     git apply falco.patch
     
 #### 3.3) Patch kernel module makefile - remove -fdump-ipa-clones flag (Only on SLES 12 SP5)
@@ -107,23 +110,34 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo sed -i 's/-fdump-ipa-clones//g' /usr/src/linux-"$KERNEL_VERSION"/Makefile
 
 #### 3.4) Build Falco
+```
+mkdir -p $SOURCE_ROOT/falco/build
+cd $SOURCE_ROOT/falco/build
+cmake -DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_OPENSSL=On -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release ../
+```  
+* Make required changes for Ubuntu 21.10
 
-    mkdir -p $SOURCE_ROOT/falco/build
-    cd $SOURCE_ROOT/falco/build
-    cmake -DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_OPENSSL=On -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release ../
-    
-    cd $SOURCE_ROOT/falco/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
-    #(Upgrade the b64 and protobuf versions by applying following sed commands)
-    sed -i 's/v1.2.1/v2.0.0.1/g' b64.cmake
-    sed -i 's/d620e7caf3ed5f9c28d727fa799918ad3ef69c80975905646bb549a6019cdcbd/ce8e578a953a591bd4a6f157eec310b9a4c2e6f10ade2fdda6ae6bafaf798b98/g' b64.cmake
-    sed -i 's+http://download.sysdig.com/dependencies/protobuf-cpp-3.5.0.tar.gz+https://github.com/protocolbuffers/protobuf/releases/download/v3.13.0/protobuf-cpp-3.13.0.tar.gz+g' protobuf.cmake
-    sed -i 's/e4ba8284a407712168593e79e6555eb2/6425d7466db2efe5a80de1e38899f317/g' protobuf.cmake
-    sed -i 's/PATCH_COMMAND wget http/#PATCH_COMMAND wget http/g' protobuf.cmake
+```
+cd $SOURCE_ROOT/falco/cmake/modules
+sed -i 's/v2.12.1/v2.13.7/g' DownloadCatch.cmake
+sed -i 's/e5635c082282ea518a8dd7ee89796c8026af8ea9068cd7402fb1615deacd91c3/3cdb4138a072e4c0290034fe22d9f0a80d3bcfb8d7a8a5c49ad75d3a5da24fae/g' DownloadCatch.cmake
+cd $SOURCE_ROOT/falco/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
+sed -i 's/v1.38.1/v1.42.0/g' grpc.cmake
+```    
+* Build Falco 
+```
+cd $SOURCE_ROOT/falco/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
+#(Upgrade the b64 and protobuf versions by applying following sed commands)
+sed -i 's/v1.2.1/v2.0.0.1/g' b64.cmake
+sed -i 's/d620e7caf3ed5f9c28d727fa799918ad3ef69c80975905646bb549a6019cdcbd/ce8e578a953a591bd4a6f157eec310b9a4c2e6f10ade2fdda6ae6bafaf798b98/g' b64.cmake
+sed -i 's+http://download.sysdig.com/dependencies/protobuf-cpp-3.5.0.tar.gz+https://github.com/protocolbuffers/protobuf/releases/download/v3.13.0/protobuf-cpp-3.13.0.tar.gz+g' protobuf.cmake
+sed -i 's/e4ba8284a407712168593e79e6555eb2/6425d7466db2efe5a80de1e38899f317/g' protobuf.cmake
+sed -i 's/PATCH_COMMAND wget http/#PATCH_COMMAND wget http/g' protobuf.cmake
 
-    make
-    make package            # build deb/rpm packages (only on Ubuntu and RHEL)
-    sudo make install
-
+make
+make package            # build deb/rpm packages (only on Ubuntu and RHEL)
+sudo make install
+```
 #### 3.5) Load kernel module
 
 * Unload any existing module using
@@ -154,7 +168,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
 * Output similar to following will be seen
    ```
-   Tue Aug 24 01:50:59 2021: Falco version 0.29.1 (driver version 17f5df52a7d9ed6bb12d3b1768460def8439936d)
+   Tue Aug 24 01:50:59 2021: Falco version 0.30.0 (driver version 17f5df52a7d9ed6bb12d3b1768460def8439936d)
    Tue Aug 24 01:50:59 2021: Falco initialized with configuration file /home/test/falco/falco/falco.yaml
    Tue Aug 24 01:50:59 2021: Loading rules from file /etc/falco/falco_rules.yaml:
    Tue Aug 24 01:50:59 2021: Loading rules from file /etc/falco/falco_rules.local.yaml:
