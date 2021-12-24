@@ -5,12 +5,13 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 18.04 has `0.6.4`
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu 21.04 has `1.7.4`
+* Ubuntu 21.10 has `1.7.4`
 
-The instructions provided below specify the steps to build Consul v1.10.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.10.4 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 ***General Notes:***
 
@@ -26,7 +27,7 @@ The instructions provided below specify the steps to build Consul v1.10.3 on Lin
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.10.3/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.10.4/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -40,7 +41,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng
@@ -52,15 +53,19 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install -y curl gcc git-core make wget awk
   ```
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y curl gcc git make wget
   ```
 
-* Install Latest Go version
-   - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+* Install Go version 1.16.7
+```bash
+cd $SOURCE_ROOT
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.17.3/build_go.sh
+bash build_go.sh -v 1.16.7
+```
 
 ### 1.3) Get the source code and build Consul
 
@@ -72,7 +77,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.10.3
+git checkout v1.10.4
 make tools
 make dev
 
@@ -88,8 +93,8 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.10.3
-Revision db839f1
+Consul v1.10.4
+Revision 7bbad6fe5+CHANGES
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
