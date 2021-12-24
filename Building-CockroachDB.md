@@ -1,9 +1,9 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.1.11 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.1.12 on Linux on IBM Z for the following distributions:
 *   Ubuntu (18.04, 20.04, 21.04, 21.10)
 *   SLES (12 SP5, 15 SP2, 15 SP3)
-*   RHEL (7.8, 7.9, 8.2, 8.4)
+*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.1.11/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.1.12/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -59,16 +59,31 @@ _**General Notes:**_
    * RHEL (7.8, 7.9)
    ```bash
    sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-   sudo yum install -y git autoconf automake wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel gcc-c++ curl diffutils gettext-devel python
+   sudo yum install -y git autoconf automake wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel devtoolset-7-gcc-c++ devtoolset-7-gcc curl diffutils gettext-devel python
    ```
 
-   * RHEL (8.2, 8.4)
+   * RHEL (8.2, 8.4, 8.5)
    ```bash
    sudo yum install -y gcc-c++ autoconf libarchive cmake git wget make ncurses-devel curl xz diffutils bison ccache python2
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
    ```
 
-#### 1.3) Build and install CMake (Only for RHEL 7.x and SLES 12 SP5)
+#### 1.3) Enable Software Collections: (Only for RHEL 7.x)
+
+   CockroachDB requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections
+   here: https://www.softwarecollections.org/en/.
+   
+   Following command will enable GCC 7.
+   
+   ```
+   source /opt/rh/devtoolset-7/enable
+   
+   sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-gcc /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-gcc
+   sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-c++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-c++
+   sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-g++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-g++
+   ```
+
+#### 1.4) Build and install CMake (Only for RHEL 7.x and SLES 12 SP5)
 
    ```bash
    cd $SOURCE_ROOT
@@ -81,7 +96,7 @@ _**General Notes:**_
    cmake --version
    ```
 
-#### 1.4) Build and install Git (Only for RHEL 7.x)
+#### 1.5) Build and install Git (Only for RHEL 7.x)
 
    ```bash
    cd $SOURCE_ROOT
@@ -95,16 +110,7 @@ _**General Notes:**_
    git --version
    ```
 
-#### 1.5) Enable Software Collections: (Only for RHEL 7.x)
 
-   CockroachDB requires GCC 7. It is available on RHEL 7.x via the 'Software Collections' packaging system. You can find out more about Software Collections
-   here: https://www.softwarecollections.org/en/.
-   
-   Following command will enable GCC 7. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
-   
-   ```
-   scl enable devtoolset-7 bash
-   ```
 
 #### 1.6) Install Go 1.15.14
 
@@ -152,7 +158,7 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v21.1.11
+   git checkout v21.1.12
    git submodule update --init --recursive # Fetch the submodules
    ```
 
@@ -233,13 +239,13 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v21.1.11-dirty
-Build Time:       2021/11/10 14:04:14
+Build Tag:        v21.1.12-dirty
+Build Time:       2021/12/07 09:43:23
 Distribution:     CCL
 Platform:         linux s390x (s390x-redhat-linux)
 Go Version:       go1.15.14
 C Compiler:       gcc 7.3.1 20180303 (Red Hat 7.3.1-5)
-Build Commit ID:  55f6c679a1b87113bea998e15f991007a13c412f
+Build Commit ID:  532d7b39beb287f98be3a674830bf718c709feab
 Build Type:       development
 ```
 
