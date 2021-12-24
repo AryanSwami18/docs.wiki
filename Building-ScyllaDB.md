@@ -1,7 +1,5 @@
 # Building ScyllaDB
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.4.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.2)
