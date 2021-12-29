@@ -8,7 +8,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 
 
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.11.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.12.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP2, 15 SP3)
@@ -64,18 +64,11 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config gawk
   ```
 
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config
-  ```
-
-* Ubuntu 21.04
-
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config libssl1.1=1.1.1j-1ubuntu3.6
   ```
 
 ### 1.2) Install MongoDB PHP driver
@@ -83,13 +76,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.11.1
+  sudo env PATH=$PATH pecl install mongodb-1.12.0
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.11.1
+  sudo pecl install mongodb-1.12.0
   ```
 
   **Note:**
@@ -111,7 +104,7 @@ echo -e "\n; MongoDB PHP driver\nextension=mongodb.so" | sudo tee -a `php --ini 
 ## Step 2: Testing (Optional)
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB PHP Driver is working as expected, and can connect and query a MongoDB server.
-Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
+Instructions to install MongoDB and MongoDB Shell (`mongosh`) can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
 ### 2.1) Start MongoDB
 
@@ -121,18 +114,18 @@ The following commands are an example of how to start a MongoDB server and then 
 Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
 
 ```shell
-mongod > /tmp/mongodb.log &
-mongo --host localhost --port 27017
+mongosh --host <hostname or IP address> --port 27017
 ```
 
+The output should be similar to:
+
 ```shell
-MongoDB shell version v4.0.9
-connecting to: mongodb://localhost:27017/?gssapiServiceName=mongodb
-Implicit session: session { "id" : UUID("2346a634-5bd8-4047-8927-fd5a09a88878") }
-MongoDB server version: 4.0.9
-Welcome to the MongoDB shell.
+Current Mongosh Log ID:	61a4e5f5f2d1071b57593ed7
+Connecting to:		mongodb://<hostname or IP address>:27017/?directConnection=true
+Using MongoDB:		5.0.2
+Using Mongosh:		1.0.6
 ...
->
+test>
 ```
 
 ### 2.2) The test code
