@@ -81,6 +81,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
    git clone https://github.com/netty/netty.git
    cd netty
    git checkout netty-4.1.48.Final
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.1.0/patch/netty.patch | git apply
    ./mvnw clean install -DskipTests
    ```
 
