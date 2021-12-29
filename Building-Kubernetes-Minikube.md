@@ -1,6 +1,6 @@
 # Building Kubernetes Minikube
 
-[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.23.2 on Linux on IBM Z.
+[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.24.0 on Linux on IBM Z.
 
 _**General Notes:**_
 
@@ -13,7 +13,7 @@ _**General Notes:**_
 
 ## Step 1: Install dependencies
 
-   * RHEL (7.8, 7.9, 8.2, 8.4)
+   * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
      ```bash
      sudo yum install wget curl conntrack git make
@@ -25,7 +25,7 @@ _**General Notes:**_
      sudo zypper install wget curl conntrack-tools git make
      ```
 
-   * Ubuntu (18.04, 20.04, 21.04)
+   * Ubuntu (18.04, 20.04, 21.04, 21.10)
 
      ```bash
      sudo apt-get update
@@ -36,8 +36,8 @@ _**General Notes:**_
 
 ```bash
 cd $SOURCE_ROOT
-export KUBERNETES_VERSION=v1.22.2
-curl -LO https://github.com/kubernetes/minikube/releases/download/v1.23.2/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
+export KUBERNETES_VERSION=v1.23.0
+curl -LO https://github.com/kubernetes/minikube/releases/download/v1.24.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
 curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
 ```
 
@@ -83,11 +83,11 @@ Output should look similar to this:
 
 ```bash
 NAMESPACE     NAME                               READY   STATUS    RESTARTS   AGE
-kube-system   coredns-78fcd69978-2t9hc           1/1     Running   0          93s
+kube-system   coredns-64897985d-bk4hj            1/1     Running   0          93s
 kube-system   etcd-minikube                      1/1     Running   0          44s
 kube-system   kube-apiserver-minikube            1/1     Running   0          32s
 kube-system   kube-controller-manager-minikube   1/1     Running   0          24s
-kube-system   kube-proxy-jhqst                   1/1     Running   0          93s
+kube-system   kube-proxy-kv7rg                   1/1     Running   0          93s
 kube-system   kube-scheduler-minikube            1/1     Running   0          22s
 kube-system   storage-provisioner                1/1     Running   0          92s
 ```
@@ -114,9 +114,9 @@ _Use the port number from output to view the dashboard at `http://<host_ip>:<por
 ### 4.1) Install `buildx` tool (Only for SLES 12 SP5)
 ```bash
 cd $SOURCE_ROOT
-wget https://github.com/docker/buildx/releases/download/v0.6.3/buildx-v0.6.3.linux-s390x
+wget https://github.com/docker/buildx/releases/download/v0.7.1/buildx-v0.7.1.linux-s390x
 mkdir -p ~/.docker/cli-plugins
-cp buildx-v0.6.3.linux-s390x ~/.docker/cli-plugins/docker-buildx
+cp buildx-v0.7.1.linux-s390x ~/.docker/cli-plugins/docker-buildx
 chmod a+x ~/.docker/cli-plugins/docker-buildx
 ````
 
