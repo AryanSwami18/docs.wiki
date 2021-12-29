@@ -2,12 +2,12 @@
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
 * SLES (15 SP2, 15 SP3) have `3.0.2`
-* RHEL (8.2, 8.4)  have `3.1.12`
+* RHEL (8.2, 8.4, 8.5)  have `3.1.12`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.14 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.4)
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.15 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -23,7 +23,7 @@ If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.14/build_mariadb_connector_odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.15/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
 bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
@@ -36,9 +36,9 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   ```
    export SOURCE_ROOT=/<source_root>/
   ```
-_**Note:** At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.6.4` on Ubuntu 18.04 and RHEL 7.x._
+_**Note:** At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.6.5` on Ubuntu 18.04 and RHEL 7.x._
 
-* RHEL (8.2, 8.4)
+* RHEL (8.2, 8.4, 8.5)
    ```
    sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make patch
    ```
@@ -63,7 +63,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel
    ```
 
-* Ubuntu (20.04, 21.04)
+* Ubuntu (20.04, 21.04, 21.10)
    ```
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev git cmake gcc libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
@@ -81,7 +81,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
-   git checkout 3.1.14
+   git checkout 3.1.15
    git submodule init
    git submodule update
    ```
@@ -106,7 +106,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
 #### 4.1) Start MariaDB server and configure for testing 
 * Start MariaDB server 
 
-   * RHEL 8.x, SLES and Ubuntu 20.x
+   * RHEL 8.x, SLES, Ubuntu 20.x and 21.x
    ```shell
    sudo mysql_install_db --user=mysql
    sudo mysqld_safe --user=mysql &
@@ -134,7 +134,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
 
 * Update root plugin and create test database (Only Ubuntu)
 
-   * Ubuntu 20.x
+   * Ubuntu 20.x, 21.x
    ```shell
    sudo mysql -u root -e 'CREATE DATABASE IF NOT EXISTS test;'
    sudo mysql -u root -e "USE mysql; UPDATE user SET plugin='mysql_native_password'   WHERE User='root'; FLUSH PRIVILEGES;"
@@ -142,10 +142,9 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
 
    * Ubuntu 18.04
    ```shell
-   sudo mysql -u root -e 'CREATE DATABASE IF NOT EXISTS test;'
+   sudo env PATH=$PATH mysql -u root -e 'CREATE DATABASE IF NOT EXISTS test;'
    sudo env PATH=$PATH mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD('');"
    ```
-
 
 #### 4.2) Run Connector/ODBC test cases 
 
