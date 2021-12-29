@@ -6,7 +6,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 *    RHEL (7.8, 7.9) have `7.0.76`
 *    SLES 12 SP5 has `9.0.36`
-*    SLES (15 SP2, 15 SP3) has `9.0.36`
+*    SLES (15 SP2, 15 SP3) have `9.0.36`
 *    Ubuntu 18.04 has `9.0.16`
 *    Ubuntu 20.04 has `9.0.31-1`
 *    Ubuntu 21.04 has `9.0.43-1`
@@ -18,9 +18,12 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v10.0.13) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat(v10.0.14) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
+```
+   export SOURCE_ROOT=/<source_root>/
+```
 
 *   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
@@ -83,7 +86,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 To start the server, extract the binary tar to `/<source_root>/` and follow steps given below:
 ```shell
-cd /<source_root>/<apache_tomcat_binary_folder>/
+cd $SOURCE_ROOT/<apache_tomcat_binary_folder>/
 bin/startup.sh
 ```
 
