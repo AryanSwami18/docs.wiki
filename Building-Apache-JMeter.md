@@ -1,12 +1,11 @@
 # Building Apache JMeter
 
-
 _**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
 
 Below versions of Apache JMeter are available in respective distributions at the time of creation of these instructions:
 
 *    Ubuntu 18.04 has `2.13-3`
-*    Ubuntu 20.04 has `2.13-4`
+*    Ubuntu (20.04, 21.04, 21.10) has `2.13-4`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -14,47 +13,48 @@ Below versions of Apache JMeter are available in respective distributions at the
 
 Apache Jmeter binaries are available and can be downloaded from [here](https://archive.apache.org/dist/jmeter/binaries/). To use these binaries, Java needs to be installed on mentioned distributions.
 
-_**Note:** Apache JMeter(v5.4.1) was verified at the time of creation of these instructions_
+_**Note:** Apache JMeter(v5.4.3) was verified at the time of creation of these instructions_
 
 #### 1. Install Java   
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL(7.8, 7.9, 8.2, 8.4, 8.5)
+  * With OpenJDK 11
+  ```shell
+  sudo yum install -y java-11-openjdk java-11-openjdk-devel
+  ```
 
-  * With Open JDK:
-    ```
-    sudo yum install -y java-11-openjdk java-11-openjdk-devel
-    ```
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
-    ```shell
-    sudo apt-get -y install wget tar
-	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).	
+  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads)
 
+  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+    * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* SLES (12 SP5, 15 SP2)
+* SLES(12 SP5, 15 SP2, 15 SP3)
+  * With OpenJDK 11
+  ```shell
+  sudo zypper install -y java-11-openjdk java-11-openjdk-devel
+  ```
 
-  * With Open JDK:
-    ```
-    sudo zypper install -y java-11-openjdk java-11-openjdk-devel
-    ```
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
-    ```shell
-    sudo zypper install -y wget tar
-	  ```
-    * Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).	
-* Ubuntu (18.04, 20.04, 20.10)
+  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads)
 
-   * With Open JDK
-    ```
-    sudo apt-get update
-    sudo apt-get install -y openjdk-11-jdk openjdk-11-jdk-headless
-    ```
-	
-  * With AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  
-    ```shell
-    sudo apt-get -y install wget tar 
-	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9 , OpenJDK11 with Hotspot)  from [here](https://adoptopenjdk.net/releases.html?variant=OpenJDK11-openj9#s390x_linux).
+  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+    * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
+
+* Ubuntu(18.04, 20.04, 21.04, 21.10)
+  * With OpenJDK 11
+  ```shell
+  sudo apt-get update
+  sudo apt-get install -y openjdk-11-jdk openjdk-11-jdk-headless
+  ```
+
+  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads)
+
+  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+    * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
+
+_**Note:** At the time of creation of these build instructions Apache JMeter was verified with Semeru and Temurin runtime version (build jdk-11.0.13+8)._
 
 #### 2. Set environment variables   
 
