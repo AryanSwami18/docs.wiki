@@ -78,8 +78,14 @@ export SOURCE_ROOT=/<source_root>/
   sudo -E pip3 install grpcio
   ```
 
-  * Build Bazel v3.7.2 -- Instructions for building Bazel can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel/3f9c26e1b50a307427da6625bba307cb6d64d588).
-    _**Note:** Bazel community has not officially supported Ubuntu 20.04 and Ubuntu 21.04 yet, but you could still follow the building instruction above to build Bazel on Ubuntu 20.04 and Ubuntu 21.04. Please note that if you intend to use the build script of bazel on Ubuntu 20.04 or Ubuntu 21.04, you will need to edit line 211 to change `"ubuntu-18.04"` into `"ubuntu-18.04" | "ubuntu-20.04" | "ubuntu-21.04"`._
+  * Build Bazel v3.7.2 
+   ```shell
+      wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/3.7.2/build_bazel.sh
+      sed -i "s/\"ubuntu-18.04\"/\"ubuntu-18.04\" | \"ubuntu-20.04\" | \"ubuntu-21.04\"/g" build_bazel.sh    # To build bazel for Ubuntu 20.04 and 21.04 
+      bash build_bazel.sh -y
+   ```
+  
+  _**Note:** Bazel community does not support Ubuntu 20.04 and Ubuntu 21.04 officially but build_bazel.sh script can still be used to build Bazel on Ubuntu 20.04 and Ubuntu 21.04._
 
 #### 1.3)  Build TensorFlow
 
