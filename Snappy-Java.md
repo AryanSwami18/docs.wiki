@@ -1,5 +1,7 @@
 # Building Snappy-Java
 
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 Below versions of Snappy-Java are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.6, 7.7, 7.8) have `1.1.2.4`
