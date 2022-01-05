@@ -1,7 +1,5 @@
 # Building TensorFlow Serving
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 The instructions provided here specify the steps to build TensorFlow Serving version 2.5.1 on Linux on IBM Z for the following distributions:
 
 * Ubuntu (18.04, 20.04, 21.04)
@@ -27,60 +25,9 @@ bash build_tensorflow_serving.sh    [Provide -t option for executing build with 
 
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
-#### 1.2) Install the dependencies
+#### 1.2) Build and Install TensorFlow 2.5.0
 
- ```shell
- export SOURCE_ROOT=/<source_root>/
- ```
-
-  * Ubuntu 18.04
- ```shell
-  sudo apt-get update
-  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran -y
-  sudo ldconfig
-  sudo pip3 install --upgrade pip
-  sudo pip3 install --no-cache-dir numpy==1.19.5 wheel scipy portpicker protobuf==3.13.0
-  sudo pip3 install keras_preprocessing --no-deps
- ```
-
-  * Ubuntu 20.04
- ```shell
-  sudo apt-get update
-  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran -y
-  sudo ldconfig
-  sudo pip3 install --upgrade pip
-  sudo pip3 install --no-cache-dir numpy==1.19.5 wheel scipy==1.6.3 portpicker protobuf==3.13.0
-  sudo pip3 install keras_preprocessing --no-deps
- ```
-
-  * Ubuntu 21.04
- ```shell
-  sudo apt-get update
-  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran -y
-  sudo ldconfig
-  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 60 --slave /usr/bin/g++ g++ /usr/bin/g++-7
-  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 40 --slave /usr/bin/g++ g++ /usr/bin/g++-10
-  sudo update-alternatives --auto gcc
-  sudo pip3 install --upgrade pip
-  sudo pip3 install --no-cache-dir numpy==1.19.5 wheel scipy==1.6.3 portpicker protobuf==3.13.0
-  sudo pip3 install keras_preprocessing --no-deps
- ```
-
-  * Ensure `/usr/bin/python` points to Python3 to build TensorFlow in a Python3 environment
- ```shell
-   sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
- ```
-
-  * Install grpcio
- ```shell
-  export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
-  sudo -E pip3 install grpcio
-  ```
-
-  * Build Bazel v3.7.2 -- Instructions for building Bazel can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel/3f9c26e1b50a307427da6625bba307cb6d64d588). <br/>
-    _**Note:** Bazel community has not officially supported Ubuntu 20.04 and Ubuntu 21.04 yet, but you could still follow the building instruction above to build Bazel on Ubuntu 20.04 and Ubuntu 21.04. Please note that if you intend to use the build script of bazel on Ubuntu 20.04 or Ubuntu 21.04, you will need to edit line 211 to change `"ubuntu-18.04"` into `"ubuntu-18.04" | "ubuntu-20.04" | "ubuntu-21.04"`._
-
-  * Build TensorFlow v2.5.0 -- Instructions for building Tensorflow can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Tensorflow).
+- Instructions for building TensorFlow 2.5.0 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-TensorFlow).
 
 #### 1.3)  Install BoringSSL
 * Download source code and apply patch for s390x support
