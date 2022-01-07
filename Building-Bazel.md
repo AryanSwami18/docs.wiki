@@ -1,7 +1,5 @@
 # Building Bazel
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 Following instructions specify the steps to build [Bazel](http://bazel.io/) version 4.1.0 on Linux on IBM Z:
 
 * Ubuntu (18.04)
