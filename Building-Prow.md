@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.6-dev gcc g++ python3-distutils
   ```
 
-  * Bazel v3.4.1 - Instructions for building Bazel are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel).
+  * Bazel v3.4.1 - Instructions for building Bazel are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel/e7e5d7e616a01cf6577e6156eb484a18e650103c).
 
 #### 2.2) Clone the source code
 
@@ -102,4 +102,3 @@ Prow deployment can be found at [Deploying Prow](https://github.com/kubernetes/t
 https://github.com/kubernetes/test-infra/tree/master/prow/
 
 https://github.com/kubernetes/test-infra/blob/master/prow/getting_started_deploy.md
-
