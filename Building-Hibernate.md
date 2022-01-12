@@ -1,6 +1,6 @@
 ### Building Hibernate
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://in.relation.to/2021/12/16/log4j-cve/), for the updates on security vulnerabilities.**_
+_**Note**_: These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
 
 The instructions provided below specify the steps to build [Hibernate](http://hibernate.org/orm/) 5.4.10 on the Linux on IBM Z for the following distributions:
 
