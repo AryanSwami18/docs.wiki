@@ -2,9 +2,9 @@
 
 
 The instructions provided below specify the steps to build [Kafka Exporter](https://github.com/danielqsj/kafka_exporter) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 ### **_General Notes:_**
 
@@ -15,7 +15,7 @@ The instructions provided below specify the steps to build [Kafka Exporter](http
 
 Kafka Exporter binaries are available and can be downloaded from [here](https://github.com/danielqsj/kafka_exporter/releases).
 
-_**Note:** Kafka Exporter(v1.4.1) was verified at the time of creation of these instructions_
+_**Note:** Kafka Exporter(v1.4.2) was verified at the time of creation of these instructions_
 
 ## 1. Start Apache Kafka
 
@@ -46,7 +46,7 @@ curl http://localhost:9308/metrics
 kafka_brokers 1
 # HELP kafka_exporter_build_info A metric with a constant '1' value labeled by version, revision, branch, and goversion from which kafka_exporter was built.
 # TYPE kafka_exporter_build_info gauge
-kafka_exporter_build_info{branch="HEAD",goversion="go1.17",revision="afbafe60f58f41289adb4f5d90e95c8d8e64d82b",version="1.4.1"} 1
+kafka_exporter_build_info{branch="HEAD",goversion="go1.17.1",revision="0d5d4ac4ba63948748cc2c53b35ed95c310cd6f2",version="1.4.2"} 1
 ```
 
 Please refer to the [official document](https://github.com/danielqsj/kafka_exporter#metrics) for the metrics output details.
