@@ -4,13 +4,14 @@
 Below version of [libc6-compat (musl-libc)](http://musl.libc.org/) is available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 18.04 has `1.1.19`
 * Ubuntu 20.04 has `1.1.24`
-* Ubuntu 20.10 has `1.2.1`
+* Ubuntu 21.04 has `1.2.2`
+* Ubuntu 21.10 has `1.2.2`
 
 The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.2.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 20.10)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -33,15 +34,15 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ## Step 2: Install the Dependencies
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
         sudo yum install -y gcc gcc-c++ make wget tar
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP3)
 
         sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel gzip
 
-* Ubuntu (18.04, 20.04, 20.10)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
         sudo apt-get update
         sudo apt-get install -y gcc g++ tar wget make cmake bzip2 zlib1g-dev g++-multilib
