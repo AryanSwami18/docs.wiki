@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build Fluentd 1.14.3 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-*	SLES (12 SP5, 15 SP2, 15 SP3)
+*	SLES (12 SP5, 15 SP3)
 *	Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
@@ -32,7 +32,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo apt update && sudo apt install -y zlib1g-dev
   ```
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 
   ```shell
   sudo zypper install -y gzip awk zlib-devel
