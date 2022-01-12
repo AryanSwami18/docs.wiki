@@ -2,12 +2,12 @@
 Below versions of Docker Distribution are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 18.04 has `2.6.2`
-*    Ubuntu (20.04, 20.10) has `2.7.1`
+*    Ubuntu (20.04, 21.04, 21.10) has `2.7.1`
 *    RHEL (7.8, 7.9) has `2.6.2`
 
 The instructions provided below specify the steps to build Docker Distribution version v2.7.1 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP2, 15 SP3)
 * Ubuntu 18.04
 
 _**General Notes:**_  
@@ -19,13 +19,13 @@ _**General Notes:**_
 
 #### 1.1) Install dependencies
 
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*	RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
      
        ```bash
        sudo yum install -y git make wget tar gcc
        ```
 
-*	SLES (12 SP5, 15 SP2)
+*	SLES (12 SP5, 15 SP2, 15 SP3)
      
        ```bash
        sudo zypper install -y git-core make wget tar gcc gzip
@@ -104,4 +104,4 @@ The filesystem location at which docker registry stores the images is by default
        ```
 
 ### References:
-https://github.com/docker/distribution
+* https://github.com/docker/distribution
