@@ -6,12 +6,11 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 20.04 has `3.8.2`
 * Ubuntu 21.04 has `3.8.9-2`
 * Ubuntu 21.10 has `3.8.9-3`
-* SLES 15 SP2 has `3.8.3-3.3.4`
 * SLES 15 SP3 has `3.8.11-3.3.3`
 
-The instructions provided below specify the steps to build RabbitMQ version 3.9.11 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build RabbitMQ version 3.9.12 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-*	SLES (12 SP5, 15 SP2, 15 SP3)  
+*	SLES (12 SP5, 15 SP3)  
 *	Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_  
@@ -27,7 +26,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
     
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.9.11/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.9.12/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh 
@@ -43,7 +42,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 * RHEL (7.8, 7.9)
   ```
-  sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant ant-junit xz xz-devel git wget tar make curl java-1.8.0-ibm java-1.8.0-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel fop hostname
+  sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-1.8.0-ibm java-1.8.0-ibm-devel wget tar make perl gcc gcc-c++ openssl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel hostname
   ```
 
 * Install make 4 or later (For RHEL 7.x)
@@ -63,26 +62,26 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 * RHEL (8.2, 8.4, 8.5)
   ```
-  sudo yum install -y sed  make glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates ant xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl gcc openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils
+  sudo yum install -y sed  make glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl gcc openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils
   sudo alternatives --set python /usr/bin/python3
   ```
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
   ```
-  sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps ant ant-junit git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools
+  sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
 * Ubuntu 18.04
   ```
   sudo apt-get update
-  sudo apt-get install -y locales ant  openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk libwxgtk3.0-dev xsltproc fop libxml2-utils 
+  sudo apt-get install -y locales openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk libwxgtk3.0-dev xsltproc libxml2-utils 
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ``` 
 * Ubuntu (20.04, 21.04, 21.10)
   ```
   sudo apt-get update
-  sudo apt-get install -y locales ant  openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk xsltproc fop libxml2-utils
+  sudo apt-get install -y locales openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk xsltproc libxml2-utils
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
@@ -103,7 +102,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 #### 1.4) Install Elixir
   ```bash
   cd $SOURCE_ROOT
-  git clone git://github.com/elixir-lang/elixir
+  git clone https://github.com/elixir-lang/elixir.git
   cd elixir && git checkout v1.12.3
   make
   sudo env PATH=$PATH make install
@@ -113,8 +112,8 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 #### 1.5) Install Hex
   ```bash
   cd $SOURCE_ROOT
-  git clone git://github.com/hexpm/hex.git
-  cd hex &&  git checkout v0.21.3
+  git clone https://github.com/hexpm/hex.git
+  cd hex &&  git checkout v1.0.1
   mix install
   mix hex.info
   ```
@@ -122,10 +121,10 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 #### 1.6) Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.9.11/rabbitmq-server-3.9.11.tar.xz
-  tar -xf rabbitmq-server-3.9.11.tar.xz
-  cd rabbitmq-server-3.9.11
-  sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-0.21.3/hex-0.21.3/ebin/
+  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.9.12/rabbitmq-server-3.9.12.tar.xz
+  tar -xf rabbitmq-server-3.9.12.tar.xz
+  cd rabbitmq-server-3.9.12
+  sudo cp $SOURCE_ROOT/hex/_build/dev/lib/hex/ebin/*  deps/.mix/archives/hex-1.0.1/hex-1.0.1/ebin/
   make 
   sudo env PATH=$PATH make install   # For RHEL and SLES
   sudo make install                  # For Ubuntu only
@@ -135,7 +134,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 
 #### 2.1) Running RabbitMQ from source(Optional)
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-3.9.11
+  cd $SOURCE_ROOT/rabbitmq-server-3.9.12
   sudo env PATH=$PATH make run-broker
   ```
 
@@ -149,10 +148,10 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-3.9.11
+    cd $SOURCE_ROOT/rabbitmq-server-3.9.12
     sudo ln -s $PWD/plugins deps/rabbit/plugins
-    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.9.11/deps/rabbit/
-    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.9.11/deps/rabbit/
+    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.9.12/deps/rabbit/
+    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.9.12/deps/rabbit/
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server 
     ```  
@@ -164,6 +163,6 @@ _**Note:**_
 	sudo deps/rabbit/scripts/rabbitmq-server -detached  
 	```  
 
-#### References:  
+#### References:
 - http://www.rabbitmq.com/
 - https://www.rabbitmq.com/which-erlang.html#compatibility-matrix
