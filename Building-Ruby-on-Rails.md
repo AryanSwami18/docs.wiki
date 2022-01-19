@@ -6,11 +6,11 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 20.04 has `5.2.3`
   * Ubuntu 21.04 has `6.0.3.5`
   * Ubuntu 21.10 has `6.0.3.7`
-  * SLES (15 SP2, 15 SP3) has `5.1.4`
+  * SLES 15 SP3 has `5.1.4`
 
-The instructions provided below specify the steps to build Rails version 7.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Rails version 7.0.1 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_   
@@ -23,7 +23,7 @@ _**General Notes:**_
 
 #### 1.2) Correct the gem environment for a standard user
 
-  * RHEL (7.8, 7.9, 8.2, 8.4, 8.5) , SLES 12 SP5
+  * RHEL (7.8, 7.9, 8.2, 8.4, 8.5) , SLES (12 SP5, 15 SP3) , Ubuntu 18.04
     ```
        export GEM_HOME=$HOME/.gem/ruby
        export PATH=$HOME/.gem/ruby/bin:$PATH
@@ -57,9 +57,9 @@ _**General Notes:**_
        sudo zypper install -y patch make gcc shared-mime-info gcc-c++ libxslt-devel npm14 timezone
        ```
 
-   * SLES (15 SP2, 15 SP3)
+   * SLES 15 SP3
        ```
-       sudo zypper install -y ruby2.5 ruby2.5-devel gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm14	
+       sudo zypper install -y gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm14	
        ```
 
    * Ubuntu (18.04, 20.04)
@@ -77,15 +77,15 @@ _**General Notes:**_
 
 #### 2.2) Install Ruby on Rails via gem
 
-       sudo gem install rake                   # For Ubuntu
-       gem install rails -v 7.0.0             # For RHEL and SLES 12.x
-       sudo gem install rails -v 7.0.0         # For Ubuntu and SLES 15.x
+       sudo gem install rake                  # For Ubuntu
+       gem install rails -v 7.0.1             # For RHEL and SLES 12.x
+       sudo gem install rails -v 7.0.1        # For Ubuntu and SLES 15.x
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 7.0.0
+       Rails 7.0.1
 
 #### 2.4) Verification
 
