@@ -7,10 +7,10 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 21.04 has `1.7.4`
 * Ubuntu 21.10 has `1.7.4`
 
-The instructions provided below specify the steps to build Consul v1.10.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Consul v1.11.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 ***General Notes:***
@@ -27,7 +27,7 @@ The instructions provided below specify the steps to build Consul v1.10.4 on Lin
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.10.4/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.11.1/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -47,7 +47,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y curl gcc git make wget diffutils procps-ng
   ```
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 
   ```bash
   sudo zypper install -y curl gcc git-core make wget awk
@@ -60,11 +60,11 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo apt-get install -y curl gcc git make wget
   ```
 
-* Install Go version 1.16.7
+* Install Go
 ```bash
 cd $SOURCE_ROOT
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.17.3/build_go.sh
-bash build_go.sh -v 1.16.7
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.17.5/build_go.sh
+bash build_go.sh 
 ```
 
 ### 1.3) Get the source code and build Consul
@@ -77,7 +77,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.10.4
+git checkout v1.11.1
 make tools
 make dev
 
@@ -93,8 +93,8 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.10.4
-Revision 7bbad6fe5+CHANGES
+Consul v1.11.1
+Revision 2c56447+CHANGES
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -117,7 +117,11 @@ _**Note:**_
   ```bash
   ulimit -n 2048
   ```
-  _3. Some tests like `TestConnectCAConfig_GetSetForceNoCrossSigning`, `TestClient_SnapshotRPC_TLS` and `TestManager_BasicLifecycle` might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
+  _3. If you encounter a failure in `TestDebugCommand` under `github.com/hashicorp/consul/command/debug`, setting umask value to 0022 could make the test pass. For example:_
+  ```bash
+  umask 0022
+  ```
+  _4. Some tests like `TestConnectCAConfig_GetSetForceNoCrossSigning`, `TestClient_SnapshotRPC_TLS` and `TestManager_BasicLifecycle` might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
   ```bash
   go test -v <package_name> -run <failed_test_name>
   ```
@@ -164,8 +168,8 @@ _**Note:**_
   ```
   [
     {
-        "ID": "1fc76929-0d0b-6be1-14b2-7eb65ff8c6c2",
-        "Node": "004234a8ad39",
+        "ID": "41bb1447-e925-3fe0-6895-678b284f1811",
+        "Node": "9890ecc4ad37",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
@@ -198,8 +202,8 @@ _**Note:**_
             "Expose": {}
         },
         "ServiceConnect": {},
-        "CreateIndex": 14,
-        "ModifyIndex": 14
+        "CreateIndex": 15,
+        "ModifyIndex": 15
     }
   ]
   ```
