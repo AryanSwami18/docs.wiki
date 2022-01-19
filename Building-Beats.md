@@ -1,7 +1,5 @@
 # Building Beats
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.12.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
