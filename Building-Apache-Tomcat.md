@@ -1,7 +1,5 @@
 # Building Apache Tomcat
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://blogs.apache.org/security/entry/cve-2021-44228), for the updates on security vulnerabilities.**_
-
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `7.0.76`
