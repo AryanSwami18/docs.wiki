@@ -1,7 +1,5 @@
 # Building Kibana
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://discuss.elastic.co/t/apache-log4j2-remote-code-execution-rce-vulnerability-cve-2021-44228-esa-2021-31/291476), for the updates on security vulnerabilities.**_
-
 The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.12.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
