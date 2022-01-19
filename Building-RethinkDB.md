@@ -3,9 +3,9 @@
 
 The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.1 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*	SLES (12 SP5, 15 SP1, 15 SP2)
-*	Ubuntu (18.04, 20.04, 20.10)
+*	RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*	SLES (12 SP5, 15 SP3)
+*	Ubuntu (18.04, 20.04, 21.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
 	sudo yum groupinstall -y 'Development Tools'
 	sudo yum install -y python3-devel openssl-devel libcurl-devel wget tar m4 git-core boost-static m4 gcc-c++  ncurses-devel which make ncurses-static zlib-devel zlib-static protobuf protobuf-compiler protobuf-devel
   ```
-  * RHEL (8.1, 8.2, 8.3)
+  * RHEL (8.2, 8.4, 8.5)
 
   ```bash
 	sudo yum groupinstall -y 'Development Tools'
@@ -53,13 +53,8 @@ export SOURCE_ROOT=/<source_root>/
 	sudo zypper update -y
 	sudo zypper install  gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch curl unzip autoconf automake libtool python python-xml python-curses libicu-devel protobuf-devel=2.6.1-7.3.16 libprotobuf-lite9 libprotobuf9 boost-devel termcap curl libcurl-devel git awk 
   ```
- * SLES 15 SP1
 
-  ```bash
-	sudo zypper update -y
-	sudo zypper install -y gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch curl unzip autoconf automake libtool python3-devel python python-xml python-curses libicu-devel protobuf-devel libprotobuf-lite15 libprotobuf15 boost-devel termcap curl libcurl-devel git bzip2 awk
-  ```
- * SLES 15 SP2
+ * SLES 15 SP3
 
   ```bash
 	sudo zypper update -y
@@ -71,6 +66,13 @@ export SOURCE_ROOT=/<source_root>/
    ```bash
 	sudo apt-get update
     sudo apt-get install -y clang build-essential python libcurl4-openssl-dev libboost-all-dev libncurses5-dev wget m4 libssl-dev git curl   
+   ```
+   
+   * Ubuntu 21.04
+
+   ```bash
+	sudo apt-get update
+    sudo apt-get install -y clang build-essential python libcurl4-openssl-dev libboost1.71-all-dev libncurses5-dev wget m4 libssl-dev git curl   
    ```
    
  * Install `GCC 5.4.0` (For Ubuntu only)
@@ -115,7 +117,7 @@ export SOURCE_ROOT=/<source_root>/
 	export LD_LIBRARY_PATH=/usr/local/lib
 	protoc --version
    ```
-  * Install `Python v2.7.16` (For SLES 15 SP2 only)
+  * Install `Python v2.7.16` (For SLES 15 SP3 only)
   ```bash
     cd $SOURCE_ROOT
 	wget https://www.python.org/ftp/python/2.7.16/Python-2.7.16.tar.xz
@@ -127,14 +129,14 @@ export SOURCE_ROOT=/<source_root>/
 	sudo make install
    ```
    
- * Install `Node v6.17.0` (For RHEL 8.1, 8.2 and 8.3)
+ * Install `Node v6.17.0` (For RHEL 8.2, 8.4 and 8.5)
   ```bash
 	cd $SOURCE_ROOT
 	wget https://nodejs.org/dist/v6.17.0/node-v6.17.0-linux-s390x.tar.gz
 	tar xvf node-v6.17.0-linux-s390x.tar.gz
 	export PATH=$SOURCE_ROOT/node-v6.17.0-linux-s390x/bin:$PATH
   ```
- * Install `Node v6.11.0` (For SLES 15 SP1 and 15 SP2)
+ * Install `Node v6.11.0` (For SLES 15 SP3)
   ```bash
 	cd $SOURCE_ROOT
 	wget https://nodejs.org/dist/v6.11.0/node-v6.11.0-linux-s390x.tar.gz
@@ -204,4 +206,4 @@ cd $SOURCE_ROOT/rethinkdb
 _**Note**: Test case: `regression.known_failures_1774` is a known failure found on x86_64 platform as well. It can be safely ignored._
   
 ## Reference
-https://www.rethinkdb.com/
+- https://www.rethinkdb.com/
