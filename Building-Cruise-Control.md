@@ -1,6 +1,6 @@
 # Building Cruise Control
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
 
 The instructions provided below specify the steps to build [Cruise Control](https://github.com/linkedin/cruise-control) 2.5.80 on Linux on IBM Z for following distributions:
 
