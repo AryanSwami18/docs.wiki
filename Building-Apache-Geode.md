@@ -1,6 +1,5 @@
 # Building Apache Geode
 
-
 _**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
 
 _**General Notes:**_
@@ -10,11 +9,11 @@ _**General Notes:**_
 
 Apache Geode binaries are available and can be downloaded from [here](https://geode.apache.org/releases/). To use these binaries, Java needs to be installed on mentioned distributions.
 
-_**Note:** Apache Geode(v1.14.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Geode(v1.14.2) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Prerequisites  
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
   
   ```bash
   sudo yum install -y wget unzip tar java-1.8.0-openjdk-devel
@@ -26,7 +25,7 @@ _**Note:** Apache Geode(v1.14.0) was verified at the time of creation of these i
   sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
   
   ```bash
   sudo apt-get update
