@@ -1,7 +1,5 @@
 # Building Apache Kafka
 
-_**ATTENTION!!! Apache Kafka uses Log4j. Please see details [here](https://kafka.apache.org/cve-list), for the updates on security vulnerabilities.**_
-
 The instructions provided below specify the steps to build [Apache Kafka](https://kafka.apache.org/) 3.0.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4)
