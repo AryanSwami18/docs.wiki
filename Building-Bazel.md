@@ -74,6 +74,8 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
    ```
 
    * Build netty 4.1.48:
+     
+     **Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
    ```shell
    cd $SOURCE_ROOT
    git clone https://github.com/netty/netty.git
