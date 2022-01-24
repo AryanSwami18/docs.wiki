@@ -1,6 +1,6 @@
 # Building Scala
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://www.scala-lang.org/blog-detail/2021/12/16/state-of-log4j-in-scala-ecosystem.html), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://www.scala-lang.org/blog-detail/2021/12/16/state-of-log4j-in-scala-ecosystem.html), for the updates on security vulnerabilities.
 
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
