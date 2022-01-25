@@ -1,6 +1,6 @@
 # Building Apache Ignite 
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -8,7 +8,7 @@ _**General Notes:**_
 
 Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). Following are the dependencies to be installed. 
  
-_**Note:** Apache Ignite(v2.11.1) was verified at the time of creation of these instructions_
+_**Note:** Apache Ignite(v2.12.0) was verified at the time of creation of these instructions_
 
 ####  1. Install Java
 
@@ -24,7 +24,7 @@ _**Note:** Apache Ignite(v2.11.1) was verified at the time of creation of these 
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* SLES(12 SP5, 15 SP2, 15 SP3)
+* SLES(12 SP5, 15 SP3)
   * With OpenJDK 11
   ```shell
   sudo zypper install -y java-11-openjdk-devel
