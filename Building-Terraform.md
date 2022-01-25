@@ -1,6 +1,6 @@
 # Building Terraform
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.1.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.1.3 on Linux on IBM Z for following distributions:
 
 - RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 - SLES (12 SP5, 15 SP3)
@@ -18,7 +18,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.1.2/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.1.3/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -64,7 +64,7 @@ export SOURCE_ROOT=/<source_root>/
   export PATH=$PATH:/usr/local/git/bin
   ```
 
-- Install Go version `1.16.4`
+- Install Go version `1.17.5`
 
   - Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
 
@@ -78,7 +78,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $GOPATH/src/github.com/hashicorp
   git clone https://github.com/hashicorp/terraform.git
   cd terraform
-  git checkout v1.1.2
+  git checkout v1.1.3
   go install .
 ```
 
@@ -99,11 +99,16 @@ cd $GOPATH/src/github.com/hashicorp
 go test ./...
 ```
 
-_**Note:**_ In case of unexpected test failures, please try re-running the test individually. Use below command to execute the test individually:
-
-```bash
-go test -v <package_name> -run <failed_test_name>
-```
+_**Note:**_
+  _1. `TestFileExists` under `github.com/hashicorp/terraform/internal/lang/funcs` is failing on s390x and x86. Changing permission to the below folders could make the test pass.  For example:_
+  ```bash
+  chmod g-w internal/lang/funcs/
+  chmod g-w internal/lang/funcs/testdata/
+  ```
+  _2. In case of unexpected test failures, please try re-running the test individually. Use below command to execute the test individually:
+  ```bash
+  go test -v <package_name> -run <failed_test_name>
+  ```
 
 ## References
 
