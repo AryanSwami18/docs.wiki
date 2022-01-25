@@ -1,5 +1,7 @@
 # Building V8
 
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 The instructions provided below specify the steps to build [V8 JavaScript](https://developers.google.com/v8/intro) engine version 9.4 on Linux on IBM Z for following distributions:
 
 * Ubuntu (18.04, 20.04)
