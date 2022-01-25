@@ -1,8 +1,8 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.1.12 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.2.4 on Linux on IBM Z for the following distributions:
 *   Ubuntu (18.04, 20.04, 21.04, 21.10)
-*   SLES (12 SP5, 15 SP2, 15 SP3)
+*   SLES (12 SP5, 15 SP3)
 *   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.1.12/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.2.4/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -46,7 +46,7 @@ _**General Notes:**_
    sudo ln -f -s /usr/bin/gcc /usr/bin/cc
    ```
 
-   * SLES (15 SP2, 15 SP3)
+   * SLES (15 SP3)
    ```
    sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz gcc-c++ git python curl ccache
    ```
@@ -112,12 +112,12 @@ _**General Notes:**_
 
 
 
-#### 1.6) Install Go 1.15.14
+#### 1.6) Install Go 1.16.5
 
    ```bash
    cd $SOURCE_ROOT
-   wget https://storage.googleapis.com/golang/go1.15.14.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.15.14.linux-s390x.tar.gz
+   wget https://storage.googleapis.com/golang/go1.16.5.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.16.5.linux-s390x.tar.gz
    export PATH=/usr/local/go/bin:$PATH
    ```
 
@@ -125,17 +125,17 @@ _**General Notes:**_
 
    ```bash
    cd $SOURCE_ROOT
-   wget https://nodejs.org/dist/v12.18.2/node-v12.18.2-linux-s390x.tar.xz
-   chmod ugo+r node-v12.18.2-linux-s390x.tar.xz
-   sudo tar -C /usr/local -xf node-v12.18.2-linux-s390x.tar.xz
-   export PATH=$PATH:/usr/local/node-v12.18.2-linux-s390x/bin
+   wget https://nodejs.org/dist/v12.20.1/node-v12.20.1-linux-s390x.tar.xz
+   chmod ugo+r node-v12.20.1-linux-s390x.tar.xz
+   sudo tar -C /usr/local -xf node-v12.20.1-linux-s390x.tar.xz
+   export PATH=$PATH:/usr/local/node-v12.20.1-linux-s390x/bin
    node -v
 
    # For Ubuntu and RHEL
    sudo env PATH=$PATH npm install -g yarn
 
    # For SLES
-   sudo chmod ugo+w -R /usr/local/node-v12.18.2-linux-s390x
+   sudo chmod ugo+w -R /usr/local/node-v12.20.1-linux-s390x
    env PATH=$PATH npm install -g yarn
    ```
 
@@ -158,7 +158,7 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v21.1.12
+   git checkout v21.2.4
    git submodule update --init --recursive # Fetch the submodules
    ```
 
@@ -239,13 +239,13 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v21.1.12-dirty
-Build Time:       2021/12/07 09:43:23
+Build Tag:        v21.2.4-dirty
+Build Time:       2022/01/12 10:49:19
 Distribution:     CCL
-Platform:         linux s390x (s390x-redhat-linux)
-Go Version:       go1.15.14
-C Compiler:       gcc 7.3.1 20180303 (Red Hat 7.3.1-5)
-Build Commit ID:  532d7b39beb287f98be3a674830bf718c709feab
+Platform:         linux s390x (s390x-linux-gnu)
+Go Version:       go1.16.5
+C Compiler:       gcc 7.5.0
+Build Commit ID:  0c8df44947208da2f6234d2736e8ab6d3b0937c0
 Build Type:       development
 ```
 
