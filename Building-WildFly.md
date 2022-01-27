@@ -1,7 +1,6 @@
 # Building WildFly
 
-
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://www.wildfly.org/news/2021/12/13/Log4j-CVEs/), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://www.wildfly.org/news/2021/12/13/Log4j-CVEs/), for the updates on security vulnerabilities.
 
 _**General Notes:**_
 
@@ -10,7 +9,7 @@ _**General Notes:**_
 
 WildFly binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** WildFly(v25.0.1) was verified at the time of creation of these instructions_
+_**Note:** WildFly(v26.0.1) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Java
 
@@ -88,4 +87,5 @@ _**Note:**_ If the server fails to start on with the error `WFLYCTL0113: '' is a
 Open `http://<ip_address>:8080/` in your browser to access Web UI.
 
 ## References:
-* <https://wildfly.org>
+- <https://wildfly.org>
+
