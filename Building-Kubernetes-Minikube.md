@@ -1,6 +1,6 @@
 # Building Kubernetes Minikube
 
-[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.24.0 on Linux on IBM Z.
+[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.25.0 on Linux on IBM Z.
 
 _**General Notes:**_
 
@@ -19,7 +19,7 @@ _**General Notes:**_
      sudo yum install wget curl conntrack git make
      ```
 
-   * SLES (12 SP5, 15 SP2, 15 SP3)
+   * SLES (12 SP5, 15 SP3)
 
      ```bash
      sudo zypper install wget curl conntrack-tools git make
@@ -36,8 +36,8 @@ _**General Notes:**_
 
 ```bash
 cd $SOURCE_ROOT
-export KUBERNETES_VERSION=v1.23.0
-curl -LO https://github.com/kubernetes/minikube/releases/download/v1.24.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
+export KUBERNETES_VERSION=v1.23.1
+curl -LO https://github.com/kubernetes/minikube/releases/download/v1.25.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
 curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
 ```
 
@@ -126,12 +126,12 @@ cd $SOURCE_ROOT
 git clone https://github.com/kubernetes/kubernetes.git
 cd kubernetes/test/images/
 make all WHAT=echoserver
-docker tag k8s.gcr.io/e2e-test-images/echoserver:2.4-linux-s390x echoserver:2.4
+docker tag k8s.gcr.io/e2e-test-images/echoserver:2.5-linux-s390x echoserver:2.5
 ```
 
 ### 4.3) Create a sample deployment:
 ```bash
-kubectl create deployment hello-minikube --image=echoserver:2.4
+kubectl create deployment hello-minikube --image=echoserver:2.5
 kubectl expose deployment hello-minikube --type=NodePort --port=8080
 ```
 
@@ -152,7 +152,7 @@ You can see the application's response using `curl` via the URL listed.
 To access a LoadBalancer deployment, use the `minikube tunnel` command. Here is an example deployment:
 
 ```bash
-kubectl create deployment balanced --image=echoserver:2.4
+kubectl create deployment balanced --image=echoserver:2.5
 kubectl expose deployment balanced --type=LoadBalancer --port=8080
 ```
 
