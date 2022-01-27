@@ -5,9 +5,9 @@ Below versions of cAdvisor are available in respective distributions at the time
 *    Ubuntu (18.04, 20.04) have `0.27.1`
 *    Ubuntu (21.04, 21.10) have `0.38.7`
 
-The instructions provided below specify the steps to build cAdvisor version 0.38.8 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build cAdvisor version 0.39.3 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_   
@@ -22,7 +22,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.38.8/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.39.3/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo yum install -y wget curl git gcc patch make
     ```
 
-  * SLES (12 SP5, 15 SP2, 15 SP3)
+  * SLES (12 SP5, 15 SP3)
     ```sh
     sudo zypper install -y git wget tar curl gcc patch make 
     ```
@@ -66,7 +66,7 @@ mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd $GOPATH/src/github.com/google/cadvisor/
-git checkout v0.38.8
+git checkout v0.39.3
 ```
 	
 ### Step 5: Build cAdvisor
