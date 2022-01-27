@@ -4,7 +4,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    RHEL (7.8, 7.9) have `2.4.6`
 *    RHEL (8.2, 8.4, 8.5) have `2.4.37`
 *    SLES 12 SP5 has `2.4.51`
-*    SLES (15 SP2, 15 SP3) have `2.4.43`
+*    SLES 15 SP3 has `2.4.51`
 *    Ubuntu 18.04 has `2.4.29`
 *    Ubuntu 20.04 has `2.4.41`
 *    Ubuntu 21.04 has `2.4.46`
@@ -12,7 +12,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 
 The instructions provided below specify the steps to build Apache HTTP Server version 2.4.52 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-*	SLES (12 SP5, 15 SP2, 15 SP3)
+*	SLES (12 SP5, 15 SP3)
 *	Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
@@ -45,7 +45,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel diffutils file which wget tar 
   ```
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
   ```sh
   sudo zypper install -y git openssl libopenssl-devel python gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar awk
   ```
@@ -96,7 +96,7 @@ _**Note:** All the following commands may require `sudo` depending on the `<buil
 To update configuration you may modify `<build-location>/conf/httpd.conf` file.
 
 #### 3.2) Verify the configuration and start the server
-Create `daemon` user for SLES (15 SP2,15 SP3) only
+Create `daemon` user for SLES 15 SP3 only
 ```sh
 sudo groupadd daemon
 sudo useradd -G daemon daemon
