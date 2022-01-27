@@ -7,11 +7,11 @@ Below versions of Zabbix server are available in respective distributions at the
 *   Ubuntu 21.04 has `5.0.8`
 *   Ubuntu 21.10 has `5.0.8`
 *   RHEL 8.x has `4.0.29`
-*   SLES 15 SP2 and 15 SP3 has `3.0.31`
+*   SLES 15 SP3 has `3.0.31`
 
-The instructions provided below specify the steps to build Zabbix server version 5.0.17 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.2, 8.4)
-*    SLES (12 SP5, 15 SP2, 15 SP3)
+The instructions provided below specify the steps to build Zabbix server version 5.0.19 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    SLES (12 SP5, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
@@ -27,7 +27,7 @@ If you want to build zabbix server using manual steps, go to STEP 2.
 Use the following commands to build zabbix server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.17/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.19/build_zabbixserver.sh
 
 # Build zabbix server
 bash build_zabbixserver.sh
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo /usr/local/bin/cpanm Path::Tiny
    ```
 
- * RHEL (8.2, 8.4)
+ * RHEL (8.2, 8.4, 8.5)
    
     ```bash
     sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
@@ -64,7 +64,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     curl -L http://cpanmin.us | sudo perl - --self-upgrade
     sudo cpanm Path::Tiny
     ```
- * SLES (15 SP2, 15 SP3)
+ * SLES 15 SP3
 
     ```bash
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3
@@ -284,16 +284,8 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 5.0.17
+    git checkout 5.0.19
     ./bootstrap.sh tests
-    ```
-
- * Patch source
-
-    ```bash
-    cd $SOURCE_ROOT/zabbix
-    sed -i '172s/is_uint64/is_uint32/' tests/libs/zbxhistory/zbx_history_get_values.c
-    sed -i '120s/is_uint64/is_uint32/' tests/mocks/valuecache/valuecache_mock.c
     ```
 
  * Build and install Zabbix server
