@@ -4,6 +4,8 @@ _**Note**_: These instructions are no longer maintained. Please refer [here](htt
 
 The instructions provided below specify the steps to build [Hibernate](http://hibernate.org/orm/) 5.4.10 on the Linux on IBM Z for the following distributions:
 
+_**ATTENTION!!! This version of the package uses an older version of Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
+
 * RHEL (7.5, 7.6, 7.7, 8.0)
 * SLES (12 SP4, 15 SP1)
 * Ubuntu (16.04, 18.04, 19.10)
