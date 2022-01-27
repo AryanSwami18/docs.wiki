@@ -8,11 +8,11 @@ Below versions of Zabbix agent are available in respective distributions at the 
 *   Ubuntu 21.10 has `5.0.8`
 *   RHEL 8.x has `4.0.29`
 *   SLES 12-SP5 has `4.0.12`
-*   SLES 15-SP2 and 15-SP3 has `3.0.31`
+*   SLES 15-SP3 has `3.0.31`
 
-The instructions provided below specify the steps to build Zabbix agent version 5.0.17 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.2, 8.4)
-*    SLES (12 SP5, 15 SP2, 15 SP3)
+The instructions provided below specify the steps to build Zabbix agent version 5.0.19 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    SLES (12 SP5, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 
@@ -29,7 +29,7 @@ If you want to build zabbix agent using manual steps, go to STEP 2.
 Use the following commands to build zabbix agent using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.17/build_zabbixagent.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.19/build_zabbixagent.sh
 
 # Build zabbix agent
 bash build_zabbixagent.sh
@@ -42,7 +42,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9, 8.4)
+* RHEL (7.8, 7.9, 8.4, 8.5)
   
   ```
   sudo yum install -y tar wget make gcc pcre-devel
@@ -54,7 +54,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo yum install -y tar wget make gcc-8.3.1-5.1.el8 pcre-devel
   ```
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 
   ```
   sudo zypper install -y tar wget make gcc awk pcre-devel
@@ -73,14 +73,14 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
 
     ```
      cd $SOURCE_ROOT
-     wget https://cdn.zabbix.com/zabbix/sources/stable/5.0/zabbix-5.0.17.tar.gz
-     tar -xzf zabbix-5.0.17.tar.gz
+     wget https://cdn.zabbix.com/zabbix/sources/stable/5.0/zabbix-5.0.19.tar.gz
+     tar -xzf zabbix-5.0.19.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```
-     cd $SOURCE_ROOT/zabbix-5.0.17
+     cd $SOURCE_ROOT/zabbix-5.0.19
      ./configure --enable-agent
      make
      sudo make install
@@ -102,7 +102,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
 
 * Start Zabbix agent  
     ```
-     export PATH=$PATH:/usr/local/sbin/
+     export PATH=$PATH:/usr/local/sbin/:/usr/local/bin/
      zabbix_agentd
     ```
 _**Note:**_  If you get an error " cannot open "/tmp/zabbix_agentd.log" ", change file permissions of Zabbix agent log file using the command `sudo chmod 766 /tmp/zabbix_agentd.log` and start Zabbix agent again.
