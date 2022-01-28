@@ -1,10 +1,10 @@
 # Building Calico
 
-The instructions specify the steps to build `Calico` version [v3.18.1](https://docs.projectcalico.org/archive/v3.18/about/about-calico) on Linux on IBM Z for following distributions:
+The instructions specify the steps to build `Calico` version [v3.21.2](https://projectcalico.docs.tigera.io/archive/v3.21/about/about-calico) on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 21.04)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 
@@ -12,9 +12,8 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 * _`<host_run_etcd_ip>` and `<host-ip>` will be referred to the IP address of the host where etcd service is run._
 * _Please note that in case if any calico module build gets failed, make sure to run `make clean` before rerunning the build command._
-* _Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/get-docker/)._
-* _Additional tips on installing Docker on Linux on IBM Z can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Installing-Docker)._
-* _You may need to manage docker as a non-root user in order to build Calico. See [here](https://docs.docker.com/install/linux/linux-postinstall/) for instructions if needed._
+* _Instructions to install Docker can be found [here](https://docs.docker.com/engine/install/#server)._
+* _You may need to manage docker as a non-root user in order to build Calico. See [here](https://docs.docker.com/engine/install/linux-postinstall/) for instructions if needed._
 
 ## Step 1: Build using script
 
@@ -23,15 +22,15 @@ If you want to build Calico using manual steps, go to STEP 2.
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget and Docker installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.18.1/build_calico.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.21.2/build_calico.sh
 
 # Build Calico
 bash build_calico.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build and tests complete successfully, go to STEP 6. In case of error, check logs at `$HOME/calico-v3.18.1/logs/` for more details or go to STEP 2 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 6. In case of error, check logs at `$HOME/calico-v3.21.2/logs/` for more details or go to STEP 2 to follow manual build steps.
 
-In case build is successful but tests fail, run the following command to set Calico environment and go to STEP 4.13
+In case build is successful but tests fail, run the following command to set Calico environment and go to STEP 4.15
 
 ```bash
 source $HOME/setenv.sh    #Source environment file
@@ -39,7 +38,7 @@ source $HOME/setenv.sh    #Source environment file
 
 ## Step 2: Install the system dependencies
 
-* RHEL (7.8, 7.9, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
   ```bash
   sudo yum install -y curl git wget tar gcc glibc-static.s390x make which patch
@@ -48,7 +47,7 @@ source $HOME/setenv.sh    #Source environment file
   export CC=gcc
   ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP3)
 
   ```bash
   sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch
@@ -66,13 +65,11 @@ source $HOME/setenv.sh    #Source environment file
   sudo chmod 755 /usr/local/bin/yq.v2
   ```
 
-* _Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/get-docker/)._
-
 ## Step 3: Install prerequisites
 
 * Export Environment Variable
   ```bash
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.18.1/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.21.2/patch
   ```
 
 ### 3.1) Install Go 1.15.2
@@ -131,36 +128,31 @@ tar -zcvf etcd-v3.3.7-linux-s390x.tar.gz -C bin etcd etcdctl
   cd $GOPATH/src/github.com/projectcalico/bpftool
   ```
 
-  Download the `Dockerfile.s390x`.
-
-  ```bash
-  curl -o "Dockerfile.s390x" $PATCH_URL/Dockerfile.s390x.bpftool
-  ```
-
   Then build the `calico/bpftool:v5.3-s390x` image:
 
   ```bash
   ARCH=s390x make image
+  docker tag calico/bpftool:v5.3 calico/bpftool:v5.3-s390x
   ```
 
 ### 4.2) Build go-build
 
 * This builds a docker image `calico/go-build` that is used to build other components
 
-  *  `calico/go-build:v0.49`
+  *  `calico/go-build:v0.59`
 
       Clone the `projectcalico/go-build` github repository.
 
   		```bash
       rm -rf $GOPATH/src/github.com/projectcalico/go-build
-      git clone -b v0.49 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
+      git clone -b v0.59 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
       cd $GOPATH/src/github.com/projectcalico/go-build
-      curl -s $PATCH_URL/Dockerfile.s390x.v0.49 | git apply -
+      curl -s $PATCH_URL/go-build.patch | git apply
   		```
-  		Then build `calico/go-build:v0.49` image:
+  		Then build `calico/go-build:v0.59` image:
 
   		```bash
-  		ARCH=s390x VERSION=v0.49 ARCHIMAGE='$(DEFAULTIMAGE)' make image
+  		ARCH=s390x VERSION=v0.59 ARCHIMAGE='$(DEFAULTIMAGE)' make image
   		```
 ### 4.3) Build Protobuf
 
@@ -175,10 +167,17 @@ rm -rf $GOPATH/tmp
 
 ### 4.4) Build calicoctl
 
+* Clone the `libcalico-go` and `confd` source code.
+
+  ```bash
+  git clone -b v3.21.2 https://github.com/projectcalico/libcalico-go $GOPATH/src/github.com/projectcalico/libcalico-go
+  git clone -b release-v3.21 https://github.com/projectcalico/confd $GOPATH/src/github.com/projectcalico/confd
+  ```
+
 * Clone the `projectcalico/calicoctl` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
+  git clone -b v3.21.2 https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
   cd $GOPATH/src/github.com/projectcalico/calicoctl
   curl -s $PATCH_URL/calicoctl.patch | git apply -
   ```
@@ -194,7 +193,7 @@ rm -rf $GOPATH/tmp
 * Clone the `projectcalico/typha` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
+  git clone -b v3.21.2 https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
   cd $GOPATH/src/github.com/projectcalico/typha
   ```
 
@@ -215,7 +214,7 @@ rm -rf $GOPATH/tmp
 * Clone the `projectcalico/felix` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/felix.git $GOPATH/src/github.com/projectcalico/felix
+  git clone -b v3.21.2 https://github.com/projectcalico/felix.git $GOPATH/src/github.com/projectcalico/felix
   cd $GOPATH/src/github.com/projectcalico/felix
   ```
 
@@ -238,7 +237,7 @@ rm -rf $GOPATH/tmp
 * Clone the `projectcalico/cni-plugin` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
+  git clone -b v3.21.2 https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
   cd $GOPATH/src/github.com/projectcalico/cni-plugin
   curl -s $PATCH_URL/cni.patch | git apply -
   ```
@@ -254,7 +253,7 @@ rm -rf $GOPATH/tmp
 * Clone the `projectcalico/node` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/node.git $GOPATH/src/github.com/projectcalico/node
+  git clone -b v3.21.2 https://github.com/projectcalico/node.git $GOPATH/src/github.com/projectcalico/node
   cd $GOPATH/src/github.com/projectcalico/node
   ```
 
@@ -286,14 +285,8 @@ rm -rf $GOPATH/tmp
 * Clone the `projectcalico/kube-controllers` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/kube-controllers $GOPATH/src/github.com/projectcalico/kube-controllers
+  git clone -b v3.21.2 https://github.com/projectcalico/kube-controllers $GOPATH/src/github.com/projectcalico/kube-controllers
   cd $GOPATH/src/github.com/projectcalico/kube-controllers
-  ```
-
-* Patch `kube-controllers` components
-
-  ```bash
-  curl -s $PATCH_URL/kube-ctl.patch | git apply -
   ```
 
 * Build the binaries and docker image for `kube-controllers`
@@ -302,12 +295,28 @@ rm -rf $GOPATH/tmp
   ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make image
   ```
 
-### 4.10) Build App-Policy
+### 4.10) Build apiserver
+
+* Clone the `projectcalico/apiserver` github repository.
+
+  ```bash
+  git clone -b v3.21.2 https://github.com/projectcalico/apiserver $GOPATH/src/github.com/projectcalico/apiserver
+  cd $GOPATH/src/github.com/projectcalico/apiserver
+  curl -s $PATCH_URL/apiserver.patch | git apply -
+  cp docker-image/Dockerfile.amd64 docker-image/Dockerfile.s390x
+  ```
+
+* Build the docker image for `apiserver`
+
+  ```bash
+  ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make image
+  ```
+### 4.11) Build App-Policy
 
 * Clone the `projectcalico/app-policy` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/app-policy $GOPATH/src/github.com/projectcalico/app-policy
+  git clone -b v3.21.2 https://github.com/projectcalico/app-policy $GOPATH/src/github.com/projectcalico/app-policy
   cd $GOPATH/src/github.com/projectcalico/app-policy
   ```
 
@@ -323,13 +332,15 @@ rm -rf $GOPATH/tmp
   ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make image
   ```
 
-### 4.11) Build Pod2Daemon
+### 4.12) Build Pod2Daemon
 
 * Clone the `projectcalico/pod2daemon` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/pod2daemon $GOPATH/src/github.com/projectcalico/pod2daemon
+  sudo rm -rf $GOPATH/src/github.com/projectcalico/pod2daemon
+  git clone -b v3.21.2 https://github.com/projectcalico/pod2daemon $GOPATH/src/github.com/projectcalico/pod2daemon
   cd $GOPATH/src/github.com/projectcalico/pod2daemon
+  curl -s $PATCH_URL/pod2daemon.patch | git apply -
   ```
 * Build the binaries and docker image for `pod2daemon`
 
@@ -338,12 +349,38 @@ rm -rf $GOPATH/tmp
   docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon:latest-s390x
   ```
 
-### 4.12) Build Calico
+### 4.13) Build Api
+
+* Clone the `projectcalico/api` github repository.
+
+  ```bash
+  git clone -b release-v3.21 https://github.com/projectcalico/api $GOPATH/src/github.com/projectcalico/api
+  cd $GOPATH/src/github.com/projectcalico/api
+  ```
+* Build `api`
+
+  ```bash
+  ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make build
+  ```
+
+### 4.14) Build Calico
+
+* Modify `Makefile.common` for following modules.
+
+  ```bash
+  sed -i '806s/docker/-docker/' $GOPATH/src/github.com/projectcalico/typha/Makefile.common
+  sed -i '806s/docker/-docker/' $GOPATH/src/github.com/projectcalico/kube-controllers/Makefile.common
+  sed -i '806s/docker/-docker/' $GOPATH/src/github.com/projectcalico/calicoctl/Makefile.common
+  sed -i '806s/docker/-docker/' $GOPATH/src/github.com/projectcalico/cni-plugin/Makefile.common
+  sed -i '806s/docker/-docker/' $GOPATH/src/github.com/projectcalico/app-policy/Makefile.common
+  sed -i '806s/docker/-docker/' $GOPATH/src/github.com/projectcalico/pod2daemon/Makefile.common
+  sed -i '806s/docker/-docker/' $GOPATH/src/github.com/projectcalico/node/Makefile.common
+  ```
 
 * Clone the `projectcalico/calico` github repository.
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
+  git clone -b v3.21.2 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
   cd $GOPATH/src/github.com/projectcalico/calico
   ```
 
@@ -359,17 +396,18 @@ rm -rf $GOPATH/tmp
   ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make dev-image
   ```
 
-### 4.13) Apply docker tags
+### 4.15) Apply docker tags
 
 Apply docker tags to label images with the version.
 
 ```bash
-docker tag calico/node:latest-s390x calico/node:v3.18.1
-docker tag calico/felix:latest-s390x calico/felix:v3.18.1
+docker tag calico/node:latest-s390x calico/node:v3.21.2
+docker tag calico/felix:latest-s390x calico/felix:v3.21.2
 docker tag calico/typha:latest-s390x calico/typha:master-s390x
-docker tag calico/typha:latest-s390x calico/typha:v3.18.1
-docker tag calico/ctl:latest-s390x calico/ctl:v3.18.1
-docker tag calico/cni:latest-s390x calico/cni:v3.18.1
+docker tag calico/typha:latest-s390x calico/typha:v3.21.2
+docker tag calico/ctl:latest-s390x calico/ctl:v3.21.2
+docker tag calico/cni:latest-s390x calico/cni:v3.21.2
+docker tag calico/apiserver:latest-s390x docker.io/calico/apiserver:v3.21.2
 ```
 
 Verify that following docker images with respective tags are created:
@@ -382,15 +420,16 @@ calico/cni                  latest-s390x
 calico/felix                latest-s390x
 calico/typha                latest-s390x
 calico/ctl                  latest-s390x
-calico/node                 v3.18.1
-calico/cni                  v3.18.1
-calico/felix                v3.18.1
-calico/typha                v3.18.1
-calico/ctl                  v3.18.1
-calico/go-build             v0.49
+calico/node                 v3.21.2
+calico/cni                  v3.21.2
+calico/felix                v3.21.2
+calico/typha                v3.21.2
+calico/ctl                  v3.21.2
+calico/go-build             v0.59
+calico/apiserver            v3.21.2
 ```
 
-### 4.14) Test node
+### 4.16) Test node
 
 * First start `etcd` in background that is required for running `calico/node`
 
@@ -453,7 +492,7 @@ _**Note:**_ While running below command for running tests, make sure `etcd` and 
   ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make st
 
   cd $GOPATH/src/github.com/projectcalico/felix
-  ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make test
+  ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make ut
 
   cd $GOPATH/src/github.com/projectcalico/kube-controllers
   ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make test
@@ -465,6 +504,9 @@ _**Note:**_ While running below command for running tests, make sure `etcd` and 
   ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make test
 
   cd $GOPATH/src/github.com/projectcalico/app-policy
+  ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make test
+  
+  cd $GOPATH/src/github.com/projectcalico/apiserver
   ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make test
   ```
 
@@ -492,17 +534,16 @@ BIRD_VERSION          = v0.3.3-167-g0a2f8d2d
 "Test dependency versions"
 CNI_VER               = latest-s390x
 "Calico git version"
-GIT_VERSION           = v3.18.1-dirty
+GIT_VERSION           = v3.21.2-dirty
 calico-etcd
 make[1]: Leaving directory '../go/src/github.com/projectcalico/node'
 ```
 
 _**Note:**_
 
-* `tests.st.bgp.test_ipip.TestIPIP.test_issue_1584_0_bird` of `Node` component fails for both s390x and x86 with Ubuntu 20.04 and Ubuntu 21.04.
+* `tests.st.bgp.test_ipip.TestIPIP.test_issue_1584_0_bird` of `Node` component fails for both s390x and x86 with Ubuntu 20.04.
 * There are intermittent test failures in `Node` component. To run a subset of failed tests, you can refer [here](https://github.com/projectcalico/node#how-can-i-run-a-subset-of-the-tests) for more information.
 * Increase `open files` `ulimit` setting if test fails with `too many open files` error.
-* `SCTP` related test cases (such as `named_ports_test.go`) in `Felix` component fail on s390x due to a known [issue](https://github.com/ishidawataru/sctp/issues/54). Most of it can be addresed by modifying `getsockopt` function in  `../github.com/ishidawataru/sctp@v0.0.0-20191218070446-00ab2ac2db07/sctp_linux.go` replacing `optlen` by `uintptr(unsafe.Pointer(&optlen))`. On RedHat `8.x` systems, `SCTP` must be removed from blacklist for these test cases to work.
 * There are handful of intermittent `Felix` failures across all distros which appear to work following a rerun.
 
 ## 6. Calico Integration
@@ -511,4 +552,4 @@ Please refer to [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/
 
 ## References
 
-<https://github.com/projectcalico>
+- https://github.com/projectcalico
