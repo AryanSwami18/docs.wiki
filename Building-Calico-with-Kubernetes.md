@@ -2,9 +2,9 @@
 
 Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
-* RHEL (7.8, 7.9, 8.2, 8.3)
-* SLES (12 SP5, 15 SP2)
-* Ubuntu (18.04, 20.04, 21.04)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 
@@ -12,7 +12,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-* _Following build instructions were tested using Kubernetes version 1.21_
+* _Following build instructions were tested using Kubernetes version 1.22.5_
 
 ## Step 1: Build Calico basic components
 
@@ -23,7 +23,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
 * Export Environment Variable
 
   ```bash
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.18.1/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.21.2/patch
   ```
 
 ### 2.1) Build the Calico network policy controller
@@ -31,7 +31,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
 * Download the source code
 
   ```bash
-  git clone -b v3.18.1 https://github.com/projectcalico/k8s-policy.git $GOPATH/src/github.com/projectcalico/k8s-policy
+  git clone -b v3.21.2 https://github.com/projectcalico/k8s-policy.git $GOPATH/src/github.com/projectcalico/k8s-policy
   cd $GOPATH/src/github.com/projectcalico/k8s-policy
   ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x EXTRA_DOCKER_ARGS="-v `pwd`/../:/go/src/github.com/projectcalico" make image
   ```
@@ -41,16 +41,19 @@ Instructions for building the basic Calico components, which includes `calicoctl
 * This builds a docker image `tigera/operator` that will be used to manage the lifecycle of a Calico installation on Kubernetes
   ```bash
   mkdir -p $GOPATH/src/github.com/tigera/operator
-  git clone -b v1.16.1 https://github.com/tigera/operator $GOPATH/src/github.com/tigera/operator
+  git clone -b v1.23.3 https://github.com/tigera/operator $GOPATH/src/github.com/tigera/operator
+  cd $GOPATH/src/github.com/tigera/operator
+  curl -s $PATCH_URL/operator.patch | git apply -
   wget -O Dockerfile.s390x $PATCH_URL/Dockerfile.s390x.operator
   mv Dockerfile.s390x $GOPATH/src/github.com/tigera/operator/build
+  docker tag calico/go-build:v0.59 calico/go-build:v0.59-s390x
   ```
 
 * Build image
 
   ```bash
   cd $GOPATH/src/github.com/tigera/operator
-  ARCH=s390x GO_BUILD_VER=v0.49 make image
+  ARCH=s390x GO_BUILD_VER=v0.59 make image
   ```
 
 ### 2.3) Tag the docker images
@@ -58,36 +61,38 @@ Instructions for building the basic Calico components, which includes `calicoctl
 The built docker images need to be tagged with the version number to correctly work with kubernetes:
 
 ```bash
-docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon-flexvol:v3.18.1
-docker tag calico/kube-controllers:latest-s390x calico/kube-controllers:v3.18.1
-docker tag calico/flannel-migration-controller:latest-s390x calico/calico/flannel-migration-controller:v3.18.1
-docker tag tigera/operator:latest-s390x quay.io/tigera/operator:v1.16.1
+docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon-flexvol:v3.21.2
+docker tag calico/kube-controllers:latest-s390x calico/kube-controllers:v3.21.2
+docker tag calico/flannel-migration-controller:latest-s390x calico/calico/flannel-migration-controller:v3.21.2
+docker tag tigera/operator:latest-s390x quay.io/tigera/operator:v1.23.3
+docker tag calico/apiserver:latest-s390x docker.io/calico/apiserver:v3.21.2
 ```
 
 Verify the following images are on the system:
 
 ```txt
-REPOSITORY                            TAG
-quay.io/coreos/etcd                   v3.3.7-s390x
-calico/pod2daemon-flexvol             latest-s390x
-calico/kube-controllers               latest-s390x
-calico/flannel-migration-controller   latest-s390x
-calico/node                           latest-s390x
-calico/cni                            latest-s390x
-calico/felix                          latest-s390x
-calico/typha                          latest-s390x
-calico/ctl                            latest-s390x
-tigera/operator                       latest-s390x
-calico/pod2daemon-flexvol             v3.18.1
-calico/kube-controllers               v3.18.1
-calico/flannel-migration-controller   v3.18.1
-calico/node                           v3.18.1
-calico/cni                            v3.18.1
-calico/felix                          v3.18.1
-calico/typha                          v3.18.1
-calico/ctl                            v3.18.1
-calico/go-build                       v0.49
-quay.io/tigera/operator               v1.16.1
+REPOSITORY                                  TAG
+quay.io/coreos/etcd                         v3.3.7-s390x
+calico/pod2daemon-flexvol                   latest-s390x
+calico/kube-controllers                     latest-s390x
+calico/flannel-migration-controller         latest-s390x
+calico/node                                 latest-s390x
+calico/cni                                  latest-s390x
+calico/felix                                latest-s390x
+calico/typha                                latest-s390x
+calico/ctl                                  latest-s390x
+tigera/operator                             latest-s390x
+calico/pod2daemon-flexvol                   v3.21.2
+calico/kube-controllers                     v3.21.2
+calico/calico/flannel-migration-controller  v3.21.2
+calico/node                                 v3.21.2
+calico/cni                                  v3.21.2
+calico/felix                                v3.21.2
+calico/typha                                v3.21.2
+calico/ctl                                  v3.21.2
+calico/go-build                             v0.59
+quay.io/tigera/operator                     v1.23.3
+calico/apiserver                            v3.21.2
 ```
 
 ## Step 3: Install Calico in Kubernetes environment
@@ -111,6 +116,8 @@ Once you have all necessary components built on Z systems, you can
 * Following `pods` are expected following a successful deployment:
 ```
 NAMESPACE         NAME                                             READY   STATUS    RESTARTS   AGE
+calico-apiserver  calico-apiserver-54b98ccf5b-87hpg               1/1     Running   0          2m53s
+calico-apiserver  calico-apiserver-54b98ccf5b-r66jr               1/1     Running   0          2m53s
 calico-system     calico-kube-controllers-5cbf59cb6f-ktr4c         1/1     Running   0          4m53s
 calico-system     calico-node-js4f5                                1/1     Running   0          4m36s
 calico-system     calico-typha-778847954d-prpn4                    1/1     Running   0          4m35s
@@ -136,10 +143,10 @@ curl https://docs.projectcalico.org/manifests/canal.yaml -O
 
 * Modify `canal.yaml` file to point to correct container images generated during Calico build, specifically:
 ```
-image: docker.io/calico/cni:v3.18.1
-image: docker.io/calico/pod2daemon-flexvol:v3.18.1
-image: docker.io/calico/node:v3.18.1
-image: docker.io/calico/kube-controllers:v3.18.1
+image: docker.io/calico/cni:v3.21.2
+image: docker.io/calico/pod2daemon-flexvol:v3.21.2
+image: docker.io/calico/node:v3.21.2
+image: docker.io/calico/kube-controllers:v3.21.2
 ```
 
 * Issue the following command to install Calico:
@@ -163,4 +170,4 @@ kube-system   kube-scheduler-<target node>                     1/1     Running  
 
 ## Step 5: Usage samples
 
-<https://docs.projectcalico.org/security/get-started>
+- https://docs.projectcalico.org/security/get-started
