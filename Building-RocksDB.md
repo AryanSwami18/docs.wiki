@@ -1,17 +1,29 @@
 # Building RocksDB
 
-The instructions provided below specify the steps to build and install version 6.22.1 of the rocksdb static library and build the rockdbjni jarfiles on Linux on IBM Z for following distributions:
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for the latest information.
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
-* SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+# Downloading rocksdbjni
+
+Starting with rocksdb version 6.27.3, the [rocksdbjni-6.27.3.jar](https://repo1.maven.org/maven2/org/rocksdb/rocksdbjni/6.27.3/rocksdbjni-6.27.3.jar) includes native support for s390x. See the [maven dependency information](https://search.maven.org/artifact/org.rocksdb/rocksdbjni/6.27.3/jar) for instructions on how to use it in your build.
+
+Below versions of rocksdb C++ library are available in respective distributions at the time of creation of these build instructions:
+
+*    Ubuntu 18.04 has `5.8.8`
+*    Ubuntu 20.04 has `5.17.2`
+*    Ubuntu 21.10 has `6.11.4`
+
+The instructions provided below specify the steps to build and install version 6.27.3 of the rocksdb C++ static library and build the rocksdbjni jar files on Linux on IBM Z for following distributions:
+
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.10)
 
 ## _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _Directory `/<source root>/` will be referred to in these instructions, these are temporary writable directories anywhere you'd like to place them._
 
-## Step 1: Build and Install the rocksdb static library
+## Step 1: Build and Install the rocksdb C++ static library
 
 ### Step 1.1: Build using script
 
@@ -20,7 +32,7 @@ If you want to build rocksdb and rocksdbjni using manual steps, go to Step 1.2.
 Use the following commands to build rocksdb and rocksdbjni using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RocksDB). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RocksDB/v6.22.1/build_rocksdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RocksDB/v6.27.3/build_rocksdb.sh
 # Build rocksdb and rockdbjni
 bash build_rocksdb.sh [Provide -h option to check usage, provide -t option to run tests after building, provide -j option to select a JDK]
 ```
@@ -34,7 +46,6 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   export PREFIX=/usr/local
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RocksDB/v6.22.1/patch
   ```
 
 * RHEL (7.8, 7.9)
@@ -43,7 +54,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y git patch snappy-devel zlib-devel bzip2 bzip2-devel lz4-devel devtoolset-8-gcc-c++ devtoolset-8-gcc devtoolset-8-binutils make python3 perl curl wget libarchive diffutils which openssl openssl-devel gzip file procps
   ```
 
-* RHEL (8.2, 8.4)
+* RHEL (8.2, 8.4, 8.5)
   ```bash
   sudo yum install -y git patch snappy-devel zlib-devel bzip2 bzip2-devel lz4-devel libzstd-devel libasan gcc-c++ binutils make python3 perl cmake curl wget libarchive diffutils which openssl openssl-devel gzip file procps
   ```
@@ -57,12 +68,12 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 100
   ```
 
-* SLES (15 SP2, 15 SP3)
+* SLES (15 SP3)
   ```bash
   sudo zypper install -y git patch libsnappy1 snappy-devel libz1 zlib-devel bzip2 libbz2-devel liblz4-devel libzstd-devel gcc-c++ binutils make python3 perl cmake curl wget diffutils which openssl openssl-devel awk gzip file procps
   ```
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.10)
   ```bash
   sudo apt-get update
   sudo apt-get install -y tzdata git patch libsnappy-dev zlib1g-dev libbz2-dev liblz4-dev libzstd-dev g++ binutils make python3 perl cmake curl wget libarchive-dev diffutils openssl gzip file procps
@@ -94,8 +105,8 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ```bash
   cd "$SOURCE_ROOT"
-  curl -sSL "https://github.com/facebook/zstd/releases/download/v1.4.9/zstd-1.4.9.tar.gz" | tar xzf -
-  cd zstd-1.4.9/lib
+  curl -sSL "https://github.com/facebook/zstd/releases/download/v1.5.2/zstd-1.5.2.tar.gz" | tar xzf -
+  cd zstd-1.5.2/lib
   make
   sudo make install
 ```
@@ -123,7 +134,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   * With IBM Semeru JDK 8 (previously known as AdoptOpenJDK openj9):
 	  * Download and install IBM Semeru JDK 8 from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).	
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
   * With OpenJDK JDK 8:
     ```
     sudo zypper install -y java-1_8_0-openjdk java-1_8_0-openjdk-devel
@@ -131,7 +142,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   * With IBM Semeru JDK 8 (previously known as AdoptOpenJDK openj9):
 	  * Download and install IBM Semeru JDK 8 from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).	
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.10)
   * With OpenJDK JDK 8:
     ```
     sudo apt-get install -y openjdk-8-jdk
@@ -153,8 +164,7 @@ _**Note:** At the time of creation of these build instructions, rocksdbjni was v
   cd "$SOURCE_ROOT"
   git clone https://github.com/facebook/rocksdb.git
   cd rocksdb/
-  git checkout v6.22.1
-  curl -sSL ${PATCH_URL}/rocksdb.diff | patch -p1
+  git checkout v6.27.3
   
   # Build and install the rocksdb C++ static library
   make -j$(nproc) static_lib
@@ -201,7 +211,7 @@ container: `export TEST_IOCTL_FRIENDLY_TMPDIR=/<Path to host filesystem director
 
 ### Step 2.3: Run the rocksdbjni Test Cases
 
-_**Note:**_ If testing with Semuru JDK 8, the java option `-Xcheck:jni` must be removed from the file `java/Makefile`
+_**Note:**_ If testing with Semeru JDK 8, the java option `-Xcheck:jni` must be removed from the file `java/Makefile`
 because it causes the jvm to run very slowly. The option can be removed by running:
 
   ```bash
