@@ -2,13 +2,13 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES (15 SP2, 15 SP3) has `1.1.33`
+*    SLES 15 SP3 has `1.1.33`
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.46 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build netty-tcnative v2.0.48 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-*    SLES (12 SP5, 15 SP2, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.04, 21.10)
+*    SLES (12 SP5, 15 SP3)
+*    Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.46/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.48/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -53,11 +53,11 @@ export SOURCE_ROOT=/<source_root>/
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
-* SLES (15 SP2, 15 SP3)
+* SLES 15 SP3
     ```shell
     sudo zypper install -y awk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip
     ```
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget maven curl
@@ -76,11 +76,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  * SLES (12 SP5, 15 SP2, 15 SP3)
+  * SLES (12 SP5, 15 SP3)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (18.04, 20.04, 21.04, 21.10)
+  * Ubuntu (18.04, 20.04, 21.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -148,17 +148,17 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.46.Final
+ git checkout netty-tcnative-parent-2.0.48.Final
 ```
 
 ### Step 4: Build netty-tcnative
 ```shell
  cd $SOURCE_ROOT/netty-tcnative
  #Replace boringssl source code link to the one supported on s390x.
- sed -i '62,62 s/chromium-stable/patch-s390x-Jan2021/g' pom.xml
- sed -i '66,66 s/1607f54fed72c6589d560254626909a64124f091/d83fd4af80af244ac623b99d8152c2e53287b9ad/g' pom.xml
- sed -i '54,54 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g' boringssl-static/pom.xml
- sed -i '55,55 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
+ sed -i '70,70 s/chromium-stable/patch-s390x-Jan2021/g' pom.xml
+ sed -i '74,74 s/1607f54fed72c6589d560254626909a64124f091/d83fd4af80af244ac623b99d8152c2e53287b9ad/g' pom.xml
+ sed -i '55,55 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g' boringssl-static/pom.xml
+ sed -i '56,56 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
 ```
  
  * Add GCC patch (Only for UBUNTU 21.10)
@@ -166,10 +166,10 @@ scl enable devtoolset-7 bash
  curl -o gcc_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/patch/gcc_patch.diff 
  cp gcc_patch.diff /tmp/gcc_patch.diff
 
- sed -i "184i <exec executable=\"git\" failonerror=\"true\" dir=\"\${boringsslSourceDir}\" resolveexecutable=\"true\">"  boringssl-static/pom.xml
- sed -i "185i      <arg value=\"apply\" /> "  boringssl-static/pom.xml
- sed -i "186i   <arg value=\"/tmp/gcc_patch.diff\" />"  boringssl-static/pom.xml
- sed -i "187i   </exec>"  boringssl-static/pom.xml
+ sed -i "185i <exec executable=\"git\" failonerror=\"true\" dir=\"\${boringsslSourceDir}\" resolveexecutable=\"true\">"  boringssl-static/pom.xml
+ sed -i "186i      <arg value=\"apply\" /> "  boringssl-static/pom.xml
+ sed -i "187i   <arg value=\"/tmp/gcc_patch.diff\" />"  boringssl-static/pom.xml
+ sed -i "188i   </exec>"  boringssl-static/pom.xml
 ```
 
  * Build netty-tcnative
