@@ -4,10 +4,9 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 *    RHEL (7.8, 7.9) have `7.0.76`
 *    SLES 12 SP5 has `9.0.36`
-*    SLES (15 SP2, 15 SP3) have `9.0.36`
+*    SLES 15 SP3 has `9.0.36`
 *    Ubuntu 18.04 has `9.0.16`
 *    Ubuntu 20.04 has `9.0.31-1`
-*    Ubuntu 21.04 has `9.0.43-1`
 *    Ubuntu 21.10 has `9.0.43-3`
 
 #### _General Notes:_
@@ -16,7 +15,7 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v10.0.14) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat(v10.0.16) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 ```
@@ -38,7 +37,7 @@ _**Note:** Apache Tomcat(v10.0.14) was verified at the time of creation of these
 
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-*   SLES (12 SP5, 15 SP2, 15 SP3)
+*   SLES (12 SP5, 15 SP3)
 
     *   With OpenJDK11:
         ```shell
@@ -54,7 +53,7 @@ _**Note:** Apache Tomcat(v10.0.14) was verified at the time of creation of these
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 
-*   Ubuntu (18.04, 20.04, 21.04 ,21.10)
+*   Ubuntu (18.04, 20.04, 21.10)
 
     *	With OpenJDK11:
         ```shell
@@ -71,7 +70,7 @@ _**Note:** Apache Tomcat(v10.0.14) was verified at the time of creation of these
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 
-_**Note:** At the time of creation of these build instructions, Apache Tomcat 10.0.13 was verified with `OpenJDK 11 (build 11.0.13+8-LTS) `,  `Eclipse Adoptium Temurin Runtime-11.0.13+8 (build 11.0.13+8)` and `IBM Semeru Runtime Open Edition 11.0.13.0 (build 11.0.13+8)`._
+_**Note:** At the time of creation of these build instructions, Apache Tomcat 10.0.16 was verified with `OpenJDK 11 (build 11.0.13+8-LTS) `,  `Eclipse Adoptium Temurin Runtime-11.0.14+9 (build 11.0.14+9)` and `IBM Semeru Runtime Open Edition 11.0.13.0 (build 11.0.13+8)`._
 
 #### 2. Set environment variables
 
