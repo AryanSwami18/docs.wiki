@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build [Apache Kafka](https://kafka.apache.org/) 3.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.04, 21.10)
 
 _**General Notes:**_
@@ -44,7 +44,7 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
     export SOURCE_ROOT=/<source_root>/
   ```
 
-  * RHEL (7.8, 7.9, 8.2, 8.4)
+  * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
     * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
       ```shell
@@ -60,7 +60,7 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
 
 
 
-  * SLES (12 SP5, 15 SP2, 15 SP3)
+  * SLES (12 SP5, 15 SP3)
 
     * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
       ```shell
