@@ -1,10 +1,9 @@
 # Building Apache Kafka
-
-The instructions provided below specify the steps to build [Apache Kafka](https://kafka.apache.org/) 3.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Apache Kafka](https://kafka.apache.org/) 3.1.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
 
@@ -22,7 +21,7 @@ Use the following commands to build Apache Kafka using the build [script](https:
 
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
   ```bash
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/3.0.0/build_kafka_AdoptiumTemurin.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/3.1.0/build_kafka_AdoptiumTemurin.sh
 
   # Build Apache Kafka
   bash build_kafka_AdoptiumTemurin.sh
@@ -30,7 +29,7 @@ Use the following commands to build Apache Kafka using the build [script](https:
 
   Alternatively, you can use IBM Semeru Runtime (previously known as AdoptOpenJDK openj9) Java
   ```bash
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/3.0.0/build_kafka_IBMSemeru.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/3.1.0/build_kafka_IBMSemeru.sh
 
   # Build Apache Kafka
   bash build_kafka_IBMSemeru.sh
@@ -75,7 +74,7 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
         * Download and Install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 
-  * Ubuntu (18.04, 20.04, 21.04, 21.10)
+  * Ubuntu (18.04, 20.04, 21.10)
 
     * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
       ```shell
@@ -97,31 +96,31 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
 ### Step 3: Download the source code and build the jar files
    ```shell
     cd $SOURCE_ROOT
-    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/3.0.0/patch"
+    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheKafka/3.1.0/patch"
     git clone https://github.com/apache/kafka.git
     cd kafka
-    git checkout 3.0.0
+    git checkout 3.1.0
     curl -sSL $PATCH_URL/IBMSemeru.patch | git apply               (Only for IBM Semeru Runtime Java)
     ./gradlew -PscalaOptimizerMode=method jar                      (Only for IBM Semeru Runtime Java)
     ./gradlew jar                                                  (Only for Adoptium Temurin Runtime Java)
    ```
 
-### Step 4: Build and Create rocksdbjni-6.19.3.jar for s390x
+### Step 4: Build and Create rocksdbjni-6.22.1.1.jar for s390x
 
  * Build Rocksdbjni jar using build script
    ```shell
    cd $SOURCE_ROOT
-   wget https://github.com/linux-on-ibm-z/scripts/blob/master/RocksDB/v6.19.3/build_rocksdb.sh
+   wget https://github.com/linux-on-ibm-z/scripts/blob/master/RocksDB/v6.22.1/build_rocksdb.sh
    bash build_rocksdb.sh
    ```
 
  * Replace Rocksdbjni jar
    ```shell
    cd $SOURCE_ROOT
-   cp rocksdb/java/target/rocksdbjni-6.19.3-linux64.jar ./rocksdbjni-6.19.3.jar
-   find ./kafka/ ~/.gradle/ -name 'rocksdbjni-6.19.3.jar' -print0 | xargs -0 -n1 cp ./rocksdbjni-6.19.3.jar
+   cp rocksdb/java/target/rocksdbjni-6.22.1-linux64.jar ./rocksdbjni-6.22.1.1.jar
+   find ./kafka/ ~/.gradle/ -name 'rocksdbjni-6.22.1.1.jar' -print0 | xargs -0 -n1 cp ./rocksdbjni-6.22.1.1.jar
    # Optional, verify the installed jars have s390x support
-   find ./kafka/ ~/.gradle/ -name 'rocksdbjni-6.19.3.jar' -print0 | xargs -0 -n1 unzip -l | grep s390x
+   find ./kafka/ ~/.gradle/ -name 'rocksdbjni-6.22.1.1.jar' -print0 | xargs -0 -n1 unzip -l | grep s390x
    ```
 
 ### Step 5: Set environment variables
