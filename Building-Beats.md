@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.16.3 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* SLES (12 SP5, 15 SP3)
+* SLES 12 SP5
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -49,12 +49,7 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libffi48-devel acl patch libsystemd0 systemd-devel libjpeg62-devel
   ```
-* SLES 15 SP3
   
-  ```bash
-  sudo zypper install -y git curl gawk make wget tar gcc libpcap1 libpcap-devel git libsystemd0 systemd-devel acl patch libjpeg62-devel zlib-devel libffi-devel
-  ```
-
 * Ubuntu (18.04, 20.04)
 
   ```bash
@@ -109,19 +104,12 @@ export SOURCE_ROOT=/<source_root>/
 
     ```bash
     cd $SOURCE_ROOT
-    #For SLES 15 SP3
-    wget --no-check-certificate https://static.rust-lang.org/dist/rust-1.58.1-s390x-unknown-linux-gnu.tar.gz
-    tar -xvf rust-1.58.1-s390x-unknown-linux-gnu.tar.gz
-    cd rust-1.58.1-s390x-unknown-linux-gnu
-    sudo bash install.sh
-    export PATH=$PATH:$PWD/cargo/bin
-    #For rest of the distros
     wget --no-check-certificate -O rustup-init.sh https://sh.rustup.rs
     bash rustup-init.sh -y
     export PATH=$PATH:$HOME/.cargo/bin
     rustup toolchain install 1.49.0
     rustup default 1.49.0
-    python3 -m pip install cryptography    # For RHEL7.x, SLES 15 SP3 and SLES 12 SP5
+    python3 -m pip install cryptography    # For RHEL7.x, SLES 12 SP5
     ```
 
 
