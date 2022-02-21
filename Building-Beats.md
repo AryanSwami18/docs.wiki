@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.12.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 7.16.3 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES 12 SP5
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP3)
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -18,7 +18,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.12.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.16.3/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -38,16 +38,21 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y git curl make wget tar gcc libpcap libpcap-devel which acl zlib-devel patch systemd-devel libjpeg-devel
   ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.4, 8.5)
 
   ```bash
-  sudo yum install -y git curl make wget tar gcc libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel
+  sudo yum install -y git curl make wget tar gcc libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python38-devel
   ```
 
 * SLES 12 SP5
 
   ```bash
   sudo zypper install -y git curl gawk make wget tar gcc libpcap libpcap-devel libffi48-devel acl patch libsystemd0 systemd-devel libjpeg62-devel
+  ```
+* SLES 15 SP3
+  
+  ```bash
+  sudo zypper install -y git curl gawk make wget tar gcc libpcap1 libpcap-devel git libsystemd0 systemd-devel acl patch libjpeg62-devel zlib-devel libffi-devel
   ```
 
 * Ubuntu (18.04, 20.04)
@@ -66,9 +71,9 @@ export SOURCE_ROOT=/<source_root>/
   * Build and Install OpenSSL (For RHEL 7.x and SLES)
     ```bash
     cd $SOURCE_ROOT
-    wget https://www.openssl.org/source/openssl-1.1.1h.tar.gz
-    tar -xzf openssl-1.1.1h.tar.gz
-    cd openssl-1.1.1h
+    wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1m.tar.gz
+    tar -xzf openssl-1.1.1m.tar.gz
+    cd openssl-1.1.1m
     ./config --prefix=/usr/local --openssldir=/usr/local
     make
     sudo make install
@@ -79,8 +84,8 @@ export SOURCE_ROOT=/<source_root>/
     export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
     ```
 
-  * Python 3.9.4 (For RHEL and SLES)
-    Python >= 3.7 is required for running tests. We will install Python 3.9.4 from source in `/usr/local`.
+  * Python 3.9.6 (For RHEL, SLES and Ubuntu 21.10)
+    Python >= 3.7 is required for running tests. We will install Python 3.9.6 from source in `/usr/local`.
     Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x ).
 
     After installing Python in `/usr/local`, set the newly installed Python as default.
@@ -92,19 +97,10 @@ export SOURCE_ROOT=/<source_root>/
     python3 -V
     ```
 
-    For RHEL 8.x
-    ```bash
-    export PATH=/usr/local/bin:$PATH
-    sudo /usr/sbin/update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.9 10
-    sudo /usr/sbin/update-alternatives --set python3 /usr/local/bin/python3.9
-    sudo /usr/sbin/update-alternatives --display python3
-    python3 -V
-    ```
-
   * Install pip
 
     ```bash
-    wget https://bootstrap.pypa.io/get-pip.py
+    wget --no-check-certificate https://bootstrap.pypa.io/get-pip.py
     sudo python3 get-pip.py
     rm get-pip.py
     ```
@@ -113,12 +109,19 @@ export SOURCE_ROOT=/<source_root>/
 
     ```bash
     cd $SOURCE_ROOT
-    wget -O rustup-init.sh https://sh.rustup.rs
+    #For SLES 15 SP3
+    wget --no-check-certificate https://static.rust-lang.org/dist/rust-1.58.1-s390x-unknown-linux-gnu.tar.gz
+    tar -xvf rust-1.58.1-s390x-unknown-linux-gnu.tar.gz
+    cd rust-1.58.1-s390x-unknown-linux-gnu
+    sudo bash install.sh
+    export PATH=$PATH:$PWD/cargo/bin
+    #For rest of the distros
+    wget --no-check-certificate -O rustup-init.sh https://sh.rustup.rs
     bash rustup-init.sh -y
     export PATH=$PATH:$HOME/.cargo/bin
     rustup toolchain install 1.49.0
     rustup default 1.49.0
-    python3 -m pip install cryptography    # For RHEL7.x and SLES
+    python3 -m pip install cryptography    # For RHEL7.x, SLES 15 SP3 and SLES 12 SP5
     ```
 
 
@@ -139,9 +142,9 @@ export SOURCE_ROOT=/<source_root>/
 
    ```bash
    cd $SOURCE_ROOT
-   wget https://dl.google.com/go/go1.15.8.linux-s390x.tar.gz
-   chmod ugo+r go1.15.8.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.15.8.linux-s390x.tar.gz
+   wget --no-check-certificate https://go.dev/dl/go1.17.6.linux-s390x.tar.gz
+   chmod ugo+r go1.17.6.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.17.6.linux-s390x.tar.gz
    export PATH=$PATH:/usr/local/go/bin
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
    go version
@@ -172,9 +175,9 @@ touch test && ls -la test && rm test
 
 If you get an error like `setfacl: Operation not supported`. ACL might be disabled on your filesystem. To enable ACL refer the below links:
 
-<https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/html/Storage_Administration_Guide/ch-acls.html> (RHEL)  
+<https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-access_control_lists> (RHEL)  
 <https://help.ubuntu.com/community/FilePermissionsACLs> (Ubuntu)  
-<https://www.suse.com/documentation/sles10/stor_admin/data/devmntopt.html> (SLES)  
+<https://documentation.suse.com/sles/12-SP5/html/SLES-all/cha-security-acls.html> (SLES)  
 
 Please note that ACL cannot be enabled or modified from NFS client.
 
@@ -186,12 +189,12 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v7.12.1
+git checkout v7.16.3
 ```
 
 ### 3.2) Compile, test and generate configuration files for Beats
 
-Currently there are 7 Beats for linux: filebeat, packetbeat, metricbeat, libbeat, heartbeat, journalbeat and auditbeat.
+Currently there are 6 Beats for linux: filebeat, packetbeat, metricbeat, libbeat, heartbeat and auditbeat.
 
 _**Notes:**_ Heartbeat is not supported on Ubuntu 20.04.
 
@@ -201,13 +204,13 @@ The following patch fixes the `can't load package` error with `make fmt` and `Ex
 Download the files and apply them by executing the following commands:
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.12.1/patch
-wget $PATCH_URL/beats.patch -O - | git apply
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/7.16.3/patch
+wget --no-check-certificate $PATCH_URL/beats.patch -O - | git apply
 ```
 
 #### 3.2.2) To compile, test and generate configuration files for a particular Beat use the commands as shown below
 
-* For filebeat, packetbeat, libbeat, heartbeat, journalbeat, and auditbeat
+* For filebeat, packetbeat, libbeat, heartbeat and auditbeat
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/<beat_name>
@@ -278,8 +281,10 @@ Although primarily seen on RHEL systems, executing a beat or generating unittest
   * `test_base.Test.test_start_with_selected_journal_file_with_cursor_fallback`
   * `test_umask.TestUmask.test_output_file_perms`
 
-* Certain test cases fail occasionally:
-  * `test_monitor.Test.test_tcp_1:`
+* Certain test cases fail occasionally for filebeat but pass on running tests again:
+  * `test_json.py`
+  * `test_keystore.py`
+  * `test_multiline.py`
 
 #### 3.2.3) Revert to system python and check if yum is working (RHEL (7.8, 7.9))
 
@@ -322,5 +327,5 @@ or disable strict permission and ownership check from commandline
 
 ## Reference
 
-<https://github.com/elastic/beats/blob/v7.12.1/CONTRIBUTING.md>
-<https://www.elastic.co/guide/en/beats/auditbeat/7.11/running-on-docker.html>
+- <https://github.com/elastic/beats/blob/v7.16.3/CONTRIBUTING.md>
+- <https://www.elastic.co/guide/en/beats/auditbeat/7.16/running-on-docker.html>
