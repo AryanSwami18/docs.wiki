@@ -4,16 +4,15 @@ Below versions of Zabbix agent are available in respective distributions at the 
 
 *   Ubuntu 18.04 has `3.0.12`
 *   Ubuntu 20.04 has `4.0.17`
-*   Ubuntu 21.04 has `5.0.8`
 *   Ubuntu 21.10 has `5.0.8`
 *   RHEL 8.x has `4.0.29`
 *   SLES 12-SP5 has `4.0.12`
 *   SLES 15-SP3 has `3.0.31`
 
-The instructions provided below specify the steps to build Zabbix agent version 5.0.19 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix agent version 5.0.20 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.04, 21.10)
+*    Ubuntu (18.04, 20.04, 21.10)
 
 
 _**General Notes:**_ 	 
@@ -29,7 +28,7 @@ If you want to build zabbix agent using manual steps, go to STEP 2.
 Use the following commands to build zabbix agent using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.19/build_zabbixagent.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.20/build_zabbixagent.sh
 
 # Build zabbix agent
 bash build_zabbixagent.sh
@@ -60,7 +59,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo zypper install -y tar wget make gcc awk pcre-devel
   ```    
 
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
 
   ```
   sudo apt-get update
@@ -73,14 +72,14 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
 
     ```
      cd $SOURCE_ROOT
-     wget https://cdn.zabbix.com/zabbix/sources/stable/5.0/zabbix-5.0.19.tar.gz
-     tar -xzf zabbix-5.0.19.tar.gz
+     wget https://cdn.zabbix.com/zabbix/sources/stable/5.0/zabbix-5.0.20.tar.gz
+     tar -xzf zabbix-5.0.20.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```
-     cd $SOURCE_ROOT/zabbix-5.0.19
+     cd $SOURCE_ROOT/zabbix-5.0.20
      ./configure --enable-agent
      make
      sudo make install
