@@ -4,15 +4,14 @@ Below versions of Zabbix server are available in respective distributions at the
 
 *   Ubuntu 18.04 has `3.0.12`
 *   Ubuntu 20.04 has `4.0.17`
-*   Ubuntu 21.04 has `5.0.8`
 *   Ubuntu 21.10 has `5.0.8`
 *   RHEL 8.x has `4.0.29`
 *   SLES 15 SP3 has `3.0.31`
 
-The instructions provided below specify the steps to build Zabbix server version 5.0.19 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 5.0.20 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.04, 21.10)
+*    Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
 
@@ -27,7 +26,7 @@ If you want to build zabbix server using manual steps, go to STEP 2.
 Use the following commands to build zabbix server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.19/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/5.0.20/build_zabbixserver.sh
 
 # Build zabbix server
 bash build_zabbixserver.sh
@@ -60,24 +59,26 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
  * SLES 12 SP5
 
     ```bash
-    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php72 php72 php72-mysql php72-xmlreader php72-xmlwriter php72-gd php72-bcmath php72-mbstring php72-ctype php72-sockets php72-gettext php72-ldap libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 libevent-devel pcre-devel automake libyaml-devel perl-YAML-LibYAML perl-IPC-Run3 cmake
+    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php72 php72 php72-mysql php72-xmlreader php72-xmlwriter php72-gd php72-bcmath php72-mbstring php72-ctype php72-sockets php72-gettext php72-ldap libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 libevent-devel pcre-devel automake libyaml-devel perl-YAML-LibYAML perl-IPC-Run3 cmake glibc-locale
     curl -L http://cpanmin.us | sudo perl - --self-upgrade
     sudo cpanm Path::Tiny
+    export LC_CTYPE="en_US.UTF-8"
     ```
  * SLES 15 SP3
 
     ```bash
-    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3
+    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel mariadb libmysqld-devel net-tools git apache2 apache2-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring php7-ctype php7-sockets php7-gettext libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 php7-ldap libevent-devel pcre-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3 glibc-locale
+    export LC_CTYPE="en_US.UTF-8"
     ```
 
-* Ubuntu (18.04)
+* Ubuntu 18.04
 
     ```bash
     sudo apt-get update
     sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmysqld-dev libmysqlclient-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.2-xml php7.2-gd php-bcmath php-mbstring php7.2-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
 
-* Ubuntu (20.04, 21.04)
+* Ubuntu 20.04
 
     ```bash
     sudo apt-get update
@@ -284,7 +285,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 5.0.19
+    git checkout 5.0.20
     ./bootstrap.sh tests
     ```
 
@@ -371,7 +372,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo mysql -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
         ```
       
-    * RHEL, SLES, Ubuntu (18.04, 21.04, 21.10)
+    * RHEL, SLES, Ubuntu (18.04, 21.10)
        ```bash
         sudo mysql -e "create user 'zabbix'@'localhost'"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -405,7 +406,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/7.2/apache2/php.ini
         ```
 
-* Ubuntu (20.04, 21.04)
+* Ubuntu (20.04)
 
     * `/etc/php/7.4/apache2/php.ini`
 
