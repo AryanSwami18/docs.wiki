@@ -1,25 +1,25 @@
 # Building PM2
 
 The instructions provided below specify the steps to build PM2 latest version on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-* SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** PM2(v5.1.2) was verified at the time of creation of these instructions_
+_**Note:** PM2(v5.2.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install PM2
 ### 1.1) Install dependencies
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 ```bash
   sudo yum install -y wget tar xz
 ```
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 ```bash
   sudo zypper install -y wget tar xz npm14
 ```
@@ -31,7 +31,7 @@ _**Note:** PM2(v5.1.2) was verified at the time of creation of these instruction
   sudo apt-get install -y wget tar xz-utils
 ```
 
-* Ubuntu(21.04)
+* Ubuntu(21.10)
 
 ```bash
   sudo apt-get update
@@ -42,16 +42,16 @@ _**Note:** PM2(v5.1.2) was verified at the time of creation of these instruction
 ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v16.8.0/node-v16.8.0-linux-s390x.tar.xz
-  tar xf node-v16.8.0-linux-s390x.tar.xz
-  mv node-v16.8.0-linux-s390x nodejs
+  wget https://nodejs.org/dist/v17.5.0/node-v17.5.0-linux-s390x.tar.xz
+  tar xf node-v17.5.0-linux-s390x.tar.xz
+  mv node-v17.5.0-linux-s390x nodejs
   export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
 ```
 
 ### 1.2) Install PM2
 ```bash
   npm install pm2 -g           # For RHEL(7.x and 8.x) and Ubuntu(18.04 and 20.04)
-  sudo npm install pm2 -g      # For SLES(12-SP5, SLES 15-SP2, SLES 15-SP3) and Ubuntu 21.04
+  sudo npm install pm2 -g      # For SLES(12-SP5, 15-SP3) and Ubuntu 21.10
 ```
 
 ## Step 2: Verification(Optional)
