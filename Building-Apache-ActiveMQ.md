@@ -3,7 +3,7 @@
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu 18.04 has `5.15.8`
 *   Ubuntu 20.04 has `5.15.11`
-*   Ubuntu 21.04 has `5.16.1`
+*   Ubuntu 21.10 has `5.16.1`
 
 ### **_General Notes:_**
 
@@ -14,11 +14,11 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v5.16.3) was verified at the time of creation of these instructions_
+_**Note:** Apache ActiveMQ(v5.16.4) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
   * With IBM SDK
     ```bash
     sudo yum install -y java-1.8.0-ibm-devel net-tools wget tar
@@ -54,7 +54,7 @@ _**Note:** Apache ActiveMQ(v5.16.3) was verified at the time of creation of thes
 
     Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
-* SLES (15 SP2, 15 SP3)
+* SLES 15 SP3
   * With IBM SDK
     ```bash
     sudo zypper install --auto-agree-with-licenses -y java-1_8_0-ibm-devel net-tools-deprecated wget tar gzip
@@ -72,7 +72,7 @@ _**Note:** Apache ActiveMQ(v5.16.3) was verified at the time of creation of thes
 
     Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.10)
   * With IBM SDK
     ```bash
     sudo apt-get update
@@ -152,7 +152,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    2021-10-11 01:48:20,863 | INFO  | Apache ActiveMQ 5.16.3 (localhost, ID:ecos0036-37471-1634622498490-0:1) started | org.apache.activemq.broker.BrokerService | main
+    INFO | Apache ActiveMQ 5.16.4 (localhost, ID:afc42d646687-46251-1645459764268-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
