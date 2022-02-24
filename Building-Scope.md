@@ -1,9 +1,9 @@
 # Building Scope
 
 The instructions provided below specify the steps to build [Scope](https://github.com/weaveworks/scope) version 1.13.2 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-*    SLES (12 SP5, 15 SP2)
-*    Ubuntu (18.04, 20.04, 21.04)
+*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    SLES (12 SP5, 15 SP3)
+*    Ubuntu (18.04, 20.04, 21.10)
 
 
 _**General Notes:**_ 	 
@@ -14,17 +14,17 @@ _**General Notes:**_
 * _Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix._
 
 ## Step 1: Install dependencies  
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
     ```shell
     sudo yum install -y tar gcc git wget make patch.s390x
     ```
       
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP3)
     ```shell
     sudo zypper install -y tar gcc git wget make patch awk
     ```
   
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.10)
     ```shell
     sudo apt-get update
     sudo apt-get install -y tar gcc git wget make patch
@@ -33,12 +33,12 @@ _**General Notes:**_
 * Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/get-docker/)..  
 
 ## Step 2: Install Go
-* SLES 15 SP2
+* SLES 15 SP3
     ```shell
     sudo zypper install go1.16
     ```
     
-* Ubuntu 21.04
+* Ubuntu 21.10
     ```shell
     sudo apt-get install golang-1.16
     export PATH=/usr/lib/go-1.16/bin:$PATH
@@ -149,6 +149,6 @@ After Scope is installed, open your browser to `http://<hostname>:4040`
 _**Note:**_ _More information to install weave scope can be found [here](https://www.weave.works/docs/scope/latest/installing/#docker-single-node)_
     
 ### References:
-https://github.com/weaveworks/scope/
+- https://github.com/weaveworks/scope/
 
-https://www.weave.works/docs/scope/latest/introducing/
+- https://www.weave.works/docs/scope/latest/introducing/
