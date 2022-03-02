@@ -5,16 +5,15 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    RHEL (7.8, 7.9) have `2.0.0.648`
 *    RHEL (8.2, 8.4, 8.5) have `2.5.9`
 *    SLES 12 SP5  has `2.1-1.6`
-*    SLES 15 SP2,15 SP3 has `2.5-1.21`
+*    SLES 15 SP3 has `2.5-1.21`
 *    Ubuntu 18.04 has `2.5.1`
 *    Ubuntu 20.04 has `2.7.1`
-*    Ubuntu 21.04 has `2.7.2`
 *    Ubuntu 21.10 has `2.7.2`
 
-The instructions provided below specify the steps to build Ruby version 3.1.0 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build Ruby version 3.1.1 on Linux on IBM Z following distributions:
 *    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-*    SLES (12 SP5, 15 SP2, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.04, 21.10)
+*    SLES (12 SP5, 15 SP3)
+*    Ubuntu (18.04, 20.04, 21.10)
 
 
 _**General Notes:**_
@@ -30,7 +29,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.1.0/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.1.1/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -50,13 +49,13 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar
   ```
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 
   ```bash
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk
   ```
 
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
 
   ```bash
   sudo apt-get update
@@ -64,12 +63,12 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-### 3. Download Ruby 3.0.2 source code
+### 3. Download Ruby 3.1.1 source code
 ```bash
 cd $SOURCE_ROOT
-wget http://cache.ruby-lang.org/pub/ruby/3.1/ruby-3.1.0.tar.gz
-tar zxf ruby-3.1.0.tar.gz
-cd ruby-3.1.0
+wget http://cache.ruby-lang.org/pub/ruby/3.1/ruby-3.1.1.tar.gz
+tar zxf ruby-3.1.1.tar.gz
+cd ruby-3.1.1
 ```
 
 ### 4. Configure and Build Ruby
