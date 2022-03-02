@@ -4,15 +4,14 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 18.04 has `1.3.4`
 * Ubuntu 20.04 has `1.6.1`
-* Ubuntu (21.04, 21.10) has `1.9.0-1`
+* Ubuntu 21.10 has `1.9.0+1.7.5`
 
 
-
-The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.12.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build PHP Driver for MongoDB version 1.12.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
 
@@ -58,13 +57,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php72 php72-devel php72-json php72-openssl pkg-config which gawk
   ```
 
-* SLES (15 SP2, 15 SP3)
+* SLES 15 SP3
 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config gawk
   ```
 
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
 
   ```bash
   sudo apt-get update
@@ -76,13 +75,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.12.0
+  sudo env PATH=$PATH pecl install mongodb-1.12.1
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.12.0
+  sudo pecl install mongodb-1.12.1
   ```
 
   **Note:**
