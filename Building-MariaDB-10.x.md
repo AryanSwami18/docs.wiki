@@ -4,17 +4,16 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 
 *    RHEL (7.8, 7.9) has `5.5.68`
 *    RHEL (8.2, 8.4) has `10.3.28`
-*    SLES (12 SP5) has `10.2.41`
-*    SLES (15 SP2) has `10.4.22`
-*    SLES (15 SP3) has `10.5.13`
-*    Ubuntu (18.04) has `10.1.48`
-*    Ubuntu (20.04) has `10.3.32`
-*    Ubuntu (21.04, 21.10) have `10.5.13`
+*    SLES 12 SP5 has `10.2.41`
+*    SLES 15 SP3 has `10.5.13`
+*    Ubuntu 18.04 has `10.1.48`
+*    Ubuntu 20.04 has `10.3.34`
+*    Ubuntu 21.10 has `10.5.13`
 
 The instructions provided below specify the steps to build MariaDB v10.6.5 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.2, 8.4)
-* SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -62,15 +61,15 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
     ```bash
     sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname libarchive
     ```
-*   SLES (12 SP5)
+*   SLES 12 SP5
     ```bash
     sudo zypper install -y git gcc gcc-c++ make which wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel check-devel gawk pam-devel patch
     ```
-*   SLES (15 SP2, 15 SP3)
+*   SLES 15 SP3
     ```bash
     sudo zypper install -y which git gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel libboost_program_options-devel check-devel gawk pam-devel patch hostname
     ```
-*   Ubuntu (18.04, 20.04, 21.04, 21.10)
+*   Ubuntu (18.04, 20.04, 21.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev
