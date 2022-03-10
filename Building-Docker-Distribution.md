@@ -1,4 +1,7 @@
 # Building Docker Distribution
+
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for more information.
+
 Below versions of Docker Distribution are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 18.04 has `2.6.2`
