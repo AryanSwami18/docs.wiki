@@ -6,9 +6,9 @@ Below versions of Erlang are available in respective distributions at the time o
 *   Ubuntu 18.04 has `20.2.2`
 *   Ubuntu 20.04 has `22.2.7`
 *   Ubuntu 21.10 has `23.2.6`
-*   SLES 15 SP3 has  `22.3.1`
+*   SLES 15 SP3 has  `22.3-1.26`
 
-The instructions provided below specify the steps to build Erlang version 24.2.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Erlang version 24.2.2 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 *   SLES (12 SP5, 15 SP3)
 *   Ubuntu (18.04, 20.04, 21.10)
@@ -26,10 +26,10 @@ If you want to build erlang using manual steps, go to STEP 1.2.
 Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/24.2.1/build_erlang.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/24.2.2/build_erlang.sh
 
 # Build erlang
-bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11 }]
+bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11 }]
 ```
 
 If the build completes successfully, go to STEP 1.4. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
@@ -122,9 +122,9 @@ export SOURCE_ROOT=/<source_root>/
  
 ```
 cd $SOURCE_ROOT
-wget https://github.com/erlang/otp/releases/download/OTP-24.2.1/otp_src_24.2.1.tar.gz
-tar -xzf otp_src_24.2.1.tar.gz
-cd otp_src_24.2.1
+wget https://github.com/erlang/otp/releases/download/OTP-24.2.2/otp_src_24.2.2.tar.gz
+tar -xzf otp_src_24.2.2.tar.gz
+cd otp_src_24.2.2
 ./configure --prefix=/usr
 make
 sudo make install
@@ -137,7 +137,7 @@ erl --version
 ```
 You should see a shell shown below:
 ```
-Erlang/OTP 24 [erts-12.1] [source] [64-bit] [smp:2:2] [ds:2:2:10] [async-threads:1]
+Erlang/OTP 24 [erts-12.2.1] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
 
 Eshell V12.2.1  (abort with ^G)
 1>
@@ -148,7 +148,7 @@ _**Note:**_ To exit from the shell type \<CTRL\>-G, and then once User switch co
 #### 2.1) Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_24.2
+cd $SOURCE_ROOT/otp_src_24.2.2
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
