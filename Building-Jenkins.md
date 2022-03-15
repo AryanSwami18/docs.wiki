@@ -1,11 +1,11 @@
 # Building Jenkins
 
-Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.319.2)
+Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.332.1)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-_**Note:** Jenkins(v2.319.2) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.332.1) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
@@ -49,7 +49,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		```
 		* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-*	Ubuntu (18.04, 20.04, 21.04, 21.10)
+*	Ubuntu (18.04, 20.04, 21.10)
 
 	* With IBM SDK
 
