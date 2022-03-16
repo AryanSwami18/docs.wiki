@@ -80,7 +80,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
   sudo apt-get update
 
-  sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev git gcc g++ curl tar make bzip2 wget
+  sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev git gcc g++ curl tar make bzip2 wget libgnutls28-dev
   ```
 
 - Ubuntu (20.04, 21.04, 21.10)
@@ -113,6 +113,18 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 
 ```bash
     source /opt/rh/gcc-toolset-10/enable
+```
+- Install Wget (Only on Ubuntu 18.04)
+
+```bash
+    cd $HOME
+    wget https://ftp.gnu.org/gnu/wget/wget-1.20.3.tar.gz
+    tar -xzf  wget-1.20.3.tar.gz
+    cd wget-1.20.3
+    ./configure
+    make
+    sudo make install
+    export PATH=/usr/local/bin:$PATH
 ```
 
 ### 2.3) Set up other Env variables:
