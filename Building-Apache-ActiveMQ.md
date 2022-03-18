@@ -14,16 +14,11 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v5.16.4) was verified at the time of creation of these instructions_
+_**Note:** Apache ActiveMQ(v5.17.0) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-  * With IBM SDK
-    ```bash
-    sudo yum install -y java-1.8.0-ibm-devel net-tools wget tar
-    ```
-
   * With OpenJDK
     ```bash
     sudo yum install -y java-11-openjdk-devel net-tools wget tar
@@ -37,11 +32,6 @@ _**Note:** Apache ActiveMQ(v5.16.4) was verified at the time of creation of thes
     Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
 * SLES 12 SP5
-  * With IBM SDK
-    ```bash
-    sudo zypper install --auto-agree-with-licenses -y java-1_8_0-ibm-devel net-tools wget tar gzip
-    ```
-
   * With OpenJDK
     ```bash
     sudo zypper install -y java-11-openjdk-devel net-tools wget tar gzip
@@ -55,11 +45,6 @@ _**Note:** Apache ActiveMQ(v5.16.4) was verified at the time of creation of thes
     Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
 * SLES 15 SP3
-  * With IBM SDK
-    ```bash
-    sudo zypper install --auto-agree-with-licenses -y java-1_8_0-ibm-devel net-tools-deprecated wget tar gzip
-    ```
-
   * With OpenJDK
     ```bash
     sudo zypper install -y java-11-openjdk-devel net-tools-deprecated wget tar gzip
@@ -73,14 +58,6 @@ _**Note:** Apache ActiveMQ(v5.16.4) was verified at the time of creation of thes
     Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
 * Ubuntu (18.04, 20.04, 21.10)
-  * With IBM SDK
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y net-tools wget tar
-    ```
-
-     Download [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) SDK and follow the instructions as per given in the link. Update `JAVA_HOME` and `PATH` accordingly.
-
   * With OpenJDK
     ```bash
     sudo apt-get update
@@ -103,14 +80,7 @@ _**Note:** Apache ActiveMQ(v5.16.4) was verified at the time of creation of thes
   export JAVA_HOME=/usr/lib64/jvm/java-11-openjdk             # Only for SLES
   export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x         # Only for Ubuntu
   ```
-
-* Set environment variables only for IBM SDK:
-  ```bash
-  export JAVA_HOME=/usr/lib/jvm/java-1.8.0-ibm                # Only for RHEL
-  export JAVA_HOME=/usr/lib64/jvm/java-1.8.0-ibm              # Only for SLES
-  export JAVA_HOME=/<Path to IBM SDK>/                        # Only for Ubuntu
-  ```
-
+  
 * Set environment variables only for IBM Semeru Runtime:
   ```bash
   export JAVA_HOME=/<Path to JDK>/
@@ -152,7 +122,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO | Apache ActiveMQ 5.16.4 (localhost, ID:afc42d646687-46251-1645459764268-0:1) started
+    INFO | Apache ActiveMQ 5.17.0 (localhost, ID:e0e051374320-35253-1647499234859-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
