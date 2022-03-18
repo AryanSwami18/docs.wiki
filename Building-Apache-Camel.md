@@ -1,6 +1,6 @@
 # Building Apache Camel
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://camel.apache.org/blog/2021/12/log4j2/), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://camel.apache.org/blog/2021/12/log4j2/), for the updates on security vulnerabilities.
 
 #### _General Notes:_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -8,7 +8,7 @@ _**ATTENTION!!! This package uses Log4j. Please see details [here](https://camel
 
 [Apache Camel](https://camel.apache.org/) binary releases are available [here](https://camel.apache.org/releases/). To use these binaries, different Java flavours can be installed on the mentioned distributions.
 
-_**Note:** Apache Camel (v3.11.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Camel (v3.15.0) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 
@@ -16,7 +16,7 @@ _**Note:** Apache Camel (v3.11.0) was verified at the time of creation of these 
    export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
   * With OpenJDK:
     ```
@@ -34,7 +34,7 @@ _**Note:** Apache Camel (v3.11.0) was verified at the time of creation of these 
     ```
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 
   * With OpenJDK:
     ```
@@ -52,7 +52,7 @@ _**Note:** Apache Camel (v3.11.0) was verified at the time of creation of these 
     ```
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.10)
 
   * With OpenJDK
     ```
@@ -89,7 +89,7 @@ _**Note:** Apache Camel (v3.11.0) was verified at the time of creation of these 
   ```
 
 #### 4. Use required camel jars
-To use the camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-3.11.0/). There are also few [examples](https://github.com/apache/camel-examples/tree/main/examples#readme) available for reference.
+To use the camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-3.15.0/). There are also few [examples](https://github.com/apache/camel-examples/tree/main/examples#readme) available for reference.
 
 _Note:_ Apache Component references provides various references that offers services for messaging, sending data, notifications and various other services that can not only resolve easy messaging and transferring data but also provide securing of data. However few components such as Deep Java Library, kudu, hadoop, infinispan and OAI-PMH are not supported on s390x.  Java Flight Recorder is not available in IBM Semeru Runtime (OpenJ9).
 
@@ -99,4 +99,4 @@ If you want to build Camel from source, refer official [documentation](https://c
 - http://camel.apache.org/
 - https://camel.apache.org/components/latest/
 - https://camel.apache.org/docs/
-- https://camel.apache.org/releases/release-3.11.0/
+- https://camel.apache.org/releases/release-3.15.0/
