@@ -1,6 +1,6 @@
 # Building Neo4j
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://neo4j.com/security/log4j/), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://neo4j.com/security/log4j/), for the updates on security vulnerabilities.
 
 _**General Notes:**_      
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -9,24 +9,40 @@ _**General Notes:**_
 
 Neo4j binaries are available and can be downloaded from [here](https://neo4j.com/download/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Neo4j(v4.3.3) was verified at the time of creation of these instructions_
+_**Note:** Neo4j(v4.4.4) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install Java
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
-   * With AdoptOpenJDK 11
-      * Download and install AdoptOpenJDK 11 (Eclipse HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+      * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+    
+   * With OpenJDK11
+   ```
+        sudo yum install -y java-11-openjdk-devel
+   ```
   
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.04, 21.10)
 
-   * With AdoptOpenJDK 11
-      * Download and install AdoptOpenJDK 11 (Eclipse HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).  
+   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+      * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+    
+   * With OpenJDK11
+   ```
+        sudo apt-get update
+        sudo apt-get install -y openjdk-11-jdk
+   ```  
 	  
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 
-   * With AdoptOpenJDK 11
-      * Download and install AdoptOpenJDK 11 (Eclipse HotSpot) from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11#s390x_linux).
+   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+      * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+    
+   * With OpenJDK11
+   ```
+        sudo zypper install -y java-11-openjdk-devel
+   ```
 
 ## Step 2: Set Environment variables
 
