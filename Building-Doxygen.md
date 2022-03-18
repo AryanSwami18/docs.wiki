@@ -3,7 +3,7 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) have `1.8.5`
-* RHEL (8.2, 8.3, 8.4) have `1.8.14`
+* RHEL (8.2, 8.4, 8.5) have `1.8.14`
 * SLES 12 SP5 has `1.8.6`
 * SLES 15 SP3 have `1.8.14`
 * Ubuntu 18.04 has `1.8.13`
@@ -83,7 +83,7 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.2) Download source code
   ```sh
   cd $SOURCE_ROOT
-  git clone git://github.com/doxygen/doxygen.git
+  git clone https://github.com/doxygen/doxygen.git
   cd doxygen
   git checkout Release_1_9_3
   ```
