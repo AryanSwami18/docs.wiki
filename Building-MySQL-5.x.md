@@ -50,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ```shell
 cd $SOURCE_ROOT
-git clone git://github.com/mysql/mysql-server.git
+git clone https://github.com/mysql/mysql-server
 cd mysql-server
 git checkout mysql-5.7.37
 mkdir build
