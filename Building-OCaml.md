@@ -3,17 +3,17 @@
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `4.05.0`
-*    RHEL (8.2, 8.4) has `4.07.0`
+*    RHEL (8.2, 8.4, 8.5) has `4.07.0`
 *    SLES 12 SP5 has `4.03.0` 
-*    SLES (15 SP2, 15 SP3) has `4.05.0`
+*    SLES 15 SP3 has `4.05.0`
 *    Ubuntu 18.04 has `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
-*    Ubuntu 21.04 has `4.11.1`
+*    Ubuntu 21.10 has `4.11.1`
 
 The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.13.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.2, 8.4)
-*    SLES (12 SP5, 15 SP2, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.04)
+*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    SLES (12 SP5, 15 SP3)
+*    Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_  
 
@@ -29,16 +29,16 @@ _**General Notes:**_
   ```shell
   sudo yum install -y gcc make git awk sed diff
   ```
-* RHEL (8.2, 8.4)
+* RHEL (8.2, 8.4, 8.5)
   ```shell
   sudo yum install -y gcc make git gawk sed diffutils
   ```
-* SLES (12 SP5, 15 SP2, 15 SP3) 
+* SLES (12 SP5, 15 SP3) 
   ```shell
   sudo zypper install -y gcc make git gawk sed diffutils
   ```
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.10)
   ```shell
   sudo apt-get update
   sudo apt-get -y install gcc make git gawk sed diffutils
@@ -47,7 +47,7 @@ _**General Notes:**_
 #### 2. Download the OCaml source and navigate into the top-level directory:
   ```shell
   cd /<source_root>/
-  git clone git://github.com/ocaml/ocaml.git
+  git clone https://github.com/ocaml/ocaml.git
   cd ocaml
   git checkout 4.13.1
   ```
