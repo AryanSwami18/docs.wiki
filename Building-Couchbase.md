@@ -379,7 +379,7 @@ mkdir -p $SOURCE_ROOT/couchbase
 cd $SOURCE_ROOT/couchbase
 git config --global user.email your@email.addr
 git config --global user.name  your_name
-../repo init -u git://github.com/couchbase/manifest -m released/couchbase-server/6.0.4.xml
+../repo init -u https://github.com/couchbase/manifest -m released/couchbase-server/6.0.4.xml
 ../repo sync
 ```
 
