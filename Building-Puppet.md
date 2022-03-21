@@ -3,20 +3,20 @@
 Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `3.6.2`
-* RHEL (8.2, 8.4, 8.5) has `6.25.1`
+* RHEL (8.2, 8.4, 8.5) has `6.26.0`
 * Ubuntu 18.04 has `5.4.0`
 * Ubuntu 20.04 has `5.5.10`
 
-Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.13.1`, includes Puppet Server version `7.5.0` and Puppet Agent version `7.13.1`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
+Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.14.0`, includes Puppet Server version `7.6.0` and Puppet Agent version `7.14.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
-The instructions provided below specify the steps to build Puppet Server 7.5.0 on Linux on IBM Z for the following distributions
+The instructions provided below specify the steps to build Puppet Server 7.6.0 on Linux on IBM Z for the following distributions
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * Ubuntu (18.04, 20.04)
 
-The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.13.1 on Linux on IBM Z for the following distributions
+The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.14.0 on Linux on IBM Z for the following distributions
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * Ubuntu (18.04, 20.04)
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -30,7 +30,7 @@ If you want to build Puppet Server using manual steps, go to STEP 2. If you want
 Use the following commands to build Puppet using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Puppet). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/7.13.1/build_puppet.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/7.14.0/build_puppet.sh
 
 # Build Puppet Server
 bash build_puppet.sh -s server [-j Java to be used from {Eclipse_Adoptium_Temurin_runtime_11, OpenJDK11}]
@@ -87,7 +87,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get update
     sudo apt-get install -y openjdk-11-jdk
     ```
-_**Note:**_ Eclipse Adoptium Temurin Runtime 11 version `jdk-11.0.13+8` was used while verifying these instructions.
+_**Note:**_ Eclipse Adoptium Temurin Runtime 11 version `jdk-11.0.14+1.1` was used while verifying these instructions.
 
 #### 2.3) Set Environment Variables for JAVA
 
@@ -147,7 +147,7 @@ sudo mv lein /usr/bin/
 
 ```bash
 cd $SOURCE_ROOT
-git clone --recursive --branch 7.5.0 git://github.com/puppetlabs/puppetserver
+git clone --recursive --branch 7.6.0 https://github.com/puppetlabs/puppetserver
 cd puppetserver
 ```
 
@@ -199,8 +199,8 @@ RUBYOPT='-W0' lein run -c dev/puppetserver.conf
 ```
 The output should contain logs similar to:
 ```bash
-2021-12-16 07:36:13,644 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 7.5.0
-2021-12-16 07:36:13,644 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 7.5.0
+2022-03-16 08:11:54,201 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 7.6.0
+2022-03-16 08:11:54,201 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 7.6.0
 ```
 
 See https://puppet.com/docs/puppet/7/server/configuration.html for more information about configuration options.
@@ -232,7 +232,7 @@ See https://puppet.com/docs/puppet/7/server/configuration.html for more informat
     sudo zypper install -y gcc-c++ tar openssl-devel make wget gzip awk gzip
     ```
 
-  * SLES (15 SP2, 15 SP3)
+  * SLES 15 SP3
     ```bash
     sudo zypper install -y gcc-c++ tar make wget ruby-devel
     ```
@@ -251,7 +251,7 @@ cd ruby-2.7.2
 
 ```bash
 sudo -E env PATH="$PATH" gem install bundler rake-compiler
-sudo -E env PATH="$PATH" gem install puppet -v 7.13.1
+sudo -E env PATH="$PATH" gem install puppet -v 7.14.0
 ```
 
 #### 3.4) Configure Puppet Agent
@@ -268,7 +268,7 @@ Verify Puppet agent installation:
 ```bash
 puppet agent --version
 ```
-The output should be:  `7.13.1`
+The output should be:  `7.14.0`
 
 The following command will run Puppet agent in test mode using the default configuration file. This test requires a Puppet server to connect to.
 
@@ -276,7 +276,7 @@ The following command will run Puppet agent in test mode using the default confi
 puppet agent -t
 ```
 
-**_Note:_** *You may encounter a `puppet: command not found` error message on SLES (15 SP2, 15 SP3), run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.7.2/gems/puppet-7.13.1/bin/puppet /usr/local/bin/puppet`*
+**_Note:_** *You may encounter a `puppet: command not found` error message on SLES 15 SP3, run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.7.2/gems/puppet-7.14.0/bin/puppet /usr/local/bin/puppet`*
 
 ## References:
 
