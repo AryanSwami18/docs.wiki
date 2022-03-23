@@ -6,7 +6,7 @@
 
 [Apache Zeppelin](https://zeppelin.apache.org/) binaries are available and can be downloaded from [here](http://zeppelin.apache.org/download.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Zeppelin(v0.10.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Zeppelin(v0.10.1) was verified at the time of creation of these instructions_
 
 #### Step 1: Install Java
 ```bash
@@ -25,7 +25,7 @@ _**Note:** Apache Zeppelin(v0.10.0) was verified at the time of creation of thes
     ```shell
     sudo apt-get -y install wget tar 
 	```
-	* Download and install AdoptOpenJDK (OpenJDK11 with Eclipse OpenJ9)  from [here](https://adoptopenjdk.net/releases.html?variant=openjdk11&jvmVariant=openj9#s390x_linux).
+	* Download and install IBM Semeru Runtime (Java 11)  from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 #### Step 2: Set Environment Variables
 ```bash
