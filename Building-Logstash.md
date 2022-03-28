@@ -2,11 +2,11 @@
 
 **Note:** This package uses Log4j. Please see details [here](https://discuss.elastic.co/t/apache-log4j2-remote-code-execution-rce-vulnerability-cve-2021-44228-esa-2021-31/291476), for the updates on security vulnerabilities.
 
-The instructions provided below specify the steps to build Logstash 7.16.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Logstash 8.1.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
 
@@ -20,10 +20,10 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/7.16.3/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/8.1.0/build_logstash.sh
 
 # Build Logstash
-bash build_logstash.sh [Provide -j AdoptJDK11_openj9 to run with AdoptOpenJDK 11 (With OpenJ9)]
+bash build_logstash.sh [Provide -j (Temurin11|Semeru11|OpenJDK11) option for building with specific java]
 ```
 
 If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y curl ant gawk gcc make tar wget
   ```
 
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
 
   ```bash
   sudo apt-get update
@@ -69,27 +69,27 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (18.04, 20.04, 21.04, 21.10)
+  * Ubuntu (18.04, 20.04, 21.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ Version `jdk-11.0.13+8` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
+_**Note:**_ Version `jdk-11.0.14.1` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
 
 ## 4) Set the environment variables for Java 11
 ```bash
-export JAVA_HOME=/<Path to JDK 11>/
-export PATH=$JAVA_HOME/bin:$PATH
+export LS_JAVA_HOME=/<Path to JDK 11>/
+export PATH=$LS_JAVA_HOME/bin:$PATH
 ```
 
 ## 5) Download and Install Logstash
 
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-7.16.3-linux-aarch64.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-8.1.0-linux-aarch64.tar.gz
 
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-oss-7.16.3-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-oss-8.1.0-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 
 sudo groupadd elastic
@@ -104,7 +104,7 @@ Should output:
 ```bash
 Using JAVA_HOME defined java: <Path to JDK 11>
 WARNING, using JAVA_HOME while Logstash distribution comes with a bundled JDK
-logstash 7.16.3
+logstash 8.1.0
 ```
 ## References:
 
