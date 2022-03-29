@@ -1,7 +1,7 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.2.4 on Linux on IBM Z for the following distributions:
-*   Ubuntu (18.04, 20.04, 21.04, 21.10)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.2.6 on Linux on IBM Z for the following distributions:
+*   Ubuntu (18.04, 20.04, 21.10)
 *   SLES (12 SP5, 15 SP3)
 *   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 
@@ -18,7 +18,7 @@ _**General Notes:**_
    Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.2.4/build_crdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/21.2.6/build_crdb.sh
 
    # Build CockroachDB
    bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -31,14 +31,19 @@ _**General Notes:**_
    export SOURCE_ROOT=/<source_root>/
    ```
 
-   * Ubuntu (18.04, 20.04, 21.04, 21.10)
+   * Ubuntu (18.04, 20.04)
    ```shell
-   sudo apt-get update && sudo apt-get -y install g++ autoconf automake cmake wget libncurses5-dev bison xz-utils patch git curl ccache python
+   sudo apt-get update && sudo apt-get -y install autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git ccache python
+   ```
+   
+   * Ubuntu 21.10
+   ```shell
+   sudo apt-get update && sudo apt-get -y install autoconf automake libssl-dev cmake wget libncurses5-dev bison xz-utils patch g++ curl git ccache python
    ```
 
-   * SLES (12 SP5)
+   * SLES 12 SP5
    ```bash
-   sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz python gcc7-c++ zlib-devel bzip2 curl git ccache which
+   sudo zypper install -y libopenssl-devel autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz python gcc7-c++ zlib-devel bzip2 curl git ccache which
 
    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 100
    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 100
@@ -46,9 +51,9 @@ _**General Notes:**_
    sudo ln -f -s /usr/bin/gcc /usr/bin/cc
    ```
 
-   * SLES (15 SP3)
+   * SLES 15 SP3
    ```
-   sudo zypper install -y autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz gcc-c++ git python curl ccache
+   sudo zypper install -y libopenssl-devel autoconf automake wget ncurses-devel bison patch tar gzip cmake gawk xz gcc-c++ git python curl ccache
    ```
 
    * If applicable, link `/usr/bin/s390x-linux-gnu-gcc` to `/usr/bin/gcc` on SLES
@@ -59,7 +64,7 @@ _**General Notes:**_
    * RHEL (7.8, 7.9)
    ```bash
    sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-   sudo yum install -y git autoconf automake wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel devtoolset-7-gcc-c++ devtoolset-7-gcc curl diffutils gettext-devel python
+   sudo yum install -y git autoconf automake openssl-devel wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel devtoolset-7-gcc-c++ devtoolset-7-gcc curl diffutils gettext-devel python
    ```
 
    * RHEL (8.2, 8.4, 8.5)
@@ -83,13 +88,13 @@ _**General Notes:**_
    sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-g++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-g++
    ```
 
-#### 1.4) Build and install CMake (Only for RHEL 7.x and SLES 12 SP5)
+#### 1.4) Build and install CMake (Only for RHEL 7.x, SLES 12 SP5, Ubuntu 18.04 and Ubuntu 20.04)
 
    ```bash
    cd $SOURCE_ROOT
-   wget https://github.com/Kitware/CMake/releases/download/v3.13.4/cmake-3.13.4.tar.gz
-   tar -xvzf cmake-3.13.4.tar.gz
-   cd cmake-3.13.4
+   wget https://github.com/Kitware/CMake/releases/download/v3.20.3/cmake-3.20.3.tar.gz
+   tar -xvzf cmake-3.20.3.tar.gz
+   cd cmake-3.20.3
    ./bootstrap
    make
    sudo make install
@@ -112,12 +117,12 @@ _**General Notes:**_
 
 
 
-#### 1.6) Install Go 1.16.5
+#### 1.6) Install Go 1.16.6
 
    ```bash
    cd $SOURCE_ROOT
-   wget https://storage.googleapis.com/golang/go1.16.5.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.16.5.linux-s390x.tar.gz
+   wget https://storage.googleapis.com/golang/go1.16.6.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.16.6.linux-s390x.tar.gz
    export PATH=/usr/local/go/bin:$PATH
    ```
 
@@ -158,7 +163,7 @@ _**General Notes:**_
    cd $(go env GOPATH)/src/github.com/cockroachdb
    git clone https://github.com/cockroachdb/cockroach
    cd cockroach
-   git checkout v21.2.4
+   git checkout v21.2.6
    git submodule update --init --recursive # Fetch the submodules
    ```
 
@@ -239,13 +244,13 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v21.2.4-dirty
-Build Time:       2022/01/12 10:49:19
+Build Tag:        v21.2.6-dirty
+Build Time:       2022/03/25 09:36:51
 Distribution:     CCL
 Platform:         linux s390x (s390x-linux-gnu)
-Go Version:       go1.16.5
+Go Version:       go1.16.6
 C Compiler:       gcc 7.5.0
-Build Commit ID:  0c8df44947208da2f6234d2736e8ab6d3b0937c0
+Build Commit ID:  c7cfac57476f06e3154b2fc38e77982a8bbc64c2
 Build Type:       development
 ```
 
