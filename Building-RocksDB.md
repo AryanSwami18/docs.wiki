@@ -167,6 +167,8 @@ _**Note:** At the time of creation of these build instructions, rocksdbjni was v
   git checkout v6.27.3
   
   # Build and install the rocksdb C++ static library
+  sed -i 's/1.2.11/1.2.12/g' Makefile
+  sed -i 's/c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1/91844808532e5ce316b3c010929493c0244f3d37593afd6de04f71821d5136d9/g' Makefile
   make -j$(nproc) static_lib
   sudo make install-static
   ```
