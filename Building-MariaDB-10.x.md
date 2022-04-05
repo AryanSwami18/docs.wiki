@@ -3,15 +3,15 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.2, 8.4) has `10.3.28`
-*    SLES 12 SP5 has `10.2.41`
-*    SLES 15 SP3 has `10.5.13`
+*    RHEL (8.2, 8.4, 8.5) has `10.3.28`
+*    SLES 12 SP5 has `10.2.43`
+*    SLES 15 SP3 has `10.5.15`
 *    Ubuntu 18.04 has `10.1.48`
 *    Ubuntu 20.04 has `10.3.34`
-*    Ubuntu 21.10 has `10.5.13`
+*    Ubuntu 21.10 has `10.5.15`
 
-The instructions provided below specify the steps to build MariaDB v10.6.5 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.4)
+The instructions provided below specify the steps to build MariaDB v10.7.3 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
 * Ubuntu (18.04, 20.04, 21.10)
 
@@ -27,7 +27,7 @@ _**General Notes:**_
    Use the following commands to build mariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.6.5/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.7.3/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -55,9 +55,23 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     sudo make install
     export PATH=/usr/local/bin:$PATH
     ```
-_**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cmake throws error while updating submodules_    
+    _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cmake throws error while updating submodules_
+    
+    * Build CMake v3.7.3
+    ```bash
+    cd $SOURCE_ROOT
+    wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
+    tar xzf cmake-3.7.2.tar.gz
+    cd cmake-3.7.2
+    ./configure --prefix=/usr/
+    ./bootstrap --system-curl --parallel=16
+    make -j16
+    sudo make install
+    export PATH=/usr/local/bin:$PATH
+    cmake --version
+    ```    
 
-*   RHEL (8.2, 8.4)
+*   RHEL (8.2, 8.4, 8.5)
     ```bash
     sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname libarchive
     ```
@@ -81,14 +95,12 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.6.5
+   git checkout mariadb-10.7.3
    ```
 
 **3.2** Build and install
    ```bash
 	git submodule update --init --recursive
-	#Fix PCRE download link in cmake/pcre.cmake file
-	sed -i 's#http://ftp.pcre.org/pub/pcre/pcre2-10.37.zip#https://github.com/PhilipHazel/pcre2/releases/download/pcre2-10.37/pcre2-10.37.zip#g' cmake/pcre.cmake
 	mkdir $SOURCE_ROOT/build_mariadb
 	cd $SOURCE_ROOT/build_mariadb
 	cmake $SOURCE_ROOT/server
@@ -130,16 +142,16 @@ _**Note:** RHEL (7.8, 7.9) has older version of git in repo because of which cma
    ```
    The output should look similar to this:
    ```bash
- bin/mysqladmin  Ver 9.1 Distrib 10.6.5-MariaDB, for Linux on s390x
+ bin/mysqladmin  Ver 9.1 Distrib 10.7.3-MariaDB, for Linux on s390x
  Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
  
- Server version          10.6.5-MariaDB
+ Server version          10.7.3-MariaDB
  Protocol version        10
  Connection              Localhost via UNIX socket
  UNIX socket             /tmp/mysql.sock
- Uptime:                 6 sec
-
- Threads: 1  Questions: 1  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.166
+ Uptime:                 18 hours 34 min 11 sec
+ 
+ Threads: 1  Questions: 2  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.000
   ```
 
 ### Step 4: Execute MariaDB test cases(Optional)
