@@ -4,16 +4,16 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 
 * RHEL (7.8, 7.9) has `9.2.24`
 * RHEL (8.2, 8.4, 8.5) has `10.17`
-* SLES 12 SP5 has `14.1-3.3.1`
+* SLES 12 SP5 has `14.2-3.6.1`
 * SLES 15 SP3 has `14.1-5.6.1`
 * Ubuntu 18.04 has `10.19`
 * Ubuntu 20.04 has `12.9`
-* Ubuntu 21.10 has `13.5`
+* Ubuntu 21.10 has `13.6`
 
 
 The instructions provided below specify the steps to build PostgreSQL version 14.2 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.2, 8.4, 8.5)
-* SLES (12 SP5, 15 SP3)
+* SLES 15 SP3
 * Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
@@ -51,7 +51,7 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
   ```
 
-* SLES (12 SP5, 15 SP3)
+* SLES 15 SP3
   ```
   sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk gzip
   ```
