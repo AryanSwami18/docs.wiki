@@ -2,11 +2,11 @@
 
 _**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
 
-The instructions provided below specify the steps to build HBase version 2.4.8 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.4.11 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_
 
@@ -45,33 +45,33 @@ export SOURCE_ROOT=/<source_root>/
     ```
     * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
     
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
   * With IBM SDK
 
     ```bash
-    sudo zypper install -y git wget tar make gcc ant gawk gzip hostname
+    sudo zypper install -y git wget tar make gcc ant gawk gzip 
     sudo zypper install java-1_8_0-ibm-devel
     ```
   * With OpenJDK
 
     ```bash
-    sudo zypper install -y git wget tar make gcc ant gawk gzip hostname java-1_8_0-openjdk-devel
+    sudo zypper install -y git wget tar make gcc ant gawk gzip java-1_8_0-openjdk-devel
     ```
   * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
     ```bash
-    sudo zypper install -y git wget tar make gcc ant gawk gzip hostname
+    sudo zypper install -y git wget tar make gcc ant gawk gzip 
     ```
      * Download and Install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hostpot)
 
     ```bash
-    sudo zypper install -y git wget tar make gcc ant gawk gzip hostname
+    sudo zypper install -y git wget tar make gcc ant gawk gzip 
     ```
      * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
 
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
   * With IBM SDK
 
     ```bash
@@ -108,10 +108,10 @@ export SOURCE_ROOT=/<source_root>/
     * Download and Install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 
-_**Note:** At the time of creation of these build instructions, HBase 2.4.8 was verified with `IBM Java 8 SDK (build 8.0.6.36)`, `OpenJDK 8 (build 1.8.0_292)`, `Adoptium Temurin Runtime (build 1.8.0_302-b08)` and `IBM Semeru Runtime (build 1.8.0_292-b10)`._
+_**Note:** At the time of creation of these build instructions, HBase 2.4.11 was verified with `IBM Java 8 SDK (build 8.0.7.5)`, `OpenJDK 8 (build 1.8.0_312)`, `Adoptium Temurin Runtime (build 1.8.0_312-b07)` and `IBM Semeru Runtime (build 1.8.0_292-b10)`._
 
 
-### 1.2) Install libffi library (Only for Adoptium Temurin Runtime On SLES and Ubuntu (20.04, 21.04))
+### 1.2) Install libffi library (Only for Adoptium Temurin Runtime On SLES and Ubuntu (20.04, 21.10))
 ```bash
 cd "$SOURCE_ROOT"
 wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
@@ -125,7 +125,7 @@ Set environment variable `LD_LIBRARY_PATH`: (Only on SLES)
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
-Set environment variable `LD_LIBRARY_PATH`: (Only on Ubuntu (20.04, 21.04, 21.10))
+Set environment variable `LD_LIBRARY_PATH`: (Only on Ubuntu (20.04, 21.10))
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
@@ -153,8 +153,8 @@ export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PA
 
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.3.6/hbase-2.4.8-bin.tar.gz
-tar xvf hbase-2.4.8-bin.tar.gz
+wget https://archive.apache.org/dist/hbase/2.4.11/hbase-2.4.11-bin.tar.gz
+tar xvf hbase-2.4.11-bin.tar.gz
 ```
 
 ## Step 2: Verification (optional)
@@ -164,7 +164,7 @@ _**Note:** Before running HBase, environment variable `LD_LIBRARY_PATH` needs to
 Use the following commands to run HBase server:
 
 ```bash
-cd $SOURCE_ROOT/hbase-2.4.8
+cd $SOURCE_ROOT/hbase-2.4.11
 bin/start-hbase.sh
 ```
 The HBase Web UI could be accessed from http://\<IP or domain name of the host\>:16010 after HBase server is successfully started.
@@ -175,38 +175,39 @@ bin/hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.4.8, rf844d09157d9dce6c54fcd53975b7a45865ee9ac, Wed Oct 27 08:48:57 PDT 2021
+Version 2.4.11, r7e672a0da0586e6b7449310815182695bc6ae193, Tue Mar 15 10:31:00 PDT 2022
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
 hbase:001:0> create 'test', 'cf'
 Created table test
-Took 2.3982 seconds
+Took 4.8723 seconds
 => Hbase::Table - test
 hbase:002:0> list 'test'
 TABLE
 test
 1 row(s)
-Took 0.0567 seconds
+Took 0.1015 seconds
 => ["test"]
 hbase:003:0> put 'test', 'row1', 'cf:a', 'value1'
-Took 0.4999 seconds
+Took 0.8870 seconds
 hbase:004:0> put 'test', 'row2', 'cf:b', 'value2'
-Took 0.0064 seconds
+Took 0.0722 seconds
 hbase:005:0> put 'test', 'row3', 'cf:c', 'value3'
-Took 0.0067 seconds
+Took 0.0240 seconds
 hbase:006:0> scan 'test'
-ROW                        COLUMN+CELL
- row1                      column=cf:a, timestamp=2021-11-26T18:46:09.070, value=value1
- row2                      column=cf:b, timestamp=2021-11-26T18:46:19.224, value=value2
- row3                      column=cf:c, timestamp=2021-11-26T18:46:38.534, value=value3
+ROW                    COLUMN+CELL
+ row1                  column=cf:a, timestamp=2022-04-07T07:35:44.241, value=value1
+ row2                  column=cf:b, timestamp=2022-04-07T07:35:55.317, value=value2
+ row3                  column=cf:c, timestamp=2022-04-07T07:36:01.913, value=value3
 3 row(s)
-Took 0.2012 seconds
+Took 0.5762 seconds
 hbase:007:0> get 'test', 'row1'
-COLUMN                     CELL
- cf:a                      timestamp=2021-11-26T18:46:09.070, value=value1
+COLUMN                 CELL
+ cf:a                  timestamp=2022-04-07T07:35:44.241, value=value1
 1 row(s)
-Took 0.0801 seconds
+Took 0.2042 seconds
+hbase:008:0> exit
 ```
 If your session looks similar to the above, congrats, your standalone HBase server is operational!
 
