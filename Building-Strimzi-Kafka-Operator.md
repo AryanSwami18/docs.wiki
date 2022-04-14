@@ -2,11 +2,11 @@
 
 **Note:** This package uses Log4j. Please see details [here](https://strimzi.io/blog/2021/12/14/strimzi-and-log4shell/), for the updates on security vulnerabilities.
 
-The instructions provided below specify the steps to build or install Strimzi Kafka Operator 0.27.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build or install Strimzi Kafka Operator 0.28.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
 
 ## _**General Notes:**_
 
@@ -52,7 +52,7 @@ If you want to build Strimzi Kafka Operator using manual steps, go to Step 1.3.
 Use the following commands to build Strimzi Kafka Operator using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/strimzi-kafka-operator). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/strimzi-kafka-operator/0.27.1/build_strimzi.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/strimzi-kafka-operator/0.28.0/build_strimzi.sh
 # Build Strimzi Kafka Operator
 bash build_strimzi.sh [Provide -p option if the built docker images should be pushed onto a specified registry, provide -i option if you are using an insecure private docker registry, provide -s option if you want to build system tests dependencies as well, provide -h option to check usage]
 ```
@@ -66,7 +66,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   export PREFIX=/usr/local
-  export PATCH_URL=https://github.com/linux-on-ibm-z/scripts/tree/master/strimzi-kafka-operator/0.27.1/patch
+  export PATCH_URL=https://github.com/linux-on-ibm-z/scripts/tree/master/strimzi-kafka-operator/0.28.0/patch
   export CURPATH=$PATH
   export S390X_JNI_JAR_DIR=/<s390x_jni_jar_dir>/
   ```
@@ -86,7 +86,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum remove -y podman buildah
   sudo yum install -y yum-utils
   sudo yum-config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
-  sudo yum install -y git make cmake gcc gcc-c++ ghc ghc-Cabal ghc-Cabal-devel zlib-devel docker-ce docker-ce-cli containerd.io tar wget patch maven ruby curl openssl-devel conntrack hostname unzip procps snappy snappy-devel binutils bzip2 bzip2-devel lz4-devel libzstd-devel libasan python3 unzip which libarchive diffutils gzip file perl
+  sudo yum install -y git make cmake gcc gcc-c++ ghc ghc-Cabal ghc-Cabal-devel zlib-devel docker-ce docker-ce-cli containerd.io tar wget patch ruby curl openssl-devel conntrack hostname unzip procps snappy snappy-devel binutils bzip2 bzip2-devel lz4-devel libzstd-devel libasan python3 unzip which libarchive diffutils gzip file perl
   ```
 
 * SLES (12 SP5)
@@ -116,7 +116,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-8 40
   ```
 
-* Ubuntu (20.04, 21.04, 21.10)
+* Ubuntu (20.04, 21.10)
   ```bash
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata
@@ -206,7 +206,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
     make
     sudo make install
   ```
-### Step 1.9: Build rocksdbjni-5.18.4.jar and rocksdbjni-6.19.3.jar locally
+### Step 1.9: Build rocksdbjni jars locally
 * Install AdoptOpenJDK8 + OpenJ9 with Large heap
   ```bash
   cd $SOURCE_ROOT
@@ -214,21 +214,6 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo tar zxf OpenJDK8U-jdk_s390x_linux_openj9_linuxXL_8u282b08_openj9-0.24.0.tar.gz -C /opt/
   export JAVA_HOME=/opt/jdk8u282-b08
   export PATH=$JAVA_HOME/bin:$CURPATH
-  ```
-* Build and Create rocksdbjni-5.18.4.jar for s390x
-  ```bash
-  cd $SOURCE_ROOT
-  git clone https://github.com/facebook/rocksdb.git
-  cp -r rocksdb rocksdb-5 && cd rocksdb-5/
-  git checkout v5.18.4
-  sed -i '1656s/ARCH/MACHINE/g' Makefile
-  PORTABLE=1 make shared_lib
-  make rocksdbjava
-  mkdir -p $S390X_JNI_JAR_DIR
-  # Store rocksdbjni-5.18.4.jar in a temporary directory
-  cp -f java/target/rocksdbjni-5.18.4-linux64.jar $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar
-  sha1sum $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar > $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar.sha1
-  sed -i "s/ .*$//g" $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar.sha1
   ```
 
 * Install gflags 2.0
@@ -246,17 +231,46 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * Build and Create rocksdbjni-6.19.3.jar for s390x
   ```bash
   cd $SOURCE_ROOT
-  wget --no-check-certificate $PATCH_URL/rocksdb_v6.19.3.diff
-  mv rocksdb rocksdb-6 && cd rocksdb-6/
+  git clone https://github.com/facebook/rocksdb.git
+  cp -r rocksdb rocksdb-6.19 && cd rocksdb-6.19/
   git checkout v6.19.3
-  cat $SOURCE_ROOT/rocksdb_v6.19.3.diff | patch -p1 || error "rocksdb_v6.19.3.diff"
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RocksDB/v6.19.3/patch/rocksdb.diff | patch -p1 || error "rocksdb.diff"
+  curl -sSL https://github.com/facebook/rocksdb/commit/b4326b5273f677f28d5709e0f2ff86cf2d502bb3.patch | git apply --include="table/table_test.cc" - || error "c++-11 patch"
+  sed -i 's/1.2.11/1.2.12/g' Makefile
+  sed -i 's/c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1/91844808532e5ce316b3c010929493c0244f3d37593afd6de04f71821d5136d9/g' Makefile
   PORTABLE=1 make -j$(nproc) rocksdbjavastatic
-  # Store rocksdbjni-6.19.3.jar in a temporary directory
+  mkdir -p $S390X_JNI_JAR_DIR
   cp -f java/target/rocksdbjni-6.19.3-linux64.jar $S390X_JNI_JAR_DIR/rocksdbjni-6.19.3.jar
   sha1sum $S390X_JNI_JAR_DIR/rocksdbjni-6.19.3.jar > $S390X_JNI_JAR_DIR/rocksdbjni-6.19.3.jar.sha1
   sed -i "s/ .*$//g" $S390X_JNI_JAR_DIR/rocksdbjni-6.19.3.jar.sha1
   ```
 
+* Build and Create rocksdbjni-6.22.1.1.jar for s390x
+  ```bash
+  cd $SOURCE_ROOT
+  cp -r rocksdb rocksdb-6.22 && cd rocksdb-6.22/
+  git checkout v6.22.1
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RocksDB/v6.22.1/patch/rocksdb.diff | patch -p1 || error "rocksdb_v6.22.1.diff"
+  sed -i 's/1.2.11/1.2.12/g' Makefile
+  sed -i 's/c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1/91844808532e5ce316b3c010929493c0244f3d37593afd6de04f71821d5136d9/g' Makefile
+  PORTABLE=1 make -j$(nproc) rocksdbjavastatic
+  cp -f java/target/rocksdbjni-6.22.1-linux64.jar $S390X_JNI_JAR_DIR/rocksdbjni-6.22.1.1.jar
+  sha1sum $S390X_JNI_JAR_DIR/rocksdbjni-6.22.1.1.jar > $S390X_JNI_JAR_DIR/rocksdbjni-6.22.1.1.jar.sha1
+  sed -i "s/ .*$//g" $S390X_JNI_JAR_DIR/rocksdbjni-6.22.1.1.jar.sha1
+  ```
+
+* Build and Create rocksdbjni-5.18.4.jar for s390x (Only when you want to run system tests)
+  ```bash
+  cd $SOURCE_ROOT
+  mv rocksdb rocksdb-5 && cd rocksdb-5/
+  git checkout v5.18.4
+  sed -i '1656s/ARCH/MACHINE/g' Makefile
+  PORTABLE=1 make shared_lib
+  make rocksdbjava
+  cp -f java/target/rocksdbjni-5.18.4-linux64.jar $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar
+  sha1sum $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar > $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar.sha1
+  sed -i "s/ .*$//g" $S390X_JNI_JAR_DIR/rocksdbjni-5.18.4.jar.sha1
+  ```
 ### Step 1.10: Build zstd-jni-1.4.5-6.jar locally (Only when you want to run system tests)
 * Install SBT
   ```bash
@@ -288,19 +302,23 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
     export PATH=$CURPATH
   ```
-### Step 1.12: Install Maven (Only on SLES, Ubuntu and RHEL 7.x)
+### Step 1.12: Install Maven
   ```bash
     cd $SOURCE_ROOT
-    wget https://archive.apache.org/dist/maven/maven-3/3.8.2/binaries/apache-maven-3.8.2-bin.tar.gz
-    tar -zxf apache-maven-3.8.2-bin.tar.gz
-    export PATH=$SOURCE_ROOT/apache-maven-3.8.2/bin:$PATH
+    wget https://archive.apache.org/dist/maven/maven-3/3.8.4/binaries/apache-maven-3.8.4-bin.tar.gz
+    tar -zxf apache-maven-3.8.4-bin.tar.gz
+    export PATH=$SOURCE_ROOT/apache-maven-3.8.4/bin:$PATH
     mvn --version
   ```
-### Step 1.13: Copy locally built rocksdbjni-6.19.3.jar into local maven repo
+### Step 1.13: Copy locally built rocksdbjni jars into local maven repo
   ```bash
     mkdir -p $HOME/.m2/repository/org/rocksdb/rocksdbjni/6.19.3
     cp -f $S390X_JNI_JAR_DIR/rocksdbjni-6.19.3.jar $HOME/.m2/repository/org/rocksdb/rocksdbjni/6.19.3/rocksdbjni-6.19.3.jar
     cp -f $S390X_JNI_JAR_DIR/rocksdbjni-6.19.3.jar.sha1 $HOME/.m2/repository/org/rocksdb/rocksdbjni/6.19.3/rocksdbjni-6.19.3.jar.sha1
+
+    mkdir -p $HOME/.m2/repository/org/rocksdb/rocksdbjni/6.22.1.1
+    cp -f $S390X_JNI_JAR_DIR/rocksdbjni-6.22.1.1.jar $HOME/.m2/repository/org/rocksdb/rocksdbjni/6.22.1.1/rocksdbjni-6.22.1.1.jar
+    cp -f $S390X_JNI_JAR_DIR/rocksdbjni-6.22.1.1.jar.sha1 $HOME/.m2/repository/org/rocksdb/rocksdbjni/6.22.1.1/rocksdbjni-6.22.1.1.jar.sha1
   ```
 ### Step 1.14: Start docker service
   ```bash
@@ -394,7 +412,7 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
     ```
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10)
   * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
     * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
@@ -403,7 +421,7 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
     ```
     sudo apt-get install -y openjdk-11-jdk
     ```	
-_**Note:** At the time of creation of these build instructions, Strimzi was verified with IBM Semeru Runtime (`build 11.0.13+8 with openj9-0.29.0`), Eclipse Adoptium Temurin Runtime (`build 11.0.13+8`) and OpenJDK 11 (latest distro provided version) on all above distributions._
+_**Note:** At the time of creation of these build instructions, Strimzi was verified with IBM Semeru Runtime (`build 11.0.14.1+1 with openj9-0.30.1`), Eclipse Adoptium Temurin Runtime (`build 11.0.14.1+1`) and OpenJDK 11 (latest distro provided version) on all above distributions._
 
 * Set the environment variables for Java 11
   ```bash
@@ -436,14 +454,14 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
   ```bash
   cd $SOURCE_ROOT
   export KUBERNETES_VERSION=`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`
-  curl -LO https://github.com/kubernetes/minikube/releases/download/v1.24.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
+  curl -LO https://github.com/kubernetes/minikube/releases/download/v1.25.2/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
   curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
   ```
 * Set up the environment for minikube service 
   ```bash
   sudo setenforce 0  (Only on RHEL)
   ```
-### Step 1.22: Build kaniko-executor docker image locally
+### Step 1.22: Build kaniko-executor v1.7.0 docker image locally
 ```bash
   cd $SOURCE_ROOT
   git clone https://github.com/GoogleContainerTools/kaniko.git
@@ -456,19 +474,18 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
 * Download the source and patches
   ```bash
   cd $SOURCE_ROOT
-  wget --no-check-certificate $PATCH_URL/operator_0.27.1.diff
+  wget --no-check-certificate $PATCH_URL/operator_0.28.0.diff
   git clone https://github.com/strimzi/strimzi-kafka-operator.git
   cd strimzi-kafka-operator/
-  git checkout 0.27.1
+  git checkout 0.28.0
   ```
 * Apply patches
   ```bash
-  patch -p1 < $SOURCE_ROOT/operator_0.27.1.diff
-  sed -i 's/"$code" == "404"/"$code" == "404" || "$code" == "000"/g' docker-images/build.sh  (Only on SLES 12 SP5)
+  patch -p1 < $SOURCE_ROOT/operator_0.28.0.diff
   ```
 * Set up environment variables for building docker images
   ```bash
-  export DOCKER_TAG=0.27.1
+  export DOCKER_TAG=0.28.0
   export DOCKER_BUILDX=buildx
   export DOCKER_BUILD_ARGS="--platform linux/s390x --load"
   ```
@@ -476,7 +493,7 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
   ```bash
   make clean
   #Skip the tests run during the build
-  make MVN_ARGS='-DskipTests -DskipITs' all
+  make MVN_ARGS='-DskipTests' all
   ```
   Once this completes, you should have the following new repositories under your username (organization name) on that registry:
   *  `$DOCKER_REGISTRY/$DOCKER_ORG/jmxtrans`
@@ -489,8 +506,8 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
   <br>If you do not want to push images to your repository after building them locally, you can use the below commands instead:
 
   ```bash
-  make MVN_ARGS='-DskipTests -DskipITs' java_install
-  make MVN_ARGS='-DskipTests -DskipITs' docker_build
+  make MVN_ARGS='-DskipTests' java_install
+  make MVN_ARGS='-DskipTests' docker_build
   ```
 * If you choose to push the built images to your registry in the above step, you could update the following deployment configuration files as well, so that the newly built images will be pulled from your repositories rather than the official Strimzi repositories when being deployed in a Kubernetes (Minikube) cluster:
   ```bash
@@ -500,15 +517,11 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
         packaging/install/cluster-operator/060-Deployment-strimzi-cluster-operator.yaml
   ```
 
-### Step 1.24: Build Strimzi-kafka-bridge binary and docker image
+### Step 1.24: Retag and push Strimzi-kafka-bridge docker image
 ```bash
-  cd $SOURCE_ROOT
-  export DOCKER_TAG=0.21.3
-  git clone https://github.com/strimzi/strimzi-kafka-bridge.git
-  cd strimzi-kafka-bridge/
-  git checkout 0.21.3
-  make all  #When you want to push the image to your registry
-  make java_package docker_build  #When you only want to build the image
+  docker pull quay.io/strimzi/kafka-bridge:0.21.4
+  docker tag quay.io/strimzi/kafka-bridge:0.21.4 $DOCKER_REGISTRY/$DOCKER_ORG/kafka-bridge:0.21.4
+  docker push $DOCKER_REGISTRY/$DOCKER_ORG/kafka-bridge:0.21.4
 ```
 
 ## Step 2: Run unit tests and integration tests (optional)
@@ -516,8 +529,6 @@ _**Note:** At the time of creation of these build instructions, Strimzi was veri
 ### Step 2.1: Set up environment variables
 ```bash
   export TEST_CLUSTER=minikube
-  export DOCKER_TAG=0.27.1
-  export BRIDGE_IMAGE=$DOCKER_REGISTRY/$DOCKER_ORG/kafka-bridge:0.21.3
 ```
 ### Step 2.2: Start minikube service
 ```bash
@@ -572,19 +583,7 @@ Increase the **memory space** and the **number of CPU cores** allocated to `mini
   cd keycloak-init-container
   docker buildx build --platform linux/s390x --push --tag ${DOCKER_REGISTRY}/keycloak/keycloak-init-container:master .
 ```
-### Step 3.3: Build and push Strimzi test-clients images to your registry
-```bash
-  cd $SOURCE_ROOT
-  git clone https://github.com/strimzi/test-clients.git
-  cd test-clients
-  git checkout 0.1.1
-  export DOCKER_TAG=0.1.1
-  export DOCKER_VERSION_ARG=0.1.1
-  ./docker-images/build-images.sh build
-  export DOCKER_ORG=strimzi-test-clients
-  ./docker-images/build-images.sh
-```
-### Step 3.4: Build Golang 1.17 toolchain image
+### Step 3.3: Build Golang 1.17 toolchain image
 ```bash
   cd $SOURCE_ROOT
   mkdir golang-wasmtime && cd golang-wasmtime
@@ -593,7 +592,7 @@ Increase the **memory space** and the **number of CPU cores** allocated to `mini
   wget --no-check-certificate $PATCH_URL/golang-wasmtime.Dockerfile
   docker build -t golang-wasmtime:1.17 -f ./golang-wasmtime.Dockerfile .
 ```
-### Step 3.5: Build and push open-policy-agent image to your registry
+### Step 3.4: Build and push open-policy-agent image to your registry
 ```bash
   cd $SOURCE_ROOT
   wget --no-check-certificate $PATCH_URL/opa.diff
@@ -611,7 +610,7 @@ Increase the **memory space** and the **number of CPU cores** allocated to `mini
   docker tag openpolicyagent/opa:0.34.0 ${DOCKER_REGISTRY}/openpolicyagent/opa:latest
   docker push ${DOCKER_REGISTRY}/openpolicyagent/opa:latest
 ```
-### Step 3.6: Build kaniko-executor docker image v1.6.0 locally
+### Step 3.5: Build kaniko-executor v1.6.0 docker image locally
 ```bash
   cd $SOURCE_ROOT
   mkdir system_test && cd system_test
@@ -622,42 +621,34 @@ Increase the **memory space** and the **number of CPU cores** allocated to `mini
   patch -p1 < ../kaniko.diff
   docker buildx build --platform linux/s390x --load --build-arg GOARCH=s390x -t local/kaniko-project/executor:v1.6.0 -f ./deploy/Dockerfile .
 ```
-### Step 3.7: Apply patches for system tests
+### Step 3.6: Apply patches for system tests
 ```bash
   cd $SOURCE_ROOT
-  export DOCKER_ORG=your_organization_name    #username (organization name) on DOCKER_REGISTRY
   wget --no-check-certificate $PATCH_URL/systemtests.diff
   sed -i "s/YOUR_OWN_REPO/${DOCKER_REGISTRY}/g" systemtests.diff
   sed -i "s/YOUR_OWN_ORG/${DOCKER_ORG}/g" systemtests.diff
   cd strimzi-kafka-operator/
   patch -p1 < ${SOURCE_ROOT}/systemtests.diff
 ```
-### Step 3.8: Build previous releases of Strimzi-kafka-operator
+### Step 3.7: Build previous releases of Strimzi-kafka-operator
 * Prepare directories
   ```bash
   cd $SOURCE_ROOT
-  mkdir -p system_test/0.26.0
+  mkdir -p system_test/0.27.1
   mkdir -p system_test/0.24.0
   ```
-* Build Strimzi-kafka-operator 0.26.0
+* Build Strimzi-kafka-operator 0.27.1
   ```bash
-  cd $SOURCE_ROOT/system_test/0.26.0
-  wget --no-check-certificate $PATCH_URL/operator_0.26.0.diff
-  wget --no-check-certificate $PATCH_URL/operator_log4j_0.26.0.diff
-  wget --no-check-certificate $PATCH_URL/incompatible_types_0.26.0.diff   (Only when using IBM Semeru Runtime)
-
+  cd $SOURCE_ROOT/system_test/0.27.1
+  wget --no-check-certificate $PATCH_URL/operator_0.27.1.diff
   git clone https://github.com/strimzi/strimzi-kafka-operator.git
   cp -r strimzi-kafka-operator ../0.24.0/
   cd strimzi-kafka-operator/
-  git checkout 0.26.0
-  patch -p1 < ../operator_0.26.0.diff
-  #To avoid Log4Shell vulnerability
-  patch -p1 < ../operator_log4j_0.26.0.diff
-  sed -i 's/"$code" == "404"/"$code" == "404" || "$code" == "000"/g' docker-images/build.sh   (Only on SLES 12 SP5)
-  patch -p1 < ../incompatible_types_0.26.0.diff   (Only when using IBM Semeru Runtime)
-  export DOCKER_TAG=0.26.0
+  git checkout 0.27.1
+  patch -p1 < ../operator_0.27.1.diff
+  export DOCKER_TAG=0.27.1
   #Skip the tests run during the build
-  make MVN_ARGS='-DskipTests -DskipITs' all
+  make MVN_ARGS='-DskipTests' all
   ```
 * Build Strimzi-kafka-operator 0.24.0
   ```bash
@@ -675,23 +666,18 @@ Increase the **memory space** and the **number of CPU cores** allocated to `mini
   patch -p1 < ../incompatible_types_0.24.0.diff  (Only when using IBM Semeru Runtime)
   export DOCKER_TAG=0.24.0
   #Skip the tests run during the build
-  make MVN_ARGS='-DskipTests -DskipITs' all
+  make MVN_ARGS='-DskipTests' all
   ```
 
-### Step 3.9: Build previous releases of Strimzi-kafka-bridge
-* Build Strimzi-kafka-bridge 0.20.3  
+### Step 3.8: Build previous releases of Strimzi-kafka-bridge
+* Build Strimzi-kafka-bridge 0.21.3  
   ```bash
-  cd $SOURCE_ROOT/system_test/0.26.0
-  wget --no-check-certificate $PATCH_URL/bridge_0.20.3.diff
-  wget --no-check-certificate $PATCH_URL/bridge_log4j_0.20.3.diff
-  export DOCKER_TAG=0.20.3
+  cd $SOURCE_ROOT/system_test/0.27.1
+  export DOCKER_TAG=0.21.3
   git clone https://github.com/strimzi/strimzi-kafka-bridge.git
   cp -r strimzi-kafka-bridge ../0.24.0/
   cd strimzi-kafka-bridge/
-  git checkout 0.20.3
-  patch -p1 < ../bridge_0.20.3.diff
-  #To avoid Log4Shell vulnerability
-  patch -p1 < ../bridge_log4j_0.20.3.diff
+  git checkout 0.21.3
   make all
   ```
 * Build Strimzi-kafka-bridge 0.20.1  
@@ -707,12 +693,12 @@ Increase the **memory space** and the **number of CPU cores** allocated to `mini
   patch -p1 < ../bridge_log4j_0.20.1.diff
   make all
   ```
-### Step 3.10: Run the test suite
+### Step 3.9: Run the test suite
 * Please follow the instructions in Step 2.1 to set up environment variables.  
-* Use the following commands to execute a group of system tests (for example tests in `bridge` profile):
+* Use the following commands to execute a group of system tests (for example tests in `acceptance` profile):
   ```bash
   cd $SOURCE_ROOT/strimzi-kafka-operator
-  mvn -f systemtest/pom.xml -Pbridge -DexcludedGroups=flaky,loadbalancer,networkpolicies, -Dmaven.javadoc.skip=true -B -V -Dfailsafe.rerunFailingTestsCount=2 -Djunit.jupiter.execution.parallel.enabled=false -Djunit.jupiter.execution.parallel.config.fixed.parallelism=1 verify
+  mvn -f systemtest/pom.xml -Pacceptance -DexcludedGroups=flaky,loadbalancer,networkpolicies, -Dmaven.javadoc.skip=true -B -V -Dfailsafe.rerunFailingTestsCount=2 -Djunit.jupiter.execution.parallel.enabled=false -Djunit.jupiter.execution.parallel.config.fixed.parallelism=1 verify
   ```
   * Available regression test profiles are: `azp_kafka_oauth`, `azp_security`, `azp_dynconfig_listeners_tracing_watcher`, `azp_operators`, `azp_rolling_update_bridge`, `azp_connect_mirrormaker` and `azp_remaining`.
   * Other common test profiles are: `acceptance`, `smoke`, `azp_upgrade`, `azp_kafka_upgrade`, `bridge`, `operators`, `components` and `all`.
@@ -724,12 +710,12 @@ Increase the **memory space** and the **number of CPU cores** allocated to `mini
   mvn -f systemtest/pom.xml -Pazp_upgrade -Dit.test=StrimziDowngradeST#testDowngradeStrimziVersion -Dmaven.javadoc.skip=true -B -V -Dfailsafe.rerunFailingTestsCount=2 verify
   ```
 _**Note:**_The following test failures or errors are observed both on Intel and s390x:__
-  *  ConnectBuilderST.setup
-  *  AllNamespacesST.setup
-  *  SingleNamespaceST.setup
-  *  SpecificST.testRackAware
-  *  SpecificST.testRackAwareConnectCorrectDeployment
-  *  SpecificST.testRackAwareConnectWrongDeployment
+  *  ConnectBuilderIsolatedST.setup
+  *  SpecificIsolatedST.testRackAware
+  *  SpecificIsolatedST.testRackAwareConnectCorrectDeployment
+  *  SpecificIsolatedST.testRackAwareConnectWrongDeployment
+
+_**Note:**_ Test case `DrainCleanerIsolatedST` will fail on s390x since its dependencies `Strimzi drain-cleaner` and `GraalVM` lack s390x support at this moment.
 ## Step 4: Deploy the Kafka Cluster Operator on Kubernetes or Minikube (Optional)
 * Please ensure the Strimzi images built in Step 1 have been pushed to your specified docker registry before performing this step.
 * The original installation files assume you're installing into the namespace `myproject`. If you wish to use a different one, you'll need to replace it in the installation files using the below command. 
