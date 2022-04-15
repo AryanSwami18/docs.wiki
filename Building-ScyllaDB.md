@@ -361,9 +361,9 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   * Ant
 ```
   cd "$SOURCE_ROOT"
-  URL=https://downloads.apache.org/ant/binaries/apache-ant-1.10.11-bin.tar.gz
+  URL=https://downloads.apache.org/ant/binaries/apache-ant-1.10.12-bin.tar.gz
   curl -sSL $URL | tar xzf -
-  export ANT_HOME="$SOURCE_ROOT/apache-ant-1.10.11"
+  export ANT_HOME="$SOURCE_ROOT/apache-ant-1.10.12"
   export PATH=$PATH:"$ANT_HOME/bin"
 ```
 
