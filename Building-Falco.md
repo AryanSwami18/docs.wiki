@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.30.0 on Linux on IBM Z for following distributions:
 
-*    Ubuntu (18.04, 20.04, 21.04, 21.10)
+*    Ubuntu (18.04, 20.04, 21.10)
 *    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-*    SLES (12 SP5, 15 SP2, 15 SP3)
+*    SLES (12 SP5, 15 SP3)
 
 _**General Notes:**_
 * _When following the steps below please use standard permission user unless otherwise specified._
@@ -30,7 +30,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   export SOURCE_ROOT=/<source_root>/
   ```
 
-  * Ubuntu (18.04, 20.04, 21.04, 21.10)
+  * Ubuntu (18.04, 20.04, 21.10)
     ```bash
     sudo apt-get update
 
@@ -66,7 +66,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
     ```
 
-  * SLES (15 SP2, 15 SP3)
+  * SLES 15 SP3
     ```bash
     export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
     sudo zypper -n install gcc gcc-c++ git-core cmake libjq-devel ncurses-devel yaml-cpp-devel \
@@ -133,7 +133,7 @@ sed -i 's/d620e7caf3ed5f9c28d727fa799918ad3ef69c80975905646bb549a6019cdcbd/ce8e5
 sed -i 's+http://download.sysdig.com/dependencies/protobuf-cpp-3.5.0.tar.gz+https://github.com/protocolbuffers/protobuf/releases/download/v3.13.0/protobuf-cpp-3.13.0.tar.gz+g' protobuf.cmake
 sed -i 's/e4ba8284a407712168593e79e6555eb2/6425d7466db2efe5a80de1e38899f317/g' protobuf.cmake
 sed -i 's/PATCH_COMMAND wget http/#PATCH_COMMAND wget http/g' protobuf.cmake
-
+cd $SOURCE_ROOT/falco/build
 make
 make package            # build deb/rpm packages (only on Ubuntu and RHEL)
 sudo make install
