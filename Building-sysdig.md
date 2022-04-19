@@ -6,7 +6,7 @@ Below versions of Sysdig are available in respective distributions at the time o
 * Ubuntu 21.10 has `0.27.1`
 * SLES 12 SP5 has `0.15.1`
 
-The instructions provided below specify the steps to build Sysdig version 0.28.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.28.0 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.10)
@@ -136,6 +136,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   sed -i 's+http://download.sysdig.com/dependencies/protobuf-cpp-3.5.0.tar.gz+https://github.com/protocolbuffers/protobuf/releases/download/v3.13.0/protobuf-cpp-3.13.0.tar.gz+g' protobuf.cmake
   sed -i 's/e4ba8284a407712168593e79e6555eb2/6425d7466db2efe5a80de1e38899f317/g' protobuf.cmake
   sed -i 's/PATCH_COMMAND wget http/#PATCH_COMMAND wget http/g' protobuf.cmake
+  cd $SOURCE_ROOT/sysdig/build
   make
   sudo make install
 ```
