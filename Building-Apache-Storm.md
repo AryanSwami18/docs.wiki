@@ -1,7 +1,6 @@
 # Apache Storm
 
-
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
 
 #### _General Notes:_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -9,7 +8,7 @@ _**ATTENTION!!! This package uses Log4j. Please see details [here](https://loggi
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm(v2.3.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm(v2.4.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 ```
@@ -17,65 +16,25 @@ export SOURCE_ROOT=/<source_root>/
 ```
 * RHEL (7.8, 7.9)
   ```
-  sudo yum install -y snappy snappy-devel bzip2 bzip2-devel curl java-1.8.0-openjdk-devel gcc-c++ make which zlib-devel procps tar wget python xz diffutils
+  sudo yum install -y curl java-1.8.0-openjdk-devel which procps tar wget python 
   ```
    
-  * Build GCC 7.3.0:
-
-      ```
-      cd $SOURCE_ROOT
-      mkdir gcc
-      cd gcc
-      wget https://ftpmirror.gnu.org/gcc/gcc-7.3.0/gcc-7.3.0.tar.xz
-      tar -xf gcc-7.3.0.tar.xz
-      cd gcc-7.3.0
-      ./contrib/download_prerequisites
-      mkdir objdir
-      cd objdir
-      ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
-             --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
-             --enable-threads=posix --with-system-zlib --disable-multilib
-      make -j 8
-      sudo make install
-      sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-      sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
-      sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
-      export PATH=/opt/gcc/bin:"$PATH"
-      export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
-      export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
-      export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/7.3.0/include
-      sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
-      sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
-      ```
-
-* RHEL (8.2, 8.4)
+* RHEL (8.2, 8.4, 8.5)
   ```bash
-  sudo yum install -y snappy snappy-devel bzip2 bzip2-devel java-1.8.0-openjdk-devel curl gcc-c++ make which zlib-devel procps tar wget python3 diffutils xz
+  sudo yum install -y java-1.8.0-openjdk-devel curl which procps tar wget python3 
   sudo ln /usr/bin/python3 /usr/bin/python
   ```
 
-* SLES (12 SP5)
+* SLES (12 SP5, 15 SP3)
   ```
-  sudo zypper install -y unzip snappy-devel libzip2 bzip2 curl gcc7 gcc7-c++ make which zlib-devel tar wget python
-  sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-  sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
-  sudo ln -sf /usr/bin/gcc /usr/bin/cc
+  sudo zypper install -y curl which tar wget python
   ```
 
-* SLES (15 SP2, 15 SP3)
-  ```bash
-  sudo zypper install -y unzip snappy-devel libzip5 bzip2 curl gcc-c++ make which zlib-devel tar wget python gzip
-  ```
-
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 21.10)
   ```bash
   sudo apt update
-  sudo apt-get install -y libsnappy-dev libbz2-dev curl gcc-7 g++-7 make libz-dev tar wget lbzip2 python gnupg2
-  sudo ln -sf /usr/bin/python2 /usr/bin/python  # For Ubuntu (20.04, 21.04) only
-  sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
-  sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-  sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
-  sudo ln -sf /usr/bin/gcc /usr/bin/cc
+  sudo apt-get install -y curl tar wget python gnupg2
+  sudo ln -sf /usr/bin/python2 /usr/bin/python  # For Ubuntu (20.04, 21.10) only
   ```
 ## Step 2: Set environment variables
 ```bash
@@ -83,20 +42,11 @@ export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-## Step 3: Create rocksdbjni-5.18.4.jar for s390x
-
-*   Build and Create Rocksdb Jar
-
-    ```bash
-	cd $SOURCE_ROOT
-	git clone git://github.com/facebook/rocksdb.git
-	cd rocksdb
-	git checkout v5.18.4
-	sed -i -e "s/-march=native/-march=z196/" build_tools/build_detect_platform
-	sed -i -e "s/-momit-leaf-frame-pointer/-DDUMBDUMMY/" Makefile
-	PORTABLE=1 make shared_lib
-	make rocksdbjava
-	```
+## Step 3: Download Rocksdb v6.27.3 jar for s390x
+```bash
+cd $SOURCE_ROOT/
+wget https://repo1.maven.org/maven2/org/rocksdb/rocksdbjni/6.27.3/rocksdbjni-6.27.3.jar
+```
 
 ## Step 4: Setting up a Storm cluster
 
@@ -145,15 +95,10 @@ export PATH=$JAVA_HOME/bin:$PATH
 		_**Note:**_
 		_The port is configured by ui.port. Please provide <port_no> of your choice. It is set to 8080 by default._
 	
-   *   Replace Rocksdbjni Jar.
+   *   Replace Rocksdbjni Jar for s390x.
 	   ```bash
-		cd $SOURCE_ROOT/rocksdb/java/target
-		cp rocksdbjni-5.18.4-linux64.jar  rocksdbjni-5.18.4-linux64.jar.backup
-		jar -xf rocksdbjni-5.18.4-linux64.jar
-		cp librocksdbjni-linux64.so librocksdbjni-linuxs390x.so
-		jar -ufv rocksdbjni-5.18.4-linux64.jar librocksdbjni-linuxs390x.so
-		cp rocksdbjni-5.18.4-linux64.jar  rocksdbjni-5.18.4.jar
-		mv  $SOURCE_ROOT/rocksdb/java/target/rocksdbjni-5.18.4.jar  $SOURCE_ROOT/<apache_storm_folder>/lib/rocksdbjni-5.18.4.jar
+		cd $SOURCE_ROOT
+		mv  $SOURCE_ROOT/rocksdbjni-6.27.3.jar  $SOURCE_ROOT/<apache_storm_folder>/lib/rocksdbjni-5.18.4.jar
 		```
    *   Run the Storm daemons.
 	   ```bash
@@ -167,4 +112,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.3.0/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.4.0/DEVELOPER.md
