@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 7.12.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
-* SLES 15 SP2
+* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* SLES 15 SP3
 * Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
@@ -41,14 +41,14 @@ export SOURCE_ROOT=/<source_root>/
   scl enable devtoolset-7 bash
   ```
 
-* RHEL (8.1, 8.2, 8.3)
+* RHEL (8.2, 8.4, 8.5)
 
   ```bash
   sudo yum install -y curl git gcc-c++ gzip make python2 python3 java-11-openjdk-devel unzip zip tar wget patch xz
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
-* SLES 15 SP2
+* SLES 15 SP3
 
   ```bash
   sudo zypper install -y curl git gcc-c++ gzip make python python3 java-11-openjdk-devel unzip zip tar wget patch xz which gawk
@@ -190,6 +190,8 @@ _**Note:**_
   `src/dev/build/tasks/nodejs/verify_existing_node_builds_task.test.ts`
   `x-pack/plugins/reporting/server/export_types/printable_pdf/lib/pdf/index.test.ts`
   `x-pack/plugins/reporting/server/routes/diagnostic/browser.test.ts`
+
+* _Some test cases fail but pass when executed individually._
 
 #### 11) Install Kibana
 
