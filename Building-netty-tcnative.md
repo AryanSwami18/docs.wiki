@@ -4,7 +4,7 @@
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES 15 SP3 has `1.1.33`
 
-The instructions provided below specify the steps to build netty-tcnative v2.0.50 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.51 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP3)
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.50/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.51/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -85,7 +85,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ Version `jdk-11.0.13+8` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
+_**Note:**_ Version `jdk-11.0.14.1+1` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
 
 ##### 2.2) Set JAVA_HOME
 
@@ -126,8 +126,8 @@ scl enable devtoolset-7 bash
 ##### 2.6) Install Go (Only for SLES)
 ```shell
  cd $SOURCE_ROOT
- wget https://storage.googleapis.com/golang/go1.16.3.linux-s390x.tar.gz
- sudo tar -C /usr/local -xzf go1.16.3.linux-s390x.tar.gz
+ wget https://storage.googleapis.com/golang/go1.18.linux-s390x.tar.gz
+ sudo tar -C /usr/local -xzf go1.18.linux-s390x.tar.gz
  export PATH=/usr/local/go/bin:$PATH
  export GOROOT=/usr/local/go
  export GOPATH=/usr/local/go/bin
@@ -148,7 +148,7 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.50.Final
+ git checkout netty-tcnative-parent-2.0.51.Final
 ```
 
 ### Step 4: Build netty-tcnative
@@ -157,8 +157,8 @@ scl enable devtoolset-7 bash
  #Replace boringssl source code link to the one supported on s390x.
  sed -i '86,86 s/chromium-stable/patch-s390x-Jan2021/g' pom.xml
  sed -i '90,90 s/3a667d10e94186fd503966f5638e134fe9fb4080/d83fd4af80af244ac623b99d8152c2e53287b9ad/g' pom.xml
- sed -i '55,55 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g' boringssl-static/pom.xml
- sed -i '56,56 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
+ sed -i '54,54 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g' boringssl-static/pom.xml
+ sed -i '55,55 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
 ```
  
  * Add GCC patch (Only for Ubuntu 21.10)
@@ -166,10 +166,10 @@ scl enable devtoolset-7 bash
  curl -o gcc_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/patch/gcc_patch.diff 
  cp gcc_patch.diff /tmp/gcc_patch.diff
 
- sed -i "185i <exec executable=\"git\" failonerror=\"true\" dir=\"\${boringsslSourceDir}\" resolveexecutable=\"true\">"  boringssl-static/pom.xml
- sed -i "186i      <arg value=\"apply\" /> "  boringssl-static/pom.xml
- sed -i "187i   <arg value=\"/tmp/gcc_patch.diff\" />"  boringssl-static/pom.xml
- sed -i "188i   </exec>"  boringssl-static/pom.xml
+ sed -i "182i <exec executable=\"git\" failonerror=\"true\" dir=\"\${boringsslSourceDir}\" resolveexecutable=\"true\">"  boringssl-static/pom.xml
+ sed -i "183i      <arg value=\"apply\" /> "  boringssl-static/pom.xml
+ sed -i "184i   <arg value=\"/tmp/gcc_patch.diff\" />"  boringssl-static/pom.xml
+ sed -i "185i   </exec>"  boringssl-static/pom.xml
 ```
 
  * Build netty-tcnative
