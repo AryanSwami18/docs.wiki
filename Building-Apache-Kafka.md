@@ -110,7 +110,7 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
  * Build Rocksdbjni jar using build script
    ```shell
    cd $SOURCE_ROOT
-   wget https://github.com/linux-on-ibm-z/scripts/blob/master/RocksDB/v6.22.1/build_rocksdb.sh
+   wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RocksDB/v6.22.1/build_rocksdb.sh
    bash build_rocksdb.sh
    ```
 
