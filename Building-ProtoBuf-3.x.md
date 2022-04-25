@@ -1,3 +1,5 @@
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 # Building Protobuf
 
 Below versions of [Protobuf](https://developers.google.com/protocol-buffers/) are available in respective distributions at the time of creation of these build instructions:
@@ -116,6 +118,6 @@ make check
 ```
 
 ## References:
-https://developers.google.com/protocol-buffers/
+- https://developers.google.com/protocol-buffers/
 
-https://github.com/protocolbuffers/protobuf/blob/v3.14.0/src/README.md
+- https://github.com/protocolbuffers/protobuf/blob/v3.14.0/src/README.md
