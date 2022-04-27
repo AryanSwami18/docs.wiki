@@ -6,7 +6,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu 21.10 has `1.7.4`
 
-The instructions provided below specify the steps to build Consul v1.11.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.11.4 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build Consul v1.11.3 on Lin
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.11.3/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.11.4/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -62,7 +62,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.17.5/build_go.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.17.7/build_go.sh
 bash build_go.sh 
 ```
 
@@ -76,7 +76,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.11.3
+git checkout v1.11.4
 make tools
 make dev
 
@@ -92,8 +92,8 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.11.3
-Revision e319d7ed5+CHANGES
+Consul v1.11.4
+Revision 944e8ce+CHANGES
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -108,19 +108,15 @@ make test
 The `make test` command will run the tests.
 
 _**Note:**_
-  _1. Following test is failing on s390x and x86:_<br/>
+  _1. Following test is failing on s390x and x86 under the module `github.com/hashicorp/consul/agent/consul`:_<br/>
   ```bash
   TestCheckTCPPassing
   ```
-  _2. If you encounter a failure in `TestTakeReturn` under `github.com/hashicorp/consul/sdk/freeport`, changing ulimit to a larger number could make the test pass. For example:_
-  ```bash
-  ulimit -n 2048
-  ```
-  _3. If you encounter a failure in `TestDebugCommand` under `github.com/hashicorp/consul/command/debug`, setting umask value to 0022 could make the test pass. For example:_
+  _2. If you encounter a failure in `TestDebugCommand` under `github.com/hashicorp/consul/command/debug`, setting umask value to 0022 could make the test pass. For example:_
   ```bash
   umask 0022
   ```
-  _4. Some tests like `TestConnectCAConfig_GetSetForceNoCrossSigning`, `TestClient_SnapshotRPC_TLS` and `TestManager_BasicLifecycle` might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
+  _3. Some tests under `github.com/hashicorp/consul/agent/consul` might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
   ```bash
   go test -v <package_name> -run <failed_test_name>
   ```
@@ -167,8 +163,8 @@ _**Note:**_
   ```
   [
     {
-        "ID": "41bb1447-e925-3fe0-6895-678b284f1811",
-        "Node": "9890ecc4ad37",
+        "ID": "7b9dc35c-64f7-72e6-d9f3-3e9c6169f4e3",
+        "Node": "7d2671295c95",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
