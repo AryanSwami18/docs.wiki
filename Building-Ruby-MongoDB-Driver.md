@@ -2,15 +2,15 @@
 
 Below versions of Ruby Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
-*   Ubuntu (18.04, 20.04, 21.04, 21.10) has `2.5.1-1`
+*   Ubuntu (18.04, 20.04, 21.10) has `2.5.1-1`
 *   RHEL (7.8, 7.9) has `2.11.3`
 *   RHEL (8.2, 8.4, 8.5) has `2.5.1`
 
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.17.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.17.1 on Linux on IBM Z for following distributions:
 
 *   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-*   SLES (12 SP5, 15 SP2, 15 SP3)
-*   Ubuntu (18.04, 20.04, 21.04, 21.10)
+*   SLES (12 SP5, 15 SP3)
+*   Ubuntu (18.04, 20.04, 21.10)
 
 _**General Notes:**_ 	
 * _When following the steps below please use a standard permission user unless otherwise specified._  
@@ -41,12 +41,12 @@ export SOURCE_ROOT=/<source_root>/
     ```
 	*   MongoDB Ruby driver requires Ruby version >= 2.5. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
-*   SLES (15 SP2, 15 SP3)
+*   SLES 15 SP3
     ```
     sudo zypper install -y make gcc ruby ruby-devel
     ```
 
-*   Ubuntu (18.04, 20.04, 21.04, 21.10)
+*   Ubuntu (18.04, 20.04, 21.10)
     ```
     sudo apt-get update
     sudo apt-get install -y make gcc ruby ruby-dev
@@ -54,8 +54,8 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 1.2) Install the mongo gem
     
-    sudo gem install mongo -v 2.17.0                    # RHEL 8.x, SLES 15.x and Ubuntu
-    sudo env PATH=$PATH gem install mongo -v 2.17.0     # RHEL 7.x and SLES 12.x        
+    sudo gem install mongo -v 2.17.1                    # RHEL 8.x, SLES 15.x and Ubuntu
+    sudo env PATH=$PATH gem install mongo -v 2.17.1     # RHEL 7.x and SLES 12.x        
     
 ## Step 2: Basic validation test
 
@@ -93,7 +93,7 @@ db = Mongo::Client.new([ server_addr ], :database => test_db)
 
 db[:collection].drop
 
-result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.17.0'})
+result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.17.1'})
 
 3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -109,7 +109,7 @@ ruby test.rb
 
 Executing the test program should produce a similar output to this (the Object IDs will vary):
 ```shell
-{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.17.0"}
+{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.17.1"}
 {"_id"=>1, "line"=>1}
 {"_id"=>2, "line"=>2}
 {"_id"=>3, "line"=>3}
