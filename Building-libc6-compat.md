@@ -4,14 +4,14 @@
 Below version of [libc6-compat (musl-libc)](http://musl.libc.org/) is available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 18.04 has `1.1.19`
 * Ubuntu 20.04 has `1.1.24`
-* Ubuntu 21.04 has `1.2.2`
 * Ubuntu 21.10 has `1.2.2`
+* Ubuntu 22.04 has `1.2.2`
 
-The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.2.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [libc6-compat](https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat) version 1.2.3 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -25,7 +25,7 @@ If you want to build libc6-compat using manual steps, go to Step 2.
 Use the following commands to build libc6-compat using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/libc6-compat). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/libc6-compat/1.2.2/build_libc6compat.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/libc6-compat/1.2.3/build_libc6compat.sh
 # Build libc6-compat
 bash build_libc6compat.sh
 ```
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ## Step 2: Install the Dependencies
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.5)
 
         sudo yum install -y gcc gcc-c++ make wget tar
 
@@ -42,7 +42,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
         sudo zypper install -y gcc gcc-c++ make wget tar bzip2 zlib-devel gzip
 
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10, 22.04)
 
         sudo apt-get update
         sudo apt-get install -y gcc g++ tar wget make cmake bzip2 zlib1g-dev g++-multilib
@@ -53,13 +53,13 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.2.2.tar.gz
-  tar -xzf musl-1.2.2.tar.gz
+  wget http://git.musl-libc.org/cgit/musl/snapshot/musl-1.2.3.tar.gz
+  tar -xzf musl-1.2.3.tar.gz
   ```
 
 * Build and Install libc6-compat
   ```
-  cd $SOURCE_ROOT/musl-1.2.2
+  cd $SOURCE_ROOT/musl-1.2.3
   ./configure
   make
   sudo make install
@@ -100,4 +100,3 @@ main host system library directories.
  * https://pkgs.alpinelinux.org/package/edge/main/s390x/libc6-compat
  * http://musl.libc.org/
  * http://git.musl-libc.org/cgit/musl/tree/INSTALL#n161
- 
