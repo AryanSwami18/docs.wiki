@@ -1,5 +1,7 @@
 # Building ZeroTier
 
+_**Note:**_ These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 The DRAFT instructions provided below specify the steps to build ZeroTier version 1.2.12 on Linux on IBM Z for following distributions:
 
 * RHEL (7.4, 7.5, 7.6)
