@@ -7,13 +7,13 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 18.04 has `5.4.0`
 * Ubuntu 20.04 has `5.5.10`
 
-Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.14.0`, includes Puppet Server version `7.6.0` and Puppet Agent version `7.14.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
+Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.16.0`, includes Puppet Server version `7.7.0` and Puppet Agent version `7.16.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
-The instructions provided below specify the steps to build Puppet Server 7.6.0 on Linux on IBM Z for the following distributions
+The instructions provided below specify the steps to build Puppet Server 7.7.0 on Linux on IBM Z for the following distributions
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * Ubuntu (18.04, 20.04)
 
-The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.14.0 on Linux on IBM Z for the following distributions
+The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.16.0 on Linux on IBM Z for the following distributions
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
 * Ubuntu (18.04, 20.04)
 * SLES (12 SP5, 15 SP3)
@@ -30,7 +30,7 @@ If you want to build Puppet Server using manual steps, go to STEP 2. If you want
 Use the following commands to build Puppet using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Puppet). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/7.14.0/build_puppet.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/7.16.0/build_puppet.sh
 
 # Build Puppet Server
 bash build_puppet.sh -s server [-j Java to be used from {Eclipse_Adoptium_Temurin_runtime_11, OpenJDK11}]
@@ -100,9 +100,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```bash
 cd $SOURCE_ROOT
-wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.10.9-bin.tar.gz
-tar -xvf apache-ant-1.10.9-bin.tar.gz
-export ANT_HOME=$SOURCE_ROOT/apache-ant-1.10.9
+wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.10.12-bin.tar.gz
+tar -xvf apache-ant-1.10.12-bin.tar.gz
+export ANT_HOME=$SOURCE_ROOT/apache-ant-1.10.12
 export PATH=$ANT_HOME/bin:$PATH
 ```
 
@@ -110,9 +110,9 @@ export PATH=$ANT_HOME/bin:$PATH
 
 ```bash
 cd $SOURCE_ROOT
-wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.2.tar.gz
-tar -xzf ruby-2.7.2.tar.gz
-cd ruby-2.7.2
+wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.6.tar.gz
+tar -xzf ruby-2.7.6.tar.gz
+cd ruby-2.7.6
 ./configure && make && sudo -E env PATH="$PATH" make install
 ```
 
@@ -147,7 +147,7 @@ sudo mv lein /usr/bin/
 
 ```bash
 cd $SOURCE_ROOT
-git clone --recursive --branch 7.6.0 https://github.com/puppetlabs/puppetserver
+git clone --recursive --branch 7.7.0 https://github.com/puppetlabs/puppetserver
 cd puppetserver
 ```
 
@@ -179,9 +179,6 @@ RUBYOPT='-W0' PUPPETSERVER_HEAP_SIZE=6G lein test # to run the clojure test suit
 
 _**Note:** Following test case errors are observed both on s390x and amd64_
 * Tests which are failing on RHEL (8.2, 8.4, 8.5) with OpenJDK 11 consistently
-
-  * `puppetlabs.puppetserver.ruby.http-client-test/https-tls-defaults`: This test case error is similar to a [known issue](https://puppet.com/docs/puppetserver/5.3/ssl_server_certificate_change_and_virtual_ips.html) which occurs when Puppet server makes multiple outbound HTTPS requests.
-
   * `puppetlabs.services.certificate-authority.certificate-authority-int-test/double-encoded-request-not-allowed`: This test case error is realted to using an untrusted SSL certificate.
 
 _**Note:** In some cases (especially for RHEL 7 installations) you might see massive errors in the log similar to `Failed to load feature test for posix: can't find user for 0` or `Puppet::Error: Cannot determine basic system flavour`, this is a [known issue](https://puppet.com/docs/pe/2021.0/osp/server/known_issues.html#tmp-directory-mounted-noexec) caused by `JRuby`. To work around this issue, you can either mount the `/tmp` directory without `noexec`, or choose a different temporary directory, as indicated in the issue link._
@@ -199,8 +196,8 @@ RUBYOPT='-W0' lein run -c dev/puppetserver.conf
 ```
 The output should contain logs similar to:
 ```bash
-2022-03-16 08:11:54,201 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 7.6.0
-2022-03-16 08:11:54,201 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 7.6.0
+2022-04-22 20:02:49,777 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 7.7.0
+2022-04-22 20:02:49,778 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 7.7.0
 ```
 
 See https://puppet.com/docs/puppet/7/server/configuration.html for more information about configuration options.
@@ -241,9 +238,9 @@ See https://puppet.com/docs/puppet/7/server/configuration.html for more informat
 
 ```bash
 cd $SOURCE_ROOT
-wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.2.tar.gz
-tar -xzf ruby-2.7.2.tar.gz
-cd ruby-2.7.2
+wget https://cache.ruby-lang.org/pub/ruby/2.7/ruby-2.7.6.tar.gz
+tar -xzf ruby-2.7.6.tar.gz
+cd ruby-2.7.6
 ./configure && make && sudo -E env PATH="$PATH" make install
 ```
 
@@ -251,7 +248,7 @@ cd ruby-2.7.2
 
 ```bash
 sudo -E env PATH="$PATH" gem install bundler rake-compiler
-sudo -E env PATH="$PATH" gem install puppet -v 7.14.0
+sudo -E env PATH="$PATH" gem install puppet -v 7.16.0
 ```
 
 #### 3.4) Configure Puppet Agent
@@ -268,7 +265,7 @@ Verify Puppet agent installation:
 ```bash
 puppet agent --version
 ```
-The output should be:  `7.14.0`
+The output should be:  `7.16.0`
 
 The following command will run Puppet agent in test mode using the default configuration file. This test requires a Puppet server to connect to.
 
@@ -276,7 +273,7 @@ The following command will run Puppet agent in test mode using the default confi
 puppet agent -t
 ```
 
-**_Note:_** *You may encounter a `puppet: command not found` error message on SLES 15 SP3, run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.7.2/gems/puppet-7.14.0/bin/puppet /usr/local/bin/puppet`*
+**_Note:_** *You may encounter a `puppet: command not found` error message on SLES 15 SP3, run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.5.0/gems/puppet-7.16.0/bin/puppet /usr/local/bin/puppet`*
 
 ## References:
 
