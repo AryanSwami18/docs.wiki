@@ -18,17 +18,17 @@ Service Catalog Client Binary for v0.3.1 is available [here](https://github.com/
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.1, 8.2, 8.3)
+*   RHEL (7.8, 7.9, 8.4, 8.5)
     ```
     sudo yum install -y git curl wget gzip
     ```
 
-*   SLES (12 SP5, 15 SP1, 15 SP2)
+*   SLES (12 SP5, 15 SP3)
     ```
     sudo zypper install -y git curl wget gzip
     ```
 
-*   Ubuntu (18.04, 20.04, 20.10)
+*   Ubuntu (18.04, 20.04, 21.10, 22.04)
     ```
     sudo apt-get update
     sudo apt-get install -y git curl wget gzip
