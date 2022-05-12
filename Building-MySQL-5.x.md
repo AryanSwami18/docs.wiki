@@ -2,11 +2,11 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	Ubuntu (18.04) has `5.7.37`
+*	Ubuntu 18.04 has `5.7.38`
 
-The instructions provided below specify the steps to build MySQL version 5.7.37 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [MySQL](https://www.mysql.com/) version 5.7.38 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9)
-*	SLES (12 SP5)
+*	SLES 12 SP5
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -21,7 +21,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.37/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.38/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -52,7 +52,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server
 cd mysql-server
-git checkout mysql-5.7.37
+git checkout mysql-5.7.38
 mkdir build
 cd build
 ```
