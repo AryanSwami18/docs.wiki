@@ -3,18 +3,19 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 - RHEL (7.8, 7.9) has `5.4.16`
-- RHEL (8.2, 8.4, 8.5) has `7.2.24`
+- RHEL (8.4, 8.5) has `7.2.24`
 - SLES 12 SP5 has `7.0.7`
 - SLES 15 SP3 has `7.4.6`
-- Ubuntu (18.04) has `7.2+60`
-- Ubuntu (20.04) has `7.4+75`
-- Ubuntu (21.10) has `8.0+82`
+- Ubuntu 18.04 has `7.2+60`
+- Ubuntu 20.04 has `7.4+75`
+- Ubuntu 21.10 has `8.0+82`
+- Ubuntu 22.04 has `8.1.2`
 
-The instructions provided below specify the steps to build PHP v8.1.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.1.5 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+- RHEL (7.8, 7.9, 8.4, 8.5)
 - SLES (12 SP5, 15 SP3)
-- Ubuntu (18.04, 20.04, 21.10)
+- Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 _**General Notes:**_
 
@@ -28,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.1.2/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.1.5/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -41,37 +42,37 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
     export SOURCE_ROOT=/<source_root>/
     PACKAGE_NAME="PHP"
-    PACKAGE_VERSION="8.1.2"
+    PACKAGE_VERSION="8.1.5"
     PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
 ### 2.1) Install the system dependencies
 
-- RHEL (7.x)
+- RHEL (7.8, 7.9)
 
   ```bash
   sudo yum install -y autoconf curl libcurl libcurl-devel libtool wget libxml2 libxml2-devel ncurses ncurses-devel libzip-devel libzip zlib-devel bzip2 git tar gcc gcc-c++ postgresql postgresql-devel pkgconfig make tcl
   ```
 
-- RHEL (8.x)
+- RHEL (8.4, 8.5)
 
   ```bash
   sudo yum install -y autoconf curl libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
   ```
 
-- SLES (12 SP5)
+- SLES 12 SP5
 
   ```bash
   sudo zypper install -y autoconf curl libtool libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc gcc-c++ make gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
-- SLES (15 SP3)
+- SLES 15 SP3
 
   ```bash
   sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc gcc-c++ libzip5 postgresql12 nginx postgresql12-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
-- Ubuntu (18.04)
+- Ubuntu 18.04
 
   ```bash
   sudo apt-get update
@@ -83,7 +84,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev git gcc g++ curl tar make bzip2 wget libgnutls28-dev
   ```
 
-- Ubuntu (20.04, 21.04, 21.10)
+- Ubuntu (20.04, 21.10, 22.04)
 
   ```bash
   sudo apt-get update
@@ -275,7 +276,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   - SLES 12 SP5: Test setlocale_variation2.phpt
   - Test pcntl_unshare_03.phpt,pcntl_unshare_04.phpt (also intermittently fails on x86) For more [info ](http://gcov.php.net/viewer.php?version=PHP_HEAD&func=tests&file=ext%2Fpcntl%2Ftests%2Fpcntl_unshare_03.phpt)
   - RHEL 7.x: Test bug76815.phpt
-  - RHEL 8.x, UB (20.04, 21.04, 21.10): Test bug76675.phpt and bug77535.phpt
+  - RHEL 8.x, UB (20.04, 21.10, 22.04): Test bug76675.phpt and bug77535.phpt
 
   _**Note:**_
 
@@ -305,9 +306,9 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 The output should be similar to:
 
 ```bash
-PHP 8.1.2 (cli) (built: Feb 16 2022 06:48:13) (NTS)
+PHP 8.1.5 (cli) (built: Apr 20 2022 16:13:55) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.1.2, Copyright (c) Zend Technologies
+Zend Engine v4.1.5, Copyright (c) Zend Technologies
 ```
 
 ### References:
