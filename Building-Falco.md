@@ -35,7 +35,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo apt-get update
 
     sudo apt-get install -y git cmake build-essential libncurses-dev pkg-config autoconf libtool libelf-dev curl rpm \
-        linux-headers-$(uname -r)
+        linux-headers-$(uname -r) \
+        libz-dev libssl-dev libcurl4-gnutls-dev libexpat1-dev gettext gcc
     ```
 
   * RHEL (7.8, 7.9)
@@ -58,7 +59,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
     sudo zypper -n install gcc7 gcc7-c++ git-core cmake ncurses-devel libopenssl-devel \
         libcurl-devel protobuf-devel=2.6.1-7.3.16 patch which automake autoconf libtool libelf-devel \
-        "kernel-default-devel=${KERNEL_VERSION}"
+        "kernel-default-devel=${KERNEL_VERSION}" \
+        libexpat-devel tcl gettext-tools openssl tar curl
         
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
@@ -71,7 +73,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     export KERNEL_VERSION=$(uname -r | sed 's/-default//g')
     sudo zypper -n install gcc gcc-c++ git-core cmake libjq-devel ncurses-devel yaml-cpp-devel \
         libopenssl-devel libcurl-devel c-ares-devel protobuf-devel patch which automake autoconf \
-        libtool libelf-devel "kernel-default-devel=${KERNEL_VERSION}"
+        libtool libelf-devel "kernel-default-devel=${KERNEL_VERSION}" \
+        libexpat-devel tcl-devel gettext-tools tar curl
     ```
 
   * Install CMake v3.7.2 (Only for RHEL 7.x and SLES 12 SP5)
@@ -86,6 +89,18 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo make install
     export PATH=/usr/local/bin:$PATH
     cmake --version
+    ```
+    
+  * Install Git version 2.27.0 (Only for Ubuntu and SLES)
+    ```sh
+    cd $SOURCE_ROOT
+    wget https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.27.0.tar.gz
+    tar -xvf git-2.27.0.tar.gz
+    cd git-2.27.0
+    make prefix=/usr/local all
+    sudo make prefix=/usr/local install
+    export PATH=$PWD:$PATH
+    git --version
     ```
 
 ## Step 3: Download, configure and build Falco
