@@ -48,7 +48,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   * SLES (12 SP5)
     ```sh
     sudo zypper install -y gcc7 gcc7-c++ git cmake automake autoconf libtool zlib-devel wget pkg-config \
-        curl patch glibc-devel-static libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod
+        curl patch glibc-devel-static libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod \
+	libexpat-devel tcl gettext-tools openssl libopenssl-devel libcurl-devel tar
     
     #switch to GCC 7
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
@@ -59,21 +60,24 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   * SLES (15 SP3)
     ```sh
     sudo zypper install -y gcc gcc-c++ git cmake patch automake autoconf libtool wget pkg-config \
-       curl glibc-devel-static libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod
+       curl glibc-devel-static libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod \
+       libexpat-devel tcl-devel gettext-tools tar libopenssl-devel libcurl-devel
     ```
 
   * Ubuntu (18.04)
     ```sh
 	sudo apt-get update
     sudo apt-get install -y git cmake build-essential pkg-config autoconf \
-       wget curl patch libtool libelf-dev linux-headers-$(uname -r) kmod
+       wget curl patch libtool libelf-dev linux-headers-$(uname -r) kmod \
+       libz-dev libssl-dev libcurl4-gnutls-dev libexpat1-dev gettext gcc
     ```
 
   * Ubuntu (20.04, 21.10)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git cmake build-essential pkg-config autoconf wget patch libtool \
-       curl libelf-dev linux-headers-$(uname -r) kmod libgrpc++-dev protobuf-compiler-grpc
+       curl libelf-dev linux-headers-$(uname -r) kmod libgrpc++-dev protobuf-compiler-grpc \
+       libz-dev libssl-dev libcurl4-gnutls-dev libexpat1-dev gettext gcc
     ```
     
   * Install CMake v3.7.2 (Only for RHEL 7.x)
@@ -104,6 +108,18 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo make install
     sudo ldconfig
     protoc --version
+    ```
+    
+  * Install Git version 2.27.0 (Only for Ubuntu and SLES)
+    ```sh
+    cd $SOURCE_ROOT
+    wget https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.27.0.tar.gz
+    tar -xvf git-2.27.0.tar.gz
+    cd git-2.27.0
+    make prefix=/usr/local all
+    sudo make prefix=/usr/local install
+    export PATH=$PWD:$PATH
+    git --version
     ```
 
 ## Step 3: Download source code
