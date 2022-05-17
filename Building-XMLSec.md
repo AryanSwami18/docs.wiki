@@ -3,17 +3,18 @@
 Below versions of XMLSec are available in respective distributions:
 
 *    RHEL (7.8, 7.9) has `1.2.20`
-*    RHEL (8.2, 8.4, 8.5) has `1.2.25`
+*    RHEL (8.4, 8.5) has `1.2.25`
 *    SLES (12 SP5, 15 SP3) has `1.2.28`
 *    Ubuntu 18.04 has `1.2.25`
 *    Ubuntu 20.04 has `1.2.28`
 *    Ubuntu 21.10 has `1.2.32`
+*    Ubuntu 22.04 has `1.2.33`
 
-The instructions provided below specify the steps to build XMLSec 1.2.33 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.2.34 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    RHEL (7.8, 7.9, 8.4, 8.5)
 *    SLES (12 SP5,15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10)
+*    Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 _**General Notes:**_
 
@@ -29,7 +30,7 @@ _**General Notes:**_
     sudo yum install git make libtool libxslt-devel libtool-ltdl-devel diffutils devtoolset-7 
     ```
 
-*   RHEL (8.2, 8.4, 8.5)
+*   RHEL (8.4, 8.5)
     ```shell
     sudo yum install git make libtool libxslt-devel libtool-ltdl-devel diffutils 
     ```
@@ -47,7 +48,7 @@ _**General Notes:**_
     sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel gawk
     ```
 
-*  Ubuntu (18.04, 20.04, 21.10)
+*  Ubuntu (18.04, 20.04, 21.10, 22.04)
    ```shell
    sudo apt-get update
    sudo apt-get install git make libtool libxslt1-dev autoconf libssl-dev libtool-bin pkg-config
@@ -63,28 +64,45 @@ _**General Notes:**_
    ```
    scl enable devtoolset-7 bash
    ```
- 
-#### 3) Get the source code
+
+#### 3) Build and install OpenSSL from source(Only for Ubuntu 22.04)
+
+   Openssl 3.0 is available in repository for ubuntu 22.04 which is not supported by libtools
+   ```shell
+     cd $SOURCE_ROOT
+     wget https://www.openssl.org/source/openssl-1.1.1h.tar.gz
+     tar -xzvf openssl-1.1.1h.tar.gz
+     cd openssl-1.1.1h
+     ./config --prefix=/usr/local --openssldir=/usr/local
+     make
+     sudo make install
+
+     export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
+     export LD_LIBRARY_PATH=/usr/local/lib/:/usr/local/lib64/:/usr/lib/:/usr/lib64/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+     export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
+   ```
+
+#### 4) Get the source code
    ```shell
      export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
      cd $SOURCE_ROOT
      git clone https://github.com/lsh123/xmlsec.git
      cd xmlsec
-     git checkout xmlsec-1_2_33
+     git checkout xmlsec-1_2_34
    ```
    
-#### 4) Generate and then run the configuration
+#### 5) Generate and then run the configuration
    ```
      ./autogen.sh
    ```
    
-#### 5) Build and (_optionally_) test
+#### 6) Build and (_optionally_) test
    ```shell
      make
      make check
    ```
    
-#### 6) Install XMLSec and verify the installation
+#### 7) Install XMLSec and verify the installation
    ```shell
      sudo make install
      xmlsec1 --version
