@@ -5,12 +5,13 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 18.04 has `4.2.10`
   * Ubuntu 20.04 has `5.2.3`
   * Ubuntu 21.10 has `6.0.3.7`
+  * Ubuntu 22.04 has `6.1.4.1`
   * SLES 15 SP3 has `5.1.4`
 
-The instructions provided below specify the steps to build Rails version 7.0.2.3 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.2.4 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -18,11 +19,11 @@ _**General Notes:**_
 
 ## Step 1: Build Ruby
 #### 1.1) Build Ruby
- * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.8, 7.9, 8.2, 8.4, 8.5) , SLES 12 SP5)
+ * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.8, 7.9, 8.4, 8.5) , SLES (12 SP5, 15 SP3) , Ubuntu 18.04)
 
 #### 1.2) Correct the gem environment for a standard user
 
-  * RHEL (7.8, 7.9, 8.2, 8.4, 8.5) , SLES (12 SP5, 15 SP3) , Ubuntu 18.04
+  * RHEL (7.8, 7.9, 8.4, 8.5) , SLES (12 SP5, 15 SP3) , Ubuntu 18.04
     ```
        export GEM_HOME=$HOME/.gem/ruby
        export PATH=$HOME/.gem/ruby/bin:$PATH
@@ -45,7 +46,7 @@ _**General Notes:**_
       sqlite3 --version
       ```
 
-   * RHEL (8.2, 8.4, 8.5)
+   * RHEL (8.4, 8.5)
        ```
        sudo yum groupinstall -y 'Development Tools'
        sudo yum install -y zlib zlib-devel ruby-devel patch gcc-c++ npm sqlite-devel
@@ -60,14 +61,20 @@ _**General Notes:**_
        ```
        sudo zypper install -y gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm14	
        ```
-
-   * Ubuntu (18.04, 20.04)
+       
+   * Ubuntu 18.04
+       ```
+       sudo apt-get update
+       sudo apt-get install -y make gcc zlib1g-dev patch build-essential libsqlite3-dev  npm tzdata
+       ```
+   
+   * Ubuntu 20.04
        ```
        sudo apt-get update
        sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch build-essential libsqlite3-dev  npm tzdata
        ```
        
-   * Ubuntu 21.10
+   * Ubuntu (21.10, 22.04)
        ```
        sudo apt-get update
        sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch ruby-nokogiri build-essential libsqlite3-dev  npm tzdata
@@ -76,16 +83,15 @@ _**General Notes:**_
 
 #### 2.2) Install Ruby on Rails via gem
 
-       sudo gem install rake                  # For Ubuntu
-       gem install rails -v 7.0.2.3             # For RHEL and SLES 12.x
-       sudo gem install rails -v 7.0.2.3        # For Ubuntu
-       sudo gem install rails -v 7.0.2.3 -- --use-system-libraries	#For SLES 15.x
+       gem install rake                         # For Ubuntu
+       gem install rails -v 7.0.2.4             # For All except SLES 15.x
+       gem install rails -v 7.0.2.4 -- --use-system-libraries	#For SLES 15.x
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 7.0.2.3
+       Rails 7.0.2.4
 
 #### 2.4) Verification
 
@@ -102,8 +108,7 @@ _**General Notes:**_
   * Install required dependencies
 
     ```bash
-	sudo gem install  bundler  # For Ubuntu and SLES 15.x
-	gem install bundler  # For RHEL 7.x and SLES 12.x
+	gem install bundler 
 	sudo npm install -g yarn
     ```
 
@@ -111,8 +116,13 @@ _**General Notes:**_
  * Create a new Rails application and start the web server
 
     ```bash
-	rails new myapp
-	cd myapp/
+	mkdir myapp
+	cd myapp
+	echo "source 'https://rubygems.org'" > Gemfile
+	echo "gem 'rails', '7.0.2.4'" >> Gemfile
+	bundle install
+	bundle exec rails new . --force --skip-bundle
+	bundle install
 	bin/rails server &
     ```
 
