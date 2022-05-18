@@ -4,11 +4,11 @@ Below version of Terraform is available in respective distribution at the time o
 
 - SLES 15 SP3 has `0.13.4`
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.1.8 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.1.9 on Linux on IBM Z for following distributions:
 
-- RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+- RHEL (7.8, 7.9, 8.4, 8.5)
 - SLES (12 SP5, 15 SP3)
-- Ubuntu (18.04, 20.04, 21.10)
+- Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 _**General Notes:**_
 
@@ -22,7 +22,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.1.8/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.1.9/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -36,7 +36,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 export SOURCE_ROOT=/<source_root>/
 ```
 
-- RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+- RHEL (7.8, 7.9, 8.4, 8.5)
 
   ```bash
   sudo yum install -y git wget tar gcc diffutils
@@ -48,7 +48,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y git-core wget tar gcc gzip
   ```
 
-- Ubuntu (18.04, 20.04, 21.10)
+- Ubuntu (18.04, 20.04, 21.10, 22.04)
 
   ```bash
   sudo apt-get update
@@ -71,7 +71,7 @@ export SOURCE_ROOT=/<source_root>/
 * Install Go version `1.17.2`
   ```bash
   cd $SOURCE_ROOT
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.17.7/build_go.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.2/build_go.sh
   bash build_go.sh -v 1.17.2
   ```
 
@@ -85,7 +85,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $GOPATH/src/github.com/hashicorp
   git clone https://github.com/hashicorp/terraform.git
   cd terraform
-  git checkout v1.1.8
+  git checkout v1.1.9
   go install .
 ```
 
