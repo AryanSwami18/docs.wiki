@@ -220,8 +220,6 @@ sudo keystone-manage fernet_setup --keystone-user keystone --keystone-group keys
 sudo keystone-manage credential_setup --keystone-user keystone --keystone-group keystone
 ```
 
-_**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
-
 ## Step 9: Bootstrap the Identity service
 
 ```bash
@@ -231,6 +229,9 @@ keystone-manage bootstrap --bootstrap-password ADMIN_PASS \
 --bootstrap-public-url http://<KEYSTONE_HOST_IP>:5000/v3/ \
 --bootstrap-region-id RegionOne
 ```
+
+_**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` or `connection` error for above steps._
+
 
 ## Step 10: Start Keystone service
 
