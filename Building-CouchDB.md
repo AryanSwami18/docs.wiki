@@ -1,14 +1,14 @@
 # Building CouchDB
 
-The instructions provided below specify the steps to build CouchDB version 3.2.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* Ubuntu (18.04, 20.04, 21.10)
+The instructions provided below specify the steps to build [CouchDB](https://couchdb.apache.org/) version 3.2.2 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+* Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 ### _**General Note:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
  * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1 : Building CouchDB
+## Step 1 : Build CouchDB
 
 #### 1.1) Build using script
 
@@ -17,7 +17,7 @@ The instructions provided below specify the steps to build CouchDB version 3.2.1
    Use the following commands to build CouchDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CouchDB). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.2.1/build_couchdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.2.2/build_couchdb.sh
 
    # Build CouchDB
    bash build_couchdb.sh   [Provide -t option for executing build with tests]
@@ -36,7 +36,7 @@ export SOURCE_ROOT=/<source_root>
   sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel
   ```
        
-* RHEL (8.2, 8.4, 8.5)
+* RHEL (8.4, 8.5, 8.6)
   ```bash
   sudo yum install -y autoconf flex flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch mozjs60-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python38 python38-devel git ncurses-devel glibc-common
   ```
@@ -66,6 +66,12 @@ export SOURCE_ROOT=/<source_root>
   sudo apt-get install -y build-essential pkg-config ncurses-base g++ gcc python python3 python3-pip python3-venv hostname curl git patch wget tar make zip libicu-dev libcurl4-openssl-dev libncurses5-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-gtk3-dev openjdk-8-jdk xsltproc libxml2-utils libmozjs-78-dev
   ```
 
+* Ubuntu 22.04
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y build-essential pkg-config ncurses-base g++ gcc hostname curl git patch wget tar make zip libicu-dev libcurl4-openssl-dev libncurses5-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-gtk3-dev openjdk-8-jdk xsltproc libxml2-utils libmozjs-78-dev libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev
+  ```
+
 
 #### 1.3) Install git 2.16.0 (Only for RHEL 7.x)
   ```bash
@@ -79,7 +85,7 @@ export SOURCE_ROOT=/<source_root>
   sudo make install
   ```
 
-#### 1.4) Install python 3.8 (Only for RHEL 7.X)
+#### 1.4) Install python 3.8 (Only for RHEL 7.X, Ubuntu 22.04)
   ```bash
   wget https://www.python.org/ftp/python/3.8.2/Python-3.8.2.tgz
   tar -xzf Python-3.8.2.tgz
@@ -98,10 +104,10 @@ sudo pip3 install --upgrade wheel sphinx==3.5.4 sphinx_rtd_theme docutils==0.16 
 
   ```bash
   cd $SOURCE_ROOT
-  wget http://www.erlang.org/download/otp_src_24.1.tar.gz
-  tar zxf otp_src_24.1.tar.gz
-  cd otp_src_24.1
-  export ERL_TOP=$SOURCE_ROOT/otp_src_24.1
+  wget http://www.erlang.org/download/otp_src_24.2.tar.gz
+  tar zxf otp_src_24.2.tar.gz
+  cd otp_src_24.2
+  export ERL_TOP=$SOURCE_ROOT/otp_src_24.2
   ./configure --prefix=/usr
   make
   sudo make install
@@ -139,7 +145,7 @@ sudo pip3 install --upgrade wheel sphinx==3.5.4 sphinx_rtd_theme docutils==0.16 
   cd $SOURCE_ROOT
   wget http://ftp.mozilla.org/pub/mozilla.org/js/js185-1.0.0.tar.gz
   tar zxf js185-1.0.0.tar.gz
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.2.1/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.2.2/patch"
   curl -o jsval.h.diff $PATCH_URL/jsval.h.diff
   patch "$SOURCE_ROOT/js-1.8.5/js/src/jsval.h" jsval.h.diff
   curl -o jsvalue.h.diff $PATCH_URL/jsvalue.h.diff
@@ -168,7 +174,7 @@ sudo pip3 install --upgrade wheel sphinx==3.5.4 sphinx_rtd_theme docutils==0.16 
 cd $SOURCE_ROOT
 git clone https://github.com/apache/couchdb.git
 cd couchdb
-git checkout 3.2.1
+git checkout 3.2.2
 ```
 
 #### 1.11) Build CouchDB
@@ -190,7 +196,7 @@ export LD_LIBRARY_PATH=/usr/lib
     make release
     ```
 
-* RHEL (8.2, 8.4, 8.5)
+* RHEL (8.4, 8.5, 8.6)
     ```bash
     ./configure  --spidermonkey-version 60
     make release
@@ -241,19 +247,19 @@ cd $SOURCE_ROOT/couchdb
 * Ubuntu 20.04
 
 ```
-./configure --prefix=/usr --with-js-lib=/usr/lib --with-js-include=/usr/include/mozjs-68  --spidermonkey-version 68 
+./configure --spidermonkey-version 68 
 make check |& tee couchdb_test_results.log
 ```
 * Ubuntu 21.10
 
 ```
-./configure --prefix=/usr --with-js-lib=/usr/lib --with-js-include=/usr/include/mozjs-78  --spidermonkey-version 78 
+./configure --spidermonkey-version 78 
 make check |& tee couchdb_test_results.log
 ```
-* RHEL (8.2, 8.4, 8.5)
+* RHEL (8.4, 8.5, 8.6)
 
 ```
-./configure --prefix=/usr --with-js-lib=/usr/lib --with-js-include=/usr/include/mozjs-60  --spidermonkey-version 60
+./configure --spidermonkey-version 60
 make check |& tee couchdb_test_results.log
 ```
 * Everything else
@@ -273,7 +279,7 @@ _**Note:**_
 #### 2.3) Make sure it's up and running
 * Verify that the server is up and running by using the `curl http://127.0.0.1:5984/` command. The output should be similar to the following:
 ```bash
-{"couchdb":"Welcome","version":"3.2.1","git_sha":"efb409b","uuid":"af6ddeaed4faa405eb35b95a5abb0cb6","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
+{"couchdb":"Welcome","version":"3.2.2","git_sha":"efb409b","uuid":"af6ddeaed4faa405eb35b95a5abb0cb6","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
 ```
 * To load Fauxton in your browser, visit:`http://127.0.0.1:5984/_utils/`
 and log in with temporary credentials user:`admin` password:`mysecretpassword`.
