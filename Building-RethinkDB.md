@@ -1,11 +1,12 @@
 
 # Building RethinkDB
 
-The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.1 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.2 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*	RHEL (7.8, 7.9, 8.4, 8.5)
 *	SLES (12 SP5, 15 SP3)
-*	Ubuntu (18.04, 20.04)
+
+_**Note**: For Ubuntu (18.04, 20.04, 21.10, 22.04), please refer to this [link](https://rethinkdb.com/docs/install/ubuntu/) to install RethinkDB from the community RethinkDB repository._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,7 +20,7 @@ If you want to build RethinkDB using manual steps, go to STEP 2.
 Use the following commands to build RethinkDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RethinkDB). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.1/build_rethinkdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.2/build_rethinkdb.sh
 
 # Build Spark
 bash build_rethinkdb.sh   [Provide -h option to print help menu]
@@ -36,125 +37,38 @@ export SOURCE_ROOT=/<source_root>/
   * RHEL (7.8, 7.9)
    
   ```bash
-	sudo yum groupinstall -y 'Development Tools'
-	sudo yum install -y python3-devel openssl-devel libcurl-devel wget tar m4 git-core boost-static m4 gcc-c++  ncurses-devel which make ncurses-static zlib-devel zlib-static protobuf protobuf-compiler protobuf-devel python3-pip
-	sudo pip3 install six httplib2
+	sudo yum install -y python2-devel python2 openssl-devel libcurl-devel wget tar unzip bzip2 m4 git-core gcc-c++ ncurses-devel curl which patch make ncurses-static zlib-devel zlib-static protobuf protobuf-compiler protobuf-devel
   ```
-  * RHEL (8.2, 8.4, 8.5)
+  * RHEL (8.4, 8.5)
 
   ```bash
-	sudo yum groupinstall -y 'Development Tools'
-	sudo yum install -y python3-devel python2 openssl-devel libcurl-devel wget tar m4 git-core boost gcc-c++  ncurses-devel which make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler python3-pip
+	sudo yum install -y python2-devel python2 openssl-devel libcurl-devel jemalloc-devel wget tar unzip bzip2 m4 git-core boost gcc-c++ ncurses-devel curl which patch make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler
 	sudo ln -s /usr/bin/python2 /usr/bin/python
-	sudo pip3 install httplib2
   ```
 
   * SLES 12 SP5
 
   ```bash
-	sudo zypper update -y
-	sudo zypper install  gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch curl unzip autoconf automake libtool python python-xml python-curses libicu-devel protobuf-devel=2.6.1-7.3.16 libprotobuf-lite9 libprotobuf9 boost-devel termcap curl libcurl-devel git awk python3-pip
-	sudo pip3 install httplib2
+	sudo zypper install -y gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch unzip autoconf automake m4 libtool python python-xml python-curses libicu-devel termcap curl libcurl-devel git awk libncurses5
   ```
 
  * SLES 15 SP3
 
   ```bash
-	sudo zypper update -y
- 	sudo zypper install -y  gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch curl unzip autoconf automake libtool python python-xml python-curses libicu-devel protobuf-devel libprotobuf-c-devel boost-devel termcap curl libcurl-devel git bzip2 awk gzip xz readline-devel sqlite3-devel tk-devel ncurses-devel gdbm-devel libdb-4_8-devel gdb gawk netcfg libbz2-devel glibc-locale python3-pip
-	sudo pip3 install httplib2
-  ```
-  
-  * Ubuntu (18.04, 20.04)
-
-   ```bash
-	sudo apt-get update
-    sudo apt-get install -y clang build-essential python libcurl4-openssl-dev libboost-all-dev libncurses5-dev wget m4 libssl-dev git curl python3-pip
-    sudo pip3 install httplib2
-   ```
-   
- * Install `GCC 5.4.0` (For Ubuntu only)
-  ```bash
-	cd $SOURCE_ROOT
-	mkdir gcc
-	cd gcc
-	wget https://ftp.gnu.org/gnu/gcc/gcc-5.4.0/gcc-5.4.0.tar.gz
-	tar -xzf gcc-5.4.0.tar.gz
-	cd gcc-5.4.0/
-	./contrib/download_prerequisites
-	mkdir objdir
-	cd objdir
-	../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
-		   --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
-		   --enable-threads=posix --with-system-zlib --disable-multilib
-	make -j 8
-	sudo make install
-	sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-	sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
-	sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
-	export PATH=/opt/gcc/bin:"$PATH"
-	export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
-	export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/5.4.0/include
-	export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/5.4.0/include
-   ```
- * Install `Protobuf v2.6.0` (For Ubuntu only)
-  ```bash
-	cd $SOURCE_ROOT
-	wget https://github.com/google/protobuf/releases/download/v2.6.0/protobuf-2.6.0.tar.gz
-	tar zxvf protobuf-2.6.0.tar.gz
-	cd protobuf-2.6.0
-	sed -i '/elif defined(GOOGLE_PROTOBUF_ARCH_MIPS)/i #elif defined(GOOGLE_PROTOBUF_ARCH_S390)' src/google/protobuf/stubs/atomicops.h
-	sed -i '/elif defined(GOOGLE_PROTOBUF_ARCH_MIPS)/i #include <google/protobuf/stubs/atomicops_internals_generic_gcc.h>' src/google/protobuf/stubs/atomicops.h
-	sed -i '/#define GOOGLE_PROTOBUF_ARCH_64_BIT 1/a #elif defined(__s390x__)' src/google/protobuf/stubs/platform_macros.h
-	sed -i '/#elif defined(__s390x__)/a #define GOOGLE_PROTOBUF_ARCH_S390 1' src/google/protobuf/stubs/platform_macros.h
-	sed -i '/#define GOOGLE_PROTOBUF_ARCH_S390/a #define GOOGLE_PROTOBUF_ARCH_64_BIT 1' src/google/protobuf/stubs/platform_macros.h
-	./configure
-	make
-	make check
-	sudo make install
-	export LD_LIBRARY_PATH=/usr/local/lib
-	protoc --version
-   ```
-   
- * Install `Node v6.17.0` (For SLES 15 SP3 & RHEL 8.x)
-  ```bash
-	cd $SOURCE_ROOT
-	wget https://nodejs.org/dist/v6.17.0/node-v6.17.0-linux-s390x.tar.gz
-	tar xvf node-v6.17.0-linux-s390x.tar.gz
-	export PATH=$SOURCE_ROOT/node-v6.17.0-linux-s390x/bin:$PATH
+	sudo zypper install -y gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch unzip autoconf automake m4 libtool python python-xml python-curses libicu-devel protobuf-devel libprotobuf-c-devel boost-devel termcap curl libcurl-devel git bzip2 awk gzip xz readline-devel libncurses5 ncurses-devel netcfg libbz2-devel glibc-locale
   ```
 
 ### 2.2) Clone and build RethinkDB
 ```bash
-export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
 cd $SOURCE_ROOT
 git clone https://github.com/rethinkdb/rethinkdb
 cd rethinkdb
-git checkout v2.4.1
-```
-
-* Apply the patches in `mk/support/pkg/v8.sh`
-
-```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.1/patch
-# For RHEL
-curl -o v8_rhel.patch $PATCH_URL/v8_rhel.patch 
-patch mk/support/pkg/v8.sh v8_rhel.patch
-# For SLES
-curl -o v8_sles.patch $PATCH_URL/v8_sles.patch
-patch mk/support/pkg/v8.sh v8_sles.patch
-# For Ubuntu
-curl -o v8_ubuntu.patch $PATCH_URL/v8_ubuntu.patch
-patch mk/support/pkg/v8.sh v8_ubuntu.patch
-```
-
-* Build
-```bash
+git checkout v2.4.2
 ./configure --allow-fetch
-make -j 4
+make -j4
 ```
 
-_**Note:**_ `make -j 4` will execute up to 4 build tasks in parallel. This number may be increased or decreased as necessary to match the resources available on the machine.
+_**Note:**_ `make -j4` will execute up to 4 build tasks in parallel. This number may be increased or decreased as necessary to match the resources available on the machine.
 
 ### 2.3) Install RethinkDB
 ```
@@ -169,21 +83,63 @@ rethinkdb --bind all
 ## Step 3: Testing (Optional) 
 
 ### 3.1) Execute Unit Tests
+* Rebuild the binary with debug info
 ```bash
 cd $SOURCE_ROOT/rethinkdb
-make -j 4 DEBUG=1
-./test/run unit -j 4
+make -j4 DEBUG=1
 ```
 
-_**Note:** `./test/run unit -j 4` will execute up to 4 unit tests in parallel. This number may be increased or decreased to match the resources available on the machine.
-A test case:`UtilsTest` may be failed if the local Time Zone is not defined._
+* To run the whole unit test suite
+```bash
+./build/debug/rethinkdb-unittest
+```
+
+* To run a subset of test suite (For example test cases in RPCDirectoryTest category)
+```bash
+./build/debug/rethinkdb-unittest --gtest_filter=RPCDirectoryTest.*
+```
+
+* To run an individual test case (For example test case TimerTest.TestApproximateWaitTimes)
+```bash
+./build/debug/rethinkdb-unittest --gtest_filter=TimerTest.TestApproximateWaitTimes
+```
+
+_**Note:**_
+
+1. `./test/run unit -j4` will execute up to 4 unit tests in parallel. This number may be increased or decreased to match the resources available on the machine.
+
+2. Test case `UtilsTest.TimeLocal` may fail if the local Time Zone is not defined.
+
+3. Several test cases such as `TimerTest.TestApproximateWaitTimes` may fail intermittently but will pass after rerun.
 
 ### 3.2) Execute Integration Tests
+* Build Python and Ruby drivers
+```bash
+git clone -b v2.4.1 https://github.com/rethinkdb/rethinkdb $SOURCE_ROOT/rethinkdb-v2.4.1
+cd $SOURCE_ROOT/rethinkdb-v2.4.1
+./configure --allow-fetch
+make py-driver
+make rb-driver
+cp -r build/drivers ../rethinkdb/build/
+```
+
+_**Note**:_ Since the drivers were extracted from this repo in release v2.4.2, we need to build them separately.
+* Run the whole integration test suite
 ```bash
 cd $SOURCE_ROOT/rethinkdb
-./test/run -j 4
+./test/run -j4
 ```
-_**Note**: Test case: `regression.known_failures_1774` is a known failure found on x86_64 platform as well. It can be safely ignored._
+* Run an individual test case (For example regression.4383)
+```bash
+cd $SOURCE_ROOT/rethinkdb
+./test/run regression.4383
+```
+_**Note**:_
+
+1. Test case `regression.known_failures_1774`, `interface.artificial_table` and `cpplint.cpplint` fail on both s390x and Intel.
+
+2. Several test cases such as `regression.4383` or `static_cluster.append-stress` may fail or get timeout intermittently but will pass after rerun.
   
 ## Reference
 - https://www.rethinkdb.com/
+- https://rethinkdb.com/docs/quickstart/
