@@ -1,18 +1,18 @@
-# Building Apache Ignite 
+# Building Apache Ignite
 
 **Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
 
-_**General Notes:**_   
-* _When following the steps below please use a standard permission user unless otherwise specified._     
+_**General Notes:**_
+* _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). Following are the dependencies to be installed. 
- 
-_**Note:** Apache Ignite(v2.12.0) was verified at the time of creation of these instructions_
+Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). Following are the dependencies to be installed.
+
+_**Note:** Apache Ignite(v2.13.0) was verified at the time of creation of these instructions_
 
 ####  1. Install Java
 
-* RHEL(7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL(7.8, 7.9, 8.4, 8.5, 8.6)
   * With OpenJDK 11
   ```shell
   sudo yum install -y java-11-openjdk-devel
@@ -36,7 +36,7 @@ _**Note:** Apache Ignite(v2.12.0) was verified at the time of creation of these 
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* Ubuntu(18.04, 20.04, 21.04, 21.10)
+* Ubuntu(18.04, 20.04, 21.10, 22.04)
   * With OpenJDK 11
   ```shell
   sudo apt-get update
@@ -49,16 +49,16 @@ _**Note:** Apache Ignite(v2.12.0) was verified at the time of creation of these 
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-_**Note:** At the time of creation of these build instructions Apache Ignite was verified with Semeru and Temurin runtime version (build jdk-11.0.13+8) ._
+_**Note:** At the time of creation of these build instructions Apache Ignite was verified with Semeru and Temurin runtime version (build jdk-11.0.15+10)._
 
 
 #### 2. Start a node
-To start an Ignite node, unzip binary to `$SOURCE_ROOT` and follow the steps given below.   
+To start an Ignite node, unzip binary to `$SOURCE_ROOT` and follow the steps given below.
   ```sh
   export SOURCE_ROOT=/<source_root>/
   export IGNITE_HOME=$SOURCE_ROOT/<apache_ignite_binary_folder>
   cd $SOURCE_ROOT/<apache_ignite_binary_folder>
-  bin/ignite.sh  
+  bin/ignite.sh
   ```
 
 #### References:
