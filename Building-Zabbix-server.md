@@ -9,7 +9,7 @@ Below versions of Zabbix server are available in respective distributions at the
 *   SLES 15 SP3 has `3.0.31`
 
 The instructions provided below specify the steps to build Zabbix server version 5.0.20 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    RHEL (7.8, 7.9, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP3)
 *    Ubuntu (18.04, 20.04, 21.10)
 
@@ -48,7 +48,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo /usr/local/bin/cpanm Path::Tiny
    ```
 
- * RHEL (8.2, 8.4, 8.5)
+ * RHEL (8.4, 8.5)
    
     ```bash
     sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
@@ -344,12 +344,15 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
       ```bash
       sudo service apache2 start
+      sudo service mysql stop
+      sudo usermod -d /var/lib/mysql/ mysql
+      sudo service mysql start
       ```
       
     * SLES
       ```bash
-      sudo service apache2 start
-      sudo service mariadb start
+      sudo service apache2 restart
+      sudo service mariadb restart
       ```
 
     * RHEL
@@ -383,9 +386,9 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
     ```bash
     cd $SOURCE_ROOT/zabbix/database/mysql
-    mysql -uzabbix zabbix < schema.sql
-    mysql -uzabbix zabbix < images.sql
-    mysql -uzabbix zabbix < data.sql
+    sudo mysql -uzabbix zabbix < schema.sql
+    sudo mysql -uzabbix zabbix < images.sql
+    sudo mysql -uzabbix zabbix < data.sql
     ```
      
  * Turn off javascript pre-processing to circumvent crash due to duktape module
