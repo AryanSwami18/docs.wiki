@@ -4,11 +4,11 @@
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES 15 SP3 has `1.1.33`
 
-The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.51 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.52 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10)
+*    Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.51/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.52/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -41,14 +41,14 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang
     ```
 
-* RHEL (8.2, 8.4, 8.5)
+* RHEL (8.4, 8.5, 8.6)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang
     ```
 
 * SLES 12 SP5
     ```shell
-    sudo zypper install -y cmake perl libopenssl-devel libapr1-devel autoconf automake libtool make tar git wget gcc7 gcc7-c++
+    sudo zypper install -y perl libopenssl-devel libapr1-devel autoconf automake libtool make tar git wget gcc7 gcc7-c++ gmake
     sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
@@ -57,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
     ```shell
     sudo zypper install -y awk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip
     ```
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10, 22.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget maven curl
@@ -72,7 +72,7 @@ export SOURCE_ROOT=/<source_root>/
 	* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+  * RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
@@ -80,7 +80,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (18.04, 20.04, 21.10)
+  * Ubuntu (18.04, 20.04, 21.10, 22.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -133,14 +133,22 @@ scl enable devtoolset-7 bash
  export GOPATH=/usr/local/go/bin
 ```
 
-##### 2.7) Install CMake 3.7.2 (Only for RHEL 7.x)
+##### 2.7) Install CMake 3.7.2 (Only for RHEL 7.x and SLES 12-SP5)
 ```shell
  cd $SOURCE_ROOT
  wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
  tar xzf cmake-3.7.2.tar.gz
  cd cmake-3.7.2
- ./configure --prefix=/usr/local
- make && sudo make install
+```
+```shell
+ * For distro SLES 12-SP5
+    ./bootstrap --prefix=/usr
+    gmake && sudo gmake install
+```
+```shell
+* For distro RHEL 7.x
+    ./configure --prefix=/usr/local
+    make && sudo make install
 ```
 
 ### Step 3: Download source code
@@ -148,7 +156,7 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.51.Final
+ git checkout netty-tcnative-parent-2.0.52.Final
 ```
 
 ### Step 4: Build netty-tcnative
@@ -161,7 +169,7 @@ scl enable devtoolset-7 bash
  sed -i '55,55 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
 ```
  
- * Add GCC patch (Only for Ubuntu 21.10)
+ * Add GCC patch (Only for Ubuntu 21.10 and Ubuntu 22.04)
  ```shell
  curl -o gcc_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/patch/gcc_patch.diff 
  cp gcc_patch.diff /tmp/gcc_patch.diff
