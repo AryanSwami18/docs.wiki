@@ -2,8 +2,7 @@
 
 Below versions of Go are available in respective distributions at the time of creation of these build instructions:
 * RHEL (7.8, 7.9) have `1.9.4`
-* RHEL (8.4, 8.5) have `1.16.12`
-* RHEL 8.6 has `1.17.7`
+* RHEL (8.4, 8.5, 8.6) have `1.17.7`
 * SLES 15 SP3 has `1.18`
 * Ubuntu 18.04 has `1.13.8`
 * Ubuntu 20.04 has `1.16.2`
