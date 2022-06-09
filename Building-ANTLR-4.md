@@ -118,13 +118,13 @@ source /opt/rh/devtoolset-7/enable
 sudo yum install -y unzip xz libuuid-devel curl wget git make gcc gcc-c++ python2 python3.8 cmake clang libarchive
 ```
 
-* UBUNTU (18.04, 20.04)
+* Ubuntu (18.04, 20.04)
 ```bash
 sudo apt-get update
 sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python python3.8 gcc g++ cmake clang pkg-config libssl-dev libcurl4-openssl-dev zlib1g-dev
 ```
 
-* UBUNTU (21.10, 22.04)
+* Ubuntu (21.10, 22.04)
 ```bash
 sudo apt-get update
 sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python2 bzip2 tk-dev libghc-bzlib-dev gcc g++ cmake clang pkg-config  
@@ -169,7 +169,7 @@ sudo make install
  export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
 ```
     
- * Install Python (Only on RHEL 7.x ,SLES and UBUNTU 21.x, 22.x)
+ * Install Python (Only on RHEL 7.x ,SLES and Ubuntu 21.x, 22.x)
  ```bash
  cd $SOURCE_ROOT
  ver=3.8.8
@@ -177,12 +177,12 @@ sudo make install
  tar -xzf Python-$ver.tgz
  cd Python-$ver
  ./configure          (for RHEL 7.x and SLES only)
- ./configure --enable-optimizations (For UBUNTU only)
+ ./configure --enable-optimizations (For Ubuntu only)
  make && sudo make install
  python3 -V
  ```
 
-* Install cmake (Only on RHEL 7.x, SLES 12.5)
+* Install cmake (Only on RHEL 7.x, SLES 12.5, Ubuntu 18.04)
 ```bash
 cd $SOURCE_ROOT
 wget https://cmake.org/files/v3.14/cmake-3.14.0.tar.gz
