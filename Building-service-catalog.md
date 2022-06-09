@@ -1,5 +1,7 @@
 # Building service-catalog
 
+_**Note:**_ These instructions are no longer maintained. Service Catalog v0.3.1 is the final release since the project has been archived. For more details, click [here](https://github.com/kubernetes-retired/service-catalog/issues/2913).
+
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
 
