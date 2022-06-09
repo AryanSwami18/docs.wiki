@@ -2,16 +2,14 @@
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL 8.2 has `7.5.9`
-* RHEL 8.4 has `7.5.9`
-* SLES 15 SP2 has `7.1.5`
+* RHEL (8.4, 8.5, 8.6) has `7.5.11`
 * SLES 15 SP3 has `7.3.1`
 
 The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 8.2.3 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
-* SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+* SLES (12 SP5, 15 SP3)
+* Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 ## _**General Note:**_
 
@@ -41,20 +39,20 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10, 22.04)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y gcc tar wget git make xz-utils patch curl
   ```
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
+* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 
   ```bash
   sudo yum install -y make gcc tar wget git patch xz curl
   ```
 
-* SLES (12 SP5, 15 SP2, 15 SP3)
+* SLES (12 SP5, 15 SP3)
 
   ```bash
   sudo zypper install -y make gcc wget tar git xz gzip curl patch
