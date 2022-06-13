@@ -51,7 +51,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * SLES (12 SP5)
     ```sh
-    sudo zypper install -y gcc7 gcc7-c++ git automake autoconf libtool zlib-devel wget pkg-config curl patch glibc-devel-static libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod libexpat-devel tcl gettext-tools libcurl-devel tar
+    sudo zypper install -y gcc7 gcc7-c++ git make automake autoconf libtool zlib-devel wget pkg-config curl patch glibc-devel-static libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod libexpat-devel tcl gettext-tools libcurl-devel tar
     
     #switch to GCC 7
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
