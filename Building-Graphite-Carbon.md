@@ -5,7 +5,7 @@ Below versions of Carbon are available in respective distributions at the time o
 *	Ubuntu 20.04 has `1.1.4-2`
 *	Ubuntu (21.10, 22.04) has `1.1.7-1`
 
-The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.8 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.10 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 *    SLES (12 SP5, 15 SP3)
@@ -70,9 +70,9 @@ export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
 sudo pip3 install --upgrade pip   
 sudo pip3 install -U setuptools
 sudo pip3 install wheel # Only for RHEL and SLES 
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.8
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.8
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.8
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.10
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.10
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.10
 ```
 
 _**Note:**_  
