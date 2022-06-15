@@ -2,17 +2,17 @@
 
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (8.2, 8.4, 8.5) has `1.14.1`
+*    RHEL (8.4, 8.5, 8.6) has `1.14.1`
 *    Ubuntu 18.04 has `1.14.0`
-*    Ubuntu (20.04, 21.04, 21.10) has `1.18.0`
+*    Ubuntu (20.04, 21.10, 22.04) has `1.18.0`
 *    SLES 12 SP5 has `1.14.2`
 *    SLES 15 SP3 has `1.19.8`
 
-The instructions provided below specify the steps to build NGINX version 1.20.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.22.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 21.04, 21.10)
+* Ubuntu (18.04, 21.10, 22.04)
 
 _**Note:**_ 
 * _For Ubuntu 20.04, Please Refer to this [link](https://nginx.org/en/linux_packages.html#Ubuntu) to install NGINX Stable version from repository._
@@ -32,7 +32,7 @@ _**General Notes:**_
    Use the following commands to build nginx using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.20.2/build_nginx.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.22.0/build_nginx.sh
 
    # Build nginx
    bash build_nginx.sh  
@@ -58,20 +58,20 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel diffutils gzip 
     ```
 	
-* Ubuntu (18.04, 21.04, 21.10)
+* Ubuntu (18.04, 21.10, 22.04)
 
     ```source-shell
     sudo apt-get update
     sudo apt-get install -y wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
     ``` 
 
-#### 1.3)  Download and unpack the NGINX 1.20.2 source package
+#### 1.3)  Download and unpack the NGINX 1.22.0 source package
 
 ```source-shell
 cd $SOURCE_ROOT
-wget http://nginx.org/download/nginx-1.20.2.tar.gz
-tar xvf nginx-1.20.2.tar.gz
-cd nginx-1.20.2
+wget http://nginx.org/download/nginx-1.22.0.tar.gz
+tar xvf nginx-1.22.0.tar.gz
+cd nginx-1.22.0
 ```
 
 #### 1.4)  Build and Install NGINX
@@ -83,7 +83,7 @@ sudo make install
 ```
 * Add binary to /usr/sbin
 ```
-sudo cp  /usr/local/nginx/sbin/nginx /usr/sbin/
+sudo cp /usr/local/nginx/sbin/nginx /usr/sbin/
 ```
 _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
 
@@ -159,7 +159,7 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
 #### 2.3)  Run NGINX with the provided configuration.
 
 ```source-shell
-    nginx -c /tmp/nginx.conf
+nginx -c /tmp/nginx.conf
 ```
 
    Note that this will normally need to be done as root, or NGINX will not have authority to access one or more ports, such as 80 and 8080.
@@ -168,4 +168,4 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
 
 ## [<span class="octicon octicon-link"></span>](#references)References:
 
-*   [NGINX Community](https://www.nginx.com/resources/wiki/)
+- [NGINX Community](https://www.nginx.com/resources/wiki/)
