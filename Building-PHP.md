@@ -3,7 +3,7 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 - RHEL (7.8, 7.9) has `5.4.16`
-- RHEL (8.4, 8.5) has `7.2.24`
+- RHEL (8.4, 8.5, 8.6) has `7.2.24`
 - SLES 12 SP5 has `7.0.7`
 - SLES 15 SP3 has `7.4.6`
 - Ubuntu 18.04 has `7.2+60`
@@ -11,9 +11,9 @@ Below versions of PHP are available in respective distributions at the time of c
 - Ubuntu 21.10 has `8.0+82`
 - Ubuntu 22.04 has `8.1.2`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.1.5 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.1.6 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.4, 8.5)
+- RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 - SLES (12 SP5, 15 SP3)
 - Ubuntu (18.04, 20.04, 21.10, 22.04)
 
@@ -29,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.1.5/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.1.6/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
     export SOURCE_ROOT=/<source_root>/
     PACKAGE_NAME="PHP"
-    PACKAGE_VERSION="8.1.5"
+    PACKAGE_VERSION="8.1.6"
     PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
@@ -54,7 +54,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   sudo yum install -y autoconf curl libcurl libcurl-devel libtool wget libxml2 libxml2-devel ncurses ncurses-devel libzip-devel libzip zlib-devel bzip2 git tar gcc gcc-c++ postgresql postgresql-devel pkgconfig make tcl
   ```
 
-- RHEL (8.4, 8.5)
+- RHEL (8.4, 8.5, 8.6)
 
   ```bash
   sudo yum install -y autoconf curl libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
@@ -306,9 +306,9 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 The output should be similar to:
 
 ```bash
-PHP 8.1.5 (cli) (built: Apr 20 2022 16:13:55) (NTS)
+PHP 8.1.6 (cli) (built: Jun 21 2022 20:34:45) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.1.5, Copyright (c) Zend Technologies
+Zend Engine v4.1.6, Copyright (c) Zend Technologies
 ```
 
 ### References:
