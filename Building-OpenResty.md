@@ -83,8 +83,8 @@ patch -p1 < ../openresty/patches/openssl-1.1.1f-sess_set_get_cb_yield.patch
 ./config no-threads shared enable-ssl3 enable-ssl3-method -g --prefix=/usr/local -DPURIFY
 make -j$(nproc)
 sudo make PATH=$PATH install_sw
-sudo ln -s /usr/local/lib64/libssl.so.1.1 /usr/lib64/libssl.so.1.1  # Only on RHEL 7.x
-sudo ln -s /usr/local/lib64/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1  # Only on RHEL 7.x
+sudo ln -s /usr/local/lib64/libssl.so.1.1 /usr/lib64/libssl.so.1.1  # Only on RHEL 7.x, sl12.5
+sudo ln -s /usr/local/lib64/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1  # Only on RHEL 7.x, sl12.5
 ```
 ### Step 5: Download the source code
 ```bash
