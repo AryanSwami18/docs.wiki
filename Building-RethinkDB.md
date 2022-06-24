@@ -42,7 +42,7 @@ export SOURCE_ROOT=/<source_root>/
   * RHEL (8.4, 8.5)
 
   ```bash
-	sudo yum install -y python2-devel python2 openssl-devel libcurl-devel jemalloc-devel wget tar unzip bzip2 m4 git-core boost gcc-c++ ncurses-devel curl which patch make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler
+	sudo yum install -y python2-devel python2 openssl-devel libcurl-devel jemalloc-devel wget tar unzip bzip2 m4 git-core boost gcc-c++ ncurses-devel curl which patch make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler xz
 	sudo ln -s /usr/bin/python2 /usr/bin/python
   ```
 
