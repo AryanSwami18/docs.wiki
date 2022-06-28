@@ -1,11 +1,12 @@
 # Building Apache JMeter
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
 
 Below versions of Apache JMeter are available in respective distributions at the time of creation of these instructions:
 
 *    Ubuntu 18.04 has `2.13-3`
-*    Ubuntu (20.04, 21.04, 21.10) has `2.13-4`
+*    Ubuntu (20.04, 21.10) has `2.13-4`
+*    Ubuntu 22.04 has `2.13-5`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -13,11 +14,11 @@ Below versions of Apache JMeter are available in respective distributions at the
 
 Apache Jmeter binaries are available and can be downloaded from [here](https://archive.apache.org/dist/jmeter/binaries/). To use these binaries, Java needs to be installed on mentioned distributions.
 
-_**Note:** Apache JMeter(v5.4.3) was verified at the time of creation of these instructions_
+_**Note:** Apache JMeter(v5.5) was verified at the time of creation of these instructions_
 
 #### 1. Install Java   
 
-* RHEL(7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL(7.8, 7.9, 8.4, 8.5, 8.6)
   * With OpenJDK 11
   ```shell
   sudo yum install -y java-11-openjdk java-11-openjdk-devel
@@ -29,7 +30,7 @@ _**Note:** Apache JMeter(v5.4.3) was verified at the time of creation of these i
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* SLES(12 SP5, 15 SP2, 15 SP3)
+* SLES(12 SP5, 15 SP3)
   * With OpenJDK 11
   ```shell
   sudo zypper install -y java-11-openjdk java-11-openjdk-devel
@@ -41,7 +42,7 @@ _**Note:** Apache JMeter(v5.4.3) was verified at the time of creation of these i
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* Ubuntu(18.04, 20.04, 21.04, 21.10)
+* Ubuntu(18.04, 20.04, 21.10, 22.04)
   * With OpenJDK 11
   ```shell
   sudo apt-get update
@@ -54,7 +55,7 @@ _**Note:** Apache JMeter(v5.4.3) was verified at the time of creation of these i
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-_**Note:** At the time of creation of these build instructions Apache JMeter was verified with Semeru and Temurin runtime version (build jdk-11.0.13+8)._
+_**Note:** At the time of creation of these build instructions Apache JMeter was verified with Semeru and Temurin runtime version (build jdk-11.0.15+10)._
 
 #### 2. Set environment variables   
 
@@ -63,29 +64,13 @@ _**Note:** At the time of creation of these build instructions Apache JMeter was
    export PATH=$JAVA_HOME/bin:$PATH
    ```  
 
-#### 3. Apply required patch  
-To run the jmeter, extract binary tar to `/<source_root>/` and comment out G1GC algorithm as it is unimplemented in OpenJDK zero variant
- * Edit `/<source_root>/<apache-jmeter-directory>/bin/jmeter`
- 
-  ```diff
-  
-@@ -182,7 +182,7 @@
- # Finally, some tracing to help in case things go astray:
- # You may want to add those settings:
- # -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem
--: "${GC_ALGO:="-XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:G1ReservePercent=20"}"
-+#: "${GC_ALGO:="-XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:G1ReservePercent=20"}"
 
-
- # Always dump on OOM (does not cost anything unless triggered)
- ```
-
-#### 4. Check installed jmeter version  
+#### 3. Check installed JMeter version  
 
 ```
-export PATH=/<source_root>/<apache-jmeter-directory>/bin:$PATH
+export PATH=$SOURCE_ROOT/<apache-jmeter-directory>/bin:$PATH
 jmeter --version
 ```
 
 ### References:
-http://jmeter.apache.org/
+- http://jmeter.apache.org/
