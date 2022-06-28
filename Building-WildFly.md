@@ -9,11 +9,11 @@ _**General Notes:**_
 
 WildFly binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** WildFly(v26.1.0) was verified at the time of creation of these instructions_
+_**Note:** WildFly(v26.1.1) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Java
 
-*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
         ```
