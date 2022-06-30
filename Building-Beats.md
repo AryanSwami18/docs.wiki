@@ -114,13 +114,16 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
   * Python 3.9.6 (For Ubuntu 18.04, RHEL 7.x, SLES 12 SP5)
+
     Python >= 3.7 is required for running tests. We will install Python 3.9.6 from source in `/usr/local`.
     Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
 
     After installing Python in `/usr/local`, set the newly installed Python as default.
 
     ```bash
-    sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.9 10
+    sudo ln -fs /usr/bin/python3 /usr/bin/python # for RHEL 7.x
+    sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.9 10 # for Ubuntu 18.04 and SLES 12 SP5
+
     sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.9 10
     sudo update-alternatives --display python3
     python3 -V
