@@ -2,17 +2,18 @@
 
 Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
 
-*  RHEL (7.8, 7.9, 8.2, 8.4, 8.5) have `2.9.27`
+*  RHEL (7.8, 7.9, 8.4, 8.5, 8.6) have `2.9.27`
 *  SLES 12 SP5 has `2.8.1`
 *  SLES 15 SP3 has `2.9.6`
 *  Ubuntu 18.04 has `2.5.1`
 *  Ubuntu 20.04 has `2.9.6`
-*  Ubuntu 21.10 has `2.10.7`
+*  Ubuntu 21.10 has `2.10.8`
+*  Ubuntu 22.04 has `2.10.8`
 
-_**Note:** For Ubuntu (20.04, 21.10), please refer to this [link](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#installing-ansible-on-ubuntu) to install Ansible from the community Ansible PPA (ppa:ansible/ansible)._
+_**Note:** For Ubuntu (20.04, 21.10, 22.04), please refer to this [link](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#installing-ansible-on-ubuntu) to install Ansible from the community Ansible PPA (ppa:ansible/ansible)._
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 * SLES (12 SP5, 15 SP3)
 * Ubuntu 18.04
 
@@ -21,7 +22,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v5.6.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v6.0.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -31,7 +32,7 @@ _**Note:** Ansible(v5.6.0) was verified at the time of creation of these instruc
 	sudo yum install -y gcc libffi-devel openssl-devel
    ```
 
-* RHEL (8.2, 8.4, 8.5)
+* RHEL (8.4, 8.5, 8.6)
 
    ```shell
 	sudo yum install -y python39-devel gcc libffi-devel openssl-devel
