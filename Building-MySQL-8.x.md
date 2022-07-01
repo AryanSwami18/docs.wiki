@@ -2,13 +2,13 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.2, 8.4, 8.5) have `8.0.26`
+*	RHEL (8.4, 8.5) have `8.0.26`
 *	Ubuntu 18.04 has `5.7.37`
 *	Ubuntu (20.04, 21.10) has `8.0.28`
 
 
-The instructions provided below specify the steps to build MySQL version 8.0.28 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.28 on Linux on IBM Z for the following distributions:
+*	RHEL (7.8, 7.9, 8.4, 8.5)
 *	SLES (12 SP5, 15 SP3)
 *	Ubuntu 18.04
 
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
     export PATH=/opt/rh/devtoolset-10/root/usr/bin:/usr/local/bin:$PATH
     ```
 
-*   RHEL (8.2, 8.4, 8.5)
+*   RHEL (8.4, 8.5)
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ gcc-toolset-10-binutils
     sudo yum install -y xz python2 python2-pyyaml     # For Duktape
@@ -54,13 +54,8 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES 12 SP5
     ```shell
-    sudo zypper install -y cmake bison git ncurses-devel pkg-config gawk doxygen tar gcc10 gcc10-c++ libtirpc-devel 
+    sudo zypper install -y cmake bison git ncurses-devel pkg-config gawk doxygen wget tar gcc10 gcc10-c++ libtirpc-devel 
     sudo zypper install -y python python2-PyYAML      # For Duktape 
-    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-10 40
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 40
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 40
-    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-10 40
-    export PATH=/usr/local/bin:$PATH
     ```
 
 *   SLES 15 SP3
@@ -77,7 +72,25 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 #### 2.2) Install the additional dependencies
-    
+
+* Build GCC 10.3.0 (Only on SLES 12 SP5)    
+
+  ```
+    ver=10.3.0
+    cd $SOURCE_ROOT
+    wget http://ftp.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-${ver}/gcc-${ver}.tar.gz
+    tar xvf gcc-${ver}.tar.gz
+    cd gcc-${ver}
+    ./contrib/download_prerequisites
+    mkdir build-gcc; cd build-gcc
+    ../configure --enable-languages=c,c++ --disable-multilib
+    make -j$(nproc)
+    sudo make install
+    sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
+    export PATH=/usr/bin:$PATH
+  ```
+
+
 * Build OpenSSL (Only on RHEL 7.x and SLES 12 SP5)    
 
   ```
