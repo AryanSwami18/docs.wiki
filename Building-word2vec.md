@@ -1,9 +1,9 @@
 # Building word2vec
 
-The instructions provided below specify the steps to build word2vec version 0.1c on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
-*	SLES (12 SP5, 15 SP2)
-*	Ubuntu (18.04, 20.04, 21.04)
+The instructions provided below specify the steps to build [word2vec](https://code.google.com/archive/p/word2vec/) version 0.1c on Linux on IBM Z for following distributions:
+*	RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+*	SLES (12 SP5, 15 SP3, 15 SP4)
+*	Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 _**General notes:**_ 
       
@@ -15,29 +15,28 @@ _**General notes:**_
 
 1. Install standard utilities, packages and platform specific dependencies
 
-* RHEL (7.8, 7.9, 8.2, 8.3, 8.4)
+* RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
 
    ```shell
-    sudo yum install -y git gcc make wget tar unzip
+    sudo yum install -y gcc make wget tar unzip
    ```
 
-* SLES (12 SP5, 15 SP2)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 
    ```shell
-    sudo zypper install -y git gcc make wget tar unzip
+    sudo zypper install -y gcc make wget tar unzip
    ```
    
-* Ubuntu (18.04, 20.04, 21.04)   
+* Ubuntu (18.04, 20.04, 21.10, 22.04)   
     
    ```shell
     sudo apt-get update
-    sudo apt-get install -y git gcc make wget tar unzip
+    sudo apt-get install -y gcc make wget tar unzip
    ```
  
 2. Create a working directory and download word2vec source code
    ```
-    mkdir /<source_root>/
-    cd /<source_root>/
+    cd $SOURCE_ROOT
     wget https://storage.googleapis.com/google-code-archive-source/v2/code.google.com/word2vec/source-archive.zip
     unzip source-archive.zip
    ```
@@ -52,7 +51,7 @@ _**General notes:**_
 4. Set environment variables 
 
    ```	
-    export PATH=$PATH:/<source_root>/word2vec/trunk
+    export PATH=$PATH:$SOURCE_ROOT/word2vec/trunk
    ```
 
 5. Test word2vec using demo scripts 
@@ -71,4 +70,4 @@ _**General notes:**_
     _**Note:**_ The word2vec tool takes a text corpus as input and produces the word vectors as output.
 
 ### References:
-https://code.google.com/archive/p/word2vec/
+- https://code.google.com/archive/p/word2vec/
