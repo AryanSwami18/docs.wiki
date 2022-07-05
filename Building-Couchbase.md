@@ -117,7 +117,7 @@ sudo zypper install -y asciidoc autoconf automake binutils-devel bison cmake \
   libopenssl1_1 libopenssl-1_1-devel libpango-1_0-0 \
   libtirpc-devel libtool libxml2-tools libxslt-tools libz1 make makedepend \
   ncurses-devel ninja openssl-1_1 patch pkg-config python re2c ruby \
-  snappy-devel sqlite3 tar texinfo unixODBC wget which xinetd xmlto zlib-devel
+  snappy-devel sqlite3 tar texinfo unixODBC wget which xinetd xmlto zlib-devel xz glibc-locale
 
 export LANG=en_US.UTF-8
 
@@ -145,7 +145,9 @@ sudo sudo zypper install -y asciidoc autoconf automake clang12 cmake curl flex \
   liblz4-1 libz1 liblz4-devel make makedepend \
   ncurses-devel ninja patch pkg-config \
   python python-xml python3-httplib2 re2c ruby snappy-devel sqlite3 tar \
-  unixODBC wget which xinetd xmlto zlib-devel
+  unixODBC wget which xinetd xmlto zlib-devel xz python3-pip
+
+pip3 install pyparsing
 
 sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-10 10
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 10
@@ -467,7 +469,7 @@ cd folly
 git checkout v2020.08.24.00
 curl https://github.com/facebook/folly/commit/eedb340bd5fff6a4a44006ff641cb3ecc2b293fb.patch | git apply -
 wget $PATCH_URL/folly.diff -P $SOURCE_ROOT/patch
-git apply $SOURCE_ROOT/folly.diff
+git apply $SOURCE_ROOT/patch/folly.diff
 mkdir _build
 cd _build/
 cmake -DCMAKE_INCLUDE_PATH=/usr/local/include -DCMAKE_LIBRARY_PATH=/usr/local/lib .. -DBUILD_SHARED_LIBS=OFF
@@ -571,7 +573,7 @@ sudo make install
 *   Install PCRE 8.43
 ```bash
 cd $SOURCE_ROOT
-wget https://sourceforge.net/projects/pcre/files/pcre/8.43/pcre-8.43.tar.gz/
+wget https://sourceforge.net/projects/pcre/files/pcre/8.43/pcre-8.43.tar.gz
 tar -xzf pcre-8.43.tar.gz
 cd pcre-8.43
 ./configure --prefix=/usr/local
@@ -678,7 +680,7 @@ cd llvm-project
 git checkout llvmorg-12.0.0
 mkdir build && cd build
 cmake -DLLVM_ENABLE_PROJECTS=clang -G "Unix Makefiles" ../llvm
-make
+make -j$(nproc)
 sudo make install
 clang -v # The selected GCC installation should be gcc 10.2.0 that was built in previous step
 ```
@@ -723,20 +725,30 @@ sudo mv repo /usr/bin
 
   ```bash
   cd $SOURCE_ROOT/couchbase/tlm
+  wget "${PATCH_URL}"/tlm-ub18.diff
   git apply tlm-ub18.diff # For Ubuntu 18.04
+   wget "${PATCH_URL}"/tlm-ub20.diff
   git apply tlm-ub20.diff # For Ubuntu 20.04
+  wget "${PATCH_URL}"/tlm-rhel7.diff
   git apply tlm-rhel7.diff # For RHEL 7.x
+  wget "${PATCH_URL}"/tlm-rhel8.diff
   git apply tlm-rhel8.diff # For RHEL 8.x
+  wget "${PATCH_URL}"/tlm-sles.diff
   git apply tlm-sles.diff # For SLES
   cd $SOURCE_ROOT/couchbase/couchdb
+   wget "${PATCH_URL}"/couchdb.diff
   git apply couchdb.diff
   cd $SOURCE_ROOT/couchbase/couchstore
+  wget "${PATCH_URL}"/couchstore.diff
   git apply couchstore.diff
   cd $SOURCE_ROOT/couchbase/forestdb
+  wget "${PATCH_URL}"/forestdb.diff
   git apply forestdb.diff
   cd $SOURCE_ROOT/couchbase/kv_engine
+  wget "${PATCH_URL}"/kv_engine.diff
   git apply kv_engine.diff
   cd $SOURCE_ROOT/couchbase/platform
+  wget "${PATCH_URL}"/platform.diff
   git apply platform.diff
   ```
 
