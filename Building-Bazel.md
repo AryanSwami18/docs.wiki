@@ -2,7 +2,7 @@
 
 Following instructions specify the steps to build [Bazel](http://bazel.io/) version 5.1.1. on Linux on IBM Z:
 
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +25,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
 
 In case of any errors, check `logs` for more details or go to STEP 1.2 to follow the manual build steps.
 
-#### 1.2) Install dependencies  
+#### 1.2) Install dependencies
 
 ```shell
   export SOURCE_ROOT=/<source_root>/
@@ -70,7 +70,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
 ```
 
-* On Ubuntu 20.04 and 21.10, install `python2` and use `python-is-python3` set python to python3
+* On Ubuntu 20.04, 21.10 and 22.04, install `python2` and use `python-is-python3` set python to python3
 ```shell
   sudo apt-get install -y --no-install-recommends python2 python2-dev python-is-python3
 ```
@@ -119,10 +119,16 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/netty-tcnative.patch | git apply
 ```
 
-* Apply extra patches on Ubuntu 21.10 only
+* Apply the netty-tcnative gcc patch on Ubuntu 21.10 and 22.04 only
 ```shell
   cd $SOURCE_ROOT/netty-tcnative
   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/netty-tcnative-gcc.patch | git apply
+```
+
+* Apply the netty-tcnative openssl patch on Ubuntu 22.04 only
+```shell
+  cd $SOURCE_ROOT/netty-tcnative
+  curl -sSL https://github.com/netty/netty-tcnative/commit/05718d27977c6a8865a00c3b0a994331c7963128.patch | git apply
 ```
 
 * Build netty-tcnative 2.0.44:
