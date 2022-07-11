@@ -54,8 +54,9 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES 12 SP5
     ```shell
-    sudo zypper install -y cmake bison git ncurses-devel pkg-config gawk doxygen wget tar gcc10 gcc10-c++ libtirpc-devel 
-    sudo zypper install -y python python2-PyYAML      # For Duktape 
+    sudo zypper install -y cmake bison git ncurses-devel pkg-config gawk doxygen wget tar gcc gcc-c++ libtirpc-devel 
+    sudo zypper install -y python python2-PyYAML      # For Duktape
+    export PATH=/usr/local/bin:$PATH
     ```
 
 *   SLES 15 SP3
@@ -86,8 +87,13 @@ export SOURCE_ROOT=/<source_root>/
     ../configure --enable-languages=c,c++ --disable-multilib
     make -j$(nproc)
     sudo make install
-    sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
-    export PATH=/usr/bin:$PATH
+    sudo ln -sf /usr/local/bin/gcc /usr/bin/gcc
+    sudo ln -sf /usr/local/bin/g++ /usr/bin/g++
+    sudo ln -sf /usr/local/bin/g++ /usr/bin/c++
+    export PATH=/usr/local/bin:$PATH
+    export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
+    export C_INCLUDE_PATH=/usr/local/lib/gcc/s390x-ibm-linux-gnu/10.3.0/include/
+    export CPLUS_INCLUDE_PATH=/usr/local/lib/gcc/s390x-ibm-linux-gnu/10.3.0/include/
   ```
 
 
@@ -182,8 +188,15 @@ cd build
     make
     sudo make install   
     ```
+    
+*   SLES 12 SP5
+    ```shell
+    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++
+    make
+    sudo make install   
+    ```
 
-*   RHEL(8.x), SLES and Ubuntu
+*   RHEL(8.x), SLES 15 SP3 and Ubuntu
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make
