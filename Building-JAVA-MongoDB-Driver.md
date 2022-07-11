@@ -2,7 +2,7 @@
 
 Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (18.04, 20.04, 21.10) has `3.6.3`
+* Ubuntu (18.04, 20.04, 21.10, 22.04) has `3.6.3`
 * RHEL (7.8, 7.9) has `3.6.3`
 
 _**General Notes:**_
@@ -13,11 +13,11 @@ _**General Notes:**_
 
 MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer to instructions [here](https://docs.mongodb.com/drivers/java/sync/current/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
 
-_**Note:** MongoDB Java Driver (v4.5.0) was verified at the time of creation of these instructions._
+_**Note:** MongoDB Java Driver (v4.6.1) was verified at the time of creation of these instructions._
 
 ## Step 1: Install JAVA
 
-*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5) , SLES (12 SP5, 15 SP3) and Ubuntu (18.04, 20.04, 21.10)
+*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) and Ubuntu (18.04, 20.04, 21.10, 22.04)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
@@ -32,7 +32,7 @@ _**Note:** MongoDB Java Driver (v4.5.0) was verified at the time of creation of 
     export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-    _At the time of creating these instructions, MongoDB Java driver has been verified with IBM Semeru Runtime (`build 11.0.14+9`) and Eclipse Adoptium Temurin Runtime (`build 11.0.14+9`)._
+    _At the time of creating these instructions, MongoDB Java driver has been verified with IBM Semeru Runtime (`build 11.0.15+10`) and Eclipse Adoptium Temurin Runtime (`build 11.0.15+10`)._
 
 ## Step 2: Basic validation test
 
@@ -98,7 +98,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.5.0"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.6.1"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -135,7 +135,7 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:3, serverValue:592}] to localhost:27017
-{"_id": {"$oid": "62191b78059ab161569b1b3b"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.5.0"}}
+{"_id": {"$oid": "62191b78059ab161569b1b3b"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.6.1"}}
 {"_id": {"$oid": "62191b78059ab161569b1b3c"}, "line": 0}
 {"_id": {"$oid": "62191b78059ab161569b1b3d"}, "line": 1}
 {"_id": {"$oid": "62191b78059ab161569b1b3e"}, "line": 2}
