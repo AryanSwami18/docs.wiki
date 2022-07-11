@@ -9,18 +9,18 @@ _**ATTENTION!!! This package uses Log4j. Please see details [here](https://solr.
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr(v8.11.1) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr (v9.0.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
     ```shell
 	sudo yum install -y git tar wget lsof
     ```
 
-	*   With OpenJDK 11 
+	*   With OpenJDK 11
 		```shell
 		sudo yum install -y git java-11-openjdk
 		```
@@ -32,7 +32,7 @@ export SOURCE_ROOT=/<source_root>/
 	*   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
           * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-*   SLES (12 SP5, 15 SP2, 15 SP3)
+*   SLES (12 SP5, 15 SP3)
     ```shell
 	sudo zypper install -y git tar wget gzip gawk lsof
     ```
@@ -41,18 +41,18 @@ export SOURCE_ROOT=/<source_root>/
 	    ```shell
 	    sudo zypper install -y --auto-agree-with-licenses java-11-openjdk
 	    ```
-	
+
 	*   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
           * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 	*   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
           * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).  
 
-*   Ubuntu (18.04, 20.04, 21.04, 21.10)
+*   Ubuntu (18.04, 20.04, 21.10, 22.04)
     ```shell
 	sudo apt-get update
 	sudo apt-get install -y ant git tar wget lsof
-    ``` 
+    ```
 
    *   With OpenJDK 11
        ```shell
@@ -65,9 +65,9 @@ export SOURCE_ROOT=/<source_root>/
    *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
           * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).  
 
- _**Note:** At the time of creation of these build instructions, Apache Solr 8.11.1 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.12 (build 11.0.12+7) ._
+ _**Note:** At the time of creation of these build instructions, Apache Solr 9.0.0 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.15.0 (build 11.0.15+10) ._
 
-  
+
 ## Step 2 : Set Environment Variables
 
 *   Set JAVA_HOME and PATH
@@ -77,10 +77,10 @@ export SOURCE_ROOT=/<source_root>/
   	export PATH=$JAVA_HOME/bin:$PATH
 	```
 
-## Step 3: Verification 
+## Step 3: Verification
 
 #### 3.1) Start Solr and create a core
-Extract Apache Solr binary tar to `$SOURCE_ROOT` and follow steps given below. 
+Extract Apache Solr binary tar to `$SOURCE_ROOT` and follow steps given below.
 
 ```shell
 cd $SOURCE_ROOT/<Apache_Solr_binary_folder>/bin
@@ -88,13 +88,13 @@ sudo chmod a+x solr
 ./solr start
 ./solr create -c sample
 ```
-#### 3.2) Expected Output 
+#### 3.2) Expected Output
 
 The`./solr start` command will start the Solr server on port 8983. The `./solr create -c sample` command should create a core and output:
 ```
 Created new core 'sample'
 ```
-Access the Solr Admin Console at: `http://HOST_IP:8983/solr/` 
+Access the Solr Admin Console at: `http://HOST_IP:8983/solr/`
 
 ### References:
 
