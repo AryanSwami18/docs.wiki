@@ -7,10 +7,11 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 21.10 has `6.0.3.7`
   * Ubuntu 22.04 has `6.1.4.1`
   * SLES 15 SP3 has `5.1.4`
+  * SLES 15 SP4 has `5.2.3`
 
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.2.4 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.5)
-* SLES (12 SP5, 15 SP3)
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.3 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 21.10, 22.04)
 
 _**General Notes:**_   
@@ -19,23 +20,23 @@ _**General Notes:**_
 
 ## Step 1: Build Ruby
 #### 1.1) Build Ruby
- * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.8, 7.9, 8.4, 8.5) , SLES (12 SP5, 15 SP3) , Ubuntu 18.04)
+ * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) , Ubuntu 18.04)
 
 #### 1.2) Correct the gem environment for a standard user
 
-  * RHEL (7.8, 7.9, 8.4, 8.5) , SLES (12 SP5, 15 SP3) , Ubuntu 18.04
+  * RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) , Ubuntu 18.04
     ```
-       export GEM_HOME=$HOME/.gem/ruby
-       export PATH=$HOME/.gem/ruby/bin:$PATH
+    export GEM_HOME=$HOME/.gem/ruby
+    export PATH=$HOME/.gem/ruby/bin:$PATH
     ```
 
 ## Step 2: Install Ruby on Rails
 #### 2.1) Add build dependencies
    * RHEL (7.8, 7.9)
        ```
-       sudo yum install -y patch make gcc  gcc-c++ npm 
+       sudo yum install -y patch make gcc gcc-c++ npm 
        ```
-   * Install sqllite 3.8 (Only for RHEL 7.x) 
+   * Install SQLite 3.8 (Only for RHEL 7.x) 
       ```bash
       wget https://www.sqlite.org/2019/sqlite-autoconf-3280000.tar.gz
       tar zxvf sqlite-autoconf-3280000.tar.gz
@@ -46,10 +47,10 @@ _**General Notes:**_
       sqlite3 --version
       ```
 
-   * RHEL (8.4, 8.5)
+   * RHEL (8.4, 8.5, 8.6, 9.0)
        ```
        sudo yum groupinstall -y 'Development Tools'
-       sudo yum install -y zlib zlib-devel ruby-devel patch gcc-c++ npm sqlite-devel
+       sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel
        ```
 
    * SLES 12 SP5
@@ -61,6 +62,12 @@ _**General Notes:**_
        ```
        sudo zypper install -y gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm14	
        ```
+   
+   * SLES 15 SP4
+       ```
+       sudo zypper install -y gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm16
+       ```
+   
        
    * Ubuntu 18.04
        ```
@@ -77,21 +84,21 @@ _**General Notes:**_
    * Ubuntu (21.10, 22.04)
        ```
        sudo apt-get update
-       sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch ruby-nokogiri build-essential libsqlite3-dev  npm tzdata
+       sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch ruby-nokogiri build-essential libsqlite3-dev npm tzdata
        ```    
    
 
 #### 2.2) Install Ruby on Rails via gem
 
        gem install rake                         # For Ubuntu
-       gem install rails -v 7.0.2.4             # For All except SLES 15.x
-       gem install rails -v 7.0.2.4 -- --use-system-libraries	#For SLES 15.x
+       gem install rails -v 7.0.3               # For All except SLES 15.x
+       gem install rails -v 7.0.3 -- --use-system-libraries	#For SLES 15.x
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 7.0.2.4
+       Rails 7.0.3
 
 #### 2.4) Verification
 
@@ -99,7 +106,7 @@ _**General Notes:**_
     ```bash
 	cd $SOURCE_ROOT
 	wget  https://nodejs.org/download/release/v16.3.0/node-v16.3.0-linux-s390x.tar.gz
-	tar xvf node-v16.3.0-linux-s390x.tar.gz
+	tar xzf node-v16.3.0-linux-s390x.tar.gz
 	export PATH=$SOURCE_ROOT/node-v16.3.0-linux-s390x/bin:$PATH
     node -v
     ```
@@ -119,12 +126,13 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '7.0.2.4'" >> Gemfile
+	echo "gem 'rails', '7.0.3'" >> Gemfile
 	bundle install
 	bundle exec rails new . --force --skip-bundle
 	bundle install
 	bin/rails server &
     ```
+    **Note:** Use -b to bind Rails to the specified IP. By default, it is localhost.
 
   * After starting Rails server, go to  http://localhost:3000
     ```bash
