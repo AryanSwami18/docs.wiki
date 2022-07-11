@@ -3,11 +3,11 @@
 Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `7.0.76`
-*    SLES 12 SP5 has `9.0.36`
-*    SLES 15 SP3 has `9.0.36`
+*    SLES (12 SP5, 15 SP3, 15 SP4) has `9.0.36`
 *    Ubuntu 18.04 has `9.0.16`
 *    Ubuntu 20.04 has `9.0.31-1`
 *    Ubuntu 21.10 has `9.0.43-3`
+*    Ubuntu 22.04 has `9.0.58-1`
 
 #### _General Notes:_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -15,14 +15,14 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v10.0.20) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat(v10.0.22) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 ```
    export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
 
     *   With OpenJDK11:
         ```shell
@@ -37,7 +37,7 @@ _**Note:** Apache Tomcat(v10.0.20) was verified at the time of creation of these
 
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-*   SLES (12 SP5, 15 SP3)
+*   SLES (12 SP5, 15 SP3, 15 SP4)
 
     *   With OpenJDK11:
         ```shell
@@ -53,7 +53,7 @@ _**Note:** Apache Tomcat(v10.0.20) was verified at the time of creation of these
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 
-*   Ubuntu (18.04, 20.04, 21.10)
+*   Ubuntu (18.04, 20.04, 21.10, 22.04)
 
     *	With OpenJDK11:
         ```shell
