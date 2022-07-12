@@ -5,15 +5,15 @@
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
 *   Ubuntu (18.04, 20.04) has `2.11.12-4`
-*   Ubuntu 21.10 has `2.11.12-5`
-*   RHEL (8.2, 8.4, 8.5) has `2.10.6`
+*   Ubuntu (21.10, 22.04) has `2.11.12-5`
+*   RHEL (8.4, 8.5, 8.6) has `2.10.6`
 *   SLES 15 SP3 has `2.10.7`
 
-The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.1.2 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.1.3 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-*   SLES (12 SP5, 15 SP3) 
-*   Ubuntu (18.04, 20.04, 21.10) 
+*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+*   SLES (12 SP5, 15 SP3, 15 SP4) 
+*   Ubuntu (18.04, 20.04, 21.10, 22.04) 
 
 _**General Notes:**_ 	
 
@@ -28,7 +28,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5) 
+*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0) 
 
 
     *   With OpenJDK
@@ -54,7 +54,7 @@ export SOURCE_ROOT=/<source_root>/
         
     
         
-*   SLES (12 SP5, 15 SP3) 
+*   SLES (12 SP5, 15 SP3, 15 SP4) 
 
     *   With OpenJDK
 
@@ -79,7 +79,7 @@ export SOURCE_ROOT=/<source_root>/
          
         
         
-*   Ubuntu (18.04, 20.04, 21.10)
+*   Ubuntu (18.04, 20.04, 21.10, 22.04)
  
     *   With OpenJDK
 
@@ -104,7 +104,7 @@ export SOURCE_ROOT=/<source_root>/
        *   Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
        
 
-_**Note:** At the time of creation of these build instructions, Scala 3.1.2 was verified with `OpenJDK 11 (build 11.0.14-LTS) `,  `Eclipse Adoptium Temurin Runtime-11.0.13+8 (build 11.0.14.1+1)` and `IBM Semeru Runtime Open Edition 11.0.13.0 (build 11.0.14.1+1)`._
+_**Note:** At the time of creation of these build instructions, Scala 3.1.3 was verified with `OpenJDK 11 (build 11.0.14-LTS) `,  `Eclipse Adoptium Temurin Runtime-11.0.13+8 (build 11.0.14.1+1)` and `IBM Semeru Runtime Open Edition 11.0.13.0 (build 11.0.14.1+1)`._
 
 #### 1.2) Set Environment Variables
       
@@ -117,9 +117,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/lampepfl/dotty/releases/download/3.1.2/scala3-3.1.2.tar.gz
-tar -xvf scala3-3.1.2.tar.gz
-export PATH=$SOURCE_ROOT/scala3-3.1.2/bin:$PATH
+wget https://github.com/lampepfl/dotty/releases/download/3.1.3/scala3-3.1.3.tar.gz
+tar -xvf scala3-3.1.3.tar.gz
+export PATH=$SOURCE_ROOT/scala3-3.1.3/bin:$PATH
 ```  
 
 Check Scala version by using the following command
@@ -129,7 +129,7 @@ scala -version
 scalac -version
 ```
 ```
-Scala compiler version 3.1.2 -- Copyright 2002-2022, LAMP/EPFL.
+Scala compiler version 3.1.3 -- Copyright 2002-2022, LAMP/EPFL.
 ```
 
 ## Step 2: [Optional] Testing Scala Sample Program
