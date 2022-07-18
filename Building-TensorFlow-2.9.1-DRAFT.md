@@ -280,4 +280,4 @@ sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.9.1-cp*-linux_s390x.whl
 ## References:
    * https://www.tensorflow.org/ 
    * https://github.com/tensorflow/tensorflow 
-   * http://bazel.io/
+  
