@@ -20,7 +20,7 @@ export SOURCE_ROOT=/<source_root>/
   * Ubuntu 18.04
  ```shell
   sudo apt-get update
-  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran -y
+  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran curl -y
   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.10.4/build_python3.sh
   bash build_python3.sh -y
   sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3 40
@@ -34,7 +34,7 @@ export SOURCE_ROOT=/<source_root>/
   * Ubuntu 20.04
  ```shell
   sudo apt-get update
-  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran gcc-7* g++-7* -y
+  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran gcc-7* g++-7* curl -y
   sudo ldconfig
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 60 --slave /usr/bin/g++ g++ /usr/bin/g++-7
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 40 --slave /usr/bin/g++ g++ /usr/bin/g++-9
@@ -71,6 +71,7 @@ export SOURCE_ROOT=/<source_root>/
   git clone https://github.com/tensorflow/tensorflow.git
   cd tensorflow
   git checkout v2.9.1
+  curl -o patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.9.1/patch/patch.diff
   git apply --ignore-whitespace patch.diff 
   ```
 
