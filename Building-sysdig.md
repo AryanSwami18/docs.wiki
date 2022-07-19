@@ -143,10 +143,25 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 ```
 
 ## Step 4: Configure, build and install Sysdig
+### Step 4.1: Configure
 ```sh
   cd $SOURCE_ROOT/sysdig/build
   cmake -DUSE_BUNDLED_PROTOBUF=Off -DUSE_BUNDLED_GRPC=Off \
         -DCREATE_TEST_TARGETS=ON -DSYSDIG_VERSION=0.29.3 ..
+```
+
+  * Install googletest 1.12.0  **(For All except UBUNTU 18.04)**
+    ```
+    cd $SOURCE_ROOT/sysdig/build
+    mv googletest-src googletest-src_old
+    git clone https://github.com/google/googletest.git
+    cd googletest
+    git checkout release-1.12.0
+    cd ..
+    mv googletest googletest-src
+    ```
+### Step 4.2: Build Sysdig
+```sh
   make
   sudo make install
 ```
