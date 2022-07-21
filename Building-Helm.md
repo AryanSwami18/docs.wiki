@@ -1,5 +1,7 @@
 # Building Helm
 
+_**Note**_: These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 The instructions provided below specify the steps to build [Helm](https://helm.sh/) version 3.1.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
