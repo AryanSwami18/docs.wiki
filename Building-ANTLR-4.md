@@ -4,13 +4,13 @@ Below versions of [ANTLR (ANother Tool for Language Recognition)](https://www.an
 
 * Ubuntu 18.04 has ANTLR `4.7.2-1`
 * Ubuntu 20.04 has ANTLR `4.7.2-2`
-* Ubuntu (21.10, 22.04) has ANTLR `4.7.2-5`
+* Ubuntu 22.04 has ANTLR `4.7.2-5`
 
 If only the Java runtime is required, then the pre-built jars for ANTLR v4.10.1 can be downloaded from [here](https://www.antlr.org/download.html).
 
 The instructions provided below specify the steps to build ANTLR v4.10.1 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.4, 8.5)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 * SLES (12 SP5, 15 SP3)
 
 The instructions below describe:
@@ -49,7 +49,7 @@ _**General Notes:**_
 
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-*   Ubuntu (18.04, 20.04, 21.10 ,22.04)
+*   Ubuntu (18.04, 20.04, 22.04)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
@@ -115,7 +115,7 @@ source /opt/rh/devtoolset-7/enable
 
 * RHEL (8.4, 8.5)
 ```bash
-sudo yum install -y unzip xz libuuid-devel curl wget git make gcc gcc-c++ python2 python3.8 cmake clang libarchive
+sudo yum install -y unzip xz libuuid-devel curl wget git make gcc gcc-c++ python2 python3.8 cmake libarchive
 ```
 
 * Ubuntu (18.04, 20.04)
@@ -124,7 +124,7 @@ sudo apt-get update
 sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python python3.8 gcc g++ cmake clang pkg-config libssl-dev libcurl4-openssl-dev zlib1g-dev
 ```
 
-* Ubuntu (21.10, 22.04)
+* Ubuntu 22.04
 ```bash
 sudo apt-get update
 sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python2 bzip2 tk-dev libghc-bzlib-dev gcc g++ cmake clang pkg-config  
@@ -169,7 +169,7 @@ sudo make install
  export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
 ```
     
- * Install Python (Only on RHEL 7.x ,SLES and Ubuntu 21.x, 22.x)
+ * Install Python (Only on RHEL 7.x ,SLES and Ubuntu 22.x)
  ```bash
  cd $SOURCE_ROOT
  ver=3.8.8
@@ -195,7 +195,7 @@ export PATH=/usr/local/bin:$PATH
 ```
 
 
-* Install Clang 8.0.1 (Only on SLES 12SP5)
+* Install Clang 8.0.1 (Only on SLES 12.5 and RHEL 8.x)
 
     * Build and Install LLVM Dependency
     ```bash
