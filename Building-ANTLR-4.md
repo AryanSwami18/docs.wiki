@@ -169,7 +169,7 @@ sudo make install
  export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
 ```
     
- * Install Python (Only on RHEL 7.x ,SLES and Ubuntu 22.x)
+ * Install Python (Only on RHEL 7.x, SLES and Ubuntu 22.x)
  ```bash
  cd $SOURCE_ROOT
  ver=3.8.8
