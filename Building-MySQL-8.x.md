@@ -2,13 +2,13 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.4, 8.5) have `8.0.26`
-*	Ubuntu 18.04 has `5.7.37`
-*	Ubuntu (20.04, 21.10) has `8.0.28`
+*	RHEL 8.4 have `8.0.26`
+*	Ubuntu 18.04 has `5.7.39`
+*	Ubuntu 20.04 has `8.0.30`
 
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.28 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.4, 8.5)
+*	RHEL (7.8, 7.9, 8.4)
 *	SLES (12 SP5, 15 SP3)
 *	Ubuntu 18.04
 
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
     export PATH=/opt/rh/devtoolset-10/root/usr/bin:/usr/local/bin:$PATH
     ```
 
-*   RHEL (8.4, 8.5)
+*   RHEL 8.4
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ gcc-toolset-10-binutils
     sudo yum install -y xz python2 python2-pyyaml     # For Duktape
