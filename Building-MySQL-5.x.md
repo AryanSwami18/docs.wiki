@@ -2,7 +2,7 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	Ubuntu 18.04 has `5.7.38`
+*	Ubuntu 18.04 has `5.7.39`
 
 The instructions provided below specify the steps to build [MySQL](https://www.mysql.com/) version 5.7.38 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9)
