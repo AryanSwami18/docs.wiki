@@ -1,6 +1,6 @@
 # Building Apache Solr
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://solr.apache.org/security.html#apache-solr-affected-by-apache-log4j-cve-2021-44228), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://solr.apache.org/security.html#apache-solr-affected-by-apache-log4j-cve-2021-44228), for the updates on security vulnerabilities.
 
 **General Notes:**      
 * When following the steps below, please use a standard permission user unless otherwise specified.
