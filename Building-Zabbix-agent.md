@@ -4,15 +4,14 @@ Below versions of Zabbix agent are available in respective distributions at the 
 
 *   Ubuntu 18.04 has `3.0.12`
 *   Ubuntu 20.04 has `4.0.17`
-*   Ubuntu 21.10 has `5.0.8`
 *   RHEL 8.x has `4.0.29`
 *   SLES 12-SP5 has `4.0.12`
 *   SLES 15-SP3 has `3.0.31`
 
 The instructions provided below specify the steps to build Zabbix agent version 5.0.20 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    RHEL (7.8, 7.9, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10)
+*    Ubuntu (18.04, 20.04)
 
 
 _**General Notes:**_ 	 
@@ -47,19 +46,13 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo yum install -y tar wget make gcc pcre-devel
   ```
 
-* RHEL (8.2)
-  
-  ```
-  sudo yum install -y tar wget make gcc-8.3.1-5.1.el8 pcre-devel
-  ```
-
 * SLES (12 SP5, 15 SP3)
 
   ```
   sudo zypper install -y tar wget make gcc awk pcre-devel
   ```    
 
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04)
 
   ```
   sudo apt-get update
