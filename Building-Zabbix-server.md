@@ -4,14 +4,13 @@ Below versions of Zabbix server are available in respective distributions at the
 
 *   Ubuntu 18.04 has `3.0.12`
 *   Ubuntu 20.04 has `4.0.17`
-*   Ubuntu 21.10 has `5.0.8`
 *   RHEL 8.x has `4.0.29`
 *   SLES 15 SP3 has `3.0.31`
 
 The instructions provided below specify the steps to build Zabbix server version 5.0.20 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10)
+*    Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 
@@ -84,12 +83,6 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo apt-get update
     sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.4-xml php7.4-gd php-bcmath php-mbstring php7.4-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
    ```
-   
-* Ubuntu 21.10
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.0-xml php8.0-gd php-bcmath php-mbstring php8.0-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
    ```
    
  * ####  Build and install cmocka ( SLES and RHEL 7.x)
@@ -375,7 +368,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo mysql -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
         ```
       
-    * RHEL, SLES, Ubuntu (18.04, 21.10)
+    * RHEL, SLES, Ubuntu (18.04)
        ```bash
         sudo mysql -e "create user 'zabbix'@'localhost'"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -418,17 +411,6 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/7.4/apache2/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/7.4/apache2/php.ini
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/7.4/apache2/php.ini
-        ``` 
-
-* Ubuntu (21.10)
-
-    * `/etc/php/8.0/apache2/php.ini`
-
-        ```bash
-        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/8.0/apache2/php.ini
-        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/8.0/apache2/php.ini
-        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.0/apache2/php.ini
-        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.0/apache2/php.ini
         ``` 
 
  * RHEL (7.x)
