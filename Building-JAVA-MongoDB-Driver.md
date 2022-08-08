@@ -1,8 +1,8 @@
 # Building MongoDB Java Driver
 
-Below versions of MongoDB Java Driver are available in respective distributions at the time of creation of these build instructions:
+Below versions of [MongoDB Java Driver](https://mongodb.github.io/mongo-java-driver/) are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04) has `3.6.3`
+* Ubuntu (18.04, 20.04, 22.04) has `3.6.3`
 * RHEL (7.8, 7.9) has `3.6.3`
 
 _**General Notes:**_
@@ -17,7 +17,7 @@ _**Note:** MongoDB Java Driver (v4.6.1) was verified at the time of creation of 
 
 ## Step 1: Install JAVA
 
-*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) and Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) and Ubuntu (18.04, 20.04, 22.04)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
