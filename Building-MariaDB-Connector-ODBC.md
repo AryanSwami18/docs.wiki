@@ -2,12 +2,12 @@
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
 * SLES (15 SP2, 15 SP3) have `3.0.2`
-* RHEL (8.2, 8.4, 8.5)  have `3.1.12`
+* RHEL (8.4, 8.5)  have `3.1.12`
 
 The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.15 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.5)
 * SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -38,7 +38,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
   ```
 _**Note:** At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.6.5` on Ubuntu 18.04 and RHEL 7.x._
 
-* RHEL (8.2, 8.4, 8.5)
+* RHEL (8.4, 8.5)
    ```
    sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make patch
    ```
@@ -63,7 +63,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel
    ```
 
-* Ubuntu (20.04, 21.04, 21.10)
+* Ubuntu 20.04
    ```
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev git cmake gcc libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
