@@ -2,17 +2,17 @@
 # Building Apache Spark
 
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
+**Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
 
-The instructions provided below specify the steps to build Apache Spark version 3.1.2 in Standalone Mode on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 3.3.0 in Standalone Mode on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
-* SLES (12 SP5, 15 SP2, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* SLES (12 SP5, 15 SP3, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04)
 
-Limitation: Arrow, Hive and ORC do not currently fully support big-endian systems. The use of these components should be avoided if possible.
+Limitation: Hive and ORC do not currently fully support big-endian systems. The use of these components should be avoided if possible.
 
-The binary for Apache Spark version 3.1.2 can be downloaded from [here](https://dlcdn.apache.org/spark/spark-3.1.2/spark-3.1.2-bin-hadoop3.2.tgz). It works after installing Java and building LevelDB JNI from source as mentioned in Step 2.2) and Step 2.4). Please note that steps in [Documentation](https://spark.apache.org/docs/latest/quick-start.html) are the only verification performed on the binary.
+The binary for Apache Spark version 3.3.0 can be downloaded from [here](https://dlcdn.apache.org/spark/spark-3.3.0/spark-3.3.0-bin-hadoop3.tgz). It works after installing Java and building LevelDB JNI from source as mentioned in Step 2.2 and Step 2.4. Please note that steps in [Documentation](https://spark.apache.org/docs/latest/quick-start.html) are the only verification performed on the binary.
 
 _**General Notes:**_
 
@@ -27,13 +27,13 @@ If you want to build Spark using manual steps, go to STEP 2.
 Use the following commands to build Spark using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheSpark). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.1.2/build_spark.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.3.0/build_spark.sh
 
 # Build Spark
 bash build_spark.sh   [Provide -h option to print help menu]
 ```
 
-If the build completes successfully, go to STEP 4. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 5. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
 
 ## Step 2. Build Prerequisites for Apache Spark
 
@@ -43,7 +43,7 @@ If the build completes successfully, go to STEP 4. In case of error, check logs 
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.2, 8.4)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
@@ -57,13 +57,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.6 40
   ```
 
-* SLES (15 SP2, 15 SP3)
+* SLES (15 SP3, 15 SP4)
 
   ```bash
   sudo zypper install -y wget tar git libtool autoconf curl gcc make gcc-c++ zip unzip gzip gawk python3
   ```
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
   ```bash
   sudo apt-get update
@@ -76,22 +76,22 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd "${SOURCE_ROOT}"
-  curl -SL -o jdk8.tar.gz "https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u265-b01_openj9-0.21.0/OpenJDK8U-jdk_s390x_linux_openj9_linuxXL_8u265b01_openj9-0.21.0.tar.gz"
+  curl -SL -o jdk8.tar.gz "https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk8u332-b09_openj9-0.32.0/ibm-semeru-open-jdk_s390x_linux_8u332b09_openj9-0.32.0.tar.gz"
   sudo mkdir -p /opt/openjdk/8/
-  sudo tar -zxvf jdk8.tar.gz -C /opt/openjdk/8/ --strip-components 1
+  sudo tar -zxf jdk8.tar.gz -C /opt/openjdk/8/ --strip-components 1
   ```
 
   Install Java 11:
   * With OpenJDK
-    * RHEL (7.8, 7.9, 8.2, 8.4)
+    * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
     ```bash
     sudo yum install -y java-11-openjdk java-11-openjdk-devel
     ```
-    * SLES (12 SP5, 15 SP2, 15 SP3)
+    * SLES (12 SP5, 15 SP3, 15 SP4)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-    * Ubuntu (18.04, 20.04, 21.04)
+    * Ubuntu (18.04, 20.04, 22.04)
     ```bash
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-11-jdk
     ```
@@ -103,19 +103,19 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   cd "${SOURCE_ROOT}"
   sudo mkdir -p /opt/openjdk/11/
-  curl -SL -o jdk11.tar.gz "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.12%2B7/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.12_7.tar.gz"
-  sudo tar -zxvf jdk11.tar.gz -C /opt/openjdk/11/ --strip-components 1
+  curl -SL -o jdk11.tar.gz "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.15%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.15_10.tar.gz"
+  sudo tar -zxf jdk11.tar.gz -C /opt/openjdk/11/ --strip-components 1
   export JAVA_HOME=/opt/openjdk/11/
   export PATH="${JAVA_HOME}/bin:${PATH}"
   ```
-  _**Note:** At the time of creation of these build instructions, Apache Spark version 3.1.2 was verified with OpenJDK 11 (latest distro provided version) and Eclipse Adoptium Temurin Runtime (build 11.0.12+7) on all above distributions._
+  _**Note:** At the time of creation of these build instructions, Apache Spark version 3.3.0 was verified with OpenJDK 11 (latest distro provided version) and Eclipse Adoptium Temurin Runtime (build 11.0.15+10) on all above distributions._
 
 ### 2.3) Install Maven
 
   ```bash
-  wget -O apache-maven-3.8.2.tar.gz "https://www.apache.org/dyn/mirrors/mirrors.cgi?action=download&filename=maven/maven-3/3.8.2/binaries/apache-maven-3.8.2-bin.tar.gz"
-  tar -xvf apache-maven-3.8.2.tar.gz
-  export PATH="${PATH}:${SOURCE_ROOT}/apache-maven-3.8.2/bin"
+  wget -O apache-maven-3.8.6.tar.gz "https://www.apache.org/dyn/mirrors/mirrors.cgi?action=download&filename=maven/maven-3/3.8.6/binaries/apache-maven-3.8.6-bin.tar.gz"
+  tar -xzf apache-maven-3.8.6.tar.gz
+  export PATH="${PATH}:${SOURCE_ROOT}/apache-maven-3.8.6/bin"
   ```
 
 ### 2.4) Build LevelDB JNI
@@ -171,7 +171,7 @@ export SOURCE_ROOT=/<source_root>/
 ### 2.5) Set Environment Variables
 
 ```bash
-export MAVEN_OPTS="-Xmx3g -XX:ReservedCodeCacheSize=1g"
+export MAVEN_OPTS="-Xss128m -Xmx3g -XX:ReservedCodeCacheSize=1g"
 ```
 
 ## Step 3. Build Apache Spark
@@ -180,46 +180,25 @@ export MAVEN_OPTS="-Xmx3g -XX:ReservedCodeCacheSize=1g"
 
 ```bash
 cd "${SOURCE_ROOT}"
-git clone -b v3.1.2 https://github.com/apache/spark.git
+git clone -b v3.3.0 https://github.com/apache/spark.git
 ```
 
 ### 3.2) Apply Patches to Fix Known Issues
 
 ```bash
-cd "${SOURCE_ROOT}/spark"
-for f in \
-     AdaptiveQueryExecSuite \
-     CoalesceShufflePartitionsSuite \
-     ColumnarBatchSuite \
-     EventTimeWatermarkSuite \
-     FileBasedDataSourceSuite \
-     FileStreamSourceSuite \
-     FlatMapGroupsWithStateSuite \
-     ReadSchemaSuite \
-     SQLQuerySuite \
-     SQLQueryTestSuite \
-     StateStoreCompatibilitySuite \
-     StreamingAggregationSuite \
-     StreamingJoinSuite \
-     StreamingStateStoreFormatCompatibilitySuite \
-     StreamSuite \
-     SubquerySuite
-do
-    wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.1.2/patch/${f}.diff" | git apply
-done
+    cd spark
+    wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.3.0/patch/spark.diff" | git apply
 ```
 
 ### 3.3) Disable Tests for Unsupported Components
 
-The Arrow and ORC components do not currently support big-endian systems. Run the following commands to disable their test suites:
+The ORC component do not currently support big-endian systems. Run the following commands to disable their test suites:
 
 ```bash
 cd "${SOURCE_ROOT}/spark"
 for f in \
-    sql/catalyst/src/test/scala/org/apache/spark/sql/util/ArrowUtilsSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowConvertersSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/arrow/ArrowWriterSuite.scala \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcColumnarBatchReaderSuite.scala \
+    sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcEncryptionSuite.scala \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcFilterSuite.scala \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcPartitionDiscoverySuite.scala \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcQuerySuite.scala \
@@ -228,8 +207,6 @@ for f in \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV1FilterSuite.scala \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV1SchemaPruningSuite.scala \
     sql/core/src/test/scala/org/apache/spark/sql/execution/datasources/orc/OrcV2SchemaPruningSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/python/ExtractPythonUDFsSuite.scala \
-    sql/core/src/test/scala/org/apache/spark/sql/execution/vectorized/ArrowColumnVectorSuite.scala \
     sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcPartitionDiscoverySuite.scala \
     sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcQuerySuite.scala \
     sql/hive/src/test/scala/org/apache/spark/sql/hive/orc/HiveOrcSourceSuite.scala \
@@ -239,6 +216,7 @@ do
     mv "${f}" "${f}.orig"
 done
 ```
+
 
 ### 3.4) Build Spark
 
@@ -279,29 +257,26 @@ _**Note:**_
 
 _**Note:** Following scala test cases have been observed to fail intermittently. They should pass on rerun._
 * `Spark Project Core`
-  * `FallbackStorageSuite` (On Ubuntu 18.04)
-    * `Upload multi stages`
-    * `lz4 - Newly added executors should access old data from remote storage`
-    * `snappy - Newly added executors should access old data from remote storage`
-    * `zstd - Newly added executors should access old data from remote storage`
+  * `SparkContextSuite`
+    * `SPARK-33084: Add jar support Ivy URI -- test param key case sensitive`
+  * `DAGSchedulerSuite`
+    * `Failures in different stages should not trigger an overall abort`
+  * `ExecutorSuite`
+    * `SPARK-33587: isFatalError`
 * `Spark Project SQL`
-  * `DataFrameCallbackSuite` (On RHEL 7.8 and Ubuntu 18.04)
-    * `get observable metrics by callback` 
-  * `SQLAppStatusListenerSuite` (On RHEL 7.8) 
-    * `driver side SQL metrics` 
-  * `StreamingAggregationSuite` (On RHEL 7.8 and SLES 12 SP5) 
-    * `changing schema of state when restarting query - state format version 1` 
-* `Spark Project Streaming` (On SLES 12 SP5 and Ubuntu 18.04)
+  * `SQLAppStatusListenerSuite` 
+    * `driver side SQL metrics`
+  * `JDBCV2Suite`
+    * `column name with non-ascii`
+* `Spark Project Streaming`
   * `StreamingContextSuite`
     * `SPARK-18560 Receiver data should be deserialized properly.`
-    * `SPARK-22955 graceful shutdown shouldn't lead to job generation error `
-  * `DStreamClosureSuite`
-    * `user provided closures are actually cleaned`
-* `Kafka 0.10+ Source for Structured Streaming` (On SLES 15 SP2)
-  * `KafkaContinuousSourceSuite`
-    * `SPARK-27494: read kafka record containing null key/values.`
+    * `stop gracefully`
+* `Kafka 0.10+ Source for Structured Streaming`
+  * `DirectKafkaStreamSuite`
+    * `offset recovery`
 
-_**Note:** Following RHEL 8.x scala test failures are observed on both s390x and amd64 when building Spark with OpenJDK11._
+_**Note:** Following RHEL 8.x, 9.0 and SLES 15 SP4 scala test failures are observed on both s390x and amd64 when building Spark with OpenJDK11._
 * `Spark Project Core`
   * `UISuite`
     * `http -> https redirect applies to all URIs`
@@ -312,7 +287,7 @@ cd "${SOURCE_ROOT}/spark"
   ```
 ## References
 
-- <https://spark.apache.org/docs/3.1.2/building-spark.html>
-- <https://spark.apache.org/docs/3.1.2/spark-standalone.html>
+- <https://spark.apache.org/docs/3.3.0/building-spark.html>
+- <https://spark.apache.org/docs/3.3.0/spark-standalone.html>
 - <https://spark.apache.org/developer-tools.html#individual-tests>
 - https://spark.apache.org/docs/latest/quick-start.html
