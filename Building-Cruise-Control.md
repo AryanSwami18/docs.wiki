@@ -6,7 +6,7 @@ The instructions provided below specify the steps to build [Cruise Control](http
 
 * RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -47,7 +47,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y wget tar git curl gzip gawk
   ```
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y wget tar git curl gzip
@@ -72,7 +72,7 @@ _**Note:**_ _If you are building Apache Kafka from source, it is recommended to 
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (18.04, 20.04, 21.10, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
