@@ -3,14 +3,13 @@
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 18.04 has `0.24.1`
 * Ubuntu 20.04 has `0.26.4`
-* Ubuntu 21.10 has `0.27.1`
 * Ubuntu 22.04 has `0.27.1`
 * SLES 12 SP5 has `0.15.1`
 
 The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.29.3 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10, 22.04)
+*    Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -64,7 +63,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo zypper install -y gcc gcc-c++ git cmake patch automake autoconf libtool wget pkg-config curl glibc-devel-static libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod libexpat-devel tcl-devel gettext-tools tar libopenssl-devel libcurl-devel
     ```
 
-  * Ubuntu (18.04, 20.04, 21.10, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev linux-headers-$(uname -r) kmod libz-dev libssl-dev libcurl4-gnutls-dev libexpat1-dev gettext gcc libgrpc++-dev protobuf-compiler-grpc libprotobuf-dev
