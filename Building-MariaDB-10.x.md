@@ -3,18 +3,17 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.4, 8.5, 8.6) has `10.3.32`
-*    SLES 12 SP5 has `10.2.43`
+*    RHEL (8.4, 8.6) has `10.3.32`
+*    SLES 12 SP5 has `10.2.44`
 *    SLES 15 SP3 has `10.5.16`
 *    Ubuntu 18.04 has `10.1.48`
 *    Ubuntu 20.04 has `10.3.34`
-*    Ubuntu 21.10 has `10.5.15`
 *    Ubuntu 22.04 has `10.6.7`
 
 The instructions provided below specify the steps to build MariaDB v10.8.3 on Linux on IBM Z for the following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+*    RHEL (7.8, 7.9, 8.4, 8.6)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 21.10)
+*    Ubuntu 18.04
 
 _**Note**: For Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/) to download and [install](https://mariadb.com/kb/en/installing-mariadb-deb-files/) MariaDB from the community MariaDB repository._
 
@@ -76,7 +75,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     cmake --version
     ```    
 
-*   RHEL (8.4, 8.5, 8.6)
+*   RHEL (8.4, 8.6)
     ```bash
     sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname libarchive
     ```
@@ -88,7 +87,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     ```bash
     sudo zypper install -y which git gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel libboost_program_options-devel check-devel gawk pam-devel patch hostname
     ```
-*   Ubuntu (18.04, 21.10)
+*   Ubuntu 18.04
     ```bash
     sudo apt-get update
     sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev
@@ -116,6 +115,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
 
 **3.3** Create a user and group with name mysql
    ```bash
+   export PATH=$PATH:/usr/sbin
    sudo groupadd mysql
    sudo useradd -g mysql mysql
    ```
@@ -223,4 +223,4 @@ wsrep_sst_method=rsync
 -  [https://mariadb.com/kb/en/library/generic-build-instructions/](https://mariadb.com/kb/en/library/generic-build-instructions/)
 -  [https://mariadb.com](https://mariadb.com)
 -  [https://galeracluster.com](https://galeracluster.com)
--  [https://mariadb.com/get-started-with-mariadb/](https://mariadb.com/get-started-with-mariadb/)
+-  [https://mariadb.com/get-started-with-mariadb/]
