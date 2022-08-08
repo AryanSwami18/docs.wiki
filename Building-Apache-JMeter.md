@@ -2,7 +2,7 @@
 
 **Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
 
-Below versions of Apache JMeter are available in respective distributions at the time of creation of these instructions:
+Below versions of [Apache JMeter](https://jmeter.apache.org/index.html) are available in respective distributions at the time of creation of these instructions:
 
 *    Ubuntu 18.04 has `2.13-3`
 *    Ubuntu (20.04, 21.10) has `2.13-4`
@@ -18,7 +18,7 @@ _**Note:** Apache JMeter(v5.5) was verified at the time of creation of these ins
 
 #### 1. Install Java   
 
-* RHEL(7.8, 7.9, 8.4, 8.5, 8.6)
+* RHEL(7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
   * With OpenJDK 11
   ```shell
   sudo yum install -y java-11-openjdk java-11-openjdk-devel
@@ -30,7 +30,7 @@ _**Note:** Apache JMeter(v5.5) was verified at the time of creation of these ins
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* SLES(12 SP5, 15 SP3)
+* SLES(12 SP5, 15 SP3, 15 SP4)
   * With OpenJDK 11
   ```shell
   sudo zypper install -y java-11-openjdk java-11-openjdk-devel
@@ -42,7 +42,7 @@ _**Note:** Apache JMeter(v5.5) was verified at the time of creation of these ins
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* Ubuntu(18.04, 20.04, 21.10, 22.04)
+* Ubuntu(18.04, 20.04, 22.04)
   * With OpenJDK 11
   ```shell
   sudo apt-get update
