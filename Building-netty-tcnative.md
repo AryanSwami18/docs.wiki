@@ -6,9 +6,9 @@ Below versions of netty-tcnative are available in respective distributions at th
 
 The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.52 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+*    RHEL (7.8, 7.9, 8.4, 8.6)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10, 22.04)
+*    Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang
     ```
 
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang
     ```
@@ -57,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
     ```shell
     sudo zypper install -y awk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip
     ```
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget maven curl
@@ -72,7 +72,7 @@ export SOURCE_ROOT=/<source_root>/
 	* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+  * RHEL (7.8, 7.9, 8.4, 8.6)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
@@ -80,7 +80,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (18.04, 20.04, 21.10, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -169,7 +169,7 @@ scl enable devtoolset-7 bash
  sed -i '55,55 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
 ```
  
- * Add GCC patch (Only for Ubuntu 21.10 and Ubuntu 22.04)
+ * Add GCC patch (Only for Ubuntu 22.04)
  ```shell
  curl -o gcc_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/patch/gcc_patch.diff 
  cp gcc_patch.diff /tmp/gcc_patch.diff
