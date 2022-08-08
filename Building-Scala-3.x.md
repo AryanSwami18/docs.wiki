@@ -5,7 +5,7 @@
 Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
 
 *   Ubuntu (18.04, 20.04) has `2.11.12-4`
-*   Ubuntu (21.10, 22.04) has `2.11.12-5`
+*   Ubuntu 22.04 has `2.11.12-5`
 *   RHEL (8.4, 8.5, 8.6) has `2.10.6`
 *   SLES 15 SP3 has `2.10.7`
 
@@ -13,7 +13,7 @@ The instructions provided below specify the steps to build [Scala](https://www.s
 
 *   RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
 *   SLES (12 SP5, 15 SP3, 15 SP4) 
-*   Ubuntu (18.04, 20.04, 21.10, 22.04) 
+*   Ubuntu (18.04, 20.04, 22.04) 
 
 _**General Notes:**_ 	
 
@@ -79,7 +79,7 @@ export SOURCE_ROOT=/<source_root>/
          
         
         
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   Ubuntu (18.04, 20.04, 22.04)
  
     *   With OpenJDK
 
