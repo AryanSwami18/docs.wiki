@@ -16,7 +16,7 @@ _**Note:** Apache Camel (v3.15.0) was verified at the time of creation of these 
    export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4)
 
   * With OpenJDK:
     ```
@@ -52,7 +52,7 @@ _**Note:** Apache Camel (v3.15.0) was verified at the time of creation of these 
     ```
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04)
 
   * With OpenJDK
     ```
