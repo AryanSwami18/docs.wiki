@@ -1,9 +1,9 @@
 # Building Statsd
 
-The instructions provided below specify the steps to build Statsd version 0.9.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Statsd](https://www.npmjs.com/package/statsd) version 0.9.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* RHEL (7.8, 7.9, 8.4)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -36,12 +36,12 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
    sudo yum install -y git wget tar unzip hostname make gcc-c++
   ```
   
-* RHEL (8.2, 8.4, 8.5)
+* RHEL 8.4
   ```bash
    sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python2 nmap procps
   ```
   
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04)
   ```bash
    sudo apt-get update
    sudo apt-get install -y git wget tar unzip hostname python g++ make
@@ -84,7 +84,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 * Install required npm dependencies
   ```bash
-  sudo alternatives --set python /usr/bin/python2 (For RHEL 8.2, RHEL 8.4 and RHEL 8.5 only)
+  sudo alternatives --set python /usr/bin/python2 (For RHEL 8.4 only)
   npm install
   ```		
 _**Note:**_ User can run `npm audit fix` command to automatically install compatible updates to vulnerable dependencies.
