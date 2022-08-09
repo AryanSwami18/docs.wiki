@@ -3,13 +3,13 @@
 Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 18.04 has `1.1.2`
-* Ubuntu (20.04, 21.10, 22.04) has `1.1.3`
+* Ubuntu (20.04, 22.04) has `1.1.3`
 
 The instructions provided below specify the steps to build [CXX MongoDB Driver](http://mongocxx.org/) 3.6.7 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_ 
  
@@ -50,7 +50,7 @@ _**General Notes:**_
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ git make libopenssl-devel pkg-config snappy-devel tar wget gzip
   ```
   
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc g++ git libsasl2-dev libssl-dev libsnappy-dev make pkg-config tar wget python3
