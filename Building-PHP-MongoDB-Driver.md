@@ -4,15 +4,14 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 18.04 has `1.3.4`
 * Ubuntu 20.04 has `1.6.1`
-* Ubuntu 21.10 has `1.9.0+1.7.5`
 * Ubuntu 22.04 has `1.12.0+1.9.2+1.7.5-4`
 
 
 The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.13.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -46,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   source /opt/rh/rh-php72/enable
   ```
 
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
 
   ```bash
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig php php-devel php-json php-pear
@@ -64,7 +63,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config gawk
   ```
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
   ```bash
   sudo apt-get update
