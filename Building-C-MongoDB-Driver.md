@@ -6,12 +6,11 @@ Below versions of C MongoDB Driver are available in respective distributions at 
 *  RHEL 8.4, 8.5, 8.6 have `1.21.1`
 *  Ubuntu 18.04 has `1.9.2`
 *  Ubuntu 20.04 has `1.16.1`
-*  Ubuntu 21.10 has `1.18.0`
 *  Ubuntu 22.04 has `1.21.0`
 
 The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.21.2 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-*	Ubuntu (18.04, 20.04, 21.10, 22.04)
+*	Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -42,7 +41,7 @@ _**General Notes:**_
       sudo make install
       ```
 
-  * Ubuntu (18.04, 20.04, 21.10, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04)
     ```
     sudo apt-get update
     sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget
