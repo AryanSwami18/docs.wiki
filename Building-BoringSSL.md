@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build [BoringSSL](https://g
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5) 
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_ 	 
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y build-essential wget make tar git cmake gcc-7 g++-7
     ```
 
-* Ubuntu (20.04, 21.10)
+* Ubuntu 20.04
     ```
     sudo apt-get update
     sudo apt-get install -y wget tar make gcc g++ cmake git curl
@@ -103,14 +103,7 @@ cd boringssl
 git checkout patch-s390x-Jan2021
 ```
 
-#### 1.4) Add GCC patch  (Only for ubuntu 21.10)
-
-```
-curl -o gcc_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/patch/gcc_patch.diff 
-cp gcc_patch.diff /tmp/gcc_patch.diff
-```
-
-#### 1.5) Build BoringSSL
+#### 1.4) Build BoringSSL
 
 ```
 cd $SOURCE_ROOT/boringssl
