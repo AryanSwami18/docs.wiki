@@ -5,14 +5,13 @@ Below versions of Erlang are available in respective distributions at the time o
 *   RHEL(8.4, 8.5, 8.6) have `22.0.7`
 *   Ubuntu 18.04 has `20.2.2`
 *   Ubuntu 20.04 has `22.2.7`
-*   Ubuntu 21.10 has `23.2.6`
 *   Ubuntu 22.04 has `24.2.1`
 *   SLES 15 SP3 has  `22.3-1.26`
 
 The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 25.0.1 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 *   SLES (12 SP5, 15 SP3)
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -97,7 +96,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y wget tar make gcc gcc-c++ ncurses-devel unixODBC-devel autoconf flex gawk libopenssl-1_1-devel libxml2-devel gzip libxslt-tools java-11-openjdk-devel
         ```
 
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   Ubuntu (18.04, 20.04, 22.04)
     
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
         ```
