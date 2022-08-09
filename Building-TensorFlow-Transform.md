@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build TensorFlow Transform version 1.0.0 on Linux on IBM Z for the following distributions:
 
-- Ubuntu (18.04, 20.04, 21.04)
+- Ubuntu (18.04, 20.04)
 
 ### _**General Notes:**_
 
@@ -38,7 +38,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-- Ubuntu (18.04, 20.04, 21.04)
+- Ubuntu (18.04, 20.04)
 
 ```shell
 sudo apt-get update
