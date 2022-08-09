@@ -1,9 +1,9 @@
 # Building CockroachDB
 
 The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 21.2.6 on Linux on IBM Z for the following distributions:
-*   Ubuntu (18.04, 20.04, 21.10)
+*   Ubuntu (18.04, 20.04)
 *   SLES (12 SP5, 15 SP3)
-*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*   RHEL (7.8, 7.9, 8.4)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -35,11 +35,6 @@ _**General Notes:**_
    ```shell
    sudo apt-get update && sudo apt-get -y install autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git ccache python
    ```
-   
-   * Ubuntu 21.10
-   ```shell
-   sudo apt-get update && sudo apt-get -y install autoconf automake libssl-dev cmake wget libncurses5-dev bison xz-utils patch g++ curl git ccache python
-   ```
 
    * SLES 12 SP5
    ```bash
@@ -67,7 +62,7 @@ _**General Notes:**_
    sudo yum install -y git autoconf automake openssl-devel wget ncurses-devel bison patch tar gzip xz make bzip2 zlib-devel devtoolset-7-gcc-c++ devtoolset-7-gcc curl diffutils gettext-devel python
    ```
 
-   * RHEL (8.2, 8.4, 8.5)
+   * RHEL 8.4
    ```bash
    sudo yum install -y gcc-c++ autoconf libarchive cmake git wget make ncurses-devel curl xz diffutils bison ccache python2
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
