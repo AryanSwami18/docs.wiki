@@ -3,7 +3,7 @@
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu 18.04 has `5.15.8`
 *   Ubuntu 20.04 has `5.15.11`
-*   Ubuntu (21.10, 22.04) have `5.16.1`
+*   Ubuntu 22.04 have `5.16.1`
 
 ### **_General Notes:_**
 
@@ -18,7 +18,7 @@ _**Note:** Apache ActiveMQ(v5.17.1) was verified at the time of creation of thes
 
 #### 1. Install Java
 
-* RHEL (7.8, 7.9, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
   * With OpenJDK
     ```bash
     sudo yum install -y java-11-openjdk-devel net-tools wget tar
@@ -44,7 +44,7 @@ _**Note:** Apache ActiveMQ(v5.17.1) was verified at the time of creation of thes
 
     Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
-* SLES 15 SP3
+* SLES (15 SP3, 15 SP4)
   * With OpenJDK
     ```bash
     sudo zypper install -y java-11-openjdk-devel net-tools-deprecated wget tar gzip
@@ -57,7 +57,7 @@ _**Note:** Apache ActiveMQ(v5.17.1) was verified at the time of creation of thes
 
     Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
   * With OpenJDK
     ```bash
     sudo apt-get update
