@@ -1,12 +1,12 @@
 # Building CFSSL
 
-Below version of [CFSSL](https://cfssl.org/) is available in respective distributions at the time of creation of these build instructions:
-*   Ubuntu 18.04, 20.04 and 21.04 have `1.2.0`
+Below version of CFSSL is available in respective distributions at the time of creation of these build instructions:
+*   Ubuntu 18.04, 20.04 and 22.04 have `1.2.0`
 
-The instructions provided below specify the steps to build CFSSL version 1.6.1 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.2, 8.4)
-*   SLES (12 SP5, 15 SP2, 15 SP3)
-*   Ubuntu (18.04, 20.04, 21.04)
+The instructions provided below specify the steps to build [CFSSL](https://cfssl.org/) version 1.6.1 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+*   SLES (12 SP5, 15 SP3, 15 SP4)
+*   Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_  
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,17 +33,17 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.2, 8.4)
+*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
     ```
-    sudo yum install -y git gcc make wget curl tar
+    sudo yum install -y git gcc make wget tar
     ```
 
-*   SLES (12 SP5, 15 SP2, 15 SP3)
+*   SLES (12 SP5, 15 SP3, 15 SP4)
     ```
     sudo zypper install -y git gcc make wget curl tar gzip
     ```
 
-*   Ubuntu (18.04, 20.04, 21.04)
+*   Ubuntu (18.04, 20.04, 22.04)
     ```
     sudo apt-get install -y git gcc make wget curl tar
     ```
