@@ -4,13 +4,12 @@ Below versions of Keystone are available in respective distributions at the time
 
 * Ubuntu 18.04 has `13.0.4`
 * Ubuntu 20.04 has `17.0.1`
-* Ubuntu 21.10 has `20.0.0`
 
 The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) latest version on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.5)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 21.10)
+* Ubuntu 18.04
 
 _**General notes:**_
 
@@ -47,7 +46,7 @@ bash build_keystone.sh
   
   * Build Python 3.10.x
 	-- Instructions for building Python 3.10.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
-* RHEL (8.2, 8.4, 8.5)
+* RHEL (8.4, 8.5)
   
   ```bash
   sudo yum install -y python3-devel libffi-devel openssl-devel gcc make gcc-c++ python3-mod_wsgi.s390x httpd httpd-devel mariadb-devel  mariadb-server procps sqlite-devel.s390x
@@ -73,14 +72,6 @@ bash build_keystone.sh
    ```bash
     sudo apt-get update
     sudo apt-get install -y python3-pip libffi-dev libssl-dev  mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2  apache2-dev
-   ```
-   
-* Ubuntu 21.10
-
-   ```bash
-    sudo apt-get update
-    sudo apt-get install -y python3-pip libffi-dev libssl-dev  mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2  apache2-dev
-    sudo apt-get install -y mariadb-server 
    ```
 
 * Install mod_wsgi (For RHEL 7.x and SLES 12.x)
@@ -131,7 +122,7 @@ bash build_keystone.sh
   sudo -H pip3 install --upgrade pip
   sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone mysqlclient mod_wsgi jinja2==3.0.0 werkzeug==0.16.1
   ```
-* Ubuntu (18.04, 21.10)
+* Ubuntu 18.04
   
   ```bash
   sudo -H pip3 install --upgrade pip
@@ -248,7 +239,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi.so
       ```
       
-  * RHEL (8.2, 8.4, 8.5)
+  * RHEL (8.4, 8.5)
     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
@@ -288,7 +279,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       Include /etc/apache2/sysconfig.d/include.conf
       ```
       
-  * Ubuntu (18.04, 21.10)
+  * Ubuntu 18.04
     * Add below content at end of **/etc/apache2/apache2.conf** file:
 
       ```apache
@@ -298,7 +289,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Add wsgi-keystone.conf
 
-  * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+  * RHEL (7.8, 7.9, 8.4, 8.5)
 
     ```bash
     sudo mkdir -p /etc/httpd/sites-available
@@ -317,7 +308,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
     sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
     ```
 
-  * Ubuntu (18.04, 21.10)
+  * Ubuntu 18.04
 
     ```bash
     curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/21.0.0/conf/ubuntu-wsgi-keystone.conf
