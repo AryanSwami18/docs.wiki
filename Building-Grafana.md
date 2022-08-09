@@ -9,7 +9,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
 
 * RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
 ## _**General Note:**_
 
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
   ```bash
   sudo apt-get update
