@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.30.0 on Linux on IBM Z for following distributions:
 
-*    Ubuntu (18.04, 20.04, 21.10)
-*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    Ubuntu (18.04, 20.04)
+*    RHEL (7.8, 7.9, 8.4, 8.5)
 *    SLES (12 SP5, 15 SP3)
 
 _**General Notes:**_
@@ -30,7 +30,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   export SOURCE_ROOT=/<source_root>/
   ```
 
-  * Ubuntu (18.04, 20.04, 21.10)
+  * Ubuntu (18.04, 20.04)
     ```bash
     sudo apt-get update
 
@@ -48,7 +48,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     source /opt/rh/devtoolset-7/enable
     ```
 
-  * RHEL (8.2, 8.4, 8.5)
+  * RHEL (8.4, 8.5)
     ```bash
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch ncurses-devel libtool \
         elfutils-libelf-devel diffutils which kernel-devel-$(uname -r) rpm-build createrepo libarchive
@@ -129,15 +129,6 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 mkdir -p $SOURCE_ROOT/falco/build
 cd $SOURCE_ROOT/falco/build
 cmake -DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_OPENSSL=On -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release ../
-```  
-* Make required changes for Ubuntu 21.10
-
-```
-cd $SOURCE_ROOT/falco/cmake/modules
-sed -i 's/v2.12.1/v2.13.7/g' DownloadCatch.cmake
-sed -i 's/e5635c082282ea518a8dd7ee89796c8026af8ea9068cd7402fb1615deacd91c3/3cdb4138a072e4c0290034fe22d9f0a80d3bcfb8d7a8a5c49ad75d3a5da24fae/g' DownloadCatch.cmake
-cd $SOURCE_ROOT/falco/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
-sed -i 's/v1.38.1/v1.42.0/g' grpc.cmake
 ```    
 * Build Falco 
 ```
