@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build TensorFlow version 2.5.0 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -52,19 +52,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo pip3 install keras_preprocessing --no-deps
  ```
 
-  * Ubuntu 21.04
- ```shell
-  sudo apt-get update
-  sudo apt-get install sudo wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran -y
-  sudo ldconfig
-  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 60 --slave /usr/bin/g++ g++ /usr/bin/g++-7
-  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 40 --slave /usr/bin/g++ g++ /usr/bin/g++-10
-  sudo update-alternatives --auto gcc
-  sudo pip3 install --upgrade pip
-  sudo pip3 install --no-cache-dir numpy==1.19.5 wheel scipy==1.6.3 portpicker protobuf==3.13.0
-  sudo pip3 install keras_preprocessing --no-deps
- ```
-
+  
   * Ensure `/usr/bin/python` points to Python3 to build TensorFlow in a Python3 environment
  ```shell
    sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
@@ -79,11 +67,11 @@ export SOURCE_ROOT=/<source_root>/
   * Build Bazel v3.7.2 
    ```shell
       wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/3.7.2/build_bazel.sh
-      sed -i "s/\"ubuntu-18.04\"/\"ubuntu-18.04\" | \"ubuntu-20.04\" | \"ubuntu-21.04\"/g" build_bazel.sh    # To build bazel for Ubuntu 20.04 and 21.04 
+      sed -i "s/\"ubuntu-18.04\"/\"ubuntu-18.04\" | \"ubuntu-20.04\"/g" build_bazel.sh    # To build bazel for Ubuntu 20.04
       bash build_bazel.sh -y
    ```
   
-  _**Note:** Bazel community does not support Ubuntu 20.04 and Ubuntu 21.04 officially but build_bazel.sh script can still be used to build Bazel on Ubuntu 20.04 and Ubuntu 21.04._
+  _**Note:** Bazel community does not support Ubuntu 20.04 officially but build_bazel.sh script can still be used to build Bazel on Ubuntu 20.04._
 
 #### 1.3)  Build TensorFlow
 
