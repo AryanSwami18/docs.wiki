@@ -2,15 +2,15 @@
 
 Below versions of Ruby Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
-*   Ubuntu (18.04, 20.04, 21.10) has `2.5.1-1`
+*   Ubuntu (18.04, 20.04) has `2.5.1-1`
 *   RHEL (7.8, 7.9) has `2.11.3`
-*   RHEL (8.2, 8.4, 8.5) has `2.5.1`
+*   RHEL 8.4 has `2.5.1`
 
 The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.17.1 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*   RHEL (7.8, 7.9, 8.4)
 *   SLES (12 SP5, 15 SP3)
-*   Ubuntu (18.04, 20.04, 21.10)
+*   Ubuntu (18.04, 20.04)
 
 _**General Notes:**_ 	
 * _When following the steps below please use a standard permission user unless otherwise specified._  
@@ -30,7 +30,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     *   MongoDB Ruby driver requires Ruby version >= 2.5. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
-*   RHEL (8.2, 8.4, 8.5)
+*   RHEL 8.4
     ```
     sudo yum install -y make gcc ruby ruby-devel redhat-rpm-config
     ```
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y make gcc ruby ruby-devel
     ```
 
-*   Ubuntu (18.04, 20.04, 21.10)
+*   Ubuntu (18.04, 20.04)
     ```
     sudo apt-get update
     sudo apt-get install -y make gcc ruby ruby-dev
