@@ -1,8 +1,8 @@
 # Building TensorFlow Serving
 
-The instructions provided here specify the steps to build TensorFlow Serving version 2.5.1 on Linux on IBM Z for the following distributions:
+The instructions provided here specify the steps to build [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) version 2.5.1 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (18.04, 20.04, 21.04)
+* Ubuntu (18.04, 20.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
