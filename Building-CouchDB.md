@@ -1,8 +1,8 @@
 # Building CouchDB
 
 The instructions provided below specify the steps to build [CouchDB](https://couchdb.apache.org/) version 3.2.2 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* RHEL (7.8, 7.9, 8.4, 8.6)
+* Ubuntu (18.04, 20.04, 22.04)
 
 ### _**General Note:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -36,7 +36,7 @@ export SOURCE_ROOT=/<source_root>
   sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch js-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel
   ```
        
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
   ```bash
   sudo yum install -y autoconf flex flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl openssl-devel patch mozjs60-devel java-1.8.0-openjdk-devel perl-devel gettext-devel unixODBC-devel python38 python38-devel git ncurses-devel glibc-common
   ```
@@ -60,12 +60,6 @@ export SOURCE_ROOT=/<source_root>
   sudo apt-get install -y build-essential pkg-config ncurses-base g++ gcc python python3 python3-pip python3-venv hostname curl git patch wget tar make zip libicu-dev libcurl4-openssl-dev libncurses5-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-gtk3-dev openjdk-8-jdk xsltproc libxml2-utils libmozjs-68-dev
   ```
 
-* Ubuntu 21.10
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config ncurses-base g++ gcc python python3 python3-pip python3-venv hostname curl git patch wget tar make zip libicu-dev libcurl4-openssl-dev libncurses5-dev locales libncurses-dev libssl-dev unixodbc-dev libwxgtk3.0-gtk3-dev openjdk-8-jdk xsltproc libxml2-utils libmozjs-78-dev
-  ```
-
 * Ubuntu 22.04
   ```bash
   sudo apt-get update
@@ -85,7 +79,7 @@ export SOURCE_ROOT=/<source_root>
   sudo make install
   ```
 
-#### 1.4) Install python 3.8 (Only for RHEL 7.X, Ubuntu 22.04)
+#### 1.4) Install python 3.8 (Only for RHEL 7.x, Ubuntu 22.04)
   ```bash
   wget https://www.python.org/ftp/python/3.8.2/Python-3.8.2.tgz
   tar -xzf Python-3.8.2.tgz
@@ -190,13 +184,7 @@ export LD_LIBRARY_PATH=/usr/lib
     make release
     ```
 
-* Ubuntu 21.10
-    ```bash
-    ./configure  --spidermonkey-version 78
-    make release
-    ```
-
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
     ```bash
     ./configure  --spidermonkey-version 60
     make release
@@ -250,13 +238,8 @@ cd $SOURCE_ROOT/couchdb
 ./configure --spidermonkey-version 68 
 make check |& tee couchdb_test_results.log
 ```
-* Ubuntu 21.10
 
-```
-./configure --spidermonkey-version 78 
-make check |& tee couchdb_test_results.log
-```
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
 
 ```
 ./configure --spidermonkey-version 60
