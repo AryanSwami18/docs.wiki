@@ -2,21 +2,23 @@
 
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (8.4, 8.5, 8.6) has `1.14.1`
+*    RHEL (8.4, 8.6) has `1.14.1`
+*    RHEL 9.0 has `1.20.1`
 *    Ubuntu 18.04 has `1.14.0`
-*    Ubuntu (20.04, 21.10, 22.04) has `1.18.0`
+*    Ubuntu (20.04, 22.04) has `1.18.0`
 *    SLES 12 SP5 has `1.14.2`
 *    SLES 15 SP3 has `1.19.8`
+*    SLES 15 SP4 has `1.21.5`
 
 The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.22.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9)
-* SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 21.10, 22.04)
+* SLES (12 SP5, 15 SP3, 15 SP4)
+* Ubuntu 18.04
 
 _**Note:**_ 
-* _For Ubuntu 20.04, Please Refer to this [link](https://nginx.org/en/linux_packages.html#Ubuntu) to install NGINX Stable version from repository._
-* _For Rhel 8.x , Please Refer to this [link](https://nginx.org/en/linux_packages.html#RHEL-CentOS) to install NGINX Stable version from repository._
+* _For Ubuntu (20.04, 22.04), Please Refer to this [link](https://nginx.org/en/linux_packages.html#Ubuntu) to install NGINX Stable version from repository._
+* _For Rhel (8.x, 9.0), Please Refer to this [link](https://nginx.org/en/linux_packages.html#RHEL-CentOS) to install NGINX Stable version from repository._
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -52,13 +54,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel diffutils
     ```
 
-* SLES (12 SP5, 15 SP3)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 
     ```source-shell
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel diffutils gzip 
     ```
 	
-* Ubuntu (18.04, 21.10, 22.04)
+* Ubuntu 18.04
 
     ```source-shell
     sudo apt-get update
