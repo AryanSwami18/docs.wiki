@@ -1,12 +1,10 @@
 # Building Strimzi Kafka Operator
 
-**Note:** This package uses Log4j. Please see details [here](https://strimzi.io/blog/2021/12/14/strimzi-and-log4shell/), for the updates on security vulnerabilities.
-
 The instructions provided below specify the steps to build or install Strimzi Kafka Operator 0.28.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04)
 
 ## _**General Notes:**_
 
@@ -80,7 +78,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y git make autoconf gcc gcc-c++ docker-ce tar wget patch curl conntrack ruby bison flex openssl-devel libyaml-devel libffi-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel snappy-devel bzip2 bzip2-devel lz4-devel unzip python3 perl libarchive gzip file procps diffutils
   ```
 
-* RHEL (8.2, 8.4, 8.5)
+* RHEL 8.4
 
   ```bash
   sudo yum remove -y podman buildah
@@ -89,7 +87,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y git make cmake gcc gcc-c++ ghc ghc-Cabal ghc-Cabal-devel zlib-devel docker-ce docker-ce-cli containerd.io tar wget patch ruby curl openssl-devel conntrack hostname unzip procps snappy snappy-devel binutils bzip2 bzip2-devel lz4-devel libzstd-devel libasan python3 unzip which libarchive diffutils gzip file perl
   ```
 
-* SLES (12 SP5)
+* SLES 12 SP5
 
   ```bash
   sudo zypper install -y git gcc7 gcc7-c++ make autoconf tar wget patch curl which zip unzip ruby conntrack-tools ghc cabal-install docker-20.10.6_ce-98.66.1 bison flex libopenssl-devel readline-devel gdbm-devel gawk libsnappy1 snappy-devel libz1 zlib-devel bzip2 libbz2-devel liblz4-devel libzstd-devel python3 perl diffutils gzip file procps
@@ -99,13 +97,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
   ```
 
-* SLES (15 SP3)
+* SLES 15 SP3
 
   ```bash
   sudo zypper install -y git gcc gcc-c++ make cmake tar wget patch curl which zip unzip ruby conntrack-tools libatomic1 docker-20.10.6_ce-6.49.3 libopenssl-devel libsnappy1 snappy-devel libz1 zlib-devel bzip2 libbz2-devel liblz4-devel libzstd-devel python3 perl diffutils awk gzip file procps
   ```
 
-* Ubuntu (18.04)
+* Ubuntu 18.04
   ```bash
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata
@@ -116,7 +114,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-8 40
   ```
 
-* Ubuntu (20.04, 21.10)
+* Ubuntu 20.04
   ```bash
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata
@@ -351,11 +349,6 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
   chmod a+x ~/.docker/cli-plugins/docker-buildx
   ```        
 ### Step 1.15: Build Shellcheck (Only on RHEL 8.x, Ubuntu 18.04 and SLES 12 SP5)
-* Install GCC 10.2 (Only on RHEL 8.2)
-  ```bash
-  sudo yum install -y gcc-toolset-10
-  source /opt/rh/gcc-toolset-10/enable
-  ```
 * Build cabal-install (Only on RHEL 8.x)
   ```bash
   cd $SOURCE_ROOT
@@ -394,7 +387,7 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
 ```
 
 ### Step 1.17: Install Java 11
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4)
   * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
     * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
@@ -412,7 +405,7 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
     ```
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04)
   * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
     * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
