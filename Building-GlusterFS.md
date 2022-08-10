@@ -2,19 +2,18 @@
 
 Following versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.4, 8.5, 8.6) has `6.0`
+* RHEL (8.4, 8.6) has `6.0`
 * SLES 15 SP3 has `3.12.3`
 * Ubuntu 18.04 has `3.13.2`
 * Ubuntu 20.04 has `7.2`
-* Ubuntu 21.10 has `9.2`
 * Ubuntu 22.04 has `10.1`
 
 The instructions provided below specify the steps to build or install [GlusterFS](https://www.gluster.org) 10.2 on Linux on IBM Z for following distributions:
 
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
 * SLES 15 SP3
 
-_**Note**: For Ubuntu (18.04, 20.04, 21.10, 22.04), please refer to this [link](https://docs.gluster.org/en/latest/Install-Guide/Install/) to install GlusterFS from the community GlusterFS PPA (`ppa:gluster/glusterfs-10`)._
+_**Note**: For Ubuntu (18.04, 20.04, 22.04), please refer to this [link](https://docs.gluster.org/en/latest/Install-Guide/Install/) to install GlusterFS from the community GlusterFS PPA (`ppa:gluster/glusterfs-10`)._
 
 ## _**General Notes:**_
 
@@ -59,7 +58,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export LD_RUN_PATH
   ```
 
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
 
   ```bash
   yum install -y autoconf automake bison bzip2 flex fuse-devel gcc-c++ git glib2-devel libacl-devel libaio-devel libibverbs-devel librdmacm-devel libtool libxml2-devel libuuid-devel liburing-devel lvm2 make binutils openssl-devel pkgconfig python3 readline-devel wget zlib-devel tar gzip libtirpc-devel patch rpcgen userspace-rcu-devel which diffutils xz gperftools gperf
@@ -201,7 +200,7 @@ _**Note**_ : _This step is to fix test case failures `./tests/basic/fencing/afr-
 
 ### 2.1) Install the testing dependencies
 
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
 
   ```bash
   yum install -y acl attr bc bind-utils boost-devel docbook-style-xsl expat-devel gdb net-tools nfs-utils psmisc vim xfsprogs yajl redhat-rpm-config python3-devel python3-pyxattr python3-prettytable perl-Test-Harness popt-devel procps-ng
@@ -323,7 +322,7 @@ _**Note:**_
   * `./tests/basic/uss.t`
   * `./tests/bugs/snapshot/bug-1166197.t`
 
-* _Test case `./tests/bugs/replicate/bug-1728770-pass-xattrs.t` fails on RHEL (8.5, 8.6) on both Intel and s390x._
+* _Test case `./tests/bugs/replicate/bug-1728770-pass-xattrs.t` fails on RHEL 8.6 on both Intel and s390x._
 
 * _The following test cases fail on SLES 15 SP3 on both Intel and s390x:_
   * `./tests/00-geo-rep/00-georep-verify-non-root-setup.t`
