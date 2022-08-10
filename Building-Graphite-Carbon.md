@@ -3,13 +3,13 @@
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
 *	Ubuntu 18.04 has `1.0.2-1`
 *	Ubuntu 20.04 has `1.1.4-2`
-*	Ubuntu (21.10, 22.04) has `1.1.7-1`
+*	Ubuntu 22.04 has `1.1.7-1`
 
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.10 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+*    RHEL (7.8, 7.9, 8.4, 8.6)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10, 22.04)
+*    Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -23,7 +23,7 @@ _**General Notes:**_
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel
      ```
 
-*    RHEL (8.4, 8.5, 8.6)
+*    RHEL (8.4, 8.6)
 
      ```
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel python3 python3-pip python3-devel
@@ -51,7 +51,7 @@ _**General Notes:**_
      export LC_ALL=C.UTF-8
      ```  
 
-*    Ubuntu (20.04, 21.10, 22.04)
+*    Ubuntu (20.04, 22.04)
 
      ```
      sudo apt-get update
