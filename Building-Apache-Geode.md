@@ -1,7 +1,5 @@
 # Building Apache Geode
 
-**Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
-
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -13,19 +11,19 @@ _**Note:** Apache Geode(v1.14.4) was verified at the time of creation of these i
 
 ## Step 1: Install Prerequisites  
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
   
   ```bash
   sudo yum install -y wget unzip tar java-1.8.0-openjdk-devel
   ```
 
-* SLES (12 SP5, 15 SP3)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 
   ```bash
   sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04, 22.04)
   
   ```bash
   sudo apt-get update
