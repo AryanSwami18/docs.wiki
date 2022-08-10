@@ -4,9 +4,9 @@ _**ATTENTION!!! This package uses Log4j. Please see details [here](https://loggi
 
 The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.4.12 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -20,7 +20,7 @@ export SOURCE_ROOT=/<source_root>/
 ```
 ### 1.1) Install JDK 8
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6)
   * With IBM SDK
 
     ```bash
@@ -71,7 +71,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
      * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
   * With IBM SDK
 
     ```bash
@@ -111,7 +111,7 @@ export SOURCE_ROOT=/<source_root>/
 _**Note:** At the time of creation of these build instructions, HBase 2.4.12 was verified with `IBM Java 8 SDK (build 8.0.7.5)`, `OpenJDK 8 (build 1.8.0_312)`, `Adoptium Temurin Runtime (build 1.8.0_312-b07)` and `IBM Semeru Runtime (build 1.8.0_292-b10)`._
 
 
-### 1.2) Install libffi library (Only for Adoptium Temurin Runtime On SLES and Ubuntu (20.04, 21.10, 22.04))
+### 1.2) Install libffi library (Only for Adoptium Temurin Runtime On SLES and Ubuntu (20.04, 22.04))
 ```bash
 cd "$SOURCE_ROOT"
 wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
@@ -125,7 +125,7 @@ Set environment variable `LD_LIBRARY_PATH`: (Only on SLES)
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
-Set environment variable `LD_LIBRARY_PATH`: (Only on Ubuntu (20.04, 21.10, 22.04))
+Set environment variable `LD_LIBRARY_PATH`: (Only on Ubuntu (20.04, 22.04))
 ```bash
 export LD_LIBRARY_PATH=/usr/local/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
