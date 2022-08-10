@@ -2,9 +2,9 @@
 
 
 The instructions provided below specify the steps to build [Kafka Exporter](https://github.com/danielqsj/kafka_exporter) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4)
 * SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.04, 21.10)
+* Ubuntu (18.04, 20.04)
 
 ### **_General Notes:_**
 
