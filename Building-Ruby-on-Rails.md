@@ -4,15 +4,14 @@ Below versions of Ruby on Rails are available in respective distributions at the
 
   * Ubuntu 18.04 has `4.2.10`
   * Ubuntu 20.04 has `5.2.3`
-  * Ubuntu 21.10 has `6.0.3.7`
   * Ubuntu 22.04 has `6.1.4.1`
   * SLES 15 SP3 has `5.1.4`
   * SLES 15 SP4 has `5.2.3`
 
 The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.3 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 * SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -20,11 +19,11 @@ _**General Notes:**_
 
 ## Step 1: Build Ruby
 #### 1.1) Build Ruby
- * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) , Ubuntu 18.04)
+ * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) (For RHEL (7.8, 7.9, 8.4, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) , Ubuntu 18.04)
 
 #### 1.2) Correct the gem environment for a standard user
 
-  * RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) , Ubuntu 18.04
+  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) , Ubuntu 18.04
     ```
     export GEM_HOME=$HOME/.gem/ruby
     export PATH=$HOME/.gem/ruby/bin:$PATH
@@ -47,7 +46,7 @@ _**General Notes:**_
       sqlite3 --version
       ```
 
-   * RHEL (8.4, 8.5, 8.6, 9.0)
+   * RHEL (8.4, 8.6, 9.0)
        ```
        sudo yum groupinstall -y 'Development Tools'
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel
@@ -81,7 +80,7 @@ _**General Notes:**_
        sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch build-essential libsqlite3-dev  npm tzdata
        ```
        
-   * Ubuntu (21.10, 22.04)
+   * Ubuntu 22.04
        ```
        sudo apt-get update
        sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch ruby-nokogiri build-essential libsqlite3-dev npm tzdata
