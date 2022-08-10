@@ -1,9 +1,9 @@
 # Building Scope
 
 The instructions provided below specify the steps to build [Scope](https://github.com/weaveworks/scope) version 1.13.2 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+*    RHEL (7.8, 7.9, 8.4)
 *    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10)
+*    Ubuntu (18.04, 20.04)
 
 
 _**General Notes:**_ 	 
@@ -14,7 +14,7 @@ _**General Notes:**_
 * _Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix._
 
 ## Step 1: Install dependencies  
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4)
     ```shell
     sudo yum install -y tar gcc git wget make patch.s390x
     ```
@@ -24,7 +24,7 @@ _**General Notes:**_
     sudo zypper install -y tar gcc git wget make patch awk
     ```
   
-* Ubuntu (18.04, 20.04, 21.10)
+* Ubuntu (18.04, 20.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y tar gcc git wget make patch
@@ -36,12 +36,6 @@ _**General Notes:**_
 * SLES 15 SP3
     ```shell
     sudo zypper install go1.16
-    ```
-    
-* Ubuntu 21.10
-    ```shell
-    sudo apt-get install golang-1.16
-    export PATH=/usr/lib/go-1.16/bin:$PATH
     ```
     
 * RHEL, SLES 12 SP5 and Ubuntu (18.04, 20.04)
