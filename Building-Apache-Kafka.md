@@ -13,7 +13,7 @@ Starting with version 3.2.0, Apache Kafka binaries include native support for s3
 
 ## Step 1: Install Prerequisites  
 
-  * RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
       ```shell
         sudo yum install -y tar gzip
       ```
@@ -33,7 +33,7 @@ Starting with version 3.2.0, Apache Kafka binaries include native support for s3
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
         * Download and Install IBM Semeru JDK (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * Ubuntu (18.04, 20.04, 21.10, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04)
       ```shell
         sudo apt-get update
         sudo apt-get -y install tar gzip
