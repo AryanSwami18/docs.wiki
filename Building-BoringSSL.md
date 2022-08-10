@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [BoringSSL](https://github.com/google/boringssl) on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5) 
+* RHEL (7.8, 7.9, 8.4) 
 * SLES (12 SP5, 15 SP3)
 * Ubuntu (18.04, 20.04)
 
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y wget tar make gcc gcc-c++ bzip2 zlib zlib-devel git devtoolset-7
     scl enable devtoolset-7 bash
     ```
-* RHEL (8.2, 8.4, 8.5)
+* RHEL 8.4
     ```
     sudo yum install -y wget tar make gcc gcc-c++ bzip2 zlib zlib-devel git xz diffutils cmake libarchive-devel.s390x
     ```
