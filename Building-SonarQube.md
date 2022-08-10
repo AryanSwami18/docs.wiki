@@ -1,12 +1,10 @@
 # Building SonarQube
 
-**Note:** This package uses Log4j. Please see details [here](https://community.sonarsource.com/t/sonarqube-sonarcloud-and-the-log4j-vulnerability/54721), for the updates on security vulnerabilities.
-
 The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/latest/) 9.5 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 * SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_  
 *  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -36,7 +34,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-*  RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+*  RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 
 	*  With OpenJDK:
         ```
@@ -74,7 +72,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
         ```
 	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
     
-*  Ubuntu (18.04, 20.04, 21.10, 22.04)
+*  Ubuntu (18.04, 20.04, 22.04)
 
 	*  With OpenJDK:
         ```
