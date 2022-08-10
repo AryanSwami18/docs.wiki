@@ -3,19 +3,18 @@
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `2.0.0.648`
-*    RHEL (8.4, 8.5, 8.6) have `2.5.9`
+*    RHEL (8.4, 8.6) have `2.5.9`
 *    RHEL 9.0 has `3.0.3`
 *    SLES 12 SP5  has `2.1-1.6`
 *    SLES (15 SP3, 15 SP4) have `2.5-1.21`
 *    Ubuntu 18.04 has `2.5.1`
 *    Ubuntu 20.04 has `2.7.1`
-*    Ubuntu 21.10 has `2.7.2`
 *    Ubuntu 22.04 has `3.0.2`
 
 The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.1.2 on Linux on IBM Z following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+*    RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 *    SLES (12 SP5, 15 SP3, 15 SP4)
-*    Ubuntu (18.04, 20.04, 21.10, 22.04)
+*    Ubuntu (18.04, 20.04, 22.04)
 
 
 _**General Notes:**_
@@ -45,7 +44,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 
   ```bash
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar
@@ -57,7 +56,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk
   ```
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
   ```bash
   sudo apt-get update
