@@ -3,20 +3,22 @@
 Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `3.6.2`
-* RHEL (8.2, 8.4, 8.5) has `6.26.0`
+* RHEL (8.4, 8.6) has `6.26.0`
 * Ubuntu 18.04 has `5.4.0`
 * Ubuntu 20.04 has `5.5.10`
+* Ubuntu 22.04 has `5.5.22`
 
-Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.16.0`, includes Puppet Server version `7.7.0` and Puppet Agent version `7.16.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
+Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.18.0`, includes Puppet Server version `7.9.0` and Puppet Agent version `7.18.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
-The instructions provided below specify the steps to build Puppet Server 7.7.0 on Linux on IBM Z for the following distributions
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+The instructions provided below specify the steps to build Puppet Server 7.9.0 on Linux on IBM Z for the following distributions
+* RHEL (7.8, 7.9, 8.4, 8.6)
 * Ubuntu (18.04, 20.04)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 
-The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.16.0 on Linux on IBM Z for the following distributions
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* Ubuntu (18.04, 20.04)
-* SLES (12 SP5, 15 SP3)
+The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 7.18.0 on Linux on IBM Z for the following distributions
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* Ubuntu (18.04, 20.04, 22.04)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -30,10 +32,10 @@ If you want to build Puppet Server using manual steps, go to STEP 2. If you want
 Use the following commands to build Puppet using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Puppet). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/7.16.0/build_puppet.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/7.18.0/build_puppet.sh
 
 # Build Puppet Server
-bash build_puppet.sh -s server [-j Java to be used from {Eclipse_Adoptium_Temurin_runtime_11, OpenJDK11}]
+bash build_puppet.sh -s server [-j Java to be used from {Eclipse_Adoptium_Temurin_runtime_11, OpenJDK11, SemeruJDK11}]
 
 # Build Puppet Agent
 bash build_puppet.sh -s agent
@@ -55,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc-c++ tar unzip openssl-devel make git wget zip
     ```
 
-  * RHEL (8.2, 8.4, 8.5)
+  * RHEL (8.4, 8.6)
     ```bash
     sudo yum install -y gcc-c++ tar unzip openssl-devel make git wget zip ant ruby
     ```
@@ -63,31 +65,47 @@ export SOURCE_ROOT=/<source_root>/
   * Ubuntu (18.04, 20.04)
     ```bash
     sudo apt-get update
-    sudo apt-get install -y g++ tar git make wget locales locales-all unzip ruby-dev ant zip libjffi-jni
-
-    export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+    sudo apt-get install -y g++ tar git make wget locales locales-all unzip ruby-dev ant zip
     ```
 
 #### 2.2) Install Java
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.6)
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+
+  *  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
   * With OpenJDK 11
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
 
+* SLES (12 SP5, 15 SP3, 15 SP4)
+  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+    * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+
+  *  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+  * With OpenJDK 11
+    ```bash
+    sudo zypper install -y java-11-openjdk-devel
+    ```
+
 * Ubuntu (18.04, 20.04)
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+
+  *  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
   * With OpenJDK 11
     ```bash
     sudo apt-get update
     sudo apt-get install -y openjdk-11-jdk
     ```
-_**Note:**_ Eclipse Adoptium Temurin Runtime 11 version `jdk-11.0.14+1.1` was used while verifying these instructions.
+_**Note:**_ Eclipse Adoptium Temurin Runtime 11 version `jdk-11.0.15+10` was used while verifying these instructions.
 
 #### 2.3) Set Environment Variables for JAVA
 
@@ -96,17 +114,7 @@ export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-#### 2.4) Install Ant (For RHEL 7.x only)
-
-```bash
-cd $SOURCE_ROOT
-wget http://archive.apache.org/dist/ant/binaries/apache-ant-1.10.12-bin.tar.gz
-tar -xvf apache-ant-1.10.12-bin.tar.gz
-export ANT_HOME=$SOURCE_ROOT/apache-ant-1.10.12
-export PATH=$ANT_HOME/bin:$PATH
-```
-
-#### 2.5) Download and install Ruby (For RHEL 7.x only)
+#### 2.4) Download and install Ruby (For RHEL 7.x and SLES 12 SP5 only)
 
 ```bash
 cd $SOURCE_ROOT
@@ -116,25 +124,13 @@ cd ruby-2.7.6
 ./configure && make && sudo -E env PATH="$PATH" make install
 ```
 
-#### 2.6) Install `bundler`
+#### 2.5) Install `bundler`
 
 ```bash
 sudo -E env PATH="$PATH" gem install bundler rake-compiler
 ```
 
-#### 2.7) Build `jffi` (For RHEL only)
-
-```bash
-cd $SOURCE_ROOT
-wget https://github.com/jnr/jffi/archive/jffi-1.3.1.tar.gz
-tar -xzf jffi-1.3.1.tar.gz
-cd jffi-jffi-1.3.1
-ant jar
-
-export LD_LIBRARY_PATH=$SOURCE_ROOT/jffi-jffi-1.3.1/build/jni/:$SOURCE_ROOT/jffi-jffi-1.3.1/build/jni/libffi-s390x-linux/.libs${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-```
-
-#### 2.8) Install `lein`
+#### 2.6) Install `lein`
 
 ```bash
 cd $SOURCE_ROOT
@@ -143,15 +139,15 @@ chmod +x lein
 sudo mv lein /usr/bin/
 ```
 
-#### 2.9) Clone `puppetserver` Git repository
+#### 2.7) Clone `puppetserver` Git repository
 
 ```bash
 cd $SOURCE_ROOT
-git clone --recursive --branch 7.7.0 https://github.com/puppetlabs/puppetserver
+git clone --recursive --branch 7.9.0 https://github.com/puppetlabs/puppetserver
 cd puppetserver
 ```
 
-#### 2.10) Set up Config Files
+#### 2.8) Set up Config Files
 
  * Run `dev-setup`
     ```bash
@@ -159,45 +155,38 @@ cd puppetserver
     ./dev-setup
     ```
 
- * Update `jruby-stdlib`
-   ```bash
-   cd $SOURCE_ROOT
-   unzip -q ~/.m2/repository/org/jruby/jruby-stdlib/9.2.17.0/jruby-stdlib-9.2.17.0.jar
-   cp META-INF/jruby.home/lib/ruby/stdlib/ffi/platform/powerpc-aix/syslog.rb META-INF/jruby.home/lib/ruby/stdlib/ffi/platform/s390x-linux/
-   zip -qr jruby-stdlib.jar META-INF
-   cp jruby-stdlib.jar ~/.m2/repository/org/jruby/jruby-stdlib/9.2.17.0/jruby-stdlib-9.2.17.0.jar
-   ```
-
-#### 2.11) Test Puppet Server (Optional)
+#### 2.9) Test Puppet Server (Optional)
 
 ```bash
 cd $SOURCE_ROOT/puppetserver
-RUBYOPT='-W0' PUPPETSERVER_HEAP_SIZE=6G lein test # to run the clojure test suite
+PUPPETSERVER_HEAP_SIZE=6G lein test # to run the clojure test suite
 ```
 
 **_Note:_** *This command uses a heap size of 6GB. Please ensure that adequate system memory is available. See https://puppet.com/docs/puppet/7/server/dev_running_from_source.html#running-tests for more information about running the tests.*
 
 _**Note:** Following test case errors are observed both on s390x and amd64_
-* Tests which are failing on RHEL (8.2, 8.4, 8.5) with OpenJDK 11 consistently
+* Tests which are failing on RHEL 8.4 and 8.6 and SLES 15 SP4 with OpenJDK 11 consistently
   * `puppetlabs.services.certificate-authority.certificate-authority-int-test/double-encoded-request-not-allowed`: This test case error is realted to using an untrusted SSL certificate.
 
 _**Note:** In some cases (especially for RHEL 7 installations) you might see massive errors in the log similar to `Failed to load feature test for posix: can't find user for 0` or `Puppet::Error: Cannot determine basic system flavour`, this is a [known issue](https://puppet.com/docs/pe/2021.0/osp/server/known_issues.html#tmp-directory-mounted-noexec) caused by `JRuby`. To work around this issue, you can either mount the `/tmp` directory without `noexec`, or choose a different temporary directory, as indicated in the issue link._
-#### 2.12) Firewall configuration
+
+_**Note:** With the IBM Semeru Runtime you may see an OutOfMemory error in the test logs. You can try increasing the JVM Heap Size when running the tests by setting the environment variable named PUPPETSERVER_HEAP_SIZE to a larger size._ See: https://puppet.com/docs/puppet/7/server/dev_running_from_source.html#running-tests
+#### 2.10) Firewall configuration
 
 The Puppet server runs on TCP port 8140. This port needs to be open on your server firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the server.
 
-#### 2.13) Run Puppet Server
+#### 2.11) Run Puppet Server
 
 Start puppet server using the development configuration file.
 
 ```bash
 cd $SOURCE_ROOT/puppetserver
-RUBYOPT='-W0' lein run -c dev/puppetserver.conf
+lein run -c dev/puppetserver.conf
 ```
 The output should contain logs similar to:
 ```bash
-2022-04-22 20:02:49,777 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 7.7.0
-2022-04-22 20:02:49,778 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 7.7.0
+2022-04-22 20:02:49,777 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 7.9.0
+2022-04-22 20:02:49,778 INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 7.9.0
 ```
 
 See https://puppet.com/docs/puppet/7/server/configuration.html for more information about configuration options.
@@ -213,12 +202,12 @@ See https://puppet.com/docs/puppet/7/server/configuration.html for more informat
     sudo yum install -y gcc-c++ tar openssl-devel make wget
     ```
 
-  * RHEL (8.2, 8.4, 8.5)
+  * RHEL (8.4, 8.6, 9.0)
     ```bash
     sudo yum install -y gcc-c++ tar make wget ruby-devel
     ```
 
-  * Ubuntu (18.04, 20.04)
+  * Ubuntu (18.04, 20.04, 22.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y g++ tar make wget ruby-dev
@@ -229,7 +218,7 @@ See https://puppet.com/docs/puppet/7/server/configuration.html for more informat
     sudo zypper install -y gcc-c++ tar openssl-devel make wget gzip awk gzip
     ```
 
-  * SLES 15 SP3
+  * SLES (15 SP3, 15 SP4)
     ```bash
     sudo zypper install -y gcc-c++ tar make wget ruby-devel
     ```
@@ -248,7 +237,7 @@ cd ruby-2.7.6
 
 ```bash
 sudo -E env PATH="$PATH" gem install bundler rake-compiler
-sudo -E env PATH="$PATH" gem install puppet -v 7.16.0
+sudo -E env PATH="$PATH" gem install puppet -v 7.18.0
 ```
 
 #### 3.4) Configure Puppet Agent
@@ -265,7 +254,7 @@ Verify Puppet agent installation:
 ```bash
 puppet agent --version
 ```
-The output should be:  `7.16.0`
+The output should be:  `7.18.0`
 
 The following command will run Puppet agent in test mode using the default configuration file. This test requires a Puppet server to connect to.
 
@@ -273,7 +262,7 @@ The following command will run Puppet agent in test mode using the default confi
 puppet agent -t
 ```
 
-**_Note:_** *You may encounter a `puppet: command not found` error message on SLES 15 SP3, run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.5.0/gems/puppet-7.16.0/bin/puppet /usr/local/bin/puppet`*
+**_Note:_** *You may encounter a `puppet: command not found` error message on SLES 15 SP3 or SLES 15 SP4, run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.5.0/gems/puppet-7.18.0/bin/puppet /usr/local/bin/puppet`*
 
 ## References:
 
