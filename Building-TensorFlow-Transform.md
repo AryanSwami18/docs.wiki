@@ -155,14 +155,19 @@ sudo make install
  python3 setup.py bdist_wheel
  sudo pip3 install dist/*.whl
 ```
+#### 1.8) Install google-api-core v2.8.1
 
-#### 1.8) Install TensorFlow Transform from binary
+```bash
+ sudo pip3 install google-api-core==2.8.1
+```
+
+#### 1.9) Install TensorFlow Transform from binary
 
 ```shell
   sudo pip3 install tensorflow-transform==1.0.0
 ```
 
-#### 1.9) Install TensorFlow Transform from source (optional)
+#### 1.10) Install TensorFlow Transform from source (optional)
 
 It is also possible to build and install TensorFlow Transform manually. This step is required if you intend to run the test cases as in Step 3.
 
