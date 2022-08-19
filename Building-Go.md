@@ -2,16 +2,14 @@
 
 Below versions of Go are available in respective distributions at the time of creation of these build instructions:
 * RHEL (7.8, 7.9) have `1.9.4`
-* RHEL (8.4, 8.5, 8.6, 9.0) have `1.17.7`
-* SLES 15 SP3 has `1.18`
-* SLES 15 SP4 has `1.18.3`
+* RHEL (8.4, 8.6, 9.0) have `1.17.10`
+* SLES 15 (SP3, SP4) have `1.18.5`
 * Ubuntu 18.04 has `1.13.8`
 * Ubuntu 20.04 has `1.16.2`
-* Ubuntu 21.10 has `1.17`
 * Ubuntu 22.04 has `1.18.1`
 
 [Go](https://go.dev/) can be installed on Linux on IBM Z in any of following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+*    RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 *    SLES (12 SP5, 15 SP3, 15 SP4)
 *    Ubuntu (18.04, 20.04, 22.04)
 
