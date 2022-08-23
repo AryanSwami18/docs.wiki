@@ -2,18 +2,19 @@
 
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.4, 8.5, 8.6) have `1.8.27`
+*   RHEL (8.4, 8.6) have `1.8.27`
+*   RHEL 9.0 has `2.4.7`
 *   SLES 12 SP5 has `1.6.15`
 *   SLES 15 SP3 has `2.0.14`
+*   SLES 15 SP4 has `2.4.8`
 *   Ubuntu 18.04 has `1.8.8`
 *   Ubuntu 20.04 has `2.0.13`
-*   Ubuntu 21.10 has `2.2.9`
 *   Ubuntu 22.04 has `2.4.14`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.5.7 on Linux on IBM Z for following distributions:
-*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-*   SLES (12 SP5, 15 SP3)
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.6.2 on Linux on IBM Z for following distributions:
+*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+*   SLES (12 SP5, 15 SP3, 15 SP4)
+*   Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +29,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.5.7/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.6.2/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -41,17 +42,17 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
     ```bash
     sudo yum install -y gcc gzip make tar wget
     ```
 
-*   SLES (12 SP5, 15 SP3)
+*   SLES (12 SP5, 15 SP3, 15 SP4)
     ```bash
     sudo zypper install -y awk gcc gzip make tar wget
     ```
 
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   Ubuntu (18.04, 20.04, 22.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc gzip make tar wget
@@ -61,9 +62,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.5/src/haproxy-2.5.7.tar.gz
-tar xzvf haproxy-2.5.7.tar.gz
-cd haproxy-2.5.7
+wget https://www.haproxy.org/download/2.6/src/haproxy-2.6.2.tar.gz
+tar xzvf haproxy-2.6.2.tar.gz
+cd haproxy-2.6.2
 ```
 
 #### 1.4) Build and Install HAProxy
@@ -79,7 +80,7 @@ haproxy -v
 ```
 You will get output similar to this:
 ```
-HAProxy version 2.5.7--2ef551d 2022/05/13 - https://haproxy.org/
+HAProxy version 2.6.2-16a3646 2022/07/22 - https://haproxy.org/
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
