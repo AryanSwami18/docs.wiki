@@ -12,7 +12,7 @@ Below versions of PHP are available in respective distributions at the time of c
 
 The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.1.6 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+- RHEL (7.8, 7.9, 8.4, 8.6)
 - SLES (12 SP5, 15 SP3)
 - Ubuntu (18.04, 20.04, 22.04)
 
