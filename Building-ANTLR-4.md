@@ -9,7 +9,7 @@ Below versions of [ANTLR (ANother Tool for Language Recognition)](https://www.an
 If only the Java runtime is required, then the pre-built jars for ANTLR v4.10.1 can be downloaded from [here](https://www.antlr.org/download.html).
 
 The instructions provided below specify the steps to build ANTLR v4.10.1 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4)
 * Ubuntu (18.04, 20.04, 22.04)
 * SLES (12 SP5, 15 SP3)
 
@@ -29,7 +29,7 @@ _**General Notes:**_
 
 #### 1.1) Download and install Java
 
-*   RHEL (7.8, 7.9, 8.4, 8.5)
+*   RHEL (7.8, 7.9, 8.4)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
@@ -113,7 +113,7 @@ sudo yum install -y unzip xz xz-devel libuuid-devel curl wget git make devtoolse
 source /opt/rh/devtoolset-7/enable
 ```
 
-* RHEL (8.4, 8.5)
+* RHEL (8.4)
 ```bash
 sudo yum install -y unzip xz libuuid-devel curl wget git make gcc gcc-c++ python2 python3.8 cmake libarchive
 ```
