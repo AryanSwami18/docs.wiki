@@ -51,8 +51,8 @@ export SOURCE_ROOT=/<source_root>/
 *   Install Go
     ```bash
     cd $SOURCE_ROOT
-    wget https://golang.org/dl/go1.14.15.linux-s390x.tar.gz
-    sudo tar -C /usr/local -xvzf go1.14.15.linux-s390x.tar.gz
+    wget https://golang.org/dl/go1.16.5.linux-s390x.tar.gz
+    sudo tar -C /usr/local -xvzf go1.16.5.linux-s390x.tar.gz
     export PATH=/usr/local/go/bin:$PATH
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc    # For RHEL and SLES only
     ```
@@ -70,6 +70,9 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     go get -u github.com/cloudflare/cfssl/cmd/cfssl
     go get -u github.com/cloudflare/cfssl/cmd/cfssljson
+    mkdir -p $GOPATH/src/github.com/cloudflare
+    cd $GOPATH/src/github.com/cloudflare
+    git clone https://github.com/cloudflare/cfssl.git
     cd $GOPATH/src/github.com/cloudflare/cfssl
     git checkout v1.6.1
     ```
