@@ -3,19 +3,20 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) have `9.2.24`
-* RHEL (8.4, 8.5, 8.6) have `10.17`
-* SLES 12 SP5 has `14.2-3.6.1`
-* SLES 15 SP3 has `14.1-5.6.1`
-* Ubuntu 18.04 has `10.19`
-* Ubuntu 20.04 has `12.9`
-* Ubuntu 21.10 has `13.6`
-* Ubuntu 22.04 has `14.23`
+* RHEL (8.4, 8.6) have `10.21`
+* RHEL 9.0 have `13.7`
+* SLES 12 SP5 has `14-4.15.1`
+* SLES 15 SP3 has `14-150300.10.9.12`
+* SLES 15 SP4 has `14-150400.2.72`
+* Ubuntu 18.04 has `10+190`
+* Ubuntu 20.04 has `12+214`
+* Ubuntu 22.04 has `14+238`
 
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.3 on Linux on IBM Z for
-* RHEL(7.8, 7.9, 8.4, 8.5, 8.6)
-* SLES (15 SP3, SLES 12 SP5)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.5 on Linux on IBM Z for
+* RHEL(7.8, 7.9, 8.4, 8.6, 9.0)
+* SLES (12 SP5, 15 SP3, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +29,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.3/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.5/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -44,23 +45,23 @@ If the build completes successfully, follow the notes at the end of the script a
   
 * RHEL (7.8, 7.9)
   ```
-  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex
+  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex patch curl
   ```
 
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6, 9.0)
   ```
-  sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex  glibc-langpack-en procps-ng diffutils
-  ```
-
-* SLES (12 SP5, SLES 15 SP3)
-  ```
-  sudo zypper install -y git gcc gcc-c++ make readline-devel tar wget zlib-devel bison flex gawk gzip
+  sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl
   ```
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* SLES (12 SP5, 15 SP3, 15 SP4)
+  ```
+  sudo zypper install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex gawk patch curl gzip
+  ```
+
+* Ubuntu (18.04, 20.04, 22.04)
   ```
   sudo apt-get update
-  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev
+  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
   ```
 
 #### 2.2) Create postgres user
@@ -76,14 +77,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v14.3/postgresql-14.3.tar.gz
-  tar xf postgresql-14.3.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v14.5/postgresql-14.5.tar.gz
+  tar xf postgresql-14.5.tar.gz
   ```
 
 #### 2.4) Build and Install PostgreSQL
 
   ```
-  cd $SOURCE_ROOT/postgresql-14.3
+  cd $SOURCE_ROOT/postgresql-14.5
   ./configure
   make
   make check
@@ -101,7 +102,7 @@ If the build completes successfully, follow the notes at the end of the script a
 #### 3.1) Create PostgreSQL data directory to store data and make postgres user as the owner
 
   ```
-  sudo mkdir /usr/local/pgsql/data
+  sudo mkdir -p /usr/local/pgsql/data
   sudo chown postgres:postgres /usr/local/pgsql/data
   ```
 
@@ -109,8 +110,9 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   su postgres -s /bin/bash
+  export PATH=$PATH:/usr/local/pgsql/bin
   cd /home/postgres/
-  /usr/local/pgsql/bin/initdb -D /usr/local/pgsql/data/
+  initdb -D /usr/local/pgsql/data/
   ```
 
   _**Note:** Please make sure the directory `/usr/local/` has sufficient read and execute permissions when initializing._
@@ -118,7 +120,7 @@ If the build completes successfully, follow the notes at the end of the script a
 #### 3.3) Start the PostgreSQL server
 
   ```
-  /usr/local/pgsql/bin/pg_ctl -D /usr/local/pgsql/data/ -l logfile start
+  pg_ctl -D /usr/local/pgsql/data/ -l logfile start
   ```
 
 ## References:
