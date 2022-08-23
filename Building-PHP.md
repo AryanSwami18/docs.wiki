@@ -3,19 +3,18 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 - RHEL (7.8, 7.9) has `5.4.16`
-- RHEL (8.4, 8.5, 8.6) has `7.2.24`
+- RHEL (8.4, 8.6) has `7.2.24`
 - SLES 12 SP5 has `7.0.7`
 - SLES 15 SP3 has `7.4.6`
 - Ubuntu 18.04 has `7.2+60`
 - Ubuntu 20.04 has `7.4+75`
-- Ubuntu 21.10 has `8.0+82`
 - Ubuntu 22.04 has `8.1.2`
 
 The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.1.6 on Linux on IBM Z for the following distributions:
 
 - RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
 - SLES (12 SP5, 15 SP3)
-- Ubuntu (18.04, 20.04, 21.10, 22.04)
+- Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -54,7 +53,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   sudo yum install -y autoconf curl libcurl libcurl-devel libtool wget libxml2 libxml2-devel ncurses ncurses-devel libzip-devel libzip zlib-devel bzip2 git tar gcc gcc-c++ postgresql postgresql-devel pkgconfig make tcl
   ```
 
-- RHEL (8.4, 8.5, 8.6)
+- RHEL (8.4, 8.6)
 
   ```bash
   sudo yum install -y autoconf curl libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
@@ -84,7 +83,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev git gcc g++ curl tar make bzip2 wget libgnutls28-dev
   ```
 
-- Ubuntu (20.04, 21.10, 22.04)
+- Ubuntu (20.04, 22.04)
 
   ```bash
   sudo apt-get update
@@ -276,7 +275,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   - SLES 12 SP5: Test setlocale_variation2.phpt
   - Test pcntl_unshare_03.phpt,pcntl_unshare_04.phpt (also intermittently fails on x86) For more [info ](http://gcov.php.net/viewer.php?version=PHP_HEAD&func=tests&file=ext%2Fpcntl%2Ftests%2Fpcntl_unshare_03.phpt)
   - RHEL 7.x: Test bug76815.phpt
-  - RHEL 8.x, UB (20.04, 21.10, 22.04): Test bug76675.phpt and bug77535.phpt
+  - RHEL 8.x, UB (20.04, 22.04): Test bug76675.phpt and bug77535.phpt
 
   _**Note:**_
 
