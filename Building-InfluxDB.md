@@ -4,13 +4,13 @@ Below version of InfluxDB is available in respective distributions at the time o
 
 *   Ubuntu 18.04 has `1.1.1`
 *   Ubuntu 20.04 has `1.6.4`
-*   Ubuntu (21.10, 22.04) have `1.6.7`
+*   Ubuntu (22.04) have `1.6.7`
 *   SLES 15 SP3 has `1.7.8`
 
 The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.2.0 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.4, 8.5)
+*   RHEL (7.8, 7.9, 8.4)
 *   SLES (12 SP5, 15 SP3)
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
     clang --version
     ```
 
-*   RHEL (8.4, 8.5)
+*   RHEL (8.4)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python38
     sudo ln -sf /usr/bin/python3 /usr/bin/python
@@ -76,7 +76,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make
     ```
 
-*   Ubuntu (20.04, 21.10, 22.04)
+*   Ubuntu (20.04, 22.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make nodejs
