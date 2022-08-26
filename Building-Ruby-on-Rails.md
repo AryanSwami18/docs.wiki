@@ -46,9 +46,15 @@ _**General Notes:**_
       sqlite3 --version
       ```
 
-   * RHEL (8.4, 8.6, 9.0)
+   * RHEL (8.4, 8.6)
        ```
        sudo yum groupinstall -y 'Development Tools'
+       sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel
+       ```
+       
+   * RHEL 9.0
+       ```
+       sudo yum install -y rpmdevtools
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel
        ```
 
