@@ -147,6 +147,8 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
   ```bash
   git clone https://github.com/projectcalico/bpftool $GOPATH/src/github.com/projectcalico/bpftool
   cd $GOPATH/src/github.com/projectcalico/bpftool
+  sed -i 's,buster-slim,bullseye-slim,g' Dockerfile.s390x
+  sed -i 's,libgcc-8-dev,libgcc-10-dev,g' Dockerfile.s390x
   ```
 
   Then build the `calico/bpftool:v5.3-s390x` image:
