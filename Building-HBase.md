@@ -1,11 +1,8 @@
 # Building HBase
-
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.4.12 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6)
-* SLES (12 SP5, 15 SP3)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
@@ -45,7 +42,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
     
-* SLES (12 SP5, 15 SP3)
+* SLES (12 SP5, 15 SP3, 15 SP4)
   * With IBM SDK
 
     ```bash
@@ -70,13 +67,13 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y git wget tar make gcc ant gawk gzip 
     ```
      * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
-
+     
 * Ubuntu (18.04, 20.04, 22.04)
   * With IBM SDK
 
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git wget tar make gcc libjffi-jni
+    sudo apt-get install -y git wget tar make gcc libjffi-jni hostname
     export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
     ```
     * Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
@@ -85,7 +82,7 @@ export SOURCE_ROOT=/<source_root>/
 
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git wget tar make gcc libjffi-jni openjdk-8-jdk
+    sudo apt-get install -y git wget tar make gcc libjffi-jni openjdk-8-jdk hostname
     export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
     ```
 
@@ -93,7 +90,7 @@ export SOURCE_ROOT=/<source_root>/
 
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git wget tar make gcc libjffi-jni
+    sudo apt-get install -y git wget tar make gcc libjffi-jni hostname
     export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
     ```
     * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
@@ -102,7 +99,7 @@ export SOURCE_ROOT=/<source_root>/
 
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git wget tar make gcc libjffi-jni
+    sudo apt-get install -y git wget tar make gcc libjffi-jni hostname
     export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
     ```
     * Download and Install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
@@ -159,7 +156,11 @@ tar xvf hbase-2.4.12-bin.tar.gz
 
 ## Step 2: Verification (optional)
 
-_**Note:** Before running HBase, environment variable `LD_LIBRARY_PATH` needs to be set correctly. Please refer to Step 1.1) or 1.4) on how to set `LD_LIBRARY_PATH` after installing or building `libjffi`, and also Step 1.2) on how to set `LD_LIBRARY_PATH` after building `libffi` when using `Adoptium Temurin Runtime` on some distributions._
+_**Note:**_
+
+_- Before running HBase, environment variable `LD_LIBRARY_PATH` needs to be set correctly. Please refer to Step 1.1) or 1.4) on how to set `LD_LIBRARY_PATH` after installing or building `libjffi`, and also Step 1.2) on how to set `LD_LIBRARY_PATH` after building `libffi` when using `Adoptium Temurin Runtime` on some distributions._
+
+_- Run `sudo zypper install hostname` command on SLES 15.x to install hostname dependency._
 
 Use the following commands to run HBase server:
 
