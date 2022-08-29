@@ -1,4 +1,7 @@
 # Building HBase
+
+_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
+
 The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.4.12 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6)
