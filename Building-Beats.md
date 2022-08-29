@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.2.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6)
 * SLES 12 SP5, 15 SP3
 * Ubuntu (18.04, 20.04)
 
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-g++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-g++
   ```
 
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python38 python38-devel
@@ -144,8 +144,8 @@ export SOURCE_ROOT=/<source_root>/
     wget --no-check-certificate -O rustup-init.sh https://sh.rustup.rs
     bash rustup-init.sh -y
     export PATH=$PATH:$HOME/.cargo/bin
-    rustup toolchain install 1.49.0
-    rustup default 1.49.0
+    rustup toolchain install 1.59.0
+    rustup default 1.59.0
     ```
 
 
