@@ -1,9 +1,6 @@
 
 # Building Apache Spark
 
-
-**Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
-
 The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 3.3.0 in Standalone Mode on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
@@ -43,11 +40,17 @@ If the build completes successfully, go to STEP 5. In case of error, check logs 
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6)
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
   sudo yum install -y wget tar git libtool autoconf make curl python3
+  ```
+  
+* RHEL 9.0
+
+  ```bash
+  sudo yum install -y rpmdevtools wget tar git libtool autoconf make curl python3 flex gcc redhat-rpm-config  rpm-build pkgconfig gettext automake gdb bison gcc-c++ binutils
   ```
 
 * SLES (12 SP5)
