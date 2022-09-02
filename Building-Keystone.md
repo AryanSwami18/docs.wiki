@@ -7,7 +7,7 @@ Below versions of Keystone are available in respective distributions at the time
 
 The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) latest version on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.6)
 * SLES (12 SP5, 15 SP3)
 * Ubuntu 18.04
 
@@ -46,10 +46,10 @@ bash build_keystone.sh
   
   * Build Python 3.10.x
 	-- Instructions for building Python 3.10.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
-* RHEL (8.4, 8.5)
+* RHEL (8.4, 8.6)
   
   ```bash
-  sudo yum install -y python3-devel libffi-devel openssl-devel gcc make gcc-c++ python3-mod_wsgi.s390x httpd httpd-devel mariadb-devel  mariadb-server procps sqlite-devel.s390x
+  sudo yum install -y python3-devel libffi-devel openssl-devel gcc make gcc-c++ python3-mod_wsgi.s390x httpd httpd-devel mariadb-devel  mariadb-server procps sqlite-devel.s390x cargo curl wget
   ```
 
 * SLES 12 SP5
@@ -64,14 +64,14 @@ bash build_keystone.sh
 * SLES 15 SP3
 
   ```bash
-   sudo zypper install -y libopenssl-devel libffi-devel gcc make python3-devel python3-pip gawk apache2  apache2-devel mariadb libmariadb-devel gcc-c++
+   sudo zypper install -y libopenssl-devel libffi-devel gcc make python3-devel python3-pip gawk apache2  apache2-devel mariadb libmariadb-devel gcc-c++ cargo curl wget
   ```
 
 * Ubuntu 18.04 
 
    ```bash
     sudo apt-get update
-    sudo apt-get install -y python3-pip libffi-dev libssl-dev  mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2  apache2-dev
+    sudo apt-get install -y python3-pip libffi-dev libssl-dev  mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2  apache2-dev wget cargo curl
    ```
 
 * Install mod_wsgi (For RHEL 7.x and SLES 12.x)
@@ -88,12 +88,26 @@ bash build_keystone.sh
   sudo chmod 755 /usr/lib64/apache2/mod_wsgi.so 	# For SLES
   sudo chmod 755 /usr/lib64/httpd/modules/mod_wsgi.so   # For RHEL
   ```
+  
+* Install rustc (For RHEL 7.x and SLES 12.x)
 
+  ```bash
+  cd $SOURCE_ROOT
+  wget https://static.rust-lang.org/dist/rust-1.63.0-s390x-unknown-linux-gnu.tar.gz
+  tar -xzf rust-1.63.0-s390x-unknown-linux-gnu.tar.gz
+  cd rust-1.63.0-s390x-unknown-linux-gnu
+  sudo ./install.sh
+  export PATH=$HOME/.cargo/bin:$PATH
+  rustc -V
+  cargo  -V
+  ```
+  
 ## Step 3: Set Environmental Variables
 
   * For RHEL 7.x, 8.x and SLES 12.x
    ```bash
      export PATH=/usr/local/bin:$PATH
+     sudo ldconfig /usr/local/lib64   # Only for RHEL 7.x
    ```
   
 ## Step 4: Install additional python packages
@@ -239,7 +253,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
       LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi.so
       ```
       
-  * RHEL (8.4, 8.5)
+  * RHEL (8.4, 8.6)
     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
@@ -289,7 +303,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Add wsgi-keystone.conf
 
-  * RHEL (7.8, 7.9, 8.4, 8.5)
+  * RHEL (7.8, 7.9, 8.4, 8.6)
 
     ```bash
     sudo mkdir -p /etc/httpd/sites-available
