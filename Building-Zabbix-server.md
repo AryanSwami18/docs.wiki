@@ -23,7 +23,7 @@ _**General Notes:**_
 
 ## Step 1: Build and run mariadb-server >= v10.5 or mysql-server >= v8.0
 
-If you are on Ubuntu 18.04, RHEL 7.x, 8.x, or SLES 12 SP4 then you need to install one of mariadb-server >= v10.5 or mysql-server >= v8.0.
+If you are on Ubuntu 18.04, RHEL 7.x, 8.x, or SLES 12 SP5 then you need to install one of mariadb-server >= v10.5 or mysql-server >= v8.0.
 Please follow the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-MariaDB-10.x) for the latest tested mariadb-server version.
 Or, please follow the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL-8.x) for the latest tested mysql-server version.
 
