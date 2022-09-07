@@ -4,12 +4,13 @@ Below version of InfluxDB is available in respective distributions at the time o
 
 *   Ubuntu 18.04 has `1.1.1`
 *   Ubuntu 20.04 has `1.6.4`
-*   Ubuntu (22.04) have `1.6.7`
+*   Ubuntu 22.04 has `1.6.7`
 *   SLES 15 SP3 has `1.7.8`
+*   SLES 15 SP4 has `1.8.10`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.2.0 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.4)
-*   SLES (12 SP5, 15 SP3)
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.4.0 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+*   SLES (12 SP5, 15 SP3, 15 SP4)
 *   Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
@@ -25,7 +26,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build script. Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.2.0/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.4.0/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -46,9 +47,15 @@ export SOURCE_ROOT=/<source_root>/
     clang --version
     ```
 
-*   RHEL (8.4)
+*   RHEL (8.4, 8.6)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python38
+    sudo ln -sf /usr/bin/python3 /usr/bin/python
+    ```
+
+*   RHEL 9.0
+    ```bash
+    sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
@@ -68,6 +75,11 @@ export SOURCE_ROOT=/<source_root>/
 *   SLES 15 SP3
     ```bash
     sudo zypper install -y git gcc gcc-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs14 make clang7 
+    ```
+    
+*   SLES 15 SP4
+    ```bash
+    sudo zypper install -y git gcc gcc-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs16 make clang7 
     ```
 
 *   Ubuntu 18.04
@@ -148,11 +160,11 @@ export SOURCE_ROOT=/<source_root>/
     rustup default 1.53.0
     ```
 
-* Install Go `1.17.3`
+* Install Go `1.18.4`
     ```bash
     cd $SOURCE_ROOT
-    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.2/build_go.sh
-    bash build_go.sh -y -v 1.17.3
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
+    bash build_go.sh -y -v 1.18.4
     ```
 
 
@@ -162,7 +174,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     cd $SOURCE_ROOT
     export GO111MODULE=on
-    go get github.com/influxdata/pkg-config
+    go install github.com/influxdata/pkg-config@v0.2.11
     which -a pkg-config
     ```
 
@@ -171,7 +183,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.2.0
+    git checkout v2.4.0
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -180,17 +192,17 @@ export SOURCE_ROOT=/<source_root>/
 
 *   Verify the version of InfluxDB
     ```bash
-    ./bin/linux/influxd version
+    bin/$(uname -s | tr '[:upper:]' '[:lower:]')/influxd version
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.2.0 (git: a2f8538837) build_date: 2022-05-03T13:33:05Z
+    InfluxDB v2.4.0 (git: de247bab08) build_date: 2022-08-25T20:56:37Z
     ```
 
 #### Step 4: Test (optional)
 ```bash
 cd $SOURCE_ROOT/influxdb
-go test ./...
+make test
 ```
 
 _**Notes:**_
@@ -202,4 +214,4 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 
 #### References:
 - https://github.com/influxdata/influxdb/blob/master/CONTRIBUTING.md#build-and-test
-- https://docs.influxdata.com/influxdb/v2.2/get-started/
+- https://docs.influxdata.com/influxdb/v2.4/get-started/
