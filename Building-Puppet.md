@@ -68,6 +68,16 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y g++ tar git make wget locales locales-all unzip ruby-dev ant zip
     ```
 
+  * SLES 12 SP5
+    ```bash
+    sudo zypper install -y gcc-c++ tar unzip libopenssl-devel make git wget zip gzip gawk
+    ```
+
+  * SLES (15 SP3, 15 SP4)
+    ```bash
+    sudo zypper install -y gcc-c++ tar unzip libopenssl-devel make git wget zip ruby gzip gawk
+    ```
+
 #### 2.2) Install Java
 * RHEL (7.8, 7.9, 8.4, 8.6)
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
