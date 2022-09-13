@@ -1,10 +1,7 @@
 # Building HBase
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.4.14 on Linux on IBM Z for following distributions:
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.4.12 on Linux on IBM Z for following distributions:
-
-* RHEL (7.8, 7.9, 8.4, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 * SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04)
 
@@ -20,12 +17,20 @@ export SOURCE_ROOT=/<source_root>/
 ```
 ### 1.1) Install JDK 8
 
-* RHEL (7.8, 7.9, 8.4, 8.6)
-  * With IBM SDK
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 
+  * With IBM SDK
     ```bash
-    sudo yum install -y git wget tar make gcc ant hostname java-1.8.0-ibm-devel
+    sudo yum install -y git wget tar make gcc ant hostname
     ```
+    
+    * RHEL (7.8, 7.9, 8.4, 8.6)
+      ```bash
+      sudo yum install -y java-1.8.0-ibm-devel
+      ```
+    * RHEL 9.0<br>
+      Download and install IBM SDK Version 8 from [here](https://www.ibm.com/support/pages/java-sdk-downloads-version-80).
+      
   * With OpenJDK
 
     ```bash
@@ -96,7 +101,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git wget tar make gcc libjffi-jni hostname
     export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
     ```
-    * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
+    * Download and Install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hostpot)
 
@@ -105,10 +110,10 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git wget tar make gcc libjffi-jni hostname
     export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
     ```
-    * Download and Install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+    * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
 
 
-_**Note:** At the time of creation of these build instructions, HBase 2.4.12 was verified with `IBM Java 8 SDK (build 8.0.7.5)`, `OpenJDK 8 (build 1.8.0_312)`, `Adoptium Temurin Runtime (build 1.8.0_312-b07)` and `IBM Semeru Runtime (build 1.8.0_292-b10)`._
+_**Note:** At the time of creation of these build instructions, HBase 2.4.14 was verified with `IBM Java 8 SDK (build 8.0.7.11)`, `OpenJDK 8 (build 1.8.0_342)`, `Adoptium Temurin Runtime (build 1.8.0_292-b10)` and `IBM Semeru Runtime (build 1.8.0_312-b07)`._
 
 
 ### 1.2) Install libffi library (Only for Adoptium Temurin Runtime On SLES and Ubuntu (20.04, 22.04))
@@ -153,8 +158,8 @@ export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PA
 
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.4.12/hbase-2.4.12-bin.tar.gz
-tar xvf hbase-2.4.12-bin.tar.gz
+wget https://archive.apache.org/dist/hbase/2.4.14/hbase-2.4.14-bin.tar.gz
+tar xvf hbase-2.4.14-bin.tar.gz
 ```
 
 ## Step 2: Verification (optional)
@@ -168,7 +173,7 @@ _- Run `sudo zypper install hostname` command on SLES 15.x to install hostname d
 Use the following commands to run HBase server:
 
 ```bash
-cd $SOURCE_ROOT/hbase-2.4.12
+cd $SOURCE_ROOT/hbase-2.4.14
 bin/start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
@@ -179,7 +184,7 @@ bin/hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.4.12, r8382f55b15be6ae190f8d202a5e6a40af177ec76, Fri Apr 29 19:34:27 PDT 2022
+Version 2.4.14, r2e7d75a892000071a7479b2f668c4db7a241be3f, Tue Aug 23 23:33:09 UTC 2022
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
