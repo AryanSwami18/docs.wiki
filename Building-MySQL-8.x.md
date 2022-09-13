@@ -2,14 +2,14 @@
 
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL 8.4 have `8.0.26`
+*	RHEL (7.8, 7.9, 8.4, 8.6, 9.0) have `8.0.26`
 *	Ubuntu 18.04 has `5.7.39`
-*	Ubuntu 20.04 has `8.0.30`
+*	Ubuntu (20.04, 22.04) has `8.0.30`
 
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.28 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.4)
-*	SLES (12 SP5, 15 SP3)
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.30 on Linux on IBM Z for the following distributions:
+*	RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+*	SLES (12 SP5, 15 SP3, 15 SP4)
 *	Ubuntu 18.04
 
 _**General Notes:**_
@@ -25,7 +25,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.28/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.30/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -40,29 +40,45 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL (7.8, 7.9)
     ```shell
-    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel pkgconfig tar wget zlib-devel doxygen devtoolset-10-gcc devtoolset-10-gcc-c++ devtoolset-10-binutils 
+    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel pkgconfig tar wget zlib-devel doxygen devtoolset-11-gcc devtoolset-11-gcc-c++ devtoolset-11-binutils 
     sudo yum install -y xz python2 python-yaml     # For Duktape
-    export PATH=/opt/rh/devtoolset-10/root/usr/bin:/usr/local/bin:$PATH
+    export PATH=/opt/rh/devtoolset-11/root/usr/bin:/usr/local/bin:$PATH
     ```
 
-*   RHEL 8.4
+*   RHEL (8.4, 8.6)
     ```shell
-    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ gcc-toolset-10-binutils
+    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-binutils
     sudo yum install -y xz python2 python2-pyyaml     # For Duktape
-    source /opt/rh/gcc-toolset-10/enable
+    source /opt/rh/gcc-toolset-11/enable
+    ```
+
+*   RHEL 9.0
+    ```shell
+    sudo yum install -y bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel
     ```
 
 *   SLES 12 SP5
     ```shell
-    sudo zypper install -y cmake bison git ncurses-devel pkg-config gawk doxygen wget tar gcc gcc-c++ libtirpc-devel 
+    sudo zypper install -y cmake bison git ncurses-devel pkg-config gawk doxygen tar gcc11 gcc11-c++ libtirpc-devel 
     sudo zypper install -y python python2-PyYAML      # For Duktape
-    export PATH=/usr/local/bin:$PATH
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-11 11
+	sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
+	sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
+	sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-11 11
+	sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+	sudo ln -sf /usr/bin/cpp-11 /usr/bin/cpp
     ```
 
-*   SLES 15 SP3
+*   SLES (15 SP3, 15 SP4)
     ```
-    sudo zypper install -y cmake bison gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated
+    sudo zypper install -y cmake bison gcc11 gcc11-c++ git hostname ncurses-devel openssl openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated
     sudo zypper install -y xz python python2-PyYAML   # For Duktape
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-11 11
+	sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
+	sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
+	sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-11 11
+	sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+	sudo ln -sf /usr/bin/cpp-11 /usr/bin/cpp
     ```
 
 *   Ubuntu 18.04
@@ -70,30 +86,31 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get update
     sudo apt-get install -y bison cmake gcc-8 g++-8 git hostname libncurses-dev libssl-dev make openssl pkg-config doxygen tar wget
     sudo apt-get install -y python python-yaml        # For Duktape
+    sudo ln -sf /usr/bin/gcc-8 /usr/bin/gcc
     ```
 
 #### 2.2) Install the additional dependencies
 
-* Build GCC 10.3.0 (Only on SLES 12 SP5)    
+* Build Python 2.7.18 (Only on RHEL 9.0)    
 
   ```
-    ver=10.3.0
     cd $SOURCE_ROOT
-    wget http://ftp.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-${ver}/gcc-${ver}.tar.gz
-    tar xvf gcc-${ver}.tar.gz
-    cd gcc-${ver}
-    ./contrib/download_prerequisites
-    mkdir build-gcc; cd build-gcc
-    ../configure --enable-languages=c,c++ --disable-multilib
-    make -j$(nproc)
-    sudo make install
-    sudo ln -sf /usr/local/bin/gcc /usr/bin/gcc
-    sudo ln -sf /usr/local/bin/g++ /usr/bin/g++
-    sudo ln -sf /usr/local/bin/g++ /usr/bin/c++
-    export PATH=/usr/local/bin:$PATH
-    export LD_LIBRARY_PATH=/usr/local/lib64:$LD_LIBRARY_PATH
-    export C_INCLUDE_PATH=/usr/local/lib/gcc/s390x-ibm-linux-gnu/10.3.0/include/
-    export CPLUS_INCLUDE_PATH=/usr/local/lib/gcc/s390x-ibm-linux-gnu/10.3.0/include/
+    wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
+    tar -xvf Python-2.7.18.tar.xz
+	cd $SOURCE_ROOT/Python-2.7.18
+	./configure --prefix=/usr/local --exec-prefix=/usr/local
+	make
+	sudo make install
+	sudo ln -sf /usr/local/bin/python /usr/bin/python2
+	python2 -V
+    
+    # Install pip
+    curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py 
+	sudo python2 get-pip.py
+    
+    # Install PyYAML for Duktape
+    python2 -m pip install --upgrade pip setuptools --force-reinstall
+	python2 -m pip install PyYAML
   ```
 
 
@@ -141,9 +158,9 @@ export SOURCE_ROOT=/<source_root>/
 
   ```
   cd $SOURCE_ROOT
-  wget https://duktape.org/duktape-2.6.0.tar.xz     # Use wget with `--no-check-certificate` on RHEL 7.x and SLES 12 SP5
-  tar xfJ duktape-2.6.0.tar.xz
-  cd duktape-2.6.0
+  wget https://duktape.org/duktape-2.7.0.tar.xz     # Use wget with `--no-check-certificate` on RHEL 7.x and SLES 12 SP5
+  tar xfJ duktape-2.7.0.tar.xz
+  cd duktape-2.7.0
   # Add s390x related code changes
   sed -i '/\/* Durango (Xbox One)/i \/* s390x *\/\n#if defined(__s390x__)\n#define DUK_F_S390X \n#endif' src/duk_config.h
   sed -i '/#elif defined(DUK_F_SPARC32)/i #elif defined(DUK_F_S390X)\n\/* --- s390x --- *\/\n#define DUK_USE_ARCH_STRING "s390x"\n#define DUK_USE_BYTEORDER 3\n#undef DUK_USE_PACKED_TVAL\n#define DUK_F_PACKED_TVAL_PROVIDED'  src/duk_config.h 
@@ -160,20 +177,11 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.28
-
-# Timer implementation for s390x
-sed -i '139 a #define MY_TIMER_ROUTINE_ASM_S390X 30' include/my_rdtsc.h
-sed -i '172 i #elif defined(__GNUC__) && defined(__s390x__)\n  {\n    uint64_t result;\n    __asm __volatile__("stck %0" : "=Q" (result) : : "cc");\n    return result;\n  }' mysys/my_rdtsc.cc
-sed -i '500 i #elif defined(__GNUC__) && defined(__s390x__)\n  mti->cycles.routine = MY_TIMER_ROUTINE_ASM_S390X;' mysys/my_rdtsc.cc
-
-# Fix incorrect value of CPU_CACHE_LINE_SIZE for s390x (Only on RHEL 7.x)
-sed -i '38 i #include <cstdio>' sql/memory/aligned_atomic.h
-sed -i '83 i \  if (!size) {\n    FILE* p = fopen("/sys/devices/system/cpu/cpu0/cache/index0/coherency_line_size", "r");\n    if (p) {\n      fscanf(p, "%ld", &size);\n      fclose(p);\n    }\n  }' sql/memory/aligned_atomic.h
+git checkout mysql-8.0.30
 
 # Copy Duktape files
-rm $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.6.0/src/*
-cp $SOURCE_ROOT/duktape-2.6.0/src-duktape/* $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.6.0/src/
+rm $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.7.0/src/*
+cp $SOURCE_ROOT/duktape-2.7.0/src-duktape/* $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.7.0/src/
 
 mkdir build
 cd build
@@ -181,22 +189,22 @@ cd build
 
 #### 3.2) Configure, Build and Install MySQL
 
-*   RHEL (7.x)
+*   RHEL 7.x
     ```shell
-    wget https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73_0.tar.bz2
-    cmake .. -DDOWNLOAD_BOOST=0 -DWITH_BOOST=$SOURCE_ROOT/mysql-server/build -DWITH_SSL=system -DCMAKE_C_COMPILER=/opt/rh/devtoolset-10/root/bin/gcc -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-10/root/bin/g++
+    wget https://boostorg.jfrog.io/artifactory/main/release/1.77.0/source/boost_1_77_0.tar.bz2
+    cmake .. -DDOWNLOAD_BOOST=0 -DWITH_BOOST=$SOURCE_ROOT/mysql-server/build -DWITH_SSL=system -DCMAKE_C_COMPILER=/opt/rh/devtoolset-11/root/bin/gcc -DCMAKE_CXX_COMPILER=/opt/rh/devtoolset-11/root/bin/g++
     make
     sudo make install   
     ```
     
 *   SLES 12 SP5
     ```shell
-    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/local/bin/gcc -DCMAKE_CXX_COMPILER=/usr/local/bin/g++
+    cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system -DCMAKE_C_COMPILER=/usr/bin/gcc -DCMAKE_CXX_COMPILER=/usr/bin/g++
     make
     sudo make install   
     ```
 
-*   RHEL(8.x), SLES 15 SP3 and Ubuntu
+*   RHEL(8.x, 9.0), SLES (15 SP3, 15 SP4) and Ubuntu
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make
@@ -208,6 +216,8 @@ cd build
 
 * Use the below command to run the whole test suite:
 ```
+cd $SOURCE_ROOT/mysql-server/build
+export LD_PRELOAD=$SOURCE_ROOT/mysql-server/build/library_output_directory/libprotobuf-lite.so.3.19.4:$LD_PRELOAD   # To fix routertest test failures
 make test
 ```
 * Use the below command to run an individual test case (for example `routertest_component_routing_splicer`):
@@ -219,8 +229,6 @@ ctest -VV -R routertest_component_routing_splicer
   * _Below test cases might fail if IPv6 is not enabled:_
     * _routertest_harness_net_ts_internet_
     * _routertest_component_http_server_
-  * _Below test fails intermittently and will pass on re-run:_
-    * _routertest_component_routing_splicer_
 
 ### Step 4: Post installation Setup and Testing (Optional)
 
