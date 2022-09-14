@@ -1,7 +1,5 @@
 # Building Alfresco
 
-**Note:** This package uses Log4j. Please see details [here](https://hub.alfresco.com/t5/alfresco-content-services-blog/cve-2021-44228-related-to-apache-log4j-security-advisory/ba-p/310717), for the updates on security vulnerabilities.**
-
 The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 7.2.0 on Linux on IBM Z for following distributions:
 
 *   RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
