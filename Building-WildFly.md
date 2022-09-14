@@ -1,7 +1,5 @@
 # Building WildFly
 
-**Note:** This package uses Log4j. Please see details [here](https://www.wildfly.org/news/2021/12/13/Log4j-CVEs/), for the updates on security vulnerabilities.
-
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
