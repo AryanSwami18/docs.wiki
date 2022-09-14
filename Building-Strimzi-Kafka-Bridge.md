@@ -1,7 +1,5 @@
 # Building Strimzi Kafka Bridge
 
-**Note:** This package uses Log4j. Please see details [here](https://strimzi.io/blog/2021/12/14/strimzi-and-log4shell/), for the updates on security vulnerabilities.
-
 The instructions provided below specify the steps to build or install Strimzi Kafka Bridge 0.21.4 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
