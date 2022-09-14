@@ -1,7 +1,5 @@
 # Building Apache JMeter
 
-**Note:** This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.
-
 Below versions of [Apache JMeter](https://jmeter.apache.org/index.html) are available in respective distributions at the time of creation of these instructions:
 
 *    Ubuntu 18.04 has `2.13-3`
