@@ -2,18 +2,17 @@
 
 Following versions of htop are available in respective distributions at the time of the creation of these build instructions:
 
-*    RHEL 8.4, 8.5 and 8.6 has `3.0.5` available in the EPEL
+*    RHEL 8.4 8.6 and 9.0 has `3.2.1` available in the EPEL
 *    SLES 12 SP5 has `2.0.2-9.1`
-*    SLES 15.3 has `3.0.5`
+*    SLES (15 SP3, 15 SP4) have `3.0.5`
 *    Ubuntu 18.04 has `2.1.0`
 *    Ubuntu 20.04 has `2.2.0`
-*    Ubuntu 21.10 has `3.0.5`
 *    Ubuntu 22.04 has `3.0.5`
 
 The instructions provided below specify the steps to build [htop](https://htop.dev/) v3.2.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-*    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04, 21.10, 22.04)
+*    RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+*    SLES (12 SP5, 15 SP3, 15 SP4)
+*    Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -44,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
 #### 2.1) Install dependencies
 
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6)
 
   ```sh
    sudo yum install -y ncurses-devel automake autoconf gcc git make
@@ -56,13 +55,13 @@ export SOURCE_ROOT=/<source_root>/
    sudo zypper install -y ncurses ncurses-devel-5.9-72.1 gcc make wget tar awk git autoconf libtool xz gzip
   ```
 
-* SLES 15 SP3
+* SLES (15 SP3, 15 SP4)
 
   ```sh
    sudo zypper install -y ncurses ncurses-devel gcc make wget tar awk git autoconf libtool xz gzip
   ```
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
   ```sh
    sudo apt-get install -y libncursesw5-dev autotools-dev autoconf build-essential git
