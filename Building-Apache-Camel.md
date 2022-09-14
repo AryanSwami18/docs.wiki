@@ -1,7 +1,5 @@
 # Building Apache Camel
 
-**Note:** This package uses Log4j. Please see details [here](https://camel.apache.org/blog/2021/12/log4j2/), for the updates on security vulnerabilities.
-
 #### _General Notes:_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
