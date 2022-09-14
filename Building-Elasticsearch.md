@@ -1,7 +1,5 @@
 # Building Elasticsearch
 
-**Note:** This package uses Log4j. Please see details [here](https://discuss.elastic.co/t/apache-log4j2-remote-code-execution-rce-vulnerability-cve-2021-44228-esa-2021-31/291476), for the updates on security vulnerabilities.
-
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
 The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 7.16.3 on Linux on IBM Z for following distributions:
