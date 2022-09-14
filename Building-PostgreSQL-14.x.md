@@ -5,18 +5,17 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * RHEL (7.8, 7.9) have `9.2.24`
 * RHEL (8.4, 8.6) have `10.21`
 * RHEL 9.0 have `13.7`
-* SLES 12 SP5 has `14-4.15.1`
-* SLES 15 SP3 has `14-150300.10.9.12`
-* SLES 15 SP4 has `14-150400.2.72`
-* Ubuntu 18.04 has `10+190`
-* Ubuntu 20.04 has `12+214`
-* Ubuntu 22.04 has `14+238`
+* SLES 12 SP5 has `14.3-3.9.3`
+* SLES (15 SP3, 15 SP4) have `14.5-150200.5.17.1`
+* Ubuntu 18.04 has `10.22`
+* Ubuntu 20.04 has `12.12`
+* Ubuntu 22.04 has `14.5`
 
 
 The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.5 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.4, 8.6, 9.0)
-* SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+* SLES 12 SP5
+* Ubuntu (18.04, 20.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -53,12 +52,12 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl
   ```
 
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES 12 SP5
   ```
   sudo zypper install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex gawk patch curl gzip
   ```
 
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04)
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
