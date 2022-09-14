@@ -1,7 +1,5 @@
 # Building Apache Flume
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
-
 The instructions provided below specify the steps to build Apache Flume 1.8 on Linux on IBM Z for the following distributions:
 * RHEL (7.5, 7.6, 7.7, 8.0, 8.1)
 * Ubuntu (16.04, 18.04, 19.10)
