@@ -1,7 +1,5 @@
 # Building Logstash
 
-**Note:** This package uses Log4j. Please see details [here](https://discuss.elastic.co/t/apache-log4j2-remote-code-execution-rce-vulnerability-cve-2021-44228-esa-2021-31/291476), for the updates on security vulnerabilities.
-
 The instructions provided below specify the steps to build [Logstash](https://www.elastic.co/products/logstash) 8.3.3 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6)
