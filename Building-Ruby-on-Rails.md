@@ -77,26 +77,20 @@ _**General Notes:**_
    * Ubuntu 18.04
        ```
        sudo apt-get update
-       sudo apt-get install -y make gcc zlib1g-dev patch build-essential libsqlite3-dev  npm tzdata
+       sudo apt-get install -y make gcc zlib1g-dev patch build-essential libsqlite3-dev npm tzdata curl pkg-config ruby-nokogiri git 
        ```
    
-   * Ubuntu 20.04
+   * Ubuntu (20.04, 22.04)
        ```
        sudo apt-get update
-       sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch build-essential libsqlite3-dev  npm tzdata
+       sudo apt-get install -y ruby ruby-dev curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git
        ```
-       
-   * Ubuntu 22.04
-       ```
-       sudo apt-get update
-       sudo apt-get install -y ruby ruby-dev make gcc zlib1g-dev patch ruby-nokogiri build-essential libsqlite3-dev npm tzdata
-       ```    
    
 
 #### 2.2) Install Ruby on Rails via gem
 
-       gem install rake                         # For Ubuntu
-       gem install rails -v 7.0.3               # For All except SLES 15.x
+       sudo gem install rake                         # For Ubuntu
+       sudo gem install rails -v 7.0.3               # For All except SLES 15.x
        gem install rails -v 7.0.3 -- --use-system-libraries	#For SLES 15.x
 
 #### 2.3) Ruby on Rails is now installed. Verify version with command `rails -v`
@@ -120,8 +114,8 @@ _**General Notes:**_
   * Install required dependencies
 
     ```bash
-	gem install bundler 
-	sudo npm install -g yarn
+	sudo gem install bundler 
+	npm install -g yarn
     ```
 
 
