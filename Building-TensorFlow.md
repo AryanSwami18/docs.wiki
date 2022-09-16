@@ -167,7 +167,7 @@ sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.9.1-cp*-linux_s390x.whl
    $ python -c "import tensorflow as tf; print(tf.__version__)"
      2.9.1
 
-   $ /usr/bin/python3
+   $ python
     >>> import tensorflow as tf
     >>> tf.add(1, 2).numpy()
     3
