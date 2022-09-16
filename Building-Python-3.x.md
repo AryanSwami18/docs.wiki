@@ -3,6 +3,7 @@
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * RHEL (7.8, 7.9) have `3.6.8`
 * RHEL (8.4, 8.6) have `3.9.7`
+* RHEL 9.0 has `3.9.10`
 * SLES 12 SP5 has `3.6.15`
 * SLES 15 SP3 has `3.9.13`
 * SLES 15 SP4 has `3.10.5`
@@ -11,7 +12,7 @@ Below versions of Python are available in respective distributions at the time o
 * Ubuntu 22.04 has `3.10.4`
 
 The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.10.6 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 * SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04)
 
@@ -45,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libuuid-devel make ncurses-devel readline-devel sqlite-devel tar tk-devel wget xz xz-devel zlib-devel
     ```  
 
-*   RHEL (8.4, 8.6)
+*   RHEL (8.4, 8.6, 9.0)
     ```bash
     sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libnsl2-devel libuuid-devel make ncurses ncurses-devel openssl openssl-devel readline-devel sqlite-devel tar tk-devel wget xz zlib-devel glibc-langpack-en diffutils xz-devel
     ```
