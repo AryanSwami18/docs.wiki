@@ -1,9 +1,8 @@
 # Building Cruise Control
+The instructions provided below specify the steps to build [Cruise Control](https://github.com/linkedin/cruise-control) 2.5.101 on Linux on IBM Z for following distributions:
 
-The instructions provided below specify the steps to build [Cruise Control](https://github.com/linkedin/cruise-control) 2.5.92 on Linux on IBM Z for following distributions:
-
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-* SLES (12 SP5, 15 SP3)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
@@ -21,7 +20,7 @@ If you want to build Cruise Control using manual steps, go to STEP 2.
 Use the following commands to build Cruise Control using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CruiseControl). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CruiseControl/2.5.92/build_cruise_control.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CruiseControl/2.5.101/build_cruise_control.sh
 
 # Build Cruise Control
 bash build_cruise_control.sh [Provide -j (Temurin11|Semeru11|OpenJDK11) option for building with specific java ]
@@ -35,12 +34,17 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6)
   ```shell
   sudo yum install -y wget tar git curl gzip procps-ng
   ```
 
-* SLES (12 SP5, 15 SP3)
+* RHEL (9.0)
+  ```shell
+  sudo yum install -y --allowerasing wget tar git curl gzip procps-ng
+  ```
+
+* SLES (12 SP5, 15 SP3, 15 SP4)
   ```shell
   sudo zypper install -y wget tar git curl gzip gawk
   ```
@@ -62,11 +66,11 @@ _**Note:**_ _If you are building Apache Kafka from source, it is recommended to 
   * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
     ```bash
     sudo yum install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * SLES (12 SP5, 15 SP3)
+  * SLES (12 SP5, 15 SP3, 15 SP4)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
@@ -88,15 +92,35 @@ export PATH=$JAVA_HOME/bin:$PATH
 cd $SOURCE_ROOT
 git clone https://github.com/linkedin/cruise-control.git
 cd cruise-control
-git checkout 2.5.92
+git checkout 2.5.101
 ./gradlew jar
 ```
 
 ### Step 6: Testing (Optional)
 ```bash
 cd $SOURCE_ROOT/cruise-control
-./gradlew test
+./gradlew test --continue
 ```
+
+_**Notes:**_
+* _When using the Semeru JDK 11.0.15 or newer, the following tests fail becauseof a bug in a dependency of the MiniKDC test server that tries to load a class that does not exist in the Semeru JDKs:_
+  ```
+  com.linkedin.kafka.cruisecontrol.servlet.security.trustedproxy.TrustedProxySecurityProviderIntegrationTest > testNotAdminServiceLogin 
+  com.linkedin.kafka.cruisecontrol.servlet.security.trustedproxy.TrustedProxySecurityProviderIntegrationTest > testNoDoAsParameter 
+  com.linkedin.kafka.cruisecontrol.servlet.security.trustedproxy.TrustedProxySecurityProviderIntegrationTest > testSuccessfulAuthentication 
+  com.linkedin.kafka.cruisecontrol.servlet.security.trustedproxy.TrustedProxySecurityProviderSpnegoFallbackIntegrationTest > testSuccessfulAuthentication 
+  com.linkedin.kafka.cruisecontrol.servlet.security.trustedproxy.TrustedProxySecurityProviderSpnegoFallbackIntegrationTest > testUnsuccessfulAuthentication 
+  com.linkedin.kafka.cruisecontrol.servlet.security.spnego.SpnegoSecurityProviderIntegrationTest > testNotAdminServiceLogin 
+  com.linkedin.kafka.cruisecontrol.servlet.security.spnego.SpnegoSecurityProviderIntegrationTest > testSuccessfulAuthentication
+  ```
+  _The bug is only in a test dependency and is not part of the deployed cruise-control. The same tests also fail on x86_64 when running with Semeru JDK 11.0.15 or newer._
+* _When using the distribution's openjdk-11 packages on RHEL 9.0 and SLES 15 SP4, the following tests will fail if the DEFAULT system wide crypto-policy mode is in effect:_
+  ```
+  com.linkedin.kafka.cruisecontrol.metricsreporter.CruiseControlMetricsReporterSslTest > testUpdatingMetricsTopicConfig
+  com.linkedin.kafka.cruisecontrol.metricsreporter.CruiseControlMetricsReporterSslTest > testReportingMetrics
+  com.linkedin.kafka.cruisecontrol.metricsreporter.CruiseControlMetricsReporterSslTest > testGetKafkaBootstrapServersConfigure
+  ```
+  _The tests will pass if the LEGACY crypto-policy mode is in effect or if the crypto-policy package is not installed. The same tests also fail on x86_64 RHEL 9.0 and SLES 15 SP4._
 
 ### Step 7: Verification
 
