@@ -3,7 +3,7 @@
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu 18.04 has `5.15.8`
 *   Ubuntu 20.04 has `5.15.11`
-*   Ubuntu 22.04 have `5.16.1`
+*   Ubuntu 22.04 has `5.16.1`
 
 ### **_General Notes:_**
 
@@ -14,11 +14,11 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v5.17.1) was verified at the time of creation of these instructions_
+_**Note:** Apache ActiveMQ(v5.17.2) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
   * With OpenJDK
     ```bash
     sudo yum install -y java-11-openjdk-devel net-tools wget tar
@@ -122,7 +122,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO | Apache ActiveMQ 5.17.1 (localhost, ID:da1d7fcd209f-41331-1652339278550-0:1) started
+    INFO | Apache ActiveMQ 5.17.2 (localhost, ID:da1d7fcd209f-41331-1652339278550-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
