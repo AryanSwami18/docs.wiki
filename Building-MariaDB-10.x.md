@@ -4,18 +4,20 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 
 *    RHEL (7.8, 7.9) has `5.5.68`
 *    RHEL (8.4, 8.6) has `10.3.32`
+*    RHEL 9.0 has `10.5.16`
 *    SLES 12 SP5 has `10.2.44`
 *    SLES 15 SP3 has `10.5.16`
+*    SLES 15 SP4 has `10.6.9`
 *    Ubuntu 18.04 has `10.1.48`
 *    Ubuntu 20.04 has `10.3.34`
 *    Ubuntu 22.04 has `10.6.7`
 
-The instructions provided below specify the steps to build MariaDB v10.8.3 on Linux on IBM Z for the following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.6)
-*    SLES (12 SP5, 15 SP3)
+The instructions provided below specify the steps to build MariaDB v10.9.2 on Linux on IBM Z for the following distributions:
+*    RHEL (7.8, 7.9)
+*    SLES (12 SP5)
 *    Ubuntu 18.04
 
-_**Note**: For Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/) to download and [install](https://mariadb.com/kb/en/installing-mariadb-deb-files/) MariaDB from the community MariaDB repository._
+_**Note**: For RHEL (8.x, 9.0), SLES 15, Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/) to download and install MariaDB from the community MariaDB repository._  Please note there are issues with instructions for RHEL and SLES and details/fixes can be found in this [issue](https://jira.mariadb.org/browse/MDBF-471).
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,7 +31,7 @@ _**General Notes:**_
    Use the following commands to build MariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have `wget` installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.8.3/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.9.2/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -75,18 +77,11 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     cmake --version
     ```    
 
-*   RHEL (8.4, 8.6)
-    ```bash
-    sudo yum install -y git gcc which gcc-c++ make wget tar cmake openssl-devel ncurses-devel bison boost-devel check-devel perl-Test-Simple perl-Time-HiRes openssl pcre-devel pam-devel perl-Memoize.noarch patch diffutils hostname libarchive
-    ```
 *   SLES 12 SP5
     ```bash
     sudo zypper install -y git gcc7 gcc7-c++ make which wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel check-devel gawk pam-devel patch
     ```
-*   SLES 15 SP3
-    ```bash
-    sudo zypper install -y which git gcc gcc-c++ make wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel libboost_program_options-devel check-devel gawk pam-devel patch hostname
-    ```
+
 *   Ubuntu 18.04
     ```bash
     sudo apt-get update
@@ -99,7 +94,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.8.3
+   git checkout mariadb-10.9.2
    git submodule update --init --recursive
    ```
 
@@ -148,16 +143,16 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    ```
    The output should look similar to this:
    ```bash
- mysqladmin  Ver 9.1 Distrib 10.8.3-MariaDB, for Linux on s390x
- Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+ mysqladmin  Ver 9.1 Distrib 10.9.2-MariaDB, for Linux on s390x
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
- Server version          10.8.3-MariaDB
- Protocol version        10
- Connection              Localhost via UNIX socket
- UNIX socket             /tmp/mysql.sock
- Uptime:                 9 sec
+Server version          10.9.2-MariaDB
+Protocol version        10
+Connection              Localhost via UNIX socket
+UNIX socket             /tmp/mysql.sock
+Uptime:                 6 sec
 
- Threads: 1  Questions: 1  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.111
+Threads: 1  Questions: 1  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.166
   ```
 
 ### Step 4: Execute MariaDB test cases(Optional)
@@ -213,7 +208,7 @@ wsrep_node_address=<node1>
 wsrep_node_incoming_address=<node2>
 wsrep_sst_method=rsync
  ```
- Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.8.3/support-files/wsrep.cnf.sh) for more configuration details.
+ Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.9.2/support-files/wsrep.cnf.sh) for more configuration details.
  MariaDB is now ready for clustering. Refer to following tutorials and documentation for more information on setting up and configuring a Galera cluster
 - [MariaDB documentation ](https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/)
 
@@ -223,4 +218,4 @@ wsrep_sst_method=rsync
 -  [https://mariadb.com/kb/en/library/generic-build-instructions/](https://mariadb.com/kb/en/library/generic-build-instructions/)
 -  [https://mariadb.com](https://mariadb.com)
 -  [https://galeracluster.com](https://galeracluster.com)
--  [https://mariadb.com/get-started-with-mariadb/]
+-  [https://mariadb.com/get-started-with-mariadb/](https://mariadb.com/get-started-with-mariadb/)
