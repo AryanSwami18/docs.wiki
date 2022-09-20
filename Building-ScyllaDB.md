@@ -1,9 +1,9 @@
 # Building ScyllaDB
 
-The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 4.4.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 5.0.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.2)
-* Ubuntu (18.04, 20.04)
+* RHEL (7.8, 7.9, 8.4, 8.6)
+* Ubuntu (18.04, 20.04, 22.04)
 
 Ensure that the kernel you are using is the latest available.
 
@@ -16,22 +16,22 @@ _**General Notes:**_
 
 ### 1. Build using script
 
-If you want to build ScyllaDB manually, go to STEP 9.
+If you want to build ScyllaDB manually, go to STEP 2.
 
 Use the following commands to build ScyllaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ScyllaDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.4.1/build_scylladb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/5.0.0/build_scylladb.sh
 
-bash build_scylladb.sh [-t] [-y] -z <target>
+bash build_scylladb.sh [-t] [-y] [-z <target>]
 ```
 
   Provide -t option for executing build with tests.  
   Provide -y to install required packages without confirmation.
-  Provide -z option to select target architecture for build e.g. z13, z14
+  Provide -z option to select target architecture for build e.g. z13, z14. Defaults to *native* architecture.
 
 
-If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 9. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
  
 
 ### 2. Install Dependencies 
@@ -40,6 +40,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 export TARGET=native                      # z13, z14, native
 export PREFIX=/usr/local                  # /<prefix>/
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/5.0.0/patch/
 ```
 
 #### 2.1 Prepare for installation
@@ -77,25 +78,30 @@ export PREFIX=/usr/local                  # /<prefix>/
 * RHEL 8.x
 
    ```
-  sudo yum install -y gcc gcc-c++ libatomic libatomic_ops-devel \
-    java-1.8.0-openjdk-devel \
-    lksctp-tools-devel xfsprogs-devel snappy-devel \
-    libyaml-devel openssl-devel libevent-devel \
-    libtasn1-devel libmpcdec \
-    libidn2-devel numactl-devel c-ares-devel \
-    gnutls-devel gnutls-c++ gnutls-dane \
-    perl-devel \
-    python38 python38-devel python38-pip python38-PyYAML \
-    python38-setuptools python38-requests \
-    make automake git maven ant ninja-build \
-    unzip bzip2 wget curl xz-devel texinfo \
-    libffi-devel libpciaccess-devel libxml2-devel \
-    libtool diffutils libtool-ltdl-devel trousers-devel p11-kit-devel \
-    libunistring-devel libicu-devel readline-devel \
-    lua-devel patch systemd-devel valgrind-devel
+  sudo yum install -y gcc gcc-c++ gcc-toolset-11 gcc-toolset-11-libatomic-devel \
+  libatomic libatomic_ops-devel \
+  java-1.8.0-openjdk-devel \
+  lksctp-tools-devel xfsprogs-devel snappy-devel \
+  libyaml-devel openssl-devel libevent-devel \
+  libtasn1-devel libmpcdec \
+  libidn2-devel numactl-devel c-ares-devel \
+  gnutls-devel gnutls-c++ gnutls-dane \
+  perl-devel \
+  python38 python38-devel python38-pip python38-PyYAML \
+  python38-setuptools python38-requests \
+  make automake git maven ant ninja-build \
+  unzip bzip2 wget curl xz-devel texinfo \
+  libffi-devel libpciaccess-devel libxml2-devel \
+  libtool diffutils libtool-ltdl-devel trousers-devel p11-kit-devel \
+  libunistring-devel libicu-devel readline-devel \
+  lua-devel patch systemd-devel valgrind-devel \
+  cmake clang hwloc hwloc-devel xxhash xxhash-devel  cryptopp \
+  cryptopp-devel lz4 lz4-devel jsoncpp jsoncpp-devel \
+  protobuf rapidjson-devel stow fmt fmt-devel \
+  yaml-cpp yaml-cpp-devel
   ```
 
-* Ubuntu 18.04, 20.04
+* Ubuntu (18.04, 20.04, 22.04)
    ```
   sudo apt-get update >/dev/null
   sudo apt-get install -y software-properties-common
@@ -119,27 +125,29 @@ export PREFIX=/usr/local                  # /<prefix>/
    ```
 
 
-### 3. Build GCC 10 and binutils:
+### 3. Build GCC 12.1.0 and binutils:
 
-ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
-
+#### 3.1. Binutils 2.38
 ```
   cd "$SOURCE_ROOT"
-  URL=http://ftpmirror.gnu.org/binutils/binutils-2.36.tar.gz
-  curl -sSL $URL | tar xzf - || error "binutils 2.36"
-  cd binutils-2.36
+  URL=http://ftpmirror.gnu.org/binutils/binutils-2.38.tar.gz
+  curl -sSL $URL | tar xzf - || error "binutils 2.38"
+  cd binutils-2.38
   mkdir objdir
   cd objdir
 
-  CC=/usr/bin/gcc ../configure --prefix=${PREFIX} --build=s390x-linux-gnu
+  CC=/usr/bin/gcc ../configure --prefix=/usr --build=s390x-linux-gnu
   make -j 8
   sudo make install
+```
 
+#### 3.2. GCC 12.1.0 (Only for RHEL 7.x and Ubuntu(18.04, 20.04))
+```
   cd "$SOURCE_ROOT"
-  URL=https://ftp.gnu.org/gnu/gcc/gcc-10.2.0/gcc-10.2.0.tar.gz
-  curl -sSL $URL | tar xzf - || error "GCC 10.2.0"
+  URL=https://ftp.gnu.org/gnu/gcc/gcc-12.1.0/gcc-12.1.0.tar.gz
+  curl -sSL $URL | tar xzf - || error "GCC 12.1.0"
 
-  cd gcc-10.2.0
+  cd gcc-12.1.0
   ./contrib/download_prerequisites
   mkdir objdir
   cd objdir
@@ -165,13 +173,52 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   LD_RUN_PATH+=:${PREFIX}/lib
   LD_RUN_PATH+=:/usr/lib64
   export LD_RUN_PATH
+```
 
+#### 3.3. Update Compiler information(only for RHEL 7.x)
+
+```
   export CC=${PREFIX}/bin/gcc
   export CXX=${PREFIX}/bin/g++
 ```
-### 4. Setup Python environment
 
-  * Build Python 3.8 (only on RHEL 7.x, Ubuntu(18.04, 20.04)):
+#### 3.4. Update Compiler information(only for RHEL 8.x)
+
+```
+  export CC=clang
+  export CXX=clang++
+```
+
+#### 3.5. Setup binutils(only for Ubuntu)
+
+```
+  sudo rm /usr/bin/s390x-linux-gnu-ld /usr/bin/s390x-linux-gnu-ld.bfd
+  sudo ln -s /usr/bin/ld /usr/bin/s390x-linux-gnu-ld
+  sudo ln -s /usr/bin/ld.bfd /usr/bin/s390x-linux-gnu-ld.bfd
+```
+#### 3.6. Setup gcc for Clang compiler(only for Ubuntu(18.04,20.04))
+
+```
+  sudo ln -s ${PREFIX}/lib/gcc/s390x-linux-gnu/12.1.0 /usr/lib/gcc/s390x-linux-gnu/12.1.0
+```
+
+### 4. Install Clang (For Ubuntu only)
+
+```
+  wget https://apt.llvm.org/llvm.sh
+  sed -i 's,add-apt-repository "${REPO_NAME}",add-apt-repository "${REPO_NAME}" -y,g' llvm.sh
+  chmod +x llvm.sh
+  sudo ./llvm.sh 14
+  rm ./llvm.sh
+  export CC=clang-14
+  export CXX=clang++-14
+```
+
+### 5. Build and install dependencies for required distributions
+
+#### 5.1. On RHEL 7.x and Ubuntu distributions
+
+  * Python 3.8
 
 ```
   cd "$SOURCE_ROOT"
@@ -183,15 +230,13 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   sudo make install
 ```
  
-  * Install the required modules for Python 3.8:
+  * Install the required modules for Python 3.8
 ```
   pip3 install --user --upgrade pip
   pip3 install --user pyparsing colorama pyyaml cassandra-driver boto3 requests pytest
 ```
 
-### 5. Build and install common dependencies for all distributions
-
-  * Cmake:
+  * Cmake
 ```
   cd "$SOURCE_ROOT"
   URL=https://github.com/Kitware/CMake/releases/download/v3.17.4/cmake-3.17.4.tar.gz
@@ -202,7 +247,7 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   sudo make install
 ```
 
-  * xxHash:
+  * xxHash
 ```
   cd "$SOURCE_ROOT"
   URL=https://github.com/Cyan4973/xxHash/archive/v0.8.0.tar.gz
@@ -211,18 +256,6 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   sudo make install
 ```
 
-  * zstd:
-```
-  cd "$SOURCE_ROOT"
-  URL=https://github.com/facebook/zstd/releases/download/v1.4.5/zstd-1.4.5.tar.gz
-  curl -sSL $URL | tar xzf - || error "zstd 1.4.5"
-  cd zstd-1.4.5
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.4.1/patch/
-  curl -sSL ${URL}/zstd.diff | patch -p1 || error "zstd.diff"
-  cd lib
-  make
-  sudo make install
-```
   * cryptopp
 ```
   cd "$SOURCE_ROOT"
@@ -245,7 +278,44 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   sudo make install
 ```
 
-### 6. Build and install additional dependencies(only on RHEL 8.x and Ubuntu(18.04, 20.04)):
+  * fmt
+```
+  cd "$SOURCE_ROOT"
+  git clone https://github.com/fmtlib/fmt.git
+  cd fmt
+  git checkout 6.2.1
+  mkdir build
+  cd build
+  cmake -DFMT_TEST=OFF -DCMAKE_CXX_STANDARD=17 ..
+  make
+  sudo make install
+```
+
+  * yaml-cpp 
+```
+  cd "$SOURCE_ROOT"
+  URL=https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.3.tar.gz
+  curl -sSL $URL | tar xzf -
+  cd yaml-cpp-yaml-cpp-0.6.3
+  mkdir build
+  cd build
+  cmake ..
+  make
+  sudo make install
+```
+
+  * valgrind (**RHEL 7.x and Ubuntu (18.04,20.04) only**)
+```
+  cd "$SOURCE_ROOT"
+  URL=https://sourceware.org/pub/valgrind/valgrind-3.19.0.tar.bz2
+  curl -sSL $URL | tar -xj || error "Valgrind 3.19.0"
+  cd valgrind-3.19.0
+  ./configure CC=gcc CXX=g++
+  make
+  sudo make install
+```
+
+#### 5.2. On Ubuntu distributions
 
   * lz4 
 ```
@@ -255,7 +325,8 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   cd lz4-1.9.3
   sudo make install
 ```
-### 7. Build and install additional dependencies(only on RHEL 7.x and 8.x):
+
+#### 5.3. On RHEL distributions
 
   * Ragel
 ```
@@ -268,51 +339,7 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   sudo make install
 ```
 
-  * jsoncpp
-```
-  cd "$SOURCE_ROOT"
-  URL=https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz
-  curl -sSL $URL | tar xzf -
-  cd jsoncpp-1.7.7
-  mkdir -p build/release
-  cd build/release
-  /usr/local/bin/cmake ../..
-  make -j 8
-  sudo make install
-```
-  
-  * Protocolbuffers
-```
-  cd "$SOURCE_ROOT"
-  git clone https://github.com/protocolbuffers/protobuf.git
-  cd protobuf
-  git checkout v3.11.2
-  ./autogen.sh
-  ./configure
-  make
-  sudo make install
-```
-
-  * RapidJSon
-```
-  cd "$SOURCE_ROOT"
-  git clone https://github.com/Tencent/rapidjson.git
-  cd rapidjson
-  git checkout v1.1.0
-  sudo cp -r ./include/rapidjson ${PREFIX}/include
-```
-
-  * stow
-```
-  cd "$SOURCE_ROOT"
-  URL=http://ftpmirror.gnu.org/gnu/stow/stow-2.3.1.tar.gz
-  curl -sSL $URL | tar xzf - || error "Stow 2.3.1"
-  cd stow-2.3.1
-  ./configure
-  sudo make install
-```
-
-### 8. Build and install additional dependencies(only on RHEL 7.x):
+#### 5.4. On RHEL 7.x
 
   * Ninja
 ```
@@ -425,8 +452,93 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   sudo make install
 ```
 
-### 9. Build and install further dependencies common to all distributions
+* jsoncpp
+```
+  cd "$SOURCE_ROOT"
+  URL=https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz
+  curl -sSL $URL | tar xzf -
+  cd jsoncpp-1.7.7
+  mkdir -p build/release
+  cd build/release
+  cmake ../..
+  make -j 8
+  sudo make install
+```
+  
+  * Protocolbuffers
+```
+  cd "$SOURCE_ROOT"
+  git clone https://github.com/protocolbuffers/protobuf.git
+  cd protobuf
+  git checkout v3.11.2
+  ./autogen.sh
+  ./configure
+  make
+  sudo make install
+```
 
+  * RapidJSon
+```
+  cd "$SOURCE_ROOT"
+  git clone https://github.com/Tencent/rapidjson.git
+  cd rapidjson
+  git checkout v1.1.0
+  sudo cp -r ./include/rapidjson ${PREFIX}/include
+```
+
+  * stow
+```
+  cd "$SOURCE_ROOT"
+  URL=http://ftpmirror.gnu.org/gnu/stow/stow-2.3.1.tar.gz
+  curl -sSL $URL | tar xzf - || error "Stow 2.3.1"
+  cd stow-2.3.1
+  ./configure
+  sudo make install
+```
+
+  * Clang
+```
+  cd "$SOURCE_ROOT"
+  URL=https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-14.0.6.tar.gz
+  curl -sSL $URL | tar xzf - || error "Clang 14.0.6"
+  cd llvm-project-llvmorg-14.0.6
+  mkdir build
+  cd build
+  cmake -DLLVM_ENABLE_PROJECTS=clang -DCMAKE_C_COMPILER="${PREFIX}/bin/gcc" -DCMAKE_CXX_COMPILER="${PREFIX}/bin/g++" \
+  -DCMAKE_BUILD_TYPE="Release" -G "Unix Makefiles" ../llvm
+  make clang -j8
+  
+  clangbuild=${SOURCE_ROOT}/llvm-project-llvmorg-14.0.6/build
+  export PATH=$clangbuild/bin:$PATH
+  export LD_LIBRARY_PATH=$clangbuild/lib:$LD_LIBRARY_PATH
+  export CC=clang
+  export CXX=clang++
+  sudo ln -s ${PREFIX}/lib/gcc/s390x-linux-gnu/12.1.0 /usr/lib/gcc/s390x-redhat-linux/12.1.0
+  sudo ln -s ${PREFIX}/include/c++/12.1.0/s390x-linux-gnu /usr/include
+```
+
+#### 5.5. On RHEL 8.x
+
+  * Python 3.8 modules
+```
+  pip3 install --user --upgrade pip
+  pip3 install --user pyparsing colorama pyyaml cassandra-driver boto3 requests pytest
+```
+
+#### 5.6. Dependencies common to all distributions
+
+  * Zstd
+```
+  cd "$SOURCE_ROOT"
+  URL=https://github.com/facebook/zstd/releases/download/v1.4.5/zstd-1.4.5.tar.gz
+  curl -sSL $URL | tar xzf - || error "zstd 1.4.5"
+  cd zstd-1.4.5
+  curl -sSL ${PATCH_URL}/zstd.diff | patch -p1 || error "zstd.diff"
+  cd lib
+  make
+  sudo make install
+```
+  
   * Antlr
 ```
   cd "$SOURCE_ROOT"
@@ -434,8 +546,7 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   URL=https://github.com/antlr/antlr3/archive/3.5.2.tar.gz
   curl -sSL $URL | tar xzf -
   cd antlr3-3.5.2
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.4.1/patch/
-  curl -sSL ${URL}/antlr3.diff | patch -p1 || error "antlr3.diff"
+  curl -sSL ${PATCH_URL}/antlr3.diff | patch -p1 || error "antlr3.diff"
 
   sudo cp runtime/Cpp/include/antlr3* ${PREFIX}/include/
 
@@ -480,35 +591,10 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   sudo make install
 ```
 
-  * fmt
-```
-  cd "$SOURCE_ROOT"
-  git clone https://github.com/fmtlib/fmt.git
-  cd fmt
-  git checkout 6.2.1
-  mkdir build
-  cd build
-  /usr/local/bin/cmake -DFMT_TEST=OFF -DCMAKE_CXX_STANDARD=17 ..
-  make
-  sudo make install
-```
 
-  * yaml-cpp
-```
-  cd "$SOURCE_ROOT"
-  URL=https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.3.tar.gz
-  curl -sSL $URL | tar xzf -
-  cd yaml-cpp-yaml-cpp-0.6.3
-  mkdir build
-  cd build
-  /usr/local/bin/cmake ..
-  make
-  sudo make install
-```
+### 6. Build ScyllaDB
 
-### 10. Build ScyllaDB
-
-#### 10.1 Adjust locale settings (only on Ubuntu(18.04, 20.04)):
+#### 6.1 Adjust locale settings (only on Ubuntu(18.04, 20.04, 22.04)):
 
 ```
   sudo locale-gen en_US.UTF-8
@@ -516,24 +602,27 @@ ScyllaDB v4.4.1 requires GCC 10.1.1 or higher.
   unset LANGUAGE
 ```
 
-#### 10.2 Checkout and Patch
+#### 6.2 Checkout and Patch
 
-The following commands will clone the repository for v4.4.1, initialize its submodules and apply the patches.
+The following commands will clone the repository for v5.0.0, initialize its submodules and apply the patches.
 
 ```
   cd "$SOURCE_ROOT"
   git clone https://github.com/scylladb/scylla.git
   cd scylla
-  git checkout scylla-4.4.1
-  git submodule update --init --force --recursive
+  git checkout scylla-5.0.0
+  git submodule update --init --force --recursive                                                   
 
-  URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/4.4.1/patch/                                                     
+  curl -sSL ${PATCH_URL}/seastar.diff | patch -d seastar -p1 || echo "Error"
+  curl -sSL ${PATCH_URL}/scylla.diff | patch -p1 || echo "Error"
+```
+##### 6.2.1 Apply RHEL7 specific Patch for RHEL 7 distribution
 
-  curl -sSL ${URL}/seastar.diff | patch -d seastar -p1 || echo "Error"
-  curl -sSL ${URL}/scylla.diff | patch -p1 || echo "Error"
+```
+  curl -sSL ${PATCH_URL}/rhel7.diff | patch -d seastar -p1 || echo "Error"
 ```
 
-#### 10.3 Configure and compile ScyllaDB
+#### 6.3 Configure and compile ScyllaDB
 
 The following commands will build a release binary that is optimized for, and will only run, on the specified TARGET:
 
@@ -545,21 +634,20 @@ The following commands will build a release binary that is optimized for, and wi
   sudo sed -i 's/boost\/function_output_iterator\.hpp/boost\/iterator\/function_output_iterator\.hpp/g' \
     $PREFIX/include/boost/signals2/detail/null_output_iterator.hpp
 
-  cflags="-I${PREFIX}/include -I${PREFIX}/include/boost -L${PREFIX}/lib -L${PREFIX}/lib64 -fcoroutines "
+  cflags="-I${PREFIX}/include -I${PREFIX}/include/boost"
 
   ./configure.py --mode="release" --target="${TARGET}" --debuginfo=1 \
-    --static-thrift --cflags="${cflags}" --ldflags="-Wl,--build-id=sha1 " \
-    --compiler="${CXX}" --c-compiler="${CC}"
+    --cflags="${cflags}" --compiler="${CXX}" --c-compiler="${CC}"
 
   ninja build -j 8
 ```
-Increase the request capacity in /proc/sys/fs/aio-max-nr for setting up Async I/O (only on Ubuntu 20.04):
+Increase the request capacity in /proc/sys/fs/aio-max-nr for setting up Async I/O (only on Ubuntu 20.04 and Ubuntu 22.04):
 ```
 echo "fs.aio-max-nr = 1048576" |& sudo tee /etc/sysctl.conf
 sudo sysctl -p
 ```
 
-### 11. Test ScyllaDB
+### 7. Test ScyllaDB
 
 Once ScyllaDB has been built you can run the tests. By default the tests will not contain debug information. To enable debug information add `--tests-debuginfo 1` to the `configure.py` parameters above. This will make the build significantly larger (10s of gigabytes).
 
@@ -568,11 +656,11 @@ Once ScyllaDB has been built you can run the tests. By default the tests will no
   ./test.py --mode release
 ```
 
-### 12. Performance Tuning
+### 8. Performance Tuning
 
 The performance tuning scripts that ship with ScyllaDB don't fully support LinuxONE at this stage. To maximize performance receive packet steering (RPS) should be enabled on network adapters.
 
-### 13. Run ScyllaDB
+### 9. Run ScyllaDB
 
 The `scylla` binary can be found at `/<source_root>/scylla/build/release/scylla`.
 
