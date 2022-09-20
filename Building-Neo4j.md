@@ -7,11 +7,11 @@ _**General Notes:**_
 
 Neo4j binaries are available and can be downloaded from [here](https://neo4j.com/download/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Neo4j(v4.4.8) was verified at the time of creation of these instructions_
+_**Note:** Neo4j(v4.4.10) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install Java
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* RHEL (7.9, 8.4, 8.6, 9.0)
 
    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
       * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
@@ -32,7 +32,7 @@ _**Note:** Neo4j(v4.4.8) was verified at the time of creation of these instructi
         sudo apt-get install -y openjdk-11-jdk
    ```  
 	  
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (15 SP3, 15 SP4)
 
    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
       * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
