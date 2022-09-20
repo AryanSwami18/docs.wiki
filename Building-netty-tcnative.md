@@ -2,7 +2,7 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES 15 SP3 has `1.1.33`
+*    SLES (15 SP3, 15 SP4) has `2.0.36`
 
 The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.52 on Linux on IBM Z for following distributions:
 
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
-* SLES 15 SP3
+* SLES (15 SP3, 15 SP4)
     ```shell
     sudo zypper install -y awk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip
     ```
@@ -76,7 +76,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  * SLES (12 SP5, 15 SP3)
+  * SLES (12 SP5, 15 SP3, 15 SP4)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
