@@ -1,24 +1,24 @@
 # Building TensorFlow Transform
 
-The instructions provided below specify the steps to build TensorFlow Transform version 1.0.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [TensorFlow Transform](https://www.tensorflow.org/tfx/guide/tft) version 1.10.1 on Linux on IBM Z for the following distributions:
 
-- Ubuntu (18.04, 20.04)
+- Ubuntu (18.04, 20.04, 22.04)
 
 ### _**General Notes:**_
 
 - _When following the steps below please use a standard permission user unless otherwise specified._
 - _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and Install TensorFlow Transform v1.0.0
+## Step 1: Build and Install TensorFlow Transform v1.10.1
 
 #### 1.1) Build using script
 
 If you want to build TensorFlow Transform using manual steps, go to STEP 1.2.
 
-Use the following commands to build TensorFlow Transform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/TensorflowTransform/1.0.0/build_tensorflow_transform.sh). Please make sure you have wget installed.
+Use the following commands to build TensorFlow Transform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/TensorflowTransform/1.10.1/build_tensorflow_transform.sh). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.0.0/build_tensorflow_transform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.10.1/build_tensorflow_transform.sh
 
 # Build TensorFlow Transform
 bash build_tensorflow_transform.sh    [Provide -t option for executing build with tests]
@@ -26,13 +26,7 @@ bash build_tensorflow_transform.sh    [Provide -t option for executing build wit
 
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
-#### 1.2) Build and Install TensorFlow 2.5.0
-
-- Instructions for building TensorFlow 2.5.0 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-TensorFlow).
-
-  _**Note:** numpy 1.19.5 version is needed to build Tensorflow v2.5.0, if you are following the Build Instructions please run `sudo pip3 install numpy==1.19.5` in step 1.2 Install the dependencies._
-
-#### 1.3) Install the dependencies
+#### 1.2) Install the dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -40,157 +34,189 @@ export SOURCE_ROOT=/<source_root>/
 
 - Ubuntu (18.04, 20.04)
 
-```shell
-sudo apt-get update
-sudo apt-get install -y libboost-dev libboost-filesystem-dev libboost-system-dev libboost-regex-dev automake autoconf libtool curl
-```
+  ```shell
+  sudo apt-get update
+  sudo apt-get install -y build-essential cargo curl
+  ```
 
-#### 1.4) Build and Install Apache Arrow 2.0.0
+- Ubuntu 22.04
 
-- Build CMake 3.20.4
+  ```shell
+  sudo apt-get update
+  sudo apt-get install -y build-essential cargo curl cmake
+  ```
 
-```bash
-cd $SOURCE_ROOT
-wget https://github.com/Kitware/CMake/releases/download/v3.20.4/cmake-3.20.4.tar.gz
-tar -xzf cmake-3.20.4.tar.gz
-cd cmake-3.20.4
-./bootstrap --prefix=/usr
-make
-sudo make install
-```
+#### 1.3) Build and Install TensorFlow 2.9.1
+
+- For Ubuntu 20.04, instructions for building TensorFlow 2.9.1 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-TensorFlow).
+- For Ubuntu 18.04, use the following commands to build TensorFlow 2.9.1:
+   ```bash
+   cd $SOURCE_ROOT
+   wget -O build_tensorflow.sh https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.9.1/build_tensorflow.sh
+   # Change python version to 3.9.7
+   sed -i "s#3.10.4#3.9.7#" build_tensorflow.sh
+   bash build_tensorflow.sh -y
+   ```
+- For Ubuntu 22.04, use the following commands to build TensorFlow 2.9.1:
+   ```bash
+   cd $SOURCE_ROOT
+   wget -O build_tensorflow.sh https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.9.1/build_tensorflow.sh
+   # Build python v3.9.7 from source
+   sed -i "271 i sudo apt-get install -y libblas-dev\n\twget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.7/build_python3.sh\n\tsed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_python3.sh\n\tsed -i 's/ubuntu-21.04/ubuntu-22.04/g'  build_python3.sh\n\tbash build_python3.sh -y\n\tsudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 40\n\tsudo ldconfig" build_tensorflow.sh
+   bash build_tensorflow.sh -y
+   ```
+
+#### 1.4) Build and Install Apache Arrow 6.0.0
+
+- Install CMake on Ubuntu 22.04
+  ```bash
+  sudo apt-get install -y cmake
+  ```
+
+- Build CMake 3.21.2 (only on Ubuntu (18.04, 20.04))
+
+  ```bash
+  cd $SOURCE_ROOT
+  wget https://github.com/Kitware/CMake/releases/download/v3.21.2/cmake-3.21.2.tar.gz
+  tar -xzf cmake-3.21.2.tar.gz
+  cd cmake-3.21.2
+  ./bootstrap --prefix=/usr
+  make
+  sudo make install
+  ```
 
 - Download source code
 
-```bash
- cd $SOURCE_ROOT
- git clone https://github.com/apache/arrow.git
- cd arrow
- git checkout apache-arrow-2.0.0
-```
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/apache/arrow.git
+  cd arrow
+  git checkout apache-arrow-6.0.0
+  ```
 
 - Build and install Arrow C++ library
 
-```bash
- cd $SOURCE_ROOT/arrow/cpp
- mkdir release
- cd release
- export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
- cmake -DCMAKE_INSTALL_PREFIX=/usr/local \
-    -DCMAKE_INSTALL_LIBDIR=lib \
-    -DARROW_PARQUET=ON \
-    -DARROW_PYTHON=ON \
-    -DCMAKE_BUILD_TYPE=Release \
-    ..
- make -j4
- sudo make install
-```
-
-- Install/Update python packages version
-
-```bash
- sudo apt remove --purge cython3 -y
- sudo pip3 install 'Cython>=0.29'
-```
-
+  ```bash
+  cd $SOURCE_ROOT/arrow/cpp
+  mkdir release
+  cd release
+  cmake -DCMAKE_INSTALL_PREFIX=/usr/local \
+     -DARROW_PARQUET=ON \
+     -DARROW_PYTHON=ON \
+     -DCMAKE_BUILD_TYPE=Release \
+     ..
+  make -j4
+  sudo make install
+  export LD_LIBRARY_PATH=/usr/local/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+  ```
 - Build and install pyarrow library
 
-```bash
- cd $SOURCE_ROOT/arrow/python
- export ARROW_BUILD_TYPE='release' && export PYARROW_WITH_PARQUET=1
- SETUPTOOLS_SCM_PRETEND_VERSION=2.0.0 python setup.py build_ext --build-type=$ARROW_BUILD_TYPE --bundle-arrow-cpp bdist_wheel
- sudo pip3 install dist/*.whl
-```
-
-#### 1.5) Build and Install Protobuf 3.14.0
+  ```bash
+  cd $SOURCE_ROOT
+  sudo pip3 install pyarrow==6.0.0
+  ```
+  
+#### 1.5) Build and Install Protobuf 3.19.4
 
 - Build and install Protobuf
 
-```bash
- sudo pip3 install pip --upgrade
- sudo pip3 uninstall protobuf -y
- cd $SOURCE_ROOT
- git clone https://github.com/protocolbuffers/protobuf.git
- cd protobuf/
- git submodule update --init --recursive
- git checkout v3.14.0
- ./autogen.sh
- CXXFLAGS="-fPIC -g -O2" ./configure --prefix=/usr
- make; sudo make install
- sudo ldconfig
- cd python/
- sudo python3 setup.py bdist_wheel --cpp_implementation --compile_static_extension
- sudo pip3 install dist/*.whl
-```
+  ```bash
+  sudo pip3 uninstall protobuf -y
+  cd $SOURCE_ROOT
+  git clone https://github.com/protocolbuffers/protobuf.git
+  cd protobuf/
+  git submodule update --init --recursive
+  git checkout v3.19.4
+  ./autogen.sh
+  CXXFLAGS="-fPIC -g -O2" ./configure --prefix=/usr
+  make; sudo make install
+  sudo ldconfig
+  cd python/
+  sudo python3 setup.py bdist_wheel --cpp_implementation --compile_static_extension
+  sudo pip3 install dist/*.whl
+  ```
 
-#### 1.6) Build and Install Apache Beam 2.29.0
+#### 1.6) Build and Install Apache Beam 2.40.0
 
 - Build and install Apache Beam
 
-```bash
- cd $SOURCE_ROOT
- git clone https://github.com/apache/beam.git
- cd beam
- git checkout v2.29.0
- cd sdks/python/
- sudo pip3 install -r build-requirements.txt
- sudo pip3 install -e .
-```
+  ```bash
+  cd $SOURCE_ROOT
+  sudo pip3 install maturin                           # Only on Ubuntu 22.04
+  sudo GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True pip3 install testresources protobuf==3.19.4 'apache-beam[gcp]'==2.40.0
+  ```
 
-#### 1.7) Build and Install tfx-bsl 1.0.0
+#### 1.7) Build and Install tfx-bsl 1.10.1
 
 - Download source code
 
-```bash
- cd $SOURCE_ROOT
- git clone https://github.com/tensorflow/tfx-bsl.git
- cd tfx-bsl
- git checkout v1.0.0
-```
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/tensorflow/tfx-bsl.git
+  cd tfx-bsl
+  git checkout v1.10.1
+  ```
 
-- Build and install
+- Build and install Bazel 4.2.2
 
-```bash
- export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
- export PATH=$JAVA_HOME/bin:$PATH:$SOURCE_ROOT/bazel-s390x/output
- python3 setup.py bdist_wheel
- sudo pip3 install dist/*.whl
-```
-#### 1.8) Install google-api-core v2.8.1
+  ```bash
+  cd $SOURCE_ROOT
+  mkdir bazel-4.2.2
+  cd bazel-4.2.2
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/4.2.2/build_bazel.sh
+  sed -i "s/\"ubuntu-20.04\"/\"ubuntu-20.04\" | \"ubuntu-22.04\"/g" build_bazel.sh  # Only on Ubuntu 22.04
+  sed -i '80 a \\tcurl -sSL https://github.com/netty/netty-tcnative/commit/05718d27977c6a8865a00c3b0a994331c7963128.patch | git apply || error "Patch netty tcnative openssl 3"' build_bazel.sh  # Only on Ubuntu 22.04
+  bash build_bazel.sh -y
+  ```
 
-```bash
- sudo pip3 install google-api-core==2.8.1
-```
+- Build and install tfx-bsl
 
-#### 1.9) Install TensorFlow Transform from binary
+  ```bash
+  export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
+  export PATH=$JAVA_HOME/bin:$SOURCE_ROOT/bazel-4.2.2/bazel/output:$PATH
 
-```shell
-  sudo pip3 install tensorflow-transform==1.0.0
-```
+  cd $SOURCE_ROOT
+  curl -o tfx-bsl.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow-Transform/1.10.1/patch/tfx-bsl.diff
+  cd tfx-bsl
+  patch -p1 < ../tfx-bsl.diff
 
-#### 1.10) Install TensorFlow Transform from source (optional)
+  sudo touch /usr/local/include/immintrin.h
+ 
+  python3 setup.py bdist_wheel
+  sudo pip3 install dist/*.whl
+  ```
+
+#### 1.8) Install TensorFlow Transform from binary
+
+  ```shell
+  cd $SOURCE_ROOT
+  sudo pip3 install tensorflow-transform==1.10.1
+  ```
+
+#### 1.9) Install TensorFlow Transform from source (optional)
 
 It is also possible to build and install TensorFlow Transform manually. This step is required if you intend to run the test cases as in Step 3.
 
 - Download source code
 
-```bash
- cd $SOURCE_ROOT
- git clone https://github.com/tensorflow/transform.git
- cd transform
- git checkout v1.0.0
-```
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/tensorflow/transform.git
+  cd transform
+  git checkout v1.10.1
+  ```
 
-- Apply the following patch
+- Apply the following patch to fix the enviroment setup issue mentioned [here](https://github.com/tensorflow/transform/issues/193).
 
-```bash
-sed -i '217d' tensorflow_transform/coders/example_proto_coder_test.py
-```
+  ```bash
+  sed -i '352,355d' tensorflow_transform/coders/example_proto_coder_test.py
+  ```
 
 - Build and install
 
-```shell
- sudo python3 setup.py install
-```
+  ```shell
+  sudo python3 setup.py install
+  ```
 
 _**Note:** If any other particular version of a python package is required during installation, please run `sudo pip3 install '<package-name>==<version>'` to install it:_
 
@@ -198,47 +224,32 @@ _**Note:** If any other particular version of a python package is required durin
 
 - Run TensorFlow Transform from command Line
 
-  ```bash
+   ```bash
    $ cd $SOURCE_ROOT
-   $ /usr/bin/python3
+   $ python3
     >>> import tensorflow as tf
     >>> import tensorflow_transform as tft
     >>> tft.version.__version__
-    '1.0.0'
+    '1.10.1'
     >>>
-  ```
+    ```
+- Follow instructions in this [tutorial](https://www.tensorflow.org/tfx/tutorials/transform/simple) to use TensorFlow Transform to preprocess data.
 
 ## Step 3: Execute Test Suite (Optional)
 
-- Run complete testsuite
+- Run the complete testsuite
 
-  ```bash
-  python3 -m unittest discover -v -p '*_test.py'
-  ```
+   ```bash
+   cd $SOURCE_ROOT/transform
+   python3 -m unittest discover -v -p '*_test.py'
+   ```
 
-- Following four test cases fail on s390x due to tolerance [issue](https://github.com/tensorflow/transform/issues/213):
-
-1.  testTukeyHHAnalyzersWithDenseInputstukey_float32in_reduce(tensorflow_transform.beam.tukey_hh_params_integration_test.TukeyHHParamsIntegrationTest)
-2.  testTukeyHHAnalyzersWithDenseInputstukey_float32in_reduce(tensorflow_transform.beam.tukey_hh_params_integration_v2_test.TukeyHHParamsIntegrationV2Test)
-3.  testTukeyHHAnalyzersWithSparseInputs_float32in_reduce(tensorflow_transform.beam.tukey_hh_params_integration_test.TukeyHHParamsIntegrationTest)
-4.  testTukeyHHAnalyzersWithSparseInputs_float32in_reduce(tensorflow_transform.beam.tukey_hh_params_integration_v2_test.TukeyHHParamsIntegrationV2Test)
-
-- Tolerance can be adjusted by applying the following patch:
-
-```diff --git a/tensorflow_transform/test_case.py b/tensorflow_transform/test_case.py
-index 936481a..a2afddb 100644
---- a/tensorflow_transform/test_case.py
-+++ b/tensorflow_transform/test_case.py
-@@ -291,7 +291,7 @@ class TransformTestCase(parameterized.TestCase, tf.test.TestCase):
-         isinstance(a_value, np.ndarray) and a_value.dtype == np.object):
-       self.assertAllEqual(a_value, b_value)
-     else:
--      self.assertAllClose(a_value, b_value)
-+      self.assertAllClose(a_value, b_value, rtol=7.8e-06, atol=7.8e-06)
-
-   def AssertVocabularyContents(self, vocab_file_path, file_contents):
-     if vocab_file_path.endswith('.tfrecord.gz'):
-```
+- Run a single test case (for example `BeamImplTest.testHandleBatchError`)
+   ```bash
+   cd $SOURCE_ROOT/transform
+   python3 -m unittest -v tensorflow_transform/beam/impl_test.py -k BeamImplTest.testHandleBatchError
+   ```
+_**Note:** Test case `BeamImplTest.testNumericAnalyzersWithCompositeInputssparse_elementwise_tf.float64` fails intermittently on both s390x and Intel but will pass after an individual rerun._
 
 ## References:
 
