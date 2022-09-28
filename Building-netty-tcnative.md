@@ -6,8 +6,8 @@ Below versions of netty-tcnative are available in respective distributions at th
 
 The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.52 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.4, 8.6)
-*    SLES (12 SP5, 15 SP3)
+*    RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+*    SLES (12 SP5, 15 SP3, 15 SP4)
 *    Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang
     ```
 
-* RHEL (8.4, 8.6)
+* RHEL (8.4, 8.6, 9.0)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang
     ```
@@ -72,7 +72,7 @@ export SOURCE_ROOT=/<source_root>/
 	* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.4, 8.6)
+  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
@@ -169,7 +169,7 @@ scl enable devtoolset-7 bash
  sed -i '55,55 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
 ```
  
- * Add GCC patch (Only for Ubuntu 22.04)
+ * Add GCC patch (Only for Ubuntu 22.04 and RHEL 9.0)
  ```shell
  curl -o gcc_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/patch/gcc_patch.diff 
  cp gcc_patch.diff /tmp/gcc_patch.diff
