@@ -8,7 +8,7 @@ Below versions of R are available in respective distributions at the time of cre
 * SLES 12 SP5 has `3.2.5`
 * SLES 15 SP3 has `3.5.0`
 * SLES 15 SP4 has `4.1.2`
-* RHEL (8.4, 8.6, 9.0) have `4.1.3`
+* RHEL (8.4, 8.6, 9.0) have `4.2.1`
 
 The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.2.1 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
