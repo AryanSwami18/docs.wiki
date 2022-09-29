@@ -176,7 +176,7 @@ export SOURCE_ROOT=/<source_root>/
   export PATH=$JAVA_HOME/bin:$SOURCE_ROOT/bazel-4.2.2/bazel/output:$PATH
 
   cd $SOURCE_ROOT
-  curl -o tfx-bsl.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow-Transform/1.10.1/patch/tfx-bsl.diff
+  curl -o tfx-bsl.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.10.1/patch/tfx-bsl.diff
   cd tfx-bsl
   patch -p1 < ../tfx-bsl.diff
 
