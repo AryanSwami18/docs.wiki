@@ -6,7 +6,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu 22.04 has `1.8.7`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.12.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.13.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 * SLES (12 SP5, 15 SP3, 15 SP4)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.12.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.13.2/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -40,7 +40,16 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* RHEL (7.8, 7.9)
+
+  ```bash
+  sudo yum install -y curl gcc rh-git227-git.s390x make wget diffutils procps-ng unzip
+  
+  #Enable git 2.27
+  source /opt/rh/rh-git227/enable
+  ```
+
+* RHEL (8.4, 8.6, 9.0)
 
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng unzip
@@ -49,7 +58,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * SLES (12 SP5, 15 SP3, 15 SP4)
 
   ```bash
-  sudo zypper install -y curl gcc git-core make wget awk unzip
+  sudo zypper install -y which curl gcc git-core make wget awk unzip
   ```
 
 * Ubuntu (18.04, 20.04, 22.04)
@@ -63,7 +72,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 ```bash
 cd $SOURCE_ROOT
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
-bash build_go.sh -v 1.17.7
+bash build_go.sh -v 1.18.2
 ```
 
 ### 1.3) Get the source code and build Consul
@@ -76,7 +85,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.12.2
+git checkout v1.13.2
 make tools
 make dev
 
@@ -92,8 +101,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.12.2
-Revision 944e8ce+CHANGES
+Consul v1.13.2
+Revision 0e046bbb3+CHANGES
+Build Date 2022-09-20T20:30:07Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -108,15 +118,19 @@ make test
 The `make test` command will run the tests.
 
 _**Note:**_
-  _1. Following test is failing on s390x and x86 under the module `github.com/hashicorp/consul/agent/consul`:_<br/>
+  _1. Following test is failing on s390x and x86 :_<br/>
+  * _`github.com/hashicorp/consul/agent/checks`_
+  * _`github.com/hashicorp/consul/agent`_ 
+ 
+  _2. If you encounter a failure in `TestTakeReturn` under `github.com/hashicorp/consul/sdk/freeport`, changing ulimit to a larger number could make the test pass. For example:_
   ```bash
-  TestCheckTCPPassing
+  ulimit -n 2048
   ```
-  _2. If you encounter a failure in `TestDebugCommand` under `github.com/hashicorp/consul/command/debug`, setting umask value to 0022 could make the test pass. For example:_
+  _3. If you encounter a failure in `TestDebugCommand` under `github.com/hashicorp/consul/command/debug`, setting umask value to 0022 could make the test pass. For example:_
   ```bash
   umask 0022
   ```
-  _3. Some tests under `github.com/hashicorp/consul/agent/consul` might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
+  _4. Some tests under `github.com/hashicorp/consul/agent/consul` might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
   ```bash
   go test -v <package_name> -run <failed_test_name>
   ```
