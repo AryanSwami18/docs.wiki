@@ -3,19 +3,19 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) have `1.8.5`
-* RHEL (8.4, 8.5, 8.6) have `1.8.14`
+* RHEL (8.4, 8.6) have `1.8.14`
+* RHEL 9.0 has `1.9.1`
 * SLES 12 SP5 has `1.8.6`
-* SLES 15 SP3 have `1.8.14`
+* SLES (15 SP3, 15 SP4) have `1.8.14`
 * Ubuntu 18.04 has `1.8.13`
 * Ubuntu 20.04 has `1.8.17`
-* Ubuntu 21.10 has `1.9.1`
 * Ubuntu 22.04 has `1.9.1`
 
-The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.9.4 on Linux on IBM Z for
+The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.9.5 on Linux on IBM Z for
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-* SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* SLES (12 SP5, 15 SP3, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -31,17 +31,18 @@ export SOURCE_ROOT=/<source_root>/
 ```
   * RHEL (7.8, 7.9)
     ```sh
-	sudo subscription-manager repos --enable=rhel-7-server-for-system-z-devtools-rpms
-	sudo yum install -y git flex bison make wget unzip tar qt5-qtbase-devel texlive devtoolset-7
-
-	# Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
-	scl enable devtoolset-7 bash
+    sudo subscription-manager repos --enable=rhel-7-server-for-system-z-devtools-rpms
+    sudo yum install -y git flex bison make wget unzip tar qt5-qtbase-devel texlive devtoolset-7
+    
+    # Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
+    scl enable devtoolset-7 bash
     ```
 
-  * RHEL (8.4, 8.5, 8.6)
+  * RHEL (8.4, 8.6, 9.0)
     ```sh
-	sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils
+    sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils
     ```
+    
   * SLES 12 SP5
     ```sh
     sudo zypper install -y git flex bison wget unzip gcc8 gcc8-c++ libxml2-devel texlive-bibtex-bin make libqt5-qtbase-devel texlive
@@ -49,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
 
     Update the symlinks `/usr/bin/g++` and `/usr/bin/c++` so they are pointing to `/usr/bin/g++-8`. Update the symlink `/usr/bin/cc` so it is pointing to `/usr/bin/gcc-8`. 
 
-  * SLES 15 SP3
+  * SLES (15 SP3, 15 SP4)
     ```sh
     sudo zypper install -y git flex bison wget unzip gcc gcc-c++ libxml2-devel texlive-bibtex-bin make libqt5-qttools-devel cmake
     ```
@@ -57,13 +58,13 @@ export SOURCE_ROOT=/<source_root>/
   * Ubuntu (18.04, 20.04)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential texlive libxml2-utils cmake
+    sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential libxml2-utils cmake texlive-full texlive-latex-extra
     ```
     
-  * Ubuntu (22.04, 21.10)
+  * Ubuntu (22.04)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y git flex bison wget unzip python-is-python3 qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential texlive libxml2-utils cmake
+    sudo apt-get install -y git flex bison wget unzip python-is-python3 qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential libxml2-utils cmake texlive-latex-extra texlive-full
     ```
 
 #### 1.2) Build additional dependencies
@@ -84,7 +85,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   git clone https://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_9_4
+  git checkout Release_1_9_5
   ```
 
 #### 1.4) Create a build directory
@@ -102,10 +103,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * Download manual and install
   ```sh
-  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.4.pdf.zip
-  unzip  doxygen_manual-1.9.4.pdf.zip
+  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.5.pdf.zip
+  unzip  doxygen_manual-1.9.5.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.9.4.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.9.5.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
