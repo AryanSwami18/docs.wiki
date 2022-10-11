@@ -2,7 +2,6 @@
 
 Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
 
-*  RHEL (7.8, 7.9) have `2.8.1`
 *  RHEL (8.4, 8.6, 9.0) have `5.4.0`
 *  SLES 12 SP5 has `2.8.1`
 *  SLES 15 SP3 has `2.9.21`
@@ -23,7 +22,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v6.0.2) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v6.4.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
