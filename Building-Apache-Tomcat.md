@@ -1,13 +1,13 @@
 # Building Apache Tomcat
 
-Below versions of Apache Tomcat are available in respective distributions at the time of creation of these build instructions:
+Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `7.0.76`
+*    RHEL (8.4, 8.6, 9.0) have `9.0.65`
 *    SLES (12 SP5, 15 SP3, 15 SP4) has `9.0.36`
 *    Ubuntu 18.04 has `9.0.16`
-*    Ubuntu 20.04 has `9.0.31-1`
-*    Ubuntu 21.10 has `9.0.43-3`
-*    Ubuntu 22.04 has `9.0.58-1`
+*    Ubuntu 20.04 has `9.0.31`
+*    Ubuntu 22.04 has `9.0.58`
 
 #### _General Notes:_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -15,14 +15,14 @@ Below versions of Apache Tomcat are available in respective distributions at the
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v10.0.22) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat(v10.0.26) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 ```
    export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
+*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 
     *   With OpenJDK11:
         ```shell
@@ -53,7 +53,7 @@ _**Note:** Apache Tomcat(v10.0.22) was verified at the time of creation of these
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   Ubuntu (18.04, 20.04, 22.04)
 
     *	With OpenJDK11:
         ```shell
@@ -70,7 +70,7 @@ _**Note:** Apache Tomcat(v10.0.22) was verified at the time of creation of these
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 
-_**Note:** At the time of creation of these build instructions, Apache Tomcat 10.0.20 was verified with `OpenJDK 11 (build 11.0.14+9-LTS) `,  `OpenJDK Runtime Environment Temurin-11.0.14.1+1 (build 11.0.14.1+1)` and `IBM Semeru Runtime Open Edition 11.0.14.1 (build 11.0.14.1+1)`._
+_**Note:** At the time of creation of these build instructions, Apache Tomcat 10.0.26 was verified with `OpenJDK 11 (build 11.0.16+8-LTS) `,  `OpenJDK Runtime Environment Temurin-11.0.16.1+1 (build 11.0.16.1+1)` and `IBM Semeru Runtime Open Edition 11.0.16.1 (build 11.0.16.1+1)`._
 
 #### 2. Set environment variables
 
