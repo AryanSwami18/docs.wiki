@@ -1,10 +1,10 @@
 # Building Strimzi Kafka Bridge
 
-The instructions provided below specify the steps to build or install Strimzi Kafka Bridge 0.21.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build or install Strimzi Kafka Bridge 0.22.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
-* SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* SLES (12 SP5, 15 SP3, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04)
 
 ## _**General Notes:**_
 
@@ -13,7 +13,7 @@ The instructions provided below specify the steps to build or install Strimzi Ka
 
 ## Step 1: Build and install Strimzi Kafka Bridge binary        
 ### Step 1.1: Install Java 11
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
   * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
     * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
@@ -51,8 +51,8 @@ _**Note:** At the time of creation of these build instructions, Strimzi Kafka Br
 ### Step 1.2: Download the  Strimzi-kafka-bridge binary
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/strimzi/strimzi-kafka-bridge/releases/download/0.21.4/kafka-bridge-0.21.4.tar.gz
-  tar xvf kafka-bridge-0.21.4.tar.gz
+  wget https://github.com/strimzi/strimzi-kafka-bridge/releases/download/0.22.2/kafka-bridge-0.22.2.tar.gz
+  tar xvf kafka-bridge-0.22.2.tar.gz
   ```
 ## Step 2: Evaluate the functionality of Strimzi Kafka Bridge binary (Optional)
 ### Step 2.1: Prepare the Kafka environment
@@ -85,7 +85,7 @@ _**Note:** At the time of creation of these build instructions, Strimzi Kafka Br
   ```
 ### Step 2.3: Start Kafka Bridge instance 
   ```bash
-  cd $SOURCE_ROOT/kafka-bridge-0.21.4
+  cd $SOURCE_ROOT/kafka-bridge-0.22.2
   bin/kafka_bridge_run.sh --config-file config/application.properties
   ```
 The Kafka Bridge instance will listen on port `8080` on `localhost`.
@@ -226,7 +226,7 @@ Stop the Kafka Bridge instance with `Ctrl-C`.
 ## Step 3: Evaluate the functionality of Strimzi Kafka Bridge image in a Kubernetes cluster along with Strimzi Kafka Operator images (Optional)
 * Official Strimzi Kafka Bridge s390x docker image could be obtained from https://quay.io/repository/strimzi/kafka-bridge with the below commmand:
   ```script
-  docker pull quay.io/strimzi/kafka-bridge:0.21.4
+  docker pull quay.io/strimzi/kafka-bridge:0.22.2
   ```
 * Please follow the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Strimzi-Kafka-Operator) to build and deploy Strimzi Kafka Operator.
 * Refer to [Documentation](https://strimzi.io/docs/operators/latest/using.html#assembly-kafka-bridge-quickstart-str) for instructions to deploy the Strimzi Kafka Bridge docker image in a Kubernetes cluster using Strimzi Kafka Operator and evaluate its functionality.
