@@ -8,10 +8,10 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   SLES 15 SP3 has `2.0.14`
 *   SLES 15 SP4 has `2.4.8`
 *   Ubuntu 18.04 has `1.8.8`
-*   Ubuntu 20.04 has `2.0.13`
-*   Ubuntu 22.04 has `2.4.14`
+*   Ubuntu 20.04 has `2.0.29`
+*   Ubuntu 22.04 has `2.4.18`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.6.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.6.6 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 *   SLES (12 SP5, 15 SP3, 15 SP4)
 *   Ubuntu (18.04, 20.04, 22.04)
@@ -29,7 +29,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.6.2/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.6.6/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -62,9 +62,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.6/src/haproxy-2.6.2.tar.gz
-tar xzvf haproxy-2.6.2.tar.gz
-cd haproxy-2.6.2
+wget https://www.haproxy.org/download/2.6/src/haproxy-2.6.6.tar.gz
+tar xzvf haproxy-2.6.6.tar.gz
+cd haproxy-2.6.6
 ```
 
 #### 1.4) Build and Install HAProxy
@@ -80,7 +80,7 @@ haproxy -v
 ```
 You will get output similar to this:
 ```
-HAProxy version 2.6.2-16a3646 2022/07/22 - https://haproxy.org/
+HAProxy version 2.6.6-274d1a4 2022/09/22 - https://haproxy.org/
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
