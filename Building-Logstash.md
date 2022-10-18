@@ -1,8 +1,8 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build [Logstash](https://www.elastic.co/products/logstash) 8.3.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Logstash](https://www.elastic.co/products/logstash) 8.4.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 * SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04)
 
@@ -18,10 +18,10 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/8.3.3/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/8.4.2/build_logstash.sh
 
 # Build Logstash
-bash build_logstash.sh [Provide -j (Temurin11|Semeru11|OpenJDK11) option for building with specific java]
+bash build_logstash.sh [Provide -j (Temurin11|Semeru17|OpenJDK11) option for building with specific java]
 ```
 
 If the build completes successfully, go to STEP 8. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
@@ -32,7 +32,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.4, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 
   ```bash
   sudo yum install -y curl ant gcc make tar wget
@@ -51,15 +51,15 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y gzip make tar curl wget
   ```
 
-## 3) Install Java 11
+## 3) Install Java
 * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9). 
-    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+    * Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 		
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.4, 8.6)
+  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
@@ -72,11 +72,11 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ Version `jdk-11.0.15+10` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
+_**Note:**_ Version `jdk-11.0.16.1+1` was used for Eclipse Adoptium Temurin Runtime & `jdk-17.0.4.1+1` was used for IBM Semeru Runtime while verifying these instructions.
 
-## 4) Set the environment variables for Java 11
+## 4) Set the environment variables for Java
 ```bash
-export LS_JAVA_HOME=/<Path to JDK 11>/
+export LS_JAVA_HOME=/<Path to JDK>/
 export PATH=$LS_JAVA_HOME/bin:$PATH
 ```
 
@@ -84,10 +84,10 @@ export PATH=$LS_JAVA_HOME/bin:$PATH
 
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-8.3.3-linux-aarch64.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-8.4.2-linux-aarch64.tar.gz
 
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-oss-8.3.3-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-oss-8.4.2-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 
 sudo groupadd elastic
@@ -100,9 +100,9 @@ logstash -V
 ```
 Should output:
 ```bash
-Using JAVA_HOME defined java: <Path to JDK 11>
+Using JAVA_HOME defined java: <Path to JDK>
 WARNING: Logstash comes bundled with the recommended JDK(BUNDLED_JDK_VERSION), but is overridden by the version defined in LS_JAVA_HOME. Consider clearing LS_JAVA_HOME to use the bundled JDK.
-logstash 8.3.3
+logstash 8.4.2
 ```
 ## References:
 
