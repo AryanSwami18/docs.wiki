@@ -4,7 +4,7 @@
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES (15 SP3, 15 SP4) has `2.0.36`
 
-The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.52 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.54 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 *    SLES (12 SP5, 15 SP3, 15 SP4)
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.52/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.54/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -85,7 +85,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ Version `jdk-11.0.14.1+1` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
+_**Note:**_ Version `jdk-11.0.16.1+1` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
 
 ##### 2.2) Set JAVA_HOME
 
@@ -140,13 +140,13 @@ scl enable devtoolset-7 bash
  tar xzf cmake-3.7.2.tar.gz
  cd cmake-3.7.2
 ```
-```shell
  * For distro SLES 12-SP5
+```shell
     ./bootstrap --prefix=/usr
     gmake && sudo gmake install
 ```
+ * For distro RHEL 7.x
 ```shell
-* For distro RHEL 7.x
     ./configure --prefix=/usr/local
     make && sudo make install
 ```
@@ -156,7 +156,7 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.52.Final
+ git checkout netty-tcnative-parent-2.0.54.Final
 ```
 
 ### Step 4: Build netty-tcnative
