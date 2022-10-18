@@ -7,10 +7,10 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 22.04 has `1.12.0+1.9.2+1.7.5-4`
 
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.13.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.14.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6)
-* SLES (12 SP5, 15 SP3)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   source /opt/rh/rh-php72/enable
   ```
 
-* RHEL (8.4, 8.6)
+* RHEL (8.4, 8.6, 9.0)
 
   ```bash
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig php php-devel php-json php-pear
@@ -57,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php72 php72-devel php72-json php72-openssl pkg-config which gawk
   ```
 
-* SLES 15 SP3
+* SLES (15 SP3, 15 SP4)
 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config gawk
@@ -75,13 +75,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.13.0
+  sudo env PATH=$PATH pecl install mongodb-1.14.1
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.13.0
+  sudo pecl install mongodb-1.14.1
   ```
 
   **Note:**
