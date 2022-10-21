@@ -109,10 +109,10 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
     ```bash
     sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
-    sudo yum install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd mysql-libs git \
+    sudo yum install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd git \
         httpd php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel \
         pcre-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
-        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny mysql-devel php-fpm
+        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny php-fpm
     sudo yum groupinstall -y 'Development Tools'
     ```
 
