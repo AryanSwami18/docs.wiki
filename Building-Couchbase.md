@@ -358,9 +358,13 @@ sudo cp ninja /usr/bin
 ```bash
 cd $SOURCE_ROOT
 git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
-export PATH=$PATH:`pwd`/depot_tools/
+cd $SOURCE_ROOT/depot_tools
+git checkout a0382d39be0d7bf0f0766633185f20dcdd32a459
+export PATH=$PATH:$SOURCE_ROOT/depot_tools/
 export VPYTHON_BYPASS="manually managed python not supported by chrome operations"
+export DEPOT_TOOLS_UPDATE=0
 
+cd $SOURCE_ROOT
 git clone https://gn.googlesource.com/gn
 cd gn
 git checkout 8948350
@@ -373,10 +377,20 @@ export PATH=$SOURCE_ROOT/gn/out:$PATH
 
 cd $SOURCE_ROOT
 sudo ldconfig /usr/local/lib64 /usr/local/lib
-fetch v8
-cd v8/
-git checkout 8.3.110.9
-gclient sync -D
+
+cat > .gclient <<EOF
+solutions = [
+  {
+    "url": "https://chromium.googlesource.com/v8/v8.git@8.3.110.9",
+    "managed": False,
+    "name": "v8",
+    "deps_file": "DEPS",
+  },
+];
+EOF
+gclient sync
+
+cd v8
 wget $PATCH_URL/v8.diff -P $SOURCE_ROOT/patch
 git apply $SOURCE_ROOT/patch/v8.diff
 mkdir out/s390x.release
