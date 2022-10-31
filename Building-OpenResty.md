@@ -1,10 +1,10 @@
 # Building OpenResty
 
-The instructions provided below specify the steps to build OpenResty 1.21.4.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [OpenResty](https://openresty.org/en/)  1.21.4.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-* SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* SLES (12 SP5, 15 SP3, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
   #Enable git 2.27
   source /opt/rh/rh-git227/enable
   ```
-* RHEL (8.4, 8.5, 8.6)
+* RHEL (8.4, 8.6, 9.0)
 
   ```bash
   sudo yum install -y curl tar wget make gcc dos2unix perl patch pcre-devel zlib-devel perl-App-cpanminus git
@@ -56,12 +56,12 @@ export SOURCE_ROOT=/<source_root>/
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
   curl -L https://cpanmin.us | perl - --sudo App::cpanminus
   ```
-* SLES (15 SP3)
+* SLES (15 SP3, 15 SP4)
 
   ```bash
   sudo zypper install -y git curl tar wget make gcc dos2unix perl patch pcre-devel gzip zlib-devel perl-App-cpanminus
   ```
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
   ```bash
   sudo apt-get update
@@ -83,8 +83,8 @@ patch -p1 < ../openresty/patches/openssl-1.1.1f-sess_set_get_cb_yield.patch
 ./config no-threads shared enable-ssl3 enable-ssl3-method -g --prefix=/usr/local -DPURIFY
 make -j$(nproc)
 sudo make PATH=$PATH install_sw
-sudo ln -s /usr/local/lib64/libssl.so.1.1 /usr/lib64/libssl.so.1.1  # Only on RHEL 7.x, sl12.5
-sudo ln -s /usr/local/lib64/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1  # Only on RHEL 7.x, sl12.5
+sudo ln -s /usr/local/lib64/libssl.so.1.1 /usr/lib64/libssl.so.1.1  # Only on RHEL 7.x, 9.x and sl12.5
+sudo ln -s /usr/local/lib64/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1  # Only on RHEL 7.x, 9.x and sl12.5
 ```
 ### Step 5: Download the source code
 ```bash
