@@ -1,10 +1,10 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.2.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.4.3 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6)
-* SLES 12 SP5, 15 SP3
-* Ubuntu (18.04, 20.04)
+* SLES (12 SP5, 15 SP3, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -18,13 +18,13 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.2.2/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.4.3/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build completes successfully, go to STEP 6. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ## Step 2: Install the Dependencies
 
@@ -49,9 +49,9 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (8.4, 8.6)
 
   ```bash
-  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python38 python38-devel
-  sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 10
-  sudo update-alternatives --set python3 /usr/bin/python3.8
+  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python39 python39-devel
+  sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.9 10
+  sudo update-alternatives --set python3 /usr/bin/python3.9
   sudo update-alternatives --display python3
   python3 -V
   ```
@@ -70,14 +70,20 @@ export SOURCE_ROOT=/<source_root>/
 * SLES 15 SP3
 
   ```bash
-  sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel python39 python39-devel
+  sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel python39 python39-devel gzip
   sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.9 10
   sudo update-alternatives --set python3 /usr/bin/python3.9
   sudo update-alternatives --display python3
   python3 -V
   ```
 
-* Ubuntu 18.04
+* SLES 15 SP4
+
+```bash
+sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip
+```
+
+* Ubuntu (18.04, 22.04)
 
   ```bash
   sudo apt-get update
@@ -88,9 +94,9 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y git curl make wget tar gcc g++ libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev libffi-dev libpython3-dev python3.8 python3.8-dev python3.8-venv python3.8-distutils python3-lib2to3 python3-testresources
-  sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 10
-  sudo update-alternatives --set python3 /usr/bin/python3.8
+  sudo apt-get install -y git curl make wget tar gcc g++ libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev libffi-dev libpython3-dev python3.9 python3.9-dev python3.9-venv python3.9-distutils python3-lib2to3 python3-testresources
+  sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.9 10
+  sudo update-alternatives --set python3 /usr/bin/python3.9
   sudo update-alternatives --display python3
   python3 -V
   ```
@@ -100,9 +106,9 @@ export SOURCE_ROOT=/<source_root>/
   * Build and Install OpenSSL (For RHEL 7.x and SLES 12 SP5)
     ```bash
     cd $SOURCE_ROOT
-    wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1m.tar.gz
-    tar -xzf openssl-1.1.1m.tar.gz
-    cd openssl-1.1.1m
+    wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1q.tar.gz
+    tar -xzf openssl-1.1.1q.tar.gz
+    cd openssl-1.1.1q
     ./config --prefix=/usr/local --openssldir=/usr/local
     make
     sudo make install
@@ -113,16 +119,16 @@ export SOURCE_ROOT=/<source_root>/
     export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
     ```
 
-  * Python 3.9.6 (For Ubuntu 18.04, RHEL 7.x, SLES 12 SP5)
+  * Python 3.9.13 (For Ubuntu (18.04, 22.04), RHEL 7.x, SLES (12 SP5, 15 SP4))
 
-    Python >= 3.7 is required for running tests. We will install Python 3.9.6 from source in `/usr/local`.
+    Python >= 3.7 is required for running tests. We will install Python 3.9.13 from source in `/usr/local`.
     Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
 
     After installing Python in `/usr/local`, set the newly installed Python as default.
 
     ```bash
     sudo ln -fs /usr/bin/python3 /usr/bin/python # for RHEL 7.x
-    sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.9 10 # for Ubuntu 18.04 and SLES 12 SP5
+    sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.9 10 # for Ubuntu (18.04, 22.04) and SLES (12 SP5, 15 SP4)
 
     sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.9 10
     sudo update-alternatives --display python3
@@ -156,9 +162,9 @@ export SOURCE_ROOT=/<source_root>/
 
    ```bash
    cd $SOURCE_ROOT
-   wget --no-check-certificate https://go.dev/dl/go1.17.9.linux-s390x.tar.gz
-   chmod ugo+r go1.17.9.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.17.9.linux-s390x.tar.gz
+   wget --no-check-certificate https://go.dev/dl/go1.17.12.linux-s390x.tar.gz
+   chmod ugo+r go1.17.12.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.17.12.linux-s390x.tar.gz
    export PATH=$PATH:/usr/local/go/bin
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
    go version
@@ -206,7 +212,7 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v8.2.2
+git checkout v8.4.3
 ```
 
 ### 3.2) Compile, test and generate configuration files for Beats
@@ -276,6 +282,7 @@ Although primarily seen on RHEL systems, executing a beat or generating unittest
 * There are a number of test failures in `metricbeat` and they are currently being investigated:
   * `github.com/elastic/beats/v7/metricbeat/module/etcd/metrics`
   * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/proxy`
+  * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/controllermanager`
   * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/scheduler`
   * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/apiserver`
   * `github.com/elastic/beats/v7/metricbeat/mb/testing/data`
@@ -292,6 +299,8 @@ Although primarily seen on RHEL systems, executing a beat or generating unittest
   * `test_json.py`
   * `test_keystore.py`
   * `test_multiline.py`
+  * `test_input.py`
+  * `test_registrar.py`
 
 #### 3.2.2) Revert to system python and check if yum is working (RHEL (7.8, 7.9))
 
@@ -336,4 +345,4 @@ or disable strict permission and ownership check from commandline
 ## Reference
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/auditbeat/8.2/running-on-docker.html>
+- <https://www.elastic.co/guide/en/beats/auditbeat/8.4/running-on-docker.html>
