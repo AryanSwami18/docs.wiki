@@ -12,7 +12,7 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 *    Ubuntu 20.04 has `10.3.34`
 *    Ubuntu 22.04 has `10.6.7`
 
-The instructions provided below specify the steps to build MariaDB v10.9.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v10.9.3 on Linux on IBM Z for the following distributions:
 *    RHEL (7.8, 7.9)
 *    SLES (12 SP5)
 *    Ubuntu 18.04
@@ -31,7 +31,7 @@ _**General Notes:**_
    Use the following commands to build MariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have `wget` installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.9.2/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.9.3/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -94,7 +94,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.9.2
+   git checkout mariadb-10.9.3
    git submodule update --init --recursive
    ```
 
@@ -143,10 +143,10 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    ```
    The output should look similar to this:
    ```bash
- mysqladmin  Ver 9.1 Distrib 10.9.2-MariaDB, for Linux on s390x
+ mysqladmin  Ver 9.1 Distrib 10.9.3-MariaDB, for Linux on s390x
 Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
-Server version          10.9.2-MariaDB
+Server version          10.9.3-MariaDB
 Protocol version        10
 Connection              Localhost via UNIX socket
 UNIX socket             /tmp/mysql.sock
@@ -208,7 +208,7 @@ wsrep_node_address=<node1>
 wsrep_node_incoming_address=<node2>
 wsrep_sst_method=rsync
  ```
- Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.9.2/support-files/wsrep.cnf.sh) for more configuration details.
+ Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.9.3/support-files/wsrep.cnf.sh) for more configuration details.
  MariaDB is now ready for clustering. Refer to following tutorials and documentation for more information on setting up and configuring a Galera cluster
 - [MariaDB documentation ](https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/)
 
