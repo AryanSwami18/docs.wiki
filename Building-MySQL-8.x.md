@@ -4,7 +4,7 @@ Below versions of MySQL are available in respective distributions at the time cr
 
 *	RHEL (7.8, 7.9, 8.4, 8.6, 9.0) have `8.0.26`
 *	Ubuntu 18.04 has `5.7.39`
-*	Ubuntu (20.04, 22.04) has `8.0.30`
+*	Ubuntu (20.04, 22.04) has `8.0.31`
 
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.30 on Linux on IBM Z for the following distributions:
