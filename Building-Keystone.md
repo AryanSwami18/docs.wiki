@@ -116,31 +116,31 @@ bash build_keystone.sh
 
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 flask==1.1.2 itsdangerous==2.0.1 python-openstackclient keystone mysqlclient mod_wsgi jinja2==3.0.0 werkzeug==0.16.1
+  sudo pip3 install cryptography==3.3.1 flask==1.1.2 itsdangerous==2.0.1 python-openstackclient keystone==21.0.0 greenlet==1.1.0 mysqlclient mod_wsgi jinja2==3.0.0 werkzeug==0.16.1
   ```
 
 * RHEL 8.x
 
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone mysqlclient jinja2==3.0.0 werkzeug==0.16.1
+  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone==21.0.0 mysqlclient jinja2==3.0.0 werkzeug==0.16.1
   ```
 * SLES 12 SP5
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 flask==1.1.2 itsdangerous==2.0.1 python-openstackclient keystone mysqlclient jinja2==3.0.0 werkzeug==0.16.1
+  sudo pip3 install cryptography==3.3.1 flask==1.1.2 itsdangerous==2.0.1 python-openstackclient keystone==21.0.0 greenlet==1.1.0 mysqlclient jinja2==3.0.0 werkzeug==0.16.1
   ```
 * SLES 15 SP3
 
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone mysqlclient mod_wsgi jinja2==3.0.0 werkzeug==0.16.1
+  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone==21.0.0 mysqlclient mod_wsgi jinja2==3.0.0 werkzeug==0.16.1
   ```
 * Ubuntu 18.04
   
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone mysqlclient mod_wsgi 
+  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone==21.0.0 mysqlclient mod_wsgi 
   ```
 
   _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
