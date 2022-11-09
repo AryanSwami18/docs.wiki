@@ -123,7 +123,7 @@ git --version
 
     ```bash
     cd $SOURCE_ROOT/cockroach
-    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.1.7/crdb.patch
+    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.1.7/patch/crdb.patch
     git apply --reject --whitespace=fix $SOURCE_ROOT/cockroachdb.patch
     ```
 
