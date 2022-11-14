@@ -1,8 +1,12 @@
 # Building libunwind
 
+Below versions of Libunwind are available in respective distributions at the time creation of these build instructions:
+
+* RHEL 9.0 has `1.6.2`
+
 The instructions provided below specify the steps to build [libunwind](https://www.nongnu.org/libunwind/download.html) v1.6.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6)
 * SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04)
 
@@ -47,7 +51,7 @@ General Notes:
           sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
           sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
       ```
-* RHEL (8.4, 8.6, 9.0)
+* RHEL (8.4, 8.6)
 
 ```bash
 sudo yum install automake gcc git make libtool gcc-c++
