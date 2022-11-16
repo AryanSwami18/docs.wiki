@@ -4,16 +4,17 @@ Below versions of PHP are available in respective distributions at the time of c
 
 - RHEL (7.8, 7.9) has `5.4.16`
 - RHEL (8.4, 8.6) has `7.2.24`
-- SLES 12 SP5 has `7.0.7`
-- SLES 15 SP3 has `7.4.6`
-- Ubuntu 18.04 has `7.2+60`
-- Ubuntu 20.04 has `7.4+75`
+- RHEL 9.0 has `8.0.13`
+- SLES (12 SP5, 15 SP3) have `7.4.6`
+- SLES 15 SP4 has `8.0.24`
+- Ubuntu 18.04 has `7.2.24`
+- Ubuntu 20.04 has `7.4.3`
 - Ubuntu 22.04 has `8.1.2`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.1.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.1.11 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.4, 8.6)
-- SLES (12 SP5, 15 SP3)
+- RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+- SLES (12 SP5, 15 SP3, 15 SP4)
 - Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
@@ -28,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.1.6/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.1.11/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -39,10 +40,10 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ## Step 2: Install prerequisites
 
 ```bash
-    export SOURCE_ROOT=/<source_root>/
-    PACKAGE_NAME="PHP"
-    PACKAGE_VERSION="8.1.6"
-    PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
+export SOURCE_ROOT=/<source_root>/
+PACKAGE_NAME="PHP"
+PACKAGE_VERSION="8.1.11"
+PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
 ### 2.1) Install the system dependencies
@@ -59,6 +60,12 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   sudo yum install -y autoconf curl libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
   ```
 
+- RHEL 9.0
+
+  ```bash
+  sudo yum install -y autoconf curl libtool openssl-devel libcurl-minimal libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc gcc-g++ bzip2 binutils wget
+  ```
+
 - SLES 12 SP5
 
   ```bash
@@ -71,15 +78,20 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc gcc-c++ libzip5 postgresql12 nginx postgresql12-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
+- SLES 15 SP4
+
+  ```bash
+  sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc gcc-c++ libzip5 postgresql14 nginx postgresql14-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
+  ```
+
+
 - Ubuntu 18.04
 
   ```bash
   sudo apt-get update
-
   sudo apt-get install -y software-properties-common
   sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
   sudo apt-get update
-
   sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev git gcc g++ curl tar make bzip2 wget libgnutls28-dev
   ```
 
@@ -87,7 +99,6 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 
   ```bash
   sudo apt-get update
-
   sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline8 libreadline-dev libzip-dev nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc-10 g++-10 git curl tar gcc make bzip2 wget
   ```
 
@@ -95,58 +106,58 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 
 - Build GCC 10.3.0 and update alternative for cc (On RHEL 7.x, SLES, UB 18.04, UB 20.04)
 
-```bash
-    ver=10.3.0
+  ```bash
+  ver=10.3.0
     cd "$SOURCE_ROOT"
-    wget http://ftp.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-${ver}/gcc-${ver}.tar.gz
-    tar xvf gcc-${ver}.tar.gz
-    cd gcc-${ver}
-    ./contrib/download_prerequisites
-    mkdir build-gcc; cd build-gcc
-    ../configure --enable-languages=c,c++ --disable-multilib
-    make -j$(nproc)
-    sudo make install
-    sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
-```
+  wget http://ftp.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-${ver}/gcc-${ver}.tar.gz
+  tar xvf gcc-${ver}.tar.gz
+  cd gcc-${ver}
+  ./contrib/download_prerequisites
+  mkdir build-gcc; cd build-gcc
+  ../configure --enable-languages=c,c++ --disable-multilib
+  make -j$(nproc)
+  sudo make install
+  sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
+  ```
 
 - Set up Env variables for GCC (Only on RHEL 8.x)
 
-```bash
-    source /opt/rh/gcc-toolset-10/enable
-```
+  ```bash
+  source /opt/rh/gcc-toolset-10/enable
+  ```
 - Install Wget (Only on Ubuntu 18.04)
 
-```bash
-    cd $HOME
-    wget https://ftp.gnu.org/gnu/wget/wget-1.20.3.tar.gz
-    tar -xzf  wget-1.20.3.tar.gz
-    cd wget-1.20.3
-    ./configure
-    make
-    sudo make install
-    export PATH=/usr/local/bin:$PATH
-```
+  ```bash
+  cd $HOME
+  wget https://ftp.gnu.org/gnu/wget/wget-1.20.3.tar.gz
+  tar -xzf  wget-1.20.3.tar.gz
+  cd wget-1.20.3
+  ./configure
+  make
+  sudo make install
+  export PATH=/usr/local/bin:$PATH
+  ```
 
 ### 2.3) Set up other Env variables:
 
 - Set Environment (Only on RHEL 7.x and SLES)
 
   ```bash
-    export PREFIX=/usr/local
-    export PATH=${PREFIX}/bin${PATH:+:${PATH}}
-    PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig:${PREFIX}/lib64/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}
-    export PKG_CONFIG_PATH
-    LD_LIBRARY_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-    export LD_LIBRARY_PATH
-    LD_RUN_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_RUN_PATH:+:${LD_RUN_PATH}}
-    export LD_RUN_PATH
+  export PREFIX=/usr/local
+  export PATH=${PREFIX}/bin${PATH:+:${PATH}}
+  PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig:${PREFIX}/lib64/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}
+  export PKG_CONFIG_PATH
+  LD_LIBRARY_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+  export LD_LIBRARY_PATH
+  LD_RUN_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_RUN_PATH:+:${LD_RUN_PATH}}
+  export LD_RUN_PATH
   ```
 
-- Set Environment (Only on RHEL 8.x and Ubuntu)
+- Set Environment (Only on RHEL (8.x, 9.0) and Ubuntu)
 
   ```bash
-    export PREFIX=/usr/local
-    export PATH=${PREFIX}/bin${PATH:+:${PATH}}
+  export PREFIX=/usr/local
+  export PATH=${PREFIX}/bin${PATH:+:${PATH}}
   ```
 
 ### 2.4) Build additional dependencies
@@ -154,88 +165,87 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 - Oniguruma (Only on RHEL 7.x)
 
   ```bash
-    ver=v6.9.5
-
-    cd $SOURCE_ROOT
-    git clone https://github.com/kkos/oniguruma
-    cd oniguruma
-    git checkout ${ver}
-    autoreconf -vfi
-    ./configure --prefix=${PREFIX}
-    make
-    sudo make install
+  ver=v6.9.5
+  cd $SOURCE_ROOT
+  git clone https://github.com/kkos/oniguruma
+  cd oniguruma
+  git checkout ${ver}
+  autoreconf -vfi
+  ./configure --prefix=${PREFIX}
+  make
+  sudo make install
   ```
 
 - Readline (Only on RHEL 7.x)
 
   ```bash
-    ver=8.1
-    cd $SOURCE_ROOT
-    curl ftp://ftp.cwru.edu/pub/bash/readline-${ver}.tar.gz -o readline-${ver}.tar.gz
-    tar xvf readline-${ver}.tar.gz
-    cd readline-${ver}
-    ./configure --prefix=${PREFIX}
-    make
-    sudo make install
+  ver=8.1
+  cd $SOURCE_ROOT
+  curl ftp://ftp.cwru.edu/pub/bash/readline-${ver}.tar.gz -o readline-${ver}.tar.gz
+  tar xvf readline-${ver}.tar.gz
+  cd readline-${ver}
+  ./configure --prefix=${PREFIX}
+  make
+  sudo make install
   ```
 
 - Openssl (Only on RHEL 7.x and SLES 12 SP5)
 
   ```bash
-    ver=1.1.1g
-    cd $SOURCE_ROOT
-    wget https://www.openssl.org/source/old/1.1.1/openssl-${ver}.tar.gz
-    tar xvf openssl-${ver}.tar.gz
-    cd openssl-${ver}
-    ./config --prefix=${PREFIX}
-    make
-    sudo make install
-    sudo mkdir -p /usr/local/etc/openssl
-    cd /usr/local/etc/openssl
-    sudo wget https://curl.se/ca/cacert.pem
-    export SSL_CERT_FILE=/usr/local/etc/openssl/cacert.pem
+  ver=1.1.1g
+  cd $SOURCE_ROOT
+  wget --no-check-certificate https://www.openssl.org/source/old/1.1.1/openssl-${ver}.tar.gz
+  tar xvf openssl-${ver}.tar.gz
+  cd openssl-${ver}
+  ./config --prefix=${PREFIX}
+  make
+  sudo make install
+  sudo mkdir -p /usr/local/etc/openssl
+  cd /usr/local/etc/openssl
+  sudo wget https://curl.se/ca/cacert.pem
+  export SSL_CERT_FILE=/usr/local/etc/openssl/cacert.pem
   ```
 
 - Sqlite3 (Only on RHEL 7.x)
 
   ```bash
-    ver=version-3.35.0
-    cd $SOURCE_ROOT
-    git clone https://github.com/sqlite/sqlite.git
-    cd sqlite
-    git checkout ${ver}
-    CFLAGS="-DSQLITE_ENABLE_COLUMN_METADATA=1" ./configure --prefix=${PREFIX}
-    make
-    sudo make install
+  ver=version-3.35.0
+  cd $SOURCE_ROOT
+  git clone https://github.com/sqlite/sqlite.git
+  cd sqlite
+  git checkout ${ver}
+  CFLAGS="-DSQLITE_ENABLE_COLUMN_METADATA=1" ./configure --prefix=${PREFIX}
+  make
+  sudo make install
   ```
 
 - Curl (Only on SLES)
 
   ```bash
-    ver=7.60.0
-    cd $SOURCE_ROOT
-    wget https://github.com/curl/curl/releases/download/curl-7_60_0/curl-${ver}.tar.gz
-    tar xvf curl-${ver}.tar.gz
-    cd curl-${ver}
-    ./configure --prefix=${PREFIX}
-    make
-    sudo make install
+  ver=7.60.0
+  cd $SOURCE_ROOT
+  wget https://github.com/curl/curl/releases/download/curl-7_60_0/curl-${ver}.tar.gz
+  tar xvf curl-${ver}.tar.gz
+  cd curl-${ver}
+  ./configure --prefix=${PREFIX}
+  make
+  sudo make install
   ```
 
 ## Step 3: Build PHP
 
 - Get the source code
 
-  ```bash
+    ```bash
     cd "$SOURCE_ROOT"
     wget -qO- $PHP_URL | tar xzf -
-  ```
+    ```
 
 - Configure and build
-
+  
   ```bash
-    cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-    ./configure --prefix=${PREFIX} \
+  cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
+  ./configure --prefix=${PREFIX} \
       --without-pcre-jit --without-pear \
       --enable-mysqlnd --with-pdo-mysql \
       --with-pdo-pgsql=/usr/bin/pg_config \
@@ -245,18 +255,18 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
       --enable-sysvsem --enable-sysvshm \
       --with-zlib --with-curl --with-openssl \
       --enable-pcntl --with-readline
-    make -j 8
+  make -j 8
   ```
 
 ## Step 4: Run test cases (Optional)
 
 - Run tests (on all distros):
 
-  ```bash
-      cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-      rm ./ext/opcache/tests/log_verbosity_bug.phpt
-      make test
-  ```
+    ```bash
+    cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
+    rm ./ext/opcache/tests/log_verbosity_bug.phpt
+    make test
+    ```
 
 - _Following Test Cases will fail on s390x:_
 
@@ -264,16 +274,16 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
   - Test ext/sockets/tests/mcast_ipv6_recv.phpt might fail. For this Test case to pass, make sure firewall is not blocking mcast ipv6 traffic.
     Firewall can be disabled using:
     ```bash
-     sudo systemctl stop firewalld
-     sudo systemctl disable firewalld
-     sudo systemctl mask --now firewalld
+    sudo systemctl stop firewalld
+    sudo systemctl disable firewalld
+    sudo systemctl mask --now firewalld
     ```
   - Test bug73594.phpt is a known issue. For more [info](https://bugs.php.net/bug.php?id=80792).
 
 - _Following Test Cases will fail on both s390x and intel:_
 
   - SLES 12 SP5: Test setlocale_variation2.phpt
-  - Test pcntl_unshare_03.phpt,pcntl_unshare_04.phpt (also intermittently fails on x86) For more [info ](http://gcov.php.net/viewer.php?version=PHP_HEAD&func=tests&file=ext%2Fpcntl%2Ftests%2Fpcntl_unshare_03.phpt)
+  - Test pcntl_unshare_03.phpt,pcntl_unshare_04.phpt (also intermittently fails on x86)
   - RHEL 7.x: Test bug76815.phpt
   - RHEL 8.x, UB (20.04, 22.04): Test bug76675.phpt and bug77535.phpt
 
@@ -291,23 +301,23 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ## Step 5: Install PHP
 
 ```bash
-    cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-    sudo make install
-    sudo cp php.ini-development $PREFIX/lib/
+cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
+sudo make install
+sudo cp php.ini-development $PREFIX/lib/
 ```
 
 ## Step 6: Verify installation
 
 ```bash
-  /usr/local/bin/php -v
+/usr/local/bin/php -v
 ```
 
 The output should be similar to:
 
 ```bash
-PHP 8.1.6 (cli) (built: Jun 21 2022 20:34:45) (NTS)
+PHP 8.1.11 (cli) (built: Nov  1 2022 07:07:23) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.1.6, Copyright (c) Zend Technologies
+Zend Engine v4.1.11, Copyright (c) Zend Technologies
 ```
 
 ### References:
