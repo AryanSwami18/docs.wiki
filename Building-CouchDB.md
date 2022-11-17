@@ -137,7 +137,7 @@ sudo pip3 install --upgrade wheel sphinx==3.5.4 sphinx_rtd_theme docutils==0.16 
 * Get the source, extract it, and patch with needed changes.
   ```bash
   cd $SOURCE_ROOT
-  wget http://ftp.mozilla.org/pub/mozilla.org/js/js185-1.0.0.tar.gz
+  wget http://ftp.mozilla.org/pub/spidermonkey/releases/1.8.5/js185-1.0.0.tar.gz
   tar zxf js185-1.0.0.tar.gz
   export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.2.2/patch"
   curl -o jsval.h.diff $PATCH_URL/jsval.h.diff
