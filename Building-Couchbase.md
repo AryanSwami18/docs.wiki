@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build [Couchbase](https://www.couchbase.com/products/server) version 7.0.2 on Linux on IBM Z for following distributions:
 
 * Ubuntu (18.04, 20.04)
-* RHEL (7.8, 7.9, 8.2, 8.4, 8.5)
+* RHEL (7.8, 7.9, 8.4)
 * SLES (12 SP5, 15 SP3)
 
 _**General Notes:**_
@@ -95,7 +95,7 @@ export LANG=en_US.UTF-8
 export LD_LIBRARY_PATH=/usr/local/lib64:/usr/local/lib/:/usr/lib64:/usr/lib/:$LD_LIBRARY_PATH
 ```
 
-*   RHEL (8.2, 8.4, 8.5)
+*   RHEL (8.4)
 ```bash
 sudo yum install -y atk-devel autoconf automake binutils-devel bison bzip2 \
   clang cmake cups-devel flex gcc gcc-c++ git gnome-keyring golang \
@@ -190,7 +190,7 @@ sudo make install
 ```bash
 cd $SOURCE_ROOT
 ver=10.2.0
-wget http://ftp.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-${ver}/gcc-${ver}.tar.gz
+wget https://ftp.gnu.org/gnu/gcc/gcc-${ver}/gcc-${ver}.tar.gz
 tar xzf gcc-${ver}.tar.gz
 cd gcc-${ver}
 ./contrib/download_prerequisites
