@@ -109,7 +109,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   ```bash
   ver=10.3.0
     cd "$SOURCE_ROOT"
-  wget http://ftp.mirrorservice.org/sites/sourceware.org/pub/gcc/releases/gcc-${ver}/gcc-${ver}.tar.gz
+  wget https://ftp.gnu.org/gnu/gcc/gcc-${ver}/gcc-${ver}.tar.gz
   tar xvf gcc-${ver}.tar.gz
   cd gcc-${ver}
   ./contrib/download_prerequisites
