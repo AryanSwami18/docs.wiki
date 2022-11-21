@@ -89,12 +89,12 @@ sudo ln -s /usr/local/lib64/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1  # Only
 ### Step 5: Download the source code
 ```bash
 cd $SOURCE_ROOT/openresty
-wget --no-check-certificate https://openresty.org/download/openresty-1.21.1.4.tar.gz
-tar xvf openresty-1.21.1.4.tar.gz
+wget --no-check-certificate https://openresty.org/download/openresty-1.21.4.1.tar.gz
+tar xvf openresty-1.21.4.1.tar.gz
 ```
 ### Step 6: Build and Install OpenResty
 ```bash
-cd $SOURCE_ROOT/openresty/openresty-1.21.1.4
+cd $SOURCE_ROOT/openresty/openresty-1.21.4.1
 export PATH=$PATH:/sbin  # Only on SLES
 ./configure --prefix=/usr/local/openresty \
             --with-cc-opt="-I/usr/local/include" \
