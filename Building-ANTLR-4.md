@@ -164,7 +164,7 @@ sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python2 bzip2
 
 * SLES 12 SP5
 ```bash
-sudo zypper install -y unzip tar xz xz-devel  libuuid-devel curl wget git make gcc11 gcc11-c++ python python-typing cmake gawk gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel ncurses-devel readline-devel sqlite3-devel tk-devel zlib-devel openssl-devel libcurl-devel
+sudo zypper install -y unzip tar xz xz-devel libuuid-devel curl wget git make gcc8 gcc8-c++ gcc11 gcc11-c++ python python-typing cmake gawk gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel ncurses-devel readline-devel sqlite3-devel tk-devel zlib-devel openssl-devel libcurl-devel
 
 #switch to GCC 11
 sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-11 50
@@ -242,7 +242,7 @@ export PATH=/usr/local/bin:$PATH
     tar -xf llvm-8.0.1.src.tar.xz
     cd llvm-8.0.1.src/
     mkdir build && cd build
-    cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=release ..
+    cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=release -DCMAKE_C_COMPILER=/usr/bin/gcc-8 -DCMAKE_CXX_COMPILER=/usr/bin/g++-8 ..
     make && sudo make install
     ```
 
@@ -253,7 +253,7 @@ export PATH=/usr/local/bin:$PATH
     tar -xf cfe-8.0.1.src.tar.xz
     cd cfe-8.0.1.src/
     mkdir build && cd build
-    cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=release ..
+    cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=release -DCMAKE_C_COMPILER=/usr/bin/gcc-8 -DCMAKE_CXX_COMPILER=/usr/bin/g++-8 ..
     make && sudo make install
     ```
 
