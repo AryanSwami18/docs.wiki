@@ -1,8 +1,8 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 5.1.1. on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 5.3.2. on Linux on IBM Z:
 
-* Ubuntu (18.04, 20.04, 21.10, 22.04)
+* Ubuntu (18.04, 20.04, 22.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/build_bazel.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/build_bazel.sh
 
   # Build Bazel
   bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -70,7 +70,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
 ```
 
-* On Ubuntu 20.04, 21.10 and 22.04, install `python2` and use `python-is-python3` set python to python3
+* On Ubuntu 20.04 and 22.04, install `python2` and use `python-is-python3` set python to python3
 ```shell
   sudo apt-get install -y --no-install-recommends python2 python2-dev python-is-python3
 ```
@@ -82,29 +82,29 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 
 #### 1.3) Build
 
-* Download Bazel 5.1.1 distribution archive:
+* Download Bazel 5.3.2 distribution archive:
 ```shell
   cd $SOURCE_ROOT
-  wget https://github.com/bazelbuild/bazel/releases/download/5.1.1/bazel-5.1.1-dist.zip
+  wget https://github.com/bazelbuild/bazel/releases/download/5.3.2/bazel-5.3.2-dist.zip
   mkdir -p dist/bazel && cd dist/bazel
-  unzip ../../bazel-5.1.1-dist.zip
+  unzip ../../bazel-5.3.2-dist.zip
   chmod -R +w .
 ```
 
 * Apply the patches and build the bootstrap bazel:
 ```shell
   cd ${SOURCE_ROOT}/dist/bazel
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/dist-md5.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/patch/dist-md5.patch | git apply
   env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 ```
 
-* Checkout the Bazel 5.1.1 source code and apply the patches:
+* Checkout the Bazel 5.3.2 source code and apply the patches:
 ```shell
   cd $SOURCE_ROOT
   git clone https://github.com/bazelbuild/bazel.git
   cd bazel
-  git checkout 5.1.1
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/bazel.patch | git apply
+  git checkout 5.3.2
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/patch/bazel.patch | git apply
 ```
 
   **_Note_**: _Netty and netty-tcnative jar are needed to fix test case failures related to remote execution. If remote execution functionality is not required then directly go to `Build Bazel` section._
@@ -116,13 +116,13 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   git clone https://github.com/netty/netty-tcnative.git
   cd netty-tcnative
   git checkout netty-tcnative-parent-2.0.44.Final
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/netty-tcnative.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/patch/netty-tcnative.patch | git apply
 ```
 
-* Apply the netty-tcnative gcc patch on Ubuntu 21.10 and 22.04 only
+* Apply the netty-tcnative gcc patch on Ubuntu 22.04 only
 ```shell
   cd $SOURCE_ROOT/netty-tcnative
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/netty-tcnative-gcc.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/patch/netty-tcnative-gcc.patch | git apply
 ```
 
 * Apply the netty-tcnative openssl patch on Ubuntu 22.04 only
@@ -143,7 +143,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   git clone https://github.com/netty/netty.git
   cd netty
   git checkout netty-4.1.69.Final
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/netty.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/patch/netty.patch | git apply
   ./mvnw clean install -DskipTests
 ```
 
@@ -169,23 +169,23 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
     $SOURCE_ROOT/netty/transport-native-epoll/target/netty-transport-native-epoll-4.1.69.Final-linux-s390_64.jar \
     $SOURCE_ROOT/bazel/third_party/netty/
   cd $SOURCE_ROOT/bazel
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/bazel-netty.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/patch/bazel-netty.patch | git apply
 ```
 
 * Build Bazel:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "5.1.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos
+  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "5.3.2" //src:bazel //src:bazel_jdk_minimal //src:test_repos
   mkdir output
   cp bazel-bin/src/bazel output/bazel
-  ./output/bazel build  -c opt --stamp --embed_label "5.1.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos
+  ./output/bazel build  -c opt --stamp --embed_label "5.3.2" //src:bazel //src:bazel_jdk_minimal //src:test_repos
 ```
 
 * Bazel version:
 ```shell
   cd $SOURCE_ROOT/bazel
   ./output/bazel --version
-  bazel 5.1.1
+  bazel 5.3.2
 ```
 
 ## Step 2: Execute Test Suite (Optional)
@@ -193,7 +193,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Run complete test suite:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ./output/bazel test -c opt --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures  -- //scripts/... //src/java_tools/... //src/test/... //src/tools/execlog/... //src/tools/singlejar/... //src/tools/workspacelog/... //third_party/ijar/... -//tools/android/... //tools/aquery_differ/... //tools/python/... -//src/java_tools/import_deps_checker/... -//src/test/shell/bazel/android/... -//src/test/java/com/google/devtools/build/android/... -//src/test/shell/bazel:bazel_determinism_test -//src/test/java/com/google/devtools/build/lib/buildtool:KeepGoingTest -//src/test/shell/bazel:bazel_with_jdk_test -//src/test/shell/bazel:bazel_java_test_defaults -//src/test/shell/bazel:bazel_cc_code_coverage_test
+  ./output/bazel test -c opt --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures  -- //scripts/... //src/java_tools/... //src/test/... //src/tools/execlog/... //src/tools/singlejar/... //src/tools/workspacelog/... //third_party/ijar/... -//tools/android/... //tools/aquery_differ/... //tools/python/... -//src/java_tools/import_deps_checker/... -//src/test/shell/bazel/android/... -//src/test/java/com/google/devtools/build/android/... -//src/test/shell/bazel:bazel_determinism_test -//src/test/java/com/google/devtools/build/lib/buildtool:KeepGoingTest -//src/test/shell/bazel:bazel_with_jdk_test -//src/test/shell/bazel:bazel_java_test_defaults -//src/test/shell/bazel:bazel_cc_code_coverage_test -//src/test/shell/bazel:git_repository_test -//src/test/shell/bazel:starlark_git_repository_test
 ```
 _**Notes:**_
 
@@ -206,6 +206,8 @@ _**Notes:**_
   * `-//src/test/shell/bazel:bazel_with_jdk_test` fails because it expects to find x86 platform strings in the jdk license strings
   * `-//src/test/shell/bazel:bazel_java_test_defaults` fails because it expects prebuilt toolchains which are not available for s390x
   * `-//src/test/shell/bazel:bazel_cc_code_coverage_test` fails on Ubuntu 20.04 on both s390x and x86
+  * `-//src/test/shell/bazel:git_repository_test` fails on both s390x and x86
+  * `-//src/test/shell/bazel:starlark_git_repository_test` fails on both s390x and x86
   
   _2. The following test may fail with an out of memory error if building on a machine with less than 4GB of memory:_
   * `//src/test/java/com/google/devtools/build/lib/graph:GraphTests`
