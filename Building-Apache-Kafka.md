@@ -9,7 +9,7 @@ _**General Notes:**_
 Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, Java needs to be installed on mentioned distributions.
 
   _**Note:**_
-  * _At the time of creation of these build instructions, Apache Kafka 3.2.0 was verified with JDK 11 version (Temurin-11.0.15+10) and (IBM Semeru Runtime Certified Edition 11.0.15.0 (build 11.0.15+10))._
+  * _At the time of creation of these build instructions, Apache Kafka 3.3.1 was verified with JDK 11 version (Temurin-11.0.16.1+1) and (IBM Semeru Runtime Certified Edition 11.0.16.1 (build 11.0.16.1+1))._
 
 ## Step 1: Install Prerequisites  
 
