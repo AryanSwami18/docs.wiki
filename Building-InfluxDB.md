@@ -8,7 +8,7 @@ Below version of InfluxDB is available in respective distributions at the time o
 *   SLES 15 SP3 has `1.7.8`
 *   SLES 15 SP4 has `1.8.10`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.4.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.5.1 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 *   SLES (12 SP5, 15 SP3, 15 SP4)
 *   Ubuntu (18.04, 20.04, 22.04)
@@ -26,7 +26,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build script. Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.4.0/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.5.1/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -183,7 +183,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.4.0
+    git checkout v2.5.1
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -196,7 +196,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.4.0 (git: de247bab08) build_date: 2022-08-25T20:56:37Z
+    InfluxDB v2.5.1 (git: 5b6fdbf05d) build_date: 2022-11-22T06:10:33Z
     ```
 
 #### Step 4: Test (optional)
