@@ -3,12 +3,12 @@
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu (18.04, 20.04) have `0.27.1`
-*    Ubuntu 22.04 has `0.38.7`
+*    Ubuntu (22.04, 22.10) have `0.38.7`
 
-The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.45.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.46.0 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -22,20 +22,20 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.45.0/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.46.0/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
 ```
 
 If the build completes successfully, go to STEP 7. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
-	 
+
 ### Step 2: Install the dependencies
   ```
   export SOURCE_ROOT=/<source_root>/
   ```
-	
-  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0) 
+
+  * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
     ```sh
     sudo yum install -y wget curl git gcc patch make
     ```
@@ -45,7 +45,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo zypper install -y git wget tar curl gcc patch make 
     ```
     
-  * Ubuntu (18.04, 20.04, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04, 22.10)
     ```sh
     sudo apt-get update
     sudo apt-get install -y wget git curl patch make gcc
@@ -67,9 +67,9 @@ mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd $GOPATH/src/github.com/google/cadvisor/
-git checkout v0.45.0
+git checkout v0.46.0
 ```
-	
+
 ### Step 5: Build cAdvisor
 ```sh
 cd $GOPATH/src/github.com/google/cadvisor/
@@ -88,7 +88,7 @@ make test
 ```sh
 sudo cadvisor
 ```
-	
+
 ### Step 8: Access cAdvisor web user interface from browser
 ```sh
 http://<host-ip>:<http-port>/
@@ -98,3 +98,4 @@ Default port number for cAdvisor is `8080`
 
 #### References:
 - https://github.com/google/cadvisor
+- https://github.com/google/cadvisor/blob/master/docs/development/build.md
