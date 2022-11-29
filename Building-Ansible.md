@@ -2,18 +2,20 @@
 
 Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
 
-*  RHEL (8.4, 8.6, 9.0) have `5.4.0`
+*  RHEL (8.4, 8.6, 8.7, 9.1) have `6.3.0`
+*  RHEL 9.0 have `5.4.0`
 *  SLES 12 SP5 has `2.8.1`
 *  SLES 15 SP3 has `2.9.21`
 *  SLES 15 SP4 has `2.9.27`
 *  Ubuntu 18.04 has `2.5.1`
 *  Ubuntu 20.04 has `2.9.6`
 *  Ubuntu 22.04 has `2.10.8`
+*  Ubuntu 22.10 has `2.12.4`
 
-_**Note:** For Ubuntu (20.04, 22.04), please refer to this [link](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#installing-ansible-on-ubuntu) to install Ansible from the community Ansible PPA (ppa:ansible/ansible)._
+_**Note:** For Ubuntu (20.04, 22.04, 22.10), please refer to this [link](https://docs.ansible.com/ansible/latest/installation_guide/installation_distros.html#installing-ansible-on-ubuntu) to install Ansible from the community Ansible PPA (ppa:ansible/ansible)._
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu 18.04
 
@@ -22,7 +24,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v6.4.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v7.0.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -30,15 +32,16 @@ _**Note:** Ansible(v6.4.0) was verified at the time of creation of these instruc
 
    ```shell
 	sudo yum install -y gcc libffi-devel openssl-devel
+	export LANG="en_US.UTF-8"
    ```
 
-* RHEL (8.4, 8.6)
+* RHEL (8.4, 8.6, 8.7)
 
    ```shell
 	sudo yum install -y python39-devel gcc libffi-devel openssl-devel
    ```
 
-* RHEL 9.0
+* RHEL (9.0, 9.1)
 
    ```shell
 	sudo yum install -y python3-devel.s390x gcc libffi-devel openssl-devel
@@ -46,12 +49,16 @@ _**Note:** Ansible(v6.4.0) was verified at the time of creation of these instruc
    
 * SLES 12 SP5
    ```shell
-   sudo zypper install -y libffi48-devel openssl-devel gcc make gzip
+   sudo zypper install -y libffi48-devel openssl-devel gcc make gzip glibc-locale
+   export LANG="en_US.UTF-8"
+   export LC_ALL=en_US.UTF-8
    ```
 
 * SLES (15 SP3, 15 SP4)
    ```shell
-   sudo zypper install -y gcc libffi-devel make openssl-devel wget
+   sudo zypper install -y gcc libffi-devel make openssl-devel wget glibc-locale
+   export LANG="en_US.UTF-8"
+   export LC_ALL=en_US.UTF-8
    ```
  
 * Ubuntu 18.04
