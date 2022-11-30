@@ -601,8 +601,8 @@ sudo make install
 ```bash
 cd $SOURCE_ROOT
 export GO111MODULE=on
-go get github.com/golang/protobuf/protoc-gen-go@v1.2.0
-sudo cp $SOURCE_ROOT/go/bin/protoc-gen-go /usr/local/bin
+go install github.com/golang/protobuf/protoc-gen-go@v1.2.0
+sudo cp $HOME/go/bin/protoc-gen-go /usr/local/bin
 git clone https://github.com/protocolbuffers/protobuf.git
 cd protobuf
 git checkout v3.11.2
@@ -743,7 +743,7 @@ sudo mv repo /usr/bin
   cd $SOURCE_ROOT/couchbase/tlm
   wget "${PATCH_URL}"/tlm-ub18.diff
   git apply tlm-ub18.diff # For Ubuntu 18.04
-   wget "${PATCH_URL}"/tlm-ub20.diff
+  wget "${PATCH_URL}"/tlm-ub20.diff
   git apply tlm-ub20.diff # For Ubuntu 20.04
   wget "${PATCH_URL}"/tlm-rhel7.diff
   git apply tlm-rhel7.diff # For RHEL 7.x
@@ -752,7 +752,7 @@ sudo mv repo /usr/bin
   wget "${PATCH_URL}"/tlm-sles.diff
   git apply tlm-sles.diff # For SLES
   cd $SOURCE_ROOT/couchbase/couchdb
-   wget "${PATCH_URL}"/couchdb.diff
+  wget "${PATCH_URL}"/couchdb.diff
   git apply couchdb.diff
   cd $SOURCE_ROOT/couchbase/couchstore
   wget "${PATCH_URL}"/couchstore.diff
