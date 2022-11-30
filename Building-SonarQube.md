@@ -1,10 +1,10 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/latest/) 9.6.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/latest/) 9.7.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_  
 *  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -22,7 +22,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/9.6.1/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/9.7.1/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Semeru_11_openj9, Adoptium_11_hotspot, OpenJDK). If no -j specified, Semeru_11_openj9 will be installed]
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-*  RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+*  RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 
 	*  With OpenJDK:
         ```
@@ -57,53 +57,53 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 	*  With OpenJDK:
         ```
-        sudo zypper install -y git wget unzip java-11-openjdk-devel which gzip tar curl xz net-tools
+        sudo zypper install -y git wget unzip java-11-openjdk-devel which gzip tar xz net-tools
         ```
 
 	*  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
         ```
-        sudo zypper install -y git wget unzip tar which gzip tar curl xz net-tools
+        sudo zypper install -y git wget unzip tar which gzip tar xz net-tools
         ```
 	    *  Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
     
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
-        sudo zypper install -y git wget unzip tar which gzip tar curl xz net-tools
+        sudo zypper install -y git wget unzip tar which gzip tar xz net-tools
         ```
 	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
     
-*  Ubuntu (18.04, 20.04, 22.04)
+*  Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 	*  With OpenJDK:
         ```
         sudo apt-get update
-        sudo apt-get install -y wget git openjdk-11-jdk unzip tar curl net-tools xz-utils
+        sudo apt-get install -y wget git openjdk-11-jdk unzip tar net-tools xz-utils
         ```
 
  	*  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
         ```
         sudo apt-get update
-        sudo apt-get install -y wget git unzip tar curl net-tools xz-utils
+        sudo apt-get install -y wget git unzip tar net-tools xz-utils
         ```
 	    *  Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
     
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
         sudo apt-get update
-        sudo apt-get install -y wget git unzip tar curl net-tools xz-utils
+        sudo apt-get install -y wget git unzip tar net-tools xz-utils
         ```
 	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
     
 
 _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
-* _At the time of creating these build instructions, SonarQube was verified with: IBM Semeru Runtime (`build 11.0.16.1+1`) and Eclipse Adoptium Temurin Runtime (`build 11.0.16.1+1`)._
+* _At the time of creating these build instructions, SonarQube was verified with: IBM Semeru Runtime (`build 11.0.17+8`) and Eclipse Adoptium Temurin Runtime (`build 11.0.17+8`)._
 
-### Step 2: Download and extract SonarQube 9.6.1.59531 and sonar-scanner-cli 4.7.0.2747
+### Step 2: Download and extract SonarQube 9.7.1.62043 and sonar-scanner-cli 4.7.0.2747
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-9.6.1.59531.zip
-unzip sonarqube-9.6.1.59531.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-9.7.1.62043.zip
+unzip sonarqube-9.7.1.62043.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.7.0.2747-linux.zip
 unzip sonar-scanner-cli-4.7.0.2747-linux.zip
 ```
@@ -112,9 +112,9 @@ unzip sonar-scanner-cli-4.7.0.2747-linux.zip
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-9.6.1.59531
-cd $SOURCE_ROOT/sonarqube-9.6.1.59531/lib/
-java -jar sonar-application-9.6.1.59531.jar
+sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-9.7.1.62043
+cd $SOURCE_ROOT/sonarqube-9.7.1.62043/lib/
+java -jar sonar-application-9.7.1.62043.jar
 ```
 _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
@@ -153,9 +153,10 @@ Once the scanner completes, its analysis results will be posted to SonarQube ser
 
 _**Note:**_
 * _You can run scanner for JavaScript, PHP in the same way as above. Just make sure you are in the appropriate base directory of the project you are testing._
-* _`nodejs` is required to run scanner for JavaScript, Download latest stable Node.js from [here](https://nodejs.org/en/download/current/). Make sure that GCC  > 4.9.4 is installed to use Node.js_
+* _`nodejs` is required to run scanner for JavaScript, Download latest stable Node.js from [here](https://nodejs.org/en/download/current/)._
 
 ## References:
 - https://docs.sonarqube.org/latest/
-- https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/
+- https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/                                       
 - https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-gradle/
+- https://docs.sonarqube.org/latest/analysis/languages/javascript/
