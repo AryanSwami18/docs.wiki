@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.15.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.15.3 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
 *	SLES (12 SP5, 15 SP3, 15 SP4)
 *	Ubuntu (18.04, 20.04, 22.04)
@@ -17,7 +17,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.15.2/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.15.3/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh
@@ -35,13 +35,13 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 * RHEL 9.0
 
   ```shell
-  sudo yum install -y wget rpmdevtools zlib-devel zlib
+  sudo yum install -y rpmdevtools zlib-devel zlib
   ```
 
 * SLES (12 SP5, 15 SP3, 15 SP4)
 
   ```shell
-  sudo zypper install -y wget gzip awk zlib-devel
+  sudo zypper install -y gzip awk zlib-devel
   ```
 
 * Build Ruby from the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby)
@@ -60,17 +60,17 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL
 
   ```shell
-  gem install fluentd -v 1.15.2
+  gem install fluentd -v 1.15.3
   ```
 
 * Ubuntu & SLES
 
   ```shell
-  sudo gem install fluentd -v 1.15.2
+  sudo gem install fluentd -v 1.15.3
   ```
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
-_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.15.2`._
+_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.15.3`._
 
 ## Step 2: Testing (Optional)
 #### 2.1) Quick test of the fluentd installation
