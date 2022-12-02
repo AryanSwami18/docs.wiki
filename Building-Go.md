@@ -1,5 +1,7 @@
 # Building Go
 
+_**Note**_: These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 Below versions of Go are available in respective distributions at the time of creation of these build instructions:
 * RHEL (7.8, 7.9) have `1.9.4`
 * RHEL (8.4, 8.6, 9.0) have `1.17.12`
