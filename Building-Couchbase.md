@@ -35,7 +35,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 mkdir $SOURCE_ROOT/patch
 ```
 
-*   Ubuntu (18.04)
+*   Ubuntu 18.04
 ```bash
 sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
@@ -53,7 +53,7 @@ sudo ln -sf /usr/bin/python2 /usr/bin/python
 export LANG=en_US.UTF-8
 ```
 
-*   Ubuntu (20.04)
+*   Ubuntu 20.04
 ```bash
 sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
@@ -95,10 +95,10 @@ export LANG=en_US.UTF-8
 export LD_LIBRARY_PATH=/usr/local/lib64:/usr/local/lib/:/usr/lib64:/usr/lib/:$LD_LIBRARY_PATH
 ```
 
-*   RHEL (8.4)
+*   RHEL 8.4
 ```bash
 sudo yum install -y atk-devel autoconf automake binutils-devel bison bzip2 \
-  clang cmake cups-devel flex gcc gcc-c++ git gnome-keyring golang \
+  clang cmake cups-devel flex gcc gcc-c++ git gnome-keyring \
   libcurl-devel libev-devel libevent-devel libuv libuv-devel \
   libtool lz4-devel make ncurses-devel ninja-build numactl-devel openssl-devel openssl-perl\
   pcre-devel python2 python3 python3-devel python3-httplib2 snappy-devel tar texinfo \
@@ -162,7 +162,7 @@ sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 export LANG=en_US.UTF-8
 ```
 
-*   Install Go 1.15.5 **(For Ubuntu, RHEL 7.x and SLES 12 SP5 only)**
+*   Install Go 1.15.5 **(For Ubuntu, RHEL and SLES 12 SP5 only)**
 ```bash
 cd $SOURCE_ROOT
 wget https://golang.org/dl/go1.15.5.linux-s390x.tar.gz
@@ -601,7 +601,7 @@ sudo make install
 ```bash
 cd $SOURCE_ROOT
 export GO111MODULE=on
-go install github.com/golang/protobuf/protoc-gen-go@v1.2.0
+go get github.com/golang/protobuf/protoc-gen-go@v1.2.0
 sudo cp $HOME/go/bin/protoc-gen-go /usr/local/bin
 git clone https://github.com/protocolbuffers/protobuf.git
 cd protobuf
