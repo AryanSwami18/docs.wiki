@@ -45,10 +45,16 @@ export SOURCE_ROOT=/<source_root>/
   source /opt/rh/rh-php72/enable
   ```
 
-* RHEL (8.4, 8.6, 9.0)
+* RHEL (8.4, 8.6)
 
   ```bash
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig php php-devel php-json php-pear
+  ```
+
+* RHEL 9.0
+
+  ```bash
+  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig php php-devel php-json php-pear diffutils pcre2
   ```
 
 * SLES 12 SP5
