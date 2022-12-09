@@ -2,15 +2,15 @@
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.4, 8.6, 9.0) have `7.5.11`
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1) have `7.5.15`
 * SLES 15 SP3 has `7.3.1`
 * SLES 15 SP4 has `8.3.10`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 9.1.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 9.2.5 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 ## _**General Note:**_
 
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/9.1.7/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/9.2.5/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -38,7 +38,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/9.1.7/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/9.2.5/patch"
 ```
 * RHEL (7.8, 7.9)
 
@@ -48,7 +48,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   source /opt/rh/devtoolset-7/enable
   ```
 
-* RHEL (8.4, 8.6, 9.0)
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum install -y make gcc gcc-c++ tar wget git git-core patch xz curl python3
@@ -71,16 +71,20 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo zypper install -y make gcc gcc-c++ wget tar git xz gzip curl patch python3
   ```
   
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y gcc g++ tar wget git make xz-utils patch curl python3
   ```
 
-* Install GO 1.17.2 version
+* Install GO v1.19
 
-   - Instructions for building GO can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+  ```bash
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
+  bash build_go.sh -y -v 1.19
+  go version
+  ```
 
 * Install Nodejs
 
@@ -111,7 +115,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   cd $GOPATH
   git clone https://github.com/grafana/grafana.git
   cd grafana
-  git checkout v9.1.7
+  git checkout v9.2.5
   wget -O yarnrc.patch $PATCH_URL/yarnrc.patch
   git apply yarnrc.patch
   ```
