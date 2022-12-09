@@ -7,11 +7,11 @@ _**General Notes:**_
 
 WildFly binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** WildFly(v26.1.1) was verified at the time of creation of these instructions_
+_**Note:** WildFly(v27.0.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Java
 
-*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+*   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
         ```
@@ -30,7 +30,7 @@ _**Note:** WildFly(v26.1.1) was verified at the time of creation of these instru
         sudo yum install -y java-11-openjdk-devel
         ```
   
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   Ubuntu (18.04, 20.04, 22.04, 22.10)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
         ```
@@ -51,7 +51,6 @@ _**Note:** WildFly(v26.1.1) was verified at the time of creation of these instru
         sudo apt-get update
         sudo apt-get install -y openjdk-11-jdk
         ```
-
 
 ## Step 2: Set Environment Variables
 
