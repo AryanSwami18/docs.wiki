@@ -7,12 +7,12 @@ _**General Notes:**_
 
 Apache Geode binaries are available and can be downloaded from [here](https://geode.apache.org/releases/). To use these binaries, Java needs to be installed on mentioned distributions.
 
-_**Note:** Apache Geode(v1.14.4) was verified at the time of creation of these instructions_
+_**Note:** Apache Geode(v1.15.1) was verified at the time of creation of these instructions_
 
-## Step 1: Install Prerequisites  
+## Step 1: Install Prerequisites
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
-  
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+
   ```bash
   sudo yum install -y wget unzip tar java-1.8.0-openjdk-devel
   ```
@@ -23,8 +23,8 @@ _**Note:** Apache Geode(v1.14.4) was verified at the time of creation of these i
   sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (18.04, 20.04, 22.04)
-  
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
+
   ```bash
   sudo apt-get update
   sudo apt-get install -y wget unzip tar openjdk-8-jdk
@@ -45,13 +45,13 @@ Extract binary tar to `/<source_root>/` and follow steps given below
 export SOURCE_ROOT=/<source_root>/
 export PATH=$SOURCE_ROOT/<apache_geode_binary_directory>/bin:$PATH
 ```
-  
+
 * Check installed Apache Geode version
 
   ```bash
   gfsh version
   ```
-  
+
 * To start locator and server, run following commands :
 
   ```bash
@@ -72,23 +72,23 @@ Write a client application using gradle in different terminal.
 
 * Install Gradle
 
-  ```bash  
+  ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   wget https://services.gradle.org/distributions/gradle-5.5-bin.zip
-  unzip gradle-5.5-bin.zip
+  unzip -q gradle-5.5-bin.zip
   export JAVA_HOME=<path to java>
   export PATH=$JAVA_HOME/bin:$PATH:$SOURCE_ROOT/gradle-5.5/bin
   ```
-  
-* Create `$SOURCE_ROOT/build.gradle` file with following contents 
-  
+
+* Create `$SOURCE_ROOT/build.gradle` file with following contents
+
   ```gradle
   apply plugin: 'java'
   apply plugin: 'application'
-  
+
   mainClassName = 'HelloWorld'
-  
+
   repositories { mavenCentral() }
   dependencies {
     compile 'org.apache.geode:geode-core:1.4.0'
@@ -97,7 +97,7 @@ Write a client application using gradle in different terminal.
   ```
 
 * Create directory `$SOURCE_ROOT/src/main/java` and create a file at `$SOURCE_ROOT/src/main/java/HelloWorld.java` with following contents 
-  
+
   ```java
   import java.util.Map;
   import org.apache.geode.cache.Region;
@@ -122,13 +122,13 @@ Write a client application using gradle in different terminal.
     }
   }
   ```
-  
+
 * Build and run the HelloWorld example:
 
   ```bash
   gradle run
   ```
-  
+
   Gradle build is successful as the application will connect to the running cluster, create a local cache, put data in the cache, and print the cached data to the console:
 
   ```bash
@@ -144,4 +144,4 @@ Write a client application using gradle in different terminal.
 
 ## References:
 - https://geode.apache.org
-- https://github.com/apache/geode/blob/rel/v1.14.4/README.md
+- https://github.com/apache/geode/blob/rel/v1.15.1/README.md
