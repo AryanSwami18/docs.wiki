@@ -2,14 +2,14 @@
 
 Below versions of Keystone are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu 18.04 has `13.0.4`
 * Ubuntu 20.04 has `17.0.1`
+* Ubuntu 22.04 has `21.0.0`
 
 The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) latest version on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6)
-* SLES (12 SP5, 15 SP3)
-* Ubuntu 18.04
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+* SLES 15 SP4
+* Ubuntu (20.04, 22.04)
 
 _**General notes:**_
 
@@ -17,8 +17,7 @@ _**General notes:**_
 * A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it
 
 _**Note**:_ 
-* _Keystone(v21.0.0) was verified at the time of creation of these instructions_
-* _For Ubuntu 20.04, v21.0.0 can be installed via Ubuntu Cloud Archive. Refer [this](https://docs.openstack.org/install-guide/environment-packages-ubuntu.html) for more details._
+* _Keystone(v22.0.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Build using script
 
@@ -27,7 +26,7 @@ If you want to build and install Keystone using manual steps, go to step 2.
 Use the following commands to build Keystone using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Keystone). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/21.0.0/build_keystone.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/22.0.0/build_keystone.sh
 
 # Run bash build_keystone.sh -h to see all available options
 bash build_keystone.sh
@@ -38,58 +37,63 @@ bash build_keystone.sh
   ```bash
    export SOURCE_ROOT=/<source_root>/
   ```
-* RHEL (7.8, 7.9)
-
-  ```bash
-  sudo yum install -y gcc gcc-c++ openssl.s390x httpd httpd-devel mariadb-server mariadb-devel sqlite-devel
-  ```
-  
-  * Build Python 3.10.x
-	-- Instructions for building Python 3.10.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
-* RHEL (8.4, 8.6)
+* RHEL (8.4, 8.6, 8.7)
   
   ```bash
-  sudo yum install -y python3-devel libffi-devel openssl-devel gcc make gcc-c++ python3-mod_wsgi.s390x httpd httpd-devel mariadb-devel  mariadb-server procps sqlite-devel.s390x cargo curl wget
+  sudo yum install -y python39-devel libffi-devel curl wget openssl-devel gcc make gcc-c++ python39-mod_wsgi httpd httpd-devel mariadb-server procps sqlite-devel python39-pip perl mariadb-devel mariadb-server
   ```
 
-* SLES 12 SP5
-
-  ```bash
-  sudo zypper install -y apache2-mod_wsgi libopenssl-devel gcc make gawk apache2 apache2-devel mariadb libmariadb3 gcc-c++ libmysqld-devel
-  ```
+* RHEL (9.0. 9.1)
   
-  * Build Python 3.10.x
-	-- Instructions for building Python 3.10.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
-
-* SLES 15 SP3
-
   ```bash
-   sudo zypper install -y libopenssl-devel libffi-devel gcc make python3-devel python3-pip gawk apache2  apache2-devel mariadb libmariadb-devel gcc-c++ cargo curl wget
+  sudo yum install -y python3-devel libffi-devel cargo curl wget openssl-devel gcc make gcc-c++ python3-mod_wsgi httpd httpd-devel procps sqlite-devel python3-pip perl
   ```
 
-* Ubuntu 18.04 
+  * Add below content at end of **/etc/yum.repos.d/MariaDB.repo** file:
+      ```bash
+      [mariadb]
+      name = MariaDB-10.11.1
+      baseurl=http://mirror.mariadb.org/mariadb-10.11.1/yum/rhel9-s390x
+      gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+      gpgcheck=1
+      ```
+  * Install MariaDB:
+      ```bash
+      sudo yum install -y MariaDB-devel mariadb-server
+      ```
+
+
+* SLES 15 SP4
+
+  ```bash
+  sudo zypper install -y libopenssl-devel libffi-devel gcc make python310-devel python310-pip gawk apache2 apache2-devel mariadb libmariadb-devel gcc-c++ cargo curl wget
+  ```
+
+* Ubuntu (20.04, 22.04)
 
    ```bash
-    sudo apt-get update
-    sudo apt-get install -y python3-pip libffi-dev libssl-dev  mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2  apache2-dev wget cargo curl
+  sudo apt-get update
+  sudo apt-get install -y python3-pip libffi-dev mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2 apache2-dev wget curl uwsgi-plugin-python3
    ```
 
-* Install mod_wsgi (For RHEL 7.x and SLES 12.x)
+* Install OpenSSL (For RHEL 9.x)
 
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/GrahamDumpleton/mod_wsgi/archive/4.9.0.tar.gz
-  tar -xvf 4.9.0.tar.gz
-  cd mod_wsgi-4.9.0/
-  ./configure --with-apxs=/usr/bin/apxs2 --with-python=/usr/local/bin/python3 # For SLES
-  ./configure --with-apxs=/usr/bin/apxs --with-python=/usr/local/bin/python3  # For RHEL
-  make
+  wget https://www.openssl.org/source/old/1.1.1/openssl-1.1.1l.tar.gz
+  tar -xf openssl-1.1.1l.tar.gz
+  cd openssl-1.1.1l/
+  ./config shared enable-ec_nistp_64_gcc_128 -Wl,-rpath=/usr/local/ssl/lib --prefix=/usr/local/ssl
+  make -j $(nproc)
   sudo make install
-  sudo chmod 755 /usr/lib64/apache2/mod_wsgi.so 	# For SLES
-  sudo chmod 755 /usr/lib64/httpd/modules/mod_wsgi.so   # For RHEL
+  hash -r
+  sudo ln -s /usr/local/ssl/bin/openssl /usr/local/bin/openssl
+  sudo mv /usr/bin/openssl /usr/bin/openssl_ORIG
+  sudo ln -s /usr/local/ssl/bin/openssl /usr/bin/openssl
+  openssl version
   ```
   
-* Install rustc (For RHEL 7.x and SLES 12.x)
+* Install rustc (For RHEL 8.x, Ubuntu (20.04, 22.04))
 
   ```bash
   cd $SOURCE_ROOT
@@ -101,74 +105,50 @@ bash build_keystone.sh
   rustc -V
   cargo  -V
   ```
-  
+
 ## Step 3: Set Environmental Variables
 
-  * For RHEL 7.x, 8.x and SLES 12.x
+  * For RHEL (8.x, 9.x)
    ```bash
      export PATH=/usr/local/bin:$PATH
-     sudo ldconfig /usr/local/lib64   # Only for RHEL 7.x
    ```
   
 ## Step 4: Install additional python packages
 
-* RHEL (7.8, 7.9)
+* RHEL (8.x, 9.x)
 
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 flask==1.1.2 itsdangerous==2.0.1 python-openstackclient keystone==21.0.0 greenlet==1.1.0 mysqlclient mod_wsgi jinja2==3.0.0 werkzeug==0.16.1
+  sudo pip3 install alembic==1.8.1 amqp==5.1.1 aniso8601==9.0.1 appdirs==1.4.4 attrs==22.1.0 autopage==0.5.1 bcrypt==4.0.1 cachetools==5.2.0 certifi==2022.9.24 cffi==1.15.1 charset-normalizer==2.1.1 click==8.1.3 cliff==4.0.0 cmd2==2.4.2 cryptography debtcollector==2.5.0 decorator==5.1.1 defusedxml==0.7.1 dnspython==2.2.1 dogpile.cache==1.1.8 elementpath==3.0.2 eventlet==0.33.1 extras==1.0.0 fasteners==0.18 fixtures==4.0.1 Flask==2.1.0 Flask-RESTful==0.3.9 futurist==2.4.1 greenlet==2.0.1 idna==3.4 importlib-metadata==5.0.0 iso8601==1.1.0 itsdangerous==2.1.2 Jinja2==3.0.0 jmespath==1.0.1 jsonpatch==1.32 jsonpointer==2.3 jsonschema==4.17.0 keystone==22.0.0 keystoneauth1==5.0.0 keystonemiddleware==10.1.0 kombu==5.2.4 Mako==1.2.4 MarkupSafe==2.1.1 mod-wsgi==4.9.4 msgpack==1.0.4 munch==2.5.0 mysqlclient==2.1.1 netaddr==0.8.0 netifaces==0.11.0 oauthlib==3.2.2 openstacksdk==0.102.0 os-service-types==1.7.0 osc-lib==2.6.2 oslo.cache==3.3.0 oslo.concurrency==5.0.1 oslo.config==9.0.0 oslo.context==5.0.0 oslo.db==12.2.0 oslo.i18n==5.1.0 oslo.log==5.0.2 oslo.messaging==14.0.0 oslo.metrics==0.5.0 oslo.middleware==5.0.0 oslo.policy==4.0.0 oslo.serialization==5.0.0 oslo.service==3.0.0 oslo.upgradecheck==2.0.0 oslo.utils==6.0.1 osprofiler==3.4.3 packaging==21.3 passlib==1.7.4 Paste==3.5.2 PasteDeploy==3.0.1 pbr==5.11.0 prettytable==3.5.0 prometheus-client==0.15.0 pycadf==3.1.1 pycparser==2.21 pyinotify==0.9.6 PyJWT==2.6.0 pyOpenSSL==21.0.0 pyparsing==3.0.9 pyperclip==1.8.2 pyrsistent==0.19.2 pysaml2==7.2.1 python-cinderclient==9.1.0 python-dateutil==2.8.2 python-keystoneclient==5.0.1 python-novaclient==18.1.0 python-openstackclient==6.0.0 pytz==2022.6 PyYAML==6.0 repoze.lru==0.7 requests==2.28.1 requestsexceptions==1.4.0 rfc3986==2.0.0 Routes==2.5.1 scrypt==0.8.20 simplejson==3.18.0 six==1.16.0 SQLAlchemy==1.4.44 sqlalchemy-migrate==0.13.0 sqlparse==0.4.3 statsd==4.0.1 stevedore==4.1.1 Tempita==0.5.2 testresources==2.0.1 testscenarios==0.5.0 testtools==2.5.0 urllib3==1.26.12 vine==5.0.0 wcwidth==0.2.5 WebOb==1.8.7 Werkzeug==2.2.2 wrapt==1.14.1 xmlschema==2.1.1 yappi==1.4.0 zipp==3.10.0 uwsgi --ignore-installed
   ```
-
-* RHEL 8.x
-
-  ```bash
-  sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone==21.0.0 mysqlclient jinja2==3.0.0 werkzeug==0.16.1
-  ```
-* SLES 12 SP5
-  ```bash
-  sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 flask==1.1.2 itsdangerous==2.0.1 python-openstackclient keystone==21.0.0 greenlet==1.1.0 mysqlclient jinja2==3.0.0 werkzeug==0.16.1
-  ```
-* SLES 15 SP3
+* SLES 15 SP4
 
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 flask==1.1.2 python-openstackclient keystone==21.0.0 mysqlclient mod_wsgi jinja2==3.0.0 werkzeug==0.16.1
+  sudo pip3 install alembic==1.8.1 amqp==5.1.1 aniso8601==9.0.1 appdirs==1.4.4 attrs==22.1.0 autopage==0.5.1 bcrypt==4.0.1 cachetools==5.2.0 certifi==2022.9.24 cffi==1.15.1 charset-normalizer==2.1.1 click==8.1.3 cliff==4.0.0 cmd2==2.4.2 cryptography debtcollector==2.5.0 decorator==5.1.1 defusedxml==0.7.1 dnspython==2.2.1 dogpile.cache==1.1.8 elementpath==3.0.2 eventlet==0.33.1 extras==1.0.0 fasteners==0.18 fixtures==4.0.1 Flask==2.1.0 Flask-RESTful==0.3.9 futurist==2.4.1 greenlet==2.0.1 idna==3.4 importlib-metadata==5.0.0 iso8601==1.1.0 itsdangerous==2.1.2 Jinja2==3.0.0 jmespath==1.0.1 jsonpatch==1.32 jsonpointer==2.3 jsonschema==4.17.0 keystone==22.0.0 keystoneauth1==5.0.0 keystonemiddleware==10.1.0 kombu==5.2.4 Mako==1.2.4 MarkupSafe==2.1.1 mod-wsgi==4.9.4 msgpack==1.0.4 munch==2.5.0 mysqlclient==2.1.1 netaddr==0.8.0 netifaces==0.11.0 oauthlib==3.2.2 openstacksdk==0.102.0 os-service-types==1.7.0 osc-lib==2.6.2 oslo.cache==3.3.0 oslo.concurrency==5.0.1 oslo.config==9.0.0 oslo.context==5.0.0 oslo.db==12.2.0 oslo.i18n==5.1.0 oslo.log==5.0.2 oslo.messaging==14.0.0 oslo.metrics==0.5.0 oslo.middleware==5.0.0 oslo.policy==4.0.0 oslo.serialization==5.0.0 oslo.service==3.0.0 oslo.upgradecheck==2.0.0 oslo.utils==6.0.1 osprofiler==3.4.3 packaging==21.3 passlib==1.7.4 Paste==3.5.2 PasteDeploy==3.0.1 pbr==5.11.0 prettytable==3.5.0 prometheus-client==0.15.0 pycadf==3.1.1 pycparser==2.21 pyinotify==0.9.6 PyJWT==2.6.0 pyOpenSSL==21.0.0 pyparsing==3.0.9 pyperclip==1.8.2 pyrsistent==0.19.2 pysaml2==7.2.1 python-cinderclient==9.1.0 python-dateutil==2.8.2 python-keystoneclient==5.0.1 python-novaclient==18.1.0 python-openstackclient==6.0.0 pytz==2022.6 PyYAML==6.0 repoze.lru==0.7 requests==2.28.1 requestsexceptions==1.4.0 rfc3986==2.0.0 Routes==2.5.1 scrypt==0.8.20 simplejson==3.18.0 six==1.16.0 SQLAlchemy==1.4.44 sqlalchemy-migrate==0.13.0 sqlparse==0.4.3 statsd==4.0.1 stevedore==4.1.1 Tempita==0.5.2 testresources==2.0.1 testscenarios==0.5.0 testtools==2.5.0 urllib3==1.26.12 vine==5.0.0 wcwidth==0.2.5 WebOb==1.8.7 Werkzeug==2.2.2 wrapt==1.14.1 xmlschema==2.1.1 yappi==1.4.0 zipp==3.10.0 uwsgi --ignore-installed
   ```
-* Ubuntu 18.04
+* Ubuntu (20.04, 22.04)
   
   ```bash
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install cryptography==3.3.1 python-openstackclient keystone==21.0.0 mysqlclient mod_wsgi 
+  sudo pip3 install alembic==1.8.1 amqp==5.1.1 aniso8601==9.0.1 appdirs==1.4.4 attrs==22.1.0 autopage==0.5.1 bcrypt==4.0.1 cachetools==5.2.0 certifi==2022.9.24 cffi==1.15.1 charset-normalizer==2.1.1 click==8.1.3 cliff==4.0.0 cmd2==2.4.2 cryptography debtcollector==2.5.0 decorator==5.1.1 defusedxml==0.7.1 dnspython==2.2.1 dogpile.cache==1.1.8 elementpath==3.0.2 eventlet==0.33.1 extras==1.0.0 fasteners==0.18 fixtures==4.0.1 Flask==2.1.0 Flask-RESTful==0.3.9 futurist==2.4.1 greenlet==2.0.1 idna==3.4 importlib-metadata==5.0.0 iso8601==1.1.0 itsdangerous==2.1.2 Jinja2==3.0.0 jmespath==1.0.1 jsonpatch==1.32 jsonpointer==2.3 jsonschema==4.17.0 keystone==22.0.0 keystoneauth1==5.0.0 keystonemiddleware==10.1.0 kombu==5.2.4 Mako==1.2.4 MarkupSafe==2.1.1 mod-wsgi==4.9.4 msgpack==1.0.4 munch==2.5.0 mysqlclient==2.1.1 netaddr==0.8.0 netifaces==0.11.0 oauthlib==3.2.2 openstacksdk==0.102.0 os-service-types==1.7.0 osc-lib==2.6.2 oslo.cache==3.3.0 oslo.concurrency==5.0.1 oslo.config==9.0.0 oslo.context==5.0.0 oslo.db==12.2.0 oslo.i18n==5.1.0 oslo.log==5.0.2 oslo.messaging==14.0.0 oslo.metrics==0.5.0 oslo.middleware==5.0.0 oslo.policy==4.0.0 oslo.serialization==5.0.0 oslo.service==3.0.0 oslo.upgradecheck==2.0.0 oslo.utils==6.0.1 osprofiler==3.4.3 packaging==21.3 passlib==1.7.4 Paste==3.5.2 PasteDeploy==3.0.1 pbr==5.11.0 prettytable==3.5.0 prometheus-client==0.15.0 pycadf==3.1.1 pycparser==2.21 pyinotify==0.9.6 PyJWT==2.6.0 pyOpenSSL==21.0.0 pyparsing==3.0.9 pyperclip==1.8.2 pyrsistent==0.19.2 pysaml2==7.2.1 python-cinderclient==9.1.0 python-dateutil==2.8.2 python-keystoneclient==5.0.1 python-novaclient==18.1.0 python-openstackclient==6.0.0 pytz==2022.6 PyYAML==6.0 repoze.lru==0.7 requests==2.28.1 requestsexceptions==1.4.0 rfc3986==2.0.0 Routes==2.5.1 scrypt==0.8.20 simplejson==3.18.0 six==1.16.0 SQLAlchemy==1.4.44 sqlalchemy-migrate==0.13.0 sqlparse==0.4.3 statsd==4.0.1 stevedore==4.1.1 Tempita==0.5.2 testresources==2.0.1 testscenarios==0.5.0 testtools==2.5.0 urllib3==1.26.12 vine==5.0.0 wcwidth==0.2.5 WebOb==1.8.7 Werkzeug==2.2.2 wrapt==1.14.1 xmlschema==2.1.1 yappi==1.4.0 zipp==3.10.0 uwsgi --ignore-installed
   ```
 
   _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
 
 ## Step 5: Configure and start MariaDB server
 
-* Initialize MariaDB server
-  * RHEL and SLES 
+* Initialize MariaDB server ( For RHEL 8.x and SLES) 
 
     ```bash
     sudo /usr/bin/mysql_install_db --user=mysql
     ```
-
-  * Ubuntu 18.04
-
-    ```bash
-    sudo mkdir -p /var/lib/mysql/data
-    sudo chown -R mysql:mysql /var/lib/mysql/data
-    sudo /usr/sbin/mysqld --initialize --user=mysql --datadir=/var/lib/mysql/data
-    sudo mkdir -p /var/log/mysql
-    sudo mkdir -p /var/run/mysqld
-    sudo chown -R mysql:mysql /var/run/mysqld
-    ```
   
-* Start MariaDB service 
+* Start MariaDB service
 
   ```bash
-  sudo /usr/bin/mysqld_safe --user=mysql & 
+  sudo /usr/bin/mysqld_safe --user=mysql &       # For RHEL 8.x, SLES 15 SP4
+  sudo mysqld_safe &                             # For RHEL 9.x, Ubuntu(20.04, 22.04)
   ```
 
 ## Step 6: Create user and grant privileges on Keystone database
@@ -197,7 +177,7 @@ Follow below instruction to create Keystone database and grant required privileg
 ```bash
 sudo mkdir -p /etc/keystone/
 cd /etc/keystone/
-sudo wget -O keystone.conf https://docs.openstack.org/keystone/yoga/_static/keystone.conf.sample
+sudo wget -O keystone.conf https://docs.openstack.org/keystone/zed/_static/keystone.conf.sample
 export OS_KEYSTONE_CONFIG_DIR=/etc/keystone
 ```
 
@@ -211,7 +191,7 @@ export OS_KEYSTONE_CONFIG_DIR=/etc/keystone
 * Populate Keystone database
 
   ```bash
-  keystone-manage db_sync
+  sudo keystone-manage db_sync
   ```
 
 ## Step 8: Initialize fernet key repository
@@ -228,7 +208,8 @@ sudo keystone-manage credential_setup --keystone-user keystone --keystone-group 
 ## Step 9: Bootstrap the Identity service
 
 ```bash
-keystone-manage bootstrap --bootstrap-password ADMIN_PASS \
+sudo keystone-manage bootstrap \
+--bootstrap-password ADMIN_PASS \
 --bootstrap-admin-url http://<KEYSTONE_HOST_IP>:35357/v3/ \
 --bootstrap-internal-url http://<KEYSTONE_HOST_IP>:5000/v3/ \
 --bootstrap-public-url http://<KEYSTONE_HOST_IP>:5000/v3/ \
@@ -244,31 +225,22 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
 * ### Edit httpd.conf
   
-  * RHEL (7.8, 7.9)
+  * RHEL (8.x, 9.x)
     * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
 
       ```apache
       ServerName <KEYSTONE_HOST_IP>
       Include /etc/httpd/sites-enabled/
-      LoadModule wsgi_module /usr/lib64/httpd/modules/mod_wsgi.so
-      ```
-      
-  * RHEL (8.4, 8.6)
-    * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
-
-      ```apache
-      ServerName <KEYSTONE_HOST_IP>
-      Include /etc/httpd/sites-enabled/
-      LoadModule wsgi_module /usr/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
+      LoadModule wsgi_module /usr/local/lib64/python3.9/site-packages/mod_wsgi/server/mod_wsgi-py39.cpython-39-s390x-linux-gnu.so
       ```    
   
-  * SLES 15 SP3
+  * SLES 15 SP4
     * Add below content at end of **/etc/apache2/httpd.conf** file:
 
       ```apache
       ServerName <KEYSTONE_HOST_IP>
       Include /etc/apache2/sites-enabled/
-      LoadModule wsgi_module /usr/lib64/python3.6/site-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
+      LoadModule wsgi_module /usr/local/lib64/python3.10/site-packages/mod_wsgi/server/mod_wsgi-py310.cpython-310-s390x-linux-gnu.so
       ```
 
       _**Note**_: Comment out the below line in **/etc/apache2/httpd.conf** file if it exist:
@@ -277,70 +249,45 @@ Follow below instructions to enable wsgi to serve Keystone requests
       Include /etc/apache2/sysconfig.d/include.conf
       ```
 
-
-  * SLES 12 SP5
-    * Add below content at end of **/etc/apache2/httpd.conf** file:
-
-      ```apache
-      ServerName <KEYSTONE_HOST_IP>
-      Include /etc/apache2/sites-enabled/
-      LoadModule wsgi_module /usr/lib64/apache2/mod_wsgi.so
-      ```
-
-      _**Note**_: Comment out the below line in **/etc/apache2/httpd.conf** file if it exist:
-
-      ```apache
-      Include /etc/apache2/sysconfig.d/include.conf
-      ```
-      
-  * Ubuntu 18.04
-    * Add below content at end of **/etc/apache2/apache2.conf** file:
-
-      ```apache
-      ServerName <KEYSTONE_HOST_IP>
-      LoadModule wsgi_module /usr/local/lib/python3.6/dist-packages/mod_wsgi/server/mod_wsgi-py36.cpython-36m-s390x-linux-gnu.so
-      ```
 
 * ### Add wsgi-keystone.conf
 
-  * RHEL (7.8, 7.9, 8.4, 8.6)
+  * RHEL (8.x, 9.x)
 
     ```bash
     sudo mkdir -p /etc/httpd/sites-available
     sudo mkdir -p /etc/httpd/sites-enabled
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/21.0.0/conf/rhel-wsgi-keystone.conf
+    sudo curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/22.0.0/conf/rhel-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/httpd/sites-available/
     ```
     
-
-  * SLES (12 SP5, 15 SP3)
+  * SLES 15 SP4
 
     ```bash
     sudo mkdir -p /etc/apache2/sites-available
     sudo mkdir -p /etc/apache2/sites-enabled
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/21.0.0/conf/sles-wsgi-keystone.conf
-    sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
-    ```
-
-  * Ubuntu 18.04
-
-    ```bash
-    curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/21.0.0/conf/ubuntu-wsgi-keystone.conf
+    sudo curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/22.0.0/conf/sles-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
     ```
 
 * ### Enable the Identity service virtual host
 
-  * RHEL 
+  * RHEL (8.x, 9.x)
 
     ```bash
     sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled
     ```
 
-  * SLES and Ubuntu 
+  * SLES 15 SP4
 
     ```bash
     sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
+    ```
+
+  * Ubuntu (20.04, 22.04)
+
+    ```bash
+    sudo uwsgi --http-socket 127.0.0.1:5000 --plugin /usr/lib/uwsgi/plugins/python3_plugin.so --wsgi-file $(which keystone-wsgi-public) &
     ```
 
 * ### Start apache service
@@ -349,12 +296,6 @@ Follow below instructions to enable wsgi to serve Keystone requests
 
     ```bash
     sudo /usr/sbin/httpd
-    ```
-
-  * Ubuntu 
-
-    ```bash
-    sudo service apache2 restart
     ```
 
 _**Note**_:
@@ -372,24 +313,18 @@ _**Note**_:
   export OS_PROJECT_NAME=admin
   export OS_USER_DOMAIN_NAME=Default
   export OS_PROJECT_DOMAIN_NAME=Default
-  export OS_AUTH_URL=http://<KEYSTONE_HOST_IP>:35357/v3
+  export OS_AUTH_URL=http://<KEYSTONE_HOST_IP>:5000/v3
   export OS_IDENTITY_API_VERSION=3
   ```
 
-* Create symlinks for RHEL 7.x / 8.x 
+* Create symlinks for RHEL (8.x, 9.x)
   
    ```bash
    sudo ln -s /usr/local/bin/keystone-wsgi-admin /bin/
    sudo ln -s /usr/local/bin/keystone-wsgi-public /bin/
    ```
- 
- * Update PATH in `wsgi-keystone.conf` for SLES 12.x 
   
-   ```bash
-   sudo sed -i 's/\/usr\/bin/\/usr\/local\/bin/g' /etc/apache2/sites-available/wsgi-keystone.conf
-   ```
-  
- * Run any Keystone command and check if it succeeds. For example
+* Run any Keystone command and check if it succeeds. For example
   
    ```bash
    openstack service list
@@ -397,5 +332,5 @@ _**Note**_:
    ```
 
 ### References:
-- https://docs.openstack.org/keystone/yoga/install/
+- https://docs.openstack.org/keystone/zed/install/
 - https://docs.openstack.org/keystone/latest/
