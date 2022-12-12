@@ -6,11 +6,11 @@ _**General Notes:**_
 
 Apache Ignite binaries are available and can be downloaded from [here](https://ignite.apache.org/download.cgi#binaries). Following are the dependencies to be installed.
 
-_**Note:** Apache Ignite(v2.13.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Ignite(v2.14.0) was verified at the time of creation of these instructions_
 
 ####  1. Install Java
 
-* RHEL(7.8, 7.9, 8.4, 8.5, 8.6)
+* RHEL(7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
   * With OpenJDK 11
   ```shell
   sudo yum install -y java-11-openjdk-devel
@@ -22,7 +22,7 @@ _**Note:** Apache Ignite(v2.13.0) was verified at the time of creation of these 
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* SLES(12 SP5, 15 SP3)
+* SLES(12 SP5, 15 SP3, 15 SP4)
   * With OpenJDK 11
   ```shell
   sudo zypper install -y java-11-openjdk-devel
@@ -34,7 +34,7 @@ _**Note:** Apache Ignite(v2.13.0) was verified at the time of creation of these 
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
 
-* Ubuntu(18.04, 20.04, 21.10, 22.04)
+* Ubuntu(18.04, 20.04, 22.04, 22.10)
   * With OpenJDK 11
   ```shell
   sudo apt-get update
