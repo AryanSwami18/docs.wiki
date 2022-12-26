@@ -1,8 +1,8 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.4.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.5.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7)
 * SLES (12 SP5, 15 SP3, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04)
 
@@ -18,7 +18,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.4.3/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.5.2/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-g++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-g++
   ```
 
-* RHEL (8.4, 8.6)
+* RHEL (8.4, 8.6, 8.7)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python39 python39-devel
@@ -106,9 +106,9 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
   * Build and Install OpenSSL (For RHEL 7.x and SLES 12 SP5)
     ```bash
     cd $SOURCE_ROOT
-    wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1q.tar.gz
-    tar -xzf openssl-1.1.1q.tar.gz
-    cd openssl-1.1.1q
+    wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1s.tar.gz
+    tar -xzf openssl-1.1.1s.tar.gz
+    cd openssl-1.1.1s
     ./config --prefix=/usr/local --openssldir=/usr/local
     make
     sudo make install
@@ -150,8 +150,8 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
     wget --no-check-certificate -O rustup-init.sh https://sh.rustup.rs
     bash rustup-init.sh -y
     export PATH=$PATH:$HOME/.cargo/bin
-    rustup toolchain install 1.59.0
-    rustup default 1.59.0
+    rustup toolchain install 1.65.0
+    rustup default 1.65.0
     ```
 
 
@@ -162,9 +162,9 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
 
    ```bash
    cd $SOURCE_ROOT
-   wget --no-check-certificate https://go.dev/dl/go1.17.12.linux-s390x.tar.gz
-   chmod ugo+r go1.17.12.linux-s390x.tar.gz
-   sudo tar -C /usr/local -xzf go1.17.12.linux-s390x.tar.gz
+   wget --no-check-certificate https://go.dev/dl/go1.18.7.linux-s390x.tar.gz
+   chmod ugo+r go1.18.7.linux-s390x.tar.gz
+   sudo tar -C /usr/local -xzf go1.18.7.linux-s390x.tar.gz
    export PATH=$PATH:/usr/local/go/bin
    sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
    go version
@@ -202,7 +202,7 @@ If you get an error like `setfacl: Operation not supported`. ACL might be disabl
 Please note that ACL cannot be enabled or modified from NFS client.
 
 ## Step 3: Build and Test Beats
-### 3.1) Download Beats Source
+### 3.1) Download Beats Source and Apply the Patches
 
 ```bash
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
@@ -212,7 +212,9 @@ mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone https://github.com/elastic/beats.git
 cd beats
-git checkout v8.4.3
+git checkout v8.5.2
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.5.2/patch/nan.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.5.2/patch/cpuinfo.patch | git apply
 ```
 
 ### 3.2) Compile, test and generate configuration files for Beats
@@ -279,22 +281,6 @@ Although primarily seen on RHEL systems, executing a beat or generating unittest
   chkconfig rngd on
   ```
 
-* There are a number of test failures in `metricbeat` and they are currently being investigated:
-  * `github.com/elastic/beats/v7/metricbeat/module/etcd/metrics`
-  * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/proxy`
-  * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/controllermanager`
-  * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/scheduler`
-  * `github.com/elastic/beats/v7/metricbeat/module/kubernetes/apiserver`
-  * `github.com/elastic/beats/v7/metricbeat/mb/testing/data`
-
-* There maybe a few test failures as below, which are also observed on x86.
-  * `test_base.Test.test_input_id`
-  * `test_base.Test.test_read_events_with_existing_registry`
-  * `test_base.Test.test_read_events_with_include_matches`
-  * `test_base.Test.test_start_with_selected_journal_file`
-  * `test_base.Test.test_start_with_selected_journal_file_with_cursor_fallback`
-  * `test_umask.TestUmask.test_output_file_perms`
-
 * Certain test cases fail occasionally for `filebeat` but pass on running tests again:
   * `test_json.py`
   * `test_keystore.py`
@@ -345,4 +331,4 @@ or disable strict permission and ownership check from commandline
 ## Reference
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/auditbeat/8.4/running-on-docker.html>
+- <https://www.elastic.co/guide/en/beats/auditbeat/8.5/running-on-docker.html>
