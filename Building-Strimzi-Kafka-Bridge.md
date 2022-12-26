@@ -1,5 +1,7 @@
 # Building Strimzi Kafka Bridge
 
+**Note**: These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 The instructions provided below specify the steps to build or install Strimzi Kafka Bridge 0.22.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
