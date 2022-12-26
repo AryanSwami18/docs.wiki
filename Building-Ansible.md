@@ -24,7 +24,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v7.0.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v7.1.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -33,6 +33,7 @@ _**Note:** Ansible(v7.0.0) was verified at the time of creation of these instruc
    ```shell
 	sudo yum install -y gcc libffi-devel openssl-devel
 	export LANG="en_US.UTF-8"
+	export LC_ALL=en_US.UTF-8
    ```
 
 * RHEL (8.4, 8.6, 8.7)
