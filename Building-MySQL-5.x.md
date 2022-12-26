@@ -4,7 +4,7 @@ Below versions of MySQL are available in respective distributions at the time cr
 
 *	Ubuntu 18.04 has `5.7.40`
 
-The instructions provided below specify the steps to build [MySQL](https://www.mysql.com/) version 5.7.39 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [MySQL](https://www.mysql.com/) version 5.7.40 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9)
 *	SLES 12 SP5
 
@@ -21,7 +21,7 @@ If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.39/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/5.7.40/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES (12 SP5)
     ```shell
-    sudo zypper install -y bison cmake gawk gcc gcc-c++ git-core libopenssl-devel make ncurses-devel
+    sudo zypper install -y bison cmake gawk gcc gcc-c++ git-core libopenssl-devel make libyui-ncurses-devel
     ```
 
 ### Step 3: Build MySQL
@@ -52,7 +52,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server
 cd mysql-server
-git checkout mysql-5.7.39
+git checkout mysql-5.7.40
 mkdir build
 cd build
 ```
