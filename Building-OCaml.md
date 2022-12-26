@@ -3,18 +3,18 @@
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `4.05.0`
-*    RHEL (8.4, 8.6) has `4.07.0`
-*    RHEL 9.0 has `4.11.1`
+*    RHEL (8.4, 8.6, 8.7) has `4.07.0`
+*    RHEL (9.0, 9.1) has `4.11.1`
 *    SLES 12 SP5 has `4.03.0` 
 *    SLES (15 SP3, 15 SP4) has `4.05.0`
 *    Ubuntu 18.04 has `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
-*    Ubuntu 22.04 has `4.13.1`
+*    Ubuntu (22.04, 22.10) has `4.13.1`
 
-The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v4.14.0 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.0.0 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 *    SLES (12 SP5, 15 SP3, 15 SP4)
-*    Ubuntu (18.04, 20.04, 22.04)
+*    Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_  
 
@@ -28,18 +28,28 @@ _**General Notes:**_
 
 * RHEL (7.8, 7.9)
   ```shell
-  sudo yum install -y gcc make git awk sed diff
+  sudo subscription-manager repos --enable=rhel-7-server-for-system-z-devtools-rpms
+  sudo yum install -y git flex bison make wget unzip tar qt5-qtbase-devel texlive devtoolset-7 autoconf automake gcc awk sed diff 
+  # Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
+  scl enable devtoolset-7 bash
   ```
-* RHEL (8.4, 8.6, 9.0)
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
   ```shell
   sudo yum install -y gcc make git gawk sed diffutils
   ```
-* SLES (12 SP5, 15 SP3, 15 SP4) 
+* SLES 12 SP5 
+  ```shell
+  sudo zypper install -y automake gcc7 git make texinfo libtool pkg-config gcc7-c++
+  sudo rm -rf /usr/bin/gcc /usr/bin/g++ /usr/bin/cc
+  sudo ln -s /usr/bin/gcc-7 /usr/bin/gcc
+  sudo ln -s /usr/bin/g++-7 /usr/bin/g++
+  sudo ln -s /usr/bin/gcc /usr/bin/cc
+  ```
+* SLES (15 SP3, 15 SP4) 
   ```shell
   sudo zypper install -y gcc make git gawk sed diffutils
   ```
-
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
   ```shell
   sudo apt-get update
   sudo apt-get -y install gcc make git gawk sed diffutils
@@ -50,7 +60,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/ocaml/ocaml.git
   cd ocaml
-  git checkout 4.14.0
+  git checkout 5.0.0
   ```
 
 ## Build and Install
@@ -80,10 +90,10 @@ _**General Notes:**_
   ```
   The output should be:
   ```shell
-  The OCaml toplevel, version 4.14.0
+  The OCaml toplevel, version 5.0.0
   ```
   
 # References
  - http://ocaml.org
  - http://caml.inria.fr/ocaml/release.en.html
- - https://ocaml.org/releases/4.14/notes/INSTALL.adoc
+ - https://v2.ocaml.org/releases/5.0/notes/INSTALL.adoc
