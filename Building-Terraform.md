@@ -4,11 +4,11 @@ Below version of Terraform is available in respective distribution at the time o
 
 - SLES 15 SP4 have `0.13.4`
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.3.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.3.6 on Linux on IBM Z for following distributions:
 
-- RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+- RHEL (7.8, 7.9, 8.4, 8.6,  8.7, 9.0, 9.1)
 - SLES (12 SP5, 15 SP3, 15 SP4)
-- Ubuntu (18.04, 20.04, 22.04)
+- Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 
@@ -22,7 +22,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.3.0/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.3.6/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   source /opt/rh/rh-git227/enable
   ```
   
-  - RHEL (8.4, 8.6, 9.0)
+- RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum install -y git wget tar gcc diffutils
@@ -57,18 +57,24 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y git-core wget tar gcc gzip
   ```
 
-- Ubuntu (18.04, 20.04, 22.04)
+- Ubuntu (18.04, 20.04, 22.04, 22.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y git wget tar gcc
   ```
 
-* Install Go version `1.19.1`
+* Install Go version `1.19.3`
+
   ```bash
   cd $SOURCE_ROOT
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
-  bash build_go.sh -v 1.19.1
+  export GO_VERSION="1.19.3"
+  wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
+  chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
+  sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
+  export PATH=/usr/local/go/bin:$PATH
+  sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc (For Ubuntu Only)
+  go version
   ```
 
 ## 3) Create Terraform binary
@@ -81,7 +87,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $GOPATH/src/github.com/hashicorp
   git clone https://github.com/hashicorp/terraform.git
   cd terraform
-  git checkout v1.3.0
+  git checkout v1.3.6
   go install .
 ```
 
@@ -98,8 +104,8 @@ The `terraform` binary will be created in folder `$GOPATH/bin/`
 ## 4) Execute Test Cases(Optional)
 
 ```bash
-cd $GOPATH/src/github.com/hashicorp
-go test ./...
+cd $GOPATH/src/github.com/hashicorp/terraform
+go test -v ./...
 ```
 
 _**Note:**_ In case of unexpected test failures, please try re-running the test individually. Use below command to execute the test individually:
