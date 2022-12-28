@@ -2,20 +2,19 @@
 
 Below versions of XMLSec are available in respective distributions:
 
-*    RHEL (7.8, 7.9) has `1.2.20`
-*    RHEL (8.4, 8.5, 8.7) has `1.2.25`
-*    RHEL (9.0, 9.1) has `1.2.29`
-*    SLES (12 SP5, 15 SP3) has `1.2.28`
+*    RHEL (7.8, 7.9) have `1.2.20`
+*    RHEL (8.4, 8.6, 8.7) have `1.2.25`
+*    RHEL (9.0, 9.1) have `1.2.29`
+*    SLES (12 SP5, 15 SP3, 15 SP4) have `1.2.28`
 *    Ubuntu 18.04 has `1.2.25`
 *    Ubuntu 20.04 has `1.2.28`
-*    Ubuntu 21.10 has `1.2.32`
 *    Ubuntu 22.04 has `1.2.33`
 *    Ubuntu 22.10 has `1.2.34`
 
 The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.2.36 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-*    SLES (12 SP5,15 SP3)
+*    SLES (12 SP5,15 SP3, 15 SP4)
 *    Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
@@ -32,7 +31,7 @@ _**General Notes:**_
     sudo yum install git make libtool libxslt-devel libtool-ltdl-devel diffutils devtoolset-7 
     ```
 
-*   RHEL (8.4, 8.5, 8.7)
+*   RHEL (8.4, 8.6, 8.7)
     ```shell
     sudo yum install git make libtool libxslt-devel libtool-ltdl-devel diffutils 
     ```
@@ -50,12 +49,12 @@ _**General Notes:**_
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
 
-*   SLES 15 SP3
+*   SLES (15 SP3, 15 SP4)
     ```shell
     sudo zypper install git-core gcc make libtool libxslt-devel libopenssl-devel gawk
     ```
 
-*  Ubuntu (18.04, 20.04, 21.10, 22.04)
+*  Ubuntu (18.04, 20.04, 22.04, 22.10)
    ```shell
    sudo apt-get update
    sudo apt-get install git make libtool libxslt1-dev autoconf libssl-dev libtool-bin pkg-config
