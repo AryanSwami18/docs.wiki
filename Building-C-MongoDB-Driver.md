@@ -1,16 +1,4 @@
-# Building C MongoDB Driver
-
-Below versions of C MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
-
-*  RHEL 7.8, 7.9 have `1.9.2`
-*  RHEL 8.4, 8.5, 8.6 have `1.21.1`
-*  Ubuntu 18.04 has `1.9.2`
-*  Ubuntu 20.04 has `1.16.1`
-*  Ubuntu 22.04 has `1.21.0`
-
-The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.21.2 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-*	Ubuntu (18.04, 20.04, 22.04)
+# Building MongoDB C Driver
 
 _**General Notes:**_
 
@@ -18,47 +6,16 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and Install MongoDB C Driver
+MongoDB C Driver can be installed with Package Manager as mentioned [here](http://mongoc.org/libmongoc/current/installing.html#install-libmongoc-with-a-package-manager)
 
-#### 1.1) Install build dependencies
-  ```bash
-  export SOURCE_ROOT=/<source_root>/
+_**Note:** MongoDB C Driver(v1.23.1) was verified at the time of creation of these instructions_
+
+## Step 1: Install MongoDB C Driver
+
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+  ```shell
+  sudo yum install mongo-c-driver.s390x mongo-c-driver-devel.s390x gcc-c++ wget tar diffutils
   ```
-  * RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
-    ```
-    sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig tar wget
-    ```
-
-    * CMake 3.3.2
-
-      ```
-      cd $SOURCE_ROOT
-      wget https://cmake.org/files/v3.3/cmake-3.3.2.tar.gz
-      tar -xzf cmake-3.3.2.tar.gz
-      cd cmake-3.3.2
-      ./bootstrap --prefix=/usr
-      make
-      sudo make install
-      ```
-
-  * Ubuntu (18.04, 20.04, 22.04)
-    ```
-    sudo apt-get update
-    sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget
-    ```
-
-#### 1.2) Configure, build and install the MongoDB C Driver
-```shell
-cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.21.2/mongo-c-driver-1.21.2.tar.gz
-tar -xzf mongo-c-driver-1.21.2.tar.gz
-cd mongo-c-driver-1.21.2
-mkdir cmake-build
-cd cmake-build
-cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
-make
-sudo make install
-```
 
 ## Step 2: Basic validation test
 
@@ -126,7 +83,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.21.2");
+    BSON_APPEND_UTF8 (doc, "version", "1.23.1");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -166,16 +123,6 @@ int main (int argc, char *argv[])
 
 #### 2.3) Execute
 
-  Set environment variables:
-  ```bash
-  # For RHEL
-  export LD_LIBRARY_PATH=/usr/local/lib64
-  export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
-  # For Ubuntu
-  export LD_LIBRARY_PATH=/usr/local/lib
-  export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
-  ```
-
   Compile and run the test program by:
   ```
   gcc -o test test.c $(pkg-config --libs --cflags libmongoc-1.0)
@@ -184,7 +131,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-  { "_id" : { "$oid" : "61e0524e3e9c9dd14a788942" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.21.2" }
+  { "_id" : { "$oid" : "61e0524e3e9c9dd14a788942" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.23.1" }
 { "_id" : { "$oid" : "61e0524e3e9c9dd14a788943" }, "line" : "0" }
 { "_id" : { "$oid" : "61e0524e3e9c9dd14a788944" }, "line" : "1" }
 { "_id" : { "$oid" : "61e0524e3e9c9dd14a788945" }, "line" : "2" }
