@@ -62,12 +62,18 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc-c++ tar unzip openssl-devel make git wget zip ant ruby
     ```
 
-  * Ubuntu (18.04, 20.04)
+  * Ubuntu 18.04
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y g++ tar git make wget locales locales-all unzip zip gzip gawk ant bison flex openssl libssl-dev libdb-dev libgdbm-dev libreadline-dev zlib1g zlib1g-dev
+    ```
+    
+  * Ubuntu 20.04
     ```bash
     sudo apt-get update
     sudo apt-get install -y g++ tar git make wget locales locales-all unzip ruby-dev ant zip
     ```
-
+    
   * SLES 12 SP5
     ```bash
     sudo zypper install -y gcc-c++ tar unzip libopenssl-devel make git wget zip gzip gawk
@@ -124,7 +130,7 @@ export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-#### 2.4) Download and install Ruby (For RHEL 7.x and SLES 12 SP5 only)
+#### 2.4) Download and install Ruby (Only for Ubuntu 18.04, SLES, RHEL (7.x, 8.x))
 
 ```bash
 cd $SOURCE_ROOT
@@ -214,15 +220,21 @@ See https://puppet.com/docs/puppet/7/server/configuration.html for more informat
 
   * RHEL (8.4, 8.6, 9.0)
     ```bash
-    sudo yum install -y gcc-c++ tar make wget ruby-devel
+    sudo yum install -y gcc-c++ tar make wget openssl-devel ruby-devel gzip gawk
     ```
 
-  * Ubuntu (18.04, 20.04, 22.04)
+  * Ubuntu 18.04
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y g++ tar make wget gzip gawk ant bison flex openssl libssl-dev libdb-dev libgdbm-dev libreadline-dev zlib1g zlib1g-dev
+    ```
+    
+  * Ubuntu (20.04, 22.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y g++ tar make wget ruby-dev
     ```
-
+    
   * SLES 12 SP5
     ```bash
     sudo zypper install -y gcc-c++ tar openssl-devel make wget gzip awk gzip
@@ -230,10 +242,10 @@ See https://puppet.com/docs/puppet/7/server/configuration.html for more informat
 
   * SLES (15 SP3, 15 SP4)
     ```bash
-    sudo zypper install -y gcc-c++ tar make wget ruby-devel
+    sudo zypper install -y gcc-c++ tar make wget libopenssl-devel ruby-devel gzip gawk
     ```
 
-#### 3.2) Download and install Ruby (Only for SLES 12 SP5 and RHEL 7.x )
+#### 3.2) Download and install Ruby (Only for Ubuntu 18.04, SLES, RHEL (7.x, 8.x))
 
 ```bash
 cd $SOURCE_ROOT
@@ -271,8 +283,6 @@ The following command will run Puppet agent in test mode using the default confi
 ```bash
 puppet agent -t
 ```
-
-**_Note:_** *You may encounter a `puppet: command not found` error message on SLES 15 SP3 or SLES 15 SP4, run the following command to manually link the executable to the system `PATH`: `sudo ln -s /usr/lib64/ruby/gems/2.5.0/gems/puppet-7.18.0/bin/puppet /usr/local/bin/puppet`*
 
 ## References:
 
