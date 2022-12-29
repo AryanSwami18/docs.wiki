@@ -4,13 +4,13 @@ The following version of Consul are available in the respective distribution at 
 
 * Ubuntu 18.04 has `0.6.4`
 * Ubuntu 20.04 has `1.5.2`
-* Ubuntu 22.04 has `1.8.7`
+* Ubuntu (22.04, 22.10) have `1.8.7`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.13.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.14.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 ***General Notes:***
 
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.13.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.14.2/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   source /opt/rh/rh-git227/enable
   ```
 
-* RHEL (8.4, 8.6, 9.0)
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng unzip
@@ -58,34 +58,42 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * SLES (12 SP5, 15 SP3, 15 SP4)
 
   ```bash
-  sudo zypper install -y which curl gcc git-core make wget awk unzip
+  sudo zypper install -y which curl gcc git-core make wget awk unzip tar
   ```
 
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y curl gcc git make wget unzip
   ```
 
+* Add symlink to gcc(Only for SLES and RHEL distros)
+```bash
+sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+```
+
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
-bash build_go.sh -v 1.18.2
+wget https://go.dev/dl/go1.19.3.linux-s390x.tar.gz
+tar -xzf go1.19.3.linux-s390x.tar.gz
+    
+sudo rm -rf /usr/local/go /usr/bin/go
+sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
+sudo ln -sf $SOURCE_ROOT/go/bin/gofmt /usr/bin/
 ```
 
 ### 1.3) Get the source code and build Consul
 
 ```bash
 export GOPATH=$SOURCE_ROOT
-export PATH=$GOPATH/bin:$PATH
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.13.2
+git checkout v1.14.2
 make tools
 make dev
 
@@ -101,9 +109,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.13.2
-Revision 0e046bbb3+CHANGES
-Build Date 2022-09-20T20:30:07Z
+Consul v1.14.2
+Revision 0ba7a4018+CHANGES
+Build Date 2022-11-30T19:54:31Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -118,19 +126,15 @@ make test
 The `make test` command will run the tests.
 
 _**Note:**_
-  _1. Following test is failing on s390x and x86 :_<br/>
-  * _`github.com/hashicorp/consul/agent/checks`_
-  * _`github.com/hashicorp/consul/agent`_ 
- 
-  _2. If you encounter a failure in `TestTakeReturn` under `github.com/hashicorp/consul/sdk/freeport`, changing ulimit to a larger number could make the test pass. For example:_
+   _1. If you encounter a failure in `TestTakeReturn` under `github.com/hashicorp/consul/sdk/freeport`, changing ulimit to a larger number could make the test pass. For example:_
   ```bash
   ulimit -n 2048
   ```
-  _3. If you encounter a failure in `TestDebugCommand` under `github.com/hashicorp/consul/command/debug`, setting umask value to 0022 could make the test pass. For example:_
+  _2. If you encounter a failure in `TestDebugCommand` under `github.com/hashicorp/consul/command/debug`, setting umask value to 0022 could make the test pass. For example:_
   ```bash
   umask 0022
   ```
-  _4. Some tests under `github.com/hashicorp/consul/agent/consul` might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
+  _3. Some tests might fail. Re-run these tests individually and they should pass. In case of unexpected test failures, try running the test individually using command:_
   ```bash
   go test -v <package_name> -run <failed_test_name>
   ```
