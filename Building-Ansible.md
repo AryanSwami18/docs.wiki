@@ -2,15 +2,14 @@
 
 Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
 
-*  RHEL (8.4, 8.6, 8.7, 9.1) have `6.3.0`
-*  RHEL 9.0 have `5.4.0`
+*  RHEL (8.4, 8.6, 8.7, 9.0, 9.1) have `6.3.0`
 *  SLES 12 SP5 has `2.8.1`
 *  SLES 15 SP3 has `2.9.21`
 *  SLES 15 SP4 has `2.9.27`
 *  Ubuntu 18.04 has `2.5.1`
 *  Ubuntu 20.04 has `2.9.6`
 *  Ubuntu 22.04 has `2.10.8`
-*  Ubuntu 22.10 has `2.12.4`
+*  Ubuntu 22.10 has `5.5.0`
 
 _**Note:** For Ubuntu (20.04, 22.04, 22.10), please refer to this [link](https://docs.ansible.com/ansible/latest/installation_guide/installation_distros.html#installing-ansible-on-ubuntu) to install Ansible from the community Ansible PPA (ppa:ansible/ansible)._
 
