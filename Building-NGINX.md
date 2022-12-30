@@ -2,23 +2,24 @@
 
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (8.4, 8.6) has `1.14.1`
-*    RHEL 9.0 has `1.20.1`
+*    RHEL (8.4, 8.6, 8.7) has `1.14.1`
+*    RHEL (9.0, 9.1) has `1.20.1`
 *    Ubuntu 18.04 has `1.14.0`
 *    Ubuntu (20.04, 22.04) has `1.18.0`
+*    Ubuntu 22.10 has `1.22.0`
 *    SLES 12 SP5 has `1.14.2`
 *    SLES 15 SP3 has `1.19.8`
 *    SLES 15 SP4 has `1.21.5`
 
-The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.22.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.22.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9)
 * SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu 18.04
+* Ubuntu (18.04, 22.10)
 
 _**Note:**_ 
 * _For Ubuntu (20.04, 22.04), Please Refer to this [link](https://nginx.org/en/linux_packages.html#Ubuntu) to install NGINX Stable version from repository._
-* _For Rhel (8.x, 9.0), Please Refer to this [link](https://nginx.org/en/linux_packages.html#RHEL-CentOS) to install NGINX Stable version from repository._
+* _For Rhel (8.x, 9.x), Please Refer to this [link](https://nginx.org/en/linux_packages.html#RHEL-CentOS) to install NGINX Stable version from repository._
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -34,7 +35,7 @@ _**General Notes:**_
    Use the following commands to build nginx using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.22.0/build_nginx.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.22.1/build_nginx.sh
 
    # Build nginx
    bash build_nginx.sh  
@@ -60,20 +61,20 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
     sudo zypper install -y pcre-devel wget tar xz gcc make zlib-devel diffutils gzip 
     ```
 	
-* Ubuntu 18.04
+* Ubuntu (18.04, 22.10)
 
     ```source-shell
     sudo apt-get update
     sudo apt-get install -y wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
     ``` 
 
-#### 1.3)  Download and unpack the NGINX 1.22.0 source package
+#### 1.3)  Download and unpack the NGINX 1.22.1 source package
 
 ```source-shell
 cd $SOURCE_ROOT
-wget http://nginx.org/download/nginx-1.22.0.tar.gz
-tar xvf nginx-1.22.0.tar.gz
-cd nginx-1.22.0
+wget http://nginx.org/download/nginx-1.22.1.tar.gz
+tar xvf nginx-1.22.1.tar.gz
+cd nginx-1.22.1
 ```
 
 #### 1.4)  Build and Install NGINX
