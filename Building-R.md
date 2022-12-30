@@ -4,16 +4,16 @@ Below versions of R are available in respective distributions at the time of cre
 
 * Ubuntu 18.04 has `3.4.4`
 * Ubuntu 20.04 has `3.6.3`
-* Ubuntu 22.04 has `4.1.2`
+* Ubuntu (22.04, 22.10) have `4.1.2`
 * SLES 12 SP5 has `3.2.5`
 * SLES 15 SP3 has `3.5.0`
 * SLES 15 SP4 has `4.1.2`
-* RHEL (8.4, 8.6, 9.0) have `4.2.1`
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1) have `4.2.2`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.2.1 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.2.2 on Linux on IBM Z for following distributions:
+*	RHEL (7.8, 7.9)
 *	SLES (12 SP5, 15 SP3, 15 SP4)
-*	Ubuntu (18.04, 20.04, 22.04)
+*	Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -24,10 +24,10 @@ _**General Notes:**_
 
 If you want to build R manually, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.2.1/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.2.2/build_r.sh).  Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.2.1/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.2.2/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -j (Temurin11|Semeru11|OpenJDK) -t option for executing build along with tests with specific java ] 
@@ -41,19 +41,19 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 #### 2.1) Install dependencies
 
 
-  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+  * RHEL (7.8, 7.9)
 	
        ```
        sudo yum install -y gcc wget tar make rpm-build zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros info gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel help2man procps which glibc-common
       ```
- 
+      
   * SLES (12 SP5, 15 SP3, 15 SP4)
 
       ```
       sudo zypper install -y wget tar rpm-build help2man zlib-devel xz-devel ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel xorg-x11-devel perl-macros texinfo texlive-ae texlive-fancyvrb
       ```
 
-  * Ubuntu (18.04, 20.04, 22.04)  
+  * Ubuntu (18.04, 20.04, 22.04, 22.10)  
 
       ```  
       sudo apt-get update
@@ -69,7 +69,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 	* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+  * RHEL (7.8, 7.9)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
@@ -77,7 +77,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (18.04, 20.04, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04, 22.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -92,21 +92,21 @@ _**Note:**_ At the time of creation of these build instructions R was verified w
    ```
   _**Note:** Make sure `/usr/local/bin` and `/sbin` are available in `PATH` environment variable._
 
-#### 2.4) Download R source code
+#### 2.4) Download R source code 
 
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-4/R-4.2.1.tar.gz
-  tar zxvf R-4.2.1.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.2.2.tar.gz
+  tar zxvf R-4.2.2.tar.gz
   ```
 
-#### 2.5) Build and Install R
+#### 2.5) Build and Install R 
 
   ```
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-4.2.1/configure --with-x=no --with-pcre1
+  ../R-4.2.2/configure --with-x=no --with-pcre1
   make
   sudo make install
   ```
@@ -115,7 +115,7 @@ _**Note:**_ At the time of creation of these build instructions R was verified w
 
 #### 3.1) Execute test cases
 
-  * For RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+  * For RHEL (7.8, 7.9)
 
     ```
     cd $SOURCE_ROOT/build
@@ -133,7 +133,7 @@ _**Note:**_ At the time of creation of these build instructions R was verified w
     make check
     ```
 
-  * For Ubuntu (18.04, 20.04, 22.04)
+  * For Ubuntu (18.04, 20.04, 22.04, 22.10)
 
     ```
     cd $SOURCE_ROOT/build
