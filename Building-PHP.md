@@ -3,19 +3,19 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 - RHEL (7.8, 7.9) has `5.4.16`
-- RHEL (8.4, 8.6) has `7.2.24`
-- RHEL 9.0 has `8.0.20`
-- SLES (12 SP5, 15 SP3) have `7.4.33`
+- RHEL (8.4, 8.6, 8.7) have `7.2.24`
+- RHEL (9.0, 9.1) have `8.0.20`
+- SLES (12 SP5, 15 SP3) have `7.4.6`
 - SLES 15 SP4 has `8.0.25`
 - Ubuntu 18.04 has `7.2.24`
 - Ubuntu 20.04 has `7.4.3`
-- Ubuntu 22.04 has `8.1.2`
+- Ubuntu (22.04, 22.10) have `8.1.7`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.1.11 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.2.0 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+- RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0 ,9.1)
 - SLES (12 SP5, 15 SP3, 15 SP4)
-- Ubuntu (18.04, 20.04, 22.04)
+- Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 
@@ -29,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.1.11/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.2.0/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.1.11"
+PACKAGE_VERSION="8.2.0"
 PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
@@ -54,13 +54,13 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   sudo yum install -y autoconf curl libcurl libcurl-devel libtool wget libxml2 libxml2-devel ncurses ncurses-devel libzip-devel libzip zlib-devel bzip2 git tar gcc gcc-c++ postgresql postgresql-devel pkgconfig make tcl
   ```
 
-- RHEL (8.4, 8.6)
+- RHEL (8.4, 8.6, 8.7)
 
   ```bash
   sudo yum install -y autoconf curl libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
   ```
 
-- RHEL 9.0
+- RHEL (9.0, 9.1)
 
   ```bash
   sudo yum install -y autoconf curl libtool openssl-devel libcurl-minimal libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc gcc-g++ bzip2 binutils wget
@@ -69,7 +69,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 - SLES 12 SP5
 
   ```bash
-  sudo zypper install -y autoconf curl libtool libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc gcc-c++ make gmp-devel mpfr-devel mpc-devel bzip2 wget
+  sudo zypper install -y autoconf curl libtool libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git tar postgresql10-devel=10.17-4.16.4 postgresql10 sqlite3-devel=3.36.0 zlib-devel gcc gcc-c++ make gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
 - SLES 15 SP3
@@ -95,7 +95,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline7 libreadline-dev libzip-dev libzip4 nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev git gcc g++ curl tar make bzip2 wget libgnutls28-dev
   ```
 
-- Ubuntu (20.04, 22.04)
+- Ubuntu (20.04, 22.04, 22.10)
 
   ```bash
   sudo apt-get update
@@ -153,7 +153,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   export LD_RUN_PATH
   ```
 
-- Set Environment (Only on RHEL (8.x, 9.0) and Ubuntu)
+- Set Environment (Only on RHEL (8.x, 9.x) and Ubuntu)
 
   ```bash
   export PREFIX=/usr/local
@@ -285,7 +285,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   - SLES 12 SP5: Test setlocale_variation2.phpt
   - Test pcntl_unshare_03.phpt,pcntl_unshare_04.phpt (also intermittently fails on x86)
   - RHEL 7.x: Test bug76815.phpt
-  - RHEL 8.x, UB (20.04, 22.04): Test bug76675.phpt and bug77535.phpt
+  - RHEL 8.x, UB (20.04, 22.04, 22.10): Test bug76675.phpt and bug77535.phpt
 
   _**Note:**_
 
@@ -315,9 +315,9 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.1.11 (cli) (built: Nov  1 2022 07:07:23) (NTS)
+PHP 8.2.0 (cli) (built: Dec 28 2022 05:59:05) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.1.11, Copyright (c) Zend Technologies
+Zend Engine v4.2.0, Copyright (c) Zend Technologies
 ```
 
 ### References:
