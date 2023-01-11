@@ -38,6 +38,9 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran libopenblas-dev curl -y
     wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.10.4/build_python3.sh
     bash build_python3.sh -y
+    sudo apt-get install -y gcc-8 g++-8
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-8 60 --slave /usr/bin/g++ g++ /usr/bin/g++-8
+    sudo update-alternatives --auto gcc
     sudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 40
     sudo ldconfig
     sudo pip3 install --upgrade pip
