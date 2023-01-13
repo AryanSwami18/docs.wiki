@@ -4,14 +4,13 @@ Below version of InfluxDB is available in respective distributions at the time o
 
 *   Ubuntu 18.04 has `1.1.1`
 *   Ubuntu 20.04 has `1.6.4`
-*   Ubuntu 22.04 has `1.6.7`
-*   SLES 15 SP3 has `1.7.8`
+*   Ubuntu (22.04, 22.10) have `1.6.7`
 *   SLES 15 SP4 has `1.8.10`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.5.1 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
-*   SLES (12 SP5, 15 SP3, 15 SP4)
-*   Ubuntu (18.04, 20.04, 22.04)
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.6.1 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*   SLES (12 SP5, 15 SP4)
+*   Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,7 +25,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build script. Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.5.1/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.6.1/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -47,13 +46,13 @@ export SOURCE_ROOT=/<source_root>/
     clang --version
     ```
 
-*   RHEL (8.4, 8.6)
+*   RHEL (8.4, 8.6, 8.7)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python38
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
-*   RHEL 9.0
+*   RHEL (9.0, 9.1)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
@@ -71,12 +70,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo /sbin/ldconfig
     gcc --version
     ```
-    
-*   SLES 15 SP3
-    ```bash
-    sudo zypper install -y git gcc gcc-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs14 make clang7 
-    ```
-    
+      
 *   SLES 15 SP4
     ```bash
     sudo zypper install -y git gcc gcc-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs16 make clang7 
@@ -88,7 +82,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make
     ```
 
-*   Ubuntu (20.04, 22.04)
+*   Ubuntu (20.04, 22.04, 22.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make nodejs
@@ -183,7 +177,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.5.1
+    git checkout v2.6.1
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -196,7 +190,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.5.1 (git: 5b6fdbf05d) build_date: 2022-11-22T06:10:33Z
+    InfluxDB v2.6.1 (git: 9dcf880) build_date: 2023-01-02T10:30:53Z
     ```
 
 #### Step 4: Test (optional)
@@ -214,4 +208,4 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 
 #### References:
 - https://github.com/influxdata/influxdb/blob/master/CONTRIBUTING.md#build-and-test
-- https://docs.influxdata.com/influxdb/v2.4/get-started/
+- https://docs.influxdata.com/influxdb/v2.6/get-started
