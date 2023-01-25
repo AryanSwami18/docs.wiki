@@ -6,10 +6,10 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu (22.04, 22.10) have `1.8.7`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.14.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.14.3 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 ***General Notes:***
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.14.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.14.3/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -55,7 +55,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y curl gcc git make wget diffutils procps-ng unzip
   ```
 
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 
   ```bash
   sudo zypper install -y which curl gcc git-core make wget awk unzip tar
@@ -76,8 +76,8 @@ sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget https://go.dev/dl/go1.19.3.linux-s390x.tar.gz
-tar -xzf go1.19.3.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.19.4.linux-s390x.tar.gz
+tar -xzf go1.19.4.linux-s390x.tar.gz
     
 sudo rm -rf /usr/local/go /usr/bin/go
 sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
@@ -93,7 +93,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.14.2
+git checkout v1.14.3
 make tools
 make dev
 
@@ -109,9 +109,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.14.2
-Revision 0ba7a4018+CHANGES
-Build Date 2022-11-30T19:54:31Z
+Consul v1.14.3
+Revision bd257019c+CHANGES
+Build Date 2022-12-13T17:13:55Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -181,8 +181,8 @@ _**Note:**_
   ```
   [
     {
-        "ID": "7b9dc35c-64f7-72e6-d9f3-3e9c6169f4e3",
-        "Node": "7d2671295c95",
+        "ID": "8af45f1a-c036-0ffd-6f8b-c95f26f4ca67",
+        "Node": "7faaf466c477",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
@@ -215,8 +215,8 @@ _**Note:**_
             "Expose": {}
         },
         "ServiceConnect": {},
-        "CreateIndex": 15,
-        "ModifyIndex": 15
+        "CreateIndex": 17,
+        "ModifyIndex": 17
     }
   ]
   ```
