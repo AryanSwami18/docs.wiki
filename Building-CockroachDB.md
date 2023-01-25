@@ -1,8 +1,8 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 22.1.7 on Linux on IBM Z for the following distributions:
-* Ubuntu (18.04, 20.04. 22.04)
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 22.2.2 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* Ubuntu (18.04, 20.04. 22.04, 22.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 1.2
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.1.7/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.2.2/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -30,35 +30,60 @@ In case of any errors, check logs for more details or go to STEP 1.2 to follow t
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* Ubuntu (18.04, 20.04)
-    ```shell
-    sudo apt-get update && sudo apt-get -y install autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python libresolv-wrapper
-    ```
-
-* Ubuntu 22.04
-    ```shell
-    sudo apt-get update && sudo apt-get -y install autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake libresolv-wrapper
-    ```
-
  * RHEL (7.8, 7.9)
     ```bash
-    sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-    sudo yum install -y devtoolset-7-gcc-c++ devtoolset-7-gcc git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel openssl-devel gettext-devel diffutils
+    sudo yum install -y gcc gcc-c++ bzip2 git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel openssl-devel gettext-devel diffutils keyutils-libs-devel
 
-    source /opt/rh/devtoolset-7/enable
+    export LD_LIBRARY_PATH=/usr/local/lib64:/usr/local/lib/:/usr/lib64:/usr/lib/:$LD_LIBRARY_PATH
     ```
 
- * RHEL (8.4, 8.6)
+ * RHEL (8.4, 8.6, 8.7)
     ```bash
-    sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel
+    sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel keyutils-libs-devel
     ```
 
-  * RHEL 9.0
+  * RHEL (9.0, 9.1)
     ```bash
-    sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 ghc-resolv zlib-devel diffutils libtool libarchive
+    sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 ghc-resolv zlib-devel diffutils libtool libarchive keyutils-libs-devel
     ```
 
-#### 1.3) Build and install CMake (For Ubuntu 18.04, Ubuntu 20.04, RHEL 7.x, RHEL 8.x)
+* Ubuntu (18.04, 20.04)
+    ```shell
+    sudo apt-get update && sudo apt-get -y install autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python libresolv-wrapper libkeyutils-dev
+    ```
+
+* Ubuntu (22.04, 22.10)
+    ```shell
+    sudo apt-get update && sudo apt-get -y install autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev
+    ```
+
+#### 1.3) Build and install GCC 10.2.0 (Only for RHEL 7.x)
+```bash
+cd $SOURCE_ROOT
+ver=10.2.0
+wget https://ftp.gnu.org/gnu/gcc/gcc-${ver}/gcc-${ver}.tar.gz
+tar xzf gcc-${ver}.tar.gz
+cd gcc-${ver}
+./contrib/download_prerequisites
+mkdir build-gcc
+cd build-gcc
+../configure --enable-languages=c,c++ --disable-multilib
+make -j$(nproc)
+sudo make install
+sudo ldconfig /usr/local/lib64 /usr/local/lib
+
+sudo mv /usr/bin/gcc /usr/bin/gcc-4.8.5
+sudo mv /usr/bin/g++ /usr/bin/g++-4.8.5
+sudo mv /usr/bin/c++ /usr/bin/c++-4.8.5
+sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/local/bin/gcc 40
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/local/bin/g++ 40
+sudo update-alternatives --install /usr/bin/c++ c++ /usr/local/bin/c++ 40
+export CC=/usr/local/bin/gcc
+export CXX=/usr/local/bin/g++
+```
+
+#### 1.4) Build and install CMake (For RHEL 7.0, Ubuntu 18.04, Ubuntu 20.04)
 
 ```bash
 cd $SOURCE_ROOT
@@ -71,7 +96,7 @@ sudo make install
 cmake --version
 ```
 
-#### 1.4) Build and install Git (Only for RHEL 7.x)
+#### 1.5) Build and install Git (Only for RHEL 7.x)
 
 ```bash
 cd $SOURCE_ROOT
@@ -85,7 +110,7 @@ sudo make install
 git --version
 ```
 
-#### 1.5) Build and Install Bazel
+#### 1.6) Build and Install Bazel
 * Ubuntu
     ```bash
     wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/build_bazel.sh
@@ -107,7 +132,21 @@ git --version
     bazel --version
     ```
 
-#### 1.6) Build and Install CockroachDB
+#### 1.7) Build and Install resolv_wrapper (RHEL only)
+```
+cd $SOURCE_ROOT
+wget https://ftp.samba.org/pub/cwrap/resolv_wrapper-1.1.7.tar.gz
+tar zxf resolv_wrapper-1.1.7.tar.gz
+cd resolv_wrapper-1.1.7
+mkdir obj
+cd obj
+cmake -DCMAKE_INSTALL_PREFIX=/usr/local ..
+cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+make
+sudo make install
+```
+
+#### 1.8) Build and Install CockroachDB
 
 *  Download source code
 
@@ -115,7 +154,7 @@ git --version
     cd $SOURCE_ROOT
     git clone https://github.com/cockroachdb/cockroach
     cd cockroach
-    git checkout v22.1.7
+    git checkout v22.2.2
     git submodule update --init --recursive    # Fetch the submodules
     ```
 
@@ -123,7 +162,7 @@ git --version
 
     ```bash
     cd $SOURCE_ROOT/cockroach
-    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.1.7/patch/crdb.patch
+    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.2.2/patch/crdb.patch
     git apply --reject --whitespace=fix $SOURCE_ROOT/cockroachdb.patch
     ```
 
@@ -133,12 +172,14 @@ git --version
     echo 'build --remote_cache=http://127.0.0.1:9867' > ~/.bazelrc
     echo 'build --config=dev
     build --config nolintonbuild' > .bazelrc.user
+    echo "test --test_tmpdir=$SOURCE_ROOT/cockroach/tmp" >> .bazelrc.user
     ./dev doctor
     ./dev build
-    bazel build c-deps:libgeos
+    bazel build c-deps:libgeos --config force_build_cdeps
+    sudo cp cockroach /usr/local/bin
     sudo mkdir -p /usr/local/lib/cockroach
-    sudo cp _bazel/bin/c-deps/libgeos/lib/libgeos.so /usr/local/lib/cockroach/
-    sudo cp _bazel/bin/c-deps/libgeos/lib/libgeos_c.so /usr/local/lib/cockroach/
+    sudo cp _bazel/bin/c-deps/libgeos_foreign/lib/libgeos.so /usr/local/lib/cockroach/
+    sudo cp _bazel/bin/c-deps/libgeos_foreign/lib/libgeos_c.so /usr/local/lib/cockroach/
     export PATH=$SOURCE_ROOT/cockroach:$PATH
     ```
   
@@ -146,24 +187,44 @@ git --version
 
 ```bash
 cd $SOURCE_ROOT/cockroach
-for PKG in acceptance base bench blobs cli clusterversion compose config geo gossip jobs keys kv roachpb rpc security server settings spanconfig sql startupmigrations storage testutils ts ui util workload
-do
-    printf -- "Testing pkg/$PKG ... \n"
-    ./dev test pkg/$PKG
-done
+./dev test -v
 ```
+
+There are currently known test failures on s390x.
+
+Many tests check for exact floating point values however due to optimizations on the s390x platform that cause small differences, tests in these packages will fail.
+
+   * `pkg/ccl/logictestccl (TestTenantLogic_geospatial)`
+   * `pkg/geo/geomfn`
+   * `pkg/sql/logictest (TestLogic_geospatial)`
+   * `pkg/sql/opt/exec/execbuilder (TestExecBuild_geospatial)`
+   * `pkg/sql/sem/eval`
+   * `pkg/sql/sem/eval_test`
+
+Tests in these packages fail because of platform dependent filenames in the stack traces.
+
+   * `pkg/util/log/logcrash`
+
+Tests in this package fail due to platform dependent hash function values.
+
+   * `pkg/sql/colflow`
+
+These specific tests in the `pkg/sql` package fail because the binary encoding of the sql plan is platform dependent but the plan is correct and is decoded correctly.
+
+   * `pkg/sql/opt/exec/execbuilder/tests/5node`
+       * `TestExecBuild_dist_vectorize`
+       * `TestExecBuild_explain_analyze_plans`
+       * `TestLogic_distsql_stats`
+   * `pkg/sql/logictest/tests/5node`
+       * `TestLogic_distsql_stats`
+
 _**Note:**_
+_1. Some test cases might experience time out problem. They should pass after increasing the timeout and run the test again. To run individual test with an increased time out. For example, `pkg/bench/rttanalysis` could fail due to timeout, we do the following:_
 
-* There are currently known test failures on s390x.  Many tests check for exact floating point values however due to optimizations on the s390x platform that cause small differences, tests in these packages will fail.
-
-  * github.com/cockroachdb/cockroach/pkg/geo
-
-* The following tests failed the same way on amd64:
-
-  * github.com/cockroachdb/cockroach/pkg/acceptance
-  * github.com/cockroachdb/cockroach/pkg/cli
-  * github.com/cockroachdb/cockroach/pkg/compose
-
+```
+cd $SOURCE_ROOT/cockroach
+./dev test pkg/bench/rttanalysis -v -- --test_timeout=3600
+```
 
 ### Step 3: Verify
 
@@ -174,13 +235,13 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v22.1.7-dirty
-Build Time:       2022/10/07 19:49:54
+Build Tag:        v22.2.2-dirty
+Build Time:       2023/01/05 19:20:45
 Distribution:     CCL
 Platform:         linux s390x (s390x-linux-gnu)
-Go Version:       go1.17.10
-C Compiler:       gcc 11.2.0
-Build Commit ID:  a346e7a64510df370cc945f2c771f0702cf1129d
+Go Version:       go1.19.1
+C Compiler:       gcc 11.3.0
+Build Commit ID:  07a53a36601e9ca5fcffcff55f69b43c6dfbf1c1
 Build Type:       development
 ```
 
