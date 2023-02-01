@@ -34,7 +34,9 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 * Ubuntu 18.04
   ```shell 
   sudo apt-get update  
-  sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.6-dev gcc g++ python3-distutils
+  sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.8-dev gcc g++ python3-distutils golang-1.18
+  sudo update-alternatives --install /usr/bin/go go /usr/lib/go-1.18/bin/go 50
+  sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 50
   ```
 
   * Bazel v3.4.1 - Instructions for building Bazel are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel/e7e5d7e616a01cf6577e6156eb484a18e650103c).
@@ -53,14 +55,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
  ```
  cd $SOURCE_ROOT/test-infra/
- bazel --output_base=/tmp/bazel/output build "--host_javabase=@local_jdk//:jdk" //prow/...
- ```
- **_Note:_** _While running the above command, build fails with an error "unknown Go version: 1.15.2". Run the following commands to re-build Prow components. Go v1.15.2 is used to resolve the plugins test failure._
- 
- ```
- cd $SOURCE_ROOT/test-infra/
- wget https://raw.githubusercontent.com/bazelbuild/rules_go/v0.24.3/go/private/sdk_list.bzl
- cp sdk_list.bzl /tmp/bazel/output/external/io_bazel_rules_go/go/private/sdk_list.bzl
+ sed -i "s|1.15.2|1.14.4|g" WORKSPACE
  bazel --output_base=/tmp/bazel/output build "--host_javabase=@local_jdk//:jdk" //prow/...
  ```
  
@@ -100,3 +95,4 @@ Prow deployment can be found at [Deploying Prow](https://github.com/kubernetes/t
 https://github.com/kubernetes/test-infra/tree/master/prow/
 
 https://github.com/kubernetes/test-infra/blob/master/prow/getting_started_deploy.md
+
