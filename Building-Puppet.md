@@ -270,6 +270,12 @@ If you are running the server and agent separately, you may need to edit the `pu
 
 If you are running both the server and agent on the same host for testing you may be able to skip this step. The server and agent should use the same certificate automatically.
 
+Due to a known issue - https://github.com/ruby-concurrency/concurrent-ruby/issues/987 update `concurrent-ruby` from default version to `v1.1.10`.
+```bash
+sudo -E env PATH="$PATH" gem uninstall -I concurrent-ruby
+sudo -E env PATH="$PATH" gem install concurrent-ruby -v 1.1.10
+```
+
 #### 3.5) Run Puppet Agent
 
 Verify Puppet agent installation:
