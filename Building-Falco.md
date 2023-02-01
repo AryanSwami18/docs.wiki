@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build [Falco](https://falco
 
 *    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 *    SLES (12 SP5, 15 SP4)
-*    Ubuntu (18.04, 20.04, 22.04, 21.10)
+*    Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 * _When following the steps below please use standard permission user unless otherwise specified._
