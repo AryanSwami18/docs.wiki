@@ -3,19 +3,19 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) have `1.8.5`
-* RHEL (8.4, 8.6) have `1.8.14`
-* RHEL 9.0 has `1.9.1`
+* RHEL (8.4, 8.6, 8.7) have `1.8.14`
+* RHEL (9.0, 9.1) have `1.9.1`
 * SLES 12 SP5 has `1.8.6`
-* SLES (15 SP3, 15 SP4) have `1.8.14`
+* SLES 15 SP4 has `1.8.14`
 * Ubuntu 18.04 has `1.8.13`
 * Ubuntu 20.04 has `1.8.17`
-* Ubuntu 22.04 has `1.9.1`
+* Ubuntu (22.04, 22.10) have `1.9.1`
 
-The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.9.5 on Linux on IBM Z for
+The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.9.6 on Linux on IBM Z for
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
-* SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* SLES (12 SP5, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 
@@ -32,27 +32,27 @@ export SOURCE_ROOT=/<source_root>/
   * RHEL (7.8, 7.9)
     ```sh
     sudo subscription-manager repos --enable=rhel-7-server-for-system-z-devtools-rpms
-    sudo yum install -y git flex bison make wget unzip tar qt5-qtbase-devel texlive devtoolset-7
+    sudo yum install -y git flex bison make wget unzip tar qt5-qtbase-devel texlive devtoolset-7 openssl-devel
     
     # Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
     scl enable devtoolset-7 bash
     ```
 
-  * RHEL (8.4, 8.6, 9.0)
+  * RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
     ```sh
-    sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils
+    sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils openssl-devel
     ```
     
   * SLES 12 SP5
     ```sh
-    sudo zypper install -y git flex bison wget unzip gcc8 gcc8-c++ libxml2-devel texlive-bibtex-bin make libqt5-qtbase-devel texlive
+    sudo zypper install -y git flex bison wget unzip gcc8 gcc8-c++ libxml2-devel texlive-bibtex-bin make libqt5-qtbase-devel texlive openssl-devel
     ```
 
     Update the symlinks `/usr/bin/g++` and `/usr/bin/c++` so they are pointing to `/usr/bin/g++-8`. Update the symlink `/usr/bin/cc` so it is pointing to `/usr/bin/gcc-8`. 
 
-  * SLES (15 SP3, 15 SP4)
+  * SLES 15 SP4
     ```sh
-    sudo zypper install -y git flex bison wget unzip gcc gcc-c++ libxml2-devel texlive-bibtex-bin make libqt5-qttools-devel cmake
+    sudo zypper install -y git flex bison wget unzip gcc gcc-c++ libxml2-devel texlive-bibtex-bin make libqt5-qttools-devel cmake 
     ```
 
   * Ubuntu (18.04, 20.04)
@@ -61,7 +61,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential libxml2-utils cmake texlive-full texlive-latex-extra
     ```
     
-  * Ubuntu (22.04)
+  * Ubuntu (22.04, 22.10)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git flex bison wget unzip python-is-python3 qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential libxml2-utils cmake texlive-latex-extra texlive-full
@@ -72,9 +72,9 @@ export SOURCE_ROOT=/<source_root>/
       ```sh	
     # Install cmake 3.x
     cd $SOURCE_ROOT
-    wget https://cmake.org/files/v3.8/cmake-3.8.1.tar.gz
-    tar xzf cmake-3.8.1.tar.gz
-    cd cmake-3.8.1
+    wget https://cmake.org/files/v3.25/cmake-3.25.2.tar.gz
+    tar xzf cmake-3.25.2.tar.gz
+    cd cmake-3.25.2
     ./configure --prefix=/usr/local
     make && sudo make install
     export PATH=$PATH:/usr/local/bin
@@ -85,7 +85,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   git clone https://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_9_5
+  git checkout Release_1_9_6
   ```
 
 #### 1.4) Create a build directory
@@ -103,10 +103,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * Download manual and install
   ```sh
-  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.5.pdf.zip
-  unzip  doxygen_manual-1.9.5.pdf.zip
+  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.6.pdf.zip
+  unzip  doxygen_manual-1.9.6.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.9.5.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.9.6.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
