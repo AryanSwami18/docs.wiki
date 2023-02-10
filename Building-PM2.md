@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [PM2](https://pm2.keymetrics.io/) latest version on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
@@ -19,9 +19,14 @@ _**Note:** PM2(v5.2.2) was verified at the time of creation of these instruction
   sudo yum install -y wget tar xz
 ```
 
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5)
 ```bash
   sudo zypper install -y wget tar xz npm14
+```
+
+* SLES (15 SP4)
+```bash
+  sudo zypper install -y wget tar xz npm16
 ```
 
 * Ubuntu(18.04, 20.04, 22.04, 22.10)
@@ -45,7 +50,7 @@ _**Note:** PM2(v5.2.2) was verified at the time of creation of these instruction
 ### 1.2) Install PM2
 ```bash
   npm install pm2 -g           # For RHEL(7.x, 8.x, 9.x) and Ubuntu(18.04, 20.04, 22.04, 22.10)
-  sudo npm install pm2 -g      # For SLES(12-SP5, 15-SP3, 15-SP4)
+  sudo npm install pm2 -g      # For SLES(12-SP5, 15-SP4)
 ```
 
 ## Step 2: Verification(Optional)
