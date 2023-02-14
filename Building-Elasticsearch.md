@@ -129,7 +129,7 @@ export JAVA11_HOME=/<Path to JDK>/ # If Java runtime to test against is JDK 11
 _**Notes:**_
 
 * _You can set `RUNTIME_JAVA_HOME` optionally to the location of the JDK (another version of the JDK that act as the runtime) that you'd like to use during testing. Eclipse Adoptium Temurin 17 (build 17.0.5+8), OpenJDK 17, Eclipse Adoptium Temurin 11 (build 11.0.18+10) and OpenJDK 11 were used at the time of this writing._
-* _Certain test cases may require an individual rerun to pass. There may be false negatives due to seccomp not supporting s390x properly._
+* _Certain test cases may require an individual rerun to pass._
 * _If there is an stack overflow error, increase the `-Xss` arg value in the above command._
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x, such as Machine Learning features._
 * _The test case failures in modules `server:test`, `x-pack:plugin:core:test` and `x-pack:plugin:security:cli:test` can be ignored. They fail on both Intel and s390x._
@@ -196,6 +196,7 @@ Use `curl -X GET http://localhost:9200/` when running Elasticsearch. The output 
 
 _**Note:**_
 
+* _`seccomp unavailable` warning message can be safely ignored as it has no effect on functionality of Elasticsearch._
 * _If Access denied to Keystore error occurs on starting Elasticsearch, try updating/creating new password for the keystore using_
 ```bash
 elasticsearch-keystore create -p
