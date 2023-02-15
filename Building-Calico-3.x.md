@@ -1,10 +1,10 @@
 # Building Calico
 
-The instructions specify the steps to build [Calico](https://www.tigera.io/project-calico/) version v3.22.2 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [Calico](https://www.tigera.io/project-calico/) version v3.24.5 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4)
-* SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* SLES (12 SP5, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 
@@ -32,7 +32,7 @@ If you want to build Calico using manual steps, go to STEP 3.
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.22.2/build_calico.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.24.5/build_calico.sh
 
 # Build Calico
 bash build_calico.sh   [Provide -t option for executing build with tests]
@@ -60,7 +60,7 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
   sudo chmod 755 /usr/local/bin/yq.v2
   export CC=gcc
   ```
-* RHEL (8.4)
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum remove -y podman buildah
@@ -81,7 +81,7 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
   export CC=gcc
   ```
 
-* SLES (15 SP3)
+* SLES (15 SP4)
 
   ```bash
   sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker-20.10.6_ce-6.49.3
@@ -90,7 +90,7 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
   export CC=gcc
   ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
   ```bash
   sudo apt-get update
@@ -104,10 +104,10 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
 ### 4.1) Export Environment Variable
   ```bash
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.22.2/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.24.5/patch
   ```
 
-### 4.2) Install Go 1.17.8
+### 4.2) Install Go 1.19
 
 Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
   ```bash
@@ -161,20 +161,21 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
 
 * This builds a docker image `calico/go-build` that is used to build other components
 
-  *  `calico/go-build:v0.65.1`
+  *  `calico/go-build:v0.75`
 
       Clone the `projectcalico/go-build` github repository.
 
   		```bash
       rm -rf $GOPATH/src/github.com/projectcalico/go-build
-      git clone -b v0.65.1 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
+      git clone -b v0.75 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
       cd $GOPATH/src/github.com/projectcalico/go-build
       curl -s $PATCH_URL/go-build.patch | patch -p1
   		```
-  		Then build `calico/go-build:v0.65.1` image:
+  		Then build `calico/go-build:v0.75` image:
 
   		```bash
-  		ARCH=s390x VERSION=v0.65.1 ARCHIMAGE='$(DEFAULTIMAGE)' make image
+  		ARCH=s390x VERSION=v0.75 ARCHIMAGE='$(DEFAULTIMAGE)' make image
+      docker tag calico/go-build:v0.75 calico/go-build:v0.75-s390x
   		```
 ### 5.4) Build Protobuf
 
@@ -189,12 +190,11 @@ rm -rf $GOPATH/tmp
 
 ### 5.5) Download Calico source code and apply patches
   ```bash
-  git clone -b v3.22.2 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
+  git clone -b v3.24.5 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
 
   cd $GOPATH/src/github.com/projectcalico/calico
   curl -s $PATCH_URL/calico.patch | patch -p1
   wget $PATCH_URL/Dockerfile.test.s390x -P $GOPATH/src/github.com/projectcalico/calico/felix/fv
-  cp $GOPATH/src/github.com/projectcalico/calico/felix/fv/Dockerfile.wgtool.amd64 $GOPATH/src/github.com/projectcalico/calico/felix/fv/Dockerfile.wgtool.s390x
   cp $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.amd64 $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.s390x
   sed -i 's/amd64/s390x/g' $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.s390x
   ```
@@ -214,18 +214,18 @@ rm -rf $GOPATH/tmp
 Apply docker tags to label images with the version.
 
 ```bash
-docker tag calico/node:latest-s390x calico/node:v3.22.2
-docker tag calico/felix:latest-s390x calico/felix:v3.22.2
+docker tag calico/node:latest-s390x calico/node:v3.24.5
+docker tag calico/felix:latest-s390x calico/felix:v3.24.5
 docker tag calico/typha:latest-s390x calico/typha:master-s390x
-docker tag calico/typha:latest-s390x calico/typha:v3.22.2
-docker tag calico/ctl:latest-s390x calico/ctl:v3.22.2
-docker tag calico/cni:latest-s390x calico/cni:v3.22.2
-docker tag calico/apiserver:latest-s390x docker.io/calico/apiserver:v3.22.2
-docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon-flexvol:v3.22.2
+docker tag calico/typha:latest-s390x calico/typha:v3.24.5
+docker tag calico/ctl:latest-s390x calico/ctl:v3.24.5
+docker tag calico/cni:latest-s390x calico/cni:v3.24.5
+docker tag calico/apiserver:latest-s390x docker.io/calico/apiserver:v3.24.5
+docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon-flexvol:v3.24.5
 docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon:latest-s390x
-docker tag calico/pod2daemon:latest-s390x docker.io/calico/pod2daemon:v3.22.2
-docker tag calico/dikastes:latest-s390x docker.io/calico/dikastes:v3.22.2
-docker tag calico/flannel-migration-controller:latest-s390x docker.io/calico/flannel-migration-controller:v3.22.2
+docker tag calico/pod2daemon:latest-s390x docker.io/calico/pod2daemon:v3.24.5
+docker tag calico/dikastes:latest-s390x docker.io/calico/dikastes:v3.24.5
+docker tag calico/flannel-migration-controller:latest-s390x docker.io/calico/flannel-migration-controller:v3.24.5
 ```
 
 Verify that following docker images with respective tags are created:
@@ -242,17 +242,17 @@ calico/pod2daemon-flexvol                   latest-s390x
 calico/pod2daemon                           latest-s390x
 calico/dikastes                             latest-s390x
 calico/flannel-migration-controller         latest-s390x
-calico/node                                   v3.22.2
-calico/cni                                    v3.22.2
-calico/felix                                  v3.22.2
-calico/typha                                  v3.22.2
-calico/ctl                                    v3.22.2
-calico/apiserver                              v3.22.2
-calico/pod2daemon-flexvol                     v3.22.2
-calico/pod2daemon                             v3.22.2
-calico/dikastes                               v3.22.2
-calico/flannel-migration-controller           v3.22.2
-calico/go-build                               v0.65.1
+calico/node                                   v3.24.5
+calico/cni                                    v3.24.5
+calico/felix                                  v3.24.5
+calico/typha                                  v3.24.5
+calico/ctl                                    v3.24.5
+calico/apiserver                              v3.24.5
+calico/pod2daemon-flexvol                     v3.24.5
+calico/pod2daemon                             v3.24.5
+calico/dikastes                               v3.24.5
+calico/flannel-migration-controller           v3.24.5
+calico/go-build                               v0.75
 ```
 
 ### 5.8) Test Calico node
@@ -362,7 +362,7 @@ BIRD_VERSION          = v0.3.3-184-g202a2186
 "Test dependency versions"
 CNI_VER               = latest-s390x
 "Calico git version"
-GIT_VERSION           = v3.22.2-dirty
+GIT_VERSION           = v3.24.5-dirty
 make[1]: Entering directory `/home/test/go/src/github.com/projectcalico/calico/node'
 calico-etcd
 make[1]: Leaving directory `/home/test/go/src/github.com/projectcalico/calico/node'
@@ -371,7 +371,7 @@ make[1]: Leaving directory `/home/test/go/src/github.com/projectcalico/calico/no
 _**Note:**_
 
 * `tests.st.bgp.test_ipip.TestIPIP.test_issue_1584_0_bird` of `Node` component fails for both s390x and x86 with SLES 15 SP3 and Ubuntu 20.04.
-* There are intermittent test failures in `Node` component. To run a subset of failed tests, you can also refer [here](https://github.com/projectcalico/calico/tree/master/node#how-can-i-run-a-subset-of-the-tests) for more information.
+* There are intermittent test failures in `Node` component. To run a subset of failed tests, you can refer [here](https://github.com/projectcalico/calico/tree/master/node#how-can-i-run-a-subset-of-the-tests) for more information.
 * Increase `open files` `ulimit` setting if test fails with `too many open files` error.
 
 ## 7. Calico Integration
