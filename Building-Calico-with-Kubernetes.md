@@ -2,9 +2,9 @@
 
 [Calico](https://www.tigera.io/project-calico/) enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
-* RHEL (7.8, 7.9, 8.4, 8.5)
-* SLES (12 SP5, 15 SP3)
-* Ubuntu (18.04, 20.04)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* SLES (12 SP5, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 
@@ -12,7 +12,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-* _Following build instructions were tested using Kubernetes version 1.23.6_
+* _Following build instructions were tested using Kubernetes version 1.26.1_
 
 ## Step 1: Build Calico basic components
 
@@ -23,7 +23,7 @@ Instructions for building the basic Calico components, which includes `calico/ct
 ### 2.1) Export Environment Variable
 
   ```bash
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.22.2/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.24.5/patch
   ```
 
 ### 2.2) Build the `Tigera Operator` image
@@ -40,9 +40,9 @@ Instructions for building the basic Calico components, which includes `calico/ct
   sed -i 's/amd64/s390x/g' build/Dockerfile.s390x
   docker tag calico/go-build:v0.65.1 calico/go-build:v0.65.1-s390x
 
-  ARCH=s390x GO_BUILD_VER=v0.65.1 make image
+  ARCH=s390x GO_BUILD_VER=v0.75 make image
   # The built image needs to be tagged with the version number to correctly work with kubernetes
-  docker tag tigera/operator:latest-s390x quay.io/tigera/operator:v1.25.8
+  docker tag tigera/operator:latest-s390x quay.io/tigera/operator:v1.28.5
   ```
 
 * Verify the following images are on the system:
@@ -59,15 +59,15 @@ Instructions for building the basic Calico components, which includes `calico/ct
   calico/ctl                                  latest-s390x
   calico/apiserver                            latest-s390x
   tigera/operator                             latest-s390x
-  calico/pod2daemon-flexvol                   v3.22.2
-  calico/kube-controllers                     v3.22.2
-  calico/flannel-migration-controller         v3.22.2
-  calico/node                                 v3.22.2
-  calico/cni                                  v3.22.2
-  calico/felix                                v3.22.2
-  calico/typha                                v3.22.2
-  calico/ctl                                  v3.22.2
-  calico/apiserver                            v3.22.2
+  calico/pod2daemon-flexvol                   v3.24.5
+  calico/kube-controllers                     v3.24.5
+  calico/flannel-migration-controller         v3.24.5
+  calico/node                                 v3.24.5
+  calico/cni                                  v3.24.5
+  calico/felix                                v3.24.5
+  calico/typha                                v3.24.5
+  calico/ctl                                  v3.24.5
+  calico/apiserver                            v3.24.5
   calico/go-build                             v0.65.1
   quay.io/tigera/operator                     v1.25.8
   ```
@@ -111,10 +111,10 @@ wget --no-check-certificate https://docs.projectcalico.org/manifests/canal.yaml
 
 * Modify `canal.yaml` file to point to correct container images generated during Calico build, specifically:
 ```
-image: docker.io/calico/cni:v3.22.2
-image: docker.io/calico/pod2daemon-flexvol:v3.22.2
-image: docker.io/calico/node:v3.22.2
-image: docker.io/calico/kube-controllers:v3.22.2
+image: docker.io/calico/cni:v3.24.5
+image: docker.io/calico/pod2daemon-flexvol:v3.24.5
+image: docker.io/calico/node:v3.24.5
+image: docker.io/calico/kube-controllers:v3.24.5
 ```
 
 * Issue the following command to install Calico:
