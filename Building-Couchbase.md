@@ -52,7 +52,7 @@ mkdir -p $CACHE_DIRECTORY
 sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
 sudo yum install -y gcc gcc-c++ libatomic atk-devel autoconf automake bison bzip2 perl-CPAN perl-devel \
   ca-certificates cmake cups-devel flex gnome-keyring libcurl-devel libtool make ncurses-devel python2 python3 \
-  python3-devel tar texinfo unzip wget which xmlto xz xz-devel zlib-devel
+  python3-devel tar texinfo unzip wget which xmlto xz xz-devel zlib-devel langpacks-en glibc-all-langpacks
 
 sudo pip3 install six httplib2
 sudo ln -sf /usr/bin/python2 /usr/bin/python
@@ -69,7 +69,7 @@ sudo yum install gcc-toolset-10 gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ gcc-to
 sudo ln -sf /opt/rh/gcc-toolset-10/root/usr/bin/gcc /usr/local/bin/gcc
 sudo ln -sf /opt/rh/gcc-toolset-10/root/usr/bin/g++ /usr/local/bin/g++
 sudo yum install -y atk-devel autoconf automake binutils-devel bison bzip2 \
-  cmake cups-devel flex git gnome-keyring libcurl-devel \
+  cmake cups-devel flex git gnome-keyring libcurl-devel langpacks-en glibc-all-langpacks \
   libev-devel libtool make ncurses-devel ninja-build openssl-devel openssl-perl \
   python2 python3 python3-devel python3-httplib2 tar texinfo unzip wget which xz xz-devel glib2-devel
 
@@ -111,7 +111,7 @@ export CXX=/usr/bin/g++
 *   SLES 15 SP4
 ```bash
 sudo sudo zypper install -y asciidoc autoconf automake cmake curl flex \
-    gcc10-c++-10.3.0+git1587 gcc10-10.3.0+git1587 git-core glib2 glib2-devel glibc-locale \
+    gcc10-c++-10.3.0+git1587 gcc10-10.3.0+git1587 git-core glib2 glib2-devel glibc-locale xz \
     libopenssl-devel libncurses6 \
     libtirpc-devel libtool libxml2-tools libxslt-tools \
     make makedepend ncurses-devel ninja patch pkg-config \
@@ -135,9 +135,9 @@ export LANG=en_US.UTF-8
 sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
   autoconf automake autotools-dev binutils-dev bison ccache  cmake curl flex \
-  git libssl-dev ncurses-dev ninja-build python python3 \
+  git libssl-dev ncurses-dev ninja-build python python3 locales locales-all \
   python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget \
-  libtool libglib2.0-dev # g++ gcc gcc-multilib g++-multilib
+  libtool libglib2.0-dev
 
 sudo apt-get update >/dev/null
 sudo apt-get install -y software-properties-common
@@ -161,7 +161,7 @@ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 10
 sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
   autoconf automake autotools-dev binutils-dev bison ccache  cmake curl flex \
-  git libssl-dev ncurses-dev ninja-build python python3 \
+  git libssl-dev ncurses-dev ninja-build python python3 locales locales-all \
   python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget \
   g++-10 gcc-10 gcc-10-multilib g++-10-multilib libglib2.0-dev libtool
 
