@@ -195,8 +195,15 @@ rm -rf $GOPATH/tmp
   cd $GOPATH/src/github.com/projectcalico/calico
   curl -s $PATCH_URL/calico.patch | patch -p1
   wget $PATCH_URL/Dockerfile.test.s390x -P $GOPATH/src/github.com/projectcalico/calico/felix/fv
+  cp $GOPATH/src/github.com/projectcalico/calico/felix/docker-image/Dockerfile.amd64 $GOPATH/src/github.com/projectcalico/calico/felix/docker-image/Dockerfile.s390x
+  sed -i 's/amd64/s390x/g' $GOPATH/src/github.com/projectcalico/calico/felix/docker-image/Dockerfile.s390x
+  sed -i 's/debian:10-slim/debian:11-slim/g' $GOPATH/src/github.com/projectcalico/calico/felix/docker-image/Dockerfile.s390x
   cp $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.amd64 $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.s390x
   sed -i 's/amd64/s390x/g' $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.s390x
+  sed -i '18d' $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.s390x
+  sed -i '5c RUN mkdir //code' $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.s390x
+  sed -i '12c RUN microdnf update' $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.s390x
+  sed -i '9d' $GOPATH/src/github.com/projectcalico/calico/apiserver/docker-image/Dockerfile.s390x
   ```
 
 ### 5.6) Build Calico images and binaries
