@@ -7,7 +7,7 @@ Below versions of Puppet are available in respective distributions at the time o
 * RHEL (9.0, 9.1) has `7.20.0`
 * Ubuntu 18.04 has `5.4.0`
 * Ubuntu 20.04 has `5.5.10`
-* Ubuntu 22.04 has `5.5.22`
+* Ubuntu 22.04, 22.10 has `5.5.22`
 
 Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `7.22.0`, includes Puppet Server version `7.9.3` and Puppet Agent version `7.22.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
