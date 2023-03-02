@@ -1,15 +1,17 @@
 
 # Building Apache Spark
 
-The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 3.3.0 in Standalone Mode on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
-* SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+
+The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 3.3.1 in Standalone Mode on Linux on IBM Z for the following distributions:
+
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* SLES (12 SP5, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 Limitation: Hive and ORC do not currently fully support big-endian systems. The use of these components should be avoided if possible.
 
-The binary for Apache Spark version 3.3.0 can be downloaded from [here](https://dlcdn.apache.org/spark/spark-3.3.0/spark-3.3.0-bin-hadoop3.tgz). It works after installing Java and building LevelDB JNI from source as mentioned in Step 2.2 and Step 2.4. Please note that steps in [Documentation](https://spark.apache.org/docs/latest/quick-start.html) are the only verification performed on the binary.
+The binary for Apache Spark version 3.3.1 can be downloaded from [here](https://dlcdn.apache.org/spark/spark-3.3.1/spark-3.3.1-bin-hadoop3.tgz). It works after installing Java and building LevelDB JNI from source as mentioned in Step 2.2 and Step 2.4. Please note that steps in [Documentation](https://spark.apache.org/docs/latest/quick-start.html) are the only verification performed on the binary.
 
 _**General Notes:**_
 
@@ -24,7 +26,7 @@ If you want to build Spark using manual steps, go to STEP 2.
 Use the following commands to build Spark using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheSpark). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.3.0/build_spark.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.3.1/build_spark.sh
 
 # Build Spark
 bash build_spark.sh   [Provide -h option to print help menu]
@@ -40,14 +42,14 @@ If the build completes successfully, go to STEP 5. In case of error, check logs 
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.4, 8.6)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7)
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
   sudo yum install -y wget tar git libtool autoconf make curl python3
   ```
   
-* RHEL 9.0
+* RHEL (9.0. 9.1)
 
   ```bash
   sudo yum install -y rpmdevtools wget tar git libtool autoconf make curl python3 flex gcc redhat-rpm-config  rpm-build pkgconfig gettext automake gdb bison gcc-c++ binutils
@@ -60,13 +62,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.6 40
   ```
 
-* SLES (15 SP3, 15 SP4)
+* SLES (15 SP4)
 
   ```bash
   sudo zypper install -y wget tar git libtool autoconf curl gcc make gcc-c++ zip unzip gzip gawk python3
   ```
 
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
   ```bash
   sudo apt-get update
@@ -84,34 +86,35 @@ export SOURCE_ROOT=/<source_root>/
   sudo tar -zxf jdk8.tar.gz -C /opt/openjdk/8/ --strip-components 1
   ```
 
-  Install Java 11:
+  Install Java:
   * With OpenJDK
-    * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+    * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
     ```bash
     sudo yum install -y java-11-openjdk java-11-openjdk-devel
+    sudo yum install -y java-17-openjdk java-17-openjdk-devel (For RHEL8.x,9.x)
     ```
-    * SLES (12 SP5, 15 SP3, 15 SP4)
+    * SLES (12 SP5, 15 SP4)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
+    sudo zypper install -y java-17-openjdk-17.0.4.0-150400.3.3.1 java-17-openjdk-devel-17.0.4.0-150400.3.3.1 (for SLES15-sp4 only)
     ```
-    * Ubuntu (18.04, 20.04, 22.04)
+    * Ubuntu (18.04, 20.04, 22.04, 22.10)
     ```bash
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-11-jdk
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-17-jdk 
     ```
-  ```bash
+ *   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1) , SLES (12 SP5, 15 SP4) and Ubuntu (18.04, 20.04, 22.04, 22.10)
+     *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+         * Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17) from [here](https://adoptium.net/temurin/releases/).
+ 
+ 
+ ```
   export JAVA_HOME=/<Path to OpenJDK>/
   export PATH="${JAVA_HOME}/bin:${PATH}"
-  ```
-  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-  ```bash
-  cd "${SOURCE_ROOT}"
-  sudo mkdir -p /opt/openjdk/11/
-  curl -SL -o jdk11.tar.gz "https://github.com/adoptium/temurin11-binaries/releases/download/jdk-11.0.15%2B10/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.15_10.tar.gz"
-  sudo tar -zxf jdk11.tar.gz -C /opt/openjdk/11/ --strip-components 1
-  export JAVA_HOME=/opt/openjdk/11/
-  export PATH="${JAVA_HOME}/bin:${PATH}"
-  ```
-  _**Note:** At the time of creation of these build instructions, Apache Spark version 3.3.0 was verified with OpenJDK 11 (latest distro provided version) and Eclipse Adoptium Temurin Runtime (build 11.0.15+10) on all above distributions._
+ ```
+ 
+ 
+  _**Note:** At the time of creation of these build instructions, Apache Spark version 3.3.1 was verified with OpenJDK 11,17 (latest distro provided version) and Eclipse Adoptium Temurin Runtime (`build 11.0.9.1+1, 17.0.6+10`) on all above distributions._
 
 ### 2.3) Install Maven
 
@@ -183,14 +186,14 @@ export MAVEN_OPTS="-Xss128m -Xmx3g -XX:ReservedCodeCacheSize=1g"
 
 ```bash
 cd "${SOURCE_ROOT}"
-git clone -b v3.3.0 https://github.com/apache/spark.git
+git clone -b v3.3.1 https://github.com/apache/spark.git
 ```
 
 ### 3.2) Apply Patches to Fix Known Issues
 
 ```bash
     cd spark
-    wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.3.0/patch/spark.diff" | git apply
+    wget -O - "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.3.1/patch/spark.diff" | git apply
 ```
 
 ### 3.3) Disable Tests for Unsupported Components
@@ -279,7 +282,7 @@ _**Note:** Following scala test cases have been observed to fail intermittently.
   * `DirectKafkaStreamSuite`
     * `offset recovery`
 
-_**Note:** Following RHEL 8.x, 9.0 and SLES 15 SP4 scala test failures are observed on both s390x and amd64 when building Spark with OpenJDK11._
+_**Note:** Following RHEL 8.x, 9.x and SLES 15 SP4 scala test failures are observed on both s390x and amd64 when building Spark with OpenJDK11._
 * `Spark Project Core`
   * `UISuite`
     * `http -> https redirect applies to all URIs`
@@ -290,7 +293,7 @@ cd "${SOURCE_ROOT}/spark"
   ```
 ## References
 
-- <https://spark.apache.org/docs/3.3.0/building-spark.html>
-- <https://spark.apache.org/docs/3.3.0/spark-standalone.html>
+- <https://spark.apache.org/docs/3.3.1/building-spark.html>
+- <https://spark.apache.org/docs/3.3.1/spark-standalone.html>
 - <https://spark.apache.org/developer-tools.html#individual-tests>
 - https://spark.apache.org/docs/latest/quick-start.html
