@@ -3,13 +3,12 @@
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.4, 8.6, 8.7, 9.0, 9.1) have `7.5.15`
-* SLES 15 SP3 has `7.3.1`
-* SLES 15 SP4 has `8.5.13`
+* SLES 15 SP4 has `8.5.15`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 9.3.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 9.3.6 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 ## _**General Note:**_
@@ -26,7 +25,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/9.3.2/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/9.3.6/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -38,7 +37,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/9.3.2/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/9.3.6/patch"
 ```
 * RHEL (7.8, 7.9)
 
@@ -65,7 +64,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.6 40
   ```
 
-* SLES (15 SP3, 15 SP4)
+* SLES (15 SP4)
 
   ```bash
   sudo zypper install -y make gcc gcc-c++ wget tar git xz gzip curl patch python3
@@ -115,7 +114,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   cd $GOPATH
   git clone https://github.com/grafana/grafana.git
   cd grafana
-  git checkout v9.3.2
+  git checkout v9.3.6
   wget -O yarnrc.patch $PATCH_URL/yarnrc.patch
   git apply yarnrc.patch
   ```
@@ -159,8 +158,7 @@ _**Note:**_
 * After starting Grafana server, you can view the Grafana console at `http://<HOST_IP>:<PORT>/`.
 
 * Custom configuration file is located at `$GOPATH/grafana/conf/defaults.ini` & custom configuration file path can be overridden using the --config parameter.
-
-* Plugin `grafana-image-renderer` is not supported on s390x as it uses headless chromium browser which is not supported on s390x. Refer to issue [here](https://bugs.chromium.org/p/chromium/issues/detail?id=1153026) for further info.
+* Plugin `grafana-image-renderer` is not supported on s390x as it uses headless chromium browser which is not supported on s390x
 
 ### Step 6: Testing (Optional)
 * Run backend tests
