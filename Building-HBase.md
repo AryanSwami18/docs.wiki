@@ -1,8 +1,8 @@
 # Building HBase
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.4.15 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.5.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
@@ -15,108 +15,71 @@ _**General Notes:**_
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-### 1.1) Install JDK 8
+### 1.1) Install prerequisites
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+```bash
+sudo yum install -y git wget tar make gcc ant hostname curl java-1.8.0-openjdk-devel
+```
 
-  * With IBM SDK
-    ```bash
-    sudo yum install -y git wget tar make gcc ant hostname
-    ```
-    
-    * RHEL (7.8, 7.9, 8.4, 8.6)
-      ```bash
-      sudo yum install -y java-1.8.0-ibm-devel
-      ```
-    * RHEL (9.0, 9.1) <br>
-      Download and install IBM SDK Version 8 from [here](https://www.ibm.com/support/pages/java-sdk-downloads-version-80).
-      
-  * With OpenJDK
+* SLES (12 SP5, 15 SP4)
+```bash
+sudo zypper install -y git wget tar make gcc ant gawk gzip hostname curl java-1_8_0-openjdk-devel
+```
 
-    ```bash
-    sudo yum install -y git wget tar make gcc ant hostname java-1.8.0-openjdk-devel
-    ```
-  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-
-    ```bash
-    sudo yum install -y git wget tar make gcc ant hostname
-    ```
-    * Download and Install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-    
-  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hostpot)
-
-    ```bash
-    sudo yum install -y git wget tar make gcc ant hostname
-    ```
-    * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
-    
-* SLES (12 SP5, 15 SP3, 15 SP4)
-  * With IBM SDK
-
-    ```bash
-    sudo zypper install -y git wget tar make gcc ant gawk gzip hostname
-    sudo zypper install java-1_8_0-ibm-devel
-    ```
-  * With OpenJDK
-
-    ```bash
-    sudo zypper install -y git wget tar make gcc ant gawk gzip java-1_8_0-openjdk-devel hostname
-    ```
-  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-
-    ```bash
-    sudo zypper install -y git wget tar make gcc ant gawk gzip hostname
-    ```
-     * Download and Install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-
-  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hostpot)
-
-    ```bash
-    sudo zypper install -y git wget tar make gcc ant gawk gzip hostname
-    ```
-     * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
-     
 * Ubuntu (18.04, 20.04, 22.04, 22.10)
-  * With IBM SDK
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y git wget tar make gcc libjffi-jni hostname
-    export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-    ```
-    * Download IBM Java 8 SDK binary from [IBM Java 8](https://developer.ibm.com/javasdk/downloads/sdk8/) and follow the instructions as per the given link.
-
-  * With OpenJDK
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y git wget tar make gcc libjffi-jni openjdk-8-jdk hostname
-    export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-    ```
-
-  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y git wget tar make gcc libjffi-jni hostname
-    export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-    ```
-    * Download and Install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-
-  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hostpot)
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y git wget tar make gcc libjffi-jni hostname
-    export LD_LIBRARY_PATH=/usr/lib/s390x-linux-gnu/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-    ```
-    * Download and Install Adoptium Temurin Runtime (Java 8) from [here](https://adoptium.net/releases.html?variant=openjdk8&jvmVariant=hotspot).
+```bash
+sudo apt update
+sudo apt-get install -y git wget tar make gcc libjffi-jni hostname curl
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
+```
 
 
-_**Note:** At the time of creation of these build instructions, HBase 2.4.15 was verified with `IBM Java 8 SDK (build 8.0.7.11)`, `OpenJDK 8 (build 1.8.0_352)`, `Adoptium Temurin Runtime (build 1.8.0_292-b10)` and `IBM Semeru Runtime (build 1.8.0_312-b07)`._
+### 1.2) Install JRE
+The community uses the HotSpot variant of the JVM and Java 11 is in preliminary support. Using Eclipse Adoptium Temurin Runtime 8 and Hadoop profile 2 is recommended! Read more about that [here](https://hbase.apache.org/book.html#basic.prerequisites). Some issues were observed during testing with IBM Semeru Runtime 8 and 11 and using it is not recommended.
 
+* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+  * Download and install Eclipse Adoptium Temurin Runtime 8 from [here] (https://github.com/AdoptOpenJDK/openjdk8-binaries/releases).
+  * Download and install Eclipse Adoptium Temurin Runtime 11 from [here] (https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-### 1.2) Install libffi library (Only for Adoptium Temurin Runtime On SLES)
+* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+
+  * Download and install IBM Semeru Runtime (Java 8 or 11) from [here] (https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+* With OpenJDK
+    * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+      * Java 8
+      ```bash
+      sudo yum install -y java-1.8.0-openjdk
+      ```
+      * Java 11
+      ```bash
+      sudo yum install -y java-11-openjdk
+      ```
+
+    * SLES (12 SP5, 15 SP4)
+      * Java 8
+      ```bash
+      sudo zypper install -y java-1_8_0-openjdk
+      ```
+      * Java 11
+      ```bash
+      sudo zypper install -y java-11-openjdk
+      ```
+
+    * Ubuntu (18.04, 20.04, 22.04, 22.10)
+      * Java 8
+      ```bash
+      sudo apt-get install -y openjdk-8-jre
+      ```
+      * Java 11
+      ```bash
+      sudo apt-get install -y openjdk-11-jre
+      ```
+
+### 1.3) Install libffi library (Only for Adoptium Temurin 8 Runtime)
+
+Temurin 8 requires `libffi.so.6` library.
 ```bash
 cd "$SOURCE_ROOT"
 wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
@@ -125,21 +88,11 @@ cd libffi-3.2.1
 ./configure --prefix=/usr/local
 make
 sudo make install
+sudo ldconfig /usr/local/lib /usr/local/lib64
 ```
-Set environment variable `LD_LIBRARY_PATH`: (Only on SLES)
-```bash
-export LD_LIBRARY_PATH=/usr/local/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-```
-### 1.3) Set environment variable for JDK
-
-```bash
-export JAVA_HOME=<path to java>
-export PATH=$JAVA_HOME/bin:$PATH
-```
-
 ### 1.4) Build libjffi (Only on RHEL and SLES)
 
-_**Note:** HBase needs a native library (libjffi-1.2.so: java foreign language interface)_
+_**Note:** HBase needs a native library (libjffi-1.2.so: java foreign language interface). Build with java 8!_
 
 ```bash
 cd $SOURCE_ROOT
@@ -149,36 +102,34 @@ cd jffi-jffi-1.2.23
 ant
 export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
-
 ### 1.5) Download the HBase binary
-
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.4.15/hbase-2.4.15-bin.tar.gz
-tar xvf hbase-2.4.15-bin.tar.gz
+wget https://dlcdn.apache.org/hbase/2.5.2/hbase-2.5.2-bin.tar.gz
+tar xvf hbase-2.5.2-bin.tar.gz
+export PATH=$SOURCE_ROOT/hbase-2.5.2/bin:$PATH
 ```
-
+### 1.6) Set the environment
+```bash
+ export JAVA_HOME=<path to Java installation directory>
+ export PATH=$JAVA_HOME/bin:$PATH
+```
 ## Step 2: Verification (optional)
-
-_**Note:**_
-
-_- Before running HBase, environment variable `LD_LIBRARY_PATH` needs to be set correctly. Please refer to Step 1.1) or 1.4) on how to set `LD_LIBRARY_PATH` after installing or building `libjffi`, and also Step 1.2) on how to set `LD_LIBRARY_PATH` after building `libffi` when using `Adoptium Temurin Runtime` on some distributions._
 
 Use the following commands to run HBase server:
 
 ```bash
-cd $SOURCE_ROOT/hbase-2.4.15
-bin/start-hbase.sh
+start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
 Then use the following command to run `hbase shell`:
 
 ```bash
-bin/hbase shell
+hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.4.15, r35310fcd6b11a1d04d75eb7db2e592dd34e4d5b6, Thu Oct 13 11:42:20 PDT 2022
+Version 2.5.2, r35310fcd6b11a1d04d75eb7db2e592dd34e4d5b6, Thu Oct 13 11:42:20 PDT 2022
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
@@ -218,7 +169,7 @@ If your session looks similar to the above, congrats, your standalone HBase serv
 Use the following commands to stop HBase server:
 
 ```bash
-bin/stop-hbase.sh
+stop-hbase.sh
 ```
 ## References
 
