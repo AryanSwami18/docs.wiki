@@ -4,9 +4,9 @@ Below versions of PHP are available in respective distributions at the time of c
 
 - RHEL (7.8, 7.9) has `5.4.16`
 - RHEL (8.4, 8.6, 8.7) have `7.2.24`
-- RHEL (9.0, 9.1) have `8.0.20`
-- SLES (12 SP5, 15 SP3) have `7.4.6`
-- SLES 15 SP4 has `8.0.25`
+- RHEL (9.0, 9.1) have `8.0.27`
+- SLES 12 SP5 has `7.4.33`
+- SLES 15 SP4 has `8.0.28`
 - Ubuntu 18.04 has `7.2.24`
 - Ubuntu 20.04 has `7.4.3`
 - Ubuntu (22.04, 22.10) have `8.1.7`
@@ -14,7 +14,7 @@ Below versions of PHP are available in respective distributions at the time of c
 The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.2.0 on Linux on IBM Z for the following distributions:
 
 - RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0 ,9.1)
-- SLES (12 SP5, 15 SP3, 15 SP4)
+- SLES (12 SP5, 15 SP4)
 - Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
@@ -70,12 +70,6 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
   ```bash
   sudo zypper install -y autoconf curl libtool libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc gcc-c++ make gmp-devel mpfr-devel mpc-devel bzip2 wget
-  ```
-
-- SLES 15 SP3
-
-  ```bash
-  sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc gcc-c++ libzip5 postgresql12 nginx postgresql12-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
 - SLES 15 SP4
