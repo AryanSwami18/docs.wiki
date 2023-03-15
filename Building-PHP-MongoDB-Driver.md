@@ -5,12 +5,12 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 18.04 has `1.3.4`
 * Ubuntu 20.04 has `1.6.1`
 * Ubuntu (22.04, 22.10) has `1.12.0+1.9.2+1.7.5-4`
-* RHEL (9.0, 9.1) has `1.15.0` 
+* RHEL (9.0, 9.1) has `1.15.1` 
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.15.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.15.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7)
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
@@ -57,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php72 php72-devel php72-json php72-openssl pkg-config which gawk
   ```
 
-* SLES (15 SP3, 15 SP4)
+* SLES 15 SP4
 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config gawk
@@ -75,13 +75,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.15.0
+  sudo env PATH=$PATH pecl install mongodb-1.15.1
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.15.0
+  sudo pecl install mongodb-1.15.1
   ```
 
   **Note:**
@@ -92,7 +92,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo sed -i 's|$PHP -C -n -q |$PHP -C -q |' `which pecl`
     ```
 
-  * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.17.4) of the libraries, if they aren't present.
+  * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.23.2) of the libraries, if they aren't present.
 
 ### 1.3) Enable PHP extension
 
@@ -201,48 +201,62 @@ Executing the script should produce output similar to this:
 array(1) {
   [0]=>
   object(MongoDB\Driver\Server)#4 (10) {
-    ["host"]=>
-    string(9) "localhost"
-    ["port"]=>
-    int(27017)
-    ["type"]=>
-    int(1)
-    ["is_primary"]=>
-    bool(false)
-    ["is_secondary"]=>
-    bool(false)
-    ["is_arbiter"]=>
-    bool(false)
-    ["is_hidden"]=>
-    bool(false)
-    ["is_passive"]=>
-    bool(false)
-    ["last_hello_response"]=>
-    array(10) {
-      ["ismaster"]=>
-      bool(true)
-      ["maxBsonObjectSize"]=>
-      int(16777216)
-      ["maxMessageSizeBytes"]=>
-      int(48000000)
-      ["maxWriteBatchSize"]=>
-      int(100000)
-      ["localTime"]=>
-      object(MongoDB\BSON\UTCDateTime)#3 (1) {
-        ["milliseconds"]=>
-        string(13) "1629821518626"
-      }
-      ["logicalSessionTimeoutMinutes"]=>
-      int(30)
-      ["minWireVersion"]=>
-      int(0)
-      ["maxWireVersion"]=>
-      int(7)
-      ["readOnly"]=>
-      bool(false)
-      ["ok"]=>
-      float(1)
-    }
+  ["host"]=>
+  string(9) "localhost"
+  ["port"]=>
+  int(27017)
+  ["type"]=>
+  int(1)
+  ["is_primary"]=>
+  bool(false)
+  ["is_secondary"]=>
+  bool(false)
+  ["is_arbiter"]=>
+  bool(false)
+  ["is_hidden"]=>
+  bool(false)
+  ["is_passive"]=>
+  bool(false)
+  ["last_hello_response"]=>
+  array(13) {
+	["helloOk"]=>
+	bool(true)
+	["ismaster"]=>
+	bool(true)
+	["topologyVersion"]=>
+	array(2) {
+	  ["processId"]=>
+	  object(MongoDB\BSON\ObjectId)#3 (1) {
+		["oid"]=>
+		string(24) "63f5adf3f94b0bbbfa6bfd53"
+	  }
+	  ["counter"]=>
+	  int(0)
+	}
+	["maxBsonObjectSize"]=>
+	int(16777216)
+	["maxMessageSizeBytes"]=>
+	int(48000000)
+	["maxWriteBatchSize"]=>
+	int(100000)
+	["localTime"]=>
+	object(MongoDB\BSON\UTCDateTime)#5 (1) {
+	  ["milliseconds"]=>
+	  string(13) "1677072321437"
+	}
+	["logicalSessionTimeoutMinutes"]=>
+	int(30)
+	["connectionId"]=>
+	int(196)
+	["minWireVersion"]=>
+	int(0)
+	["maxWireVersion"]=>
+	int(13)
+	["readOnly"]=>
+	bool(false)
+	["ok"]=>
+	float(1)
+  }
     ["round_trip_time"]=>
     int(0)
   }
