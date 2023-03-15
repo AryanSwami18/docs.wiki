@@ -1,4 +1,4 @@
-MySQL versions 5.7.40 and 8.0.30 have been ported to Linux on IBM Z, and the following articles explain how to obtain and build the code:
+MySQL versions 5.7.41 and 8.0.30 have been ported to Linux on IBM Z, and the following articles explain how to obtain and build the code:
 
 - [[Building MySQL 8.x]]
 - [[Building MySQL 5.x]]
