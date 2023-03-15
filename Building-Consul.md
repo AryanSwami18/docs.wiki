@@ -6,7 +6,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu (22.04, 22.10) have `1.8.7`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.14.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.15.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP4)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.14.3/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.15.0/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -76,8 +76,8 @@ sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget https://go.dev/dl/go1.19.4.linux-s390x.tar.gz
-tar -xzf go1.19.4.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.20.1.linux-s390x.tar.gz
+tar -xzf go1.20.1.linux-s390x.tar.gz
     
 sudo rm -rf /usr/local/go /usr/bin/go
 sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
@@ -93,7 +93,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.14.3
+git checkout v1.15.0
 make tools
 make dev
 
@@ -109,9 +109,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.14.3
-Revision bd257019c+CHANGES
-Build Date 2022-12-13T17:13:55Z
+Consul v1.15.0
+Revision dae670fef
+Build Date: '2023-02-24 01:39:35 +0000 UTC'
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
