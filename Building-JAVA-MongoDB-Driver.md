@@ -2,7 +2,7 @@
 
 Below versions of [MongoDB Java Driver](https://mongodb.github.io/mongo-java-driver/) are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (18.04, 20.04, 22.04) has `3.6.3`
+* Ubuntu (18.04, 20.04, 22.04, 22.10) has `3.6.3`
 * RHEL (7.8, 7.9) has `3.6.3`
 
 _**General Notes:**_
@@ -13,26 +13,28 @@ _**General Notes:**_
 
 MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer to instructions [here](https://docs.mongodb.com/drivers/java/sync/current/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
 
-_**Note:** MongoDB Java Driver (v4.6.1) was verified at the time of creation of these instructions._
+_**Note:** MongoDB Java Driver (v4.9.0) was verified at the time of creation of these instructions._
 
 ## Step 1: Install JAVA
 
-*   RHEL (7.8, 7.9, 8.4, 8.6, 9.0) , SLES (12 SP5, 15 SP3, 15 SP4) and Ubuntu (18.04, 20.04, 22.04)
+*   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1) , SLES (12 SP5, 15 SP4) and Ubuntu (18.04, 20.04, 22.04, 22.10)
+*   OpenJDK17 is available for RHEL(8.x, 9.x) , Ubuntu(18.04, 20.04, 22.04, 22.10) and SLES 15-sp4
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
-        * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and install IBM Semeru Runtime (Java 11, 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
     *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
     
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/).
 
     ```bash
     export JAVA_HOME=/<Path to Java installation directory>/
     export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-    _At the time of creating these instructions, MongoDB Java driver has been verified with IBM Semeru Runtime (`build 11.0.15+10`) and Eclipse Adoptium Temurin Runtime (`build 11.0.15+10`)._
+    _At the time of creating these instructions, MongoDB Java driver has been verified with IBM Semeru Runtime (`build 11.0.17+8, 17.0.5+8`) and Eclipse Adoptium Temurin Runtime (`build 11.0.9.1+1, 17.0.6+10`)._
 
 ## Step 2: Basic validation test
 
@@ -98,7 +100,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.6.1"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "4.9.0"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -135,7 +137,7 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:3, serverValue:592}] to localhost:27017
-{"_id": {"$oid": "62191b78059ab161569b1b3b"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.6.1"}}
+{"_id": {"$oid": "62191b78059ab161569b1b3b"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "4.9.0"}}
 {"_id": {"$oid": "62191b78059ab161569b1b3c"}, "line": 0}
 {"_id": {"$oid": "62191b78059ab161569b1b3d"}, "line": 1}
 {"_id": {"$oid": "62191b78059ab161569b1b3e"}, "line": 2}
