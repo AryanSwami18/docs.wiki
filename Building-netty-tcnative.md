@@ -2,13 +2,13 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES (15 SP3, 15 SP4) has `2.0.36`
+*    SLES (15 SP4) has `2.0.36`
 
-The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.54 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.57 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
-*    SLES (12 SP5, 15 SP3, 15 SP4)
-*    Ubuntu (18.04, 20.04, 22.04)
+*    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*    SLES (12 SP5, 15 SP4)
+*    Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.54/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.57/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -41,9 +41,10 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang
     ```
 
-* RHEL (8.4, 8.6, 9.0)
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
     ```shell
-    sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang
+    sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang  libstdc++-static.s390x
+
     ```
 
 * SLES 12 SP5
@@ -53,11 +54,11 @@ export SOURCE_ROOT=/<source_root>/
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
-* SLES (15 SP3, 15 SP4)
+* SLES (15 SP4)
     ```shell
     sudo zypper install -y awk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip
     ```
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget maven curl
@@ -66,26 +67,55 @@ export SOURCE_ROOT=/<source_root>/
 ##### 2.1) Install Java
 
 * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9). 
-    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+    * Download and install IBM Semeru Runtime (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 		
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-	* Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+	* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+
+* With OpenJDK 17
+  * RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+    ```bash
+    sudo yum install -y java-17-openjdk-devel
+    ```
+  * SLES (15 SP4)
+    ```bash
+    sudo zypper install -y java-17-openjdk java-17-openjdk-devel
+    ```
+  * Ubuntu (18.04, 20.04, 22.04, 22.10)
+    ```bash
+    sudo apt-get install -y openjdk-17-jdk
+
+    ```
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+  * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  * SLES (12 SP5, 15 SP3, 15 SP4)
+  * SLES (12 SP5, 15 SP4)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (18.04, 20.04, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04, 22.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
+    
+ * With OpenJDK 8
+  * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+    ```bash
+    sudo yum install -y java-1.8.0-openjdk-devel.s390x
+    ```
+  * SLES (12 SP5, 15 SP4)
+    ```bash
+    sudo zypper install -y java-1_8_0-openjdk-devel
+    
+    ```
+  * Ubuntu (18.04, 20.04, 22.04, 22.10)
+    ```bash
+    sudo apt-get install -y openjdk-8-jre openjdk-8-jdk
 
-_**Note:**_ Version `jdk-11.0.16.1+1` was used for Eclipse Adoptium Temurin Runtime & IBM Semeru Runtime while verifying these instructions.
+    ```
 
 ##### 2.2) Set JAVA_HOME
 
@@ -156,28 +186,28 @@ scl enable devtoolset-7 bash
  cd $SOURCE_ROOT
  git clone https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
- git checkout netty-tcnative-parent-2.0.54.Final
+ git checkout netty-tcnative-parent-2.0.57.Final
 ```
 
 ### Step 4: Build netty-tcnative
 ```shell
  cd $SOURCE_ROOT/netty-tcnative
  #Replace boringssl source code link to the one supported on s390x.
- sed -i '86,86 s/chromium-stable/patch-s390x-Jan2021/g' pom.xml
- sed -i '90,90 s/3a667d10e94186fd503966f5638e134fe9fb4080/d83fd4af80af244ac623b99d8152c2e53287b9ad/g' pom.xml
+ sed -i '85,85 s/chromium-stable/patch-s390x-Jan2021/g' pom.xml
+ sed -i '89,89 s/1ccef4908ce04adc6d246262846f3cd8a111fa44/d83fd4af80af244ac623b99d8152c2e53287b9ad/g' pom.xml
  sed -i '54,54 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g' boringssl-static/pom.xml
  sed -i '55,55 s/chromium-stable/patch-s390x-Jan2021/g' boringssl-static/pom.xml
 ```
  
- * Add GCC patch (Only for Ubuntu 22.04 and RHEL 9.0)
+ * Add GCC patch (Only for Ubuntu 22.04 and RHEL 9.0 and 9.1)
  ```shell
  curl -o gcc_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/BoringSSL/Jan2021/patch/gcc_patch.diff 
  cp gcc_patch.diff /tmp/gcc_patch.diff
 
- sed -i "182i <exec executable=\"git\" failonerror=\"true\" dir=\"\${boringsslSourceDir}\" resolveexecutable=\"true\">"  boringssl-static/pom.xml
- sed -i "183i      <arg value=\"apply\" /> "  boringssl-static/pom.xml
- sed -i "184i   <arg value=\"/tmp/gcc_patch.diff\" />"  boringssl-static/pom.xml
- sed -i "185i   </exec>"  boringssl-static/pom.xml
+ sed -i "181i <exec executable=\"git\" failonerror=\"true\" dir=\"\${boringsslSourceDir}\" resolveexecutable=\"true\">"  boringssl-static/pom.xml
+ sed -i "182i      <arg value=\"apply\" /> "  boringssl-static/pom.xml
+ sed -i "183i   <arg value=\"/tmp/gcc_patch.diff\" />"  boringssl-static/pom.xml
+ sed -i "184i   </exec>"  boringssl-static/pom.xml
 ```
 
  * Build netty-tcnative
