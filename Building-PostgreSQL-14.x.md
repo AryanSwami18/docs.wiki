@@ -6,16 +6,17 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * RHEL (8.4, 8.6) have `10.21`
 * RHEL 9.0 have `13.7`
 * SLES 12 SP5 has `14.3-3.9.3`
-* SLES (15 SP3, 15 SP4) have `14.5-150200.5.17.1`
+* SLES 15 SP4 have `14.5-150200.5.17.1`
 * Ubuntu 18.04 has `10.22`
 * Ubuntu 20.04 has `12.12`
 * Ubuntu 22.04 has `14.5`
+* Ubuntu 22.10 has `14.7`
 
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.5 on Linux on IBM Z for
-* RHEL(7.8, 7.9, 8.4, 8.6, 9.0)
-* SLES 12 SP5
-* Ubuntu (18.04, 20.04)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.7 on Linux on IBM Z for
+* RHEL(7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* SLES (12 SP5, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +29,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.5/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.7/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -47,17 +48,17 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex patch curl
   ```
 
-* RHEL (8.4, 8.6, 9.0)
+* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl
   ```
 
-* SLES 12 SP5
+* SLES (12 SP5, 15 SP4)
   ```
   sudo zypper install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex gawk patch curl gzip
   ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
@@ -76,14 +77,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v14.5/postgresql-14.5.tar.gz
-  tar xf postgresql-14.5.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v14.7/postgresql-14.7.tar.gz
+  tar xf postgresql-14.7.tar.gz
   ```
 
 #### 2.4) Build and Install PostgreSQL
 
   ```
-  cd $SOURCE_ROOT/postgresql-14.5
+  cd $SOURCE_ROOT/postgresql-14.7
   ./configure
   make
   make check
