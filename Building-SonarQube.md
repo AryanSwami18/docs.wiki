@@ -1,9 +1,9 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/latest/) 9.8 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/latest/) 9.9 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 * Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_  
@@ -22,10 +22,10 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/9.8/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/9.9/build_sonarqube.sh
 
    # Build sonarqube
-   bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Semeru_11_openj9, Adoptium_11_hotspot, OpenJDK). If no -j specified, Semeru_11_openj9 will be installed]
+   bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Semeru_17_openj9, Adoptium_17_hotspot, OpenJDK). If no -j specified, Semeru_17_openj9 will be installed]
    ```
 
 If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
@@ -36,48 +36,48 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```
 *  RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 
-	*  With OpenJDK:
+	*  With OpenJDK(For 8.4, 8.6, 8.7, 9.0, 9.1 distro only):
         ```
-        sudo yum install -y git wget unzip java-11-openjdk-devel which net-tools
+        sudo yum install -y git wget unzip java-17-openjdk-devel which net-tools
         ```
 
 	*  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
         ```
         sudo yum install -y wget git unzip tar which net-tools
         ```
-	    *  Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+	    *  Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 	
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
         sudo yum install -y wget git unzip tar which net-tools
         ```
-	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 	
-*  SLES (12 SP5, 15 SP3, 15 SP4)
+*  SLES (12 SP5, 15 SP4)
 
-	*  With OpenJDK:
+	*  With OpenJDK(For 15 SP4 only):
         ```
-        sudo zypper install -y git wget unzip java-11-openjdk-devel which gzip tar xz net-tools
+        sudo zypper install -y git wget unzip java-17-openjdk-devel which gzip tar xz net-tools
         ```
 
 	*  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
         ```
         sudo zypper install -y git wget unzip tar which gzip tar xz net-tools
         ```
-	    *  Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+	    *  Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
     
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
         sudo zypper install -y git wget unzip tar which gzip tar xz net-tools
         ```
-	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
     
 *  Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 	*  With OpenJDK:
         ```
         sudo apt-get update
-        sudo apt-get install -y wget git openjdk-11-jdk unzip tar net-tools xz-utils
+        sudo apt-get install -y wget git openjdk-17-jdk unzip tar net-tools xz-utils
         ```
 
  	*  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
@@ -85,25 +85,25 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
         sudo apt-get update
         sudo apt-get install -y wget git unzip tar net-tools xz-utils
         ```
-	    *  Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+	    *  Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
     
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
         sudo apt-get update
         sudo apt-get install -y wget git unzip tar net-tools xz-utils
         ```
-	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
     
 
 _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
-* _At the time of creating these build instructions, SonarQube was verified with: IBM Semeru Runtime (`build 11.0.17+8`) and Eclipse Adoptium Temurin Runtime (`build 11.0.17+8`)._
+* _At the time of creating these build instructions, SonarQube was verified with: IBM Semeru Runtime (`build 17.0.6+10`) and Eclipse Adoptium Temurin Runtime (`build 17.0.6+10`)._
 
-### Step 2: Download and extract SonarQube 9.8.0.63668 and sonar-scanner-cli 4.7.0.2747
+### Step 2: Download and extract SonarQube 9.9.0.65466 and sonar-scanner-cli 4.7.0.2747
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-9.8.0.63668.zip
-unzip sonarqube-9.8.0.63668.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-9.9.0.65466.zip
+unzip sonarqube-9.9.0.65466.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.7.0.2747-linux.zip
 unzip sonar-scanner-cli-4.7.0.2747-linux.zip
 ```
@@ -112,9 +112,9 @@ unzip sonar-scanner-cli-4.7.0.2747-linux.zip
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown [username]:sonarqube -R $SOURCE_ROOT/sonarqube-9.8.0.63668
-cd $SOURCE_ROOT/sonarqube-9.8.0.63668/lib/
-java -jar sonar-application-9.8.0.63668.jar
+sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-9.9.0.65466
+cd $SOURCE_ROOT/sonarqube-9.9.0.65466/lib/
+java -jar sonar-application-9.9.0.65466.jar
 ```
 _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
