@@ -1,11 +1,11 @@
 # Building Jenkins
 
-Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.375.1)
+Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.387.1)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-_**Note:** Jenkins(v2.375.1) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.387.1) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
@@ -34,7 +34,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		```
 
 
-*	SLES (12 SP5, 15 SP3, 15 SP4)
+*	SLES (12 SP5, 15 SP4)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -50,12 +50,12 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 
 	* With OpenJDK11
 		```
-		sudo yum install -y java-11-openjdk
+		sudo zypper install -y java-11-openjdk
 		```
 
 	* With OpenJDK17 (Only for SLES 15 SP4)
 		```
-		sudo yum install -y java-17-openjdk
+		sudo zypper install -y java-17-openjdk
 		```
 
 *	Ubuntu (18.04, 20.04, 22.04, 22.10)
@@ -76,12 +76,12 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 
 	* With OpenJDK11
 		```
-		sudo yum install -y openjdk-11-jre
+		sudo apt-get install -y openjdk-11-jre
 		```
 
 	* With OpenJDK17
 		```
-		sudo yum install -y openjdk-17-jre
+		sudo apt-get install -y openjdk-17-jre
 		```
 
 * #### Set environment variables
