@@ -13,7 +13,7 @@ _**Note:** Apache Solr (v9.1.1) was verified at the time of creation of these in
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.8, 7.9, 8.4, 8.5, 8.6)
+*   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
     ```shell
 	sudo yum install -y git tar wget lsof
     ```
@@ -22,7 +22,7 @@ export SOURCE_ROOT=/<source_root>/
 		```shell
 		sudo yum install -y git java-11-openjdk
 		```
-	*   With OpenJDK 17 (Not for RHEL 7.x)
+	*   With OpenJDK 17 (Except RHEL 7.x)
 		```shell
 		sudo yum install -y git java-17-openjdk-devel
 		```
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
 	    ```shell
 	    sudo zypper install -y --auto-agree-with-licenses java-11-openjdk
 	    ```
-	*   With OpenJDK 17 (Not for SLES 12 SP5)
+	*   With OpenJDK 17 (Except SLES 12 SP5)
 		```shell
 		sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
 		```
@@ -54,7 +54,7 @@ export SOURCE_ROOT=/<source_root>/
 	*   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
          * Download and install Eclipse Adoptium Temurin Runtime (Java 11 and Java 17) from [here](https://adoptium.net/temurin/releases/) .
 
-*   Ubuntu (18.04, 20.04, 21.10, 22.04)
+*   Ubuntu (18.04, 20.04, 22.04, 22.10)
     ```shell
 	sudo apt-get update
 	sudo apt-get install -y ant git tar wget lsof
