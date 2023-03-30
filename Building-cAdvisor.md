@@ -59,6 +59,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 ```sh
 export GOPATH=$SOURCE_ROOT
 export PATH=$PATH:$GOPATH/bin
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.47.0/patch
 ```
 
 ### Step 4: Clone the source code
@@ -68,6 +69,7 @@ cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd $GOPATH/src/github.com/google/cadvisor/
 git checkout v0.47.0
+curl -sSL $PATCH_URL/assets.patch | git apply
 ```
 
 ### Step 5: Build cAdvisor
