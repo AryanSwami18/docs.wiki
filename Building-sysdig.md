@@ -1,7 +1,6 @@
 # Building Sysdig
 
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
-* SLES 12 SP5 has `0.15.1`
 * Ubuntu 18.04 has `0.24.1`
 * Ubuntu 20.04 has `0.26.4`
 * Ubuntu 22.04 has `0.27.1`
@@ -9,7 +8,6 @@ Below versions of Sysdig are available in respective distributions at the time o
 
 The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.30.2 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-*    SLES (12 SP5, 15 SP4)
 *    Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
@@ -50,28 +48,13 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo yum install -y gcc gcc-c++ git cmake pkg-config elfutils-libelf-devel kernel-devel-$(uname -r) kmod perl
     ```
 
-  * SLES (12 SP5)
-    ```sh
-    sudo zypper install -y gcc7 gcc7-c++ git make wget pkg-config libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod tar
-
-    #switch to GCC 7
-    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 40
-    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
-    ```
-  * SLES (15 SP4)
-    ```sh
-    sudo zypper install -y gcc gcc-c++ git cmake wget pkg-config libelf-devel "kernel-default-devel=$(uname -r | sed 's/-default//g')" kmod tar
-    ```
-
   * Ubuntu (18.04, 20.04, 22.04, 22.10)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git g++ linux-headers-$(uname -r) cmake libelf-dev pkg-config kmod
     ```
 
-  * Install OpenSSL (Only on RHEL 7.x and SLES 12 SP5)
+  * Install OpenSSL (Only on RHEL 7.x)
     ```sh
     cd $SOURCE_ROOT
     wget https://www.openssl.org/source/openssl-1.1.1l.tar.gz --no-check-certificate
@@ -89,7 +72,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     export SSL_CERT_FILE=/usr/local/etc/openssl/cacert.pem
     ```
 
-  * Install CMake v3.20.3 (Only on RHEL 7.x and SLES 12 SP5)
+  * Install CMake v3.20.3 (Only on RHEL 7.x)
     ```sh
     cd $SOURCE_ROOT
     wget https://github.com/Kitware/CMake/releases/download/v3.20.3/cmake-3.20.3.tar.gz --no-check-certificate
@@ -98,7 +81,6 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     ./bootstrap
     make
     sudo make install
-    sudo ln -s /usr/local/bin/cmake /usr/bin/cmake  #Only on SLES 12 SP5
     cmake --version
     ```
 
