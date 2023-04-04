@@ -177,6 +177,7 @@ Please note that ACL cannot be enabled or modified from NFS client.
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
 export PYTHON_EXE=python3
 export PYTHON_ENV=/tmp/venv3
+export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for RHEL 7.x and SLES 12.5
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone -b v8.6.2 https://github.com/elastic/beats.git
