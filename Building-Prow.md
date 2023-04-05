@@ -1,100 +1,132 @@
 # Building Prow
 
-_**ATTENTION!!! This package uses Log4j. Please see details [here](https://logging.apache.org/log4j/2.x/security.html), for the updates on security vulnerabilities.**_
+The instructions specify the steps to build [Prow](https://github.com/kubernetes/test-infra) on Linux on IBM Z for following distributions:
 
-The DRAFT instructions provided below specify the steps to build [Prow](https://github.com/kubernetes/test-infra/tree/master/prow) on Linux on IBM Z for the following distribution:
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* SLES (12 SP5, 15 SP4)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
-* Ubuntu 18.04
+_**General Notes:**_
 
-### _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build using script
+## Step 1: Build environment set up
+Ensure that [Docker-CE](https://docs.docker.com/engine/install/) is installed.
 
-If you want to build Prow using manual steps, go to STEP 2.
+Ensure the current user belongs to group `docker`.
+
+Use the below command to add group `docker` if it does not exist:
+  ```bash
+  sudo groupadd docker
+  ```
+Use the below command to add current user to group `docker` if it has not been done:
+  ```bash
+  sudo usermod -aG docker $USER && newgrp docker
+  ```
+
+## Step 2: Build using script
+
+If you want to build Prow using manual steps, go to STEP 3.
 
 Use the following commands to build Prow using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Prow). Please make sure you have wget installed.
 
-```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Prow/build_prow.sh
+```bash
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Prow/build_prow.sh
 
 # Build Prow
-bash build_prow.sh    [Provide -t option for executing build with tests]    
+bash build_prow.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 7. In case of error, check logs at `<source_root>/logs/` for more details or go to STEP 3 to follow manual build steps.
 
-## Step 2: Build Prow 
+```bash
+export SOURCE_ROOT=/<source_root>/
+source $SOURCE_ROOT/setenv.sh    #Source environment file
+```
 
-#### 2.1) Install dependencies
+## Step 3: Install the system dependencies
 
- ```shell  
- export SOURCE_ROOT=/<source_root>/ 
- ```
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 
-* Ubuntu 18.04
-  ```shell 
-  sudo apt-get update  
-  sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.8-dev gcc g++ python3-distutils golang-1.18
-  sudo update-alternatives --install /usr/bin/go go /usr/lib/go-1.18/bin/go 50
-  sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.8 50
+  ```bash
+  sudo yum install -y yum install -y zip tar unzip git vim wget make curl python38-devel gcc gcc-c++ libtool autoconf curl-devel expat-devel gettext-devel openssl-devel zlib-devel perl-CPAN perl-devel
   ```
 
-  * Bazel v3.4.1 - Instructions for building Bazel are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Bazel/e7e5d7e616a01cf6577e6156eb484a18e650103c).
+* SLES (12 SP5, 15 SP4)
 
-#### 2.2) Clone the source code
+  ```bash
+  sudo zypper refresh
+  sudo zypper install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf gettext-devel openssl-devel zlib-devel
+  ```
 
- ```shell  
- cd $SOURCE_ROOT
- git clone  https://github.com/linux-on-ibm-z/test-infra.git
- cd test-infra/
- git checkout s390x-prow-20201124
- ```
- **_Note:_** Branch `s390x-prow-20201124` has all the changes required for s390x and it is checked out from commit ID `492dae99ecd3e61f67379ae0fd2091dcd9ff392b` of [test-infra](https://github.com/kubernetes/test-infra) master branch.
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
-#### 2.3) Build Prow
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.8-dev gcc g++ python3-distutils libtool libtool-bin autoconf
+  ```
 
- ```
- cd $SOURCE_ROOT/test-infra/
- sed -i "s|1.15.2|1.14.4|g" WORKSPACE
- bazel --output_base=/tmp/bazel/output build "--host_javabase=@local_jdk//:jdk" //prow/...
- ```
- 
- #### 2.4) Build Prow images
- ```
- cd $SOURCE_ROOT/test-infra/
- bazel --output_base=/tmp/bazel/output run //prow/cmd/hook:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/plank:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/horologium:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/sinker:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/crier:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/deck:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/tide:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/status-reconciler:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/prow-controller-manager:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/initupload:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/sidecar:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/clonerefs:image
- bazel --output_base=/tmp/bazel/output run //prow/cmd/entrypoint:image
- bazel --output_base=/tmp/bazel/output run //ghproxy:image
- ```
-**_Note_**: _Above commands will create Docker images with `bazel/prow/cmd/<component_name>:image`._
+## Step 4: Install prerequisites
 
-## Step 3: Run the test cases (Optional)
- ```
- cd $SOURCE_ROOT/test-infra/
- bazel --output_base=/tmp/bazel/output test "--host_javabase=@local_jdk//:jdk" //prow/...
- ```
+### 4.1) Install Go 1.19.5
 
-## Step 4: Deploy Prow
+Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go)
+```bash
+mkdir $SOURCE_ROOT/go
+export GOPATH=$SOURCE_ROOT/go
+```
 
-Prow deployment can be found at [Deploying Prow](https://github.com/kubernetes/test-infra/blob/master/prow/getting_started_deploy.md)
+### 4.2) Create 's390x-linux-gnu-gcc' if not present
 
-**_Note_**: _Before applying the starter-s3.yaml file, apply [patch_starter.diff](https://github.com/linux-on-ibm-z/test-infra/blob/s390x-prow-20201124/patch_starter.diff) patch to add s390x images in the yaml file._
+```bash
+sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+```
 
-## References:
-https://github.com/kubernetes/test-infra/tree/master/prow/
+### 4.3) Build and install jq
 
-https://github.com/kubernetes/test-infra/blob/master/prow/getting_started_deploy.md
+```bash
+cd $SOURCE_ROOT
+git clone https://github.com/stedolan/jq.git
+cd jq/
+git checkout jq-1.5
+autoreconf -fi
+./configure --disable-valgrind
+sudo make LDFLAGS=-all-static -j$(nproc)
+sudo make install
+```
 
+## Step 5: Build required components and images
+
+### 5.1) Build Prow from source
+  ```bash
+  cd $SOURCE_ROOT
+  git clone https://github.com/kubernetes/test-infra.git
+  git checkout 89ac42333a8e7d3d88eda931740199b2a25252ea
+  curl -o test-infra-patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Prow/patch/test-infra-patch.diff
+  git apply test-infra-patch.diff
+  make -C prow build-images
+  ```
+
+### 5.2) Run Prow unit tests (Optional)
+  ```bash
+  cd $SOURCE_ROOT/test-infra/
+  mkdir _bin/jq-1.5
+  cp /usr/local/bin/jq _bin/jq-1.5/jq
+  cp /usr/local/bin/jq _bin/jq-1.5/jq-linux64
+  make test
+  ```
+  _Note_: If Python tests fails with error `version 'GLIBC_2.XX' not found`, its due to GLIBC version mismatch between the libc.so.6 library on host and libc.so.6 library present in Python container (Image: python:3.9-slim-bullseye) and can be ignored. 
+  
+
+## Step 6: Run ProwJobs locally as pods in a Kind cluster (Optional)
+
+Please refer to [Running a prowjob locally](https://docs.prow.k8s.io/docs/build-test-update/#running-a-prowjob-locally) for more information.
+
+## Step 7: Prow Integration
+
+Please refer to [Prow Building, Testing, and Deploying](https://docs.prow.k8s.io/docs/getting-started-develop/#building-testing-and-deploying) for more information.
+
+## References
+
+- https://docs.prow.k8s.io/
