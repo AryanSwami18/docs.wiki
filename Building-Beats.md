@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build [Beats](https://www.e
 
 - RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 - SLES (12 SP5, 15 SP4)
-- Ubuntu (18.04, 20.04, 22.04, 22.10)
+- Ubuntu (18.04, 20.04, 22.04)
 
 _**General Notes:**_
 
@@ -76,7 +76,7 @@ export SOURCE_ROOT=/<source_root>/
 sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk xz-devel timezone
 ```
 
-- Ubuntu (18.04, 20.04, 22.04, 22.10)
+- Ubuntu (18.04, 20.04, 22.04)
 
   ```bash
   sudo apt-get update
