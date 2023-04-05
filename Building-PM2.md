@@ -9,7 +9,7 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** PM2(v5.2.2) was verified at the time of creation of these instructions_
+_**Note:** PM2(v5.3.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install PM2
 ### 1.1) Install dependencies
@@ -19,12 +19,12 @@ _**Note:** PM2(v5.2.2) was verified at the time of creation of these instruction
   sudo yum install -y wget tar xz
 ```
 
-* SLES (12 SP5)
+* SLES 12 SP5
 ```bash
   sudo zypper install -y wget tar xz npm14
 ```
 
-* SLES (15 SP4)
+* SLES 15 SP4
 ```bash
   sudo zypper install -y wget tar xz npm16
 ```
@@ -50,7 +50,7 @@ _**Note:** PM2(v5.2.2) was verified at the time of creation of these instruction
 ### 1.2) Install PM2
 ```bash
   npm install pm2 -g           # For RHEL(7.x, 8.x, 9.x) and Ubuntu(18.04, 20.04, 22.04, 22.10)
-  sudo npm install pm2 -g      # For SLES(12-SP5, 15-SP4)
+  sudo npm install pm2 -g      # For SLES(12 SP5, 15 SP4)
 ```
 
 ## Step 2: Verification(Optional)
