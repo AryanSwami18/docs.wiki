@@ -3,14 +3,15 @@
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL (7.8, 7.9) have `2.4.6`
 *    RHEL (8.4, 8.6, 8.7) have `2.4.37`
+*    RHEL (9.0, 9.1) have `2.4.53`
 *    SLES 12 SP5 has `2.4.51`
 *    SLES 15 SP4 has `2.4.51`
 *    Ubuntu 18.04 has `2.4.29`
 *    Ubuntu 20.04 has `2.4.41`
-*    Ubuntu 21.10 has `2.4.48`
 *    Ubuntu 22.04 has `2.4.52`
+*    Ubuntu 22.10 has `2.4.52`
 
-The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.55 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.56 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 *	SLES (12 SP5, 15 SP4)
 *	Ubuntu (18.04, 20.04, 22.04, 22.10)
@@ -26,7 +27,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.55/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.56/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -37,12 +38,12 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 #### 2.1) Install dependencies
 * RHEL (7.8, 7.9, 9.0, 9.1)
   ```sh
-  sudo yum install -y git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel file which wget tar
+  sudo yum install -y git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel file which wget tar procps
   ```
 
 * RHEL (8.4, 8.6, 8.7)
   ```sh
-  sudo yum install -y git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel diffutils file which wget tar 
+  sudo yum install -y git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel diffutils file which wget tar procps
   ```
 
 * SLES (12 SP5, 15 SP4)
@@ -71,7 +72,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.55
+git checkout 2.4.56
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone https://github.com/apache/apr.git
