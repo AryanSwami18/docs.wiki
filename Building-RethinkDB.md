@@ -1,12 +1,12 @@
 
 # Building RethinkDB
 
-The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.2 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.3 on Linux on IBM Z for following distributions:
 
-*	RHEL (7.8, 7.9, 8.4, 8.5)
-*	SLES (12 SP5, 15 SP3)
+*	RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*	SLES (12 SP5, 15 SP4)
 
-_**Note**: For Ubuntu (18.04, 20.04, 21.10, 22.04), please refer to this [link](https://rethinkdb.com/docs/install/ubuntu/) to install RethinkDB from the community RethinkDB repository._
+_**Note**: For Ubuntu (18.04, 20.04, 22.04, 22.10), please refer to this [link](https://rethinkdb.com/docs/install/ubuntu/) to install RethinkDB from the community RethinkDB repository._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -20,7 +20,7 @@ If you want to build RethinkDB using manual steps, go to STEP 2.
 Use the following commands to build RethinkDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RethinkDB). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.2/build_rethinkdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RethinkDB/2.4.3/build_rethinkdb.sh
 
 # Build Spark
 bash build_rethinkdb.sh   [Provide -h option to print help menu]
@@ -39,43 +39,58 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
 	sudo yum install -y python2-devel python2 openssl-devel libcurl-devel wget tar unzip bzip2 m4 git-core gcc-c++ ncurses-devel curl which patch make ncurses-static zlib-devel zlib-static protobuf protobuf-compiler protobuf-devel
   ```
-  * RHEL (8.4, 8.5)
+  * RHEL (8.4, 8.6, 8.7)
 
   ```bash
 	sudo yum install -y python2-devel python2 openssl-devel libcurl-devel jemalloc-devel wget tar unzip bzip2 m4 git-core boost gcc-c++ ncurses-devel curl which patch make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler xz
 	sudo ln -s /usr/bin/python2 /usr/bin/python
   ```
 
+  * RHEL (9.0, 9.1)
+```bash
+sudo yum install -y openssl-devel libcurl-devel jemalloc-devel wget tar unzip bzip2 m4 git-core boost gcc-c++ ncurses-devel curl which patch make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler xz	
+```
+
   * SLES 12 SP5
 
   ```bash
-	sudo zypper install -y gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch unzip autoconf automake m4 libtool python python-xml python-curses libicu-devel termcap curl libcurl-devel git awk libncurses5
+sudo zypper install -y gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch unzip autoconf automake m4 libtool python python-xml python-curses libicu-devel termcap curl libcurl-devel git awk libncurses5
   ```
 
- * SLES 15 SP3
+* SLES 15 SP4
+```bash
+sudo zypper install -y gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch unzip autoconf automake m4 libtool libicu-devel protobuf-devel libprotobuf-c-devel boost-devel termcap curl libcurl-devel git bzip2 awk gzip xz readline-devel libncurses5 ncurses-devel netcfg libbz2-devel glibc-locale	
+```
 
-  ```bash
-	sudo zypper install -y gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch unzip autoconf automake m4 libtool python python-xml python-curses libicu-devel protobuf-devel libprotobuf-c-devel boost-devel termcap curl libcurl-devel git bzip2 awk gzip xz readline-devel libncurses5 ncurses-devel netcfg libbz2-devel glibc-locale
-  ```
+### 2.2) Build and Install Python 2.7.18 ( for RHEL 9.x and SLES- 15 SP4 only )
+```
+wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
+tar -xvf Python-2.7.18.tar.xz
+cd $SOURCE_ROOT/Python-2.7.18
+./configure --prefix=/usr/local --exec-prefix=/usr/local
+make
+sudo make install
+sudo ln -s /usr/bin/python2 /usr/bin/python
+python -V
+```
 
-### 2.2) Clone and build RethinkDB
+### 2.3) Clone and build RethinkDB
 ```bash
 cd $SOURCE_ROOT
-git clone https://github.com/rethinkdb/rethinkdb
+git clone -b v2.4.3 https://github.com/rethinkdb/rethinkdb
 cd rethinkdb
-git checkout v2.4.2
 ./configure --allow-fetch
 make -j4
 ```
 
 _**Note:**_ `make -j4` will execute up to 4 build tasks in parallel. This number may be increased or decreased as necessary to match the resources available on the machine.
 
-### 2.3) Install RethinkDB
+### 2.4) Install RethinkDB
 ```
 sudo make install
 ```
 
-### 2.4) Start RethinkDB server
+### 2.5) Start RethinkDB server
 ```
 rethinkdb --bind all
 ```
@@ -123,7 +138,7 @@ make rb-driver
 cp -r build/drivers ../rethinkdb/build/
 ```
 
-_**Note**:_ Since the drivers were extracted from this repo in release v2.4.2, we need to build them separately.
+_**Note**:_ Since the drivers were extracted from this repo in release v2.4.3, we need to build them separately.
 * Run the whole integration test suite
 ```bash
 cd $SOURCE_ROOT/rethinkdb
