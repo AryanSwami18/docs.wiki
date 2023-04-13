@@ -9,40 +9,40 @@ _**General Notes:**_
 Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, Java needs to be installed on mentioned distributions.
 
   _**Note:**_
-  * _At the time of creation of these build instructions, Apache Kafka 3.3.1 was verified with JDK 11 version (Temurin-11.0.16.1+1) and (IBM Semeru Runtime Certified Edition 11.0.16.1 (build 11.0.16.1+1))._
+  * _At the time of creation of these build instructions, Apache Kafka 3.4.0 was verified with JDK 11 version (Temurin-11.0.18+10) and (IBM Semeru Runtime Certified Edition 11.0.18+10 (build 11.0.18+10)) and for JDK 17 version (Temurin-17.0.6+10) and (semeru-17.0.6+10)_
 
 ## Step 1: Install Prerequisites  
 
-  * RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
+  * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
       ```shell
         sudo yum install -y tar gzip
       ```
     * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
-        * Download and install Eclipse Adoptium Temurin JDK (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
-        * Download and Install IBM Semeru JDK (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and Install IBM Semeru JDK (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * SLES (12 SP5, 15 SP3, 15 SP4)
+  * SLES (12 SP5, 15 SP4)
       ```shell
         sudo zypper install -y tar gzip
       ```
     * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
-        * Download and install Eclipse Adoptium Temurin JDK (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
-        * Download and Install IBM Semeru JDK (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and Install IBM Semeru JDK (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * Ubuntu (18.04, 20.04, 22.04)
+  * Ubuntu (18.04, 20.04, 22.04, 22.10)
       ```shell
         sudo apt-get update
         sudo apt-get -y install tar gzip
       ```
     * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
-        * Download and install Eclipse Adoptium Temurin JDK (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
-        * Download and Install IBM Semeru JDK (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and Install IBM Semeru JDK (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 ## Step 2: Set Environment Variables
 
