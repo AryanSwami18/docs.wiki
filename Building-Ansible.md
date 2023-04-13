@@ -1,10 +1,9 @@
 ## Building Ansible
 
-Below versions of Ansible are available in respective distributions at the time creation of these build instructions:
+Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
 *  RHEL (8.4, 8.6, 8.7, 9.0, 9.1) have `6.3.0`
 *  SLES 12 SP5 has `2.8.1`
-*  SLES 15 SP3 has `2.9.21`
 *  SLES 15 SP4 has `2.9.27`
 *  Ubuntu 18.04 has `2.5.1`
 *  Ubuntu 20.04 has `2.9.6`
@@ -15,7 +14,7 @@ _**Note:** For Ubuntu (20.04, 22.04, 22.10), please refer to this [link](https:/
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 * Ubuntu 18.04
 
 _**General Notes:**_
@@ -23,7 +22,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v7.1.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v7.3.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -54,7 +53,7 @@ _**Note:** Ansible(v7.1.0) was verified at the time of creation of these instruc
    export LC_ALL=en_US.UTF-8
    ```
 
-* SLES (15 SP3, 15 SP4)
+* SLES 15 SP4
    ```shell
    sudo zypper install -y gcc libffi-devel make openssl-devel wget glibc-locale
    export LANG="en_US.UTF-8"
