@@ -5,41 +5,41 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Neo4j binaries are available and can be downloaded from [here](https://neo4j.com/download/). To use these binaries, different Java flavors can be installed on mentioned distributions.
+Neo4j binaries are available and can be downloaded from [here](https://neo4j.com/download-center/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Neo4j(v4.4.10) was verified at the time of creation of these instructions_
+_**Note:** Neo4j(v5.6.0) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install Java
 
-* RHEL (7.9, 8.4, 8.6, 9.0)
+* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 
    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-      * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+      * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
     
-   * With OpenJDK11
+   * With OpenJDK17(8.4, 8.6, 8.7, 9.0, 9.1)
    ```
-        sudo yum install -y java-11-openjdk-devel
+        sudo yum install -y java-17-openjdk-devel
    ```
   
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-      * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+      * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
     
-   * With OpenJDK11
+   * With OpenJDK17
    ```
         sudo apt-get update
-        sudo apt-get install -y openjdk-11-jdk
+        sudo apt-get install -y openjdk-17-jdk
    ```  
 	  
-* SLES (15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 
    * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-      * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+      * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
     
-   * With OpenJDK11
+   * With OpenJDK17(15 SP4 only)
    ```
-        sudo zypper install -y java-11-openjdk-devel
+        sudo zypper install -y java-17-openjdk-devel
    ```
 
 ## Step 2: Set Environment variables
