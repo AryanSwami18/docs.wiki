@@ -11,7 +11,7 @@ Below versions of PHP are available in respective distributions at the time of c
 - Ubuntu 20.04 has `7.4.3`
 - Ubuntu (22.04, 22.10) have `8.1.7`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.2.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.2.4 on Linux on IBM Z for the following distributions:
 
 - RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0 ,9.1)
 - SLES (12 SP5, 15 SP4)
@@ -29,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.2.0/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.2.4/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.2.0"
+PACKAGE_VERSION="8.2.4"
 PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
@@ -263,23 +263,36 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
     ```
 
 - _Following Test Cases will fail on s390x:_
-
-  - Test stream_isatty fails, run the tests again and it will pass. For more [info](https://bugs.php.net/bug.php?id=75864).
-  - Test ext/sockets/tests/mcast_ipv6_recv.phpt might fail. For this Test case to pass, make sure firewall is not blocking mcast ipv6 traffic.
-    Firewall can be disabled using:
-    ```bash
-    sudo systemctl stop firewalld
-    sudo systemctl disable firewalld
-    sudo systemctl mask --now firewalld
-    ```
-  - Test bug73594.phpt is a known issue. For more [info](https://bugs.php.net/bug.php?id=80792).
-
+  - Tests `stream_isatty`: Pass on re-run.
+  
 - _Following Test Cases will fail on both s390x and intel:_
-
-  - SLES 12 SP5: Test setlocale_variation2.phpt
-  - Test pcntl_unshare_03.phpt,pcntl_unshare_04.phpt (also intermittently fails on x86)
-  - RHEL 7.x: Test bug76815.phpt
-  - RHEL 8.x, UB (20.04, 22.04, 22.10): Test bug76675.phpt and bug77535.phpt
+  - SLES 12 SP5: `ext/standard/tests/strings/setlocale_variation2.phpt`
+  - RHEL 7.x : `ext/curl/tests/curl_copy_handle_xferinfo.phpt`
+  - RHEL 7.x, RHEL 8.x, SLES, UB 18.04, UB 20.04:
+     ```
+     ext/reflection/tests/gh10623.phpt
+     ext/standard/tests/strings/setlocale_variation2.phpt
+     ```
+  - RHEL 9.x:  
+     ```
+     ext/curl/tests/curl_upkeep_001.phpt
+     ext/openssl/tests/openssl_x509_verify.php
+     ext/openssl/tests/session_meta_capture.phpt
+     ext/openssl/tests/stream_crypto_flags_001.phpt
+     ext/openssl/tests/stream_crypto_flags_002.phpt  
+     ext/openssl/tests/stream_crypto_flags_003.phpt 
+     ext/openssl/tests/stream_crypto_flags_004.phpt  
+     ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt
+     ext/openssl/tests/tls_wrapper.phpt
+     ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
+     ext/openssl/tests/tlsv1.0_wrapper.phpt
+     ext/openssl/tests/tlsv1.1_wrapper.phpt  
+     ext/phar/tests/phar_setsignaturealgo2.phpt
+     ext/phar/tests/tar/phar_setsignaturealgo2.phpt
+     ext/phar/tests/tar/tar_openssl_hash.phpt
+     ext/phar/tests/test_signaturealgos.phpt
+     ext/phar/tests/zip/phar_setsignaturealgo2.phpt
+     ```
 
   _**Note:**_
 
@@ -309,9 +322,9 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.2.0 (cli) (built: Dec 28 2022 05:59:05) (NTS)
+PHP 8.2.4 (cli) (built: Mar 20 2023 08:04:20) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.2.0, Copyright (c) Zend Technologies
+Zend Engine v4.2.4, Copyright (c) Zend Technologies
 ```
 
 ### References:
