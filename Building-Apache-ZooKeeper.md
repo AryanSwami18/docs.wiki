@@ -14,7 +14,7 @@ Below versions of Apache ZooKeeper are available in respective distributions at 
 
 Apache ZooKeeper binaries are available and can be downloaded from [here](https://zookeeper.apache.org/releases.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ZooKeeper(v3.7.1) was verified at the time of creation of these instructions_
+_**Note:** Apache ZooKeeper(v3.8.1) was verified at the time of creation of these instructions_
 
 ## 1. Install Java
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
@@ -62,7 +62,7 @@ _**Note:** Apache ZooKeeper(v3.7.1) was verified at the time of creation of thes
 
       ```bash
       sudo apt-get update
-      sudo apt-get install -y openjdk-11-jre
+      sudo apt-get install -y openjdk-11-jdk
       ```
       
 * With OpenJDK 17
@@ -88,7 +88,7 @@ _**Note:** Apache ZooKeeper(v3.7.1) was verified at the time of creation of thes
  
 ## Build libffi library for AdoptOpenJDK8
 
-* Only for (ubuntu-20.04, ubuntu-22.04, ubuntu-22.10, sles-12.5, sles-15.4, rhel-9.0, rhel-9.1)
+* Only for (Ubuntu 20.04, Ubuntu 22.04, Ubuntu 22.10, RHEL 9.x and SLES)
 
   ```bash
    wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
