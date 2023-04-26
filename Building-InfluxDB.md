@@ -7,7 +7,7 @@ Below version of InfluxDB is available in respective distributions at the time o
 *   Ubuntu (22.04, 22.10) have `1.6.7`
 *   SLES 15 SP4 has `1.8.10`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.6.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.0 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
 *   SLES (12 SP5, 15 SP4)
 *   Ubuntu (18.04, 20.04, 22.04, 22.10)
@@ -22,10 +22,10 @@ _**General Notes:**_
 
 If you want to build InfluxDB using manual steps, go to Step 2.
 
-Use the following commands to build InfluxDB using the build script. Please make sure you have `wget` installed.
+Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.6.1/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.0/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -125,12 +125,12 @@ export SOURCE_ROOT=/<source_root>/
 
 *   Install NodeJS (RHEL 7.x and Ubuntu 18.04 only)
     ```bash
- 	NODE_VERSION=v14.15.4
-	NODE_DISTRO=linux-s390x
-	wget https://nodejs.org/download/release/${NODE_VERSION}/node-${NODE_VERSION}-linux-s390x.tar.xz
+    NODE_VERSION=v14.15.4
+    NODE_DISTRO=linux-s390x
+    wget https://nodejs.org/download/release/${NODE_VERSION}/node-${NODE_VERSION}-linux-s390x.tar.xz
     sudo mkdir -p /usr/local/lib/nodejs
     sudo tar -xJf node-$NODE_VERSION-$NODE_DISTRO.tar.xz -C /usr/local/lib/nodejs
-	export PATH=/usr/local/lib/nodejs/node-$NODE_VERSION-$NODE_DISTRO/bin:$PATH
+    export PATH=/usr/local/lib/nodejs/node-$NODE_VERSION-$NODE_DISTRO/bin:$PATH
     
     ```
 
@@ -154,11 +154,11 @@ export SOURCE_ROOT=/<source_root>/
     rustup default 1.53.0
     ```
 
-* Install Go `1.18.4`
+* Install Go `1.20`
     ```bash
     cd $SOURCE_ROOT
     wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
-    bash build_go.sh -y -v 1.18.4
+    bash build_go.sh -y -v 1.20
     ```
 
 
@@ -177,7 +177,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.6.1
+    git checkout v2.7.0
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -190,8 +190,18 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.6.1 (git: 9dcf880) build_date: 2023-01-02T10:30:53Z
+    InfluxDB v2.7.0 (git: 85f725f8b9) build_date: 2023-04-11T19:21:03Z
     ```
+
+*   Start the InfluxDB service
+    ```bash
+    sudo cp $SOURCE_ROOT/influxdb/bin/linux/influxd /usr/bin/influxd
+    influxd
+    ```
+        
+_**Note:**_
+
+* After starting InfluxDB service, you can view the UI at `http://<HOST_IP>:8086/`.
 
 #### Step 4: Test (optional)
 ```bash
@@ -207,5 +217,5 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 * github.com/influxdata/influxdb/v2/cmd/influxd/recovery/user
 
 #### References:
-- https://github.com/influxdata/influxdb/blob/master/CONTRIBUTING.md#build-and-test
-- https://docs.influxdata.com/influxdb/v2.6/get-started
+- https://github.com/influxdata/influxdb/blob/v2.7.0/CONTRIBUTING.md#how-to-build-influxdb-from-source
+- https://docs.influxdata.com/influxdb/v2.7/get-started
