@@ -1,12 +1,14 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.15.3 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.4, 8.6, 9.0)
-*	SLES (12 SP5, 15 SP3, 15 SP4)
-*	Ubuntu (18.04, 20.04, 22.04)
+The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.16.0 on Linux on IBM Z for the following distributions:
+*	RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*	SLES (12 SP5, 15 SP4)
+*	Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
+
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Step 1: Build and Install Fluentd
 
@@ -17,7 +19,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.15.3/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.16.0/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh
@@ -26,7 +28,12 @@ _**General Notes:**_
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 #### 1.2) Install dependencies
-* Ubuntu (18.04, 20.04, 22.04)
+
+```shell
+export SOURCE_ROOT=/<source_root>/
+```
+
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
 
   ```shell
   sudo apt update && sudo apt install -y zlib1g-dev
@@ -38,7 +45,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo yum install -y rpmdevtools zlib-devel zlib
   ```
 
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 
   ```shell
   sudo zypper install -y gzip awk zlib-devel
@@ -60,17 +67,17 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL
 
   ```shell
-  gem install fluentd -v 1.15.3
+  gem install fluentd -v 1.16.0
   ```
 
 * Ubuntu & SLES
 
   ```shell
-  sudo gem install fluentd -v 1.15.3
+  sudo gem install fluentd -v 1.16.0
   ```
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
-_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.15.3`._
+_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.16.0`._
 
 ## Step 2: Testing (Optional)
 #### 2.1) Quick test of the fluentd installation
@@ -79,6 +86,7 @@ This test is to setup/install a config directory, then start a fluent process wh
 
   ```shell
   fluentd -s conf
+  sed -i 's/<secondary>/<secondary>\n@type secondary_file\ndirectory $SOURCE_ROOT/g' conf/fluent.conf
   fluentd -c conf/fluent.conf &
   echo '{"json":"message"}' | fluent-cat debug.test
   ```
