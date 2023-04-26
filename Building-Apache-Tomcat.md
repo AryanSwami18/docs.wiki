@@ -4,10 +4,10 @@ Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in r
 
 *    RHEL (7.8, 7.9) have `7.0.76`
 *    RHEL (8.4, 8.6, 8.7, 9.0, 9.1) have `9.0.65`
-*    SLES (12 SP5, 15 SP4) has `9.0.36`
+*    SLES (12 SP5, 15 SP4) have `9.0.36`
 *    Ubuntu 18.04 has `9.0.16`
 *    Ubuntu 20.04 has `9.0.31`
-*    Ubuntu 22.04, 22.10 has `9.0.58`
+*    Ubuntu (22.04, 22.10) have `9.0.58`
 
 #### _General Notes:_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -15,7 +15,7 @@ Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in r
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v10.1.2) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat(v10.1.7) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 ```
@@ -29,13 +29,18 @@ _**Note:** Apache Tomcat(v10.1.2) was verified at the time of creation of these 
         sudo yum install -y java-11-openjdk-devel
         ```
 
+    *   With OpenJDK17 (Only for RHEL 8.x, 9.x):
+        ```shell
+        sudo yum install -y java-17-openjdk
+        ```
+
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
-        * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and install IBM Semeru Runtime (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
      
     *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 *   SLES (12 SP5, 15 SP4)
 
@@ -44,13 +49,18 @@ _**Note:** Apache Tomcat(v10.1.2) was verified at the time of creation of these 
         sudo zypper install -y java-11-openjdk-devel
         ```
 
+    *   With OpenJDK17 (Only SLES 15 SP4):
+        ```shell
+        sudo zypper install -y java-17-openjdk
+        ```
+
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
-        * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and install IBM Semeru Runtime (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
      
     *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 
 *   Ubuntu (18.04, 20.04, 22.04, 22.10)
@@ -61,16 +71,22 @@ _**Note:** Apache Tomcat(v10.1.2) was verified at the time of creation of these 
         sudo apt-get install -y openjdk-11-jdk
         ```
 
+    *   With OpenJDK17:
+        ```shell
+        sudo apt-get update
+        sudo apt-get install -y openjdk-17-jdk
+        ```
+
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 
-        * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and install IBM Semeru Runtime (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
      
     *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 
-_**Note:** At the time of creation of these build instructions, Apache Tomcat 10.1.2 was verified with `OpenJDK 11 (build 11.0.17.0.8-2.el7_9) `,  `OpenJDK Runtime Environment Temurin-11.0.17 (build 11.0.17+8)` and `IBM Semeru Runtime Open Edition 11.0.16.1 (build 11.0.16.1+1)`._
+_**Note:** At the time of creation of these build instructions, Apache Tomcat 10.1.7 was verified with `OpenJDK 11 (build 11.0.17.0.8-2.el7_9) and OpenJDK 17 (build build 17.0.6+10)`,  `OpenJDK Runtime Environment Temurin-11.0.18 (build 11.0.18+10) and OpenJDK Runtime Environment Temurin-17.0.6+10 (build 17.0.6+10)` and `IBM Semeru Runtime Open Edition 11.0.18.0 (build 11.0.18+10) and IBM Semeru Runtime Open Edition 17.0.6.0 (build 17.0.6+10)`._
 
 #### 2. Set environment variables
 
