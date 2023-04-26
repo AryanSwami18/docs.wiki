@@ -8,14 +8,48 @@ _**General Notes:**_
 
 MongoDB C Driver can be installed with Package Manager as mentioned [here](http://mongoc.org/libmongoc/current/installing.html#install-libmongoc-with-a-package-manager)
 
-_**Note:** MongoDB C Driver(v1.23.1) was verified at the time of creation of these instructions_
+_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.23.3 on Linux on IBM Z for following distributions:_
+*	RHEL (7.8, 7.9)
+*	Ubuntu (18.04, 20.04, 22.04, 22.10)
 
 ## Step 1: Install MongoDB C Driver
-
-* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+#### 1.1) Install dependencies
+* RHEL (7.8,7.9)
   ```shell
-  sudo yum install mongo-c-driver.s390x mongo-c-driver-devel.s390x gcc-c++ wget tar diffutils
+  sudo yum install -y devtoolset-7 devtoolset-7-elfutils-libelf-devel rh-git227-git.s390x pkgconfig kernel-devel kmod perl make cmake gcc-c++ wget tar diffutils openssl-devel texlive
+  # switch to GCC 7   
+  source /opt/rh/devtoolset-7/enable
+  # Enable git 2.27
+  source /opt/rh/rh-git227/enable
   ```
+   * CMake 3.x
+      ```shell
+      cd $SOURCE_ROOT
+      wget https://cmake.org/files/v3.25/cmake-3.25.2.tar.gz
+      tar xzf cmake-3.25.2.tar.gz
+      cd cmake-3.25.2
+      ./configure --prefix=/usr/local
+      make && sudo make install
+      export PATH=$PATH:/usr/local/bin
+      ```
+      
+* Ubuntu (18.04, 20.04, 22.04, 22.10)
+  ```
+  sudo apt-get update
+  sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget
+  ```
+#### 1.2) Configure, build and install the MongoDB C Driver
+```shell
+cd $SOURCE_ROOT
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.23.3/mongo-c-driver-1.23.3.tar.gz
+tar -xzf mongo-c-driver-1.23.3.tar.gz
+cd mongo-c-driver-1.23.3
+mkdir cmake-build
+cd cmake-build
+cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
+make
+sudo make install
+```
 
 ## Step 2: Basic validation test
 
@@ -131,10 +165,10 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-  { "_id" : { "$oid" : "61e0524e3e9c9dd14a788942" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.23.1" }
-{ "_id" : { "$oid" : "61e0524e3e9c9dd14a788943" }, "line" : "0" }
-{ "_id" : { "$oid" : "61e0524e3e9c9dd14a788944" }, "line" : "1" }
-{ "_id" : { "$oid" : "61e0524e3e9c9dd14a788945" }, "line" : "2" }
+{ "_id" : { "$oid" : "6440dd4818374833a302ee01" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.23.3" }
+{ "_id" : { "$oid" : "6440dd4818374833a302ee01" }, "line" : "0" }
+{ "_id" : { "$oid" : "6440dd4818374833a302ee01" }, "line" : "1" }
+{ "_id" : { "$oid" : "6440dd4818374833a302ee01" }, "line" : "2" }
   ```
 
   _**Note:**_ More examples can be found [here](http://mongoc.org/libmongoc/current/tutorial.html#starting-mongodb) on the official mongoc tutorial page.
