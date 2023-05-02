@@ -1,15 +1,15 @@
 # Building TensorFlow
 
-The instructions provided below specify the steps to build [TensorFlow](https://www.tensorflow.org/) version 2.9.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [TensorFlow](https://www.tensorflow.org/) version 2.11.0 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (20.04, 22.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Build and Install TensorFlow v2.9.1
+## Step 1: Build and Install TensorFlow v2.11.0
 
 #### 1.1) Build using script
 
@@ -18,10 +18,10 @@ If you want to build TensorFlow using manual steps, go to STEP 1.2.
 Use the following commands to build TensorFlow using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Tensorflow). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.9.1/build_tensorflow.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.11.0/build_tensorflow.sh
 
 # Build Tensorflow
-bash build_tensorflow.sh    [Provide -t option for executing build with tests]
+bash build_tensorflow.sh [Provide -t option for executing build with tests, -p option for choosing the Python version from {3.7, 3.8, 3.9, 3.10}, if not specified, the script will use the distro provided Python version (i.e., Python 3.8 on Ubuntu 20.04 and Python 3.10 on Ubuntu 22.04).]
 ```
 
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
@@ -30,64 +30,110 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 ```shell
 export SOURCE_ROOT=/<source_root>/
+export NUMPY_VERSION="1.22.4"
 ```
-
-  * Ubuntu 18.04
+  * Only when choosing Python version 3.7
     ```shell
-    sudo apt-get update
-    sudo apt-get install wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran libopenblas-dev curl -y
-    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.10.4/build_python3.sh
-    bash build_python3.sh -y
-    sudo apt-get install -y gcc-8 g++-8
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-8 60 --slave /usr/bin/g++ g++ /usr/bin/g++-8
-    sudo update-alternatives --auto gcc
-    sudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 40
-    sudo ldconfig
-    sudo pip3 install --upgrade pip
-    sudo pip3 install --no-cache-dir numpy==1.22.3 wheel scipy portpicker protobuf==3.13.0 packaging
-    sudo pip3 install keras_preprocessing --no-deps
+    PYTHON_VERSION=3.7.4
+    NUMPY_VERSION=1.21.6
     ```
-
-  * Ubuntu 20.04
+  * Only when choosing Python version 3.8
+    ```shell
+    PYTHON_VERSION=3.8.6
+    ```
+  * Only when choosing Python version 3.9
+    ```shell
+    PYTHON_VERSION=3.9.7
+    ```
+  * Only when choosing Python version 3.10
+    ```shell
+    PYTHON_VERSION=3.10.6
+    ```
+  * Only on Ubuntu 20.04
     ```shell
     sudo apt-get update
     sudo apt-get install wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran curl -y
+    if [[ "$PYTHON_VERSION" != "3.8.6" ]]; then
+      wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/$PYTHON_VERSION/build_python3.sh
+      sed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_python3.sh
+      bash build_python3.sh -y
+      sudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 40
+    else
+      sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
+    fi
     sudo ldconfig
     sudo pip3 install --upgrade pip
-    sudo pip3 install --no-cache-dir numpy==1.22.3 wheel scipy==1.6.3 portpicker protobuf==3.13.0 packaging
-    sudo pip3 install keras_preprocessing --no-deps
+    sudo pip3 install --no-cache-dir numpy==$NUMPY_VERSION wheel scipy==1.7.3 portpicker protobuf==3.13.0 opt_einsum packaging requests psutil
     ```
 
-  * Ubuntu 22.04
+  * Only on Ubuntu 22.04
     ```shell
     sudo apt-get update
-    sudo apt-get install wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran gcc-9* g++-9* curl -y
+    sudo apt-get install wget git unzip zip python3-dev python3-pip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev gcc-9* g++-9* curl libblas-dev liblapack-dev gfortran -y
+    if [[ "$PYTHON_VERSION" != "3.10.6" ]]; then
+      wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/$PYTHON_VERSION/build_python3.sh
+      sed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_python3.sh
+      sed -i 's/ubuntu-20.04/ubuntu-22.04/g' build_python3.sh
+      bash build_python3.sh -y
+      sudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 40
+    else
+      sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
+    fi
     sudo ldconfig
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 60 --slave /usr/bin/g++ g++ /usr/bin/g++-9
     sudo update-alternatives --auto gcc
     sudo pip3 install --upgrade pip
-    sudo pip3 install --no-cache-dir numpy==1.22.3 wheel scipy==1.7.2 portpicker protobuf==3.13.0 packaging
-    sudo pip3 install keras_preprocessing --no-deps
+    sudo pip3 install --no-cache-dir numpy==$NUMPY_VERSION wheel packaging requests opt_einsum portpicker protobuf==3.13.0 scipy==1.7.3 psutil
     ```
 
-  * Ensure `/usr/bin/python` points to Python3 to build TensorFlow in a Python3 environment (On Ubuntu (20.04, 22.04))
+  * Build ICU data in big-endian format
     ```shell
-    sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
+    cd $SOURCE_ROOT
+    export ICU_MAJOR_VERSION="69"
+    export ICU_RELEASE="release-${ICU_MAJOR_VERSION}-1"
+    git clone --depth 1 --single-branch --branch "$ICU_RELEASE" https://github.com/unicode-org/icu.git
+    cd icu/icu4c/source/
+    # create ./filters.json
+    cat << 'EOF' > filters.json
+    {
+      "localeFilter": {
+        "filterType": "language",
+        "includelist": [
+          "en"
+        ]
+      }
+    }
+    EOF
+    ICU_DATA_FILTER_FILE=filters.json ./runConfigureICU Linux
+    make clean && make
+    # Workaround makefile issue where not all of the resource files may have been processed
+    find data/out/build/ -name '*pool.res' -print0 | xargs -0 touch
+    make
+    cd data/out/tmp
+    LD_LIBRARY_PATH=../../../lib ../../../bin/genccode "icudt${ICU_MAJOR_VERSION}b.dat"
+    echo "U_CAPI const void * U_EXPORT2 uprv_getICUData_conversion() { return icudt${ICU_MAJOR_VERSION}b_dat.bytes; }" >> "icudt${ICU_MAJOR_VERSION}b_dat.c"
+    cp icudt${ICU_MAJOR_VERSION}b_dat.c icu_conversion_data_big_endian.c
+    gzip icu_conversion_data_big_endian.c
+    split -a 3 -b 100000 icu_conversion_data_big_endian.c.gz icu_conversion_data_big_endian.c.gz.
     ```
 
   * Install grpcio
     ```shell
+    cd $SOURCE_ROOT
     export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
     sudo -E pip3 install grpcio
     ```
 
-  * Build Bazel v5.1.1 
+  * Build Bazel v5.3.0 
     ```shell
-    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/build_bazel.sh
+    cd $SOURCE_ROOT
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/build_bazel.sh
+    sed -i 's/5.3.2/5.3.0/g' build_bazel.sh
+    sed -i 's#Bazel/${PACKAGE_VERSION}/patch#Bazel/5.3.2/patch#g' build_bazel.sh
+    sed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_bazel.sh
     bash build_bazel.sh -y
+    sudo cp $SOURCE_ROOT/bazel/output/bazel /usr/local/bin/bazel
     ```
-  
-    _**Note:** Bazel community does not support Ubuntu 20.04 and Ubuntu 22.04 officially but build_bazel.sh script can still be used to build Bazel on Ubuntu 20.04 and Ubuntu 22.04._
 
 #### 1.3)  Build TensorFlow
 
@@ -96,12 +142,21 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   git clone https://github.com/tensorflow/tensorflow
   cd tensorflow
-  git checkout v2.9.1
-  curl -o build_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.9.1/patch/build_patch.diff
-  git apply --ignore-whitespace build_patch.diff
-  
-  sed -i 's/float_t/float/g' tensorflow/stream_executor/tpu/c_api_decl.h  # Only on Ubuntu (18.04, 20.04)
+  git checkout v2.11.0
   ```
+
+* Apply patches
+  ```shell
+  curl -o tf_v2.11.0.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.11.0/patch/tf_v2.11.0.patch
+  patch -p1 < tf_v2.11.0.patch
+  rm -f tf_v2.11.0.patch
+  ```
+
+* Copy the big-endian version of ICU data
+  ```shell
+  cp ${SOURCE_ROOT}/icu/icu4c/source/data/out/tmp/icu_conversion_data_big_endian.c.gz.* third_party/icu/data/
+  ```
+  
 
 * Configure
   ```shell
@@ -110,7 +165,7 @@ export SOURCE_ROOT=/<source_root>/
 
 * Build TensorFlow 
   ```shell
-	bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build  --define=tensorflow_mkldnn_contraction_kernel=0 --define tflite_with_xnnpack=false //tensorflow/tools/pip_package:build_pip_package
+	bazel build //tensorflow/tools/pip_package:build_pip_package
   ```
 
   _**Note:**_<br/>
@@ -118,10 +173,11 @@ export SOURCE_ROOT=/<source_root>/
   
   _2. Building TensorFlow from source can use a lot of RAM. If your system is memory-constrained, limit Bazel's RAM usage with: --local_ram_resources=2048._
 
+  _3. Since our patch has changed the implementation of ParseTensorOp and SerializeTensorOp to make sure
+  the serialized binary string is in little-endian format, s390x users who had used Python function `io.serialize_tensor()` in previous releases of TensorFlow to serialize Tensor data in storage (which would be in big-endian format) should apply endianness conversion to the data (for example, by invoking `byteswap()` on the data) before feed it to `io.parse_tensor()` function. Serialized tensor data via `io.serialize_tensor()` from this release of TensorFlow will be in little-endian format on s390x._
 
-#### 1.4)  Build tensorflow_io_gcs_filesystem and libclang wheel 
+#### 1.4)  Build tensorflow_io_gcs_filesystem wheel 
 
-* Build tensorflow_io_gcs_filesystem wheel
   ```shell
   sudo pip install --upgrade pip
   cd $SOURCE_ROOT
@@ -132,35 +188,13 @@ export SOURCE_ROOT=/<source_root>/
   cd dist
   sudo pip3 install ./tensorflow_io_gcs_filesystem-0.23.1-cp*-cp*-linux_s390x.whl
   ```
-* Build libclang wheel
-  ```shell
-  cd $SOURCE_ROOT
-  sudo apt-get install -y cmake
-  git clone https://github.com/llvm/llvm-project
-  cd llvm-project
-  git checkout llvmorg-9.0.1
-  mkdir -p build
-  cd build
-  cmake ../llvm -DLLVM_ENABLE_PROJECTS=clang -DBUILD_SHARED_LIBS=OFF -DLLVM_ENABLE_TERMINFO=OFF -DLLVM_TARGETS_TO_BUILD=SystemZ -DCMAKE_BUILD_TYPE=MinSizeRel -DCMAKE_CXX_FLAGS_MINSIZEREL="-Os -DNDEBUG -static-libgcc -static-libstdc++ -s"
-  make libclang -j$(nproc)
-  cd $SOURCE_ROOT
-  git clone https://github.com/sighingnow/libclang.git
-  cd libclang
-  cp $SOURCE_ROOT/llvm-project/build/lib/libclang.so.9 native/
-  cp $SOURCE_ROOT/llvm-project/build/lib/libclang.so native/
-  python3 setup.py -q bdist_wheel 
-  cd dist
-  sudo pip3 install libclang-*-py2.py3-none-any.whl
-  ```
+
 #### 1.5)  Build and Install TensorFlow wheel 
 
 ```shell
 cd $SOURCE_ROOT/tensorflow
 bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_wheel
-
-sudo ln -s /usr/include/locale.h /usr/include/xlocale.h (On Ubuntu 18.04 only)
-
-sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.9.1-cp*-linux_s390x.whl
+sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.11.0-cp*-linux_s390x.whl
 ```
 
 ## Step 2: Verify TensorFlow (Optional)
@@ -168,7 +202,7 @@ sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.9.1-cp*-linux_s390x.whl
   ```shell
    $ cd $SOURCE_ROOT
    $ python -c "import tensorflow as tf; print(tf.__version__)"
-     2.9.1
+     2.11.0
 
    $ python
     >>> import tensorflow as tf
@@ -185,56 +219,34 @@ sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.9.1-cp*-linux_s390x.whl
 * Run complete testsuite
   ```shell
   cd $SOURCE_ROOT/tensorflow
-  # Apply minor BE specific fixes to some tests
-  curl -o test_patch.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.9.1/patch/test_patch.diff
-  git apply --ignore-whitespace test_patch.diff
   
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --test_tag_filters=-gpu,-tpu,-benchmark-test,-v1only,-no_oss,-oss_serial -k --test_timeout 300,450,1200,3600 --build_tests_only --test_output=errors --define=tensorflow_mkldnn_contraction_kernel=0 --define tflite_with_xnnpack=false  -- //tensorflow/... -//tensorflow/compiler/... -//tensorflow/lite/... -//tensorflow/core/platform/cloud/...
-  ```
+  bazel test -- //tensorflow/... -//tensorflow/compiler/... -//tensorflow/java/... -//tensorflow/python/kernel_tests/math_ops:approx_topk_test_cpu -//tensorflow/python/tools:saved_model_cli_test -//tensorflow/lite/delegates/gpu/cl/kernels/... -//tensorflow/lite/experimental/acceleration/mini_benchmark/c:c_api_test -tensorflow/lite/tools/delegates/compatibility/gpu:gpu_delegate_compatibility_checker_test -//tensorflow/lite:tensorflow_profiler_logger_build_test -//tensorflow/lite/delegates/nnapi:nnapi_delegate_test -//tensorflow/lite/experimental/acceleration/mini_benchmark:runner_test -//tensorflow/lite/tools/delegates/compatibility/nnapi:nnapi_delegate_compatibility_checker_test -//tensorflow/lite/toco/tflite:import_test -//tensorflow/lite/kernels:reshape_test -//tensorflow/lite/kernels:squeeze_test -//tensorflow/lite/tools/signature:signature_def_util_test -//tensorflow/lite/delegates/flex:buffer_map_test -//tensorflow/lite/tools:flatbuffer_utils_test -//tensorflow/lite/tools:visualize_test -//tensorflow/lite/tools/optimize:quantize_model_test -//tensorflow/lite/tools/signature:signature_def_utils_test -//tensorflow/lite/experimental/acceleration/mini_benchmark:big_little_affinity_test
 
-  _**Note:** `//tensorflow/core/platform/cloud` skipped due to BoringSSL, refer [#14039](https://github.com/tensorflow/tensorflow/issues/14039) for details._
+  ```
 
 * Run individual test
   ```shell
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test //tensorflow/<module_name>:<testcase_name>
+  bazel test //tensorflow/<module_name>:<testcase_name>
   ```
 
   For example,
   ```shell
-  bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test //tensorflow/python/kernel_tests:topk_op_test
+  bazel test //tensorflow/python/kernel_tests:topk_op_test
   ```
 
   _**Note:**_<br/>
-  _1. There are some known limitations in TensorFlow Lite such as reading FlatBuffers tflite model file or quantization process on s390x and related tests would fail, Refer [this](https://github.com/tensorflow/tensorflow/issues/45009) for more details._
   
-  _2. Few test cases from `//tensorflow/java/...` fail on s390x and x86, refer to [this](https://github.com/tensorflow/tensorflow/issues/56892) for more details._
+  _1. Few test cases from `//tensorflow/java/...` fail on s390x and Intel, refer to [this](https://github.com/tensorflow/tensorflow/issues/56892) for more details._
 
-  _3. Few tests from core, python and compiler module fail due to lack of certain CPU operations in SystemZ LLVM backend. They can pass by adding `--copt=-O -c opt` to bazel test command. Additionally few tests from `//tensorflow/core/kernels/mlir_generated` require `--jit=true` which can be set as below:_
-  ```diff
-  diff --git a/tensorflow/core/kernels/mlir_generated/build_defs.bzl b/tensorflow/core/kernels/mlir_generated/build_defs.bzl
-  index f5bcd7c2e2c..a0f806b2986 100644
-  --- a/tensorflow/core/kernels/mlir_generated/build_defs.bzl
-  +++ b/tensorflow/core/kernels/mlir_generated/build_defs.bzl
-  @@ -342,7 +342,8 @@ def _gen_kernel_library(
-  		 "--cpu_codegen=true" if enable_cpu else "--arch={}".format(gpu_arch_option),
-  		 "--tile_sizes=%s" % typed_tile_size,
-  		 "--enable_ftz=%s" % (type == "f32"),
-  -            ]
-  +                "--jit=true",
-  +           ]
-  	     if typed_unroll_factors:
-  		 test_args.append("--unroll_factors=%s" % typed_unroll_factors)
-  	     native.sh_test(
-  ```
-  
+  _2. Test case `//tensorflow/python/kernel_tests/math_ops:approx_topk_test_cpu` and a few tests from compiler module fail due to lack of certain FP16 intrinsics in SystemZ LLVM backend. Refer to [this](https://github.com/llvm/llvm-project/issues/50374) for more details. Part of them can pass by passing `--copt=-fno-ipa-cp` flag to bazel command._
+
+  _3. Test case `//tensorflow/python/tools:saved_model_cli_test` fails due to incorrect `target_triple` value for s390x. Refer to [this](https://github.com/tensorflow/tensorflow/issues/57126) for more details._
  
-  _4. Below mentioned test cases expect ICU encoding data to be present for big endian format. If needed, this data can be manually generated on s390x for test cases to pass._<br/>
-    `//tensorflow/python/kernel_tests:unicode_decode_op_test`<br/>
-    `//tensorflow/python/kernel_tests:unicode_transcode_op_test`
-
-  _5. Test case `//tensorflow/python/tools:saved_model_cli_test` fails due to incorrect target_triple value for s390x. Refer to [this]( https://github.com/tensorflow/tensorflow/issues/57126) for more details._
-
+  _4. A few tests (such as `//tensorflow/lite/delegates/gpu/cl/kernels/...`) from lite module fail on both s390x and Intel._
  
+## Step 4: Model Training Verification (Optional)
+Follow the instructions provided [here](https://www.tensorflow.org/tutorials/quickstart/beginner) to verify TensorFlow v2.11.0.
+
 ## References:
    - https://www.tensorflow.org/ 
    - https://github.com/tensorflow/tensorflow 
