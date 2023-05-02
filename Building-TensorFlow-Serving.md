@@ -1,8 +1,8 @@
 # Building TensorFlow Serving
 
-The instructions provided here specify the steps to build [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) version 2.9.1 on Linux on IBM Z for the following distributions:
+The instructions provided here specify the steps to build [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) version 2.11.0 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (20.04, 22.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,16 +18,16 @@ TensorFlow Serving can be built manually using STEP 1.2.
 Use the following commands to build TensorFlow Serving using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/TensorflowServing/). Please ensure `wget` is installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.9.1/build_tensorflow_serving.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.11.0/build_tensorflow_serving.sh
 
 bash build_tensorflow_serving.sh    [Provide -t option for executing build with tests]
 ```
 
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
-#### 1.2) Build and Install TensorFlow 2.9.1
+#### 1.2) Build and Install TensorFlow 2.11.0
 
-- Instructions for building TensorFlow 2.9.1 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-TensorFlow).
+- Instructions for building TensorFlow 2.11.0 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-TensorFlow).
 
 #### 1.3)  Build TensorFlow Serving
 
@@ -36,19 +36,20 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone https://github.com/tensorflow/serving
   cd serving
-  git checkout 2.9.1
+  git checkout 2.11.0
   ```
 
 * Apply patches
 
   ```shell
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.9.1/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowServing/2.11.0/patch"
   wget -O tfs_patch.diff $PATCH_URL/tfs_patch.diff
-  sed -i "s?source_root?$SOURCE_ROOT?" tfs_patch.diff
+  sed -i "s?SOURCE_ROOT?$SOURCE_ROOT?" tfs_patch.diff
+  MEMSIZE=`expr $(free -g | grep Mem: | awk '{print $2}') / 4`
+  sed -i "s?_MEMSIZE_?$MEMSIZE?g" tfs_patch.diff
+  CPUCOUNT=$(nproc)
+  sed -i "s?JOB_COUNT?$CPUCOUNT?" tfs_patch.diff
   git apply tfs_patch.diff
-  cd $SOURCE_ROOT/tensorflow
-  wget -O tf_patch.diff $PATCH_URL/tf_patch.diff
-  git apply tf_patch.diff
   ```
 
 * Build TensorFlow Serving
@@ -57,9 +58,9 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   ```shell
   cd $SOURCE_ROOT/serving
-  TF_SYSTEM_LIBS="boringssl,grpc" bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" build  --copt=-march=native --color=yes --curses=yes --host_javabase="@local_jdk//:jdk" --define tflite_with_xnnpack=false --verbose_failures --output_filter=DONT_MATCH_ANYTHING -c opt tensorflow_serving/...
+  bazel build tensorflow_serving/...
   ```
-   **Note:** TensorFlow Serving build is resource intensive operation. If build continues to fail try increasing the swap space and reduce the number of concurrent jobs by specifying `--jobs=n` in the build command above, where `n` is the number of concurrent jobs.
+   **Note:** TensorFlow Serving build is resource intensive operation. If build continues to fail try increasing the swap space or reducing the number of concurrent jobs by specifying `--jobs=n` in the build command above, where `n` is the number of concurrent jobs.
 
 
   Copy binary to access it from anywhere, make sure /usr/local/bin is in $PATH. Run command:
@@ -69,10 +70,15 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   tensorflow_model_server --version
   ```
 
-#### 1.4)  Install TensorFlow Serving API
+  The following output should be seen in the console:
+  ```bash
+  TensorFlow ModelServer: 2.11.0-rc2+dev.sha.7c9bd6b2
+  TensorFlow Library: 2.11.0
+  ```
+#### 1.4)  Install TensorFlow Serving API pip package
 
   ```bash
- sudo pip3 install tensorflow-serving-api==2.9.1
+ sudo pip3 install tensorflow-serving-api==2.11.0
   ```
 
 ## Step 2: Verify TensorFlow Serving (Optional)
@@ -80,14 +86,15 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   ```bash
    tensorflow_model_server --rest_api_port=8501 --model_name=<model_name> --model_base_path=<model_path> &
-   curl -d '{"instances": [1.0, 2.0, 5.0]}'     -X POST http://localhost:8501/v1/models/<model_name>:predict
-   ```
+  ```
 
    * _For example:_
   ```bash
    export TESTDATA="$SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata"
+   # Start TensorFlow Serving model server and open the REST API port
    tensorflow_model_server --rest_api_port=8501 --model_name=half_plus_two --model_base_path=$TESTDATA/saved_model_half_plus_two_cpu &
-   curl -d '{"instances": [1.0, 2.0, 5.0]}'     -X POST http://localhost:8501/v1/models/half_plus_two:predict
+   # Query the model using the predict API
+   curl -d '{"instances": [1.0, 2.0, 5.0]}' -X POST http://localhost:8501/v1/models/half_plus_two:predict
    ```
   Output should look like:
   ```
@@ -103,25 +110,10 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   ```shell
   cd $SOURCE_ROOT/serving
-  TF_SYSTEM_LIBS="boringssl,grpc" bazel --host_jvm_args="-Xms1024m" --host_jvm_args="-Xmx2048m" test --copt=-march=native --test_tag_filters=-gpu,-benchmark-test -k --build_tests_only --test_output=errors --verbose_failures --define tflite_with_xnnpack=false -c opt tensorflow_serving/...
+  bazel test tensorflow_serving/...
   ```
-  **Note:** `//tensorflow_serving/servables/tensorflow:tflite_interpreter_pool_test`, `tflite_session_test` and `saved_model_bundle_factory_test` testcases require model files to be regenerated on s390x.  For `tflite`, create and use new model files using (Please modify the python library path based on your local environment and python version):
-  ```bash
-  cd $SOURCE_ROOT/tensorflow
-  bazel build --host_javabase="@local_jdk//:jdk" //tensorflow/lite/tools/signature:signature_def_utils
-  cp -r bazel-bin/tensorflow/lite/tools/signature/* tensorflow/lite/tools/signature/
-  sudo rm -rf $(python3 -c "import site; print(\"\\n\".join(site.getsitepackages()))" | head -n 1)/tensorflow/lite/tools
-  sudo ln -s $SOURCE_ROOT/tensorflow/tensorflow/lite/tools $(python3 -c "import site; print(\"\\n\".join(site.getsitepackages()))" | head -n 1)/tensorflow/lite/tools
 
-  sudo rm -rf /tmp/saved_model_half_plus_two*
-  sudo python $SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata/saved_model_half_plus_two.py
-  sudo cp /tmp/saved_model_half_plus_two_tflite/model.tflite $SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata/saved_model_half_plus_two_tflite/00000123/
-  sudo cp /tmp/saved_model_half_plus_two_tflite_with_sigdef/model.tflite $SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata/saved_model_half_plus_two_tflite_with_sigdef/00000123/
-
-  mkdir /tmp/parse_example_tflite
-  python $SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata/parse_example_tflite.py
-  cp /tmp/parse_example_tflite/model.tflite $SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata/parse_example_tflite/00000123/model.tflite
-  ```
+  All test cases should pass.
 
 ## References:
    - https://www.tensorflow.org/tfx/guide/serving
