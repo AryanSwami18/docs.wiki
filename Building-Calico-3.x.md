@@ -183,6 +183,7 @@ Next, install `buildx` for docker (Only on Ubuntu and SLES):
 mkdir $GOPATH/tmp
 cd $GOPATH/tmp
 wget https://raw.githubusercontent.com/projectcalico/docker-protobuf/master/Dockerfile-s390x
+sed -i 's/golang:1.9.2/golang:1.16/g' Dockerfile-s390x
 docker build -t calico/protoc:v0.1-s390x -f Dockerfile-s390x .
 cd $GOPATH
 rm -rf $GOPATH/tmp
