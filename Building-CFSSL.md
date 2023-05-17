@@ -1,5 +1,7 @@
 # Building CFSSL
 
+_**Note**_: These instructions are no longer maintained. Please refer [here](https://github.com/cloudflare/cfssl/releases) to download latest version binaries.
+
 Below version of CFSSL is available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu (18.04, 20.04, 22.04, 22.10) has `1.2.0`
 
