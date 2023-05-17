@@ -1,10 +1,10 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/latest/) 9.9 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/latest/) 10.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 _**General Notes:**_  
 *  _When following the steps below please use a standard permission user unless otherwise specified._
@@ -22,10 +22,10 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/9.9/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.0/build_sonarqube.sh
 
    # Build sonarqube
-   bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Semeru_17_openj9, Adoptium_17_hotspot, OpenJDK). If no -j specified, Semeru_17_openj9 will be installed]
+   bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Adoptium_17_hotspot, OpenJDK). If no -j specified, Adoptium_17_hotspot will be installed]
    ```
 
 If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
@@ -34,22 +34,16 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-*  RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*  RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 
-	*  With OpenJDK(For 8.4, 8.6, 8.7, 9.0, 9.1 distro only):
+	*  With OpenJDK(For 8.6, 8.7, 9.0, 9.1 distro only):
         ```
-        sudo yum install -y git wget unzip java-17-openjdk-devel which net-tools
+        sudo yum install -y wget git unzip tar which net-tools curl gzip patch make gcc gcc-c++ java-17-openjdk-devel
         ```
 
-	*  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
-        ```
-        sudo yum install -y wget git unzip tar which net-tools
-        ```
-	    *  Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-	
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
-        sudo yum install -y wget git unzip tar which net-tools
+        sudo yum install -y wget git unzip tar which net-tools curl gzip patch make gcc gcc-c++
         ```
 	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 	
@@ -57,72 +51,96 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 	*  With OpenJDK(For 15 SP4 only):
         ```
-        sudo zypper install -y git wget unzip java-17-openjdk-devel which gzip tar xz net-tools
+        sudo zypper install -y git wget unzip tar which gzip xz net-tools curl patch make gcc gcc-c++ java-17-openjdk-devel
         ```
 
-	*  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
-        ```
-        sudo zypper install -y git wget unzip tar which gzip tar xz net-tools
-        ```
-	    *  Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-    
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
-        sudo zypper install -y git wget unzip tar which gzip tar xz net-tools
+        sudo zypper install -y git wget unzip tar which gzip xz net-tools curl patch make gcc gcc-c++
         ```
 	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
     
-*  Ubuntu (18.04, 20.04, 22.04, 22.10)
+*  Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 	*  With OpenJDK:
         ```
         sudo apt-get update
-        sudo apt-get install -y wget git openjdk-17-jdk unzip tar net-tools xz-utils
+        sudo apt-get install -y wget git unzip tar net-tools xz-utils curl gzip patch locales make gcc g++ openjdk-17-jdk
+        sudo locale-gen en_US.UTF-8
         ```
 
- 	*  With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
+ 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
         sudo apt-get update
-        sudo apt-get install -y wget git unzip tar net-tools xz-utils
-        ```
-	    *  Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-    
-	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
-        ```
-        sudo apt-get update
-        sudo apt-get install -y wget git unzip tar net-tools xz-utils
+        sudo apt-get install -y wget git unzip tar net-tools xz-utils curl gzip patch locales make gcc g++
+        sudo locale-gen en_US.UTF-8
         ```
 	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
     
 
 _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
-* _At the time of creating these build instructions, SonarQube was verified with: IBM Semeru Runtime (`build 17.0.6+10`) and Eclipse Adoptium Temurin Runtime (`build 17.0.6+10`)._
+* _At the time of creating these build instructions, SonarQube was verified with: Eclipse Adoptium Temurin Runtime (`build 17.0.7+7`)._
 
-### Step 2: Download and extract SonarQube 9.9.0.65466 and sonar-scanner-cli 4.7.0.2747
+### Step 2: Build Elasticsearch
+SonarQube needs elasticsearch and the package includes it. However, it does not work properly on s390x therefore we need to build it from source and relpace the provided package. Please check [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) link for more details of building elasticsearch.
+
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-9.9.0.65466.zip
-unzip sonarqube-9.9.0.65466.zip
-wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.7.0.2747-linux.zip
-unzip sonar-scanner-cli-4.7.0.2747-linux.zip
+PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.0/patches/elasticsearch.diff
+export LANG="en_US.UTF-8"
+export ES_JAVA_HOME=$JAVA_HOME
+export JAVA17_HOME=$JAVA_HOME
+
+git clone https://github.com/elastic/elasticsearch
+cd elasticsearch
+git checkout v8.6.1
+
+wget $PATCH_URL
+git apply elasticsearch.diff
+
+./gradlew :distribution:archives:linux-s390x-tar:assemble --max-workers=`nproc`  --parallel
+
+# save the artifact link to an env variable.
+export elasticsearch=`pwd`/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.6.1-SNAPSHOT-linux-s390x.tar.gz
+
+# make sure the file exists:
+ls -l $elasticsearch
 ```
 
-### Step 3: Run SonarQube
+### Step 3: Download and extract SonarQube and sonar-scanner-cli
+```bash
+cd $SOURCE_ROOT
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.0.0.68432.zip
+unzip sonarqube-10.0.0.68432.zip
+wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.8.0.2856-linux.zip
+unzip sonar-scanner-cli-4.8.0.2856-linux.zip
+```
+
+### Step 4: Replace elasticsearch in SonarQube package
+```bash
+rm $SOURCE_ROOT/sonarqube-10.0.0.68432/bin/elasticsearch
+rm -rfd $SOURCE_ROOT/sonarqube-10.0.0.68432/elasticsearch/*
+tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.0.0.68432/elasticsearch --strip-components 1
+cp $SOURCE_ROOT/sonarqube-10.0.0.68432/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.0.0.68432/bin/
+```
+
+### Step 5: Run SonarQube
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-9.9.0.65466
-cd $SOURCE_ROOT/sonarqube-9.9.0.65466/lib/
-java -jar sonar-application-9.9.0.65466.jar
+sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.0.0.68432
+export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.0.0.68432/bin/linux-x86-64
+sonar.sh start
+echo 'use `sonar.sh stop` to stop sonarqube'
 ```
 _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a dedicated user account to use for SonarQube if necessary which has standard permission rights, hence we have changed the owner in the above step. Click [here](https://docs.sonarqube.org/latest/setup/install-server/) to know more about configuration.
 
-### Step 4: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
+### Step 6: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
 
-Modify `$SOURCE_ROOT/sonar-scanner-4.7.0.2747-linux/bin/sonar-scanner` to use system JVM.
+Modify `$SOURCE_ROOT/sonar-scanner-4.8.0.2856-linux/bin/sonar-scanner` to use system JVM.
 ```bash
-use_embedded_jre=false
+sed -i 's/use_embedded_jre=true/use_embedded_jre=false/g' $SOURCE_ROOT/sonar-scanner-4.8.0.2856-linux/bin/sonar-scanner
 ```
 
 Clone sample test cases
@@ -131,22 +149,22 @@ cd $SOURCE_ROOT/
 git clone https://github.com/SonarSource/sonar-scanning-examples.git
 ```
 
-Scanner for java using gradle only needs sonarqube, The default username and password for sonarqube is admin and admin:
+Scanner for java using gradle only needs sonarqube, The default username and password for sonarqube is `admin` and `admin`:
 ```
 cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner-gradle/gradle-basic
-./gradlew -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonarqube
+./gradlew -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonar
 
 cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner-gradle/gradle-multimodule
-./gradlew -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonarqube
+./gradlew -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonar
 
 cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner-gradle/gradle-multimodule-coverage
-./gradlew clean build codeCoverageReport -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonarqube
+./gradlew clean build codeCoverageReport -Dsonar.host.url=http://localhost:9000 -Dsonar.login=<username> -Dsonar.password=<password> sonar
 ```
 
 For other languages, you can follow the following. For instance, for python, you can do:
 ```bash
 cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner/src/python
-$SOURCE_ROOT/sonar-scanner-4.7.0.2747-linux/bin/sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.login=<username> -Dsonar.password=<password>
+$SOURCE_ROOT/sonar-scanner-4.8.0.2856-linux/bin/sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.login=<username> -Dsonar.password=<password>
 ```
 
 Once the scanner completes, its analysis results will be posted to SonarQube server for viewing. Results can be accessed by pointing a supported browser to `http://<HOST_IP>:9000/`.
@@ -160,3 +178,4 @@ _**Note:**_
 - https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/                                       
 - https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-gradle/
 - https://docs.sonarqube.org/latest/analysis/languages/javascript/
+- https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch
