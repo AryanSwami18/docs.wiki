@@ -2,19 +2,19 @@
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL (7.8, 7.9) have `2.4.6`
-*    RHEL (8.4, 8.6, 8.7) have `2.4.37`
+*    RHEL (8.6, 8.7) have `2.4.37`
 *    RHEL (9.0, 9.1) have `2.4.53`
 *    SLES 12 SP5 has `2.4.51`
 *    SLES 15 SP4 has `2.4.51`
-*    Ubuntu 18.04 has `2.4.29`
 *    Ubuntu 20.04 has `2.4.41`
 *    Ubuntu 22.04 has `2.4.52`
 *    Ubuntu 22.10 has `2.4.52`
+*    Ubuntu 23.04 has `2.4.55`
 
-The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.56 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.57 on Linux on IBM Z for following distributions:
+*	RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 *	SLES (12 SP5, 15 SP4)
-*	Ubuntu (18.04, 20.04, 22.04, 22.10)
+*	Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,7 +27,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.56/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.57/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -41,7 +41,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel file which wget tar procps
   ```
 
-* RHEL (8.4, 8.6, 8.7)
+* RHEL (8.6, 8.7)
   ```sh
   sudo yum install -y git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel diffutils file which wget tar procps
   ```
@@ -51,13 +51,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install -y git openssl libopenssl-devel python3 gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar awk
   ```
   
-* Ubuntu (18.04, 20.04)
+* Ubuntu 20.04
   ```sh
   sudo apt-get update
   sudo apt-get install -y git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar
   ```
   
-* Ubuntu (22.04, 22.10)
+* Ubuntu (22.04, 22.10, 23.04)
   ```sh
   sudo apt-get update
   sudo apt-get install -y git python3 openssl gcc autoconf2.69 make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar
@@ -72,17 +72,17 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.56
+git checkout 2.4.57
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone https://github.com/apache/apr.git
 cd $SOURCE_ROOT/httpd/srclib/apr 
-git checkout 1.7.0
+git checkout 1.7.4
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone https://github.com/apache/apr-util.git
 cd $SOURCE_ROOT/httpd/srclib/apr-util
-git checkout 1.6.1
+git checkout 1.6.3
 ```
 
 #### 2.3) Build and Install Apache HTTP Server
