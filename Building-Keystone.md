@@ -52,8 +52,8 @@ bash build_keystone.sh
   * Add below content at end of **/etc/yum.repos.d/MariaDB.repo** file:
       ```bash
       [mariadb]
-      name = MariaDB-10.11.2
-      baseurl=http://mirror.mariadb.org/mariadb-10.11.2/yum/rhel9-s390x
+      name = MariaDB-10.11.3
+      baseurl=http://mirror.mariadb.org/mariadb-10.11.3/yum/rhel9-s390x
       gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
       gpgcheck=1
       ```
