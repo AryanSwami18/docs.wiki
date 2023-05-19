@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.34.1 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 *    SLES (12 SP5, 15 SP4)
-*    Ubuntu (18.04, 20.04, 22.04, 22.10)
+*    Ubuntu (20.04, 22.04, 22.10)
 
 _**General Notes:**_
 * _When following the steps below please use standard permission user unless otherwise specified._
@@ -35,7 +35,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 	  source /opt/rh/devtoolset-7/enable
     ```
 
-  * RHEL (8.4, 8.6, 8.7)
+  * RHEL (8.6, 8.7)
     ```bash
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r)
     ```
@@ -47,8 +47,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     
   * SLES 12 SP5
     ```bash
-    export SLES_KERNEL_VERSION=$(uname -r | sed 's/-default//')
-    export SLES_KERNEL_PKG_VERSION=$(sudo zypper se -s 'kernel-default-devel' | grep ${SLES_KERNEL_VERSION} | cut -d "|" -f 4 - | tr -d '[:space:]')
+    export SLES_KERNEL_PKG_VERSION=$(sudo zypper info kernel-default-devel | grep Version | cut -d ':' -f 2-)
+    export SLES_KERNEL_VERSION=$(echo $SLES_KERNEL_PKG_VERSION | sed 's/..$//')
 
 	  sudo zypper install -y --force-resolution gcc gcc9 gcc9-c++ git-core patch which automake autoconf libtool libopenssl-devel libcurl-devel libelf-devel "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" tar curl make
 
@@ -63,15 +63,9 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * SLES 15 SP4
     ```bash
-    export SLES_KERNEL_VERSION=$(uname -r | sed 's/-default//')
-    export SLES_KERNEL_VERSION=$(sudo zypper se -s 'kernel-default-devel' | grep ${SLES_KERNEL_VERSION} | cut -d "|" -f 4 - | tr -d '[:space:]')
+    export SLES_KERNEL_PKG_VERSION=$(sudo zypper info kernel-default-devel | grep Version | cut -d ':' -f 2-)
+    export SLES_KERNEL_VERSION=$(echo $SLES_KERNEL_PKG_VERSION | sed 's/..$//')
     sudo zypper install -y gcc gcc-c++ git-core cmake patch which automake autoconf libtool libelf-devel tar curl vim wget pkg-config glibc-devel-static go1.18 "kernel-default-devel=${SLES_KERNEL_VERSION}" kmod
-    ```
-
-  * Ubuntu 18.04
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y curl kmod git cmake build-essential pkg-config autoconf libtool libelf-dev libcurl4-openssl-dev patch wget rpm linux-headers-$(uname -r) gcc
     ```
 
   * Ubuntu (20.04, 22.04, 22.10)
@@ -130,7 +124,7 @@ cd $SOURCE_ROOT/falco/build
 ```
   * Configure Falco
     ```sh
-    cmake -DUSE_BUNDLED_DEPS=ON -DUSE_BUNDLED_CURL=OFF ../     # Only for SLES 12 SP5 and Ubuntu 18.04
+    cmake -DUSE_BUNDLED_DEPS=ON -DUSE_BUNDLED_CURL=OFF ../     # Only for SLES 12 SP5
     cmake -DUSE_BUNDLED_DEPS=ON ../                            # Only for RHEL 7.x 
     cmake -DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_OPENSSL=On -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release ../        # Only for RHEL (8.x, 9.x), SLES 15.x and Ubuntu (20.04, 22.x)
     ```
