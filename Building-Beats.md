@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.6.2 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+- RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 - SLES (12 SP5, 15 SP4)
-- Ubuntu (18.04, 20.04, 22.04)
+- Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
 
@@ -47,7 +47,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-g++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-g++
   ```
 
-- RHEL (8.4, 8.6, 8.7)
+- RHEL (8.6, 8.7)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python39 python39-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
@@ -62,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
 - SLES 12 SP5
 
   ```bash
-  sudo zypper install -y git curl gawk make wget tar gcc7 gcc7-c++ libpcap1 libpcap-devel libffi48-devel acl patch libsystemd0 systemd-devel libjpeg62-devel gdbm-devel libbz2-devel libdb-4_8-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip
+  sudo zypper install -y git curl gawk make wget tar gcc7 gcc7-c++ libpcap1 libpcap-devel libffi48-devel acl patch libsystemd0 systemd-devel libjpeg62-devel gdbm-devel libbz2-devel libdb-4_8-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip libnghttp2-devel
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 100
   sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 100
   sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-7 100
@@ -76,7 +76,7 @@ export SOURCE_ROOT=/<source_root>/
 sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk xz-devel timezone
 ```
 
-- Ubuntu (18.04, 20.04, 22.04)
+- Ubuntu (20.04, 22.04)
 
   ```bash
   sudo apt-get update
