@@ -3,11 +3,11 @@
 Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `7.0.76`
-*    RHEL (8.4, 8.6, 8.7, 9.0, 9.1) have `9.0.65`
+*    RHEL (8.6, 8.7, 9.0, 9.1) have `9.0.65`
 *    SLES (12 SP5, 15 SP4) have `9.0.36`
-*    Ubuntu 18.04 has `9.0.16`
 *    Ubuntu 20.04 has `9.0.31`
 *    Ubuntu (22.04, 22.10) have `9.0.58`
+*    Ubuntu 23.04 has `10.1.6`
 
 #### _General Notes:_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -22,7 +22,7 @@ _**Note:** Apache Tomcat(v10.1.7) was verified at the time of creation of these 
    export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*   RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 
     *   With OpenJDK11:
         ```shell
@@ -63,7 +63,7 @@ _**Note:** Apache Tomcat(v10.1.7) was verified at the time of creation of these 
         * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 
-*   Ubuntu (18.04, 20.04, 22.04, 22.10)
+*   Ubuntu (20.04, 22.04, 22.10, 23.04)
 
     *	With OpenJDK11:
         ```shell
