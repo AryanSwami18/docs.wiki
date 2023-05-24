@@ -3,18 +3,18 @@
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `2.0.0.648`
-*    RHEL (8.4, 8.6, 8.7) have `2.5.9`
+*    RHEL (8.6, 8.7) have `2.5.9`
 *    RHEL (9.0, 9.1) has `3.0.4`
 *    SLES 12 SP5  has `2.1-1.6`
 *    SLES 15 SP4 has `2.5-1.21`
-*    Ubuntu 18.04 has `2.5.1`
 *    Ubuntu 20.04 has `2.7`
 *    Ubuntu (22.04, 22.10) has `3.0`
+*    Ubuntu 23.04 has `3.1`
 
 The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.2.1 on Linux on IBM Z following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 *    SLES (12 SP5, 15 SP4)
-*    Ubuntu (18.04, 20.04, 22.04, 22.10)
+*    Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 
 _**General Notes:**_
@@ -30,7 +30,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.2.1/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.2.2/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -53,7 +53,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar libyaml-devel
@@ -73,7 +73,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk libyaml-devel
   ```
 
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 22.10, 23.04)
 
   ```bash
   sudo apt-get update
@@ -81,12 +81,12 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-### 3. Download Ruby 3.2.1 source code
+### 3. Download Ruby 3.2.2 source code
 ```bash
 cd $SOURCE_ROOT
-wget http://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.1.tar.gz
-tar zxf ruby-3.2.1.tar.gz
-cd ruby-3.2.1
+wget http://cache.ruby-lang.org/pub/ruby/3.2/ruby-3.2.2.tar.gz
+tar zxf ruby-3.2.2.tar.gz
+cd ruby-3.2.2
 ```
 
 ### 4. Configure and Build Ruby
@@ -117,7 +117,7 @@ gem env
 
 ## References
 
-* https://github.com/ruby/ruby
-* http://www.ruby-lang.org
-* http://www.ruby-lang.org/en/downloads
-* http://en.wikipedia.org/wikiRubyGems
+- https://github.com/ruby/ruby
+- http://www.ruby-lang.org
+- http://www.ruby-lang.org/en/downloads
+- http://en.wikipedia.org/wikiRubyGems
