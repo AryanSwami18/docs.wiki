@@ -11,19 +11,19 @@ _**Note:** Apache Geode(v1.15.1) was verified at the time of creation of these i
 
 ## Step 1: Install Prerequisites
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum install -y wget unzip tar java-1.8.0-openjdk-devel
   ```
 
-* SLES (12 SP5, 15 SP3, 15 SP4)
+* SLES (12 SP5, 15 SP4)
 
   ```bash
   sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 22.10, 23.04)
 
   ```bash
   sudo apt-get update
