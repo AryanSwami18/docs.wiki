@@ -3,18 +3,17 @@
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `4.05.0`
-*    RHEL (8.4, 8.6, 8.7) has `4.07.0`
+*    RHEL (8.6, 8.7) has `4.07.0`
 *    RHEL (9.0, 9.1) has `4.11.1`
 *    SLES 12 SP5 has `4.03.0` 
-*    SLES (15 SP3, 15 SP4) has `4.05.0`
-*    Ubuntu 18.04 has `4.05.0`
+*    SLES 15 SP4 has `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
-*    Ubuntu (22.04, 22.10) has `4.13.1`
+*    Ubuntu (22.04, 22.10, 23.04) has `4.13.1`
 
 The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.0.0 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-*    SLES (12 SP5, 15 SP3, 15 SP4)
-*    Ubuntu (18.04, 20.04, 22.04, 22.10)
+*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+*    SLES (12 SP5, 15 SP4)
+*    Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 _**General Notes:**_  
 
@@ -33,7 +32,7 @@ _**General Notes:**_
   # Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
   scl enable devtoolset-7 bash
   ```
-* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (8.6, 8.7, 9.0, 9.1)
   ```shell
   sudo yum install -y gcc make git gawk sed diffutils
   ```
@@ -45,11 +44,11 @@ _**General Notes:**_
   sudo ln -s /usr/bin/g++-7 /usr/bin/g++
   sudo ln -s /usr/bin/gcc /usr/bin/cc
   ```
-* SLES (15 SP3, 15 SP4) 
+* SLES 15 SP4
   ```shell
   sudo zypper install -y gcc make git gawk sed diffutils
   ```
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 22.10, 23.04)
   ```shell
   sudo apt-get update
   sudo apt-get -y install gcc make git gawk sed diffutils
