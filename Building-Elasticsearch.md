@@ -4,9 +4,9 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.6.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (20.04, 22.04)
 
 ### Prerequisites:
 * Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. You can also use the static binaries provided [here](https://docs.docker.com/engine/install/binaries/#install-static-binaries/). More information about Docker CE can be found [here](https://docs.docker.com/install/)
@@ -50,19 +50,25 @@ export SOURCE_ROOT=/<source_root>/
 export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
 ```
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum install -y curl git gzip tar wget patch make gcc gcc-c++
   ```
 
-* SLES (12 SP5, 15 SP4)
+* SLES 12 SP5
+
+  ```bash
+  sudo zypper install -y curl git gzip tar wget patch make gcc gcc-c++ libnghttp2-devel 
+  ```
+
+* SLES 15 SP4
 
   ```bash
   sudo zypper install -y curl git gzip tar wget patch make gcc gcc-c++
   ```
 
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (20.04, 22.04)
 
   ```bash
   sudo apt-get update
@@ -76,7 +82,7 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
 
 * With OpenJDK 17
-  * RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+  * RHEL (8.6, 8.7, 9.0, 9.1)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
@@ -84,7 +90,7 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (18.04, 20.04, 22.04)
+  * Ubuntu (20.04, 22.04)
     ```bash
     sudo apt-get install -y openjdk-17-jre openjdk-17-jdk ca-certificates-java
     ```
