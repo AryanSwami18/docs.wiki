@@ -57,6 +57,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
         sudo zypper install -y git wget unzip tar which gzip xz net-tools curl patch make gcc gcc-c++
+        sudo zypper install -y libnghttp2-devel #SLES 12 SP5 only
         ```
 	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
     
