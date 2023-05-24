@@ -1,8 +1,8 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 22.2.2 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* Ubuntu (18.04, 20.04. 22.04, 22.10)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 22.2.7 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+* Ubuntu (20.04. 22.04, 22.10, 23.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,12 +17,12 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 1.2
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.2.2/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.2.7/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
 ```
-In case of any errors, check logs for more details or go to STEP 1.2 to follow the manual build steps.
+If the build completes successfully, go to STEP 3. In case of error, check logs for more details or go to STEP 1.2 to follow manual build steps
 
 #### 1.2) Install the Dependencies
 
@@ -37,7 +37,7 @@ export SOURCE_ROOT=/<source_root>/
     export LD_LIBRARY_PATH=/usr/local/lib64:/usr/local/lib/:/usr/lib64:/usr/lib/:$LD_LIBRARY_PATH
     ```
 
- * RHEL (8.4, 8.6, 8.7)
+ * RHEL (8.6, 8.7)
     ```bash
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel keyutils-libs-devel
     ```
@@ -47,12 +47,12 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 ghc-resolv zlib-devel diffutils libtool libarchive keyutils-libs-devel
     ```
 
-* Ubuntu (18.04, 20.04)
+* Ubuntu 20.04
     ```shell
     sudo apt-get update && sudo apt-get -y install autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python libresolv-wrapper libkeyutils-dev
     ```
 
-* Ubuntu (22.04, 22.10)
+* Ubuntu (22.04, 22.10, 23.04)
     ```shell
     sudo apt-get update && sudo apt-get -y install autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev
     ```
@@ -83,7 +83,7 @@ export CC=/usr/local/bin/gcc
 export CXX=/usr/local/bin/g++
 ```
 
-#### 1.4) Build and install CMake (For RHEL 7.0, Ubuntu 18.04, Ubuntu 20.04)
+#### 1.4) Build and install CMake (For RHEL 7.x, Ubuntu 20.04)
 
 ```bash
 cd $SOURCE_ROOT
@@ -111,26 +111,17 @@ git --version
 ```
 
 #### 1.6) Build and Install Bazel
-* Ubuntu
-    ```bash
-    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/build_bazel.sh
-    bash build_bazel.sh -y
-    export PATH=$SOURCE_ROOT/dist/bazel/output/:$PATH
-    bazel --version
-    ```
-
-* RHEL
-    ```bash
-    cd $SOURCE_ROOT
-    mkdir bazel && cd bazel
-    wget https://github.com/bazelbuild/bazel/releases/download/5.1.1/bazel-5.1.1-dist.zip
-    unzip -q bazel-5.1.1-dist.zip
-    chmod -R +w .
-    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/bazel.patch | patch -p1
-    bash ./compile.sh
-    export PATH=$PATH:$SOURCE_ROOT/bazel/output/
-    bazel --version
-    ```
+```bash
+cd $SOURCE_ROOT
+mkdir bazel && cd bazel
+wget https://github.com/bazelbuild/bazel/releases/download/5.1.1/bazel-5.1.1-dist.zip
+unzip -q bazel-5.1.1-dist.zip
+chmod -R +w .
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/bazel.patch | patch -p1
+bash ./compile.sh
+export PATH=$PATH:$SOURCE_ROOT/bazel/output/
+bazel --version
+```
 
 #### 1.7) Build and Install resolv_wrapper (RHEL only)
 ```
@@ -154,7 +145,7 @@ sudo make install
     cd $SOURCE_ROOT
     git clone https://github.com/cockroachdb/cockroach
     cd cockroach
-    git checkout v22.2.2
+    git checkout v22.2.7
     git submodule update --init --recursive    # Fetch the submodules
     ```
 
@@ -162,7 +153,7 @@ sudo make install
 
     ```bash
     cd $SOURCE_ROOT/cockroach
-    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.2.2/patch/crdb.patch
+    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.2.7/patch/crdb.patch
     git apply --reject --whitespace=fix $SOURCE_ROOT/cockroachdb.patch
     ```
 
@@ -235,7 +226,7 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v22.2.2-dirty
+Build Tag:        v22.2.7-dirty
 Build Time:       2023/01/05 19:20:45
 Distribution:     CCL
 Platform:         linux s390x (s390x-linux-gnu)
