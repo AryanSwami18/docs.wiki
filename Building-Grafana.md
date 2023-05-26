@@ -56,7 +56,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 * SLES (12 SP5)
 
   ```bash
-  sudo zypper install -y make gcc7 gcc7-c++ wget tar git xz gzip curl patch python36
+  sudo zypper install -y make gcc7 gcc7-c++ wget tar git xz gzip curl libnghttp2-devel patch python36
   sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
   sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 40
