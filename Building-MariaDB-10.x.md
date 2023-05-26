@@ -3,19 +3,16 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.4, 8.6, 8.7) has `10.3.35`
+*    RHEL (8.6, 8.7) has `10.3.35`
 *    RHEL (9.0, 9.1) has `10.5.16`
 *    SLES 12 SP5 has `10.2.44`
-*    SLES 15 SP3 has `10.5.17`
 *    SLES 15 SP4 has `10.6.10`
-*    Ubuntu 18.04 has `10.1.48`
 *    Ubuntu 20.04 has `10.3.37`
 *    Ubuntu 22.04 has `10.6.11`
 
 The instructions provided below specify the steps to build MariaDB v10.10.2 on Linux on IBM Z for the following distributions:
 *    RHEL (7.8, 7.9)
 *    SLES 12 SP5
-*    Ubuntu 18.04
 
 _**Note**: For RHEL (8.x, 9.x), SLES 15, Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/) to download and install MariaDB from the community MariaDB repository._  Please note there are issues with instructions for RHEL and SLES and details/fixes can be found in this [issue](https://jira.mariadb.org/browse/MDBF-471).
 
@@ -67,18 +64,12 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
 
 *   SLES 12 SP5
     ```bash
-    sudo zypper install -y git gcc7 gcc7-c++ make which wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel check-devel gawk pam-devel patch
+    sudo zypper install -y git gcc7 gcc7-c++ make which wget tar gzip cmake libopenssl-devel ncurses-devel bison glibc-locale boost-devel check-devel gawk pam-devel patch libnghttp2-devel
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 100
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 100
     sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-7 100
     sudo ln -f -s /usr/bin/gcc /usr/bin/cc
     sudo ln -f -s /usr/bin/g++ /usr/bin/c++
-    ```
-
-*   Ubuntu 18.04
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y git gcc g++ make wget tar cmake libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev
     ```
 
 ### Step 3: Build and Install MariaDB
