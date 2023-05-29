@@ -2,9 +2,9 @@
 
 The instructions specify the steps to build [Prow](https://github.com/kubernetes/test-infra) on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 22.10)
 
 _**General Notes:**_
 
@@ -47,20 +47,27 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
 
 ## Step 3: Install the system dependencies
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum install -y yum install -y zip tar unzip git vim wget make curl python38-devel gcc gcc-c++ libtool autoconf curl-devel expat-devel gettext-devel openssl-devel zlib-devel perl-CPAN perl-devel
   ```
 
-* SLES (12 SP5, 15 SP4)
+* SLES 12 SP5
+
+  ```bash
+  sudo zypper refresh
+  sudo zypper install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf gettext-devel openssl-devel zlib-devel libnghttp2-devel
+  ```
+  
+* SLES 15 SP4
 
   ```bash
   sudo zypper refresh
   sudo zypper install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf gettext-devel openssl-devel zlib-devel
   ```
 
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 22.10)
 
   ```bash
   sudo apt-get update
