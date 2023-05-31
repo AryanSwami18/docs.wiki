@@ -5,9 +5,9 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 20.04 has `1.6.1`
 * Ubuntu (22.04, 22.10) has `1.12.0`
 * Ubuntu 23.04 has `1.15.0`
-* RHEL (9.0, 9.1) has `1.15.1` 
+* RHEL (9.0, 9.1) has `1.15.3` 
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.15.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.15.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.7)
 * SLES (12 SP5, 15 SP4)
@@ -75,13 +75,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.15.1
+  sudo env PATH=$PATH pecl install mongodb-1.15.2
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.15.1
+  sudo pecl install mongodb-1.15.2
   ```
 
   **Note:**
@@ -92,7 +92,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo sed -i 's|$PHP -C -n -q |$PHP -C -q |' `which pecl`
     ```
 
-  * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.23.2) of the libraries, if they aren't present.
+  * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.23.3) of the libraries, if they aren't present.
 
 ### 1.3) Enable PHP extension
 
