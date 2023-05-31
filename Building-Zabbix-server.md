@@ -2,17 +2,17 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.x, 9.x) has `6.0.8`
+*   RHEL (8.x, 9.x) have `6.0.8`
 *   SLES 15 SP4 has `4.0.37`
-*   Ubuntu 18.04 has `3.0.12`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 22.10 has `6.0.8`
+*   Ubuntu 23.04 has `6.0.13`
 
-The instructions provided below specify the steps to build Zabbix server version 6.0.13 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+The instructions provided below specify the steps to build Zabbix server version 6.0.17 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 *    SLES (12 SP5, 15 SP4)
-*    Ubuntu (18.04, 20.04, 22.04, 22.10)
+*    Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 _**General Notes:**_
 
@@ -22,7 +22,7 @@ _**General Notes:**_
 
 ## Step 1: Build and run mariadb-server >= v10.5 or mysql-server >= v8.0
 
-If you are on Ubuntu 18.04, RHEL 7.x, 8.x, or SLES 12 SP5 then you need to install one of `mariadb-server` >= v10.5 or `mysql-server` >= v8.0.
+If you are on RHEL 7.x, 8.x, or SLES 12 SP5 then you need to install one of `mariadb-server` >= v10.5 or `mysql-server` >= v8.0.
 Please follow the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-MariaDB-10.x) for the latest tested `mariadb-server` version.  The MariaDB development files (`libmariadb-dev` or `MariaDB-devel`) are required as well.
 
 Or, please follow the instructions [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-MySQL-8.x) for the latest tested `mysql-server` version.
@@ -48,7 +48,7 @@ If you want to build Zabbix server using manual steps, go to STEP 3.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.13/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.17/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -78,7 +78,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo /usr/local/bin/cpanm Path::Tiny
     ```
 
-* RHEL (8.4, 8.6, 8.7)
+* RHEL (8.6, 8.7)
 
     ```bash
     sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
@@ -118,7 +118,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     sudo zypper install -y wget tar curl vim gcc7 make net-snmp net-snmp-devel net-tools git apache2 apache2-devel \
         apache2-mod_php72 php72 php72-mysql php72-xmlreader php72-xmlwriter php72-gd php72-bcmath php72-mbstring \
         php72-ctype php72-sockets php72-gettext php72-ldap libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 \
-        libevent-devel pcre-devel automake libyaml-devel perl-YAML-LibYAML perl-IPC-Run3 cmake glibc-locale libmysqld-devel
+        libevent-devel pcre-devel automake libyaml-devel perl-YAML-LibYAML perl-IPC-Run3 cmake glibc-locale libmysqld-devel libnghttp2-devel
     curl -L http://cpanmin.us | sudo perl - --self-upgrade
     sudo cpanm Path::Tiny
     export LC_CTYPE="en_US.UTF-8"
@@ -131,22 +131,12 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 * SLES 15 SP4
 
     ```bash
-    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel net-tools git apache2 apache2-devel mariadb \
-        libmariadbd-devel apache2-mod_php7 php7 php7-mysql php7-xmlreader php7-xmlwriter php7-gd php7-bcmath php7-mbstring \
-        php7-ctype php7-sockets php7-gettext libcurl-devel libxml2-2 libxml2-devel openldap2-devel php7-ldap \
+      sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel net-tools git apache2 apache2-devel mariadb \
+        libmariadbd-devel apache2-mod_php8 php8 php8-mysql php8-xmlreader php8-xmlwriter php8-gd php8-bcmath php8-mbstring \
+        php8-ctype php8-sockets php8-gettext libcurl-devel libxml2-2 libxml2-devel openldap2-devel php8-ldap \
         libevent-devel pcre-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3 \
         glibc-locale
     export LC_CTYPE="en_US.UTF-8"
-    ```
-
-* Ubuntu 18.04
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libxml2-dev libsnmp-dev libcurl4 \
-      libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php php7.2-xml php7.2-gd php-bcmath php-mbstring \
-      php7.2-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl \
-      libpath-tiny-perl libipc-run3-perl build-essential libmysqld-dev libmysqlclient-dev
     ```
 
 * Ubuntu 20.04
@@ -159,7 +149,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
       libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
    ```
 
-* Ubuntu (22.04, 22.10)
+* Ubuntu (22.04, 22.10, 23.04)
 
     ```bash
     sudo apt-get update
@@ -317,7 +307,8 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
        echo "<Directory />" >> httpd.conf
        echo "DirectoryIndex index.php" >> httpd.conf
        echo "</Directory>" >> httpd.conf
-       echo "LoadModule php7_module /usr/lib64/apache2/mod_php7.so" >> httpd.conf
+       echo "LoadModule php7_module /usr/lib64/apache2/mod_php7.so" >> httpd.conf # (SLES 12 SPx)
+       echo "LoadModule php_module /usr/lib64/apache2/mod_php8.so" >> httpd.conf # (SLES 15 SPx)
        sudo chmod 644 httpd.conf
         ```
 
@@ -358,7 +349,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 6.0.13
+    git checkout 6.0.17
     ./bootstrap.sh tests
     ```
 
@@ -428,9 +419,9 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
       ```bash
       sudo service apache2 start
-      sudo service mysql stop                 # (Ubuntu 20.04, 22.04, 22.10)
-      sudo usermod -d /var/lib/mysql/ mysql   # (Ubuntu 20.04, 22.04, 22.10)
-      sudo service mysql start                # (Ubuntu 20.04, 22.04, 22.10)
+      sudo service mysql stop                 # (Ubuntu 20.04, 22.04, 22.10, 23.04)
+      sudo usermod -d /var/lib/mysql/ mysql   # (Ubuntu 20.04, 22.04, 22.10, 23.04)
+      sudo service mysql start                # (Ubuntu 20.04, 22.04, 22.10, 23.04)
       ```
 
 * Start MySQL/MariaDB service in a directory with proper permissions.
@@ -446,7 +437,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo mysql -e "grant all privileges on zabbix.* to zabbix@localhost"
        ```
 
-    * RHEL (8.x, 9.x), SLES, Ubuntu (18.04, 22.04)
+    * RHEL (8.x, 9.x), SLES, Ubuntu (22.04, 22.10, 23.04)
        ```bash
         sudo mysql -e "create user 'zabbix'@'localhost'"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -464,7 +455,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
     ```bash
     cd $SOURCE_ROOT/zabbix/database/mysql
-    sudo mysql -e "SET GLOBAL log_bin_trust_function_creators = 1"  # (Ubuntu 20.04, 22.04, 22.10)
+    sudo mysql -e "SET GLOBAL log_bin_trust_function_creators = 1"  # (Ubuntu 20.04, 22.04, 22.10, 23.04)
     sudo mysql -uzabbix zabbix < schema.sql
     sudo mysql -uzabbix zabbix < images.sql
     sudo mysql -uzabbix zabbix < data.sql
@@ -494,7 +485,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php.ini
         ```
 
- *  SLES
+ *  SLES (12.5)
 
     * `/etc/php7/apache2/php.ini`
 
@@ -504,15 +495,14 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php7/apache2/php.ini
         ```
 
- * Ubuntu (18.04)
+ *  SLES (15.4)
 
-     * `/etc/php/7.2/apache2/php.ini`
+    * `/etc/php8/apache2/php.ini`
 
         ```bash
-        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/7.2/apache2/php.ini
-        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/7.2/apache2/php.ini
-        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/7.2/apache2/php.ini
-        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/7.2/apache2/php.ini
+        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php8/apache2/php.ini
+        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php8/apache2/php.ini
+        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php8/apache2/php.ini
         ```
 
 * Ubuntu (20.04)
@@ -525,7 +515,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/7.4/apache2/php.ini
         ```
 
-* Ubuntu (22.04, 22.10)
+* Ubuntu (22.04, 22.10, 23.04)
 
     * `/etc/php/8.1/apache2/php.ini`
 
