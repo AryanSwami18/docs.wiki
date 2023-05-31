@@ -3,19 +3,19 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) have `1.8.5`
-* RHEL (8.4, 8.6, 8.7) have `1.8.14`
+* RHEL (8.6, 8.7) have `1.8.14`
 * RHEL (9.0, 9.1) have `1.9.1`
 * SLES 12 SP5 has `1.8.6`
 * SLES 15 SP4 has `1.8.14`
-* Ubuntu 18.04 has `1.8.13`
 * Ubuntu 20.04 has `1.8.17`
 * Ubuntu (22.04, 22.10) have `1.9.1`
+* Ubuntu 23.04 has `1.9.4`
 
-The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.9.6 on Linux on IBM Z for
+The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.9.7 on Linux on IBM Z for
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 _**General Notes:**_
 
@@ -25,7 +25,22 @@ _**General Notes:**_
 
 ## Step 1: Build and Install Doxygen
 
-#### 1.1) Install dependencies
+#### 1.1) Build using script
+
+   If you want to build doxygen using manual steps, go to STEP 1.2.
+
+   Use the following commands to build doxygen using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Doxygen/). Please make sure you have wget installed.
+
+   ```
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.9.7/build_doxygen.sh
+
+   # Build doxygen
+   bash build_doxygen.sh [Provide -t option for executing build with tests]
+   ```
+
+In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
+
+#### 1.2) Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -38,63 +53,63 @@ export SOURCE_ROOT=/<source_root>/
     scl enable devtoolset-7 bash
     ```
 
-  * RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+  * RHEL (8.6, 8.7, 9.0, 9.1)
     ```sh
     sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils openssl-devel
     ```
     
   * SLES 12 SP5
     ```sh
-    sudo zypper install -y git flex bison wget unzip gcc8 gcc8-c++ libxml2-devel texlive-bibtex-bin make libqt5-qtbase-devel texlive openssl-devel
+    sudo zypper install -y git flex bison wget tar unzip gcc8 gcc8-c++ libxml2-devel texlive-bibtex-bin make libqt5-qtbase-devel texlive openssl-devel
     ```
 
     Update the symlinks `/usr/bin/g++` and `/usr/bin/c++` so they are pointing to `/usr/bin/g++-8`. Update the symlink `/usr/bin/cc` so it is pointing to `/usr/bin/gcc-8`. 
 
   * SLES 15 SP4
     ```sh
-    sudo zypper install -y git flex bison wget unzip gcc gcc-c++ libxml2-devel texlive-bibtex-bin make libqt5-qttools-devel cmake 
+    sudo zypper install -y git flex bison wget tar unzip gcc gcc-c++ libxml2-devel texlive-bibtex-bin make libqt5-qttools-devel cmake openssl-devel
     ```
 
-  * Ubuntu (18.04, 20.04)
+  * Ubuntu 20.04
     ```sh
     sudo apt-get update
     sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential libxml2-utils cmake texlive-full texlive-latex-extra
     ```
     
-  * Ubuntu (22.04, 22.10)
+  * Ubuntu (22.04, 22.10, 23.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git flex bison wget unzip python-is-python3 qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential libxml2-utils cmake texlive-latex-extra texlive-full
     ```
 
-#### 1.2) Build additional dependencies
+#### 1.3) Build additional dependencies
   * Install cmake (Only for RHEL & Sles 12.5)
       ```sh	
     # Install cmake 3.x
     cd $SOURCE_ROOT
-    wget https://cmake.org/files/v3.25/cmake-3.25.2.tar.gz
-    tar xzf cmake-3.25.2.tar.gz
-    cd cmake-3.25.2
+    wget https://cmake.org/files/v3.26/cmake-3.26.4.tar.gz
+    tar xzf cmake-3.26.4.tar.gz
+    cd cmake-3.26.4
     ./configure --prefix=/usr/local
     make && sudo make install
     export PATH=$PATH:/usr/local/bin
       ```
 
-#### 1.3) Download source code
+#### 1.4) Download source code
   ```sh
   cd $SOURCE_ROOT
   git clone https://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_9_6
+  git checkout Release_1_9_7
   ```
 
-#### 1.4) Create a build directory
+#### 1.5) Create a build directory
   ```sh
   cd $SOURCE_ROOT/doxygen
   mkdir build
   ```
 
-#### 1.5) Build and install
+#### 1.6) Build and install
   ```sh
   cd $SOURCE_ROOT/doxygen/build
   cmake -G "Unix Makefiles" -Dbuild_doc=ON -Dbuild_wizard=YES ..
@@ -103,10 +118,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * Download manual and install
   ```sh
-  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.6.pdf.zip
-  unzip  doxygen_manual-1.9.6.pdf.zip
+  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.7.pdf.zip
+  unzip  doxygen_manual-1.9.7.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.9.6.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.9.7.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
