@@ -1,9 +1,10 @@
 # Building Statsd
 
-The instructions provided below specify the steps to build [Statsd](https://www.npmjs.com/package/statsd) version 0.9.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Statsd](https://www.npmjs.com/package/statsd) version 0.10.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.4)
-* Ubuntu (18.04, 20.04)
+*   RHEL (8.6, 8.7, 9.0, 9.1)
+*   SLES (15 SP4)
+*   Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -17,7 +18,7 @@ If you want to build Statsd using manual steps, go to STEP 2.
 Use the following commands to build Statsd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Statsd). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.9.0/build_statsd.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.10.1/build_statsd.sh
 
 # Build Statsd
 bash build_statsd.sh    [Provide -t option for executing build with tests]
@@ -30,45 +31,31 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-  
-* RHEL (7.8, 7.9)
+    
+* RHEL (8.6, 8.7, 9.0, 9.1)
   ```bash
-   sudo yum install -y git wget tar unzip hostname make gcc-c++
+   sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python3 nmap procps
   ```
-  
-* RHEL 8.4
+
+* SLES 15 SP4
   ```bash
-   sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python2 nmap procps
+    sudo zypper install -y git wget tar unzip hostname make gcc-c++ xz gzip python3 nmap procps
   ```
-  
-* Ubuntu (18.04, 20.04)
+
+* Ubuntu (20.04, 22.04, 22.10, 23.04)
   ```bash
    sudo apt-get update
-   sudo apt-get install -y git wget tar unzip hostname python g++ make
-  ```
-  
-* Install GCC  (For RHEL 7.8 and 7.9)
-  ```bash
-  sudo yum install -y wget tar make flex gcc gcc-c++ binutils-devel bzip2
-  cd $SOURCE_ROOT
-  wget https://ftp.gnu.org/gnu/gcc/gcc-5.4.0/gcc-5.4.0.tar.gz
-  tar -xf gcc-5.4.0.tar.gz && cd gcc-5.4.0/
-  ./contrib/download_prerequisites && cd ..
-  mkdir gccbuild && cd gccbuild
-  ../gcc-5.4.0/configure --prefix=/opt/gcc-5.4.0 --enable-checking=release --enable-languages=c,c++ --disable-multilib
-  make && sudo make install
-  export PATH=/opt/gcc-5.4.0/bin:$PATH
-  export LD_LIBRARY_PATH=/opt/gcc-5.4.0/lib64/
-  gcc --version
+   sudo apt-get install -y git wget tar unzip hostname python3 g++ make xz-utils
   ```
 
 * Install Nodejs  
   ```bash
   cd $SOURCE_ROOT
-  wget https://nodejs.org/dist/v12.18.3/node-v12.18.3-linux-s390x.tar.xz
-  chmod ugo+r node-v12.18.3-linux-s390x.tar.xz
-  sudo tar -C /usr/local -xf node-v12.18.3-linux-s390x.tar.xz
-  export PATH=$PATH:/usr/local/node-v12.18.3-linux-s390x/bin
+  NODE_VERSION=v18.16.0
+  wget https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-linux-s390x.tar.xz
+  chmod ugo+r node-${NODE_VERSION}-linux-s390x.tar.xz
+  sudo tar -C /usr/local -xf node-${NODE_VERSION}-linux-s390x.tar.xz
+  export PATH=$PATH:/usr/local/node-${NODE_VERSION}-linux-s390x/bin
   node -v
   ```
   
@@ -79,12 +66,11 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone https://github.com/etsy/statsd.git
   cd statsd
-  git checkout v0.9.0
+  git checkout v0.10.1
   ```
 
 * Install required npm dependencies
   ```bash
-  sudo alternatives --set python /usr/bin/python2 (For RHEL 8.4 only)
   npm install
   ```		
 _**Note:**_ User can run `npm audit fix` command to automatically install compatible updates to vulnerable dependencies.
