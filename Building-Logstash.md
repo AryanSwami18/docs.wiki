@@ -1,10 +1,10 @@
 # Building Logstash
 
-The instructions provided below specify the steps to build [Logstash](https://www.elastic.co/products/logstash) 8.6.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Logstash](https://www.elastic.co/products/logstash) 8.7.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 * SLES (12 SP5, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
 
@@ -18,7 +18,7 @@ If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/8.6.2/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/8.7.1/build_logstash.sh
 
 # Build Logstash
 bash build_logstash.sh [Provide -j (Temurin11|Temurin17|OpenJDK11|OpenJDK17) option for building with specific java]
@@ -32,7 +32,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 
   ```bash
   sudo yum install -y curl ant gcc make tar wget
@@ -44,7 +44,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y curl ant gawk gcc make tar wget
   ```
 
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (20.04, 22.04)
 
   ```bash
   sudo apt-get update
@@ -83,7 +83,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-11-jre openjdk-11-jdk
     ```
 
-_**Note:**_ Eclipse Adoptium Temurin Runtime Version `jdk-17.0.5+8`, Version `jdk-11.0.18+10`, OpenJDK 11 and OpenJDK 17 were used for verifying these instructions.
+_**Note:**_ Eclipse Adoptium Temurin Runtime Version `jdk-17.0.7+7`, Version `jdk-11.0.19+7`, OpenJDK 11 and OpenJDK 17 were used for verifying these instructions.
 
 ## 4) Set the environment variables for Java
 ```bash
@@ -95,10 +95,10 @@ export PATH=$LS_JAVA_HOME/bin:$PATH
 
 ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-8.6.2-linux-aarch64.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-8.7.1-linux-aarch64.tar.gz
 
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-oss-8.6.2-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-oss-8.7.1-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 
 sudo groupadd elastic
@@ -113,7 +113,7 @@ Should output:
 ```bash
 Using LS_JAVA_HOME defined java: <Path to JDK>
 WARNING: Logstash comes bundled with the recommended JDK(BUNDLED_JDK_VERSION), but is overridden by the version defined in LS_JAVA_HOME. Consider clearing LS_JAVA_HOME to use the bundled JDK.
-logstash 8.6.2
+logstash 8.7.1
 ```
 ## References:
 
