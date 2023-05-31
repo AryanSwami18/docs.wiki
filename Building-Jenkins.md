@@ -1,15 +1,15 @@
 # Building Jenkins
 
-Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.387.1)
+Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.387.3)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-_**Note:** Jenkins(v2.387.1) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.387.3) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*	RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -58,7 +58,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		sudo zypper install -y java-17-openjdk
 		```
 
-*	Ubuntu (18.04, 20.04, 22.04, 22.10)
+*	Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
