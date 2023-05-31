@@ -2,18 +2,18 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.x, 9.x) has `6.0.8`
+*   RHEL (8.x, 9.x) have `6.0.8`
 *   SLES 12 SP5 has `4.0.12`
 *   SLES 15 SP4 has `4.0.37`
-*   Ubuntu 18.04 has `3.0.12`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 22.10 has `6.0.8`
+*   Ubuntu 23.04 has `6.0.13`
 
-The instructions provided below specify the steps to build Zabbix agent version 6.0.13 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.4, 8.6, 9.0, 9.1)
+The instructions provided below specify the steps to build Zabbix agent version 6.0.17 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 *    SLES (12 SP5, 15 SP4)
-*    Ubuntu (18.04, 20.04, 22.04, 22.10)
+*    Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 
 _**General Notes:**_ 	 
@@ -29,7 +29,7 @@ If you want to build Zabbix agent using manual steps, go to STEP 2.
 Use the following commands to build Zabbix agent using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.13/build_zabbixagent.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.17/build_zabbixagent.sh
 
 # Build zabbix agent
 bash build_zabbixagent.sh
@@ -42,7 +42,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
   
   ```
   sudo yum install -y tar wget make gcc pcre-devel
@@ -54,7 +54,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo zypper install -y tar wget make gcc awk pcre-devel
   ```    
 
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 22.10, 23.04)
 
   ```
   sudo apt-get update
@@ -67,14 +67,14 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
 
     ```
     cd $SOURCE_ROOT
-    wget https://cdn.zabbix.com/zabbix/sources/stable/6.0/zabbix-6.0.13.tar.gz
-    tar -xzf zabbix-6.0.13.tar.gz
+    wget https://cdn.zabbix.com/zabbix/sources/stable/6.0/zabbix-6.0.17.tar.gz
+    tar -xzf zabbix-6.0.17.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```
-     cd $SOURCE_ROOT/zabbix-6.0.13
+     cd $SOURCE_ROOT/zabbix-6.0.17
      ./configure --enable-agent
      make
      sudo make install
