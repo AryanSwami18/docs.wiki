@@ -61,7 +61,7 @@ export SOURCE_ROOT=/<source_root>/
 * SLES 12 SP5
 
   ```bash
-  sudo zypper install -y curl git gcc-c++ gcc11 gcc11-c++ gzip make python python3 java-11-openjdk-devel unzip zip tar wget patch xz which gawk pkg-config glib2-devel libexpat-devel
+  sudo zypper install -y curl libnghttp2-devel git gcc-c++ gcc11 gcc11-c++ gzip make python python3 java-11-openjdk-devel unzip zip tar wget patch xz which gawk pkg-config glib2-devel libexpat-devel
   sudo zypper install -y python-bind bind-chrootenv coreutils curl ed expect file iproute2 iputils less libopenssl-devel netcat python2 python2-devel python3 python3-devel python3-pip python3-requests python3-setuptools python3-six python3-wheel unzip zlib-devel python3-PyYAML
   sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-11 11
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
