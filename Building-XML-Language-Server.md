@@ -17,7 +17,12 @@ _**General Notes**_
     sudo yum install git wget curl unzip
     ```
 
-* SLES (12 SP5, 15 SP4)
+* SLES 12 SP5
+    ```bash
+    sudo zypper install git wget curl libnghttp2-devel unzip
+    ```
+
+* SLES 15 SP4
     ```bash
     sudo zypper install git wget curl unzip
     ```
