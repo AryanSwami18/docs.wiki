@@ -8,7 +8,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    SLES 15 SP4 has `2.4.51`
 *    Ubuntu 20.04 has `2.4.41`
 *    Ubuntu 22.04 has `2.4.52`
-*    Ubuntu 22.10 has `2.4.52`
+*    Ubuntu 22.10 has `2.4.54`
 *    Ubuntu 23.04 has `2.4.55`
 
 The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.57 on Linux on IBM Z for following distributions:
