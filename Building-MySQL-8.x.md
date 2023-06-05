@@ -1,13 +1,11 @@
 ## Building MySQL 8.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.4, 8.6, 8.7, 9.0, 9.1) have `8.0.30`
-*   Ubuntu 18.04 has `5.7.41`
-*   Ubuntu (20.04, 22.04, 22.10) has `8.0.32`
+*   RHEL (8.6, 8.7, 9.0, 9.1) have `8.0.30`
+*   Ubuntu (20.04, 22.04, 22.10, 23.04) has `8.0.33`
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.32 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*   RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 *   SLES (12 SP5 , 15 SP4)
-*   Ubuntu 18.04
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -34,7 +32,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y xz python2 python-yaml     # For Duktape
     export PATH=/opt/rh/devtoolset-11/root/usr/bin:/usr/local/bin:$PATH
     ```
-*   RHEL (8.4, 8.6, 8.7)
+*   RHEL (8.6, 8.7)
     ```shell
     sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen  procps cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-binutils net-tools
     sudo yum install -y xz python2 python2-pyyaml     # For Duktape
@@ -46,7 +44,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     ```
 *   SLES 12 SP5
     ```shell
-    sudo zypper install -y cmake bison git ncurses-devel pkg-config gawk doxygen  procps tar gcc11 gcc11-c++ libtirpc-devel 
+    sudo zypper install -y cmake bison git ncurses-devel pkg-config gawk doxygen  procps tar gcc11 gcc11-c++ libtirpc-devel libnghttp2-devel
     sudo zypper install -y python python2-PyYAML      # For Duktape
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-11 11
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
@@ -66,13 +64,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     sudo ln -sf /usr/bin/cpp-11 /usr/bin/cpp
     ```
-*   Ubuntu 18.04
-    ```
-    sudo apt-get update
-    sudo apt-get install -y bison cmake gcc-8 g++-8 git hostname libncurses-dev libssl-dev make openssl pkg-config doxygen tar wget net-tools
-    sudo apt-get install -y python python-yaml        # For Duktape
-    sudo ln -sf /usr/bin/gcc-8 /usr/bin/gcc
-    ```
+
 #### 2.2) Install the additional dependencies
 * Build Python 2.7.18 (Only on RHEL 9.x)    
   ```
