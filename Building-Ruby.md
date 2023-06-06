@@ -11,7 +11,7 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    Ubuntu (22.04, 22.10) has `3.0`
 *    Ubuntu 23.04 has `3.1`
 
-The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.2.1 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.2.2 on Linux on IBM Z following distributions:
 *    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 *    SLES (12 SP5, 15 SP4)
 *    Ubuntu (20.04, 22.04, 22.10, 23.04)
