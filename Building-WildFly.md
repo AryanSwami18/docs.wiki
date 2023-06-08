@@ -7,14 +7,14 @@ _**General Notes:**_
 
 WildFly binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly(v27.0.1) was verified at the time of creation of these instructions
+_**Note:**_ WildFly(v28.0.0) was verified at the time of creation of these instructions
 ## Step 1: Install Java
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+*   RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
         ```
@@ -34,7 +34,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         sudo yum install -y java-11-openjdk-devel
         ```
-    *   With OpenJDK 17 (8.4, 8.6, 8.7, 9.0, 9.1)
+    *   With OpenJDK 17 (8.6, 8.7, 9.0, 9.1)
         ```
         sudo yum install -y java-17-openjdk-devel
         ```
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y java-17-openjdk java-17-openjdk-devel
         ```	
 	
-*   Ubuntu (18.04, 20.04, 22.04, 22.10)
+*   Ubuntu (20.04, 22.04, 22.10, 23.04)
 
     *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
         ```
