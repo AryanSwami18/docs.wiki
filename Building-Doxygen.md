@@ -49,8 +49,8 @@ export SOURCE_ROOT=/<source_root>/
     sudo subscription-manager repos --enable=rhel-7-server-for-system-z-devtools-rpms
     sudo yum install -y git flex bison make wget unzip tar qt5-qtbase-devel texlive devtoolset-7 openssl-devel
     
-    # Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
-    scl enable devtoolset-7 bash
+    # Enable GCC 7
+    source /opt/rh/devtoolset-7/enable
     ```
 
   * RHEL (8.6, 8.7, 9.0, 9.1)
@@ -60,14 +60,14 @@ export SOURCE_ROOT=/<source_root>/
     
   * SLES 12 SP5
     ```sh
-    sudo zypper install -y git flex bison wget tar unzip gcc8 gcc8-c++ libxml2-devel texlive-bibtex-bin make libqt5-qtbase-devel texlive openssl-devel
+    sudo zypper install -y git flex bison wget tar unzip gcc8 gcc8-c++ curl libnghttp2-devel libxml2-devel texlive-bibtex-bin make libqt5-qtbase-devel texlive openssl-devel
     ```
 
     Update the symlinks `/usr/bin/g++` and `/usr/bin/c++` so they are pointing to `/usr/bin/g++-8`. Update the symlink `/usr/bin/cc` so it is pointing to `/usr/bin/gcc-8`. 
 
   * SLES 15 SP4
     ```sh
-    sudo zypper install -y git flex bison wget tar unzip gcc gcc-c++ libxml2-devel texlive-bibtex-bin make libqt5-qttools-devel cmake openssl-devel
+    sudo zypper install -y git flex bison wget tar unzip gcc gcc-c++ libxml2-devel glibc-locale texlive-bibtex-bin  make libqt5-qtbase-devel cmake openssl-devel
     ```
 
   * Ubuntu 20.04
