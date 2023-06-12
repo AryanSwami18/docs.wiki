@@ -1,5 +1,7 @@
 # Building PostgreSQL
 
+**Note**: These instructions are no longer maintained. Please refer [here](https://www.ibm.com/community/z/open-source-software/) for latest information.
+
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) has `9.2.24`
