@@ -1,8 +1,8 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.6.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.7.1 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+- RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 - SLES (12 SP5, 15 SP4)
 - Ubuntu (20.04, 22.04)
 
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.6.2/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.7.1/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -47,13 +47,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-g++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-g++
   ```
 
-- RHEL (8.6, 8.7)
+- RHEL (8.6, 8.7, 8.8)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python39 python39-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
   ```
 
-- RHEL (9.0, 9.1)
+- RHEL (9.0, 9.1, 9.2)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python39 python3.9-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
@@ -87,7 +87,7 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
 
 - Install `Python 3.9.13`
 
-  Python >= 3.7 is required for running tests. Install `Python 3.9.13` (used by community to build Beats 8.6.2) using the following script:
+  Python >= 3.7 is required for running tests. Install `Python 3.9.13` (used by community to build Beats 8.7.1) using the following script:
 
   ```
   wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.2/build_python3.sh
@@ -130,9 +130,9 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
 
 ```bash
 cd $SOURCE_ROOT
-wget --no-check-certificate https://go.dev/dl/go1.18.10.linux-s390x.tar.gz
-chmod ugo+r go1.18.10.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.18.10.linux-s390x.tar.gz
+wget --no-check-certificate https://go.dev/dl/go1.19.7.linux-s390x.tar.gz
+chmod ugo+r go1.19.7.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.19.7.linux-s390x.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
@@ -180,10 +180,9 @@ export PYTHON_ENV=/tmp/venv3
 export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for RHEL 7.x and SLES 12.5
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v8.6.2 https://github.com/elastic/beats.git
+git clone -b v8.7.1 https://github.com/elastic/beats.git
 cd beats
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.6.2/patch/nan.patch | git apply
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.6.2/patch/cpuinfo.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.7.1/patch/metricbeat.patch | git apply
 ```
 
 ### 3.2) Compile, test and generate configuration files for `Beats`
@@ -301,4 +300,4 @@ or disable strict permission and ownership check from commandline
 ## Reference
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/auditbeat/8.6/running-on-docker.html>
+- <https://www.elastic.co/guide/en/beats/auditbeat/8.7/running-on-docker.html>
