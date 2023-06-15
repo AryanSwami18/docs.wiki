@@ -2,15 +2,14 @@
 
 Below version of InfluxDB is available in respective distributions at the time of creation of these build instructions:
 
-*   Ubuntu 18.04 has `1.1.1`
 *   Ubuntu 20.04 has `1.6.4`
-*   Ubuntu (22.04, 22.10) have `1.6.7`
+*   Ubuntu (22.04, 22.10, 23.04) have `1.6.7`
 *   SLES 15 SP4 has `1.8.10`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.0 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.1 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.6, 8.7, 8.8 , 9.0, 9.1, 9.2)
 *   SLES (12 SP5, 15 SP4)
-*   Ubuntu (18.04, 20.04, 22.04, 22.10)
+*   Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +24,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.0/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.1/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -46,13 +45,13 @@ export SOURCE_ROOT=/<source_root>/
     clang --version
     ```
 
-*   RHEL (8.4, 8.6, 8.7)
+*   RHEL (8.6, 8.7, 8,8)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python38
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
-*   RHEL (9.0, 9.1)
+*   RHEL (9.0, 9.1, 9.2)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
@@ -76,13 +75,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y git gcc gcc-c++ wget which bzr protobuf-devel tar gzip curl patch pkg-config nodejs16 make clang7 
     ```
 
-*   Ubuntu 18.04
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make
-    ```
-
-*   Ubuntu (20.04, 22.04, 22.10)
+*   Ubuntu (20.04, 22.04, 22.10, 23.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make nodejs
@@ -123,7 +116,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 
-*   Install NodeJS (RHEL 7.x and Ubuntu 18.04 only)
+*   Install NodeJS (RHEL 7.x only)
     ```bash
     NODE_VERSION=v14.15.4
     NODE_DISTRO=linux-s390x
@@ -134,7 +127,7 @@ export SOURCE_ROOT=/<source_root>/
     
     ```
 
-*   Install bzr (RHEL 8.x only)
+*   Install bzr (RHEL 8.x and 9.x only)
     ```bash
     wget https://launchpad.net/bzr/2.7/2.7.0/+download/bzr-2.7.0.tar.gz
     tar zxf bzr-2.7.0.tar.gz
@@ -177,7 +170,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.7.0
+    git checkout v2.7.1
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -190,7 +183,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.7.0 (git: 85f725f8b9) build_date: 2023-04-11T19:21:03Z
+    InfluxDB v2.7.1 (git: 85f725f8b9) build_date: 2023-04-11T19:21:03Z
     ```
 
 *   Start the InfluxDB service
@@ -217,5 +210,5 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 * github.com/influxdata/influxdb/v2/cmd/influxd/recovery/user
 
 #### References:
-- https://github.com/influxdata/influxdb/blob/v2.7.0/CONTRIBUTING.md#how-to-build-influxdb-from-source
+- https://github.com/influxdata/influxdb/blob/v2.7.1/CONTRIBUTING.md#how-to-build-influxdb-from-source
 - https://docs.influxdata.com/influxdb/v2.7/get-started
