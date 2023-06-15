@@ -2,7 +2,7 @@
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * RHEL (7.8, 7.9) have `3.6.8`
-* RHEL (8.6, 8.7) have `3.9.13`
+* RHEL (8.6, 8.7) have `3.9.16`
 * RHEL 9.0 has `3.9.16`
 * RHEL 9.1 has `3.9.16`
 * SLES (12 SP5, 15 SP4) have `3.6.15`
