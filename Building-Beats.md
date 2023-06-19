@@ -98,8 +98,9 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
 
   ```bash
   sudo ln -fs /usr/bin/python3 /usr/bin/python # for RHEL 7.x
-  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.9 10 # for Ubuntu, RHEL 9.x and SLES (12 SP5, 15 SP4)
-  sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.9 10
+  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.9 10 # except for RHEL 7.x and RHEL 8.x 
+  sudo update-alternatives --install /usr/local/bin/python3 python3 /usr/bin/python3.9 10 # for RHEL 9.x
+  sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.9 10 # except for RHEL 9.x
   sudo update-alternatives --display python3
   python3 -V
   ```
