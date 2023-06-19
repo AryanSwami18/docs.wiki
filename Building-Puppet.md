@@ -77,7 +77,7 @@ export SOURCE_ROOT=/<source_root>/
     
   * SLES 12 SP5
     ```bash
-    sudo zypper install -y gcc-c++ tar unzip libopenssl-devel make git wget zip gzip gawk
+    sudo zypper install -y gcc-c++ tar unzip libopenssl-devel make git wget zip gzip gawk libnghttp2-devel
     ```
 
   * SLES 15 SP4
@@ -293,6 +293,6 @@ puppet agent -t
 
 ## References:
 
-* [https://puppetlabs.com/](https://puppetlabs.com/)
-* [Run Puppet Server from source](https://puppet.com/docs/puppetserver/latest/dev_running_from_source.html#running-the-agent)
-* [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html)
+- [https://puppetlabs.com/](https://puppetlabs.com/)
+- [Run Puppet Server from source](https://puppet.com/docs/puppetserver/latest/dev_running_from_source.html#running-the-agent)
+- [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html)
