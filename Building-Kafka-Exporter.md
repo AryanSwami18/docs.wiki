@@ -2,9 +2,9 @@
 
 
 The instructions provided below specify the steps to obtain [Kafka Exporter](https://github.com/danielqsj/kafka_exporter) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+* SLES (12 SP5, 15 SP4)
+* Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 ### **_General Notes:_**
 
@@ -15,7 +15,7 @@ The instructions provided below specify the steps to obtain [Kafka Exporter](htt
 
 Kafka Exporter binaries are available and can be downloaded from [here](https://github.com/danielqsj/kafka_exporter/releases).
 
-_**Note:** Kafka Exporter(v1.6.0) was verified at the time of creation of these instructions_
+_**Note:** Kafka Exporter(v1.7.0) was verified at the time of creation of these instructions_
 
 ## 1. Start Apache Kafka
 
@@ -41,9 +41,9 @@ curl http://localhost:9308/metrics
 
 * When there is one Apache Kafka instance connected, part of the output should look like this
 ```
-# HELP kafka_exporter_build_info A metric with a constant '1' value labeled by version, revision, branch, and goversion from which kafka_exporter was built.
+# HELP kafka_exporter_build_info A metric with a constant '1' value labeled by version, revision, branch, goversion from which kafka_exporter was built, and the goos and goarch for the build.
 # TYPE kafka_exporter_build_info gauge
-kafka_exporter_build_info{branch="HEAD",goversion="go1.19",revision="c021e94dfb808e642d41064c6550cbba87fe30c6",version="1.6.0"} 1
+kafka_exporter_build_info{branch="HEAD",goarch="s390x",goos="linux",goversion="go1.20.4",revision="7e840e81a0170375214e2c1e1dc7ce94aeff8712",tags="netgo",version="1.7.0"} 1
 ```
 
 Please refer to the [official document](https://github.com/danielqsj/kafka_exporter#metrics) for the metrics output details.
