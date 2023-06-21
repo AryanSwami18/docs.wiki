@@ -3,11 +3,11 @@
 The following version of Consul are available in the respective distribution at the time of creation of these build instructions:
 
 * Ubuntu 20.04 has `1.5.2`
-* Ubuntu (22.04, 22.10, 23.04) have `1.8.7`
+* Ubuntu (22.04, 22.10) have `1.8.7`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.15.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.15.3 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 * SLES (12 SP5, 15 SP4)
 * Ubuntu (20.04, 22.04, 22.10, 23.04)
 
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.15.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.15.3/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -48,7 +48,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   source /opt/rh/rh-git227/enable
   ```
 
-* RHEL (8.6, 8.7, 9.0, 9.1)
+* RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng unzip
@@ -75,8 +75,8 @@ sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget https://go.dev/dl/go1.20.1.linux-s390x.tar.gz
-tar -xzf go1.20.1.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.20.5.linux-s390x.tar.gz
+tar -xzf go1.20.5.linux-s390x.tar.gz
     
 sudo rm -rf /usr/local/go /usr/bin/go
 sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
@@ -92,7 +92,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.15.2
+git checkout v1.15.3
 make tools
 make dev
 
@@ -108,10 +108,8 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.15.2
-Revision dae670fef
-Build Date: '2023-03-30 17:51:19 +0000 UTC'
-Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
+Version: '1.15.3'
+Build Date: '2023-06-01 20:40:32 +0000 UTC'
 ```
 
 ## Step 2: Testing
@@ -180,8 +178,8 @@ _**Note:**_
   ```
   [
     {
-        "ID": "55ff8863-e1da-6ae7-640c-ed13697daf08",
-        "Node": "40de20e6872d",
+        "ID": "42fc5f67-4de9-e84b-407e-abd6d308dde4",
+        "Node": "7f05b7dee046",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
