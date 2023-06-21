@@ -13,7 +13,7 @@ Below versions of Ansible are available in respective distributions at the time 
 _**Note:** For Ubuntu (20.04, 22.04, 22.10), please refer to this [link](https://docs.ansible.com/ansible/latest/installation_guide/installation_distros.html#installing-ansible-on-ubuntu) to install Ansible from the community Ansible PPA (ppa:ansible/ansible)._
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 * SLES (12 SP5, 15 SP4)
 * Ubuntu 23.04
 
@@ -35,13 +35,13 @@ _**Note:** Ansible(v8.0.0) was verified at the time of creation of these instruc
 	export LC_ALL=en_US.UTF-8
    ```
 
-* RHEL (8.6, 8.7)
+* RHEL (8.6, 8.7, 8.8)
 
    ```shell
 	sudo yum install -y python39-devel gcc libffi-devel openssl-devel
    ```
 
-* RHEL (9.0, 9.1)
+* RHEL (9.0, 9.1, 9.2)
 
    ```shell
 	sudo yum install -y python3-devel.s390x gcc libffi-devel openssl-devel
