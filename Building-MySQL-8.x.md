@@ -1,10 +1,10 @@
 ## Building MySQL 8.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.6, 8.7, 9.0, 9.1) have `8.0.30`
-*   Ubuntu (20.04, 22.04, 22.10, 23.04) has `8.0.33`
+*   RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2) have `8.0.30`
+*   Ubuntu (20.04, 22.04) has `8.0.33`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.32 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.33 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 *   SLES (12 SP5 , 15 SP4)
 
 _**General Notes:**_
@@ -15,7 +15,7 @@ _**General Notes:**_
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.32/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.33/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -23,7 +23,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ### Step 2: Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.32/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.33/patch
 ```
 #### 2.1) Install the required dependencies 
 *   RHEL (7.8, 7.9)
@@ -32,15 +32,16 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y xz python2 python-yaml     # For Duktape
     export PATH=/opt/rh/devtoolset-11/root/usr/bin:/usr/local/bin:$PATH
     ```
-*   RHEL (8.6, 8.7)
+*   RHEL (8.6, 8.7, 8.8)
     ```shell
-    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen  procps cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-binutils net-tools
+    sudo yum install -y bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen  procps cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils net-tools
     sudo yum install -y xz python2 python2-pyyaml     # For Duktape
-    source /opt/rh/gcc-toolset-11/enable
+    source /opt/rh/gcc-toolset-12/enable
     ```
-*   RHEL (9.0, 9.1)
+*   RHEL (9.0, 9.1, 9.2)
     ```shell
-    sudo yum install -y bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl openssl-devel pkgconfig  procps tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools
+    sudo yum install -y bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl openssl-devel pkgconfig  procps tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools  gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils
+    source /opt/rh/gcc-toolset-12/enable
     ```
 *   SLES 12 SP5
     ```shell
@@ -137,7 +138,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.32
+git checkout mysql-8.0.33
 wget -O mt-asm.patch $PATCH_URL/mt-asm.patch
 git apply mt-asm.patch
 wget -O NdbHW.patch $PATCH_URL/NdbHW.patch
@@ -162,7 +163,7 @@ cd build
     make
     sudo make install   
     ```
-*   RHEL(8.x, 9.x), SLES (15 SP4) and Ubuntu
+*   RHEL(8.x, 9.x), SLES (15 SP4)
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make
@@ -182,6 +183,7 @@ ctest -VV -R routertest_component_routing_splicer
 ```
 **Note:** 
   * _Below test cases might fail if IPv6 is not enabled:_
+    * NdbGetInAddr-t
     * _routertest_harness_net_ts_internet_
     * _routertest_component_http_server_
 ### Step 4: Post installation Setup and Testing (Optional)
