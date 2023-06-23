@@ -419,9 +419,9 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
       ```bash
       sudo service apache2 start
-      sudo service mysql stop                 # (Ubuntu 20.04, 22.04, 22.10, 23.04)
-      sudo usermod -d /var/lib/mysql/ mysql   # (Ubuntu 20.04, 22.04, 22.10, 23.04)
-      sudo service mysql start                # (Ubuntu 20.04, 22.04, 22.10, 23.04)
+      sudo service mysql stop
+      sudo usermod -d /var/lib/mysql/ mysql
+      sudo service mysql start
       ```
 
 * Start MySQL/MariaDB service in a directory with proper permissions.
@@ -444,7 +444,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo mysql -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
        ```
 
-    * Ubuntu (20.04)
+    * Ubuntu 20.04
         ```bash
         sudo mysql -e "create user 'zabbix'@'localhost' identified with mysql_native_password"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -455,7 +455,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
     ```bash
     cd $SOURCE_ROOT/zabbix/database/mysql
-    sudo mysql -e "SET GLOBAL log_bin_trust_function_creators = 1"  # (Ubuntu 20.04, 22.04, 22.10, 23.04)
+    sudo mysql -e "SET GLOBAL log_bin_trust_function_creators = 1"  # (Ubuntu)
     sudo mysql -uzabbix zabbix < schema.sql
     sudo mysql -uzabbix zabbix < images.sql
     sudo mysql -uzabbix zabbix < data.sql
@@ -463,7 +463,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 
 ## Step 7: Change php.ini file
 
- * RHEL (7.x)
+ * RHEL 7.x
 
      * `/usr/local/lib/php.ini`
        
@@ -485,7 +485,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php.ini
         ```
 
- *  SLES (12.5)
+ *  SLES 12.5
 
     * `/etc/php7/apache2/php.ini`
 
@@ -495,7 +495,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php7/apache2/php.ini
         ```
 
- *  SLES (15.4)
+ *  SLES 15.4
 
     * `/etc/php8/apache2/php.ini`
 
@@ -505,7 +505,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php8/apache2/php.ini
         ```
 
-* Ubuntu (20.04)
+* Ubuntu 20.04
 
     * `/etc/php/7.4/apache2/php.ini`
 
