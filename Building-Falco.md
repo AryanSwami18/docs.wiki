@@ -1,10 +1,12 @@
 # Building Falco
 
-The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.34.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.35.0 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+*    RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 *    SLES (12 SP5, 15 SP4)
-*    Ubuntu (20.04, 22.04, 22.10)
+*    Ubuntu (20.04, 22.04, 23.04)
+
+Falco supports all three kernel drivers starting with 0.34.x releases on s390x: Kernel module, eBPF probe and Modern eBPF probe. Please check [driver - kernel version support matrix](https://github.com/falcosecurity/libs#drivers-officially-supported-architectures) for detailed information. 
 
 _**General Notes:**_
 * _When following the steps below please use standard permission user unless otherwise specified._
@@ -17,7 +19,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.34.1/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.35.0/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -31,26 +33,27 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * RHEL (7.8, 7.9)
     ```bash
-    sudo yum install -y devtoolset-7-gcc devtoolset-7-gcc-c++ devtoolset-7-toolchain devtoolset-7-libstdc++-devel glibc-static openssl-devel autoconf automake libtool createrepo expect git which rpm-build git libarchive wget bzip2 perl-FindBin make autoconf automake pkg-config patch elfutils-libelf-devel diffutils kernel-devel-$(uname -r) kmod
-	  source /opt/rh/devtoolset-7/enable
+    sudo yum install -y devtoolset-9-gcc devtoolset-9-gcc-c++ devtoolset-9-toolchain devtoolset-9-libstdc++-devel glibc-static openssl-devel autoconf automake libtool createrepo expect git which rpm-build git libarchive wget bzip2 perl-FindBin make autoconf automake pkg-config patch elfutils-libelf-devel diffutils kernel-devel-$(uname -r) kmod
+	source /opt/rh/devtoolset-9/enable
     ```
 
-  * RHEL (8.6, 8.7)
+  * RHEL (8.6, 8.7, 8.8)
     ```bash
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r)
     ```
     
-  * RHEL (9.0, 9.1)
+  * RHEL (9.0, 9.1, 9.2)
     ```bash
-    sudo yum install --allowerasing -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl-FindBin libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) go
+    sudo yum install --allowerasing -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl-FindBin libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) go clang llvm bpftool
+    go version
     ```
     
   * SLES 12 SP5
     ```bash
-    export SLES_KERNEL_PKG_VERSION=$(sudo zypper info kernel-default-devel | grep Version | cut -d ':' -f 2-)
-    export SLES_KERNEL_VERSION=$(echo $SLES_KERNEL_PKG_VERSION | sed 's/..$//')
+    SLES_KERNEL_VERSION=$(uname -r | sed 's/-default//')
+    SLES_KERNEL_PKG_VERSION=$(sudo zypper se -s 'kernel-default-devel' | grep ${SLES_KERNEL_VERSION} | head -n 1 | cut -d "|" -f 4 - | tr -d '[:space:]')
 
-	  sudo zypper install -y --force-resolution gcc gcc9 gcc9-c++ git-core patch which automake autoconf libtool libopenssl-devel libcurl-devel libelf-devel "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" tar curl make
+	sudo zypper install -y --force-resolution gcc gcc9 gcc9-c++ git-core patch which automake autoconf libtool libopenssl-devel libcurl-devel libelf-devel "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" tar curl make
 
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 50
@@ -63,15 +66,25 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * SLES 15 SP4
     ```bash
-    export SLES_KERNEL_PKG_VERSION=$(sudo zypper info kernel-default-devel | grep Version | cut -d ':' -f 2-)
-    export SLES_KERNEL_VERSION=$(echo $SLES_KERNEL_PKG_VERSION | sed 's/..$//')
-    sudo zypper install -y gcc gcc-c++ git-core cmake patch which automake autoconf libtool libelf-devel tar curl vim wget pkg-config glibc-devel-static go1.18 "kernel-default-devel=${SLES_KERNEL_VERSION}" kmod
+    SLES_KERNEL_VERSION=$(uname -r | sed 's/-default//')
+    SLES_KERNEL_PKG_VERSION=$(sudo zypper se -s 'kernel-default-devel' | grep ${SLES_KERNEL_VERSION} | head -n 1 | cut -d "|" -f 4 - | tr -d '[:space:]')
+    sudo zypper install -y gcc gcc-c++ git-core cmake patch which automake autoconf libtool libelf-devel tar curl vim wget pkg-config glibc-devel-static go1.18 "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" kmod clang llvm bpftool
+    go version
     ```
 
-  * Ubuntu (20.04, 22.04, 22.10)
+  * Ubuntu 20.04
     ```bash
     sudo apt-get update
     sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc rpm linux-headers-$(uname -r) kmod
+    ```
+
+  * Ubuntu (22.04, 23.04)
+    
+    For Ubuntu 22.04, if the current kernel version is `5.15.0-71-generic`, please upgrade it to a higher version such as `5.15.0-73-generic` first, since `linux-tools-5.15.0-71-generic` package doesn't exist in the repository.
+
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
     ```
 
   * Install Go v1.18.8 (Only for RHEL(7.x, 8.x), SLES 12 SP5 and Ubuntu)
@@ -81,6 +94,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     bash build_go.sh -y -v 1.18.8
     export GOPATH=$SOURCE_ROOT 
     export PATH=$GOPATH/bin:$PATH
+    export CC=$(which gcc)
+    export CXX=$(which g++)
     go version
     ```
 
@@ -91,7 +106,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     tar -xf cmake-3.22.5.tar.gz
     cd cmake-3.22.5
     ./bootstrap -- -DCMAKE_BUILD_TYPE:STRING=Release
-    # In case of error: "/lib64/libstdc++.so.6: version `GLIBCXX_3.4.26' not found" do following 'ln'
+    # In case of error: "/lib64/libstdc++.so.6: version `GLIBCXX_3.4.26` not found" do following `ln`
     sudo ln -sf /usr/local/lib64/libstdc++.so.6.0.28 /lib64/libstdc++.so.6
     make
     sudo make install
@@ -105,48 +120,35 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     cd $SOURCE_ROOT
     git clone https://github.com/falcosecurity/falco.git
     cd falco
-    git checkout 0.34.1
+    git checkout 0.35.0
 
-#### 3.2) Download and apply the required patches
+#### 3.2) Patch the cmake options for certain plugins
 
-    wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.34.1/patch/plugins.cmake.patch
-    git apply plugins.cmake.patch
+    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.35.0/patch/plugins.cmake.patch | git apply -
     
-#### 3.3) Patch kernel module makefile - remove -fdump-ipa-clones flag (Only on SLES 12 SP5)
+#### 3.3) Patch Clang flags for building modern BPF object code (Only on Ubuntu (22.04, 23.04))
     
-    sudo cp "/usr/src/linux-$SLES_KERNEL_VERSION/Makefile" "/usr/src/linux-$SLES_KERNEL_VERSION/Makefile.back"
-    sudo sed -i 's/-fdump-ipa-clones//g' /usr/src/linux-"$SLES_KERNEL_VERSION"/Makefile
+    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.35.0/patch/modern_bpf_clang_flags.patch | git apply -
 
 #### 3.4) Build Falco
 ```
 mkdir -p $SOURCE_ROOT/falco/build
 cd $SOURCE_ROOT/falco/build
 ```
-  * Configure Falco
-    ```sh
-    cmake -DUSE_BUNDLED_DEPS=ON -DUSE_BUNDLED_CURL=OFF ../     # Only for SLES 12 SP5
-    cmake -DUSE_BUNDLED_DEPS=ON ../                            # Only for RHEL 7.x 
-    cmake -DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_OPENSSL=On -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release ../        # Only for RHEL (8.x, 9.x), SLES 15.x and Ubuntu (20.04, 22.x)
-    ```
-    
-* Make the following changes on RHEL, SLES 15.x, Ubuntu (20.04, 22.04, 22.10)
+* Configure Falco
   ```sh
-  cd $SOURCE_ROOT/falco/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
-  sed -i 's+https://github.com/curl/curl/releases/download/curl-7_84_0/curl-7.84.0.tar.bz2+https://github.com/curl/curl/releases/download/curl-7_85_0/curl-7.85.0.tar.bz2+g' curl.cmake
-  sed -i 's/702fb26e73190a3bd77071aa146f507b9817cc4dfce218d2ab87f00cd3bc059d/21a7e83628ee96164ac2b36ff6bf99d467c7b0b621c1f7e317d8f0d96011539c/g' curl.cmake
-  ```
-
-* Fix the library link order for libabsl
-  ```sh
-  cd $SOURCE_ROOT/falco/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
-  sed -i '135{h;d};136G' grpc.cmake
+  CMAKE_TEST_FLAG="-DBUILD_FALCO_UNIT_TESTS=On"   # Only when unit tests are expected to be run after building Falco
+  CMAKE_TEST_FLAG=""  # Only when unit tests are not needed
+  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On ${CMAKE_TEST_FLAG}"  # Only for RHEL (7.x, 8.x), SLES 12 SP5 and Ubuntu 20.04
+  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On -DBUILD_BPF=On -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"   # Only for RHEL 9.x, SLES 15 SP4 and Ubuntu (22.04, 23.04)
+  cmake $CMAKE_FLAGS ../
   ```
    
 * Build and Install
   ```sh
   cd $SOURCE_ROOT/falco/build
-  make
-  make package            # build deb/rpm packages (only on Ubuntu and RHEL)
+  make -j$(nproc)
+  make package            # build deb/rpm packages (optional and only on Ubuntu and RHEL)
   sudo make install
   ```
 #### 3.5) Load kernel module
@@ -162,33 +164,76 @@ cd $SOURCE_ROOT/falco/build
   sudo insmod driver/falco.ko
   ```
 
+#### 3.6) Copy eBPF driver object file to the default location (Only on RHEL 9.x, SLES 15 SP4 and Ubuntu (22.04, 23.04))
+  ```sh
+  sudo mkdir /root/.falco
+  sudo cp -f $SOURCE_ROOT/falco/build/driver/bpf/probe.o /root/.falco/falco-bpf.o
+  ```
+
 ## Step 4: Testing (optional)
 
     cd $SOURCE_ROOT/falco/build
-    make tests
+    sudo ./unit_tests/falco_unit_tests 
 
     A separate falco project https://github.com/falcosecurity/event-generator can be used to run further tests.
 
 
 ## Step 5: Validate installation (optional)
 
-* Start Falco process
+* Run Falco with Kernel module (default driver)
 
     ```sh
     sudo falco
     ```
     _**Note:** Run `sudo falco --help` to see available options to run falco. By default, falco logs events to standard error._
 
-* Output similar to following will be seen
+    Output similar to following will be seen
   ```
-  Thu Mar  2 11:43:56 2023: Falco version: 0.34.1 (s390x)
-  Thu Mar  2 11:43:56 2023: Falco initialized with configuration file: /etc/falco/falco.yaml
-  Thu Mar  2 11:43:56 2023: Loading rules from file /etc/falco/falco_rules.yaml
-  Thu Mar  2 11:43:56 2023: Loading rules from file /etc/falco/falco_rules.local.yaml
-  Thu Mar  2 11:43:56 2023: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
-  Thu Mar  2 11:43:56 2023: Starting health webserver with threadiness 8, listening on port 8765
-  Thu Mar  2 11:43:56 2023: Enabled event sources: syscall
-  Thu Mar  2 11:43:56 2023: Opening capture with Kernel module
+  Fri Jun 16 11:51:34 2023: Falco version: 0.35.0 (s390x)
+  Fri Jun 16 11:51:34 2023: Falco initialized with configuration file: /etc/falco/falco.yaml
+  Fri Jun 16 11:51:34 2023: Loading rules from file /etc/falco/falco_rules.yaml
+  Fri Jun 16 11:51:35 2023: Loading rules from file /etc/falco/falco_rules.local.yaml
+  Fri Jun 16 11:51:35 2023: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+  Fri Jun 16 11:51:35 2023: Starting health webserver with threadiness 8, listening on port 8765
+  Fri Jun 16 11:51:35 2023: Enabled event sources: syscall
+  Fri Jun 16 11:51:35 2023: Opening 'syscall' source with Kernel module
+  ```
+
+* Run Falco with eBPF probe driver (Only on RHEL 9.x, SLES 15 SP4 and Ubuntu (22.04, 23.04))
+
+    ```sh
+    sudo FALCO_BPF_PROBE="" falco
+    ```
+
+    Output similar to following will be seen
+  ```
+  Fri Jun 16 11:52:58 2023: Falco version: 0.35.0 (s390x)
+  Fri Jun 16 11:52:58 2023: Falco initialized with configuration file: /etc/falco/falco.yaml
+  Fri Jun 16 11:52:58 2023: Loading rules from file /etc/falco/falco_rules.yaml
+  Fri Jun 16 11:52:58 2023: Loading rules from file /etc/falco/falco_rules.local.yaml
+  Fri Jun 16 11:52:58 2023: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+  Fri Jun 16 11:52:58 2023: Starting health webserver with threadiness 8, listening on port 8765
+  Fri Jun 16 11:52:58 2023: Enabled event sources: syscall
+  Fri Jun 16 11:52:58 2023: Opening 'syscall' source with BPF probe. BPF probe path: /root/.falco/falco-bpf.o
+  ```
+
+* Run Falco with modern eBPF probe driver (Only on RHEL 9.x, SLES 15 SP4 and Ubuntu (22.04, 23.04))
+
+    ```sh
+    sudo falco --modern-bpf
+    ```
+
+    Output similar to following will be seen
+  ```
+  Fri Jun 16 11:54:19 2023: Falco version: 0.35.0 (s390x)
+  Fri Jun 16 11:54:19 2023: Falco initialized with configuration file: /etc/falco/falco.yaml
+  Fri Jun 16 11:54:19 2023: Loading rules from file /etc/falco/falco_rules.yaml
+  Fri Jun 16 11:54:20 2023: Loading rules from file /etc/falco/falco_rules.local.yaml
+  Fri Jun 16 11:54:20 2023: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+  Fri Jun 16 11:54:20 2023: Starting health webserver with threadiness 8, listening on port 8765
+  Fri Jun 16 11:54:20 2023: Enabled event sources: syscall
+  Fri Jun 16 11:54:20 2023: Opening 'syscall' source with modern BPF probe.
+  Fri Jun 16 11:54:20 2023: One ring buffer every '2' CPUs.
   ```
 
 ## Reference:
