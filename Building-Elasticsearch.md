@@ -2,9 +2,9 @@
 
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.6.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.8.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 * SLES (12 SP5, 15 SP4)
 * Ubuntu (20.04, 22.04)
 
@@ -35,7 +35,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.6.0/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.8.1/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh  [Provide -t option for executing build with tests]
@@ -50,7 +50,14 @@ export SOURCE_ROOT=/<source_root>/
 export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
 ```
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+* RHEL (7.8, 7.9)
+
+  ```bash
+  sudo yum install -y curl git gzip tar wget patch make gcc gcc-c++ rh-git227-git.s390x
+  source /opt/rh/rh-git227/enable
+  ```
+  
+* RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 
   ```bash
   sudo yum install -y curl git gzip tar wget patch make gcc gcc-c++
@@ -82,7 +89,7 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
 
 * With OpenJDK 17
-  * RHEL (8.6, 8.7, 9.0, 9.1)
+  * RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
@@ -95,7 +102,7 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
     sudo apt-get install -y openjdk-17-jre openjdk-17-jdk ca-certificates-java
     ```
 
-_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with Eclipse Adoptium Temurin Runtime (Java 17) version (build 17.0.5+8) and OpenJDK 17._
+_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with Eclipse Adoptium Temurin Runtime (Java 17) version (build 17.0.7+7) and OpenJDK 17._
 
 
 ### 4) Set the environment variables
@@ -140,54 +147,16 @@ export sha256=$(sha256sum jansi-2.4.0.jar | awk '{print $1}')
 cd $SOURCE_ROOT
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v8.6.0
+git checkout v8.8.1
 ```
 
 * Apply gradle patches to create s390x distribution
 
 ```bash
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.6.0/patch/elasticsearch.patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.8.1/patch/elasticsearch.patch"
 curl -o elasticsearch.patch $PATCH_URL
 git apply elasticsearch.patch
-sed -i '3284,3284 s|6cd91991323dd7b2fb28ca93d7ac12af5a86a2f53279e2b35827b30313fd0b9f|'"${sha256}"'|g' $SOURCE_ROOT/elasticsearch/gradle/verification-metadata.xml
-```
-
-* There is a known issue related to deserialization w.r.t Big Endian system, refer [this](https://github.com/elastic/elasticsearch/pull/89668#issuecomment-1234950915) for more details. Below patch will allow the Elasticsearch build to complete without hitting endianness error. 
-
-```diff
-diff --git a/server/src/main/java/org/elasticsearch/common/util/BigIntArray.java b/server/src/main/java/org/elasticsearch/common/util/BigIntArray.java
-index e3cf7389f7e..554ce4061b6 100644
---- a/server/src/main/java/org/elasticsearch/common/util/BigIntArray.java
-+++ b/server/src/main/java/org/elasticsearch/common/util/BigIntArray.java
-@@ -25,11 +25,6 @@ import static org.elasticsearch.common.util.PageCacheRecycler.INT_PAGE_SIZE;
-  * configurable length.
-  */
- final class BigIntArray extends AbstractBigArray implements IntArray {
--    static {
--        if (ByteOrder.nativeOrder() != ByteOrder.LITTLE_ENDIAN) {
--            throw new Error("The deserialization assumes this class is written with little-endian ints.");
--        }
--    }
-
-     private static final BigIntArray ESTIMATOR = new BigIntArray(0, BigArrays.NON_RECYCLING_INSTANCE, false);
-
-diff --git a/server/src/main/java/org/elasticsearch/common/util/BigDoubleArray.java b/server/src/main/java/org/elasticsearch/common/util/BigDoubleArray.java
-index ecfbfc5b9c6..3af7a533420 100644
---- a/server/src/main/java/org/elasticsearch/common/util/BigDoubleArray.java
-+++ b/server/src/main/java/org/elasticsearch/common/util/BigDoubleArray.java
-@@ -26,11 +26,6 @@ import static org.elasticsearch.common.util.PageCacheRecycler.DOUBLE_PAGE_SIZE;
-  */
- final class BigDoubleArray extends AbstractBigArray implements DoubleArray {
-
--    static {
--        if (ByteOrder.nativeOrder() != ByteOrder.LITTLE_ENDIAN) {
--            throw new Error("The deserialization assumes this class is written with little-endian numbers.");
--        }
--    }
-
-     private static final BigDoubleArray ESTIMATOR = new BigDoubleArray(0, BigArrays.NON_RECYCLING_INSTANCE, false);
-
-
+sed -i '3146,3146 s|6cd91991323dd7b2fb28ca93d7ac12af5a86a2f53279e2b35827b30313fd0b9f|'"${sha256}"'|g' $SOURCE_ROOT/elasticsearch/gradle/verification-metadata.xml
 ```
 
 ### 7) Build
@@ -210,12 +179,12 @@ export RUNTIME_JAVA_HOME=/<Path to JDK>/
 
 _**Notes:**_
 
-* _You can set `RUNTIME_JAVA_HOME` optionally to the location of the JDK(another version of the JDK that act as the runtime) that you'd like to use during testing. Eclipse Adoptium Temurin 17 (build 17.0.5+8) and OpenJDK 17 was used at the time of this writing._
+* _You can set `RUNTIME_JAVA_HOME` optionally to the location of the JDK(another version of the JDK that act as the runtime) that you'd like to use during testing. Eclipse Adoptium Temurin 17 (build 17.0.7+7) and OpenJDK 17 was used at the time of this writing._
 * _If there is an stack overflow error, increase the `-Xss` arg value in the above command._
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x, such as Machine Learning features._
 * _The test case failures in modules `server:test` can be ignored. They fail on both intel and s390x._
 * _The node.processors setting is now bounded by the number of available processors. Some X-Pack Test case may fail for this reason. To fix this, ensure the value of node.processors setting does not exceed the number of available processors._
-* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v8.6.0/TESTING.asciidoc)._
+* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v8.8.1/TESTING.asciidoc)._
 * _User can also create distributions as deb, rpm and docker using below commands._
 
 ```bash
@@ -229,7 +198,7 @@ _**Notes:**_
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.6.0-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.8.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
 sudo /usr/sbin/groupadd elastic
@@ -245,7 +214,7 @@ sudo echo 'xpack.ml.enabled: false' >> /usr/share/elasticsearch/config/elasticse
 
 ```bash
 > elasticsearch --version
-Version: 8.6.0-SNAPSHOT, Build: tar/f67ef2df40237445caa70e2fef79471cc608d70d/2023-02-03T05:55:54.988376171Z, JVM: 17.0.5
+Version: 8.8.1-SNAPSHOT, Build: tar/f8edfccba429b6477927a7c1ce1bc6729521305e/2023-06-15T09:21:06.246184522Z, JVM: 17.0.7
 ```
 
 ### 11) Start Elasticsearch Server
@@ -257,17 +226,17 @@ elasticsearch &
 Use `curl --cacert /usr/share/elasticsearch/config/certs/http_ca.crt -u elastic https://localhost:9200` when running Elasticsearch. The output should be similar to this:
 ```
 {
-  "name" : "b6866e364539",
-  "cluster_name" : "elasticsearch",
-  "cluster_uuid" : "q_1gqYXeSW6XaPVEfpwjwA",
+  "name" : "a83130301cf3",
+  "cluster_name" : "docker-cluster",
+  "cluster_uuid" : "yaM3GiieTEOGTipkzF0H8w",
   "version" : {
-    "number" : "8.6.0-SNAPSHOT",
+    "number" : "8.8.1-SNAPSHOT",
     "build_flavor" : "default",
-    "build_type" : "tar",
-    "build_hash" : "f67ef2df40237445caa70e2fef79471cc608d70d",
-    "build_date" : "2023-01-20T05:01:03.217555362Z",
+    "build_type" : "docker",
+    "build_hash" : "f8edfccba429b6477927a7c1ce1bc6729521305e",
+    "build_date" : "2023-06-13T14:25:23.182964368Z",
     "build_snapshot" : true,
-    "lucene_version" : "9.4.2",
+    "lucene_version" : "9.6.0",
     "minimum_wire_compatibility_version" : "7.17.0",
     "minimum_index_compatibility_version" : "7.0.0"
   },
