@@ -2,13 +2,13 @@
 
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu (18.04, 20.04) have `0.27.1`
-*    Ubuntu (22.04, 22.10) have `0.38.7`
+*    Ubuntu 20.04 have `0.27.1`
+*    Ubuntu 22.04 have `0.38.7`
 
-The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.47.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.47.2 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* SLES (12 SP5, 15 SP4, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -22,7 +22,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.47.0/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.47.2/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
@@ -35,17 +35,17 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-  * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+  * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
     ```sh
     sudo yum install -y wget curl git gcc patch make
     ```
 
-  * SLES (12 SP5, 15 SP4)
+  * SLES (12 SP5, 15 SP4, 15 SP5)
     ```sh
     sudo zypper install -y git wget tar curl gcc patch make 
     ```
     
-  * Ubuntu (18.04, 20.04, 22.04, 22.10)
+  * Ubuntu (20.04, 22.04, 23.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y wget git curl patch make gcc
@@ -59,7 +59,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 ```sh
 export GOPATH=$SOURCE_ROOT
 export PATH=$PATH:$GOPATH/bin
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.47.0/patch
 ```
 
 ### Step 4: Clone the source code
@@ -68,8 +67,7 @@ mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd $GOPATH/src/github.com/google/cadvisor/
-git checkout v0.47.0
-curl -sSL $PATCH_URL/assets.patch | git apply
+git checkout v0.47.2
 ```
 
 ### Step 5: Build cAdvisor
