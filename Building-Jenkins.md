@@ -1,15 +1,15 @@
 # Building Jenkins
 
-Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.387.3)
+Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.401.1)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-_**Note:** Jenkins(v2.387.3) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.401.1) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/). Following are the dependencies to be installed.
 
-*	RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+*	RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -34,7 +34,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		```
 
 
-*	SLES (12 SP5, 15 SP4)
+*	SLES (12 SP5, 15 SP4, 15 SP5)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -53,12 +53,12 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		sudo zypper install -y java-11-openjdk
 		```
 
-	* With OpenJDK17 (Only for SLES 15 SP4)
+	* With OpenJDK17 (Only for SLES 15 SP4 and SLES 15 SP5)
 		```
 		sudo zypper install -y java-17-openjdk
 		```
 
-*	Ubuntu (20.04, 22.04, 22.10, 23.04)
+*	Ubuntu (20.04, 22.04, 23.04)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -83,6 +83,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 		```
 		sudo apt-get install -y openjdk-17-jre
 		```
+_**Note:** Versions (v11.0.19 and v17.0.7) of IBM Semeru Runtime and (v11.0.19 and v17.0.7) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
 
 * #### Set environment variables
 	```bash
