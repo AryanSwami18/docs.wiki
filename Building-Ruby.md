@@ -3,17 +3,17 @@
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `2.0.0.648`
-*    RHEL (8.6, 8.7) have `2.5.9`
-*    RHEL (9.0, 9.1) has `3.0.4`
+*    RHEL (8.6, 8.7, 8.8) have `2.5.9`
+*    RHEL (9.0, 9.1, 9.2) has `3.0.4`
 *    SLES 12 SP5  has `2.1-1.6`
-*    SLES 15 SP4 has `2.5-1.21`
+*    SLES (15 SP4, 15 SP5) have `2.5-1.21`
 *    Ubuntu 20.04 has `2.7`
 *    Ubuntu (22.04, 22.10) has `3.0`
 *    Ubuntu 23.04 has `3.1`
 
 The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.2.2 on Linux on IBM Z following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-*    SLES (12 SP5, 15 SP4)
+*    RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+*    SLES (12 SP5, 15 SP4, 15 SP5)
 *    Ubuntu (20.04, 22.04, 22.10, 23.04)
 
 
@@ -53,7 +53,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-* RHEL (8.6, 8.7, 9.0, 9.1)
+* RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 
   ```bash
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar libyaml-devel
@@ -67,7 +67,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo ln -sf /usr/bin/gcc /usr/bin/cc
   ```
 
-* SLES (15 SP4)
+* SLES (15 SP4, 15 SP5)
 
   ```bash
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk libyaml-devel
@@ -117,7 +117,7 @@ gem env
 
 ## References
 
-- https://github.com/ruby/ruby
-- http://www.ruby-lang.org
-- http://www.ruby-lang.org/en/downloads
+- https://github.com/ruby/ruby  
+- http://www.ruby-lang.org  
+- http://www.ruby-lang.org/en/downloads  
 - http://en.wikipedia.org/wikiRubyGems
