@@ -2,16 +2,15 @@
 
 Below versions of Ruby on Rails are available in respective distributions at the time of creation of these build instructions:
 
-  * Ubuntu 18.04 has `4.2.10`
   * Ubuntu 20.04 has `5.2.3`
   * Ubuntu 22.04 has `6.1.4.1`
-  * Ubuntu 22.10 has `6.1.7`
-  * SLES 15 SP4 has `5.2.3`
+  * Ubuntu 23.04 has `6.1.7.3`
+  * SLES (15 SP4, 15 SP5) have `5.2.3`
 
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.4.3 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.5 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* SLES (12 SP5, 15 SP4, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -34,13 +33,13 @@ _**General Notes:**_
       sqlite3 --version
       ```
 
-   * RHEL (8.4, 8.6, 8.7)
+   * RHEL (8.6, 8.8)
        ```
        sudo yum groupinstall -y 'Development Tools'
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl
        ```
        
-   * RHEL (9.0, 9.1)
+   * RHEL (9.0, 9.2)
        ```
        sudo yum install -y rpmdevtools
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl ruby ruby-devel
@@ -55,42 +54,41 @@ _**General Notes:**_
        ```
        sudo zypper install -y wget gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm16 curl
        ```
+
+   * SLES 15 SP5
+       ```
+       sudo zypper install -y wget gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm18 curl
+       ```
     
-   * Ubuntu 18.04
-       ```
-       sudo apt-get update
-       sudo apt-get install -y wget make gcc zlib1g-dev patch build-essential libsqlite3-dev npm tzdata curl pkg-config ruby-nokogiri git
-       ```
-   
-   * Ubuntu (20.04, 22.04, 22.10)
+   * Ubuntu (20.04, 22.04, 23.04)
        ```
        sudo apt-get update
        sudo apt-get install -y wget ruby ruby-dev curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git
        ```
        
-#### 1.2) Build Ruby (For RHEL (7.8, 7.9, 8.4, 8.6, 8.7) , SLES (12 SP5, 15 SP4) , Ubuntu 18.04)
+#### 1.2) Build Ruby (For RHEL (7.8, 7.9, 8.6, 8.8) , SLES (12 SP5, 15 SP4, 15 SP5) )
  * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) 
 
 #### 1.3) Correct the gem environment for a standard user
     
-       export GEM_HOME=$HOME/.gem/ruby
-       export PATH=$HOME/.gem/ruby/bin:$PATH
+    export GEM_HOME=$HOME/.gem/ruby
+    export PATH=$HOME/.gem/ruby/bin:$PATH
     
 #### 1.4) Enable devtoolset-7 for GCC7 (Only for RHEL 7.x)
     
-       source /opt/rh/devtoolset-7/enable
+    source /opt/rh/devtoolset-7/enable
        
 #### 1.5) Install Ruby on Rails via gem
 
-       gem install rake                         		# For Ubuntu
-       gem install rails -v 7.0.4.3               		# For All except SLES 15.x
-       gem install rails -v 7.0.4.3 -- --use-system-libraries	#For SLES 15.x
+    gem install rake                         		# For Ubuntu
+    gem install rails -v 7.0.5               		# For All except SLES 15.x
+    gem install rails -v 7.0.5 -- --use-system-libraries	#For SLES 15.x
 
 #### 1.6) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 7.0.4.3
+       Rails 7.0.5
 
 ## Step 2: Verification
 
@@ -118,7 +116,8 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '7.0.4.3'" >> Gemfile
+	echo "gem 'rails', '7.0.5'" >> Gemfile
+    gem install racc -v '1.6.2'  #For Ubuntu 23.04 only
 	bundle install
 	bundle exec rails new . --force --skip-bundle
 	bundle install
@@ -128,7 +127,7 @@ _**General Notes:**_
 
   * After starting Rails server, go to  http://localhost:3000
     ```bash
-    curl http://127.0.0.1:3000 
+    curl http://127.0.0.1:3000
     ```
 
 ## References:	 
