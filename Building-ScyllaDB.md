@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 5.1.8 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.7)
+* RHEL (7.8, 7.9, 8.6, 8.8)
 * Ubuntu (20.04, 22.04)
 
 Ensure that the kernel you are using is the latest available.
@@ -89,14 +89,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo update-alternatives --set python3 /usr/bin/python3.8
   ```
 
-  * RHEL 8.6
+  * RHEL 8.x
   ```bash
   sudo yum install -y gcc-toolset-11 gcc-toolset-11-libatomic-devel
-  ```
-
-  * RHEL 8.7
-  ```bash
-  sudo yum install -y gcc-toolset-12 gcc-toolset-12-libatomic-devel clang xxhash xxhash-devel
   ```
 
 * Ubuntu (20.04, 22.04)
@@ -471,7 +466,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo make install
 ```
 
-#### 5.4. Build clang on RHEL 8.6 and 7.X
+#### 5.4. Build clang on RHEL 7.x and 8.X
 ```bash
   cd "$SOURCE_ROOT"
   URL=https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-14.0.6.tar.gz
@@ -480,7 +475,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   mkdir build
   cd build
 
-  # on RHEL 8.6
+  # on RHEL 8.x
   cmake -DLLVM_ENABLE_PROJECTS=clang  -DCMAKE_BUILD_TYPE="Release" -G "Unix Makefiles" -DGCC_INSTALL_PREFIX="/opt/rh/gcc-toolset-11/root/" ../llvm
 
   # On other distros
@@ -499,7 +494,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   export CC=clang
   export CXX=clang++
 
-  # On RHEL 8.6
+  # On RHEL 8.x
   clangbuild=${SOURCE_ROOT}/llvm-project-llvmorg-${CLANG_VERSION}/build
   ln -s clang++ ${SOURCE_ROOT}/llvm-project-llvmorg-${CLANG_VERSION}/build/bin/clang++-14
   export PATH=$clangbuild/bin:$PATH
@@ -519,7 +514,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 
 #### 5.6. Dependencies common to all distributions
 
-  * xxHash (can be skipped on RHEL 8.7)
+  * xxHash
 ```bash
   cd "$SOURCE_ROOT"
   URL=https://github.com/Cyan4973/xxHash/archive/v0.8.0.tar.gz
