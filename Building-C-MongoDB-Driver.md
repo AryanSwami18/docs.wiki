@@ -4,13 +4,12 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 
 *	Ubuntu 20.04 has `1.16.1`
 *	Ubuntu 22.04 has `1.21.0`
-*	Ubuntu 22.10 has `1.22.1`
 *	Ubuntu 23.04 has `1.23.1`
-*	RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2) have `1.23.4` 
+*	RHEL (8.6, 8.8, 9.0, 9.2) have `1.24.1` 
 
-_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.23.4 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.24.1 on Linux on IBM Z for following distributions:_
 *	RHEL (7.8, 7.9)
-*	Ubuntu (20.04, 22.04, 22.10, 23.04)
+*	Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_
 
@@ -35,15 +34,15 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](http:
    * CMake 3.x
       ```shell
       cd $SOURCE_ROOT
-      wget https://cmake.org/files/v3.25/cmake-3.25.2.tar.gz
-      tar xzf cmake-3.25.2.tar.gz
-      cd cmake-3.25.2
+      wget https://cmake.org/files/v3.26/cmake-3.26.4.tar.gz
+      tar xzf cmake-3.26.4.tar.gz
+      cd cmake-3.26.4
       ./configure --prefix=/usr/local
       make && sudo make install
       export PATH=$PATH:/usr/local/bin
       ```
       
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+* Ubuntu (20.04, 22.04, 23.04)
   ```
   sudo apt-get update
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget
@@ -51,9 +50,9 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](http:
 #### 1.2) Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.23.4/mongo-c-driver-1.23.4.tar.gz
-tar -xzf mongo-c-driver-1.23.4.tar.gz
-cd mongo-c-driver-1.23.4
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.24.1/mongo-c-driver-1.24.1.tar.gz
+tar -xzf mongo-c-driver-1.24.1.tar.gz
+cd mongo-c-driver-1.24.1
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -127,7 +126,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.23.4");
+    BSON_APPEND_UTF8 (doc, "version", "1.24.1");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -169,18 +168,18 @@ int main (int argc, char *argv[])
 
   Compile and run the test program by:
   ```
-  export LD_LIBRARY_PATH=/usr/local/lib
-  export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+  export LD_LIBRARY_PATH=/usr/local/lib64
+  export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
   gcc -o test test.c $(pkg-config --libs --cflags libmongoc-1.0)
   ./test
   ```
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "6440dd4818374833a302ee01" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.23.4" }
-{ "_id" : { "$oid" : "6440dd4818374833a302ee01" }, "line" : "0" }
-{ "_id" : { "$oid" : "6440dd4818374833a302ee01" }, "line" : "1" }
-{ "_id" : { "$oid" : "6440dd4818374833a302ee01" }, "line" : "2" }
+{ "_id" : { "$oid" : "64abb51503249283f00d14a1" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.24.1" }
+{ "_id" : { "$oid" : "64abb51503249283f00d14a2" }, "line" : "0" }
+{ "_id" : { "$oid" : "64abb51503249283f00d14a3" }, "line" : "1" }
+{ "_id" : { "$oid" : "64abb51503249283f00d14a4" }, "line" : "2" }
   ```
 
   _**Note:**_ More examples can be found [here](http://mongoc.org/libmongoc/current/tutorial.html#starting-mongodb) on the official mongoc tutorial page.
