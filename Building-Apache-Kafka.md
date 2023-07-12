@@ -9,35 +9,65 @@ _**General Notes:**_
 Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, Java needs to be installed on mentioned distributions.
 
   _**Note:**_
-  * _At the time of creation of these build instructions, Apache Kafka 3.4.0 was verified with JDK 11 version (Temurin-11.0.18+10) and (IBM Semeru Runtime Certified Edition 11.0.18+10 (build 11.0.18+10)) and for JDK 17 version (Temurin-17.0.6+10) and (semeru-17.0.6+10)_
+  * _At the time of creation of these build instructions, Apache Kafka 3.5.0 was verified with JDK 11 version (Temurin-11.0.19+7) and (IBM Semeru Runtime Certified Edition 11.0.19+7 (build 11.0.19+7)) and for JDK 17 version (Temurin-17.0.7+7) and (semeru-17.0.7+7)_
 
 ## Step 1: Install Prerequisites  
 
-  * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
+  * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
       ```shell
         sudo yum install -y tar gzip
       ```
+
+    *   With OpenJDK 11
+      ```shell
+      sudo yum install -y git java-11-openjdk-devel
+      ```
+    *   With OpenJDK 17 (Except RHEL 7.x)
+      ```shell
+      sudo yum install -y git java-17-openjdk-devel
+      ```
+
     * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
         * Download and install Eclipse Adoptium Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
         * Download and Install IBM Semeru JDK (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * SLES (12 SP5, 15 SP4)
+  * SLES (12 SP5, 15 SP4, 15 SP5)
       ```shell
         sudo zypper install -y tar gzip
       ```
+
+    *   With OpenJDK 11
+        ```shell
+        sudo zypper install -y java-11-openjdk java-11-openjdk-devel
+        ```
+    *   With OpenJDK 17 (Except SLES 12 SP5)
+      ```shell
+      sudo zypper install -y java-17-openjdk java-17-openjdk-devel
+      ```
+
     * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
         * Download and install Eclipse Adoptium Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
         * Download and Install IBM Semeru JDK (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * Ubuntu (18.04, 20.04, 22.04, 22.10)
+  * Ubuntu (20.04, 22.04, 23.04)
       ```shell
         sudo apt-get update
         sudo apt-get -y install tar gzip
       ```
+
+    *   With OpenJDK 11
+           ```shell
+         sudo apt-get install -y openjdk-11-jdk
+           ```
+    *   With OpenJDK 17
+           ```shell
+         sudo apt-get install -y openjdk-17-jdk
+           ```
+
     * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
         * Download and install Eclipse Adoptium Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
