@@ -86,7 +86,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ```shell
    cd $SOURCE_ROOT/
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.1/build_netty.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.1/patch/build_netty.sh
    bash build_netty.sh -y  # Provide -j for java to use [OpenJDK8, AdoptOpenJDK8, Temurin11, OpenJDK11]
 ```
 
