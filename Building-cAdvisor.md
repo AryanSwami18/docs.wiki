@@ -4,6 +4,7 @@ Below versions of cAdvisor are available in respective distributions at the time
 
 *    Ubuntu 20.04 have `0.27.1`
 *    Ubuntu 22.04 have `0.38.7`
+*    Sles 15 SP5 have `0.46.0`
 
 The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.47.2 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
