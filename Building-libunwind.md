@@ -2,13 +2,15 @@
 
 Below versions of Libunwind are available in respective distributions at the time creation of these build instructions:
 
-* RHEL 9.0 has `1.6.2`
+* RHEL (9.0, 9.2) has `1.6.2`
+* SLES (15 SP4, 15 SP5) has `1.5.0`
 
-The instructions provided below specify the steps to build [libunwind](https://www.nongnu.org/libunwind/download.html) v1.6.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.4, 8.6)
-* SLES (12 SP5, 15 SP3, 15 SP4)
-* Ubuntu (18.04, 20.04, 22.04)
+The instructions provided below specify the steps to build [libunwind](https://www.nongnu.org/libunwind/download.html) v1.7.0 on Linux on IBM Z for following distributions:
+
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* SLES (12 SP5, 15 SP4, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.04)
 
 General Notes:
 
@@ -51,7 +53,7 @@ General Notes:
           sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.24 /lib64/libstdc++.so.6
           sudo ln -sf /opt/gcc/lib64/libatomic.so.1 /lib64/libatomic.so.1
       ```
-* RHEL (8.4, 8.6)
+* RHEL (8.6, 8.8, 9.0, 9.2)
 
 ```bash
 sudo yum install automake gcc git make libtool gcc-c++
@@ -67,13 +69,13 @@ sudo ln -s /usr/bin/g++-7 /usr/bin/g++
 sudo ln -s /usr/bin/gcc /usr/bin/cc
 ```
 
-* SLES (15 SP3, 15 SP4)
+* SLES (15 SP4, 15 SP5)
 
 ```bash
 sudo zypper install automake gcc git make texinfo libtool pkg-config gcc-c++
 ```
 
-* Ubuntu (18.04, 20.04, 22.04)
+* Ubuntu (20.04, 22.04, 23.04)
 
 ```bash
 sudo apt-get update
@@ -84,7 +86,7 @@ sudo apt-get install automake gcc g++ git make texinfo libtool libltdl-dev pkg-c
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.6.2 https://github.com/libunwind/libunwind
+git clone -b v1.7.0 https://github.com/libunwind/libunwind
 cd libunwind
 autoreconf -i
 ./configure
@@ -101,7 +103,7 @@ cd $SOURCE_ROOT/libunwind/tests
 make perf
 ```
 
-_**Note:** Some testcases may fail on the first attempt but rerunning `make check` addresses those issues._
+_**Note:** Testcase ptrace is failing on rh8.x, sl12.5, ub22.04 and ub23.04. Testcase run-ptrace-misc is failing on rh8.x. All the testcases are passing on master._
 
 ## References
 
