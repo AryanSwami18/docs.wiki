@@ -3,10 +3,11 @@
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 20.04 has `0.26.4`
 * Ubuntu 22.04 has `0.27.1`
+* Ubuntu 23.04 has `0.29.3`
 
-The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.31.5 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-*    Ubuntu (20.04, 22.04)
+The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.32.0 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*    Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,7 +20,7 @@ If you want to build Sysdig using manual steps, go to step 2.
 Use the following commands to build Sysdig using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Sysdig). Please make sure you have wget installed.
     
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.31.5/build_sysdig.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.32.0/build_sysdig.sh
 
 # Run bash build_sysdig.sh 
 bash build_sysdig.sh  [Provide -t option for executing build with tests] 
@@ -41,12 +42,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     source /opt/rh/rh-git227/enable
     ```
 
-  * RHEL (8.6, 8.7, 9.0, 9.1)
+  * RHEL (8.6, 8.8, 9.0, 9.2)
     ```sh
     sudo yum install -y gcc gcc-c++ git cmake pkg-config elfutils-libelf-devel kernel-devel kmod perl
     ```
 
-  * Ubuntu (20.04, 22.04)
+  * Ubuntu (20.04, 22.04, 23.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git g++ linux-headers-generic cmake libelf-dev pkg-config kmod
@@ -87,8 +88,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   cd $SOURCE_ROOT
   git clone https://github.com/draios/sysdig.git
   cd sysdig
-  git checkout 0.31.5
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.31.5/patch/sysdig.patch"
+  git checkout 0.32.0
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.32.0/patch/sysdig.patch"
   curl -o sysdig.patch $PATCH_URL
   git apply sysdig.patch
   mkdir build
@@ -98,7 +99,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 ### Step 4.1: Configure
 ```sh
   cd $SOURCE_ROOT/sysdig/build
-  cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.31.5 ..
+  cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.32.0 ..
 ```
 
 * Fix `curl` version and `libabsl` linking order
@@ -142,7 +143,7 @@ All the test cases should pass.
     ```
   The output should be:
      ```sh
-    sysdig version 0.31.5
+    sysdig version 0.32.0
     ```
 
 * Validate sysdig and csysdig binaries
