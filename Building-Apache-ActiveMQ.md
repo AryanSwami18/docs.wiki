@@ -15,7 +15,7 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v5.18.1) was verified at the time of creation of these instructions_
+_**Note:** Apache ActiveMQ(v5.18.2) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 * RHEL (7.8, 7.9, 8.4, 8.6, 8.7, 9.0, 9.1)
