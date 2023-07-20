@@ -112,7 +112,7 @@ _**Note:** Apache ActiveMQ(v5.18.2) was verified at the time of creation of thes
 
    Download and install Eclipse Adoptium Temurin Runtime (Java 11 or Java 17) from [here](https://adoptium.net/temurin/releases/), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
- _**Note:** At the time of creation of these build instructions, Apache ActiveMQ 5.18.1 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.18.0 (build 11.0.18+10) and 17.0.6.0 (build 17.0.6+10)._
+ _**Note:** At the time of creation of these build instructions, Apache ActiveMQ 5.18.2 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.18.0 (build 11.0.18+10) and 17.0.6.0 (build 17.0.6+10)._
 
 #### 2. Set JAVA_HOME
 
@@ -159,7 +159,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO | Apache ActiveMQ 5.18.1 (localhost, ID:6d48ba2fefe3-43067-1681105731069-0:1) started
+    INFO | Apache ActiveMQ 5.18.2 (localhost, ID:6d48ba2fefe3-43067-1681105731069-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
