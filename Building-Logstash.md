@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build [Logstash](https://www.elastic.co/products/logstash) 8.8.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
-* SLES (12 SP5, 15 SP4)
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* SLES (12 SP5, 15 SP4, 15 SP5)
 * Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
@@ -32,13 +32,13 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 
   ```bash
   sudo yum install -y curl ant gcc make tar wget
   ```
 
-* SLES (12 SP5 15 SP4)
+* SLES (12 SP5, 15 SP4, 15 SP5)
 
   ```bash
   sudo zypper install -y curl ant gawk gcc make tar wget
@@ -57,11 +57,11 @@ export SOURCE_ROOT=/<source_root>/
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11 and 17) from [here](https://adoptium.net/temurin/releases/).
  
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+  * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  * SLES (12 SP5, 15 SP4)
+  * SLES (12 SP5, 15 SP4, 15 SP5)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
@@ -71,11 +71,11 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 * With OpenJDK 17
-  * RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+  * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 SP4
+  * SLES (15 SP4, 15 SP5)
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
