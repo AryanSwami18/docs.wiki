@@ -1,9 +1,9 @@
 # Building Weave
 
 The instructions provided below specify the steps to build [Weave](https://github.com/weaveworks/weave) version 2.8.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.4)
-*    SLES (12 SP5, 15 SP3)
-*    Ubuntu (18.04, 20.04)
+*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*    SLES (12 SP5, 15 SP4, 15 SP5)
+*    Ubuntu (20.04, 22.04, 23.04)
 
 
 _**General Notes:**_ 	 
