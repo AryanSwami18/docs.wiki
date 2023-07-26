@@ -1,10 +1,9 @@
 # Building Apache ActiveMQ
 
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
-*   Ubuntu 18.04 has `5.15.8`
 *   Ubuntu 20.04 has `5.15.11`
 *   Ubuntu 22.04 has `5.16.1`
-*   Ubuntu 22.10 has `5.16.1`
+*   Ubuntu 23.04 has `5.17.2`
 
 ### **_General Notes:_**
 
@@ -18,7 +17,7 @@ Apache ActiveMQ binaries are available and can be downloaded from [here](http://
 _**Note:** Apache ActiveMQ(v5.18.2) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
-* RHEL (7.8, 7.9, 8.4, 8.6, 9.0, 9.1)
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
   * With OpenJDK 11
     ```shell
     sudo yum install -y git java-11-openjdk
@@ -62,7 +61,7 @@ _**Note:** Apache ActiveMQ(v5.18.2) was verified at the time of creation of thes
 
     Download and install Eclipse Adoptium Temurin Runtime (Java 11 or Java 17) from [here](https://adoptium.net/temurin/releases/), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
-* SLES 15 SP4
+* SLES (15 SP4, 15 SP5)
   * With OpenJDK 11:
     ```bash
     sudo zypper install -y java-11-openjdk-devel net-tools-deprecated wget tar gzip
@@ -86,7 +85,7 @@ _**Note:** Apache ActiveMQ(v5.18.2) was verified at the time of creation of thes
 
     Download and install Eclipse Adoptium Temurin Runtime (Java 11 or Java 17) from [here](https://adoptium.net/temurin/releases/), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (20.04, 22.04, 23.04)
   * With OpenJDK 11
     ```bash
     sudo apt-get update
@@ -112,7 +111,7 @@ _**Note:** Apache ActiveMQ(v5.18.2) was verified at the time of creation of thes
 
    Download and install Eclipse Adoptium Temurin Runtime (Java 11 or Java 17) from [here](https://adoptium.net/temurin/releases/), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
- _**Note:** At the time of creation of these build instructions, Apache ActiveMQ 5.18.2 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.18.0 (build 11.0.18+10) and 17.0.6.0 (build 17.0.6+10)._
+ _**Note:** At the time of creation of these build instructions, Apache ActiveMQ 5.18.0 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.18.0 (build 11.0.18+10) and 17.0.6.0 (build 17.0.6+10)._
 
 #### 2. Set JAVA_HOME
 
@@ -178,6 +177,6 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
     ```
 
 ## References:
-* http://activemq.apache.org/getting-started.html
-* http://activemq.apache.org/web-samples.html
-* http://activemq.apache.org/examples.html
+- http://activemq.apache.org/getting-started.html
+- http://activemq.apache.org/web-samples.html
+- http://activemq.apache.org/examples.html
