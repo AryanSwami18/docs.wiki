@@ -2,9 +2,8 @@
 
 Below versions of [Apache JMeter](https://jmeter.apache.org/index.html) are available in respective distributions at the time of creation of these instructions:
 
-*    Ubuntu 18.04 has `2.13-3`
-*    Ubuntu (20.04, 21.10) has `2.13-4`
-*    Ubuntu 22.04 has `2.13-5`
+*    Ubuntu 20.04 has `2.13-4`
+*    Ubuntu (22.04, 23.04) has `2.13-5`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -12,50 +11,124 @@ Below versions of [Apache JMeter](https://jmeter.apache.org/index.html) are avai
 
 Apache Jmeter binaries are available and can be downloaded from [here](https://archive.apache.org/dist/jmeter/binaries/). To use these binaries, Java needs to be installed on mentioned distributions.
 
-_**Note:** Apache JMeter(v5.5) was verified at the time of creation of these instructions_
+_**Note:** Apache JMeter(v5.6.2) was verified at the time of creation of these instructions_
 
-#### 1. Install Java   
+#### 1. Build libffi library (only needed for AdoptOpenJDK8 on Ubuntu, SLES and RHEL 9.x)
 
-* RHEL(7.8, 7.9, 8.4, 8.5, 8.6, 9.0)
-  * With OpenJDK 11
-  ```shell
-  sudo yum install -y java-11-openjdk java-11-openjdk-devel
-  ```
+```
+cd $SOURCE_ROOT/
+wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
+tar xvfz libffi-3.2.1.tar.gz
+cd libffi-3.2.1
+./configure --prefix=/usr/local
+make
+sudo make install
+sudo ldconfig
+sudo ldconfig /usr/local/lib64
+```
 
-  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads)
+#### 2. Install Java 
 
-  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-    * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
+*	RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 
-* SLES(12 SP5, 15 SP3, 15 SP4)
-  * With OpenJDK 11
-  ```shell
-  sudo zypper install -y java-11-openjdk java-11-openjdk-devel
-  ```
+	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+		```
+		sudo yum install -y tar wget curl fontconfig
+		```
+		* Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads)
+	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+		```
+		sudo yum install -y tar wget curl fontconfig
+		```
+		* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
-  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-    * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
+		* Download and install Eclipse Adoptium Temurin Runtime (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz).
 
-* Ubuntu(18.04, 20.04, 22.04)
-  * With OpenJDK 11
-  ```shell
-  sudo apt-get update
-  sudo apt-get install -y openjdk-11-jdk openjdk-11-jdk-headless
-  ```
+	* With OpenJDK8
+		```
+		sudo yum install -y java-1.8.0-openjdk-devel tar wget curl
+		```
 
-  * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads)
+	* With OpenJDK11
+		```
+		sudo yum install -y java-11-openjdk tar wget curl
+		```
 
-  * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-    * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot)
+	* With OpenJDK17 (Only for RHEL 8.x, 9.x)
+		```
+		sudo yum install -y java-17-openjdk tar wget curl
+		```
 
-_**Note:** At the time of creation of these build instructions Apache JMeter was verified with Semeru and Temurin runtime version (build jdk-11.0.15+10)._
+*	SLES (12 SP5, 15 SP4, 15 SP5)
 
-#### 2. Set environment variables   
+	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+		```
+		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
+		```
+		* Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+
+	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+		```
+		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
+		```
+		* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+
+		* Download and install Eclipse Adoptium Temurin Runtime (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz).
+
+	* With OpenJDK8
+		```
+		sudo zypper install -y java-1_8_0-openjdk-devel tar wget gzip curl
+		```
+
+	* With OpenJDK11
+		```
+		sudo zypper install -y java-11-openjdk tar wget gzip curl
+		```
+
+	* With OpenJDK17 (Only for SLES 15 SP4 and SLES 15 SP5)
+		```
+		sudo zypper install -y java-17-openjdk tar wget gzip curl
+		```
+
+*	Ubuntu (20.04, 22.04, 23.04)
+
+	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+		```
+		 sudo apt-get update
+		 sudo apt-get install -y tar wget libfontconfig1
+		```
+		* Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+		```
+		 sudo apt-get update
+		 sudo apt-get install -y tar wget libfontconfig1
+		```
+		* Download and install Eclipse Adoptium Temurin Runtime (11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+
+		* Download and install Eclipse Adoptium Temurin Runtime (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz).
+
+	* With OpenJDK8
+		```
+		sudo apt-get install -y openjdk-8-jdk
+		```
+
+	* With OpenJDK11
+		```
+		sudo apt-get install -y openjdk-11-jdk openjdk-11-jdk-headless
+		```
+
+	* With OpenJDK17
+		```
+		sudo apt-get install -y openjdk-17-jdk openjdk-17-jdk-headless
+
+		```
+
+_**Note:** At the time of creation of these build instructions, versions (jdk8u372-b07\_openj9-0.38.0) (build jdk11.0.19+7) (build jdk-17.0.7+7) of Semeru runtime and versions (jdk8u282-b08) (build jdk-11.0.19+7) (build jdk-17.0.7+7) of Temurin runtime were used._
+
+#### 3. Set environment variables   
 
    ```
    export JAVA_HOME=<path to java>
@@ -63,7 +136,21 @@ _**Note:** At the time of creation of these build instructions Apache JMeter was
    ```  
 
 
-#### 3. Check installed JMeter version  
+#### 4. Comment out G1GC algorithm as it is unimplemented in OpenJDK zero variant (only for Openjdk8 and Temurin8)
+* Edit `/<source_root>/<apache-jmeter-directory>/bin/jmeter` on line 185
+	```	
+	# Finally, some tracing to help in case things go astray:
+	# You may want to add those settings:
+	# -XX:+ParallelRefProcEnabled -XX:+PerfDisableSharedMem
+	-: "${GC_ALGO:="-XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:G1ReservePercent=20"}"
+	+#: "${GC_ALGO:="-XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:G1ReservePercent=20"}"
+
+
+	# Always dump on OOM (does not cost anything unless triggered)
+	```
+
+
+#### 5. Check installed JMeter version
 
 ```
 export PATH=$SOURCE_ROOT/<apache-jmeter-directory>/bin:$PATH
