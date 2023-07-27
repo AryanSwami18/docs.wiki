@@ -1,6 +1,6 @@
 # Building Kubernetes Minikube
 
-[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.30.1 on Linux on IBM Z.
+[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.31.1 on Linux on IBM Z.
 
 _**General Notes:**_
 
@@ -13,25 +13,25 @@ _**General Notes:**_
 
 ## Step 1: Install Dependencies
 
-* RHEL (7.8, 7.9, 8.6, 8.7)
+* RHEL (7.8, 7.9, 8.6, 8.8)
 
      ```bash
      sudo yum install -y wget curl git make
      ```
 
-* RHEL (9.0, 9.1)
+* RHEL (9.0, 9.2)
 
      ```bash
      sudo yum install -y --allowerasing wget curl git make
      ```
 
-* SLES (12 SP5, 15 SP4)
+* SLES (12 SP5, 15 SP4, 15 SP5)
 
      ```bash
      sudo zypper install -y wget curl git make
      ```
 
-* Ubuntu (18.04, 20.04, 22.04, 22.10)
+* Ubuntu (18.04, 20.04, 22.04, 23.04)
 
      ```bash
      sudo apt-get update
