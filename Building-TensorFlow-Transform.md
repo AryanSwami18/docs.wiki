@@ -107,8 +107,12 @@ export SOURCE_ROOT=/<source_root>/
 - Build and install pyarrow library
 
   ```bash
-  cd $SOURCE_ROOT
-  sudo pip3 install pyarrow==6.0.1
+  cd $SOURCE_ROOT/arrow/python
+  sed -i "s/cython >= 0.29/cython >= 0.29, < 3/g" pyproject.toml
+  sed -i "s/cython>=0.29/cython>=0.29,<3/g" requirements-build.txt
+  sudo pip3 install -r requirements-build.txt
+  sudo python3 setup.py bdist_wheel
+  sudo pip3 install dist/*.whl
   ```
   
 #### 1.5) Build and Install Protobuf 3.19.4
