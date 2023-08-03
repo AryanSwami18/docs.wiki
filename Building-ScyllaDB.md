@@ -1,6 +1,6 @@
 # Building ScyllaDB
 
-The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 5.1.8 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [ScyllaDB](http://www.scylladb.com) version 5.2.4 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8)
 * Ubuntu (20.04, 22.04)
@@ -14,14 +14,14 @@ _**General Notes:**_
 * _An installation directory `/<prefix>/` is referred to in these instructions, by default this is `/usr/local`._
 * _A target architecture `/<target>/` is referred to in these instructions - this is the value passed to the GCC compiler._
 
-### 1. Build using script
+### Step 1. Build using script
 
 If you want to build ScyllaDB manually, go to STEP 2.
 
 Use the following commands to build ScyllaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ScyllaDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/5.1.8/build_scylladb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/5.2.4/build_scylladb.sh
 
 bash build_scylladb.sh [-t] [-y] [-z <target>]
 ```
@@ -34,16 +34,16 @@ bash build_scylladb.sh [-t] [-y] [-z <target>]
 If the build completes successfully, go to STEP 9. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
  
 
-### 2. Install Dependencies 
+### Step 2. Install Dependencies 
 
 ```
 export SOURCE_ROOT=/<source_root>/
 export TARGET=native                      # z13, z14, native
 export PREFIX=/usr/local                  # /<prefix>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/5.1.8/patch/
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ScyllaDB/5.2.4/patch/
 ```
 
-#### 2.1 Prepare for installation
+#### 2.1) Prepare for installation
 
 * RHEL (7.8, 7.9)
 
@@ -58,7 +58,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   fi
    ```
 
-#### 2.2 Install Packages
+#### 2.2) Install Packages
 * RHEL 7.x
    ```bash
   sudo yum install -y java-1.8.0-openjdk-devel libaio-devel \
@@ -68,7 +68,8 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     gcc gcc-c++ maven unzip bzip2 wget curl xz-devel texinfo libffi-devel \
     libpciaccess-devel libxml2-devel libtool diffutils libtool-ltdl-devel \
     trousers-devel ibunistring-devel libicu-devel readline-devel lua-devel \
-    patch systemd-devel valgrind-devel net-tools langpacks-en glibc-all-langpacks
+    patch systemd-devel valgrind-devel net-tools langpacks-en glibc-all-langpacks \
+    zlib-devel libdeflate libdeflate-devel
    ```
 
   * RHEL 8.X
@@ -84,15 +85,13 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   p11-kit-devel libunistring-devel libicu-devel readline-devel lua-devel patch systemd-devel \
   valgrind-devel cmake clang hwloc hwloc-devel cryptopp cryptopp-devel lz4 lz4-devel jsoncpp \
   jsoncpp-devel protobuf rapidjson-devel stow yaml-cpp yaml-cpp-devel ragel langpacks-en \
-  glibc-all-langpacks
-
-  sudo update-alternatives --set python3 /usr/bin/python3.8
+  glibc-all-langpacks zlib-devel libdeflate libdeflate-devel abseil-cpp-devel
   ```
 
-  * RHEL 8.x
   ```bash
   sudo yum install -y gcc-toolset-11 gcc-toolset-11-libatomic-devel
   ```
+
 
 * Ubuntu (20.04, 22.04)
    ```bash
@@ -108,10 +107,10 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     protobuf-compiler libcrypto++-dev libtool perl ant libffi-dev automake make git maven \
     ninja-build unzip bzip2 wget curl xz-utils texinfo diffutils liblua5.3-dev libnuma-dev \
     libunistring-dev pigz ragel rapidjson-dev stow patch locales valgrind libudev-dev \
-    python3 python3-pip
+    python3 python3-pip libdeflate-dev zlib1g-dev libabsl-dev
    ```
 
-#### 2.3 Install rust and rust packages
+#### 2.3) Install rust and rust packages
 ```bash
   cd "$SOURCE_ROOT"
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh /dev/stdin -y
@@ -121,9 +120,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo cp -r $SOURCE_ROOT/cxxbridge/. /usr/local
 ```
 
-### 3. Build GCC 12.1.0 and binutils:
+### Step 3. Build GCC 12.1.0 and binutils:
 
-#### 3.1. Binutils 2.38
+#### 3.1) Binutils 2.38
 ```bash
   cd "$SOURCE_ROOT"
   URL=http://ftpmirror.gnu.org/binutils/binutils-2.38.tar.gz
@@ -137,7 +136,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo make install
 ```
 
-#### 3.2. GCC 12.1.0 (Only for RHEL 7.x and Ubuntu 20.04)
+#### 3.2) GCC 12.1.0 (Only for RHEL 7.x and Ubuntu 20.04)
 ```bash
   cd "$SOURCE_ROOT"
   URL=https://ftp.gnu.org/gnu/gcc/gcc-12.1.0/gcc-12.1.0.tar.gz
@@ -171,36 +170,37 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   export LD_RUN_PATH
 ```
 
-#### 3.3. Update Compiler information(only for RHEL 7.x)
+#### 3.3) Update Compiler information(only for RHEL 7.x)
 
 ```
   export CC=${PREFIX}/bin/gcc
   export CXX=${PREFIX}/bin/g++
 ```
 
-#### 3.4. Update Compiler information(only for RHEL 8.x)
+#### 3.4) Update Compiler information(only for RHEL 8.x)
 
 ```bash
   export CC=clang-14
   export CXX=clang++-14
 ```
 
-#### 3.5. Setup binutils(only for Ubuntu)
+#### 3.5) Setup binutils(only for Ubuntu)
 
 ```bash
   sudo rm /usr/bin/s390x-linux-gnu-ld /usr/bin/s390x-linux-gnu-ld.bfd
   sudo ln -s /usr/bin/ld /usr/bin/s390x-linux-gnu-ld
   sudo ln -s /usr/bin/ld.bfd /usr/bin/s390x-linux-gnu-ld.bfd
 ```
-#### 3.6. Setup gcc for Clang compiler(only for Ubuntu 20.04)
+#### 3.6) Setup gcc for Clang compiler(only for Ubuntu 20.04)
 
 ```bash
   sudo ln -s ${PREFIX}/lib/gcc/s390x-linux-gnu/12.1.0 /usr/lib/gcc/s390x-linux-gnu/12.1.0
 ```
 
-### 4. Install Clang (For Ubuntu only)
+### Step 4. Install Clang (For Ubuntu only)
 
 ```bash
+  cd "$SOURCE_ROOT"
   wget https://apt.llvm.org/llvm.sh
   sed -i 's,add-apt-repository "${REPO_NAME}",add-apt-repository "${REPO_NAME}" -y,g' llvm.sh
   chmod +x llvm.sh
@@ -210,15 +210,15 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   export CXX=clang++-14
 ```
 
-### 5. Build and install dependencies for required distributions
+### Step 5. Build and install dependencies for required distributions
 
-#### 5.1. Build python 3.8 on RHEL 7.x
+#### 5.1) Build Python 3.11 on RHEL 7.x, 8.x and Ubuntu 20.04
 
 ```bash
   cd "$SOURCE_ROOT"
-  URL="https://www.python.org/ftp/python/3.8.6/Python-3.8.6.tgz"
+  URL="https://www.python.org/ftp/python/3.11.3/Python-3.11.3.tgz"
   curl -sSL $URL | tar xzf -
-  cd Python-3.8.6
+  cd Python-3.11.3
   ./configure
   make
   sudo make install
@@ -228,7 +228,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
                       scylla-driver scylla-api-client aiohttp tabulate boto3 pytest-asyncio
 ```
 
-#### 5.2. On RHEL 7.x and Ubuntu distributions
+#### 5.2) On RHEL 7.x and Ubuntu distributions
 
   * Cmake
 ```bash
@@ -264,9 +264,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 ```
 
   * yaml-cpp 
-```
+```bash
   cd "$SOURCE_ROOT"
-  URL=https://github.com/jbeder/yaml-cpp/archive/yaml-cpp-0.6.3.tar.gz
+  URL=https://github.com/jbeder/yaml-cpp/archive/refs/tags/yaml-cpp-0.6.3.tar.gz
   curl -sSL $URL | tar xzf -
   cd yaml-cpp-yaml-cpp-0.6.3
   mkdir build
@@ -290,7 +290,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 * jsoncpp
 ```bash
   cd "$SOURCE_ROOT"
-  URL=https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz
+  URL=https://github.com/open-source-parsers/jsoncpp/archive/refs/tags/1.9.5.tar.gz
   curl -sSL $URL | tar xzf -
   cd jsoncpp-1.9.5
   mkdir -p build/release
@@ -300,18 +300,32 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo make install
 ```
 
-#### 5.2. On Ubuntu distributions
+#### 5.3) On Ubuntu distributions
 
   * lz4 
 ```bash
   cd "$SOURCE_ROOT"
-  URL=https://github.com/lz4/lz4/archive/v1.9.3.tar.gz
+  URL=https://github.com/lz4/lz4/archive/refs/tags/v1.9.3.tar.gz
   curl -sSL $URL | tar xzf - || error "lz4 1.9.3"
   cd lz4-1.9.3
   sudo make install
 ```
 
-#### 5.3. On RHEL 7.x distributions
+#### 5.4) On RHEL 7.x distributions
+
+  * Openssl
+```bash
+  cd "$SOURCE_ROOT"
+  wget https://www.openssl.org/source/openssl-1.1.1u.tar.gz --no-check-certificate
+  tar -xzf openssl-1.1.1u.tar.gz
+  cd openssl-1.1.1u
+  ./config --prefix=/usr/local --openssldir=/usr/local
+  make
+  sudo make install
+  sudo ldconfig /usr/local/lib64
+  export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
+  export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
+```
 
   * Ragel
 ```bash
@@ -327,9 +341,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   * Ninja
 ```bash
   cd "$SOURCE_ROOT"
-  curl -sSLO https://github.com/ninja-build/ninja/archive/v1.10.1.zip
-  unzip v1.10.1.zip
-  cd ninja-1.10.1
+  curl -sSLO https://github.com/ninja-build/ninja/archive/refs/tags/v1.11.1.zip
+  unzip v1.11.1.zip
+  cd ninja-1.11.1
   ./configure.py --bootstrap
   sudo cp ninja ${PREFIX}/bin
 ```
@@ -360,7 +374,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   * c-ares
 ```bash
   cd ${SOURCE_ROOT}
-  URL=https://c-ares.haxx.se/download/c-ares-1.15.0.tar.gz
+  URL=https://c-ares.org/download/c-ares-1.15.0.tar.gz
   curl -sSL $URL | tar xzf -
   cd c-ares-1.15.0
   ./configure
@@ -466,7 +480,30 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo make install
 ```
 
-#### 5.4. Build clang on RHEL 7.x and 8.X
+  * Abseil
+```bash
+  cd "$SOURCE_ROOT"
+  git clone https://github.com/abseil/abseil-cpp.git
+  cd abseil-cpp
+  git checkout 20230125.3
+  cmake -Bbuild -H. -DCMAKE_INSTALL_PREFIX=/usr/local
+  cmake --build build --target install
+```
+
+  * Libdeflate  
+```bash
+  cd "$SOURCE_ROOT"
+  git clone https://github.com/ebiggers/libdeflate.git
+  cd libdeflate
+  git checkout v1.18
+  cmake -Bbuild -H. -DCMAKE_INSTALL_PREFIX=/usr/local
+  cmake --build build --target install
+  libbuild=${SOURCE_ROOT}/libdeflate
+  export PATH=$libbuild/build:$PATH
+  export LD_LIBRARY_PATH=$libbuild/lib:$LD_LIBRARY_PATH
+```
+
+#### 5.5) Build clang on RHEL 7.x and 8.X
 ```bash
   cd "$SOURCE_ROOT"
   URL=https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-14.0.6.tar.gz
@@ -489,8 +526,8 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   export LD_LIBRARY_PATH=$clangbuild/lib:$LD_LIBRARY_PATH
 
   # On RHEL 7.x
-  sudo ln -s ${PREFIX}/lib/gcc/s390x-linux-gnu/12.1.0 /usr/lib/gcc/s390x-redhat-linux/12.1.0
-  sudo ln -s ${PREFIX}/include/c++/12.1.0/s390x-linux-gnu /usr/include
+  sudo ln -s ${PREFIX}/lib/gcc/s390x-linux-gnu/13.1.0 /usr/lib/gcc/s390x-redhat-linux/13.1.0
+  sudo ln -s ${PREFIX}/include/c++/13.1.0/s390x-linux-gnu /usr/include
   export CC=clang
   export CXX=clang++
 
@@ -503,16 +540,16 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   export CXX=clang++-14
 ```
 
-#### 5.5. On RHEL 8.x and Ubuntu
+#### 5.6) On RHEL 8.x and Ubuntu
 
-  * Python 3.8 modules
+  * Python 3 modules
 ```
   python3 -m pip install --user --upgrade pip
   python3 -m pip install --user pyparsing colorama pyyaml boto3 requests pytest scylla-driver \
           traceback-with-variables scylla-api-client aiohttp tabulate pytest-asyncio
 ```
 
-#### 5.6. Dependencies common to all distributions
+#### 5.7) Dependencies common to all distributions
 
   * xxHash
 ```bash
@@ -529,7 +566,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   git clone https://github.com/fmtlib/fmt.git
   cd fmt
   git checkout 7.1.3
-  $CMAKE -DFMT_TEST=OFF \
+  cmake -DFMT_TEST=OFF \
          -DCMAKE_CXX_STANDARD=17 \
          -DCMAKE_BUILD_TYPE=RelWithDebInfo \
          -DCMAKE_CXX_VISIBILITY_PRESET=hidden \
@@ -554,7 +591,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 ```bash
   cd "$SOURCE_ROOT"
 
-  URL=https://github.com/antlr/antlr3/archive/3.5.2.tar.gz
+  URL=https://github.com/antlr/antlr3/archive/refs/tags/3.5.2.tar.gz
   curl -sSL $URL | tar xzf -
   cd antlr3-3.5.2
   curl -sSL ${PATCH_URL}/antlr3.diff | patch -p1 || error "antlr3.diff"
@@ -563,7 +600,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 
   cd antlr-complete
   MAVEN_OPTS="-Xmx4G" mvn
-  echo 'java -cp '"$(pwd)"'/target/antlr-complete-3.5.2.jar org.antlr.Tool $@' | sudo tee ${PREFIX}/bin/antlr3
+  echo 'java -cp '"$(pwd)"'/target/antlr-complete-3.5.3.jar org.antlr.Tool $@' | sudo tee ${PREFIX}/bin/antlr3
   sudo chmod +x ${PREFIX}/bin/antlr3
 ```
   
@@ -599,10 +636,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo make install
 ```
 
+### Step 6. Build ScyllaDB
 
-### 6. Build ScyllaDB
-
-#### 6.1 Adjust locale settings (only on Ubuntu):
+#### 6.1) Adjust locale settings (only on Ubuntu):
 
 ```bash
   sudo locale-gen en_US.UTF-8
@@ -610,7 +646,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   unset LANGUAGE
 ```
 
-#### 6.2 Checkout and Patch
+#### 6.2) Checkout and Patch
 
 The following commands will clone the repository, initialize its submodules and apply the patches.
 
@@ -618,19 +654,19 @@ The following commands will clone the repository, initialize its submodules and 
   cd "$SOURCE_ROOT"
   git clone https://github.com/scylladb/scylla.git
   cd scylla
-  git checkout scylla-5.1.8
+  git checkout scylla-5.2.4
   git submodule update --init --force --recursive                                                   
 
   curl -sSL ${PATCH_URL}/seastar.diff | patch -d seastar -p1 || echo "Error"
   curl -sSL ${PATCH_URL}/scylla.diff | patch -p1 || echo "Error"
 ```
-##### 6.2.1 Apply RHEL7 specific Patch for RHEL 7 distribution
+##### 6.2.1) Apply RHEL7 specific Patch for RHEL 7 distribution
 
 ```bash
   curl -sSL ${PATCH_URL}/rhel7.diff | patch -d seastar -p1 || echo "Error"
 ```
 
-#### 6.3 Configure and compile ScyllaDB
+#### 6.3) Configure and compile ScyllaDB
 
 The following commands will build a release binary that is optimized for, and will only run, on the specified TARGET:
 
@@ -660,7 +696,7 @@ echo "fs.aio-max-nr = 1048576" |& sudo tee /etc/sysctl.conf
 sudo sysctl -p
 ```
 
-### 7. Test ScyllaDB
+### Step 7. Test ScyllaDB
 
 Once ScyllaDB has been built you can run the tests. By default the tests will not contain debug information. To enable debug information add `--tests-debuginfo 1` to the `configure.py` parameters above. This will make the build significantly larger (10s of gigabytes).
 
@@ -669,11 +705,11 @@ Once ScyllaDB has been built you can run the tests. By default the tests will no
   ./test.py --mode release
 ```
 
-### 8. Performance Tuning
+### Step 8. Performance Tuning
 
 The performance tuning scripts that ship with ScyllaDB don't fully support LinuxONE at this stage. To maximize performance receive packet steering (RPS) should be enabled on network adapters.
 
-### 9. Run ScyllaDB
+### Step 9. Run ScyllaDB
 
 The `scylla` binary can be found at `/<source_root>/scylla/build/release/scylla`.
 
