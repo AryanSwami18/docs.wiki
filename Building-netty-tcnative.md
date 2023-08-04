@@ -2,13 +2,13 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES 15 SP4 has `2.0.59`
+*    SLES (15 SP4, 15 SP5) has `2.0.61`
 
 The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.61 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-*    SLES (12 SP5, 15 SP4)
-*    Ubuntu (20.04, 22.04, 22.10, 23.04)
+*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*    SLES 12 SP5
+*    Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y perl devtoolset-7-gcc-c++ devtoolset-7-gcc openssl-devel apr-devel autoconf automake libtool make tar git wget golang
     ```
 
-* RHEL (8.6, 8.7, 9.0, 9.1)
+* RHEL (8.6, 8.8, 9.0, 9.2)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget maven golang  libstdc++-static.s390x
 
@@ -54,11 +54,8 @@ export SOURCE_ROOT=/<source_root>/
     sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
-* SLES 15 SP4
-    ```shell
-    sudo zypper install -y awk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip
-    ```
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+    
+* Ubuntu (20.04, 22.04, 23.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget maven curl
@@ -73,45 +70,41 @@ export SOURCE_ROOT=/<source_root>/
 	* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 17
-  * RHEL (8.6, 8.7, 9.0, 9.1)
+  * RHEL (8.6, 8.8, 9.0, 9.2)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 SP4
-    ```bash
-    sudo zypper install -y java-17-openjdk java-17-openjdk-devel
-    ```
-  * Ubuntu (20.04, 22.04, 22.10, 23.04)
+  * Ubuntu (20.04, 22.04, 23.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
 
     ```
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+  * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  * SLES (12 SP5, 15 SP4)
+  * SLES 12 SP5
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 22.10, 23.04)
+  * Ubuntu (20.04, 22.04, 23.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
     
  * With OpenJDK 8
-  * RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+  * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel.s390x
     ```
-  * SLES (12 SP5, 15 SP4)
+  * SLES 12 SP5
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel
     
     ```
-  * Ubuntu (20.04, 22.04, 22.10, 23.04)
+  * Ubuntu (20.04, 22.04, 23.04)
     ```bash
     sudo apt-get install -y openjdk-8-jre openjdk-8-jdk
 
@@ -163,7 +156,7 @@ scl enable devtoolset-7 bash
  export GOPATH=/usr/local/go/bin
 ```
 
-##### 2.7) Install CMake 3.7.2 (Only for RHEL 7.x and SLES 12-SP5)
+##### 2.7) Install CMake 3.7.2 (Only for RHEL 7.x and SLES 12 SP5)
 ```shell
  cd $SOURCE_ROOT
  wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
