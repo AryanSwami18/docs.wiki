@@ -2,28 +2,26 @@
 
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
-*  RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2) have `7.2.0`
+*  RHEL (8.6, 8.8, 9.0, 9.2) have `7.2.0`
 *  SLES 12 SP5 has `2.8.1`
-*  SLES 15 SP4 has `2.9.27`
+*  SLES (15 SP4, 15 SP5) have `2.9.27`
 *  Ubuntu 20.04 has `2.9.6`
 *  Ubuntu 22.04 has `2.10.8`
-*  Ubuntu 22.10 has `5.5.0`
 *  Ubuntu 23.04 has `7.2.0`
   
-_**Note:** For Ubuntu (20.04, 22.04, 22.10), please refer to this [link](https://docs.ansible.com/ansible/latest/installation_guide/installation_distros.html#installing-ansible-on-ubuntu) to install Ansible from the community Ansible PPA (ppa:ansible/ansible)._
+_**Note:** For Ubuntu (22.04, 23.04), please refer to this [link](https://docs.ansible.com/ansible/latest/installation_guide/installation_distros.html#installing-ansible-on-ubuntu) to install Ansible from the community Ansible PPA (ppa:ansible/ansible)._
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
-* SLES (12 SP5, 15 SP4)
-* Ubuntu 23.04
-
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* SLES (12 SP5, 15 SP4, 15 SP5)
+* Ubuntu 20.04
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v8.0.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v8.2.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -35,13 +33,13 @@ _**Note:** Ansible(v8.0.0) was verified at the time of creation of these instruc
 	export LC_ALL=en_US.UTF-8
    ```
 
-* RHEL (8.6, 8.7, 8.8)
+* RHEL (8.6, 8.8)
 
    ```shell
 	sudo yum install -y python39-devel gcc libffi-devel openssl-devel
    ```
 
-* RHEL (9.0, 9.1, 9.2)
+* RHEL (9.0, 9.2)
 
    ```shell
 	sudo yum install -y python3-devel.s390x gcc libffi-devel openssl-devel
@@ -54,22 +52,21 @@ _**Note:** Ansible(v8.0.0) was verified at the time of creation of these instruc
    export LC_ALL=en_US.UTF-8
    ```
 
-* SLES 15 SP4
+* SLES (15 SP4, 15 SP5)
    ```shell
    sudo zypper install -y gcc libffi-devel make openssl-devel wget glibc-locale
    export LANG="en_US.UTF-8"
    export LC_ALL=en_US.UTF-8
    ```
    
-* Ubuntu 23.04
+* Ubuntu 20.04
    ```shell
    sudo apt update
    sudo apt install -y wget
    ```
-   
  
    
-* Install Python version `3.11.x` (Ubuntu 23.04, RHEL 7.x, SLES)
+* Install Python version `3.11.x` (Ubuntu 20.04, RHEL 7.x, SLES)
 
     * Instructions for building Python 3.11.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
 
