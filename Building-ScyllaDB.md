@@ -480,16 +480,6 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo make install
 ```
 
-  * Abseil
-```bash
-  cd "$SOURCE_ROOT"
-  git clone https://github.com/abseil/abseil-cpp.git
-  cd abseil-cpp
-  git checkout 20230125.3
-  cmake -Bbuild -H. -DCMAKE_INSTALL_PREFIX=/usr/local
-  cmake --build build --target install
-```
-
   * Libdeflate  
 ```bash
   cd "$SOURCE_ROOT"
@@ -634,6 +624,16 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   ./configure --without-java --without-lua --without-go --disable-tests --disable-tutorial
   make -j 8
   sudo make install
+```
+
+  * Abseil (**RHEL 7.x and 8.x only**)
+```bash
+  cd "$SOURCE_ROOT"
+  git clone https://github.com/abseil/abseil-cpp.git
+  cd abseil-cpp
+  git checkout 20230125.3
+  cmake -Bbuild -H. -DCMAKE_INSTALL_PREFIX=/usr/local
+  cmake --build build --target install
 ```
 
 ### Step 6. Build ScyllaDB
