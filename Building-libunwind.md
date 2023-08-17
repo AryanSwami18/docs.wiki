@@ -4,9 +4,10 @@ Below versions of Libunwind are available in respective distributions at the tim
 
 * RHEL (9.0, 9.2) has `1.6.2`
 * SLES (15 SP4, 15 SP5) has `1.5.0`
+* Ubuntu (23.04) has `1.6.2`
 
 
-The instructions provided below specify the steps to build [libunwind](https://www.nongnu.org/libunwind/download.html) v1.7.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [libunwind](https://www.nongnu.org/libunwind/download.html) v1.7.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
@@ -86,7 +87,7 @@ sudo apt-get install automake gcc g++ git make texinfo libtool libltdl-dev pkg-c
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.7.0 https://github.com/libunwind/libunwind
+git clone -b v1.7.2 https://github.com/libunwind/libunwind
 cd libunwind
 autoreconf -i
 ./configure
