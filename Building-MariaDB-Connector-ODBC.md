@@ -2,7 +2,7 @@
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
 * SLES (15 SP4, 15 SP5) have `3.0.2-3.23`
-* RHEL (8.6, 8.8)  have `3.0.7-1.el8`
+* RHEL (8.6, 8.8)  have `3.1.12-1.el8`
 * RHEL (9.0, 9.2)  have `3.1.12-3.el9`
 * Ubuntu (22.04, 23.04) have `3.1.15-3`
 
