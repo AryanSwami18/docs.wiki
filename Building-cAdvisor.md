@@ -6,7 +6,7 @@ Below versions of cAdvisor are available in respective distributions at the time
 *    Ubuntu 22.04 have `0.38.7`
 *    Sles 15 SP5 have `0.46.0`
 
-The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.47.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.47.3 on Linux on IBM Z for the following distributions:
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
 * Ubuntu (20.04, 22.04, 23.04)
@@ -23,7 +23,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.47.2/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.47.3/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
@@ -68,7 +68,7 @@ mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd $GOPATH/src/github.com/google/cadvisor/
-git checkout v0.47.2
+git checkout v0.47.3
 ```
 
 ### Step 5: Build cAdvisor
