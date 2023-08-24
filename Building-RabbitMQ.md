@@ -3,14 +3,14 @@
 Below versions of RabbitMQ is available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 20.04 has `3.8.2`
-* Ubuntu (22.04, 22.10) have `3.9.13-1`
+* Ubuntu 22.04 has `3.9.13-1`
 * Ubuntu 23.04 has `3.10.8-1`
 * SLES 15 SP4 have `3.8.11-150300.3.11.1`
 
 The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 3.12.3 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
-*	SLES (12 SP5, 15 SP4)
-*	Ubuntu (20.04, 22.04, 22.10, 23.04)
+*	RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*	SLES (12 SP5, 15 SP4, 15 SP5)
+*	Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -59,23 +59,23 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
 
-* RHEL (8.6, 8.7, 8.8)
+* RHEL (8.6, 8.8)
   ```
   sudo yum install -y sed  make glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl gcc openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils
   sudo alternatives --set python /usr/bin/python3
   ```
-* RHEL (9.0, 9.1, 9.2)
+* RHEL (9.0, 9.2)
   ```
   sudo yum install -y sed  make glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl gcc openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils
   ```
   
-* SLES (12 SP5, 15 SP4)
+* SLES (12 SP5, 15 SP4, 15 SP5)
   ```
   sudo zypper install -y make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xmlto patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel wget tar make perl gcc gcc-c++ libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+* Ubuntu (20.04, 22.04, 23.04)
   ```
   sudo apt-get update
   sudo apt-get install -y locales openssl wget tar xz-utils make python3 xsltproc rsync git zip sed wget tar make perl openssl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk xsltproc libxml2-utils
