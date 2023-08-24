@@ -7,7 +7,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 23.04 has `3.10.8-1`
 * SLES 15 SP4 have `3.8.11-150300.3.11.1`
 
-The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 3.12.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 3.12.3 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
 *	SLES (12 SP5, 15 SP4)
 *	Ubuntu (20.04, 22.04, 22.10, 23.04)
@@ -25,7 +25,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.12.0/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.12.3/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh
@@ -110,9 +110,9 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 #### 1.5) Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.12.0/rabbitmq-server-3.12.0.tar.xz
-  tar -xf rabbitmq-server-3.12.0.tar.xz
-  cd rabbitmq-server-3.12.0
+  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.12.3/rabbitmq-server-3.12.3.tar.xz
+  tar -xf rabbitmq-server-3.12.3.tar.xz
+  cd rabbitmq-server-3.12.3
   make
   sudo env PATH=$PATH make install   # For RHEL and SLES
   sudo make install                  # For Ubuntu only
@@ -122,7 +122,7 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 
 #### 2.1) Running RabbitMQ from source(Optional)
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-3.12.0
+  cd $SOURCE_ROOT/rabbitmq-server-3.12.3
   sudo env PATH=$PATH make run-broker
   ```
 
@@ -136,10 +136,10 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-3.12.0
+    cd $SOURCE_ROOT/rabbitmq-server-3.12.3
     sudo ln -s $PWD/plugins deps/rabbit/plugins
-    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.12.0/deps/rabbit/
-    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.12.0/deps/rabbit/
+    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.12.3/deps/rabbit/
+    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.12.3/deps/rabbit/
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server
     ```  
