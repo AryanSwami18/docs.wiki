@@ -385,9 +385,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   * Ant
 ```bash
   cd "$SOURCE_ROOT"
-  URL=https://downloads.apache.org/ant/binaries/apache-ant-1.10.12-bin.tar.gz
+  URL=https://downloads.apache.org/ant/binaries/apache-ant-1.10.14-bin.tar.gz
   curl -sSL $URL | tar xzf -
-  export ANT_HOME="$SOURCE_ROOT/apache-ant-1.10.12"
+  export ANT_HOME="$SOURCE_ROOT/apache-ant-1.10.14"
   export PATH=$PATH:"$ANT_HOME/bin"
 ```
 
@@ -626,7 +626,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo make install
 ```
 
-  * Abseil (**RHEL 7.x and 8.x only**)
+  * Abseil (**RHEL 7.x and 8.x and Ubuntu 20.04 only**)
 ```bash
   cd "$SOURCE_ROOT"
   git clone https://github.com/abseil/abseil-cpp.git
