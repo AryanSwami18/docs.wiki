@@ -4,16 +4,15 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 
 * RHEL (7.8, 7.9) have `9.2.24`
 * RHEL (8.6, 8.8) have `10.23`
-* RHEL (9.0, 9.2) have `13.10`     
-* SLES (12 SP5, 15 SP4, 15 SP5) have `14.8`
+* RHEL (9.0, 9.2) have `13.11`     
+* SLES (12 SP5, 15 SP4, 15 SP5) have `14.9`
 * Ubuntu 20.04 has `12.15`
-* Ubuntu 22.04 have `14.8`
-* Ubuntu 23.04 has `15.3`
+* Ubuntu 22.04 have `14.9`
+* Ubuntu 23.04 has `15.4`
 
 The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.9 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * Ubuntu 23.04
-* SLES (12 SP5, 15 SP4, 15 SP5)
 
 _**Note:** On Ubuntu (20.04, 22.04), PostgresQL can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)._
 
@@ -58,11 +57,6 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
   ```
   
-* SLES (12 SP5, 15 SP4, 15 SP5)
-  ```
-  sudo zypper install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex gawk patch curl gzip
-  ```
-
 #### 2.2) Create postgres user
 
   ```
