@@ -7,13 +7,13 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr (v9.2.1) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr (v9.3.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+*   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
     ```shell
 	sudo yum install -y git tar wget lsof
     ```
@@ -34,7 +34,7 @@ export SOURCE_ROOT=/<source_root>/
 	*   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
          * Download and install Eclipse Adoptium Temurin Runtime (Java 11 and Java 17) from [here](https://adoptium.net/temurin/releases/) .
 
-*   SLES (12 SP5, 15 SP4)
+*   SLES (12 SP5, 15 SP4, 15 SP5)
     ```shell
 	sudo zypper install -y git tar wget gzip gawk lsof
     ```
@@ -54,7 +54,7 @@ export SOURCE_ROOT=/<source_root>/
 	*   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
          * Download and install Eclipse Adoptium Temurin Runtime (Java 11 and Java 17) from [here](https://adoptium.net/temurin/releases/) .
 
-*   Ubuntu (20.04, 22.04, 22.10, 23.04)
+*   Ubuntu (20.04, 22.04, 23.04)
     ```shell
 	sudo apt-get update
 	sudo apt-get install -y ant git tar wget lsof
@@ -76,7 +76,7 @@ export SOURCE_ROOT=/<source_root>/
          * Download and install Eclipse Adoptium Temurin Runtime (Java 11 and Java 17) from [here](https://adoptium.net/temurin/releases/) .
   
 
- _**Note:** At the time of creation of these build instructions, Apache Solr 9.2.1 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.18.0 (build 11.0.18+10) and 17.0.6.0 (build 17.0.6+10)._
+ _**Note:** At the time of creation of these build instructions, Apache Solr 9.3.0 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.18.0 (build 11.0.18+10) and 17.0.6.0 (build 17.0.6+10)._
 
 
 ## Step 2 : Set Environment Variables
