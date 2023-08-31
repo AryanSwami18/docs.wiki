@@ -9,7 +9,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.16.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8)
 * SLES (12 SP5, 15 SP4, 15 SP5)
 * Ubuntu (20.04, 22.04, 23.04)
 
