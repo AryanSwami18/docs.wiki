@@ -5,11 +5,11 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 20.04 has `1.6.1`
 * Ubuntu 22.04 has `1.12.0`
 * Ubuntu 23.04 has `1.15.0`
-* RHEL (9.0, 9.1, 9.2) has `1.15.3` 
+* RHEL (9.0, 9.2) has `1.16.2` 
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.16.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.16.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
 * Ubuntu (20.04, 22.04, 23.04)
 
@@ -45,15 +45,10 @@ export SOURCE_ROOT=/<source_root>/
   source /opt/rh/rh-php72/enable
   ```
 
-* RHEL (8.6, 8.7, 8.8)
+* RHEL (8.6, 8.8)
 
   ```bash
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig php php-devel php-json php-pear
-  ```
-* RHEL (9.0, 9.1, 9.2)
-
-  ```bash
-  sudo yum install -y cyrus-sasl-devel gcc libtool libxml2-devel diffutils make openssl-devel pkgconfig php php-devel php-json php-pear pcre2
   ```
 
 * SLES 12 SP5
@@ -80,13 +75,13 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.16.1
+  sudo env PATH=$PATH pecl install mongodb-1.16.2
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.16.1
+  sudo pecl install mongodb-1.16.2
   ```
 
   **Note:**
