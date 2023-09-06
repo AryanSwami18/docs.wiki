@@ -5,8 +5,8 @@ Below versions of XMLSec are available in respective distributions:
 *    RHEL (7.8, 7.9) have `1.2.20`
 *    RHEL (8.6, 8.8) have `1.2.25`
 *    RHEL (9.0, 9.2) have `1.2.29`
-*    SLES (12 SP5, 15 SP5) have `1.2.28`
-*    SLES 15 SP4 has `1.2.37`
+*    SLES (12 SP5) has `1.2.28`
+*    SLES (15 SP4, 15 SP5) have `1.2.37`
 *    Ubuntu 20.04 has `1.2.28`
 *    Ubuntu 22.04 has `1.2.33`
 *    ubuntu 23.04 has `1.2.37`
