@@ -20,7 +20,7 @@ _**General Notes:**_
 #### 1.1) Install build dependencies
    * RHEL (7.8, 7.9)
        ```
-       sudo yum install -y wget patch make gcc gcc-c++ npm curl
+       sudo yum install -y wget patch make gcc gcc-c++ npm curl libyaml-devel
        ```
    * Install SQLite 3.8 (Only for RHEL 7.x) 
       ```bash
@@ -36,13 +36,13 @@ _**General Notes:**_
    * RHEL (8.6, 8.8)
        ```
        sudo yum groupinstall -y 'Development Tools'
-       sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl
+       sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl libyaml-devel
        ```
        
    * RHEL (9.0, 9.2)
        ```
        sudo yum install -y rpmdevtools
-       sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl ruby ruby-devel
+       sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl ruby ruby-devel libyaml-devel
        ```
 
    * SLES 12 SP5
@@ -63,7 +63,7 @@ _**General Notes:**_
    * Ubuntu (20.04, 22.04, 23.04)
        ```
        sudo apt-get update
-       sudo apt-get install -y wget ruby ruby-dev curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git
+       sudo apt-get install -y wget ruby ruby-dev curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git libyaml-dev
        ```
        
 #### 1.2) Build Ruby (For RHEL (7.8, 7.9, 8.6, 8.8) , SLES (12 SP5, 15 SP4, 15 SP5) )
