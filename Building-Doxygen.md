@@ -3,19 +3,19 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (7.8, 7.9) have `1.8.5`
-* RHEL (8.6, 8.7) have `1.8.14`
-* RHEL (9.0, 9.1) have `1.9.1`
+* RHEL (8.6, 8.8) have `1.8.14`
+* RHEL (9.0, 9.2) have `1.9.1`
 * SLES 12 SP5 has `1.8.6`
-* SLES 15 SP4 has `1.8.14`
+* SLES (15 SP4, 15 SP5) have `1.8.14`
 * Ubuntu 20.04 has `1.8.17`
-* Ubuntu (22.04, 22.10) have `1.9.1`
+* Ubuntu 22.04 has `1.9.1`
 * Ubuntu 23.04 has `1.9.4`
 
-The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.9.7 on Linux on IBM Z for
+The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.9.8 on Linux on IBM Z for
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-* SLES (12 SP5, 15 SP4)
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* SLES (12 SP5, 15 SP4, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_
 
@@ -32,7 +32,7 @@ _**General Notes:**_
    Use the following commands to build doxygen using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Doxygen/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.9.7/build_doxygen.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.9.8/build_doxygen.sh
 
    # Build doxygen
    bash build_doxygen.sh [Provide -t option for executing build with tests]
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
     source /opt/rh/devtoolset-7/enable
     ```
 
-  * RHEL (8.6, 8.7, 9.0, 9.1)
+  * RHEL (8.6, 8.8, 9.0, 9.2)
     ```sh
     sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils openssl-devel
     ```
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
 
     Update the symlinks `/usr/bin/g++` and `/usr/bin/c++` so they are pointing to `/usr/bin/g++-8`. Update the symlink `/usr/bin/cc` so it is pointing to `/usr/bin/gcc-8`. 
 
-  * SLES 15 SP4
+  * SLES (15 SP4, 15 SP5)
     ```sh
     sudo zypper install -y git flex bison wget tar unzip gcc gcc-c++ libxml2-devel glibc-locale texlive-bibtex-bin  make libqt5-qtbase-devel cmake openssl-devel
     ```
@@ -76,7 +76,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential libxml2-utils cmake texlive-full texlive-latex-extra
     ```
     
-  * Ubuntu (22.04, 22.10, 23.04)
+  * Ubuntu (22.04, 23.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git flex bison wget unzip python-is-python3 qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential libxml2-utils cmake texlive-latex-extra texlive-full
@@ -94,13 +94,21 @@ export SOURCE_ROOT=/<source_root>/
     make && sudo make install
     export PATH=$PATH:/usr/local/bin
       ```
+      
+  * Install Python 3.7.x (Only for Sles 12.5)
+      ```sh	
+    cd $SOURCE_ROOT
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.7.4/build_python3.sh
+    bash build_python3.sh -y
+      ```      
+ 
 
 #### 1.4) Download source code
   ```sh
   cd $SOURCE_ROOT
   git clone https://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_9_7
+  git checkout Release_1_9_8
   ```
 
 #### 1.5) Create a build directory
@@ -118,10 +126,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * Download manual and install
   ```sh
-  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.7.pdf.zip
-  unzip  doxygen_manual-1.9.7.pdf.zip
+  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.9.8.pdf.zip
+  unzip  doxygen_manual-1.9.8.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.9.7.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.9.8.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
