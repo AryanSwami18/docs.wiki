@@ -5,7 +5,7 @@ Below versions of Sysdig are available in respective distributions at the time o
 * Ubuntu 22.04 has `0.27.1`
 * Ubuntu 23.04 has `0.29.3`
 
-The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.32.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.33.1 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 *    Ubuntu (20.04, 22.04, 23.04)
 
@@ -20,7 +20,7 @@ If you want to build Sysdig using manual steps, go to step 2.
 Use the following commands to build Sysdig using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Sysdig). Please make sure you have wget installed.
     
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.32.0/build_sysdig.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.33.1/build_sysdig.sh
 
 # Run bash build_sysdig.sh 
 bash build_sysdig.sh  [Provide -t option for executing build with tests] 
@@ -34,10 +34,10 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * RHEL (7.8, 7.9)
     ```sh
-    sudo yum install -y devtoolset-7 devtoolset-7-elfutils-libelf-devel rh-git227-git.s390x pkgconfig kernel-devel kmod perl
+    sudo yum install -y perl-IPC-Cmd devtoolset-11-gcc devtoolset-11-gcc-c++ devtoolset-11-binutils rh-git227-git.s390x pkgconfig kernel-devel kmod perl
 
-    #switch to GCC 7   
-    source /opt/rh/devtoolset-7/enable
+    #switch to GCC 11   
+    export PATH=/opt/rh/devtoolset-11/root/usr/bin:/usr/local/bin:$PATH
     #Enable git 2.27
     source /opt/rh/rh-git227/enable
     ```
@@ -88,10 +88,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   cd $SOURCE_ROOT
   git clone https://github.com/draios/sysdig.git
   cd sysdig
-  git checkout 0.32.0
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.32.0/patch/sysdig.patch"
-  curl -o sysdig.patch $PATCH_URL
-  git apply sysdig.patch
+  git checkout 0.33.1
   mkdir build
 ```
 
@@ -99,16 +96,8 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 ### Step 4.1: Configure
 ```sh
   cd $SOURCE_ROOT/sysdig/build
-  cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.32.0 ..
+  cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.33.1 ..
 ```
-
-* Fix `curl` version and `libabsl` linking order
-    ```
-    cd $SOURCE_ROOT/sysdig/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
-    sed -i 's+https://github.com/curl/curl/releases/download/curl-7_84_0/curl-7.84.0.tar.bz2+https://github.com/curl/curl/releases/download/curl-7_85_0/curl-7.85.0.tar.bz2+g' curl.cmake
-    sed -i 's/702fb26e73190a3bd77071aa146f507b9817cc4dfce218d2ab87f00cd3bc059d/21a7e83628ee96164ac2b36ff6bf99d467c7b0b621c1f7e317d8f0d96011539c/g' curl.cmake
-    sed -i '135{h;d};136G' grpc.cmake
-    ```
 
 ### Step 4.2: Build Sysdig
 ```sh
@@ -143,7 +132,7 @@ All the test cases should pass.
     ```
   The output should be:
      ```sh
-    sysdig version 0.32.0
+    sysdig version 0.33.1
     ```
 
 * Validate sysdig and csysdig binaries
