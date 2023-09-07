@@ -3,18 +3,18 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 - RHEL (7.8, 7.9) has `5.4.16`
-- RHEL (8.6, 8.7, 8.8) have `7.2.24`
-- RHEL (9.0, 9.1, 9.2) have `8.0.27`
+- RHEL (8.6, 8.8) have `7.2.24`
+- RHEL (9.0, 9.2) have `8.0.27`
 - SLES 12 SP5 has `7.4.33`
-- SLES (15 SP4, 15 SP5) have `8.0.29`
+- SLES (15 SP4, 15 SP5) have `8.0.30`
 - Ubuntu 20.04 has `7.4.3`
-- Ubuntu (22.04, 22.10, 23.04) have `8.1.7`
+- Ubuntu (22.04, 23.04) have `8.1.7`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.2.7 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.2.9 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+- RHEL (7.8, 7.9, 8.8, 9.0, 9.2)
 - SLES (12 SP5, 15 SP4, 15 SP5)
-- Ubuntu (20.04, 22.04, 22.10, 23.04)
+- Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_
 
@@ -28,7 +28,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.2.7/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.2.9/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -41,7 +41,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.2.7"
+PACKAGE_VERSION="8.2.9"
 PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
@@ -53,13 +53,13 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   sudo yum install -y autoconf curl libcurl libcurl-devel libtool wget libxml2 libxml2-devel ncurses ncurses-devel libzip-devel libzip zlib-devel bzip2 git tar gcc gcc-c++ postgresql postgresql-devel pkgconfig make tcl
   ```
 
-- RHEL (8.6, 8.7, 8.8)
+- RHEL (8.6, 8.8)
 
   ```bash
   sudo yum install -y autoconf curl libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
   ```
 
-- RHEL (9.0, 9.1, 9.2)
+- RHEL (9.0, 9.2)
 
   ```bash
   sudo yum install -y autoconf curl libtool openssl-devel libcurl-minimal libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc gcc-g++ bzip2 binutils wget
@@ -77,7 +77,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc gcc-c++ libzip5 postgresql14 nginx postgresql14-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
-- Ubuntu (20.04, 22.04, 22.10, 23.04)
+- Ubuntu (20.04, 22.04, 23.04)
 
   ```bash
   sudo apt-get update
@@ -106,18 +106,6 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
   ```bash
   source /opt/rh/gcc-toolset-10/enable
-  ```
-- Install Wget (Only on Ubuntu 18.04)
-
-  ```bash
-  cd $HOME
-  wget https://ftp.gnu.org/gnu/wget/wget-1.20.3.tar.gz
-  tar -xzf  wget-1.20.3.tar.gz
-  cd wget-1.20.3
-  ./configure
-  make
-  sudo make install
-  export PATH=/usr/local/bin:$PATH
   ```
 
 ### 2.3) Set up other Env variables:
@@ -224,7 +212,6 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
     ```
 
 - Configure and build
-  
   ```bash
   cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
   ./configure --prefix=${PREFIX} \
@@ -252,7 +239,6 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
 - _Following Test Cases will fail on s390x:_
   - Tests `stream_isatty`: Pass on re-run.
-  
 - _Following Test Cases will fail on both s390x and intel:_
   - RHEL 9.x, SLES 12 SP5: `ext/standard/tests/strings/setlocale_variation2.phpt`
   - RHEL 7.x : `ext/curl/tests/curl_copy_handle_xferinfo.phpt`
@@ -321,7 +307,7 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.2.7 (cli) (built: Jun  9 2023 13:18:11) (NTS)
+PHP 8.2.9 (cli) (built: Jun  9 2023 13:18:11) (NTS)
 Copyright (c) The PHP Group
 Zend Engine v4.2.7, Copyright (c) Zend Technologies
 ```
