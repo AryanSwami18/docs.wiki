@@ -7,8 +7,8 @@ Below versions of PHP are available in respective distributions at the time of c
 - RHEL (9.0, 9.2) have `8.0.27`
 - SLES 12 SP5 has `7.4.33`
 - SLES (15 SP4, 15 SP5) have `8.0.30`
-- Ubuntu 20.04 has `7.4.3`
-- Ubuntu (22.04, 23.04) have `8.1.7`
+- Ubuntu 20.04 has `2:7.4+75`
+- Ubuntu (22.04, 23.04) have `2:8.1+92`
 
 The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.2.9 on Linux on IBM Z for the following distributions:
 
