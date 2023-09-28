@@ -7,7 +7,7 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 *	Ubuntu 23.04 has `1.23.1`
 *	RHEL (8.6, 8.8, 9.0, 9.2) have `1.24.2` 
 
-_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.24.3 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.24.4 on Linux on IBM Z for following distributions:_
 *	RHEL (7.8, 7.9)
 *	Ubuntu (20.04, 22.04, 23.04)
 
@@ -50,9 +50,9 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](http:
 #### 1.2) Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/releases/download/1.24.3/mongo-c-driver-1.24.3.tar.gz
-tar -xzf mongo-c-driver-1.24.3.tar.gz
-cd mongo-c-driver-1.24.3
+wget https://github.com/mongodb/mongo-c-driver/releases/download/1.24.4/mongo-c-driver-1.24.4.tar.gz
+tar -xzf mongo-c-driver-1.24.4.tar.gz
+cd mongo-c-driver-1.24.4
 mkdir cmake-build
 cd cmake-build
 cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF ..
@@ -126,7 +126,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.24.3");
+    BSON_APPEND_UTF8 (doc, "version", "1.24.4");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -176,7 +176,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "64abb51503249283f00d14a1" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.24.3" }
+{ "_id" : { "$oid" : "64abb51503249283f00d14a1" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.24.4" }
 { "_id" : { "$oid" : "64abb51503249283f00d14a2" }, "line" : "0" }
 { "_id" : { "$oid" : "64abb51503249283f00d14a3" }, "line" : "1" }
 { "_id" : { "$oid" : "64abb51503249283f00d14a4" }, "line" : "2" }
