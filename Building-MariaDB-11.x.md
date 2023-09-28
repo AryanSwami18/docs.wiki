@@ -11,10 +11,11 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 *    Ubuntu 22.04 has `10.6.12`
 *    Ubuntu 23.04 has `10.11.02`
 
-The instructions provided below specify the steps to build MariaDB v11.0.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v11.1.2 on Linux on IBM Z for the following distributions:
 *    RHEL (7.8, 7.9)
+*    Ubuntu 23.04
 
-_**Note**: For RHEL (8.x, 9.x), SLES (12, 15), Ubuntu (20.04, 22.04, 23.04), please refer to this [link](https://mariadb.org/download/) to download and install MariaDB from the community MariaDB repository._
+_**Note**: For RHEL (8.x, 9.x), SLES (12, 15), Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/) to download and install MariaDB from the community MariaDB repository._
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +29,7 @@ _**General Notes:**_
    Use the following commands to build MariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have `wget` installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/11.0.2/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/11.1.2/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -40,6 +41,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
+  
 *   RHEL (7.8, 7.9)
     ```bash
     sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
@@ -50,8 +52,14 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     source /opt/rh/devtoolset-7/enable
     source /opt/rh/rh-git227/enable
     ```
+    
+*   Ubuntu 23.04
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y make wget curl tar cmake openssl bison git gcc g++ libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev zlib1g-dev
+    ```
    
-    * Build CMake v3.7.3
+* Build CMake v3.7.3 (For RHEL 7.x only)
     ```bash
     cd $SOURCE_ROOT
     wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
@@ -71,7 +79,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-11.0.2
+   git checkout mariadb-11.1.2
    git submodule update --init --recursive
    ```
 
@@ -120,16 +128,17 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    ```
    The output should look similar to this:
    ```bash
-mysqladmin from 11.0.2-MariaDB, client 9.1 for Linux (s390x)
+mysqladmin from 11.1.2-MariaDB, client 9.1 for Linux (s390x)
 Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
-Server version		11.0.2-MariaDB
-Protocol version	10
-Connection		Localhost via UNIX socket
-UNIX socket		/var/lib/mysql/mysql.sock
-Uptime:			43 min 47 sec
+Server version          11.1.2-MariaDB
+Protocol version        10
+Connection              Localhost via UNIX socket
+UNIX socket             /tmp/mysql.sock
+Uptime:                 14 sec
 
-Threads: 3  Questions: 23  Slow queries: 0  Opens: 27  Open tables: 17  Queries per second avg: 0.008
+Threads: 1  Questions: 2  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.142
+
   ```
 
 ### Step 4: Execute MariaDB test cases(Optional)
