@@ -1,22 +1,22 @@
-# Building ANTLR v4.13.0
+# Building ANTLR v4.13.1
 
 Below are the versions of [ANTLR (ANother Tool for Language Recognition)](https://www.antlr.org) that are available in their respective distributions at the time of creation of these build instructions:
 
 * Ubuntu 20.04 has `4.7.2-2`
-* Ubuntu (22.04, 22.10, 23.04) have `4.7.2-5`
+* Ubuntu (22.04, 23.04) have `4.7.2-5`
 
-The instructions provided below specify the steps to build ANTLR v4.13.0 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
-* SLES (12 SP5, 15 SP4)
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+The instructions provided below specify the steps to build ANTLR v4.13.1 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* SLES (12 SP5, 15 SP4, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.04)
 
-If only the Java runtime is required, then the pre-built jars for ANTLR v4.13.0 can be downloaded from [here](https://www.antlr.org/download.html).
+If only the Java runtime is required, then the pre-built jars for ANTLR v4.13.1 can be downloaded from [here](https://www.antlr.org/download.html).
 
 If you want to build AntLR4 using manual steps, go to STEP 1
 
 Use the following commands to build AntLR4 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/AntLR4). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/AntLR4/4.13.0/build_antlr4.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/AntLR4/4.13.1/build_antlr4.sh
 
 # Build antlr4, skipping test cases
 bash build_antlr4.sh [Provide -j (Semuru11|Semuru17|Temurin11|Temurin17|OpenJDK11|OpenJDK17) option for building with specific java]
@@ -41,17 +41,17 @@ _**General Notes:**_
     sudo yum install -y wget tar which curl diff
     ```
 
-*   RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+*   RHEL (8.6, 8.8, 9.0, 9.2)
     ```bash
     sudo yum install -y wget tar which curl diffutils 
     ```
 
-*   SLES (12 SP5, 15 SP4)
+*   SLES (12 SP5, 15 SP4, 15 SP5)
     ```bash
     sudo zypper install -y wget gzip tar curl xz diffutils
     ```
 
-*   Ubuntu (20.04, 22.04, 22.10, 23.04)
+*   Ubuntu (20.04, 22.04, 23.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y wget tar curl diffutils
@@ -73,7 +73,7 @@ _**General Notes:**_
 
 *  With OpenJDK:
 
-    *   RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+    *   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
         ```bash
         # For JAVA 11
         sudo yum install -y java-11-openjdk-devel
@@ -82,7 +82,7 @@ _**General Notes:**_
         sudo yum install -y java-17-openjdk-devel 
         ```
         
-    *   SLES (12 SP5, 15 SP4)
+    *   SLES (12 SP5, 15 SP4, 15 SP5)
         ```bash
         # For JAVA 11
         sudo zypper install -y java-11-openjdk java-11-openjdk-devel
@@ -91,7 +91,7 @@ _**General Notes:**_
         sudo zypper install -y java-17-openjdk-17.0.4.0-150400.3.3.1 java-17-openjdk-devel-17.0.4.0-150400.3.3.1
         ```
         
-    *   Ubuntu (20.04, 22.04, 22.10, 23.04)
+    *   Ubuntu (20.04, 22.04, 23.04)
         ```bash
         # For JAVA 11
         sudo apt-get update
@@ -118,13 +118,13 @@ export PATH=$JAVA_HOME/bin:$PATH
 #### 3.1) Download and install ANTLR pre-built binaries
 ```bash
 cd $SOURCE_ROOT
-curl -s -S -L -O https://www.antlr.org/download/antlr-4.13.0-complete.jar
-JAR=$SOURCE_ROOT/antlr-4.13.0-complete.jar
+curl -s -S -L -O https://www.antlr.org/download/antlr-4.13.1-complete.jar
+JAR=$SOURCE_ROOT/antlr-4.13.1-complete.jar
 export CLASSPATH=".:$JAR:$CLASSPATH"
 ```
 
 #### 3.2) Test the ANTLR tool and Java runtime
-Test the tool and runtime using the example provided [here](https://github.com/antlr/antlr4/blob/4.13.0/doc/getting-started.md).
+Test the tool and runtime using the example provided [here](https://github.com/antlr/antlr4/blob/4.13.1/doc/getting-started.md).
 
 ```bash
 alias antlr4='java -Xmx500M -cp $CLASSPATH org.antlr.v4.Tool'
@@ -159,13 +159,13 @@ source /opt/rh/llvm-toolset-11.0/enable
 source /opt/rh/devtoolset-11/enable
 ```
 
-* RHEL (8.6, 8.7, 8.8)
+* RHEL (8.6, 8.8)
 ```bash
 sudo yum install -y unzip xz libuuid-devel curl wget git make diffutils gcc gcc-c++ python2 python38 cmake libarchive \
   clang
 ```
 
-* RHEL (9.0, 9.1, 9.2)
+* RHEL (9.0, 9.2)
 ```bash
 sudo yum install -y unzip xz libuuid-devel curl wget git make diffutils gcc gcc-c++ python3 cmake libarchive clang
 ```
@@ -177,7 +177,7 @@ sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python python
   libssl-dev libcurl4-openssl-dev zlib1g-dev
 ```
 
-* Ubuntu (22.04, 22.10)
+* Ubuntu 22.04
 ```bash
 sudo apt-get update
 sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python2 bzip2 tk-dev libghc-bzlib-dev gcc g++ cmake \
@@ -204,7 +204,7 @@ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 50
 sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-11 50
 ```
 
-* SLES 15 SP4
+* SLES (15 SP4, 15 SP5)
 ```bash
 sudo zypper install -y unzip xz xz-devel libuuid-devel curl wget git make diffutils gcc11 gcc11-c++ python cmake \
   clang7 gawk gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make \
@@ -308,8 +308,8 @@ export MAVEN_TAR=apache-maven-3.8.6-bin.tar.gz
 curl -s -S -L -O https://archive.apache.org/dist/maven/maven-3/3.8.6/binaries/${MAVEN_TAR}
 tar xzf ${MAVEN_TAR}
 
-export ZIP=antlr4-4.13.0.zip
-curl -s -S -L -o ${ZIP} https://github.com/antlr/antlr4/archive/4.13.0.zip
+export ZIP=antlr4-4.13.1.zip
+curl -s -S -L -o ${ZIP} https://github.com/antlr/antlr4/archive/4.13.1.zip
 unzip -q ${ZIP}
 ```
 
@@ -326,23 +326,23 @@ export PATH=$SOURCE_ROOT/node-v16.17.1-linux-s390x/bin:$SOURCE_ROOT/apache-maven
 ```bash
 export MAVEN_OPTS="-Xmx1G"
 
-cd $SOURCE_ROOT/antlr4-4.13.0
+cd $SOURCE_ROOT/antlr4-4.13.1
 mvn install -DskipTests=true
 cd runtime/Cpp
 mkdir build && mkdir run
 cd build
 cmake -DWITH_LIBCXX=Off -DCMAKE_BUILD_TYPE=release ..
 make -j 8
-DESTDIR=$SOURCE_ROOT/antlr4-4.13.0/runtime/Cpp/run make install
+DESTDIR=$SOURCE_ROOT/antlr4-4.13.1/runtime/Cpp/run make install
 ```  
 _**Note:** If multiple gcc versions are installed, DCMAKE_CXX_COMPILER and DCMAKE_C_COMPILER flags can be used in cmake command to give correct version path._   
-_**Note:** ANTLR 4.13.0 runtimes supported for Linux on IBM Z are Java, Python, Go, NodeJS and C++._
+_**Note:** ANTLR 4.13.1 runtimes supported for Linux on IBM Z are Java, Python, Go, NodeJS and C++._
   
 ## Step 5: Test (Optional)  
 ```bash
-cd $SOURCE_ROOT/antlr4-4.13.0/runtime-testsuite
+cd $SOURCE_ROOT/antlr4-4.13.1/runtime-testsuite
 mvn -Dtest=java.** test
-mvn -Dtest=python2.** test     # except for RHEL 9.x, SLES 15 SP4, and Ubuntu 23.04 as Python 2 has been removed from these distros
+mvn -Dtest=python2.** test     # except for RHEL 9.x, SLES 15.x, and Ubuntu 23.04 as Python 2 has been removed from these distros
 mvn -Dtest=python3.** test
 sudo env "PATH=$PATH" "GOROOT=$GOROOT" mvn -Dtest=go.** test
 mvn -Dtest=javascript.** test
