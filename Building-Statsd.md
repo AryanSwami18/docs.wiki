@@ -1,10 +1,10 @@
 # Building Statsd
 
-The instructions provided below specify the steps to build [Statsd](https://www.npmjs.com/package/statsd) version 0.10.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Statsd](https://www.npmjs.com/package/statsd) version 0.10.2 on Linux on IBM Z for the following distributions:
 
-*   RHEL (8.6, 8.7, 9.0, 9.1)
-*   SLES (15 SP4)
-*   Ubuntu (20.04, 22.04, 22.10, 23.04)
+*   RHEL (8.6, 8.8, 9.0, 9.2)
+*   SLES (15 SP4, 15 SP5)
+*   Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -18,7 +18,7 @@ If you want to build Statsd using manual steps, go to STEP 2.
 Use the following commands to build Statsd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Statsd). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.10.1/build_statsd.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Statsd/0.10.2/build_statsd.sh
 
 # Build Statsd
 bash build_statsd.sh    [Provide -t option for executing build with tests]
@@ -32,17 +32,17 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
     
-* RHEL (8.6, 8.7, 9.0, 9.1)
+* RHEL (8.6, 8.8, 9.0, 9.2)
   ```bash
    sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python3 nmap procps
   ```
 
-* SLES 15 SP4
+* SLES (15 SP4, 15 SP5)
   ```bash
     sudo zypper install -y git wget tar unzip hostname make gcc-c++ xz gzip python3 nmap procps
   ```
 
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+* Ubuntu (20.04, 22.04, 23.04)
   ```bash
    sudo apt-get update
    sudo apt-get install -y git wget tar unzip hostname python3 g++ make xz-utils
@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 * Install Nodejs  
   ```bash
   cd $SOURCE_ROOT
-  NODE_VERSION=v18.16.0
+  NODE_VERSION=v18.17.1
   wget https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-linux-s390x.tar.xz
   chmod ugo+r node-${NODE_VERSION}-linux-s390x.tar.xz
   sudo tar -C /usr/local -xf node-${NODE_VERSION}-linux-s390x.tar.xz
@@ -66,7 +66,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone https://github.com/etsy/statsd.git
   cd statsd
-  git checkout v0.10.1
+  git checkout v0.10.2
   ```
 
 * Install required npm dependencies
@@ -91,6 +91,7 @@ _**Note:**_ User can run `npm audit fix` command to automatically install compat
   
 #### Step 6: Usage
   ```bash
+     Make sure that you have netcat installed before executing the below command
      The basic line protocol expects metrics to be sent in the format:
      <metricname>:<value>|<type>
      e.g. echo "foo:1|c" | nc -u -w2 127.0.0.1 8125
