@@ -5,7 +5,7 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 *	Ubuntu 20.04 has `1.16.1`
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 23.04 has `1.23.1`
-*	RHEL (8.6, 8.8, 9.0, 9.2) have `1.24.2` 
+*	RHEL (8.6, 8.8, 9.0, 9.2) have `1.24.3` 
 
 _**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.24.4 on Linux on IBM Z for following distributions:_
 *	RHEL (7.8, 7.9)
