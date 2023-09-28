@@ -7,7 +7,7 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 23.04 has `6.1.7.3`
   * SLES (15 SP4, 15 SP5) have `5.2.3`
 
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.8 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
 * Ubuntu (20.04, 22.04, 23.04)
@@ -81,14 +81,14 @@ _**General Notes:**_
 #### 1.5) Install Ruby on Rails via gem
 
     gem install rake                         		# For Ubuntu
-    gem install rails -v 7.0.7               		# For All except SLES 15.x
-    gem install rails -v 7.0.7 -- --use-system-libraries	#For SLES 15.x
+    gem install rails -v 7.0.8               		# For All except SLES 15.x
+    gem install rails -v 7.0.8 -- --use-system-libraries	#For SLES 15.x
 
 #### 1.6) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 7.0.7
+       Rails 7.0.8
 
 ## Step 2: Verification
 
@@ -116,7 +116,7 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '7.0.7'" >> Gemfile
+	echo "gem 'rails', '7.0.8'" >> Gemfile
     gem install racc -v '1.6.2'  #For Ubuntu 23.04 only
 	bundle install
 	bundle exec rails new . --force --skip-bundle
