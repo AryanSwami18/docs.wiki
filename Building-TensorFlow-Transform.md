@@ -36,14 +36,14 @@ export SOURCE_ROOT=/<source_root>/
 
   ```shell
   sudo apt-get update
-  sudo apt-get install -y build-essential cargo curl
+  sudo apt-get install -y build-essential cargo curl git
   ```
 
 - Ubuntu 22.04
 
   ```shell
   sudo apt-get update
-  sudo apt-get install -y build-essential cargo curl cmake
+  sudo apt-get install -y build-essential cargo curl git cmake
   ```
 
 #### 1.3) Build and Install TensorFlow 2.11.0
@@ -108,8 +108,8 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT/arrow/python
-  sed -i "s/cython >= 0.29/cython >= 0.29, < 3/g" pyproject.toml
-  sed -i "s/cython>=0.29/cython>=0.29,<3/g" requirements-build.txt
+  curl -o pyarrow.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.12.0/patch/pyarrow.diff
+  git apply pyarrow.diff
   sudo pip3 install -r requirements-build.txt
   sudo python3 setup.py bdist_wheel
   sudo pip3 install dist/*.whl
