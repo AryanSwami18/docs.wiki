@@ -50,13 +50,13 @@ export SOURCE_ROOT=/<source_root>/
 - RHEL (8.6, 8.8)
 
   ```bash
-  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python39 python39-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
+  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
   ```
 
 - RHEL (9.0, 9.2)
 
   ```bash
-  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python39 python3.9-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
+  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
   ```
 
 - SLES 12 SP5
@@ -85,22 +85,22 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
 
 ### 2.1) Install and configure Python
 
-- Install `Python 3.9.13`
+- Install `Python 3.11.4`
 
-  Python >= 3.7 is required for running tests. Install `Python 3.9.13` (used by community to build Beats 8.8.2) using the following script:
+  Python >= 3.7 is required for running tests. Install `Python 3.11.4` using the following script:
 
   ```
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.2/build_python3.sh
-  bash build_python3.sh -v 3.9.13
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.4/build_python3.sh
+  bash build_python3.sh
   ```
 
   Set the newly installed Python as default.
 
   ```bash
   sudo ln -fs /usr/bin/python3 /usr/bin/python # for RHEL 7.x
-  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.9 10 # except for RHEL 7.x and RHEL 8.x 
-  sudo update-alternatives --install /usr/local/bin/python3 python3 /usr/bin/python3.9 10 # for RHEL 9.x
-  sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.9 10 # except for RHEL 9.x
+  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.11 10 # except for RHEL 7.x and RHEL 8.x 
+  sudo update-alternatives --install /usr/local/bin/python3 python3 /usr/bin/python3.11 10 # for RHEL 9.x
+  sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.11 10 # except for RHEL 9.x
   sudo update-alternatives --display python3
   python3 -V
   ```
@@ -109,8 +109,15 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
 
   ```bash
   wget --no-check-certificate https://bootstrap.pypa.io/get-pip.py
-  sudo python3 get-pip.py
+  python3 get-pip.py
   rm get-pip.py
+  ```
+  
+- Install below dependencies
+
+  ```bash
+  pip3 install wheel -v
+  pip3 install "cython<3.0.0" pyyaml==5.4.1 --no-build-isolation -v
   ```
 
 - Install `rustc`
@@ -245,7 +252,7 @@ _**Notes:**_
 #### 3.2.2) Revert to system python and check if yum is working (RHEL (7.8, 7.9))
 
 ```bash
-sudo /usr/sbin/update-alternatives --remove python /usr/local/bin/python3.9
+sudo /usr/sbin/update-alternatives --remove python /usr/local/bin/python3.11
 sudo /usr/sbin/update-alternatives --display python
 sudo ln -fs /usr/bin/python2 /usr/bin/python
 yum info python
