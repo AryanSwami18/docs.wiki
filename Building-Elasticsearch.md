@@ -2,10 +2,10 @@
 
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.8.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.10.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
-* SLES (12 SP5, 15 SP4)
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* SLES (12 SP5, 15 SP4, 15 SP5)
 * Ubuntu (20.04, 22.04)
 
 ### Prerequisites:
@@ -35,7 +35,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.8.1/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.10.2/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh  [Provide -t option for executing build with tests]
@@ -57,7 +57,7 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
   source /opt/rh/rh-git227/enable
   ```
   
-* RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+* RHEL (8.6, 8.8, 9.0, 9.2)
 
   ```bash
   sudo yum install -y curl git gzip tar wget patch make gcc gcc-c++
@@ -69,7 +69,7 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
   sudo zypper install -y curl git gzip tar wget patch make gcc gcc-c++ libnghttp2-devel 
   ```
 
-* SLES 15 SP4
+* SLES (15 SP4, 15 SP5)
 
   ```bash
   sudo zypper install -y curl git gzip tar wget patch make gcc gcc-c++
@@ -89,11 +89,11 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
 
 * With OpenJDK 17
-  * RHEL (8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+  * RHEL (8.6, 8.8, 9.0, 9.2)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 SP4
+  * SLES (15 SP4, 15 SP5)
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
@@ -147,16 +147,30 @@ export sha256=$(sha256sum jansi-2.4.0.jar | awk '{print $1}')
 cd $SOURCE_ROOT
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v8.8.1
+git checkout v8.10.2
 ```
 
 * Apply gradle patches to create s390x distribution
 
 ```bash
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.8.1/patch/elasticsearch.patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.10.2/patch/elasticsearch.patch"
 curl -o elasticsearch.patch $PATCH_URL
 git apply elasticsearch.patch
-sed -i '3146,3146 s|6cd91991323dd7b2fb28ca93d7ac12af5a86a2f53279e2b35827b30313fd0b9f|'"${sha256}"'|g' $SOURCE_ROOT/elasticsearch/gradle/verification-metadata.xml
+sed -i 's|6cd91991323dd7b2fb28ca93d7ac12af5a86a2f53279e2b35827b30313fd0b9f|'"${sha256}"'|g' $SOURCE_ROOT/elasticsearch/gradle/verification-metadata.xml
+
+```
+#### Since the latest Elasticsearch version has added docker-export files in their repo, we also need to do the same for s390x. So create the following directories - 
+```bash
+mkdir -p $SOURCE_ROOT/elasticsearch/distribution/docker/ubi-docker-s390x-export/
+mkdir -p $SOURCE_ROOT/elasticsearch/distribution/docker/cloud-docker-s390x-export/
+mkdir -p $SOURCE_ROOT/elasticsearch/distribution/docker/cloud-ess-docker-s390x-export/
+mkdir -p $SOURCE_ROOT/elasticsearch/distribution/docker/docker-s390x-export/
+mkdir -p $SOURCE_ROOT/elasticsearch/distribution/docker/ironbank-docker-s390x-export/
+```
+#### Inside each directory create a `build.gradle` file with the following content - 
+```
+// This file is intentionally blank. All configuration of the
+// export is done in the parent project.
 ```
 
 ### 7) Build
@@ -198,7 +212,7 @@ _**Notes:**_
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.8.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.10.2-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
 sudo /usr/sbin/groupadd elastic
@@ -214,7 +228,7 @@ sudo echo 'xpack.ml.enabled: false' >> /usr/share/elasticsearch/config/elasticse
 
 ```bash
 > elasticsearch --version
-Version: 8.8.1-SNAPSHOT, Build: tar/f8edfccba429b6477927a7c1ce1bc6729521305e/2023-06-15T09:21:06.246184522Z, JVM: 17.0.7
+Version: 8.10.2-SNAPSHOT, Build: tar/6d20dd8ce62365be9b1aca96427de4622e970e9e/2023-09-28T06:07:34.841798071Z, JVM: 17.0.7
 ```
 
 ### 11) Start Elasticsearch Server
@@ -226,17 +240,17 @@ elasticsearch &
 Use `curl --cacert /usr/share/elasticsearch/config/certs/http_ca.crt -u elastic https://localhost:9200` when running Elasticsearch. The output should be similar to this:
 ```
 {
-  "name" : "a83130301cf3",
-  "cluster_name" : "docker-cluster",
-  "cluster_uuid" : "yaM3GiieTEOGTipkzF0H8w",
+  "name" : "fba53ffc2097",
+  "cluster_name" : "elasticsearch",
+  "cluster_uuid" : "eJakeLDiSA-JH5UJKDfR-Q",
   "version" : {
-    "number" : "8.8.1-SNAPSHOT",
+    "number" : "8.10.2-SNAPSHOT",
     "build_flavor" : "default",
-    "build_type" : "docker",
-    "build_hash" : "f8edfccba429b6477927a7c1ce1bc6729521305e",
-    "build_date" : "2023-06-13T14:25:23.182964368Z",
+    "build_type" : "tar",
+    "build_hash" : "6d20dd8ce62365be9b1aca96427de4622e970e9e",
+    "build_date" : "2023-09-28T06:07:34.841798071Z",
     "build_snapshot" : true,
-    "lucene_version" : "9.6.0",
+    "lucene_version" : "9.7.0",
     "minimum_wire_compatibility_version" : "7.17.0",
     "minimum_index_compatibility_version" : "7.0.0"
   },
