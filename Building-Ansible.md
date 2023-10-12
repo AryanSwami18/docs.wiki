@@ -21,7 +21,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v8.2.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v8.4.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
