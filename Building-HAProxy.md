@@ -7,7 +7,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   SLES 12 SP5 has `1.6.15`
 *   SLES 15 (SP4, SP5) have `2.4.22`
 *   Ubuntu 20.04 has `2.0.31`
-*   Ubuntu 22.04 has `2.4.18`
+*   Ubuntu 22.04 has `2.4.22`
 *   Ubuntu 23.04 has `2.6.9`
 
 The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.8.2 on Linux on IBM Z for following distributions:
