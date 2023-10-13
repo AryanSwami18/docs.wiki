@@ -16,7 +16,7 @@ If you want to build AntLR4 using manual steps, go to STEP 1
 
 Use the following commands to build AntLR4 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/AntLR4). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/AntLR4/4.13.1/build_antlr4.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/AntLR/4.13.1/build_antlr4.sh
 
 # Build antlr4, skipping test cases
 bash build_antlr4.sh [Provide -j (Semuru11|Semuru17|Temurin11|Temurin17|OpenJDK11|OpenJDK17) option for building with specific java]
