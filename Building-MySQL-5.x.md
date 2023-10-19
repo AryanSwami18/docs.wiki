@@ -1,6 +1,6 @@
 ## Building MySQL 5.x
 
-The instructions provided below specify the steps to build [MySQL](https://www.mysql.com/) version 5.7.42 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [MySQL](https://www.mysql.com/) version 5.7.43 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9)
 *	SLES 12 SP5
 
@@ -48,7 +48,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server
 cd mysql-server
-git checkout mysql-5.7.42
+git checkout mysql-5.7.43
 mkdir build
 cd build
 ```
