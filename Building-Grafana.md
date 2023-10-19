@@ -6,7 +6,7 @@ Below versions of Grafana are available in respective distributions at the time 
 * RHEL (9.0, 9.2) have `9.0.9`
 * SLES (15 SP4, 15 SP5) have `9.5.5`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 10.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 10.1.4 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.0.3/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.1.4/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -38,7 +38,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.0.3/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.1.4/patch"
 ```
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
@@ -93,11 +93,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/${GCC_VERSION}/include
   ```
 
-* Install GO v1.21.0
+* Install GO v1.21.1
 
   ```bash
   wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
-  bash build_go.sh -y -v 1.21.0
+  bash build_go.sh -y -v 1.21.1
   go version
   ```
 
@@ -107,7 +107,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   cd $SOURCE_ROOT
   source "/etc/os-release"
   DISTRO="$ID-$VERSION_ID"
-  NODE_JS_VERSION=18.17.0
+  NODE_JS_VERSION=18.18.0
   if [[ "$DISTRO" == rhel-7* ]] || [[ "$DISTRO" == sles-12.5 ]]; then
 		NODE_JS_VERSION=17.9.1
   fi
@@ -137,7 +137,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   cd $GOPATH
   git clone https://github.com/grafana/grafana.git
   cd grafana
-  git checkout v10.0.3
+  git checkout v10.1.4
   wget -O yarnrc.patch $PATCH_URL/yarnrc.patch
   git apply yarnrc.patch
   ```
