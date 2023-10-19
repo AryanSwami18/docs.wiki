@@ -4,13 +4,13 @@ Below versions of Ruby on Rails are available in respective distributions at the
 
   * Ubuntu 20.04 has `5.2.3`
   * Ubuntu 22.04 has `6.1.4.1`
-  * Ubuntu 23.04 has `6.1.7.3`
+  * Ubuntu (23.04, 23.10) has `6.1.7.3`
   * SLES (15 SP4, 15 SP5) have `5.2.3`
 
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.0.8 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.1.0 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 23.04, 23.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -45,28 +45,35 @@ _**General Notes:**_
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl ruby ruby-devel libyaml-devel
        ```
 
-   * SLES 12 SP5
+   * SLES (12 SP5)
        ```
        sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget shared-mime-info tar  gcc-c++ libxslt-devel npm14 timezone curl
        ```
 
-   * SLES 15 SP4
+   * SLES (15 SP4)
        ```
        sudo zypper install -y wget gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm16 curl
        ```
 
-   * SLES 15 SP5
+   * SLES (15 SP5)
        ```
        sudo zypper install -y wget gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm18 curl
        ```
     
-   * Ubuntu (20.04, 22.04, 23.04)
+   * Ubuntu (20.04)
+       ```
+       sudo apt-get update
+       sudo apt-get install -y wget curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git libyaml-dev
+
+       ```
+    
+   * Ubuntu (22.04, 23.04, 23.10)
        ```
        sudo apt-get update
        sudo apt-get install -y wget ruby ruby-dev curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git libyaml-dev
        ```
-       
-#### 1.2) Build Ruby (For RHEL (7.8, 7.9, 8.6, 8.8) , SLES (12 SP5, 15 SP4, 15 SP5) )
+
+#### 1.2) Build Ruby (For RHEL (7.8, 7.9, 8.6, 8.8) , SLES (12 SP5, 15 SP4, 15 SP5) , UBUNTU (20.04) )
  * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) 
 
 #### 1.3) Correct the gem environment for a standard user
@@ -81,14 +88,15 @@ _**General Notes:**_
 #### 1.5) Install Ruby on Rails via gem
 
     gem install rake                         		# For Ubuntu
-    gem install rails -v 7.0.8               		# For All except SLES 15.x
-    gem install rails -v 7.0.8 -- --use-system-libraries	#For SLES 15.x
+
+    gem install rails -v 7.1.0               		# For All except SLES 15.x
+    gem install rails -v 7.1.0 -- --use-system-libraries	#For SLES 15.x
 
 #### 1.6) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 7.0.8
+       Rails 7.1.0
 
 ## Step 2: Verification
 
@@ -106,7 +114,7 @@ _**General Notes:**_
 
     ```bash
 	gem install bundler 
-	npm install -g yarn
+	sudo npm install -g yarn
     ```
 
 
@@ -116,8 +124,8 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '7.0.8'" >> Gemfile
-    gem install racc -v '1.6.2'  #For Ubuntu 23.04 only
+	echo "gem 'rails', '7.1.0'" >> Gemfile
+    gem install racc -v '1.6.2'  #For Ubuntu 23.x only
 	bundle install
 	bundle exec rails new . --force --skip-bundle
 	bundle install
