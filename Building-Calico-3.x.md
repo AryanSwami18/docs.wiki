@@ -1,10 +1,10 @@
 # Building Calico
 
-The instructions specify the steps to build [Calico](https://www.tigera.io/project-calico/) version v3.25.1 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [Calico](https://www.tigera.io/project-calico/) version v3.26.1 on Linux on IBM Z for following distributions:
 
-- RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-- SLES (12 SP5, 15 SP4)
-- Ubuntu (20.04, 22.04, 22.10, 23.04)
+- RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+- SLES (12 SP5, 15 SP4, 15 SP5)
+- Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_
 
@@ -36,7 +36,7 @@ If you want to build Calico using manual steps, go to STEP 3.
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.25.1/build_calico.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.26.1/build_calico.sh
 
 # Build Calico
 bash build_calico.sh   [Provide -t option for executing build with tests]
@@ -65,7 +65,7 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
   export CC=gcc
   ```
 
-- RHEL (8.6, 8.7, 9.0, 9.1)
+- RHEL (8.6, 8.8, 9.0, 9.2)
 
   ```bash
   sudo yum remove -y podman buildah
@@ -90,19 +90,16 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
   export CC=gcc
   ```
 
-- SLES (15 SP4)
+- SLES (15 SP4, 15 SP5)
 
   ```bash
-  opensuse_repo="https://download.opensuse.org/repositories/security:SELinux/15.4/security:SELinux.repo"
-  sudo zypper addrepo $opensuse_repo
-  sudo zypper addrepo https://download.docker.com/linux/sles/docker-ce.repo
-  sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker
   sudo wget -O /usr/local/bin/yq.v2 https://github.com/mikefarah/yq/releases/download/2.4.1/yq_linux_s390x
   sudo chmod 755 /usr/local/bin/yq.v2
   export CC=gcc
   ```
 
-- Ubuntu (20.04, 22.04, 22.10, 23.04)
+- Ubuntu (20.04, 22.04, 23.04)
 
   ```bash
   sudo apt-get update
@@ -126,10 +123,10 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.25.1/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.26.1/patch
 ```
 
-### 4.2) Install Go 1.18
+### 4.2) Install Go 1.20.5
 
 Instructions for installing Go can be found [here](https://go.dev/dl/)
 
@@ -138,13 +135,13 @@ mkdir $SOURCE_ROOT/go
 export GOPATH=$SOURCE_ROOT/go
 ```
 
-### 4.3) Download ETCD v3.5.7 binary
+### 4.3) Download ETCD v3.5.1 binary
 
 ```bash
 cd $SOURCE_ROOT
-wget --no-check-certificate https://github.com/etcd-io/etcd/releases/download/v3.5.7/etcd-v3.5.7-linux-s390x.tar.gz
-tar xvf etcd-v3.5.7-linux-s390x.tar.gz
-sudo cp -f etcd-v3.5.7-linux-s390x/etcd /usr/local/bin
+wget --no-check-certificate https://github.com/etcd-io/etcd/releases/download/v3.5.1/etcd-v3.5.1-linux-s390x.tar.gz
+tar xvf etcd-v3.5.1-linux-s390x.tar.gz
+sudo cp -f etcd-v3.5.1-linux-s390x/etcd /usr/local/bin
 ```
 
 ## Step 5: Build required components and images
@@ -192,16 +189,16 @@ Clone the `projectcalico/go-build` github repository.
 
 ```bash
 rm -rf $GOPATH/src/github.com/projectcalico/go-build
-git clone -b v0.82 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
+git clone -b v0.85 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
 cd $GOPATH/src/github.com/projectcalico/go-build
 curl -s $PATCH_URL/go-build.patch | patch -p1
 ```
 
-Then build`calico/go-build:v0.82` image:
+Then build`calico/go-build:v0.85` image:
 
 ```bash
-ARCH=s390x VERSION=v0.82 ARCHIMAGE='$(DEFAULTIMAGE)' make image
-docker tag calico/go-build:v0.82 calico/go-build:v0.82-s390x
+ARCH=s390x VERSION=v0.85 ARCHIMAGE='$(DEFAULTIMAGE)' make image
+docker tag calico/go-build:v0.85 calico/go-build:v0.85-s390x
 ```
 
 ### 5.4) Build BIRD
@@ -209,12 +206,12 @@ docker tag calico/go-build:v0.82 calico/go-build:v0.82-s390x
 ```
 mkdir $GOPATH/tmp
 cd $GOPATH/tmp
-wget -O bird.tar.gz https://github.com/projectcalico/bird/tarball/v0.3.3-190-g69b6358
+wget -O bird.tar.gz https://github.com/projectcalico/bird/tarball/v0.3.3-202-g7a77fb7
 tar xvfz bird.tar.gz
-cd projectcalico-bird-69b6358/
+cd projectcalico-bird-7a77fb7/
 ./build.sh
 make image -f Makefile.calico
-docker tag calico/bird:latest-s390x calico/bird:v0.3.3-190-g69b63580-s390x
+docker tag calico/bird:latest-s390x calico/bird:v0.3.3-202-g7a77fb73-s390x
 cd $GOPATH
 sudo rm -rf $GOPATH/tmp
 ```
@@ -222,7 +219,7 @@ sudo rm -rf $GOPATH/tmp
 ### 5.5) Download Calico source code and apply patches
 
 ```bash
-git clone -b v3.25.1 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
+git clone -b v3.26.1 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
 cd $GOPATH/src/github.com/projectcalico/calico
 curl -s $PATCH_URL/calico.patch | patch -p1
 ```
@@ -234,7 +231,7 @@ cd $GOPATH/src/github.com/projectcalico/calico
 ARCH=s390x make image
 ARCH=s390x make -C felix image
 ARCH=s390x make -C api build
-ARCH=s390x make -C calico bin/helm
+ARCH=s390x make bin/helm
 ```
 
 ### 5.7) Apply docker tags
@@ -242,46 +239,68 @@ ARCH=s390x make -C calico bin/helm
 Apply docker tags to label images with the version.
 
 ```bash
-docker tag calico/node:latest-s390x calico/node:v3.25.1
-docker tag calico/felix:latest-s390x calico/felix:v3.25.1
+docker tag calico/node:latest-s390x calico/node:v3.26.1
+docker tag calico/felix:latest-s390x calico/felix:v3.26.1
 docker tag calico/typha:latest-s390x calico/typha:master-s390x
-docker tag calico/typha:latest-s390x calico/typha:v3.25.1
-docker tag calico/ctl:latest-s390x calico/ctl:v3.25.1
-docker tag calico/cni:latest-s390x calico/cni:v3.25.1
-docker tag calico/apiserver:latest-s390x docker.io/calico/apiserver:v3.25.1
+docker tag calico/typha:latest-s390x calico/typha:v3.26.1
+docker tag calico/ctl:latest-s390x calico/ctl:v3.26.1
+docker tag calico/cni:latest-s390x calico/cni:v3.26.1
+docker tag calico/apiserver:latest-s390x docker.io/calico/apiserver:v3.26.1
 docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon:latest-s390x
-docker tag calico/pod2daemon:latest-s390x calico/pod2daemon:v3.25.1
-docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon-flexvol:v3.25.1
-docker tag calico/kube-controllers:latest-s390x calico/kube-controllers:v3.25.1
-docker tag calico/dikastes:latest-s390x calico/dikastes:v3.25.1
-docker tag calico/flannel-migration-controller:latest-s390x calico/flannel-migration-controller:v3.25.1
+docker tag calico/pod2daemon:latest-s390x calico/pod2daemon:v3.26.1
+docker tag calico/pod2daemon-flexvol:latest-s390x calico/pod2daemon-flexvol:v3.26.1
+docker tag calico/kube-controllers:latest-s390x calico/kube-controllers:v3.26.1
+docker tag calico/dikastes:latest-s390x calico/dikastes:v3.26.1
+docker tag calico/flannel-migration-controller:latest-s390x calico/flannel-migration-controller:v3.26.1
 ```
 
 Verify that following docker images with respective tags are created:
 
 ```txt
-REPOSITORY                                      TAG
-calico/node                                 latest-s390x
-calico/cni                                  latest-s390x
-calico/felix                                latest-s390x
-calico/typha                                latest-s390x
-calico/ctl                                  latest-s390x
-calico/apiserver                            latest-s390x
-calico/pod2daemon-flexvol                   latest-s390x
-calico/pod2daemon                           latest-s390x
-calico/dikastes                             latest-s390x
-calico/flannel-migration-controller         latest-s390x
-calico/node                                 v3.25.1
-calico/cni                                  v3.25.1
-calico/felix                                v3.25.1
-calico/typha                                v3.25.1
-calico/ctl                                  v3.25.1
-calico/apiserver                            v3.25.1
-calico/pod2daemon-flexvol                   v3.25.1
-calico/pod2daemon                           v3.25.1
-calico/dikastes                             v3.25.1
-calico/flannel-migration-controller         v3.25.1
-calico/go-build                             v0.82
+REPOSITORY                                  TAG
+calico/felix                          latest-s390x                 64898797f5e3   4 minutes ago    146MB
+calico/felix                          v3.26.1                      64898797f5e3   4 minutes ago    146MB
+felix                                 latest-s390x                 64898797f5e3   4 minutes ago    146MB
+calico/node                           latest-s390x                 93b21b490973   5 minutes ago    247MB
+calico/node                           v3.26.1                      93b21b490973   5 minutes ago    247MB
+node                                  latest-s390x                 93b21b490973   5 minutes ago    247MB
+calico/typha                          latest-s390x                 351d1a73b450   8 minutes ago    67.4MB
+calico/typha                          master-s390x                 351d1a73b450   8 minutes ago    67.4MB
+calico/typha                          v3.26.1                      351d1a73b450   8 minutes ago    67.4MB
+typha                                 latest-s390x                 351d1a73b450   8 minutes ago    67.4MB
+calico/dikastes                       latest-s390x                 600fd3be7027   9 minutes ago    38.1MB
+calico/dikastes                       v3.26.1                      600fd3be7027   9 minutes ago    38.1MB
+dikastes                              latest-s390x                 600fd3be7027   9 minutes ago    38.1MB
+calico/flannel-migration-controller   latest-s390x                 079f3f00ef7c   10 minutes ago   123MB
+calico/flannel-migration-controller   v3.26.1                      079f3f00ef7c   10 minutes ago   123MB
+flannel-migration-controller          latest-s390x                 079f3f00ef7c   10 minutes ago   123MB
+calico/kube-controllers               latest-s390x                 7508bcfe9d25   10 minutes ago   77.8MB
+calico/kube-controllers               v3.26.1                      7508bcfe9d25   10 minutes ago   77.8MB
+kube-controllers                      latest-s390x                 7508bcfe9d25   10 minutes ago   77.8MB
+calico/apiserver                      latest-s390x                 5ecb5cff75d5   10 minutes ago   151MB
+calico/apiserver                      v3.26.1                      5ecb5cff75d5   10 minutes ago   151MB
+apiserver                             latest-s390x                 5ecb5cff75d5   10 minutes ago   151MB
+calico/cni                            latest-s390x                 cd251942805f   13 minutes ago   217MB
+calico/cni                            v3.26.1                      cd251942805f   13 minutes ago   217MB
+cni                                   latest-s390x                 cd251942805f   13 minutes ago   217MB
+calico/ctl                            latest-s390x                 dc6d0f5c79e8   13 minutes ago   80.8MB
+calico/ctl                            v3.26.1                      dc6d0f5c79e8   13 minutes ago   80.8MB
+ctl                                   latest-s390x                 dc6d0f5c79e8   13 minutes ago   80.8MB
+calico/node-driver-registrar          latest-s390x                 faae308c7633   18 minutes ago   25MB
+node-driver-registrar                 latest-s390x                 faae308c7633   18 minutes ago   25MB
+calico/csi                            latest-s390x                 e58909618770   19 minutes ago   20.1MB
+csi                                   latest-s390x                 e58909618770   19 minutes ago   20.1MB
+calico/pod2daemon-flexvol             latest-s390x                 a1ec2ff771ab   19 minutes ago   11.3MB
+calico/pod2daemon-flexvol             v3.26.1                      a1ec2ff771ab   19 minutes ago   11.3MB
+calico/pod2daemon                     latest-s390x                 a1ec2ff771ab   19 minutes ago   11.3MB
+calico/pod2daemon                     v3.26.1                      a1ec2ff771ab   19 minutes ago   11.3MB
+pod2daemon-flexvol                    latest-s390x                 a1ec2ff771ab   19 minutes ago   11.3MB
+calico/bird                           latest-s390x                 5c5649bbf8ab   46 minutes ago   5.95MB
+calico/bird                           v0.3.3-202-g7a77fb73-s390x   5c5649bbf8ab   46 minutes ago   5.95MB
+birdbuild-s390x                       latest                       631cdf4dec05   48 minutes ago   287MB
+calico/go-build                       v0.85                        ffd4bd0f4526   53 minutes ago   5.22GB
+calico/go-build                       v0.85-s390x                  ffd4bd0f4526   53 minutes ago   5.22GB
+calico/bpftool                        v5.3-s390x                   369a48abfa1a   2 hours ago      1.17MB
 ```
 
 ### 5.8) Test Calico node
@@ -323,7 +342,7 @@ Check the output and confirm that `calico/node` is successfully started.
 ```bash
 cd $GOPATH/src/github.com/projectcalico/calico/node
 mkdir -p calico_test/pkg
-cp $SOURCE_ROOT/etcd-v3.5.7-linux-s390x.tar.gz calico_test/pkg
+cp $SOURCE_ROOT/etcd-v3.5.1-linux-s390x.tar.gz calico_test/pkg
 ```
 
 ### 6.3) Execute Calico Tests
@@ -407,7 +426,7 @@ make[1]: Leaving directory '/home/test/go/src/github.com/projectcalico/calico/no
 _**Note:**_
 
 - `tests.st.bgp.test_ipip.TestIPIP.test_issue_1584_0_bird` of `Node` component fails for both `s390x` and `x86` on some distros.
-- Many of `tests.st.bgp.test_*` and `nose.suite` tests of `Node` component fails for both `s390x` and `x86` on `RHEL 9.x and Ubuntu 22/23.x`. There are more than likely related to non-functioning `DIND` image on these distros.
+- Many of `tests.st.bgp.test_*` and `nose.suite` tests of `Node` component fails for both `s390x` and `x86` on `RHEL 9.x,7.8 and Ubuntu 22/23.x`. There are because of cgroup not being mounted.
 - There are intermittent test failures in `Node` component. To run a subset of failed tests, you can refer [here](https://github.com/projectcalico/calico/tree/master/node#how-can-i-run-a-subset-of-the-tests) for more information.
 - Some intermittent test failures in `Typha` component are observed in `fv-tests/server_test.go` which can be addressed by re-running the testcase and/or using `systemd` `Cgroup Driver` for Docker.
 - Increase `open files` `ulimit` setting if test fails with `too many open files` error.
