@@ -4,7 +4,7 @@ Below versions of PHP are available in respective distributions at the time of c
 
 - RHEL (7.8, 7.9) has `5.4.16`
 - RHEL (8.6, 8.8) have `7.2.24`
-- RHEL (9.0, 9.2) have `8.0.27`
+- RHEL (9.0, 9.2) have `8.0.30`
 - SLES 12 SP5 has `7.4.33`
 - SLES (15 SP4, 15 SP5) have `8.0.30`
 - Ubuntu 20.04 has `2:7.4+75`
