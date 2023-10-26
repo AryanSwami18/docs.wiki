@@ -3,7 +3,7 @@
 Below versions of Erlang are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL(8.6, 8.8) have `22.0.7`
-*   SLES 15 (SP4, SP5) have `22.3`
+*   SLES 15 (SP4, SP5) have `23.3.4.19`
 *   Ubuntu 20.04 has `22.2.7`
 *   Ubuntu 22.04 has `24.2.1`
 *   Ubuntu (23.04, 23.10) have `25.2.3`
