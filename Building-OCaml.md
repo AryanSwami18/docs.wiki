@@ -2,18 +2,18 @@
 
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.8, 7.9) has `4.05.0`
-*    RHEL (8.6, 8.7) has `4.07.0`
-*    RHEL (9.0, 9.1) has `4.11.1`
+*    RHEL (7.8, 7.9) have `4.05.0`
+*    RHEL (8.6, 8.8) have `4.07.0`
+*    RHEL (9.0, 9.2) have `4.11.1`
 *    SLES 12 SP5 has `4.03.0` 
-*    SLES 15 SP4 has `4.05.0`
+*    SLES (15 SP4, 15 SP5) have `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
-*    Ubuntu (22.04, 22.10, 23.04) has `4.13.1`
+*    Ubuntu (22.04, 23.04, 23.10) have `4.13.1`
 
-The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.0.0 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-*    SLES (12 SP5, 15 SP4)
-*    Ubuntu (20.04, 22.04, 22.10, 23.04)
+The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.1.0 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*    SLES (12 SP5, 15 SP4, 15 SP5)
+*    Ubuntu (20.04, 22.04, 23.04, 23.10)
 
 _**General Notes:**_  
 
@@ -28,13 +28,38 @@ _**General Notes:**_
 * RHEL (7.8, 7.9)
   ```shell
   sudo subscription-manager repos --enable=rhel-7-server-for-system-z-devtools-rpms
-  sudo yum install -y git flex bison make wget unzip tar qt5-qtbase-devel texlive devtoolset-7 autoconf automake gcc awk sed diff 
-  # Enable GCC 7 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
-  scl enable devtoolset-7 bash
+  sudo yum install -y git flex bison make wget unzip tar qt5-qtbase-devel texlive devtoolset-8-gcc-c++ autoconf automake gcc awk sed diff 
+  # Enable GCC 8 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
+  scl enable devtoolset-8 bash
   ```
-* RHEL (8.6, 8.7, 9.0, 9.1)
+* RHEL (8.6, 8.8)
   ```shell
   sudo yum install -y gcc make git gawk sed diffutils
+  ```
+* RHEL (9.0, 9.2)
+  ```shell
+   sudo yum install -y gcc gcc-c++ make git gawk sed diffutils binutils lbzip2 hostname tar unzip cmake curl wget vim patch tcl gettext autoconf libtool automake bzip2 zlib zlib-devel bison
+  ```
+  ##### Build GCC 10.4.0 from source on RHEL 9.x
+  ```shell
+  cd /<source_root>/
+  URL=https://ftp.gnu.org/gnu/gcc/gcc-10.4.0/gcc-10.4.0.tar.gz 
+  curl -sSL $URL | tar xzf - || error "GCC 10.4.0"
+  
+  cd gcc-10.4.0
+  ./contrib/download_prerequisites
+  mkdir build-gcc
+  cd build-gcc
+  ../configure -v --with-bugurl=file:///usr/share/doc/gcc-10/README.Bugs --enable-languages=c,c++ --prefix=/usr --with-gcc-major-version-only --program-suffix=-10 --program-prefix=s390x-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/lib --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-bootstrap --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-gnu-unique-object --disable-libquadmath --disable-libquadmath-support --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobos-checking=release --with-target-system-zlib=auto --enable-objc-gc=auto --disable-werror --with-arch=zEC12 --with-long-double-128 --disable-multilib --enable-checking=release --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu --with-build-config=bootstrap-lto-lean --enable-link-mutex  --enable-__cxa_atexit
+  make -j$(nproc)
+  sudo make install
+
+  sudo rm -f /usr/bin/gcc
+  sudo rm -f /usr/bin/g++
+  export CC=/usr/bin/s390x-linux-gnu-gcc-10
+  export CXX=/usr/bin/s390x-linux-gnu-g++-10
+  sudo ln -sf /usr/bin/s390x-linux-gnu-gcc-10 /usr/bin/gcc
+  sudo ln -sf /usr/bin/s390x-linux-gnu-g++-10 /usr/bin/g++
   ```
 * SLES 12 SP5 
   ```shell
@@ -44,11 +69,11 @@ _**General Notes:**_
   sudo ln -s /usr/bin/g++-7 /usr/bin/g++
   sudo ln -s /usr/bin/gcc /usr/bin/cc
   ```
-* SLES 15 SP4
+* SLES (15 SP4, 15 SP5)
   ```shell
   sudo zypper install -y gcc make git gawk sed diffutils
   ```
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+* Ubuntu (20.04, 22.04, 23.04, 23.10)
   ```shell
   sudo apt-get update
   sudo apt-get -y install gcc make git gawk sed diffutils
@@ -59,7 +84,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/ocaml/ocaml.git
   cd ocaml
-  git checkout 5.0.0
+  git checkout 5.1.0
   ```
 
 ## Build and Install
@@ -89,10 +114,10 @@ _**General Notes:**_
   ```
   The output should be:
   ```shell
-  The OCaml toplevel, version 5.0.0
+  The OCaml toplevel, version 5.1.0
   ```
   
 # References
  - http://ocaml.org
  - http://caml.inria.fr/ocaml/release.en.html
- - https://v2.ocaml.org/releases/5.0/notes/INSTALL.adoc
+ - https://v2.ocaml.org/releases/5.1/notes/INSTALL.adoc
