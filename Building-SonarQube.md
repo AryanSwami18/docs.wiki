@@ -1,6 +1,6 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarqube.org/latest/) 10.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 10.2.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
@@ -22,7 +22,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.2/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.2.1/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Adoptium_17_hotspot, OpenJDK). If no -j specified, Adoptium_17_hotspot will be installed]
@@ -57,9 +57,9 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
         sudo zypper install -y git wget unzip tar which gzip xz net-tools curl patch make gcc gcc-c++
-        sudo zypper install -y libnghttp2-devel #SLES 12 SP5 only
+        sudo zypper install -y libnghttp2-devel         # SLES 12 SP5 only
         ```
-	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
+	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?variant=openjdk17&jvmVariant=hotspot&os=linux&arch=s390x&package=jdk).
     
 *  Ubuntu (20.04, 22.04, 23.04)
 
@@ -76,34 +76,35 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
         sudo apt-get install -y wget git unzip tar net-tools xz-utils curl gzip patch locales make gcc g++
         sudo locale-gen en_US.UTF-8
         ```
-	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
+	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?variant=openjdk17&jvmVariant=hotspot&os=linux&arch=s390x&package=jdk).
     
 
 _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
-* _At the time of creating these build instructions, SonarQube was verified with: Eclipse Adoptium Temurin Runtime (`build 17.0.7+7`)._
+* _At the time of creating these build instructions, SonarQube was verified with: Eclipse Adoptium Temurin Runtime (`build jdk-17.0.8.1+1`)._
 
 ### Step 2: Build Elasticsearch
-SonarQube needs elasticsearch and the package includes it. However, it does not work properly on s390x therefore we need to build it from source and relpace the provided package. Please check [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) link for more details of building elasticsearch.
+SonarQube needs Elasticsearch and the package includes it. However, it does not work properly on s390x therefore we need to build it from source and replace the provided package. Please check [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) link for more details of building Elasticsearch.
 
 ```bash
 cd $SOURCE_ROOT
-PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.2/patch/elasticsearch.diff
+PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.2.1/patch/elasticsearch.diff
 export LANG="en_US.UTF-8"
 export ES_JAVA_HOME=$JAVA_HOME
 export JAVA17_HOME=$JAVA_HOME
 
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v8.6.1
+git checkout v8.7.0
 
 wget $PATCH_URL
 git apply elasticsearch.diff
+curl -sSL https://github.com/elastic/elasticsearch/commit/eea68d74e1e7ac7f9dd5d7157c72641b470c2499.patch | git apply
 
 ./gradlew :distribution:archives:linux-s390x-tar:assemble --max-workers=`nproc`  --parallel
 
 # save the artifact link to an env variable.
-export elasticsearch=`pwd`/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.6.1-SNAPSHOT-linux-s390x.tar.gz
+export elasticsearch=`pwd`/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.7.0-SNAPSHOT-linux-s390x.tar.gz
 
 # make sure the file exists:
 ls -l $elasticsearch
@@ -112,26 +113,26 @@ ls -l $elasticsearch
 ### Step 3: Download and extract SonarQube and sonar-scanner-cli
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.2.0.77647.zip
-unzip sonarqube-10.2.0.77647.zip
-wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-4.8.0.2856-linux.zip
-unzip sonar-scanner-cli-4.8.0.2856-linux.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.2.1.78527.zip
+unzip -q sonarqube-10.2.1.78527.zip
+wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
+unzip -q sonar-scanner-cli-5.0.1.3006-linux.zip
 ```
 
 ### Step 4: Replace elasticsearch in SonarQube package
 ```bash
-rm $SOURCE_ROOT/sonarqube-10.2.0.77647/bin/elasticsearch
-rm -rfd $SOURCE_ROOT/sonarqube-10.2.0.77647/elasticsearch/*
-tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.2.0.77647/elasticsearch --strip-components 1
-cp $SOURCE_ROOT/sonarqube-10.2.0.77647/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.2.0.77647/bin/
+rm $SOURCE_ROOT/sonarqube-10.2.1.78527/bin/elasticsearch
+rm -rfd $SOURCE_ROOT/sonarqube-10.2.1.78527/elasticsearch/*
+tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.2.1.78527/elasticsearch --strip-components 1
+cp $SOURCE_ROOT/sonarqube-10.2.1.78527/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.2.1.78527/bin/
 ```
 
 ### Step 5: Run SonarQube
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.2.0.77647
-export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.2.0.77647/bin/linux-x86-64
+sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.2.1.78527
+export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.2.1.78527/bin/linux-x86-64
 sonar.sh start
 echo 'use `sonar.sh stop` to stop sonarqube'
 ```
@@ -139,9 +140,9 @@ _**Note:**_ SonarQube cannot be run as root on Unix-based systems, so create a d
 
 ### Step 6: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
 
-Modify `$SOURCE_ROOT/sonar-scanner-4.8.0.2856-linux/bin/sonar-scanner` to use system JVM.
+Modify `$SOURCE_ROOT/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner` to use system JVM.
 ```bash
-sed -i 's/use_embedded_jre=true/use_embedded_jre=false/g' $SOURCE_ROOT/sonar-scanner-4.8.0.2856-linux/bin/sonar-scanner
+sed -i 's/use_embedded_jre=true/use_embedded_jre=false/g' $SOURCE_ROOT/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner
 ```
 
 Clone sample test cases
@@ -165,7 +166,7 @@ cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner-gradle/gradle-multimod
 For other languages, you can follow the following. For instance, for python, you can do:
 ```bash
 cd $SOURCE_ROOT/sonar-scanning-examples/sonarqube-scanner/src/python
-$SOURCE_ROOT/sonar-scanner-4.8.0.2856-linux/bin/sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.login=<username> -Dsonar.password=<password>
+$SOURCE_ROOT/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner -Dsonar.projectKey=myproject -Dsonar.sources=. -Dsonar.login=<username> -Dsonar.password=<password>
 ```
 
 Once the scanner completes, its analysis results will be posted to SonarQube server for viewing. Results can be accessed by pointing a supported browser to `http://<HOST_IP>:9000/`.
@@ -175,8 +176,8 @@ _**Note:**_
 * _`nodejs` is required to run scanner for JavaScript, Download latest stable Node.js from [here](https://nodejs.org/en/download/current/)._
 
 ## References:
-- https://docs.sonarqube.org/latest/
-- https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/                                       
-- https://docs.sonarqube.org/latest/analysis/scan/sonarscanner-for-gradle/
-- https://docs.sonarqube.org/latest/analysis/languages/javascript/
+- https://docs.sonarsource.com/sonarqube/latest/
+- https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner/
+- https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/scanners/sonarscanner-for-gradle/
+- https://docs.sonarsource.com/sonarqube/latest/analyzing-source-code/languages/javascript-typescript-css/
 - https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch
