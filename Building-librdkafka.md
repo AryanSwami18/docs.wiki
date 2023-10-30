@@ -7,11 +7,11 @@ Below versions of librdkafka are available in respective distributions at the ti
 *   RHEL (9.0, 9.2) have `1.6.1-102.el9`
 *   Ubuntu 22.04 has `1.8.0-1build1`
 *   Ubuntu 20.04 has `1.2.1-1ubuntu1`
-*   Ubuntu 23.04 has `2.0.2-1`
+*   Ubuntu (23.04, 23.10) has `2.0.2-1`
 *   SLES (12 SP5, 15 SP4) have `0.11.6-1.3.1`
 *   SLES 15 SP5 has `0.11.6-1.8.1`
 
-The instructions provided below specify the steps to build librdkafka version 2.1.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build librdkafka version 2.3.0 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 *   SLES (12 SP5, 15 SP4, 15 SP5)
 *   Ubuntu (20.04, 22.04, 23.04)
@@ -29,7 +29,7 @@ If you want to build librdkafka using manual steps, go to STEP 1.2.
 Use the following commands to build librdkafka using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/librdkafka). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.1.1/build_librdkafka.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.3.0/build_librdkafka.sh
 
 # Build librdkafka
 bash build_librdkafka.sh   [Provide -t option for executing build with tests]
@@ -74,7 +74,7 @@ export SOURCE_ROOT=/<source_root>/
 	cd $SOURCE_ROOT
 	git clone https://github.com/confluentinc/librdkafka.git
 	cd librdkafka/
-	git checkout v2.1.1
+	git checkout v2.3.0
 	```
 
 *   Configure
