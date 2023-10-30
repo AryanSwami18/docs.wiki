@@ -1,9 +1,9 @@
 # Building HBase
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.5.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.5.6 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+* Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_
 
@@ -17,7 +17,7 @@ export SOURCE_ROOT=/<source_root>/
 ```
 ### 1.1) Install prerequisites
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 8.8, 9.0, 9.1, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 ```bash
 sudo yum install -y git wget tar make gcc ant hostname curl java-1.8.0-openjdk-devel
 ```
@@ -90,9 +90,9 @@ export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PA
 ### 1.5) Download the HBase binary
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.5.5/hbase-2.5.5-bin.tar.gz
-tar xvf hbase-2.5.5-bin.tar.gz
-export PATH=$SOURCE_ROOT/hbase-2.5.5/bin:$PATH
+wget https://archive.apache.org/dist/hbase/2.5.6/hbase-2.5.6-bin.tar.gz
+tar xvf hbase-2.5.6-bin.tar.gz
+export PATH=$SOURCE_ROOT/hbase-2.5.6/bin:$PATH
 ```
 ### 1.6) Set the environment
 ```bash
@@ -104,7 +104,7 @@ export PATH=$SOURCE_ROOT/hbase-2.5.5/bin:$PATH
 Use the following commands to run HBase server:
 
 ```bash
-cd hbase-2.5.5/bin
+cd hbase-2.5.6/bin
 start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
@@ -115,7 +115,7 @@ hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.5.5, r7ebd4381261fefd78fc2acf258a95184f4147cee, Thu Jun 22 17:42:49 PDT 2023
+Version 2.5.6, r7ebd4381261fefd78fc2acf258a95184f4147cee, Thu Jun 22 17:42:49 PDT 2023
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
