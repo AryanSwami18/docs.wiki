@@ -6,7 +6,7 @@
 
 [Apache Camel](https://camel.apache.org/) binary releases are available [here](https://camel.apache.org/releases/). To use these binaries, different Java flavours can be installed on the mentioned distributions.
 
-_**Note:** Apache Camel (v4.0.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Camel (v4.0.2) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 
@@ -91,4 +91,4 @@ If you want to build Camel from source, refer official [documentation](https://c
 - https://camel.apache.org/
 - https://camel.apache.org/components/4.0.x/
 - https://camel.apache.org/docs/
-- https://camel.apache.org/releases/release-4.0.0/
+- https://camel.apache.org/releases/release-4.0.2/
