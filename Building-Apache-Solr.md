@@ -7,7 +7,7 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr (v9.3.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr (v9.4.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Dependencies
 ```bash
@@ -76,7 +76,7 @@ export SOURCE_ROOT=/<source_root>/
          * Download and install Eclipse Adoptium Temurin Runtime (Java 11 and Java 17) from [here](https://adoptium.net/temurin/releases/) .
   
 
- _**Note:** At the time of creation of these build instructions, Apache Solr 9.3.0 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.18.0 (build 11.0.18+10) and 17.0.6.0 (build 17.0.6+10)._
+ _**Note:** At the time of creation of these build instructions, Apache Solr 9.4.0 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin Runtime version 11.0.18.0 (build 11.0.18+10) and 17.0.6.0 (build 17.0.6+10)._
 
 
 ## Step 2 : Set Environment Variables
