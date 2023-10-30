@@ -2,16 +2,17 @@
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL (7.8, 7.9) have `2.4.6`
-*    RHEL (8.6, 8.7) have `2.4.37`
-*    RHEL (9.0, 9.1) have `2.4.53`
-*    SLES 12 SP5 has `2.4.51`
-*    SLES 15 SP4 has `2.4.51`
+*    RHEL (8.6, 8.8) have `2.4.37`
+*    RHEL (9.0, 9.2) have `2.4.53`
+*    SLES (12 SP5, 15 SP4) have `2.4.51`
+*    SLES 15 SP5 has `2.4.33`
 *    Ubuntu 20.04 has `2.4.41`
 *    Ubuntu 22.04 has `2.4.52`
 *    Ubuntu 22.10 has `2.4.54`
 *    Ubuntu 23.04 has `2.4.55`
+*    Ubuntu 23.10 has `2.4.57`
 
-The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.57 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.58 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
 *	SLES (12 SP5, 15 SP4)
 *	Ubuntu (20.04, 22.04, 22.10, 23.04)
@@ -27,7 +28,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.57/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.58/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -72,7 +73,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.57
+git checkout 2.4.58
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone https://github.com/apache/apr.git
