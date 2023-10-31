@@ -93,7 +93,7 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
 - SLES (15 SP4, 15 SP5)
 
   ```bash
-  sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker
+  sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker containerd docker-buildx
   sudo wget -O /usr/local/bin/yq.v2 https://github.com/mikefarah/yq/releases/download/2.4.1/yq_linux_s390x
   sudo chmod 755 /usr/local/bin/yq.v2
   export CC=gcc
