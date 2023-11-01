@@ -77,7 +77,7 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
   export CC=gcc
   ```
 
-- SLES (12 SP5)
+- SLES 12 SP5
 
   ```bash
   sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker libnghttp2-devel
@@ -90,7 +90,20 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
   export CC=gcc
   ```
 
-- SLES (15 SP4, 15 SP5)
+- SLES 15 SP4
+
+  ```bash
+  opensuse_repo="https://download.opensuse.org/repositories/security:SELinux/15.4/security:SELinux.repo"
+  sudo zypper addrepo $opensuse_repo
+  sudo zypper addrepo https://download.docker.com/linux/sles/docker-ce.repo
+  sudo zypper --gpg-auto-import-keys ref
+  sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  sudo wget -O /usr/local/bin/yq.v2 https://github.com/mikefarah/yq/releases/download/2.4.1/yq_linux_s390x
+  sudo chmod 755 /usr/local/bin/yq.v2
+  export CC=gcc
+  ```
+  
+- SLES 15 SP5
 
   ```bash
   sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker containerd docker-buildx
