@@ -3,7 +3,7 @@
 Below versions of Apache ZooKeeper are available in respective distributions at the time of creation of these instructions:
 
 * Ubuntu (20.04, 22.04) has `3.4.13`
-* Ubuntu (23.04) has `3.8.0`
+* Ubuntu (23.04, 23.10) has `3.8.0`
 
 ## _General Notes:_
 
@@ -13,7 +13,7 @@ Below versions of Apache ZooKeeper are available in respective distributions at 
 
 Apache ZooKeeper binaries are available and can be downloaded from [here](https://zookeeper.apache.org/releases.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ZooKeeper(v3.9.0) was verified at the time of creation of these instructions_
+_**Note:** Apache ZooKeeper(v3.9.1) was verified at the time of creation of these instructions_
 
 ## 1. Install Java
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
@@ -36,7 +36,7 @@ _**Note:** Apache ZooKeeper(v3.9.0) was verified at the time of creation of thes
       sudo zypper install -y java-1_8_0-openjdk
       ```
 
-    * Ubuntu (20.04, 22.04, 23.04)
+    * Ubuntu (20.04, 22.04, 23.04, 23.10)
 
       ```bash
       sudo apt-get update
@@ -57,7 +57,7 @@ _**Note:** Apache ZooKeeper(v3.9.0) was verified at the time of creation of thes
       sudo zypper install -y java-11-openjdk-devel
       ```
 
-    * Ubuntu (20.04, 22.04, 23.04)
+    * Ubuntu (20.04, 22.04, 23.04, 23.10)
 
       ```bash
       sudo apt-get update
@@ -78,7 +78,7 @@ _**Note:** Apache ZooKeeper(v3.9.0) was verified at the time of creation of thes
       sudo zypper install -y java-17-openjdk
       ```
 
-    * Ubuntu (20.04, 22.04, 23.04)
+    * Ubuntu (20.04, 22.04, 23.04, 23.10)
 
       ```bash
       sudo apt-get update
@@ -87,7 +87,7 @@ _**Note:** Apache ZooKeeper(v3.9.0) was verified at the time of creation of thes
  
 ## Build libffi library for AdoptOpenJDK8
 
-* Only for (Ubuntu 20.04, Ubuntu 22.04, Ubuntu 23.04, RHEL 9.x and SLES)
+* Only for (Ubuntu 20.04, Ubuntu 22.04, Ubuntu 23.04, Ubuntu 23.10, RHEL 9.x and SLES)
 
   ```bash
    wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
