@@ -2,13 +2,13 @@
 
 Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (20.04, 22.04, 23.04) has `1.1.3`
+* Ubuntu (20.04, 22.04, 23.04, 23.10) has `1.1.3`
 
-The instructions provided below specify the steps to build [CXX MongoDB Driver](http://mongocxx.org/) 3.8.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [CXX MongoDB Driver](http://mongocxx.org/) 3.8.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 23.04, 23.10)
 
 _**General Notes:**_ 
  
@@ -16,7 +16,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver 3.8.0
+### Step 1: Build and Install CXX MongoDB Driver
 
 #### 1.1) Install dependencies	
   ```
@@ -113,9 +113,9 @@ _**General Notes:**_
 #### 1.3) Build and Install MongoDB CXX Driver
   ```shell
   cd $SOURCE_ROOT
-  curl -OL https://github.com/mongodb/mongo-cxx-driver/releases/download/r3.8.0/mongo-cxx-driver-r3.8.0.tar.gz
-  tar -xzf mongo-cxx-driver-r3.8.0.tar.gz
-  cd mongo-cxx-driver-r3.8.0/build
+  curl -OL https://github.com/mongodb/mongo-cxx-driver/releases/download/r3.8.1/mongo-cxx-driver-r3.8.1.tar.gz
+  tar -xzf mongo-cxx-driver-r3.8.1.tar.gz
+  cd mongo-cxx-driver-r3.8.1/build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
   sudo cmake --build . --target EP_mnmlstc_core
   make
