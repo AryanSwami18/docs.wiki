@@ -4,18 +4,18 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    RHEL (7.8, 7.9) have `2.4.6`
 *    RHEL (8.6, 8.8) have `2.4.37`
 *    RHEL (9.0, 9.2) have `2.4.53`
-*    SLES (12 SP5, 15 SP4) have `2.4.51`
-*    SLES 15 SP5 has `2.4.33`
+*    SLES 12 SP5 has `2.4.51`
+*    SLES 15 SP4 has `2.4.51`
+*    SLES 15 SP5 has `2.4.51`
 *    Ubuntu 20.04 has `2.4.41`
 *    Ubuntu 22.04 has `2.4.52`
-*    Ubuntu 22.10 has `2.4.54`
 *    Ubuntu 23.04 has `2.4.55`
 *    Ubuntu 23.10 has `2.4.57`
 
 The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.58 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-*	SLES (12 SP5, 15 SP4)
-*	Ubuntu (20.04, 22.04, 22.10, 23.04)
+*	RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*	SLES (12 SP5, 15 SP4, 15 SP5)
+*	Ubuntu (20.04, 22.04, 23.04, 23.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -37,17 +37,17 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ## Step 2: Build Apache HTTP Server
 #### 2.1) Install dependencies
-* RHEL (7.8, 7.9, 9.0, 9.1)
+* RHEL (7.8, 7.9, 9.0, 9.2)
   ```sh
   sudo yum install -y git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel file which wget tar procps
   ```
 
-* RHEL (8.6, 8.7)
+* RHEL (8.6, 8.8)
   ```sh
   sudo yum install -y git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel diffutils file which wget tar procps
   ```
 
-* SLES (12 SP5, 15 SP4)
+* SLES (12 SP5, 15 SP4, 15 SP5)
   ```sh
   sudo zypper install -y git openssl libopenssl-devel python3 gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar awk
   ```
@@ -58,7 +58,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo apt-get install -y git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar
   ```
   
-* Ubuntu (22.04, 22.10, 23.04)
+* Ubuntu (22.04, 23.04, 23.10)
   ```sh
   sudo apt-get update
   sudo apt-get install -y git python3 openssl gcc autoconf2.69 make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar
@@ -90,7 +90,7 @@ git checkout 1.6.3
 ```sh
 cd $SOURCE_ROOT/httpd
 sudo alternatives --set python /usr/bin/python2 (For RHEL 8.x only)
-sudo ln -s /usr/bin/python3 /usr/bin/python (For SLES 15 SP4 only)
+sudo ln -s /usr/bin/python3 /usr/bin/python (For SLES 15.x only)
 ./buildconf
 ./configure --with-included-apr --prefix=<build-location>
 make
@@ -108,7 +108,7 @@ _**Note:** All the following commands may require `sudo` depending on the `<buil
 To update configuration you may modify `<build-location>/conf/httpd.conf` file.
 
 #### 3.2) Verify the configuration and start the server
-Create `daemon` user for SLES 15 SP4 only
+Create `daemon` user for SLES 15.x only
 ```sh
 sudo groupadd daemon
 sudo useradd -G daemon daemon
