@@ -37,12 +37,12 @@ bash build_alfresco.sh
 
   * RHEL 8.6
     ```bash
-    sudo yum install -y git gcc gcc-c++ make wget ant iptables-services procps-ng xz curl patch
+    sudo yum install -y git gcc gcc-c++ python3 make wget ant iptables-services procps-ng xz curl patch
     ```
   * Ubuntu (20.04, 22.04)
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git gcc g++ make wget ant iptables procps xz-utils curl patch
+    sudo apt-get install -y git gcc g++ python3 make wget ant iptables procps xz-utils curl patch
     ```
 
 #### 2.1) Download and Install Java
