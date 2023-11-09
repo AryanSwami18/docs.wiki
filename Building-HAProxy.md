@@ -9,11 +9,12 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   Ubuntu 20.04 has `2.0.31`
 *   Ubuntu 22.04 has `2.4.22`
 *   Ubuntu 23.04 has `2.6.9`
+*   Ubuntu 23.10 has `2.6.15`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.8.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.8.3 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 *   SLES (12 SP5, 15 SP4, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.04)
+*   Ubuntu (20.04, 22.04, 23.04, 23.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +29,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.8.2/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.8.3/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -66,7 +67,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y awk gcc gzip make tar wget xz zlib-devel libopenssl-devel lua53-devel pcre2-devel systemd-devel 
     ```
 
-*   Ubuntu (20.04, 22.04, 23.04)
+*   Ubuntu (20.04, 22.04, 23.04, 23.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc gzip make tar wget curl xz-utils zlib1g-dev liblua5.3-dev libpcre2-dev libsystemd-dev libssl-dev
@@ -107,9 +108,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.8/src/haproxy-2.8.2.tar.gz
-tar xzvf haproxy-2.8.2.tar.gz
-cd haproxy-2.8.2
+wget https://www.haproxy.org/download/2.8/src/haproxy-2.8.3.tar.gz
+tar xzvf haproxy-2.8.3.tar.gz
+cd haproxy-2.8.3
 ```
 
 ### 1.5) Build and Install HAProxy
@@ -126,9 +127,9 @@ haproxy -v
 ```
 You will get output similar to this:
 ```
-HAProxy version 2.8.2-61a0f57 2023/08/09 - https://haproxy.org/
+HAProxy version 2.8.3-61a0f57 2023/08/09 - https://haproxy.org/
 Status: long-term supported branch - will stop receiving fixes around Q2 2028.
-Known bugs: http://www.haproxy.org/bugs/bugs-2.8.2.html
+Known bugs: http://www.haproxy.org/bugs/bugs-2.8.3.html
 Running on: Linux 5.15.0-83-generic #92-Ubuntu SMP Mon Aug 14 09:30:48 UTC 2023 s390x
 
 ```
@@ -176,7 +177,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo apt-get install -y ninja-build socat curl python2 python3
     ```
     
-*   Ubuntu 23.04
+*   Ubuntu (23.04, 23.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y ninja-build socat curl python3
@@ -197,7 +198,7 @@ python3 -V
 ### 2.3) Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-2.8.2
+cd haproxy-2.8.3
 
 scripts/build-vtest.sh
 
