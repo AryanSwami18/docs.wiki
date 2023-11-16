@@ -59,9 +59,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
    ```
 
 #### 2.2) Install Packages
-* RHEL 7.x
-   ```bash
-  sudo yum install -y java-1.8.0-openjdk-devel libaio-devel \
+  * RHEL 7.x
+    ```bash
+    sudo yum install -y java-1.8.0-openjdk-devel libaio-devel \
     systemtap-sdt-devel lksctp-tools-devel xfsprogs-devel snappy-devel \
     libyaml-devel openssl-devel libevent-devel libtasn1-devel libmpcdec \
     lz4-devel libatomic libatomic_ops-devel perl-devel automake make git \
@@ -70,44 +70,45 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     trousers-devel ibunistring-devel libicu-devel readline-devel lua-devel \
     patch systemd-devel valgrind-devel net-tools langpacks-en glibc-all-langpacks \
     zlib-devel libdeflate libdeflate-devel
-   ```
+    ```
 
   * RHEL 8.X
-  ```bash
-  sudo dnf install -y  https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+    ```bash
+    sudo dnf install -y  https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
 
-  sudo yum install -y gcc gcc-c++ libatomic libatomic_ops-devel java-1.8.0-openjdk-devel \
-  lksctp-tools-devel xfsprogs-devel snappy-devel libyaml-devel openssl-devel libevent-devel \
-  libtasn1-devel libmpcdec libidn2-devel numactl-devel c-ares-devel gnutls-devel gnutls-c++ \
-  gnutls-dane perl-devel python38 python38-devel python38-pip python38-PyYAML python38-setuptools \
-  python38-requests make automake git maven ant ninja-build unzip bzip2 wget curl xz-devel texinfo \
-  libffi-devel libpciaccess-devel libxml2-devel libtool diffutils libtool-ltdl-devel trousers-devel \
-  p11-kit-devel libunistring-devel libicu-devel readline-devel lua-devel patch systemd-devel \
-  valgrind-devel cmake clang hwloc hwloc-devel cryptopp cryptopp-devel lz4 lz4-devel jsoncpp \
-  jsoncpp-devel protobuf rapidjson-devel stow yaml-cpp yaml-cpp-devel ragel langpacks-en \
-  glibc-all-langpacks zlib-devel libdeflate libdeflate-devel abseil-cpp-devel
-  ```
+    sudo yum install -y gcc gcc-c++ libatomic libatomic_ops-devel java-1.8.0-openjdk-devel \
+    lksctp-tools-devel xfsprogs-devel snappy-devel libyaml-devel openssl-devel libevent-devel \
+    libtasn1-devel libmpcdec libidn2-devel numactl-devel c-ares-devel gnutls-devel gnutls-c++ \
+    gnutls-dane perl-devel python38 python38-devel python38-pip python38-PyYAML python38-setuptools \
+    python38-requests make automake git maven ant ninja-build unzip bzip2 wget curl xz-devel texinfo \
+    libffi-devel libpciaccess-devel libxml2-devel libtool diffutils libtool-ltdl-devel trousers-devel \
+    p11-kit-devel libunistring-devel libicu-devel readline-devel lua-devel patch systemd-devel \
+    valgrind-devel cmake clang hwloc hwloc-devel cryptopp cryptopp-devel lz4 lz4-devel jsoncpp \
+    jsoncpp-devel protobuf rapidjson-devel stow yaml-cpp yaml-cpp-devel ragel langpacks-en \
+    glibc-all-langpacks zlib-devel libdeflate libdeflate-devel abseil-cpp-devel
+    ```
 
-  ```bash
-  sudo yum install -y gcc-toolset-11 gcc-toolset-11-libatomic-devel
-  ```
+    ```bash
+    sudo yum install -y gcc-toolset-11 gcc-toolset-11-libatomic-devel
+    ```
 
 
 * Ubuntu (20.04, 22.04)
    ```bash
-  sudo apt-get update >/dev/null
-  sudo apt-get install -y software-properties-common
-  sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
-  sudo apt-get update >/dev/null
-  sudo apt-get install -y --no-install-recommends gcc g++
-  sudo apt-get install -y openjdk-8-jdk libaio-dev systemtap-sdt-dev lksctp-tools xfsprogs \
+    sudo apt-get update >/dev/null
+    sudo apt-get install -y software-properties-common
+    sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+    sudo apt-get update >/dev/null
+    sudo apt-get install -y --no-install-recommends gcc g++
+    sudo apt-get install -y openjdk-8-jdk libaio-dev systemtap-sdt-dev lksctp-tools xfsprogs \
     libyaml-dev openssl libevent-dev libmpfr-dev libmpcdec-dev libssl-dev libsystemd-dev \
     libsctp-dev libsnappy-dev libpciaccess-dev libxml2-dev xfslibs-dev libgnutls28-dev \
     libiconv-hook-dev liblzma-dev libbz2-dev libxslt-dev libc-ares-dev libprotobuf-dev \
     protobuf-compiler libcrypto++-dev libtool perl ant libffi-dev automake make git maven \
     ninja-build unzip bzip2 wget curl xz-utils texinfo diffutils liblua5.3-dev libnuma-dev \
     libunistring-dev pigz ragel rapidjson-dev stow patch locales valgrind libudev-dev \
-    python3 python3-pip libdeflate-dev zlib1g-dev libabsl-dev
+    python3 python3-pip libdeflate-dev zlib1g-dev 
+    sudo apt-get install -y libabsl-dev # only for Ubuntu 22.04
    ```
 
 #### 2.3) Install rust and rust packages
@@ -125,7 +126,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 #### 3.1) Binutils 2.38
 ```bash
   cd "$SOURCE_ROOT"
-  URL=http://ftpmirror.gnu.org/binutils/binutils-2.38.tar.gz
+  URL=https://ftp.gnu.org/gnu/binutils/binutils-2.38.tar.gz
   curl -sSL $URL | tar xzf - || error "binutils 2.38"
   cd binutils-2.38
   mkdir objdir
@@ -590,7 +591,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 
   cd antlr-complete
   MAVEN_OPTS="-Xmx4G" mvn
-  echo 'java -cp '"$(pwd)"'/target/antlr-complete-3.5.3.jar org.antlr.Tool $@' | sudo tee ${PREFIX}/bin/antlr3
+  echo 'java -cp '"$(pwd)"'/target/antlr-complete-3.5.2.jar org.antlr.Tool $@' | sudo tee ${PREFIX}/bin/antlr3
   sudo chmod +x ${PREFIX}/bin/antlr3
 ```
   
@@ -633,7 +634,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   cd abseil-cpp
   git checkout 20230125.3
   cmake -Bbuild -H. -DCMAKE_INSTALL_PREFIX=/usr/local
-  cmake --build build --target install
+  sudo cmake --build build --target install
 ```
 
 ### Step 6. Build ScyllaDB
@@ -687,6 +688,7 @@ The following commands will build a release binary that is optimized for, and wi
   sed -i -E 's/(build \$builddir\/release\/service\/storage_proxy\.o.+)/\1\n   optimize = -O0/g' ./build.ninja
   # clang14 failed on Ubuntu22 and RHEL 8.6 for this file!
   sed -i -E 's/(build \$builddir\/release\/service\/raft\/group0_state_machine\.o.+)/\1\n   optimize = -O0/g' ./build.ninja
+  sed -i -E 's/(build \$builddir\/release\/service\/raft\/raft_server_test\.o.+)/\1\n   optimize = -O0/g' ./build.ninja
 
   ninja build -j 8
 ```
