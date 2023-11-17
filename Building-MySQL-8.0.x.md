@@ -1,4 +1,4 @@
-## Building MySQL 8.x
+## Building MySQL 8.0.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 *   RHEL (8.6, 8.8, 9.0, 9.2) have `8.0.32`
 *   Ubuntu (20.04, 22.04) have `8.0.34`
