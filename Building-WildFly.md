@@ -5,9 +5,9 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-WildFly binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
+[WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly(v29.0.1) was verified at the time of creation of these instructions
+_**Note:**_ WildFly (v30.0.0.Final) was verified at the time of creation of these instructions
 ## Step 1: Install Java
 
 ```bash
@@ -16,20 +16,20 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 
-    *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    *   With IBM Semeru Runtime
         ```
         sudo yum install -y tar wget
         ```
         * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
         * Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-	
-    *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+
+    *   With Eclipse Adoptium Temurin Runtime
         ```
         sudo yum install -y tar wget
         ```
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-	
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/temurin/releases/?os=linux&arch=s390x&package=jdk&version=11).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?os=linux&arch=s390x&package=jdk&version=17).
+
     *   With OpenJDK 11
         ```
         sudo yum install -y java-11-openjdk-devel
@@ -39,23 +39,23 @@ export SOURCE_ROOT=/<source_root>/
         sudo yum install -y java-17-openjdk-devel
         ```
 
-  
+
 *   SLES (12 SP5, 15 SP4, 15 SP5)
 
-    *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+    *   With IBM Semeru Runtime
         ```
         sudo zypper install -y tar wget
         ```
         * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
         * Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-	
-    *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+
+    *   With Eclipse Adoptium Temurin Runtime
         ```
         sudo zypper install -y tar wget
         ```
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-		
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/temurin/releases/?os=linux&arch=s390x&package=jdk&version=11).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?os=linux&arch=s390x&package=jdk&version=17).
+
     * With OpenJDK 11
         ```
         sudo zypper install -y java-11-openjdk java-11-openjdk-devel
@@ -64,25 +64,25 @@ export SOURCE_ROOT=/<source_root>/
         ```
         sudo zypper install -y java-17-openjdk java-17-openjdk-devel
         ```	
-	
-*   Ubuntu (20.04, 22.04, 23.04)
 
-    *   With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
+*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+
+    *   With IBM Semeru Runtime
         ```
         sudo apt-get update
         sudo apt-get install -y tar wget
         ```
         * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
         * Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-	
-    *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+
+    *   With Eclipse Adoptium Temurin Runtime
         ```
         sudo apt-get update
         sudo apt-get install -y tar wget
         ```
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-		
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/temurin/releases/?os=linux&arch=s390x&package=jdk&version=11).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?os=linux&arch=s390x&package=jdk&version=17).
+
     * With OpenJDK 11
         ```
         sudo apt-get update
