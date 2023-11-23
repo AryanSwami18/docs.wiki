@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 6.3.2 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 6.4.0 on Linux on IBM Z:
 
 * Ubuntu (20.04, 22.04, 23.04, 23.10)
 
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.3.2/build_bazel.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/build_bazel.sh
 
   # Build Bazel
   bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -91,36 +91,36 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3 40
   sudo python3 -m pip install requests setuptools six wheel
 ```
-* Download and patch rules_java 5.5.0:
+* Download and patch rules_java 5.5.1:
 ```shell
   cd $SOURCE_ROOT
-  git clone -b 5.5.0 https://github.com/bazelbuild/rules_java.git
+  git clone -b 5.5.1 https://github.com/bazelbuild/rules_java.git
   cd rules_java
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.3.2/patch/rules_java_5.5.0.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/rules_java_5.5.1.patch | git apply
 ```
-* Download Bazel 6.3.2 distribution archive:
+* Download Bazel 6.4.0 distribution archive:
 ```shell
   cd $SOURCE_ROOT
-  wget https://github.com/bazelbuild/bazel/releases/download/6.3.2/bazel-6.3.2-dist.zip
+  wget https://github.com/bazelbuild/bazel/releases/download/6.4.0/bazel-6.4.0-dist.zip
   mkdir -p dist/bazel && cd dist/bazel
-  unzip -q ../../bazel-6.3.2-dist.zip
+  unzip -q ../../bazel-6.4.0-dist.zip
   chmod -R +w .
 ```
 
 * Apply the patch and build the bootstrap bazel:
 ```shell
   cd ${SOURCE_ROOT}/dist/bazel
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.3.2/patch/dist-md5.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/dist-md5.patch | git apply
   env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 ```
 
-* Checkout the Bazel 6.3.2 source code and apply the patches:
+* Checkout the Bazel 6.4.0 source code and apply the patches:
 ```shell
   cd $SOURCE_ROOT
   git clone https://github.com/bazelbuild/bazel.git
   cd bazel
-  git checkout 6.3.2
-  curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.3.2/patch/bazel.patch
+  git checkout 6.4.0
+  curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/bazel.patch
   sed -i "s#RULES_JAVA_ROOT_PATH#${SOURCE_ROOT}#g" bazel.patch
   patch -p1 < bazel.patch
   rm -f bazel.patch
@@ -136,19 +136,19 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   cp -r netty-tcnative netty-tcnative_2.0.50
   cd netty-tcnative
   git checkout netty-tcnative-parent-2.0.51.Final
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.0.0/patch/netty-tcnative_2.0.51.patch | patch -p1
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/netty-tcnative_2.0.51.patch | patch -p1
 ```
 
 * Apply the netty-tcnative gcc patch on Ubuntu 22.04, 23.04 and 23.10 only
 ```shell
   cd $SOURCE_ROOT/netty-tcnative
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.0.0/patch/netty-tcnative-gcc_2.0.51.patch | patch -p1
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/netty-tcnative-gcc_2.0.51.patch | patch -p1
 ```
 
 * Build netty-tcnative 2.0.51:
 ```shell
   cd $SOURCE_ROOT/netty-tcnative
-  mvn install
+  mvn install -DskipTests
 ```
 
 * Install and patch netty-tcnative 2.0.50  (required by netty 4.1.75):
@@ -156,19 +156,19 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   cd $SOURCE_ROOT
   cd netty-tcnative_2.0.50
   git checkout netty-tcnative-parent-2.0.50.Final
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.0.0/patch/netty-tcnative_2.0.50.patch | patch -p1
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/netty-tcnative_2.0.50.patch | patch -p1
 ```
 
 * Apply the netty-tcnative gcc patch on Ubuntu 22.04, 23.04 and 23.10 only
 ```shell
   cd $SOURCE_ROOT/netty-tcnative_2.0.50
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.0.0/patch/netty-tcnative-gcc_2.0.50.patch | patch -p1
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/netty-tcnative-gcc_2.0.50.patch | patch -p1
 ```
 
 * Build netty-tcnative 2.0.50:
 ```shell
   cd $SOURCE_ROOT/netty-tcnative_2.0.50
-  mvn install
+  mvn install -DskipTests
 ```
 
 * Build netty 4.1.75:
@@ -202,13 +202,13 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
       $SOURCE_ROOT/netty/transport-native-epoll/target/netty-transport-native-epoll-4.1.75.Final-linux-s390_64.jar \
       $SOURCE_ROOT/bazel/third_party/netty/
   cd $SOURCE_ROOT/bazel
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.3.2/patch/bazel-netty.patch | patch -p1
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/bazel-netty.patch | patch -p1
 ```
 
 * Build Bazel:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "6.3.2" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "6.4.0" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
   mkdir output
   cp bazel-bin/src/bazel output/bazel
 ```
@@ -217,7 +217,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   cd $SOURCE_ROOT/bazel
   ./output/bazel --version
-  bazel 6.3.2
+  bazel 6.4.0
 ```
 
 ## Step 2: Execute Test Suite (Optional)
