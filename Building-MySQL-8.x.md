@@ -58,6 +58,15 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     sudo ln -sf /usr/bin/cpp-11 /usr/bin/cpp
     ```
+*   Ubuntu (22.04)
+    ```
+    sudo apt-get update
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 python2 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip
+    curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py 
+    sudo python2 get-pip.py
+    python2 -m pip install --upgrade pip setuptools --force-reinstall
+    python2 -m pip install PyYAML==3.13
+    ```
 
 #### 2.2) Install the additional dependencies
 * Build Python 2.7.18 (Only on RHEL 9.x and SLES 15 SP4)    
