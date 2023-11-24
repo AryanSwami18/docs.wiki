@@ -2,8 +2,7 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.6, 8.8) have `6.0.19`
-*   RHEL (9.0, 9.2) have `6.0.22`
+*   RHEL (8.6, 8.8, 9.0, 9.2) have `6.0.22`
 *   SLES (15 SP4, 15 SP5) have `4.0.37`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
@@ -11,9 +10,27 @@ Below versions of [Zabbix](https://www.zabbix.com/) server are available in resp
 *   Ubuntu 23.10 has `6.0.14`
 
 The instructions provided below specify the steps to build Zabbix server version 6.0.22 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*    RHEL (7.8, 7.9)
 *    SLES (12 SP5, 15 SP4, 15 SP5)
 *    Ubuntu (20.04, 22.04, 23.04, 23.10)
+
+_**Important Notes:**_
+
+* _Zabbix-server version 6.0.22 is available in RHEL (8.6, 8.8, 9.0, 9.2). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
+  
+   * RHEL (8.6, 8.8)
+  ```bash 
+  sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
+  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+  ```
+  
+  * RHEL (9.0, 9.2)
+  ```bash 
+  sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
+  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+  ```
+
+* _`epel-release` must be installed before attempting to install zabbix-server._
 
 _**General Notes:**_
 
@@ -58,41 +75,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     curl -L http://cpanmin.us | sudo perl - --self-upgrade
     sudo /usr/local/bin/cpanm YAML::XS
     sudo /usr/local/bin/cpanm Path::Tiny
-    ```
-
-* RHEL (8.6, 8.8)
-
-    ```bash
-    sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
-    cat > MariaDB.repo <<'EOF'
-    # MariaDB 10.11 RedHatEnterpriseLinux repository list - created 2023-07-14 14:59 UTC
-    # https://mariadb.org/download/
-    [mariadb]
-    name = MariaDB
-    # rpm.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
-    # baseurl = https://rpm.mariadb.org/10.11/rhel/$releasever/$basearch
-    baseurl = https://mirror.its.dal.ca/mariadb/yum/10.11/rhel/$releasever/$basearch
-    module_hotfixes = 1
-    # gpgkey = https://rpm.mariadb.org/RPM-GPG-KEY-MariaDB
-    gpgkey = https://mirror.its.dal.ca/mariadb/yum/RPM-GPG-KEY-MariaDB
-    gpgcheck = 1
-    EOF
-    sudo mv MariaDB.repo /etc/yum.repos.d/
-    sudo yum install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd git \
-        httpd php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel \
-        pcre-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
-        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny php-fpm MariaDB-server MariaDB-client mysql-devel
-    sudo yum groupinstall -y 'Development Tools'
-    ```
-
-* RHEL (9.0, 9.2)
-
-    ```bash
-    sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd mysql-libs git \
-        php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel \
-        pcre-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
-        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny mariadb mariadb-server mysql-devel perl-Time-HiRes
-    sudo yum groupinstall -y 'Development Tools'
     ```
 
 * SLES 12 SP5
@@ -440,7 +422,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
       ```bash
       sudo service httpd start
       sudo mysqld_safe --user=mysql &   # (RHEL 7.x)
-      sudo service mariadb start        # (RHEL 8.x, 9.x)
       ```
 
     * SLES
@@ -468,7 +449,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo mysql -e "grant all privileges on zabbix.* to zabbix@localhost"
        ```
 
-    * RHEL (8.x, 9.x), SLES, Ubuntu (22.04, 23.04, 23.10)
+    * SLES, Ubuntu (22.04, 23.04, 23.10)
        ```bash
         sudo mysql -e "create user 'zabbix'@'localhost'"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -503,17 +484,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /usr/local/lib/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /usr/local/lib/php.ini
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/php.ini
-        ```
-       
- * RHEL (8.x, 9.x)
-
-    * `/etc/php.ini`
-
-        ```bash
-        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php.ini
-        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php.ini
-        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php.ini
-        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php.ini
         ```
 
  *  SLES 12.5
@@ -580,7 +550,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
        ```bash
        sudo service httpd restart
-       sudo service php-fpm restart   # (RHEL 8.x, 9.x)
        zabbix_server
        ```     
 

@@ -2,8 +2,7 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.6, 8.8) have `6.0.19`
-*   RHEL (9.0, 9.2) have `6.0.22`
+*   RHEL (8.6, 8.8, 9.0, 9.2) have `6.0.22`
 *   SLES 12 SP5 has `4.0.12`
 *   SLES (15 SP4, 15 SP5) have `4.0.37`
 *   Ubuntu 20.04 has `4.0.17`
@@ -12,10 +11,27 @@ Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respe
 *   Ubuntu 23.10 has `6.0.14`
 
 The instructions provided below specify the steps to build Zabbix agent version 6.0.22 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*    RHEL (7.8, 7.9)
 *    SLES (12 SP5, 15 SP4, 15 SP5)
 *    Ubuntu (20.04, 22.04, 23.04, 23.10)
 
+_**Important Notes:**_
+
+* _Zabbix-agent version 6.0.22 is available in RHEL (8.6, 8.8, 9.0, 9.2). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
+  
+  * RHEL (8.6, 8.8)
+  ```bash 
+  sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
+  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+  ```
+  
+  * RHEL (9.0, 9.2)
+  ```bash 
+  sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
+  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+  ```
+
+* _`epel-release` must be installed before attempting to install zabbix-agent._
 
 _**General Notes:**_ 	 
 
@@ -43,7 +59,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* RHEL (7.8, 7.9)
   
   ```
   sudo yum install -y tar wget make gcc pcre-devel
