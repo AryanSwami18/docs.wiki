@@ -3,7 +3,8 @@
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL (7.8, 7.9) have `2.4.6`
 *    RHEL (8.6, 8.8) have `2.4.37`
-*    RHEL (9.0, 9.2) have `2.4.53`
+*    RHEL 9.0 has `2.4.53`
+*    RHEL 9.2 has `2.4.57`
 *    SLES 12 SP5 has `2.4.51`
 *    SLES 15 SP4 has `2.4.51`
 *    SLES 15 SP5 has `2.4.51`
