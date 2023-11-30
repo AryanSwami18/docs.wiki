@@ -7,8 +7,8 @@ Below version of InfluxDB is available in respective distributions at the time o
 *   SLES 15 SP4 has `1.8.10`
 *   SLES 15 SP5 has `1.10.0`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.3 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.4 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP4, 15 SP5)
 *   Ubuntu (20.04, 22.04, 23.04, 23.10)
 
@@ -25,7 +25,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.3/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.4/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -46,13 +46,13 @@ export SOURCE_ROOT=/<source_root>/
     clang --version
     ```
 
-*   RHEL (8.6, 8.8)
+*   RHEL (8.6, 8.8, 8.9)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python38
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
-*   RHEL (9.0, 9.2)
+*   RHEL (9.0, 9.2, 9.3)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
@@ -75,6 +75,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs16 make clang7 
     ```
+
 *   SLES 15 SP5
     ```bash
     sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs18 make clang7   
@@ -85,6 +86,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get update
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make nodejs
     ```
+
 *   Add symlink to gcc(Only for SLES and RHEL distros) 
     ```bash
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
@@ -93,9 +95,9 @@ export SOURCE_ROOT=/<source_root>/
 *   Install CMake (SLES 12 SP5 only)
     ```bash
     cd $SOURCE_ROOT
-    wget https://github.com/Kitware/CMake/releases/download/v3.27.7/cmake-3.27.7.tar.gz
-    tar -xzf cmake-3.27.7.tar.gz
-    cd cmake-3.27.7
+    wget https://github.com/Kitware/CMake/releases/download/v3.27.8/cmake-3.27.8.tar.gz
+    tar -xzf cmake-3.27.8.tar.gz
+    cd cmake-3.27.8
     ./bootstrap
     make
     sudo make install
@@ -162,11 +164,11 @@ export SOURCE_ROOT=/<source_root>/
     source $HOME/.cargo/env
     ```
 
-* Install Go `1.21.3`
+* Install Go `1.21.4`
     ```bash
     export GOPATH=$SOURCE_ROOT
     cd $GOPATH
-    GO_VERSION=1.21.3
+    GO_VERSION=1.21.4
     wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
     chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
     sudo rm -rf /usr/local/go /usr/bin/go
@@ -193,7 +195,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.7.3
+    git checkout v2.7.4
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -206,7 +208,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.7.3 (git: ed645d9216) build_date: 2023-10-29T23:51:13Z
+    InfluxDB v2.7.4 (git: 19e5c0e1b7) build_date: 2023-11-27T07:38:58Z
     ```
 
 *   Start the InfluxDB service
@@ -233,5 +235,5 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 * github.com/influxdata/influxdb/v2/cmd/influxd/recovery/user
 
 #### References:
-- https://github.com/influxdata/influxdb/blob/v2.7.3/CONTRIBUTING.md#how-to-build-influxdb-from-source
+- https://github.com/influxdata/influxdb/blob/v2.7.4/CONTRIBUTING.md#how-to-build-influxdb-from-source
 - https://docs.influxdata.com/influxdb/v2.7/get-started
