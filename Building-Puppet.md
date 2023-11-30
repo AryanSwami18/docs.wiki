@@ -4,7 +4,7 @@ Below versions of Puppet are available in respective distributions at the time o
 
 * RHEL (7.8, 7.9) have `3.6.2`
 * RHEL (8.6, 8.8) have `6.26.0`
-* RHEL (9.0, 9.2, 9.3) have `7.20.0`
+* RHEL (9.0, 9.2, 9.3) have `7.27.0`
 * Ubuntu 20.04 has `5.5.10`
 * Ubuntu 22.04 has `5.5.22`
 * Ubuntu (23.04, 23.10) have `7.23.0`
