@@ -1,8 +1,8 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 22.2.7 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-* Ubuntu (20.04. 22.04, 22.10, 23.04)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 23.1.2 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* Ubuntu (20.04. 22.04, 23.04, 23.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 1.2
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.2.7/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/23.1.2/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -32,32 +32,32 @@ export SOURCE_ROOT=/<source_root>/
 
  * RHEL (7.8, 7.9)
     ```bash
-    sudo yum install -y gcc gcc-c++ bzip2 git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel openssl-devel gettext-devel diffutils keyutils-libs-devel
+    sudo yum install -y gcc gcc-c++ bzip2 git ncurses-devel make automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel openssl-devel gettext-devel diffutils keyutils-libs-devel
 
     export LD_LIBRARY_PATH=/usr/local/lib64:/usr/local/lib/:/usr/lib64:/usr/lib/:$LD_LIBRARY_PATH
     ```
 
- * RHEL (8.6, 8.7)
+ * RHEL (8.6, 8.8)
     ```bash
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel keyutils-libs-devel
     ```
 
-  * RHEL (9.0, 9.1)
+  * RHEL (9.0, 9.2)
     ```bash
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 ghc-resolv zlib-devel diffutils libtool libarchive keyutils-libs-devel
     ```
 
 * Ubuntu 20.04
     ```shell
-    sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 libresolv-wrapper libkeyutils-dev
+    sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 libresolv-wrapper libkeyutils-dev
     ```
 
-* Ubuntu (22.04, 22.10, 23.04)
+* Ubuntu (22.04, 23.04, 23.10)
     ```shell
-    sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev
+    sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev
     ```
 
-#### 1.3) Build and install GCC 10.2.0 (Only for RHEL 7.x)
+#### 1.3) Build and install GCC 10.2.0 (Only for RHEL 7.x and Ubuntu 23.10)
 ```bash
 cd $SOURCE_ROOT
 ver=10.2.0
@@ -70,8 +70,11 @@ cd build-gcc
 ../configure --enable-languages=c,c++ --disable-multilib
 make -j$(nproc)
 sudo make install
-sudo ldconfig /usr/local/lib64 /usr/local/lib
+```
 
+##### Only for RHEL 7.x
+```
+sudo ldconfig /usr/local/lib64 /usr/local/lib
 sudo mv /usr/bin/gcc /usr/bin/gcc-4.8.5
 sudo mv /usr/bin/g++ /usr/bin/g++-4.8.5
 sudo mv /usr/bin/c++ /usr/bin/c++-4.8.5
@@ -145,7 +148,7 @@ sudo make install
     cd $SOURCE_ROOT
     git clone https://github.com/cockroachdb/cockroach
     cd cockroach
-    git checkout v22.2.7
+    git checkout v23.1.2
     git submodule update --init --recursive    # Fetch the submodules
     ```
 
@@ -153,7 +156,7 @@ sudo make install
 
     ```bash
     cd $SOURCE_ROOT/cockroach
-    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/22.2.7/patch/crdb.patch
+    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/23.1.2/patch/crdb.patch
     git apply --reject --whitespace=fix $SOURCE_ROOT/cockroachdb.patch
     ```
 
@@ -207,11 +210,29 @@ These specific tests in the `pkg/sql` package fail because the binary encoding o
        * `TestExecBuild_explain_analyze_plans`
        * `TestLogic_distsql_stats`
    * `pkg/sql/logictest/tests/5node`
-       * `TestLogic_distsql_stats`
-
+       * `TestLogic_distsql_stats`  
+       
+Test related to upgrade will fail because it downloads CockroachDB binary tar which is not available to s390x.
+   * `//pkg/sql/logictest/tests/cockroach-go-testserver-upgrade-to-master:cockroach-go-testserver-upgrade-to-master_test`  
+   
 _**Note:**_
-_1. Some test cases might experience time out problem. They should pass after increasing the timeout and run the test again. To run individual test with an increased time out. For example, `pkg/bench/rttanalysis` could fail due to timeout, we do the following:_
+_Some test cases might experience time out problem. They should pass after increasing the timeout and run the test again. To run individual test with an increased time out. For example, `pkg/bench/rttanalysis` could fail due to timeout, we increase timeout in BUILD.bazel as well as provide --test_timeout flag to the command:_
 
+```
+diff --git a/pkg/bench/rttanalysis/BUILD.bazel b/pkg/bench/rttanalysis/BUILD.bazel
+index b1d724d0c0..c1da50df44 100644
+--- a/pkg/bench/rttanalysis/BUILD.bazel
++++ b/pkg/bench/rttanalysis/BUILD.bazel
+@@ -52,7 +52,7 @@ go_test(
+         "validate_benchmark_data_test.go",
+         "virtual_table_bench_test.go",
+     ],
+-    args = ["-test.timeout=895s"],
++    args = ["-test.timeout=3600s"],
+     data = glob(["testdata/**"]),
+     embed = [":rttanalysis"],
+     shard_count = 16,     
+```
 ```
 cd $SOURCE_ROOT/cockroach
 ./dev test pkg/bench/rttanalysis -v -- --test_timeout=3600
@@ -226,14 +247,12 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v22.2.7-dirty
-Build Time:       2023/01/05 19:20:45
+Build Tag:        v23.1.2-dev
+Build Time:
 Distribution:     CCL
-Platform:         linux s390x (s390x-linux-gnu)
-Go Version:       go1.19.1
-C Compiler:       gcc 11.3.0
-Build Commit ID:  07a53a36601e9ca5fcffcff55f69b43c6dfbf1c1
-Build Type:       development
+Platform:         linux s390x
+Go Version:       go1.19.4
+C Compiler:       gcc 11.3.1 20221121 (Red Hat 11.3.1-4)
 ```
 
 Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-cluster.html) link to start a local cluster and CockroachDB SQL.
