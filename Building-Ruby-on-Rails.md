@@ -4,13 +4,13 @@ Below versions of Ruby on Rails are available in respective distributions at the
 
   * Ubuntu 20.04 has `5.2.3`
   * Ubuntu 22.04 has `6.1.4.1`
-  * Ubuntu (23.04, 23.10) has `6.1.7.3`
-  * SLES (15 SP4, 15 SP5) have `5.2.3`
+  * Ubuntu 23.10 has `6.1.7.3`
+  * SLES 15 SP5 has `5.2.3`
 
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.1.1 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04, 23.10)
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.1.2 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -33,13 +33,13 @@ _**General Notes:**_
       sqlite3 --version
       ```
 
-   * RHEL (8.6, 8.8)
+   * RHEL (8.6, 8.8, 8.9)
        ```
        sudo yum groupinstall -y 'Development Tools'
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl libyaml-devel
        ```
        
-   * RHEL (9.0, 9.2)
+   * RHEL (9.0, 9.2, 9.3)
        ```
        sudo yum install -y rpmdevtools
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl ruby ruby-devel libyaml-devel
@@ -50,12 +50,7 @@ _**General Notes:**_
        sudo zypper install -y bison flex libopenssl-devel libyaml-devel libffi48-devel readline-devel zlib-devel gdbm-devel ncurses-devel tcl-devel tk-devel sqlite3-devel gcc make wget shared-mime-info tar  gcc-c++ libxslt-devel npm14 timezone curl
        ```
 
-   * SLES (15 SP4)
-       ```
-       sudo zypper install -y wget gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm16 curl
-       ```
-
-   * SLES (15 SP5)
+      * SLES (15 SP5)
        ```
        sudo zypper install -y wget gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm18 curl
        ```
@@ -67,13 +62,13 @@ _**General Notes:**_
 
        ```
     
-   * Ubuntu (22.04, 23.04, 23.10)
+   * Ubuntu (22.04, 23.10)
        ```
        sudo apt-get update
        sudo apt-get install -y wget ruby ruby-dev curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git libyaml-dev
        ```
 
-#### 1.2) Build Ruby (For RHEL (7.8, 7.9, 8.6, 8.8) , SLES (12 SP5, 15 SP4, 15 SP5) , UBUNTU (20.04) )
+#### 1.2) Build Ruby (For RHEL (7.8, 7.9, 8.6, 8.8, 8.9) , SLES (12 SP5, 15 SP5) , UBUNTU (20.04) )
  * [Building Ruby](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby) 
 
 #### 1.3) Correct the gem environment for a standard user
@@ -89,14 +84,14 @@ _**General Notes:**_
 
     gem install rake                         		# For Ubuntu
 
-    gem install rails -v 7.1.1               		# For All except SLES 15.x
-    gem install rails -v 7.1.1 -- --use-system-libraries	#For SLES 15.x
+    gem install rails -v 7.1.2               		# For All except SLES 15.x
+    gem install rails -v 7.1.2 -- --use-system-libraries	#For SLES 15.x
 
 #### 1.6) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 7.1.1
+       Rails 7.1.2
 
 ## Step 2: Verification
 
@@ -124,7 +119,7 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '7.1.1'" >> Gemfile
+	echo "gem 'rails', '7.1.2'" >> Gemfile
     gem install racc -v '1.6.2'  #For Ubuntu 23.x only
 	bundle install
 	bundle exec rails new . --force --skip-bundle
