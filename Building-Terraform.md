@@ -172,7 +172,7 @@ go test -race ./internal/terraform ./internal/command ./internal/states
 * Change CLI configurations temporarily to use locally built provider plugins
   ```bash
   cd $HOME
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.6.1/patch/.terraformrc
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.6.4/patch/.terraformrc
   sed -i "s#HOME__PATH#$HOME#g" .terraformrc
   ```
 * Run e2e tests
