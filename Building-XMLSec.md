@@ -4,18 +4,18 @@ Below versions of XMLSec are available in respective distributions:
 
 *    RHEL (7.8, 7.9) have `1.2.20`
 *    RHEL (8.6, 8.8) have `1.2.25`
-*    RHEL (9.0, 9.2) have `1.2.29`
-*    SLES (12 SP5) has `1.2.28`
+*    RHEL (9.0, 9.2, 9.3) have `1.2.29`
+*    SLES (12 SP5) has `1.2.26`
 *    SLES (15 SP4, 15 SP5) have `1.2.37`
 *    Ubuntu 20.04 has `1.2.28`
 *    Ubuntu 22.04 has `1.2.33`
-*    ubuntu 23.04 has `1.2.37`
+*    Ubuntu (23.04, 23.10) have `1.2.37`
 
-The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.2 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2, 9.3)
 *    SLES (12 SP5, 15 SP4, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.04)
+*    Ubuntu (20.04, 22.04, 23.04, 23.10)
 
 _**General Notes:**_
 
@@ -45,7 +45,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
     sudo yum install -y git make libtool libxslt-devel libtool-ltdl-devel diffutils openssl-devel wget tar texinfo gettext python2-devel 
     ```
     
-*   RHEL (9.0, 9.2)
+*   RHEL (9.0, 9.2, 9.3)
     ```shell
     sudo yum install -y git make libtool libxslt-devel libtool-ltdl-devel diffutils tar wget perl-CPAN
     ```
@@ -63,7 +63,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
     sudo zypper install -y git-core gcc make libtool libxslt-devel libopenssl-devel gawk
     ```
 
-*  Ubuntu (20.04, 22.04, 23.04)
+*  Ubuntu (20.04, 22.04, 23.04, 23.10)
    ```shell
    sudo apt-get update
    sudo apt-get install -y git make libtool libxslt1-dev autoconf libssl-dev libtool-bin pkg-config libxmlsec1-openssl
@@ -131,7 +131,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
    git clone https://github.com/lsh123/xmlsec.git
    cd xmlsec
-   git checkout xmlsec_1_3_1
+   git checkout xmlsec_1_3_2
    ```
 #### 2.7) Generate and then run the configuration
    ```
