@@ -237,7 +237,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   URL=https://github.com/Kitware/CMake/releases/download/v3.17.4/cmake-3.17.4.tar.gz
   curl -sSL $URL | tar xzf -
   cd cmake-3.17.4
-  ./bootstrap
+  ./bootstrap --prefix=/usr
   make
   sudo make install
 ```
@@ -488,7 +488,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   cd libdeflate
   git checkout v1.18
   cmake -Bbuild -H. -DCMAKE_INSTALL_PREFIX=/usr/local
-  cmake --build build --target install
+  sudo cmake --build build --target install
   libbuild=${SOURCE_ROOT}/libdeflate
   export PATH=$libbuild/build:$PATH
   export LD_LIBRARY_PATH=$libbuild/lib:$LD_LIBRARY_PATH
