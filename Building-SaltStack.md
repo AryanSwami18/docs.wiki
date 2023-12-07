@@ -1,14 +1,14 @@
 # Building SaltStack
 
 Below versions of SaltStack(Salt) are available in respective distributions at the time of creation of these build instructions:  
-*   SLES 15 SP1 has `2019.2.0`
-*   Ubuntu 16.04 has `2015.8.8`
-*   Ubuntu 18.04 has `2017.7.4`
+*   SLES 15 SP4 has `3006.0`
+*   Ubuntu 22.04 has `3004.1`
+*   RHEL (9.0, 9.2) have `3005.2`
 
-The instructions provided below specify the steps to build SaltStack v3000.3 on Linux on IBM Z for the following distributions:
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
-*   SLES (12 SP5, 15 SP1)
-*   Ubuntu (16.04, 18.04)
+The instructions provided below specify the steps to build SaltStack v3006.3 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*   SLES (12 SP5, 15 SP4)
+*   Ubuntu (20.04, 22.04)
            
 _**General notes:**_ 
 
@@ -20,20 +20,50 @@ _**General notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   Install Python 3.7.x (Only for RHEL, SLES, Ubuntu 16.04, Ubuntu 18.04) -- 
-Instructions for building Python 3.7.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
+*   Install Python 3.7.x or higher (Only for RHEL 7.x, RHEL 8.x, SLES, Ubuntu 20.04) -- 
+Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
+**Note:** Python 3.10.2 is verified when creating this instruction
 
-*   RHEL (7.6, 7.7, 7.8, 8.1, 8.2)
+*   RHEL (9.x)
     ```
-    sudo yum install -y procps-ng cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget
+    sudo yum install -y procps-ng cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget cmake python3-pip python3-devel
     ```
-   	*   Install M2Crypto
+    *   Install M2Crypto
         ```
-        sudo /usr/local/bin/pip3 install --upgrade pip 
-        sudo -H /usr/local/bin/pip3 install M2Crypto
+        sudo -H pip install M2Crypto
+        ```
+*   RHEL (8.x)
+    ```
+    sudo yum install -y procps-ng cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget cmake
+    ```
+
+    *   Install M2Crypto
+        ```
+        sudo /usr/local/bin/python3.10 -m pip install M2Crypto
         ```
 
-    *   Install ZeroMQ
+*   SLES (12 SP5)
+    ```bash
+    sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel zeromq-devel
+     ```
+
+*   SLES (15 SP4)
+    ```bash
+    sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libffi-devel libopenssl-devel libxml2-devel libxslt-devel make man tar wget zeromq-devel cmake libnghttp2-devel
+     ```
+
+*   Ubuntu (20.04)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-pip tar wget libz-dev pkg-config apt-utils curl cmake
+    ```
+*   Ubuntu (22.04)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar wget libz-dev pkg-config apt-utils curl cmake make
+    ```
+
+*   Install ZeroMQ (Only RHEL)
         ```
         cd $SOURCE_ROOT
         wget https://github.com/zeromq/zeromq4-1/releases/download/v4.1.6/zeromq-4.1.6.tar.gz
@@ -44,107 +74,121 @@ Instructions for building Python 3.7.x can be found [here](https://github.com/li
         sudo make install
         sudo ldconfig
         ```
-
-*   SLES (12 SP5, 15 SP1)
+    
+*   Install Rust
     ```bash
-    sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libffi-devel libopenssl-devel libxml2-devel libxslt-devel make man tar wget zeromq-devel
-     ```
-    *   Install pip
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+    source $HOME/.cargo/env
+    rustup default 1.56.0 (Only Ubuntu, RHEL(9.x and 8.x) and SLES)
+    rustup default 1.64.0 (Only RHEL 7.x)
+    ```
 
-        ```
-        curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
-        sudo env PATH=$PATH python3 get-pip.py
-	    sudo python3 get-pip.py
-        ```
-
-*   Ubuntu (16.04, 18.04)
+*   Install Libgit2 (Only Ubuntu, RHEL8.x, RHEL7.x, SLES and RHEL9.2)
     ```bash
-    sudo apt-get update
-    sudo apt-get install -y g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar wget libz-dev
+    cd /usr/local
+    sudo wget https://github.com/libgit2/libgit2/archive/refs/tags/v1.4.6.tar.gz -O libgit2-1.4.6.tar.gz
+    sudo tar xzf libgit2-1.4.6.tar.gz
+    cd libgit2-1.4.6/
+    sudo cmake .
+    sudo make
+    sudo make install
+    ```
+
+*   Install Libgit2 (Only RHEL 9.0)
+    ```bash
+    cd /usr/local
+    sudo wget https://github.com/libgit2/libgit2/archive/refs/tags/v1.1.1.tar.gz -O libgit2-1.1.1.tar.gz
+    sudo tar xzf libgit2-1.1.1.tar.gz
+    cd libgit2-1.1.1/
+    sudo cmake .
+    sudo make
+    sudo make install
     ```
 
 ### Step 2: Clone the repository and install SaltStack
 ```bash
 cd $SOURCE_ROOT
-git clone git://github.com/saltstack/salt
+git clone https://github.com/saltstack/salt.git
 cd salt
-git checkout v3000.3
+git checkout v3006.3
 ```
 
-* Only for Ubuntu(18.04)
+* Only for Ubuntu
 ```
-sudo -H pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado python-dateutil genshi
+sudo -H pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures==2.2.0 tornado python-dateutil genshi
 sudo -H pip3 install -e .
 ```
-* Only for RHEL and SLES
+* Only for RHEL(9.0)
 ```
-sudo -H /usr/local/bin/pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado python-dateutil genshi
-sudo -H /usr/local/bin/pip3 install -e .
-```
-* Only for Ubuntu 16.04
-```
-sudo pip3 install --upgrade pip
 sudo -H pip install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado python-dateutil genshi
 sudo -H pip install -e .
+```
+* Only for RHEL(7.x and 8.x), SLES
+```
+sudo /usr/local/bin/python3.10 -m pip install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado python-dateutil genshi
+sudo /usr/local/bin/python3.10 -m pip install -e .
 ```
 
 ### Step 3: Configure SaltStack to run self-contained version
 ```bash
-cd $SOURCE_ROOT
-mkdir -p $SOURCE_ROOT/etc/salt/pki/{master,minion}
-cp ./salt/conf/master ./salt/conf/minion $SOURCE_ROOT/etc/salt/
+cd $SOURCE_ROOT/salt
+mkdir -p local/etc/salt/
 ```
-
-*   Edit config file `$SOURCE_ROOT/etc/salt/master` as shown below 
-    ```diff
-    -	    #user: root
-    +	    user: <username>
-    -	    #root_dir: /
-    +	    root_dir: /<source_root>/
+*   Create a master config file as `local/etc/salt/master`:
+    ```bash
+    cat <<EOF >local/etc/salt/master
+    user: $(whoami)
+    root_dir: $PWD/local/
+    publish_port: 55505
+    ret_port: 55506
+    EOF
     ```
-    _**Note**:  Change the publish_port and ret_port values if required_
 
-
-*   Edit config file `$SOURCE_ROOT/etc/salt/minion` as shown below
-    ```diff
-    -	    #master: salt
-    +	    master: localhost
-    -	    #user: root
-    +	    user: <username>
-    -	    #root_dir: /
-    +	    root_dir: /<source_root>/
+*   Create a minion config as `local/etc/salt/minion`:
+    ```bash
+    cat <<EOF >local/etc/salt/minion
+    user: $(whoami)
+    root_dir: $PWD/local/
+    master: localhost
+    id: saltdev
+    master_port: 55506
+    EOF
     ```
     _**Note**: If the ret_port value in the master config file is changed, set the same value to master_port value in the minion config file_
 
-*   Start the master and minion, accept the minion's key, and verify your local Salt installation is working:
+*   Now you can start your Salt master and minion, specifying the config dir.:
     ```bash
-    cd $SOURCE_ROOT
-    salt-master -c ./etc/salt -d
-    salt-minion -c ./etc/salt -d
-    salt-key -c ./etc/salt -L
-    salt-key -c ./etc/salt -A
-    salt -c ./etc/salt '*' test.version
+    cd $SOURCE_ROOT/salt
+    salt-master --config-dir=local/etc/salt/ --log-level=debug --daemon
+    salt-minion --config-dir=local/etc/salt/ --log-level=debug --daemon
     ```
-
+*   Now you should be able to accept the minion key:
+    ```bash
+    salt-key -c local/etc/salt -Ay
+    ```
+*   Check that your master/minion are communicating:
+    ```bash
+    salt -c local/etc/salt \* test.version
+    ```
 ### Step 4: Test SaltStack (Optional)
-* Only for Ubuntu 
+* Only for (Ubuntu and RH9.x)
+    ```bash
+    cd $SOURCE_ROOT/salt
+    python3 -m pip install nox
+    python3 -m nox -e "test-3(coverage=False)" -- tests/pytests/unit/cli/test_batch.py
+    ```
+* Only for RHEL(8.x) and SLES (15.4)
 ```bash
 cd $SOURCE_ROOT/salt
-sudo -H pip3 install jsonschema==2.6.0
-sudo -H pip3 install -r requirements/pytest.txt
-sudo python3 tests/runtests.py
+sudo /usr/local/bin/python3.10 -m pip install nox
+python3 -m nox -e "test-3(coverage=False)" -- tests/pytests/unit/cli/test_batch.py
 ```
-* Only for RHEL and SLES
+* Only for RHEL(7.x) and SLES (12.5)
 ```bash
 cd $SOURCE_ROOT/salt
-sudo ln -s /usr/local/bin/python3.7 /usr/bin/python3.7
-sudo -H /usr/local/bin/pip3 install jsonschema==2.6.0
-sudo -H /usr/local/bin/pip3 install -r requirements/pytest.txt
-sudo /usr/local/bin/python3 tests/runtests.py
+sudo /usr/local/bin/python3.10 -m pip install nox
+CFLAGS="-std=c99" python3 -m nox -e "test-3(coverage=False)" -- tests/pytests/unit/cli/test_batch.py
 ```
-
-_**Note:** User can ignore intermittent test-case failures as it does not affect the functionality. 
-Test failures seen in the following modules can be ignored as those are not related to IBM Z Systems: Integration tests for modules - test_timezone, test_network, test_saltutil, test_match. For states - test_match and shell.test_spm._
 
 ### References: 
 [https://docs.saltstack.com/en/latest/topics/installation/index.html](https://docs.saltstack.com/en/latest/topics/installation/index.html)  
