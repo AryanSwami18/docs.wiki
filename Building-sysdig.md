@@ -5,8 +5,8 @@ Below versions of Sysdig are available in respective distributions at the time o
 * Ubuntu 22.04 has `0.27.1`
 * Ubuntu 23.04 has `0.29.3`
 
-The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.33.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.34.0 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2, 9.3)
 *    Ubuntu (20.04, 22.04, 23.04)
 
 _**General Notes:**_
@@ -20,7 +20,7 @@ If you want to build Sysdig using manual steps, go to step 2.
 Use the following commands to build Sysdig using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Sysdig). Please make sure you have wget installed.
     
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.33.1/build_sysdig.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.34.0/build_sysdig.sh
 
 # Run bash build_sysdig.sh 
 bash build_sysdig.sh  [Provide -t option for executing build with tests] 
@@ -42,9 +42,9 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     source /opt/rh/rh-git227/enable
     ```
 
-  * RHEL (8.6, 8.8, 9.0, 9.2)
+  * RHEL (8.6, 8.8, 9.0, 9.2, 9.3)
     ```sh
-    sudo yum install -y gcc gcc-c++ git cmake pkg-config elfutils-libelf-devel kernel-devel kmod perl
+    sudo yum install -y gcc gcc-c++ git cmake pkg-config elfutils-libelf-devel kernel-devel-$(uname -r) kmod perl
     ```
 
   * Ubuntu (20.04, 22.04, 23.04)
@@ -88,7 +88,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   cd $SOURCE_ROOT
   git clone https://github.com/draios/sysdig.git
   cd sysdig
-  git checkout 0.33.1
+  git checkout 0.34.0
   mkdir build
 ```
 
@@ -96,7 +96,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 ### Step 4.1: Configure
 ```sh
   cd $SOURCE_ROOT/sysdig/build
-  cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.33.1 ..
+  cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.34.0 ..
 ```
 
 ### Step 4.2: Build Sysdig
@@ -132,7 +132,7 @@ All the test cases should pass.
     ```
   The output should be:
      ```sh
-    sysdig version 0.33.1
+    sysdig version 0.34.0
     ```
 
 * Validate sysdig and csysdig binaries
