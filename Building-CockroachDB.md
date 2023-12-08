@@ -52,9 +52,14 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 libresolv-wrapper libkeyutils-dev
     ```
 
-* Ubuntu (22.04, 23.04, 23.10)
+* Ubuntu (22.04, 23.04)
     ```shell
     sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev
+    ```
+    
+* Ubuntu 23.10
+    ```shell
+    sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev bzip2
     ```
 
 #### 1.3) Build and install GCC 10.2.0 (Only for RHEL 7.x and Ubuntu 23.10)
