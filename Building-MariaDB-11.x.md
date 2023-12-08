@@ -3,11 +3,10 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.6, 8.8) has `10.3.35`
-*    RHEL (9.0, 9.2) has `10.5.16`
+*    RHEL (8.6, 8.8) has `10.3.39`
+*    RHEL (9.0, 9.2) has `10.5.22`
 *    SLES 12 SP5 has `10.2.44`
-*    SLES 15 SP4 has `10.6.14`
-*    SLES 15 SP5 has `10.6.15`
+*    SLES (15 SP4, 15 SP5) has `10.6.15`
 *    Ubuntu 20.04 has `10.3.38`
 *    Ubuntu 22.04 has `10.6.12`
 *    Ubuntu 23.04 has `10.11.2`
@@ -172,6 +171,7 @@ _**Note:** All test cases should pass successfully._
    make test
    sudo make install
    ```
+_**Note:** ssl related tests from gu_tests++ module fail both on intel as well as s390x because the ca cert has expired. Community will fix it in next Galera release. More details can be found [here](https://github.com/codership/galera/issues/652)._
 
 The MariaDB configuration file, for example /etc/my.cnf,  needs to be updated as well.
 The exact configuration values will be different for each installation. The following is an example for a two-node cluster:
