@@ -2,21 +2,18 @@
 
 Below versions of Apache HTTP Server are available in respective distributions at the time of creation of these build instructions:
 *    RHEL (7.8, 7.9) have `2.4.6`
-*    RHEL (8.6, 8.8) have `2.4.37`
-*    RHEL 9.0 has `2.4.53`
-*    RHEL 9.2 has `2.4.57`
+*    RHEL (8.6, 8.8, 8.9) have `2.4.37`
+*    RHEL (9.0, 9.2, 9.3) have `2.4.57`
 *    SLES 12 SP5 has `2.4.51`
-*    SLES 15 SP4 has `2.4.51`
 *    SLES 15 SP5 has `2.4.51`
 *    Ubuntu 20.04 has `2.4.41`
 *    Ubuntu 22.04 has `2.4.52`
-*    Ubuntu 23.04 has `2.4.55`
 *    Ubuntu 23.10 has `2.4.57`
 
 The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.58 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-*	SLES (12 SP5, 15 SP4, 15 SP5)
-*	Ubuntu (20.04, 22.04, 23.04, 23.10)
+*	RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*	SLES (12 SP5, 15 SP5)
+*	Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -38,17 +35,17 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ## Step 2: Build Apache HTTP Server
 #### 2.1) Install dependencies
-* RHEL (7.8, 7.9, 9.0, 9.2)
+* RHEL (7.8, 7.9, 9.0, 9.2, 9.3)
   ```sh
   sudo yum install -y git openssl openssl-devel python gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel file which wget tar procps
   ```
 
-* RHEL (8.6, 8.8)
+* RHEL (8.6, 8.8, 8.9)
   ```sh
   sudo yum install -y git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel diffutils file which wget tar procps
   ```
 
-* SLES (12 SP5, 15 SP4, 15 SP5)
+* SLES (12 SP5, 15 SP5)
   ```sh
   sudo zypper install -y git openssl libopenssl-devel python3 gcc libtool autoconf make libpcre1 pcre-devel libxml2-tools libxml2-devel libexpat-devel which wget tar awk
   ```
@@ -59,7 +56,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo apt-get install -y git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar
   ```
   
-* Ubuntu (22.04, 23.04, 23.10)
+* Ubuntu (22.04, 23.10)
   ```sh
   sudo apt-get update
   sudo apt-get install -y git python3 openssl gcc autoconf2.69 make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar
