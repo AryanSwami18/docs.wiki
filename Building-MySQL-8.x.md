@@ -6,7 +6,7 @@ Below versions of MySQL are available in respective distributions at the time cr
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.1.0 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 *   SLES 15 SP4
-*   Ubuntu 22.04
+*   Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -58,7 +58,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     sudo ln -sf /usr/bin/cpp-11 /usr/bin/cpp
     ```
-*   Ubuntu (22.04)
+*   Ubuntu (20.04, 22.04)
     ```
     sudo apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 python2 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip
@@ -160,7 +160,7 @@ cd build
     make -j $(nproc)
     sudo make install   
     ```
-*   RHEL(8.x, 9.x), SLES (15 SP4), Ubuntu (22.04)
+*   RHEL(8.x, 9.x), SLES (15 SP4), Ubuntu (20.04, 22.04)
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make -j $(nproc)
