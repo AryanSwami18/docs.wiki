@@ -4,6 +4,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 *   RHEL (8.6, 8.8) have `1.8.27`
 *   RHEL (9.0, 9.2) have `2.4.22`
+*   sles 12 SP5 has `1.6.15`
 *   Ubuntu 20.04 has `2.0.31`
 *   Ubuntu 22.04 has `2.4.22`
 *   Ubuntu 23.04 has `2.6.9`
@@ -11,7 +12,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.8.3 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-*   SLES (12 SP5, 15 SP4, 15 SP5)
+*   SLES (12 SP5, 15 SP5)
 *   Ubuntu (20.04, 22.04, 23.04, 23.10)
 
 _**General Notes:**_
@@ -60,7 +61,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y awk gcc gzip make tar wget xz zlib-devel libopenssl-devel libcurl-devel pcre2-devel systemd-devel readline-devel perl
     ```
     
-*   SLES 15 (SP4, SP5)
+*   SLES 15 SP5
     ```bash
     sudo zypper install -y awk gcc gzip make tar wget xz zlib-devel libopenssl-devel lua53-devel pcre2-devel systemd-devel 
     ```
@@ -158,7 +159,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo zypper install -y ninja socat python curl
     ```
 
-*   SLES 15 (SP4, SP5)
+*   SLES 15 SP5
     ```bash
     sudo zypper install -y ninja socat python curl 
     ```
