@@ -50,13 +50,15 @@ mkdir -p $CACHE_DIRECTORY
 ```bash
 sudo subscription-manager repos --enable codeready-builder-for-rhel-8-s390x-rpms
 sudo subscription-manager repos --enable rhel-8-for-s390x-appstream-rpms
-sudo yum install gcc-toolset-10 gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ gcc-toolset-10-libatomic-devel
+sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+sudo yum install -y gcc-toolset-10 gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ gcc-toolset-10-libatomic-devel
 sudo ln -sf /opt/rh/gcc-toolset-10/root/usr/bin/gcc /usr/local/bin/gcc
 sudo ln -sf /opt/rh/gcc-toolset-10/root/usr/bin/g++ /usr/local/bin/g++
 sudo yum install -y atk-devel autoconf automake binutils-devel bison bzip2 \
   cmake cups-devel flex git gnome-keyring libcurl-devel langpacks-en glibc-all-langpacks \
   libev-devel libtool make ncurses-devel ninja-build openssl-devel openssl-perl \
-  python2 python3 python3-devel python3-httplib2 tar texinfo unzip wget which xz xz-devel glib2-devel
+  python2 python3 python3-devel python3-httplib2 tar texinfo unzip wget which xz xz-devel \
+	glib2-devel clang diffutils libstdc++-devel procps asciidoctor
 
 sudo ln -sf /usr/bin/python3 /usr/bin/python
 export CC=/opt/rh/gcc-toolset-10/root/usr/bin/gcc
@@ -66,11 +68,13 @@ export LANG=en_US.UTF-8
 
 *   RHEL (9.0, 9.2)
 ```bash
-sudo yum install -y gcc gcc-c++ libatomic atk-devel autoconf automake binutils-devel bison bzip2 perl-CPAN \
-      perl-devel ca-certificates cmake cups-devel flex git gnome-keyring libcurl-devel langpacks-en glibc-all-langpacks \
-      libev-devel libtool make ncurses-devel ninja-build openssl-devel openssl-perl python3 python3-devel python3-httplib2 \
-      tar xmlto texinfo unzip wget which xz xz-devel glib2-devel zlib-devel libunwind-devel libsodium-devel liburing-devel libaio-devel \
-      diffutils libstdc++* procps asciidoctor
+sudo subscription-manager repos --enable codeready-builder-for-rhel-9-s390x-rpms
+sudo subscription-manager repos --enable rhel-9-for-s390x-appstream-rpms
+sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+sudo yum install -y gcc gcc-c++ atk-devel autoconf automake binutils-devel bison bzip2 \
+  cmake cups-devel flex git gnome-keyring libcurl-devel langpacks-en glibc-all-langpacks \
+  libtool make ncurses-devel ninja-build openssl-devel openssl-perl perl-core \
+  python3 python3-devel tar texinfo unzip wget which xz xz-devel glib2-devel clang compat-openssl11 python3-httplib2 asciidoctor
 sudo ln -sf /usr/bin/python3 /usr/bin/python
 export LANG=en_US.UTF-8
 export CC=/usr/bin/gcc
