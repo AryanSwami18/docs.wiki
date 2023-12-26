@@ -19,7 +19,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.35.0/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.36.2/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -33,7 +33,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
   * RHEL (7.8, 7.9)
     ```bash
-    sudo yum install -y devtoolset-9-gcc devtoolset-9-gcc-c++ devtoolset-9-toolchain devtoolset-9-libstdc++-devel glibc-static openssl-devel autoconf automake libtool createrepo expect git which rpm-build git libarchive wget bzip2 perl-FindBin make autoconf automake pkg-config patch elfutils-libelf-devel diffutils kernel-devel-$(uname -r) kmod
+    sudo yum install -y devtoolset-9-gcc devtoolset-9-gcc-c++ devtoolset-9-toolchain devtoolset-9-libstdc++-devel glibc-static openssl-devel autoconf automake libtool createrepo expect git which rpm-build git libarchive wget bzip2 perl-FindBin perl-IPC-Cmd make autoconf automake pkg-config patch elfutils-libelf-devel diffutils kernel-devel-$(uname -r) kmod
 	source /opt/rh/devtoolset-9/enable
     ```
 
@@ -53,7 +53,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     SLES_KERNEL_VERSION=$(uname -r | sed 's/-default//')
     SLES_KERNEL_PKG_VERSION=$(sudo zypper se -s 'kernel-default-devel' | grep ${SLES_KERNEL_VERSION} | head -n 1 | cut -d "|" -f 4 - | tr -d '[:space:]')
 
-	  sudo zypper install -y --force-resolution gcc gcc9 gcc9-c++ git-core patch which automake autoconf libtool libopenssl-devel libcurl-devel libelf-devel "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" tar curl make
+    sudo zypper install -y --force-resolution gcc gcc9 gcc9-c++ git-core patch which automake autoconf libtool libopenssl-devel libcurl-devel libelf-devel "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" tar curl make
 
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 50
@@ -80,7 +80,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc rpm linux-headers-$(uname -r) kmod
     ```
 
-  * Ubuntu (22.04, 23.10)
+  * Ubuntu 22.04
     
     For Ubuntu 22.04, if the current kernel version is `5.15.0-71-generic`, please upgrade it to a higher version such as `5.15.0-73-generic` first, since `linux-tools-5.15.0-71-generic` package doesn't exist in the repository.
 
@@ -88,11 +88,48 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo apt-get update
     sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
     ```
+  
+  * Ubuntu 23.10
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc gcc-12 g++-12 rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 100 --slave /usr/bin/g++ g++ /usr/bin/g++-12
+    export CC=$(which gcc)
+    export CXX=$(which g++)
+    ```
+  
+  * Install GCC v10.2.0 (Only for RHEL 7.x)
+    ```sh
+    cd $SOURCE_ROOT
+    sudo yum groupinstall -y 'Development Tools'
+    sudo yum install -y wget tar git libtool autoconf make curl python3
+    sudo yum install -y hostname tar zip gcc-c++ unzip python3 cmake curl wget gcc vim patch binutils-devel tcl gettext
+    GCC_VERSION=10.2.0
+    wget https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.gz
+    tar -xf gcc-${GCC_VERSION}.tar.gz
+    cd gcc-${GCC_VERSION}
+    ./contrib/download_prerequisites
+    mkdir objdir
+    cd objdir
+    ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
+         --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
+         --enable-threads=posix --with-system-zlib --disable-multilib
+    make -j $(nproc)
+    sudo make install
+    sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+    sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
+    sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
+    export PATH=/opt/gcc/bin:"$PATH"
+    export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
+    export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/${GCC_VERSION}/include
+    export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/${GCC_VERSION}/include
+    ```
 
   * Install Go v1.18.8 (Only for RHEL(7.x, 8.x), SLES 12 SP5 and Ubuntu)
     ```sh
     cd $SOURCE_ROOT
-    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh 
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
+    sed -i 's:"ubuntu-23.04":"ubuntu-23.04" | "ubuntu-23.10":g' build_go.sh #(Only for Ubuntu 23.10)
     bash build_go.sh -y -v 1.18.8
     export GOPATH=$SOURCE_ROOT 
     export PATH=$GOPATH/bin:$PATH
