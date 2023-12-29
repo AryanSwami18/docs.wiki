@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.8.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.11.1 on Linux on IBM Z for the following distributions:
 
 - RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 - SLES (12 SP5, 15 SP4, 15 SP5)
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.8.2/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.11.1/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -105,7 +105,7 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
   python3 -V
   ```
 
-- Install `pip` (for Ubuntu, RHEL 8.x, RHEL 9.x and SLES 15.x)
+- Install `pip` (for Ubuntu, RHEL 8.x, RHEL 9.x and SLES)
 
   ```bash
   wget --no-check-certificate https://bootstrap.pypa.io/get-pip.py
@@ -138,9 +138,9 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
 
 ```bash
 cd $SOURCE_ROOT
-wget --no-check-certificate https://go.dev/dl/go1.19.10.linux-s390x.tar.gz
-chmod ugo+r go1.19.10.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.19.10.linux-s390x.tar.gz
+wget --no-check-certificate https://go.dev/dl/go1.20.10.linux-s390x.tar.gz
+chmod ugo+r go1.20.10.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.20.10.linux-s390x.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
@@ -188,9 +188,9 @@ export PYTHON_ENV=/tmp/venv3
 export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for RHEL 7.x and SLES 12.5
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v8.8.2 https://github.com/elastic/beats.git
+git clone -b v8.11.1 https://github.com/elastic/beats.git
 cd beats
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.8.2/patch/metricbeat.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.11.1/patch/metricbeat.patch | git apply
 ```
 
 ### 3.2) Compile, test and generate configuration files for `Beats`
