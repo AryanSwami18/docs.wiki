@@ -9,11 +9,11 @@ _**General Notes:**_
 Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, Java needs to be installed on mentioned distributions.
 
   _**Note:**_
-  * _At the time of creation of these build instructions, Apache Kafka 3.5.1 was verified with JDK 11 version (Temurin-11.0.19+7) and (IBM Semeru Runtime Certified Edition 11.0.19+7 (build 11.0.19+7)) and for JDK 17 version (Temurin-17.0.7+7) and (semeru-17.0.7+7)_
+  * _At the time of creation of these build instructions, Apache Kafka 3.6.0 was verified with JDK 11 version (Temurin-11.0.19+7) and (IBM Semeru Runtime Certified Edition 11.0.19+7 (build 11.0.19+7)) and for JDK 17 version (Temurin-17.0.9+9) and (Semeru-17.0.8.1+1)_
 
 ## Step 1: Install Prerequisites  
 
-  * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+  * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
       ```shell
         sudo yum install -y tar gzip
       ```
@@ -33,7 +33,7 @@ Starting with version 3.2.0, Apache Kafka binaries include native support for s3
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
         * Download and Install IBM Semeru JDK (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * SLES (12 SP5, 15 SP4, 15 SP5)
+  * SLES (12 SP5, 15 SP5)
       ```shell
         sudo zypper install -y tar gzip
       ```
@@ -53,7 +53,7 @@ Starting with version 3.2.0, Apache Kafka binaries include native support for s3
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
         * Download and Install IBM Semeru JDK (Java 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * Ubuntu (20.04, 22.04, 23.04)
+  * Ubuntu (20.04, 22.04, 23.10)
       ```shell
         sudo apt-get update
         sudo apt-get -y install tar gzip
