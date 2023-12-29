@@ -7,7 +7,7 @@ Below versions of Keystone are available in respective distributions at the time
 
 The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) latest version on Linux on IBM Z for following distributions:
 
-* RHEL (8.4, 8.6, 8.7, 9.0, 9.1)
+* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES 15 SP4
 * Ubuntu (20.04, 22.04)
 
@@ -37,13 +37,13 @@ bash build_keystone.sh
   ```bash
    export SOURCE_ROOT=/<source_root>/
   ```
-* RHEL (8.4, 8.6, 8.7)
+* RHEL (8.6, 8.8, 8.9)
   
   ```bash
   sudo yum install -y python39-devel libffi-devel curl wget openssl-devel gcc make gcc-c++ python39-mod_wsgi httpd httpd-devel mariadb-server procps sqlite-devel python39-pip perl mariadb-devel mariadb-server
   ```
 
-* RHEL (9.0. 9.1)
+* RHEL (9.0. 9.2, 9.3)
   
   ```bash
   sudo yum install -y python3-devel libffi-devel cargo curl wget openssl-devel gcc make gcc-c++ python3-mod_wsgi httpd httpd-devel procps sqlite-devel python3-pip perl
@@ -52,8 +52,8 @@ bash build_keystone.sh
   * Add below content at end of **/etc/yum.repos.d/MariaDB.repo** file:
       ```bash
       [mariadb]
-      name = MariaDB-10.11.5
-      baseurl=http://mirror.mariadb.org/mariadb-10.11.5/yum/rhel9-s390x
+      name = MariaDB-10.11.6
+      baseurl=http://mirror.mariadb.org/mariadb-10.11.6/yum/rhel9-s390x
       gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
       gpgcheck=1
       ```
