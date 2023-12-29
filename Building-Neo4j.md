@@ -5,7 +5,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.10.0) was verified at the time of creation of these instructions_
+_**Note:** Neo4j (v5.14.0) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install dependencies
 
@@ -13,17 +13,17 @@ _**Note:** Neo4j (v5.10.0) was verified at the time of creation of these instruc
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.6, 8.8, 9.0)
+* RHEL (8.6, 8.8, 9.0, 9.2)
    ```
    sudo yum install -y git wget tar
    ```
 
-* SLES (15 SP4, 15 SP5)
+* SLES (15 SP5)
    ```
    sudo zypper install -y git wget tar
    ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04)
    ```
    sudo apt-get update
    sudo apt install -y git wget tar
@@ -32,15 +32,15 @@ export SOURCE_ROOT=/<source_root>/
 * Install Maven
    ```shell
    cd $SOURCE_ROOT
-   wget https://archive.apache.org/dist/maven/maven-3/3.8.2/binaries/apache-maven-3.8.2-bin.tar.gz
-   tar -zxf apache-maven-3.8.2-bin.tar.gz
-   export PATH=$SOURCE_ROOT/apache-maven-3.8.2/bin:$PATH
+   wget https://archive.apache.org/dist/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz
+   tar -zxf apache-maven-3.9.6-bin.tar.gz
+   export PATH=$SOURCE_ROOT/apache-maven-3.9.6/bin:$PATH
    export MAVEN_OPTS="-Xmx2048m -Xss8m"
    ```
 
 ##  Step 2: Install Java
 
-* RHEL (8.6, 8.8, 9.0)
+* RHEL (8.6, 8.8, 9.0, 9.2)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
@@ -50,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
       sudo yum install -y java-17-openjdk-devel
       ```
 
-* SLES (15 SP4, 15 SP5)
+* SLES (15 SP5)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
@@ -60,7 +60,7 @@ export SOURCE_ROOT=/<source_root>/
       sudo zypper install -y java-17-openjdk-devel
       ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
@@ -83,9 +83,9 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT
    git clone https://github.com/neo4j/neo4j.git
    cd neo4j
-   git checkout 5.10.0
-   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.10.0.patch -P $SOURCE_ROOT
-   git apply $SOURCE_ROOT/neo4j-5.10.0.patch
+   git checkout 5.14.0
+   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.14.0.patch -P $SOURCE_ROOT
+   git apply $SOURCE_ROOT/neo4j-5.14.0.patch
    mvn clean install -DskipTests
    ```
 
@@ -96,6 +96,11 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT/neo4j
    mvn install --fn -B -V
    ```
+_**Note:** Following test modules have been observed to fail on both s390x and Intel._
+
+* `Neo4j - Community DBMS Integration Tests`
+* `Neo4j - Community Bolt Integration Tests`
+
 
 ## Step 6: Start server
 
