@@ -6,7 +6,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 22.04 has `3.9.13-1`
 * Ubuntu 23.04 has `3.10.8-1.1`
 * Ubuntu 23.10 has `3.12.1-1`
-* SLES 15 SP4, 15 SP5 have `3.8.11-150300.3.11.1`
+* SLES 15 SP4, 15 SP5 have `3.8.11-150300.3.14.1`
 
 The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 3.12.7 on Linux on IBM Z for the following distributions:
 *	RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
