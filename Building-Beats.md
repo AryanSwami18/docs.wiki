@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.11.1 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+- RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 - SLES (12 SP5, 15 SP4, 15 SP5)
 - Ubuntu (20.04, 22.04)
 
@@ -47,13 +47,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-g++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-g++
   ```
 
-- RHEL (8.6, 8.8)
+- RHEL (8.6, 8.8, 8.9)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
   ```
 
-- RHEL (9.0, 9.2)
+- RHEL (9.0, 9.2, 9.3)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
@@ -72,9 +72,9 @@ export SOURCE_ROOT=/<source_root>/
 
 - SLES (15 SP4, 15 SP5)
 
-```bash
-sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk xz-devel timezone
-```
+  ```bash
+  sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk xz-devel timezone
+  ```
 
 - Ubuntu (20.04, 22.04)
 
@@ -82,8 +82,25 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y git curl make wget tar gcc g++ libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev libffi-dev libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev tk-dev uuid-dev xz-utils zlib1g-dev
   ```
+### 2.1) Install and configure openssl (SL12.5 and RH7.x only)
 
-### 2.1) Install and configure Python
+  ```bash
+    OPENSSL_VERSION="1.1.1s"
+    wget -q --no-check-certificate https://www.openssl.org/source/openssl-${OPENSSL_VERSION}.tar.gz
+    tar -xzf openssl-${OPENSSL_VERSION}.tar.gz
+    cd openssl-${OPENSSL_VERSION}
+    ./config --prefix=/usr/local --openssldir=/usr/local
+    make
+    sudo make install
+    sudo ldconfig /usr/local/lib64
+    export PATH=/usr/local/bin:$PATH
+    export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
+    export LD_LIBRARY_PATH="/usr/local/lib/:/usr/local/lib64/"
+    export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
+    export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH
+  ```
+
+### 2.2) Install and configure Python
 
 - Install `Python 3.11.4`
 
@@ -134,7 +151,7 @@ sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-d
   _**Note:**_
   Upgrading Python on RHEL (7.8, 7.9) breaks system tools like yum. So we will switch back to original Python after running tests.
 
-### 2.2) Install `Go`
+### 2.3) Install `Go`
 
 ```bash
 cd $SOURCE_ROOT
@@ -146,7 +163,7 @@ sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
 ```
 
-### 2.3) Set default permissions
+### 2.4) Set default permissions
 
 ```bash
 export GOPATH=$(go env GOPATH)
@@ -292,4 +309,4 @@ or disable strict permission and ownership check from commandline
 ## Reference
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/libbeat/8.8/beats-reference.html>
+- <https://www.elastic.co/guide/en/beats/libbeat/8.11/beats-reference.html>
