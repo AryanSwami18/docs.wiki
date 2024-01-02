@@ -72,7 +72,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     source /opt/rh/devtoolset-7/enable
     source /opt/rh/rh-git227/enable
 
-    curl -L http://cpanmin.us | sudo perl - --self-upgrade
+    curl -L https://cpanmin.us | sudo perl - --self-upgrade
     sudo /usr/local/bin/cpanm YAML::XS
     sudo /usr/local/bin/cpanm Path::Tiny
     ```
@@ -85,7 +85,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         php72-ctype php72-sockets php72-gettext php72-ldap libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 \
         libevent-devel pcre-devel automake libyaml-devel perl-YAML-LibYAML perl-IPC-Run3 cmake glibc-locale libmysqld-devel \
         libnghttp2-devel which gzip libopenssl-devel ncurses-devel bison boost-devel check-devel gawk pam-devel patch
-    curl -L http://cpanmin.us | sudo perl - --self-upgrade
+    curl -L https://cpanmin.us | sudo perl - --self-upgrade
     sudo cpanm Path::Tiny
     export LC_CTYPE="en_US.UTF-8"
 
