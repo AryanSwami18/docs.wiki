@@ -2,18 +2,17 @@
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * RHEL (7.8, 7.9) have `3.6.8`
-* RHEL (8.6, 8.8, 9.0, 9.2) have `3.11.5`
+* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `3.11.5`
 * SLES 12 SP5 has `3.6.15`
-* SLES (15 SP4, 15 SP5) have `3.11.5`
+* SLES 15 SP5 has `3.11.5`
 * Ubuntu 20.04 has `3.9.5`
 * Ubuntu 22.04 has `3.10.6`
-* Ubuntu 23.04 has `3.11.2`
 * Ubuntu 23.10 has `3.11.4`
 
-The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.12.0 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04, 23.10)
+The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.12.1 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,7 +28,7 @@ _**General Notes:**_
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.12.0/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.12.1/build_python3.sh
 
    # Build Python
    bash build_python3.sh  [Provide -t option for executing build with tests] 
@@ -48,7 +47,7 @@ export SOURCE_ROOT=/<source_root>/
     source /opt/rh/devtoolset-11/enable
     ```  
 
-*   RHEL (8.6, 8.8, 9.0, 9.2)
+*   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
     ```bash
     sudo yum install -y bzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libnsl2-devel libuuid-devel make ncurses ncurses-devel openssl openssl-devel readline-devel sqlite-devel tar tk-devel wget xz zlib-devel glibc-langpack-en diffutils xz-devel
     ```
@@ -58,13 +57,13 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel gzip
     ```
 
-*   SLES (15 SP4, 15 SP5)
+*   SLES 15 SP5
     ```bash
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel readline-devel sqlite3-devel tar tk-devel wget xz-devel zlib-devel gzip timezone
     ```
 
 
-*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev 
@@ -93,25 +92,25 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.4) Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.12.0/Python-3.12.0.tgz
-tar -xzf Python-3.12.0.tgz
+wget https://www.python.org/ftp/python/3.12.1/Python-3.12.1.tgz
+tar -xzf Python-3.12.1.tgz
 ```
 
 #### 1.5) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.12.0
+cd $SOURCE_ROOT/Python-3.12.1
 ./configure --prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.12.0
+cd $SOURCE_ROOT/Python-3.12.1
 ./configure --prefix=/usr/local
 ```
 
 #### 1.6) Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.12.0
+cd $SOURCE_ROOT/Python-3.12.1
 make
 sudo make install
 
@@ -124,17 +123,12 @@ python3 -V
 ```
 The output should be:
 ```bash
-Python 3.12.0
+Python 3.12.1
 ```
 ## Step 2: Testing (Optional)
 #### 2.1) Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.12.0
-```
-Add additional dependency
-```bash
-python3 -m pip install -U pip setuptools wheel
-export SETUPTOOLS_USE_DISTUTILS=stdlib
+cd $SOURCE_ROOT/Python-3.12.1
 ```
 Run the test suites
 ```bash
@@ -143,25 +137,21 @@ make test
 
 #### 2.2) Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.12.0
+cd $SOURCE_ROOT/Python-3.12.1
 make test TESTOPTS="-v test_<suite_name>"
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.12.0
+cd $SOURCE_ROOT/Python-3.12.1
 make test TESTOPTS="-v test_pdb"
 ```
 
 _**Note:** Following python test cases have been observed to fail intermittently. They should pass on rerun._
 
 * `test_cppext` 
-* `test_peg_generator`
 * `test_tools`
 
-_**Note:** `test_email` fails on Ubuntu 23.10 for both s390x and Intel. Refer to [this](https://github.com/python/cpython/issues/109692) for more details._
-
 ## References:
-- [Release notes for Python 3.12.0](https://www.python.org/downloads/release/python-3120/)
+- [Release notes for Python 3.12.1](https://www.python.org/downloads/release/python-3121/)
 - https://github.com/python/cpython#testing
 - https://www.python.org
-- https://github.com/python/cpython/issues/105776
