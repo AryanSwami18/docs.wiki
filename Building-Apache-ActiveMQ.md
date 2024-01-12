@@ -14,7 +14,7 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v6.0.0) was verified at the time of creation of these instructions_
+_**Note:** Apache ActiveMQ(v6.0.1) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
@@ -78,7 +78,7 @@ _**Note:** Apache ActiveMQ(v6.0.0) was verified at the time of creation of these
 
    Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/), unzip binary and update `JAVA_HOME` and `PATH` accordingly.
 
- _**Note:** At the time of creation of these build instructions, Apache ActiveMQ 6.0.0 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin 17.0.6.0 (build 17.0.6+10)._
+ _**Note:** At the time of creation of these build instructions, Apache ActiveMQ 6.0.1 was verified IBM Semeru Runtime Open Edition and Eclipse Adoptium Temurin 17.0.6.0 (build 17.0.6+10)._
 
 #### 2. Set JAVA_HOME
 
@@ -125,7 +125,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO | Apache ActiveMQ 6.0.0 (localhost, ID:bafa41cde20c-36163-1700486729670-0:1) started
+    INFO | Apache ActiveMQ 6.0.1 (localhost, ID:bafa41cde20c-36163-1700486729670-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
