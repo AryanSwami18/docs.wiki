@@ -6,11 +6,11 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 * Ubuntu 23.10 has `1.10.12`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.17.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.17.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2, 9.3)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04, 23.10)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.10)
 
 ***General Notes:***
 
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.17.0/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.17.1/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -49,19 +49,19 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   source /opt/rh/rh-git227/enable
   ```
 
-* RHEL (8.6, 8.8, 9.0, 9.2, 9.3)
+* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng tar
   ```
 
-* SLES (12 SP5, 15 SP4, 15 SP5)
+* SLES (12 SP5, 15 SP5)
 
   ```bash
   sudo zypper install -y which curl gcc git-core make wget awk unzip tar
   ```
 
-* Ubuntu (20.04, 22.04, 23.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10)
 
   ```bash
   sudo apt-get update
@@ -93,7 +93,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.17.0
+git checkout v1.17.1
 make tools
 make dev
 
@@ -109,7 +109,7 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Version: '1.17.0'
+Version: '1.17.1'
 Build Date: '2023-11-16T10:08:41.224Z'
 ```
 
