@@ -1,9 +1,9 @@
 # Building HBase
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.5.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.5.7 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 
@@ -17,17 +17,17 @@ export SOURCE_ROOT=/<source_root>/
 ```
 ### 1.1) Install prerequisites
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 ```bash
 sudo yum install -y git wget tar make gcc ant hostname curl java-1.8.0-openjdk-devel
 ```
 
-* SLES (12 SP5, 15 SP4, 15 SP5)
+* SLES (12 SP5, 15 SP5)
 ```bash
 sudo zypper install -y git wget tar make gcc ant gawk gzip hostname curl java-1_8_0-openjdk-devel
 ```
 
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+* Ubuntu (20.04, 22.04, 23.10)
 ```bash
 sudo apt update
 sudo apt-get install -y git wget tar make gcc libjffi-jni hostname curl
@@ -45,18 +45,18 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
   * Download and install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 * With OpenJDK
-    * RHEL (7.8, 7.9, 8.6, 8.8, 8.7, 9.0, 9.1, 9.2)
+    * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
       * Java 8
       ```bash
       sudo yum install -y java-1.8.0-openjdk
 
-    * SLES (12 SP5, 15 SP4, 15 SP5)
+    * SLES (12 SP5, 15 SP5)
       * Java 8
       ```bash
       sudo zypper install -y java-1_8_0-openjdk
       ```
 
-    * Ubuntu (20.04, 22.04, 22.10, 23.04)
+    * Ubuntu (20.04, 22.04, 23.10)
       * Java 8
       ```bash
       sudo apt-get install -y openjdk-8-jre
@@ -90,9 +90,9 @@ export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PA
 ### 1.5) Download the HBase binary
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.5.6/hbase-2.5.6-bin.tar.gz
-tar xvf hbase-2.5.6-bin.tar.gz
-export PATH=$SOURCE_ROOT/hbase-2.5.6/bin:$PATH
+wget https://archive.apache.org/dist/hbase/2.5.7/hbase-2.5.7-bin.tar.gz
+tar xvf hbase-2.5.7-bin.tar.gz
+export PATH=$SOURCE_ROOT/hbase-2.5.7/bin:$PATH
 ```
 ### 1.6) Set the environment
 ```bash
@@ -104,7 +104,7 @@ export PATH=$SOURCE_ROOT/hbase-2.5.6/bin:$PATH
 Use the following commands to run HBase server:
 
 ```bash
-cd hbase-2.5.6/bin
+cd hbase-2.5.7/bin
 start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
@@ -115,7 +115,7 @@ hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.5.6, r7ebd4381261fefd78fc2acf258a95184f4147cee, Thu Jun 22 17:42:49 PDT 2023
+Version 2.5.7, r7ebd4381261fefd78fc2acf258a95184f4147cee, Thu Jun 22 17:42:49 PDT 2023
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
