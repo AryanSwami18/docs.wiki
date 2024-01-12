@@ -6,7 +6,7 @@
 
 [Apache Camel](https://camel.apache.org/) binary releases are available [here](https://camel.apache.org/releases/). To use these binaries, different Java flavours can be installed on the mentioned distributions.
 
-_**Note:** Apache Camel (v4.0.2) was verified at the time of creation of these instructions_
+_**Note:** Apache Camel (v4.0.3) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 
@@ -14,7 +14,7 @@ _**Note:** Apache Camel (v4.0.2) was verified at the time of creation of these i
    export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
   * With OpenJDK 17:
     ```
@@ -33,7 +33,7 @@ _**Note:** Apache Camel (v4.0.2) was verified at the time of creation of these i
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/).
 
 
-* SLES (12 SP5, 15 SP4, 15 SP5)
+* SLES (12 SP5, 15 SP5)
 
   * With OpenJDK 17:
     ```
@@ -51,7 +51,7 @@ _**Note:** Apache Camel (v4.0.2) was verified at the time of creation of these i
     ```
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/).
 
-* Ubuntu (20.04, 22.04, 23.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10)
 
   * With OpenJDK 17
     ```
@@ -81,7 +81,7 @@ _**Note:**_ Eclipse Adoptium Temurin Runtime Version `jdk-17.0.7+7`, IBM Semeru 
   ```
 
 #### 3. Use Camel jars
-To use the Camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-4.0.2/). There are also few [examples](https://github.com/apache/camel-examples/tree/main/examples#readme) available for reference.
+To use the Camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-4.0.3/). There are also few [examples](https://github.com/apache/camel-examples/tree/main/examples#readme) available for reference.
 
 _Note:_ Apache Component references provides various references that offers services for messaging, sending data, notifications and various other services that can not only resolve easy messaging and transferring data but also provide securing of data. However few components such as Deep Java Library and Kudu are not supported on s390x.  Java Flight Recorder, GraalVM Polyglot are not available in IBM Semeru Runtime (OpenJ9).  Components using Hadoop (e.g. HDFS) will fail with Semeru and [fix](https://github.com/apache/hadoop/pull/4537) will be available in next Hadoop release (a [workaround](https://github.com/eclipse-openj9/openj9/issues/14950#issuecomment-1105797810) is available for current Hadoop release).
 
@@ -91,4 +91,4 @@ If you want to build Camel from source, refer official [documentation](https://c
 - https://camel.apache.org/
 - https://camel.apache.org/components/4.0.x/
 - https://camel.apache.org/docs/
-- https://camel.apache.org/releases/release-4.0.2/
+- https://camel.apache.org/releases/release-4.0.3/
