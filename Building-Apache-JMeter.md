@@ -3,7 +3,7 @@
 Below versions of [Apache JMeter](https://jmeter.apache.org/index.html) are available in respective distributions at the time of creation of these instructions:
 
 *    Ubuntu 20.04 has `2.13-4`
-*    Ubuntu (22.04, 23.04) has `2.13-5`
+*    Ubuntu (22.04, 23.10) has `2.13-5`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -11,7 +11,7 @@ Below versions of [Apache JMeter](https://jmeter.apache.org/index.html) are avai
 
 Apache Jmeter binaries are available and can be downloaded from [here](https://archive.apache.org/dist/jmeter/binaries/). To use these binaries, Java needs to be installed on mentioned distributions.
 
-_**Note:** Apache JMeter(v5.6.2) was verified at the time of creation of these instructions_
+_**Note:** Apache JMeter(v5.6.3) was verified at the time of creation of these instructions_
 
 #### 1. Build libffi library (only needed for AdoptOpenJDK8 on Ubuntu, SLES and RHEL 9.x)
 
@@ -29,7 +29,7 @@ sudo ldconfig /usr/local/lib64
 
 #### 2. Install Java 
 
-*	RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*	RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -60,7 +60,7 @@ sudo ldconfig /usr/local/lib64
 		sudo yum install -y java-17-openjdk tar wget curl
 		```
 
-*	SLES (12 SP5, 15 SP4, 15 SP5)
+*	SLES (12 SP5, 15 SP5)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -92,7 +92,7 @@ sudo ldconfig /usr/local/lib64
 		sudo zypper install -y java-17-openjdk tar wget gzip curl
 		```
 
-*	Ubuntu (20.04, 22.04, 23.04)
+*	Ubuntu (20.04, 22.04, 23.10)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
