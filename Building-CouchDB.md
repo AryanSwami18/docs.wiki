@@ -1,10 +1,9 @@
 # Building CouchDB
 
-The instructions provided below specify the steps to build [CouchDB](https://couchdb.apache.org/) version 3.3.2 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
-* Ubuntu (22.04, 23.04)
+The instructions provided below specify the steps to build [CouchDB](https://couchdb.apache.org/) version 3.3.3 on Linux on IBM Z for the following distributions:
+* RHEL (7.8, 7.9)
 
-On Ubuntu 20.04, the `.deb` binary for CouchDB version 3.3.2 can be downloaded from [here](https://apache.jfrog.io/artifactory/couchdb-deb/pool/C/CouchDB/couchdb_3.3.2~focal_s390x.deb) and installed via `apt-get install` command. Step 2.3 below has been used to verify the pre-built binary. Please replace the credentials metioned in Step 2.3 with the ones which you specify during installation.
+On RHEL (8.x, 9.x) and Ubuntu (20.04, 22.04), binary packages for CouchDB version 3.3.3 are available and can be installed using steps given [here](https://docs.couchdb.org/en/stable/install/unix.html#installation-using-the-apache-couchdb-convenience-binary-packages)
 
 ### _**General Note:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,7 +18,7 @@ On Ubuntu 20.04, the `.deb` binary for CouchDB version 3.3.2 can be downloaded f
    Use the following commands to build CouchDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CouchDB). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.3.2/build_couchdb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CouchDB/3.3.3/build_couchdb.sh
 
    # Build CouchDB
    bash build_couchdb.sh   [Provide -t option for executing build with tests]
@@ -31,38 +30,12 @@ If the build completes successfully, go to STEP 2.2. In case of any errors, chec
 
 ```bash
 export SOURCE_ROOT=/<source_root>
-```
+sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which rh-git227-git.s390x gcc-c++ gcc openssl-devel patch js-devel java-11-openjdk-devel perl-devel gettext-devel unixODBC-devel python3-devel ncurses-devel procps-ng
+#Enable git 2.27
+source /opt/rh/rh-git227/enable
+```       
 
-* RHEL (7.8, 7.9)
-  ```bash
-  sudo yum install -y libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which rh-git227-git.s390x gcc-c++ gcc openssl-devel patch js-devel java-11-openjdk-devel perl-devel gettext-devel unixODBC-devel python3-devel ncurses-devel procps-ng
-  #Enable git 2.27
-  source /opt/rh/rh-git227/enable
-  ```
-       
-* RHEL (8.6, 8.7)
-  ```bash
-  sudo yum install -y autoconf flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl-devel patch mozjs60-devel java-11-openjdk-devel perl-devel gettext-devel unixODBC-devel python38-devel git ncurses-devel procps-ng
-  ```
-
-* RHEL (9.0, 9.1)
-  ```bash
-  sudo yum install -y autoconf flex-devel gawk gzip hostname libxml2-devel libxslt libicu-devel libcurl-devel wget tar m4 pkgconfig make libtool which gcc-c++ gcc openssl-devel patch mozjs78-devel java-11-openjdk-devel perl-devel gettext-devel unixODBC-devel python3-devel git ncurses-devel procps-ng
-  ```
-
-* Ubuntu 22.04
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config python-is-python3 python3 python3-pip python3-venv hostname curl git patch wget tar make zip libicu-dev libcurl4-openssl-dev libncurses5-dev locales libssl-dev unixodbc-dev libwxgtk3.0-gtk3-dev openjdk-11-jdk xsltproc libxml2-utils libmozjs-91-dev
-  ```
-
-* Ubuntu 23.04
-  ```bash
-  sudo apt-get update
-  sudo apt-get install -y build-essential pkg-config python-is-python3 python3 python3-pip python3-venv python3-wheel python3-sphinx python3-docutils python3-nose python3-requests python3-hypothesis python3-jinja2 hostname curl git patch wget tar make zip libicu-dev libcurl4-openssl-dev libncurses5-dev locales libssl-dev unixodbc-dev libwxgtk3.2-dev openjdk-11-jdk xsltproc libxml2-utils libmozjs-78-dev
-  ```
-
-#### 1.3) Install needed python packages (Only on RHEL (7.x, 8.x, 9.x) and Ubuntu 22.04)
+#### 1.3) Install needed python packages 
 ```bash
 sudo pip3 install --upgrade wheel sphinx==5.3.0 sphinx_rtd_theme docutils==0.17 nose requests hypothesis virtualenv jinja2
 ```
@@ -87,7 +60,6 @@ sudo make install
   cd elixir
   git checkout v1.13.4
   export LANG=en_US.UTF-8 
-  sudo locale-gen en_US.UTF-8  # Only on Ubuntu
   make
   sudo make install
   elixir -v
@@ -119,7 +91,7 @@ sudo make install
 #### 1.8) Download the CouchDB source code
 ```bash
 cd $SOURCE_ROOT
-git clone -b 3.3.2 https://github.com/apache/couchdb.git
+git clone -b 3.3.3 https://github.com/apache/couchdb.git
 ```
 
 #### 1.9) Build CouchDB
@@ -127,26 +99,7 @@ git clone -b 3.3.2 https://github.com/apache/couchdb.git
 ```bash
 cd $SOURCE_ROOT/couchdb
 export LD_LIBRARY_PATH=/usr/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-```
-Run `configure` with the appropriate spidermonkey version:
-* Ubuntu 22.04
-    ```bash
-    ./configure  --spidermonkey-version 91
-    ```
-* RHEL (8.6, 8.7)
-    ```bash
-    ./configure  --spidermonkey-version 60
-    ```
-* RHEL (9.0, 9.1) and Ubuntu 23.04
-    ```bash
-    ./configure  --spidermonkey-version 78
-    ```
-* RHEL (7.8, 7.9)
-    ```bash
-    ./configure
-    ```
-Build CouchDB binary:
-```bash
+./configure
 cd src/fauxton/
 npm i $SOURCE_ROOT/node-chromedriver/chromedriver-105.0.0.tgz
 cd ../../
@@ -197,10 +150,9 @@ All tests should pass.
 #### 2.3) Make sure it's up and running
 * Verify that the server is up and running by using the `curl http://127.0.0.1:5984/` command. The output should be similar to the following:
 ```bash
-{"couchdb":"Welcome","version":"3.3.2","git_sha":"11a2340","uuid":"7045707035526a2da1d93cc9328850d8","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
+{"couchdb":"Welcome","version":"3.3.3","git_sha":"40afbcf","uuid":"27f2fbbab3e00326314af161c525677d","features":["access-ready","partitioned","pluggable-storage-engines","reshard","scheduler"],"vendor":{"name":"The Apache Software Foundation"}}
 ```
 * To load Fauxton web UI in your browser, visit `http://127.0.0.1:5984/_utils/`
-and log in with temporary credentials user:`admin` password:`mysecretpassword`.
 
  _**Note:**_
         _To connect to CouchDB from a different Machine, stop your CouchDB server and edit the `/opt/couchdb/etc/local.ini` file. Change the `bind_address` from `127.0.0.1` to `0.0.0.0`._
