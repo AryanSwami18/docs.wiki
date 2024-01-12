@@ -2,20 +2,20 @@
 
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.8, 7.9) has `5.5.68`
-*    RHEL (8.6, 8.8) has `10.3.39`
-*    RHEL (9.0, 9.2) has `10.5.22`
+*    RHEL (7.8, 7.9) have `5.5.68`
+*    RHEL (8.6, 8.8, 8.9) have `10.3.39`
+*    RHEL (9.0, 9.2, 9.3) have `10.5.22`
 *    SLES 12 SP5 has `10.2.44`
-*    SLES (15 SP4, 15 SP5) has `10.6.15`
+*    SLES 15 SP5 has `10.6.15`
 *    Ubuntu 20.04 has `10.3.38`
 *    Ubuntu 22.04 has `10.6.12`
-*    Ubuntu 23.04 has `10.11.2`
+*    Ubuntu 23.10 has `10.11.4`
 
-The instructions provided below specify the steps to build MariaDB v11.1.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v11.2.2 on Linux on IBM Z for the following distributions:
 *    RHEL (7.8, 7.9)
-*    Ubuntu 23.04
+*    Ubuntu 23.10
 
-_**Note**: For RHEL (8.x, 9.x), SLES (12, 15), Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/) to download and install MariaDB from the community MariaDB repository._
+_**Note**: For RHEL (8.x, 9.x), SLES (12, 15), Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/?t=repo-config) to download and install MariaDB from the community MariaDB repository._
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,7 +29,7 @@ _**General Notes:**_
    Use the following commands to build MariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have `wget` installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/11.1.2/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/11.2.2/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -53,7 +53,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     source /opt/rh/rh-git227/enable
     ```
     
-*   Ubuntu 23.04
+*   Ubuntu 23.10
     ```bash
     sudo apt-get update
     sudo apt-get install -y make wget curl tar cmake openssl bison git gcc g++ libssl-dev libncurses-dev bison libboost-dev libboost-program-options-dev check libpam0g-dev zlib1g-dev
@@ -74,16 +74,16 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
     ```    
 
 ### Step 3: Build and Install MariaDB
-**3.1** Get MariaDB source
+**3.1)** Get MariaDB source
    ```bash
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-11.1.2
+   git checkout mariadb-11.2.2
    git submodule update --init --recursive
    ```
 
-**3.2** Build and install
+**3.2)** Build and install
    ```bash
    mkdir $SOURCE_ROOT/build_mariadb
    cd $SOURCE_ROOT/build_mariadb
@@ -93,52 +93,51 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    sudo ln -sf /usr/local/mysql/bin/mysqladmin /usr/bin/mysqladmin
    ```
 
-**3.3** Create a user and group with name mysql
+**3.3)** Create a user and group with name mysql
    ```bash
    export PATH=$PATH:/usr/sbin
    sudo groupadd mysql
    sudo useradd -g mysql mysql
    ```
 
-**3.4** Give owner permission to the mysql directory
+**3.4)** Give owner permission to the mysql directory
    ```bash
    cd /usr/local/mysql
    sudo chown -R mysql .
    sudo chmod -R o+rwx .
    ```
 
-**3.5** Create database and populate test data into database
+**3.5)** Create database and populate test data into database
    ```bash
    sudo scripts/mysql_install_db --user=mysql
    ```
 
-**3.6** Copy script to start and stop MySQL server
+**3.6)** Copy script to start and stop MySQL server
    ```bash
    sudo cp support-files/mysql.server /etc/init.d/mysql
    ```
 
-**3.7** Start MySQL server
+**3.7)** Start MySQL server
    ```bash
    sudo /usr/local/mysql/bin/mysqld_safe --user=mysql &
    ```
 
-**3.8** Display version
+**3.8)** Display version
    ```bash
    sudo -u mysql mysqladmin version --user=mysql
    ```
    The output should look similar to this:
    ```bash
-mysqladmin from 11.1.2-MariaDB, client 9.1 for Linux (s390x)
+mysqladmin from 11.2.2-MariaDB, client 9.1 for Linux (s390x)
 Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
-Server version          11.1.2-MariaDB
+Server version          11.2.2-MariaDB
 Protocol version        10
 Connection              Localhost via UNIX socket
 UNIX socket             /tmp/mysql.sock
-Uptime:                 14 sec
+Uptime:                 16 min 3 sec
 
-Threads: 1  Questions: 2  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.142
-
+Threads: 1  Questions: 1  Slow queries: 0  Opens: 17  Open tables: 10  Queries per second avg: 0.001
   ```
 
 ### Step 4: Execute MariaDB test cases(Optional)
@@ -152,7 +151,7 @@ _**Note:** All test cases should pass successfully._
 ### Step 5: Building the Galera wsrep provider
  The Galera wsrep ("write set replication") provider is a library that extends a number of database products (including MariaDB) with replication capabilities. It will need to be installed before MariaDB clustering can be enabled.
 
-**5.1** Clone the Galera source code from the official GitHub repository, then check out 26.4.11 release:
+**5.1)** Clone the Galera source code from the official GitHub repository, then check out 26.4.11 release:
    ```bash
    cd $SOURCE_ROOT
    git clone https://github.com/codership/galera.git
@@ -162,7 +161,7 @@ _**Note:** All test cases should pass successfully._
    git submodule update
    ```
 
-**5.2** Issue following commands to build and install the Galera arbitration daemon (garbd) and the wsrep provider library:
+**5.2)** Issue following commands to build and install the Galera arbitration daemon (garbd) and the wsrep provider library:
    ```bash
    mkdir build
    cd build
@@ -195,7 +194,7 @@ wsrep_node_address=<node1>
 wsrep_node_incoming_address=<node2>
 wsrep_sst_method=rsync
  ```
- Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-11.0.2/support-files/wsrep.cnf.sh) for more configuration details.
+ Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-11.2.2/support-files/wsrep.cnf.sh) for more configuration details.
  MariaDB is now ready for clustering. Refer to following tutorials and documentation for more information on setting up and configuring a Galera cluster
 - [MariaDB documentation ](https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/)
 
