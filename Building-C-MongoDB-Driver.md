@@ -8,7 +8,7 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 *	Ubuntu 23.10 has `1.24.3`
 
 
-_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.25.2 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.25.4 on Linux on IBM Z for following distributions:_
 *	RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *	Ubuntu (20.04, 22.04, 23.10)
 
@@ -56,12 +56,12 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](http:
 #### 1.2) Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.25.2.tar.gz
-tar -xzf 1.25.2.tar.gz
-cd mongo-c-driver-1.25.2
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.25.4.tar.gz
+tar -xzf 1.25.4.tar.gz
+cd mongo-c-driver-1.25.4
 mkdir cmake-build
 cd cmake-build
-cmake -D ENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF -D BUILD_VERSION="1.25.2" ..
+cmake -D ENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF -D BUILD_VERSION="1.25.4" ..
 make
 sudo make install
 ```
@@ -132,7 +132,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.25.2");
+    BSON_APPEND_UTF8 (doc, "version", "1.25.4");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -182,7 +182,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "64abb51503249283f00d14a1" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.25.2" }
+{ "_id" : { "$oid" : "64abb51503249283f00d14a1" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.25.4" }
 { "_id" : { "$oid" : "64abb51503249283f00d14a2" }, "line" : "0" }
 { "_id" : { "$oid" : "64abb51503249283f00d14a3" }, "line" : "1" }
 { "_id" : { "$oid" : "64abb51503249283f00d14a4" }, "line" : "2" }
