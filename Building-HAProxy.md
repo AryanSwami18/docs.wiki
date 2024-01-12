@@ -2,18 +2,18 @@
 
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.6, 8.8) have `1.8.27`
-*   RHEL (9.0, 9.2) have `2.4.22`
-*   sles 12 SP5 has `1.6.15`
+*   RHEL (8.6, 8.8, 8.9) have `1.8.27`
+*   RHEL (9.0, 9.2, 9.3) have `2.4.22`
+*   SLES 12 SP5 has `1.6.15`
+*   SLES 15 SP5 has `2.4.22`
 *   Ubuntu 20.04 has `2.0.31`
 *   Ubuntu 22.04 has `2.4.22`
-*   Ubuntu 23.04 has `2.6.9`
 *   Ubuntu 23.10 has `2.6.15`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.8.3 on Linux on IBM Z for following distributions:
-*   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.9.0 on Linux on IBM Z for following distributions:
+*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +28,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.8.3/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.9.0/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -46,12 +46,12 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc gzip make tar wget xz zlib-devel pcre2 pcre2-devel systemd-devel openssl-devel readline-devel
     ```
     
-*   RHEL (8.6, 8.8)
+*   RHEL (8.6, 8.8, 8.9)
     ```bash
     sudo yum install -y gcc gzip make tar wget xz zlib-devel lua-devel pcre2 pcre2-devel systemd-devel openssl-devel diffutils
     ```
     
-*   RHEL (9.0, 9.2)
+*   RHEL (9.0, 9.2, 9.3)
     ```bash
     sudo yum install -y gcc gzip make tar wget xz zlib-devel lua-devel pcre2 pcre2-devel systemd-devel compat-openssl11 openssl-devel diffutils perl
     ```
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y awk gcc gzip make tar wget xz zlib-devel libopenssl-devel lua53-devel pcre2-devel systemd-devel 
     ```
 
-*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc gzip make tar wget curl xz-utils zlib1g-dev liblua5.3-dev libpcre2-dev libsystemd-dev libssl-dev
@@ -107,9 +107,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.8/src/haproxy-2.8.3.tar.gz
-tar xzvf haproxy-2.8.3.tar.gz
-cd haproxy-2.8.3
+wget https://www.haproxy.org/download/2.9/src/haproxy-2.9.0.tar.gz
+tar xzvf haproxy-2.9.0.tar.gz
+cd haproxy-2.9.0
 ```
 
 ### 1.5) Build and Install HAProxy
@@ -126,10 +126,10 @@ haproxy -v
 ```
 You will get output similar to this:
 ```
-HAProxy version 2.8.3-61a0f57 2023/08/09 - https://haproxy.org/
-Status: long-term supported branch - will stop receiving fixes around Q2 2028.
-Known bugs: http://www.haproxy.org/bugs/bugs-2.8.3.html
-Running on: Linux 5.15.0-83-generic #92-Ubuntu SMP Mon Aug 14 09:30:48 UTC 2023 s390x
+HAProxy version 2.9.0-fddb8c1 2023/12/05 - https://haproxy.org/
+Status: development branch - not safe for use in production.
+Known bugs: http://www.haproxy.org/bugs/bugs-2.9.0.html
+Running on: Linux 5.4.0-167-generic #184-Ubuntu SMP Tue Oct 31 09:21:34 UTC 2023 s390x
 
 ```
 
@@ -144,12 +144,12 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo yum install -y socat curl python2
     ```
 
-*   RHEL (8.6, 8.8)
+*   RHEL (8.6, 8.8, 8.9)
     ```bash
     sudo yum install -y socat curl python2 python38
     ```
 
-*   RHEL (9.0, 9.2)
+*   RHEL (9.0, 9.2, 9.3)
     ```bash
     sudo yum install -y socat curl python3
     ```
@@ -176,10 +176,10 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo apt-get install -y ninja-build socat curl python2 python3
     ```
     
-*   Ubuntu (23.04, 23.10)
+*   Ubuntu 23.10
     ```bash
     sudo apt-get update
-    sudo apt-get install -y ninja-build socat curl python3
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tzdata ninja-build socat curl python3
     ```
 
 ### 2.2) Manually  build and install python 3 ( Only RHEL 7.x and SLES 12.5)
@@ -197,7 +197,7 @@ python3 -V
 ### 2.3) Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-2.8.3
+cd haproxy-2.9.0
 
 scripts/build-vtest.sh
 
