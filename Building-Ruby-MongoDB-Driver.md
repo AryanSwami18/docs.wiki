@@ -6,7 +6,7 @@ Below versions of Ruby Driver for MongoDB are available in respective distributi
 *   RHEL (7.8, 7.9) have `2.11.3`
 *   RHEL (8.6, 8.8, 8.9) have `2.5.1`
 
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.19.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.19.3 on Linux on IBM Z for following distributions:
 
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5)
@@ -54,8 +54,8 @@ export SOURCE_ROOT=/<source_root>/
 
 #### 1.2) Install the mongo gem
     
-    sudo gem install mongo -v 2.19.2                    # RHEL 8.x, 9.x, SLES 15.x and Ubuntu
-    sudo env PATH=$PATH gem install mongo -v 2.19.2     # RHEL 7.x and SLES 12.x        
+    sudo gem install mongo -v 2.19.3                    # RHEL 8.x, 9.x, SLES 15.x and Ubuntu
+    sudo env PATH=$PATH gem install mongo -v 2.19.3     # RHEL 7.x and SLES 12.x        
     
 ## Step 2: Basic validation test
 
@@ -93,7 +93,7 @@ db = Mongo::Client.new([ server_addr ], :database => test_db)
 
 db[:collection].drop
 
-result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.19.2'})
+result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.19.3'})
 
 3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -109,7 +109,7 @@ ruby test.rb
 
 Executing the test program should produce a similar output to this (the Object IDs will vary):
 ```shell
-{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.19.2"}
+{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.19.3"}
 {"_id"=>1, "line"=>1}
 {"_id"=>2, "line"=>2}
 {"_id"=>3, "line"=>3}
