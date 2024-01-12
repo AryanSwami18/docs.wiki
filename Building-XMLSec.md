@@ -3,18 +3,18 @@
 Below versions of XMLSec are available in respective distributions:
 
 *    RHEL (7.8, 7.9) have `1.2.20`
-*    RHEL (8.6, 8.8) have `1.2.25`
+*    RHEL (8.6, 8.8, 8.9) have `1.2.25`
 *    RHEL (9.0, 9.2, 9.3) have `1.2.29`
-*    SLES (12 SP5, 15 SP4, 15 SP5) have `1.2.37`
+*    SLES (12 SP5, 15 SP5) have `1.2.37`
 *    Ubuntu 20.04 has `1.2.28`
 *    Ubuntu 22.04 has `1.2.33`
-*    Ubuntu (23.04, 23.10) have `1.2.37`
+*    Ubuntu 23.10 has `1.2.37`
 
-The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.3 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2, 9.3)
-*    SLES (12 SP5, 15 SP4, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.04, 23.10)
+*    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*    SLES (12 SP5, 15 SP5)
+*    Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 
@@ -25,7 +25,7 @@ _**General Notes:**_
 If you want to build XMLSec using manual steps, go to Step 2.
 Use the following commands to build XMLSec using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/XMLSec). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.1/build_xmlsec.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.3/build_xmlsec.sh
 # Build XMLSec
 bash build_xmlsec.sh   [Provide -t option for executing build with tests]
 ```
@@ -39,7 +39,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
     sudo yum install -y git make libtool libxslt-devel libtool-ltdl-devel diffutils devtoolset-7 texinfo gettext python2-devel wget tar
     ```
 
-*   RHEL (8.6, 8.8)
+*   RHEL (8.6, 8.8, 8.9)
     ```shell
     sudo yum install -y git make libtool libxslt-devel libtool-ltdl-devel diffutils openssl-devel wget tar texinfo gettext python2-devel 
     ```
@@ -57,12 +57,12 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
     sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
 
-*   SLES (15 SP4, 15 SP5)
+*   SLES 15 SP5
     ```shell
     sudo zypper install -y git-core gcc make libtool libxslt-devel libopenssl-devel gawk
     ```
 
-*  Ubuntu (20.04, 22.04, 23.04, 23.10)
+*  Ubuntu (20.04, 22.04, 23.10)
    ```shell
    sudo apt-get update
    sudo apt-get install -y git make libtool libxslt1-dev autoconf libssl-dev libtool-bin pkg-config libxmlsec1-openssl
