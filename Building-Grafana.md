@@ -3,13 +3,13 @@
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.6, 8.8, 9.0, 9.2) has `9.2.10`
-* SLES (15 SP4, 15 SP5) have `9.5.8`
+* SLES 15 SP5 has `9.5.8-150200.3.50.4`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 10.1.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 10.2.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04)
 
 ## _**General Note:**_
 
@@ -25,34 +25,40 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.1.4/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.2.2/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
    ```
 
-If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ### Step 2: Install the dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.1.4/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.2.2/patch"
 ```
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8)
 
   ```bash
   sudo yum install -y make gcc gcc-c++ tar wget git git-core patch xz curl python3
   ```
-
-* SLES (12 SP5, 15 SP4, 15 SP5)
+  
+* RHEL (9.0, 9.2)
 
   ```bash
-  sudo zypper install -y make gcc gcc-c++ wget tar git xz gzip curl patch python3 libnghttp2-devel
+  sudo yum install -y --allowerasing make gcc gcc-c++ tar wget git git-core patch xz curl python3
   ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* SLES (12 SP5, 15 SP5)
+
+  ```bash
+  sudo zypper install -y make gcc gcc-c++ wget tar git-core xz gzip curl patch python3 libnghttp2-devel
+  ```
+
+* Ubuntu (20.04, 22.04)
 
   ```bash
   sudo apt-get update
@@ -71,7 +77,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   installer=yum                     #For RHEL 7.x
   installer=zypper                  #For SLES 12 SP5
   sudo ${installer} install -y tar zip gcc-c++ unzip python3 cmake curl wget gcc vim patch binutils-devel tcl gettext bzip2 make
-  GCC_VERSION=9.2.0
+  GCC_VERSION=13.2.0
   wget https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.gz
   tar -xf gcc-${GCC_VERSION}.tar.gz
   cd gcc-${GCC_VERSION}
@@ -92,11 +98,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/${GCC_VERSION}/include
   ```
 
-* Install GO v1.21.1
+* Install GO v1.21.4
 
   ```bash
   wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
-  bash build_go.sh -y -v 1.21.1
+  bash build_go.sh -y -v 1.21.4
   go version
   ```
 
@@ -106,7 +112,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   cd $SOURCE_ROOT
   source "/etc/os-release"
   DISTRO="$ID-$VERSION_ID"
-  NODE_JS_VERSION=18.18.0
+  NODE_JS_VERSION=18.18.2
   if [[ "$DISTRO" == rhel-7* ]] || [[ "$DISTRO" == sles-12.5 ]]; then
 		NODE_JS_VERSION=17.9.1
   fi
@@ -121,7 +127,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```bash
   cd $SOURCE_ROOT
   sudo chmod ugo+w -R /usr/local/node-v17.9.1-linux-s390x      #For RHEL 7.x and SLES 12 SP5
-  sudo chmod ugo+w -R /usr/local/node-v18.17.0-linux-s390x     #For rest of the distros
+  sudo chmod ugo+w -R /usr/local/node-v18.18.2-linux-s390x     #For rest of the distros
   npm install -g yarn
   yarn set version 4.0.0-rc.45
   yarn --version
@@ -136,7 +142,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   cd $GOPATH
   git clone https://github.com/grafana/grafana.git
   cd grafana
-  git checkout v10.1.4
+  git checkout v10.2.2
   wget -O yarnrc.patch $PATCH_URL/yarnrc.patch
   git apply yarnrc.patch
   ```
@@ -169,7 +175,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```
 
 
-### Step 5: Start Grafana server
+### Step 4: Start Grafana server
 
 * Start Grafana server
   ```bash
@@ -183,7 +189,7 @@ _**Note:**_
 * Custom configuration file is located at `$GOPATH/grafana/conf/defaults.ini` & custom configuration file path can be overridden using the --config parameter.
 * Plugin `grafana-image-renderer` is not supported on s390x as it uses headless chromium browser which is not supported on s390x
 
-### Step 6: Testing (Optional)
+### Step 5: Testing (Optional)
 * Run backend tests
 
   ```bash
