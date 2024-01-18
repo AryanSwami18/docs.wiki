@@ -2,13 +2,13 @@
 
 Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (20.04, 22.04, 23.04, 23.10) has `1.1.3`
+* Ubuntu (20.04, 22.04, 23.04) has `1.1.3`
 
-The instructions provided below specify the steps to build [CXX MongoDB Driver](http://mongocxx.org/) 3.8.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [CXX MongoDB Driver](http://mongocxx.org/) 3.9.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04, 23.10)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_ 
  
@@ -16,7 +16,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver
+### Step 1: Build and Install CXX MongoDB Driver 3.8.0
 
 #### 1.1) Install dependencies	
   ```
@@ -61,7 +61,7 @@ _**General Notes:**_
     export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64:$LD_LIBRARY_PATH
     ```
        
-* RHEL (8.6, 8.8, 9.0, 9.2)
+* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel git tar wget curl diffutils cmake python3 libarchive libzstd-devel
   ```
@@ -86,12 +86,12 @@ _**General Notes:**_
     sudo make install
     ```
   
-* SLES (15 SP4, 15 SP5)
+* SLES (15 SP5)
   ```shell
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ make libopenssl-devel pkg-config snappy-devel git tar wget curl gzip libzstd-devel
   ```
   
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 23.10)
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc g++ libsasl2-dev libssl-dev libsnappy-dev make pkg-config git tar wget curl python3 libzstd-dev
@@ -100,24 +100,25 @@ _**General Notes:**_
 #### 1.2) Build and Install MongoDB C Driver
   ```shell
   cd $SOURCE_ROOT
-  wget https://github.com/mongodb/mongo-c-driver/releases/download/1.24.0/mongo-c-driver-1.24.0.tar.gz
-  tar -xzvf mongo-c-driver-1.24.0.tar.gz
-  cd mongo-c-driver-1.24.0
+  git clone https://github.com/mongodb/mongo-c-driver.git
+  cd mongo-c-driver
+  git checkout 1.25.0
   mkdir cmake-build
   cd cmake-build
   cmake -DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF -DMONGOC_TEST_USE_CRYPT_SHARED=OFF ..
   make
-  sudo make install  
+  sudo make install
   ```
 
 #### 1.3) Build and Install MongoDB CXX Driver
   ```shell
   cd $SOURCE_ROOT
-  curl -OL https://github.com/mongodb/mongo-cxx-driver/releases/download/r3.8.1/mongo-cxx-driver-r3.8.1.tar.gz
-  tar -xzf mongo-cxx-driver-r3.8.1.tar.gz
-  cd mongo-cxx-driver-r3.8.1/build
+  git clone https://github.com/mongodb/mongo-cxx-driver.git
+  cd mongo-cxx-driver
+  git checkout r3.9.0
+  cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
-  sudo cmake --build . --target EP_mnmlstc_core
+  sudo cmake --build .
   make
   sudo make install
   ```
