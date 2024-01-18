@@ -7,14 +7,14 @@ _**General Notes:**_
 
 [WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly (v30.0.0.Final) was verified at the time of creation of these instructions
+_**Note:**_ WildFly (v30.0.1.Final) was verified at the time of creation of these instructions
 ## Step 1: Install Java
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
     *   With IBM Semeru Runtime
         ```
@@ -34,13 +34,13 @@ export SOURCE_ROOT=/<source_root>/
         ```
         sudo yum install -y java-11-openjdk-devel
         ```
-    *   With OpenJDK 17 (8.6, 8.8, 9.0, 9.2)
+    *   With OpenJDK 17 (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
         ```
         sudo yum install -y java-17-openjdk-devel
         ```
 
 
-*   SLES (12 SP5, 15 SP4, 15 SP5)
+*   SLES (12 SP5, 15 SP5)
 
     *   With IBM Semeru Runtime
         ```
@@ -60,12 +60,12 @@ export SOURCE_ROOT=/<source_root>/
         ```
         sudo zypper install -y java-11-openjdk java-11-openjdk-devel
         ```
-    * With OpenJDK 17 (15.4, 15.5)
+    * With OpenJDK 17 (15 SP5)
         ```
         sudo zypper install -y java-17-openjdk java-17-openjdk-devel
         ```	
 
-*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10)
 
     *   With IBM Semeru Runtime
         ```
