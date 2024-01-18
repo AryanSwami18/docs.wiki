@@ -2,16 +2,16 @@
 
 Below versions of Erlang are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL(8.6, 8.8) have `22.0.7`
-*   SLES 15 (SP4, SP5) have `23.3.4.19`
+*   RHEL(8.6, 8.8, 8.9) have `22.0.7`
+*   SLES 15 SP5 has `23.3.4.19`
 *   Ubuntu 20.04 has `22.2.7`
 *   Ubuntu 22.04 has `24.2.1`
-*   Ubuntu (23.04, 23.10) have `25.2.3`
+*   Ubuntu 23.10 has `25.2.3`
 
-The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 26.1.2 on Linux on IBM Z for following distributions:
-*   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-*   SLES (12 SP5, 15 SP4, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 26.2.1 on Linux on IBM Z for following distributions:
+*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*   SLES (12 SP5, 15 SP5)
+*   Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 1.4. In case of error, check `lo
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
     *   With IBM Semeru Runtime
         ```
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
         ```
         sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget java-17-openjdk-devel 
         ```	
-*   SLES (12 SP5)
+*   SLES 12 SP5
     
     *   With IBM Semeru Runtime
         ```
@@ -89,7 +89,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y autoconf flex gawk gcc gcc-c++ gzip libopenssl-devel libxml2-devel libxslt-tools libyui-ncurses-devel make tar unixODBC-devel wget xmlgraphics-fop java-11-openjdk-devel
        
 	  
-*   SLES (15 SP4, 15 SP5)
+*   SLES 15 SP5
     
     *   With IBM Semeru Runtime
         ```
@@ -117,7 +117,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel autoconf flex gawk gcc gcc-c++ gzip libopenssl-1_1-devel libxml2-devel libxslt-tools ncurses-devel make tar unixODBC-devel wget
         ```
     
-*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10)
     
     *   With IBM Semeru Runtime
         ```
@@ -158,9 +158,9 @@ _**Note:** At the time of creation of these build instructions, ErLang was verif
  
 ```
 cd $SOURCE_ROOT
-wget https://github.com/erlang/otp/releases/download/OTP-26.1.2/otp_src_26.1.2.tar.gz
-tar -xzf otp_src_26.1.2.tar.gz
-cd otp_src_26.1.2
+wget https://github.com/erlang/otp/releases/download/OTP-26.2.1/otp_src_26.2.1.tar.gz
+tar -xzf otp_src_26.2.1.tar.gz
+cd otp_src_26.2.1
 ./configure --prefix=/usr
 make
 sudo make install
@@ -180,19 +180,16 @@ Eshell V14.1.1 (press Ctrl+G to abort, type help(). for help)
 ```
 _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch command is displayed, type `q` to exit.
 
-## Step 2: Testing
+## Step 2: Testing (Optional)
 #### 2.1) Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_26.1.2
+cd $SOURCE_ROOT/otp_src_26.2.1
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
 $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
 ```
-
-_**Notes:**_
-`time_SUITE:local_to_univ_utc` fails on RHEL 9.2, Ubuntu 23.04, Ubuntu 23.10 on amd64 and s390x.
 
 ## References:
 - [https://github.com/erlang/otp/wiki/Running-tests](https://github.com/erlang/otp/wiki/Running-tests)
