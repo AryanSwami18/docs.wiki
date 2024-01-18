@@ -3,11 +3,10 @@
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 20.04 has `0.26.4`
 * Ubuntu 22.04 has `0.27.1`
-* Ubuntu 23.04 has `0.29.3`
 
-The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.34.0 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2, 9.3)
-*    Ubuntu (20.04, 22.04, 23.04)
+The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.34.1 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*    Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,9 +17,9 @@ _**General Notes:**_
 If you want to build Sysdig using manual steps, go to step 2.
 
 Use the following commands to build Sysdig using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Sysdig). Please make sure you have wget installed.
-    
+
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.34.0/build_sysdig.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.34.1/build_sysdig.sh
 
 # Run bash build_sysdig.sh 
 bash build_sysdig.sh  [Provide -t option for executing build with tests] 
@@ -29,7 +28,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
 ## Step 2: Install dependencies
 ```sh
-  export SOURCE_ROOT=/<source_root>/
+export SOURCE_ROOT=/<source_root>/
 ```
 
   * RHEL (7.8, 7.9)
@@ -42,12 +41,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     source /opt/rh/rh-git227/enable
     ```
 
-  * RHEL (8.6, 8.8, 9.0, 9.2, 9.3)
+  * RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
     ```sh
     sudo yum install -y gcc gcc-c++ git cmake pkg-config elfutils-libelf-devel kernel-devel-$(uname -r) kmod perl
     ```
 
-  * Ubuntu (20.04, 22.04, 23.04)
+  * Ubuntu (20.04, 22.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git g++ linux-headers-generic cmake libelf-dev pkg-config kmod
@@ -85,42 +84,42 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 
 ## Step 3: Download source code
 ```sh
-  cd $SOURCE_ROOT
-  git clone https://github.com/draios/sysdig.git
-  cd sysdig
-  git checkout 0.34.0
-  mkdir build
+cd $SOURCE_ROOT
+git clone https://github.com/draios/sysdig.git
+cd sysdig
+git checkout 0.34.1
+mkdir build
 ```
 
 ## Step 4: Configure, build and install Sysdig
 ### Step 4.1: Configure
 ```sh
-  cd $SOURCE_ROOT/sysdig/build
-  cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.34.0 ..
+cd $SOURCE_ROOT/sysdig/build
+cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.34.1 ..
 ```
 
 ### Step 4.2: Build Sysdig
 ```sh
-  cd $SOURCE_ROOT/sysdig/build
-  make
-  sudo make install
+cd $SOURCE_ROOT/sysdig/build
+make
+sudo make install
 ```
 
 ## Step 5: Insert Sysdig driver module
 ```sh
-  #Unload any existing module
-  sudo rmmod scap || true
-    
-  #Insert Sysdig kernel module
-  cd $SOURCE_ROOT/sysdig/build/driver/
-  sudo insmod scap.ko
+#Unload any existing module
+sudo rmmod scap || true
+
+#Insert Sysdig kernel module
+cd $SOURCE_ROOT/sysdig/build/driver/
+sudo insmod scap.ko
 ```
 
 ## Step 6: Testing (Optional) 
 * To run the whole unit test suite
 ```sh
-  cd $SOURCE_ROOT/sysdig/build/
-  make run-unit-test-libsinsp
+cd $SOURCE_ROOT/sysdig/build/
+make run-unit-test-libsinsp
 ```
 All the test cases should pass.
 
@@ -132,7 +131,7 @@ All the test cases should pass.
     ```
   The output should be:
      ```sh
-    sysdig version 0.34.0
+    sysdig version 0.34.1
     ```
 
 * Validate sysdig and csysdig binaries
