@@ -10,7 +10,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   Ubuntu 22.04 has `2.4.22`
 *   Ubuntu 23.10 has `2.6.15`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.9.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.9.2 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5)
 *   Ubuntu (20.04, 22.04, 23.10)
@@ -28,7 +28,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.9.0/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.9.2/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -94,9 +94,9 @@ export SOURCE_ROOT=/<source_root>/
 * OpenSSL 1.1.1h (RHEL 9.x, SLES 12.5)
     ```bash
     cd $SOURCE_ROOT
-    wget https://www.openssl.org/source/openssl-1.1.1h.tar.gz
-    tar -xzf openssl-1.1.1h.tar.gz
-    cd openssl-1.1.1h
+    wget https://www.openssl.org/source/openssl-1.1.1w.tar.gz
+    tar -xzf openssl-1.1.1w.tar.gz
+    cd openssl-1.1.1w
     ./config --prefix=/usr --openssldir=/usr
     make
     sudo make install
@@ -107,9 +107,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.9/src/haproxy-2.9.0.tar.gz
-tar xzvf haproxy-2.9.0.tar.gz
-cd haproxy-2.9.0
+wget https://www.haproxy.org/download/2.9/src/haproxy-2.9.2.tar.gz
+tar xzvf haproxy-2.9.2.tar.gz
+cd haproxy-2.9.2
 ```
 
 ### 1.5) Build and Install HAProxy
@@ -126,9 +126,9 @@ haproxy -v
 ```
 You will get output similar to this:
 ```
-HAProxy version 2.9.0-fddb8c1 2023/12/05 - https://haproxy.org/
+HAProxy version 2.9.2-fddb8c1 2023/12/05 - https://haproxy.org/
 Status: development branch - not safe for use in production.
-Known bugs: http://www.haproxy.org/bugs/bugs-2.9.0.html
+Known bugs: http://www.haproxy.org/bugs/bugs-2.9.2.html
 Running on: Linux 5.4.0-167-generic #184-Ubuntu SMP Tue Oct 31 09:21:34 UTC 2023 s390x
 
 ```
@@ -197,7 +197,7 @@ python3 -V
 ### 2.3) Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-2.9.0
+cd haproxy-2.9.2
 
 scripts/build-vtest.sh
 
