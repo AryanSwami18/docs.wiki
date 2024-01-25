@@ -2,29 +2,28 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.6, 8.8, 9.0, 9.2) have `6.0.22`
-*   SLES (15 SP4, 15 SP5) have `4.0.37`
+*   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `6.0.25`
+*   SLES 15 SP5 has `4.0.50`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
-*   Ubuntu 23.04 has `6.0.13`
 *   Ubuntu 23.10 has `6.0.14`
 
-The instructions provided below specify the steps to build Zabbix server version 6.0.22 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 6.0.25 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9)
-*    SLES (12 SP5, 15 SP4, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.04, 23.10)
+*    SLES (12 SP5, 15 SP5)
+*    Ubuntu (20.04, 22.04, 23.10)
 
 _**Important Notes:**_
 
-* _Zabbix-server version 6.0.22 is available in RHEL (8.6, 8.8, 9.0, 9.2). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
+* _Zabbix-server version 6.0.25 is available in RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
   
-   * RHEL (8.6, 8.8)
+   * RHEL (8.6, 8.8, 8.9)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
   ```
   
-  * RHEL (9.0, 9.2)
+  * RHEL (9.0, 9.2, 9.3)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
@@ -45,7 +44,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.22/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.25/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -96,7 +95,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
     ```
 
-* SLES (15 SP4, 15 SP5)
+* SLES 15 SP5
 
     ```bash
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel net-tools git apache2 apache2-devel mariadb \
@@ -117,7 +116,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
       libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
 
-* Ubuntu (22.04, 23.04)
+* Ubuntu 22.04
 
     ```bash
     sudo apt-get update
@@ -321,8 +320,8 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
        echo "<Directory />" >> httpd.conf
        echo "DirectoryIndex index.php" >> httpd.conf
        echo "</Directory>" >> httpd.conf
-       echo "LoadModule php7_module /usr/lib64/apache2/mod_php7.so" >> httpd.conf # (SLES 12 SPx)
-       echo "LoadModule php_module /usr/lib64/apache2/mod_php8.so" >> httpd.conf # (SLES 15 SPx)
+       echo "LoadModule php7_module /usr/lib64/apache2/mod_php7.so" >> httpd.conf # (SLES 12 SP5)
+       echo "LoadModule php_module /usr/lib64/apache2/mod_php8.so" >> httpd.conf # (SLES 15 SP5)
        sudo chmod 644 httpd.conf
         ```
 
@@ -363,7 +362,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 6.0.22
+    git checkout 6.0.25
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
     ```
@@ -428,7 +427,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
       ```bash
       sudo service apache2 restart
       sudo mysqld_safe --user=mysql &   # (SLES 12 SP5)
-      sudo service mariadb restart      # (SLES 15 SPx)
+      sudo service mariadb restart      # (SLES 15 SP5)
       ```
 
     * Ubuntu
@@ -449,7 +448,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo mysql -e "grant all privileges on zabbix.* to zabbix@localhost"
        ```
 
-    * SLES, Ubuntu (22.04, 23.04, 23.10)
+    * SLES, Ubuntu (22.04, 23.10)
        ```bash
         sudo mysql -e "create user 'zabbix'@'localhost'"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -486,7 +485,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/php.ini
         ```
 
- *  SLES 12.5
+ *  SLES 12 SP5
 
     * `/etc/php7/apache2/php.ini`
 
@@ -496,7 +495,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php7/apache2/php.ini
         ```
 
- *  SLES (15 SP4, 15 SP5)
+ *  SLES 15 SP5
 
     * `/etc/php8/apache2/php.ini`
 
@@ -516,7 +515,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/7.4/apache2/php.ini
         ```
 
-* Ubuntu (22.04, 23.04)
+* Ubuntu 22.04
 
     * `/etc/php/8.1/apache2/php.ini`
 
