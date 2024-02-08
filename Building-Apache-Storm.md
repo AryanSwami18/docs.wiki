@@ -6,7 +6,7 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.5.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm (v2.6.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 ```
@@ -33,12 +33,12 @@ export SOURCE_ROOT=/<source_root>/
   sudo ldconfig /usr/local/lib64 /usr/local/lib
   ```
 
-* RHEL (8.6, 8.8)
+* RHEL (8.6, 8.8, 8.9)
   ```bash
   sudo yum install -y curl which procps tar wget python3.11
   ```
 
-* RHEL (9.0, 9.2)
+* RHEL (9.0, 9.2, 9.3)
   ```bash
   sudo yum install -y curl which procps tar wget python3
   ```
@@ -48,15 +48,15 @@ export SOURCE_ROOT=/<source_root>/
   ```
   sudo zypper install -y curl which tar wget
   ```
-  Install [Python 3.11.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
+  Install [Python 3.12.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
 
-* SLES (15 SP4, 15 SP5)
+* SLES 15 SP5
   ```
   sudo zypper install -y curl which tar wget python311
   sudo ln -sf /usr/bin/python3.11 /usr/bin/python3
   ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 23.10)
   ```bash
   sudo apt update
   sudo apt-get install -y curl tar wget python3 gnupg2
@@ -64,40 +64,54 @@ export SOURCE_ROOT=/<source_root>/
 
 ##  Step 2: Install Java
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
    * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
+   
+   * With IBM Semeru Runtime
+      * Download and install IBM Semeru Runtime (Java 11, 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK11
       ```
       sudo yum install -y java-11-openjdk-devel
       ```
 
-   * With OpenJDK17 (RHEL 8.6, 8.8, 9.0, 9.2)
+   * With OpenJDK17 (RHEL 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
       ```
       sudo yum install -y java-17-openjdk-devel
       ```
+    
+   * With OpenJDK21 (RHEL 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+      ```
+      sudo yum install -y java-21-openjdk-devel
+      ```
 
-* SLES (12 SP5, 15 SP4, 15 SP5)
+* SLES (12 SP5, 15 SP5)
 
    * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
+
+   * With IBM Semeru Runtime
+      * Download and install IBM Semeru Runtime (Java 11, 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK11
       ```
       sudo zypper install -y java-11-openjdk-devel
       ```
 
-   * With OpenJDK17 (SLES 15 SP4, 15 SP5)
+   * With OpenJDK17 (15 SP5)
       ```
       sudo zypper install -y java-17-openjdk-devel
       ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 23.10)
 
    * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
+
+   * With IBM Semeru Runtime
+      * Download and install IBM Semeru Runtime (Java 11, 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK11
       ```
@@ -110,6 +124,12 @@ export SOURCE_ROOT=/<source_root>/
       sudo apt-get update
       sudo apt-get install -y openjdk-17-jdk
       ```
+
+   * With OpenJDK21
+      ```
+      sudo apt-get update
+      sudo apt-get install -y openjdk-21-jdk
+      ```   
 
 ## Step 3: Set environment variables
 ```bash
@@ -176,4 +196,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.5.0/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.6.0/DEVELOPER.md
