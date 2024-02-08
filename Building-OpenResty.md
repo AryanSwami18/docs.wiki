@@ -1,8 +1,8 @@
 # Building OpenResty
 
-The instructions provided below specify the steps to build [OpenResty](https://openresty.org/en/)  1.21.4.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [OpenResty](https://openresty.org/en/)  1.25.3.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2, 9.3)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
 * Ubuntu (20.04, 22.04, 23.10)
 
@@ -21,7 +21,7 @@ If you want to build OpenResty using manual steps, go to Step 2.
 Use the following commands to build OpenResty using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OpenResty). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.21.4.3/build_openresty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.25.3.1/build_openresty.sh
 # Build OpenResty
 bash build_openresty.sh   [Provide -t option for executing build with tests]
 ```
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
   #Enable git 2.27
   source /opt/rh/rh-git227/enable
   ```
-* RHEL (8.6, 8.8, 9.0, 9.2, 9.3)
+* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
   ```bash
   sudo yum install -y openssl-devel curl tar wget make gcc dos2unix perl patch pcre-devel zlib-devel perl-App-cpanminus git
@@ -51,7 +51,7 @@ export SOURCE_ROOT=/<source_root>/
 * SLES 12 SP5
 
   ```bash
-  sudo zypper install -y openssl-devel git curl tar wget make gcc7 dos2unix perl patch libpcre1 pcre-devel gzip zlib-devel which
+  sudo zypper install -y openssl-devel git curl tar wget make gcc7 dos2unix perl patch libpcre1 pcre-devel gzip zlib-devel libnghttp2-devel which
   sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
   curl -L https://cpanmin.us | perl - --sudo App::cpanminus
@@ -71,7 +71,7 @@ export SOURCE_ROOT=/<source_root>/
 ### Step 3: Clone OpenResty repository
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.21.4.3 https://github.com/openresty/openresty.git
+git clone -b v1.25.3.1 https://github.com/openresty/openresty.git
 ```
 ### Step 4: Patch and Install openssl from source (Only for RHEL 7.x)
 ```bash
@@ -89,12 +89,12 @@ sudo ln -sf /usr/local/lib64/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1
 ### Step 5: Download the source code
 ```bash
 cd $SOURCE_ROOT/openresty
-wget --no-check-certificate https://openresty.org/download/openresty-1.21.4.3.tar.gz
-tar xvf openresty-1.21.4.3.tar.gz
+wget --no-check-certificate https://openresty.org/download/openresty-1.25.3.1.tar.gz
+tar xvf openresty-1.25.3.1.tar.gz
 ```
 ### Step 6: Build and Install OpenResty
 ```bash
-cd $SOURCE_ROOT/openresty/openresty-1.21.4.3
+cd $SOURCE_ROOT/openresty/openresty-1.25.3.1
 export PATH=$PATH:/sbin  # Only on SLES
 ./configure --prefix=/usr/local/openresty \
             --with-cc-opt="-I/usr/local/include" \
