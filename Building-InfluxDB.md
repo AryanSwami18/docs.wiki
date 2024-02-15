@@ -3,14 +3,13 @@
 Below version of InfluxDB is available in respective distributions at the time of creation of these build instructions:
 
 *   Ubuntu 20.04 has `1.6.4`
-*   Ubuntu (22.04, 23.04, 23.10) have `1.6.7`
-*   SLES 15 SP4 has `1.8.10`
+*   Ubuntu (22.04, 23.10) have `1.6.7`
 *   SLES 15 SP5 has `1.10.0`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.5 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-*   SLES (12 SP5, 15 SP4, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+*   SLES (12 SP5, 15 SP5)
+*   Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +24,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.4/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.5/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -48,19 +47,19 @@ export SOURCE_ROOT=/<source_root>/
 
 *   RHEL (8.6, 8.8, 8.9)
     ```bash
-    sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python38
+    sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
 *   RHEL (9.0, 9.2, 9.3)
     ```bash
-    sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
+    sudo yum install -y --allowerasing clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
 *   SLES 12 SP5
     ```bash
-    sudo zypper install -y git gcc7 gcc7-c++ wget which bzr tar gzip curl patch pkg-config nodejs14 make bzip2 cmake libarchive13 libopenssl-devel unzip zip libnghttp2-devel autoconf automake gzip libtool zlib-devel
+    sudo zypper install -y git gcc7 gcc7-c++ wget which bzr tar gzip curl patch pkg-config nodejs14 make bzip2 cmake libarchive13 libopenssl-devel unzip zip libnghttp2-devel autoconf automake libtool zlib-devel
     
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
@@ -71,22 +70,17 @@ export SOURCE_ROOT=/<source_root>/
     gcc --version
     ```
       
-*   SLES 15 SP4
-    ```bash
-    sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs16 make clang7 
-    ```
-
 *   SLES 15 SP5
     ```bash
     sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs18 make clang7   
     ```
 
-*   Ubuntu (20.04, 22.04, 23.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make nodejs
     ```
-
+    
 *   Add symlink to gcc(Only for SLES and RHEL distros) 
     ```bash
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
@@ -95,9 +89,9 @@ export SOURCE_ROOT=/<source_root>/
 *   Install CMake (SLES 12 SP5 only)
     ```bash
     cd $SOURCE_ROOT
-    wget https://github.com/Kitware/CMake/releases/download/v3.27.8/cmake-3.27.8.tar.gz
-    tar -xzf cmake-3.27.8.tar.gz
-    cd cmake-3.27.8
+    wget https://github.com/Kitware/CMake/releases/download/v3.27.8/cmake-3.28.1.tar.gz
+    tar -xzf cmake-3.28.1.tar.gz
+    cd cmake-3.28.1
     ./bootstrap
     make
     sudo make install
@@ -164,11 +158,11 @@ export SOURCE_ROOT=/<source_root>/
     source $HOME/.cargo/env
     ```
 
-* Install Go `1.21.4`
+* Install Go `1.21.6`
     ```bash
     export GOPATH=$SOURCE_ROOT
     cd $GOPATH
-    GO_VERSION=1.21.4
+    GO_VERSION=1.21.6
     wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
     chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
     sudo rm -rf /usr/local/go /usr/bin/go
@@ -195,7 +189,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.7.4
+    git checkout v2.7.5
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -208,7 +202,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.7.4 (git: 19e5c0e1b7) build_date: 2023-11-27T07:38:58Z
+    InfluxDB v2.7.5 (git: 09a9607fd9) build_date: 2024-02-07T07:18:45Z
     ```
 
 *   Start the InfluxDB service
@@ -235,5 +229,5 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 * github.com/influxdata/influxdb/v2/cmd/influxd/recovery/user
 
 #### References:
-- https://github.com/influxdata/influxdb/blob/v2.7.4/CONTRIBUTING.md#how-to-build-influxdb-from-source
+- https://github.com/influxdata/influxdb/blob/v2.7.5/CONTRIBUTING.md#how-to-build-influxdb-from-source
 - https://docs.influxdata.com/influxdb/v2.7/get-started
