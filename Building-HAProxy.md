@@ -5,11 +5,12 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   RHEL (8.6, 8.8, 8.9) have `1.8.27`
 *   RHEL (9.0, 9.2, 9.3) have `2.4.22`
 *   SLES 12 SP5 has `1.6.15`
+*   SLES 15 SP5 has `2.4.22`
 *   Ubuntu 20.04 has `2.0.33`
 *   Ubuntu 22.04 has `2.4.24`
 *   Ubuntu 23.10 has `2.6.15`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.9.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 2.9.4 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5)
 *   Ubuntu (20.04, 22.04, 23.10)
@@ -27,7 +28,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.9.2/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/2.9.4/build_haproxy.sh
 
 # Build haproxy, skipping test cases
 bash build_haproxy.sh
@@ -76,7 +77,7 @@ export SOURCE_ROOT=/<source_root>/
 * Lua 5.3.6 (RHEL 7.x, SLES 12.5)
     ```bash
     cd $SOURCE_ROOT
-    wget https://www.lua.org/ftp/lua-5.3.6.tar.gz
+    wget --no-check-certificate https://www.lua.org/ftp/lua-5.3.6.tar.gz
     tar zxf lua-5.3.6.tar.gz
     cd lua-5.3.6
     sed -i '61 i \\t$(CC) -shared -ldl -Wl,-soname,liblua$R.so -o liblua$R.so $? -lm $(MYLDFLAGS)\n' src/Makefile
@@ -90,10 +91,10 @@ export SOURCE_ROOT=/<source_root>/
     lua -v
     ```
   
-* OpenSSL 1.1.1h (RHEL 9.x, SLES 12.5)
+* OpenSSL 1.1.1w (RHEL 9.x, SLES 12.5)
     ```bash
     cd $SOURCE_ROOT
-    wget https://www.openssl.org/source/openssl-1.1.1w.tar.gz
+    wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1w.tar.gz
     tar -xzf openssl-1.1.1w.tar.gz
     cd openssl-1.1.1w
     ./config --prefix=/usr --openssldir=/usr
@@ -106,9 +107,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/2.9/src/haproxy-2.9.2.tar.gz
-tar xzvf haproxy-2.9.2.tar.gz
-cd haproxy-2.9.2
+wget https://www.haproxy.org/download/2.9/src/haproxy-2.9.4.tar.gz
+tar xzvf haproxy-2.9.4.tar.gz
+cd haproxy-2.9.4
 ```
 
 ### 1.5) Build and Install HAProxy
@@ -120,16 +121,16 @@ sudo ln -sf /usr/local/sbin/haproxy /usr/sbin/
 ```
 _**Note:** For more advanced build options, please visit the installation [documention](https://github.com/haproxy/haproxy/blob/master/INSTALL) for HAProxy._
 
-```
+```bash
 haproxy -v
 ```
+
 You will get output similar to this:
 ```
-HAProxy version 2.9.2-fddb8c1 2023/12/05 - https://haproxy.org/
-Status: development branch - not safe for use in production.
-Known bugs: http://www.haproxy.org/bugs/bugs-2.9.2.html
-Running on: Linux 5.4.0-167-generic #184-Ubuntu SMP Tue Oct 31 09:21:34 UTC 2023 s390x
-
+HAProxy version 2.9.4-4e071ad 2024/01/31 - https://haproxy.org/
+Status: stable branch - will stop receiving fixes around Q1 2025.
+Known bugs: http://www.haproxy.org/bugs/bugs-2.9.4.html
+Running on: Linux 5.15.0-92-generic #102-Ubuntu SMP Wed Jan 10 09:35:24 UTC 2024 s390x
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
@@ -150,7 +151,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 
 *   RHEL (9.0, 9.2, 9.3)
     ```bash
-    sudo yum install -y socat curl python3
+    sudo yum install -y --allowerasing socat curl python3
     ```
 
 *   SLES 12 SP5
@@ -184,7 +185,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 ### 2.2) Manually  build and install python 3 ( Only RHEL 7.x and SLES 12.5)
 ```bash
 cd $SOURCE_ROOT
-export PYTHON_VERSION='3.8.8'
+export PYTHON_VERSION='3.10.13'
 wget "https://www.python.org/ftp/python/${PYTHON_VERSION}/Python-${PYTHON_VERSION}.tgz"
 tar -xzf "Python-${PYTHON_VERSION}.tgz"
 cd "Python-${PYTHON_VERSION}"
@@ -196,7 +197,7 @@ python3 -V
 ### 2.3) Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-2.9.2
+cd haproxy-2.9.4
 
 scripts/build-vtest.sh
 
@@ -244,7 +245,7 @@ serve('0.0.0.0', 9000);
 serve('0.0.0.0', 9001);
 serve('0.0.0.0', 9002);
 ```
-_**Note:** You can download the latest Node.js binaries from [here](https://nodejs.org/en/download/). For RHEL 8, RHEL 9, SLES and Ubuntu, you may also install Node.js in their own respective repo._
+_**Note:** You can download the latest Node.js binaries from [here](https://nodejs.org/en/download/). For RHEL 8.x, RHEL 9.x, SLES and Ubuntu, you may also install Node.js in their own respective repo._
 
 ### 3.2) Create a config file `haproxy.cfg` to serve as the configuration file for this test
 
@@ -263,9 +264,9 @@ defaults
 
 frontend http-in
     bind *:80
-    default_backend neo4j
+    default_backend nodes
 
-backend neo4j
+backend nodes
     mode http
     balance roundrobin
     option forwardfor
