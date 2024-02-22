@@ -3,10 +3,9 @@ Below versions of MySQL are available in respective distributions at the time cr
 *   RHEL (8.6, 8.8, 9.0, 9.2) have `8.0.32`
 *   Ubuntu (20.04, 22.04) have `8.0.35`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.1.0 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-*   SLES 15 SP4
-*   Ubuntu (20.04, 22.04)
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.2.0 on Linux on IBM Z for the following distributions:
+*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*   Ubuntu (22.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,7 +15,7 @@ _**General Notes:**_
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.1.0/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.2.0/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -24,7 +23,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ### Step 2: Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.1.0/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.2.0/patch
 ```
 #### 2.1) Install the required dependencies 
 *   RHEL (7.8, 7.9)
@@ -34,31 +33,21 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y xz python2 python-yaml     # For Duktape
     export PATH=/opt/rh/devtoolset-11/root/usr/bin:/usr/local/bin:$PATH
     ```
-*   RHEL (8.6, 8.8)
+*   RHEL (8.6, 8.8, 8.9)
     ```shell
     sudo yum install -y curl wget bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar procps wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils gcc-toolset-12-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
     sudo yum install -y xz python2 python2-pyyaml     # For Duktape
     source /opt/rh/gcc-toolset-12/enable
     ```
-*   RHEL (9.0, 9.2)
+*   RHEL (9.0, 9.2, 9.3)
     ```shell
     sudo yum install -y --allowerasing curl
     sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils gcc-toolset-12-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
     source /opt/rh/gcc-toolset-12/enable
     ```
-*   SLES (15 SP4)
-    ```
-    sudo zypper install -y curl make cmake bison gcc11 gcc11-c++ git hostname ncurses-devel openssl procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz perl-JSON perl-Expect psmisc zip unzip
-    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-11 11
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
-    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-11 11
-    sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-    sudo ln -sf /usr/bin/cpp-11 /usr/bin/cpp
-    ```
-*   Ubuntu (20.04, 22.04)
+*   Ubuntu (22.04)
     ```
     sudo apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 python2 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip
@@ -69,7 +58,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     ```
 
 #### 2.2) Install the additional dependencies
-* Build Python 2.7.18 (Only on RHEL 9.x and SLES 15 SP4)    
+* Build Python 2.7.18 (Only on RHEL 9.x)    
   ```
     cd $SOURCE_ROOT
     wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
@@ -139,7 +128,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.1.0
+git checkout mysql-8.2.0
 curl -sSL "${PATCH_URL}/mt-asm.patch" | git apply -
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
 curl -sSL "${PATCH_URL}/my-timer-cycles.patch" | git apply -
@@ -160,13 +149,13 @@ cd build
     make -j $(nproc)
     sudo make install   
     ```
-*   RHEL(8.x, 9.x), SLES (15 SP4), Ubuntu (20.04, 22.04)
+*   RHEL(8.x, 9.x), Ubuntu(22.04)
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make -j $(nproc)
     sudo make install
     ```
-    **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/8.1/en/source-configuration-options.html).
+    **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/8.2/en/source-configuration-options.html).
 #### 3.3) Run unit tests (Optional)
 * Use the below commands to run the unit test suite:
 ```
@@ -201,7 +190,7 @@ sudo chmod -f 755 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
     * _routertest_harness_net_ts_internet_
     * _routertest_component_http_server_
 ### Step 4: Post installation Setup and Testing (Optional)
-Refer to this [guide](https://dev.mysql.com/doc/refman/8.1/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
+Refer to this [guide](https://dev.mysql.com/doc/refman/8.2/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 ### References:
-- [https://dev.mysql.com/doc/refman/8.1/en/](https://dev.mysql.com/doc/refman/8.1/en/) - MySQL 8.1 Reference Manual  
-- [https://dev.mysql.com/doc/refman/8.1/en/source-installation.html](https://dev.mysql.com/doc/refman/8.1/en/source-installation.html) - Installing MySQL from Source
+- [https://dev.mysql.com/doc/refman/8.2/en/](https://dev.mysql.com/doc/refman/8.2/en/) - MySQL 8.2 Reference Manual  
+- [https://dev.mysql.com/doc/refman/8.2/en/source-installation.html](https://dev.mysql.com/doc/refman/8.2/en/source-installation.html) - Installing MySQL from Source
