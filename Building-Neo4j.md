@@ -5,7 +5,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.14.0) was verified at the time of creation of these instructions_
+_**Note:** Neo4j (v5.16.0) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install dependencies
 
@@ -40,35 +40,41 @@ export SOURCE_ROOT=/<source_root>/
 
 ##  Step 2: Install Java
 
-* RHEL (8.6, 8.8, 9.0, 9.2)
+* With Eclipse Temurin 
+   * Download and install Eclipse Temurin JDK (Java 17, 21) from [here](https://adoptium.net/temurin/releases/).
 
-   * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
+* RHEL (8.6, 8.8, 9.0, 9.2)
 
    * With OpenJDK17
       ```
       sudo yum install -y java-17-openjdk-devel
       ```
+   * With OpenJDK21
+      ```
+      sudo yum install -y java-21-openjdk-devel
+      ```
 
-* SLES (15 SP5)
-
-   * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
+* SLES 15 SP5
 
    * With OpenJDK17
       ```
       sudo zypper install -y java-17-openjdk-devel
       ```
+      
+    _**Note:** At the time creation of these build instructions the 'java-21-openjdk-devel' package was not found in the available repositories of SLES 15 SP5 ._
+     
 
 * Ubuntu (20.04, 22.04)
-
-   * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
 
    * With OpenJDK17
       ```
       sudo apt-get update
       sudo apt-get install -y openjdk-17-jdk
+      ```
+   * With OpenJDK21
+      ```
+      sudo apt-get update
+      sudo apt-get install -y openjdk-21-jdk
       ```
 
 ## Step 3: Set Environment variables
@@ -83,9 +89,9 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT
    git clone https://github.com/neo4j/neo4j.git
    cd neo4j
-   git checkout 5.14.0
-   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.14.0.patch -P $SOURCE_ROOT
-   git apply $SOURCE_ROOT/neo4j-5.14.0.patch
+   git checkout 5.16.0
+   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.16.0.patch -P $SOURCE_ROOT
+   git apply $SOURCE_ROOT/neo4j-5.16.0.patch
    mvn clean install -DskipTests
    ```
 
@@ -110,7 +116,7 @@ export NEO4J_HOME=$SOURCE_ROOT/<Neo4j_binary_folder>
 
 cd $SOURCE_ROOT
 tar zxf $SOURCE_ROOT/neo4j/packaging/standalone/target/<Neo4j_tarball> -C $NEO4J_HOME
-wget https://repo1.maven.org/maven2/org/neo4j/client/neo4j-browser/5.9.0/neo4j-browser-5.9.0.jar -P $NEO4J_HOME/lib
+wget https://repo1.maven.org/maven2/org/neo4j/client/neo4j-browser/5.15.0/neo4j-browser-5.15.0.jar -P $NEO4J_HOME/lib
 ```
 
 To start the server, follow steps given below.
