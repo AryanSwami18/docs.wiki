@@ -5,13 +5,13 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 20.04 has `1.6.1`
 * Ubuntu 22.04 has `1.12.0`
 * Ubuntu 23.04 has `1.15.0`
-* RHEL (9.0, 9.2) has `1.16.2` 
+* RHEL (9.0, 9.2, 9.3) has `1.16.2` 
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.16.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.17.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 
@@ -29,59 +29,63 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (7.8, 7.9)
 
   ```bash
-  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig
+  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig wget
   ```
-
-  * Install PHP
-  Enable Software Collections: (Only for RHEL)
-
-  MongoDB Driver PHP requires PHP 7.0 or higher. This is available on RHEL 7.x via the 'software collections' packaging system. You can find out more about software collections here: <https://www.softwarecollections.org/en/>.
-
-  These commands will enable PHP 7.2. The changes are not persistent and these commands will need to be re-run every time a new terminal session is started.
+  
+* RHEL (8.6, 8.8, 8.9)
 
   ```bash
-  sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-  sudo yum install -y rh-php72 rh-php72-php-devel
-  source /opt/rh/rh-php72/enable
-  ```
-
-* RHEL (8.6, 8.8)
-
-  ```bash
-  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig php php-devel php-json php-pear
+  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig compat-openssl10 wget
   ```
 
 * SLES 12 SP5
 
   ```bash
-  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php72 php72-devel php72-json php72-openssl pkg-config which gawk
+  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel libopenssl1_0_0 make pkg-config which gawk wget
   ```
 
-* SLES (15 SP4, 15 SP5)
+* SLES 15 SP5
 
   ```bash
-  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config gawk
+  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make pkg-config gawk 
   ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 23.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config
   ```
 
-### 1.2) Install MongoDB PHP driver
+### 1.2) Build and Install PHP 8.2.12 (Only for RHEL 7.x, RHEL 8.x and SLES 12 SP5)
+
+* _MongoDB Driver PHP requires PHP 7.4.0 or higher_.
+
+	```bash
+	cd $SOURCE_ROOT
+	wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.2.12/build_php.sh
+	bash build_php.sh 
+	```
+	* Install PEAR 
+	
+	```bash
+	cd $SOURCE_ROOT
+	wget --no-check-certificate https://pear.php.net/go-pear.phar
+	sudo php go-pear.phar
+	export PATH=/$SOURCE_ROOT/usr/local/lib:$PATH
+	```
+### 1.3) Install MongoDB PHP driver
 
 * RHEL
 
   ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.16.2
+  sudo env PATH=$PATH pecl install mongodb-1.17.2
   ```
 
 * SLES and Ubuntu
 
   ```bash
-  sudo pecl install mongodb-1.16.2
+  sudo pecl install mongodb-1.17.2
   ```
 
   **Note:**
@@ -91,7 +95,13 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo sed -i 's|$PHP -C -n -q |$PHP -C -q |' `which pecl`
     ```
-
+  * If you encounter this error: `Cannot download "pecl/mongodb"``(Connection to ssl://pecl.php.net:443 failed)`,
+    please use this command to install MongoDB PHP driver:
+    
+    ```bash
+    wget --no-check-certificate https://pecl.php.net/get/mongodb-1.17.2.tgz
+    pecl install --offline ./mongodb-1.17.2.tgz
+    ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.23.3) of the libraries, if they aren't present.
 
 ### 1.3) Enable PHP extension
