@@ -1,5 +1,5 @@
 # Building SPIRE
-The instructions provided below specify the steps to build [SPIRE](https://spiffe.io/) version 1.8.5 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [SPIRE](https://spiffe.io/) version 1.8.7 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5)
 *   Ubuntu (20.04, 22.04, 23.10)
@@ -15,7 +15,7 @@ If you want to build SPIRE using manual steps, go to Step 2.
 Use the following commands to build SPIRE using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Spire). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.8.5/build_spire.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.8.7/build_spire.sh
 # Build SPIRE
 bash build_spire.sh   [Provide -t option for executing build with tests]
 ```
@@ -25,7 +25,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 ## Step 2: Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.8.5/patch/spire.patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.8.7/patch/spire.patch"
 ```
 
 *   RHEL (7.8, 7.9)
@@ -33,14 +33,19 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo yum install -y curl wget git make gcc openssl-devel openssl 
     ```
 
-*   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*   RHEL (8.6, 8.8, 8.9)
     ```bash
     sudo yum install -y curl wget git make gcc openssl-devel 
+    ```
+
+*   RHEL (9.0, 9.2, 9.3)
+    ```bash
+    sudo yum install --allowerasing -y curl wget git make gcc openssl-deve 
     ```
     
 *   SLES (12 SP5, 15 SP5)
     ```bash
-    sudo zypper install -y curl wget git make gcc openssl-devel which tar
+    sudo zypper install -y curl wget git-core make gcc openssl-devel which tar gzip awk
     ```
 
 
@@ -55,7 +60,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 cd $SOURCE_ROOT
 git clone https://github.com/spiffe/spire.git
 cd spire/
-git checkout v1.8.5
+git checkout v1.8.7
 wget -O spire.patch $PATCH_URL/spire.patch
 git apply spire.patch
 make
