@@ -1,9 +1,9 @@
 ## Building MySQL 8.0.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 *   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `8.0.32`
-*   Ubuntu (20.04, 22.04) have `8.0.35`
+*   Ubuntu (20.04, 22.04) have `8.0.36`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.35 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.36 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5)
 
@@ -15,7 +15,7 @@ _**General Notes:**_
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.35/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.36/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -23,7 +23,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ### Step 2: Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.35/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.36/patch
 ```
 #### 2.1) Install the required dependencies 
 *   RHEL (7.8, 7.9)
@@ -147,10 +147,8 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.35
-curl -sSL "${PATCH_URL}/mt-asm.patch" | git apply -
+git checkout mysql-8.0.36
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
-curl -sSL "${PATCH_URL}/my-timer-cycles.patch" | git apply -
 curl -sSL "${PATCH_URL}/router-test.patch" | git apply -
 
 # For RHEL 7 only
