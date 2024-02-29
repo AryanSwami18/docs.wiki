@@ -4,15 +4,15 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 
 * RHEL (7.8, 7.9) have `9.2.24`
 * RHEL (8.6, 8.8, 8.9) have `10.23`
-* RHEL (9.0, 9.2, 9.3) have `13.13`
-* SLES (12 SP5, 15 SP4, 15 SP5) have `16.1`
-* Ubuntu 20.04 has `12.17`
-* Ubuntu 22.04 has `14.10`
-* Ubuntu (23.04, 23.10) have `15.5`
+* RHEL (9.0, 9.2, 9.3) have `13.14`
+* SLES (12 SP5, 15 SP5) have `16.2`
+* Ubuntu 20.04 has `12.18`
+* Ubuntu 22.04 has `14.11`
+* Ubuntu 23.10 has `15.5`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 16.1 on Linux on IBM Z for
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 16.2 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-* Ubuntu(23.04, 23.10)
+* Ubuntu 23.10
 
 _**Note:** On Ubuntu (20.04, 22.04), PostgresQL can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)._
 
@@ -27,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/16.1/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/16.2/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh   [Provide -t option for executing build with tests]
@@ -51,7 +51,7 @@ If the build completes successfully, follow the notes at the end of the script a
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl libicu-devel
   ```
 
-* Ubuntu (23.04, 23.10)
+* Ubuntu 23.10
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl libicu-dev libicu72 pkgconf
@@ -70,14 +70,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v16.1/postgresql-16.1.tar.gz
-  tar xf postgresql-16.1.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v16.2/postgresql-16.2.tar.gz
+  tar xf postgresql-16.2.tar.gz
   ```
 
 #### 2.4) Build and Install PostgreSQL 
 
   ```
-  cd $SOURCE_ROOT/postgresql-16.1
+  cd $SOURCE_ROOT/postgresql-16.2
   ./configure
   make
   make check
