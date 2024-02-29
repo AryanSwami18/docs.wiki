@@ -8,7 +8,7 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * SLES (12 SP5, 15 SP5) have `16.2`
 * Ubuntu 20.04 has `12.18`
 * Ubuntu 22.04 has `14.11`
-* Ubuntu 23.10 has `15.5`
+* Ubuntu 23.10 has `15.6`
 
 The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 16.2 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
