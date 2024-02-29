@@ -6,7 +6,7 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.6.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm (v2.6.1) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 ```
@@ -196,4 +196,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.6.0/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.6.1/DEVELOPER.md
