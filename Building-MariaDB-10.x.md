@@ -3,19 +3,19 @@
 Below versions of [MariaDB](https://mariadb.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `5.5.68`
-*    RHEL (8.6, 8.8, 8.9) have `10.3.35`
-*    RHEL (9.0, 9.2, 9.3) have `10.5.16`
+*    RHEL (8.6, 8.8, 8.9) have `10.3.39`
+*    RHEL (9.0, 9.2, 9.3) have `10.5.22`
 *    SLES 12 SP5 has `10.2.44`
-*    SLES 15 SP5 has `10.6.13`
-*    Ubuntu 20.04 has `10.3.38`
-*    Ubuntu 22.04 has `10.6.12`
-*    Ubuntu 23.10 has `10.6.12`
+*    SLES 15 SP5 has `10.6.15`
+*    Ubuntu 20.04 has `10.3.39`
+*    Ubuntu 22.04 has `10.6.16`
+*    Ubuntu 23.10 has `10.11.6`
 
-The instructions provided below specify the steps to build MariaDB v10.11.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build MariaDB v10.11.7 on Linux on IBM Z for the following distributions:
 *    RHEL (7.8, 7.9)
 *    Ubuntu 23.10
 
-_**Note**: For RHEL (8.x, 9.x), SLES 15, Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/) to download and install MariaDB from the community MariaDB repository._  Please note there are issues with instructions for RHEL and SLES and details/fixes can be found in this [issue](https://jira.mariadb.org/browse/MDBF-471).
+_**Note**: For RHEL (8.x, 9.x), SLES, Ubuntu (20.04, 22.04), please refer to this [link](https://mariadb.org/download/) to download and install MariaDB from the community MariaDB repository._  Please note there are issues with instructions for RHEL and SLES and details/fixes can be found in this [issue](https://jira.mariadb.org/browse/MDBF-471).
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,7 +29,7 @@ _**General Notes:**_
    Use the following commands to build MariaDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB). Please make sure you have `wget` installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.11.6/build_mariadb.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB/10.11.7/build_mariadb.sh
 
    # Build MariaDB
    bash build_mariadb.sh   [Provide -t option for executing build with tests]
@@ -75,7 +75,7 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    cd $SOURCE_ROOT
    git clone https://github.com/MariaDB/server.git
    cd server
-   git checkout mariadb-10.11.6
+   git checkout mariadb-10.11.7
    git submodule update --init --recursive
    ```
 
@@ -124,10 +124,10 @@ If the build completes successfully, go to STEP 3.7. In case of error, check `lo
    ```
    The output should look similar to this:
    ```bash
-mysqladmin  Ver 9.1 Distrib 10.11.6-MariaDB, for Linux on s390x
+mysqladmin  Ver 9.1 Distrib 10.11.7-MariaDB, for Linux on s390x
 Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
 
-Server version          10.11.6-MariaDB
+Server version          10.11.7-MariaDB
 Protocol version        10
 Connection              Localhost via UNIX socket
 UNIX socket             /tmp/mysql.sock
@@ -188,7 +188,7 @@ wsrep_node_address=<node1>
 wsrep_node_incoming_address=<node2>
 wsrep_sst_method=rsync
  ```
- Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.11.6/support-files/wsrep.cnf.sh) for more configuration details.
+ Please refer [wsrep.cnf](https://github.com/MariaDB/server/blob/mariadb-10.11.7/support-files/wsrep.cnf.sh) for more configuration details.
  MariaDB is now ready for clustering. Refer to following tutorials and documentation for more information on setting up and configuring a Galera cluster
 - [MariaDB documentation ](https://mariadb.com/kb/en/getting-started-with-mariadb-galera-cluster/)
 
