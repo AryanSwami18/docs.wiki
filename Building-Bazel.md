@@ -2,7 +2,7 @@
 
 Following instructions specify the steps to build [Bazel](http://bazel.io/) version 7.0.2 on Linux on IBM Z:
 
-* Ubuntu (20.04, 22.04)
+* Ubuntu (20.04, 22.04, 23.10)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -40,7 +40,19 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless zip zlib1g-dev unzip wget python2 python2-dev python3
 ```
-
+* Ubuntu 23.10
+```shell
+  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless zip zlib1g-dev unzip wget libbz2-dev libdb-dev libffi-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev gcc-12 g++-12
+  
+  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 20
+  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 20
+  sudo update-alternatives --install /usr/bin/gcov gcov /usr/bin/gcov-12 20
+  sudo update-alternatives --install /usr/bin/gcov-tool gcov-tool /usr/bin/gcov-tool-12 20
+  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 13
+  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 13
+  sudo update-alternatives --install /usr/bin/gcov gcov /usr/bin/gcov-13 13
+  sudo update-alternatives --install /usr/bin/gcov-tool gcov-tool /usr/bin/gcov-tool-13 13
+```
 * Set JAVA_HOME:
 ```shell
   export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
@@ -48,6 +60,17 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```
 
 #### 1.3) Build
+* Build and install Python 3.9 (Only on Ubuntu 23.10):
+```shell
+  cd $SOURCE_ROOT
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.7/build_python3.sh
+  sed -i 's/20.04/23.10/g' build_python3.sh
+  sudo apt-get remove python3 -y
+  bash build_python3.sh -y
+  rm -f build_python3.sh
+  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3 40
+  sudo python3 -m pip install requests setuptools six wheel
+```
 * Download and patch rules_java 7.1.0:
 ```shell
   cd $SOURCE_ROOT
@@ -87,6 +110,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   cd $SOURCE_ROOT
   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.61/build_netty.sh
+  sed -i 's/23.04/23.10/g' build_netty.sh  #Only on Ubuntu 23.10
   bash build_netty.sh -y
 ```
 
@@ -197,10 +221,7 @@ _**Notes:**_
   _7. The following test passes with Python v3.9:_
   * `//src/test/java/com/google/devtools/build/lib/query2/cquery:ProtoOutputFormatterCallbackTest`
   
-  _8. The following test fails on s390x and is currently being investigated:_
-  * `//src/test/py/bazel:bazel_module_test`
-  
-  _9. More information on running Bazel in a low memory environment:_
+  _8. More information on running Bazel in a low memory environment:_
   * `https://bazel.build/advanced/performance/memory`
 
 ## Step 3: Use the new module-focused external dependencies management system in Bazel (Optional)
