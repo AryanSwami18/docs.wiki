@@ -9,7 +9,7 @@ Below versions of Python are available in respective distributions at the time o
 * Ubuntu 22.04 has `3.10.6`
 * Ubuntu 23.10 has `3.11.4`
 
-The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.12.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.12.2 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
 * Ubuntu (20.04, 22.04, 23.10)
@@ -28,7 +28,7 @@ _**General Notes:**_
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.12.1/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.12.2/build_python3.sh
 
    # Build Python
    bash build_python3.sh  [Provide -t option for executing build with tests] 
@@ -92,25 +92,25 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.4) Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.12.1/Python-3.12.1.tgz
-tar -xzf Python-3.12.1.tgz
+wget https://www.python.org/ftp/python/3.12.2/Python-3.12.2.tgz
+tar -xzf Python-3.12.2.tgz
 ```
 
 #### 1.5) Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.12.1
+cd $SOURCE_ROOT/Python-3.12.2
 ./configure --prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.12.1
+cd $SOURCE_ROOT/Python-3.12.2
 ./configure --prefix=/usr/local
 ```
 
 #### 1.6) Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.12.1
+cd $SOURCE_ROOT/Python-3.12.2
 make
 sudo make install
 
@@ -123,12 +123,12 @@ python3 -V
 ```
 The output should be:
 ```bash
-Python 3.12.1
+Python 3.12.2
 ```
 ## Step 2: Testing (Optional)
 #### 2.1) Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.12.1
+cd $SOURCE_ROOT/Python-3.12.2
 ```
 Run the test suites
 ```bash
@@ -137,12 +137,12 @@ make test
 
 #### 2.2) Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.12.1
+cd $SOURCE_ROOT/Python-3.12.2
 make test TESTOPTS="-v test_<suite_name>"
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.12.1
+cd $SOURCE_ROOT/Python-3.12.2
 make test TESTOPTS="-v test_pdb"
 ```
 
@@ -152,6 +152,6 @@ _**Note:** Following python test cases have been observed to fail intermittently
 * `test_tools`
 
 ## References:
-- [Release notes for Python 3.12.1](https://www.python.org/downloads/release/python-3121/)
+- [Release notes for Python 3.12.2](https://www.python.org/downloads/release/python-3122/)
 - https://github.com/python/cpython#testing
 - https://www.python.org
