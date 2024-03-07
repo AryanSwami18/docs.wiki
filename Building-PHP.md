@@ -3,19 +3,19 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 - RHEL (7.8, 7.9) have `5.4.16`
-- RHEL (8.6, 8.8) have `7.2.24`
+- RHEL (8.6, 8.8, 8.9) have `7.2.24`
 - RHEL (9.0, 9.2, 9.3) have `8.0.30`
 - SLES 12 SP5 has `7.4.33`
-- SLES (15 SP4, 15 SP5) have `8.0.30`
+- SLES 15 SP5 has `8.0.30`
 - Ubuntu 20.04 has `2:7.4+75`
-- Ubuntu (22.04, 23.04) have `2:8.1+92`
+- Ubuntu 22.04 has `2:8.1+92`
 - Ubuntu 23.10 has `2:8.2+93`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.2.12 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.2 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2, 9.3)
-- SLES (12 SP5, 15 SP4, 15 SP5)
-- Ubuntu (20.04, 22.04, 23.04,23.10)
+- RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+- SLES (12 SP5, 15 SP5)
+- Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 
@@ -29,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.2.12/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.2/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.2.12"
+PACKAGE_VERSION="8.3.2"
 PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
@@ -54,7 +54,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   sudo yum install -y autoconf curl libcurl libcurl-devel libtool wget libxml2 libxml2-devel ncurses ncurses-devel libzip-devel libzip zlib-devel bzip2 git tar gcc gcc-c++ postgresql postgresql-devel pkgconfig make tcl
   ```
 
-- RHEL (8.6, 8.8)
+- RHEL (8.6, 8.8, 8.9)
 
   ```bash
   sudo yum install -y autoconf libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
@@ -72,13 +72,13 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   sudo zypper install -y autoconf curl libtool libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc gcc-c++ make gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
-- SLES (15 SP4, 15 SP5)
+- SLES 15 SP5
 
   ```bash
   sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc gcc-c++ libzip5 postgresql14 nginx postgresql14-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
-- Ubuntu (20.04, 22.04, 23.04, 23.10)
+- Ubuntu (20.04, 22.04, 23.10)
 
   ```bash
   sudo apt-get update
@@ -87,7 +87,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
 ### 2.2) Set up GCC 10
 
-- Build GCC 10.3.0 and update alternative for cc (On RHEL 7.x, SLES, UB 20.04)
+- Build GCC 10.3.0 and update alternative for cc (On RHEL 7.x, SLES, Ub 20.04)
 
   ```bash
   ver=10.3.0
@@ -240,27 +240,49 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
 - _Following Test Cases will fail on s390x:_
   - Tests `stream_isatty`: Pass on re-run.
+
 - _Following Test Cases will fail on both s390x and intel:_
-  - SLES 12 SP5: `ext/standard/tests/strings/setlocale_variation2.phpt`
-  - RHEL 7.x : `ext/curl/tests/curl_copy_handle_xferinfo.phpt`
-  - RHEL 9.3 : 
+
+- SLES 12 SP5: 
+  ```
+  ext/standard/tests/strings/setlocale_variation2.phpt
+  ext/dom/tests/DOMNode_isEqualNode.phpt
+  sapi/fpm/tests/log-bwd-multiple-msgs-stdout-stderr.phpt
+  ```
+
+
+- SLES 15 SP5:
+  ```
+  ext/standard/tests/file/disk_free_space_basic.phpt
+  ext/dom/tests/DOMNode_isEqualNode.phpt
+  ```
+
+- RHEL 7.x : `ext/standard/tests/directory/bug74589_utf8.phpt`
+
+- RHEL 8.x:
     ```
-    ext/openssl/tests/openssl_error_string_basic_openssl3.phpt
+    ext/openssl/tests/ecc_custom_params.phpt
+    ext/openssl/tests/openssl_error_string_basic.phpt
     ext/openssl/tests/openssl_private_decrypt_basic.phpt
+    ext/sockets/tests/socket_import_stream-3.phpt
+    ext/sockets/tests/socket_sendto_zerocopy.phpt
     ```
-  - RHEL 9.x:  
+    
+- RHEL 9.x:  
      ```
-     ext/openssl/tests/openssl_x509_verify.php
+     ext/openssl/tests/openssl_error_string_basic_openssl3.phpt
+     ext/openssl/tests/openssl_private_decrypt_basic.phpt
+     ext/openssl/tests/openssl_x509_verify.phpt
      ext/openssl/tests/session_meta_capture.phpt
      ext/openssl/tests/stream_crypto_flags_001.phpt
-     ext/openssl/tests/stream_crypto_flags_002.phpt  
-     ext/openssl/tests/stream_crypto_flags_003.phpt 
-     ext/openssl/tests/stream_crypto_flags_004.phpt  
+     ext/openssl/tests/stream_crypto_flags_002.phpt
+     ext/openssl/tests/stream_crypto_flags_003.phpt
+     ext/openssl/tests/stream_crypto_flags_004.phpt
      ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt
      ext/openssl/tests/tls_wrapper.phpt
      ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
      ext/openssl/tests/tlsv1.0_wrapper.phpt
-     ext/openssl/tests/tlsv1.1_wrapper.phpt  
+     ext/openssl/tests/tlsv1.1_wrapper.phpt
      ext/phar/tests/phar_setsignaturealgo2.phpt
      ext/phar/tests/tar/phar_setsignaturealgo2.phpt
      ext/phar/tests/tar/tar_openssl_hash.phpt
@@ -296,9 +318,9 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.2.12 (cli) (built: Nov  7 2023 14:28:51) (NTS)
+PHP 8.3.2 (cli) (built: Feb 29 2024 22:01:15) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.2.12, Copyright (c) Zend Technologies
+Zend Engine v4.3.2, Copyright (c) Zend Technologies
 ```
 
 ### References:
