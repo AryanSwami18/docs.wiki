@@ -129,6 +129,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo chmod ugo+w -R /usr/local/node-v17.9.1-linux-s390x      #For RHEL 7.x and SLES 12 SP5
   sudo chmod ugo+w -R /usr/local/node-v18.18.2-linux-s390x     #For rest of the distros
   npm install -g yarn
+  export YARN_IGNORE_NODE=1	#For RHEL 7.x and SLES 12 SP5
   yarn set version 4.0.0-rc.45
   yarn --version
   ```
