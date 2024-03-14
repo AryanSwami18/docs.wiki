@@ -6,7 +6,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 * Ubuntu 23.10 has `1.10.12`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.17.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.18.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.17.1/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.18.0/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -43,7 +43,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * RHEL (7.8, 7.9)
 
   ```bash
-  sudo yum install -y curl gcc rh-git227-git.s390x make wget diffutils procps-ng unzip
+  sudo yum install -y curl gcc rh-git227-git.s390x make wget diffutils procps-ng unzip python3 python3-pip
   
   #Enable git 2.27
   source /opt/rh/rh-git227/enable
@@ -52,13 +52,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
   ```bash
-  sudo yum install -y curl gcc git make wget diffutils procps-ng tar
+  sudo yum install -y curl gcc git make wget diffutils procps-ng tar python3 python3-pip
   ```
 
 * SLES (12 SP5, 15 SP5)
 
   ```bash
-  sudo zypper install -y which curl gcc git-core make wget awk unzip tar
+  sudo zypper install -y which curl gcc git-core make wget awk unzip tar python3 python3-pip
   ```
 
 * Ubuntu (20.04, 22.04, 23.10)
@@ -73,11 +73,16 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 ```
 
+* Add user binary path(Only for SLES SP5)
+```bash
+export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
+```
+
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget https://go.dev/dl/go1.20.10.linux-s390x.tar.gz
-tar -xzf go1.20.10.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.21.7.linux-s390x.tar.gz
+tar -xzf go1.21.7.linux-s390x.tar.gz
     
 sudo rm -rf /usr/local/go /usr/bin/go
 sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
@@ -93,7 +98,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.17.1
+git checkout v1.18.0
 make tools
 make dev
 
@@ -109,8 +114,10 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Version: '1.17.1'
-Build Date: '2023-11-16T10:08:41.224Z'
+Consul v1.18.0
+Revision 349cec1+CHANGES
+Build Date 2024-02-26T22:05:50Z
+Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
 ## Step 2: Testing
@@ -179,8 +186,8 @@ _**Note:**_
   ```
   [
     {
-        "ID": "42fc5f67-4de9-e84b-407e-abd6d308dde4",
-        "Node": "7f05b7dee046",
+        "ID": "53a08b97-45fb-2508-db3a-494218c126bb",
+        "Node": "d3ab68ea0388",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
@@ -190,7 +197,8 @@ _**Note:**_
             "wan_ipv4": "127.0.0.1"
         },
         "NodeMeta": {
-            "consul-network-segment": ""
+            "consul-network-segment": "",
+            "consul-version": "1.18.0"
         },
         "ServiceKind": "",
         "ServiceID": "web",
@@ -213,6 +221,7 @@ _**Note:**_
             "Expose": {}
         },
         "ServiceConnect": {},
+        "ServiceLocality": null,
         "CreateIndex": 17,
         "ModifyIndex": 17
     }
