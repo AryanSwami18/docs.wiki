@@ -4,7 +4,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 20.04 has `1.6.1`
 * Ubuntu 22.04 has `1.12.0`
-* Ubuntu 23.04 has `1.15.0`
+* Ubuntu 23.10 has `1.15.0`
 * RHEL (9.0, 9.2, 9.3) has `1.16.2` 
 
 The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.17.2 on Linux on IBM Z for following distributions:
@@ -36,6 +36,12 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig compat-openssl10 wget
+  ```  
+  
+* RHEL (9.0, 9.2, 9.3)
+
+  ```bash
+  sudo yum install -y which autoconf automake cyrus-sasl-devel gcc libtool libxml2-devel diffutils make openssl-devel pkgconfig tar wget php php-devel php-json php-pear pcre2
   ```
 
 * SLES 12 SP5
@@ -47,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
 * SLES 15 SP5
 
   ```bash
-  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make pkg-config gawk 
+  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
   ```
 
 * Ubuntu (20.04, 22.04, 23.10)
@@ -57,23 +63,16 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config
   ```
 
-### 1.2) Build and Install PHP 8.2.12 (Only for RHEL 7.x, RHEL 8.x and SLES 12 SP5)
-
-* _MongoDB Driver PHP requires PHP 7.4.0 or higher_.
-
-	```bash
-	cd $SOURCE_ROOT
-	wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.2.12/build_php.sh
-	bash build_php.sh 
-	```
-	* Install PEAR 
+### 1.2) Build and Install PHP (Only for RHEL 7.x, RHEL 8.x and SLES 12 SP5)
+```
+cd $SOURCE_ROOT
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.2/build_php.sh
+bash build_php.sh 
+wget --no-check-certificate https://pear.php.net/go-pear.phar
+php go-pear.phar
+export PATH=$SOURCE_ROOT/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
+``` 
 	
-	```bash
-	cd $SOURCE_ROOT
-	wget --no-check-certificate https://pear.php.net/go-pear.phar
-	sudo php go-pear.phar
-	export PATH=/$SOURCE_ROOT/usr/local/lib:$PATH
-	```
 ### 1.3) Install MongoDB PHP driver
 
 * RHEL
