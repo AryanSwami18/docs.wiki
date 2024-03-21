@@ -93,7 +93,7 @@ tar xf wasmtime-v3.0.1-s390x-linux-c-api.tar.xz
 sudo cp wasmtime-v3.0.1-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
 
 # Build toolchain image
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.62.1/patch/golang-wasmtime.Dockerfile .
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.62.1/patch/golang-wasmtime.Dockerfile
 docker build -t golang-wasmtime:1.22.0-bullseye -f ./golang-wasmtime.Dockerfile .
 ```
 
