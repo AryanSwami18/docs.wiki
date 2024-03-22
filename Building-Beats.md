@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.11.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.12.2 on Linux on IBM Z for the following distributions:
 
 - RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-- SLES (12 SP5, 15 SP4, 15 SP5)
+- SLES (12 SP5, 15 SP5)
 - Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.11.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.12.2/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -70,7 +70,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -f -s /usr/bin/g++ /usr/bin/c++
   ```
 
-- SLES (15 SP4, 15 SP5)
+- SLES 15 SP5
 
   ```bash
   sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk xz-devel timezone
@@ -107,8 +107,13 @@ export SOURCE_ROOT=/<source_root>/
   Python >= 3.7 is required for running tests. Install `Python 3.11.4` using the following script:
 
   ```
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.4/build_python3.sh
-  bash build_python3.sh
+  wget -q https://www.python.org/ftp/python/3.11.4/Python-3.11.4.tgz
+  tar -xzf Python-3.11.4.tgz
+  cd Python-3.11.4
+  ./configure --prefix=/usr/local --exec-prefix=/usr/local
+  make
+  sudo make install
+  export PATH=/usr/local/bin:$PATH
   ```
 
   Set the newly installed Python as default.
@@ -144,8 +149,8 @@ export SOURCE_ROOT=/<source_root>/
   wget --no-check-certificate -O rustup-init.sh https://sh.rustup.rs
   bash rustup-init.sh -y
   export PATH=$PATH:$HOME/.cargo/bin
-  rustup toolchain install 1.65.0
-  rustup default 1.65.0
+  rustup toolchain install 1.76.0
+  rustup default 1.76.0
   ```
 
   _**Note:**_
@@ -155,9 +160,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget --no-check-certificate https://go.dev/dl/go1.20.10.linux-s390x.tar.gz
-chmod ugo+r go1.20.10.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.20.10.linux-s390x.tar.gz
+wget --no-check-certificate https://go.dev/dl/go1.22.0.linux-s390x.tar.gz
+chmod ugo+r go1.22.0.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.22.0.linux-s390x.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
@@ -205,9 +210,9 @@ export PYTHON_ENV=/tmp/venv3
 export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for RHEL 7.x and SLES 12.5
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v8.11.1 https://github.com/elastic/beats.git
+git clone -b v8.12.2 https://github.com/elastic/beats.git
 cd beats
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.11.1/patch/metricbeat.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.12.2/patch/metricbeat.patch | git apply
 ```
 
 ### 3.2) Compile, test and generate configuration files for `Beats`
@@ -309,4 +314,4 @@ or disable strict permission and ownership check from commandline
 ## Reference
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/libbeat/8.11/beats-reference.html>
+- <https://www.elastic.co/guide/en/beats/libbeat/8.12/beats-reference.html>
