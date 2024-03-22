@@ -4,7 +4,7 @@ Below versions of CXX MongoDB Driver are available in respective distributions a
 
 * Ubuntu (20.04, 22.04, 23.10) has `1.1.3`
 
-The instructions provided below specify the steps to build [CXX MongoDB Driver](http://mongocxx.org/) 3.10.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [CXX MongoDB Driver](http://mongocxx.org/) 3.10.1 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
@@ -115,7 +115,7 @@ _**General Notes:**_
   cd $SOURCE_ROOT
   git clone https://github.com/mongodb/mongo-cxx-driver.git
   cd mongo-cxx-driver
-  git checkout r3.10.0
+  git checkout r3.10.1
   cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
   sudo cmake --build .
