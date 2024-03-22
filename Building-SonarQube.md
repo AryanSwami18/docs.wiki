@@ -1,6 +1,6 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 10.3.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 10.4.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
@@ -22,10 +22,10 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.3.0/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.4.1/build_sonarqube.sh
 
    # Build sonarqube
-   bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Adoptium_17_hotspot, OpenJDK). If no -j specified, Adoptium_17_hotspot will be installed]
+   bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Temurin_17, OpenJDK). If no -j specified, Temurin_17 will be installed]
    ```
 
 If the build completes successfully, go to STEP 3. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
@@ -81,30 +81,29 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 _**Note:**_
 * _Environment variable JAVA_HOME and PATH needs to be updated for the installed Java version._
-* _At the time of creating these build instructions, SonarQube was verified with: Eclipse Adoptium Temurin Runtime (`build jdk-17.0.9+9`)._
+* _At the time of creating these build instructions, SonarQube was verified with: Eclipse Adoptium Temurin Runtime (`build jdk-17.0.10+7`)._
 
 ### Step 2: Build Elasticsearch
 SonarQube needs Elasticsearch and the package includes it. However, it does not work properly on s390x therefore we need to build it from source and replace the provided package. Please check [this](https://github.com/linux-on-ibm-z/docs/wiki/Building-Elasticsearch) link for more details of building Elasticsearch.
 
 ```bash
 cd $SOURCE_ROOT
-PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.3.0/patch/elasticsearch.diff
+PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.4.1/patch/elasticsearch.diff
 export LANG="en_US.UTF-8"
 export ES_JAVA_HOME=$JAVA_HOME
 export JAVA17_HOME=$JAVA_HOME
 
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v8.7.0
+git checkout v8.11.0
 
 wget $PATCH_URL
 git apply elasticsearch.diff
-curl -sSL https://github.com/elastic/elasticsearch/commit/eea68d74e1e7ac7f9dd5d7157c72641b470c2499.patch | git apply
 
 ./gradlew :distribution:archives:linux-s390x-tar:assemble --max-workers=`nproc`  --parallel
 
 # save the artifact link to an env variable.
-export elasticsearch=`pwd`/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.7.0-SNAPSHOT-linux-s390x.tar.gz
+export elasticsearch=`pwd`/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.11.0-SNAPSHOT-linux-s390x.tar.gz
 
 # make sure the file exists:
 ls -l $elasticsearch
@@ -113,26 +112,29 @@ ls -l $elasticsearch
 ### Step 3: Download and extract SonarQube and sonar-scanner-cli
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.3.0.82913.zip
-unzip -q sonarqube-10.3.0.82913.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.4.1.88267.zip
+unzip -q sonarqube-10.4.1.88267.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
 unzip -q sonar-scanner-cli-5.0.1.3006-linux.zip
 ```
 
 ### Step 4: Replace elasticsearch in SonarQube package
 ```bash
-rm $SOURCE_ROOT/sonarqube-10.3.0.82913/bin/elasticsearch
-rm -rfd $SOURCE_ROOT/sonarqube-10.3.0.82913/elasticsearch/*
-tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.3.0.82913/elasticsearch --strip-components 1
-cp $SOURCE_ROOT/sonarqube-10.3.0.82913/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.3.0.82913/bin/
+rm $SOURCE_ROOT/sonarqube-10.4.1.88267/bin/elasticsearch
+rm -rfd $SOURCE_ROOT/sonarqube-10.4.1.88267/elasticsearch/*
+tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.4.1.88267/elasticsearch --strip-components 1
+cp $SOURCE_ROOT/sonarqube-10.4.1.88267/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.4.1.88267/bin/
 ```
 
 ### Step 5: Run SonarQube
 ```bash
+# Update configurations to disable unsupported xpack.ml
+sudo echo 'xpack.ml.enabled: false' >> "$SOURCE_ROOT"/sonarqube-${PACKAGE_VERSION}/elasticsearch/config/elasticsearch.yml
+
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.3.0.82913
-export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.3.0.82913/bin/linux-x86-64
+sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.4.1.88267
+export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.4.1.88267/bin/linux-x86-64
 sonar.sh start
 echo 'use `sonar.sh stop` to stop sonarqube'
 ```
