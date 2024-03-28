@@ -67,27 +67,20 @@ export SOURCE_ROOT=/<source_root>/
 ```
 cd $SOURCE_ROOT
 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.2/build_php.sh
-bash build_php.sh 
+bash build_php.sh -y
 wget --no-check-certificate https://pear.php.net/go-pear.phar
 php go-pear.phar
-export PATH=$SOURCE_ROOT/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
+export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 ``` 
 	
 ### 1.3) Install MongoDB PHP driver
-
-* RHEL
-
-  ```bash
-  sudo env PATH=$PATH pecl install mongodb-1.17.2
-  ```
-
-* SLES and Ubuntu
 
   ```bash
   sudo pecl install mongodb-1.17.2
   ```
 
   **Note:**
+  * You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error.
   * If you encounter this error: `Connection to 'pecl.php.net:443' failed: Unable to find the socket transport "ssl"`,
     please run this command prior to running pecl:
 
@@ -99,7 +92,7 @@ export PATH=$SOURCE_ROOT/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     
     ```bash
     wget --no-check-certificate https://pecl.php.net/get/mongodb-1.17.2.tgz
-    pecl install --offline ./mongodb-1.17.2.tgz
+    sudo pecl install --offline ./mongodb-1.17.2.tgz
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.23.3) of the libraries, if they aren't present.
 
