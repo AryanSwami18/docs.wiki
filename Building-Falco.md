@@ -1,8 +1,8 @@
 # Building Falco
 
-The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.36.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.37.1 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+*    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *    SLES (12 SP5, 15 SP5)
 *    Ubuntu (20.04, 22.04, 23.10)
 
@@ -19,7 +19,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.36.2/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.37.1/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -34,15 +34,15 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   * RHEL (7.8, 7.9)
     ```bash
     sudo yum install -y devtoolset-9-gcc devtoolset-9-gcc-c++ devtoolset-9-toolchain devtoolset-9-libstdc++-devel glibc-static openssl-devel autoconf automake libtool createrepo expect git which rpm-build git libarchive wget bzip2 perl-IPC-Cmd perl-bignum perl-core make autoconf automake pkg-config patch elfutils-libelf-devel diffutils kernel-devel-$(uname -r) kmod
-    source /opt/rh/devtoolset-9/enable
+	source /opt/rh/devtoolset-9/enable
     ```
 
-  * RHEL (8.6, 8.8)
+  * RHEL (8.6, 8.8, 8.9)
     ```bash
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) perl-IPC-Cmd perl-bignum perl-core
     ```
     
-  * RHEL (9.0, 9.2)
+  * RHEL (9.0, 9.2, 9.3)
     ```bash
     sudo yum install --allowerasing -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) go clang llvm bpftool
     go version
@@ -159,17 +159,13 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     cd $SOURCE_ROOT
     git clone https://github.com/falcosecurity/falco.git
     cd falco
-    git checkout 0.36.2
-
-#### 3.2) Patch the cmake options for certain plugins
-
-    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.36.2/patch/plugins.cmake.patch | git apply -
+    git checkout 0.37.1
     
-#### 3.3) Patch Clang flags for building modern BPF object code (Only on Ubuntu (22.04, 23.10))
+#### 3.2) Patch Clang flags for building modern BPF object code (Only on Ubuntu (22.04, 23.10))
     
-    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.36.2/patch/modern_bpf_clang_flags.patch | git apply -
+    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.37.1/patch/modern_bpf_clang_flags.patch | git apply -
 
-#### 3.4) Build Falco
+#### 3.3) Build Falco
 ```
 mkdir -p $SOURCE_ROOT/falco/build
 cd $SOURCE_ROOT/falco/build
@@ -182,7 +178,12 @@ cd $SOURCE_ROOT/falco/build
   CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On -DBUILD_BPF=On -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"   # Only for RHEL 9.x, SLES 15 SP5 and Ubuntu (22.04, 23.10)
   cmake $CMAKE_FLAGS ../
   ```
-   
+* Fix the library link order for libabsl (Only on RHEL 9.3)
+  ```
+  cd $SOURCE_ROOT/falco/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
+  sed -i '135{h;d};136G' grpc.cmake
+  ```
+
 * Build and Install
   ```sh
   cd $SOURCE_ROOT/falco/build
@@ -203,7 +204,7 @@ cd $SOURCE_ROOT/falco/build
   sudo insmod driver/falco.ko
   ```
 
-#### 3.6) Copy eBPF driver object file to the default location (Only on RHEL 9.x, SLES 15 SP4 and Ubuntu (22.04, 23.10))
+#### 3.6) Copy eBPF driver object file to the default location (Only on RHEL 9.x, SLES 15 SP5 and Ubuntu (22.04, 23.10))
   ```sh
   sudo mkdir /root/.falco
   sudo cp -f $SOURCE_ROOT/falco/build/driver/bpf/probe.o /root/.falco/falco-bpf.o
@@ -228,7 +229,7 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Tue Nov 28 07:26:50 2023: Falco version: 0.37.0-159+3b06891 (s390x)
+  Tue Nov 28 07:26:50 2023: Falco version: 0.37.1 (s390x)
   Tue Nov 28 07:26:50 2023: Falco initialized with configuration file: /etc/falco/falco.yaml
   Tue Nov 28 07:26:50 2023: Loading rules from file /etc/falco/falco_rules.yaml
   Tue Nov 28 07:26:50 2023: Loading rules from file /etc/falco/falco_rules.local.yaml
@@ -239,7 +240,7 @@ cd $SOURCE_ROOT/falco/build
   Tue Nov 28 07:26:50 2023: Opening 'syscall' source with Kernel module
   ```
 
-* Run Falco with eBPF probe driver (Only on RHEL 9.x, SLES 15 SP4 and Ubuntu (22.04, 23.10))
+* Run Falco with eBPF probe driver (Only on RHEL 9.x, SLES 15 SP5 and Ubuntu (22.04, 23.10))
 
     ```sh
     sudo FALCO_BPF_PROBE="" falco
@@ -247,7 +248,7 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Tue Nov 28 07:27:09 2023: Falco version: 0.37.0-159+3b06891 (s390x)
+  Tue Nov 28 07:27:09 2023: Falco version: 0.37.1 (s390x)
   Tue Nov 28 07:27:09 2023: Falco initialized with configuration file: /etc/falco/falco.yaml
   Tue Nov 28 07:27:09 2023: DEPRECATION NOTICE: the 'FALCO_BPF_PROBE' environment variable is deprecated and will be removed in Falco 0.38!
   Tue Nov 28 07:27:09 2023: Loading rules from file /etc/falco/falco_rules.yaml
@@ -267,7 +268,7 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Tue Nov 28 07:27:22 2023: Falco version: 0.37.0-159+3b06891 (s390x)
+  Tue Nov 28 07:27:22 2023: Falco version: 0.37.1 (s390x)
   Tue Nov 28 07:27:22 2023: Falco initialized with configuration file: /etc/falco/falco.yaml
   Tue Nov 28 07:27:22 2023: DEPRECATION NOTICE: the '--modern-bpf' command line option is deprecated and will be removed in Falco 0.38!
   Tue Nov 28 07:27:22 2023: Loading rules from file /etc/falco/falco_rules.yaml
