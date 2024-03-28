@@ -1,6 +1,6 @@
 # Building noble-hashes
 
-The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 1.3.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 1.4.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
@@ -11,24 +11,9 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Build and Install noble-hashes
+## Install noble-hashes
 
-### 1) Build using script
-
-If you want to build noble-hashes using manual steps, go to STEP 2.
-
-Use the following commands to build noble-hashes using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NobleHashes). Please make sure you have wget installed.
-
-```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NobleHashes/1.3.3/build_noble-hashes.sh
-
-# Build noble-hashes
-bash build_noble-hashes.sh
-```
-
-In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
-
-### 2) Install build dependencies
+### 1) Install build dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -65,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y tar xz-utils wget curl git
   ```
 
-### 3) Install Nodejs (not required for SLES 12 SP5)
+### 2) Install Nodejs (except SLES 12 SP5)
 
 ```bash
 cd "${SOURCE_ROOT}"
@@ -77,38 +62,21 @@ export PATH=/usr/local/lib/nodejs/node-v${NODE_JS_VERSION}-linux-s390x/bin:$PATH
 rm node-v${NODE_JS_VERSION}-linux-s390x.tar.xz
 ```
 
-### 4) Build noble-hashes
-
-* Download noble-hashes
-
-  ```bash
-  cd "${SOURCE_ROOT}"
-  git clone https://github.com/paulmillr/noble-hashes.git
-  cd noble-hashes
-  git checkout 1.3.3
-  ```
-
-* Apply source code patch
-
-  ```bash
-  curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NobleHashes/1.3.3/patch/noble-hashes.patch" | git apply -
-  ```
-
-* Build noble-hashes
-
-  ```bash
-  npm install
-  npm run build
-  ```
-
-### 5) Test (Optional)
+### 3) Download noble-hashes
 
 ```bash
-cd "${SOURCE_ROOT}"/noble-hashes
-npm run test
+sudo npm install @noble/hashes
 ```
 
-All tests should pass.
+### 4) Verification(Optional)
+
+```bash
+npm show @noble/hashes version
+```
+The output should be similar to:
+```bash
+1.4.0
+```
 
 ## References
 
