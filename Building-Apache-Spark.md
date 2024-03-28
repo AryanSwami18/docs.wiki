@@ -3,15 +3,15 @@
 
 
 
-The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 3.4.0 in Standalone Mode on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 3.5.0 in Standalone Mode on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.10)
 
 Limitation: Hive and ORC do not currently fully support big-endian systems. The use of these components should be avoided if possible.
 
-The binary for Apache Spark version 3.4.0 can be downloaded from [here](https://dlcdn.apache.org/spark/spark-3.4.0/spark-3.4.0-bin-hadoop3.tgz). It works after installing Java and building LevelDB JNI from source as mentioned in Step 2.4 and Step 2.6. Please note that steps in [Documentation](https://spark.apache.org/docs/latest/quick-start.html) are the only verification performed on the binary.
+The binary for Apache Spark version 3.5.0 can be downloaded from [here](https://dlcdn.apache.org/spark/spark-3.5.0/spark-3.5.0-bin-hadoop3.tgz). It works after installing Java and building LevelDB JNI from source as mentioned in Step 2.4 and Step 2.6. Please note that steps in [Documentation](https://spark.apache.org/docs/latest/quick-start.html) are the only verification performed on the binary.
 
 _**General Notes:**_
 
@@ -26,7 +26,7 @@ If you want to build Spark using manual steps, go to STEP 2.
 Use the following commands to build Spark using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheSpark). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.4.0/build_spark.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.5.0/build_spark.sh
 
 # Build Spark
 bash build_spark.sh   [Provide -h option to print help menu]
@@ -42,14 +42,14 @@ If the build completes successfully, go to STEP 5. In case of error, check logs 
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (7.8, 7.9, 8.6, 8.8)
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9)
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
   sudo yum install -y wget tar git libtool autoconf make curl python3
   ```
   
-* RHEL (9.0, 9.2)
+* RHEL (9.0, 9.2, 9.3)
 
   ```bash
   sudo yum install -y rpmdevtools wget tar git libtool autoconf make curl python3 flex gcc redhat-rpm-config  rpm-build pkgconfig gettext automake gdb bison gcc-c++ binutils
@@ -62,13 +62,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.6 40
   ```
 
-* SLES (15 SP4, 15 SP5)
+* SLES (15 SP5)
 
   ```bash
   sudo zypper install -y wget tar git libtool autoconf curl gcc make gcc-c++ zip unzip gzip gawk python3
   ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 23.10)
 
   ```bash
   sudo apt-get update
@@ -134,23 +134,23 @@ export SOURCE_ROOT=/<source_root>/
 
   Install Java:
   * With OpenJDK
-    * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
+    * RHEL (7.8, 7.9, 8.6, 8.8,, 8.9, 9.0, 9.2, 9.3)
     ```bash
     sudo yum install -y java-11-openjdk java-11-openjdk-devel
     sudo yum install -y java-17-openjdk java-17-openjdk-devel (For RHEL8.x,9.x)
     ```
-    * SLES (12 SP5, 15 SP4, 15 SP5)
+    * SLES (12 SP5, 15 SP5)
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel (for SLES15-sp4/sp5 only)
     ```
-    * Ubuntu (20.04, 22.04, 23.04)
+    * Ubuntu (20.04, 22.04, 23.10)
     ```bash
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-11-jdk
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-17-jdk 
     ```
  *   With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-     *   RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2) , SLES (12 SP5, 15 SP4, 15 SP5) and Ubuntu (20.04, 22.04, 23.04)
+     *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3) , SLES (12 SP5, 15 SP5) and Ubuntu (20.04, 22.04, 23.10)
          * Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17) from [here](https://adoptium.net/temurin/releases/).
  
  
@@ -160,14 +160,14 @@ export SOURCE_ROOT=/<source_root>/
  ```
  
  
-  _**Note:** At the time of creation of these build instructions, Apache Spark version 3.4.0 was verified with OpenJDK 11,17 (latest distro provided version) and Eclipse Adoptium Temurin Runtime (`build 11.0.19+7, 17.0.7+7`) on all above distributions._
+  _**Note:** At the time of creation of these build instructions, Apache Spark version 3.5.0 was verified with OpenJDK 11,17 (latest distro provided version) and Eclipse Adoptium Temurin Runtime (`build 11.0.19+7, 17.0.10+7`) on all above distributions._
 
 ### 2.5) Install Maven
 
   ```bash
-  wget -O apache-maven-3.8.6.tar.gz "https://www.apache.org/dyn/mirrors/mirrors.cgi?action=download&filename=maven/maven-3/3.8.6/binaries/apache-maven-3.8.6-bin.tar.gz"
-  tar -xzf apache-maven-3.8.6.tar.gz
-  export PATH="${PATH}:${SOURCE_ROOT}/apache-maven-3.8.6/bin"
+  wget -O apache-maven-3.8.8.tar.gz "https://www.apache.org/dyn/mirrors/mirrors.cgi?action=download&filename=maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.tar.gz"
+  tar -xzf apache-maven-3.8.8.tar.gz
+  export PATH="${PATH}:${SOURCE_ROOT}/apache-maven-3.8.8/bin"
   ```
 
 ### 2.6) Build LevelDB JNI
@@ -233,14 +233,14 @@ export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8"
 
 ```bash
 cd "${SOURCE_ROOT}"
-git clone -b v3.4.0 https://github.com/apache/spark.git
+git clone -b v3.5.0 https://github.com/apache/spark.git
 ```
 
 ### 3.2) Apply Patches to Fix Known Issues
 
 ```bash
     cd spark
-    curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.4.0/patch/spark.diff" | git apply
+    curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.5.0/patch/spark.diff" | git apply
 ```
 
 ### 3.3) Build Spark
@@ -280,43 +280,65 @@ _**Note:**_
 Hive does not currently support big-endian systems and so its test suites are skipped.
 
 _**Note:** Following scala test cases have been observed to fail intermittently. They should pass on rerun._
-* `RocksDBBackendFsHistoryProviderSuite`
-  * `SPARK-33146: don't let one bad rolling log folder prevent loading other applications`
-* `LevelDBBackendFsHistoryProviderSuite`
-  * `SPARK-33146: don't let one bad rolling log folder prevent loading other applications`
 * `CoarseGrainedExecutorBackendSuite`
-  * `track allocated resources by taskId`
+  * `SPARK-40320 Executor should exit when initialization failed for fatal error`
 * `SQLAppStatusListenerWithInMemoryStoreSuite` 
   * `driver side SQL metrics`
-* `MLEventsSuite`
-    * `pipeline model read/write events`
-* `InMemoryTableMetricSuite`
-    * `Report metrics from Datasource v2 write: overwrite`
-* `CachedTableSuite`
-    * `Ensure accumulators to be cleared after GC when uncacheTable`
-* `MapWithStateSuite`
-    * `mapWithState - basic operations with simple API`
-* `UtilsSuite`
-    * `isPushBasedShuffleEnabled when PUSH_BASED_SHUFFLE_ENABLED and SHUFFLE_SERVICE_ENABLED are both set to true in YARN mode with maxAttempts set to 1`
-* `UISeleniumSuite`
-    * `effects of unpersist() / persist() should be reflected`
 * `Any Test Suite having below error`
     * `Test case failing due to java.lang.IllegalStateException: Shutdown hooks cannot be modified during shutdown.`
-* `KafkaRelationSuiteV1`
-    * `no matched offset for timestamp`
+* `DAGSchedulerSuite`
+    * `SPARK-40082: recomputation of shuffle map stage with no pending partitions should finalize the stage. pushBasedShuffleEnabled = false`
+* `ClientE2ETestSuite`
+    * `spark deep recursion`    
+* `ReplE2ESuite`
+    * `Simple query`
+    * `UDF containing 'def'`
+    * `UDF containing in-place lambda`
+    * `Updating UDF properties`
+    * `SPARK-43198: Filter does not throw ammonite-related class initialization exception`
+    * `Client-side JAR`
+    * `Java UDF`
+    * `Java UDF Registration`
+    * `UDF Registration`
+    * `UDF closure registration`
+    * `call_udf`
+    * `Single Cell Compilation`
+    * `Local relation containing REPL generated class`
+    * `Collect REPL generated class`
+    * `REPL class in encoder`
+    * `REPL class in UDF`
+    * `streaming works with REPL generated code`
 
-_**Note:** Following RHEL 8.x, 9.x and SLES 15 SP4/SP5 scala test failures are observed on both s390x and amd64 when building Spark with OpenJDK11/17._
+_**Note:** Following RHEL 8.x, 9.x and SLES 15 SP5 scala test failures are observed on both s390x and amd64 when building Spark with OpenJDK11/17._
 * `Spark Project Core`
   * `UISuite`
     * `http -> https redirect applies to all URIs`
+
+_**Note:** Following scala test failures are being investigated_ 
+* `Spark Project SQL`
+  * `SQLQueryTestSuite`
+    * `ansi/cast.sql_analyzer_test`
+    * `ansi/interval.sql`
+    * `ansi/interval.sql_analyzer_test`
+    * `cast.sql_analyzer_test`
+    * `interval.sql`
+    * `interval.sql_analyzer_test`
+    * `try_cast.sql_analyzer_test`
+  * `FlatMapGroupsWithStateDistributionSuite`
+    * `SPARK-38204: flatMapGroupsWithState should require ClusteredDistribution from children if the query starts from checkpoint in 3.2.x - with initial state`
+  * `SparkScriptTransformationSuite`
+    * `SPARK-32400: TRANSFORM should support more data types (interval, array, map, struct and udt) as input (no serde)`
+  * `NullableColumnBuilderSuite`
+    * `CALENDAR_INTERVAL column builder: null values`     
 ## Step 5. Start Apache Spark Shell
 ```bash
 cd "${SOURCE_ROOT}/spark"
 ./bin/spark-shell
   ```
+ 
 ## References
 
-- <https://spark.apache.org/docs/3.4.0/building-spark.html>
-- <https://spark.apache.org/docs/3.4.0/spark-standalone.html>
+- <https://spark.apache.org/docs/3.5.0/building-spark.html>
+- <https://spark.apache.org/docs/3.5.0/spark-standalone.html>
 - <https://spark.apache.org/developer-tools.html#individual-tests>
 - https://spark.apache.org/docs/latest/quick-start.html
