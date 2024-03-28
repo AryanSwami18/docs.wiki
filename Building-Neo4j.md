@@ -5,7 +5,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.16.0) was verified at the time of creation of these instructions_
+_**Note:** Neo4j (v5.17.0) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install dependencies
 
@@ -18,7 +18,7 @@ export SOURCE_ROOT=/<source_root>/
    sudo yum install -y git wget tar
    ```
 
-* SLES (15 SP5)
+* SLES 15 SP5
    ```
    sudo zypper install -y git wget tar
    ```
@@ -89,9 +89,9 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT
    git clone https://github.com/neo4j/neo4j.git
    cd neo4j
-   git checkout 5.16.0
-   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.16.0.patch -P $SOURCE_ROOT
-   git apply $SOURCE_ROOT/neo4j-5.16.0.patch
+   git checkout 5.17.0
+   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.17.0.patch -P $SOURCE_ROOT
+   git apply $SOURCE_ROOT/neo4j-5.17.0.patch
    mvn clean install -DskipTests
    ```
 
