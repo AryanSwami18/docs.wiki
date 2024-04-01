@@ -7,7 +7,7 @@ Below versions of Scala are available in respective distributions  at the time o
 *   RHEL (8.6, 8.8) has `2.10.6`
 
 
-The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.4.0 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.1 on Linux on IBM Z Systems for following distributions:
 
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5) 
@@ -125,7 +125,7 @@ export SOURCE_ROOT=/<source_root>/
        * Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
        
 
-_**Note:** At the time of creation of these build instructions, Scala 3.4.0 was verified with_  
+_**Note:** At the time of creation of these build instructions, Scala 3.3.1 was verified with_  
                _`OpenJDK 1.8.0, 11.0.19, 17.0.7`_  
                _`IBM Semeru Runtime Open Edition 1.8.0_372-b07, 11.0.19.0 and 17.0.7.0`_  
                _`OpenJDK Runtime Environment (AdoptOpenJDK)(build 1.8.0_282-b08)`_  
@@ -157,9 +157,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/lampepfl/dotty/releases/download/3.4.0/scala3-3.4.0.tar.gz
-tar -xvf scala3-3.4.0.tar.gz
-export PATH=$SOURCE_ROOT/scala3-3.4.0/bin:$PATH
+wget https://github.com/lampepfl/dotty/releases/download/3.3.1/scala3-3.3.1.tar.gz
+tar -xvf scala3-3.3.1.tar.gz
+export PATH=$SOURCE_ROOT/scala3-3.3.1/bin:$PATH
 ```  
 
 Check Scala version by using the following command
@@ -169,8 +169,8 @@ scala -version
 scalac -version
 ```
 ```
-Scala code runner version 3.4.0 -- Copyright 2002-2023, LAMP/EPFL
-Scala compiler version 3.4.0 -- Copyright 2002-2023, LAMP/EPFL
+Scala code runner version 3.3.1 -- Copyright 2002-2023, LAMP/EPFL
+Scala compiler version 3.3.1 -- Copyright 2002-2023, LAMP/EPFL
 ```
 
 ## Step 2: [Optional] Testing Scala Sample Program
