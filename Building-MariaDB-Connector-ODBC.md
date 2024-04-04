@@ -1,15 +1,15 @@
 # Building MariaDB Connector/ODBC
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
-* SLES (15 SP4, 15 SP5) have `3.0.2-3.23`
-* RHEL (8.6, 8.8)  have `3.1.12-1.el8`
-* RHEL (9.0, 9.2)  have `3.1.12-3.el9`
-* Ubuntu (22.04, 23.04) have `3.1.15-3`
+* RHEL (8.6, 8.8, 8.9)  have `3.1.12-1.el8`
+* RHEL (9.0, 9.2, 9.3)  have `3.1.12-3.el9`
+* SLES 15 SP5 has `3.0.2-3.23`
+* Ubuntu (22.04, 23.10) have `3.1.15-3`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.19 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0. 9.2)
-* SLES (12 SP5, 15 SP4, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.04)
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.20 on Linux on IBM Z for following distributions:
+* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0. 9.2, 9.3)
+* SLES (12 SP5, 15 SP5)
+* Ubuntu (20.04, 22.04, 23.10)
 
 _**General Notes:**_
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -25,7 +25,7 @@ If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.19/build_mariadb_connector_odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.20/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
 bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
@@ -41,13 +41,13 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (9.0, 9.2)
+* RHEL (9.0, 9.2, 9.3)
    ```
    sudo subscription-manager repos --enable=codeready-builder-for-rhel-9-s390x-rpms
    sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en
    ```
 
-* RHEL (8.6, 8.8)
+* RHEL (8.6, 8.8, 8.9)
    ```
    sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en
    ```
@@ -58,7 +58,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    sudo yum install -y unixODBC unixODBC-devel git gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make wget
    ```
 
-*  SLES (15 SP4, 15 SP5)
+*  SLES 15 SP5
    ```
    sudo zypper install -y git cmake gcc mariadb libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel autoconf automake libtool
    ```
@@ -68,7 +68,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel
    ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 23.10)
    ```
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev odbcinst git cmake gcc libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
@@ -80,7 +80,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    git clone https://github.com/lurcher/unixODBC.git
    cd unixODBC
    git checkout v2.3.9
-   curl -o iconv.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.19/patch/iconv.diff
+   curl -o iconv.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.20/patch/iconv.diff
    git apply --ignore-whitespace iconv.diff
    autoreconf -fi
    ./configure
@@ -92,10 +92,12 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
 * Download MariaDB Connector/ODBC source code
    ```shell
    cd $SOURCE_ROOT
-   git clone -b 3.1.19 https://github.com/MariaDB/mariadb-connector-odbc.git
+   git clone -b 3.1.20 https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
    git submodule init
    git submodule update
+   curl -o odbc.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.1.20/patch/odbc.diff
+   git apply --ignore-whitespace odbc.diff
    ```
 
 * Build and install
