@@ -45,8 +45,7 @@ export SOURCE_ROOT=/<source_root>/
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 	
     ```
-    sudo yum install -y git openssl-devel cyrus-sasl-devel python3
-    sudo yum groupinstall "Development Tools"
+    sudo yum install -y git openssl-devel cyrus-sasl-devel python3 gcc gcc-c++ zlib-devel binutils
     ```
   
 *   SLES (12 SP5)
