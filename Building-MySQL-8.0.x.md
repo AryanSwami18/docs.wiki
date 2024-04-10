@@ -1,10 +1,10 @@
 ## Building MySQL 8.0.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `8.0.32`
+*   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `8.0.36`
 *   Ubuntu (20.04, 22.04) have `8.0.36`
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.36 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*   RHEL (7.8, 7.9)
 *   SLES (12 SP5, 15 SP5)
 
 _**General Notes:**_
@@ -32,18 +32,6 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y xz python2 python-yaml     # For Duktape
     source /opt/rh/devtoolset-12/enable
     ```
-*   RHEL (8.6, 8.8, 8.9)
-    ```shell
-    sudo yum install -y curl wget bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar wget zlib-devel doxygen  procps cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils net-tools
-    sudo yum install -y xz python2 python2-pyyaml     # For Duktape
-    source /opt/rh/gcc-toolset-12/enable
-    ```
-*   RHEL (9.0, 9.2, 9.3)
-    ```shell
-    sudo yum install -y --allowerasing curl
-    sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl openssl-devel pkgconfig  procps tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools  gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils
-    source /opt/rh/gcc-toolset-12/enable
-    ```
 *   SLES 12 SP5
     ```shell
     sudo zypper install -y curl wget make cmake git ncurses-devel pkg-config gawk m4 procps doxygen tar gcc12 gcc12-c++ libtirpc-devel libnghttp2-devel net-tools timezone
@@ -55,7 +43,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
     sudo ln -sf /usr/bin/cpp-12 /usr/bin/cpp
     ```
-*   SLES (15 SP5)
+*   SLES 15 SP5
     ```
     sudo zypper install -y curl make cmake bison gcc12 gcc12-c++ git hostname ncurses-devel openssl procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-12 12
@@ -67,7 +55,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     ```
 
 #### 2.2) Install the additional dependencies
-* Build Python 2.7.18 (Only on RHEL 9.x and SLES 15 SP5)
+* Build Python 2.7.18 (Only on SLES 15 SP5)
   ```
     cd $SOURCE_ROOT
     wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
@@ -168,7 +156,7 @@ cd build
     make -j $(nproc)
     sudo make install   
     ```
-*   RHEL(7.x, 8.x, 9.x), SLES (15 SP5)
+*   RHEL (7.x), SLES (15 SP5)
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make -j $(nproc)
