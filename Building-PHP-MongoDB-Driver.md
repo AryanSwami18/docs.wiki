@@ -7,7 +7,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 23.10 has `1.15.0`
 * RHEL (9.0, 9.2, 9.3) has `1.16.2` 
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.17.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.18.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
@@ -76,7 +76,7 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 ### 1.3) Install MongoDB PHP driver
 
   ```bash
-  sudo pecl install mongodb-1.17.2
+  sudo pecl install mongodb-1.18.0
   ```
 
   **Note:**
@@ -91,12 +91,12 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     please use this command to install MongoDB PHP driver:
     
     ```bash
-    wget --no-check-certificate https://pecl.php.net/get/mongodb-1.17.2.tgz
-    sudo pecl install --offline ./mongodb-1.17.2.tgz
+    wget --no-check-certificate https://pecl.php.net/get/mongodb-1.18.0.tgz
+    sudo pecl install --offline ./mongodb-1.18.0.tgz
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.23.3) of the libraries, if they aren't present.
 
-### 1.3) Enable PHP extension
+### 1.4) Enable PHP extension
 
 ```bash
 echo -e "\n; MongoDB PHP driver\nextension=mongodb.so" | sudo tee -a `php --ini | grep "Loaded Configuration" | sed -e "s|.*:\s*||"`
@@ -121,7 +121,7 @@ mongosh --host <hostname or IP address> --port 27017
 The output should be similar to:
 
 ```shell
-Current Mongosh Log ID:	61a4e5f5f2d1071b57593ed7
+Current Mongosh Log ID:	660e7ae39d8aeccec34614c5
 Connecting to:		mongodb://<hostname or IP address>:27017/?directConnection=true
 Using MongoDB:		5.0.2
 Using Mongosh:		1.0.6
