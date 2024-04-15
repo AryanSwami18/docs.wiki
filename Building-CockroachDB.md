@@ -4,6 +4,21 @@ The instructions provided below specify the steps to build [CockroachDB](https:/
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
 * Ubuntu (20.04. 22.04, 23.04, 23.10)
 
+_**Important Notes:**_
+* _You need to enable the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories on RHEL distros. This can be done by installing the `epel-release` package:_
+  
+  * RHEL (8.6, 8.8)
+  ```bash 
+  sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
+  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
+  ```
+  
+  * RHEL (9.0, 9.2)
+  ```bash 
+  sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
+  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+  ```
+
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
