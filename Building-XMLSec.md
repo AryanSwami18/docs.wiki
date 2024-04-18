@@ -10,7 +10,7 @@ Below versions of XMLSec are available in respective distributions:
 *    Ubuntu 22.04 has `1.2.33`
 *    Ubuntu 23.10 has `1.2.37`
 
-The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.4 on Linux on IBM Z for following distributions:
 
 *    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *    SLES (12 SP5, 15 SP5)
@@ -25,7 +25,7 @@ _**General Notes:**_
 If you want to build XMLSec using manual steps, go to Step 2.
 Use the following commands to build XMLSec using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/XMLSec). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.3/build_xmlsec.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.4/build_xmlsec.sh
 # Build XMLSec
 bash build_xmlsec.sh   [Provide -t option for executing build with tests]
 ```
@@ -130,7 +130,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
    git clone https://github.com/lsh123/xmlsec.git
    cd xmlsec
-   git checkout xmlsec_1_3_2
+   git checkout xmlsec_1_3_4
    ```
 #### 2.7) Generate and then run the configuration
    ```
