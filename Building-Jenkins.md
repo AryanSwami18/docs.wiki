@@ -1,5 +1,5 @@
 # Building Jenkins
-The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.440.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.440.2 on Linux on IBM Z for following distributions:
 
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
@@ -9,9 +9,9 @@ _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.440.1)._
+* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.440.2)._
 
-_**Note:** Jenkins(v2.440.1) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.440.2) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/).
 
@@ -41,10 +41,10 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 ### Install Java
 
 * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9).
-  * Download and install IBM Semeru Runtime (Java 11 or 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+  * Download and install IBM Semeru Runtime (Java 11, Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-  * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+  * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
   * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
@@ -65,7 +65,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo yum install -y java-17-openjdk  
     ```
-  * SLES (15 SP5)
+  * SLES 15 SP5
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
@@ -79,11 +79,11 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo yum install -y java-21-openjdk
     ```
-  * Ubuntu (22.04, 23.10)
+  * Ubuntu (20.04, 22.04, 23.10)
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
-_**Note:** Versions (v11.0.21, v17.0.9 and v21.0.1.0) of IBM Semeru Runtime and (v11.0.21 and v17.0.9) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
+_**Note:** Versions (v11.0.21, v17.0.9 and v21.0.1.0) of IBM Semeru Runtime and (v11.0.21, v17.0.9, 21.0.2) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
 
 ### Set environment variables
 ```bash
