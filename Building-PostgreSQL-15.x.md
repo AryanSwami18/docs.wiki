@@ -5,10 +5,10 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * RHEL (7.8, 7.9) have `9.2.24`
 * RHEL (8.6, 8.8, 8.9) have `10.23`
 * RHEL (9.0, 9.2, 9.3) have `13.13`
-* SLES (12 SP5, 15 SP4, 15 SP5) have `15.5`
+* SLES (12 SP5, 15 SP5) have `15.6`
 * Ubuntu 20.04 has `12.17`
-* Ubuntu 22.04 have `14.10`
-* Ubuntu (23.04, 23.10) has `15.5`
+* Ubuntu 22.04 have `14.11`
+* Ubuntu (23.10) has `15.6`
 
 The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 15.5 on Linux on IBM Z for
 * RHEL(7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
