@@ -8,14 +8,14 @@ Below versions of Puppet are available in respective distributions at the time o
 * Ubuntu 20.04 has `5.5.10`
 * Ubuntu 22.04 has `5.5.22`
 
-Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `8.4.0`, includes Puppet Server version `8.4.0` and Puppet Agent version `8.4.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
+Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `8.6.0`, includes Puppet Server version `8.6.0` and Puppet Agent version `8.6.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
-The instructions provided below specify the steps to build Puppet Server 8.4.0 on Linux on IBM Z for the following distributions
+The instructions provided below specify the steps to build Puppet Server 8.6.0 on Linux on IBM Z for the following distributions
 * RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2, 9.3)
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04)
 * SLES (12 SP5, 15 SP5)
 
-The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 8.4.0 on Linux on IBM Z for the following distributions
+The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 8.6.0 on Linux on IBM Z for the following distributions
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0. 9.2, 9.3)
 * Ubuntu (20.04, 22.04)
 * SLES (12 SP5, 15 SP5)
@@ -32,7 +32,7 @@ If you want to build Puppet Server using manual steps, go to STEP 2. If you want
 Use the following commands to build Puppet using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Puppet). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/8.4.0/build_puppet.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Puppet/8.6.0/build_puppet.sh
 
 # Build Puppet Server
 bash build_puppet.sh -s server [-j Java to be used from {Eclipse_Adoptium_Temurin_runtime_11, Eclipse_Adoptium_Temurin_runtime_17, OpenJDK11, OpenJDK17, SemeruJDK11, SemeruJDK17}]
@@ -64,7 +64,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc-c++ tar unzip openssl-devel make git wget zip gzip gawk zlib-devel bison flex readline-devel gdbm-devel libyaml-devel
     ``` 
     
-  * Ubuntu (20.04, 22.04, 23.10)
+  * Ubuntu (20.04, 22.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y g++ tar git make wget locales locales-all unzip zip gzip gawk zlib1g zlib1g-dev openssl libssl-dev bison flex libdb-dev libgdbm-dev libreadline-dev libyaml-dev
@@ -115,7 +115,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-17-openjdk-devel
     ```
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04)
   * With Eclipse Adoptium Temurin Runtime
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
@@ -173,7 +173,7 @@ sudo mv lein /usr/bin/
 
 ```bash
 cd $SOURCE_ROOT
-git clone --recursive --branch 8.4.0 https://github.com/puppetlabs/puppetserver
+git clone --recursive --branch 8.6.0 https://github.com/puppetlabs/puppetserver
 cd puppetserver
 ```
 
@@ -215,8 +215,8 @@ lein run -c dev/puppetserver.conf
 ```
 The output should contain logs similar to:
 ```bash
-INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 8.4.0
-INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 8.4.0
+INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 8.6.0
+INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 8.6.0
 ```
 
 See https://puppet.com/docs/puppet/8/server/configuration.html for more information about configuration options.
@@ -275,11 +275,11 @@ sudo -E env PATH="$PATH" make install   # For RHEL 8.x, 9.x, SLES
 ```bash
  # For RHEL 7.x, Ubuntu
 sudo gem install bundler rake-compiler
-sudo gem install puppet -v 8.4.0 
+sudo gem install puppet -v 8.6.0 
 
  # For RHEL 8.x, 9.x, SLES
 sudo -E env PATH="$PATH" gem install bundler rake-compiler
-sudo -E env PATH="$PATH" gem install puppet -v 8.4.0
+sudo -E env PATH="$PATH" gem install puppet -v 8.6.0
 ```
 
 #### 3.4) Configure Puppet Agent
@@ -302,7 +302,7 @@ Verify Puppet agent installation:
 ```bash
 puppet agent --version
 ```
-The output should be:  `8.4.0`
+The output should be:  `8.6.0`
 
 The following command will run Puppet agent in test mode using the default configuration file. This test requires a Puppet server to connect to.
 
