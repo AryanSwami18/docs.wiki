@@ -6,7 +6,7 @@ Below version of InfluxDB is available in respective distributions at the time o
 *   Ubuntu (22.04, 23.10) have `1.6.7`
 *   SLES 15 SP5 has `1.10.0`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.5 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.6 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5)
 *   Ubuntu (20.04, 22.04, 23.10)
@@ -24,7 +24,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.5/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.6/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -189,7 +189,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.7.5
+    git checkout v2.7.6
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -202,7 +202,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.7.5 (git: 09a9607fd9) build_date: 2024-02-07T07:18:45Z
+    InfluxDB v2.7.6 (git: 09a9607fd9) build_date: 2024-02-07T07:18:45Z
     ```
 
 *   Start the InfluxDB service
@@ -229,5 +229,5 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 * github.com/influxdata/influxdb/v2/cmd/influxd/recovery/user
 
 #### References:
-- https://github.com/influxdata/influxdb/blob/v2.7.5/CONTRIBUTING.md#how-to-build-influxdb-from-source
+- https://github.com/influxdata/influxdb/blob/v2.7.6/CONTRIBUTING.md#how-to-build-influxdb-from-source
 - https://docs.influxdata.com/influxdb/v2.7/get-started
