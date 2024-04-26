@@ -20,7 +20,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v9.3.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v9.4.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -68,8 +68,8 @@ _**Note:** Ansible(v9.3.0) was verified at the time of creation of these instruc
 pip3 install cryptography==3.3.2 # For all distros except RHEL 8.x and 9.x
 python3.11 -m pip install cryptography==3.3.2 # For RHEL 8.x and 9.x
 
-pip3 install ansible==9.3.0 # For all distros except RHEL 8.x and 9.x      
-python3.11 -m pip install ansible==9.3.0 # For RHEL 8.x, 9.x
+pip3 install ansible==9.4.0 # For all distros except RHEL 8.x and 9.x      
+python3.11 -m pip install ansible==9.4.0 # For RHEL 8.x, 9.x
 ```
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
