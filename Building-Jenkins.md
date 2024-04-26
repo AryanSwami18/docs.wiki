@@ -11,7 +11,7 @@ _**General Notes:**_
 
 * _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.440.2)._
 
-_**Note:** Jenkins(v2.440.2) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.440.3) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/).
 
