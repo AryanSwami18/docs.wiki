@@ -8,7 +8,7 @@ Below versions of Erlang are available in respective distributions at the time o
 *   Ubuntu 22.04 has `24.2.1`
 *   Ubuntu 23.10 has `25.2.3`
 
-The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 26.2.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 26.2.3 on Linux on IBM Z for following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   SLES (12 SP5, 15 SP5)
 *   Ubuntu (20.04, 22.04, 23.10)
@@ -26,7 +26,7 @@ If you want to build erlang using manual steps, go to STEP 1.2.
 Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/26.2.2/build_erlang.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/26.2.3/build_erlang.sh
 
 # Build erlang
 bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11, IBM_Semeru_17, IBM_Semeru_21, Eclipse_Adoptium_Temurin_17, Eclipse_Adoptium_Temurin_21, OpenJDK17 (except RHEL 7.x and SLES 12 SP5), OpenJDK21 (except RHEL 7.x, SLES 12 SP5 and SLES 15 SP5) }]
@@ -167,9 +167,9 @@ _**Note:** At the time of creation of these build instructions, ErLang was verif
  
 ```
 cd $SOURCE_ROOT
-wget https://github.com/erlang/otp/releases/download/OTP-26.2.2/otp_src_26.2.2.tar.gz
-tar -xzf otp_src_26.2.2.tar.gz
-cd otp_src_26.2.2
+wget https://github.com/erlang/otp/releases/download/OTP-26.2.3/otp_src_26.2.3.tar.gz
+tar -xzf otp_src_26.2.3.tar.gz
+cd otp_src_26.2.3
 ./configure --prefix=/usr
 make
 sudo make install
@@ -182,9 +182,9 @@ erl --version
 ```
 You should see a shell shown below:
 ```
-Erlang/OTP 26 [erts-14.2.2] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
+Erlang/OTP 26 [erts-14.2.3] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
 
-Eshell V14.2.2 (press Ctrl+G to abort, type help(). for help)
+Eshell V14.2.3 (press Ctrl+G to abort, type help(). for help)
 1>
 ```
 _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch command is displayed, type `q` to exit.
@@ -193,7 +193,7 @@ _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch co
 #### 2.1) Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_26.2.2
+cd $SOURCE_ROOT/otp_src_26.2.3
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
