@@ -4,9 +4,10 @@ Below versions of MySQL are available in respective distributions at the time cr
 *   RHEL (9.0, 9.2, 9.3) have `8.0.36`
 *   Ubuntu 22.04 has `8.0.36`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.2.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.3.0 on Linux on IBM Z for the following distributions:
 *   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *   Ubuntu (22.04)
+*   SLES (15 SP5)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,7 +17,7 @@ _**General Notes:**_
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.2.0/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.3.0/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -24,7 +25,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ### Step 2: Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.2.0/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.3.0/patch
 ```
 #### 2.1) Install the required dependencies 
 *   RHEL (7.8, 7.9)
@@ -57,9 +58,18 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     python2 -m pip install --upgrade pip setuptools --force-reinstall
     python2 -m pip install PyYAML==3.13
     ```
-
+* SLES (15 SP5)
+    ```
+    sudo zypper install -y curl make cmake bison gcc12 gcc12-c++ git-core hostname ncurses-devel openssl procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone |& tee -a "$LOG_FILE"
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-12 12
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 12
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 12
+    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-12 12
+    sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+    sudo ln -sf /usr/bin/cpp-12 /usr/bin/cpp
+    ```
 #### 2.2) Install the additional dependencies
-* Build Python 2.7.18 (Only on RHEL 9.x)    
+* Build Python 2.7.18 (Only on RHEL 9.x, SLES 15.5)    
   ```
     cd $SOURCE_ROOT
     wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
@@ -129,13 +139,13 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.2.0
+git checkout mysql-8.3.0
 curl -sSL "${PATCH_URL}/mt-asm.patch" | git apply -
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
-curl -sSL "${PATCH_URL}/my-timer-cycles.patch" | git apply -
 curl -sSL "${PATCH_URL}/router-test.patch" | git apply -
 curl -sSL "${PATCH_URL}/icu-cmake.patch" | git apply -
 curl -sSL "${PATCH_URL}/floating-point-cmake.patch" | git apply -
+curl -sSL "${PATCH_URL}/ut0rnd.patch" | git apply -
 # Copy Duktape files
 rm $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.7.0/src/*
 cp $SOURCE_ROOT/duktape-2.7.0/src-duktape/* $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.7.0/src/
@@ -150,13 +160,13 @@ cd build
     make -j $(nproc)
     sudo make install   
     ```
-*   RHEL(8.x, 9.x), Ubuntu(22.04)
+*   RHEL(8.x, 9.x), Ubuntu(22.04), SLES (15 SP5)
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make -j $(nproc)
     sudo make install
     ```
-    **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/8.2/en/source-configuration-options.html).
+    **Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/8.3/en/source-configuration-options.html).
 #### 3.3) Run unit tests (Optional)
 * Use the below commands to run the unit test suite:
 ```
@@ -186,12 +196,15 @@ sudo chmod -f 777 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
 sudo chmod -f 755 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
 ```
 **Note:** 
+  * _Below test cases are failing for both intel and s390x:_
+    * In unit tests : _routertest_component_router_stacktrace_
+    * In integration tests : _main.loaddata_special_
   * _Below test cases might fail if IPv6 is not enabled:_
     * NdbGetInAddr-t
     * _routertest_harness_net_ts_internet_
     * _routertest_component_http_server_
 ### Step 4: Post installation Setup and Testing (Optional)
-Refer to this [guide](https://dev.mysql.com/doc/refman/8.2/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
+Refer to this [guide](https://dev.mysql.com/doc/refman/8.3/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 ### References:
-- [https://dev.mysql.com/doc/refman/8.2/en/](https://dev.mysql.com/doc/refman/8.2/en/) - MySQL 8.2 Reference Manual  
-- [https://dev.mysql.com/doc/refman/8.2/en/source-installation.html](https://dev.mysql.com/doc/refman/8.2/en/source-installation.html) - Installing MySQL from Source
+- [https://dev.mysql.com/doc/refman/8.3/en/](https://dev.mysql.com/doc/refman/8.3/en/) - MySQL 8.3 Reference Manual  
+- [https://dev.mysql.com/doc/refman/8.3/en/source-installation.html](https://dev.mysql.com/doc/refman/8.3/en/source-installation.html) - Installing MySQL from Source
