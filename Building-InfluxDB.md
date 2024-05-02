@@ -89,7 +89,7 @@ export SOURCE_ROOT=/<source_root>/
 *   Install CMake (SLES 12 SP5 only)
     ```bash
     cd $SOURCE_ROOT
-    wget https://github.com/Kitware/CMake/releases/download/v3.27.8/cmake-3.28.1.tar.gz
+    wget https://github.com/Kitware/CMake/releases/download/v3.28.1/cmake-3.28.1.tar.gz
     tar -xzf cmake-3.28.1.tar.gz
     cd cmake-3.28.1
     ./bootstrap
