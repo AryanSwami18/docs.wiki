@@ -1,6 +1,6 @@
 # Building Kubernetes Minikube
 
-[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.32.0 on Linux on IBM Z.
+[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.33.0 on Linux on IBM Z.
 
 _**General Notes:**_
 
