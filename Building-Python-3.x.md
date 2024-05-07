@@ -2,12 +2,13 @@
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * RHEL (7.8, 7.9) have `3.6.8`
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `3.11.5`
+* RHEL (8.6, 8.8, 8.9) have `3.11.5`
+* RHEL (9.0, 9.2, 9.3) have `3.11.7`
 * SLES 12 SP5 has `3.6.15`
-* SLES 15 SP5 has `3.11.5`
+* SLES 15 SP5 has `3.11.8`
 * Ubuntu 20.04 has `3.9.5`
-* Ubuntu 22.04 has `3.10.6`
-* Ubuntu 23.10 has `3.11.4`
+* Ubuntu 22.04 has `3.10.12`
+* Ubuntu 23.10 has `3.12.0`
 
 The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.12.2 on Linux on IBM Z for following distributions:
 * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
