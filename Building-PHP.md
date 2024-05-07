@@ -152,7 +152,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   ```bash
   ver=8.1
   cd $SOURCE_ROOT
-  curl ftp://ftp.cwru.edu/pub/bash/readline-${ver}.tar.gz -o readline-${ver}.tar.gz
+  wget https://ftp.gnu.org/gnu/readline/readline-${ver}.tar.gz
   tar xvf readline-${ver}.tar.gz
   cd readline-${ver}
   ./configure --prefix=${PREFIX}

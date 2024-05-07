@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
 ### 1.2) Build and Install PHP (Only for RHEL 7.x, RHEL 8.x and SLES 12 SP5)
 ```
 cd $SOURCE_ROOT
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.2/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.4/build_php.sh
 bash build_php.sh -y
 wget --no-check-certificate https://pear.php.net/go-pear.phar
 php go-pear.phar
