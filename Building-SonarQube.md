@@ -1,8 +1,8 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 10.4.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 10.5.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
 * Ubuntu (20.04, 22.04, 23.10)
 
@@ -22,7 +22,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.4.1/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.5.0/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Temurin_17, OpenJDK). If no -j specified, Temurin_17 will be installed]
@@ -34,9 +34,9 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-*  RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*  RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
 
-	*  With OpenJDK(For 8.6, 8.8, 8.9, 9.0, 9.2, 9.3 distros only):
+	*  With OpenJDK(For 8.8, 8.9, 9.2, 9.3 distros only):
         ```
         sudo yum install -y wget git unzip tar which net-tools curl gzip patch make gcc gcc-c++ java-17-openjdk-devel
         ```
@@ -45,7 +45,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
         ```
         sudo yum install -y wget git unzip tar which net-tools curl gzip patch make gcc gcc-c++
         ```
-	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
+	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?variant=openjdk17&jvmVariant=hotspot&os=linux&arch=s390x&package=jdk).
 	
 *  SLES (12 SP5, 15 SP5)
 
@@ -88,7 +88,7 @@ SonarQube needs Elasticsearch and the package includes it. However, it does not 
 
 ```bash
 cd $SOURCE_ROOT
-PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.4.1/patch/elasticsearch.diff
+PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.5.0/patch/elasticsearch.diff
 export LANG="en_US.UTF-8"
 export ES_JAVA_HOME=$JAVA_HOME
 export JAVA17_HOME=$JAVA_HOME
@@ -112,29 +112,29 @@ ls -l $elasticsearch
 ### Step 3: Download and extract SonarQube and sonar-scanner-cli
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.4.1.88267.zip
-unzip -q sonarqube-10.4.1.88267.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.5.0.89998.zip
+unzip -q sonarqube-10.5.0.89998.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
 unzip -q sonar-scanner-cli-5.0.1.3006-linux.zip
 ```
 
 ### Step 4: Replace elasticsearch in SonarQube package
 ```bash
-rm $SOURCE_ROOT/sonarqube-10.4.1.88267/bin/elasticsearch
-rm -rfd $SOURCE_ROOT/sonarqube-10.4.1.88267/elasticsearch/*
-tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.4.1.88267/elasticsearch --strip-components 1
-cp $SOURCE_ROOT/sonarqube-10.4.1.88267/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.4.1.88267/bin/
+rm $SOURCE_ROOT/sonarqube-10.5.0.89998/bin/elasticsearch
+rm -rfd $SOURCE_ROOT/sonarqube-10.5.0.89998/elasticsearch/*
+tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.5.0.89998/elasticsearch --strip-components 1
+cp $SOURCE_ROOT/sonarqube-10.5.0.89998/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.5.0.89998/bin/
 ```
 
 ### Step 5: Run SonarQube
 ```bash
 # Update configurations to disable unsupported xpack.ml
-sudo echo 'xpack.ml.enabled: false' >> "$SOURCE_ROOT"/sonarqube-${PACKAGE_VERSION}/elasticsearch/config/elasticsearch.yml
+sudo echo 'xpack.ml.enabled: false' >> "$SOURCE_ROOT"/sonarqube-10.5.0.89998/elasticsearch/config/elasticsearch.yml
 
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.4.1.88267
-export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.4.1.88267/bin/linux-x86-64
+sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.5.0.89998
+export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.5.0.89998/bin/linux-x86-64
 sonar.sh start
 echo 'use `sonar.sh stop` to stop sonarqube'
 ```
@@ -175,7 +175,11 @@ Once the scanner completes, its analysis results will be posted to SonarQube ser
 
 _**Note:**_
 * _You can run scanner for JavaScript, PHP in the same way as above. Just make sure you are in the appropriate base directory of the project you are testing._
-* _`nodejs` is required to run scanner for JavaScript, Download latest stable Node.js from [here](https://nodejs.org/en/download/current/)._
+* _`nodejs` is required to run scanner for JavaScript. Download latest stable Node.js from [here](https://nodejs.org/en/download/current/). (Requires latest nodejs version which is not compatible with RHEL 7.x and SLES 12-SP5. Reference: https://github.com/nodejs/node/issues/43246. At the time of creating these build instructions, nodejs v20.12.2 was verified)_
+* _In case of errors encountered similar to `Unsupported architecture: s390x`  while scanning the repo, Follow below steps :<br>
+After starting the server, navigate to the UI, then to Administration > General Settings > Languages. From the list, choose Kubernetes and disable the option for **Activate Kubernetes analysis**.<br>
+Alternative, if you want for specific scan, can add `-Dsonar.kubernetes.activate=false` flag to the command.<br>
+Reference: https://community.sonarsource.com/t/gradle-sonar-arm64-support/107629_
 
 ## References:
 - https://docs.sonarsource.com/sonarqube/latest/
