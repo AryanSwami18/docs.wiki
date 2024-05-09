@@ -4,14 +4,14 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 20.04 has `1.6.1`
 * Ubuntu 22.04 has `1.12.0`
-* Ubuntu 23.10 has `1.15.0`
-* RHEL (9.0, 9.2, 9.3) has `1.16.2` 
+* Ubuntu (23.10, 24.04) have `1.15.0`
+* RHEL (9.2, 9.3) have `1.16.2` 
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.18.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.18.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
 * SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_
 
@@ -32,13 +32,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig wget
   ```
   
-* RHEL (8.6, 8.8, 8.9)
+* RHEL (8.8, 8.9)
 
   ```bash
-  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig compat-openssl10 wget
+  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig compat-openssl10 wget diffutils
   ```  
   
-* RHEL (9.0, 9.2, 9.3)
+* RHEL (9.2, 9.3)
 
   ```bash
   sudo yum install -y which autoconf automake cyrus-sasl-devel gcc libtool libxml2-devel diffutils make openssl-devel pkgconfig tar wget php php-devel php-json php-pear pcre2
@@ -56,7 +56,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
   ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
   ```bash
   sudo apt-get update
@@ -76,7 +76,7 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 ### 1.3) Install MongoDB PHP driver
 
   ```bash
-  sudo pecl install mongodb-1.18.0
+  sudo pecl install mongodb-1.18.1
   ```
 
   **Note:**
@@ -91,8 +91,8 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     please use this command to install MongoDB PHP driver:
     
     ```bash
-    wget --no-check-certificate https://pecl.php.net/get/mongodb-1.18.0.tgz
-    sudo pecl install --offline ./mongodb-1.18.0.tgz
+    wget --no-check-certificate https://pecl.php.net/get/mongodb-1.18.1.tgz
+    sudo pecl install --offline ./mongodb-1.18.1.tgz
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.23.3) of the libraries, if they aren't present.
 
@@ -105,31 +105,9 @@ echo -e "\n; MongoDB PHP driver\nextension=mongodb.so" | sudo tee -a `php --ini 
 ## Step 2: Testing (Optional)
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB PHP Driver is working as expected, and can connect and query a MongoDB server.
-Instructions to install MongoDB and MongoDB Shell (`mongosh`) can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
+Instructions to install and start MongoDB and MongoDB Shell (`mongosh`) can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
-### 2.1) Start MongoDB
-
-To run this test, MongoDB must be running on the default port, 27017.
-The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
-
-Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
-
-```shell
-mongosh --host <hostname or IP address> --port 27017
-```
-
-The output should be similar to:
-
-```shell
-Current Mongosh Log ID:	660e7ae39d8aeccec34614c5
-Connecting to:		mongodb://<hostname or IP address>:27017/?directConnection=true
-Using MongoDB:		5.0.2
-Using Mongosh:		1.0.6
-...
-test>
-```
-
-### 2.2) The test code
+### The test code
 
 Create a file named `test.php` with the content shown below.
 If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
