@@ -2,7 +2,7 @@
 
 The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 0.63.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.9, 9.2, 9.3)
 * SLES (15 SP5)
 * Ubuntu (20.04, 22.04. 23.10)
 
@@ -47,7 +47,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.9, 9.2, 9.3)
 
   ```bash
   sudo yum install -y yum install -y gcc git make python3 python3-pip tar wget
@@ -106,7 +106,8 @@ wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.63.0/
 git clone -b v0.63.0 https://github.com/open-policy-agent/opa.git
 cd opa
 git apply --ignore-whitespace ../opa.diff
-make ci-go-ci-build-linux
+make ci-go-ci-build-linux   # For all distros except RHEL 8.x
+make ci-go-ci-build-linux-static  # For RHEL 8.x only due to glibc dependency
 ```
 
 **Note:** In case of errors encountered while cloning the OPA repository, you might try increasing the POST buffer size:
@@ -118,7 +119,8 @@ git config --global https.postBuffer 1048576000
 ### 5.2) Build OPA Docker image
 ```bash
 cd $SOURCE_ROOT/opa
-make image-s390x
+make image-s390x  # For all distros except RHEL 8.x
+make image-s390x-static   # For RHEL 8.x only
 ```
 
 ### 5.3) Run OPA unit tests (Optional)
@@ -131,7 +133,8 @@ make test
 ## Step 6: Verify build is successful (Optional)
 ```bash
 cd $SOURCE_ROOT/opa
-./_release/0.63.0/opa_linux_s390x run
+./_release/0.63.0/opa_linux_s390x run # For all distros except RHEL 8.x
+./_release/0.63.0/opa_linux_s390x_static run    # For RHEL 8.x only
 ```
 
 Please refer to [Running OPA](https://www.openpolicyagent.org/docs/latest/#running-opa) for more information
