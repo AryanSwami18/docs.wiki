@@ -3,17 +3,17 @@
 Below versions of OCaml are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (7.8, 7.9) have `4.05.0`
-*    RHEL (8.6, 8.8, 8.9) have `4.07.0`
-*    RHEL (9.0, 9.2, 9.3) have `4.11.1`
+*    RHEL (8.8, 8.9) have `4.07.0`
+*    RHEL (9.2, 9.3) have `4.11.1`
 *    SLES 12 SP5 has `4.03.0` 
 *    SLES 15 SP5 has `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
 *    Ubuntu (22.04, 23.10) have `4.13.1`
 
-The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.1.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.2.0 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
 *    SLES (12 SP5, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.10)
+*    Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_  
 
@@ -32,11 +32,11 @@ _**General Notes:**_
   # Enable GCC 8 - The changes are not persistent and this command will need to be re-run every time a new terminal session is started.
   scl enable devtoolset-8 bash
   ```
-* RHEL (8.6, 8.8, 8.9)
+* RHEL (8.8, 8.9)
   ```shell
   sudo yum install -y gcc make git gawk sed diffutils
   ```
-* RHEL (9.0, 9.2, 9.3)
+* RHEL (9.2, 9.3)
   ```shell
    sudo yum install -y gcc gcc-c++ make git gawk sed diffutils binutils lbzip2 hostname tar unzip cmake curl wget vim patch tcl gettext autoconf libtool automake bzip2 zlib zlib-devel bison
   ```
@@ -73,7 +73,7 @@ _**General Notes:**_
   ```shell
   sudo zypper install -y gcc make git-core gawk sed diffutils
   ```
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
   ```shell
   sudo apt-get update
   sudo apt-get -y install gcc make git gawk sed diffutils
@@ -84,7 +84,7 @@ _**General Notes:**_
   cd /<source_root>/
   git clone https://github.com/ocaml/ocaml.git
   cd ocaml
-  git checkout 5.1.1
+  git checkout 5.2.0
   ```
 
 ## Build and Install
@@ -114,7 +114,7 @@ _**General Notes:**_
   ```
   The output should be:
   ```shell
-  The OCaml toplevel, version 5.1.1
+  The OCaml toplevel, version 5.2.0
   ```
   
 # References  
