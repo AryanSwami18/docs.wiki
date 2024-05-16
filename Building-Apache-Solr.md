@@ -7,13 +7,13 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr (v9.5.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr (v9.6.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*   RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
     ```shell
 	sudo yum install -y git tar wget lsof
     ```
@@ -52,7 +52,7 @@ export SOURCE_ROOT=/<source_root>/
 	*   With Eclipse Adoptium Temurin Runtime
          * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/) .
 
-*   Ubuntu (20.04, 22.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10, 24.04)
     ```shell
 	sudo apt-get update
 	sudo apt-get install -y ant git tar wget lsof
@@ -75,7 +75,7 @@ export SOURCE_ROOT=/<source_root>/
          * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/) .
   
 
- _**Note:** At the time of creation of these build instructions, Apache Solr 9.5.0 was verified with Eclipse Adoptium Temurin Runtime version 11.0.22 (build 11.0.22+7), Eclipse Adoptium Temurin Runtime version 17.0.10 (build 17.0.10+7), Eclipse Adoptium Temurin Runtime version 21.0.2 (build 21.0.2+13)._
+ _**Note:** At the time of creation of these build instructions, Apache Solr 9.6.0 was verified with Eclipse Adoptium Temurin Runtime version 11.0.22 (build 11.0.22+7), Eclipse Adoptium Temurin Runtime version 17.0.10 (build 17.0.10+7), Eclipse Adoptium Temurin Runtime version 21.0.2 (build 21.0.2+13)._
 
 
 ## Step 2 : Set Environment Variables
