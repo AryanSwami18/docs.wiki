@@ -5,14 +5,15 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 20.04 has `3.6.3`
 * Ubuntu 22.04 has `4.1.2`
 * Ubuntu 23.10 has `4.3.1`
+* Ubuntu 24.04 has `4.3.3`
 * SLES 12 SP5 has `3.2.5`
 * SLES 15 SP5 has `4.2.2`
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `4.3.3`
+* RHEL (8.8, 8.9, 9.2, 9.3) have `4.4.0`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.3.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.4.0 on Linux on IBM Z for following distributions:
 *	RHEL (7.8, 7.9)
 *	SLES (12 SP5, 15 SP5)
-*	Ubuntu (20.04, 22.04, 23.10)
+*	Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -23,10 +24,10 @@ _**General Notes:**_
 
 If you want to build R manually, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.3.3/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.4.0/build_r.sh).  Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.3.3/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.4.0/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -t option for executing build along with tests] 
@@ -52,7 +53,7 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
       sudo zypper install -y curl libnghttp2-devel wget tar rpm-build help2man zlib-devel xz-devel libyui-ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl tk xorg-x11-devel perl-macros texinfo texlive-ae texlive-fancyvrb
       ```
 
-  * Ubuntu (20.04, 22.04, 23.10)  
+  * Ubuntu (20.04, 22.04, 23.10, 24.04)  
 
       ```  
       sudo apt-get update
@@ -71,15 +72,15 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-4/R-4.3.3.tar.gz
-  tar zxvf R-4.3.3.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.4.0.tar.gz
+  tar zxvf R-4.4.0.tar.gz
   ```
 #### 2.5) Build and Install R 
 
   ```
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-4.3.3/configure --with-x=no --with-pcre1 --disable-java
+  ../R-4.4.0/configure --with-x=no --with-pcre1 --disable-java
   make
   sudo make install
   ```
@@ -108,7 +109,7 @@ _**Note: Packages such as rJava and JavaGD requires Java8+ to be installed on th
     make check
     ```
 
-  * For Ubuntu (20.04, 22.04, 23.10)
+  * For Ubuntu (20.04, 22.04, 23.10, 24.04)
 
     ```
     cd $SOURCE_ROOT/build
