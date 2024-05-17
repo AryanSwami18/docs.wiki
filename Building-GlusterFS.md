@@ -229,16 +229,26 @@ _**Note**_ : _If `git clone` fails with SSL certificate issue, execute `git conf
 
 * Apply patches 
 
-  The following patch fixes the test case `./tests/00-geo-rep/00-georep-verify-non-root-setup.t` (For all distros except RHEL 7.x) 
+  The following patch fixes the test case `./tests/00-geo-rep/00-georep-verify-non-root-setup.t` (For RHEL 8.x and SLES only) 
   ```
   cd $SOURCE_ROOT/glusterfs
   curl -sSL $PATCH_URL/test.patch | git apply 
   
-  ## For RHEL 8.x and 9.x
+  ## For RHEL 8.x
   ln -s /usr/local/lib/libgfchangelog.so.0 /lib64/libgfchangelog.so
   ldconfig /usr/local/lib
   ldconfig /usr/local/lib64
   ```
+  
+  The following patch fixes the test case `./tests/00-geo-rep/00-georep-verify-non-root-setup.t` (For RHEL 9.x) 
+  ```
+  cd $SOURCE_ROOT/glusterfs
+  curl -sSL $PATCH_URL/test_RH9.patch | git apply 
+  ln -s /usr/local/lib/libgfchangelog.so.0 /lib64/libgfchangelog.so
+  ldconfig /usr/local/lib
+  ldconfig /usr/local/lib64
+  ```
+  
   The following patch fixes the test cases `./tests/bugs/shard/bug-1468483.t` and `./tests/bugs/shard/bug-1251824.t` (For SLES only)
   ```
   cd $SOURCE_ROOT/glusterfs
