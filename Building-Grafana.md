@@ -1,15 +1,15 @@
 # Building Grafana
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
-
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `9.2.10`
+* RHEL (8.8, 8.9, 9.2, 9.3) have `9.2.10`
 * SLES 15 SP5 has `9.5.18`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 10.3.3 on Linux on IBM Z for following distributions:
 
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 10.4.2 on Linux on IBM Z for following distributions:
+
+* RHEL (8.8, 8.9, 9.2, 9.3)
 * SLES 15 SP5
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 ## _**General Note:**_
 
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.3.3/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.4.2/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -37,16 +37,15 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/10.2.2/patch"
 ```
 
-* RHEL (8.6, 8.8, 8.9)
+* RHEL (8.8, 8.9)
 
   ```bash
   sudo yum install -y make gcc gcc-c++ tar wget git git-core patch xz curl python3
   ```
   
-* RHEL (9.0, 9.2, 9.3)
+* RHEL (9.2, 9.3)
 
   ```bash
   sudo yum install -y --allowerasing make gcc gcc-c++ tar wget git git-core patch xz curl python3
@@ -58,11 +57,12 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo zypper install -y make gcc gcc-c++ wget tar git-core xz gzip curl patch python3 libnghttp2-devel
   ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y gcc g++ tar wget git make xz-utils patch curl python3
+  sudo apt-get install -y python3-setuptools     ## Only for Ubuntu 24.04
   ```
 
 * Install GO v1.21.4
@@ -80,6 +80,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   source "/etc/os-release"
   DISTRO="$ID-$VERSION_ID"
   NODE_JS_VERSION=20.11.1
+
   wget https://nodejs.org/dist/v${NODE_JS_VERSION}/node-v${NODE_JS_VERSION}-linux-s390x.tar.xz
   chmod ugo+r node-v${NODE_JS_VERSION}-linux-s390x.tar.xz
   sudo tar -C /usr/local -xf node-v${NODE_JS_VERSION}-linux-s390x.tar.xz
@@ -105,7 +106,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   cd $GOPATH
   git clone https://github.com/grafana/grafana.git
   cd grafana
-  git checkout v10.3.3
+  git checkout v10.4.2
   sed -i '/yarnPath/d' .yarnrc.yml
   ```
 
@@ -173,6 +174,11 @@ _**Note:**_
 
   # This will check if the value has been changed.
   cat /proc/sys/fs/inotify/max_user_watches
+  ```
+
+* Below test case may fail intermittently. It will pass on rerun
+  ```bash
+  public/app/features/templating/template_srv.test.ts
   ```
 
 
