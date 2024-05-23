@@ -2,28 +2,28 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `6.0.25`
+*   RHEL (8.8, 8.9, 9.2, 9.3) have `6.0.29`
 *   SLES 15 SP5 has `4.0.50`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 23.10 has `6.0.14`
 
-The instructions provided below specify the steps to build Zabbix agent version 6.0.25 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix agent version 6.0.29 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9)
 *    SLES (12 SP5, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.10)
+*    Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**Important Notes:**_
 
-* _Zabbix-agent version 6.0.25 is available in RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
+* _Zabbix-agent version 6.0.29 is available in RHEL (8.8, 8.9, 9.2, 9.3). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
   
-  * RHEL (8.6, 8.8, 8.9)
+  * RHEL (8.8, 8.9)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
   ```
   
-  * RHEL (9.0, 9.2, 9.3)
+  * RHEL (9.2, 9.3)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
@@ -44,7 +44,7 @@ If you want to build Zabbix agent using manual steps, go to STEP 2.
 Use the following commands to build Zabbix agent using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.25/build_zabbixagent.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.29/build_zabbixagent.sh
 
 # Build zabbix agent
 bash build_zabbixagent.sh
@@ -69,7 +69,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo zypper install -y tar wget make gcc awk pcre-devel
   ```    
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
   ```
   sudo apt-get update
@@ -82,14 +82,14 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
 
     ```
     cd $SOURCE_ROOT
-    wget https://cdn.zabbix.com/zabbix/sources/stable/6.0/zabbix-6.0.25.tar.gz
-    tar -xzf zabbix-6.0.25.tar.gz
+    wget https://cdn.zabbix.com/zabbix/sources/stable/6.0/zabbix-6.0.29.tar.gz
+    tar -xzf zabbix-6.0.29.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```
-    cd $SOURCE_ROOT/zabbix-6.0.25
+    cd $SOURCE_ROOT/zabbix-6.0.29
     export CFLAGS="-std=gnu99"
     ./configure --enable-agent
     make

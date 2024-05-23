@@ -2,28 +2,28 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `6.0.25`
+*   RHEL (8.8, 8.9, 9.2, 9.3) have `6.0.29`
 *   SLES 15 SP5 has `4.0.50`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 23.10 has `6.0.14`
 
-The instructions provided below specify the steps to build Zabbix server version 6.0.25 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 6.0.29 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9)
 *    SLES (12 SP5, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.10)
+*    Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**Important Notes:**_
 
-* _Zabbix-server version 6.0.25 is available in RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
+* _Zabbix-server version 6.0.29 is available in RHEL (8.8, 8.9, 9.2, 9.3). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
   
-   * RHEL (8.6, 8.8, 8.9)
+   * RHEL (8.8, 8.9)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
   ```
   
-  * RHEL (9.0, 9.2, 9.3)
+  * RHEL (9.2, 9.3)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
@@ -44,7 +44,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.25/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.29/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -110,7 +110,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
     ```bash
     sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev \
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
       libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.4-xml \
       php7.4-gd php-bcmath php-mbstring php7.4-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
       libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
@@ -120,7 +120,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
     ```bash
     sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev \
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
       libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.1-xml \
       php8.1-gd php-bcmath php-mbstring php8.1-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
       libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
@@ -130,10 +130,28 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
     ```bash
     sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph libmariadbd-dev libxml2-dev \
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
       libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.2-xml \
       php8.2-gd php-bcmath php-mbstring php8.2-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
       libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
+    ```
+
+* Ubuntu 24.04
+
+    ```bash
+    sudo apt-get update
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
+      libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.3-xml \
+      php8.3-gd php-bcmath php-mbstring php8.3-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
+      libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
+    ```
+
+*  #### Set locale (Ubuntu Only)
+    ```bash
+    sudo locale-gen en_US en_US.UTF-8
+    sudo dpkg-reconfigure -f noninteractive locales  
+    export LANG='en_US.UTF-8'
+    export LANGUAGE='en_US.UTF-8'
     ```
 
  * ####  Other dependencies for RHEL 7.x
@@ -362,7 +380,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 6.0.25
+    git checkout 6.0.29
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
     ```
@@ -448,7 +466,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo mysql -e "grant all privileges on zabbix.* to zabbix@localhost"
        ```
 
-    * SLES, Ubuntu (22.04, 23.10)
+    * SLES, Ubuntu (22.04, 23.10, 24.04)
        ```bash
         sudo mysql -e "create user 'zabbix'@'localhost'"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -535,6 +553,17 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/8.2/apache2/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.2/apache2/php.ini
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.2/apache2/php.ini
+        ```
+
+* Ubuntu 24.04
+
+    * `/etc/php/8.3/apache2/php.ini`
+
+        ```bash
+        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/8.3/apache2/php.ini
+        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/8.3/apache2/php.ini
+        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.3/apache2/php.ini
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.3/apache2/php.ini
         ```
 
 ## Step 7: Start Zabbix server                
