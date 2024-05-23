@@ -10,11 +10,12 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    Ubuntu 20.04 has `2.7`
 *    Ubuntu 22.04 has `3.0`
 *    Ubuntu 23.10 has `3.1`
+*    Ubuntu 24.04 has `3.2`
 
 The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.1 on Linux on IBM Z following distributions:
 *    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 *    SLES (12 SP5, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.10)
+*    Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 
 _**General Notes:**_
@@ -73,7 +74,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk libyaml-devel
   ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
   ```bash
   sudo apt-get update
