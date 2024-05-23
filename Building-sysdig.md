@@ -3,10 +3,12 @@
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 20.04 has `0.26.4`
 * Ubuntu 22.04 has `0.27.1`
+* Ubuntu 23.10 has `0.32.0`
+* Ubuntu 24.04 has `0.36.0`
 
-The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.34.1 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-*    Ubuntu (20.04, 22.04)
+The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.36.1 on Linux on IBM Z for following distributions:
+*    RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
+*    Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,7 +21,7 @@ If you want to build Sysdig using manual steps, go to step 2.
 Use the following commands to build Sysdig using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Sysdig). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.34.1/build_sysdig.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.36.1/build_sysdig.sh
 
 # Run bash build_sysdig.sh 
 bash build_sysdig.sh  [Provide -t option for executing build with tests] 
@@ -41,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
     source /opt/rh/rh-git227/enable
     ```
 
-  * RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+  * RHEL (8.8, 8.9, 9.2, 9.3)
     ```sh
     sudo yum install -y gcc gcc-c++ git cmake pkg-config elfutils-libelf-devel kernel-devel-$(uname -r) kmod perl
     ```
@@ -51,7 +53,13 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get update
     sudo apt-get install -y git g++ linux-headers-generic cmake libelf-dev pkg-config kmod
     ```
-
+  * Ubuntu (23.10, 24.04)
+    ```sh
+    sudo apt-get update
+    sudo apt-get install -y git g++ linux-headers-generic cmake libelf-dev pkg-config kmod g++-11
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
+    ```
   * Install OpenSSL (Only on RHEL 7.x)
     ```sh
     cd $SOURCE_ROOT
@@ -87,7 +95,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/draios/sysdig.git
 cd sysdig
-git checkout 0.34.1
+git checkout 0.36.1
 mkdir build
 ```
 
@@ -95,12 +103,15 @@ mkdir build
 ### Step 4.1: Configure
 ```sh
 cd $SOURCE_ROOT/sysdig/build
-cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.34.1 ..
+cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.36.1 ..
 ```
 
 ### Step 4.2: Build Sysdig
 ```sh
 cd $SOURCE_ROOT/sysdig/build
+if [[ ${DISTRO} == ubuntu-24.04 ]]; then
+   sed -i 's/strlcpy/strscpy/g' $SOURCE_ROOT/sysdig/build/driver/src/ppm_events.c
+fi
 make
 sudo make install
 ```
@@ -131,7 +142,7 @@ All the test cases should pass.
     ```
   The output should be:
      ```sh
-    sysdig version 0.34.1
+    sysdig version 0.36.1
     ```
 
 * Validate sysdig and csysdig binaries
