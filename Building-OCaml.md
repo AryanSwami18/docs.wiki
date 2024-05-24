@@ -9,6 +9,7 @@ Below versions of OCaml are available in respective distributions at the time of
 *    SLES 15 SP5 has `4.05.0`
 *    Ubuntu 20.04 has `4.08.1`
 *    Ubuntu (22.04, 23.10) have `4.13.1`
+*    Ubuntu 24.04 has  `4.14.1`
 
 The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.2.0 on Linux on IBM Z for following distributions:
 *    RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
