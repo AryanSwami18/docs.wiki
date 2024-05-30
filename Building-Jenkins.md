@@ -1,9 +1,9 @@
 # Building Jenkins
-The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.440.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.452.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 * SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24,04)
 
 _**General Notes:**_
 
@@ -17,12 +17,12 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 
 ### Install Dependencies
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9)
+* RHEL (8.8, 8.9, 8.10)
   ```shell
   sudo yum install -y tar wget curl fontconfig
   ```
 
-* RHEL (9.0, 9.2, 9.3)
+* RHEL (9.2, 9.3, 9.4)
   ```shell
   sudo yum install -y --allowerasing tar wget curl fontconfig
   ```
@@ -32,7 +32,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   sudo zypper install -y tar wget curl dejavu-fonts gawk fontconfig gzip  
   ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y tar wget curl libfontconfig1
@@ -47,7 +47,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+  * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
     ```bash
     sudo yum install -y java-11-openjdk
     ```
@@ -55,13 +55,13 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo zypper install -y java-11-openjdk
     ```
-  * Ubuntu (20.04, 22.04, 23.10)
+  * Ubuntu (20.04, 22.04, 23.10, 24.04)
     ```bash
     sudo apt-get install -y openjdk-11-jre
     ```
 
 * With OpenJDK 17
-  * RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+  * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
     ```bash
     sudo yum install -y java-17-openjdk  
     ```
@@ -69,17 +69,17 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
-  * Ubuntu (20.04, 22.04, 23.10)
+  * Ubuntu (20.04, 22.04, 23.10, 24.04)
     ```bash
     sudo apt-get install -y openjdk-17-jre
     ```
 
 * With OpenJDK 21
-  * RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+  * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
     ```bash
     sudo yum install -y java-21-openjdk
     ```
-  * Ubuntu (20.04, 22.04, 23.10)
+  * Ubuntu (20.04, 22.04, 23.10, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
