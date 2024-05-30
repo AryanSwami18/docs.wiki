@@ -1,20 +1,20 @@
 # Building PM2
 
 The instructions provided below specify the steps to build [PM2](https://pm2.keymetrics.io/) latest version on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.6, 8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 * SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** PM2(v5.3.1) was verified at the time of creation of these instructions_
+_**Note:** PM2(v5.4.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install PM2
 ### 1.1) Install dependencies
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.6, 8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 ```bash
   sudo yum install -y wget tar xz
 ```
@@ -29,7 +29,7 @@ _**Note:** PM2(v5.3.1) was verified at the time of creation of these instruction
   sudo zypper install -y wget tar xz npm16
 ```
 
-* Ubuntu(20.04, 22.04, 23.10)
+* Ubuntu(20.04, 22.04, 23.10, 24.04)
 
 ```bash
   sudo apt-get update
@@ -37,7 +37,7 @@ _**Note:** PM2(v5.3.1) was verified at the time of creation of these instruction
 ```
 
 
-* Install Node.js  (For RHEL 7.x, 8.x, 9.x and  Ubuntu 20.04, 22.04, 23.10)
+* Install Node.js  (For RHEL 8.x, 9.x and  Ubuntu 20.04, 22.04, 23.10, 24.04)
 ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
@@ -49,7 +49,7 @@ _**Note:** PM2(v5.3.1) was verified at the time of creation of these instruction
 
 ### 1.2) Install PM2
 ```bash
-  npm install pm2 -g           # For RHEL(7.x, 8.x, 9.x) and Ubuntu(20.04, 22.04, 23.10)
+  npm install pm2 -g           # For RHEL(8.x, 9.x) and Ubuntu(20.04, 22.04, 23.10, 24.04)
   sudo npm install pm2 -g      # For SLES(12 SP5, 15 SP5)
 ```
 
