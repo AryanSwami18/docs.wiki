@@ -6,39 +6,19 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.6.1) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm (v2.6.2) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-
-* RHEL (7.8, 7.9)
+* RHEL (8.8, 8.9, 8.10)
   ```bash
-  sudo yum install -y curl which procps tar wget python3 gcc gcc-c++ bzip2 make
-  ```
-  RocksDB require a newer libstdc++ than the one available on RHEL 7.x so a newer version of GCC needs to be built:
-  ```
-  cd $SOURCE_ROOT
-  ver=10.2.0
-  wget https://ftp.gnu.org/gnu/gcc/gcc-${ver}/gcc-${ver}.tar.gz
-  tar xzf gcc-${ver}.tar.gz
-  cd gcc-${ver}
-  ./contrib/download_prerequisites
-  mkdir build-gcc
-  cd build-gcc
-  ../configure --enable-languages=c,c++ --disable-multilib
-  make -j$(nproc)
-  sudo make install
-  sudo ldconfig /usr/local/lib64 /usr/local/lib
+  sudo yum install -y hostname curl which procps tar wget python3 diffutils
+  sudo ln /usr/bin/python3 /usr/bin/python
   ```
 
-* RHEL (8.6, 8.8, 8.9)
-  ```bash
-  sudo yum install -y curl which procps tar wget python3.11
-  ```
-
-* RHEL (9.0, 9.2, 9.3)
+* RHEL (9.2, 9.3, 9.4)
   ```bash
   sudo yum install -y curl which procps tar wget python3
   ```
@@ -56,7 +36,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -sf /usr/bin/python3.11 /usr/bin/python3
   ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
   ```bash
   sudo apt update
   sudo apt-get install -y curl tar wget python3 gnupg2
@@ -64,7 +44,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ##  Step 2: Install Java
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
@@ -77,12 +57,12 @@ export SOURCE_ROOT=/<source_root>/
       sudo yum install -y java-11-openjdk-devel
       ```
 
-   * With OpenJDK17 (RHEL 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+   * With OpenJDK17 (RHEL 8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
       ```
       sudo yum install -y java-17-openjdk-devel
       ```
     
-   * With OpenJDK21 (RHEL 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+   * With OpenJDK21 (RHEL 8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
       ```
       sudo yum install -y java-21-openjdk-devel
       ```
@@ -105,7 +85,7 @@ export SOURCE_ROOT=/<source_root>/
       sudo zypper install -y java-17-openjdk-devel
       ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
@@ -196,4 +176,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.6.1/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.6.2/DEVELOPER.md
