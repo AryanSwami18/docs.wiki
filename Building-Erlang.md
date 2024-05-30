@@ -2,16 +2,17 @@
 
 Below versions of Erlang are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL(8.6, 8.8, 8.9) have `22.0.7`
+*   RHEL(8.8, 8.9, 8.10) have `22.0.7`
 *   SLES 15 SP5 has `23.3.4.19`
 *   Ubuntu 20.04 has `22.2.7`
 *   Ubuntu 22.04 has `24.2.1`
 *   Ubuntu 23.10 has `25.2.3`
+*   Ubuntu 24.04 has `25.3.2.8`
 
-The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 26.2.3 on Linux on IBM Z for following distributions:
-*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 27.0 on Linux on IBM Z for following distributions:
+*   RHEL (7.8, 7.9, 8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 *   SLES (12 SP5, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,7 +27,7 @@ If you want to build erlang using manual steps, go to STEP 1.2.
 Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/26.2.3/build_erlang.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/27.0/build_erlang.sh
 
 # Build erlang
 bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11, IBM_Semeru_17, IBM_Semeru_21, Eclipse_Adoptium_Temurin_17, Eclipse_Adoptium_Temurin_21, OpenJDK17 (except RHEL 7.x and SLES 12 SP5), OpenJDK21 (except RHEL 7.x, SLES 12 SP5 and SLES 15 SP5) }]
@@ -39,7 +40,7 @@ If the build completes successfully, go to STEP 1.4. In case of error, check `lo
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*   RHEL (7.8, 7.9, 8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 
     *   With IBM Semeru Runtime
         ```
@@ -122,7 +123,7 @@ export SOURCE_ROOT=/<source_root>/
         sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel autoconf flex gawk gcc gcc-c++ gzip libopenssl-1_1-devel libxml2-devel libxslt-tools ncurses-devel make tar unixODBC-devel wget
         ```
     
-*   Ubuntu (20.04, 22.04, 23.10)
+*   Ubuntu (20.04, 22.04, 23.10, 24.04)
     
     *   With IBM Semeru Runtime
         ```
@@ -167,9 +168,9 @@ _**Note:** At the time of creation of these build instructions, ErLang was verif
  
 ```
 cd $SOURCE_ROOT
-wget https://github.com/erlang/otp/releases/download/OTP-26.2.3/otp_src_26.2.3.tar.gz
-tar -xzf otp_src_26.2.3.tar.gz
-cd otp_src_26.2.3
+wget https://github.com/erlang/otp/releases/download/OTP-27.0/otp_src_27.0.tar.gz
+tar -xzf otp_src_27.0.tar.gz
+cd otp_src_27.0
 ./configure --prefix=/usr
 make
 sudo make install
@@ -182,9 +183,9 @@ erl --version
 ```
 You should see a shell shown below:
 ```
-Erlang/OTP 26 [erts-14.2.3] [source] [64-bit] [smp:8:8] [ds:8:8:10] [async-threads:1]
+Erlang/OTP 27 [erts-15.0] [source] [64-bit] [smp:16:16] [ds:16:16:10] [async-threads:1]
 
-Eshell V14.2.3 (press Ctrl+G to abort, type help(). for help)
+Eshell V15.0 (press Ctrl+G to abort, type help(). for help)
 1>
 ```
 _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch command is displayed, type `q` to exit.
@@ -193,14 +194,12 @@ _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch co
 #### 2.1) Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_26.2.3
+cd $SOURCE_ROOT/otp_src_27.0
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
 $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
 ```
-_**Note:**_
-`time_SUITE:local_to_univ_utc` fails on RHEL 9.2, RHEL 9.3, Ubuntu 23.10 on amd64 and s390x.
 
 ## References:
 - [https://github.com/erlang/otp/wiki/Running-tests](https://github.com/erlang/otp/wiki/Running-tests)
