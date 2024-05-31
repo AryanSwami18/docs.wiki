@@ -3,7 +3,7 @@
 Below versions of librdkafka are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL (7.8, 7.9) have `0.11.4-1.el7`
-*   RHEL (8.8, 8.9) have `0.11.4-3.el8`
+*   RHEL (8.8, 8.9) have `1.6.1-1.el8`
 *   RHEL (9.2, 9.3) have `1.6.1-102.el9`
 *   Ubuntu 20.04 has `1.2.1-1ubuntu1`
 *   Ubuntu 22.04 has `1.8.0-1build1`
