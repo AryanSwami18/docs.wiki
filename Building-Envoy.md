@@ -260,8 +260,12 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 *   Ubuntu 20.04
     ````bash
     sudo apt-get install -y clang-12
+
     export CC=clang-12
     export CXX=clang++-12
+    
+    sudo ln -sf /usr/bin/clang-12 /usr/bin/clang
+    sudo ln -sf /usr/bin/clang++-12 /usr/bin/clang++
     ````
 
 *   Ubuntu 22.04
