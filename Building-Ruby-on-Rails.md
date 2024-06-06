@@ -7,10 +7,10 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 23.10 has `6.1.7.3`
   * SLES 15 SP5 has `5.2.3`
 
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.1.3.2 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 7.1.3.3 on Linux on IBM Z for following distributions:
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 * SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -18,28 +18,13 @@ _**General Notes:**_
 
 ## Step 1: Install Ruby on Rails
 #### 1.1) Install build dependencies
-   * RHEL (7.8, 7.9)
-       ```
-       sudo yum install -y wget patch make gcc gcc-c++ npm curl libyaml-devel
-       ```
-   * Install SQLite 3.8 (Only for RHEL 7.x) 
-      ```bash
-      wget https://www.sqlite.org/2019/sqlite-autoconf-3280000.tar.gz
-      tar zxvf sqlite-autoconf-3280000.tar.gz
-      cd sqlite-autoconf-3280000
-      ./configure
-      make
-      sudo make install
-      sqlite3 --version
-      ```
-
-   * RHEL (8.6, 8.8, 8.9)
+   * RHEL (8.8, 8.9, 8.10)
        ```
        sudo yum groupinstall -y 'Development Tools'
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl libyaml-devel
        ```
        
-   * RHEL (9.0, 9.2, 9.3)
+   * RHEL (9.2, 9.3, 9.4)
        ```
        sudo yum install -y rpmdevtools
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl ruby ruby-devel libyaml-devel
@@ -62,15 +47,15 @@ _**General Notes:**_
 
        ```
     
-   * Ubuntu (22.04, 23.10)
+   * Ubuntu (22.04, 23.10, 24.04)
        ```
        sudo apt-get update
        sudo apt-get install -y wget ruby ruby-dev curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git libyaml-dev
        ```
 
-#### 1.2) Build Ruby 3.2.2 (For RHEL (7.8, 7.9, 8.6, 8.8, 8.9) , SLES (12 SP5, 15 SP5) , Ubuntu (20.04) )
+#### 1.2) Build Ruby 3.3.1 (For RHEL (8.8, 8.9, 8.10) , SLES (12 SP5, 15 SP5) , Ubuntu (20.04) )
  ```
- wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.2.2/build_ruby.sh
+ wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.1/build_ruby.sh
  bash build_ruby.sh -y
  ```
 
@@ -78,23 +63,19 @@ _**General Notes:**_
     
     export GEM_HOME=$HOME/.gem/ruby
     export PATH=$HOME/.gem/ruby/bin:$PATH
-    
-#### 1.4) Enable devtoolset-7 for GCC7 (Only for RHEL 7.x)
-    
-    source /opt/rh/devtoolset-7/enable
        
-#### 1.5) Install Ruby on Rails via gem
+#### 1.4) Install Ruby on Rails via gem
 
     gem install rake                         		# For Ubuntu
 
-    gem install rails -v .2               		# For All except SLES 15.x
-    gem install rails -v 7.1.3.2 -- --use-system-libraries	#For SLES 15.x
+    gem install rails -v 7.1.3.3               		# For All except SLES 15.x
+    gem install rails -v 7.1.3.3 -- --use-system-libraries	#For SLES 15.x
 
-#### 1.6) Ruby on Rails is now installed. Verify version with command `rails -v`
+#### 1.5) Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 7.1.3.2
+       Rails 7.1.3.3
 
 ## Step 2: Verification
 
@@ -122,7 +103,7 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '7.1.3.2'" >> Gemfile
+	echo "gem 'rails', '7.1.3.3'" >> Gemfile
     gem install racc -v '1.6.2'  #For Ubuntu 23.x only
 	bundle install
 	bundle exec rails new . --force --skip-bundle
