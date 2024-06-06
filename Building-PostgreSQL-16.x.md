@@ -2,19 +2,19 @@
 
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.8, 7.9) have `9.2.24`
-* RHEL (8.6, 8.8, 8.9) have `10.23`
-* RHEL (9.0, 9.2, 9.3) have `13.14`
-* SLES (12 SP5, 15 SP5) have `16.2`
+* RHEL (8.8, 8.9) have `10.23`
+* RHEL (9.2, 9.3) have `13.14`
+* SLES (12 SP5, 15 SP5) have `16.3`
 * Ubuntu 20.04 has `12.18`
 * Ubuntu 22.04 has `14.11`
 * Ubuntu 23.10 has `15.6`
+* Ubuntu 24.04 has `16.2`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 16.2 on Linux on IBM Z for
-* RHEL(7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 16.3 on Linux on IBM Z for
+* RHEL(8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 * Ubuntu 23.10
 
-_**Note:** On Ubuntu (20.04, 22.04), PostgresQL can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)._
+_**Note:** On Ubuntu (20.04, 22.04, 24.04), PostgresQL can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/16.2/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/16.3/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh   [Provide -t option for executing build with tests]
@@ -40,13 +40,8 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
   export SOURCE_ROOT=/<source_root>/
   ```
-  
-* RHEL (7.8, 7.9)
-  ```
-  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex patch curl libicu-devel
-  ```
 
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl libicu-devel
   ```
@@ -70,14 +65,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v16.2/postgresql-16.2.tar.gz
-  tar xf postgresql-16.2.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v16.3/postgresql-16.3.tar.gz
+  tar xf postgresql-16.3.tar.gz
   ```
 
 #### 2.4) Build and Install PostgreSQL 
 
   ```
-  cd $SOURCE_ROOT/postgresql-16.2
+  cd $SOURCE_ROOT/postgresql-16.3
   ./configure
   make
   make check
