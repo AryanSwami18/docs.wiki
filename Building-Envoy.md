@@ -31,6 +31,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
+export PREFIX=/usr/local
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.29.2/patch/"
 ```
 
@@ -176,7 +177,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 *   RHEL 8.x
     ````bash
-    sudo yum install -y gcc-toolset-12-gcc-c++ gcc-toolset-12-libstdc++-devel gcc-toolset-12-binutils-devel gcc-toolset-12-binutils-gold gcc-toolset-12-libatomic-devel rust-toolset
+    sudo yum install -y gcc-toolset-12-gcc-c++ gcc-toolset-12-libstdc++-devel gcc-toolset-12-binutils-devel gcc-toolset-12-binutils-gold gcc-toolset-12-libatomic-devel rust-toolset python3.11 pkgconf-pkg-config
     
     #Set gcc 12 as default
     source /opt/rh/gcc-toolset-12/enable
@@ -239,15 +240,19 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 *   SLES 12 SP5
     ````bash
     cd $SOURCE_ROOT
-    git clone --depth=1 -b llvmorg-14.0.6 https://github.com/llvm/llvm-project.git
-    cd llvm-project
+    URL=https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-14.0.6.tar.gz
+    curl -sSL $URL | tar xzf - || error "Clang 14.0.6"
+    cd llvm-project-llvmorg-14.0.6
     mkdir build && cd build
-    cmake -DLLVM_ENABLE_PROJECTS=clang -DCMAKE_BUILD_TYPE=Release -G "Unix Makefiles" ../llvm
-    make && sudo make install
-    cd /usr/local/bin
+    cmake -DLLVM_ENABLE_PROJECTS=clang -DCMAKE_C_COMPILER="/usr/bin/gcc" -DCMAKE_CXX_COMPILER="/usr/bin/g++"  -DCMAKE_BUILD_TYPE="Release" -G "Unix Makefiles" ../llvm
+    make clang -j8
+    clangbuild=${SOURCE_ROOT}/llvm-project-llvmorg-14.0.6/build
+    export PATH=$clangbuild/bin:$PATH
+    export LD_LIBRARY_PATH=$clangbuild/lib:$LD_LIBRARY_PATH
+    cd $clangbuild/bin
     sudo ln -sf clang++ clang++-14
-    export CC=/usr/local/bin/clang
-    export CXX=/usr/local/bin/clang++-14
+    export CC=${SOURCE_ROOT}/llvm-project-llvmorg-14.0.6/build/bin/clang
+    export CXX=${SOURCE_ROOT}/llvm-project-llvmorg-14.0.6/build/bin/clang++-14
     ````
 
 *   SLES 15 SP5
@@ -302,8 +307,14 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     cd $SOURCE_ROOT
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh /dev/stdin -y
     export PATH="$HOME/.cargo/bin:$PATH"
+    
+#### Step 2.6)  Set locale (Ubuntu Only)
+    
+    sudo locale-gen en_US.UTF-8
+    export LC_ALL=C
+    unset LANGUAGE
 
-#### Step 2.6)  Install Go 1.21.5
+#### Step 2.7)  Install Go 1.21.5
     
     export GOPATH=$SOURCE_ROOT
     cd $GOPATH
@@ -317,7 +328,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     go version  
     export PATH=$PATH:$GOPATH/bin
 
-#### Step 2.7)  Install Buildifier and Buildozer
+#### Step 2.8)  Install Buildifier and Buildozer
     
     cd $SOURCE_ROOT
     git clone -b v6.3.2 https://github.com/bazelbuild/buildtools.git
@@ -332,7 +343,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     bazel build //buildozer 
     export BUILDOZER_BIN=$GOPATH/bin/buildozer
     
-#### Step 2.8)  Clone rules_foreign_cc
+#### Step 2.9)  Clone rules_foreign_cc
     
     cd $SOURCE_ROOT
     git clone --depth 1 -b 0.10.1 https://github.com/bazelbuild/rules_foreign_cc.git
