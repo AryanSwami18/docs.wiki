@@ -392,7 +392,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 
 ```bash
   cd ${SOURCE_ROOT}
-  URL=https://c-ares.org/download/c-ares-1.15.0.tar.gz
+  URL=https://github.com/c-ares/c-ares/releases/download/cares-1_15_0/c-ares-1.15.0.tar.gz
   curl -sSL $URL | tar xzf -
   cd c-ares-1.15.0
   ./configure
