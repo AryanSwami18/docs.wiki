@@ -14,7 +14,7 @@ If only the Java runtime is required, then the pre-built jars for ANTLR v4.13.1 
 
 If you want to build AntLR4 using manual steps, go to STEP 1
 
-Use the following commands to build AntLR4 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/AntLR4). Please make sure you have wget installed.
+Use the following commands to build AntLR4 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/AntLR). Please make sure you have wget installed.
 ```bash
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/AntLR/4.13.1/build_antlr4.sh
 
