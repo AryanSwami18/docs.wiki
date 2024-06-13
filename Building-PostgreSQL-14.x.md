@@ -2,19 +2,19 @@
 
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (7.8, 7.9) have `9.2.24`
-* RHEL (8.6, 8.8, 8.9) have `10.23`
-* RHEL (9.0, 9.2, 9.3) have `13.13`     
-* SLES (12 SP5, 15 SP5) have `14.11`
-* Ubuntu 20.04 has `12.17`
-* Ubuntu 22.04 have `14.11`
+* RHEL (8.8, 8.9, 8.10) have `10.23`
+* RHEL (9.2, 9.3, 9.4) have `13.13`     
+* SLES (12 SP5) has `14.11`
+* SLES (15 SP5) has `14.12`
+* Ubuntu (20.04, 22.04, 24.04) have `14.12`
 * Ubuntu (23.10) has `15.5`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.10 on Linux on IBM Z for
-* RHEL(7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-* Ubuntu (23.10)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.12 on Linux on IBM Z for
+* RHEL(8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* Ubuntu (23.04, 23.10)
+* SLES (12 SP5)
 
-_**Note:** On Ubuntu (20.04, 22.04), PostgresQL can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)._
+_**Note:** On Ubuntu (20.04, 22.04, 24.04), PostgreSQL(postgresql-14) can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.10/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.12/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
@@ -40,21 +40,20 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
   export SOURCE_ROOT=/<source_root>/
   ```
-  
-* RHEL (7.8, 7.9)
-  ```
-  sudo yum install -y git wget tar build-essential gcc gcc-c++ make readline-devel zlib-devel bison flex patch curl
-  ```
-
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl
   ```
 
-* Ubuntu (23.10)
+* Ubuntu (23.04, 23.10)
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
+  ````
+
+* SLES (12 SP5)
+  ```
+  sudo zypper install -y git-core wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex patch curl
   ```
   
 #### 2.2) Create postgres user
@@ -70,14 +69,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v14.10/postgresql-14.10.tar.gz
-  tar xf postgresql-14.10.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v14.12/postgresql-14.12.tar.gz
+  tar xf postgresql-14.12.tar.gz
   ```
 
 #### 2.4) Build and Install PostgreSQL
 
   ```
-  cd $SOURCE_ROOT/postgresql-14.10
+  cd $SOURCE_ROOT/postgresql-14.12
   ./configure
   make
   make check
