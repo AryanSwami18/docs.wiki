@@ -1,19 +1,19 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 23.1.2 on Linux on IBM Z for the following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.8, 9.0, 9.2)
-* Ubuntu (20.04. 22.04, 23.04, 23.10)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 24.1.0 on Linux on IBM Z for the following distributions:
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**Important Notes:**_
 * _You need to enable the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories on RHEL distros. This can be done by installing the `epel-release` package:_
   
-  * RHEL (8.6, 8.8)
+  * RHEL (8.8, 8.9, 8.10)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
   ```
   
-  * RHEL (9.0, 9.2)
+  * RHEL (9.2, 9.3, 9.4)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
@@ -32,7 +32,7 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 1.2
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/23.1.2/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.1.0/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -43,23 +43,22 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.1.0/patch
 ```
 
- * RHEL (7.8, 7.9)
-    ```bash
-    sudo yum install -y gcc gcc-c++ bzip2 git ncurses-devel make automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel openssl-devel gettext-devel diffutils keyutils-libs-devel
-
-    export LD_LIBRARY_PATH=/usr/local/lib64:/usr/local/lib/:/usr/lib64:/usr/lib/:$LD_LIBRARY_PATH
-    ```
-
- * RHEL (8.6, 8.8)
+* RHEL (8.8, 8.9, 8.10)
     ```bash
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel keyutils-libs-devel
     ```
 
-  * RHEL (9.0, 9.2)
+* RHEL 9.2
     ```bash
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 ghc-resolv zlib-devel diffutils libtool libarchive keyutils-libs-devel
+    ```
+
+* RHEL (9.3, 9.4)
+    ```bash
+    sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-11-openjdk-devel python3 zlib-devel diffutils libtool libarchive keyutils-libs-devel
     ```
 
 * Ubuntu 20.04
@@ -67,20 +66,20 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 libresolv-wrapper libkeyutils-dev
     ```
 
-* Ubuntu (22.04, 23.04)
+* Ubuntu 22.04
     ```shell
     sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev
     ```
     
-* Ubuntu 23.10
+* Ubuntu (23.10, 24.04)
     ```shell
     sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev bzip2
     ```
 
-#### 1.3) Build and install GCC 10.2.0 (Only for RHEL 7.x and Ubuntu 23.10)
+#### 1.3) Build and install GCC 10.5.0 (Only for Ubuntu 23.10 and Ubuntu 24.04)
 ```bash
 cd $SOURCE_ROOT
-ver=10.2.0
+ver=10.5.0
 wget https://ftp.gnu.org/gnu/gcc/gcc-${ver}/gcc-${ver}.tar.gz
 tar xzf gcc-${ver}.tar.gz
 cd gcc-${ver}
@@ -92,55 +91,56 @@ make -j$(nproc)
 sudo make install
 ```
 
-##### Only for RHEL 7.x
-```
-sudo ldconfig /usr/local/lib64 /usr/local/lib
-sudo mv /usr/bin/gcc /usr/bin/gcc-4.8.5
-sudo mv /usr/bin/g++ /usr/bin/g++-4.8.5
-sudo mv /usr/bin/c++ /usr/bin/c++-4.8.5
-sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/local/bin/gcc 40
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/local/bin/g++ 40
-sudo update-alternatives --install /usr/bin/c++ c++ /usr/local/bin/c++ 40
-export CC=/usr/local/bin/gcc
-export CXX=/usr/local/bin/g++
-```
-
-#### 1.4) Build and install CMake (For RHEL 7.x, Ubuntu 20.04)
+#### 1.4) Build and install CMake (Ubuntu 20.04)
 
 ```bash
 cd $SOURCE_ROOT
-wget https://github.com/Kitware/CMake/releases/download/v3.23.3/cmake-3.23.3.tar.gz
-tar -xzf cmake-3.23.3.tar.gz
-cd cmake-3.23.3
+wget https://github.com/Kitware/CMake/releases/download/v3.29.0/cmake-3.29.0.tar.gz
+tar -xzf cmake-3.29.0.tar.gz
+cd cmake-3.29.0
 ./bootstrap
 make
 sudo make install
 cmake --version
 ```
 
-#### 1.5) Build and install Git (Only for RHEL 7.x)
+#### 1.5) Build and install Go
 
 ```bash
 cd $SOURCE_ROOT
-wget https://github.com/git/git/archive/refs/tags/v2.27.1.tar.gz
-tar -xzf v2.27.1.tar.gz
-cd git-2.27.1
-make configure
-./configure --prefix=/usr
-make
-sudo make install
-git --version
+GO_VERSION=1.22.2
+mkdir go_bootstrap
+cd go_bootstrap
+wget https://go.dev/dl/go${GO_VERSION}.linux-s390x.tar.gz
+tar -xzf go${GO_VERSION}.linux-s390x.tar.gz
+export GOROOT_BOOTSTRAP=${SOURCE_ROOT}/go_bootstrap/go
+
+cd $SOURCE_ROOT
+git clone -b go${GO_VERSION} https://go.googlesource.com/go goroot
+cd goroot
+wget -O $SOURCE_ROOT/go.patch $PATCH_URL/go.patch
+git apply --reject --whitespace=fix $SOURCE_ROOT/go.patch
+cd src
+./make.bash
+export PATH="${SOURCE_ROOT}/goroot/bin:${PATH}"
+
+go version
 ```
 
 #### 1.6) Build and Install Bazel
 ```bash
 cd $SOURCE_ROOT
-mkdir bazel && cd bazel
-wget https://github.com/bazelbuild/bazel/releases/download/5.1.1/bazel-5.1.1-dist.zip
-unzip -q bazel-5.1.1-dist.zip
+git clone -b 5.5.1 https://github.com/bazelbuild/rules_java.git
+cd rules_java
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/rules_java_5.5.1.patch | git apply || error "Patch rules_java v5.5.1"
+mkdir -p ${SOURCE_ROOT}/bazel
+cd ${SOURCE_ROOT}/bazel
+wget https://github.com/bazelbuild/bazel/releases/download/6.4.0/bazel-6.4.0-dist.zip
+unzip -q bazel-6.4.0-dist.zip
 chmod -R +w .
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.1.1/patch/bazel.patch | patch -p1
+curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/patch/bazel.patch
+sed -i "s#RULES_JAVA_ROOT_PATH#${SOURCE_ROOT}#g" bazel.patch
+patch -p1 < bazel.patch || error "Patch bazel"
 bash ./compile.sh
 export PATH=$PATH:$SOURCE_ROOT/bazel/output/
 bazel --version
@@ -149,18 +149,29 @@ bazel --version
 #### 1.7) Build and Install resolv_wrapper (RHEL only)
 ```
 cd $SOURCE_ROOT
-wget https://ftp.samba.org/pub/cwrap/resolv_wrapper-1.1.7.tar.gz
-tar zxf resolv_wrapper-1.1.7.tar.gz
-cd resolv_wrapper-1.1.7
+wget https://ftp.samba.org/pub/cwrap/resolv_wrapper-1.1.8.tar.gz
+tar zxf resolv_wrapper-1.1.8.tar.gz
+cd resolv_wrapper-1.1.8
 mkdir obj
 cd obj
-cmake -DCMAKE_INSTALL_PREFIX=/usr/local ..
 cmake -DCMAKE_INSTALL_PREFIX=/usr ..
 make
 sudo make install
 ```
 
-#### 1.8) Build and Install CockroachDB
+#### 1.8) Build and Install Bazel-lib
+```
+cd $SOURCE_ROOT
+git clone https://github.com/aspect-build/bazel-lib.git
+cd bazel-lib/
+git checkout v1.32.1
+wget -O $SOURCE_ROOT/bazel-lib.patch $PATCH_URL/bazel-lib.patch
+git apply --reject --whitespace=fix $SOURCE_ROOT/bazel-lib.patch
+bazel build @aspect_bazel_lib//tools/copy_directory
+bazel build @aspect_bazel_lib//tools/copy_to_directory
+```
+
+#### 1.9) Build and Install CockroachDB
 
 *  Download source code
 
@@ -168,16 +179,18 @@ sudo make install
     cd $SOURCE_ROOT
     git clone https://github.com/cockroachdb/cockroach
     cd cockroach
-    git checkout v23.1.2
-    git submodule update --init --recursive    # Fetch the submodules
+    git checkout v24.1.0
     ```
 
 *  Apply patches to code using below commands:
 
     ```bash
     cd $SOURCE_ROOT/cockroach
-    wget -O $SOURCE_ROOT/cockroachdb.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/23.1.2/patch/crdb.patch
+    wget -O $SOURCE_ROOT/cockroachdb.patch $PATCH_URL/crdb.patch
+    sed -i "s#SOURCE_ROOT_PATH#${SOURCE_ROOT}#g" $SOURCE_ROOT/cockroachdb.patch
     git apply --reject --whitespace=fix $SOURCE_ROOT/cockroachdb.patch
+    sudo cp $SOURCE_ROOT/bazel-lib/lib/private/copy_to_directory_toolchain.bzl .
+    sudo cp $SOURCE_ROOT/bazel-lib/lib/private/copy_directory_toolchain.bzl .
     ```
 
 *  Build and install
@@ -189,11 +202,7 @@ sudo make install
     echo "test --test_tmpdir=$SOURCE_ROOT/cockroach/tmp" >> .bazelrc.user
     ./dev doctor
     ./dev build
-    bazel build c-deps:libgeos --config force_build_cdeps
     sudo cp cockroach /usr/local/bin
-    sudo mkdir -p /usr/local/lib/cockroach
-    sudo cp _bazel/bin/c-deps/libgeos_foreign/lib/libgeos.so /usr/local/lib/cockroach/
-    sudo cp _bazel/bin/c-deps/libgeos_foreign/lib/libgeos_c.so /usr/local/lib/cockroach/
     export PATH=$SOURCE_ROOT/cockroach:$PATH
     ```
   
@@ -201,7 +210,7 @@ sudo make install
 
 ```bash
 cd $SOURCE_ROOT/cockroach
-./dev test -v
+./dev test -v -- --test_timeout=3600
 ```
 
 There are currently known test failures on s390x.
@@ -214,6 +223,7 @@ Many tests check for exact floating point values however due to optimizations on
    * `pkg/sql/opt/exec/execbuilder (TestExecBuild_geospatial)`
    * `pkg/sql/sem/eval`
    * `pkg/sql/sem/eval_test`
+   * `pkg/util/metric`
 
 Tests in these packages fail because of platform dependent filenames in the stack traces.
 
@@ -233,30 +243,16 @@ These specific tests in the `pkg/sql` package fail because the binary encoding o
        * `TestLogic_distsql_stats`  
        
 Test related to upgrade will fail because it downloads CockroachDB binary tar which is not available to s390x.
-   * `//pkg/sql/logictest/tests/cockroach-go-testserver-upgrade-to-master:cockroach-go-testserver-upgrade-to-master_test`  
-   
-_**Note:**_
-_Some test cases might experience time out problem. They should pass after increasing the timeout and run the test again. To run individual test with an increased time out. For example, `pkg/bench/rttanalysis` could fail due to timeout, we increase timeout in BUILD.bazel as well as provide --test_timeout flag to the command:_
+   * `//pkg/sql/logictest/tests/cockroach-go-testserver-upgrade-to-master:cockroach-go-testserver-upgrade-to-master_test` 
+   * `//pkg/ccl/logictestccl/tests/cockroach-go-testserver-upgrade-to-master:cockroach-go-testserver-upgrade-to-master_test`
 
-```
-diff --git a/pkg/bench/rttanalysis/BUILD.bazel b/pkg/bench/rttanalysis/BUILD.bazel
-index b1d724d0c0..c1da50df44 100644
---- a/pkg/bench/rttanalysis/BUILD.bazel
-+++ b/pkg/bench/rttanalysis/BUILD.bazel
-@@ -52,7 +52,7 @@ go_test(
-         "validate_benchmark_data_test.go",
-         "virtual_table_bench_test.go",
-     ],
--    args = ["-test.timeout=895s"],
-+    args = ["-test.timeout=3600s"],
-     data = glob(["testdata/**"]),
-     embed = [":rttanalysis"],
-     shard_count = 16,     
-```
-```
-cd $SOURCE_ROOT/cockroach
-./dev test pkg/bench/rttanalysis -v -- --test_timeout=3600
-```
+Test related to rocksdb block cache hits.
+   * `//pkg/kv/kvserver:kvserver_test`
+   <br>_**Note:**_
+   _The test case is failing because the expected value of `rocksdb.block.cache.hits` is at least 10, but it is currently 0. This is due to a recent [commit](https://github.com/cockroachdb/pebble/commit/af1fcbbe80e380254a1b5d1786f9d95f6d23f0f6) in the Pebble cache, which significantly optimizes iteration. However, when used with the s390x processor, this optimization causes cache hits to drop to zero._
+
+_**Note:**_
+_Some test cases might experience time out problem. They should pass after increasing the timeout and running the test again. And remaining test cases will pass on re-run._
 
 ### Step 3: Verify
 
@@ -267,12 +263,12 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v23.1.2-dev
+Build Tag:        v24.1.0-dev
 Build Time:
 Distribution:     CCL
 Platform:         linux s390x
-Go Version:       go1.19.4
-C Compiler:       gcc 11.3.1 20221121 (Red Hat 11.3.1-4)
+Go Version:       go1.22.2 X:nocoverageredesign
+C Compiler:       gcc 11.4.1 20231218 (Red Hat 11.4.1-3)
 ```
 
 Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-cluster.html) link to start a local cluster and CockroachDB SQL.
