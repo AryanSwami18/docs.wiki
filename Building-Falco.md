@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.37.1 on Linux on IBM Z for following distributions:
 
-*    RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
+*    RHEL (8.8, 8.9, 9.2, 9.3)
 *    SLES (12 SP5, 15 SP5)
 *    Ubuntu (20.04, 22.04, 23.10)
 
@@ -30,12 +30,6 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   ```
   export SOURCE_ROOT=/<source_root>/
   ```
-
-  * RHEL (7.8, 7.9)
-    ```bash
-    sudo yum install -y devtoolset-9-gcc devtoolset-9-gcc-c++ devtoolset-9-toolchain devtoolset-9-libstdc++-devel glibc-static openssl-devel autoconf automake libtool createrepo expect git which rpm-build git libarchive wget bzip2 perl-IPC-Cmd perl-bignum perl-core make autoconf automake pkg-config patch elfutils-libelf-devel diffutils kernel-devel-$(uname -r) kmod
-	source /opt/rh/devtoolset-9/enable
-    ```
 
   * RHEL (8.8, 8.9)
     ```bash
@@ -98,34 +92,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     export CXX=$(which g++)
     ```
   
-  * Install GCC v10.2.0 (Only for RHEL 7.x)
-    ```sh
-    cd $SOURCE_ROOT
-    sudo yum groupinstall -y 'Development Tools'
-    sudo yum install -y wget tar git libtool autoconf make curl python3
-    sudo yum install -y hostname tar zip gcc-c++ unzip python3 cmake curl wget gcc vim patch binutils-devel tcl gettext
-    GCC_VERSION=10.2.0
-    wget https://ftp.gnu.org/gnu/gcc/gcc-${GCC_VERSION}/gcc-${GCC_VERSION}.tar.gz
-    tar -xf gcc-${GCC_VERSION}.tar.gz
-    cd gcc-${GCC_VERSION}
-    ./contrib/download_prerequisites
-    mkdir objdir
-    cd objdir
-    ../configure --prefix=/opt/gcc --enable-languages=c,c++ --with-arch=zEC12 --with-long-double-128 \
-         --build=s390x-linux-gnu --host=s390x-linux-gnu --target=s390x-linux-gnu                  \
-         --enable-threads=posix --with-system-zlib --disable-multilib
-    make -j $(nproc)
-    sudo make install
-    sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-    sudo ln -sf /opt/gcc/bin/g++ /usr/bin/g++
-    sudo ln -sf /opt/gcc/bin/g++ /usr/bin/c++
-    export PATH=/opt/gcc/bin:"$PATH"
-    export LD_LIBRARY_PATH=/opt/gcc/lib64:"$LD_LIBRARY_PATH"
-    export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/${GCC_VERSION}/include
-    export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-linux-gnu/${GCC_VERSION}/include
-    ```
-
-  * Install Go v1.18.8 (Only for RHEL(7.x, 8.x), SLES 12 SP5 and Ubuntu)
+  * Install Go v1.18.8 (Only for RHEL 8.x, SLES 12 SP5 and Ubuntu)
     ```sh
     cd $SOURCE_ROOT
     wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
@@ -138,7 +105,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     go version
     ```
 
-  * Install CMake v3.22.5 (Only for RHEL 7.x and SLES 12 SP5)
+  * Install CMake v3.22.5 (Only for SLES 12 SP5)
     ```sh
     cd $SOURCE_ROOT
     wget https://github.com/Kitware/CMake/releases/download/v3.22.5/cmake-3.22.5.tar.gz
@@ -174,7 +141,7 @@ cd $SOURCE_ROOT/falco/build
   ```sh
   CMAKE_TEST_FLAG="-DBUILD_FALCO_UNIT_TESTS=On"   # Only when unit tests are expected to be run after building Falco
   CMAKE_TEST_FLAG=""  # Only when unit tests are not needed
-  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On ${CMAKE_TEST_FLAG}"  # Only for RHEL (7.x, 8.x), SLES 12 SP5 and Ubuntu 20.04
+  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On ${CMAKE_TEST_FLAG}"  # Only for RHEL  8.x, SLES 12 SP5 and Ubuntu 20.04
   CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On -DBUILD_BPF=On -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"   # Only for RHEL 9.x, SLES 15 SP5 and Ubuntu (22.04, 23.10)
   cmake $CMAKE_FLAGS ../
   ```
@@ -187,6 +154,10 @@ cd $SOURCE_ROOT/falco/build
 * Build and Install
   ```sh
   cd $SOURCE_ROOT/falco/build
+  # Fix c-ares download link
+  sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules/cares.cmake
+  sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./c-ares-prefix/src/c-ares-stamp/c-ares-urlinfo.txt
+  sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./c-ares-prefix/src/c-ares-stamp/download-c-ares.cmake
   make -j$(nproc)
   make package            # build deb/rpm packages (optional and only on Ubuntu and RHEL)
   sudo make install
