@@ -6,7 +6,7 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 *    RHEL (8.6, 8.8, 8.9) have `10.3.39`
 *    RHEL (9.0, 9.2, 9.3) have `10.5.22`
 *    SLES 12 SP5 has `10.2.44`
-*    SLES 15 SP5 has `10.6.15`
+*    SLES 15 SP5 has `10.6.18`
 *    Ubuntu 20.04 has `10.3.39`
 *    Ubuntu 22.04 has `10.6.16`
 *    Ubuntu 23.10 has `10.11.6`
