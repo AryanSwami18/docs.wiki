@@ -1,9 +1,9 @@
 # Building HBase
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.5.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.0 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 * SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_
 
@@ -17,7 +17,7 @@ export SOURCE_ROOT=/<source_root>/
 ```
 ### 1.1) Install prerequisites
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 ```bash
 sudo yum install -y git wget tar make gcc ant hostname curl java-1.8.0-openjdk-devel
 ```
@@ -27,55 +27,51 @@ sudo yum install -y git wget tar make gcc ant hostname curl java-1.8.0-openjdk-d
 sudo zypper install -y git wget tar make gcc ant gawk gzip hostname curl java-1_8_0-openjdk-devel
 ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 23.10, 24.04)
 ```bash
 sudo apt update
 sudo apt-get install -y git wget tar make gcc libjffi-jni hostname curl
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
 ```
 
-
-### 1.2) Install JRE
+### 1.2) Install JDK
 
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-  * Download and install Eclipse Adoptium Temurin Runtime 8 from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases).
-
-* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-
-  * Download and install IBM Semeru Runtime (Java 8) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+  * Download and install Eclipse Adoptium Temurin Runtime 11 from [here](https://adoptium.net/temurin/releases/?os=linux&arch=s390x&package=jdk&version=11).
 
 * With OpenJDK
-    * RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+    * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
       * Java 8
       ```bash
-      sudo yum install -y java-1.8.0-openjdk
+      sudo yum install -y java-1.8.0-openjdk-devel
+      ```
+
+      * Java 11
+      ```bash
+      sudo yum install -y java-11-openjdk-devel
+      ```
 
     * SLES (12 SP5, 15 SP5)
       * Java 8
       ```bash
-      sudo zypper install -y java-1_8_0-openjdk
+      sudo zypper install -y java-1_8_0-openjdk-devel
+      ```
+      * Java 11
+      ```bash
+      sudo zypper install -y java-11-openjdk-devel
       ```
 
-    * Ubuntu (20.04, 22.04, 23.10)
+    * Ubuntu (20.04, 22.04, 23.10, 24.04)
       * Java 8
       ```bash
-      sudo apt-get install -y openjdk-8-jre
+      sudo apt-get install -y openjdk-8-jdk
+      ```
+      * Java 11
+      ```bash
+      sudo apt-get install -y openjdk-11-jdk
       ```
 
-### 1.3) Install libffi library (Only for Adoptium Temurin 8 Runtime)
-
-Temurin 8 requires `libffi.so.6` library.
-```bash
-cd "$SOURCE_ROOT"
-wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
-tar xvfz libffi-3.2.1.tar.gz
-cd libffi-3.2.1
-./configure --prefix=/usr/local
-make
-sudo make install
-sudo ldconfig /usr/local/lib /usr/local/lib64
-```
-### 1.4) Build libjffi (Only on RHEL and SLES)
+### 1.3) Build libjffi (Only on RHEL and SLES)
 
 _**Note:** HBase needs a native library (libjffi-1.2.so: java foreign language interface). Build with java 8!_
 
@@ -87,14 +83,14 @@ cd jffi-jffi-1.2.23
 ant
 export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
-### 1.5) Download the HBase binary
+### 1.4) Download the HBase binary
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.5.7/hbase-2.5.7-bin.tar.gz
-tar xvf hbase-2.5.7-bin.tar.gz
-export PATH=$SOURCE_ROOT/hbase-2.5.7/bin:$PATH
+wget https://archive.apache.org/dist/hbase/2.6.0/hbase-2.6.0-bin.tar.gz
+tar zxf hbase-2.6.0-bin.tar.gz
+export PATH=$SOURCE_ROOT/hbase-2.6.0/bin:$PATH
 ```
-### 1.6) Set the environment
+### 1.5) Set the environment
 ```bash
  export JAVA_HOME=<path to Java installation directory>
  export PATH=$JAVA_HOME/bin:$PATH
@@ -104,7 +100,7 @@ export PATH=$SOURCE_ROOT/hbase-2.5.7/bin:$PATH
 Use the following commands to run HBase server:
 
 ```bash
-cd hbase-2.5.7/bin
+cd hbase-2.6.0/bin
 start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
@@ -115,7 +111,7 @@ hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.5.7, r7ebd4381261fefd78fc2acf258a95184f4147cee, Thu Jun 22 17:42:49 PDT 2023
+Version 2.6.0, rde99f8754135ea69adc39da48d2bc2b2710a5366, Mon Apr 29 12:46:30 UTC 2024
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
@@ -137,14 +133,14 @@ hbase:005:0> put 'test', 'row3', 'cf:c', 'value3'
 Took 0.0046 seconds
 hbase:006:0> scan 'test'
 ROW                         COLUMN+CELL
- row1                       column=cf:a, timestamp=2022-12-20T06:43:50.334, value=value1
- row2                       column=cf:b, timestamp=2022-12-20T06:43:56.064, value=value2
- row3                       column=cf:c, timestamp=2022-12-20T06:44:03.115, value=value3
+ row1                       column=cf:a, timestamp=2024-06-05T19:42:06.205, value=value1
+ row2                       column=cf:b, timestamp=2024-06-05T19:42:09.890, value=value2
+ row3                       column=cf:c, timestamp=2024-06-05T19:42:14.556, value=value3
 3 row(s)
 Took 0.0195 seconds
 hbase:007:0> get 'test', 'row1'
 COLUMN                      CELL
- cf:a                       timestamp=2022-12-20T06:43:50.334, value=value1
+ cf:a                       timestamp=2024-06-05T19:42:06.205, value=value1
 1 row(s)
 Took 0.0180 seconds
 hbase:008:0> exit
