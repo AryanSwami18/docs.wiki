@@ -2,9 +2,8 @@
 
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (7.8, 7.9) have `2.0.0.648`
-*    RHEL (8.6, 8.8, 8.9, 8.10) have `2.5.9`
-*    RHEL (9.0, 9.2, 9.3, 9.4) have `3.0.4`
+*    RHEL (8.8, 8.9, 8.10) have `2.5.9`
+*    RHEL (9.2, 9.3, 9.4) have `3.0.7`
 *    SLES 12 SP5  has `2.1-1.6`
 *    SLES 15 SP5 has `2.5-1.21`
 *    Ubuntu 20.04 has `2.7`
@@ -12,8 +11,8 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    Ubuntu 23.10 has `3.1`
 *    Ubuntu 24.04 has `3.2`
 
-The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.1 on Linux on IBM Z following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 8.10, 9.0, 9.2, 9.3, 9.4)
+The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.2 on Linux on IBM Z following distributions:
+*    RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 *    SLES (12 SP5, 15 SP5)
 *    Ubuntu (20.04, 22.04, 23.10, 24.04)
 
@@ -31,7 +30,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.1/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.2/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -45,16 +44,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (7.8, 7.9)
-
-  ```bash
-  sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-  sudo yum install -y devtoolset-7-gcc-c++ devtoolset-7-gcc bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar libyaml-devel
-  source /opt/rh/devtoolset-7/enable
-  ```
-
-
-* RHEL (8.6, 8.8, 8.9, 8.10, 9.0, 9.2, 9.3, 9.4)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 
   ```bash
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar libyaml-devel
@@ -82,12 +72,12 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-### 3. Download Ruby 3.3.1 source code
+### 3. Download Ruby 3.3.2 source code
 ```bash
 cd $SOURCE_ROOT
-wget http://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.1.tar.gz
-tar zxf ruby-3.3.1.tar.gz
-cd ruby-3.3.1
+wget http://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.2.tar.gz
+tar zxf ruby-3.3.2.tar.gz
+cd ruby-3.3.2
 ```
 
 ### 4. Configure and Build Ruby
