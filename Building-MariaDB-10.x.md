@@ -8,8 +8,8 @@ Below versions of [MariaDB](https://mariadb.org/) are available in respective di
 *    SLES 12 SP5 has `10.2.44`
 *    SLES 15 SP5 has `10.6.18`
 *    Ubuntu 20.04 has `10.3.39`
-*    Ubuntu 22.04 has `10.6.16`
-*    Ubuntu 23.10 has `10.11.6`
+*    Ubuntu 22.04 has `10.6.18`
+*    Ubuntu 23.10 has `10.11.8`
 
 The instructions provided below specify the steps to build MariaDB v10.11.7 on Linux on IBM Z for the following distributions:
 *    RHEL (7.8, 7.9)
