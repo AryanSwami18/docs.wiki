@@ -164,21 +164,19 @@ chmod a+x ~/.docker/cli-plugins/docker-buildx
 
 ### 5.2) Build bpftool image
 
-This builds a docker image `calico/bpftool:v5.3-s390x`. Certain components require the binary provided in this image.
+This builds a docker image `calico/bpftool:v7.4.0-s390x`. Certain components require the binary provided in this image.
 
 Clone the `projectcalico/bpftool` github repository:
 
 ```bash
 git clone https://github.com/projectcalico/bpftool $GOPATH/src/github.com/projectcalico/bpftool
 cd $GOPATH/src/github.com/projectcalico/bpftool
-sed -i 's,buster-slim,bullseye-slim,g' Dockerfile.s390x
-sed -i 's,libgcc-8-dev,libgcc-10-dev,g' Dockerfile.s390x
 ```
 
-Then build the `calico/bpftool:v5.3-s390x` image:
+Then build the `calico/bpftool:v7.4.0-s390x` image:
 
 ```bash
-ARCH=s390x VERSION=v5.3 make image
+ARCH=s390x VERSION=v7.4.0 make image
 ```
 
 ### 5.3) Build go-build
