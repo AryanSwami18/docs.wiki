@@ -7,7 +7,7 @@ _**General Notes:**_
 
 [WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly (v32.0.0.Final) was verified at the time of creation of these instructions
+_**Note:**_ WildFly (v32.0.1.Final) was verified at the time of creation of these instructions
 ### Step 1: Install Java
 
 ```bash
@@ -21,7 +21,7 @@ export SOURCE_ROOT=/<source_root>/
   * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17 or 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (7.8, 7.9, 8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+  * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
     ```bash
     sudo yum install -y java-11-openjdk
     ```
