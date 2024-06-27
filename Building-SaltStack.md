@@ -1,14 +1,14 @@
 # Building SaltStack
 
 Below versions of SaltStack(Salt) are available in respective distributions at the time of creation of these build instructions:  
+*   RHEL (9.2, 9.3, 9.4) have `3005.4`
 *   SLES 15 SP5 has `3006.0`
 *   Ubuntu 22.04 has `3004.1`
-*   RHEL (9.2, 9.3) have `3005.4`
 
-The instructions provided below specify the steps to build [SaltStack(Salt)](https://docs.saltproject.io/en/latest/contents.html) v3006.7 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
+The instructions provided below specify the steps to build [SaltStack(Salt)](https://docs.saltproject.io/en/latest/contents.html) v3007.1 on Linux on IBM Z for the following distributions:
+*   RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 *   SLES (12 SP5, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.10)
+*   Ubuntu (20.04, 22.04, 24.04)
            
 _**General notes:**_ 
 
@@ -22,11 +22,10 @@ If you want to build Salt using manual steps, go to STEP 2.
 Use the following commands to build Salt using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SaltStack). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SaltStack/3006.7/build_salt.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SaltStack/3007.1/build_salt.sh
 
 # Build Salt
 bash build_salt.sh   [Provide -t for executing build with tests]
-
 ```
 
 If the build completes successfully, go to STEP 5 to configure salt. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
@@ -34,14 +33,26 @@ If the build completes successfully, go to STEP 5 to configure salt. In case of 
 ## Step 2: Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SaltStack/3007.1/patch/"
 ```
 
-*   RHEL (7.8, 7.9)
+*   RHEL (8.8, 8.9, 8.10)
     ```
-    sudo yum install -y procps-ng cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man swig tar wget bzip2-devel gdbm-devel libdb-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tar tk-devel xz xz-devel zlib-devel zeromq-devel 
+    sudo yum install -y procps-ng zeromq-devel cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man swig tar wget cmake bzip2-devel gdbm-devel libdb-devel libnsl2-devel libuuid-devel ncurses-devel openssl openssl-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel glibc-langpack-en diffutils bzip2-devel sqlite-devel
     ```
-    *   Install Openssl
-        ```
+
+*   RHEL (9.2, 9.3, 9.4)
+    ```
+    sudo yum install -y procps-ng zeromq-devel cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget cmake python3-devel python3-pip bzip2-devel sqlite-devel
+    ```
+
+*   SLES 12 SP5
+    ```bash
+    sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip bzip2 libbz2-devel 
+     ```
+     
+     *   Install Openssl
+        
         cd $SOURCE_ROOT
         wget https://www.openssl.org/source/openssl-1.1.1q.tar.gz --no-check-certificate
         tar -xzf openssl-1.1.1q.tar.gz
@@ -56,51 +67,35 @@ export SOURCE_ROOT=/<source_root>/
         export LD_LIBRARY_PATH="/usr/local/lib/:/usr/local/lib64/"
         export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
         export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
-
-*   RHEL (8.8, 8.9)
-    ```
-    sudo yum install -y procps-ng cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man swig tar wget cmake bzip2-devel gdbm-devel libdb-devel libnsl2-devel libuuid-devel ncurses-devel openssl openssl-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel glibc-langpack-en diffutils zeromq-devel 
-    ```
-
-*   RHEL (9.2, 9.3)
-    ```
-    sudo yum install -y procps-ng cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget cmake python3-devel python3-pip zeromq-devel 
-    ```
-
-*   SLES 12 SP5
-    ```bash
-    sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip 
-     ```
-
+        
 *   SLES 15 SP5
     ```bash
-    sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip 
+    sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip bzip2 libbz2-devel
      ```
 
 *   Ubuntu 20.04
     ```bash
     sudo apt-get update
-    sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar libz-dev pkg-config apt-utils curl cmake 
+    sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar libz-dev pkg-config apt-utils curl cmake libbz2-dev libsqlite3-dev 
     ```
     
-*   Ubuntu (22.04, 23.10)
+*   Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get update
-    sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man tar wget libz-dev pkg-config apt-utils curl cmake libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev tk-dev uuid-dev xz-utils zlib1g-dev 
+    sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man tar wget libz-dev pkg-config apt-utils curl cmake libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev tk-dev uuid-dev xz-utils zlib1g-dev libbz2-dev libsqlite3-dev 
     ```
     
 ### 2.1) Install Python and required dependencies
-- Install `Python 3.10.12` (RHEL (7.x, 8.x), SLES and Ubuntu 22.04, 23.10)
-
+* Install `Python 3.10.12` 
     ```
     cd $SOURCE_ROOT
     wget https://www.python.org/ftp/python/3.10.12/Python-3.10.12.tgz
     tar -xzf Python-3.10.12.tgz
     cd Python-3.10.12
-    ./configure --prefix=/usr/local --exec-prefix=/usr/local
+    ./configure --prefix=/usr/local --exec-prefix=/usr/local --enable-loadable-sqlite-extensions
     make
     sudo make install
-    export PATH=/usr/local/bin/python3.12:$PATH
+    export PATH=/usr/local/bin/python3.10:$PATH
     python3 -V
     ```
     
@@ -113,7 +108,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
     source $HOME/.cargo/env
-    rustup default 1.63.0
+    rustup default 1.78.0
     ```
 
 * Install Libgit2
@@ -128,30 +123,30 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 * Install Python packages-
-    ```
-    pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures==2.2.0 tornado python-dateutil genshi #for Ubuntu only
-    pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado python-dateutil genshi  #for RHEL and SLES only    
+    ```bash
+    pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures tornado python-dateutil genshi         #For RHEL and SLES Only 
+    pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures==2.2.0 tornado python-dateutil genshi  #For Ubuntu Only   
     ```
 
 ## Step 3: Build and install
 ### Clone the repository and install SaltStack
 ```bash
 cd $SOURCE_ROOT
-git clone https://github.com/saltstack/salt.git
+git clone --depth 1 -b v3007.1 https://github.com/saltstack/salt.git
 cd salt
-git checkout v3006.7
-curl -o version.patch  https://github.com/linux-on-ibm-z/scripts/tree/master/SaltStack/3006.7/patch/version.patch
-git apply version.patch
+curl -sSL $PATCH_URL/salt.patch |  git apply -
 pip3 install -e .
 ```
 
 ## Step 4: Test SaltStack (Optional)
   ```bash
-    cd $SOURCE_ROOT/salt
-    pip3 install nox
-    CFLAGS="-std=c99" python3 -m nox -e "test-3(coverage=False)" -- --core-tests --slow-tests    #only for RHEL 7.x and sles 12.5
-    python3 -m nox -e "test-3(coverage=False)" -- --core-tests --slow-tests   #only RHEL 7.x and sles 12.5
-   ```
+  cd $SOURCE_ROOT/salt
+  pip3 install nox
+  CFLAGS="-std=c99" python3 -m nox -e "test-3(coverage=False)" -- --core-tests --slow-tests        #Only for SLES 12.5
+  python3 -m nox -e "test-3(coverage=False)" -- --core-tests --slow-tests                          #On all other distros
+  ```
+
+   _**Note**: *There are around 40 test failures observed on all distros on Intel and Z.*_
 
 ## Step 5: Configure SaltStack to run self-contained version
 *   Edit `$SOURCE_ROOT/salt/master` and `$SOURCE_ROOT/salt/minion`:
@@ -185,18 +180,6 @@ pip3 install -e .
     ```bash
     salt -c $SOURCE_ROOT/salt/conf \* test.version
     ```
-_**Note**_:
-        *These Testcases are bening Investigated*
-```python
- > tests/pytests/functional/modules/test_x509_v2.py::test_read_certificate 
- > tests/pytests/functional/modules/test_x509_v2.py::test_read_csr 
- > tests/pytests/functional/modules/test_x509_v2.py::test_read_certificates 
- > tests/pytests/scenarios/setup/test_install.py::test_salt_install_args[USE_STATIC_REQUIREMENTS=1] 
- > tests/pytests/scenarios/setup/test_install.py::test_salt_install_args[USE_STATIC_REQUIREMENTS=0]
- > tests/unit/modules/test_snapper.py::SnapperTestCase::test__is_text_file --sysinfo failed with exit code
-```
-
-
 
 ### References: 
 - [https://docs.saltproject.io/salt/user-guide/en/latest/topics/overview.html](https://docs.saltproject.io/salt/user-guide/en/latest/topics/overview.html)  
