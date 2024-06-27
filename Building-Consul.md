@@ -6,7 +6,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 * Ubuntu 23.10 has `1.10.12`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.18.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.19.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 * SLES (12 SP5, 15 SP5)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.18.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.19.0/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -74,8 +74,8 @@ export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget https://go.dev/dl/go1.21.10.linux-s390x.tar.gz
-tar -xzf go1.21.10.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.22.4.linux-s390x.tar.gz
+tar -xzf go1.22.4.linux-s390x.tar.gz
     
 sudo rm -rf /usr/local/go /usr/bin/go
 sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
@@ -91,7 +91,7 @@ cd $GOPATH/src/github.com/hashicorp
 
 git clone https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.18.2
+git checkout v1.19.0
 make tools
 make dev
 
@@ -107,9 +107,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.18.2
-Revision 349cec1+CHANGES
-Build Date 2024-02-26T22:05:50Z
+Consul v1.19.0
+Revision bf0166d+CHANGES
+Build Date 2024-06-12T13:59:10Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -179,8 +179,8 @@ _**Note:**_
   ```
   [
     {
-        "ID": "cf76a958-81b5-9d76-82f6-98f3af86fff1",
-        "Node": "d34b790970114",
+        "ID": "ab3963d0-0bd9-b411-13fc-c39c5d0498f6",
+        "Node": "7a446780ceaf",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
@@ -191,7 +191,7 @@ _**Note:**_
         },
         "NodeMeta": {
             "consul-network-segment": "",
-            "consul-version": "1.18.2"
+            "consul-version": "1.19.0"
         },
         "ServiceKind": "",
         "ServiceID": "web",
@@ -215,8 +215,8 @@ _**Note:**_
         },
         "ServiceConnect": {},
         "ServiceLocality": null,
-        "CreateIndex": 15,
-        "ModifyIndex": 15
+        "CreateIndex": 17,
+        "ModifyIndex": 17
     }
   ]
   ```
