@@ -1,8 +1,8 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.12.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.13.4 on Linux on IBM Z for the following distributions:
 
-- RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+- RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 - SLES (12 SP5, 15 SP5)
 - Ubuntu (20.04, 22.04)
 
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.12.2/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.13.4/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -33,27 +33,13 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-- RHEL (7.8, 7.9)
-
-  ```bash
-  sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-
-  sudo yum install -y git curl make wget tar devtoolset-7-gcc-c++ devtoolset-7-gcc libpcap libpcap-devel which acl zlib-devel patch systemd-devel libjpeg-develbzip2-devel gcc gcc-c++ gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
-
-  source /opt/rh/devtoolset-7/enable
-
-  sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-gcc /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-gcc
-  sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-c++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-c++
-  sudo ln -f -s /opt/rh/devtoolset-7/root/usr/bin/s390x-redhat-linux-g++ /opt/rh/devtoolset-7/root/usr/bin/s390x-linux-gnu-g++
-  ```
-
-- RHEL (8.6, 8.8, 8.9)
+- RHEL (8.8, 8.9, 8.10)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
   ```
 
-- RHEL (9.0, 9.2, 9.3)
+- RHEL (9.2, 9.3, 9.4)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
@@ -82,7 +68,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y git curl make wget tar gcc g++ libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev libffi-dev libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev tk-dev uuid-dev xz-utils zlib1g-dev
   ```
-### 2.1) Install and configure openssl (SL12.5 and RH7.x only)
+### 2.1) Install and configure openssl (SL12.5)
 
   ```bash
     OPENSSL_VERSION="1.1.1s"
@@ -119,8 +105,7 @@ export SOURCE_ROOT=/<source_root>/
   Set the newly installed Python as default.
 
   ```bash
-  sudo ln -fs /usr/bin/python3 /usr/bin/python # for RHEL 7.x
-  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.11 10 # except for RHEL 7.x and RHEL 8.x 
+  RHEL 8.x 
   sudo update-alternatives --install /usr/local/bin/python3 python3 /usr/bin/python3.11 10 # for RHEL 9.x
   sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.11 10 # except for RHEL 9.x
   sudo update-alternatives --display python3
@@ -153,8 +138,6 @@ export SOURCE_ROOT=/<source_root>/
   rustup default 1.76.0
   ```
 
-  _**Note:**_
-  Upgrading Python on RHEL (7.8, 7.9) breaks system tools like yum. So we will switch back to original Python after running tests.
 
 ### 2.3) Install `Go`
 
@@ -207,12 +190,19 @@ Please note that ACL cannot be enabled or modified from NFS client.
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
 export PYTHON_EXE=python3
 export PYTHON_ENV=/tmp/venv3
-export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for RHEL 7.x and SLES 12.5
+export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for SLES 12.5
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v8.12.2 https://github.com/elastic/beats.git
+git clone -b v8.13.4 https://github.com/elastic/beats.git
 cd beats
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.12.2/patch/metricbeat.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.13.4/patch/metricbeat.patch | git apply
+cd $GOPATH/src/github.com/elastic
+git clone -b v0.6.0 https://github.com/elastic/ebpfevents.git
+cd ebpfevents
+curl -sSL ${PATCH_URL}/ebpfevents.patch | git apply - || error "ebpfevents patch"
+go install golang.org/x/tools/cmd/stringer@latest
+export PATH=$PATH:$(go env GOPATH)/bin
+go generate ./...
 ```
 
 ### 3.2) Compile, test and generate configuration files for `Beats`
@@ -223,7 +213,7 @@ _**Notes:**_ Not all distros listed above are supported by each Beat, see https:
 
 #### 3.2.1) To compile, test and generate configuration files for a particular Beat use the commands as shown below
 
-- For `filebeat`, `packetbeat`, `heartbeat` and `auditbeat`
+- For `filebeat`, `packetbeat` and `heartbeat`
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/<beat_name>
@@ -232,6 +222,26 @@ make update
 make fmt
 make unit
 make system-tests
+```
+
+- For `auditbeat`
+
+```bash
+cd $GOPATH/src/github.com/elastic/beats/auditbeat
+go mod edit -replace=github.com/elastic/ebpfevents@v0.6.0=$GOPATH/src/github.com/elastic/ebpfevents
+go mod tidy
+make build
+make update
+make fmt
+cd $GOPATH/src/github.com/elastic
+git clone -b v0.1.0 https://github.com/elastic/tk-btf.git
+cd tk-btf
+curl -sSL ${PATCH_URL}/tk-btf.patch | git apply - || error "tk-btf patch"
+go generate ./...
+cd $GOPATH/src/github.com/elastic/beats/auditbeat
+go mod edit -replace=github.com/elastic/tk-btf@v0.1.0=$GOPATH/src/github.com/elastic/tk-btf
+go mod tidy
+make test
 ```
 
 - For `metricbeat`
@@ -271,14 +281,6 @@ _**Notes:**_
 
 - We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
 
-#### 3.2.2) Revert to system python and check if yum is working (RHEL (7.8, 7.9))
-
-```bash
-sudo /usr/sbin/update-alternatives --remove python /usr/local/bin/python3.11
-sudo /usr/sbin/update-alternatives --display python
-sudo ln -fs /usr/bin/python2 /usr/bin/python
-yum info python
-```
 
 ## Step 4: To start individual Beats
 
@@ -314,4 +316,4 @@ or disable strict permission and ownership check from commandline
 ## Reference
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/libbeat/8.12/beats-reference.html>
+- <https://www.elastic.co/guide/en/beats/libbeat/8.13/beats-reference.html>
