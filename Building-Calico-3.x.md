@@ -2,7 +2,7 @@
 
 The instructions specify the steps to build [Calico](https://www.tigera.io/project-calico/) version v3.27.0 on Linux on IBM Z for following distributions:
 
-- RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+- RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 - SLES (12 SP5, 15 SP5)
 - Ubuntu (20.04, 22.04, 23.10)
 
@@ -52,18 +52,6 @@ source $SOURCE_ROOT/setenv.sh    #Source environment file
 ```
 
 ## Step 3: Install the system dependencies
-
-- RHEL (7.8, 7.9)
-
-  ```bash
-  sudo yum install -y yum-utils
-  sudo yum-config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
-  sudo yum-config-manager --enable docker-ce-stable
-  sudo yum install -y curl git wget tar gcc glibc-static.s390x docker-ce make which patch
-  sudo wget -O /usr/local/bin/yq.v2 https://github.com/mikefarah/yq/releases/download/2.4.1/yq_linux_s390x
-  sudo chmod 755 /usr/local/bin/yq.v2
-  export CC=gcc
-  ```
 
 - RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
 
@@ -189,7 +177,7 @@ Clone the `projectcalico/go-build` github repository.
 rm -rf $GOPATH/src/github.com/projectcalico/go-build
 git clone -b v0.89 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
 cd $GOPATH/src/github.com/projectcalico/go-build
-curl -s $PATCH_URL/go-build.patch | patch -p1
+curl -s $PATCH_URL/go-build.patch | git apply --ignore-whitespace -
 ```
 
 Then build`calico/go-build:v0.89` image:
@@ -298,7 +286,7 @@ calico/bird                           v0.3.3-202-g7a77fb73-s390x
 birdbuild-s390x                       latest                      
 calico/go-build                       v0.89                       
 calico/go-build                       v0.89-s390x                 
-calico/bpftool                        v5.3-s390x                  
+calico/bpftool                        v7.4.0-s390x                  
 ```
 
 ### 5.8) Test Calico node
@@ -424,7 +412,7 @@ make[1]: Leaving directory '/home/test/go/src/github.com/projectcalico/calico/no
 _**Note:**_
 
 - `tests.st.bgp.test_ipip.TestIPIP.test_issue_1584_0_bird` of `Node` component fails for both `s390x` and `x86` on some distros.
-- Many of `tests.st.bgp.test_*` and `nose.suite` tests of `Node` component fails for both `s390x` and `x86` on `RHEL 7.x, 9.x and Ubuntu 22.04, 23.10`. There are because of cgroup not being mounted.
+- Many of `tests.st.bgp.test_*` and `nose.suite` tests of `Node` component fails for both `s390x` and `x86` on `RHEL 9.x and Ubuntu 22.04, 23.10`. There are because of cgroup not being mounted.
 - There are intermittent test failures in `Node` component. To run a subset of failed tests, you can refer [here](https://github.com/projectcalico/calico/tree/master/node#how-can-i-run-a-subset-of-the-tests) for more information.
 - Some intermittent test failures in `Typha` component are observed in `fv-tests/server_test.go` which can be addressed by re-running the testcase and/or using `systemd` `Cgroup Driver` for Docker.
 - Increase `open files` `ulimit` setting if test fails with `too many open files` error.
