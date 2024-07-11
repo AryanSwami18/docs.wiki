@@ -4,7 +4,7 @@ Below version of Terraform is available in respective distribution at the time o
 
 - SLES 15 SP5 have `0.13.4`
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.8.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.9.0 on Linux on IBM Z for following distributions:
 
 - RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 - SLES (12 SP5, 15 SP5)
@@ -22,7 +22,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.8.5/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.9.0/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -77,7 +77,7 @@ export SOURCE_ROOT=/<source_root>/
   export PATH=$GOPATH/bin:$PATH
   mkdir -p $GOPATH/src/github.com/hashicorp
   cd $GOPATH/src/github.com/hashicorp
-  git clone -b v1.8.5 https://github.com/hashicorp/terraform.git
+  git clone -b v1.9.0 https://github.com/hashicorp/terraform.git
   cd terraform
   go install .
 ```
@@ -163,7 +163,7 @@ go test -race ./internal/terraform ./internal/command ./internal/states
 * Change CLI configurations temporarily to use locally built provider plugins
   ```bash
   cd $HOME
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.8.5/patch/.terraformrc
+  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.9.0/patch/.terraformrc
   sed -i "s#HOME__PATH#$HOME#g" .terraformrc
   ```
 * Run e2e tests
