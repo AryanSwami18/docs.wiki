@@ -9,7 +9,7 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 *	Ubuntu 24.04 has `1.26.0`
 
 
-_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.27.2 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.27.4 on Linux on IBM Z for following distributions:_
 *	Ubuntu (20.04, 22.04, 23.10, 24.04)
 
 _**General Notes:**_
@@ -33,12 +33,12 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](http:
 #### 1.2) Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.27.2.tar.gz
-tar -xzf 1.27.2.tar.gz
-cd mongo-c-driver-1.27.2
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.27.4.tar.gz
+tar -xzf 1.27.4.tar.gz
+cd mongo-c-driver-1.27.4
 mkdir cmake-build
 cd cmake-build
-cmake -D ENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF -D BUILD_VERSION="1.27.2" ..
+cmake -D ENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF -D BUILD_VERSION="1.27.4" ..
 make
 sudo make install
 ```
@@ -109,7 +109,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.27.2");
+    BSON_APPEND_UTF8 (doc, "version", "1.27.4");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -159,7 +159,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "6650a68c1f25c0056701d3e1" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.27.2" }
+{ "_id" : { "$oid" : "6650a68c1f25c0056701d3e1" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.27.4" }
 { "_id" : { "$oid" : "6650a68c1f25c0056701d3e2" }, "line" : "0" }
 { "_id" : { "$oid" : "6650a68c1f25c0056701d3e3" }, "line" : "1" }
 { "_id" : { "$oid" : "6650a68c1f25c0056701d3e4" }, "line" : "2" }
