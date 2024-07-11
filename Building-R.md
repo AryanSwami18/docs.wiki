@@ -8,10 +8,9 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 24.04 has `4.3.3`
 * SLES 12 SP5 has `3.2.5`
 * SLES 15 SP5 has `4.2.2`
-* RHEL (8.8, 8.9, 9.2, 9.3) have `4.4.0`
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4) have `4.4.1`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.4.0 on Linux on IBM Z for following distributions:
-*	RHEL (7.8, 7.9)
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.4.1 on Linux on IBM Z for following distributions:
 *	SLES (12 SP5, 15 SP5)
 *	Ubuntu (20.04, 22.04, 23.10, 24.04)
 
@@ -24,10 +23,10 @@ _**General Notes:**_
 
 If you want to build R manually, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.4.0/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.4.1/build_r.sh).  Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.4.0/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.4.1/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -t option for executing build along with tests] 
@@ -40,13 +39,6 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
 
 #### 2.1) Install dependencies
 
-
-  * RHEL (7.8, 7.9)
-	
-       ```
-       sudo yum install -y gcc wget tar make rpm-build zlib-devel xz-devel ncurses-devel cairo-devel gcc-c++ libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl-devel tk-devel perl-macros info gcc-gfortran libXt-devel  perl-Text-Unidecode.noarch bzip2-devel pcre-devel help2man procps which glibc-common
-      ```
-      
   * SLES (12 SP5, 15 SP5)
 
       ```
@@ -72,15 +64,15 @@ If the build completes successfully, go to step 3.2. In case of error, check `lo
   ```
   export SOURCE_ROOT=/<source_root>
   cd $SOURCE_ROOT
-  wget https://cran.r-project.org/src/base/R-4/R-4.4.0.tar.gz
-  tar zxvf R-4.4.0.tar.gz
+  wget https://cran.r-project.org/src/base/R-4/R-4.4.1.tar.gz
+  tar zxvf R-4.4.1.tar.gz
   ```
 #### 2.5) Build and Install R 
 
   ```
   cd $SOURCE_ROOT
   mkdir build && cd build
-  ../R-4.4.0/configure --with-x=no --with-pcre1 --disable-java
+  ../R-4.4.1/configure --with-x=no --with-pcre1 --disable-java
   make
   sudo make install
   ```
@@ -90,15 +82,6 @@ _**Note: Packages such as rJava and JavaGD requires Java8+ to be installed on th
 ## Step 3: Testing(Optional)
 
 #### 3.1) Execute test cases
-
-  * For RHEL (7.8, 7.9)
-
-    ```
-    cd $SOURCE_ROOT/build
-    yum install -y texlive.s390x
-    export LANG="en_US.UTF-8"
-    make check
-    ```
 
   * For SLES (12 SP5, 15 SP5)
 
