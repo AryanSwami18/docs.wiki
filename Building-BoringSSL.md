@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [BoringSSL](https://github.com/google/boringssl) on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.9, 8.10)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 * SLES (12 SP5, 15 SP5)
 * Ubuntu (20.04, 22.04, 23.10, 24.04)
 
