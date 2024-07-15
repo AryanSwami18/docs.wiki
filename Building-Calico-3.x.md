@@ -150,21 +150,10 @@ mv buildx-v0.6.1.linux-s390x ~/.docker/cli-plugins/docker-buildx
 chmod a+x ~/.docker/cli-plugins/docker-buildx
 ```
 
-### 5.2) Build bpftool image
-
-This builds a docker image `calico/bpftool:v7.4.0-s390x`. Certain components require the binary provided in this image.
-
-Clone the `projectcalico/bpftool` github repository:
+### 5.2) Pull bpftool image
 
 ```bash
-git clone https://github.com/projectcalico/bpftool $GOPATH/src/github.com/projectcalico/bpftool
-cd $GOPATH/src/github.com/projectcalico/bpftool
-```
-
-Then build the `calico/bpftool:v7.4.0-s390x` image:
-
-```bash
-ARCH=s390x VERSION=v7.4.0 make image
+docker pull calico/bpftool:v7.4.0-s390x
 ```
 
 ### 5.3) Build go-build
@@ -177,7 +166,7 @@ Clone the `projectcalico/go-build` github repository.
 rm -rf $GOPATH/src/github.com/projectcalico/go-build
 git clone -b v0.89 https://github.com/projectcalico/go-build $GOPATH/src/github.com/projectcalico/go-build
 cd $GOPATH/src/github.com/projectcalico/go-build
-curl -s $PATCH_URL/go-build.patch | git apply --ignore-whitespace -
+curl -sSL $PATCH_URL/go-build.patch | git apply --ignore-whitespace -
 ```
 
 Then build`calico/go-build:v0.89` image:
@@ -286,7 +275,7 @@ calico/bird                           v0.3.3-202-g7a77fb73-s390x
 birdbuild-s390x                       latest                      
 calico/go-build                       v0.89                       
 calico/go-build                       v0.89-s390x                 
-calico/bpftool                        v7.4.0-s390x                  
+calico/bpftool                        v7.4.0-s390x
 ```
 
 ### 5.8) Test Calico node
