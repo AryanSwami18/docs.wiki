@@ -2,7 +2,7 @@
 
 Below versions of MongoDB C Driver are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4) have `1.27.1` 
+*	RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4) have `1.27.4` 
 *	Ubuntu 20.04 has `1.16.1`
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 23.10 has `1.24.3`
@@ -18,12 +18,15 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-MongoDB C Driver can be installed with Package Manager as mentioned [here](http://mongoc.org/libmongoc/current/installing.html#install-libmongoc-with-a-package-manager)
+MongoDB C Driver can be installed with Package Manager as mentioned [here](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/ref/packages/#package-installation-reference)
 
 
 ## Step 1: Install MongoDB C Driver
 
-#### 1.1) Install dependencies      
+#### 1.1) Install dependencies
+  ```
+  export SOURCE_ROOT=/<source_root>/
+  ``` 
 * Ubuntu (20.04, 22.04, 23.10, 24.04)
   ```
   sudo apt-get update
@@ -165,8 +168,8 @@ int main (int argc, char *argv[])
 { "_id" : { "$oid" : "6650a68c1f25c0056701d3e4" }, "line" : "2" }
   ```
 
-  _**Note:**_ More examples can be found [here](http://mongoc.org/libmongoc/current/tutorial.html#starting-mongodb) on the official mongoc tutorial page.
+  _**Note:**_ More examples can be found [here](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/tutorial/#starting-mongodb) on the official mongoc tutorial page.
 
 ### References:
 * [MongoDB C Driver](http://mongoc.org/)
-* [MongoDB C Driver Installation](http://mongoc.org/libmongoc/current/installing.html)
+* [MongoDB C Driver Installation](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/)
