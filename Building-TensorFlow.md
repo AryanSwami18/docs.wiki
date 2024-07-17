@@ -49,8 +49,8 @@ export SCIPY_VERSION="1.7.3"
     ```shell
     PYTHON_VERSION=3.11.4
     NUMPY_VERSION=1.23.4
-    SCIPY_VERSION=1.9.2
-    SCIPY_DEP="libopenblas-dev"  # Extra Dependency required by Scipy 1.9.2
+    SCIPY_VERSION=1.13.0
+    SCIPY_DEP="libopenblas-dev"  # Extra Dependency required by Scipy 1.13.0
     ```
   * Ubuntu 20.04
     ```shell
