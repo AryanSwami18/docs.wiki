@@ -5,7 +5,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.18.0) was verified at the time of creation of these instructions_
+_**Note:** Neo4j (v5.20.0) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install dependencies
 
@@ -13,7 +13,7 @@ _**Note:** Neo4j (v5.18.0) was verified at the time of creation of these instruc
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 9.2)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
    ```
    sudo yum install -y git wget tar
    ```
@@ -23,7 +23,7 @@ export SOURCE_ROOT=/<source_root>/
    sudo zypper install -y git wget tar
    ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
    ```
    sudo apt-get update
    sudo apt install -y git wget tar
@@ -32,9 +32,9 @@ export SOURCE_ROOT=/<source_root>/
 * Install Maven
    ```shell
    cd $SOURCE_ROOT
-   wget https://archive.apache.org/dist/maven/maven-3/3.9.6/binaries/apache-maven-3.9.6-bin.tar.gz
-   tar -zxf apache-maven-3.9.6-bin.tar.gz
-   export PATH=$SOURCE_ROOT/apache-maven-3.9.6/bin:$PATH
+   wget https://archive.apache.org/dist/maven/maven-3/3.9.8/binaries/apache-maven-3.9.8-bin.tar.gz
+   tar -zxf apache-maven-3.9.8-bin.tar.gz
+   export PATH=$SOURCE_ROOT/apache-maven-3.9.8/bin:$PATH
    export MAVEN_OPTS="-Xmx2048m -Xss8m"
    ```
 
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
 * With Eclipse Temurin 
    * Download and install Eclipse Temurin JDK (Java 17, 21) from [here](https://adoptium.net/temurin/releases/).
 
-* RHEL (8.8, 9.2)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 
    * With OpenJDK17
       ```
@@ -64,7 +64,7 @@ export SOURCE_ROOT=/<source_root>/
     _**Note:** At the time creation of these build instructions the 'java-21-openjdk-devel' package was not found in the available repositories of SLES 15 SP5 ._
      
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
    * With OpenJDK17
       ```
@@ -89,9 +89,9 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT
    git clone https://github.com/neo4j/neo4j.git
    cd neo4j
-   git checkout 5.18.0
-   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.18.0.patch -P $SOURCE_ROOT
-   git apply $SOURCE_ROOT/neo4j-5.18.0.patch
+   git checkout 5.20.0
+   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.20.0.patch -P $SOURCE_ROOT
+   git apply $SOURCE_ROOT/neo4j-5.20.0.patch
    mvn clean install -DskipTests
    ```
 
@@ -102,9 +102,6 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT/neo4j
    mvn install --fn -B -V
    ```
-_**Note:** Following test modules have been observed to fail on both s390x and Intel._
-
-* `Neo4j - Community DBMS Integration Tests`
 
 _**Note:** Test failures are observed in neo4j/community/community-it/bolt-it module as it uses hard coded x86 specific test data._
 * `Neo4j - Community Bolt Integration Tests`
@@ -134,3 +131,4 @@ To start the server, follow steps given below.
 - https://neo4j.com/
 - https://github.com/neo4j/neo4j#dependencies
 - https://github.com/neo4j/neo4j#building-neo4j
+- https://github.com/neo4j/neo4j#running-neo4j
