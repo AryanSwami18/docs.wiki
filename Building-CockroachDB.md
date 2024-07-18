@@ -188,7 +188,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
     cd $SOURCE_ROOT/cockroach
     wget -O $SOURCE_ROOT/cockroachdb.patch $PATCH_URL/crdb.patch
     sed -i "s#SOURCE_ROOT_PATH#${SOURCE_ROOT}#g" $SOURCE_ROOT/cockroachdb.patch
-    git apply --reject --whitespace=fix $SOURCE_ROOT/cockroachdb.patch
+    git apply --reject $SOURCE_ROOT/cockroachdb.patch
     sudo cp $SOURCE_ROOT/bazel-lib/lib/private/copy_to_directory_toolchain.bzl .
     sudo cp $SOURCE_ROOT/bazel-lib/lib/private/copy_directory_toolchain.bzl .
     ```
@@ -245,11 +245,6 @@ These specific tests in the `pkg/sql` package fail because the binary encoding o
 Test related to upgrade will fail because it downloads CockroachDB binary tar which is not available to s390x.
    * `//pkg/sql/logictest/tests/cockroach-go-testserver-upgrade-to-master:cockroach-go-testserver-upgrade-to-master_test` 
    * `//pkg/ccl/logictestccl/tests/cockroach-go-testserver-upgrade-to-master:cockroach-go-testserver-upgrade-to-master_test`
-
-Test related to rocksdb block cache hits.
-   * `//pkg/kv/kvserver:kvserver_test`
-   <br>_**Note:**_
-   _The test case is failing because the expected value of `rocksdb.block.cache.hits` is at least 10, but it is currently 0. This is due to a recent [commit](https://github.com/cockroachdb/pebble/commit/af1fcbbe80e380254a1b5d1786f9d95f6d23f0f6) in the Pebble cache, which significantly optimizes iteration. However, when used with the s390x processor, this optimization causes cache hits to drop to zero._
 
 _**Note:**_
 _Some test cases might experience time out problem. They should pass after increasing the timeout and running the test again. And remaining test cases will pass on re-run._
