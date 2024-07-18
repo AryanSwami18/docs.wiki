@@ -1,10 +1,10 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 0.65.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 0.66.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
 * SLES 15 SP5
-* Ubuntu (20.04, 22.04. 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 
@@ -32,7 +32,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.65.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.66.0/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -60,7 +60,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y gcc git make python3 python3-pip tar wget
   ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -69,10 +69,10 @@ export SOURCE_ROOT=/<source_root>/
 
 ## Step 4: Install prerequisites
 
-### 4.1) Install Go 1.22.3
+### 4.1) Install Go 1.22.4
 
 ```bash
-GO_VERSION=1.22.3
+GO_VERSION=1.22.4
 wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
 chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
 sudo rm -rf /usr/local/go /usr/bin/go
@@ -93,8 +93,8 @@ tar xf wasmtime-v3.0.1-s390x-linux-c-api.tar.xz
 sudo cp wasmtime-v3.0.1-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
 
 # Build toolchain image
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.65.0/patch/golang-wasmtime.Dockerfile
-docker build -t golang-wasmtime:1.22.2-bullseye -f ./golang-wasmtime.Dockerfile .
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.66.0/patch/golang-wasmtime.Dockerfile
+docker build -t golang-wasmtime:1.22.4-bullseye -f ./golang-wasmtime.Dockerfile .
 ```
 
 ## Step 5: Build OPA
@@ -102,8 +102,8 @@ docker build -t golang-wasmtime:1.22.2-bullseye -f ./golang-wasmtime.Dockerfile 
 ### 5.1) Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.65.0/patch/opa.diff
-git clone -b v0.65.0 https://github.com/open-policy-agent/opa.git
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.66.0/patch/opa.diff
+git clone -b v0.66.0 https://github.com/open-policy-agent/opa.git
 cd opa
 git apply --ignore-whitespace ../opa.diff
 make ci-go-ci-build-linux   # For all distros except RHEL 8.x
@@ -133,8 +133,8 @@ make test
 ## Step 6: Verify build is successful (Optional)
 ```bash
 cd $SOURCE_ROOT/opa
-./_release/0.65.0/opa_linux_s390x run # For all distros except RHEL 8.x
-./_release/0.65.0/opa_linux_s390x_static run    # For RHEL 8.x only
+./_release/0.66.0/opa_linux_s390x run # For all distros except RHEL 8.x
+./_release/0.66.0/opa_linux_s390x_static run    # For RHEL 8.x only
 ```
 
 Please refer to [Running OPA](https://www.openpolicyagent.org/docs/latest/#running-opa) for more information
