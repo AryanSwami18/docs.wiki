@@ -2,13 +2,13 @@
 
 Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (20.04, 22.04, 23.10) has `1.1.3`
+* Ubuntu (20.04, 22.04, 24.04) has `1.1.3`
 
-The instructions provided below specify the steps to build [CXX MongoDB Driver](http://mongocxx.org/) 3.10.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) 3.10.2 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-* SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* RHEL (8.8, 8.10, 9.2, 9.4)
+* SLES (12 SP5, 15 SP5, 15 SP6)
+* Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_ 
  
@@ -16,59 +16,21 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver
+### Step 1: Build and Install CXX MongoDB Driver 3.10.2
 
 #### 1.1) Install dependencies	
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
 
-* RHEL (7.8, 7.9)
-  ```shell
-  sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel git tar wget curl bzip2
-  ```
-  * CMake 3.26.0
-  
-    ```
-    cd $SOURCE_ROOT
-    wget https://cmake.org/files/v3.26/cmake-3.26.0.tar.gz
-    tar -xzvf cmake-3.26.0.tar.gz
-    cd cmake-3.26.0
-    ./bootstrap --prefix=/usr
-    make
-    sudo make install
-    ```
-    
-  * GCC 7.5.0
-   
-    ``` 
-    cd $SOURCE_ROOT
-    mkdir gcc
-    cd gcc    
-    wget https://ftpmirror.gnu.org/gcc/gcc-7.5.0/gcc-7.5.0.tar.xz
-    tar -xf gcc-7.5.0.tar.xz
-    cd gcc-7.5.0
-    ./contrib/download_prerequisites
-    mkdir objdir
-    cd objdir
-    ../configure --disable-multilib --enable-languages=c,c++
-    make
-    sudo make install
-    
-    export PATH=/usr/local/bin:$PATH
-    export CC=/usr/local/bin/gcc
-    export CXX=/usr/local/bin/g++
-    export LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64:$LD_LIBRARY_PATH
-    ```
-       
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.10, 9.2, 9.4)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel git tar wget curl diffutils cmake python3 libarchive libzstd-devel
   ```
   
 * SLES 12 SP5
   ```shell
-  sudo zypper install -y cmake cyrus-sasl-devel gcc7 gcc7-c++ make gzip libopenssl-devel pkg-config snappy-devel git tar wget curl libzstd-devel
+  sudo zypper install -y cmake cyrus-sasl-devel gcc7 gcc7-c++ make gzip libopenssl-devel pkg-config snappy-devel git tar wget curl libzstd-devel libcurl-devel nghttp2-devel
   sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
   sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
   sudo ln -sf /usr/bin/gcc /usr/bin/cc
@@ -86,12 +48,12 @@ _**General Notes:**_
     sudo make install
     ```
   
-* SLES (15 SP5)
+* SLES (15 SP5, 15 SP6)
   ```shell
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ make libopenssl-devel pkg-config snappy-devel git tar wget curl gzip libzstd-devel
   ```
   
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 24.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc g++ libsasl2-dev libssl-dev libsnappy-dev make pkg-config git tar wget curl python3 libzstd-dev
@@ -115,7 +77,7 @@ _**General Notes:**_
   cd $SOURCE_ROOT
   git clone https://github.com/mongodb/mongo-cxx-driver.git
   cd mongo-cxx-driver
-  git checkout r3.10.1
+  git checkout r3.10.2
   cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
   sudo cmake --build .
@@ -183,4 +145,4 @@ int main(int, char**) {
   ```
 
 ## References
-- [Installing the mongocxx driver](http://mongocxx.org/mongocxx-v3/installation/)
+- [Installing the mongocxx driver](https://www.mongodb.com/developer/products/mongodb/getting-started-mongodb-cpp/)
