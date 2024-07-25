@@ -1,8 +1,8 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 7.0.2 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 7.2.1 on Linux on IBM Z:
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.0.2/build_bazel.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/build_bazel.sh
 
   # Build Bazel
   bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -34,84 +34,29 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 
 * Ubuntu 20.04
 ```shell
-  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless zip zlib1g-dev unzip wget python2 python2-dev python-is-python3 python3 python3-dev python3-pip python3-requests python3-setuptools python3-six python3-wheel python3-yaml
+  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless openjdk-21-jdk-headless zip zlib1g-dev unzip wget python2 python2-dev python-is-python3 python3 python3-dev python3-pip python3-requests python3-setuptools python3-six python3-wheel python3-yaml
 ```
 * Ubuntu 22.04
 ```shell
-  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless zip zlib1g-dev unzip wget python2 python2-dev python3
-```
-* Ubuntu 23.10
-```shell
-  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless zip zlib1g-dev unzip wget libbz2-dev libdb-dev libffi-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev gcc-12 g++-12
+  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless openjdk-21-jdk-headless zip zlib1g-dev unzip wget python2 python2-dev python3
   
-  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 20
-  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 20
-  sudo update-alternatives --install /usr/bin/gcov gcov /usr/bin/gcov-12 20
-  sudo update-alternatives --install /usr/bin/gcov-tool gcov-tool /usr/bin/gcov-tool-12 20
-  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 13
-  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 13
-  sudo update-alternatives --install /usr/bin/gcov gcov /usr/bin/gcov-13 13
-  sudo update-alternatives --install /usr/bin/gcov-tool gcov-tool /usr/bin/gcov-tool-13 13
+  sudo ln -s /usr/bin/python3 /usr/bin/python
 ```
-* Set JAVA_HOME:
-```shell
-  export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
-  export PATH=$JAVA_HOME/bin:$PATH
-```
-
 #### 1.3) Build
-* Build and install Python 3.9 (Only on Ubuntu 23.10):
-```shell
-  cd $SOURCE_ROOT
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.9.7/build_python3.sh
-  sed -i 's/20.04/23.10/g' build_python3.sh
-  sudo apt-get remove python3 -y
-  bash build_python3.sh -y
-  rm -f build_python3.sh
-  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3 40
-  sudo python3 -m pip install requests setuptools six wheel
-```
-* Download and patch rules_java 7.1.0:
-```shell
-  cd $SOURCE_ROOT
-  git clone -b 7.1.0 https://github.com/bazelbuild/rules_java.git
-  cd rules_java
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.0.2/patch/rules_java_7.1.0.patch | git apply
-```
-* Download Bazel 7.0.2 distribution archive:
-```shell
-  cd $SOURCE_ROOT
-  wget https://github.com/bazelbuild/bazel/releases/download/7.0.2/bazel-7.0.2-dist.zip
-  mkdir -p dist/bazel && cd dist/bazel
-  unzip -q ../../bazel-7.0.2-dist.zip
-  chmod -R +w .
-```
 
-* Build the bootstrap bazel:
-```shell
-  cd ${SOURCE_ROOT}/dist/bazel
-  env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
-```
-
-* Checkout the Bazel 7.0.2 source code and apply the patch:
-```shell
-  cd $SOURCE_ROOT
-  git clone --depth 1 -b 7.0.2 https://github.com/bazelbuild/bazel.git
-  cd bazel
-  curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.0.2/patch/bazel.patch
-  sed -i "s#RULES_JAVA_ROOT_PATH#${SOURCE_ROOT}#g" bazel.patch
-  patch -p1 < bazel.patch
-  rm -f bazel.patch
-```
-
-  **_Note_**: _Netty and netty-tcnative jar are needed to fix test case failures related to remote execution. If remote execution functionality is not required then directly go to `Build Bazel` section._
+**_Note_**: _Netty and netty-tcnative jar are needed to fix test case failures related to remote execution. If remote execution functionality is not required then go to "Set JAVA_HOME to JDK21 required for building Bazel" step._
 
 * Install and build netty-tcnative 2.0.61:
 ```shell
   cd $SOURCE_ROOT
   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.61/build_netty.sh
-  sed -i 's/23.04/23.10/g' build_netty.sh  #Only on Ubuntu 23.10
   bash build_netty.sh -y
+```
+
+* Set JAVA_HOME to JDK11 required for building netty:
+```shell
+  export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
+  export PATH=$JAVA_HOME/bin:$PATH
 ```
 
 * Build netty 4.1.93:
@@ -121,6 +66,52 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   cd netty
   git checkout netty-4.1.93.Final
   mvn clean install -DskipTests
+```
+
+* Set JAVA_HOME to JDK21 required for building Bazel:
+```shell
+  export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x
+  export PATH=$JAVA_HOME/bin:$PATH
+```
+
+* Download and patch rules_java 7.6.1:
+```shell
+  cd $SOURCE_ROOT
+  git clone -b 7.6.1 https://github.com/bazelbuild/rules_java.git
+  cd rules_java
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/patch/rules_java_7.6.1.patch | git apply
+```
+* Download and patch rules_graalvm 0.11.1:
+```shell
+  cd $SOURCE_ROOT
+  git clone -b v0.11.1 https://github.com/sgammon/rules_graalvm
+  cd rules_graalvm
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/patch/rules_graalvm_0.11.1.patch | git apply
+```
+* Download Bazel 7.2.1 distribution archive:
+```shell
+  cd $SOURCE_ROOT
+  wget https://github.com/bazelbuild/bazel/releases/download/7.2.1/bazel-7.2.1-dist.zip
+  mkdir -p dist/bazel && cd dist/bazel
+  unzip -q ../../bazel-7.2.1-dist.zip
+  chmod -R +w .
+```
+
+* Build the bootstrap bazel:
+```shell
+  cd ${SOURCE_ROOT}/dist/bazel
+  env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
+```
+
+* Checkout the Bazel 7.2.1 source code and apply the patch:
+```shell
+  cd $SOURCE_ROOT
+  git clone --depth 1 -b 7.2.1 https://github.com/bazelbuild/bazel.git
+  cd bazel
+  curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/patch/bazel.patch
+  sed -i "s#RULES_JAVA_ROOT_PATH#${SOURCE_ROOT}#g" bazel.patch
+  patch -p1 < bazel.patch
+  rm -f bazel.patch
 ```
 
 * Copy the netty and netty-tcnative jar into the respective bazel directory:
@@ -148,7 +139,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Build Bazel:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "7.0.2" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "7.2.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
   mkdir output
   cp bazel-bin/src/bazel output/bazel
 ```
@@ -157,7 +148,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   cd $SOURCE_ROOT/bazel
   ./output/bazel --version
-  bazel 7.0.2
+  bazel 7.2.1
 ```
 
 ## Step 2: Execute Test Suite (Optional)
@@ -187,6 +178,9 @@ _**Notes:**_
   * `//src/test/java/com/google/devtools/build/android/...` fails because an android sdk is required
   * `//src/test/shell/bazel:bazel_determinism_test` fails because some archive files which must be rebuilt during the test on s390x result in new file sizes and md5sum values
   * `//src/test/shell/bazel:bazel_android_tools_test` fails on both s390x and x86_64
+  * `//src/test/py/bazel:bazel_vendor_test` passes on master branch of bazel.
+  * `//src/test/py/bazel:mod_command_test` fails as buildozer binary does not have support for s390x.
+  * `//src/test/shell/bazel:command_profiler_test` fails as async-profiler does not have support for s390x.
 
   _2. The following test would be skipped, since prebuilt `ijar` and `singlejar` binaries haven't been released for s390x:_
   * `//src/test/shell/bazel:bazel_java_test_defaults_prebuilt`
@@ -200,28 +194,22 @@ _**Notes:**_
   _5. Below test cases fail on both s390x and x86_64 on all distros:_
   ```
   //src/test/java/com/google/devtools/build/lib/bazel/bzlmod:BzlmodTests   
-  //src/test/java/com/google/devtools/build/lib/sandbox:SpawnRunnerTests   
-  //src/test/java/com/google/devtools/build/lib/shell:CommandUsingLinuxSandboxTest 
-  //src/test/shell/bazel:bazel_spawnstats_test                             
-  //src/test/shell/bazel:embedded_tools_deps_test                          
-  //src/test/shell/integration:test_test                                   
-  //src/test/tools:daemonize_test                                          
-  //src/test/shell/bazel:bazel_example_test                                
-  //src/test/shell/integration:bazel_hardened_sandboxed_worker_test        
-  //src/test/shell/integration:sandboxing_test                             
+  //src/test/shell/bazel:bazel_example_test 
+  //src/test/shell/integration:sandboxing_test
   //src/test/shell/bazel:external_integration_test
+  //src/test/java/com/google/devtools/build/lib/sandbox:SpawnRunnerTests
+  //src/test/java/com/google/devtools/build/lib/shell:CommandUsingLinuxSandboxTest
+  //src/test/shell/bazel:bazel_spawnstats_test
+  //src/test/java/com/google/devtools/build/lib/vfs:VfsTests 
+  //src/test/shell/integration:test_test 
+  //src/test/tools:daemonize_test
+  //src/test/shell/integration:bazel_hardened_sandboxed_worker_test
   ```
- _6. Below test cases fail on both s390x and x86_64 on Ubuntu20.04:_
- ```
- //src/test/java/com/google/devtools/build/lib/buildtool:OutputArtifactConflictTest
- //src/test/shell/bazel/remote:remote_execution_test
- //src/test/shell/bazel:cc_integration_test
- ```
   
-  _7. The following test passes with Python v3.9:_
+  _6. The following test passes with Python v3.9:_
   * `//src/test/java/com/google/devtools/build/lib/query2/cquery:ProtoOutputFormatterCallbackTest`
   
-  _8. More information on running Bazel in a low memory environment:_
+  _7. More information on running Bazel in a low memory environment:_
   * `https://bazel.build/advanced/performance/memory`
 
 ## Step 3: Use the new module-focused external dependencies management system in Bazel (Optional)
