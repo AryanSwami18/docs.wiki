@@ -2,34 +2,16 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.8, 8.9, 9.2, 9.3) have `6.0.29`
+*   RHEL (8.8, 8.10) have `6.0.29`
+*   RHEL (9.2, 9.4) have `6.0.30`
 *   SLES 15 SP5 has `4.0.50`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
-*   Ubuntu 23.10 has `6.0.14`
 
-The instructions provided below specify the steps to build Zabbix server version 6.0.29 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9)
+The instructions provided below specify the steps to build Zabbix server version 6.0.31 on Linux on IBM Z for following distributions:
+*    RHEL (8.8, 8.10, 9.2, 9.4)
 *    SLES (12 SP5, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.10, 24.04)
-
-_**Important Notes:**_
-
-* _Zabbix-server version 6.0.29 is available in RHEL (8.8, 8.9, 9.2, 9.3). However, it is not available in the default repositories, but can be obtained by enabling the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories. This can be done by installing the `epel-release` package:_
-  
-   * RHEL (8.8, 8.9)
-  ```bash 
-  sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
-  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-  ```
-  
-  * RHEL (9.2, 9.3)
-  ```bash 
-  sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
-  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
-  ```
-
-* _`epel-release` must be installed before attempting to install zabbix-server._
+*    Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 
@@ -44,7 +26,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.29/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.31/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -56,24 +38,39 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   ```
-* RHEL (7.8, 7.9)
+* RHEL (8.8, 8.10)
 
     ```bash
-    sudo yum install -y devtoolset-7-gcc-c++ devtoolset-7-gcc rh-git227-git.s390x \
-        initscripts httpd tar wget curl vim pcre pcre-devel make net-snmp net-snmp-devel httpd-devel \
-        git libcurl-devel libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel \
-        libevent-devel sqlite-devel policycoreutils-python libyaml-devel perl-IPC-Run3 bzip2-devel curl-devel \
-        enchant-devel gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel libXpm-devel libxslt-devel \
-        recode-devel readline-devel openssl-devel gdbm-devel libdb-devel autoconf automake patch pkgconfig libtool \
-        ncurses-devel boost-devel check-devel perl-Test-Simple perl-Time-HiRes libpcre3-dev pam-devel hostname \
-        bison openssl aspell mariadb-devel mariadb-libs
+    sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
+    cat > MariaDB.repo <<'EOF'
+    # MariaDB 10.11 RedHatEnterpriseLinux repository list - created 2023-07-14 14:59 UTC
+    # https://mariadb.org/download/
+    [mariadb]
+    name = MariaDB
+    # rpm.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
+    # baseurl = https://rpm.mariadb.org/10.11/rhel/$releasever/$basearch
+    baseurl = https://mirror.its.dal.ca/mariadb/yum/10.11/rhel/$releasever/$basearch
+    module_hotfixes = 1
+    # gpgkey = https://rpm.mariadb.org/RPM-GPG-KEY-MariaDB
+    gpgkey = https://mirror.its.dal.ca/mariadb/yum/RPM-GPG-KEY-MariaDB
+    gpgcheck = 1
+    EOF
+    sudo mv MariaDB.repo /etc/yum.repos.d/
+    sudo yum install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd git \
+        httpd php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel \
+        pcre-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
+        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny php-fpm MariaDB-server MariaDB-client mysql-devel
+    sudo yum groupinstall -y 'Development Tools'
+    ```
 
-    source /opt/rh/devtoolset-7/enable
-    source /opt/rh/rh-git227/enable
+* RHEL (9.2, 9.4)
 
-    curl -L https://cpanmin.us | sudo perl - --self-upgrade
-    sudo /usr/local/bin/cpanm YAML::XS
-    sudo /usr/local/bin/cpanm Path::Tiny
+    ```bash
+    sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd mysql-libs git \
+        php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel \
+        pcre-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
+        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny mariadb mariadb-server mysql-devel perl-Time-HiRes
+    sudo yum groupinstall -y 'Development Tools'
     ```
 
 * SLES 12 SP5
@@ -126,16 +123,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
       libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
 
-* Ubuntu 23.10
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
-      libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.2-xml \
-      php8.2-gd php-bcmath php-mbstring php8.2-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
-      libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
-    ```
-
 * Ubuntu 24.04
 
     ```bash
@@ -153,118 +140,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     export LANG='en_US.UTF-8'
     export LANGUAGE='en_US.UTF-8'
     ```
-
- * ####  Other dependencies for RHEL 7.x
-
-    For RHEL 7.x, we need to install the following additional dependency:
-    
-    * CMake 3.12.4
-        ```bash
-        cd $SOURCE_ROOT
-        wget https://github.com/Kitware/CMake/releases/download/v3.12.4/cmake-3.12.4.tar.gz
-        tar xzf cmake-3.12.4.tar.gz
-        cd cmake-3.12.4
-        ./bootstrap
-        make
-        sudo make install
-        ```
-   
-    * Set up environment variables and links
-        ```bash
-        export PATH=/usr/local/bin:/usr/local/sbin${PATH:+:${PATH}}
-        PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:/usr/local/lib64/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}
-        export PKG_CONFIG_PATH
-        LD_LIBRARY_PATH=/usr/local/lib:/usr/local/lib64:/usr/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-        export LD_LIBRARY_PATH
-        LD_RUN_PATH=/usr/local/lib:/usr/local/lib64:/usr/lib64${LD_RUN_PATH:+:${LD_RUN_PATH}}
-        export LD_RUN_PATH
-        sudo ln -s /usr/lib64/libldap* /usr/lib/
-        sudo ln -s /usr/lib64/liblber.so /usr/lib/
-        ```
-   
-    * libzip rel-1-4-0
-        ```bash
-        cd $SOURCE_ROOT
-        git clone https://github.com/nih-at/libzip
-        cd libzip/
-        git checkout rel-1-4-0
-        mkdir build && cd build
-        cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local
-        make
-        sudo make install
-        ```
-   
-    * tidy-html5 5.6.0
-        ```bash
-        cd $SOURCE_ROOT
-        git clone https://github.com/htacg/tidy-html5.git
-        cd tidy-html5/
-        git checkout 5.6.0
-        cd build/cmake/
-        cmake ../.. -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local
-        make
-        sudo make install
-        ```
-   
-    * onigurama v6.9.5
-        ```bash
-        cd $SOURCE_ROOT
-        git clone https://github.com/kkos/oniguruma
-        cd oniguruma/
-        git checkout v6.9.5
-        autoreconf -vfi
-        ./configure --prefix=/usr/local
-        make
-        sudo make install
-        ```
-   
-    * ICU release-55-1
-        ```bash
-        cd $SOURCE_ROOT
-        wget https://github.com/unicode-org/icu/archive/release-55-1.tar.gz
-        tar xzf release-55-1.tar.gz
-        cd icu-release-55-1/icu4c/source
-        ./configure --prefix=/usr/local
-        CFLAGS=-D__USE_XOPEN2K8 CXXFLAGS=-D__USE_XOPEN2K8 make
-        sudo make install
-        ```
-
-    * PHP 7.4.11
-
-        ```bash
-        cd $SOURCE_ROOT
-        wget --no-check-certificate https://www.php.net/distributions/php-7.4.11.tar.gz
-        tar xzf php-7.4.11.tar.gz
-        cd php-7.4.11
-      
-        curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.11/patch/nan.diff | patch -p1
-        curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.11/patch/infinity.diff | patch -p1
-        curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/7.4.11/patch/reflection.diff | patch -p1
-      
-        icupkg -tb ext/intl/tests/_files/resourcebundle/root.res
-        icupkg -tb ext/intl/tests/_files/resourcebundle/es.res
-        icupkg -tb ext/intl/tests/_files/resourcebundle/res_index.res
-        
-        ./configure --prefix=/usr/local --without-pcre-jit --without-pear --with-pdo-mysql=mysqlnd --with-mysqli=mysqlnd \
-        --with-pgsql --with-pdo-pgsql --with-pdo-sqlite --with-readline --with-gettext --with-apxs2=/usr/bin/apxs \
-        --enable-gd --with-jpeg --with-freetype --with-xpm --with-kerberos --with-openssl --with-ldap \
-        --with-xsl --with-xmlrpc --with-bz2 --with-gmp --with-zip --with-mhash --disable-inline-optimization \
-        --enable-intl --enable-fpm --enable-exif --enable-xmlreader --enable-sockets --enable-ctype \
-        --enable-sysvsem --enable-sysvshm --enable-sysvmsg --enable-shmop --enable-pcntl --enable-mbstring --enable-soap \
-        --enable-bcmath --enable-calendar --enable-ftp --enable-zend-test=shared --with-curl=/usr \
-        --with-zlib --with-zlib-dir=/usr/local --with-tidy=/usr/local --with-pspell=/usr --with-enchant=/usr
-     
-        make
-        sudo make install
-      
-        sudo install -m644 php.ini-production /usr/local/lib/php.ini
-        sudo sed -i "s@php/includes\"@&\ninclude_path = \".:/usr/local/lib/php\"@" /usr/local/lib/php.ini
-        sudo sed -i "s/;mysqli.allow_local_infile = On/mysqli.allow_local_infile = On/" /usr/local/lib/php.ini
-        sudo sed -i "s/;opcache.enable=1/opcache.enable=1/" /usr/local/lib/php.ini
-        sudo sed -i "s/;opcache.enable_cli=0/opcache.enable_cli=1/" /usr/local/lib/php.ini
-        ```
-
- * ####  Build and install cmocka (SLES and RHEL 7.x)
+ * ####  Build and install cmocka (SLES)
    ```bash
    cd "$SOURCE_ROOT"
    git clone https://gitlab.com/cmocka/cmocka.git
@@ -273,11 +149,10 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
    mkdir -p build
    cd build
    cmake -DCMAKE_INSTALL_PREFIX=/usr ..
-   make
    sudo make install
    ``` 
 
-* ####  Build and install MariaDB (SLES 12 SP5 and RHEL 7.x)
+* ####  Build and install MariaDB (SLES 12 SP5)
    ```bash
    sudo mv /etc/my.cnf /etc/my.cnf.old    # if /etc/my.cnf already exists
    
@@ -380,7 +255,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 6.0.29
+    git checkout 6.0.31
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
     ```
@@ -438,7 +313,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
       ```bash
       sudo service httpd start
-      sudo mysqld_safe --user=mysql &   # (RHEL 7.x)
+      sudo service mariadb start        # (RHEL 8.x, 9.x)
       ```
 
     * SLES
@@ -459,14 +334,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
 * Create database and grant privileges to `zabbix` user
 
-    * RHEL 7.x
-       ```bash
-        sudo mysql -e "create user zabbix@localhost"
-        sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
-        sudo mysql -e "grant all privileges on zabbix.* to zabbix@localhost"
-       ```
-
-    * SLES, Ubuntu (22.04, 23.10, 24.04)
+    * RHEL (8.x, 9.x), SLES, Ubuntu (22.04, 24.04)
        ```bash
         sudo mysql -e "create user 'zabbix'@'localhost'"
         sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
@@ -492,15 +360,15 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
 ## Step 6: Change php.ini file
 
- * RHEL 7.x
+ * RHEL (8.x, 9.x)
 
-     * `/usr/local/lib/php.ini`
-       
+    * `/etc/php.ini`
+
         ```bash
-        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /usr/local/lib/php.ini
-        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /usr/local/lib/php.ini
-        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /usr/local/lib/php.ini
-        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/php.ini
+        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php.ini
+        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php.ini
+        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php.ini
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php.ini
         ```
 
  *  SLES 12 SP5
@@ -544,17 +412,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.1/apache2/php.ini
         ```
 
-* Ubuntu 23.10
-
-    * `/etc/php/8.2/apache2/php.ini`
-
-        ```bash
-        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/8.2/apache2/php.ini
-        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/8.2/apache2/php.ini
-        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.2/apache2/php.ini
-        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.2/apache2/php.ini
-        ```
-
 * Ubuntu 24.04
 
     * `/etc/php/8.3/apache2/php.ini`
@@ -578,6 +435,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
        ```bash
        sudo service httpd restart
+       sudo service php-fpm restart
        zabbix_server
        ```     
 
