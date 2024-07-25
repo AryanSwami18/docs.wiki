@@ -1,15 +1,15 @@
 # Building Grafana
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
-* RHEL (8.8, 8.9, 9.2, 9.3) have `9.2.10`
-* SLES 15 SP5 has `9.5.18`
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4) have `9.2.10`
+* SLES (15 SP5, 15 SP6) have `9.5.18`
 
 
 The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 10.4.2 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.9, 9.2, 9.3)
-* SLES 15 SP5
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* SLES (15 SP5, 15 SP6)
+* Ubuntu (20.04, 22.04, 24.04)
 
 ## _**General Note:**_
 
@@ -39,25 +39,25 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.9)
+* RHEL (8.8, 8.9, 8.10)
 
   ```bash
   sudo yum install -y make gcc gcc-c++ tar wget git git-core patch xz curl python3
   ```
   
-* RHEL (9.2, 9.3)
+* RHEL (9.2, 9.3, 9.4)
 
   ```bash
   sudo yum install -y --allowerasing make gcc gcc-c++ tar wget git git-core patch xz curl python3
   ```
 
-* SLES 15 SP5
+* SLES (15 SP5, 15 SP6)
 
   ```bash
   sudo zypper install -y make gcc gcc-c++ wget tar git-core xz gzip curl patch python3 libnghttp2-devel
   ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -67,11 +67,7 @@ export SOURCE_ROOT=/<source_root>/
 
 * Install GO v1.21.4
 
-  ```bash
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
-  bash build_go.sh -y -v 1.21.4
-  go version
-  ```
+  Instructions for installing Go can be found [here](https://go.dev/dl/)
 
 * Install Nodejs
 
