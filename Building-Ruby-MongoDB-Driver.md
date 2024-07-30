@@ -2,14 +2,14 @@
 
 Below versions of Ruby Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
-*   Ubuntu (20.04, 22.04, 23.10) have `2.5.1-1`
-*   RHEL (8.6, 8.8, 8.9) have `2.5.1`
+*   Ubuntu (20.04, 22.04, 24.04) have `2.5.1-1`
+*   RHEL (8.8, 8.10) have `2.5.1`
 
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.20.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.20.1 on Linux on IBM Z for following distributions:
 
-*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-*   SLES (12 SP5, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.10)
+*   RHEL (8.8, 8.10, 9.2, 9.4)
+*   SLES (12 SP5, 15 SP5, 15 SP6)
+*   Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_ 	
 * _When following the steps below please use a standard permission user unless otherwise specified._  
@@ -22,19 +22,14 @@ _**General Notes:**_
 ```
 export SOURCE_ROOT=/<source_root>/
 ```   
+*   MongoDB Ruby driver requires Ruby version >= 2.6. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
-*   RHEL (7.8, 7.9)
-    ```
-    sudo yum install -y make gcc
-    ```
-    *   MongoDB Ruby driver requires Ruby version >= 2.5. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
-
-*   RHEL (8.6, 8.8, 8.9)
+*   RHEL (8.8, 8.10)
     ```
     sudo yum install -y make gcc redhat-rpm-config wget
     ```
 
-*   RHEL (9.0, 9.2, 9.3)
+*   RHEL (9.2, 9.4)
     ```
     sudo yum install -y make gcc ruby ruby-devel redhat-rpm-config
     ```
@@ -43,28 +38,26 @@ export SOURCE_ROOT=/<source_root>/
     ```
     sudo zypper install -y make gcc 
     ```
-	*   MongoDB Ruby driver requires Ruby version >= 2.5. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
 
-*   SLES (15 SP5)
+*   SLES (15 SP5, 15 SP6)
     ```
     sudo zypper install -y make gcc wget
     ```
 
-*   Ubuntu (20.04, 22.04, 23.10)
+*   Ubuntu (20.04, 22.04, 24.04)
     ```
     sudo apt-get update
     sudo apt-get install -y make gcc ruby ruby-dev
     ```
-
-#### 1.2) Install ruby from script (RHEL 8.x, SLES 15.x)
-    
-    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.0/build_ruby.sh
+  
+#### 1.2) Install ruby from script (RHEL 8.x, SLES 12.x, 15.x)  
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.4/build_ruby.sh
     bash build_ruby.sh -y  
 
 #### 1.3) Install the mongo gem
     
-    sudo gem install mongo -v 2.20.0                    # RHEL 8.x, 9.x, SLES 15.x and Ubuntu
-    sudo env PATH=$PATH gem install mongo -v 2.20.0     # RHEL 7.x and SLES 12.x        
+    sudo gem install mongo -v 2.20.1                    # RHEL 8.x, 9.x, SLES 15.x and Ubuntu
+    sudo env PATH=$PATH gem install mongo -v 2.20.1     # SLES 12.x        
     
 ## Step 2: Basic validation test
 
@@ -102,7 +95,7 @@ db = Mongo::Client.new([ server_addr ], :database => test_db)
 
 db[:collection].drop
 
-result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.20.0'})
+result = db[:collection].insert_one({ company: 'IBM' , project: 'MongoDB Driver', language: 'Ruby', version: '2.20.1'})
 
 3.times { |i| db[:collection].insert_one({ _id: i+1, line: i+1 }) }
 
@@ -118,7 +111,7 @@ ruby test.rb
 
 Executing the test program should produce a similar output to this (the Object IDs will vary):
 ```shell
-{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.20.0"}
+{"_id"=>BSON::ObjectId('5cc9a7de87e6fd31c75b5fd9'), "company"=>"IBM", "project"=>"MongoDB Driver", "language"=>"Ruby", "version"=>"2.20.1"}
 {"_id"=>1, "line"=>1}
 {"_id"=>2, "line"=>2}
 {"_id"=>3, "line"=>3}
