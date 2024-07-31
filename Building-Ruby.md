@@ -2,19 +2,19 @@
 
 Below versions of Ruby are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (8.8, 8.9, 8.10) have `2.5.9`
-*    RHEL (9.2, 9.3, 9.4) have `3.0.7`
+*    RHEL (8.8, 8.10) have `2.5.9`
+*    RHEL (9.2, 9.4) have `3.0.7`
 *    SLES 12 SP5  has `2.1-1.6`
 *    SLES 15 SP5 has `2.5-1.21`
+*    SLES 15 SP6 has `2.5.9-15`
 *    Ubuntu 20.04 has `2.7`
 *    Ubuntu 22.04 has `3.0`
-*    Ubuntu 23.10 has `3.1`
 *    Ubuntu 24.04 has `3.2`
 
 The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.4 on Linux on IBM Z following distributions:
-*    RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-*    SLES (12 SP5, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.10, 24.04)
+*    RHEL (8.8, 8.10, 9.2, 9.4)
+*    SLES (12 SP5, 15 SP5, 15 SP6)
+*    Ubuntu (20.04, 22.04, 24.04)
 
 
 _**General Notes:**_
@@ -44,13 +44,13 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4)
 
   ```bash
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar libyaml-devel
   ```
 
-* SLES (12 SP5)
+* SLES 12 SP5
 
   ```bash
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc7 make wget tar gzip gawk libyaml-devel
@@ -58,13 +58,13 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo ln -sf /usr/bin/gcc /usr/bin/cc
   ```
 
-* SLES (15 SP5)
+* SLES (15 SP5, 15 SP6)
 
   ```bash
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk libyaml-devel
   ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -72,7 +72,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-### 3. Download Ruby source code
+### 3. Download Ruby 3.3.4 source code
 ```bash
 cd $SOURCE_ROOT
 wget http://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.4.tar.gz
