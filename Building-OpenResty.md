@@ -1,10 +1,10 @@
 # Building OpenResty
 
-The instructions provided below specify the steps to build [OpenResty](https://openresty.org/en/)  1.25.3.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [OpenResty](https://openresty.org/en/)  1.25.3.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-* SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* RHEL (8.8, 8.10, 9.2, 9.4)
+* SLES (12 SP5, 15 SP5, 15 SP6)
+* Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 
@@ -21,7 +21,7 @@ If you want to build OpenResty using manual steps, go to Step 2.
 Use the following commands to build OpenResty using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OpenResty). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.25.3.1/build_openresty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.25.3.2/build_openresty.sh
 # Build OpenResty
 bash build_openresty.sh   [Provide -t option for executing build with tests]
 ```
@@ -34,16 +34,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
   
-* RHEL (7.8, 7.9)
-
-  ```bash
-  sudo yum install -y curl tar wget make devtoolset-7 rh-git227-git.s390x dos2unix perl patch pcre-devel zlib-devel perl-App-cpanminus
-  #switch to GCC 7
-  source /opt/rh/devtoolset-7/enable
-  #Enable git 2.27
-  source /opt/rh/rh-git227/enable
-  ```
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.10, 9.2, 9.4)
 
   ```bash
   sudo yum install -y openssl-devel curl tar wget make gcc dos2unix perl patch pcre-devel zlib-devel perl-App-cpanminus git
@@ -56,12 +47,12 @@ export SOURCE_ROOT=/<source_root>/
   sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
   curl -L https://cpanmin.us | perl - --sudo App::cpanminus
   ```
-* SLES 15 SP5
+* SLES (15 SP5, 15 SP6)
 
   ```bash
   sudo zypper install -y openssl-devel git curl tar wget make gcc dos2unix perl patch pcre-devel gzip zlib-devel perl-App-cpanminus
   ```
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -71,30 +62,17 @@ export SOURCE_ROOT=/<source_root>/
 ### Step 3: Clone OpenResty repository
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.25.3.1 https://github.com/openresty/openresty.git
+git clone -b v1.25.3.2 https://github.com/openresty/openresty.git
 ```
-### Step 4: Patch and Install openssl from source (Only for RHEL 7.x)
-```bash
-cd $SOURCE_ROOT
-wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1l.tar.gz
-tar xvf openssl-1.1.1l.tar.gz
-cd openssl-1.1.1l
-patch -p1 < ../openresty/patches/openssl-1.1.1f-sess_set_get_cb_yield.patch
-./config no-threads shared enable-ssl3 enable-ssl3-method -g --prefix=/usr/local -DPURIFY
-make -j$(nproc)
-sudo make PATH=$PATH install_sw
-sudo ln -sf /usr/local/lib64/libssl.so.1.1 /usr/lib64/libssl.so.1.1
-sudo ln -sf /usr/local/lib64/libcrypto.so.1.1 /usr/lib64/libcrypto.so.1.1
-```
-### Step 5: Download the source code
+### Step 4: Download the source code
 ```bash
 cd $SOURCE_ROOT/openresty
-wget --no-check-certificate https://openresty.org/download/openresty-1.25.3.1.tar.gz
-tar xvf openresty-1.25.3.1.tar.gz
+wget --no-check-certificate https://openresty.org/download/openresty-1.25.3.2.tar.gz
+tar xvf openresty-1.25.3.2.tar.gz
 ```
-### Step 6: Build and Install OpenResty
+### Step 5: Build and Install OpenResty
 ```bash
-cd $SOURCE_ROOT/openresty/openresty-1.25.3.1
+cd $SOURCE_ROOT/openresty/openresty-1.25.3.2
 export PATH=$PATH:/sbin  # Only on SLES
 ./configure --prefix=/usr/local/openresty \
             --with-cc-opt="-I/usr/local/include" \
@@ -109,13 +87,13 @@ export PATH=/usr/local/openresty/nginx/sbin:/usr/local/openresty/bin:$PATH
 ```
 _**Note:**_ _`--with-pcre-jit` is not included in options for `./configure` command, since `JIT` in `PCRE` is not supported on s390x yet._
 
-### Step 7: Testing (Optional)
-#### 7.1) Install cpan modules
+### Step 6: Testing (Optional)
+#### 6.1) Install cpan modules
 
 ```bash
 sudo cpanm --notest Test::Nginx IPC::Run3
 ```
-#### 7.2) Run test cases
+#### 6.2) Run test cases
 
 ```bash
 cd $SOURCE_ROOT/openresty
@@ -123,7 +101,7 @@ prove -I. -r t/
 ```
 All the test cases should pass.
 
-### Step 8: Verify installed OpenResty version
+### Step 7: Verify installed OpenResty version
 
 ```bash
 resty -V
