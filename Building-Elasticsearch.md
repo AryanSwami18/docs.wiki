@@ -191,8 +191,9 @@ curl -o elasticsearch.patch $PATCH_URL
 git apply elasticsearch.patch
 sed -i 's|6cd91991323dd7b2fb28ca93d7ac12af5a86a2f53279e2b35827b30313fd0b9f|'"${sha256}"'|g' $SOURCE_ROOT/elasticsearch/gradle/verification-metadata.xml
 
-latest_tag="$(git describe --tags `git rev-list --tags --max-count=1`)"
-latest_tag="${latest_tag:1}"-SNAPSHOT
+git fetch --tags
+latest_tag=$(git tag | sort -V | tail -n1)
+latest_tag="${latest_tag:1}-SNAPSHOT"
 sed -i 's|${project.version}|'"${latest_tag}"'|g' $SOURCE_ROOT/elasticsearch/x-pack/plugin/ml/build.gradle
 ```
 
