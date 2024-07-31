@@ -2,20 +2,19 @@
 
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
-- RHEL (8.8, 8.9, 8.10) have `7.2.24`
-- RHEL (9.2, 9.3, 9.4) have `8.0.30`
+- RHEL (8.8, 8.10) have `7.2.24`
+- RHEL (9.2, 9.4) have `8.0.30`
 - SLES 12 SP5 has `7.4.33`
 - SLES 15 SP5 has `8.0.30`
 - Ubuntu 20.04 has `2:7.4+75`
 - Ubuntu 22.04 has `2:8.1+92`
-- Ubuntu 23.10 has `2:8.2+93`
 - Ubuntu 24.04 has `2:8.3+93`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.8 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.9 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+- RHEL (8.8, 8.10, 9.2, 9.4)
 - SLES (12 SP5, 15 SP5)
-- Ubuntu (20.04, 22.04, 23.10, 24.04)
+- Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 
@@ -29,7 +28,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.8/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.9/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,19 +41,19 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.3.8"
+PACKAGE_VERSION="8.3.9"
 PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
 ### 2.1) Install the system dependencies
 
-- RHEL (8.8, 8.9, 8.10)
+- RHEL (8.8, 8.10)
 
   ```bash
   sudo yum install -y autoconf libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
   ```
 
-- RHEL (9.2, 9.3, 9.4)
+- RHEL (9.2, 9.4)
 
   ```bash
   sudo yum install -y autoconf libtool openssl-devel libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils gcc gcc-g++ bzip2 binutils wget
@@ -72,7 +71,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc gcc-c++ libzip5 postgresql14 nginx postgresql14-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
   ```
 
-- Ubuntu (20.04, 22.04, 23.10, 24.04)
+- Ubuntu (20.04, 22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -81,7 +80,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
 ### 2.2) Set up GCC 10
 
-- Build GCC 10.3.0 and update alternative for cc (On RHEL 7.x, SLES, Ub 20.04)
+- Build GCC 10.3.0 and update alternative for cc (On SLES, Ub 20.04)
 
   ```bash
   ver=10.3.0
@@ -281,7 +280,7 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.3.8 (cli) (built: Jun 19 2024 06:38:01) (NTS)
+PHP 8.3.9 (cli) (built: Jun 19 2024 06:38:01) (NTS)
 Copyright (c) The PHP Group
 Zend Engine v4.3.8, Copyright (c) Zend Technologies
 ```
