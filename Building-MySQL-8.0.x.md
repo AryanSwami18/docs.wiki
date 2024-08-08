@@ -1,10 +1,10 @@
 ## Building MySQL 8.0.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3) have `8.0.36`
-*   Ubuntu (20.04, 22.04) have `8.0.36`
+*   RHEL (8.8, 8.10, 9.2, 9.4) have `8.0.36`
+*   Ubuntu (20.04, 22.04, 24.04) have `8.0.39`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.36 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9)
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.39 on Linux on IBM Z for the following distributions:
+*   RHEL (8.8, 8.10, 9.2, 9.4)
 *   SLES (12 SP5, 15 SP5)
 
 _**General Notes:**_
@@ -15,7 +15,7 @@ _**General Notes:**_
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.36/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.39/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -23,14 +23,20 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ### Step 2: Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.36/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.39/patch
 ```
 #### 2.1) Install the required dependencies 
-*   RHEL (7.8, 7.9)
+*   RHEL (8.8, 8.10)
     ```shell
-    sudo yum install -y make curl wget bison bzip2 gcc gcc-c++ git hostname ncurses-devel pkgconfig tar wget procps zlib-devel doxygen devtoolset-12-gcc devtoolset-12-gcc-c++ devtoolset-12-binutils net-tools
-    sudo yum install -y xz python2 python-yaml     # For Duktape
-    source /opt/rh/devtoolset-12/enable
+    sudo yum install -y curl wget bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar procps zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils net-tools
+    sudo yum install -y xz python2 python2-pyyaml     # For Duktape
+    source /opt/rh/gcc-toolset-12/enable
+    ```
+*   RHEL (9.2, 9.4)
+    ```shell
+    sudo yum install -y --allowerasing curl
+    sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils
+    source /opt/rh/gcc-toolset-12/enable
     ```
 *   SLES 12 SP5
     ```shell
@@ -55,7 +61,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     ```
 
 #### 2.2) Install the additional dependencies
-* Build Python 2.7.18 (Only on SLES 15 SP5)
+* Build Python 2.7.18 (Only on RHEL 9.x and SLES 15 SP5)
   ```
     cd $SOURCE_ROOT
     wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
@@ -73,7 +79,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     python2 -m pip install --upgrade pip setuptools --force-reinstall
     python2 -m pip install PyYAML==3.13
   ```
-* Build OpenSSL (Only on RHEL 7.x and SLES 12 SP5)
+* Build OpenSSL (Only on SLES 12 SP5)
   ```
   cd $SOURCE_ROOT
   wget https://www.openssl.org/source/openssl-1.1.1w.tar.gz --no-check-certificate
@@ -93,8 +99,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   export LD_RUN_PATH
   export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
   export SSL_CERT_FILE=/usr/local/etc/openssl/cacert.pem
-  sudo /usr/sbin/ldconfig /usr/local/lib64   # Only on RHEL 7.x
-  sudo ldconfig /usr/local/lib64    # Only on SLES 12 SP5
+  sudo ldconfig /usr/local/lib64    
   ```
 * Build bison (only on SLES 12 SP5)
   ```
@@ -105,7 +110,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   ./configure
   sudo make install
   ```
-* Build CMake (Only on RHEL 7.x)
+* Build CMake (Only on SLES 12 sp5)
   ```
   cd $SOURCE_ROOT
   wget https://github.com/Kitware/CMake/releases/download/v3.20.3/cmake-3.20.3.tar.gz --no-check-certificate
@@ -119,7 +124,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 * Build Duktape 
   ```
   cd $SOURCE_ROOT
-  wget https://duktape.org/duktape-2.7.0.tar.xz     # Use wget with `--no-check-certificate` on RHEL 7.x and SLES 12 SP5
+  wget https://duktape.org/duktape-2.7.0.tar.xz     # Use wget with `--no-check-certificate` on SLES 12 SP5
   tar xfJ duktape-2.7.0.tar.xz
   cd duktape-2.7.0
   # Add s390x related code changes
@@ -135,13 +140,10 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 cd $SOURCE_ROOT
 git clone https://github.com/mysql/mysql-server.git
 cd mysql-server
-git checkout mysql-8.0.36
+git checkout mysql-8.0.39
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
 curl -sSL "${PATCH_URL}/router-test.patch" | git apply -
-
-# For RHEL 7 only
-curl -sSL "${PATCH_URL}/CMakeLists.patch" | git apply -
-
+curl -sSL "${PATCH_URL}/ut0rnd.patch" | git apply -
 # Copy Duktape files
 rm $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.7.0/src/*
 cp $SOURCE_ROOT/duktape-2.7.0/src-duktape/* $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.7.0/src/
@@ -156,7 +158,7 @@ cd build
     make -j $(nproc)
     sudo make install   
     ```
-*   RHEL (7.x), SLES (15 SP5)
+*   RHEL (8.x, 9.x), SLES (15 SP5)
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make -j $(nproc)
@@ -168,14 +170,14 @@ cd build
 * Use the below command to run the whole test suite:
 ```
 cd $SOURCE_ROOT/mysql-server/build
-export LD_PRELOAD=$SOURCE_ROOT/mysql-server/build/library_output_directory/libprotobuf-lite.so.3.19.4:$LD_PRELOAD   # To fix routertest test failures
+export LD_PRELOAD=$SOURCE_ROOT/mysql-server/build/library_output_directory/libprotobuf-lite.so.24.4.0:$LD_PRELOAD   # To fix routertest test failures
 make test
 ```
 * Use the below command to run an individual test case (for example `routertest_component_routing_splicer`):
 ```
 ctest -VV -R routertest_component_routing_splicer
 ```
-**Note:** 
+**Note:**    
   * _Below test cases might fail if IPv6 is not enabled:_
     * NdbGetInAddr-t
     * _routertest_harness_net_ts_internet_
