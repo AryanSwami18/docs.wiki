@@ -9,16 +9,16 @@ _**General Notes:**_
 Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, Java needs to be installed on mentioned distributions.
 
   _**Note:**_
-  * _At the time of creation of these build instructions, Apache Kafka 3.7.1 was verified with JDK 17 version (Temurin-17.0.9+9) and (Semeru-17.0.8.1+1)_
+  * _At the time of creation of these build instructions, Apache Kafka 3.8.0 was verified with JDK 17 version (Temurin-17.0.12+7) and (Semeru-17.0.11+9)_
 
 ## Step 1: Install Prerequisites  
 
-  * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4)
       ```shell
-        sudo yum install -y tar gzip
+      sudo yum install -y tar gzip wget
       ```
 
-    *   With OpenJDK 17
+    * With OpenJDK 17
       ```shell
       sudo yum install -y git java-17-openjdk-devel
       ```
@@ -29,12 +29,12 @@ Starting with version 3.2.0, Apache Kafka binaries include native support for s3
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
         * Download and Install IBM Semeru JDK (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * SLES (12 SP5, 15 SP5)
+  * SLES (12 SP5, 15 SP5, 15 SP6)
       ```shell
-        sudo zypper install -y tar gzip
+      sudo zypper install -y tar gzip wget
       ```
 
-    *   With OpenJDK 17 (Except SLES 12 SP5)
+    * With OpenJDK 17 (Except SLES 12 SP5)
       ```shell
       sudo zypper install -y java-17-openjdk java-17-openjdk-devel
       ```
@@ -47,14 +47,14 @@ Starting with version 3.2.0, Apache Kafka binaries include native support for s3
 
   * Ubuntu (20.04, 22.04, 24.04)
       ```shell
-        sudo apt-get update
-        sudo apt-get -y install tar gzip
+      sudo apt-get update
+      sudo apt-get -y install tar gzip wget
       ```
 
-    *   With OpenJDK 17
-           ```shell
-         sudo apt-get install -y openjdk-17-jdk
-           ```
+    * With OpenJDK 17
+      ```shell
+      sudo apt-get install -y openjdk-17-jdk
+      ```
 
     * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
         * Download and install Eclipse Adoptium Temurin JDK (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
