@@ -3,13 +3,13 @@
 Below version of InfluxDB is available in respective distributions at the time of creation of these build instructions:
 
 *   Ubuntu 20.04 has `1.6.4`
-*   Ubuntu (22.04, 23.10) have `1.6.7`
+*   Ubuntu (22.04, 24.04) have `1.6.7`
 *   SLES 15 SP5 has `1.10.0`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.6 on Linux on IBM Z for the following distributions:
-*   RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-*   SLES (12 SP5, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.10)
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.7 on Linux on IBM Z for the following distributions:
+*   RHEL (8.8, 8.10, 9.2, 9.4)
+*   SLES (12 SP5, 15 SP5, 15 SP6)
+*   Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -24,7 +24,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.6/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.7/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -36,22 +36,13 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (7.8, 7.9)
-    ```bash
-    sudo subscription-manager repos --enable rhel-7-server-for-system-z-devtools-rpms
-    sudo yum install -y git gcc gcc-c++ wget bzr tar curl patch pkgconfig make llvm-toolset-7 autoconf automake gzip libtool zlib-devel unzip 
-    source /opt/rh/llvm-toolset-7/enable
-    export LIBCLANG_PATH=/opt/rh/llvm-toolset-7/root/usr/lib64
-    clang --version
-    ```
-
-*   RHEL (8.6, 8.8, 8.9)
+*   RHEL (8.8, 8.10)
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
-*   RHEL (9.0, 9.2, 9.3)
+*   RHEL (9.2, 9.4)
     ```bash
     sudo yum install -y --allowerasing clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
@@ -70,12 +61,12 @@ export SOURCE_ROOT=/<source_root>/
     gcc --version
     ```
       
-*   SLES 15 SP5
+*   SLES (15 SP5, 15 SP6)
     ```bash
-    sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs18 make clang7   
+    sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs make clang7   
     ```
 
-*   Ubuntu (20.04, 22.04, 23.10)
+*   Ubuntu (20.04, 22.04, 24.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make nodejs
@@ -112,7 +103,7 @@ export SOURCE_ROOT=/<source_root>/
     clang -v
     ```
     
-*   Install Protobuf (SLES 12 SP5 and RHEL 7.x only)
+*   Install Protobuf (SLES 12 SP5)
     ```bash
     cd $SOURCE_ROOT
     sudo rm -rf $SOURCE_ROOT/protobuf
@@ -127,19 +118,26 @@ export SOURCE_ROOT=/<source_root>/
     protoc --version
     ```
 
-
-*   Install NodeJS (RHEL 7.x only)
+*   Install Protobuf (SLES 15 SP5)
     ```bash
-    NODE_VERSION=v17.5.0
-    NODE_DISTRO=linux-s390x
-    wget https://nodejs.org/download/release/${NODE_VERSION}/node-${NODE_VERSION}-linux-s390x.tar.xz
-    sudo mkdir -p /usr/local/lib/nodejs
-    sudo tar -xJf node-$NODE_VERSION-$NODE_DISTRO.tar.xz -C /usr/local/lib/nodejs
-    export PATH=/usr/local/lib/nodejs/node-$NODE_VERSION-$NODE_DISTRO/bin:$PATH
-    
+    sudo zypper install -y gcc gcc-c++ make automake autoconf libtool
+	curl -OL https://github.com/protocolbuffers/protobuf/releases/download/v3.20.3/protobuf-all-3.20.3.tar.gz
+	tar -xzvf protobuf-all-3.20.3.tar.gz
+	cd protobuf-3.20.3
+	./autogen.sh
+	./configure
+	make
+	sudo make install
+	sudo ldconfig
+	protoc --version
+	find /usr/local -name protoc
+	export PATH=/usr/local/bin:$PATH
+	echo 'export PATH=/usr/local/bin:$PATH' >> ~/.bashrc
+	source ~/.bashrc
+	protoc --version
     ```
 
-*   Install bzr (RHEL 8.x, 9.x and SLES 15.x only )
+*   Install bzr (RHEL 8.x, 9.x and SLES 15.x only)
     ```bash
     wget https://launchpad.net/bzr/2.7/2.7.0/+download/bzr-2.7.0.tar.gz
     tar zxf bzr-2.7.0.tar.gz
@@ -173,7 +171,6 @@ export SOURCE_ROOT=/<source_root>/
     export PATH=$PATH:$GOPATH/bin
     ```
 
-
 #### Step 3: Build and Install InfluxDB
 
 *   Install pkg-config
@@ -189,7 +186,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.7.6
+    git checkout v2.7.7
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -202,7 +199,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.7.6 (git: 09a9607fd9) build_date: 2024-02-07T07:18:45Z
+    InfluxDB v2.7.7 (git: 09a9607fd9) build_date: 2024-02-07T07:18:45Z
     ```
 
 *   Start the InfluxDB service
@@ -229,5 +226,5 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 * github.com/influxdata/influxdb/v2/cmd/influxd/recovery/user
 
 #### References:
-- https://github.com/influxdata/influxdb/blob/v2.7.6/CONTRIBUTING.md#how-to-build-influxdb-from-source
+- https://github.com/influxdata/influxdb/blob/v2.7.7/CONTRIBUTING.md#how-to-build-influxdb-from-source
 - https://docs.influxdata.com/influxdb/v2.7/get-started
