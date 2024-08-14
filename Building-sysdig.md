@@ -74,9 +74,11 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone --recurse-submodules https://github.com/libbpf/bpftool.git
     cd bpftool && cd src
-    make
+    CLANG=Nope make   #For Ubuntu 20.04
+    make              #For Ubuntu 22.04, 24.04
     sudo make install
     ```
+_Some features uses "skeletons" (feature-clang-bpf-co-re compilation option) which require kernel 5.15 or more recent, to compile bpftool, hence CLANG-flag is set to CLANG=Nope while compiling for Kernel versions < 5.15. Refer to [this](https://github.com/libbpf/bpftool/releases/tag/v7.2.0#:~:text=Some%20features%20requiring%20the%20use%20of%20%E2%80%9Cskeletons%E2%80%9D%20(feature%2Dclang%2Dbpf%2Dco%2Dre%20compilation%20option)%20require%20kernel%205.15%20or%20more%20recent%2C%20with%20CONFIG_PERF_EVENTS%20set%2C%20to%20compile%20bpftool)._    
     
 ## Step 3: Download source code
 ```sh
