@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 24.1.0 on Linux on IBM Z for the following distributions:
 * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
 _**Important Notes:**_
 * _You need to enable the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories on RHEL distros. This can be done by installing the `epel-release` package:_
@@ -71,12 +71,12 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev
     ```
     
-* Ubuntu (23.10, 24.04)
+* Ubuntu 24.04
     ```shell
     sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make openjdk-11-jdk libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev bzip2
     ```
 
-#### 1.3) Build and install GCC 10.5.0 (Only for Ubuntu 23.10 and Ubuntu 24.04)
+#### 1.3) Build and install GCC 10.5.0 (Only for Ubuntu 24.04)
 ```bash
 cd $SOURCE_ROOT
 ver=10.5.0
