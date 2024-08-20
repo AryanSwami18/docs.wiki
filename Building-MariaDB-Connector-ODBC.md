@@ -1,15 +1,15 @@
 # Building MariaDB Connector/ODBC
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
-* RHEL (8.6, 8.8, 8.9)  have `3.1.12-1.el8`
-* RHEL (9.0, 9.2, 9.3)  have `3.1.12-3.el9`
+* RHEL 8.8 have `3.1.12-1.el8`
+* RHEL 9.2 have `3.1.12-3.el9`
 * SLES 15 SP5 has `3.0.2-3.23`
-* Ubuntu (22.04, 23.10) have `3.1.15-3`
+* Ubuntu 22.04 have `3.1.15-3`
 
 The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.1.20 on Linux on IBM Z for following distributions:
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0. 9.2, 9.3)
+* RHEL (8.8, 9.2)
 * SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -34,28 +34,22 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ### Step 2: Install dependencies
 
-MariaDB ODBC connector requires minimum MariaDB version 10.2.7. Instructions to build MariaDB server are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-MariaDB-10.x) (Only for RHEL 7.x)
+MariaDB ODBC connector requires minimum MariaDB version 10.2.7. Instructions to build MariaDB server are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-MariaDB-10.x)
 
-_**Note:** At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.10.2` on RHEL 7.x._
+_**Note:** At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.10.2`_
   ```
    export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (9.0, 9.2, 9.3)
+* RHEL 9.2
    ```
    sudo subscription-manager repos --enable=codeready-builder-for-rhel-9-s390x-rpms
    sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en
    ```
 
-* RHEL (8.6, 8.8, 8.9)
+* RHEL 8.8
    ```
    sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en
-   ```
-
-* RHEL (7.8, 7.9)
-   ```
-   sudo subscription-manager repos --enable=rhel-7-server-for-system-z-rhscl-rpms
-   sudo yum install -y unixODBC unixODBC-devel git gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make wget
    ```
 
 *  SLES 15 SP5
@@ -68,7 +62,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel
    ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04)
    ```
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev odbcinst git cmake gcc libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
@@ -128,19 +122,10 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
 #### 5.1) Start MariaDB server and configure for testing 
 * Start MariaDB server 
 
-   * RHEL (8.x, 9.x), SLES, Ubuntu (20.04, 22.04, 23.04)
+   * RHEL (8.x, 9.x), SLES, Ubuntu (20.04, 22.04)
       ```shell
       sudo mysql_install_db --user=mysql
       sudo mysqld_safe --user=mysql &
-      ```
-   * RHEL 7.x
-      ```shell
-      sudo mkdir /var/log/mariadb
-      sudo chown mysql:root /var/log/mariadb
-      sudo mkdir /var/run/mariadb
-      sudo chown mysql:root /var/run/mariadb
-      export PATH=/usr/local/mysql/bin/:$PATH
-      sudo env PATH=$PATH mysqld_safe --user=mysql &
       ```
 
 * Create the following softlink
@@ -164,7 +149,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
        sudo mysql -u root -e "USE mysql; UPDATE user SET plugin='mysql_native_password' WHERE User='root'; FLUSH PRIVILEGES;"
        sudo env PATH=$PATH mysql -u root -e "CREATE DATABASE IF NOT EXISTS test;"
        ```
-   * Ubuntu (22.04, 23.04)
+   * Ubuntu 22.04
       ```shell
       sudo env PATH=$PATH mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD('');"
       sudo env PATH=$PATH mysql -u root -e 'CREATE DATABASE IF NOT EXISTS test;'
@@ -173,7 +158,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
 #### 5.2) Run Connector/ODBC test cases 
 
 * Set password for root@localhost
-   * For Ubuntu, RHEL7.x, and SLES 15.x
+   * For Ubuntu and SLES 15.x
       ```shell
       sudo env PATH=$PATH mysql -u root -e "SET PASSWORD FOR 'root'@'localhost' = PASSWORD('');"
       ```
@@ -189,7 +174,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
     export TEST_DSN=maodbc_test
     export TEST_UID=root
     ```
-   * For Ubuntu, RHEL7.x and SLES 15.x
+   * For Ubuntu and SLES 15.x
       ```shell
       export TEST_PASSWORD=
       ```
@@ -198,7 +183,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
       export TEST_PASSWORD=rootpass
       ```
     
-* Edit `odbc.ini` file and append the following text (Don't edit for Ubuntu and RHEL 7.x)
+* Edit `odbc.ini` file and append the following text (Don't edit for Ubuntu)
 
   _**Note**: Edit `/etc/odbc.ini` on RHEL and `/etc/unixODBC/odbc.ini` on SLES 12._
    ```
@@ -212,7 +197,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    PASSWORD    = rootpass
     ```
 
-* Edit `odbcinst.ini` file and append the following text (Don't edit for Ubuntu and RHEL 7.x)
+* Edit `odbcinst.ini` file and append the following text (Don't edit for Ubuntu)
 
    _**Note**:Edit `/etc/odbcinst.ini` on RHEL, `/etc/unixODBC/odbcinst.ini` on SLES 12._
 
@@ -234,7 +219,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
     ```shell
    cd $SOURCE_ROOT/mariadb-connector-odbc/test
    ```
-   * Set the environment variables (Only for Ubuntu, RHEL 7.x, and SLES 15.x)
+   * Set the environment variables (Only for Ubuntu and SLES 15.x)
       ```shell
       export ODBCINI="$PWD/odbc.ini"
       export ODBCSYSINI=$PWD
