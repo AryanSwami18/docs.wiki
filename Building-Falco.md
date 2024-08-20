@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.38.1 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-*    SLES (12 SP5, 15 SP5)
+*    RHEL (8.8, 8.10, 9.2, 9.4)
+*    SLES (12 SP5, 15 SP5, 15 SP6)
 *    Ubuntu (20.04, 22.04, 24.04)
 
 Falco supports all three kernel drivers starting with 0.34.x releases on s390x: Kernel module, eBPF probe and Modern eBPF probe. Please check [driver - kernel version support matrix](https://github.com/falcosecurity/libs#drivers-officially-supported-architectures) for detailed information. 
@@ -31,12 +31,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
   export SOURCE_ROOT=/<source_root>/
   ```
 
-  * RHEL (8.8, 8.9, 8.10)
+  * RHEL (8.8, 8.10)
     ```bash
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) perl-IPC-Cmd perl-bignum perl-core clang llvm bpftool
     ```
     
-  * RHEL (9.2, 9.3, 9.4)
+  * RHEL (9.2, 9.4)
     ```bash
     sudo yum install --allowerasing -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl-IPC-Cmd perl-bignum perl-core perl-FindBin libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) go clang llvm bpftool
     ```
@@ -65,6 +65,18 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo zypper install -y gcc gcc-c++ gcc12-c++ git-core cmake patch which automake autoconf libtool libelf-devel gawk tar curl vim wget pkg-config glibc-devel-static go1.21 "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" kmod clang14 llvm14 bpftool
     
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 50
+    export CC=$(which gcc)
+    export CXX=$(which g++)
+    ```
+    
+  * SLES 15 SP6
+    ```bash
+    SLES_KERNEL_VERSION=$(uname -r | sed 's/-default//')
+    SLES_KERNEL_PKG_VERSION=$(sudo zypper se -s 'kernel-default-devel' | grep ${SLES_KERNEL_VERSION} | head -n 1 | cut -d "|" -f 4 - | tr -d '[:space:]')
+    
+    sudo zypper install -y gcc gcc-c++ gcc9 gcc9-c++ git-core cmake patch which automake autoconf libtool libelf-devel gawk tar curl vim wget pkg-config glibc-devel-static go1.21 "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" kmod clang17 llvm17 bpftool
+    
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 50
     export CC=$(which gcc)
     export CXX=$(which g++)
     ```
@@ -112,7 +124,6 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     ```sh
     cd $SOURCE_ROOT
     wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Go/1.18.4/build_go.sh
-    sed -i 's:"ubuntu-23.04":"ubuntu-23.04" | "ubuntu-24.04":g' build_go.sh #(Only for Ubuntu 24.04)
     bash build_go.sh -y -v 1.18.8
     export GOPATH=$SOURCE_ROOT 
     export PATH=$GOPATH/bin:$PATH
@@ -176,13 +187,8 @@ cd $SOURCE_ROOT/falco/build
   CMAKE_TEST_FLAG="-DBUILD_FALCO_UNIT_TESTS=On"   # Only when unit tests are expected to be run after building Falco
   CMAKE_TEST_FLAG=""  # Only when unit tests are not needed
   CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On ${CMAKE_TEST_FLAG}"  # Only for RHEL 8.x, SLES 12 SP5 and Ubuntu 20.04
-  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On -DBUILD_BPF=On -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"   # Only for RHEL 9.x, SLES 15 SP5 and Ubuntu (22.04, 24.04)
+  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On -DBUILD_BPF=On -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"   # Only for RHEL 9.x, SLES 15.x and Ubuntu (22.04, 24.04)
   cmake $CMAKE_FLAGS ../
-  ```
-* Fix the library link order for libabsl (Only on RHEL 9.3)
-  ```
-  cd $SOURCE_ROOT/falco/build/falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules
-  sed -i '135{h;d};136G' grpc.cmake
   ```
 
 * Build and Install
@@ -196,7 +202,7 @@ cd $SOURCE_ROOT/falco/build
   make package            # build deb/rpm packages (optional and only on Ubuntu and RHEL)
   sudo make install
   ```
-#### 3.5) Load kernel module
+#### 3.4) Load kernel module
 
 * Unload any existing module using
   ```sh
@@ -209,7 +215,7 @@ cd $SOURCE_ROOT/falco/build
   sudo insmod driver/falco.ko
   ```
 
-#### 3.6) Copy eBPF driver object file to the default location (Only on RHEL 9.x, SLES 15 SP5 and Ubuntu (22.04, 24.04))
+#### 3.5) Copy eBPF driver object file to the default location (Only on RHEL 9.x, SLES 15.x and Ubuntu (22.04, 24.04))
   ```sh
   sudo mkdir /root/.falco
   sudo cp -f $SOURCE_ROOT/falco/build/driver/bpf/probe.o /root/.falco/falco-bpf.o
@@ -247,7 +253,7 @@ cd $SOURCE_ROOT/falco/build
   Wed Jun 26 06:20:43 2024: Opening 'syscall' source with modern BPF probe.
   ```
 
-* Run Falco with eBPF probe driver (Only on RHEL 9.x, SLES 15 SP5 and Ubuntu (22.04, 24.04))
+* Run Falco with eBPF probe driver (Only on RHEL 9.x, SLES 15.x and Ubuntu (22.04, 24.04))
 
     ```sh
     sudo FALCO_BPF_PROBE="" falco
