@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.13.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.14.3 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-- SLES (12 SP5, 15 SP5)
+- RHEL (8.8, 8.10, 9.2, 9.4)
+- SLES (12 SP5, 15 SP5, 15 SP6)
 - Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
@@ -12,14 +12,14 @@ _**General Notes:**_
 
 - _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build using script
+## 1. Build using script
 
 If you want to build Beats using manual steps, go to STEP 2.
 
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.13.4/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.14.3/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -27,19 +27,20 @@ bash build_beats.sh   [Provide -t option for executing build with tests]
 
 If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-## Step 2: Install the Dependencies
+## 2. Install the Dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.14.3/patch"
 ```
 
-- RHEL (8.8, 8.9, 8.10)
+- RHEL (8.8, 8.10)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
   ```
 
-- RHEL (9.2, 9.3, 9.4)
+- RHEL (9.2, 9.4)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
@@ -56,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -f -s /usr/bin/g++ /usr/bin/c++
   ```
 
-- SLES 15 SP5
+- SLES (15 SP5, 15 SP6)
 
   ```bash
   sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk xz-devel timezone
@@ -68,7 +69,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y git curl make wget tar gcc g++ libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev libffi-dev libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev tk-dev uuid-dev xz-utils zlib1g-dev
   ```
-### 2.1) Install and configure openssl (SL12.5)
+### 2.1. Install and configure openssl (SLES 12-SP5) 
 
   ```bash
     OPENSSL_VERSION="1.1.1s"
@@ -86,7 +87,7 @@ export SOURCE_ROOT=/<source_root>/
     export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH
   ```
 
-### 2.2) Install and configure Python
+### 2.2. Install and configure Python
 
 - Install `Python 3.11.4`
 
@@ -139,7 +140,7 @@ export SOURCE_ROOT=/<source_root>/
   ```
 
 
-### 2.3) Install `Go`
+### 2.3. Install `Go`
 
 ```bash
 cd $SOURCE_ROOT
@@ -151,7 +152,7 @@ sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
 ```
 
-### 2.4) Set default permissions
+### 2.4. Set default permissions
 
 ```bash
 export GOPATH=$(go env GOPATH)
@@ -177,25 +178,25 @@ touch test && ls -la test && rm test
 If you get an error like `setfacl: Operation not supported`. ACL might be disabled on your filesystem. To enable ACL refer the below links:
 
 <https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-access_control_lists> (RHEL)  
-<https://help.ubuntu.com/community/FilePermissionsACLs> (Ubuntu)  
 <https://documentation.suse.com/sles/12-SP5/html/SLES-all/cha-security-acls.html> (SLES)
+<https://help.ubuntu.com/community/FilePermissionsACLs> (Ubuntu) 
 
 Please note that ACL cannot be enabled or modified from NFS client.
 
-## Step 3: Build and Test Beats
+## 3. Build and Test Beats
 
-### 3.1) Download `Beats` Source and Apply the Patches
+### 3.1. Download `Beats` Source and Apply the Patches
 
 ```bash
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
 export PYTHON_EXE=python3
 export PYTHON_ENV=/tmp/venv3
-export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for SLES 12.5
+export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for SLES 12-SP5
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v8.13.4 https://github.com/elastic/beats.git
+git clone -b v8.14.3 https://github.com/elastic/beats.git
 cd beats
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.13.4/patch/metricbeat.patch | git apply
+curl -sSL ${PATCH_URL}/metricbeat.patch | git apply
 cd $GOPATH/src/github.com/elastic
 git clone -b v0.6.0 https://github.com/elastic/ebpfevents.git
 cd ebpfevents
@@ -205,13 +206,13 @@ export PATH=$PATH:$(go env GOPATH)/bin
 go generate ./...
 ```
 
-### 3.2) Compile, test and generate configuration files for `Beats`
+### 3.2. Compile, test and generate configuration files for `Beats`
 
 Currently Beats available for linux are: filebeat, packetbeat, metricbeat, heartbeat and auditbeat.
 
 _**Notes:**_ Not all distros listed above are supported by each Beat, see https://www.elastic.co/support/matrix.
 
-#### 3.2.1) To compile, test and generate configuration files for a particular Beat use the commands as shown below
+#### 3.2.1. To compile, test and generate configuration files for a particular Beat use the commands as shown below
 
 - For `filebeat`, `packetbeat` and `heartbeat`
 
@@ -248,6 +249,7 @@ make test
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/metricbeat
+go install github.com/magefile/mage@latest
 mage build
 mage update
 mage fmt
@@ -282,7 +284,7 @@ _**Notes:**_
 - We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
 
 
-## Step 4: To start individual Beats
+## 4. To start individual Beats
 
 To run a Beat use the command as shown below.
 
@@ -313,7 +315,7 @@ or disable strict permission and ownership check from commandline
  sudo ./<beat_name> -strict.perms=false -e -c <beat_name>.yml -d "publish"
 ```
 
-## Reference
+## References:
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/libbeat/8.13/beats-reference.html>
+- <https://www.elastic.co/guide/en/beats/libbeat/8.14/beats-reference.html>
