@@ -1,9 +1,9 @@
 # Building NGINX Ingress Controller
 
-The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 1.10.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 1.11.1 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.8, 8.10, 9.2, 9.4)
-*    SLES (12 SP5, 15 SP5)
+*    SLES (12 SP5, 15 SP5, 15 SP6)
 *    Ubuntu (20.04, 22.04, 24.04)
 
 #### Prerequisites:
@@ -18,7 +18,7 @@ The instructions provided below specify the steps to build [NGINX Ingress Contro
 * You may need to manage Docker as a non-root user to build the NGINX Ingress Controller. See [here](https://docs.docker.com/install/linux/linux-postinstall/) for instructions if needed.
 
 
-_**Note:** When these build instructions were created, the NGINX Ingress Controller was verified with the following Docker versions: RHEL : v27.0.2, SLES 12 SP5 : v25.0.5, SLES 15 SP5 and Ubuntu : v24.0.7_  
+_**Note:** When these build instructions were created, the NGINX Ingress Controller was verified with the following Docker versions: SLES 12 SP5 : v25.0.5 and  RHEL, SLES 15 and Ubuntu : v27.1.1_  
 
 ### Step 1: Build using script
 
@@ -27,7 +27,7 @@ If you want to build NGINX Ingress Controller using manual steps, go to STEP 2.
 Use the following commands to build NGINX Ingress Controller using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX-ingress-controller). Please make sure you have `wget` and `docker` installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/1.10.0/build_nginx-ingress-controller.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/1.11.1/build_nginx-ingress-controller.sh
 
 # Build nginx-ingress-controller
 bash build_nginx-ingress-controller.sh   [Provide -t option for executing build with tests]
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/1.10.0/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/1.11.1/patch
   ```
 *	RHEL (8.8, 8.10, 9.2, 9.4)
 	 ```bash
@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 	 sudo zypper install -y curl git make which wget libcurl-devel nghttp2-devel 
 	 ```
 
-*	SLES 15 SP5
+*	SLES (15 SP5, 15 SP6)
 	 ```bash
 	 sudo zypper install -y curl git make which wget
 	 ```
@@ -90,7 +90,7 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 	cd $GOPATH/src/k8s.io/
 	git clone https://github.com/kubernetes/ingress-nginx.git
 	cd ingress-nginx/
-	git checkout controller-v1.10.0
+	git checkout controller-v1.11.1
 	```
 
 *	Apply the patch. This patch is used to build the `nginx-ingress-controller-s390x` docker image.
@@ -105,14 +105,19 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 	```bash
 	cd $GOPATH/src/k8s.io/ingress-nginx/images/test-runner/
 	make build
-	docker tag local/e2e-test-runner:"v$(date +%Y%m%d)-dc999d81d" gcr.io/ingress-nginx/e2e-test-runner:v1.10.0
+	docker tag local/e2e-test-runner:"v$(date +%Y%m%d)-7b37df8" gcr.io/ingress-nginx/e2e-test-runner:v1.11.1
 	```
 
 *	Build NGINX Ingress Controller image
 
 	```bash
 	cd $GOPATH/src/k8s.io/ingress-nginx
+	
+	# On Ubuntu and RHEL
 	sudo make build image
+	
+	# On SLES
+	sudo make build image PKG=k8s.io/ingress-nginx ARCH=s390x COMMIT_SHA=$(git rev-parse --short HEAD) REPO_INFO=$(git config --get remote.origin.url) TAG=v1.11.1
 	```
 
 	After executing the above steps, these docker images should have been created:
