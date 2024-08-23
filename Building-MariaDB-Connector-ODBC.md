@@ -59,7 +59,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
 
 *  SLES 12 SP5
    ```
-   sudo zypper install -y mariadb unixODBC unixODBC-devel git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel
+   sudo zypper install -y mariadb unixODBC-devel-2.3.6-7.9.1 git cmake gcc libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel
    ```
 
 * Ubuntu (20.04, 22.04)
