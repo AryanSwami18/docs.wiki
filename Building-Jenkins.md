@@ -1,17 +1,17 @@
 # Building Jenkins
-The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.452.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.462.1 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
 * SLES (12 SP5, 15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04, 24,04)
+* Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.452.3)._
+* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.462.1)._
 
-_**Note:** Jenkins(v2.452.3) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.462.1) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/).
 
@@ -82,6 +82,10 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   * Ubuntu (20.04, 22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jre
+    ```
+  * SLES 15 SP6
+    ```bash
+    sudo zypper install -y java-21-openjdk 
     ```
 _**Note:** Versions (v11.0.21, v17.0.9 and v21.0.1.0) of IBM Semeru Runtime and (v11.0.21, v17.0.9, 21.0.2) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
 
