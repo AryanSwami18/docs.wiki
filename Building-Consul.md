@@ -4,13 +4,13 @@ The following version of Consul are available in the respective distribution at 
 
 * Ubuntu 20.04 has `1.5.2`
 * Ubuntu 22.04 has `1.8.7`
-* Ubuntu 23.10 has `1.10.12`
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.19.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-* SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.19.1 on Linux on IBM Z for following distributions:
+
+* RHEL (8.8, 8.10, 9.2, 9.4)
+* SLES (12 SP5, 15 SP5, 15 SP6)
+* Ubuntu (20.04, 22.04, 24.04)
 
 ***General Notes:***
 
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.19.0/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.19.1/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -40,21 +40,21 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4)
 
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng tar python3 python3-pip
   ```
   _**Note:**_
-   _Add the '--allowerasing' option **if** any dependency conflicts are faced for RHEL 9.2 and RHEL 9.3._
+   _Add the '--allowerasing' option **if** any dependency conflicts are faced for RHEL 9.2._
 
-* SLES (12 SP5, 15 SP5)
+* SLES (12 SP5, 15 SP5, 15 SP6)
 
   ```bash
   sudo zypper install -y which curl gzip gcc git-core make wget awk unzip tar python3 python3-pip
   ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -74,8 +74,8 @@ export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget https://go.dev/dl/go1.22.4.linux-s390x.tar.gz
-tar -xzf go1.22.4.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.22.5.linux-s390x.tar.gz
+tar -xzf go1.22.5.linux-s390x.tar.gz
     
 sudo rm -rf /usr/local/go /usr/bin/go
 sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
@@ -89,9 +89,8 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone https://github.com/hashicorp/consul.git
+git clone -b v1.19.1 https://github.com/hashicorp/consul.git
 cd consul
-git checkout v1.19.0
 make tools
 make dev
 
@@ -107,9 +106,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.19.0
-Revision bf0166d+CHANGES
-Build Date 2024-06-12T13:59:10Z
+Consul v1.19.1
+Revision 9f62fb4+CHANGES
+Build Date 2024-07-11T14:47:27Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -179,8 +178,8 @@ _**Note:**_
   ```
   [
     {
-        "ID": "ab3963d0-0bd9-b411-13fc-c39c5d0498f6",
-        "Node": "7a446780ceaf",
+        "ID": "436fd117-51d5-5cad-bf2f-6b229881779d",
+        "Node": "61ff70e35265",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
@@ -191,7 +190,7 @@ _**Note:**_
         },
         "NodeMeta": {
             "consul-network-segment": "",
-            "consul-version": "1.19.0"
+            "consul-version": "1.19.1"
         },
         "ServiceKind": "",
         "ServiceID": "web",
@@ -215,10 +214,10 @@ _**Note:**_
         },
         "ServiceConnect": {},
         "ServiceLocality": null,
-        "CreateIndex": 17,
-        "ModifyIndex": 17
+        "CreateIndex": 15,
+        "ModifyIndex": 15
     }
-  ]
+]
   ```
 
 **Note:** To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html).
