@@ -3,7 +3,6 @@
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu 20.04 has `5.15.11`
 *   Ubuntu 22.04 has `5.16.1`
-*   Ubuntu 23.10 has `5.17.2`
 *   Ubuntu 24.04 has `5.17.6`
 
 ### **_General Notes:_**
@@ -15,22 +14,22 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v6.1.2) was verified at the time of creation of these instructions_
+_**Note:** Apache ActiveMQ(v6.1.3) was verified at the time of creation of these instructions_
 
 #### 1. Install Dependencies
 
-* RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
+* RHEL (8.8, 8.10, 9.2, 9.4)
   ```shell
   sudo yum install -y wget tar net-tools curl procps
   ```
 
-* SLES (12 SP5, 15 SP5)
+* SLES (12 SP5, 15 SP5, 15 SP6)
   ```shell
   sudo zypper install -y net-tools wget tar gzip curl   # For SLES 12 SP5
-  sudo zypper install -y net-tools-deprecated wget tar gzip curl # For SLES 15 SP5
+  sudo zypper install -y net-tools-deprecated wget tar gzip curl # For SLES 15 SP5 and 15 SP6
   ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
   ```shell
   sudo apt-get update
   sudo apt-get -y install curl wget tar net-tools
@@ -44,7 +43,7 @@ _**Note:** Apache ActiveMQ(v6.1.2) was verified at the time of creation of these
   * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 17
-  * RHEL (8.8, 8.9, 9.2, 9.3)
+  * RHEL (8.8, 8.10, 9.2, 9.4)
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
@@ -52,24 +51,28 @@ _**Note:** Apache ActiveMQ(v6.1.2) was verified at the time of creation of these
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 23.10, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 21
-  * RHEL (8.8, 8.9, 9.2, 9.3)
+  * RHEL (8.8, 8.10, 9.2, 9.4)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 23.10, 24.04)
+  * SLES 15 SP6
+    ```bash
+    sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
+    ```
+  * Ubuntu (20.04, 22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
 
 
 
- _**Note:** Versions (v17.0.6 and v21.0.1) of IBM Semeru Runtime and (v17.0.6 and v21.0.2) of Adoptium Temurin Runtime were used at the time of creation of these instructions._
+ _**Note:** Versions (v17.0.12 and v21.0.4) of IBM Semeru Runtime and (v17.0.12 and v21.0.4) of Adoptium Temurin Runtime were used at the time of creation of these instructions._
 
 #### 3. Set JAVA_HOME
 
@@ -116,7 +119,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO | Apache ActiveMQ 6.1.2 (localhost, ID:8c8f37d2e149-38405-1714118063766-0:1) started
+    INFO | Apache ActiveMQ 6.1.3 (localhost, ID:643e56380458-37425-1724138637219-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
