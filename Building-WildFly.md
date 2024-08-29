@@ -7,7 +7,7 @@ _**General Notes:**_
 
 [WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly (v33.0.0.Final) was verified at the time of creation of these instructions
+_**Note:**_ WildFly (v33.0.1.Final) was verified at the time of creation of these instructions
 ### Step 1: Install Java
 
 ```bash
