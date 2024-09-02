@@ -47,7 +47,7 @@ _**Note:** Apache ActiveMQ(v6.1.3) was verified at the time of creation of these
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES 15 SP5
+  * SLES (15 SP5, 15 SP6)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
