@@ -1,9 +1,9 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.17.0 on Linux on IBM Z for the following distributions:
-*	RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
-*	SLES (12 SP5, 15 SP5)
-*	Ubuntu (20.04, 22.04, 23.10, 24.04)
+The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.17.1 on Linux on IBM Z for the following distributions:
+*	RHEL (8.8, 8.10, 9.2, 9.4)
+*	SLES (12 SP5, 15 SP5, 15 SP6)
+*	Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -19,7 +19,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.17.0/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.17.1/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh
@@ -33,30 +33,32 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
-
-  ```shell
-  sudo apt update && sudo apt install -y zlib1g-dev wget
-  ```
-* RHEL (7.x, 8.x)
+* RHEL (8.8, 8.10)
 
   ```shell
   sudo yum install wget 
   ```
-* RHEL (9.2, 9.3)
+* RHEL (9.2, 9.4)
 
   ```shell
   sudo yum install -y rpmdevtools zlib-devel zlib wget
   ```
-* SLES (12 SP5, 15 SP5)
+  
+* SLES (12 SP5, 15 SP5, 15 SP6)
 
   ```shell
   sudo zypper install -y gzip awk zlib-devel wget
   ```
+  
+* Ubuntu (20.04, 22.04, 24.04)
 
+  ```shell
+  sudo apt update && sudo apt install -y zlib1g-dev wget
+  ```
+  
 * Build Ruby
   ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.1/build_ruby.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.4/build_ruby.sh
   bash build_ruby.sh -y
   ```
 
@@ -74,17 +76,17 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL
 
   ```shell
-  gem install fluentd -v 1.17.0
+  gem install fluentd -v 1.17.1
   ```
 
-* Ubuntu & SLES
+* SLES and Ubuntu
 
   ```shell
-  sudo gem install fluentd -v 1.17.0
+  sudo gem install fluentd -v 1.17.1
   ```
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
-_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.17.0`._
+_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.17.1`._
 
 ## Step 2: Testing (Optional)
 #### 2.1) Quick test of the fluentd installation
@@ -98,7 +100,7 @@ This test is to setup/install a config directory, then start a fluent process wh
   ```
   This should display similar to the following:
   ```shell
-  2024-05-16 19:43:29.471247623 +0000 debug.test: {"json":"message"}
+  2024-08-30 08:01:06.889880635 +0000 debug.test: {"json":"message"}
   ```
   If the fluent process is not running the response will be similar to the following:
   ```shell
