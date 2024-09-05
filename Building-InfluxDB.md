@@ -2,11 +2,12 @@
 
 Below version of InfluxDB is available in respective distributions at the time of creation of these build instructions:
 
+*   SLES 15 SP5 has `1.10.0`
+*   SLES 15 SP6 has `1.11.1`
 *   Ubuntu 20.04 has `1.6.4`
 *   Ubuntu (22.04, 24.04) have `1.6.7`
-*   SLES 15 SP5 has `1.10.0`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.7 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.10 on Linux on IBM Z for the following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4)
 *   SLES (12 SP5, 15 SP5, 15 SP6)
 *   Ubuntu (20.04, 22.04, 24.04)
@@ -17,21 +18,21 @@ _**General Notes:**_
 
 ### Build and Install InfluxDB
 
-#### Step 1: Build using script
+#### 1: Build using script
 
 If you want to build InfluxDB using manual steps, go to Step 2.
 
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.7/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/2.7.10/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
 
 In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-#### Step 2: Install dependencies
+#### 2: Install dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -50,7 +51,7 @@ export SOURCE_ROOT=/<source_root>/
 
 *   SLES 12 SP5
     ```bash
-    sudo zypper install -y git gcc7 gcc7-c++ wget which bzr tar gzip curl patch pkg-config nodejs14 make bzip2 cmake libarchive13 libopenssl-devel unzip zip libnghttp2-devel autoconf automake libtool zlib-devel
+    sudo zypper install -y git gcc7 gcc7-c++ wget which bzr tar gzip curl patch pkg-config nodejs14 make bzip2 cmake libarchive13 libopenssl-devel unzip zip libnghttp2-devel autoconf automake libtool zlib-devel unzip
     
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
@@ -61,9 +62,14 @@ export SOURCE_ROOT=/<source_root>/
     gcc --version
     ```
       
-*   SLES (15 SP5, 15 SP6)
+*   SLES 15 SP5
     ```bash
-    sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs make clang7   
+    sudo zypper install -y git gcc gcc-c++ wget cmake which tar gzip curl patch pkg-config nodejs18 make clang7 unzip 
+    ```
+
+*   SLES 15 SP6
+    ```bash
+    sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs20 make clang7   
     ```
 
 *   Ubuntu (20.04, 22.04, 24.04)
@@ -103,38 +109,13 @@ export SOURCE_ROOT=/<source_root>/
     clang -v
     ```
     
-*   Install Protobuf (SLES 12 SP5)
+*   Install Protobuf (SLES 12 SP5 and SLES 15 SP5)
     ```bash
     cd $SOURCE_ROOT
-    sudo rm -rf $SOURCE_ROOT/protobuf
-    git clone -b v3.20.3 https://github.com/protocolbuffers/protobuf.git
-    cd protobuf
-    git submodule update --init --recursive
-    ./autogen.sh
-    ./configure
-    make
-    sudo make install
-    sudo ldconfig
-    protoc --version
-    ```
-
-*   Install Protobuf (SLES 15 SP5)
-    ```bash
-    sudo zypper install -y gcc gcc-c++ make automake autoconf libtool
-	curl -OL https://github.com/protocolbuffers/protobuf/releases/download/v3.20.3/protobuf-all-3.20.3.tar.gz
-	tar -xzvf protobuf-all-3.20.3.tar.gz
-	cd protobuf-3.20.3
-	./autogen.sh
-	./configure
-	make
-	sudo make install
-	sudo ldconfig
-	protoc --version
-	find /usr/local -name protoc
-	export PATH=/usr/local/bin:$PATH
-	echo 'export PATH=/usr/local/bin:$PATH' >> ~/.bashrc
-	source ~/.bashrc
-	protoc --version
+    mkdir protobuf && cd protobuf
+    wget https://github.com/protocolbuffers/protobuf/releases/download/v28.0/protoc-28.0-linux-s390_64.zip
+    unzip protoc-28.0-linux-s390_64.zip
+    export PATH=$SOURCE_ROOT/protobuf/bin:$PATH
     ```
 
 *   Install bzr (RHEL 8.x, 9.x and SLES 15.x only)
@@ -156,11 +137,11 @@ export SOURCE_ROOT=/<source_root>/
     source $HOME/.cargo/env
     ```
 
-* Install Go `1.21.6`
+* Install Go `1.21.12`
     ```bash
     export GOPATH=$SOURCE_ROOT
     cd $GOPATH
-    GO_VERSION=1.21.6
+    GO_VERSION=1.21.12
     wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
     chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
     sudo rm -rf /usr/local/go /usr/bin/go
@@ -171,7 +152,8 @@ export SOURCE_ROOT=/<source_root>/
     export PATH=$PATH:$GOPATH/bin
     ```
 
-#### Step 3: Build and Install InfluxDB
+
+#### 3: Build and Install InfluxDB
 
 *   Install pkg-config
     ```bash
@@ -184,9 +166,8 @@ export SOURCE_ROOT=/<source_root>/
 *   Build and install InfluxDB
     ```bash
     cd $SOURCE_ROOT
-    git clone https://github.com/influxdata/influxdb.git
+    git clone -b v2.7.10 https://github.com/influxdata/influxdb.git
     cd influxdb
-    git checkout v2.7.7
     export NODE_OPTIONS=--max_old_space_size=4096
     make
     ```
@@ -199,7 +180,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
     Output should be similar to:
     ```bash
-    InfluxDB v2.7.7 (git: 09a9607fd9) build_date: 2024-02-07T07:18:45Z
+    InfluxDB v2.7.10 (git: f302d9730c) build_date: 2024-08-27T05:35:11Z
     ```
 
 *   Start the InfluxDB service
@@ -212,7 +193,7 @@ _**Note:**_
 
 * After starting InfluxDB service, you can view the UI at `http://<HOST_IP>:8086/`.
 
-#### Step 4: Test (optional)
+#### 4: Test (optional)
 ```bash
 cd $SOURCE_ROOT/influxdb
 make test
@@ -226,5 +207,5 @@ Below mentioned test failures are observed in `github.com/influxdata/influxdb/v2
 * github.com/influxdata/influxdb/v2/cmd/influxd/recovery/user
 
 #### References:
-- https://github.com/influxdata/influxdb/blob/v2.7.7/CONTRIBUTING.md#how-to-build-influxdb-from-source
+- https://github.com/influxdata/influxdb/blob/v2.7.10/CONTRIBUTING.md#how-to-build-influxdb-from-source
 - https://docs.influxdata.com/influxdb/v2.7/get-started
