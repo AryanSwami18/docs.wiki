@@ -123,7 +123,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   rustup target add wasm32-wasi
   cargo install wasm-opt
 
-  export PATH=$PATH:${SOURCE_ROOT}/.rustup/toolchains/stable-s390x-unknown-linux-gnu/lib/rustlib/s390x-unknown-linux-gnu/bin/gcc-ld
+  export PATH=$PATH:$HOME/.rustup/toolchains/stable-s390x-unknown-linux-gnu/lib/rustlib/s390x-unknown-linux-gnu/bin/gcc-ld
   #Only for Ubuntu
   export RUSTPATH=~/.cargo/bin
   export PATH=$RUSTPATH:$PATH
