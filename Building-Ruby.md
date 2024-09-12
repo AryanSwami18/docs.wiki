@@ -6,12 +6,12 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    RHEL (9.2, 9.4) have `3.0.7`
 *    SLES 12 SP5  has `2.1-1.6`
 *    SLES 15 SP5 has `2.5-1.21`
-*    SLES 15 SP6 has `2.5.9-15`
+*    SLES 15 SP6 has `2.5.1-21`
 *    Ubuntu 20.04 has `2.7`
 *    Ubuntu 22.04 has `3.0`
 *    Ubuntu 24.04 has `3.2`
 
-The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.4 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.5 on Linux on IBM Z following distributions:
 *    RHEL (8.8, 8.10, 9.2, 9.4)
 *    SLES (12 SP5, 15 SP5, 15 SP6)
 *    Ubuntu (20.04, 22.04, 24.04)
@@ -30,7 +30,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.4/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.5/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -72,12 +72,12 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-### 3. Download Ruby 3.3.4 source code
+### 3. Download Ruby 3.3.5 source code
 ```bash
 cd $SOURCE_ROOT
-wget http://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.4.tar.gz
-tar zxf ruby-3.3.4.tar.gz
-cd ruby-3.3.4
+wget http://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.5.tar.gz
+tar zxf ruby-3.3.5.tar.gz
+cd ruby-3.3.5
 ```
 
 ### 4. Configure and Build Ruby
