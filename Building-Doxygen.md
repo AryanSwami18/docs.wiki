@@ -2,20 +2,19 @@
 
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.8, 8.9, 8.10) have `1.8.14`
-* RHEL (9.2, 9.3, 9.4) have `1.9.1`
+* RHEL (8.8, 8.10) have `1.8.14`
+* RHEL (9.2, 9.4) have `1.9.1`
 * SLES 12 SP5 has `1.8.6`
-* SLES 15 SP5 have `1.8.14`
+* SLES (15 SP5, 15 SP6) have `1.8.14`
 * Ubuntu 20.04 has `1.8.17`
 * Ubuntu 22.04 has `1.9.1`
-* Ubuntu 23.10 has `1.9.4`
 * Ubuntu 24.04 has `1.9.8`
 
-The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.11.0 on Linux on IBM Z for
+The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.12.0 on Linux on IBM Z for
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-* SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* RHEL (8.8, 8.10, 9.2, 9.4)
+* SLES (12 SP5, 15 SP5, 15 SP6)
+* Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 
@@ -23,7 +22,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and Install Doxygen
+## 1: Build and Install Doxygen
 
 #### 1.1) Build using script
 
@@ -32,7 +31,7 @@ _**General Notes:**_
    Use the following commands to build doxygen using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Doxygen/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.11.0/build_doxygen.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.12.0/build_doxygen.sh
 
    # Build doxygen
    bash build_doxygen.sh [Provide -t option for executing build with tests]
@@ -44,9 +43,9 @@ In case of error, check `logs` for more details or go to STEP 1.2 to follow manu
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-  * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4)
     ```sh
-    sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils openssl-devel
+    sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils openssl-devel cmake
     ```
     
   * SLES 12 SP5
@@ -67,14 +66,14 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential libxml2-utils cmake texlive-full texlive-latex-extra
     ```
     
-  * Ubuntu (22.04, 23.10, 24.04)
+  * Ubuntu (22.04, 24.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git flex bison wget unzip python-is-python3 qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential libxml2-utils cmake texlive-latex-extra texlive-full
     ```
 
 #### 1.3) Build additional dependencies
-  * Install cmake (Only for RHEL & SLES 12 SP5)
+  * Install cmake (Only for SLES 12 SP5)
       ```sh	
     # Install cmake 3.x
     cd $SOURCE_ROOT
@@ -97,9 +96,8 @@ export SOURCE_ROOT=/<source_root>/
 #### 1.4) Download source code
   ```sh
   cd $SOURCE_ROOT
-  git clone https://github.com/doxygen/doxygen.git
+  git clone -b Release_1_12_0 https://github.com/doxygen/doxygen.git
   cd doxygen
-  git checkout Release_1_11_0
   ```
 
 #### 1.5) Create a build directory
@@ -117,17 +115,17 @@ export SOURCE_ROOT=/<source_root>/
 
 * Download manual and install
   ```sh
-  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.11.0.pdf.zip
-  unzip  doxygen_manual-1.11.0.pdf.zip
+  wget https://sourceforge.net/projects/doxygen/files/doxygen_manual-1.12.0.pdf.zip
+  unzip  doxygen_manual-1.12.0.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.11.0.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.12.0.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
-## Step 2: Run the functional test suite (Optional)
+## 2: Run the functional test suite (Optional)
   ```sh
   cd $SOURCE_ROOT/doxygen/build
-  make tests
+  sudo make tests
   ```
 ### References:
 - https://github.com/doxygen/doxygen
