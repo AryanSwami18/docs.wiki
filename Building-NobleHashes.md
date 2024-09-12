@@ -1,10 +1,10 @@
 # Building noble-hashes
 
-The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 1.4.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 1.5.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-* SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10)
+* RHEL (8.8, 8.10, 9.2, 9.4)
+* SLES (12 SP5, 15 SP5, 15 SP6)
+* Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 
@@ -19,63 +19,45 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.6, 8.8, 8.9)
+* RHEL (8.8, 8.10, 9.2, 9.4)
 
   ```bash
-  sudo yum install -y tar xz wget curl git
+  sudo yum install -y --allowerasing tar xz wget curl git nodejs npm
   ```
 
-* RHEL (9.0, 9.2, 9.3)
-
-  ```bash
-  sudo yum install -y --allowerasing tar xz wget curl git
-  ```
-
-* SLES 15 SP5
-
-  ```bash
-  sudo zypper install -y tar xz wget curl git
-  ```
-
-* SLES 12 SP5
+* SLES (12 SP5, 15 SP5)
 
   ```bash
   sudo zypper install -y nodejs18 npm18 tar xz wget curl git
   ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* SLES 15 SP6
+
+  ```bash
+  sudo zypper install -y nodejs20 npm20 tar xz wget curl git
+  ```
+
+* Ubuntu (20.04, 22.04, 24.04)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y tar xz-utils wget curl git
+  sudo apt-get install -y tar xz-utils wget curl git nodejs npm
   ```
 
-### 2) Install Nodejs (except SLES 12 SP5)
-
-```bash
-cd "${SOURCE_ROOT}"
-export NODE_JS_VERSION="20.11.0"
-sudo mkdir -p /usr/local/lib/nodejs
-wget https://nodejs.org/dist/v${NODE_JS_VERSION}/node-v${NODE_JS_VERSION}-linux-s390x.tar.xz
-sudo tar xf node-v${NODE_JS_VERSION}-linux-s390x.tar.xz -C /usr/local/lib/nodejs
-export PATH=/usr/local/lib/nodejs/node-v${NODE_JS_VERSION}-linux-s390x/bin:$PATH
-rm node-v${NODE_JS_VERSION}-linux-s390x.tar.xz
-```
-
-### 3) Download noble-hashes
+### 2) Download noble-hashes
 
 ```bash
 sudo npm install @noble/hashes
 ```
 
-### 4) Verification(Optional)
+### 3) Verification(Optional)
 
 ```bash
 npm show @noble/hashes version
 ```
 The output should be similar to:
 ```bash
-1.4.0
+1.5.0
 ```
 
 ## References
