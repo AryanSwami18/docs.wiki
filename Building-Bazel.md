@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 7.2.1 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 7.3.1 on Linux on IBM Z:
 
 * Ubuntu (20.04, 22.04)
 
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/build_bazel.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.1/build_bazel.sh
 
   # Build Bazel
   bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -79,21 +79,21 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   cd $SOURCE_ROOT
   git clone -b 7.6.1 https://github.com/bazelbuild/rules_java.git
   cd rules_java
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/patch/rules_java_7.6.1.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.1/patch/rules_java_7.6.1.patch | git apply
 ```
 * Download and patch rules_graalvm 0.11.1:
 ```shell
   cd $SOURCE_ROOT
   git clone -b v0.11.1 https://github.com/sgammon/rules_graalvm
   cd rules_graalvm
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/patch/rules_graalvm_0.11.1.patch | git apply
+  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.1/patch/rules_graalvm_0.11.1.patch | git apply
 ```
-* Download Bazel 7.2.1 distribution archive:
+* Download Bazel 7.3.1 distribution archive:
 ```shell
   cd $SOURCE_ROOT
-  wget https://github.com/bazelbuild/bazel/releases/download/7.2.1/bazel-7.2.1-dist.zip
+  wget https://github.com/bazelbuild/bazel/releases/download/7.3.1/bazel-7.3.1-dist.zip
   mkdir -p dist/bazel && cd dist/bazel
-  unzip -q ../../bazel-7.2.1-dist.zip
+  unzip -q ../../bazel-7.3.1-dist.zip
   chmod -R +w .
 ```
 
@@ -103,12 +103,12 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 ```
 
-* Checkout the Bazel 7.2.1 source code and apply the patch:
+* Checkout the Bazel 7.3.1 source code and apply the patch:
 ```shell
   cd $SOURCE_ROOT
-  git clone --depth 1 -b 7.2.1 https://github.com/bazelbuild/bazel.git
+  git clone --depth 1 -b 7.3.1 https://github.com/bazelbuild/bazel.git
   cd bazel
-  curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/patch/bazel.patch
+  curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.1/patch/bazel.patch
   sed -i "s#RULES_JAVA_ROOT_PATH#${SOURCE_ROOT}#g" bazel.patch
   patch -p1 < bazel.patch
   rm -f bazel.patch
@@ -139,7 +139,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Build Bazel:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "7.2.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "7.3.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
   mkdir output
   cp bazel-bin/src/bazel output/bazel
 ```
@@ -148,7 +148,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   cd $SOURCE_ROOT/bazel
   ./output/bazel --version
-  bazel 7.2.1
+  bazel 7.3.1
 ```
 
 ## Step 2: Execute Test Suite (Optional)
@@ -197,6 +197,7 @@ _**Notes:**_
   //src/test/shell/bazel:bazel_example_test 
   //src/test/shell/integration:sandboxing_test
   //src/test/shell/bazel:external_integration_test
+  //src/test/java/com/google/devtools/build/lib/blackbox/tests/workspace:WorkspaceBlackBoxTest
   //src/test/java/com/google/devtools/build/lib/sandbox:SpawnRunnerTests
   //src/test/java/com/google/devtools/build/lib/shell:CommandUsingLinuxSandboxTest
   //src/test/shell/bazel:bazel_spawnstats_test
