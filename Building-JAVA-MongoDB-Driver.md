@@ -2,7 +2,7 @@
 
 Below versions of [MongoDB Java Driver](https://mongodb.github.io/mongo-java-driver/) are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (20.04, 22.04) has `3.6.3`
+* Ubuntu (20.04, 22.04, 24.04) has `3.6.3`
 
 _**General Notes:**_
 
@@ -12,7 +12,7 @@ _**General Notes:**_
 
 MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer to instructions [here](https://docs.mongodb.com/drivers/java/sync/current/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
 
-_**Note:** MongoDB Java Driver (v5.1.3) was verified at the time of creation of these instructions._
+_**Note:** MongoDB Java Driver (v5.1.4) was verified at the time of creation of these instructions._
 
 ## Step 1: Install JAVA
 
@@ -99,7 +99,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "5.1.3"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "5.1.4"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -136,7 +136,7 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:3, serverValue:592}] to localhost:27017
-{"_id": {"$oid": "62191b78059ab161569b1b3b"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "5.1.3"}}
+{"_id": {"$oid": "62191b78059ab161569b1b3b"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "5.1.4"}}
 {"_id": {"$oid": "62191b78059ab161569b1b3c"}, "line": 0}
 {"_id": {"$oid": "62191b78059ab161569b1b3d"}, "line": 1}
 {"_id": {"$oid": "62191b78059ab161569b1b3e"}, "line": 2}
