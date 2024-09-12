@@ -1,6 +1,6 @@
 # Building Falco
 
-The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.38.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.38.2 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.8, 8.10, 9.2, 9.4)
 *    SLES (12 SP5, 15 SP5, 15 SP6)
@@ -19,7 +19,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.38.1/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.38.2/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -170,12 +170,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 #### 3.1)  Download Falco
 
     cd $SOURCE_ROOT
-    git clone --depth 1 -b 0.38.1  https://github.com/falcosecurity/falco.git
+    git clone --depth 1 -b 0.38.2  https://github.com/falcosecurity/falco.git
     cd falco
     
 #### 3.2) Apply patch to turn off modern BPF support (Only on SLES 12 SP5 and Ubuntu 20.04)
     
-    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.38.1/patch/modern_bpf.patch | git apply -
+    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.38.2/patch/modern_bpf.patch | git apply -
 
 #### 3.3) Build Falco
 ```
@@ -240,17 +240,18 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Wed Jun 26 06:20:43 2024: Falco version: 0.38.1 (s390x)
-  Wed Jun 26 06:20:43 2024: Falco initialized with configuration files:
-  Wed Jun 26 06:20:43 2024:    /etc/falco/falco.yaml
-  Wed Jun 26 06:20:43 2024: System info: Linux version 5.15.0-112-generic (buildd@bos01-s390x-016) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #122-Ubuntu SMP Thu May 23 08:10:47 UTC 2024
-  Wed Jun 26 06:20:43 2024: Loading rules from file /etc/falco/falco_rules.yaml
-  Wed Jun 26 06:20:43 2024: Loading rules from file /etc/falco/falco_rules.local.yaml
-  Wed Jun 26 06:20:43 2024: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
-  Wed Jun 26 06:20:43 2024: Starting health webserver with threadiness 4, listening on 0.0.0.0:8765
-  Wed Jun 26 06:20:43 2024: Loaded event sources: syscall
-  Wed Jun 26 06:20:43 2024: Enabled event sources: syscall
-  Wed Jun 26 06:20:43 2024: Opening 'syscall' source with modern BPF probe.
+  Wed Sep  4 08:05:06 2024: Falco version: 0.38.2 (s390x)
+  Wed Sep  4 08:05:06 2024: Falco initialized with configuration files:
+  Wed Sep  4 08:05:06 2024:    /etc/falco/falco.yaml
+  Wed Sep  4 08:05:06 2024: System info: Linux version 5.15.0-119-generic (buildd@bos02-s390x-016) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #129-Ubuntu SMP Fri Aug 2 19:24:12 UTC 2024
+  Wed Sep  4 08:05:06 2024: Loading rules from file /etc/falco/falco_rules.yaml
+  Wed Sep  4 08:05:06 2024: Loading rules from file /etc/falco/falco_rules.local.yaml
+  Wed Sep  4 08:05:06 2024: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+  Wed Sep  4 08:05:06 2024: Starting health webserver with threadiness 4, listening on 0.0.0.0:8765
+  Wed Sep  4 08:05:06 2024: Loaded event sources: syscall
+  Wed Sep  4 08:05:06 2024: Enabled event sources: syscall
+  Wed Sep  4 08:05:06 2024: Opening 'syscall' source with modern BPF probe.
+  Wed Sep  4 08:05:06 2024: One ring buffer every '2' CPUs.
   ```
 
 * Run Falco with eBPF probe driver (Only on RHEL 9.x, SLES 15.x and Ubuntu (22.04, 24.04))
@@ -261,17 +262,18 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Wed Jun 26 06:21:05 2024: Falco version: 0.38.1 (s390x)
-  Wed Jun 26 06:21:05 2024: Falco initialized with configuration files:
-  Wed Jun 26 06:21:05 2024:    /etc/falco/falco.yaml
-  Wed Jun 26 06:21:05 2024: System info: Linux version 5.15.0-112-generic (buildd@bos01-s390x-016) (gcc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #122-Ubuntu SMP Thu May 23 08:10:47 UTC 2024
-  Wed Jun 26 06:21:05 2024: Loading rules from file /etc/falco/falco_rules.yaml
-  Wed Jun 26 06:21:05 2024: Loading rules from file /etc/falco/falco_rules.local.yaml
-  Wed Jun 26 06:21:05 2024: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
-  Wed Jun 26 06:21:05 2024: Starting health webserver with threadiness 4, listening on 0.0.0.0:8765
-  Wed Jun 26 06:21:05 2024: Loaded event sources: syscall
-  Wed Jun 26 06:21:05 2024: Enabled event sources: syscall
-  Wed Jun 26 06:21:05 2024: Opening 'syscall' source with modern BPF probe.
+  Wed Sep  4 07:33:58 2024: Falco version: 0.38.2 (s390x)
+  Wed Sep  4 07:33:58 2024: Falco initialized with configuration files:
+  Wed Sep  4 07:33:58 2024:    /etc/falco/falco.yaml
+  Wed Sep  4 07:33:58 2024: System info: Linux version 6.8.0-31-generic (buildd@bos01-s390x-019) (s390x-linux-gnu-gcc-13 (Ubuntu 13.2.0-23ubuntu4) 13.2.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #31-Ubuntu SMP Sat Apr 20 00:14:26 UTC 2024
+  Wed Sep  4 07:33:58 2024: Loading rules from file /etc/falco/falco_rules.yaml
+  Wed Sep  4 07:33:58 2024: Loading rules from file /etc/falco/falco_rules.local.yaml
+  Wed Sep  4 07:33:58 2024: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+  Wed Sep  4 07:33:58 2024: Starting health webserver with threadiness 4, listening on 0.0.0.0:8765
+  Wed Sep  4 07:33:58 2024: Loaded event sources: syscall
+  Wed Sep  4 07:33:58 2024: Enabled event sources: syscall
+  Wed Sep  4 07:33:58 2024: Opening 'syscall' source with modern BPF probe.
+  Wed Sep  4 07:33:58 2024: One ring buffer every '2' CPUs.
   ```
 
 ## Reference:
