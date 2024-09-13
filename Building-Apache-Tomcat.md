@@ -4,7 +4,7 @@ Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in r
 
 *    RHEL (8.8, 8.10, 9.2, 9.4) have `9.0.87`
 *    SLES 12 SP5 has `9.0.36`
-*    SLES (15 SP5, 15 SP6) has `9.0.91`      
+*    SLES (15 SP5, 15 SP6) has `10.1.25`      
 *    Ubuntu 20.04 has `9.0.31`
 *    Ubuntu 22.04 has `9.0.58`
 *    Ubuntu 24.04 has `10.1.16`
