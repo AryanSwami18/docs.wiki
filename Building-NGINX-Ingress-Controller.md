@@ -88,9 +88,8 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 	cd $SOURCE_ROOT
 	mkdir -p $GOPATH/src/k8s.io/
 	cd $GOPATH/src/k8s.io/
-	git clone https://github.com/kubernetes/ingress-nginx.git
+	git clone -b controller-v1.11.1 https://github.com/kubernetes/ingress-nginx.git
 	cd ingress-nginx/
-	git checkout controller-v1.11.1
 	```
 
 *	Apply the patch. This patch is used to build the `nginx-ingress-controller-s390x` docker image.
