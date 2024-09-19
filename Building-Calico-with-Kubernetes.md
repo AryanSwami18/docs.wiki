@@ -2,9 +2,9 @@
 
 [Calico](https://www.tigera.io/project-calico/) enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
-- RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-- SLES (12 SP5, 15 SP5)
-- Ubuntu (20.04, 22.04, 23.10)
+- RHEL (8.8, 8.10, 9.2, 9.4)
+- SLES (12 SP5, 15 SP5, 15 SP6)
+- Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
 
@@ -23,22 +23,17 @@ Instructions for building the basic Calico components, which includes `calico/ct
 ### 2.1) Export Environment Variable
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.27.0/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.28.0/patch
 ```
 
-### 2.2) Build the `Tigera Operator` image
+### 2.2) Pull the `Tigera Operator` image
 
-- This builds a docker image `tigera/operator` that will be used to manage the lifecycle of a Calico installation on Kubernetes.
+- This pulls a docker image `tigera/operator` that will be used to manage the lifecycle of a Calico installation on Kubernetes.
 
   ```bash
-  mkdir -p $GOPATH/src/github.com/tigera/operator
-  git clone -b v1.32.3 https://github.com/tigera/operator $GOPATH/src/github.com/tigera/operator
-
-  cd $GOPATH/src/github.com/tigera/operator
-  curl -s $PATCH_URL/operator.patch | git apply -
-  make image
-  # The built image needs to be tagged with the version number to correctly work with kubernetes
-  docker tag tigera/operator:latest-s390x quay.io/tigera/operator:v1.32.3
+  docker pull quay.io/tigera/operator:v1.35.0-s390x
+  # The image needs to be tagged with the version number to correctly work with kubernetes
+  docker tag quay.io/tigera/operator:v1.35.0-s390x quay.io/tigera/operator:v1.35.0
   ```
 
 ### 2.3) Build the `node-driver-registrar` image
@@ -46,7 +41,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 ```bash
 cd $GOPATH/src/github.com/projectcalico/calico/pod2daemon/
 make image
-docker tag calico/node-driver-registrar:latest-s390x calico/node-driver-registrar:v3.27.0
+docker tag calico/node-driver-registrar:latest-s390x calico/node-driver-registrar:v3.28.0
 ```
 
 - Verify the following images are on the system:
@@ -68,18 +63,18 @@ docker tag calico/node-driver-registrar:latest-s390x calico/node-driver-registra
   calico/pod2daemon-flexvol                     latest-s390x
   calico/pod2daemon                             latest-s390x
   calico/bird                                   latest-s390x
-  calico/kube-controllers                       v3.27.0
-  calico/node-driver-registrar                  v3.27.0
-  calico/felix                                  v3.27.0
-  calico/node                                   v3.27.0
-  calico/typha                                  v3.27.0
-  calico/dikastes                               v3.27.0
-  calico/flannel-migration-controller           v3.27.0
-  calico/apiserver                              v3.27.0
-  calico/cni                                    v3.27.0
-  calico/ctl                                    v3.27.0
-  calico/pod2daemon-flexvol                     v3.27.0
-  calico/pod2daemon                             v3.27.0
+  calico/kube-controllers                       v3.28.0
+  calico/node-driver-registrar                  v3.28.0
+  calico/felix                                  v3.28.0
+  calico/node                                   v3.28.0
+  calico/typha                                  v3.28.0
+  calico/dikastes                               v3.28.0
+  calico/flannel-migration-controller           v3.28.0
+  calico/apiserver                              v3.28.0
+  calico/cni                                    v3.28.0
+  calico/ctl                                    v3.28.0
+  calico/pod2daemon-flexvol                     v3.28.0
+  calico/pod2daemon                             v3.28.0
   ```
 
 ## Step 3: Install Calico in Kubernetes environment
@@ -91,8 +86,8 @@ Once you have all necessary components built on Z systems, you can
 - Install Calico as per [instructions](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart#install-calico); ensure `tigera-opeartor.yaml` and `custom-resources.yaml` have correct values reflecting the operational cluster:
 
 ```
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/tigera-operator.yaml
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/custom-resources.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/tigera-operator.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/custom-resources.yaml
 ```
 
 - Following `pods` are expected following a successful deployment:
@@ -123,7 +118,7 @@ tigera-operator    tigera-operator-7ff8dc855-dh5qx                 1/1     Runni
 - Download and install [flannel](https://docs.tigera.io/calico/latest/getting-started/kubernetes/flannel/install-for-flannel) networking manifest for the Kubernetes API datastore
 
 ```
-curl https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/canal.yaml -O
+curl https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/canal.yaml -O
 kubectl apply -f canal.yaml
 ```
 
