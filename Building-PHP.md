@@ -6,14 +6,15 @@ Below versions of PHP are available in respective distributions at the time of c
 - RHEL (9.2, 9.4) have `8.0.30`
 - SLES 12 SP5 has `7.4.33`
 - SLES 15 SP5 has `8.0.30`
+- SLES 15 SP6 has `8.2.20`
 - Ubuntu 20.04 has `2:7.4+75`
 - Ubuntu 22.04 has `2:8.1+92`
 - Ubuntu 24.04 has `2:8.3+93`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.9 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.10 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4)
-- SLES (12 SP5, 15 SP5)
+- SLES (12 SP5, 15 SP5, 15 SP6)
 - Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
@@ -28,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.9/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.10/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -41,7 +42,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.3.9"
+PACKAGE_VERSION="8.3.10"
 PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 ```
 
@@ -50,7 +51,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 - RHEL (8.8, 8.10)
 
   ```bash
-  sudo yum install -y autoconf libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget
+  sudo yum install -y autoconf libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ binutils wget
   ```
 
 - RHEL (9.2, 9.4)
@@ -62,13 +63,19 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 - SLES 12 SP5
 
   ```bash
-  sudo zypper install -y autoconf curl libtool libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc gcc-c++ make gmp-devel mpfr-devel mpc-devel bzip2 wget
+  sudo zypper install -y autoconf curl libtool libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc13 gcc13-c++ make gmp-devel mpfr-devel mpc-devel bzip2 wget
+  export CC=/usr/bin/gcc-13
+  export CXX=/usr/bin/g++-13
+
   ```
 
-- SLES 15 SP5
+- SLES (15 SP5, 15 SP6)
 
   ```bash
-  sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc gcc-c++ libzip5 postgresql14 nginx postgresql14-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
+  sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc13 gcc13-c++ libzip5 postgresql14 nginx postgresql14-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
+  export CC=/usr/bin/gcc-13
+  export CXX=/usr/bin/g++-13
+
   ```
 
 - Ubuntu (20.04, 22.04, 24.04)
@@ -80,7 +87,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
 ### 2.2) Set up GCC 10
 
-- Build GCC 10.3.0 and update alternative for cc (On SLES, Ub 20.04)
+- Build GCC 10.3.0 and update alternative for cc (Only on Ubuntu 20.04)
 
   ```bash
   ver=10.3.0
@@ -99,7 +106,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 - Set up Env variables for GCC (Only on RHEL 8.x)
 
   ```bash
-  source /opt/rh/gcc-toolset-10/enable
+  source /opt/rh/gcc-toolset-13/enable
   ```
 
 ### 2.3) Set up other Env variables:
@@ -125,6 +132,7 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   ```
 
 ### 2.4) Build additional dependencies
+
 
 - Openssl (Only on SLES 12 SP5)
 
@@ -199,58 +207,40 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 - SLES 12 SP5: 
   ```
   ext/standard/tests/strings/setlocale_variation2.phpt
-  ext/dom/tests/DOMNode_isEqualNode.phpt
-  sapi/fpm/tests/log-bwd-multiple-msgs-stdout-stderr.phpt
   ```
 
-
-- SLES 15 SP5:
+- SLES 15 SP6:
   ```
-  ext/standard/tests/file/disk_free_space_basic.phpt
   ext/dom/tests/DOMNode_isEqualNode.phpt
   ```
 
 - RHEL 8.x:
-    ```
-    ext/iconv/tests/eucjp2iso2022jp.phpt
-    ext/iconv/tests/eucjp2sjis.phpt
-    ext/iconv/tests/eucjp2utf8.phpt
-    ext/iconv/tests/iconv_strrpos.phpt
-    ext/iconv/tests/iconv_substr.phpt
-    ext/iconv/tests/iconv_basic.phpt
-    ext/iconv/tests/ob_iconv_handler.phpt
-    ext/iconv/tests/iconv_mime_decode.phpt
-    ext/iconv/tests/iconv_mime_encode.phpt
-    ext/iconv/tests/iconv_stream_filter.phpt
-    ext/iconv/tests/iconv_stream_filter_delimiter.phpt
-    ext/iconv/tests/iconv_strlen.phpt
-    ext/iconv/tests/iconv_strpos.phpt
-    ext/openssl/tests/ecc_custom_params.phpt
-    ext/standard/tests/file/disk_free_space_basic.phpt
-    ```
+  ```
+  ext/openssl/tests/ecc_custom_params.phpt
+  ```
     
 - RHEL 9.x:  
-     ```
-     ext/openssl/tests/openssl_error_string_basic_openssl3.phpt
-     ext/openssl/tests/openssl_private_decrypt_basic.phpt
-     ext/openssl/tests/openssl_x509_verify.phpt
-     ext/openssl/tests/session_meta_capture.phpt
-     ext/openssl/tests/stream_crypto_flags_001.phpt
-     ext/openssl/tests/stream_crypto_flags_002.phpt
-     ext/openssl/tests/stream_crypto_flags_003.phpt
-     ext/openssl/tests/stream_crypto_flags_004.phpt
-     ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt
-     ext/openssl/tests/tls_wrapper.phpt
-     ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
-     ext/openssl/tests/tlsv1.0_wrapper.phpt
-     ext/openssl/tests/tlsv1.1_wrapper.phpt
-     ext/phar/tests/phar_setsignaturealgo2.phpt
-     ext/phar/tests/tar/phar_setsignaturealgo2.phpt
-     ext/phar/tests/tar/tar_openssl_hash.phpt
-     ext/phar/tests/test_signaturealgos.phpt
-     ext/phar/tests/zip/phar_setsignaturealgo2.phpt
-     ext/openssl/tests/ecc_custom_params.phpt
-     ```
+  ```
+  ext/openssl/tests/openssl_error_string_basic_openssl3.phpt
+  ext/openssl/tests/openssl_private_decrypt_basic.phpt
+  ext/openssl/tests/openssl_x509_verify.phpt
+  ext/openssl/tests/session_meta_capture.phpt
+  ext/openssl/tests/stream_crypto_flags_001.phpt
+  ext/openssl/tests/stream_crypto_flags_002.phpt
+  ext/openssl/tests/stream_crypto_flags_003.phpt
+  ext/openssl/tests/stream_crypto_flags_004.phpt
+  ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt
+  ext/openssl/tests/tls_wrapper.phpt
+  ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
+  ext/openssl/tests/tlsv1.0_wrapper.phpt
+  ext/openssl/tests/tlsv1.1_wrapper.phpt
+  ext/phar/tests/phar_setsignaturealgo2.phpt
+  ext/phar/tests/tar/phar_setsignaturealgo2.phpt
+  ext/phar/tests/tar/tar_openssl_hash.phpt
+  ext/phar/tests/test_signaturealgos.phpt
+  ext/phar/tests/zip/phar_setsignaturealgo2.phpt
+  ext/openssl/tests/ecc_custom_params.phpt
+  ```
 
   _**Note:**_
 
@@ -280,9 +270,10 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.3.9 (cli) (built: Jun 19 2024 06:38:01) (NTS)
+PHP 8.3.10 (cli) (built: Sep  4 2024 07:11:57) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.3.8, Copyright (c) Zend Technologies
+Zend Engine v4.3.10, Copyright (c) Zend Technologies
+
 ```
 
 ### References:
