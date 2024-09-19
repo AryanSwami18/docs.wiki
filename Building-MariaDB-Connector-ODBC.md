@@ -1,13 +1,12 @@
 # Building MariaDB Connector/ODBC
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
-* RHEL (8.8, 8.10) have `3.1.12-1.el8`
-* RHEL (9.2, 9.4) have `3.1.12-3.el9`
+* RHEL (8.8, 8.10, 9.2, 9.4) have `3.1.12`
 * SLES 15 SP5 has `3.0.2-3.23`
 * SLES 15 SP6 has `3.0.2-150600.17.2`
 * Ubuntu (22.04, 24.04) have `3.1.15-3`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.2.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.2.3 on Linux on IBM Z for following distributions:
 * RHEL (8.8, 8.10, 9.2, 9.4)
 * SLES (12 SP5, 15 SP5, 15 SP6)
 * Ubuntu (20.04, 22.04, 24.04)
@@ -19,52 +18,47 @@ _**General Notes:**_
 
 ## Build and Install MariaDB Connector/ODBC
 
-### Step 1: Build using script
+## 1: Build using script
 
 If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.2/build_mariadb_connector_odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.3/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
 bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
 
 In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-### Step 2: Install dependencies
+## 2: Install dependencies
 
-MariaDB ODBC connector requires minimum MariaDB version 10.2.7. Instructions to build MariaDB server are provided [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-MariaDB-10.x)
-
-_**Note:** At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.10.2`_
+_**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.11.8`_
   ```
    export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4)
    ```
-   sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en
-   ```
-
-* RHEL (8.8, 8.10)
-   ```
-   sudo yum install -y mariadb mariadb-server unixODBC unixODBC-devel git cmake gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en
-   ```
-
-*  SLES 15 SP5
-   ```
-   sudo zypper install -y git cmake gcc gcc-c++ mariadb libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel autoconf automake libtool
-   ```
-
-*  SLES 15 SP6
-   ```
-   sudo zypper install -y git cmake gcc gcc-c++ mariadb libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel autoconf automake libtool awk
+   sudo yum groupinstall -y 'Development Tools'
+   sudo yum install -y mariadb mariadb-server mysql-devel git cmake gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en autoconf automake libtool libtool-ltdl-devel libiodbc-devel
    ```
 
 *  SLES 12 SP5
    ```
-   sudo zypper install -y mariadb unixODBC-devel-2.3.6-7.9.1 git cmake gcc gcc-c++ libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel
+   sudo rpm --import https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+   sudo zypper addrepo --gpgcheck --refresh https://archive.mariadb.org/mariadb-10.11.8/yum/sles12-s390x/ mariadb
+   sudo zypper --gpg-auto-import-keys refresh
+   sudo zypper install -y git cmake MariaDB-server gcc gcc-c++ libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel autoconf automake libtool awk
+   ```
+
+*  SLES (15 SP5, 15 SP6) 
+   ```
+   sudo rpm --import https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+   sudo zypper addrepo --gpgcheck --refresh https://archive.mariadb.org/mariadb-10.11.8/yum/sles15-s390x/ mariadb
+   sudo zypper --gpg-auto-import-keys refresh
+   sudo zypper install -y git cmake MariaDB-server gcc gcc-c++ libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel autoconf automake libtool awk
    ```
 
 * Ubuntu (20.04, 22.04, 24.04)
@@ -72,41 +66,30 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev odbcinst git cmake gcc g++ libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
    ```
-## Step 3: Build and install unixODBC (SLES 15.x)
+## 3: Build and install unixODBC (RHEL and SLES)
 * Download unixODBC source code
    ```shell
    cd $SOURCE_ROOT
-   git clone https://github.com/lurcher/unixODBC.git
+   git clone -b v2.3.9 https://github.com/lurcher/unixODBC.git
    cd unixODBC
-   git checkout v2.3.9
-   curl -o iconv.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.2/patch/iconv.diff
-   git apply --ignore-whitespace iconv.diff
+   curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.3/patch/iconv.diff | git apply --ignore-whitespace -
    autoreconf -fi
    ./configure
    make
    sudo make install
    ```
 
-### Step 4: Build and install MariaDB Connector/ODBC
+## 4: Build and install MariaDB Connector/ODBC
 * Download MariaDB Connector/ODBC source code
    ```shell
    cd $SOURCE_ROOT
-   git clone -b 3.2.2 https://github.com/MariaDB/mariadb-connector-odbc.git
+   git clone -b 3.2.3 https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
    git submodule init
    git submodule update
    ```
 
-* Build and install
-   * For RHEL and SLES 12
-      ```shell
-      cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCONC_WITH_UNIT_TESTS=Off  -DWITH_SSL=OPENSSL -DCMAKE_INSTALL_PREFIX=/usr/local
-      make
-      sudo make install
-      sudo cp /usr/local/lib/mariadb/libmaodbc.so /usr/local/lib
-      ```
-     
-   * For SLES 15.x
+   * For RHEL and SLES
       ```shell
       cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCONC_WITH_UNIT_TESTS=Off  -DWITH_SSL=OPENSSL -DCMAKE_INSTALL_PREFIX=/usr/local -DODBC_LIB_DIR=/usr/local/lib
       make
@@ -121,8 +104,8 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
       sudo make install
       sudo cp /usr/local/lib/mariadb/libmaodbc.so /usr/local/lib
       ```
-### Step 5: Testing (Optional)
-#### 5.1) Start MariaDB server and configure for testing 
+## 5: Testing (Optional)
+### 5.1. Start MariaDB server and configure for testing 
 * Start MariaDB server 
 
    ```shell
@@ -157,17 +140,12 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
       sudo env PATH=$PATH mysql -u root -e 'CREATE DATABASE IF NOT EXISTS test;'
       ```
 
-#### 5.2) Run Connector/ODBC test cases 
+### 5.2. Run Connector/ODBC test cases 
 
 * Set password for root@localhost
-   * For Ubuntu and SLES 15.x
-      ```shell
-      sudo env PATH=$PATH mysql -u root -e "SET PASSWORD FOR 'root'@'localhost' = PASSWORD('');"
-      ```
-    * For all other distros
-      ```shell
-      sudo env PATH=$PATH mysql -u root -e "SET PASSWORD FOR 'root'@'localhost' = PASSWORD('rootpass');"
-      ```
+    ```shell
+    sudo env PATH=$PATH mysql -u root -e "SET PASSWORD FOR 'root'@'localhost' = PASSWORD('');"
+    ```
     
 * Set the environment variables
     ```shell
@@ -175,53 +153,14 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
     export TEST_SCHEMA=test
     export TEST_DSN=maodbc_test
     export TEST_UID=root
+    export TEST_PASSWORD=
     ```
-   * For Ubuntu and SLES 15.x
-      ```shell
-      export TEST_PASSWORD=
-      ```
-   * For all other distros
-      ```shell
-      export TEST_PASSWORD=rootpass
-      ```
-    
-* Edit `odbc.ini` file and append the following text (Don't edit for Ubuntu)
-
-  _**Note**: Edit `/etc/odbc.ini` on RHEL and `/etc/unixODBC/odbc.ini` on SLES 12._
-   ```
-   [maodbc_test]
-   Driver      = maodbc_test
-   DESCRIPTION = MariaDB ODBC Connector Test
-   SERVER      = localhost
-   PORT        = 3306
-   DATABASE    = test
-   UID         = root
-   PASSWORD    = rootpass
-    ```
-
-* Edit `odbcinst.ini` file and append the following text (Don't edit for Ubuntu)
-
-   _**Note**:Edit `/etc/odbcinst.ini` on RHEL, `/etc/unixODBC/odbcinst.ini` on SLES 12._
-
-    *  For RHEL and SLES
-       ```
-       [ODBC]
-       # Change to "yes" to turn on tracing
-       Trace     = no
-       TraceFile = /tmp/maodbc_trace.log
-
-       [maodbc_test]
-       Driver      = /usr/local/lib/libmaodbc.so
-       DESCRIPTION = MariaDB ODBC Connector
-       Threading   = 0
-       IconvEncoding=UTF16
-       ```
 
 * Run tests
     ```shell
    cd $SOURCE_ROOT/mariadb-connector-odbc/test
    ```
-   * Set the environment variables (Only for Ubuntu and SLES 15.x)
+   * Set the environment variables 
       ```shell
       export ODBCINI="$PWD/odbc.ini"
       export ODBCSYSINI=$PWD
@@ -230,10 +169,7 @@ _**Note:** At the time of creation of these build instructions, MariaDB Connecto
       ```shell
       ctest
       ```
-   
-**Note**
-* `odbc_connstring` is expected to fail for RHEL and SLES. This test case fails on Intel as well as IBM Z and [issue](https://jira.mariadb.org/browse/ODBC-338) is known.
-* `odbc_prepare` may fail based on the `secure-file-priv` option in your MariaDB configuration.
+* All the test cases should pass.
 
 ## References:
 - https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/
