@@ -6,9 +6,9 @@
 
 [Apache Camel](https://camel.apache.org/) binary releases are available [here](https://camel.apache.org/releases/). To use these binaries, different Java flavours can be installed on the mentioned distributions.
 
-_**Note:** Apache Camel (v4.4.3) was verified at the time of creation of these instructions_
+_**Note:** Apache Camel (v4.8.0) was verified at the time of creation of these instructions_
 
-#### 1. Install Java
+## 1. Install Java
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -37,11 +37,15 @@ export SOURCE_ROOT=/<source_root>/
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17, 21) from [here](https://adoptium.net/temurin/releases/).
 
 
-* SLES (12 SP5, 15 SP5)
+* SLES (12 SP5, 15 SP5, 15 SP6)
 
   * With OpenJDK 17:
     ```
-    sudo zypper install -y java-17-openjdk java-17-openjdk-devel  # except SLES 12 SP5
+    sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel # except SLES 12 SP5
+    ```
+  * With OpenJDK21 (Only for SLES 15 SP6):
+    ```
+    sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
   * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9):
     ```shell
@@ -78,18 +82,18 @@ export SOURCE_ROOT=/<source_root>/
     ```
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17, 21) from [here](https://adoptium.net/temurin/releases/).
 
-_**Note:**_ Eclipse Adoptium Temurin Runtime Version `jdk-17.0.11+9`, `jdk-21.0.3+9`, IBM Semeru Runtime Version `jdk-17.0.9+9`, `jdk-21.0.3+9`, OpenJDK 17 (except SLES 12 SP5) and OpenJDK 21 (except SLES) were used for verifying these instructions.
+_**Note:**_ Eclipse Adoptium Temurin Runtime Version `jdk-17.0.11+9`, `jdk-21.0.3+9`, IBM Semeru Runtime Version `jdk-17.0.9+9`, `jdk-21.0.3+9`, OpenJDK 17 (On SLES 15SP5 and SLES 15SP6 only) and OpenJDK 21 (On SLES 15SP6 only) were used for verifying these instructions.
 
 
-#### 2. Set environment variables
+## 2. Set environment variables
 
   ```bash
   export JAVA_HOME=<path to java>
   export PATH=$JAVA_HOME/bin:$PATH
   ```
 
-#### 3. Use Camel jars
-To use the Camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-4.4.3/). There are also few [examples](https://github.com/apache/camel-examples/blob/main/README.adoc) available for reference.
+## 3. Use Camel jars
+To use the Camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-4.8.0/). There are also few [examples](https://github.com/apache/camel-examples/blob/main/README.adoc) available for reference.
 
 _Note:_ Apache Component references provides various references that offers services for messaging, sending data, notifications and various other services that can not only resolve easy messaging and transferring data but also provide securing of data. However few components such as Deep Java Library and Kudu are not supported on s390x. Java Flight Recorder, GraalVM Polyglot are not available in IBM Semeru Runtime (OpenJ9).  Components using Hadoop (e.g. HDFS) will fail with Semeru and [fix](https://github.com/apache/hadoop/pull/4537) will be available in next Hadoop release (a [workaround](https://github.com/eclipse-openj9/openj9/issues/14950#issuecomment-1105797810) is available for current Hadoop release).
 
@@ -99,4 +103,4 @@ If you want to build Camel from source, refer official [documentation](https://c
 - https://camel.apache.org/
 - https://camel.apache.org/components/4.4.x/
 - https://camel.apache.org/docs/
-- https://camel.apache.org/releases/release-4.4.3/
+- https://camel.apache.org/releases/release-4.8.0/
