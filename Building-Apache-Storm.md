@@ -6,7 +6,7 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.6.3) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm (v2.6.4) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 ```
@@ -57,12 +57,12 @@ export SOURCE_ROOT=/<source_root>/
       sudo yum install -y java-11-openjdk-devel
       ```
 
-   * With OpenJDK17 (RHEL 8.8, 8.10, 9.2, 9.4)
+   * With OpenJDK17 
       ```
       sudo yum install -y java-17-openjdk-devel
       ```
     
-   * With OpenJDK21 (RHEL 8.8, 8.10, 9.2, 9.4)
+   * With OpenJDK21 
       ```
       sudo yum install -y java-21-openjdk-devel
       ```
@@ -83,6 +83,10 @@ export SOURCE_ROOT=/<source_root>/
    * With OpenJDK17 (15 SP5, 15 SP6)
       ```
       sudo zypper install -y java-17-openjdk-devel
+      ```
+   * With OpenJDK21 (15 SP6)
+      ```
+      sudo zypper install -y java-21-openjdk-devel
       ```
 
 * Ubuntu (20.04, 22.04, 24.04)
@@ -176,4 +180,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.6.3/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.6.4/DEVELOPER.md
