@@ -7,35 +7,37 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr (v9.6.1) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr (v9.7.0) was verified at the time of creation of these instructions_
 
-## Step 1: Install Dependencies
+## 1. Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+*   RHEL (8.8, 8.10, 9.2, 9.4)
     ```shell
-	sudo yum install -y git tar wget lsof
+	sudo yum install -y git tar wget lsof procps-ng
     ```
 
 	*   With OpenJDK 11
 		```shell
-		sudo yum install -y git java-11-openjdk
+		sudo yum install -y java-11-openjdk
 		```
-	*   With OpenJDK 17 (Except RHEL 7.x)
+	*   With OpenJDK 17 
 		```shell
-		sudo yum install -y git java-17-openjdk-devel
+		sudo yum install -y java-17-openjdk-devel
 		```
-	*   With OpenJDK 21 (Except RHEL 7.x)
+	*   With OpenJDK 21 
 		```shell
-		sudo yum install -y git java-21-openjdk-devel
+		sudo yum install -y java-21-openjdk-devel
 		```
-
 
 	*   With Eclipse Adoptium Temurin Runtime
-         * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/) .
+         * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/).
 
-*   SLES (12 SP5, 15 SP5)
+    *   With IBM Semeru Runtime 
+         * Download and install IBM Semeru Runtime (Java 11, Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+*   SLES (12 SP5, 15 SP5, 15 SP6)
     ```shell
 	sudo zypper install -y git tar wget gzip gawk lsof
     ```
@@ -48,14 +50,21 @@ export SOURCE_ROOT=/<source_root>/
 		```shell
 		sudo zypper install -y --auto-agree-with-licenses java-17-openjdk-devel
 		```
+    *   With OpenJDK 21 (Only for SLES 15 SP6)
+		```shell
+		sudo zypper install -y --auto-agree-with-licenses java-21-openjdk-devel
+		```
 
 	*   With Eclipse Adoptium Temurin Runtime
-         * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/) .
+         * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/).
 
-*   Ubuntu (20.04, 22.04, 23.10, 24.04)
+    *   With IBM Semeru Runtime 
+         * Download and install IBM Semeru Runtime (Java 11, Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+
+*   Ubuntu (20.04, 22.04, 24.04)
     ```shell
 	sudo apt-get update
-	sudo apt-get install -y ant git tar wget lsof
+	sudo apt-get install -y git tar wget lsof
     ```
 
 	*   With OpenJDK 11
@@ -72,13 +81,16 @@ export SOURCE_ROOT=/<source_root>/
 	       ```
 
 	*   With Eclipse Adoptium Temurin Runtime
-         * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/) .
+         * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/).
+
+    *   With IBM Semeru Runtime 
+         * Download and install IBM Semeru Runtime (Java 11, Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
   
 
- _**Note:** At the time of creation of these build instructions, Apache Solr 9.6.1 was verified with Eclipse Adoptium Temurin Runtime version 11.0.22 (build 11.0.22+7), Eclipse Adoptium Temurin Runtime version 17.0.10 (build 17.0.10+7), Eclipse Adoptium Temurin Runtime version 21.0.2 (build 21.0.2+13)._
+ _**Note:** At the time of creation of these build instructions, Apache Solr 9.7.0 was verified with Eclipse Adoptium Temurin Runtime version 11.0.24 (build 11.0.24+8), Eclipse Adoptium Temurin Runtime version 17.0.12 (build 17.0.12+7), Eclipse Adoptium Temurin Runtime version 21.0.4 (build 21.0.4+7), IBM Semeru Runtime version 11.0.24 (build 11.0.24+8), IBM Semeru Runtime version 17.0.9 (build 17.0.9+9) and IBM Semeru Runtime version 21.0.4 (build 21.0.4+7)._
 
 
-## Step 2 : Set Environment Variables
+## 2. Set Environment Variables
 
 *   Set JAVA_HOME and PATH
 
@@ -87,9 +99,9 @@ export SOURCE_ROOT=/<source_root>/
   	export PATH=$JAVA_HOME/bin:$PATH
 	```
 
-## Step 3: Verification
+## 3. Verification
 
-#### 3.1) Start Solr and create a core
+#### 3.1. Start Solr and create a core
 Extract Apache Solr binary tar to `$SOURCE_ROOT` and follow steps given below.
 
 ```shell
@@ -98,7 +110,7 @@ sudo chmod a+x solr
 ./solr start
 ./solr create -c sample
 ```
-#### 3.2) Expected Output
+#### 3.2. Expected Output
 
 The`./solr start` command will start the Solr server on port 8983. The `./solr create -c sample` command should create a core and output:
 ```
