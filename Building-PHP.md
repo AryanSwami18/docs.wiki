@@ -11,7 +11,7 @@ Below versions of PHP are available in respective distributions at the time of c
 - Ubuntu 22.04 has `2:8.1+92`
 - Ubuntu 24.04 has `2:8.3+93`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.10 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.11 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4)
 - SLES (12 SP5, 15 SP5, 15 SP6)
@@ -22,14 +22,14 @@ _**General Notes:**_
 - _When following the steps below please use a standard permission user unless otherwise specified._
 - _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build using script
+## 1. Build using script
 
 If you want to build PHP using manual steps, go to STEP 2.
 
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.10/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.11/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -37,16 +37,16 @@ bash build_php.sh   [Provide -t option for executing build with tests]
 
 If the build completes successfully, go to Step 6. In case of error, check `logs` for more details or go to Step 2 to follow manual build steps.
 
-## Step 2: Install prerequisites
+## 2. Install prerequisites
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.3.10"
-PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
+PACKAGE_VERSION="8.3.11"
+PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
-### 2.1) Install the system dependencies
+### 2.1. Install the system dependencies
 
 - RHEL (8.8, 8.10)
 
@@ -85,16 +85,16 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline8 libreadline-dev libzip-dev nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc-10 g++-10 git curl tar gcc make bzip2 wget
   ```
 
-### 2.2) Set up GCC 10
+### 2.2. Set up GCC 10
 
 - Build GCC 10.3.0 and update alternative for cc (Only on Ubuntu 20.04)
 
   ```bash
   ver=10.3.0
   cd "$SOURCE_ROOT"
-  url=https://ftp.gnu.org/gnu/gcc/gcc-${ver}/gcc-${ver}.tar.gz
+  url=https://ftp.gnu.org/gnu/gcc/gcc-$ver/gcc-$ver.tar.gz
   curl -sSL $url | tar xzf - || error "gcc $ver"
-  cd gcc-${ver}
+  cd gcc-$ver
   ./contrib/download_prerequisites
   mkdir build-gcc; cd build-gcc
   ../configure --enable-languages=c,c++ --disable-multilib
@@ -109,18 +109,18 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   source /opt/rh/gcc-toolset-13/enable
   ```
 
-### 2.3) Set up other Env variables:
+### 2.3. Set up other Env variables:
 
 - Set Environment (Only on SLES)
 
   ```bash
   export PREFIX=/usr/local
-  export PATH=${PREFIX}/bin${PATH:+:${PATH}}
-  PKG_CONFIG_PATH=${PREFIX}/lib/pkgconfig:${PREFIX}/lib64/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}
+  export PATH=$PREFIX/bin${PATH:+:$PATH}
+  PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig:$PREFIX/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
   export PKG_CONFIG_PATH
-  LD_LIBRARY_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+  LD_LIBRARY_PATH=$PREFIX/lib:$PREFIX/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
   export LD_LIBRARY_PATH
-  LD_RUN_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_RUN_PATH:+:${LD_RUN_PATH}}
+  LD_RUN_PATH=$PREFIX/lib:$PREFIX/lib64${LD_RUN_PATH:+:$LD_RUN_PATH}
   export LD_RUN_PATH
   ```
 
@@ -128,10 +128,10 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
   ```bash
   export PREFIX=/usr/local
-  export PATH=${PREFIX}/bin${PATH:+:${PATH}}
+  export PATH=$PREFIX/bin${PATH:+:$PATH}
   ```
 
-### 2.4) Build additional dependencies
+### 2.4. Build additional dependencies
 
 
 - Openssl (Only on SLES 12 SP5)
@@ -139,10 +139,10 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   ```bash
   ver=1.1.1g
   cd $SOURCE_ROOT
-  wget --no-check-certificate https://www.openssl.org/source/old/1.1.1/openssl-${ver}.tar.gz
-  tar xvf openssl-${ver}.tar.gz
-  cd openssl-${ver}
-  ./config --prefix=${PREFIX}
+  wget --no-check-certificate https://www.openssl.org/source/old/1.1.1/openssl-$ver.tar.gz
+  tar xvf openssl-$ver.tar.gz
+  cd openssl-$ver
+  ./config --prefix=$PREFIX
   make
   sudo make install
   sudo mkdir -p /usr/local/etc/openssl
@@ -156,15 +156,15 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   ```bash
   ver=7.60.0
   cd $SOURCE_ROOT
-  wget https://github.com/curl/curl/releases/download/curl-7_60_0/curl-${ver}.tar.gz
-  tar xvf curl-${ver}.tar.gz
-  cd curl-${ver}
-  ./configure --prefix=${PREFIX}
+  wget https://github.com/curl/curl/releases/download/curl-7_60_0/curl-$ver.tar.gz
+  tar xvf curl-$ver.tar.gz
+  cd curl-$ver
+  ./configure --prefix=$PREFIX
   make
   sudo make install
   ```
 
-## Step 3: Build PHP
+## 3. Build PHP
 
 - Get the source code
 
@@ -175,8 +175,8 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
 - Configure and build
   ```bash
-  cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-  ./configure --prefix=${PREFIX} \
+  cd "$SOURCE_ROOT/php-$PACKAGE_VERSION"
+  ./configure --prefix=$PREFIX \
       --without-pcre-jit --without-pear \
       --enable-mysqlnd --with-pdo-mysql \
       --with-pdo-pgsql=/usr/bin/pg_config \
@@ -189,12 +189,12 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
   make -j$(nproc)
   ```
 
-## Step 4: Run test cases (Optional)
+## 4. Run test cases (Optional)
 
 - Run tests (on all distros):
 
     ```bash
-    cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
+    cd "$SOURCE_ROOT/php-$PACKAGE_VERSION"
     rm ./ext/opcache/tests/log_verbosity_bug.phpt
     make TEST_PHP_ARGS=-j$(nproc) test
     ```
@@ -204,43 +204,40 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
 
 - _Following Test Cases will fail on both s390x and intel:_
 
-- SLES 12 SP5: 
-  ```
-  ext/standard/tests/strings/setlocale_variation2.phpt
-  ```
+  - SLES 12 SP5: 
+    ```
+    ext/standard/tests/strings/setlocale_variation2.phpt
+    ```
 
-- SLES 15 SP6:
-  ```
-  ext/dom/tests/DOMNode_isEqualNode.phpt
-  ```
+  - SLES 15 SP6:
+    ```
+    ext/dom/tests/DOMNode_isEqualNode.phpt
+    ```
 
-- RHEL 8.x:
-  ```
-  ext/openssl/tests/ecc_custom_params.phpt
-  ```
-    
-- RHEL 9.x:  
-  ```
-  ext/openssl/tests/openssl_error_string_basic_openssl3.phpt
-  ext/openssl/tests/openssl_private_decrypt_basic.phpt
-  ext/openssl/tests/openssl_x509_verify.phpt
-  ext/openssl/tests/session_meta_capture.phpt
-  ext/openssl/tests/stream_crypto_flags_001.phpt
-  ext/openssl/tests/stream_crypto_flags_002.phpt
-  ext/openssl/tests/stream_crypto_flags_003.phpt
-  ext/openssl/tests/stream_crypto_flags_004.phpt
-  ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt
-  ext/openssl/tests/tls_wrapper.phpt
-  ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
-  ext/openssl/tests/tlsv1.0_wrapper.phpt
-  ext/openssl/tests/tlsv1.1_wrapper.phpt
-  ext/phar/tests/phar_setsignaturealgo2.phpt
-  ext/phar/tests/tar/phar_setsignaturealgo2.phpt
-  ext/phar/tests/tar/tar_openssl_hash.phpt
-  ext/phar/tests/test_signaturealgos.phpt
-  ext/phar/tests/zip/phar_setsignaturealgo2.phpt
-  ext/openssl/tests/ecc_custom_params.phpt
-  ```
+  - RHEL 8.x:
+    ```
+    ext/openssl/tests/ecc_custom_params.phpt
+    ```
+
+  - RHEL 9.x:  
+    ```
+    ext/phar/tests/phar_setsignaturealgo2.phpt
+    ext/phar/tests/tar/phar_setsignaturealgo2.phpt
+    ext/phar/tests/test_signaturealgos.phpt
+    ext/phar/tests/zip/phar_setsignaturealgo2.phpt
+    ext/openssl/tests/ecc_custom_params.phpt
+    ext/openssl/tests/openssl_x509_verify.phpt
+    ext/openssl/tests/session_meta_capture.phpt
+    ext/openssl/tests/stream_crypto_flags_001.phpt
+    ext/openssl/tests/stream_crypto_flags_002.phpt
+    ext/openssl/tests/stream_crypto_flags_003.phpt
+    ext/openssl/tests/stream_crypto_flags_004.phpt
+    ext/openssl/tests/tls_min_v1.0_max_v1.1_wrapper.phpt
+    ext/openssl/tests/tls_wrapper.phpt
+    ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
+    ext/openssl/tests/tlsv1.0_wrapper.phpt
+    ext/openssl/tests/tlsv1.1_wrapper.phpt
+    ```
 
   _**Note:**_
 
@@ -253,15 +250,15 @@ PHP_URL="https://www.php.net/distributions/php-${PACKAGE_VERSION}.tar.gz"
     ```
     make test TESTS=tests/output/stream_isatty_err.phpt
     ```
-## Step 5: Install PHP
+## 5. Install PHP
 
 ```bash
-cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
+cd "$SOURCE_ROOT/php-$PACKAGE_VERSION"
 sudo make install
 sudo cp php.ini-development $PREFIX/lib/
 ```
 
-## Step 6: Verify installation
+## 6. Verify installation
 
 ```bash
 /usr/local/bin/php -v
@@ -270,10 +267,9 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.3.10 (cli) (built: Sep  4 2024 07:11:57) (NTS)
+PHP 8.3.11 (cli) (built: Sep 13 2024 13:23:36) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.3.10, Copyright (c) Zend Technologies
-
+Zend Engine v4.3.11, Copyright (c) Zend Technologies
 ```
 
 ### References:
