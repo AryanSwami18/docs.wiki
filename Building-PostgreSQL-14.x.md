@@ -2,61 +2,46 @@
 
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.8, 8.9, 8.10) have `10.23`
-* RHEL (9.2, 9.3, 9.4) have `13.13`     
-* SLES (12 SP5) has `14.11`
-* SLES (15 SP5) has `14.12`
-* Ubuntu (20.04, 22.04, 24.04) have `14.12`
-* Ubuntu (23.10) has `15.5`
+* RHEL (8.8, 8.10) have `10.23`
+* RHEL (9.2, 9.4) have `13.14`     
+* SLES (12 SP5, 15 SP5, 15 SP6) have `14.13`
+* Ubuntu (20.04, 22.04, 24.04) have `14.13`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.12 on Linux on IBM Z for
-* RHEL(8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-* Ubuntu (23.04, 23.10)
-* SLES (12 SP5)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 14.13 on Linux on IBM Z for
+* RHEL(8.8, 8.10, 9.2, 9.4)
 
-_**Note:** On Ubuntu (20.04, 22.04, 24.04), PostgreSQL(postgresql-14) can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)
+_**Note:** On Ubuntu (20.04, 22.04, 24.04), PostgreSQL(postgresql-14) can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)_
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build using script
+## 1. Build using script
 
 If you want to build postgreSQL using manual steps, go to STEP 2.
 
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.12/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/14.13/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh
 ```
 If the build completes successfully, follow the notes at the end of the script and go to STEP 3. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
 
-## Step 2: Build and Install PostgreSQL
-#### 2.1) Install dependencies
+## 2. Build and Install PostgreSQL
+#### 2.1. Install dependencies
 
   ```
   export SOURCE_ROOT=/<source_root>/
   ```
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl
   ```
 
-* Ubuntu (23.04, 23.10)
-  ```
-  sudo apt-get update
-  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
-  ````
-
-* SLES (12 SP5)
-  ```
-  sudo zypper install -y git-core wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex patch curl
-  ```
-  
-#### 2.2) Create postgres user
+#### 2.2. Create postgres user
 
   ```
   sudo useradd postgres -m -U
@@ -65,18 +50,18 @@ If the build completes successfully, follow the notes at the end of the script a
  
   _**Note:** Please note that `/usr/sbin` is available in `PATH` environment variable._
 
-#### 2.3) Download PostgreSQL source code
+#### 2.3. Download PostgreSQL source code
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v14.12/postgresql-14.12.tar.gz
-  tar xf postgresql-14.12.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v14.13/postgresql-14.13.tar.gz
+  tar xf postgresql-14.13.tar.gz
   ```
 
-#### 2.4) Build and Install PostgreSQL
+#### 2.4. Build and Install PostgreSQL
 
   ```
-  cd $SOURCE_ROOT/postgresql-14.12
+  cd $SOURCE_ROOT/postgresql-14.13
   ./configure
   make
   make check
@@ -84,21 +69,21 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
   _**Note:** Before you run `make check` make sure LANG environment variable is *not* set. `unset LANG` if it is already set._
 
-#### 2.5) Update the PATH variable
+#### 2.5. Update the PATH variable
 
   ```
   export PATH=$PATH:/usr/local/pgsql/bin
   ```
 
-## Step 3: Set up PostgreSQL server (Optional)
-#### 3.1) Create PostgreSQL data directory to store data and make postgres user as the owner
+## 3. Set up PostgreSQL server (Optional)
+#### 3.1. Create PostgreSQL data directory to store data and make postgres user as the owner
 
   ```
   sudo mkdir -p /usr/local/pgsql/data
   sudo chown postgres:postgres /usr/local/pgsql/data
   ```
 
-#### 3.2) Initialize PostgreSQL data directory as postgres user
+#### 3.2. Initialize PostgreSQL data directory as postgres user
 
   ```
   su postgres -s /bin/bash
@@ -109,7 +94,7 @@ If the build completes successfully, follow the notes at the end of the script a
 
   _**Note:** Please make sure the directory `/usr/local/` has sufficient read and execute permissions when initializing._
 
-#### 3.3) Start the PostgreSQL server
+#### 3.3. Start the PostgreSQL server
 
   ```
   pg_ctl -D /usr/local/pgsql/data/ -l logfile start
