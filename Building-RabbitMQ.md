@@ -7,7 +7,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 24.04 has `3.12.1-1`
 * SLES (15 SP5, 15 SP6) have `3.8.11-150300.3.14.1`
 
-The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 3.13.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 3.13.7 on Linux on IBM Z for the following distributions:
 *	RHEL (8.8, 8.10, 9.2, 9.4)
 *	SLES (12 SP5, 15 SP5, 15 SP6)
 *	Ubuntu (20.04, 22.04, 24.04)
@@ -16,16 +16,16 @@ _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and install RabbitMQ
+## 1. Build and Install RabbitMQ
 
-#### 1.1) Build using script
+#### 1.1. Build using script
 
 If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.13.6/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/3.13.7/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh
@@ -34,7 +34,7 @@ bash build_rabbitmq.sh
 
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
-#### 1.2) Install dependencies
+#### 1.2. Install dependencies
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```  
@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   
 * SLES (12 SP5, 15 SP5, 15 SP6)
   ```
-  sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel perl libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools
+  sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel perl libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools libnghttp2-devel
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
@@ -62,12 +62,12 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
-* Install Erlang 26.2.3
+* Install Erlang 27.0.1
 
-  See this article for complete build/install instructions: [Building Erlang on Z](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang/d4d7222ba3279ed2d23b38396ecd01d20298f308).
+  See this article for complete build/install instructions: [Building Erlang on Z](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang/6fa7fad1d3a4148079fce4fece42c7b0c366e011)
 
 
-#### 1.3) Set environment variables
+#### 1.3. Set environment variables
 
   ```bash
   export PATH=$PATH:$ERL_TOP/bin
@@ -76,7 +76,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   ```
 _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install Erlang via script, erl is already in /usr/bin_
 
-#### 1.4) Install Elixir
+#### 1.4. Install Elixir
   ```bash
   cd $SOURCE_ROOT
   git clone --depth 1 -b v1.17.2 https://github.com/elixir-lang/elixir.git
@@ -87,26 +87,26 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
   elixir --version
   ```
 
-#### 1.5) Download the source and build RabbitMQ Server
+#### 1.5. Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.13.6/rabbitmq-server-3.13.6.tar.xz
-  tar -xf rabbitmq-server-3.13.6.tar.xz
-  cd rabbitmq-server-3.13.6
+  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v3.13.7/rabbitmq-server-3.13.7.tar.xz
+  tar -xf rabbitmq-server-3.13.7.tar.xz
+  cd rabbitmq-server-3.13.7
   make
   sudo env PATH=$PATH make install   # For RHEL and SLES
   sudo make install                  # For Ubuntu only
   ```
 
-## Step 2: Start RabbitMQ server(Optional)
+## 2. Start RabbitMQ server(Optional)
 
-#### 2.1) Running RabbitMQ from source(Optional)
+#### 2.1. Running RabbitMQ from source(Optional)
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-3.13.6
+  cd $SOURCE_ROOT/rabbitmq-server-3.13.7
   sudo env PATH=$PATH make run-broker
   ```
 
-#### 2.2) Running RabbitMQ from script (Optional)
+#### 2.2. Running RabbitMQ from script (Optional)
   * Create directory for RabbitMQ
     ```
     sudo mkdir /etc/rabbitmq
@@ -116,10 +116,10 @@ _**Note:** `ERL_TOP` is defined when installing Erlang. However, if you install 
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-3.13.6
+    cd $SOURCE_ROOT/rabbitmq-server-3.13.7
     sudo ln -s $PWD/plugins deps/rabbit/plugins
-    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.13.6/deps/rabbit/
-    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.13.6/deps/rabbit/
+    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-3.13.7/deps/rabbit/
+    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-3.13.7/deps/rabbit/
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server
     ```  
