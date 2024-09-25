@@ -5,7 +5,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.20.0) was verified at the time of creation of these instructions_
+_**Note:** Neo4j (v5.23.0) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install dependencies
 
@@ -13,12 +13,12 @@ _**Note:** Neo4j (v5.20.0) was verified at the time of creation of these instruc
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4)
    ```
    sudo yum install -y git wget tar
    ```
 
-* SLES 15 SP5
+* SLES 15 (SP5, SP6)
    ```
    sudo zypper install -y git wget tar
    ```
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
 * With Eclipse Temurin 
    * Download and install Eclipse Temurin JDK (Java 17, 21) from [here](https://adoptium.net/temurin/releases/).
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4)
 
    * With OpenJDK17
       ```
@@ -54,14 +54,14 @@ export SOURCE_ROOT=/<source_root>/
       sudo yum install -y java-21-openjdk-devel
       ```
 
-* SLES 15 SP5
+* SLES 15 (SP5, SP6)
 
    * With OpenJDK17
       ```
       sudo zypper install -y java-17-openjdk-devel
       ```
       
-    _**Note:** At the time creation of these build instructions the 'java-21-openjdk-devel' package was not found in the available repositories of SLES 15 SP5 ._
+    _**Note:** At the time creation of these build instructions the 'java-21-openjdk-devel' package was not found in the available repositories of SLES 15 SP5, SP6 ._
      
 
 * Ubuntu (20.04, 22.04, 24.04)
@@ -89,9 +89,9 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT
    git clone https://github.com/neo4j/neo4j.git
    cd neo4j
-   git checkout 5.20.0
-   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.20.0.patch -P $SOURCE_ROOT
-   git apply $SOURCE_ROOT/neo4j-5.20.0.patch
+   git checkout 5.23.0
+   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.23.0.patch -P $SOURCE_ROOT
+   git apply $SOURCE_ROOT/neo4j-5.23.0.patch
    mvn clean install -DskipTests
    ```
 
