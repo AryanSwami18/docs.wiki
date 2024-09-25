@@ -1,6 +1,6 @@
 # Building Kubernetes Minikube
 
-[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.33.1 on Linux on IBM Z.
+[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.34.0 on Linux on IBM Z.
 
 _**General Notes:**_
 
@@ -13,25 +13,25 @@ _**General Notes:**_
 
 ## Step 1: Install Dependencies
 
-* RHEL (7.8, 7.9, 8.8, 8.9)
+* RHEL (8.8, 8.10)
 
      ```bash
      sudo yum install -y wget curl git make
      ```
 
-* RHEL (9.2, 9.3)
+* RHEL (9.2, 9.4)
 
      ```bash
      sudo yum install -y --allowerasing wget curl git make
      ```
 
-* SLES (12 SP5, 15 SP5)
+* SLES (15 SP5, 15 SP6)
 
      ```bash
      sudo zypper install -y wget curl git make
      ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
      ```bash
      sudo apt-get update
@@ -43,7 +43,7 @@ _**General Notes:**_
 ```bash
 cd $SOURCE_ROOT
 export KUBERNETES_VERSION=v1.23.16
-curl -LO https://github.com/kubernetes/minikube/releases/download/v1.33.1/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
+curl -LO https://github.com/kubernetes/minikube/releases/download/v1.34.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
 curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
 ```
 
@@ -111,17 +111,7 @@ The dashboard can then be accessed via `http://<host_ip>:8001/api/v1/namespaces/
 
 ## Step 4: Sample application deployment (optional)
 
-### 4.1) Install `buildx` tool (Only for SLES 12 SP5)
-
-```bash
-cd $SOURCE_ROOT
-wget https://github.com/docker/buildx/releases/download/v0.10.2/buildx-v0.10.2.linux-s390x
-mkdir -p ~/.docker/cli-plugins
-cp buildx-v0.10.2.linux-s390x ~/.docker/cli-plugins/docker-buildx
-chmod a+x ~/.docker/cli-plugins/docker-buildx
-```
-
-### 4.2) Build `echoserver` image
+### 4.1) Build `echoserver` image
 
 ```bash
 cd $SOURCE_ROOT
@@ -132,7 +122,7 @@ docker tag k8s.gcr.io/e2e-test-images/echoserver:2.5-linux-s390x echoserver:2.5
 minikube image load echoserver:2.5
 ```
 
-### 4.3) Create a sample deployment
+### 4.2) Create a sample deployment
 
 ```bash
 kubectl create deployment hello-minikube --image=echoserver:2.5
@@ -145,7 +135,7 @@ It may take a moment, but your deployment will soon show up when you run:
 kubectl get services hello-minikube
 ```
 
-### 4.4) LoadBalancer deployments
+### 4.3) LoadBalancer deployments
 
 To access a LoadBalancer deployment, use the `minikube tunnel` command. Here is an example deployment:
 
