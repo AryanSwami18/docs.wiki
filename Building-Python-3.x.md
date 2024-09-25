@@ -4,39 +4,39 @@ Below versions of Python are available in respective distributions at the time o
 * RHEL (8.8, 8.10) have `3.12.3`
 * RHEL (9.2, 9.4) have `3.12.1`
 * SLES 12 SP5 has `3.6.15`
-* SLES 15 SP5 has `3.11.9`
+* SLES 15 SP5 has `3.12.3`
 * SLES 15 SP6 has `3.12.4`
 * Ubuntu 20.04 has `3.9.5`
-* Ubuntu 22.04 has `3.10.12`
+* Ubuntu 22.04 has `3.11.0`
 * Ubuntu 24.04 has `3.12.3`
 
-The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.12.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.12.6 on Linux on IBM Z for following distributions:
 * RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (12 SP5, 15 SP5)
+* SLES (12 SP5, 15 SP5, 15 SP6)
 * Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and Install Python 3.12.x
+## 1: Build and Install Python 3.12.x
 
 
-#### 1.1) Build using script
+### 1.1. Build using script
 
    If you want to build Python using manual steps, go to STEP 1.2.
 
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.12.4/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.12.6/build_python3.sh
 
    # Build Python
    bash build_python3.sh  [Provide -t option for executing build with tests] 
    ```
 
 If the build completes successfully, go to STEP 1.7. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
-#### 1.2) Install dependencies
+### 1.2. Install dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -51,7 +51,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libuuid-devel make ncurses-devel tar tk-devel wget xz-devel zlib-devel gzip 
     ```
 
-*   SLES 15 SP5
+*   SLES (15 SP5, 15 SP6)
     ```bash
     sudo zypper install -y gawk gcc gcc-c++ gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make ncurses-devel tar tk-devel wget xz-devel zlib-devel gzip 
     ```
@@ -63,7 +63,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev patch
     ```
 
-#### 1.3) Build additional dependencies
+### 1.3. Build additional dependencies
 
 * Build and install OpenSSL from source (SLES 12 SP5 only)
    ```
@@ -83,69 +83,68 @@ export SOURCE_ROOT=/<source_root>/
 
    ```
 
-#### 1.4) Download source code
+### 1.4. Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.12.4/Python-3.12.4.tgz
-tar -xzf Python-3.12.4.tgz
+wget https://www.python.org/ftp/python/3.12.6/Python-3.12.6.tgz
+tar -xzf Python-3.12.6.tgz
 ```
 
-#### 1.5) Configure the build
+### 1.5. Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.12.4
+cd $SOURCE_ROOT/Python-3.12.6
 ./configure --prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.12.4
+cd $SOURCE_ROOT/Python-3.12.6
 ./configure --prefix=/usr/local
 ```
 
-#### 1.6) Build the source and install the binaries
+### 1.6. Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.12.4
+cd $SOURCE_ROOT/Python-3.12.6
 make
 sudo make install
 
 sudo cp -f /etc/python3start /etc/pythonstart  #Only on SLES 12 SP5 if file `/etc/pythonstart` does not exist
 ```
 
-#### 1.7) Verify Python3 version
+### 1.7. Verify Python3 version
 ```
 python3 -V
 ```
 The output should be:
 ```bash
-Python 3.12.4
+Python 3.12.6
 ```
-## Step 2: Testing (Optional)
-#### 2.1) Run the functional verification test suites
+## 2: Testing (Optional)
+### 2.1. Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.12.4
+cd $SOURCE_ROOT/Python-3.12.6
 ```
 Run the test suites
 ```bash
 make test
 ```
 
-#### 2.2) Make verbose test suite
+### 2.2. Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.12.4
+cd $SOURCE_ROOT/Python-3.12.6
 make test TESTOPTS="-v test_<suite_name>"
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.12.4
-make test TESTOPTS="-v test_pdb"
+cd $SOURCE_ROOT/Python-3.12.6
+make test TESTOPTS="-v test_pty"
 ```
 
-_**Note:** Following python test cases have been observed to fail intermittently. They should pass on rerun._
+_**Note:** Following python test case has been observed to fail intermittently. It should pass on rerun._
 
-* `test_cppext` 
-* `test_tools`
+* `test_pty` 
 
 ## References:
-- [Release notes for Python 3.12.4](https://www.python.org/downloads/release/python-3124/)
+- [Release notes for Python 3.12.6](https://www.python.org/downloads/release/python-3126/)
 - https://github.com/python/cpython#testing
 - https://www.python.org
