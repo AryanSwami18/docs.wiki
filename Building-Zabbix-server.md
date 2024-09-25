@@ -5,12 +5,13 @@ Below versions of [Zabbix](https://www.zabbix.com/) server are available in resp
 *   RHEL (8.8, 8.10) have `6.0.29`
 *   RHEL (9.2, 9.4) have `6.0.30`
 *   SLES 15 SP5 has `4.0.50`
+*   SLES 15 SP6 has `6.0.28`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
 
-The instructions provided below specify the steps to build Zabbix server version 6.0.31 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 7.0.3 on Linux on IBM Z for following distributions:
 *    RHEL (8.8, 8.10, 9.2, 9.4)
-*    SLES (12 SP5, 15 SP5)
+*    SLES (15 SP5, 15 SP6)
 *    Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
@@ -26,7 +27,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/6.0.31/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.3/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -56,10 +57,17 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     gpgcheck = 1
     EOF
     sudo mv MariaDB.repo /etc/yum.repos.d/
-    sudo yum install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd git \
-        httpd php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel \
-        pcre-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
-        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny php-fpm MariaDB-server MariaDB-client mysql-devel
+    
+    sudo yum install -y autoconf libtool cmake openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel \
+      libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel \
+      git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget  \
+      initscripts httpd tar wget curl vim pcre pcre-devel make net-snmp net-snmp-devel httpd-devel \
+      git libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel \
+      libevent-devel libyaml-devel perl-IPC-Run3 bzip2-devel curl-devel \
+      enchant-devel gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel libXpm-devel libxslt-devel \
+      recode-devel readline-devel gdbm-devel libdb-devel automake patch pkgconfig \
+      ncurses-devel boost-devel check-devel perl-Test-Simple perl-Time-HiRes  pam-devel hostname \
+      bison aspell MariaDB-server MariaDB-client mysql-devel    
     sudo yum groupinstall -y 'Development Tools'
     ```
 
@@ -73,26 +81,8 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo yum groupinstall -y 'Development Tools'
     ```
 
-* SLES 12 SP5
 
-    ```bash
-    sudo zypper install -y wget tar curl vim gcc7 gcc7-c++ make net-snmp net-snmp-devel net-tools git apache2 apache2-devel \
-        apache2-mod_php72 php72 php72-mysql php72-xmlreader php72-xmlwriter php72-gd php72-bcmath php72-mbstring \
-        php72-ctype php72-sockets php72-gettext php72-ldap libcurl-devel libxml2 libxml2-devel openldap2-devel openldap2 \
-        libevent-devel pcre-devel automake libyaml-devel perl-YAML-LibYAML perl-IPC-Run3 cmake glibc-locale libmysqld-devel \
-        libnghttp2-devel which gzip libopenssl-devel ncurses-devel bison boost-devel check-devel gawk pam-devel patch
-    curl -L https://cpanmin.us | sudo perl - --self-upgrade
-    sudo cpanm Path::Tiny
-    export LC_CTYPE="en_US.UTF-8"
-
-    #switch to GCC 7
-    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-7 40
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 40
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 40
-    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-7 40
-    ```
-
-* SLES 15 SP5
+* SLES (15 SP5, 15 SP6)
 
     ```bash
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel net-tools git apache2 apache2-devel mariadb \
@@ -107,10 +97,24 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
     ```bash
     sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
-      libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php7.4-xml \
-      php7.4-gd php-bcmath php-mbstring php7.4-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
-      libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
+    sudo apt-get -y install wget curl perl vim make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
+        libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 apache2-dev mysql-server \
+        libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
+        libyaml-dev libyaml-libyaml-perl libpng-dev libpath-tiny-perl libipc-run3-perl build-essential \
+        locales language-pack-de \
+        autoconf libtool libssl-dev libjpeg-dev libxpm-dev \
+        libreadline8 libreadline-dev libzip-dev libxslt1-dev \
+        nginx openssl zlib1g-dev libfreetype6-dev\
+        libsqlite3-dev libonig-dev libpq-dev \
+        gcc-10 g++-10 tar bzip2
+        
+        #switch to GCC 10
+        sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-10 40
+        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 40
+        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 40
+        sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-10 40
+        
+        export PATH=${PREFIX}/bin${PATH:+:${PATH}}
     ```
 
 * Ubuntu 22.04
@@ -140,50 +144,57 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     export LANG='en_US.UTF-8'
     export LANGUAGE='en_US.UTF-8'
     ```
- * ####  Build and install cmocka (SLES)
-   ```bash
-   cd "$SOURCE_ROOT"
-   git clone https://gitlab.com/cmocka/cmocka.git
-   cd cmocka
-   git checkout cmocka-1.1.5
-   mkdir -p build
-   cd build
-   cmake -DCMAKE_INSTALL_PREFIX=/usr ..
-   sudo make install
-   ``` 
+*  ####  Build and install cmocka (RHEL 8.x, SLES)
+     ```bash
+     cd "$SOURCE_ROOT"
+     git clone https://gitlab.com/cmocka/cmocka.git
+     cd cmocka
+     git checkout cmocka-1.1.5
+     mkdir -p build
+     cd build
+     cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+     sudo make install
+     ``` 
 
-* ####  Build and install MariaDB (SLES 12 SP5)
-   ```bash
-   sudo mv /etc/my.cnf /etc/my.cnf.old    # if /etc/my.cnf already exists
+* ####  Build PHP-8.x (RHEL 8.x, Ubuntu-20.04)
+  ```bash
+  cd "$SOURCE_ROOT"
+  PHP_VERSION="8.3.9"
+  PHP_URL="https://www.php.net/distributions/php-${PHP_VERSION}.tar.gz"
+  wget -qO- $PHP_URL | tar xzf -
+  cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
+  
+  ./configure --prefix=${PREFIX} --enable-zts \
+    --without-pcre-jit --without-pear \
+    --with-pdo-mysql=mysqlnd --with-mysqli=mysqlnd \
+    --with-readline --with-gettext \
+    --with-apxs2=/usr/bin/apxs \
+    --enable-gd --with-jpeg \
+    --with-freetype --with-xpm --with-openssl \
+    --with-xsl --with-gmp --with-zip \
+    --with-mhash --enable-intl \
+    --enable-fpm --enable-exif --enable-xmlreader \
+    --enable-sockets --enable-ctype --enable-sysvsem \
+    --enable-sysvshm --enable-sysvmsg \
+    --enable-shmop --enable-pcntl --enable-mbstring \
+    --enable-soap --enable-bcmath --enable-calendar \
+    --enable-ftp --enable-zend-test=shared \
+    --with-curl=/usr --with-zlib --with-zlib-dir=/usr/local
    
-   # Download mariadb
-   cd "$SOURCE_ROOT"
-   git clone https://github.com/MariaDB/server.git mariadb_server
-   cd mariadb_server
-   git checkout mariadb-10.10.2
-   git submodule update --init --recursive
-   # Build and install mariadb
-   mkdir build  && cd build
-   cmake "$SOURCE_ROOT"/mariadb_server
-   make
-   sudo make install
-   printf -- "Build mariadb success\n"
-    
-   export PATH=$PATH:/usr/sbin
-   sudo groupadd mysql || true
-   sudo useradd -g mysql mysql || true
-   cd /usr/local/mysql
-   sudo chown -R mysql .
-   sudo chmod -R o+rwx .
-   sudo scripts/mysql_install_db --user=mysql
-   sudo cp support-files/mysql.server /etc/init.d/mysql
-
-   # Create symlinks
-   sudo ln -sf /usr/local/mysql/bin/mysqladmin /usr/bin/
-   sudo ln -sf /usr/local/mysql/bin/mysqld_safe /usr/bin/
-   sudo ln -sf /usr/local/mysql/bin/mysql /usr/bin/
-   ```
- 
+  make -j$(nproc)
+  sudo make install
+  
+  sudo install -m644 php.ini-production ${PREFIX}/lib/php.ini
+  sudo sed -i "s@php/includes\"@&\ninclude_path = \".:/usr/local/lib/php\"@" /usr/local/lib/php.ini
+  sudo sed -i "s/;mysqli.allow_local_infile = On/mysqli.allow_local_infile = On/" /usr/local/lib/php.ini
+  sudo sed -i "s/;opcache.enable=1/opcache.enable=1/" /usr/local/lib/php.ini
+  sudo sed -i "s/;opcache.enable_cli=0/opcache.enable_cli=1/" /usr/local/lib/php.ini
+  sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /usr/local/lib/php.ini
+  sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /usr/local/lib/php.ini
+  sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /usr/local/lib/php.ini
+  sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/php.ini
+  
+  ```
 ## Step 3: Enable PHP support by modifying Apache configuration file
 
 * RHEL
@@ -213,8 +224,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
        echo "<Directory />" >> httpd.conf
        echo "DirectoryIndex index.php" >> httpd.conf
        echo "</Directory>" >> httpd.conf
-       echo "LoadModule php7_module /usr/lib64/apache2/mod_php7.so" >> httpd.conf # (SLES 12 SP5)
-       echo "LoadModule php_module /usr/lib64/apache2/mod_php8.so" >> httpd.conf # (SLES 15 SP5)
+       echo "LoadModule php_module /usr/lib64/apache2/mod_php8.so" >> httpd.conf # (SLES 15 SP5, SLES 15 SP6)
        sudo chmod 644 httpd.conf
         ```
 
@@ -255,7 +265,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     cd $SOURCE_ROOT
     git clone https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 6.0.31
+    git checkout 7.0.3
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
     ```
@@ -275,6 +285,8 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     cd $SOURCE_ROOT/zabbix
     make tests
     ```
+_**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might fail since these tests are written for Europe/Riga time zone. Run the following command to make the test case pass - `TZ=Europe/Riga tests/tests_run.pl --suite macro_functions`._
+
 
 *  Install Zabbix web interface
 
@@ -319,7 +331,6 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     * SLES
       ```bash
       sudo service apache2 restart
-      sudo mysqld_safe --user=mysql &   # (SLES 12 SP5)
       sudo service mariadb restart      # (SLES 15 SP5)
       ```
 
@@ -360,7 +371,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
 ## Step 6: Change php.ini file
 
- * RHEL (8.x, 9.x)
+ * RHEL (9.x)
 
     * `/etc/php.ini`
 
@@ -371,17 +382,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php.ini
         ```
 
- *  SLES 12 SP5
-
-    * `/etc/php7/apache2/php.ini`
-
-        ```bash
-        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php7/apache2/php.ini
-        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php7/apache2/php.ini
-        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php7/apache2/php.ini
-        ```
-
- *  SLES 15 SP5
+ *  SLES (15 SP5, 15 SP6)
 
     * `/etc/php8/apache2/php.ini`
 
@@ -390,17 +391,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php8/apache2/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php8/apache2/php.ini
         ```
-
-* Ubuntu 20.04
-
-    * `/etc/php/7.4/apache2/php.ini`
-
-        ```bash
-        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/7.4/apache2/php.ini
-        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/7.4/apache2/php.ini
-        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/7.4/apache2/php.ini
-        ```
-
+        
 * Ubuntu 22.04
 
     * `/etc/php/8.1/apache2/php.ini`
@@ -512,5 +503,5 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
           ```
 
 #### References:
-- https://www.zabbix.com/documentation/6.0/manual/installation
+- https://www.zabbix.com/documentation/7.0/manual/installation
 - https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/
