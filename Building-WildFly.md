@@ -7,8 +7,8 @@ _**General Notes:**_
 
 [WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly (v33.0.1.Final) was verified at the time of creation of these instructions
-### Step 1: Install Java
+_**Note:**_ WildFly (v33.0.2.Final) was verified at the time of creation of these instructions
+## 1. Install Java
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -53,7 +53,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-21-openjdk
     ```
-  * SLES (15 SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
@@ -61,15 +61,15 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
-_**Note:** Versions (v11.0.21, v17.0.9 and v21.0.1.0) of IBM Semeru Runtime and (v11.0.21 and v17.0.9) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
+_**Note:** Versions (v11.0.24+8, v17.0.12+7 and v21.0.4+7) of IBM Semeru Runtime and (v11.0.24+8, v17.0.12+7 and v21.0.4+7) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
 
-### Step 2: Set environment variables
+## 2. Set environment variables
 ```bash
 export JAVA_HOME=<path to Java installation directory>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-### Step 3: Run the server
+## 3. Run the server
 
 To start the server, extract binary tar to /<source_root>/ and follow steps given below
 
