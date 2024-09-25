@@ -22,7 +22,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v10.3.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v10.4.0) was verified at the time of creation of these instructions_
 
 ## Step 1: Install dependencies
 
@@ -59,7 +59,7 @@ _**Note:** Ansible(v10.3.0) was verified at the time of creation of these instru
 
 * Install Python version `3.12.x` (Ubuntu, SLES 12 SP5 and SLES 15 SP5)
 
-    * Instructions for building Python 3.12.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python)
+    * Instructions for building Python 3.12.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
 
 ## Step 2: Install Ansible
 
@@ -67,8 +67,8 @@ _**Note:** Ansible(v10.3.0) was verified at the time of creation of these instru
 pip3 install cryptography==3.3.2 # For all distros except RHEL distros
 python3.12 -m pip install cryptography==3.3.2 # For RHEL distros
 
-pip3 install ansible==10.3.0 # For all distros except RHEL distros     
-python3.12 -m pip install ansible==10.3.0 --use-pep517 # For RHEL distros
+pip3 install ansible==10.4.0 # For all distros except RHEL distros     
+python3.12 -m pip install ansible==10.4.0 --use-pep517 # For RHEL distros
 ```
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
