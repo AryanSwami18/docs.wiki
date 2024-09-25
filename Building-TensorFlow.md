@@ -1,15 +1,15 @@
 # Building TensorFlow
 
-The instructions provided below specify the steps to build [TensorFlow](https://www.tensorflow.org/) version 2.13.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [TensorFlow](https://www.tensorflow.org/) version 2.16.1 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (20.04, 22.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1: Build and Install TensorFlow v2.13.0
+## Step 1: Build and Install TensorFlow v2.16.1
 
 #### 1.1) Build using script
 
@@ -18,10 +18,10 @@ If you want to build TensorFlow using manual steps, go to STEP 1.2.
 Use the following commands to build TensorFlow using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Tensorflow). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.13.0/build_tensorflow.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.16.1/build_tensorflow.sh
 
 # Build Tensorflow
-bash build_tensorflow.sh [Provide -t option for executing build with tests, -p option for choosing the Python version from {3.8, 3.9, 3.10, 3.11}, if not specified, the script will use the distro provided Python version (i.e., Python 3.8 on Ubuntu 20.04 and Python 3.10 on Ubuntu 22.04).]
+bash build_tensorflow.sh [Provide -t option for executing build with tests, -p option for choosing the Python version from {3.9, 3.10, 3.11, 3.12}, if not specified, the script will use the default Python version as 3.11]
 ```
 
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
@@ -30,76 +30,79 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export NUMPY_VERSION="1.22.4"
-export SCIPY_VERSION="1.7.3"
+export NUMPY_VERSION="1.23.5"
+export SCIPY_VERSION="1.13.0"
 ```
-  * Only when choosing Python version 3.8
-    ```shell
-    PYTHON_VERSION=3.8.6
-    ```
   * Only when choosing Python version 3.9
-    ```shell
-    PYTHON_VERSION=3.9.7
+    ```shell   
+    PYTHON_V=3.9
+    PY_VERSION=3.9.7
     ```
   * Only when choosing Python version 3.10
     ```shell
-    PYTHON_VERSION=3.10.6
+    PYTHON_V=3.10
+    PY_VERSION=3.10.6
     ```
   * Only when choosing Python version 3.11
-    ```shell
-    PYTHON_VERSION=3.11.4
-    NUMPY_VERSION=1.23.4
-    SCIPY_VERSION=1.13.0
-    SCIPY_DEP="libopenblas-dev"  # Extra Dependency required by Scipy 1.13.0
+    ```shel
+    PYTHON_V=3.11
+    PY_VERSION=3.11.4
     ```
+  * Only when choosing Python version 3.12
+    ```shell
+    PYTHON_V=3.12
+    PY_VERSION=3.12.0
+    NUMPY_VERSION=1.26.0
+    ```
+    
   * Ubuntu 20.04
     ```shell
     sudo apt-get update
-    sudo apt-get install wget git unzip zip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran curl patchelf $SCIPY_DEP -y
+    sudo apt-get install -y wget git unzip zip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran curl patchelf gcc-10 g++-10 libopenblas-dev libatlas-base-dev wget
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 60
     sudo ldconfig
     ```
 
-  * Ubuntu 22.04
+  * Ubuntu (22.04, 24.04)
     ```shell
     sudo apt-get update
-    sudo apt-get install wget git unzip zip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev gcc-9* g++-9* curl libblas-dev liblapack-dev gfortran patchelf $SCIPY_DEP -y
-    sudo ldconfig
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 60 --slave /usr/bin/g++ g++ /usr/bin/g++-9
-    sudo update-alternatives --auto gcc
-    ```
+    sudo apt-get install -y wget git unzip zip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran curl patchelf gcc g++ libopenblas-dev libatlas-base-dev wget
+    sudo ldconfig   
+    ```  
   
-  * Build/Install Python
-  	* Ubuntu 20.04
-	    ```shell
-	    if [[ ! -z "$PYTHON_VERSION" && "$PYTHON_VERSION" != "3.8"* ]]; then
-	      wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/$PYTHON_VERSION/build_python3.sh
-	      sed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_python3.sh
-	      bash build_python3.sh -y
-	      sudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 40
-	    else
-	      sudo apt-get install python3-dev python3-pip -y
-	      sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
-	    fi
-	    ```
-  	* Ubuntu 22.04
-	    ```shell
-	    if [[ ! -z "$PYTHON_VERSION" && "$PYTHON_VERSION" != "3.10"* ]]; then
-	      wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/$PYTHON_VERSION/build_python3.sh
-	      sed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_python3.sh
-	      sed -i 's/ubuntu-20.04/ubuntu-22.04/g' build_python3.sh
-	      bash build_python3.sh -y
-	      sudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 40
-	    else
-	      sudo apt-get install python3-dev python3-pip -y
-	      sudo update-alternatives --install /usr/bin/python python /usr/bin/python3 40
-	    fi
-	    ```
+  * Build Bazel
+    ```shell
+    cd $SOURCE_ROOT
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/6.4.0/build_bazel.sh
+    sed -i 's/6.4.0/6.5.0/g' build_bazel.sh
+    sed -i 's#Bazel/${PACKAGE_VERSION}/patch#Bazel/6.4.0/patch#g' build_bazel.sh
+    sed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_bazel.sh
+    sed -i 's/23.10/24.04/g' build_bazel.sh
+    bash build_bazel.sh -y
+    sudo cp $SOURCE_ROOT/bazel/output/bazel /usr/local/bin/bazel	
+    ```
+    
+  * Setup Python
+    ```shell
+    cd $SOURCE_ROOT
+    if [[ ! -z "$PYTHON_V" ]]; then
+    	PYTHON_V=3.11
+    	PY_VERSION=3.11.4
+    fi
+    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/$PY_VERSION/build_python3.sh
+    sed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_python3.sh
+    sed -i 's/ubuntu-20.04/ubuntu-22.04/g' build_python3.sh     # For Ubuntu 22.04 with Python version 3.9
+    sed -i 's/ubuntu-20.04/ubuntu-24.04/g' build_python3.sh	# For Ubuntu 24.04 only	   
+    bash build_python3.sh -y
+    sudo update-alternatives --install /usr/local/bin/python python /usr/local/bin/python3 40  
+    sudo update-alternatives --install /usr/local/bin/pip3 pip3 /usr/local/bin/pip${PYTHON_V} 50
+     ```
+  
   * Install additional python packages
   ```shell
-    sudo pip3 install --upgrade pip
-    sudo pip3 install --no-cache-dir numpy==$NUMPY_VERSION wheel packaging requests opt_einsum portpicker protobuf scipy==$SCIPY_VERSION psutil setuptools==59.5.0
+    sudo pip3 install --no-cache-dir numpy==$NUMPY_VERSION wheel packaging requests opt_einsum portpicker protobuf scipy==$SCIPY_VERSION psutil setuptools==68.2.2
   ```
-  _**Note:** At the time of creating these build instructions, Python v3.8.10 and Python v3.10.12 is available in Ubuntu 20.04 and Ubuntu 22.04 distributions respectively._
   
   * Build ICU data in big-endian format
     ```shell
@@ -139,16 +142,6 @@ export SCIPY_VERSION="1.7.3"
     sudo -E pip3 install grpcio
     ```
 
-  * Build Bazel v5.3.0 
-    ```shell
-    cd $SOURCE_ROOT
-    wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/5.3.2/build_bazel.sh
-    sed -i 's/5.3.2/5.3.0/g' build_bazel.sh
-    sed -i 's#Bazel/${PACKAGE_VERSION}/patch#Bazel/5.3.2/patch#g' build_bazel.sh
-    sed -i 's/apt-get install/DEBIAN_FRONTEND=noninteractive apt-get install/g' build_bazel.sh
-    bash build_bazel.sh -y
-    sudo cp $SOURCE_ROOT/bazel/output/bazel /usr/local/bin/bazel
-    ```
 
 #### 1.3)  Build TensorFlow
 
@@ -157,14 +150,15 @@ export SCIPY_VERSION="1.7.3"
   cd $SOURCE_ROOT
   git clone https://github.com/tensorflow/tensorflow
   cd tensorflow
-  git checkout v2.13.0
+  git checkout v2.16.1
   ```
 
 * Apply patches
   ```shell
-  curl -o tf_v2.13.0.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.13.0/patch/tf_v2.13.0.patch
-  patch -p1 < tf_v2.13.0.patch
-  rm -f tf_v2.13.0.patch
+  rm -rf third_party/tf_runtime/BUILD
+  curl -o tf_v2.16.1.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.16.1/patch/tf_v2.16.1.patch
+  patch -p1 < tf_v2.16.1.patch
+  rm -f tf_v2.16.1.patch  
   ```
 
 * Copy the big-endian version of ICU data
@@ -175,12 +169,18 @@ export SCIPY_VERSION="1.7.3"
 
 * Configure
   ```shell
-	yes "" | ./configure || true
+  export TF_NEED_CLANG=0
+  export TF_NEED_OPENCL_SYCL=0
+  export TF_NEED_CUDA=0
+  export TF_NEED_MKL=0
+  export TF_PYTHON_VERSION=$PYTHON_V
+  export PYTHON_VERSION=$PY_VERSION
+  yes "" | ./configure || true
   ```
 
 * Build TensorFlow 
   ```shell
-	bazel build //tensorflow/tools/pip_package:build_pip_package
+   TF_SYSTEM_LIBS=boringssl bazel build --define tflite_with_xnnpack=false //tensorflow/tools/pip_package:build_pip_package
   ```
 
   _**Note:**_<br/>
@@ -196,6 +196,9 @@ export SCIPY_VERSION="1.7.3"
   git clone https://github.com/tensorflow/io.git
   cd io/
   git checkout v0.29.0
+  curl -o tf_io.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.16.1/patch/tf_io.patch
+  patch -p1 < tf_io.patch
+  rm -rf tf_io.patch
   python3 setup.py -q bdist_wheel --project tensorflow_io_gcs_filesystem          
   cd dist
   sudo pip3 install ./tensorflow_io_gcs_filesystem-0.29.0-cp*-cp*-linux_s390x.whl
@@ -206,7 +209,7 @@ export SCIPY_VERSION="1.7.3"
 ```shell
 cd $SOURCE_ROOT/tensorflow
 bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_wheel
-sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.13.0-cp*-linux_s390x.whl
+sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.16.1-cp*-linux_s390x.whl
 ```
 
 ## Step 2: Verify TensorFlow (Optional)
@@ -214,7 +217,7 @@ sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.13.0-cp*-linux_s390x.whl
   ```shell
    $ cd $SOURCE_ROOT
    $ python -c "import tensorflow as tf; print(tf.__version__)"
-     2.13.0
+     2.16.1
 
    $ python
     >>> import tensorflow as tf
@@ -230,32 +233,33 @@ sudo pip3 install /tmp/tensorflow_wheel/tensorflow-2.13.0-cp*-linux_s390x.whl
 
 * Run complete testsuite
   ```shell
-  cd $SOURCE_ROOT/tensorflow
-  
-  bazel test -- //tensorflow/... -//tensorflow/compiler/... -//tensorflow/java/... -//tensorflow/python/kernel_tests/random:stateless_random_ops_test_cpu -//tensorflow/lite/delegates/flex:buffer_map_test -//tensorflow/lite/experimental/acceleration/mini_benchmark:big_little_affinity_test -//tensorflow/lite/delegates/gpu/cl/kernels/...
-
+  cd $SOURCE_ROOT/tensorflow  
+  TF_SYSTEM_LIBS=boringssl bazel test --define tflite_with_xnnpack=false --test_size_filters=small,medium --build_tests_only --keep_going --test_output=errors --verbose_failures=true --local_test_jobs=HOST_CPUS --test_env=LD_LIBRARY_PATH --test_tag_filters=-no_oss,-oss_excluded,-oss_serial,-gpu,-tpu,-benchmark-test,-v1only --build_tag_filters=-no_oss,-oss_excluded,-oss_serial,-gpu,-tpu,-benchmark-test,-v1only --test_lang_filters=cc,py -- //tensorflow/... -//tensorflow/compiler/... -//tensorflow/core/tpu/... -//tensorflow/lite/... -//tensorflow/tools/toolchains/... 
   ```
 
 * Run individual test
   ```shell
-  bazel test //tensorflow/<module_name>:<testcase_name>
+  TF_SYSTEM_LIBS=boringssl bazel test --define tflite_with_xnnpack=false //tensorflow/<module_name>:<testcase_name>
   ```
 
   For example,
   ```shell
-  bazel test //tensorflow/core/kernels:shape_ops_test
+  TF_SYSTEM_LIBS=boringssl bazel test --define tflite_with_xnnpack=false //tensorflow/core/kernels:shape_ops_test
   ```
 
   _**Note:**_<br/>
   
-  _1. Few test cases from `//tensorflow/java/...` fail on s390x and Intel, refer to [this](https://github.com/tensorflow/tensorflow/issues/56892) for more details._
-
-  _2. Test case `//tensorflow/python/kernel_tests/random:stateless_random_ops_test_cpu` and a few tests from compiler module fail due to lack of certain FP16 intrinsics in SystemZ LLVM backend. Refer to [this](https://github.com/llvm/llvm-project/issues/50374) for more details. Part of them can pass by passing `--copt=-fno-ipa-cp` flag to bazel command._
- 
-  _3. A few tests (such as `//tensorflow/lite/delegates/gpu/cl/kernels/...` and `//tensorflow/lite/delegates/flex:buffer_map_test`) from lite module fail on both s390x and Intel._
+  _1. Below test cases will fail as it uses test data generated in LE format._ 
+  
+       //tensorflow/cc/saved_model:fingerprinting_chunked_test 
+       //tensorflow/cc/saved_model:fingerprinting_utils_test 
+       //tensorflow/tools/proto_splitter:merge_test   
+       //tensorflow/tools/proto_splitter/cc:util_test
+       //tensorflow/python/kernel_tests/random:stateless_random_ops_test_cpu 
+      
  
 ## Step 4: Model Training Verification (Optional)
-Follow the instructions provided [here](https://www.tensorflow.org/tutorials/quickstart/beginner) to verify TensorFlow v2.13.0.
+Follow the instructions provided [here](https://www.tensorflow.org/tutorials/quickstart/beginner) to verify TensorFlow v2.16.1.
 
 ## References:
    - https://www.tensorflow.org/ 
