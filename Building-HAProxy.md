@@ -10,7 +10,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   Ubuntu 22.04 has `2.4.24`
 *   Ubuntu 24.04 has `2.8.5`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.0.5 on Linux on IBM Z for following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4)
 *   SLES (12 SP5, 15 SP5, 15 SP6)
 *   Ubuntu (20.04, 22.04, 24.04)
@@ -28,7 +28,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.0.3/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.0.5/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -116,9 +116,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.0/src/haproxy-3.0.3.tar.gz
-tar xzvf haproxy-3.0.3.tar.gz
-cd haproxy-3.0.3
+wget https://www.haproxy.org/download/3.0/src/haproxy-3.0.5.tar.gz
+tar xzvf haproxy-3.0.5.tar.gz
+cd haproxy-3.0.5
 ```
 
 ### 1.5) Build and Install HAProxy
@@ -136,10 +136,10 @@ haproxy -v
 
 You will get output similar to this:
 ```
-HAProxy version 3.0.3-95a607c 2024/07/11 - https://haproxy.org/
+HAProxy version 3.0.5-8e879a5 2024/09/19 - https://haproxy.org/
 Status: long-term supported branch - will stop receiving fixes around Q2 2029.
-Known bugs: http://www.haproxy.org/bugs/bugs-3.0.3.html
-Running on: Linux 5.15.0-116-generic #126-Ubuntu SMP Mon Jul 1 10:10:57 UTC 2024 s390x
+Known bugs: http://www.haproxy.org/bugs/bugs-3.0.5.html
+Running on: Linux 5.15.0-94-generic #104-Ubuntu SMP Tue Jan 9 15:25:45 UTC 2024 s390x
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
@@ -201,7 +201,7 @@ python3 -V
 ### 2.3) Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-3.0.3
+cd haproxy-3.0.5
 
 scripts/build-vtest.sh
 
