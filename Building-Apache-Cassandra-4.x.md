@@ -1,12 +1,12 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.5 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.6 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-- SLES (12 SP5, 15 SP5)
-- Ubuntu (20.04, 22.04, 23.10, 24.04)
+- RHEL (8.8, 8.10, 9.2, 9.4)
+- SLES (12 SP5, 15 SP5, 15 SP6)
+- Ubuntu (20.04, 22.04, 24.04)
 
-The binary for Apache Cassandra version 4.1.5 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
+The binary for Apache Cassandra version 4.1.6 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
 
 _**General Notes:**_
@@ -23,7 +23,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.5/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.6/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -j for java to use [Temurin11, OpenJDK11], -t for executing build with tests]
@@ -38,13 +38,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-- RHEL (8.8, 8.9, 8.10)
+- RHEL (8.8, 8.10)
 
   ```shell
   sudo yum install -y curl git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel unzip python39-devel procps gawk maven
   ```
 
-- RHEL (9.2, 9.3, 9.4)
+- RHEL (9.2, 9.4)
   ```shell
   sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
   ```
@@ -59,7 +59,7 @@ export SOURCE_ROOT=/<source_root>/
   ```shell
   sudo zypper install -y gzip curl git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python3-devel maven
   ```
-- Ubuntu (20.04, 22.04, 23.10, 24.04)
+- Ubuntu (20.04, 22.04, 24.04)
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
   ```
@@ -68,7 +68,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ```shell
 cd $SOURCE_ROOT
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.5/patch/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.6/patch/build_netty.sh
 bash build_netty.sh -y  # Provide -j for java to use [Temurin11, OpenJDK11]
 ```
 
@@ -117,7 +117,7 @@ cd $SOURCE_ROOT
 git clone https://github.com/netty/netty.git
 cd netty
 git checkout netty-4.1.58.Final
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.5/patch/netty.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.6/patch/netty.patch | git apply
 mvn install -DskipTests -Dmaven.javadoc.skip=true
 ```
 
@@ -128,11 +128,11 @@ cd $SOURCE_ROOT
 git clone https://github.com/OpenHFT/Chronicle-Bytes
 cd Chronicle-Bytes
 git checkout chronicle-bytes-2.20.111
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.5/patch/bytes.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.6/patch/bytes.patch | git apply
 mvn install -DskipTests -Dmaven.javadoc.skip=true
 ```
 
-#### 1.9) Install Ant (Only for RHEL 7.x/8.x and SLES)
+#### 1.9) Install Ant (Only for RHEL 8.x and SLES)
 
 ```bash
 cd $SOURCE_ROOT
@@ -190,8 +190,8 @@ sudo ldconfig /usr/local/lib64
 cd $SOURCE_ROOT/
 git clone https://github.com/apache/cassandra.git
 cd cassandra
-git checkout cassandra-4.1.5
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.5/patch/cassandra.patch | git apply
+git checkout cassandra-4.1.6
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.6/patch/cassandra.patch | git apply
 # Use JVM default for stack size
 sed -i "/Xss/d" build.xml
 sed -i "/Xss/d" conf/jvm-server.options
@@ -258,7 +258,7 @@ Start an interactive client as follows in another session after the server is re
 
     cqlsh
     Connected to Test Cluster at 127.0.0.1:9042
-    [cqlsh 6.1.0 | Cassandra 4.1.5-SNAPSHOT | CQL spec 3.4.6 | Native protocol v5]
+    [cqlsh 6.1.0 | Cassandra 4.1.6-SNAPSHOT | CQL spec 3.4.6 | Native protocol v5]
     Use HELP for help.
     cqlsh>
 
