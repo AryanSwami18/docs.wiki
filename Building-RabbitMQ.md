@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   
 * SLES (12 SP5, 15 SP5, 15 SP6)
   ```
-  sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel perl libopenssl-devel libssh-devel ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools libnghttp2-devel
+  sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel perl ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools libnghttp2-devel
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
