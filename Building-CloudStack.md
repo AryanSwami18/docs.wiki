@@ -15,7 +15,7 @@ _**Note:** Apache CloudStack(4.19.1.1) was verified with management-server, agen
 ### 1. Build using script
 If you want to build Apache CloudStack using manual steps, go to STEP 2.
 
-Use the following commands to build Apache CloudStack using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cloudstack). Please make sure you have wget installed.
+Use the following commands to build Apache CloudStack using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CloudStack). Please make sure you have wget installed.
 ```
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cloudstack/4.19.1.1/build_cloudstack.sh
 
