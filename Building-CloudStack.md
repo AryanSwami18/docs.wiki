@@ -17,7 +17,7 @@ If you want to build Apache CloudStack using manual steps, go to STEP 2.
 
 Use the following commands to build Apache CloudStack using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CloudStack). Please make sure you have wget installed.
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cloudstack/4.19.1.1/build_cloudstack.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CloudStack/4.19.1.1/build_cloudstack.sh
 
 # Build Apache CloudStack
 bash build_cloudsatck.sh [The script will use the distro provided Python version (i.e., Python 3.6.8 on RHEL 8.10 and Python 3.10 on RHEL 9).]
@@ -28,8 +28,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 ```
 export SOURCE_ROOT=/<source_root>/
 export NVM_DIR="$SOURCE_ROOT/.nvm"
-export LIBVIRT_PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/libvirt-java/0.5.3/patch/"
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cloudstack/4.19.1.1/patch/"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CloudStack/4.19.1.1/patch/"
 ```
 #### 2.1. Install Basic Dependencies
 - RHEL (8.8, 8.10, 9.2, 9.4)
@@ -98,7 +97,7 @@ cd $SOURCE_ROOT
 
 git clone -b v0.5.3 https://github.com/libvirt/libvirt-java.git
 cd libvirt-java
-curl -sSL $LIBVIRT_PATCH_URL/libvirt_0_5_3_java_s390x.patch | git apply -
+curl -sSL $PATCH_URL/libvirt_0_5_3_java_s390x.patch | git apply -
 sudo bash autobuild.sh
 sudo cp -f target/libvirt-0.5.3.jar /${SOURCE_ROOT}/.m2/repository/org/libvirt/libvirt/0.5.3/
 ```
