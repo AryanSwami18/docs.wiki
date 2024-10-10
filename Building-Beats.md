@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.14.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.15.2 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4)
-- SLES (12 SP5, 15 SP5, 15 SP6)
+- SLES (15 SP5, 15 SP6)
 - Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.14.3/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.15.2/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,7 +31,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.14.3/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.15.2/patch"
 ```
 
 - RHEL (8.8, 8.10)
@@ -46,17 +46,6 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
   ```
 
-- SLES 12 SP5
-
-  ```bash
-  sudo zypper install -y git curl gawk make wget tar gcc7 gcc7-c++ libpcap1 libpcap-devel libffi48-devel acl patch libsystemd0 systemd-devel libjpeg62-devel gdbm-devel libbz2-devel libdb-4_8-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip libnghttp2-devel
-  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 100
-  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 100
-  sudo update-alternatives --install /usr/bin/cpp cpp /usr/bin/cpp-7 100
-  sudo ln -f -s /usr/bin/gcc /usr/bin/cc
-  sudo ln -f -s /usr/bin/g++ /usr/bin/c++
-  ```
-
 - SLES (15 SP5, 15 SP6)
 
   ```bash
@@ -69,25 +58,8 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y git curl make wget tar gcc g++ libcap-dev libpcap0.8-dev openssl libssh-dev acl rsync tzdata patch fdclone libsystemd-dev libjpeg-dev libffi-dev libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev tk-dev uuid-dev xz-utils zlib1g-dev
   ```
-### 2.1. Install and configure openssl (SLES 12-SP5) 
 
-  ```bash
-    OPENSSL_VERSION="1.1.1s"
-    wget -q --no-check-certificate https://www.openssl.org/source/openssl-${OPENSSL_VERSION}.tar.gz
-    tar -xzf openssl-${OPENSSL_VERSION}.tar.gz
-    cd openssl-${OPENSSL_VERSION}
-    ./config --prefix=/usr/local --openssldir=/usr/local
-    make
-    sudo make install
-    sudo ldconfig /usr/local/lib64
-    export PATH=/usr/local/bin:$PATH
-    export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
-    export LD_LIBRARY_PATH="/usr/local/lib/:/usr/local/lib64/"
-    export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
-    export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH
-  ```
-
-### 2.2. Install and configure Python
+### 2.1. Install and configure Python
 
 - Install `Python 3.11.4`
 
@@ -106,7 +78,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   Set the newly installed Python as default.
 
   ```bash
-  RHEL 8.x 
+  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.11 1 # except for RHEL 8.x 
   sudo update-alternatives --install /usr/local/bin/python3 python3 /usr/bin/python3.11 10 # for RHEL 9.x
   sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.11 10 # except for RHEL 9.x
   sudo update-alternatives --display python3
@@ -140,7 +112,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```
 
 
-### 2.3. Install `Go`
+### 2.2. Install `Go`
 
 ```bash
 cd $SOURCE_ROOT
@@ -152,7 +124,7 @@ sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
 ```
 
-### 2.4. Set default permissions
+### 2.3. Set default permissions
 
 ```bash
 export GOPATH=$(go env GOPATH)
@@ -191,10 +163,9 @@ Please note that ACL cannot be enabled or modified from NFS client.
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
 export PYTHON_EXE=python3
 export PYTHON_ENV=/tmp/venv3
-export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig:$PKG_CONFIG_PATH # for SLES 12-SP5
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v8.14.3 https://github.com/elastic/beats.git
+git clone -b v8.15.2 https://github.com/elastic/beats.git
 cd beats
 curl -sSL ${PATCH_URL}/metricbeat.patch | git apply
 cd $GOPATH/src/github.com/elastic
@@ -318,4 +289,4 @@ or disable strict permission and ownership check from commandline
 ## References:
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/libbeat/8.14/beats-reference.html>
+- <https://www.elastic.co/guide/en/beats/libbeat/8.15/beats-reference.html>
