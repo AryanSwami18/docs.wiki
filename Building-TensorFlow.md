@@ -102,6 +102,7 @@ export SCIPY_VERSION="1.13.0"
   * Install additional python packages
   ```shell
     sudo pip3 install --no-cache-dir numpy==$NUMPY_VERSION wheel packaging requests opt_einsum portpicker protobuf scipy==$SCIPY_VERSION psutil setuptools==68.2.2
+    sudo pip3 install h5py==3.11.0  # Only for Ubuntu 20.04
   ```
   
   * Build ICU data in big-endian format
@@ -190,8 +191,7 @@ export SCIPY_VERSION="1.13.0"
 
 #### 1.4)  Build tensorflow_io_gcs_filesystem wheel 
 
-  ```shell
-  sudo pip install --upgrade pip
+  ```shell  
   cd $SOURCE_ROOT
   git clone https://github.com/tensorflow/io.git
   cd io/
