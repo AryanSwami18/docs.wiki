@@ -4,10 +4,10 @@ Below versions of CXX MongoDB Driver are available in respective distributions a
 
 * Ubuntu (20.04, 22.04, 24.04) has `1.1.3`
 
-The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) 3.10.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) 3.11.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* SLES (15 SP5, 15 SP6)
 * Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_ 
@@ -16,9 +16,9 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-### Step 1: Build and Install CXX MongoDB Driver 3.10.2
+## 1. Build and Install CXX MongoDB Driver 3.11.0
 
-#### 1.1) Install dependencies	
+### 1.1. Install dependencies	
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
@@ -27,26 +27,6 @@ _**General Notes:**_
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel git tar wget curl diffutils cmake python3 libarchive libzstd-devel
   ```
-  
-* SLES 12 SP5
-  ```shell
-  sudo zypper install -y cmake cyrus-sasl-devel gcc7 gcc7-c++ make gzip libopenssl-devel pkg-config snappy-devel git tar wget curl libzstd-devel libcurl-devel nghttp2-devel
-  sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-  sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
-  sudo ln -sf /usr/bin/gcc /usr/bin/cc
-  sudo ln -sf /usr/bin/g++ /usr/bin/c++
-  ```
-  * CMake 3.26.0
-  
-    ```
-    cd $SOURCE_ROOT
-    wget https://cmake.org/files/v3.26/cmake-3.26.0.tar.gz
-    tar -xzvf cmake-3.26.0.tar.gz
-    cd cmake-3.26.0
-    ./bootstrap --prefix=/usr
-    make
-    sudo make install
-    ```
   
 * SLES (15 SP5, 15 SP6)
   ```shell
@@ -59,7 +39,7 @@ _**General Notes:**_
   sudo apt-get install -y cmake gcc g++ libsasl2-dev libssl-dev libsnappy-dev make pkg-config git tar wget curl python3 libzstd-dev
   ```
   
-#### 1.2) Build and Install MongoDB C Driver
+### 1.2. Build and Install MongoDB C Driver
   ```shell
   cd $SOURCE_ROOT
   git clone https://github.com/mongodb/mongo-c-driver.git
@@ -72,12 +52,12 @@ _**General Notes:**_
   sudo make install
   ```
 
-#### 1.3) Build and Install MongoDB CXX Driver
+### 1.3. Build and Install MongoDB CXX Driver
   ```shell
   cd $SOURCE_ROOT
   git clone https://github.com/mongodb/mongo-cxx-driver.git
   cd mongo-cxx-driver
-  git checkout r3.10.2
+  git checkout r3.11.0
   cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
   sudo cmake --build .
@@ -85,11 +65,11 @@ _**General Notes:**_
   sudo make install
   ```
     	
-### Step 2: Basic validation test
+## 2. Basic validation test
 The example code given below is used to perform a basic test to ensure that the CXX MongoDB Driver is working as expected, and can connect to, modify and query a MongoDB server.  
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/). To run this validation test, MongoDB must be running on the default port, 27017. 
  
-#### 2.1) The Test Code
+### 2.1. The Test Code
 
 Save the following source file with the filename `test.cpp` in any directory:  
 If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.  
@@ -120,7 +100,7 @@ int main(int, char**) {
 }
 ```
 
-#### 2.2) Compile and execute the test
+### 2.2. Compile and execute the test
 
   Set environment variables:
   ``` 
