@@ -3,7 +3,7 @@
 [Calico](https://www.tigera.io/project-calico/) enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
 - RHEL (8.8, 8.10, 9.2, 9.4)
-- SLES (12 SP5, 15 SP5, 15 SP6)
+- SLES (15 SP5, 15 SP6)
 - Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
@@ -23,7 +23,7 @@ Instructions for building the basic Calico components, which includes `calico/ct
 ### 2.1) Export Environment Variable
 
 ```bash
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.28.0/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.28.2/patch
 ```
 
 ### 2.2) Pull the `Tigera Operator` image
@@ -41,7 +41,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 ```bash
 cd $GOPATH/src/github.com/projectcalico/calico/pod2daemon/
 make image
-docker tag calico/node-driver-registrar:latest-s390x calico/node-driver-registrar:v3.28.0
+docker tag calico/node-driver-registrar:latest-s390x calico/node-driver-registrar:v3.28.2
 ```
 
 - Verify the following images are on the system:
@@ -63,18 +63,18 @@ docker tag calico/node-driver-registrar:latest-s390x calico/node-driver-registra
   calico/pod2daemon-flexvol                     latest-s390x
   calico/pod2daemon                             latest-s390x
   calico/bird                                   latest-s390x
-  calico/kube-controllers                       v3.28.0
-  calico/node-driver-registrar                  v3.28.0
-  calico/felix                                  v3.28.0
-  calico/node                                   v3.28.0
-  calico/typha                                  v3.28.0
-  calico/dikastes                               v3.28.0
-  calico/flannel-migration-controller           v3.28.0
-  calico/apiserver                              v3.28.0
-  calico/cni                                    v3.28.0
-  calico/ctl                                    v3.28.0
-  calico/pod2daemon-flexvol                     v3.28.0
-  calico/pod2daemon                             v3.28.0
+  calico/kube-controllers                       v3.28.2
+  calico/node-driver-registrar                  v3.28.2
+  calico/felix                                  v3.28.2
+  calico/node                                   v3.28.2
+  calico/typha                                  v3.28.2
+  calico/dikastes                               v3.28.2
+  calico/flannel-migration-controller           v3.28.2
+  calico/apiserver                              v3.28.2
+  calico/cni                                    v3.28.2
+  calico/ctl                                    v3.28.2
+  calico/pod2daemon-flexvol                     v3.28.2
+  calico/pod2daemon                             v3.28.2
   ```
 
 ## Step 3: Install Calico in Kubernetes environment
@@ -86,8 +86,8 @@ Once you have all necessary components built on Z systems, you can
 - Install Calico as per [instructions](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart#install-calico); ensure `tigera-opeartor.yaml` and `custom-resources.yaml` have correct values reflecting the operational cluster:
 
 ```
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/tigera-operator.yaml
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/custom-resources.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.2/manifests/tigera-operator.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.28.2/manifests/custom-resources.yaml
 ```
 
 - Following `pods` are expected following a successful deployment:
@@ -100,14 +100,14 @@ calico-system      calico-kube-controllers-964bb7d7f-jwp7j         1/1     Runni
 calico-system      calico-node-lgnhs                               1/1     Running   0          43s
 calico-system      calico-typha-66955454c8-cngld                   1/1     Running   0          44s
 calico-system      csi-node-driver-gdzb2                           2/2     Running   0          43s
-kube-system        coredns-5d78c9869d-trpj2                        1/1     Running   0          3m22s
-kube-system        coredns-5d78c9869d-wl6xh                        1/1     Running   0          3m22s
-kube-system        etcd-c43192v1.fyre.ibm.com                      1/1     Running   0          3m33s
-kube-system        kube-apiserver-c43192v1.fyre.ibm.com            1/1     Running   0          3m33s
-kube-system        kube-controller-manager-c43192v1.fyre.ibm.com   1/1     Running   0          3m33s
-kube-system        kube-proxy-w2gch                                1/1     Running   0          3m22s
-kube-system        kube-scheduler-c43192v1.fyre.ibm.com            1/1     Running   0          3m33s
-tigera-operator    tigera-operator-7ff8dc855-dh5qx                 1/1     Running   0          2m17s
+kube-system        coredns-55cb58b774-jqzj4                        1/1     Running   0          5m55s
+kube-system        coredns-55cb58b774-ttbgq                        1/1     Running   0          5m55s
+kube-system        etcd-ecosk005                                   1/1     Running   4          6m11s
+kube-system        kube-apiserver-ecosk005                         1/1     Running   4          6m11s
+kube-system        kube-controller-manager-ecosk005                1/1     Running   4          6m11s
+kube-system        kube-proxy-r7h9c                                1/1     Running   0          5m55s
+kube-system        kube-scheduler-ecosk005                         1/1     Running   4          6m11s
+tigera-operator    tigera-operator-7ff8dc855-dh5qx                 1/1     Running   0          5m17s
 
 ```
 
@@ -118,7 +118,7 @@ tigera-operator    tigera-operator-7ff8dc855-dh5qx                 1/1     Runni
 - Download and install [flannel](https://docs.tigera.io/calico/latest/getting-started/kubernetes/flannel/install-for-flannel) networking manifest for the Kubernetes API datastore
 
 ```
-curl https://raw.githubusercontent.com/projectcalico/calico/v3.28.0/manifests/canal.yaml -O
+curl https://raw.githubusercontent.com/projectcalico/calico/v3.28.2/manifests/canal.yaml -O
 kubectl apply -f canal.yaml
 ```
 
