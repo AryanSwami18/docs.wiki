@@ -2,13 +2,13 @@
 
 Below versions of MongoDB C Driver are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.8, 8.10, 9.2, 9.4) have `1.27.6` 
+*	RHEL (8.8, 8.10, 9.2, 9.4) have `1.28.0` 
 *	Ubuntu 20.04 has `1.16.1`
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 24.04 has `1.26.0`
 
 
-_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.27.6 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [C MongoDB Driver](https://mongoc.org/) version 1.28.0 on Linux on IBM Z for following distributions:_
 *	Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
@@ -19,9 +19,9 @@ _**General Notes:**_
 
 MongoDB C Driver can be installed with Package Manager as mentioned [here](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/ref/packages/#package-installation-reference)
 
-## Step 1: Install MongoDB C Driver
+## 1. Install MongoDB C Driver
 
-#### 1.1) Install dependencies
+### 1.1. Install dependencies
   ```
   export SOURCE_ROOT=/<source_root>/
   ``` 
@@ -31,15 +31,15 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget curl
   ```
 
-#### 1.2) Configure, build and install the MongoDB C Driver
+### 1.2. Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.27.6.tar.gz
-tar -xzf 1.27.6.tar.gz
-cd mongo-c-driver-1.27.6
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.28.0.tar.gz
+tar -xzf 1.28.0.tar.gz
+cd mongo-c-driver-1.28.0
 mkdir cmake-build
 cd cmake-build
-cmake -D ENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF -D BUILD_VERSION="1.27.6" ..
+cmake -D ENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF -D BUILD_VERSION="1.28.0" ..
 make
 sudo make install
 ```
@@ -49,7 +49,7 @@ sudo make install
 The example code given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected, and can connect to, modify and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
-#### 2.1) Start MongoDB
+### 2.1. Start MongoDB
 
   To run this validation test, MongoDB must be running on the default port, 27017.
   The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
@@ -68,7 +68,7 @@ The output should be similar to:
   test>
   ```
 
-#### 2.2) The Test Code
+### 2.2. The Test Code
 
   Create a file named `test.c` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them.
   If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
@@ -110,7 +110,7 @@ int main (int argc, char *argv[])
     BSON_APPEND_UTF8 (doc, "company", "IBM");
     BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
     BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.27.6");
+    BSON_APPEND_UTF8 (doc, "version", "1.28.0");
 
     if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
         printf ("%s\n", error.message);
@@ -148,7 +148,7 @@ int main (int argc, char *argv[])
 }
   ```
 
-#### 2.3) Execute
+### 2.3. Execute
 
   Compile and run the test program by:
   ```
@@ -160,7 +160,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "66c31a761e75f18972055561" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.27.6" }
+{ "_id" : { "$oid" : "66c31a761e75f18972055561" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.28.0" }
 { "_id" : { "$oid" : "66c31a761e75f18972055562" }, "line" : "0" }
 { "_id" : { "$oid" : "66c31a761e75f18972055563" }, "line" : "1" }
 { "_id" : { "$oid" : "66c31a761e75f18972055564" }, "line" : "2" }
@@ -169,6 +169,6 @@ int main (int argc, char *argv[])
 
   _**Note:**_ More examples can be found [here](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/tutorial/#starting-mongodb) on the official mongoc tutorial page.
 
-### References:
+## References:
 * [MongoDB C Driver](http://mongoc.org/)
 * [MongoDB C Driver Installation](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/)
