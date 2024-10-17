@@ -6,10 +6,10 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.19.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.19.2 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* SLES (15 SP5, 15 SP6)
 * Ubuntu (20.04, 22.04, 24.04)
 
 ***General Notes:***
@@ -17,7 +17,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and Install Consul
+#### 1. Build and Install Consul
 
 ### 1.1) Build using script
 
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.19.1/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.19.2/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -48,7 +48,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   _**Note:**_
    _Add the '--allowerasing' option **if** any dependency conflicts are faced for RHEL 9.2._
 
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* SLES (15 SP5, 15 SP6)
 
   ```bash
   sudo zypper install -y which curl gzip gcc git-core make wget awk unzip tar python3 python3-pip
@@ -64,11 +64,6 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 * Add symlink to gcc(Only for SLES and RHEL distros)
 ```bash
 sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-```
-
-* Add user binary path(Only for SLES12 SP5)
-```bash
-export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
 ```
 
 * Install Go
@@ -89,7 +84,7 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone -b v1.19.1 https://github.com/hashicorp/consul.git
+git clone -b v1.19.2 https://github.com/hashicorp/consul.git
 cd consul
 make tools
 make dev
@@ -106,13 +101,13 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.19.1
+Consul v1.19.2
 Revision 9f62fb4+CHANGES
 Build Date 2024-07-11T14:47:27Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
-## Step 2: Testing
+#### 2. Testing
 
 ### 2.1) Run test cases (Optional)
 
@@ -136,7 +131,7 @@ _**Note:**_
   go test -v <package_name> -run <failed_test_name>
   ```
 
-## Step 3: Verification
+#### 3. Verification
 
 ### 3.1) Run Consul Agent
 
@@ -190,7 +185,7 @@ _**Note:**_
         },
         "NodeMeta": {
             "consul-network-segment": "",
-            "consul-version": "1.19.1"
+            "consul-version": "1.19.2"
         },
         "ServiceKind": "",
         "ServiceID": "web",
