@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 7.3.1 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 7.3.2 on Linux on IBM Z:
 
 * Ubuntu (20.04, 22.04)
 
@@ -8,16 +8,16 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1 : Building Bazel
+## 1. Building Bazel
 
-#### 1.1) Build using script
+### 1.1. Build using script
 
    If you'd like to build Bazel using the manual steps, please go to STEP 1.2.
 
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.1/build_bazel.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.2/build_bazel.sh
 
   # Build Bazel
   bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -25,10 +25,11 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
 
 In case of any errors, check `logs` for more details or go to STEP 1.2 to follow the manual build steps.
 
-#### 1.2) Install dependencies  
+### 1.2. Install dependencies  
 * Set environment variable `SOURCE_ROOT`:
 ```shell
   export SOURCE_ROOT=/<source_root>/
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.2/patch"
   sudo apt-get update
 ```
 
@@ -40,9 +41,9 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless openjdk-21-jdk-headless zip zlib1g-dev unzip wget python2 python2-dev python3
   
-  sudo ln -s /usr/bin/python3 /usr/bin/python
+  sudo ln -sf /usr/bin/python3 /usr/bin/python
 ```
-#### 1.3) Build
+### 1.3. Build
 
 **_Note_**: _Netty and netty-tcnative jar are needed to fix test case failures related to remote execution. If remote execution functionality is not required then go to "Set JAVA_HOME to JDK21 required for building Bazel" step._
 
@@ -51,20 +52,21 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   cd $SOURCE_ROOT
   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.61/build_netty.sh
   bash build_netty.sh -y
+  export LD_LIBRARY_PATH=$SOURCE_ROOT/netty-tcnative/openssl-dynamic/target/native-build/.libs/:$LD_LIBRARY_PATH
 ```
 
 * Set JAVA_HOME to JDK11 required for building netty:
 ```shell
   export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
   export PATH=$JAVA_HOME/bin:$PATH
+  java -version
 ```
 
 * Build netty 4.1.93:
 ```shell
   cd $SOURCE_ROOT
-  git clone https://github.com/netty/netty.git
+  git clone -b netty-$NETTY_VERSION.Final https://github.com/netty/netty.git
   cd netty
-  git checkout netty-4.1.93.Final
   mvn clean install -DskipTests
 ```
 
@@ -72,28 +74,15 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x
   export PATH=$JAVA_HOME/bin:$PATH
+  java -version
 ```
 
-* Download and patch rules_java 7.6.1:
+* Download Bazel 7.3.2 distribution archive:
 ```shell
   cd $SOURCE_ROOT
-  git clone -b 7.6.1 https://github.com/bazelbuild/rules_java.git
-  cd rules_java
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.1/patch/rules_java_7.6.1.patch | git apply
-```
-* Download and patch rules_graalvm 0.11.1:
-```shell
-  cd $SOURCE_ROOT
-  git clone -b v0.11.1 https://github.com/sgammon/rules_graalvm
-  cd rules_graalvm
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.1/patch/rules_graalvm_0.11.1.patch | git apply
-```
-* Download Bazel 7.3.1 distribution archive:
-```shell
-  cd $SOURCE_ROOT
-  wget https://github.com/bazelbuild/bazel/releases/download/7.3.1/bazel-7.3.1-dist.zip
+  wget https://github.com/bazelbuild/bazel/releases/download/7.3.2/bazel-7.3.2-dist.zip
   mkdir -p dist/bazel && cd dist/bazel
-  unzip -q ../../bazel-7.3.1-dist.zip
+  unzip -q ../../bazel-7.3.2-dist.zip
   chmod -R +w .
 ```
 
@@ -103,13 +92,13 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 ```
 
-* Checkout the Bazel 7.3.1 source code and apply the patch:
+* Checkout the Bazel 7.3.2 source code and apply the patch:
 ```shell
   cd $SOURCE_ROOT
-  git clone --depth 1 -b 7.3.1 https://github.com/bazelbuild/bazel.git
+  git clone --depth 1 -b 7.3.2 https://github.com/bazelbuild/bazel.git
   cd bazel
-  curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.3.1/patch/bazel.patch
-  sed -i "s#RULES_JAVA_ROOT_PATH#${SOURCE_ROOT}#g" bazel.patch
+  curl -sSLo $SOURCE_ROOT/bazel/third_party/rules_graalvm_fix.patch $PATCH_URL/rules_graalvm_0.11.1.patch
+  curl -sSLO $PATCH_URL/bazel.patch
   patch -p1 < bazel.patch
   rm -f bazel.patch
 ```
@@ -139,7 +128,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Build Bazel:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ${SOURCE_ROOT}/dist/bazel/output/bazel build -c opt --stamp --embed_label "7.3.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+  ${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "7.3.2" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
   mkdir output
   cp bazel-bin/src/bazel output/bazel
 ```
@@ -148,27 +137,27 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   cd $SOURCE_ROOT/bazel
   ./output/bazel --version
-  bazel 7.3.1
+  bazel 7.3.2
 ```
 
-## Step 2: Execute Test Suite (Optional)
+## 2. Execute Test Suite (Optional)
 
 * Run complete test suite:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ./output/bazel --host_jvm_args=-Xmx2g test -c opt --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures \
-    -- //scripts/... //src/java_tools/... //src/test/... //src/tools/execlog/... //src/tools/singlejar/... //src/tools/workspacelog/... //third_party/ijar/... -//tools/android/... //tools/aquery_differ/... //tools/python/... \
-    -//src/java_tools/import_deps_checker/... -//src/test/shell/bazel/android/... -//src/test/java/com/google/devtools/build/android/... -//src/test/shell/bazel:bazel_determinism_test -//src/test/shell/bazel:bazel_android_tools_test
+  ./output/bazel --host_jvm_args=-Xmx2g test --enable_bzlmod --lockfile_mode=update -c opt --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures \
+  -- //scripts/... //src/java_tools/... //src/test/... //src/tools/execlog/... //src/tools/singlejar/... //src/tools/workspacelog/... //third_party/ijar/... -//tools/android/... //tools/aquery_differ/... //tools/python/... \
+  -//src/java_tools/import_deps_checker/... -//src/test/shell/bazel/android/... -//src/test/java/com/google/devtools/build/android/... -//src/test/shell/bazel:bazel_determinism_test -//src/test/shell/bazel:bazel_android_tools_test
 ```
 * Run individual test:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ./output/bazel test -c opt --cache_test_results=no --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --show_timestamps --verbose_failures -- //<module_name>:<testcase_name>
+  ./output/bazel test --enable_bzlmod --lockfile_mode=update -c opt --cache_test_results=no --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --show_timestamps --verbose_failures -- //<module_name>:<testcase_name>
 ```
   For example:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ./output/bazel test -c opt --cache_test_results=no --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --show_timestamps --verbose_failures -- //src/test/cpp/util:md5_test
+  ./output/bazel test --enable_bzlmod --lockfile_mode=update -c opt --cache_test_results=no --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --show_timestamps --verbose_failures -- //src/test/cpp/util:md5_test
 ```
 _**Notes:**_
 
@@ -213,7 +202,7 @@ _**Notes:**_
   _7. More information on running Bazel in a low memory environment:_
   * `https://bazel.build/advanced/performance/memory`
 
-## Step 3: Use the new module-focused external dependencies management system in Bazel (Optional)
+## 3. Use the new module-focused external dependencies management system in Bazel (Optional)
 
 The new module-focused `MODULE.bazel` system can be enabled by the flag `--enable_bzlmod`, for example:
 ```shell
