@@ -4,9 +4,8 @@ Below versions of PHP are available in respective distributions at the time of c
 
 - RHEL (8.8, 8.10) have `7.2.24`
 - RHEL (9.2, 9.4) have `8.0.30`
-- SLES 12 SP5 has `7.4.33`
 - SLES 15 SP5 has `8.0.30`
-- SLES 15 SP6 has `8.2.20`
+- SLES 15 SP6 has `8.2.24`
 - Ubuntu 20.04 has `2:7.4+75`
 - Ubuntu 22.04 has `2:8.1+92`
 - Ubuntu 24.04 has `2:8.3+93`
@@ -14,7 +13,7 @@ Below versions of PHP are available in respective distributions at the time of c
 The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.11 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4)
-- SLES (12 SP5, 15 SP5, 15 SP6)
+- SLES (15 SP5, 15 SP6)
 - Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
@@ -58,15 +57,6 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 
   ```bash
   sudo yum install -y autoconf libtool openssl-devel libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils gcc gcc-g++ bzip2 binutils wget
-  ```
-
-- SLES 12 SP5
-
-  ```bash
-  sudo zypper install -y autoconf curl libtool libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline6 nginx libzip-devel libzip2 pkg-config oniguruma-devel git tar postgresql10-devel postgresql10 sqlite3-devel zlib-devel gcc13 gcc13-c++ make gmp-devel mpfr-devel mpc-devel bzip2 wget
-  export CC=/usr/bin/gcc-13
-  export CXX=/usr/bin/g++-13
-
   ```
 
 - SLES (15 SP5, 15 SP6)
@@ -133,24 +123,6 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 
 ### 2.4. Build additional dependencies
 
-
-- Openssl (Only on SLES 12 SP5)
-
-  ```bash
-  ver=1.1.1g
-  cd $SOURCE_ROOT
-  wget --no-check-certificate https://www.openssl.org/source/old/1.1.1/openssl-$ver.tar.gz
-  tar xvf openssl-$ver.tar.gz
-  cd openssl-$ver
-  ./config --prefix=$PREFIX
-  make
-  sudo make install
-  sudo mkdir -p /usr/local/etc/openssl
-  cd /usr/local/etc/openssl
-  sudo wget https://curl.se/ca/cacert.pem
-  export SSL_CERT_FILE=/usr/local/etc/openssl/cacert.pem
-  ```
-
 - Curl (Only on SLES)
 
   ```bash
@@ -203,11 +175,6 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   - Tests `stream_isatty`: Pass on re-run.
 
 - _Following Test Cases will fail on both s390x and intel:_
-
-  - SLES 12 SP5: 
-    ```
-    ext/standard/tests/strings/setlocale_variation2.phpt
-    ```
 
   - SLES 15 SP6:
     ```
