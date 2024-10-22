@@ -66,6 +66,11 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 ```
 
+* Add user binary path(Only for SLES)
+```bash
+export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
+```
+
 * Install Go
 ```bash
 cd $SOURCE_ROOT
