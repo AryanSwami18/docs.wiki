@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.2.0/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.2.2/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -80,9 +80,9 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   export GOPATH=$HOME/go
   cd $SOURCE_ROOT
-  git clone --depth=1 --single-branch -b v11.2.0 https://github.com/grafana/grafana.git
+  git clone --depth=1 --single-branch -b v11.2.2 https://github.com/grafana/grafana.git
   cd grafana
-  git checkout v11.2.0
+  git checkout v11.2.2
   ```
 
 * Build Grafana Backend
