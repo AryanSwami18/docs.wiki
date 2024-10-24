@@ -4,7 +4,7 @@ Below versions of MySQL are available in respective distributions at the time cr
 *   RHEL (9.2, 9.4) have `8.0.36`
 *   Ubuntu 22.04, 24.04 has `8.0.39`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 9.0.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 9.1.0 on Linux on IBM Z for the following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4)
 *   SLES (15 SP5, 15 SP6)
 *   Ubuntu (22.04, 24.04)
@@ -17,7 +17,7 @@ The instructions provided below specify the steps to build [MySQL](https://dev.m
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.0.1/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.1.0/build_mysql.sh
 
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
@@ -27,7 +27,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ### 2. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.0.1/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.1.0/patch
 ```
 #### 2.1. Install required dependencies 
 *   RHEL (8.8, 8.10)
@@ -108,7 +108,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 #### 3.1. Download MySQL source code
 ```bash
 cd $SOURCE_ROOT
-git clone -b mysql-9.0.1 --depth 1 https://github.com/mysql/mysql-server.git
+git clone -b mysql-9.1.0 --depth 1 https://github.com/mysql/mysql-server.git
 cd mysql-server
 curl -sSL "${PATCH_URL}/mt-asm.patch" | git apply -
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
@@ -175,8 +175,8 @@ _**Notes:**_
     * _routertest_component_http_server_
 
 ### 4. Post installation setup and testing (Optional)
-Refer to this [guide](https://dev.mysql.com/doc/refman/9.0/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
+Refer to this [guide](https://dev.mysql.com/doc/refman/9.1/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 
 ## References:
-- <https://dev.mysql.com/doc/refman/9.0/en/> - MySQL 9.0 Reference Manual  
-- <https://dev.mysql.com/doc/refman/9.0/en/source-installation.html> - Installing MySQL from Source
+- <https://dev.mysql.com/doc/refman/9.1/en/> - MySQL 9.1 Reference Manual  
+- <https://dev.mysql.com/doc/refman/9.1/en/source-installation.html> - Installing MySQL from Source
