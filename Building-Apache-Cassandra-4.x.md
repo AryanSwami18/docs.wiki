@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.6 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4)
-- SLES (12 SP5, 15 SP5, 15 SP6)
+- SLES (15 SP5, 15 SP6)
 - Ubuntu (20.04, 22.04, 24.04)
 
 The binary for Apache Cassandra version 4.1.6 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
@@ -48,14 +48,7 @@ export SOURCE_ROOT=/<source_root>/
   ```shell
   sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
   ```
-- SLES 12 SP5
-  ```shell
-  sudo zypper install -y curl git which make wget tar zip unzip words gcc7 gcc7-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libffi48-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo gawk gdbm-devel libbz2-devel libdb-4_8-devel libopenssl-devel libuuid-devel readline-devel xz-devel zlib-devel libffi48-devel
-  sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-  sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
-  sudo ln -sf /usr/bin/gcc /usr/bin/cc
-  ```
-- SLES 15 SP5
+- SLES (15 SP5, 15 SP6) 
   ```shell
   sudo zypper install -y gzip curl git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python3-devel maven
   ```
@@ -101,16 +94,7 @@ export JAVA_HOME=/<path to java>/
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-#### 1.6) Install maven (Only for SLES 12 SP5)
-
-```bash
-cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz
-tar -xvzf apache-maven-3.6.3-bin.tar.gz
-export PATH=$PATH:$SOURCE_ROOT/apache-maven-3.6.3/bin/
-```
-
-#### 1.7) Build netty
+#### 1.6) Build netty
 
 ```bash
 cd $SOURCE_ROOT
@@ -121,7 +105,7 @@ curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Apache
 mvn install -DskipTests -Dmaven.javadoc.skip=true
 ```
 
-#### 1.8) Build Chronicle-bytes
+#### 1.7) Build Chronicle-bytes
 
 ```bash
 cd $SOURCE_ROOT
@@ -132,7 +116,7 @@ curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Apache
 mvn install -DskipTests -Dmaven.javadoc.skip=true
 ```
 
-#### 1.9) Install Ant (Only for RHEL 8.x and SLES)
+#### 1.8) Install Ant (Only for RHEL 8.x and SLES 15.x)
 
 ```bash
 cd $SOURCE_ROOT
@@ -143,32 +127,7 @@ sudo tar -xvf ant.tar.gz -C "$ANT_HOME" --strip-components=1
 export PATH=$ANT_HOME/bin:$PATH
 ```
 
-#### 1.10) Install Python 3.7 (Only for SLES 12.5)
-
-```bash
-wget https://www.openssl.org/source/openssl-1.1.1q.tar.gz --no-check-certificate
-tar -xzf openssl-1.1.1q.tar.gz
-cd openssl-1.1.1q
-./config --prefix=/usr/local --openssldir=/usr/local
-make
-sudo make install
-sudo ldconfig /usr/local/lib64
-export PATH=/usr/local/bin:$PATH
-
-export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
-export LD_LIBRARY_PATH="/usr/local/lib/:/usr/local/lib64/"
-export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
-
-cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.7.4/Python-3.7.4.tgz
-tar -xzf Python-3.7.4.tgz
-cd Python-3.7.4
-./configure
-make
-sudo make install
-```
-
-#### 1.11) Set environment variables
+#### 1.9) Set environment variables
 
 ```bash
 export LANG="en_US.UTF-8"
@@ -184,7 +143,7 @@ sudo ldconfig
 sudo ldconfig /usr/local/lib64
 ```
 
-#### 1.12) Download Apache Cassandra source code
+#### 1.10) Download Apache Cassandra source code
 
 ```bash
 cd $SOURCE_ROOT/
@@ -197,7 +156,7 @@ sed -i "/Xss/d" build.xml
 sed -i "/Xss/d" conf/jvm-server.options
 ```
 
-#### 1.13) Build
+#### 1.11) Build
 
 ```bash
 cd $SOURCE_ROOT/cassandra
