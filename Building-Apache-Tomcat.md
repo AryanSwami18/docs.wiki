@@ -24,11 +24,6 @@ _**Note:** Apache Tomcat(v11.0.0) was verified at the time of creation of these 
 
 *   RHEL (8.8, 8.10, 9.2, 9.4)
 
-    *   With OpenJDK11:
-        ```shell
-        sudo yum install -y java-11-openjdk-devel
-        ```
-
     *   With OpenJDK17:
         ```shell
         sudo yum install -y java-17-openjdk
@@ -41,18 +36,13 @@ _**Note:** Apache Tomcat(v11.0.0) was verified at the time of creation of these 
 
     *   With IBM Semeru Runtime
 
-        * Download and install IBM Semeru Runtime (Java 11, Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and install IBM Semeru Runtime (Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
      
     *   With Eclipse Adoptium Temurin Runtime
 
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 
 *   SLES (15 SP5, 15 SP6)
-
-    *   With OpenJDK11:
-        ```shell
-        sudo zypper install -y java-11-openjdk-devel
-        ```
 
     *   With OpenJDK17:
         ```shell
@@ -66,20 +56,14 @@ _**Note:** Apache Tomcat(v11.0.0) was verified at the time of creation of these 
 	
     *   With IBM Semeru Runtime
 
-        * Download and install IBM Semeru Runtime (Java 11, Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and install IBM Semeru Runtime (Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
      
     *   With Eclipse Adoptium Temurin Runtime
 
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 
 
 *   Ubuntu (20.04, 22.04, 24.04, 24.10)
-
-    *	With OpenJDK11:
-        ```shell
-        sudo apt-get update
-        sudo apt-get install -y openjdk-11-jdk
-        ```
 
     *   With OpenJDK17:
         ```shell
@@ -95,14 +79,14 @@ _**Note:** Apache Tomcat(v11.0.0) was verified at the time of creation of these 
 
     *   With IBM Semeru Runtime
 
-        * Download and install IBM Semeru Runtime (Java 11, Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+        * Download and install IBM Semeru Runtime (Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
      
     *   With Eclipse Adoptium Temurin Runtime
 
-        * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+        * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 
 
-_**Note:** At the time of creation of these build instructions, Apache Tomcat 11.0.0 was verified with `OpenJDK 11 (build 11.0.24+8-LTS), OpenJDK 17 (build build 17.0.12+7) and OpenJDK 21 (build build 21.0.4+7)`,  `OpenJDK Runtime Environment Temurin-11.0.24.8 (build 11.0.24+8), OpenJDK Runtime Environment Temurin-17.0.12_7 (build 17.0.12+7) and OpenJDK Runtime Environment Temurin-21.0.4_7 (build 21.0.4+7)` and `IBM Semeru Runtime Open Edition 11.0.24.8 (build 11.0.24_8), IBM Semeru Runtime Open Edition 17.0.12_7 (build 17.0.12+7) and IBM Semeru Runtime Open Edition 21.0.4_7 (build 21.0.4+7)`._
+_**Note:** At the time of creation of these build instructions, Apache Tomcat 11.0.0 was verified with `OpenJDK 17 (build build 17.0.12+7) and OpenJDK 21 (build build 21.0.4+7)`,  `OpenJDK Runtime Environment Temurin-17.0.12_7 (build 17.0.12+7) and OpenJDK Runtime Environment Temurin-21.0.4_7 (build 21.0.4+7)` and `IBM Semeru Runtime Open Edition 17.0.12_7 (build 17.0.12+7) and IBM Semeru Runtime Open Edition 21.0.4_7 (build 21.0.4+7)`._
 
 #### 2. Set environment variables
 
