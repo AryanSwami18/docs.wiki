@@ -9,7 +9,7 @@ _**General Notes:**_
 Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, Java needs to be installed on mentioned distributions.
 
   _**Note:**_
-  * _At the time of creation of these build instructions, Apache Kafka 3.8.0 was verified with JDK 17 version (Temurin-17.0.12+7) and (Semeru-17.0.11+9)_
+  * _At the time of creation of these build instructions, Apache Kafka 3.8.1 was verified with JDK 17 version (Temurin-17.0.12+7) and (Semeru-17.0.11+9)_
 
 ## Step 1: Install Prerequisites  
 
@@ -29,7 +29,7 @@ Starting with version 3.2.0, Apache Kafka binaries include native support for s3
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
         * Download and Install IBM Semeru JDK (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * SLES (12 SP5, 15 SP5, 15 SP6)
+  * SLES (15 SP5, 15 SP6)
       ```shell
       sudo zypper install -y tar gzip wget
       ```
@@ -45,7 +45,7 @@ Starting with version 3.2.0, Apache Kafka binaries include native support for s3
     * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
         * Download and Install IBM Semeru JDK (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-  * Ubuntu (20.04, 22.04, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
       ```shell
       sudo apt-get update
       sudo apt-get -y install tar gzip wget
