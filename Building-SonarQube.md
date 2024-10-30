@@ -1,9 +1,9 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 10.6.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 10.7.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-* SLES (12 SP5, 15 SP5)
+* RHEL (8.8, 8.10, 9.2, 9.4)
+* SLES (15 SP5, 15 SP6)
 * Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_  
@@ -22,7 +22,7 @@ _**General Notes:**_
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.6.0/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.7.0/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Temurin_17, OpenJDK). If no -j specified, Temurin_17 will be installed]
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-*  RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+*  RHEL (8.8, 8.10, 9.2, 9.4)
 
 	*  With OpenJDK :
         ```
@@ -47,9 +47,9 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
         ```
           *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?variant=openjdk17&jvmVariant=hotspot&os=linux&arch=s390x&package=jdk).
 	
-*  SLES (12 SP5, 15 SP5)
+*  SLES (15 SP5, 15 SP6)
 
-	*  With OpenJDK(For 15 SP5 only):
+	*  With OpenJDK:
         ```
         sudo zypper install -y git wget unzip tar which gzip xz net-tools curl patch make gcc gcc-c++ java-17-openjdk-devel
         ```
@@ -57,7 +57,6 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 	*  With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot):
         ```
         sudo zypper install -y git wget unzip tar which gzip xz net-tools curl patch make gcc gcc-c++
-        sudo zypper install -y libnghttp2-devel         # SLES 12 SP5 only
         ```
 	    *  Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?variant=openjdk17&jvmVariant=hotspot&os=linux&arch=s390x&package=jdk).
     
@@ -88,13 +87,13 @@ SonarQube needs Elasticsearch and the package includes it. However, it does not 
 
 ```bash
 cd $SOURCE_ROOT
-PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.6.0/patch/elasticsearch.diff
+PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/10.7.0/patch/elasticsearch.diff
 export LANG="en_US.UTF-8"
 export ES_JAVA_HOME=$JAVA_HOME
 
 git clone https://github.com/elastic/elasticsearch
 cd elasticsearch
-git checkout v8.13.4
+git checkout v8.14.1
 
 wget $PATCH_URL
 git apply elasticsearch.diff
@@ -115,7 +114,7 @@ mkdir -p $SOURCE_ROOT/elasticsearch/distribution/docker/ironbank-docker-s390x-ex
 ./gradlew :distribution:archives:linux-s390x-tar:assemble --max-workers=`nproc`  --parallel
 
 # save the artifact link to an env variable.
-export elasticsearch=`pwd`/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.13.4-SNAPSHOT-linux-s390x.tar.gz
+export elasticsearch=`pwd`/distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.14.1-SNAPSHOT-linux-s390x.tar.gz
 
 # make sure the file exists:
 ls -l $elasticsearch
@@ -124,26 +123,26 @@ ls -l $elasticsearch
 ### Step 3: Download and extract SonarQube and sonar-scanner-cli
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.6.0.92116.zip
-unzip -q sonarqube-10.6.0.92116.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-10.7.0.96327.zip
+unzip -q sonarqube-10.7.0.96327.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.1.0.4477-linux-x64.zip
 unzip -q sonar-scanner-cli-6.1.0.4477-linux-x64.zip
 ```
 
 ### Step 4: Replace elasticsearch in SonarQube package
 ```bash
-rm $SOURCE_ROOT/sonarqube-10.6.0.92116/bin/elasticsearch
-rm -rfd $SOURCE_ROOT/sonarqube-10.6.0.92116/elasticsearch/*
-tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.6.0.92116/elasticsearch --strip-components 1
-cp $SOURCE_ROOT/sonarqube-10.6.0.92116/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.6.0.92116/bin/
+rm $SOURCE_ROOT/sonarqube-10.7.0.96327/bin/elasticsearch
+rm -rfd $SOURCE_ROOT/sonarqube-10.7.0.96327/elasticsearch/*
+tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-10.7.0.96327/elasticsearch --strip-components 1
+cp $SOURCE_ROOT/sonarqube-10.7.0.96327/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-10.7.0.96327/bin/
 ```
 
 ### Step 5: Run SonarQube
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.6.0.92116
-export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.6.0.92116/bin/linux-x86-64
+sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-10.7.0.96327
+export PATH=$PATH:$SOURCE_ROOT/sonarqube-10.7.0.96327/bin/linux-x86-64
 export SONAR_JAVA_PATH=$JAVA_HOME/bin/java
 sonar.sh start
 echo 'use `sonar.sh stop` to stop sonarqube'
@@ -191,7 +190,7 @@ Once the scanner completes, its analysis results will be posted to SonarQube ser
 
 _**Note:**_
 * _You can run scanner for JavaScript, PHP in the same way as above. Just make sure you are in the appropriate base directory of the project you are testing._
-* _`nodejs` is required to run scanner for JavaScript. Download latest stable Node.js from [here](https://nodejs.org/en/download/current/). (Requires latest nodejs version which is not compatible with  SLES 12-SP5. Reference: https://github.com/nodejs/node/issues/43246. At the time of creating these build instructions, nodejs v22.2.0 was verified)_
+* _`nodejs` is required to run scanner for JavaScript. Download latest stable Node.js from [here](https://nodejs.org/en/download/current/). (Requires latest nodejs version. Reference: https://github.com/nodejs/node/issues/43246. At the time of creating these build instructions, nodejs v22.2.0 was verified)_
 * _In case of errors encountered similar to `Unsupported architecture: s390x`  while scanning the repo, Follow below steps :<br>
 After starting the server, navigate to the UI, then to Administration > General Settings > Languages. From the list, choose Kubernetes and disable the option for **Activate Kubernetes analysis**.<br>
 Alternative, if you want for specific scan, can add `-Dsonar.kubernetes.activate=false` flag to the command.<br>
