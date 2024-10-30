@@ -7,7 +7,7 @@ _**General Notes:**_
 
 [WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly (v33.0.2.Final) was verified at the time of creation of these instructions
+_**Note:**_ WildFly (v34.0.0.Final) was verified at the time of creation of these instructions
 ## 1. Install Java
 
 ```bash
@@ -25,11 +25,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-11-openjdk
     ```
-  * SLES (12 SP5, 15 SP5, 15 SP6)
+  * SLES (15 SP5, 15 SP6)
     ```bash
     sudo zypper install -y java-11-openjdk
     ```
-  * Ubuntu (20.04, 22.04, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-11-jre
     ```
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
-  * Ubuntu (20.04, 22.04, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-17-jre
     ```
@@ -57,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
-  * Ubuntu (20.04, 22.04, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
