@@ -6,11 +6,11 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.19.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.20.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
 * SLES (15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 ***General Notes:***
 
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.19.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.20.0/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -54,7 +54,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install -y which curl gzip gcc git-core make wget awk unzip tar python3 python3-pip
   ```
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -74,8 +74,8 @@ export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
 * Install Go
 ```bash
 cd $SOURCE_ROOT
-wget https://go.dev/dl/go1.22.5.linux-s390x.tar.gz
-tar -xzf go1.22.5.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.22.7.linux-s390x.tar.gz
+tar -xzf go1.22.7.linux-s390x.tar.gz
     
 sudo rm -rf /usr/local/go /usr/bin/go
 sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
@@ -89,7 +89,7 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone -b v1.19.2 https://github.com/hashicorp/consul.git
+git clone -b v1.20.0 https://github.com/hashicorp/consul.git
 cd consul
 make tools
 make dev
@@ -106,9 +106,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.19.2
-Revision 9f62fb4+CHANGES
-Build Date 2024-07-11T14:47:27Z
+Consul v1.20.0
+Revision cddc618+CHANGES
+Build Date 2024-10-14T20:52:01Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -176,10 +176,9 @@ _**Note:**_
 * You will get output similar to this:
 
   ```
-  [
     {
-        "ID": "436fd117-51d5-5cad-bf2f-6b229881779d",
-        "Node": "61ff70e35265",
+        "ID": "5b6db631-71d7-7a4e-5ba5-91c8a6d31fba",
+        "Node": "362a62d5eece",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
@@ -190,13 +189,13 @@ _**Note:**_
         },
         "NodeMeta": {
             "consul-network-segment": "",
-            "consul-version": "1.19.2"
+            "consul-version": "1.20.0"
         },
         "ServiceKind": "",
         "ServiceID": "web",
         "ServiceName": "web",
         "ServiceTags": [
-            "web_service"
+            "rails"
         ],
         "ServiceAddress": "",
         "ServiceWeights": {
@@ -217,7 +216,6 @@ _**Note:**_
         "CreateIndex": 15,
         "ModifyIndex": 15
     }
-]
   ```
 
 **Note:** To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html).
