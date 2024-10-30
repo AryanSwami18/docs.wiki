@@ -5,7 +5,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.23.0) was verified at the time of creation of these instructions_
+_**Note:** Neo4j (v5.24.0) was verified at the time of creation of these instructions_
 
 ##  Step 1: Install dependencies
 
@@ -23,7 +23,7 @@ export SOURCE_ROOT=/<source_root>/
    sudo zypper install -y git wget tar
    ```
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
    ```
    sudo apt-get update
    sudo apt install -y git wget tar
@@ -39,9 +39,6 @@ export SOURCE_ROOT=/<source_root>/
    ```
 
 ##  Step 2: Install Java
-
-* With Eclipse Temurin 
-   * Download and install Eclipse Temurin JDK (Java 17, 21) from [here](https://adoptium.net/temurin/releases/).
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
 
@@ -64,7 +61,7 @@ export SOURCE_ROOT=/<source_root>/
     _**Note:** At the time creation of these build instructions the 'java-21-openjdk-devel' package was not found in the available repositories of SLES 15 SP5, SP6 ._
      
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
    * With OpenJDK17
       ```
@@ -89,9 +86,9 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT
    git clone https://github.com/neo4j/neo4j.git
    cd neo4j
-   git checkout 5.23.0
-   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.23.0.patch -P $SOURCE_ROOT
-   git apply $SOURCE_ROOT/neo4j-5.23.0.patch
+   git checkout 5.24.0
+   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.24.0.patch -P $SOURCE_ROOT
+   git apply $SOURCE_ROOT/neo4j-5.24.0.patch
    mvn clean install -DskipTests
    ```
 
@@ -102,6 +99,9 @@ export SOURCE_ROOT=/<source_root>/
    cd $SOURCE_ROOT/neo4j
    mvn install --fn -B -V
    ```
+Test failures on both x86_64 and s390x with same error.
+* `Neo4j - Community Server Assembler`
+* `Neo4j - Cypher Shell`
 
 _**Note:** Test failures are observed in neo4j/community/community-it/bolt-it module as it uses hard coded x86 specific test data._
 * `Neo4j - Community Bolt Integration Tests`
