@@ -5,6 +5,7 @@ Below versions of Scala are available in respective distributions  at the time o
 *   Ubuntu 20.04 has `2.11.12-4`
 *   Ubuntu (22.04, 24.04, 24.10) have `2.11.12-5`
 *   RHEL (8.8, 8.10) have `2.10.6`
+*   SLES 15 SP6 has `2.10.7`
 
 
 The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.4 on Linux on IBM Z Systems for following distributions:
