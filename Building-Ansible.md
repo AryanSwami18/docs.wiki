@@ -4,39 +4,31 @@ Below versions of Ansible are available in respective distributions at the time 
 
 *  RHEL (8.8, 8.10) have `9.2.0` 
 *  RHEL (9.2, 9.4) have `7.7.0`
-*  SLES 12 SP5 has `2.8.1`
 *  SLES 15 SP5 has `2.9.27`
 *  SLES 15 SP6 has `9.4.0`
 *  Ubuntu 20.04 has `2.9.6`
 *  Ubuntu 22.04 has `2.10.8`
-*  Ubuntu 24.04 has `9.2.0`
+*  Ubuntu (24.04, 24.10) have `9.2.0`
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (12 SP5, 15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04, 24.04)
+* SLES (15 SP5, 15 SP6)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v10.4.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v10.5.0) was verified at the time of creation of these instructions_
 
-## Step 1: Install dependencies
+## 1. Install dependencies
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
 
    ```shell
 	sudo yum install -y python3.12-devel python3.12-pip gcc openssl-devel wget
-   ```
-
-* SLES 12 SP5
-   ```shell
-   sudo zypper install -y libffi48-devel openssl-devel gcc make gzip glibc-locale wget
-   export LANG="en_US.UTF-8"
-   export LC_ALL=en_US.UTF-8
    ```
 
 * SLES 15 SP5
@@ -51,28 +43,41 @@ _**Note:** Ansible(v10.4.0) was verified at the time of creation of these instru
    sudo zypper install -y python312-devel python312-pip gcc openssl-devel wget
    ```
    
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04)
    ```shell
    sudo apt update
    sudo apt install -y wget
    ```
 
-* Install Python version `3.12.x` (Ubuntu, SLES 12 SP5 and SLES 15 SP5)
+* Ubuntu (24.04, 24.10)
+   ```shell
+   sudo apt-get update
+   sudo apt install -y curl wget python3 python3-pip pipx pkg-config openssl libssl-dev
+   ```
+
+* Install Python version `3.12.x` (Ubuntu 20.04, 22.04 and SLES 15 SP5)
 
     * Instructions for building Python 3.12.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
-
-## Step 2: Install Ansible
-
+* Install Rust on Ubuntu 24.x
+    ```shell
+    cd $SOURCE_ROOT
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh /dev/stdin -y
+    export PATH="$HOME/.cargo/bin:$PATH"
+    ```
+## 2. Install Ansible
 ```shell
-pip3 install cryptography==3.3.2 # For all distros except RHEL distros
-python3.12 -m pip install cryptography==3.3.2 # For RHEL distros
+pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and Ubuntu 24.x
+python3.12 -m pip install cryptography==3.3.2 			# For RHEL distros
 
-pip3 install ansible==10.4.0 # For all distros except RHEL distros     
-python3.12 -m pip install ansible==10.4.0 --use-pep517 # For RHEL distros
+pip3 install ansible==10.5.0 					# For all distros except RHEL distros 
+python3.12 -m pip install ansible==10.5.0 --use-pep517 		# For RHEL distros
+pipx install --include-deps ansible==10.5.0			# For Ubuntu 24.x
+pipx ensurepath							# For Ubuntu 24.x
+source ~/.bashrc 						# For Ubuntu 24.x
 ```
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
-## Step 3: Verification (Optional)
+## 3. Verification (Optional)
 
 Follow the official guide given [here](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#confirming-your-installation) to verify the installation.
 
