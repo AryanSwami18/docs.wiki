@@ -1,71 +1,73 @@
 # Building TensorFlow Transform
 
-The instructions provided below specify the steps to build [TensorFlow Transform](https://www.tensorflow.org/tfx/guide/tft) version 1.14.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [TensorFlow Transform](https://www.tensorflow.org/tfx/guide/tft) version 1.15.0 on Linux on IBM Z for the following distributions:
 
-- Ubuntu (20.04, 22.04)
+- Ubuntu (20.04, 22.04, 24.04)
 
 ### _**General Notes:**_
 
 - _When following the steps below please use a standard permission user unless otherwise specified._
 - _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and Install TensorFlow Transform v1.14.0
+## 1. Build and Install TensorFlow Transform v1.15.0
 
-#### 1.1) Build using script
+### 1.1. Build using script
 
 If you want to build TensorFlow Transform using manual steps, go to STEP 1.2.
 
 Use the following commands to build TensorFlow Transform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/TensorflowTransform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.14.0/build_tensorflow_transform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.15.0/build_tensorflow_transform.sh
 
 # Build TensorFlow Transform
-bash build_tensorflow_transform.sh    [Provide -t option for executing build with tests, -p option for choosing the Python version from {3.8, 3.9, 3.10}, if not specified, the script will use the distro provided Python version (i.e., Python 3.8 on Ubuntu 20.04 and Python 3.10 on Ubuntu 22.04).]
+bash build_tensorflow_transform.sh    [Provide -t option for executing build with tests, -p option for choosing the Python version from {3.9, 3.10, 3.11}, if not specified, the script will use the distro provided Python version (i.e., Python 3.11).]
 ```
 
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
-#### 1.2) Install the dependencies
+### 1.2. Install the dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.15.0/patch"
 ```
 
 - Ubuntu 20.04
 
   ```shell
   sudo apt-get update
-  sudo apt-get install -y build-essential cargo curl git libopenblas-dev
+  sudo apt-get install -y build-essential cargo curl git libopenblas-dev libgeos-dev
   ```
 
 - Ubuntu 22.04
 
   ```shell
   sudo apt-get update
-  sudo apt-get install -y build-essential cargo curl git cmake libopenblas-dev
+  sudo apt-get install -y build-essential cargo curl git cmake libopenblas-dev libgeos-dev
+  ```
+- Ubuntu 24.04
+
+  ```shell
+  sudo apt-get update
+  sudo apt-get install -y build-essential cargo curl git cmake gcc-11 g++-11 libopenblas-dev libgeos-dev
+  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 60
+  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 60
   ```
 
-#### 1.3) Build and Install TensorFlow 2.13.0
+### 1.3. Build and Install TensorFlow 2.16.1
 
-- The instructions for building TensorFlow 2.13.0 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-TensorFlow).
-- For Ubuntu 20.04, use the following commands to build TensorFlow 2.13.0 with the distribution provided python version (3.8 at the time of writing):
+- The instructions for building TensorFlow 2.16.1 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-TensorFlow).
+- Use the following commands to build TensorFlow 2.16.1 with python 3.11 which is the highest python version supported by TensorFlow Transform:
+- With python 3.9 upgrade pip version `pip3 install --upgrade pip`
   
   ```bash
   cd $SOURCE_ROOT
-  wget -O build_tensorflow.sh https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.13.0/build_tensorflow.sh
-  bash build_tensorflow.sh -y
+  wget -O build_tensorflow.sh https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.16.1/build_tensorflow.sh
+  bash build_tensorflow.sh -p 3.11 -y
   ```
 
-- For Ubuntu 22.04, use the following commands to build TensorFlow 2.13.0 with python 3.9 which is the highest python version supported by TensorFlow Transform:
-  
-  ```bash
-  cd $SOURCE_ROOT
-  wget -O build_tensorflow.sh https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.13.0/build_tensorflow.sh
-  bash build_tensorflow.sh -y -p 3.9
-  ```
-
-#### 1.4) Build and Install Apache Arrow 10.0.1
+### 1.4. Build and Install Apache Arrow 10.0.1
 
 - Build CMake 3.21.2 (only on Ubuntu 20.04)
 
@@ -83,9 +85,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  git clone https://github.com/apache/arrow.git
-  cd arrow
-  git checkout apache-arrow-10.0.1
+  git clone -b apache-arrow-10.0.1 https://github.com/apache/arrow.git
   ```
 
 - Build and install Arrow C++ library
@@ -99,7 +99,7 @@ export SOURCE_ROOT=/<source_root>/
      -DARROW_PYTHON=ON \
      -DCMAKE_BUILD_TYPE=Release \
      ..
-  make -j4
+  make -j$(nproc)
   sudo make install
   export LD_LIBRARY_PATH=/usr/local/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
   ```
@@ -108,57 +108,50 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT/arrow/python
-  curl -o pyarrow.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.14.0/patch/pyarrow.diff
+  curl -o pyarrow.diff ${PATCH_URL}/pyarrow.diff
   git apply pyarrow.diff
   export PYARROW_WITH_PARQUET=1
   export PYARROW_PARALLEL=4
+  sed -i '2d'  requirements-build.txt
+  sed -i '2a oldest-supported-numpy>=0.14; python_version<'\''3.9'\''' requirements-build.txt
+  sed -i '3a numpy<2.0.0,>=1.25; python_version>='\''3.9'\''' requirements-build.txt
   sudo pip3 install -r requirements-build.txt
   python setup.py build_ext bdist_wheel
   sudo pip3 install dist/*.whl
   ```
 
-#### 1.5) Build and Install Apache Beam 2.47.0
+### 1.5. Build and Install Apache Beam 2.53.0
 
 - Build and install Apache Beam
 
   ```bash
   cd $SOURCE_ROOT
-  sudo GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True pip3 install numpy==1.22.4 scipy==1.7.3 'apache-beam[gcp]'==2.47.0
+  sudo GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True pip3 install numpy==1.24.3 scipy==1.13.1 'apache-beam[gcp]'==2.53.0
   ```
 
-#### 1.6) Build and Install tfx-bsl 1.14.0
+### 1.6. Build and Install tfx-bsl 1.15.1
 
 - Download source code
 
   ```bash
   cd $SOURCE_ROOT
-  git clone https://github.com/tensorflow/tfx-bsl.git
-  cd tfx-bsl
-  git checkout v1.14.0
+  git clone -b v1.15.1 https://github.com/tensorflow/tfx-bsl.git
   ```
 
 - Build and install tfx-bsl
 
   ```bash
-  cd $SOURCE_ROOT
-  curl -o tfx-bsl.diff https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.14.0/patch/tfx-bsl.diff
-  cd tfx-bsl
-  patch -p1 < ../tfx-bsl.diff
+  curl -o tfx-bsl.diff ${PATCH_URL}/tfx-bsl.diff
+  cd $SOURCE_ROOT/tfx-bsl
+  git apply ../tfx-bsl.diff
 
   sudo touch /usr/local/include/immintrin.h
- 
+  sed -i "178s/.*/'tensorflow>=2.15,<2.17',/" setup.py
   python3 setup.py bdist_wheel
   sudo pip3 install dist/*.whl
   ```
 
-#### 1.7) Install TensorFlow Transform from binary
-
-  ```shell
-  cd $SOURCE_ROOT
-  sudo pip3 install tensorflow-transform==1.14.0
-  ```
-
-#### 1.8) Install TensorFlow Transform from source (optional)
+### 1.7. Install TensorFlow Transform 
 
 It is also possible to build and install TensorFlow Transform manually. This step is required if you intend to run the test cases as in Step 3.
 
@@ -166,21 +159,24 @@ It is also possible to build and install TensorFlow Transform manually. This ste
 
   ```bash
   cd $SOURCE_ROOT
-  git clone https://github.com/tensorflow/transform.git
-  cd transform
-  git checkout v1.14.0
+  git -b v1.15.0 clone https://github.com/tensorflow/transform.git
   ```
   
 - Build and install
 
   ```shell
+  cd $SOURCE_ROOT/transform
+  sed -i "53s/.*/'tensorflow>=2.15,<2.17',/" setup.py
   sudo python3 setup.py install
   ```
 
 _**Note:** If any other particular version of a python package is required during installation, please run `sudo pip3 install '<package-name>==<version>'` to install it:_
 
-## Step 2: Verify TensorFlow Transform (Optional)
-
+## 2. Verify TensorFlow Transform (Optional)
+- Install Keras
+  ```bash
+  pip3 install tf-keras
+  ```
 - Run TensorFlow Transform from command Line
 
    ```bash
@@ -189,13 +185,13 @@ _**Note:** If any other particular version of a python package is required durin
     >>> import tensorflow as tf
     >>> import tensorflow_transform as tft
     >>> tft.version.__version__
-    '1.14.0'
+    '1.15.0'
     >>>
     ```
 
 - Follow instructions in this [tutorial](https://www.tensorflow.org/tfx/tutorials/transform/simple) to use TensorFlow Transform to preprocess data.
 
-## Step 3: Execute Test Suite (Optional)
+## 3. Execute Test Suite (Optional)
 
 - Run the complete testsuite
 
@@ -213,7 +209,7 @@ _**Note:** If any other particular version of a python package is required durin
 
 _**Note:** Test case `BeamImplTest.testNumericAnalyzersWithCompositeInputssparse_elementwise_tf.float64` fails intermittently on both s390x and Intel but will pass after an individual rerun._
 
-## References
+## References:
 
 - https://www.tensorflow.org/tfx/transform/api_docs/python/tft
 - https://github.com/tensorflow/transform
