@@ -2,43 +2,46 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.8, 8.10) have `6.0.29`
-*   RHEL (9.2, 9.4) have `6.0.30`
+*   RHEL (8.8, 8.10, 9.2, 9.4) have `6.0.33`
 *   SLES 15 SP5 has `4.0.50`
 *   SLES 15 SP6 has `6.0.28`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 7.0.5 on Linux on IBM Z for following distributions:
 *    RHEL (8.8, 8.10, 9.2, 9.4)
 *    SLES (15 SP5, 15 SP6)
 *    Ubuntu (20.04, 22.04, 24.04)
 
-_**General Notes:**_
+### **_General Notes:_**
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build using script
+## 1. Build using script
 
 If you want to build Zabbix server using manual steps, go to STEP 2.
 
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.3/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.5/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
 ```
 If the build completes successfully, go to STEP 7. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-## Step 2: Install dependencies
+## 2. Install dependencies
+
   ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
   ```
+
+### 2.1. Install Basic Dependencies
+
 * RHEL (8.8, 8.10)
 
     ```bash
@@ -59,15 +62,13 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo mv MariaDB.repo /etc/yum.repos.d/
     
     sudo yum install -y autoconf libtool cmake openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel \
-      libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel \
-      git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget  \
-      initscripts httpd tar wget curl vim pcre pcre-devel make net-snmp net-snmp-devel httpd-devel \
-      git libxml2-devel libjpeg-devel libpng-devel freetype freetype-devel openldap openldap-devel \
-      libevent-devel libyaml-devel perl-IPC-Run3 bzip2-devel curl-devel \
-      enchant-devel gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel libXpm-devel libxslt-devel \
-      recode-devel readline-devel gdbm-devel libdb-devel automake patch pkgconfig \
-      ncurses-devel boost-devel check-devel perl-Test-Simple perl-Time-HiRes  pam-devel hostname \
-      bison aspell MariaDB-server MariaDB-client mysql-devel    
+        libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel \
+        git curl tar make binutils gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils wget initscripts httpd tar wget curl vim pcre \
+        pcre-devel pcre2-devel make net-snmp net-snmp-devel httpd-devel git libxml2-devel libjpeg-devel libpng-devel freetype \ 
+        freetype-devel openldap openldap-devel libevent-devel libyaml-devel perl-IPC-Run3 bzip2-devel curl-devel enchant-devel \
+        gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel libXpm-devel libxslt-devel recode-devel readline-devel \
+        gdbm-devel libdb-devel automake patch pkgconfig perl-YAML-LibYAML perl-Path-Tiny ncurses-devel boost-devel check-devel \
+        perl-Test-Simple perl-Time-HiRes  pam-devel hostname unixODBC-devel bison aspell MariaDB-server MariaDB-client mysql-devel    
     sudo yum groupinstall -y 'Development Tools'
     ```
 
@@ -75,8 +76,8 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
     ```bash
     sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd mysql-libs git \
-        php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel \
-        pcre-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
+        php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel unixODBC-devel \
+        pcre-devel pcre2-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
         libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny mariadb mariadb-server mysql-devel perl-Time-HiRes
     sudo yum groupinstall -y 'Development Tools'
     ```
@@ -87,8 +88,8 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     ```bash
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel net-tools git apache2 apache2-devel mariadb \
         libmariadbd-devel apache2-mod_php8 php8 php8-mysql php8-xmlreader php8-xmlwriter php8-gd php8-bcmath php8-mbstring \
-        php8-ctype php8-sockets php8-gettext libcurl-devel libxml2-2 libxml2-devel openldap2-devel php8-ldap \
-        libevent-devel pcre-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3 \
+        php8-ctype php8-sockets php8-gettext libcurl-devel libxml2-2 libxml2-devel openldap2-devel php8-ldap unixODBC-devel \ 
+        libevent-devel pcre-devel pcre2-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3 \
         glibc-locale
     export LC_CTYPE="en_US.UTF-8"
     ```
@@ -98,23 +99,19 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     ```bash
     sudo apt-get update
     sudo apt-get -y install wget curl perl vim make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
-        libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 apache2-dev mysql-server \
-        libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
-        libyaml-dev libyaml-libyaml-perl libpng-dev libpath-tiny-perl libipc-run3-perl build-essential \
-        locales language-pack-de \
-        autoconf libtool libssl-dev libjpeg-dev libxpm-dev \
-        libreadline8 libreadline-dev libzip-dev libxslt1-dev \
-        nginx openssl zlib1g-dev libfreetype6-dev\
-        libsqlite3-dev libonig-dev libpq-dev \
-        gcc-10 g++-10 tar bzip2
+        libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 apache2-dev mysql-server libevent-dev libpcre3-dev \ 
+        libpcre2-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpng-dev libpath-tiny-perl \ 
+        libipc-run3-perl build-essential locales language-pack-de autoconf libtool libssl-dev libjpeg-dev libxpm-dev \
+        libreadline8 libreadline-dev libzip-dev libxslt1-dev nginx openssl zlib1g-dev libfreetype6-dev \
+        libsqlite3-dev libonig-dev libpq-dev unixodbc-dev gcc-10 g++-10 tar bzip2
         
-        #switch to GCC 10
-        sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-10 40
-        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 40
-        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 40
-        sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-10 40
+    #switch to GCC 10
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-10 40
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 40
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 40
+    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-10 40
         
-        export PATH=${PREFIX}/bin${PATH:+:${PATH}}
+    export PATH=${PREFIX}/bin${PATH:+:${PATH}}
     ```
 
 * Ubuntu 22.04
@@ -122,80 +119,83 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     ```bash
     sudo apt-get update
     sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
-      libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.1-xml \
-      php8.1-gd php-bcmath php-mbstring php8.1-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
-      libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
+        libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.1-xml php8.1-gd \
+        php-bcmath php-mbstring php8.1-ldap libevent-dev libpcre3-dev libpcre2-dev automake pkg-config libcmocka-dev unixodbc-dev \
+        libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
 
 * Ubuntu 24.04
 
     ```bash
     sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
-      libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.3-xml \
-      php8.3-gd php-bcmath php-mbstring php8.3-ldap libevent-dev libpcre3-dev automake pkg-config libcmocka-dev \
-      libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev libsnmp-dev \
+        libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.3-xml php8.3-gd php-bcmath \
+        php-mbstring php8.3-ldap libevent-dev libpcre3-dev libpcre2-dev automake pkg-config libcmocka-dev unixodbc-dev \
+        libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
+    
+### 2.2. Set locale (Ubuntu Only)
 
-*  #### Set locale (Ubuntu Only)
-    ```bash
-    sudo locale-gen en_US en_US.UTF-8
-    sudo dpkg-reconfigure -f noninteractive locales  
-    export LANG='en_US.UTF-8'
-    export LANGUAGE='en_US.UTF-8'
-    ```
-*  ####  Build and install cmocka (RHEL 8.x, SLES)
-     ```bash
-     cd "$SOURCE_ROOT"
-     git clone https://gitlab.com/cmocka/cmocka.git
-     cd cmocka
-     git checkout cmocka-1.1.5
-     mkdir -p build
-     cd build
-     cmake -DCMAKE_INSTALL_PREFIX=/usr ..
-     sudo make install
-     ``` 
+```bash
+sudo locale-gen en_US en_US.UTF-8
+sudo dpkg-reconfigure -f noninteractive locales  
+export LANG='en_US.UTF-8'
+export LANGUAGE='en_US.UTF-8'
+```
 
-* ####  Build PHP-8.x (RHEL 8.x, Ubuntu-20.04)
-  ```bash
-  cd "$SOURCE_ROOT"
-  PHP_VERSION="8.3.9"
-  PHP_URL="https://www.php.net/distributions/php-${PHP_VERSION}.tar.gz"
-  wget -qO- $PHP_URL | tar xzf -
-  cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
-  
-  ./configure --prefix=${PREFIX} --enable-zts \
-    --without-pcre-jit --without-pear \
-    --with-pdo-mysql=mysqlnd --with-mysqli=mysqlnd \
-    --with-readline --with-gettext \
-    --with-apxs2=/usr/bin/apxs \
-    --enable-gd --with-jpeg \
-    --with-freetype --with-xpm --with-openssl \
-    --with-xsl --with-gmp --with-zip \
-    --with-mhash --enable-intl \
-    --enable-fpm --enable-exif --enable-xmlreader \
-    --enable-sockets --enable-ctype --enable-sysvsem \
-    --enable-sysvshm --enable-sysvmsg \
-    --enable-shmop --enable-pcntl --enable-mbstring \
-    --enable-soap --enable-bcmath --enable-calendar \
-    --enable-ftp --enable-zend-test=shared \
-    --with-curl=/usr --with-zlib --with-zlib-dir=/usr/local
-   
-  make -j$(nproc)
-  sudo make install
-  
-  sudo install -m644 php.ini-production ${PREFIX}/lib/php.ini
-  sudo sed -i "s@php/includes\"@&\ninclude_path = \".:/usr/local/lib/php\"@" /usr/local/lib/php.ini
-  sudo sed -i "s/;mysqli.allow_local_infile = On/mysqli.allow_local_infile = On/" /usr/local/lib/php.ini
-  sudo sed -i "s/;opcache.enable=1/opcache.enable=1/" /usr/local/lib/php.ini
-  sudo sed -i "s/;opcache.enable_cli=0/opcache.enable_cli=1/" /usr/local/lib/php.ini
-  sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /usr/local/lib/php.ini
-  sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /usr/local/lib/php.ini
-  sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /usr/local/lib/php.ini
-  sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/php.ini
-  
-  ```
-## Step 3: Enable PHP support by modifying Apache configuration file
+### 2.3.  Build and install cmocka (RHEL 8.x, SLES 15.x)
+
+```bash
+cd "$SOURCE_ROOT"
+git clone -b cmocka-1.1.5 https://gitlab.com/cmocka/cmocka.git
+cd cmocka
+mkdir -p build
+cd build
+cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+sudo make install
+``` 
+
+### 2.4.  Build PHP-8.x (RHEL 8.x, Ubuntu-20.04)
+
+```bash
+cd "$SOURCE_ROOT"
+PHP_VERSION="8.3.9"
+PHP_URL="https://www.php.net/distributions/php-${PHP_VERSION}.tar.gz"
+wget -qO- $PHP_URL | tar xzf -
+cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
+
+./configure --prefix=${PREFIX} --enable-zts \
+--without-pcre-jit --without-pear \
+--with-pdo-mysql=mysqlnd --with-mysqli=mysqlnd \
+--with-readline --with-gettext \
+--with-apxs2=/usr/bin/apxs \
+--enable-gd --with-jpeg \
+--with-freetype --with-xpm --with-openssl \
+--with-xsl --with-gmp --with-zip \
+--with-mhash --enable-intl \
+--enable-fpm --enable-exif --enable-xmlreader \
+--enable-sockets --enable-ctype --enable-sysvsem \
+--enable-sysvshm --enable-sysvmsg \
+--enable-shmop --enable-pcntl --enable-mbstring \
+--enable-soap --enable-bcmath --enable-calendar \
+--enable-ftp --enable-zend-test=shared \
+--with-curl=/usr --with-zlib --with-zlib-dir=/usr/local
+
+make -j$(nproc)
+sudo make install
+
+sudo install -m644 php.ini-production ${PREFIX}/lib/php.ini
+sudo sed -i "s@php/includes\"@&\ninclude_path = \".:/usr/local/lib/php\"@" /usr/local/lib/php.ini
+sudo sed -i "s/;mysqli.allow_local_infile = On/mysqli.allow_local_infile = On/" /usr/local/lib/php.ini
+sudo sed -i "s/;opcache.enable=1/opcache.enable=1/" /usr/local/lib/php.ini
+sudo sed -i "s/;opcache.enable_cli=0/opcache.enable_cli=1/" /usr/local/lib/php.ini
+sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /usr/local/lib/php.ini
+sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /usr/local/lib/php.ini
+sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /usr/local/lib/php.ini
+sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/php.ini
+```
+
+## 3. Enable PHP support by modifying Apache configuration file
 
 * RHEL
 
@@ -204,11 +204,15 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
        ```bash
        cd /etc/httpd/conf/
        sudo chmod 766 httpd.conf
-       echo "ServerName localhost" >> httpd.conf
-       echo "AddType application/x-httpd-php .php" >> httpd.conf
-       echo "<Directory />" >> httpd.conf
-       echo "DirectoryIndex index.php" >> httpd.conf
-       echo "</Directory>" >> httpd.conf
+
+       cat <<EOF >> httpd.conf
+        ServerName localhost
+        AddType application/x-httpd-php .php
+        <Directory />
+            DirectoryIndex index.php
+        </Directory>
+       EOF
+
        sudo chmod 644 httpd.conf
       ```
 
@@ -219,12 +223,16 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         ```bash
        cd /etc/apache2/
        sudo chmod 766 httpd.conf
-       echo "ServerName localhost" >> httpd.conf
-       echo "AddType application/x-httpd-php .php" >> httpd.conf
-       echo "<Directory />" >> httpd.conf
-       echo "DirectoryIndex index.php" >> httpd.conf
-       echo "</Directory>" >> httpd.conf
-       echo "LoadModule php_module /usr/lib64/apache2/mod_php8.so" >> httpd.conf # (SLES 15 SP5, SLES 15 SP6)
+
+       cat <<EOF >> httpd.conf
+        ServerName localhost
+        AddType application/x-httpd-php .php
+        <Directory />
+            DirectoryIndex index.php
+        </Directory>
+        LoadModule php_module /usr/lib64/apache2/mod_php8.so
+       EOF
+       
        sudo chmod 644 httpd.conf
         ```
 
@@ -233,17 +241,21 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     * `/etc/apache2/apache2.conf`
 
         ```bash
-         cd /etc/apache2/
-         sudo chmod 766 apache2.conf
-         echo "ServerName localhost" >> apache2.conf
-         echo "AddType application/x-httpd-php .php" >> apache2.conf
-         echo "<Directory />" >> apache2.conf
-         echo "DirectoryIndex index.php" >> apache2.conf
-         echo "</Directory>" >> apache2.conf
-         sudo chmod 644 apache2.conf
+       cd /etc/apache2/
+       sudo chmod 766 apache2.conf
+
+       cat <<EOF >> apache2.conf
+        ServerName localhost
+        AddType application/x-httpd-php .php
+        <Directory />
+            DirectoryIndex index.php
+        </Directory>
+       EOF
+
+       sudo chmod 644 apache2.conf
         ```
 
-## Step 4: Download and install Zabbix server
+## 4. Download and install Zabbix server
 
  * Create a `zabbix` user required to start Zabbix server daemon
 
@@ -263,9 +275,8 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
     ```bash
     cd $SOURCE_ROOT
-    git clone https://github.com/zabbix/zabbix.git
+    git clone -b 7.0.5 --depth 1 https://github.com/zabbix/zabbix.git
     cd zabbix
-    git checkout 7.0.3
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
     ```
@@ -274,7 +285,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
     ```bash
     cd $SOURCE_ROOT/zabbix
-    ./configure --enable-server --enable-agent --with-mysql --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2
+    ./configure --enable-server --enable-agent --enable-proxy --with-mysql --with-unixodbc --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2 --with-libpcre2
     make
     make dbschema
     sudo make install
@@ -317,7 +328,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
         sudo chown -R www-data:www-data /var/www/html/zabbix/conf
         ```
 
-## Step 5: Prerequisites to start Zabbix server
+## 5. Prerequisites to start Zabbix server
 
 * Start `httpd` and `mysql or mariadb` servers
 
@@ -331,7 +342,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
     * SLES
       ```bash
       sudo service apache2 restart
-      sudo service mariadb restart      # (SLES 15 SP5)
+      sudo service mariadb restart      # (SLES 15 SP5, SLES 15 SP6)
       ```
 
     * Ubuntu
@@ -369,7 +380,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
     sudo mysql -uzabbix zabbix < data.sql
     ```
 
-## Step 6: Change php.ini file
+## 6. Change php.ini file
 
  * RHEL (9.x)
 
@@ -414,7 +425,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.3/apache2/php.ini
         ```
 
-## Step 7: Start Zabbix server                
+## 7. Start Zabbix server                
 * Please edit `/usr/local/etc/zabbix_server.conf` and add the appropriate location depending on where the mysql or mariadb installation creates the socket.
     ``` bash
     DBSocket=/<mysql_sock_location>/  # (e.g. DBSocket=/tmp/mysql.sock)
@@ -443,7 +454,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
         zabbix_server
         ```
 
-## Step 8: Configure through online console
+## 8. Configure through online console
 
 * After starting Zabbix server, direct your Web browser to the Zabbix Console by using the following URL:
 
@@ -502,6 +513,6 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
            Password : zabbix
           ```
 
-#### References:
+## References:
 - https://www.zabbix.com/documentation/7.0/manual/installation
 - https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/

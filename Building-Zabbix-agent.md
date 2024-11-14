@@ -2,39 +2,38 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.8, 8.10) have `6.0.29`
-*   RHEL (9.2, 9.4) have `6.0.30`
+*   RHEL (8.8, 8.10, 9.2, 9.4) have `6.0.33`
 *   SLES 15 SP5 has `4.0.50`
 *   SLES 15 SP6 has `6.0.28`
 *   Ubuntu 20.04 has `4.0.17`
 *   Ubuntu 22.04 has `5.0.17`
 
-The instructions provided below specify the steps to build Zabbix agent version 7.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix agent version 7.0.5 on Linux on IBM Z for following distributions:
 *    RHEL (8.8, 8.10, 9.2, 9.4)
 *    SLES (15 SP5, 15 SP6)
 *    Ubuntu (20.04, 22.04, 24.04)
 
-_**General Notes:**_ 	 
+### **_General Notes:_**
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build using script
+## 1. Build using script
 
 If you want to build Zabbix agent using manual steps, go to STEP 2.
 
 Use the following commands to build Zabbix agent using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.3/build_zabbixagent.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.5/build_zabbixagent.sh
 
 # Build zabbix agent
 bash build_zabbixagent.sh
 ```
 If the build completes successfully, Zabbix agent is started. In case of error, check `Note` at the end of this recipe or `logs` for more details or go to STEP 2 to follow manual build steps.
 
-## Step 2: Install dependencies
+## 2. Install dependencies
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
@@ -58,20 +57,20 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo apt-get -y install tar wget make gcc libpcre3-dev
   ```  
 
-## Step 3: Download and install Zabbix agent  
+## 3. Download and install Zabbix agent  
 
  * Download Zabbix agent
 
     ```
     cd $SOURCE_ROOT
-    wget https://cdn.zabbix.com/zabbix/sources/stable/7.0/zabbix-7.0.3.tar.gz
-    tar -xzf zabbix-7.0.3.tar.gz
+    wget https://cdn.zabbix.com/zabbix/sources/stable/7.0/zabbix-7.0.5.tar.gz
+    tar -xzf zabbix-7.0.5.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```
-    cd $SOURCE_ROOT/zabbix-7.0.3
+    cd $SOURCE_ROOT/zabbix-7.0.5
     export CFLAGS="-std=gnu99"
     ./configure --enable-agent
     make
@@ -79,7 +78,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
     ```
 
 
-## Step 4: Post installation steps
+## 4. Post installation steps
 
 * Create a `zabbix` user required to start Zabbix agent daemon
 
@@ -105,5 +104,5 @@ _**Note:**_  If you get an error " cannot open "/tmp/zabbix_agentd.log" ", chang
     zabbix_get -s <host_ip> -k "agent.version"
     ```
 
-#### Reference:
+## References:
 - https://www.zabbix.com/documentation/7.0/manual/installation
