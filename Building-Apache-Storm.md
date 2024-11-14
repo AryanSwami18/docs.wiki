@@ -6,9 +6,9 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.6.4) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm (v2.7.0) was verified at the time of creation of these instructions_
 
-## Step 1: Install dependencies
+## 1. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -23,26 +23,19 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y curl which procps tar wget python3
   ```
 
-* SLES 12 SP5
-
-  ```
-  sudo zypper install -y curl which tar wget
-  ```
-  Install [Python 3.12.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x).
-
 * SLES (15 SP5, 15 SP6)
-  ```
+  ```bash
   sudo zypper install -y curl which tar wget python311
   sudo ln -sf /usr/bin/python3.11 /usr/bin/python3
   ```
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
   ```bash
   sudo apt update
   sudo apt-get install -y curl tar wget python3 gnupg2
   ```
 
-##  Step 2: Install Java
+## 2. Install Java
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
 
@@ -53,21 +46,21 @@ export SOURCE_ROOT=/<source_root>/
       * Download and install IBM Semeru Runtime (Java 11, 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK11
-      ```
+      ```bash
       sudo yum install -y java-11-openjdk-devel
       ```
 
    * With OpenJDK17 
-      ```
+      ```bash
       sudo yum install -y java-17-openjdk-devel
       ```
     
    * With OpenJDK21 
-      ```
+      ```bash
       sudo yum install -y java-21-openjdk-devel
       ```
 
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* SLES (15 SP5, 15 SP6)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
@@ -76,20 +69,20 @@ export SOURCE_ROOT=/<source_root>/
       * Download and install IBM Semeru Runtime (Java 11, 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK11
-      ```
+      ```bash
       sudo zypper install -y java-11-openjdk-devel
       ```
 
-   * With OpenJDK17 (15 SP5, 15 SP6)
-      ```
+   * With OpenJDK17
+      ```bash
       sudo zypper install -y java-17-openjdk-devel
       ```
    * With OpenJDK21 (15 SP6)
-      ```
+      ```bash
       sudo zypper install -y java-21-openjdk-devel
       ```
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
@@ -98,30 +91,30 @@ export SOURCE_ROOT=/<source_root>/
       * Download and install IBM Semeru Runtime (Java 11, 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK11
-      ```
+      ```bash
       sudo apt-get update
       sudo apt-get install -y openjdk-11-jdk
       ```
 
    * With OpenJDK17
-      ```
+      ```bash
       sudo apt-get update
       sudo apt-get install -y openjdk-17-jdk
       ```
 
    * With OpenJDK21
-      ```
+      ```bash
       sudo apt-get update
       sudo apt-get install -y openjdk-21-jdk
       ```   
 
-## Step 3: Set environment variables
+## 3. Set environment variables
 ```bash
 export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-## Step 4: Setting up a Storm cluster
+## 4. Set up a Storm cluster
 
 *   Run Apache Zookeeper
 
@@ -180,4 +173,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.6.4/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.7.0/DEVELOPER.md
