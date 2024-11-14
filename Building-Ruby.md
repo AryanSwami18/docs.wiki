@@ -4,17 +4,17 @@ Below versions of Ruby are available in respective distributions at the time of 
 
 *    RHEL (8.8, 8.10) have `2.5.9`
 *    RHEL (9.2, 9.4) have `3.0.7`
-*    SLES 12 SP5  has `2.1-1.6`
 *    SLES 15 SP5 has `2.5-1.21`
 *    SLES 15 SP6 has `2.5.1-21`
 *    Ubuntu 20.04 has `2.7`
 *    Ubuntu 22.04 has `3.0`
 *    Ubuntu 24.04 has `3.2`
+*    Ubuntu 24.10 has `3.3`
 
-The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.5 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.6 on Linux on IBM Z following distributions:
 *    RHEL (8.8, 8.10, 9.2, 9.4)
-*    SLES (12 SP5, 15 SP5, 15 SP6)
-*    Ubuntu (20.04, 22.04, 24.04)
+*    SLES (15 SP5, 15 SP6)
+*    Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 
 _**General Notes:**_
@@ -30,7 +30,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.5/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.6/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -50,21 +50,13 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar libyaml-devel
   ```
 
-* SLES 12 SP5
-
-  ```bash
-  sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc7 make wget tar gzip gawk libyaml-devel
-  sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-  sudo ln -sf /usr/bin/gcc /usr/bin/cc
-  ```
-
 * SLES (15 SP5, 15 SP6)
 
   ```bash
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk libyaml-devel
   ```
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -72,12 +64,12 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-### 3. Download Ruby 3.3.5 source code
+### 3. Download Ruby 3.3.6 source code
 ```bash
 cd $SOURCE_ROOT
-wget http://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.5.tar.gz
-tar zxf ruby-3.3.5.tar.gz
-cd ruby-3.3.5
+wget http://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.6.tar.gz
+tar zxf ruby-3.3.6.tar.gz
+cd ruby-3.3.6
 ```
 
 ### 4. Configure and Build Ruby
@@ -106,7 +98,7 @@ gem env
 ```
    _**Note:** Rubygems support is contained as part of this build, so `gem env` should work_
 
-## References
+## References:
 
 - https://github.com/ruby/ruby  
 - http://www.ruby-lang.org  
