@@ -51,6 +51,8 @@ export SOURCE_ROOT=/<source_root>/
 *   With Eclipse Adoptium Temurin Runtime
 	* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17 or 21) from [here](https://adoptium.net/temurin/releases/?variant=openjdk11&jvmVariant=hotspot&os=linux&arch=s390x&package=jdk).
 
+ * Download and install AdoptOpenJDK8 from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz)
+
 * With OpenJDK 8
   * RHEL (8.8, 8.10, 9.2, 9.4)
     ```bash
