@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [BoringSSL](https://github.com/google/boringssl) on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-* SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* RHEL (8.8, 8.10, 9.2, 9.4)
+* SLES (15 SP5)
+* Ubuntu (20.04, 22.04, 24.04)
 
 _**General Notes:**_
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,23 +33,16 @@ In case of error, check `logs` for more details or go to STEP 1.2 to follow manu
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.9, 8.10)
+* RHEL (8.8, 8.10)
     ```bash
     sudo yum install -y wget tar make gcc-toolset-12-gcc-c++ gcc-toolset-12-libstdc++-devel bzip2 zlib zlib-devel git xz diffutils cmake ninja-build libarchive-devel.s390x curl
     source /opt/rh/gcc-toolset-12/enable
     ```
 
-* RHEL (9.2, 9.3, 9.4)
+* RHEL (9.2, 9.4)
     ```bash
     sudo yum install -y wget tar make gcc gcc-c++ bzip2 zlib zlib-devel git xz diffutils cmake ninja-build libarchive-devel.s390x
     sudo yum install -y --allowerasing curl
-    ```
-
-* SLES 12 SP5
-    ```bash
-    sudo zypper install -y wget git tar gzip ninja zlib-devel gcc12 gcc12-c++ make openssl-devel curl
-    export CC=/usr/bin/gcc-12
-    export CXX=/usr/bin/g++-12
     ```
 
 * SLES 15 SP5
@@ -64,17 +57,6 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get update
     sudo apt-get install -y wget tar make gcc g++ cmake ninja-build git curl
     ```
-
-* Build Cmake 3.29.5 (Only for SLES 12 SP5)
-
-  ```bash
-  cd $SOURCE_ROOT
-  wget https://cmake.org/files/v3.29/cmake-3.29.5.tar.gz
-  tar xzf cmake-3.29.5.tar.gz
-  cd cmake-3.29.5
-  ./configure --prefix=/usr/local
-  make && sudo make install
-  ```  
 
 * Install Go - v1.22.4
   
@@ -101,7 +83,7 @@ git checkout patch-s390x-Aug2023
 
 ```bash
 cd $SOURCE_ROOT/boringssl
-curl -sSL https://github.com/google/boringssl/commit/e3d9b69e8c6f6b78120006282c020c71803a8075.patch | git apply - # Only for Ubuntu (23.10 and 24.04)
+curl -sSL https://github.com/google/boringssl/commit/e3d9b69e8c6f6b78120006282c020c71803a8075.patch | git apply - # Only for Ubuntu 24.04
 mkdir build
 cd build/
 cmake -G Ninja ..
