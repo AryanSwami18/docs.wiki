@@ -21,7 +21,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v10.5.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v10.6.0) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -69,9 +69,9 @@ _**Note:** Ansible(v10.5.0) was verified at the time of creation of these instru
 pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and Ubuntu 24.x
 python3.12 -m pip install cryptography==3.3.2 			# For RHEL distros
 
-pip3 install ansible==10.5.0 					# For all distros except RHEL distros 
-python3.12 -m pip install ansible==10.5.0 --use-pep517 		# For RHEL distros
-pipx install --include-deps ansible==10.5.0			# For Ubuntu 24.x
+pip3 install ansible==10.6.0 					# For all distros except RHEL distros and Ubuntu 24.x
+python3.12 -m pip install ansible==10.6.0 --use-pep517 		# For RHEL distros
+pipx install --include-deps ansible==10.6.0			# For Ubuntu 24.x
 pipx ensurepath							# For Ubuntu 24.x
 source ~/.bashrc 						# For Ubuntu 24.x
 ```
