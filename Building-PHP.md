@@ -8,13 +8,13 @@ Below versions of PHP are available in respective distributions at the time of c
 - SLES 15 SP6 has `8.2.24`
 - Ubuntu 20.04 has `2:7.4+75`
 - Ubuntu 22.04 has `2:8.1+92`
-- Ubuntu 24.04 has `2:8.3+93`
+- Ubuntu (24.04, 24.10) have `2:8.3+93`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.11 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.3.13 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4)
 - SLES (15 SP5, 15 SP6)
-- Ubuntu (20.04, 22.04, 24.04)
+- Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -28,7 +28,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.11/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.13/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -41,7 +41,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.3.11"
+PACKAGE_VERSION="8.3.13"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
@@ -68,7 +68,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 
   ```
 
-- Ubuntu (20.04, 22.04, 24.04)
+- Ubuntu (20.04, 22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -119,21 +119,6 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   ```bash
   export PREFIX=/usr/local
   export PATH=$PREFIX/bin${PATH:+:$PATH}
-  ```
-
-### 2.4. Build additional dependencies
-
-- Curl (Only on SLES)
-
-  ```bash
-  ver=7.60.0
-  cd $SOURCE_ROOT
-  wget https://github.com/curl/curl/releases/download/curl-7_60_0/curl-$ver.tar.gz
-  tar xvf curl-$ver.tar.gz
-  cd curl-$ver
-  ./configure --prefix=$PREFIX
-  make
-  sudo make install
   ```
 
 ## 3. Build PHP
@@ -234,7 +219,7 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.3.11 (cli) (built: Sep 13 2024 13:23:36) (NTS)
+PHP 8.3.13 (cli) (built: Oct 30 2024 13:23:36) (NTS)
 Copyright (c) The PHP Group
 Zend Engine v4.3.11, Copyright (c) Zend Technologies
 ```
