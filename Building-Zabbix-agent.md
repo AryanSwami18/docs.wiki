@@ -2,7 +2,7 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.8, 8.10, 9.2, 9.4) have `6.0.33`
+*   RHEL (8.8, 8.10, 9.2, 9.4) have `7.0.4`
 *   SLES 15 SP5 has `4.0.50`
 *   SLES 15 SP6 has `6.0.28`
 *   Ubuntu 20.04 has `4.0.17`

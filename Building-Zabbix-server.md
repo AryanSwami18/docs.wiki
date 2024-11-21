@@ -2,7 +2,7 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.8, 8.10, 9.2, 9.4) have `6.0.33`
+*   RHEL (8.8, 8.10, 9.2, 9.4) have `7.0.4`
 *   SLES 15 SP5 has `4.0.50`
 *   SLES 15 SP6 has `6.0.28`
 *   Ubuntu 20.04 has `4.0.17`
@@ -286,8 +286,8 @@ sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/
     ```bash
     cd $SOURCE_ROOT/zabbix
     ./configure --enable-server --enable-agent --enable-proxy --with-mysql --with-unixodbc --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2 --with-libpcre2
-    make
-    make dbschema
+    make -j$(nproc)
+    make dbschema -j$(nproc)
     sudo make install
     ```
 
