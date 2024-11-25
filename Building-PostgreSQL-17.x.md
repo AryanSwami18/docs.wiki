@@ -85,7 +85,11 @@ If the build completes successfully, follow the notes at the end of the script a
   make check
   sudo make install
   ```
-  _**Note:** Before you run `make check` make sure LANG environment variable is *not* set. `unset LANG` if it is already set._
+  _**Note:**_
+ 
+  - _Before you run `make check` make sure LANG environment variable is *not* set. `unset LANG` if it is already set._
+
+  - _The testcase `jsonb_jsonpath` fails on s390x and Intel._
 
 #### 2.5. Update the PATH variable 
 
