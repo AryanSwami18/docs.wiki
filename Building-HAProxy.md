@@ -4,31 +4,31 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 *   RHEL (8.8, 8.10) have `1.8.27`
 *   RHEL (9.2, 9.4) have `2.4.22`
-*   SLES 12 SP5 has `1.6.15`
 *   SLES 15 SP6 has `2.8.6`
 *   Ubuntu 20.04 has `2.0.33`
 *   Ubuntu 22.04 has `2.4.24`
 *   Ubuntu 24.04 has `2.8.5`
+*   Ubuntu 24.10 has `2.9.10`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.0.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.0.6 on Linux on IBM Z for following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4)
-*   SLES (12 SP5, 15 SP5, 15 SP6)
-*   Ubuntu (20.04, 22.04, 24.04)
+*   SLES (15 SP5, 15 SP6)
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build and Install HAProxy
+## 1. Build and Install HAProxy
 
-### 1.1) Build using script
+### 1.1. Build using script
 
 If you want to build haproxy using manual steps, go to STEP 1.2
 
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.0.5/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.0.6/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -36,7 +36,7 @@ bash build_haproxy.sh [Provide -t option for executing build with tests]
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
 
-### 1.2) Install the build dependencies
+### 1.2. Install the build dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -50,11 +50,6 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y gcc gcc-c++ gzip make tar wget xz zlib-devel lua-devel pcre2 pcre2-devel systemd-devel compat-openssl11 openssl-devel diffutils perl
     ```
-
-*   SLES 12 SP5
-    ```bash
-    sudo zypper install -y awk gcc gcc-c++ gzip make tar wget xz zlib-devel libopenssl-devel libcurl-devel pcre2-devel systemd-devel readline-devel perl
-    ```
     
 *   SLES (15 SP5, 15 SP6)
     ```bash
@@ -67,15 +62,15 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y gcc g++ gzip make tar wget curl xz-utils zlib1g-dev libpcre2-dev libsystemd-dev libssl-dev
     ```
     
-*   Ubuntu (22.04, 24.04)
+*   Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc g++ gzip make tar wget curl xz-utils zlib1g-dev liblua5.4-dev libpcre2-dev libsystemd-dev libssl-dev
     ```    
 
-### 1.3) Install additional dependencies
+### 1.3. Install additional dependencies
 
-* Lua 5.4.0 (RHEL 8.x, SLES 12 SP5, Ubuntu 20.04)
+* Lua 5.4.0 (RHEL 8.x, Ubuntu 20.04)
     ```bash
     cd $SOURCE_ROOT
     wget --no-check-certificate https://www.lua.org/ftp/lua-5.4.0.tar.gz
@@ -87,7 +82,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo make install
     sudo cp /usr/local/bin/lua* /usr/bin/
     
-    # RHEL 8.x, SLES 12 SP5
+    # RHEL 8.x
     sudo cp src/liblua5.4.so /usr/lib64/ 
     sudo rm -f /usr/lib64/liblua.so   
     sudo ln -s /usr/lib64/liblua5.4.so /usr/lib64/liblua.so  
@@ -100,7 +95,7 @@ export SOURCE_ROOT=/<source_root>/
     lua -v   
     ```
   
-* OpenSSL 1.1.1w (RHEL 9.x, SLES 12 SP5)
+* OpenSSL 1.1.1w (RHEL 9.x)
     ```bash
     cd $SOURCE_ROOT
     wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1w.tar.gz
@@ -112,16 +107,16 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 
-### 1.4) Download HAProxy source package
+### 1.4. Download HAProxy source package
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.0/src/haproxy-3.0.5.tar.gz
-tar xzvf haproxy-3.0.5.tar.gz
-cd haproxy-3.0.5
+wget https://www.haproxy.org/download/3.0/src/haproxy-3.0.6.tar.gz
+tar xzvf haproxy-3.0.6.tar.gz
+cd haproxy-3.0.6
 ```
 
-### 1.5) Build and Install HAProxy
+### 1.5. Build and Install HAProxy
 
 ```bash
 make all TARGET=linux-glibc USE_ZLIB=1 USE_PCRE2=1 USE_PCRE2_JIT=1 USE_LUA=1 USE_OPENSSL=1 USE_SYSTEMD=1
@@ -136,17 +131,17 @@ haproxy -v
 
 You will get output similar to this:
 ```
-HAProxy version 3.0.5-8e879a5 2024/09/19 - https://haproxy.org/
+HAProxy version 3.0.6-c2c0090 2024/11/07 - https://haproxy.org/
 Status: long-term supported branch - will stop receiving fixes around Q2 2029.
-Known bugs: http://www.haproxy.org/bugs/bugs-3.0.5.html
-Running on: Linux 5.15.0-94-generic #104-Ubuntu SMP Tue Jan 9 15:25:45 UTC 2024 s390x
+Known bugs: http://www.haproxy.org/bugs/bugs-3.0.6.html
+Running on: Linux 5.15.0-125-generic #135-Ubuntu SMP Fri Sep 27 13:52:10 UTC 2024 s390x
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
 
-## Step 2: Testing - Regression Tests (optional)
+## 2. Testing - Regression Tests (optional)
 
-### 2.1) Install distro packages needed for running the tests.
+### 2.1. Install distro packages needed for running the tests.
 
 *   RHEL (8.8, 8.10)
     ```bash
@@ -156,11 +151,6 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 *   RHEL (9.2, 9.4)
     ```bash
     sudo yum install -y --allowerasing socat curl python3
-    ```
-
-*   SLES 12 SP5
-    ```bash
-    sudo zypper install -y ninja socat python curl
     ```
 
 *   SLES (15 SP5, 15 SP6)
@@ -180,28 +170,16 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo apt-get install -y ninja-build socat curl python2 python3
     ```
     
-*   Ubuntu 24.04
+*   Ubuntu (24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tzdata ninja-build socat curl python3
     ```
 
-### 2.2) Manually  build and install python 3 (Only SLES 12 SP5)
+### 2.2. Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-export PYTHON_VERSION='3.10.13'
-wget "https://www.python.org/ftp/python/${PYTHON_VERSION}/Python-${PYTHON_VERSION}.tgz"
-tar -xzf "Python-${PYTHON_VERSION}.tgz"
-cd "Python-${PYTHON_VERSION}"
-./configure
-make && sudo make install
-python3 -V
-```
-
-### 2.3) Run regression tests.
-```bash
-cd $SOURCE_ROOT
-cd haproxy-3.0.5
+cd haproxy-3.0.6
 
 scripts/build-vtest.sh
 
@@ -217,15 +195,15 @@ make -j$(nproc) all \
       
 sudo make install
 
-ulimit -n 65536     #For all distros except SLES 12 SP5
+ulimit -n 65536    
 make reg-tests VTEST_PROGRAM=../vtest/vtest REGTESTS_TYPES=default,bug,devel
 ```
 
-## Step 3: Testing - Simple Round-Robin Load Balancing Test (optional)
+## 3. Testing - Simple Round-Robin Load Balancing Test (optional)
 
 _Adapted from [Servers for Hackers](https://serversforhackers.com/load-balancing-with-haproxy)._
 
-### 3.1) Prepare a simple set of servers serving the same webpage
+### 3.1. Prepare a simple set of servers serving the same webpage
 
 For example, this simple `server.js` script will serve a small text page, including the serving address and port, on the machine's ports 9000-9002:
 ```js
@@ -249,7 +227,7 @@ serve('0.0.0.0', 9002);
 ```
 _**Note:** You can download the latest Node.js binaries from [here](https://nodejs.org/en/download/). For RHEL 8.x, RHEL 9.x, SLES and Ubuntu, you may also install Node.js in their own respective repo._
 
-### 3.2) Create a config file `haproxy.cfg` to serve as the configuration file for this test
+### 3.2. Create a config file `haproxy.cfg` to serve as the configuration file for this test
 
 This is a simple round-robin configuration using three servers:
 
@@ -285,7 +263,7 @@ listen admin
 ```
 _**Note:** This assumes that `server.js` from Step 3.1 is being run on the same machine, serving three almost-identical webpages on ports 9000-9002. If this is not the case, replace the server declarations for s1-s3 accordingly._
 
-### 3.3) Run HAProxy and the Node server
+### 3.3. Run HAProxy and the Node server
 
 ```bash
 haproxy -f haproxy.cfg
@@ -296,7 +274,7 @@ _**Note:** This will normally need to be done as root, or HAProxy will not have 
 node server.js
 ```
 
-### 3.4) Navigate to the URL address of the server running HAProxy
+### 3.4. Navigate to the URL address of the server running HAProxy
 
 The browser displays the webpage from the list of servers in `haproxy.cfg`. If the browser is refreshed, it should cycle through the provided servers `server.js` in a round-robin fashion.
 
