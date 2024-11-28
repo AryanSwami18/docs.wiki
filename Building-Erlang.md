@@ -8,11 +8,12 @@ Below versions of Erlang are available in respective distributions at the time o
 *   Ubuntu 20.04 has `22.2.7`
 *   Ubuntu 22.04 has `24.2.1`
 *   Ubuntu 24.04 has `25.3.2.8`
+*   Ubuntu 24.10 has `25.3.2.12`
 
-The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 27.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 27.1.2 on Linux on IBM Z for following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4)
-*   SLES (12 SP5, 15 SP5, 15 SP6)
-*   Ubuntu (20.04, 22.04, 24.04)
+*   SLES (15 SP5, 15 SP6)
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,10 +28,10 @@ If you want to build erlang using manual steps, go to STEP 1.2.
 Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/27.1/build_erlang.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/27.1.2/build_erlang.sh
 
 # Build erlang
-bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11, IBM_Semeru_17, IBM_Semeru_21, Eclipse_Adoptium_Temurin_17, Eclipse_Adoptium_Temurin_21, OpenJDK17 (except RHEL 7.x and SLES 12 SP5), OpenJDK21 (except RHEL 7.x, SLES 12 SP5 and SLES 15 SP5) }]
+bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11, IBM_Semeru_17, IBM_Semeru_21, Eclipse_Adoptium_Temurin_17, Eclipse_Adoptium_Temurin_21, OpenJDK17, OpenJDK21 (except SLES 15 SP5) }]
 ```
 
 If the build completes successfully, go to STEP 1.6. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
@@ -42,16 +43,12 @@ export SOURCE_ROOT=/<source_root>/
 *   RHEL (8.8, 8.10, 9.2, 9.4)
 
         sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
-  
-*   SLES 12 SP5
-    
-        sudo zypper install -y autoconf flex gawk gcc gcc-c++ gzip libopenssl-devel libxml2-devel libxslt-tools libyui-ncurses-devel make tar unixODBC-devel wget xmlgraphics-fop
 	
 *   SLES (15 SP5, 15 SP6)
     
         sudo zypper install -y wget tar make gcc gcc-c++ ncurses-devel unixODBC-devel autoconf flex gawk libopenssl-1_1-devel libxml2-devel gzip libxslt-tools
 	
-*   Ubuntu (20.04, 22.04, 24.04)
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
     
         sudo apt-get update
         sudo apt-get install -y  curl autoconf fop flex gawk gcc g++ gzip libncurses-dev libssl-dev libxml2-utils make tar unixodbc-dev wget xsltproc pkg-config
@@ -68,11 +65,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel 
     ```
-  * SLES (12 SP5, 15 SP5, 15 SP6)
+  * SLES (15 SP5, 15 SP6)
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-8-jdk
     ```
@@ -82,11 +79,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-11-openjdk-devel 
     ```
-  * SLES (12 SP5, 15 SP5, 15 SP6)
+  * SLES (15 SP5, 15 SP6)
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -100,7 +97,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```    
@@ -114,7 +111,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```    
-  * Ubuntu (20.04, 22.04, 24.04)
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```    
@@ -134,9 +131,9 @@ _**Note:** At the time of creation of these build instructions, ErLang was verif
  
 ```
 cd $SOURCE_ROOT
-wget https://github.com/erlang/otp/releases/download/OTP-27.1/otp_src_27.1.tar.gz
-tar -xzf otp_src_27.1.tar.gz
-cd otp_src_27.1
+wget https://github.com/erlang/otp/releases/download/OTP-27.1.2/otp_src_27.1.2.tar.gz
+tar -xzf otp_src_27.1.2.tar.gz
+cd otp_src_27.1.2
 ./configure --prefix=/usr
 make
 sudo make install
@@ -160,7 +157,7 @@ _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch co
 #### 2.1. Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_27.1
+cd $SOURCE_ROOT/otp_src_27.1.2
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
