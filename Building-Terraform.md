@@ -4,25 +4,25 @@ Below version of Terraform is available in respective distribution at the time o
 
 - SLES 15 SP5 have `0.13.4`
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.9.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.9.8 on Linux on IBM Z for following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4)
 - SLES (15 SP5, 15 SP6)
-- Ubuntu (20.04, 22.04, 24.04)
+- Ubuntu (20.04, 22.04, 24.04. 24.10)
 
 _**General Notes:**_
 
 - _When following the steps below please use a standard permission user unless otherwise specified._
 - _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## 1) Build using script
+## 1. Build using script
 
 If you want to build terraform using manual steps, go to STEP 2.
 
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.9.7/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.9.8/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -30,10 +30,11 @@ bash build_terraform.sh  [Provide -t option for executing build with tests]
 
 In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-## 2) Install dependencies
+## 2. Install dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.9.8/patch"
 ```
   
 - RHEL (8.8, 8.10, 9.2, 9.4)
@@ -48,18 +49,18 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y git-core wget tar gcc gzip zip unzip
   ```
 
-- Ubuntu (20.04, 22.04, 24.04)
+- Ubuntu (20.04, 22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y git wget tar gcc zip unzip
   ```
 
-* Install Go version `1.22.4`
+* Install Go version `1.22.7`
 
   ```bash
   cd $SOURCE_ROOT
-  export GO_VERSION="1.22.4"
+  export GO_VERSION="1.22.7"
   wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
   chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
   sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
@@ -69,7 +70,7 @@ export SOURCE_ROOT=/<source_root>/
   go version
   ```
 
-## 3) Create Terraform binary
+## 3. Create Terraform binary
 
 ```bash
   #Download and install terraform
@@ -77,7 +78,7 @@ export SOURCE_ROOT=/<source_root>/
   export PATH=$GOPATH/bin:$PATH
   mkdir -p $GOPATH/src/github.com/hashicorp
   cd $GOPATH/src/github.com/hashicorp
-  git clone -b v1.9.7 https://github.com/hashicorp/terraform.git
+  git clone -b v1.9.8 https://github.com/hashicorp/terraform.git
   cd terraform
   go install .
 ```
@@ -92,21 +93,21 @@ The `terraform` binary will be created in folder `$GOPATH/bin/`
   terraform -help
   ```
 
-## 4) Execute Test Cases(Optional)
+## 4. Execute Test Cases(Optional)
 
-#### 4.1) Run unit tests
+#### 4.1. Run unit tests
 ```bash
 cd $GOPATH/src/github.com/hashicorp/terraform
 go test -v ./...
 ```
 
-#### 4.2) Run race tests
+#### 4.2. Run race tests
 ```bash
 cd $GOPATH/src/github.com/hashicorp/terraform
 go test -race ./internal/terraform ./internal/command ./internal/states
 ```
 
-#### 4.3) Run end-to-end tests
+#### 4.3. Run end-to-end tests
 
 * Download and build necessary terraform provider plugins locally
   ```bash
@@ -136,18 +137,16 @@ go test -race ./internal/terraform ./internal/command ./internal/states
   cp $GOPATH/src/github.com/hashicorp/terraform/internal/command/e2etest/testdata/vendored-provider/terraform.d/plugins/registry.terraform.io/hashicorp/null/1.0.0+local/os_arch/terraform-provider-null_v1.0.0 $BIN_PATH/
 
   cd $GOPATH/src/github.com/hashicorp
-  git clone https://github.com/hashicorp/terraform-provider-aws.git
+  git clone -b v5.40.0 https://github.com/hashicorp/terraform-provider-aws.git
   cd terraform-provider-aws
-  git checkout v5.40.0
   go build
   BIN_PATH="${PROVIDER_PLUGIN_LOCAL_MIRROR_PATH}/registry.terraform.io/hashicorp/aws/5.40.0/linux_s390x"
   mkdir -p $BIN_PATH
   mv terraform-provider-aws $BIN_PATH/terraform-provider-aws_v5.40.0
 
   cd $GOPATH/src/github.com/hashicorp
-  git clone https://github.com/hashicorp/terraform-provider-template.git
+  git clone -b v2.2.0 https://github.com/hashicorp/terraform-provider-template.git
   cd terraform-provider-template
-  git checkout v2.2.0
   go build
   BIN_PATH="${PROVIDER_PLUGIN_LOCAL_MIRROR_PATH}/registry.terraform.io/hashicorp/template/2.2.0/linux_s390x"
   mkdir -p $BIN_PATH
@@ -163,7 +162,7 @@ go test -race ./internal/terraform ./internal/command ./internal/states
 * Change CLI configurations temporarily to use locally built provider plugins
   ```bash
   cd $HOME
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.9.7/patch/.terraformrc
+  wget $PATCH_URL/.terraformrc
   sed -i "s#HOME__PATH#$HOME#g" .terraformrc
   ```
 * Run e2e tests
@@ -183,13 +182,13 @@ _**Note:**_ In case of unexpected test failures, please try re-running the test 
   go test -v <package_name> -run <failed_test_name>
   ```
 
-## 5) Verification(Optional)
+## 5. Verification(Optional)
 
 Please follow instructions [here](https://developer.hashicorp.com/terraform/tutorials/docker-get-started/infrastructure-as-code) to verify the built Terraform binary. 
 
 _**Note:**_ The `docker` provider (kreuzwerker/docker) used in this tutorial should be built on s390x with steps similar to those in Section 4.3 before running the verification. 
 
-## References
+## References:
 
 - [Terraform Source Code](https://github.com/hashicorp/terraform)
 - https://developer.hashicorp.com/terraform
