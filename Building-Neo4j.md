@@ -1,16 +1,17 @@
 # Building Neo4j
 
-_**General Notes:**_
+### **_General Notes:_**
 * _When following the steps below, please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.24.0) was verified at the time of creation of these instructions_
+_**Note:** Neo4j (v5.25.1) was verified at the time of creation of these instructions_
 
-##  Step 1: Install dependencies
+## 1. Install dependencies
 
 ```shell
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j"
 ```
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
@@ -32,72 +33,69 @@ export SOURCE_ROOT=/<source_root>/
 * Install Maven
    ```shell
    cd $SOURCE_ROOT
-   wget https://archive.apache.org/dist/maven/maven-3/3.9.8/binaries/apache-maven-3.9.8-bin.tar.gz
-   tar -zxf apache-maven-3.9.8-bin.tar.gz
-   export PATH=$SOURCE_ROOT/apache-maven-3.9.8/bin:$PATH
+   wget https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
+   tar -zxf apache-maven-3.9.9-bin.tar.gz
+   export PATH=$SOURCE_ROOT/apache-maven-3.9.9/bin:$PATH
    export MAVEN_OPTS="-Xmx2048m -Xss8m"
    ```
 
-##  Step 2: Install Java
+## 2. Install Java
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+  * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
-   * With OpenJDK17
-      ```
-      sudo yum install -y java-17-openjdk-devel
-      ```
-   * With OpenJDK21
-      ```
-      sudo yum install -y java-21-openjdk-devel
-      ```
+* With OpenJDK 17
+  * RHEL (8.8, 8.9, 9.2, 9.4)
+    ```bash
+    sudo yum install -y java-17-openjdk-devel
+    ```
+  * SLES 15 (SP5, SP6)
+    ```bash
+    sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
+    ```
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+    ```bash
+    sudo apt-get install -y openjdk-17-jdk
+    ```
 
-* SLES 15 (SP5, SP6)
+* With OpenJDK 21
+  * RHEL (8.8, 8.9, 9.2, 9.4)
+    ```bash
+    sudo yum install -y java-21-openjdk-devel
+    ```
+  * SLES 15 SP6
+    ```bash
+    sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
+    ```
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+    ```bash
+    sudo apt-get install -y openjdk-21-jdk
+    ```
 
-   * With OpenJDK17
-      ```
-      sudo zypper install -y java-17-openjdk-devel
-      ```
-      
-    _**Note:** At the time creation of these build instructions the 'java-21-openjdk-devel' package was not found in the available repositories of SLES 15 SP5, SP6 ._
-     
+ _**Note:** Versions (v17.0.13 and v21.0.5) of Adoptium Temurin Runtime were used at the time of creation of these instructions._
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
-
-   * With OpenJDK17
-      ```
-      sudo apt-get update
-      sudo apt-get install -y openjdk-17-jdk
-      ```
-   * With OpenJDK21
-      ```
-      sudo apt-get update
-      sudo apt-get install -y openjdk-21-jdk
-      ```
-
-## Step 3: Set Environment variables
+## 3. Set Environment variables
 
    ```shell
    export JAVA_HOME=<path to installed java>
    export PATH=$JAVA_HOME/bin:$PATH
    ```
 
-## Step 4: Build Neo4j
+## 4. Build Neo4j
    ```shell
    cd $SOURCE_ROOT
-   git clone https://github.com/neo4j/neo4j.git
+   git clone -b 5.25.1 https://github.com/neo4j/neo4j.git
    cd neo4j
-   git checkout 5.24.0
-   wget https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j/neo4j-5.24.0.patch -P $SOURCE_ROOT
-   git apply $SOURCE_ROOT/neo4j-5.24.0.patch
+   curl -sSL $PATCH_URL/neo4j-5.25.1.patch | git apply -
    mvn clean install -DskipTests
    ```
 
    The resulting binary tarball can be found in `$SOURCE_ROOT/neo4j/packaging/standalone/target`.
 
-## Step 5: Run test (optional)
+## 5. Run test (optional)
    ```shell
    cd $SOURCE_ROOT/neo4j
-   mvn install --fn -B -V
+   mvn install -fn -B -V
    ```
 Test failures on both x86_64 and s390x with same error.
 * `Neo4j - Community Server Assembler`
@@ -107,7 +105,7 @@ _**Note:** Test failures are observed in neo4j/community/community-it/bolt-it mo
 * `Neo4j - Community Bolt Integration Tests`
 
 
-## Step 6: Start server
+## 6. Start server
 
 Extract binary tarball to `$SOURCE_ROOT`:
 ```shell
@@ -115,7 +113,7 @@ export NEO4J_HOME=$SOURCE_ROOT/<Neo4j_binary_folder>
 
 cd $SOURCE_ROOT
 tar zxf $SOURCE_ROOT/neo4j/packaging/standalone/target/<Neo4j_tarball> -C $NEO4J_HOME
-wget https://repo1.maven.org/maven2/org/neo4j/client/neo4j-browser/5.15.0/neo4j-browser-5.15.0.jar -P $NEO4J_HOME/lib
+wget https://repo1.maven.org/maven2/org/neo4j/client/neo4j-browser/5.24.0/neo4j-browser-5.24.0.jar -P $NEO4J_HOME/lib
 ```
 
 To start the server, follow steps given below.
@@ -127,7 +125,7 @@ To start the server, follow steps given below.
    bin/neo4j stop
    ```
 
-### References:
+## References:
 - https://neo4j.com/
 - https://github.com/neo4j/neo4j#dependencies
 - https://github.com/neo4j/neo4j#building-neo4j
