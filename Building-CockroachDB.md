@@ -1,6 +1,6 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 24.1.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 24.1.6 on Linux on IBM Z for the following distributions:
 * RHEL (8.8, 8.10, 9.2, 9.4)
 * Ubuntu (20.04, 22.04, 24.04)
 
@@ -32,7 +32,7 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 1.2
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.1.4/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.1.6/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -43,7 +43,7 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.1.4/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.1.6/patch
 ```
 
 * RHEL (8.8, 8.10)
@@ -76,13 +76,13 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev openjdk-21-jdk bzip2 libarchive-tools
     ```
 
-### 1.3. Build and install GCC 10.5.0 (Only for Ubuntu 24.04)
+### 1.3. Build and install GCC 10.5.0 (Only for Ubuntu 24.x)
 ```bash
 cd $SOURCE_ROOT
 ver=10.5.0
-wget https://ftp.gnu.org/gnu/gcc/gcc-${ver}/gcc-${ver}.tar.gz
-tar xzf gcc-${ver}.tar.gz
-cd gcc-${ver}
+wget https://ftp.gnu.org/gnu/gcc/gcc-$ver/gcc-$ver.tar.gz
+tar xzf gcc-$ver.tar.gz
+cd gcc-$ver
 ./contrib/download_prerequisites
 mkdir build-gcc
 cd build-gcc
@@ -111,18 +111,18 @@ cd $SOURCE_ROOT
 GO_VERSION=1.22.5
 mkdir go_bootstrap
 cd go_bootstrap
-wget https://go.dev/dl/go${GO_VERSION}.linux-s390x.tar.gz
-tar -xzf go${GO_VERSION}.linux-s390x.tar.gz
-export GOROOT_BOOTSTRAP=${SOURCE_ROOT}/go_bootstrap/go
+wget https://go.dev/dl/go$GO_VERSION.linux-s390x.tar.gz
+tar -xzf go$GO_VERSION.linux-s390x.tar.gz
+export GOROOT_BOOTSTRAP=$SOURCE_ROOT/go_bootstrap/go
 
 cd $SOURCE_ROOT
-git clone -b go${GO_VERSION} https://go.googlesource.com/go goroot
+git clone -b go$GO_VERSION https://go.googlesource.com/go goroot
 cd goroot
-wget -O go.patch https://raw.githubusercontent.com/cockroachdb/cockroach/v24.1.4/build/teamcity/internal/release/build-and-publish-patched-go/diff.patch
+wget -O go.patch https://raw.githubusercontent.com/cockroachdb/cockroach/v24.1.6/build/teamcity/internal/release/build-and-publish-patched-go/diff.patch
 git apply --reject --whitespace=fix go.patch
 cd src
 ./make.bash
-export PATH="${SOURCE_ROOT}/goroot/bin:${PATH}"
+export PATH="$SOURCE_ROOT/goroot/bin:$PATH"
 
 go version
 ```
@@ -137,14 +137,14 @@ cd $SOURCE_ROOT
 git clone -b v0.11.1 https://github.com/sgammon/rules_graalvm
 cd rules_graalvm
 curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/patch/rules_graalvm_0.11.1.patch | git apply || error "Patch graalvm v0.11.1"
-mkdir -p ${SOURCE_ROOT}/bazel
-cd ${SOURCE_ROOT}/bazel
+mkdir -p $SOURCE_ROOT/bazel
+cd $SOURCE_ROOT/bazel
 wget https://github.com/bazelbuild/bazel/releases/download/7.2.1/bazel-7.2.1-dist.zip
 unzip -q bazel-7.2.1-dist.zip
 chmod -R +w .
 curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.2.1/patch/bazel.patch
 sed -i '368,$d' bazel.patch
-sed -i "s#RULES_JAVA_ROOT_PATH#${SOURCE_ROOT}#g" bazel.patch
+sed -i "s#RULES_JAVA_ROOT_PATH#$SOURCE_ROOT#g" bazel.patch
 patch -p1 < bazel.patch || error "Patch bazel"
 env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 
@@ -183,7 +183,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b v24.1.4 --depth 1 https://github.com/cockroachdb/cockroach.git
+    git clone -b v24.1.6 --depth 1 https://github.com/cockroachdb/cockroach.git
     cd cockroach
     ```
 
@@ -192,7 +192,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
     ```bash
     cd $SOURCE_ROOT/cockroach
     mkdir patch && cd patch
-    cp ${SOURCE_ROOT}/bazel-lib.patch .
+    cp $SOURCE_ROOT/bazel-lib.patch .
     cat <<EOF >BUILD
     filegroup(
         name = "bazel-lib.patch",
@@ -202,7 +202,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
     cd $SOURCE_ROOT/cockroach
     wget -O $SOURCE_ROOT/crdb.patch $PATCH_URL/crdb.patch
     wget -O $SOURCE_ROOT/crdb_pebble.patch $PATCH_URL/crdb_pebble.patch
-    sed -i "s#SOURCE_ROOT_PATH#${SOURCE_ROOT}#g" $SOURCE_ROOT/crdb.patch
+    sed -i "s#SOURCE_ROOT_PATH#$SOURCE_ROOT#g" $SOURCE_ROOT/crdb.patch
     git apply --reject --whitespace=fix $SOURCE_ROOT/crdb.patch
     git apply $SOURCE_ROOT/crdb_pebble.patch
     ```
@@ -230,10 +230,8 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
 cd $SOURCE_ROOT/cockroach
 ./dev test -v -- --test_timeout=3600
 ```
-A test failure on both x86_64 and s390x with same error.
-* `//pkg/ccl/backupccl:backupccl_test`
 
-These are currently known test failures on s390x.
+These are currently known test failures on s390x :
 
 Many tests check for exact floating point values however due to optimizations on the s390x platform that cause small differences, tests in these packages will fail.
 
@@ -278,7 +276,7 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v24.1.4-dev
+Build Tag:        v24.1.6-dev
 Build Time:
 Distribution:     CCL
 Platform:         linux s390x
