@@ -2,15 +2,16 @@
 
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL 8.8 have `10.23`
-* RHEL 9.2 have `13.14`
-* SLES (12 SP5, 15 SP5, 15 SP6) have `15.8`
-* Ubuntu 20.04 has `12.18`
-* Ubuntu 22.04 have `14.11`
-* Ubuntu 24.04 has `16.2`
+* RHEL (8.8, 8.10) has `10.23`
+* RHEL (9.2, 9.4, 9.5) has `13.16`
+* SLES 15 SP6 has `15.10`
+* Ubuntu 20.04 has `12.20`
+* Ubuntu 22.04 have `14.15`
+* Ubuntu (24.04, 24.10) have `16.6`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 15.8 on Linux on IBM Z for
-* RHEL(8.8, 8.10, 9.2, 9.4)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 15.10 on Linux on IBM Z for
+* RHEL(8.8, 8.10, 9.2, 9.4, 9.5)
+* Ubuntu 24.10
 
 _**Note:** On Ubuntu (20.04, 22.04, 24.04), PostgresQL can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)._
 
@@ -25,7 +26,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/15.8/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/15.10/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh   [Provide -t option for executing build with tests]
@@ -39,13 +40,19 @@ If the build completes successfully, follow the notes at the end of the script a
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl
   ```
   
   _**Note:**_
-   _Add the '--allowerasing' option **if** any dependency conflicts are faced for RHEL 9.4._
+   _Add the '--allowerasing' option **if** any dependency conflicts are faced for RHEL 9.4 and RHEL 9.5._
+
+* Ubuntu 24.10  
+  ```
+  sudo apt-get update
+  sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
+  ```
   
 #### 2.2. Create postgres user 
 
@@ -60,14 +67,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v15.8/postgresql-15.8.tar.gz
-  tar xf postgresql-15.8.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v15.10/postgresql-15.10.tar.gz
+  tar xf postgresql-15.10.tar.gz
   ```
 
 #### 2.4. Build and Install PostgreSQL 
 
   ```
-  cd $SOURCE_ROOT/postgresql-15.8
+  cd $SOURCE_ROOT/postgresql-15.10
   ./configure
   make
   make check
