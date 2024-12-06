@@ -3,18 +3,17 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.8, 8.10) have `10.23`
-* RHEL (9.2, 9.4) have `13.16`
-* SLES (15 SP5, 15 SP6) have `16.4`
+* RHEL (9.2, 9.4, 9.5) have `13.16`
+* SLES 15 SP6 has `16.6`
 * Ubuntu 20.04 has `12.20`
-* Ubuntu 22.04 has `14.13`
-* Ubuntu (24.04, 24.10) have `16.4`
+* Ubuntu 22.04 has `14.15`
+* Ubuntu (24.04, 24.10) have `16.6`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 17.0 on Linux on IBM Z for
-* RHEL(8.8, 8.10, 9.2, 9.4)
-* SLES (15 SP5, 15 SP6)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 17.2 on Linux on IBM Z for
+* RHEL(8.8, 8.10, 9.2, 9.4, 9.5)
 * Ubuntu 24.10
 
-_**Note:** On Ubuntu (20.04, 22.04, 24.04), PostgresQL can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)._
+_**Note:** On Ubuntu (20.04, 22.04, 24.04) and SLES 15 SP6 PostgresQL can be installed using APT repository maintained by community [here](http://apt.postgresql.org/pub/repos/apt/)._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,7 +26,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/17.0/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/17.2/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh   [Provide -t option for executing build with tests]
@@ -45,14 +44,13 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl libicu-devel
   ```
-* RHEL (9.2, 9.4)
+* RHEL (9.2, 9.4, 9.5)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl libicu-devel perl-FindBin perl-File-Compare
   ```
-* SLES (15 SP5, 15 SP6)
-  ```
-  sudo zypper install -y git-core wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex gawk patch curl gzip
-  ```
+   _**Note:**_
+   _Add the '--allowerasing' option **if** any dependency conflicts are faced for RHEL 9.5._
+
 * Ubuntu 24.10  
   ```
   sudo apt-get update
@@ -72,24 +70,20 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v17.0/postgresql-17.0.tar.gz
-  tar xf postgresql-17.0.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v17.2/postgresql-17.2.tar.gz
+  tar xf postgresql-17.2.tar.gz
   ```
 
 #### 2.4. Build and Install PostgreSQL 
 
   ```
-  cd $SOURCE_ROOT/postgresql-17.0
+  cd $SOURCE_ROOT/postgresql-17.2
   ./configure --without-icu
   make
   make check
   sudo make install
   ```
-  _**Note:**_
- 
-  - _Before you run `make check` make sure LANG environment variable is *not* set. `unset LANG` if it is already set._
-
-  - _The testcase `jsonb_jsonpath` fails on s390x and Intel._
+  _**Note:** Before you run `make check` make sure LANG environment variable is *not* set. `unset LANG` if it is already set._
 
 #### 2.5. Update the PATH variable 
 
