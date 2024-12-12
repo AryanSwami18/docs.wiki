@@ -2,8 +2,8 @@
 
 Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (8.8, 8.10, 9.2, 9.4) have `9.0.87`
-*    SLES (15 SP5, 15 SP6) has `10.1.25`      
+*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `9.0.87`
+*    SLES 15 SP6 has `10.1.25`      
 *    Ubuntu 20.04 has `9.0.31`
 *    Ubuntu 22.04 has `9.0.58`
 *    Ubuntu 24.04 has `10.1.16`
@@ -15,14 +15,14 @@ Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in r
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v11.0.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat(v11.0.1) was verified at the time of creation of these instructions_
 
 #### 1. Install Java
 ```
    export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (8.8, 8.10, 9.2, 9.4)
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
     *   With OpenJDK17:
         ```shell
@@ -42,7 +42,7 @@ _**Note:** Apache Tomcat(v11.0.0) was verified at the time of creation of these 
 
         * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 
-*   SLES (15 SP5, 15 SP6)
+*   SLES 15 SP6
 
     *   With OpenJDK17:
         ```shell
@@ -86,7 +86,7 @@ _**Note:** Apache Tomcat(v11.0.0) was verified at the time of creation of these 
         * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 
 
-_**Note:** At the time of creation of these build instructions, Apache Tomcat 11.0.0 was verified with `OpenJDK 17 (build build 17.0.12+7) and OpenJDK 21 (build build 21.0.4+7)`,  `OpenJDK Runtime Environment Temurin-17.0.12_7 (build 17.0.12+7) and OpenJDK Runtime Environment Temurin-21.0.4_7 (build 21.0.4+7)` and `IBM Semeru Runtime Open Edition 17.0.12_7 (build 17.0.12+7) and IBM Semeru Runtime Open Edition 21.0.4_7 (build 21.0.4+7)`._
+_**Note:** At the time of creation of these build instructions, Apache Tomcat 11.0.1 was verified with `OpenJDK 17 (build build 17.0.12+7) and OpenJDK 21 (build build 21.0.4+7)`,  `OpenJDK Runtime Environment Temurin-17.0.12_7 (build 17.0.12+7) and OpenJDK Runtime Environment Temurin-21.0.4_7 (build 21.0.4+7)` and `IBM Semeru Runtime Open Edition 17.0.12_7 (build 17.0.12+7) and IBM Semeru Runtime Open Edition 21.0.4_7 (build 21.0.4+7)`._
 
 #### 2. Set environment variables
 
