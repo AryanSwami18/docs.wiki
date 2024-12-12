@@ -1,10 +1,10 @@
 # Building Kibana
 
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 8.15.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 8.16.1 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4)
 * SLES (15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04)
+* Ubuntu (20.04, 22.04, 24.04)
 
 ### **_General Notes:_**
 
@@ -18,7 +18,7 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.15.2/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.16.1/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh
@@ -30,6 +30,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.16.1/patch"
 ```
 
 Please note [EPEL](https://access.redhat.com/solutions/3358) is required on RHEL.
@@ -89,6 +90,13 @@ Please note [EPEL](https://access.redhat.com/solutions/3358) is required on RHEL
     sudo apt-get install -y curl git g++ gzip make python2 python3 openjdk-11-jdk unzip zip tar wget patch xz-utils build-essential pkg-config libglib2.0-dev libexpat1-dev meson ninja-build brotli libgirepository1.0-dev
     ```
 
+* Ubuntu 24.04
+
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y curl git g++ gzip make python3 openjdk-11-jdk unzip zip tar wget patch xz-utils build-essential pkg-config libglib2.0-dev libexpat1-dev meson ninja-build brotli libgirepository1.0-dev
+    ```
+
 ### 2.2. Set JAVA_HOME environment variable
 
 ```bash
@@ -96,7 +104,22 @@ export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-### 2.3. Install Bazel
+### 2.3. Build and install GCC 10.5.0 (Only for Ubuntu 24.04)
+```bash
+cd $SOURCE_ROOT
+ver=10.5.0
+wget https://ftp.gnu.org/gnu/gcc/gcc-${ver}/gcc-${ver}.tar.gz
+tar xzf gcc-${ver}.tar.gz
+cd gcc-${ver}
+./contrib/download_prerequisites
+mkdir build-gcc
+cd build-gcc
+../configure --enable-languages=c,c++ --disable-multilib
+make -j$(nproc)
+sudo make install
+```
+
+### 2.4. Install Bazel
 
   ```bash
   mkdir bazel && cd bazel
@@ -119,7 +142,7 @@ export PATH=$JAVA_HOME/bin:$PATH
   export USE_BAZEL_VERSION=$SOURCE_ROOT/bazel/output/bazel
   ```
 
-### 2.4. Install Go
+### 2.5. Install Go
 
 ```bash
 cd $SOURCE_ROOT
@@ -133,17 +156,17 @@ sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc # (Only on RHEL and SLES)
 go version
 ``` 
 
-### 2.5. Build Bazelisk binary
+### 2.6. Build Bazelisk binary
 
 ```bash
 cd $SOURCE_ROOT
 git clone --depth 1 -b v1.12.1 https://github.com/bazelbuild/bazelisk.git
 cd bazelisk
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.15.2/patch/bazelisk_patch.diff | git apply --ignore-whitespace
+curl -sSL $PATCH_URL/bazelisk_patch.diff | git apply --ignore-whitespace
 go build && ./bazelisk build --config=release //:bazelisk-linux-s390x
 ```
 
-### 2.6. Install Node.js
+### 2.7. Install Node.js
 
 ```bash
 cd $SOURCE_ROOT
@@ -154,17 +177,17 @@ sudo tar xf node-v$NODE_JS_VERSION-linux-s390x.tar.xz -C /usr/local/lib/nodejs
 export PATH=/usr/local/lib/nodejs/node-v$NODE_JS_VERSION-linux-s390x/bin:$PATH
 ```
 
-### 2.7. Install Yarn and patch Bazelisk
+### 2.8. Install Yarn and patch Bazelisk
 
 ```bash
 sudo chmod ugo+w -R /usr/local/lib/nodejs/node-v$NODE_JS_VERSION-linux-s390x
 npm install -g yarn @bazel/bazelisk@1.12.1
 BAZELISK_DIR=/usr/local/lib/nodejs/node-v$NODE_JS_VERSION-linux-s390x/lib/node_modules/@bazel/bazelisk
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.15.2/patch/bazelisk.js.diff | patch $BAZELISK_DIR/bazelisk.js
+curl -sSL $PATCH_URL/bazelisk.js.diff | patch $BAZELISK_DIR/bazelisk.js
 cp $SOURCE_ROOT/bazelisk/bazel-out/s390x-opt-*/bin/bazelisk-linux_s390x $BAZELISK_DIR
 ```
 
-### 2.8. Install libvips
+### 2.9. Install libvips
 
 - Install `meson` (Ubuntu 20.04 only)
 
@@ -232,7 +255,7 @@ cp $SOURCE_ROOT/bazelisk/bazel-out/s390x-opt-*/bin/bazelisk-linux_s390x $BAZELIS
 
   ```bash
   cd $SOURCE_ROOT
-  git clone --depth 1 -b v8.15.2 https://github.com/elastic/kibana.git
+  git clone --depth 1 -b v8.16.1 https://github.com/elastic/kibana.git
   cd kibana
   ```
 
@@ -240,13 +263,13 @@ cp $SOURCE_ROOT/bazelisk/bazel-out/s390x-opt-*/bin/bazelisk-linux_s390x $BAZELIS
 
   ```bash
   cd $SOURCE_ROOT/kibana
-  curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.15.2/patch/kibana_patch.diff | git apply
-  sed -i -e "s#https://packages.atlassian.com/api/npm/npm-remote/#https://registry.yarnpkg.com/#g" yarn.lock
+  curl -sSL $PATCH_URL/kibana_patch.diff | git apply
   ```
 
 * Bootstrap Kibana
 
   ```bash
+  export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
   yarn kbn bootstrap
   # If build fail on this then use `yarn kbn bootstrap --force-install` or yarn config set network-timeout 600000
   ```
@@ -265,7 +288,7 @@ cp $SOURCE_ROOT/bazelisk/bazel-out/s390x-opt-*/bin/bazelisk-linux_s390x $BAZELIS
 
   ```bash
   cd $SOURCE_ROOT/kibana
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.15.2/patch/unittest.sh
+  wget $PATCH_URL/unittest.sh
   bash unittest.sh
   ```
 
@@ -273,7 +296,7 @@ cp $SOURCE_ROOT/bazelisk/bazel-out/s390x-opt-*/bin/bazelisk-linux_s390x $BAZELIS
 
   ```bash
   cd $SOURCE_ROOT/kibana
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.15.2/patch/integrationtest.sh
+  wget $PATCH_URL/integrationtest.sh
   bash integrationtest.sh
   ```
   
@@ -284,7 +307,7 @@ cp $SOURCE_ROOT/bazelisk/bazel-out/s390x-opt-*/bin/bazelisk-linux_s390x $BAZELIS
   sudo ldconfig
 		
   cd $SOURCE_ROOT/kibana
-  wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.15.2/patch/functionaltest.sh
+  wget $PATCH_URL/functionaltest.sh
   bash functionaltest.sh
   ```
 
@@ -326,7 +349,7 @@ _**Notes:**_
 ```bash
 cd $SOURCE_ROOT/kibana
 sudo mkdir /usr/share/kibana/
-sudo tar -xzf target/kibana-8.15.2-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
+sudo tar -xzf target/kibana-8.16.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
 sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
 
 sudo groupadd [username]
@@ -348,9 +371,9 @@ Open your browser and go to `https://<HOST_IP>:5601` to make sure the Kibana ins
 
 _**Note:**_
 
-* _When Kibana is run for the first time, it generates a unique link in your terminal which can be used to enroll your Kibana instance with Elasticsearch. See [here](https://www.elastic.co/guide/en/kibana/8.15/start-stop.html) for more information on starting Kibana._
+* _When Kibana is run for the first time, it generates a unique link in your terminal which can be used to enroll your Kibana instance with Elasticsearch. See [here](https://www.elastic.co/guide/en/kibana/8.16/start-stop.html) for more information on starting Kibana._
 * _In order to access Kibana server through web browser, you might need to change `server.host` field in `$KIBANA_HOME/config/kibana.yml` to `0.0.0.0`. See [here](https://discuss.elastic.co/t/how-to-access-kibana-from-remote-machines/98487/10) for more information._
-* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/8.15/settings.html)._
+* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/8.16/settings.html)._
 
 ## References
 
