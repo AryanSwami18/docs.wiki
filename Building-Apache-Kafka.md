@@ -1,87 +1,74 @@
 # Building Apache Kafka
 
-_**General Notes:**_
+### **_General Notes:_**
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads). To use these binaries, Java needs to be installed on mentioned distributions.
+Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads).  To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-  _**Note:**_
-  * _At the time of creation of these build instructions, Apache Kafka 3.8.1 was verified with JDK 17 version (Temurin-17.0.12+7) and (Semeru-17.0.11+9)_
+## 1. Install Dependencies
 
-## Step 1: Install Prerequisites  
+```bash
+export SOURCE_ROOT=/<source_root>/
+```
 
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+### 1.1.  Install Basic Dependencies
+
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
       ```shell
       sudo yum install -y tar gzip wget
       ```
-
-    * With OpenJDK 17
-      ```shell
-      sudo yum install -y git java-17-openjdk-devel
-      ```
-
-    * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
-        * Download and install Eclipse Adoptium Temurin JDK (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-
-    * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
-        * Download and Install IBM Semeru JDK (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-
-  * SLES (15 SP5, 15 SP6)
+  * SLES 15 SP6
       ```shell
       sudo zypper install -y tar gzip wget
       ```
-
-    * With OpenJDK 17 (Except SLES 12 SP5)
-      ```shell
-      sudo zypper install -y java-17-openjdk java-17-openjdk-devel
-      ```
-
-    * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
-        * Download and install Eclipse Adoptium Temurin JDK (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
-
-    * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
-        * Download and Install IBM Semeru JDK (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
-
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
       ```shell
       sudo apt-get update
       sudo apt-get -y install tar gzip wget
       ```
 
-    * With OpenJDK 17
-      ```shell
-      sudo apt-get install -y openjdk-17-jdk
-      ```
+### 1.2. Install Java
 
-    * With Eclipse Adoptium Temurin JDK (previously known as AdoptOpenJDK hotspot)
-        * Download and install Eclipse Adoptium Temurin JDK (Java 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9).
+  * Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-    * With IBM Semeru JDK (previously known as AdoptOpenJDK openj9)
-        * Download and Install IBM Semeru JDK (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
+  * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/).
 
-## Step 2: Set Environment Variables
+* With OpenJDK 17
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+    ```bash
+    sudo yum install -y java-17-openjdk-devel
+    ```
+  * SLES 15 SP6
+    ```bash
+    sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
+    ```
+  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+    ```bash
+    sudo apt-get install -y openjdk-17-jdk
+    ```
+ _**Note:** Versions v17.0.13 of IBM Semeru Runtime and v17.0.13 of Adoptium Temurin Runtime were used at the time of creation of these instructions._
+
+### 1.3. Set Environment Variables
 
 ```bash
 export JAVA_HOME=<path to jdk dir>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
-Verify that java is installed correctly by running
-```bash
-java -version
-```
-and verify the output is correct for the installed jdk.
 
-## Step 3: Install the Kafka Binaries
+## 2. Install Apache Kafka
 
-Extract the binary tar to `/<source_root>/`.
+Extract the Apache Kafka binary tarball to $SOURCE_ROOT.
 
-## Step 4: Verification (Optional)
+## 3. Verification (Optional)
 
-Follow official quickstart guide given [here](https://kafka.apache.org/quickstart) to verify the installation.
+Follow official [quickstart guide](https://kafka.apache.org/quickstart) to verify the installation.
 
 ## References:
-- http://kafka.apache.org/
+- https://kafka.apache.org/
+- https://kafka.apache.org/quickstart
 
