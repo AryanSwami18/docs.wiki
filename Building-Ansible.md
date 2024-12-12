@@ -3,8 +3,7 @@
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
 *  RHEL (8.8, 8.10) have `9.2.0` 
-*  RHEL (9.2, 9.4) have `7.7.0`
-*  SLES 15 SP5 has `2.9.27`
+*  RHEL (9.2, 9.4, 9.5) have `7.7.0`
 *  SLES 15 SP6 has `9.4.0`
 *  Ubuntu 20.04 has `2.9.6`
 *  Ubuntu 22.04 has `2.10.8`
@@ -12,8 +11,8 @@ Below versions of Ansible are available in respective distributions at the time 
 
 The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) latest version on Linux on IBM Z for the following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (15 SP5, 15 SP6)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
@@ -21,21 +20,14 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v10.6.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v11.0.0) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
    ```shell
 	sudo yum install -y python3.12-devel python3.12-pip gcc openssl-devel wget
-   ```
-
-* SLES 15 SP5
-   ```shell
-   sudo zypper install -y gcc libffi-devel make openssl-devel wget glibc-locale
-   export LANG="en_US.UTF-8"
-   export LC_ALL=en_US.UTF-8
    ```
    
 * SLES 15 SP6
@@ -55,7 +47,7 @@ _**Note:** Ansible(v10.6.0) was verified at the time of creation of these instru
    sudo apt install -y curl wget python3 python3-pip pipx pkg-config openssl libssl-dev
    ```
 
-* Install Python version `3.12.x` (Ubuntu 20.04, 22.04 and SLES 15 SP5)
+* Install Python version `3.12.x` (Ubuntu 20.04, 22.04)
 
     * Instructions for building Python 3.12.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
 * Install Rust on Ubuntu 24.x
@@ -69,9 +61,9 @@ _**Note:** Ansible(v10.6.0) was verified at the time of creation of these instru
 pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and Ubuntu 24.x
 python3.12 -m pip install cryptography==3.3.2 			# For RHEL distros
 
-pip3 install ansible==10.6.0 					# For all distros except RHEL distros and Ubuntu 24.x
-python3.12 -m pip install ansible==10.6.0 --use-pep517 		# For RHEL distros
-pipx install --include-deps ansible==10.6.0			# For Ubuntu 24.x
+pip3 install ansible==11.0.0 					# For all distros except RHEL distros and Ubuntu 24.x
+python3.12 -m pip install ansible==11.0.0 --use-pep517 		# For RHEL distros
+pipx install --include-deps ansible==11.0.0			# For Ubuntu 24.x
 pipx ensurepath							# For Ubuntu 24.x
 source ~/.bashrc 						# For Ubuntu 24.x
 ```
