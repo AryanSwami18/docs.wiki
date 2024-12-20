@@ -1,9 +1,9 @@
 # Building HBase
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.1 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-* SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES (15 SP6)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -15,44 +15,47 @@ _**General Notes:**_
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-### 1.1) Install prerequisites
+### 1.1. Install prerequisites
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 ```bash
 sudo yum install -y git wget tar make gcc ant hostname curl java-1.8.0-openjdk-devel
 ```
 
-* SLES (12 SP5, 15 SP5)
+* SLES (15 SP6)
 ```bash
 sudo zypper install -y git wget tar make gcc ant gawk gzip hostname curl java-1_8_0-openjdk-devel
 ```
 
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 ```bash
 sudo apt update
 sudo apt-get install -y git wget tar make gcc libjffi-jni hostname curl
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
 ```
 
-### 1.2) Install JDK
+### 1.2. Install JDK
 
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-  * Download and install Eclipse Adoptium Temurin Runtime 11 from [here](https://adoptium.net/temurin/releases/?os=linux&arch=s390x&package=jdk&version=11).
+  * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK
-    * RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+    * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
       * Java 8
       ```bash
       sudo yum install -y java-1.8.0-openjdk-devel
       ```
-
       * Java 11
       ```bash
       sudo yum install -y java-11-openjdk-devel
       ```
+      * Java 17
+      ```bash
+      sudo yum install -y java-17-openjdk-devel
+      ```
 
-    * SLES (12 SP5, 15 SP5)
-      * Java 8
+    * SLES (15 SP6)
+       * Java 8
       ```bash
       sudo zypper install -y java-1_8_0-openjdk-devel
       ```
@@ -60,8 +63,11 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
       ```bash
       sudo zypper install -y java-11-openjdk-devel
       ```
-
-    * Ubuntu (20.04, 22.04, 23.10, 24.04)
+      * Java 17
+      ```bash
+      sudo zypper install -y java-17-openjdk-devel
+      ```
+    * Ubuntu (20.04, 22.04, 24.04, 24.10)
       * Java 8
       ```bash
       sudo apt-get install -y openjdk-8-jdk
@@ -70,8 +76,12 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
       ```bash
       sudo apt-get install -y openjdk-11-jdk
       ```
+       * Java 17
+      ```bash
+      sudo  apt-get -y install openjdk-17-jdk
+      ```
 
-### 1.3) Build libjffi (Only on RHEL and SLES)
+### 1.3. Build libjffi (Only on RHEL and SLES)
 
 _**Note:** HBase needs a native library (libjffi-1.2.so: java foreign language interface). Build with java 8!_
 
@@ -86,11 +96,11 @@ export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PA
 ### 1.4) Download the HBase binary
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.6.0/hbase-2.6.0-bin.tar.gz
-tar zxf hbase-2.6.0-bin.tar.gz
-export PATH=$SOURCE_ROOT/hbase-2.6.0/bin:$PATH
+wget https://archive.apache.org/dist/hbase/2.6.1/hbase-2.6.1-bin.tar.gz
+tar zxf hbase-2.6.1-bin.tar.gz
+export PATH=$SOURCE_ROOT/hbase-2.6.1/bin:$PATH
 ```
-### 1.5) Set the environment
+### 1.5. Set the environment
 ```bash
  export JAVA_HOME=<path to Java installation directory>
  export PATH=$JAVA_HOME/bin:$PATH
@@ -100,7 +110,7 @@ export PATH=$SOURCE_ROOT/hbase-2.6.0/bin:$PATH
 Use the following commands to run HBase server:
 
 ```bash
-cd hbase-2.6.0/bin
+cd hbase-2.6.1/bin
 start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
@@ -111,7 +121,7 @@ hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.6.0, rde99f8754135ea69adc39da48d2bc2b2710a5366, Mon Apr 29 12:46:30 UTC 2024
+Version 2.6.1, r7ed50b4dd742269a78875fb32112215f831284ff, Wed Oct  9 10:33:23 UTC 2024
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
@@ -153,7 +163,7 @@ Use the following commands to stop HBase server:
 ```bash
 stop-hbase.sh
 ```
-## References
+## References:
 
 - https://hbase.apache.org/
 - https://github.com/apache/hbase
