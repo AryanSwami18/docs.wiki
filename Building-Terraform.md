@@ -1,13 +1,9 @@
 # Building Terraform
 
-Below version of Terraform is available in respective distribution at the time of creation of these build instructions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.10.2 on Linux on IBM Z for following distributions:
 
-- SLES 15 SP5 have `0.13.4`
-
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.9.8 on Linux on IBM Z for following distributions:
-
-- RHEL (8.8, 8.10, 9.2, 9.4)
-- SLES (15 SP5, 15 SP6)
+- RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+- SLES 15 SP6
 - Ubuntu (20.04, 22.04, 24.04. 24.10)
 
 _**General Notes:**_
@@ -22,7 +18,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.9.8/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.10.2/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -37,13 +33,13 @@ export SOURCE_ROOT=/<source_root>/
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.9.8/patch"
 ```
   
-- RHEL (8.8, 8.10, 9.2, 9.4)
+- RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
   ```bash
   sudo yum install -y git wget tar gcc diffutils zip unzip
   ```
 
-- SLES (15 SP5, 15 SP6)
+- SLES 15 SP6
 
   ```bash
   sudo zypper install -y git-core wget tar gcc gzip zip unzip
@@ -56,11 +52,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo apt-get install -y git wget tar gcc zip unzip
   ```
 
-* Install Go version `1.22.7`
+* Install Go version `1.23.3`
 
   ```bash
   cd $SOURCE_ROOT
-  export GO_VERSION="1.22.7"
+  export GO_VERSION="1.23.3"
   wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
   chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
   sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
@@ -78,7 +74,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export PATH=$GOPATH/bin:$PATH
   mkdir -p $GOPATH/src/github.com/hashicorp
   cd $GOPATH/src/github.com/hashicorp
-  git clone -b v1.9.8 https://github.com/hashicorp/terraform.git
+  git clone -b v1.10.2 https://github.com/hashicorp/terraform.git
   cd terraform
   go install .
 ```
@@ -117,11 +113,11 @@ go test -race ./internal/terraform ./internal/command ./internal/states
   cd $GOPATH/src/github.com/hashicorp
   git clone https://github.com/hashicorp/terraform-provider-null.git
   cd terraform-provider-null
-  git checkout v3.2.2
+  git checkout v3.2.3
   go build
-  BIN_PATH="${PROVIDER_PLUGIN_LOCAL_MIRROR_PATH}/registry.terraform.io/hashicorp/null/3.2.2/linux_s390x"
+  BIN_PATH="${PROVIDER_PLUGIN_LOCAL_MIRROR_PATH}/registry.terraform.io/hashicorp/null/3.2.3/linux_s390x"
   mkdir -p $BIN_PATH
-  mv terraform-provider-null $BIN_PATH/terraform-provider-null_v3.2.2
+  mv terraform-provider-null $BIN_PATH/terraform-provider-null_v3.2.3
   git checkout v3.1.0
   go build
   mv terraform-provider-null terraform-provider-null_v3.1.0_x5
@@ -177,14 +173,14 @@ go test -race ./internal/terraform ./internal/command ./internal/states
   mv .terraformrc .terraformrc.e2etest
   ```
 
-_**Note:**_ In case of unexpected test failures, please try re-running the test individually. Use below command to execute the test individually:
+_**Note:**_ In case of unexpected test failures, please try re-running the test individually. Use the below command to execute the test individually:
   ```bash
   go test -v <package_name> -run <failed_test_name>
   ```
 
 ## 5. Verification(Optional)
 
-Please follow instructions [here](https://developer.hashicorp.com/terraform/tutorials/docker-get-started/infrastructure-as-code) to verify the built Terraform binary. 
+Please follow the instructions [here](https://developer.hashicorp.com/terraform/tutorials/docker-get-started/infrastructure-as-code) to verify the built Terraform binary. 
 
 _**Note:**_ The `docker` provider (kreuzwerker/docker) used in this tutorial should be built on s390x with steps similar to those in Section 4.3 before running the verification. 
 
