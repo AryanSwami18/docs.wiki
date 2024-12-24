@@ -59,8 +59,6 @@ export SCIPY_VERSION="1.13.0"
     ```shell
     sudo apt-get update
     sudo apt-get install -y wget git unzip zip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran curl patchelf gcc-10 g++-10 libopenblas-dev libatlas-base-dev wget
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 60
     sudo ldconfig
     ```
 
@@ -101,6 +99,8 @@ export SCIPY_VERSION="1.13.0"
   
   * Install additional python packages
   ```shell
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60  # Only for Ubuntu 20.04
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 60  # Only for Ubuntu 20.04
     sudo pip3 install --no-cache-dir numpy==$NUMPY_VERSION wheel packaging requests opt_einsum portpicker protobuf scipy==$SCIPY_VERSION psutil setuptools==68.2.2
     sudo pip3 install h5py==3.11.0  # Only for Ubuntu 20.04
   ```
