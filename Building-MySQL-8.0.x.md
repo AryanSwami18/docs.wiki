@@ -1,11 +1,11 @@
 ## Building MySQL 8.0.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.8, 8.10, 9.2, 9.4) have `8.0.36`
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `8.0.36`
 *   Ubuntu (20.04, 22.04, 24.04) have `8.0.40`
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.40 on Linux on IBM Z for the following distributions:
-*   RHEL (8.8, 8.10, 9.2, 9.4)
-*   SLES 15 SP5
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   SLES 15 SP6
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -32,25 +32,25 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y xz python2 python2-pyyaml     # For Duktape
     source /opt/rh/gcc-toolset-12/enable
     ```
-*   RHEL (9.2, 9.4)
+*   RHEL (9.2, 9.4, 9.5)
     ```shell
     sudo yum install -y --allowerasing curl
     sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils
     source /opt/rh/gcc-toolset-12/enable
     ```
-*   SLES 15 SP5
+*   SLES 15 SP6
     ```
-    sudo zypper install -y curl make cmake bison gcc12 gcc12-c++ git hostname ncurses-devel openssl procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone
-    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-12 12
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 12
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 12
-    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-12 12
+    sudo zypper install -y curl make cmake bison gcc14 gcc14-c++ git hostname ncurses-devel openssl procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-14 14
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 14
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 14
+    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 14
     sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-    sudo ln -sf /usr/bin/cpp-12 /usr/bin/cpp
+    sudo ln -sf /usr/bin/cpp-14 /usr/bin/cpp
     ```
 
 ### 2.2. Install the additional dependencies
-* Build Python 2.7.18 (Only on RHEL 9.x and SLES 15 SP5)
+* Build Python 2.7.18 (Only on RHEL 9.x and SLES 15 SP6)
   ```
     cd $SOURCE_ROOT
     wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
@@ -99,7 +99,7 @@ cd build
 ```  
 ### 3.2. Configure, Build and Install MySQL
 
-*   RHEL (8.x, 9.x), SLES (15 SP5)
+*   RHEL (8.x, 9.x), SLES (15 SP6)
     ```
     cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
     make -j $(nproc)
