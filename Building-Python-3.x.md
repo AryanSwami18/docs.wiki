@@ -1,7 +1,7 @@
 # Building Python 3.13.x
 
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
-* RHEL (8.8, 8.10) have `3.12.6`
+* RHEL (8.8, 8.10) have `3.12.8`
 * RHEL (9.2, 9.4) have `3.12.5`
 * RHEL 9.5 have `3.9.19`
 * SLES 15 SP6 has `3.12.7`
