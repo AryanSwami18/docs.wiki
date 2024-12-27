@@ -5,11 +5,12 @@ Below are the versions of [ANTLR (ANother Tool for Language Recognition)](https:
 * Ubuntu 20.04 has `4.7.2-2`
 * Ubuntu 22.04 has `4.7.2-5`
 * Ubuntu 24.04 has `4.9.2-2`
+* Ubuntu 24.10 has `4.9.2-2`
 
 The instructions provided below specify the steps to build ANTLR v4.13.2 on Linux on IBM Z for the following distributions:
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (12 SP5, 15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04, 24.04)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 If only the Java runtime is required, then the pre-built jars for ANTLR v4.13.2 can be downloaded from [here](https://www.antlr.org/download.html).
 
@@ -37,17 +38,17 @@ _**General Notes:**_
 
 ## 1: Install dependencies.
 
-*   RHEL (8.8, 8.10, 9.2, 9.4)
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
-    sudo yum install -y wget tar which curl diffutils 
+    sudo yum install -y wget tar which curl diffutils --allowerasing
     ```
 
-*   SLES (12 SP5, 15 SP5, 15 SP6)
+*   SLES 15 SP6
     ```bash
     sudo zypper install -y wget gzip tar curl xz diffutils
     ```
 
-*   Ubuntu (20.04, 22.04, 24.04)
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y wget tar curl diffutils
@@ -69,41 +70,41 @@ _**General Notes:**_
 
 *  With OpenJDK 11:
 
-    *   RHEL (8.8, 8.10, 9.2, 9.4)
+    *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
         ```bash
         sudo yum install -y java-11-openjdk-devel
         ```
         
-    *   SLES (12 SP5, 15 SP5, 15 SP6)
+    *   SLES 15 SP6
         ```bash
         sudo zypper install -y java-11-openjdk java-11-openjdk-devel
         ```
         
-    *   Ubuntu (20.04, 22.04, 24.04)
+    *   Ubuntu (20.04, 22.04, 24.04, 24.10)
         ```bash
         sudo apt-get update
         sudo apt-get install -y openjdk-11-jre openjdk-11-jdk
         ```
 *  With OpenJDK 17:
 
-    *   RHEL (8.8, 8.10, 9.2, 9.4)
+    *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
         ```bash
         sudo yum install -y java-17-openjdk-devel 
         ```
         
-    *   SLES (15 SP5, 15 SP6)
+    *   SLES 15 SP6
         ```bash
         sudo zypper install -y java-17-openjdk java-17-openjdk-devel
         ```
         
-    *   Ubuntu (20.04, 22.04, 24.04)
+    *   Ubuntu (20.04, 22.04, 24.04, 24.10)
         ```bash
         sudo apt-get update
         sudo apt-get install -y openjdk-17-jre openjdk-17-jdk
         ```
 *  With OpenJDK 21:
 
-    *   RHEL (8.8, 8.10, 9.2, 9.4)
+    *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
         ```bash
         sudo yum install -y java-21-openjdk-devel
         ```
@@ -113,7 +114,7 @@ _**General Notes:**_
         sudo zypper install -y java-21-openjdk java-21-openjdk-devel
         ```
         
-    *   Ubuntu (20.04, 22.04, 24.04)
+    *   Ubuntu (20.04, 22.04, 24.04, 24.10)
         ```bash
         sudo apt-get update
         sudo apt-get install -y openjdk-21-jre openjdk-21-jdk
@@ -171,25 +172,12 @@ sudo yum install -y unzip xz libuuid-devel curl wget git make diffutils gcc gcc-
   clang
 ```
 
-* RHEL (9.2, 9.4)
+* RHEL (9.2, 9.4, 9.5)
 ```bash
 sudo yum install -y unzip xz libuuid-devel curl wget git make diffutils gcc gcc-c++ python3 cmake libarchive clang
 ```
 
-* SLES 12 SP5
-```bash
-sudo zypper install -y unzip tar xz xz-devel libuuid-devel curl wget git make diffutils gcc8 gcc8-c++ gcc11 gcc11-c++ \
-  python python-typing cmake gawk gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel ncurses-devel readline-devel \
-  sqlite3-devel tk-devel zlib-devel openssl-devel libcurl-devel
-
-#switch to GCC 11
-sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-11 50
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 50
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 50
-sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-11 50
-```
-
-* SLES (15 SP5, 15 SP6)
+* SLES 15 SP6
 ```bash
 sudo zypper install -y unzip xz xz-devel libuuid-devel curl wget git make diffutils gcc13 gcc13-c++ python cmake \
   clang7 gawk gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libopenssl-devel libuuid-devel make \
@@ -216,7 +204,7 @@ sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python2 bzip2
   clang pkg-config  
 ```
 
-* Ubuntu 24.04
+* Ubuntu (24.04, 24.10)
 ```bash
 sudo apt-get update
 sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make bzip2 tk-dev libghc-bzlib-dev gcc g++ cmake clang \
@@ -237,69 +225,6 @@ export CC=gcc
 go env -w GO111MODULE=auto
 go version
 ```
-
-* Build and install OpenSSL from source (Only on SLES 12 SP5)
-```bash
-cd $SOURCE_ROOT
-wget https://www.openssl.org/source/openssl-1.1.1h.tar.gz
-tar -xzf openssl-1.1.1h.tar.gz
-cd openssl-1.1.1h
-./config --prefix=/usr/local --openssldir=/usr/local
-make
-sudo make install
-
-export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
-export LD_LIBRARY_PATH=/usr/local/lib/:/usr/local/lib64/:/usr/lib/:/usr/lib64/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
-```
-    
- * Install Python 3 (Only on SLES 12 SP5)
- ```bash
- cd $SOURCE_ROOT
- ver=3.8.8
- wget https://www.python.org/ftp/python/$ver/Python-$ver.tgz
- tar -xzf Python-$ver.tgz
- cd Python-$ver
- ./configure
- make && sudo make install
- python3 -V
- ```
-
-* Install cmake (Only on SLES 12 SP5)
-```bash
-cd $SOURCE_ROOT
-wget https://github.com/Kitware/CMake/releases/download/v3.24.2/cmake-3.24.2.tar.gz
-tar -xzf cmake-3.24.2.tar.gz
-cd cmake-3.24.2
-./bootstrap --system-curl
-make
-sudo make install
-export PATH=/usr/local/bin:$PATH
-```
-
-* Install Clang 8.0.1 (Only on SLES 12 SP5)
-
-    * Build and Install LLVM Dependency
-    ```bash
-    cd $SOURCE_ROOT
-    wget https://github.com/llvm/llvm-project/releases/download/llvmorg-8.0.1/llvm-8.0.1.src.tar.xz
-    tar -xf llvm-8.0.1.src.tar.xz
-    cd llvm-8.0.1.src/
-    mkdir build && cd build
-    cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=release -DCMAKE_C_COMPILER=/usr/bin/gcc-8 -DCMAKE_CXX_COMPILER=/usr/bin/g++-8 ..
-    make && sudo make install
-    ```
-
-    * Build and Install CLANG
-    ```bash
-    cd $SOURCE_ROOT
-    wget https://github.com/llvm/llvm-project/releases/download/llvmorg-8.0.1/cfe-8.0.1.src.tar.xz
-    tar -xf cfe-8.0.1.src.tar.xz
-    cd cfe-8.0.1.src/
-    mkdir build && cd build
-    cmake -G "Unix Makefiles" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=release -DCMAKE_C_COMPILER=/usr/bin/gcc-8 -DCMAKE_CXX_COMPILER=/usr/bin/g++-8 ..
-    make && sudo make install
-    ```
 
 * Download NodeJS, Maven and ANTLR source for all distros.
 
@@ -348,7 +273,7 @@ _**Note:** ANTLR 4.13.2 runtimes supported for Linux on IBM Z are Java, Python, 
 ```bash
 cd $SOURCE_ROOT/antlr4-4.13.2/runtime-testsuite
 mvn -Dtest=java.** test
-mvn -Dtest=python2.** test     # except for RHEL 9.x, SLES 15.x and Ubuntu 24.04 as Python 2 has been removed from these distros
+mvn -Dtest=python2.** test     # except for RHEL 9.x, SLES 15.x and Ubuntu 24.x as Python 2 has been removed from these distros
 mvn -Dtest=python3.** test
 sudo env "PATH=$PATH" "GOROOT=$GOROOT" mvn -Dtest=go.** test
 mvn -Dtest=javascript.** test
