@@ -1,9 +1,9 @@
 # Building PM2
 
 The instructions provided below specify the steps to build [PM2](https://pm2.keymetrics.io/) latest version on Linux on IBM Z for following distributions:
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-* SLES (12 SP5, 15 SP5)
-* Ubuntu (20.04, 22.04, 23.10, 24.04)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES (15 SP6)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -11,25 +11,20 @@ _**General Notes:**_
 
 _**Note:** PM2(v5.4.2) was verified at the time of creation of these instructions_
 
-## Step 1: Install PM2
-### 1.1) Install dependencies
+### 1. Install PM2
+#### 1.1. Install dependencies
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
+* RHEL (8.8, 8.10, 9.4, 9.5)
 ```bash
   sudo yum install -y wget tar xz
 ```
 
-* SLES 12 SP5
+* SLES 15 SP6
 ```bash
-  sudo zypper install -y wget tar xz npm14
+  sudo zypper install -y wget tar xz npm20
 ```
 
-* SLES 15 SP5
-```bash
-  sudo zypper install -y wget tar xz npm16
-```
-
-* Ubuntu(20.04, 22.04, 23.10, 24.04)
+* Ubuntu(20.04, 22.04, 24.04, 24.10)
 
 ```bash
   sudo apt-get update
@@ -37,7 +32,7 @@ _**Note:** PM2(v5.4.2) was verified at the time of creation of these instruction
 ```
 
 
-* Install Node.js  (For RHEL 8.x, 9.x and  Ubuntu 20.04, 22.04, 23.10, 24.04)
+* Install Node.js  (For RHEL 8.x, 9.x and  Ubuntu 20.04, 22.04, 24.04, 24.10)
 ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
@@ -47,15 +42,15 @@ _**Note:** PM2(v5.4.2) was verified at the time of creation of these instruction
   export PATH=$SOURCE_ROOT/nodejs/bin:$PATH
 ```
 
-### 1.2) Install PM2
+#### 1.2. Install PM2
 ```bash
-  npm install pm2 -g           # For RHEL(8.x, 9.x) and Ubuntu(20.04, 22.04, 23.10, 24.04)
-  sudo npm install pm2 -g      # For SLES(12 SP5, 15 SP5)
+  npm install pm2 -g           # For RHEL(8.x, 9.x) and Ubuntu(20.04, 22.04, 24.04, 24.10)
+  sudo npm install pm2 -g      # For SLES(15 SP6)
 ```
 
-## Step 2: Verification(Optional)
+### 2. Verification(Optional)
 
-### 2.1) Create a file `app.js`
+#### 2.1. Create a file `app.js`
 
 ```js
     var http = require('http');
@@ -67,13 +62,13 @@ _**Note:** PM2(v5.4.2) was verified at the time of creation of these instruction
     console.log("Server running at http://127.0.0.1:8080/");
 ```
 
-### 2.2) Run the application
+#### 2.2. Run the application
 ```bash
   pm2 start app.js
 ```
 _**Note:** The application server will be started and serving at `http://127.0.0.1:8080/`._
 
-### 2.3) Monitor the application
+#### 2.3. Monitor the application
 
 ```bash
   pm2 monit
