@@ -1,4 +1,4 @@
-Apache Cassandra versions 4.1.6 and 3.11 have been ported to Linux on z Systems, and the following articles explain how to obtain and build the code:
+Apache Cassandra versions 4.1.7 and 3.11 have been ported to Linux on z Systems, and the following articles explain how to obtain and build the code:
 
 - [[Building Apache Cassandra 4.x]]
 - [[Building Apache Cassandra 3.11]]
