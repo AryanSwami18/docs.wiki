@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 7.4.1 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.0.0 on Linux on IBM Z:
 
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.4.1/build_bazel.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.0.0/build_bazel.sh
 
   # Build Bazel
   bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -29,18 +29,18 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Set environment variable `SOURCE_ROOT`:
 ```shell
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/7.4.1/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.0.0/patch"
   sudo apt-get update
 ```
 
 * Ubuntu 20.04
 ```shell
-  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless openjdk-21-jdk-headless zip zlib1g-dev unzip wget python-is-python3 python3 python3-dev python3-pip python3-requests python3-setuptools python3-six python3-wheel python3-yaml
+  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python-is-python3 python3 python3-dev python3-pip python3-requests python3-setuptools python3-six python3-wheel python3-yaml
 ```
 
 * Ubuntu (22.04, 24.04, 24.10)
 ```shell
-  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-11-jdk-headless openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3
+  sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3
   
   sudo ln -sf /usr/bin/python3 /usr/bin/python
 ```
@@ -59,17 +59,17 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   export LD_LIBRARY_PATH=$SOURCE_ROOT/netty-tcnative/openssl-dynamic/target/native-build/.libs/:$LD_LIBRARY_PATH
 ```
 
-* Set JAVA_HOME to JDK11 required for building netty:
+* Set JAVA_HOME to JDK21 required for building netty:
 ```shell
-  export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
+  export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x
   export PATH=$JAVA_HOME/bin:$PATH
   java -version
 ```
 
-* Build netty 4.1.93:
+* Build netty 4.1.100:
 ```shell
   cd $SOURCE_ROOT
-  git clone -b netty-4.1.93.Final https://github.com/netty/netty.git
+  git clone -b netty-4.1.100.Final https://github.com/netty/netty.git
   cd netty
   mvn clean install -DskipTests
 ```
@@ -81,27 +81,31 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   java -version
 ```
 
-* Download Bazel 7.4.1 distribution archive:
+* Download Bazel 8.0.0 distribution archive:
 ```shell
   cd $SOURCE_ROOT
-  wget https://github.com/bazelbuild/bazel/releases/download/7.4.1/bazel-7.4.1-dist.zip
+  wget https://github.com/bazelbuild/bazel/releases/download/8.0.0/bazel-8.0.0-dist.zip
   mkdir -p dist/bazel && cd dist/bazel
-  unzip -q ../../bazel-7.4.1-dist.zip
+  unzip -q ../../bazel-8.0.0-dist.zip
   chmod -R +w .
 ```
 
 * Build the bootstrap bazel:
 ```shell
   cd ${SOURCE_ROOT}/dist/bazel
+  env EXTRA_BAZEL_ARGS="--java_runtime_version=21 \
+      --java_language_version=21 \
+      --tool_java_runtime_version=21 \
+      --tool_java_language_version=21" \
+      bash ./compile.sh
   env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 ```
 
-* Checkout the Bazel 7.4.1 source code and apply the patch:
+* Checkout the Bazel 8.0.0 source code and apply the patch:
 ```shell
   cd $SOURCE_ROOT
-  git clone --depth 1 -b 7.4.1 https://github.com/bazelbuild/bazel.git
+  git clone --depth 1 -b 8.0.0 https://github.com/bazelbuild/bazel.git
   cd bazel
-  curl -sSLo $SOURCE_ROOT/bazel/third_party/rules_graalvm_fix.patch $PATCH_URL/rules_graalvm_0.11.1.patch
   curl -sSLO $PATCH_URL/bazel.patch
   patch -p1 < bazel.patch
   rm -f bazel.patch
@@ -111,28 +115,28 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```bash
   cp $SOURCE_ROOT/netty-tcnative/openssl-classes/target/netty-tcnative-classes-2.0.61.Final.jar \
       $SOURCE_ROOT/netty-tcnative/boringssl-static/target/netty-tcnative-boringssl-static-2.0.61.Final-linux-s390_64.jar \
-      $SOURCE_ROOT/netty/buffer/target/netty-buffer-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/codec/target/netty-codec-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/codec-http/target/netty-codec-http-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/codec-http2/target/netty-codec-http2-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/common/target/netty-common-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/handler/target/netty-handler-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/handler-proxy/target/netty-handler-proxy-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/resolver/target/netty-resolver-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/resolver-dns/target/netty-resolver-dns-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/transport/target/netty-transport-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/transport-classes-epoll/target/netty-transport-classes-epoll-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/transport-classes-kqueue/target/netty-transport-classes-kqueue-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/transport-native-unix-common/target/netty-transport-native-unix-common-4.1.93.Final-linux-s390_64.jar \
-      $SOURCE_ROOT/netty/transport-native-kqueue/target/netty-transport-native-kqueue-4.1.93.Final.jar \
-      $SOURCE_ROOT/netty/transport-native-epoll/target/netty-transport-native-epoll-4.1.93.Final-linux-s390_64.jar \
+      $SOURCE_ROOT/netty/buffer/target/netty-buffer-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/codec/target/netty-codec-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/codec-http/target/netty-codec-http-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/codec-http2/target/netty-codec-http2-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/common/target/netty-common-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/handler/target/netty-handler-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/handler-proxy/target/netty-handler-proxy-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/resolver/target/netty-resolver-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/resolver-dns/target/netty-resolver-dns-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/transport/target/netty-transport-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/transport-classes-epoll/target/netty-transport-classes-epoll-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/transport-classes-kqueue/target/netty-transport-classes-kqueue-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/transport-native-unix-common/target/netty-transport-native-unix-common-4.1.100.Final-linux-s390_64.jar \
+      $SOURCE_ROOT/netty/transport-native-kqueue/target/netty-transport-native-kqueue-4.1.100.Final.jar \
+      $SOURCE_ROOT/netty/transport-native-epoll/target/netty-transport-native-epoll-4.1.100.Final-linux-s390_64.jar \
       $SOURCE_ROOT/bazel/third_party
 ```
 
 * Build Bazel:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "7.4.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+  ${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.0.0" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
   mkdir output
   cp bazel-bin/src/bazel output/bazel
 ```
@@ -141,7 +145,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   cd $SOURCE_ROOT/bazel
   ./output/bazel --version
-  bazel 7.4.1
+  bazel 8.0.0
 ```
 
 ## 2. Execute Test Suite (Optional)
@@ -151,7 +155,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   cd $SOURCE_ROOT/bazel
   ./output/bazel --host_jvm_args=-Xmx2g test --enable_bzlmod --lockfile_mode=update -c opt --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures \
   -- //scripts/... //src/java_tools/... //src/test/... //src/tools/execlog/... //src/tools/singlejar/... //src/tools/workspacelog/... //third_party/ijar/... -//tools/android/... //tools/aquery_differ/... //tools/python/... \
-  -//src/java_tools/import_deps_checker/... -//src/test/shell/bazel/android/... -//src/test/java/com/google/devtools/build/android/... -//src/test/shell/bazel:bazel_determinism_test -//src/test/shell/bazel:bazel_android_tools_test
+  -//src/java_tools/import_deps_checker/... -//src/test/shell/bazel/android/... -//src/test/shell/bazel:bazel_determinism_test -//src/test/shell/bazel:bazel_android_tools_test
 ```
 * Run individual test:
 ```shell
@@ -189,7 +193,10 @@ _**Notes:**_
   //src/test/shell/integration:bazel_hardened_sandboxed_worker_test
   //src/test/py/bazel:py_test
   //src/test/shell/bazel:bazel_cc_code_coverage_test
-
+  //src/tools/singlejar:output_jar_simple_test 
+  //src/test/shell/integration:java_integration_test
+  //third_party/ijar/test:ijar_test   
+  
   ```
 
   _5. More information on running Bazel in a low memory environment:_
