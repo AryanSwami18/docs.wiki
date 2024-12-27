@@ -3,18 +3,17 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.8, 8.10) have `1.8.14`
-* RHEL (9.2, 9.4) have `1.9.1`
-* SLES 12 SP5 has `1.8.6`
-* SLES (15 SP5, 15 SP6) have `1.8.14`
+* RHEL (9.2, 9.4, 9.5) have `1.9.1`
+* SLES 15 SP6 has `1.8.14`
 * Ubuntu 20.04 has `1.8.17`
 * Ubuntu 22.04 has `1.9.1`
-* Ubuntu 24.04 has `1.9.8`
+* Ubuntu (24.04, 24.10) have `1.9.8`
 
 The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.12.0 on Linux on IBM Z for
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (12 SP5, 15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04, 24.04)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -22,9 +21,9 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## 1: Build and Install Doxygen
+### 1: Build and Install Doxygen
 
-#### 1.1) Build using script
+#### 1.1. Build using script
 
    If you want to build doxygen using manual steps, go to STEP 1.2.
 
@@ -39,23 +38,16 @@ _**General Notes:**_
 
 In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
-#### 1.2) Install dependencies
+#### 1.2. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```sh
     sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils openssl-devel cmake
     ```
-    
-  * SLES 12 SP5
-    ```sh
-    sudo zypper install -y git flex bison wget tar unzip gcc8 gcc8-c++ curl libnghttp2-devel libxml2-devel texlive-bibtex-bin make libqt5-qtbase-devel texlive openssl-devel
-    ```
 
-    Update the symlinks `/usr/bin/g++` and `/usr/bin/c++` so they are pointing to `/usr/bin/g++-8`. Update the symlink `/usr/bin/cc` so it is pointing to `/usr/bin/gcc-8`. 
-
-  * SLES 15 SP5
+  * SLES 15 SP6
     ```sh
     sudo zypper install -y git flex bison wget tar unzip gcc gcc-c++ libxml2-devel glibc-locale texlive-bibtex-bin  make libqt5-qtbase-devel cmake openssl-devel
     ```
@@ -66,13 +58,13 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential libxml2-utils cmake texlive-full texlive-latex-extra
     ```
     
-  * Ubuntu (22.04, 24.04)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git flex bison wget unzip python-is-python3 qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential libxml2-utils cmake texlive-latex-extra texlive-full
     ```
 
-#### 1.3) Build additional dependencies
+#### 1.3. Build additional dependencies
   * Install cmake (Only for SLES 12 SP5)
       ```sh	
     # Install cmake 3.x
@@ -93,20 +85,20 @@ export SOURCE_ROOT=/<source_root>/
       ```      
  
 
-#### 1.4) Download source code
+#### 1.4. Download source code
   ```sh
   cd $SOURCE_ROOT
   git clone -b Release_1_12_0 https://github.com/doxygen/doxygen.git
   cd doxygen
   ```
 
-#### 1.5) Create a build directory
+#### 1.5. Create a build directory
   ```sh
   cd $SOURCE_ROOT/doxygen
   mkdir build
   ```
 
-#### 1.6) Build and install
+#### 1.6. Build and install
   ```sh
   cd $SOURCE_ROOT/doxygen/build
   cmake -G "Unix Makefiles" -Dbuild_doc=ON -Dbuild_wizard=YES ..
@@ -122,7 +114,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo make install
   ```
 
-## 2: Run the functional test suite (Optional)
+### 2. Run the functional test suite (Optional)
   ```sh
   cd $SOURCE_ROOT/doxygen/build
   sudo make tests
