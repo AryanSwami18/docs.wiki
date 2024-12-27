@@ -1,14 +1,13 @@
 # Building MariaDB Connector/ODBC
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
-* RHEL (8.8, 8.10, 9.2, 9.4) have `3.1.12`
-* SLES 15 SP5 has `3.0.2-3.23`
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `3.1.12`
 * SLES 15 SP6 has `3.0.2-150600.17.2`
 * Ubuntu (22.04, 24.04, 24.10) have `3.1.15-3`
 
 The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.2.4 on Linux on IBM Z for following distributions:
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (15 SP5, 15 SP6)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES (15 SP6)
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
@@ -40,13 +39,13 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
    export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.4/patch/"
   ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
    ```
    sudo yum groupinstall -y 'Development Tools'
    sudo yum install -y mariadb mariadb-server mysql-devel git cmake gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en autoconf automake libtool libtool-ltdl-devel libiodbc-devel
    ```
 
-*  SLES (15 SP5, 15 SP6) 
+*  SLES (15 SP6) 
    ```
    sudo rpm --import https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
    sudo zypper addrepo --gpgcheck --refresh https://archive.mariadb.org/mariadb-10.11.8/yum/sles15-s390x/ mariadb
