@@ -4,7 +4,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 *   RHEL (8.8, 8.10) have `1.8.27`
 *   RHEL (9.2, 9.4, 9.5) have `2.4.22`
-*   SLES 15 SP6 has `2.8.6`
+*   SLES 15 SP6 has `2.8.11`
 *   Ubuntu 20.04 has `2.0.33`
 *   Ubuntu 22.04 has `2.4.24`
 *   Ubuntu 24.04 has `2.8.5`
