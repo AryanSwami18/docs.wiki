@@ -2,13 +2,11 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES 15 SP5 has `2.0.65`
-*    SLES 15 SP6 has `2.0.65`
+*    SLES 15 SP6 has `2.0.69`
 
 The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.69 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.8, 8.10, 9.2, 9.4)
-*    SLES (15 SP5, 15 SP6)
+*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *    Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
@@ -36,18 +34,9 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget golang curl libstdc++-static.s390x xz-devel gzip libcryptui-devel python3-devel patch
-    ```
-
-* SLES (15 SP5, 15 SP6)
-    ```shell
-    sudo zypper ref -s
-    sudo zypper install -y perl libopenssl-devel libapr1-devel autoconf automake libtool make tar git wget curl gcc7 gcc7-c++ gmake xz-devel gzip python3-devel patch go ninja cmake libnghttp2-devel awk
-    sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-    sudo ln -sf /usr/bin/g++-7 /usr/bin/g++
-    sudo ln -sf /usr/bin/gcc /usr/bin/cc
     ```
     
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
@@ -80,14 +69,9 @@ sudo ldconfig /usr/local/lib64
 ) only for Ubuntu 24.04 and 24.10.
   
 * With OpenJDK 17
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
-    ```
-
-  * SLES (15 SP5, 15 SP6)
-    ```bash
-    sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
 
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
@@ -96,29 +80,21 @@ sudo ldconfig /usr/local/lib64
     ```
 
 * With OpenJDK 11
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  * SLES (15 SP5, 15 SP6)
-    ```bash
-    sudo zypper install -y java-11-openjdk java-11-openjdk-devel
-    ```
+    
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
     
 * With OpenJDK 8
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel.s390x
-    ```
-  * SLES (15 SP5, 15 SP6)
-    ```bash
-    sudo zypper install -y java-1_8_0-openjdk-devel
-    
-    ```
+    ``` 
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-8-jre openjdk-8-jdk
