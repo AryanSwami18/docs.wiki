@@ -2,10 +2,10 @@
 
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.14.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.15.2 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
 * Ubuntu (20.04, 22.04)
 
 ### Prerequisites:
@@ -29,41 +29,36 @@ _**General Notes**_
 
 ## Build and Install Elasticsearch
 
-### 1 Build using script
+### 1. Build using script
 
 If you want to build Elasticsearch using manual steps, go to STEP 2.
 
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.14.1/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.15.2/build_elasticsearch.sh
 
 # Build Elasticsearch
-bash build_elasticsearch.sh  [Provide -t option for executing build with tests]
+bash build_elasticsearch.sh  [Provide -t option for executing build with tests, Provide -j for java to use from [Temurin17, OpenJDK17, Temurin21, OpenJDK21], if not specified, the script will use default java as Temurin17]
 ```
 
 If the build completes successfully, go to STEP 9. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-### 2 Install build dependencies
+### 2. Install build dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
 export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.15.2/patch"
 ```
   
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
   ```bash
   sudo yum install -y curl git gzip tar wget patch make gcc gcc-c++
   ```
 
-* SLES 12 SP5
-
-  ```bash
-  sudo zypper install -y curl libnghttp2-devel git gzip tar wget patch make gcc gcc-c++ fontconfig dejavu-fonts
-  ```
-
-* SLES 15 (SP5, SP6) 
+* SLES 15 SP6
 
   ```bash
   sudo zypper install -y curl git gzip tar wget patch make gcc gcc-c++ fontconfig dejavu-fonts
@@ -77,18 +72,18 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
   sudo locale-gen en_US.UTF-8
   ```
 
-### 3 Install Java
+### 3. Install Java
 
 * With Eclipse Adoptium Temurin Runtime
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/?version=17).
     * Download and install Eclipse Adoptium Temurin Runtime (Java 21) from [here](https://adoptium.net/temurin/releases/?version=21).
 
 * With OpenJDK 17
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 SP5
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
@@ -98,9 +93,13 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
     ```
 
 * With OpenJDK 21
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-21-openjdk-devel
+    ```
+  * SLES 15 SP6
+    ```bash
+    sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```
   * Ubuntu (20.04, 22.04)
     ```bash
@@ -116,7 +115,7 @@ sudo ln -s <Path to JDK> /opt/java/jdk
 _**Note:** At the time of creation of these build instructions, Elasticsearch was verified with Eclipse Adoptium Temurin Runtime (Java 17 build 17.0.11+9, Java 21 build 21.0.3+9), OpenJDK 17 and 21._
 
 
-### 4 Set the environment variables
+### 4. Set the environment variables
 
 ```bash
 export LANG="en_US.UTF-8"
@@ -127,7 +126,7 @@ export PATH=$ES_JAVA_HOME/bin:$PATH
 
 _**Note:** Ensure system locale is set up correctly for Elasticsearch to build without encoding errors._
 
-### 5 Build Prerequite Projects
+### 5. Build Prerequite Projects
 
 #### 5.1 JANSI v2.4.0
 
@@ -156,7 +155,6 @@ export sha256=$(sha256sum jansi-2.4.0.jar | awk '{print $1}')
 
 ```bash
 cd $SOURCE_ROOT
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.14.1/patch"
 git clone -b v1.2.0 https://github.com/osixia/docker-light-baseimage.git
 cd docker-light-baseimage/
 curl -sSL "${PATCH_URL}/docker-light-baseimage.patch" | git apply -
@@ -179,20 +177,18 @@ cd zstd-$ZSTD_VERSION
 make DESTDIR=$(pwd)/_build install
 ```
 
-### 6 Download Elasticsearch and apply patches
+### 6. Download Elasticsearch and apply patches
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v8.14.1 https://github.com/elastic/elasticsearch
+git clone -b v8.15.2 https://github.com/elastic/elasticsearch
 cd elasticsearch
 ```
 
 * Apply gradle patches to create s390x distribution
 
 ```bash
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.14.1/patch/elasticsearch.patch"
-curl -o elasticsearch.patch $PATCH_URL
-git apply elasticsearch.patch
+curl -sSL "${PATCH_URL}/elasticsearch.patch" | git apply -
 sed -i 's|6cd91991323dd7b2fb28ca93d7ac12af5a86a2f53279e2b35827b30313fd0b9f|'"${sha256}"'|g' $SOURCE_ROOT/elasticsearch/gradle/verification-metadata.xml
 
 git fetch --tags
@@ -222,7 +218,7 @@ mkdir -p $SOURCE_ROOT/elasticsearch/distribution/docker/ironbank-docker-s390x-ex
 // export is done in the parent project.
 ```
 
-### 7 Build
+### 7. Build
 
 ```bash
 cd $SOURCE_ROOT/elasticsearch
@@ -231,7 +227,7 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
 ./gradlew :distribution:archives:linux-s390x-tar:assemble --max-workers="$CPU_NUM"  --parallel
 ```
 
-### 8 Testing (Optional)
+### 8. Testing (Optional)
 
 * Build Docker image for OpenLDAP test
 ```bash
@@ -257,7 +253,7 @@ _**Notes:**_
 * _If there is an stack overflow error, increase the `-Xss` arg value in the above command._
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x, such as Machine Learning features._
 * _The node.processors setting is now bounded by the number of available processors. Some X-Pack Test case may fail for this reason. To fix this, ensure the value of node.processors setting does not exceed the number of available processors._
-* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v8.14.1/TESTING.asciidoc)._
+* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v8.15.2/TESTING.asciidoc)._
 * _User can also create distributions as deb, rpm and docker using below commands._
 
 ```bash
@@ -266,12 +262,12 @@ _**Notes:**_
 ./gradlew :distribution:docker:docker-s390x-export:assemble
 ```
 
-### 9 Install Elasticsearch
+### 9. Install Elasticsearch
 
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.14.1-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.15.2-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
 sudo /usr/sbin/groupadd elastic
@@ -283,14 +279,14 @@ sudo chown [username]:elastic -R /usr/share/elasticsearch/
 sudo echo 'xpack.ml.enabled: false' >> /usr/share/elasticsearch/config/elasticsearch.yml
 ```
 
-### 10 Verify Elasticsearch Server
+### 10. Verify Elasticsearch Server
 
 ```bash
 > elasticsearch --version
-Version: 8.14.1-SNAPSHOT, Build: tar/617f7b76c4ebcb5a7f1e70d409a99c437c896aea/2024-05-15T16:45:43.022331142Z, JVM: 21.0.2
+Version: 8.15.2-SNAPSHOT, Build: tar/98adf7bf6bb69b66ab95b761c9e5aadb0bb059a3/2024-12-10T09:31:12.266253939Z, JVM: 21.0.3
 ```
 
-### 11 Start Elasticsearch Server
+### 11. Start Elasticsearch Server
 
 ```bash
 elasticsearch &
@@ -300,25 +296,26 @@ export ELASTIC_PASSWORD=[PASSWORD]
 Use `curl --cacert /usr/share/elasticsearch/config/certs/http_ca.crt -u elastic:$ELASTIC_PASSWORD https://localhost:9200` when running Elasticsearch. The output should be similar to this:
 ```json
 {
-  "name" : "es01.example.com",
+  "name" : "22105eb7d1a5",
   "cluster_name" : "elasticsearch",
-  "cluster_uuid" : "em6dpwSVT2eXIZSI_Xm9dQ",
+  "cluster_uuid" : "YudHgajfSZaYaop7zvUojQ",
   "version" : {
-    "number" : "8.14.1-SNAPSHOT",
+    "number" : "8.15.2-SNAPSHOT",
     "build_flavor" : "default",
     "build_type" : "tar",
-    "build_hash" : "617f7b76c4ebcb5a7f1e70d409a99c437c896aea",
-    "build_date" : "2024-05-15T16:45:43.022331142Z",
+    "build_hash" : "98adf7bf6bb69b66ab95b761c9e5aadb0bb059a3",
+    "build_date" : "2024-12-10T09:31:12.266253939Z",
     "build_snapshot" : true,
-    "lucene_version" : "9.10.0",
+    "lucene_version" : "9.11.1",
     "minimum_wire_compatibility_version" : "7.17.0",
     "minimum_index_compatibility_version" : "7.0.0"
   },
   "tagline" : "You Know, for Search"
 }
+
 ```
 
-### 12 Cleanup
+### 12. Cleanup
 
 ```bash
 cd $SOURCE_ROOT
