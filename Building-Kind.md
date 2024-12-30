@@ -35,7 +35,7 @@ If you want to build Kind using manual steps, go to STEP 3.
 Use the following commands to build Kind using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kind). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.25.0/build_Kind.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.25.0/build_kind.sh
 
 # Build Kind
 bash build_kind.sh   [Provide -t option for executing build with tests]
