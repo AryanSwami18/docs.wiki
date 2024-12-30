@@ -47,9 +47,9 @@ export SOURCE_ROOT=/<source_root>/
 
 * SLES 15 SP6
     ```bash
-    sudo zypper install -y wget git tar gzip cmake ninja zlib-devel gcc12 gcc12-c++ curl
-    export CC=/usr/bin/gcc-12
-    export CXX=/usr/bin/g++-12
+    sudo zypper install -y wget git tar gzip cmake ninja zlib-devel gcc13 gcc13-c++ curl
+    export CC=/usr/bin/gcc-13
+    export CXX=/usr/bin/g++-13
     ```   
 
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
