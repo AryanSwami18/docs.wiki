@@ -2,13 +2,14 @@
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4) have `9.2.10`
-* SLES (15 SP5, 15 SP6) have `9.5.18`
+* RHEL (8.8, 8.10) have `9.2.10`
+* RHEL (9.2, 9.4, 9.5) have `10.2.6`
+* SLES 15 SP6 have `9.5.18`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 11.3.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 11.4.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (15 SP5, 15 SP6)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 ## _**General Note:**_
@@ -25,7 +26,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.3.0/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.4.0/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -45,13 +46,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y make gcc gcc-c++ tar wget git git-core patch xz curl python3 procps
   ```
   
-* RHEL (9.2, 9.4)
+* RHEL (9.2, 9.4, 9.5)
 
   ```bash
   sudo yum install -y --allowerasing make gcc gcc-c++ tar wget git git-core patch xz curl python3 procps
   ```
 
-* SLES (15 SP5, 15 SP6)
+* SLES 15 SP6
 
   ```bash
   sudo zypper install -y make gcc gcc-c++ wget tar git-core xz gzip curl patch python3
@@ -65,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y python3-setuptools     # Only for Ubuntu 24.04 and Ubuntu 24.10
   ```
 
-* Install Go v1.22.5
+* Install Go v1.23.1
 
   Instructions for installing Go can be found [here](https://go.dev/dl/)
 
@@ -80,9 +81,8 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   export GOPATH=$HOME/go
   cd $SOURCE_ROOT
-  git clone --depth=1 --single-branch -b v11.3.0 https://github.com/grafana/grafana.git
+  git clone --depth=1 --single-branch -b v11.4.0 https://github.com/grafana/grafana.git
   cd grafana
-  git checkout v11.3.0
   ```
 
 * Build Grafana Backend
@@ -169,6 +169,7 @@ _**Note:**_
   ```
 
 * Some test cases may fail intermittently. They will pass on rerun
+* Testcase `DashboardDatasourceBehaviour` fails on both intel and s390x.
 
 ## Reference
 
