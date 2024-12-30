@@ -5,11 +5,11 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * SLES (15 SP5, 15 SP6) have `5.2.3`
   * Ubuntu 20.04 has `5.2.3`
   * Ubuntu 22.04 has `6.1.4.1`
-  * Ubuntu 24.04 has `6.1.7.3`
+  * Ubuntu (24.04, 24.10) have `6.1.7.3`
   
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 8.0.0 on Linux on IBM Z for following distributions:
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (15 SP5, 15 SP6)
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 8.0.1 on Linux on IBM Z for following distributions:
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_   
@@ -24,13 +24,13 @@ _**General Notes:**_
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl libyaml-devel
        ```
        
-   * RHEL (9.2, 9.4)
+   * RHEL (9.2, 9.4, 9.5)
        ```
        sudo yum install -y rpmdevtools
        sudo yum install -y zlib-devel zlib make gcc wget which patch gcc-c++ npm sqlite-devel curl ruby ruby-devel libyaml-devel
        ```
 
-   * SLES (15 SP5, 15 SP6)
+   * SLES 15 SP6
        ```
        sudo zypper install -y wget gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm20 curl
        ```
@@ -63,14 +63,14 @@ _**General Notes:**_
 
     gem install rake                           # For Ubuntu
 
-    gem install rails -v 8.0.0                 # For All except SLES 15.x
-    gem install rails -v 8.0.0 -- --use-system-libraries	#For SLES 15.x
+    gem install rails -v 8.0.1                 # For All except SLES 15.x
+    gem install rails -v 8.0.1 -- --use-system-libraries	#For SLES 15.x
 
 ### 1.5. Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 8.0.0
+       Rails 8.0.1
 
 ## Step 2: Verification
 
@@ -98,7 +98,7 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '8.0.0'" >> Gemfile
+	echo "gem 'rails', '8.0.1'" >> Gemfile
 	bundle install
 	bundle exec rails new . --force --skip-bundle
 	bundle install
