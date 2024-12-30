@@ -6,7 +6,7 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.7.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm (v2.7.1) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 ```
@@ -18,12 +18,12 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln /usr/bin/python3 /usr/bin/python
   ```
 
-* RHEL (9.2, 9.4)
+* RHEL (9.2, 9.4, 9.5)
   ```bash
   sudo yum install -y curl which procps tar wget python3
   ```
 
-* SLES (15 SP5, 15 SP6)
+* SLES (15 SP6)
   ```bash
   sudo zypper install -y curl which tar wget python311
   sudo ln -sf /usr/bin/python3.11 /usr/bin/python3
@@ -37,7 +37,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ## 2. Install Java
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
@@ -60,7 +60,7 @@ export SOURCE_ROOT=/<source_root>/
       sudo yum install -y java-21-openjdk-devel
       ```
 
-* SLES (15 SP5, 15 SP6)
+* SLES (15 SP6)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases/).
@@ -173,4 +173,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.7.0/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.7.1/DEVELOPER.md
