@@ -10,9 +10,9 @@ Below versions of Scala are available in respective distributions  at the time o
 
 The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.4 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (8.8, 8.10, 9.2, 9.4)
-*   SLES (15 SP5, 15 SP6) 
-*   Ubuntu (20.04, 22.04, 24.04, 24.10) 
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   SLES 15 SP6
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_ 	
 
@@ -26,11 +26,11 @@ _**General Notes:**_
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (8.8, 8.10, 9.2, 9.4)
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
         sudo yum install -y tar wget curl diffutils gcc make
  	
-*   SLES (15 SP5, 15 SP6)
+*   SLES 15 SP6
     
         sudo zypper install -y wget tar gzip curl gawk gcc make
 	
@@ -42,9 +42,6 @@ export SOURCE_ROOT=/<source_root>/
 
 
 #### 1.2. Install java
-```bash
-export SOURCE_ROOT=/<source_root>/
-```
 *   With IBM Semeru Runtime
 	* Download and install IBM Semeru Runtime (Java 8 or 11 or 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
@@ -54,11 +51,11 @@ export SOURCE_ROOT=/<source_root>/
  * Download and install AdoptOpenJDK8 from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz)
 
 * With OpenJDK 8
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel 
     ```
-  * SLES (15 SP5, 15 SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel
     ```
@@ -68,11 +65,11 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 * With OpenJDK 11
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-11-openjdk-devel 
     ```
-  * SLES (12 SP5, 15 SP5, 15 SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
@@ -82,11 +79,11 @@ export SOURCE_ROOT=/<source_root>/
     ```
     
 * With OpenJDK 17
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES (15 SP5, 15 SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
@@ -96,11 +93,11 @@ export SOURCE_ROOT=/<source_root>/
     ```    
     
 * With OpenJDK 21
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES (15 SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```    
