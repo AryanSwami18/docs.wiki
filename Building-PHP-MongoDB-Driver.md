@@ -4,14 +4,14 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 20.04 has `1.6.1`
 * Ubuntu 22.04 has `1.12.0`
-* Ubuntu (24.04) have `1.15.0`
-* RHEL (9.2, 9.4) have `1.20.0` 
+* Ubuntu (24.04, 24.10) have `1.15.0`
+* RHEL (9.2, 9.4) have `1.20.1`
 
 The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.20.1 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10)
-* SLES (15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04, 24.04)
+* SLES 15 SP6
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -32,13 +32,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig compat-openssl10 wget diffutils
   ```  
   
-* SLES (15 SP5, 15 SP6)
+* SLES 15 SP6
 
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
   ```
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -78,7 +78,7 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.27.0) of the libraries, if they aren't present.
 
-### 1.4) Enable PHP extension
+### 1.4. Enable PHP extension
 
 ```bash
 echo -e "\n; MongoDB PHP driver\nextension=mongodb.so" | sudo tee -a `php --ini | grep "Loaded Configuration" | sed -e "s|.*:\s*||"`
