@@ -18,12 +18,12 @@ _**Note:** Apache ActiveMQ(v6.1.4) was verified at the time of creation of these
 
 #### 1. Install Dependencies
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
   ```shell
   sudo yum install -y wget tar net-tools curl procps
   ```
 
-* SLES (15 SP5, 15 SP6)
+* SLES 15 SP6
   ```shell
   sudo zypper install -y net-tools-deprecated wget tar gzip curl 
   ```
@@ -42,11 +42,11 @@ _**Note:** Apache ActiveMQ(v6.1.4) was verified at the time of creation of these
   * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 17
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES (15 SP5, 15 SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
