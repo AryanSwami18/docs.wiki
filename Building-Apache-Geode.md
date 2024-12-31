@@ -1,6 +1,6 @@
 # Building Apache Geode
 
-_**General Notes:**_
+### **_General Notes:_**
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
@@ -9,40 +9,43 @@ Apache Geode binaries are available and can be downloaded from [here](https://ge
 
 _**Note:** Apache Geode(v1.15.1) was verified at the time of creation of these instructions_
 
-## Step 1: Install Prerequisites
+## 1. Install Prerequisites
 
-* RHEL (7.8, 7.9, 8.6, 8.7, 9.0, 9.1)
+```bash
+export SOURCE_ROOT=/<source_root>/
+```
+
+* RHEL (8.8, 8.10. 9.2, 9.4, 9.5)
 
   ```bash
   sudo yum install -y wget unzip tar java-1.8.0-openjdk-devel
   ```
 
-* SLES (12 SP5, 15 SP4)
+* SLES (15 SP6)
 
   ```bash
   sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (20.04, 22.04, 22.10, 23.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y wget unzip tar openjdk-8-jdk
   ```
 
-## Step 2: Set Environment Variables
+## 2. Set Environment Variables
 
 ```bash
 export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-## Step 3: Start a locator, server and create a region
+## 3. Start a locator, server and create a region
 
 Extract binary tar to `/<source_root>/` and follow steps given below
 
 ```bash
-export SOURCE_ROOT=/<source_root>/
 export PATH=$SOURCE_ROOT/<apache_geode_binary_directory>/bin:$PATH
 ```
 
@@ -66,7 +69,7 @@ export PATH=$SOURCE_ROOT/<apache_geode_binary_directory>/bin:$PATH
   gfsh> create region --name=hello --type=REPLICATE
   ```
 
-## Step 4: Verification (Optional)
+## 4. Verification (Optional)
 
 Write a client application using gradle in different terminal.
 
