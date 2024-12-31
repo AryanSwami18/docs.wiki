@@ -2,8 +2,7 @@
 
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4) have `4.4.2`
-* SLES 15 SP5 has `4.2.2`
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `4.4.2`
 * SLES 15 SP6 has `4.3.1`
 * Ubuntu 20.04 has `3.6.3`
 * Ubuntu 22.04 has `4.1.2`
@@ -11,7 +10,7 @@ Below versions of R are available in respective distributions at the time of cre
 * Ubuntu 24.10 has `4.4.1`
 
 The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.4.2 on Linux on IBM Z for following distributions:
-*	SLES (15 SP5, 15 SP6)
+*	SLES (15 SP6)
 *	Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 ### **_General Notes:_**
@@ -42,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 2.1. Install Basic Dependencies
 
-  * SLES (15 SP5, 15 SP6)
+  * SLES (15 SP6)
 
       ```bash
       sudo zypper install -y curl libnghttp2-devel wget tar rpm-build help2man zlib-devel xz-devel libyui-ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl tk xorg-x11-devel perl-macros texinfo texlive-ae texlive-fancyvrb java-11-openjdk 
@@ -80,7 +79,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 4.1. Execute test cases
 
-  * For SLES (15 SP5, 15 SP6)
+  * For SLES (15 SP6)
 
     ```
     cd $SOURCE_ROOT/build
