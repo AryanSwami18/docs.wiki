@@ -2,18 +2,18 @@
 
 Following versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.8, 8.9, 9.2, 9.3) has `6.0`
-* SLES 15 SP5 has `9.3`
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `6.0`
+* SLES 15 SP6 has `9.3`
 * Ubuntu 20.04 has `7.2`
 * Ubuntu 22.04 has `10.1`
-* Ubuntu 23.10 has `10.3`
+* Ubuntu (24.04, 24.10) have `11.1`
 
 The instructions provided below specify the steps to build or install [GlusterFS](https://www.gluster.org) 11.1 on Linux on IBM Z for following distributions:
 
-* RHEL (7.8, 7.9, 8.8, 8.9, 9.2, 9.3)
-* SLES (12 SP5, 15 SP5)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
 
-_**Note**: For Ubuntu (20.04, 22.04, 23.10), please refer to this [link](https://docs.gluster.org/en/latest/Install-Guide/Install/) to install GlusterFS from the community GlusterFS PPA (`ppa:gluster/glusterfs-11`)._
+_**Note**: For Ubuntu (20.04, 22.04, 24.04, 24.10), please refer to this [link](https://docs.gluster.org/en/latest/Install-Guide/Install/) to install GlusterFS from the community GlusterFS PPA (`ppa:gluster/glusterfs-11`)._
 
 ## _**General Notes:**_
 
@@ -57,30 +57,19 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   LD_RUN_PATH=${PREFIX}/lib:${PREFIX}/lib64${LD_RUN_PATH:+:${LD_RUN_PATH}}
   export LD_RUN_PATH
   ```
-* RHEL (7.8, 7.9)
-
-  ```bash
-  yum install -y curl gcc-c++ rpcgen libtirpc-devel langpacks-en glibc-langpack-en automake autoconf libtool flex bison openssl-devel libxml2-devel python-devel libaio-devel libibverbs-devel librdmacm-devel readline-devel lvm2-devel glib2-devel userspace-rcu-devel libcmocka-devel libacl-devel sqlite-devel fuse-devel libuuid-devel redhat-rpm-config git gperftools-devel gperftools-libs openssl popt-devel gperf gperftools-devel
-  ```
-* RHEL (8.8, 8.9)
+* RHEL (8.8, 8.10)
 
   ```bash
   yum install -y curl autoconf automake bison dos2unix flex fuse-devel glib2-devel libacl-devel libaio-devel libattr-devel libcurl-devel libibverbs-devel librdmacm-devel libtirpc-devel libuuid-devel libtool libxml2-devel make openssl-devel pkgconfig xz-devel  python3-devel python3-netifaces  readline-devel rpm-build sqlite-devel systemtap-sdt-devel tar git lvm2-devel python3-paste-deploy python3-simplejson python3-sphinx python3-webob python3-pyxattr userspace-rcu-devel rpcgen liburing-devel gperf gperftools-devel
   ```
 
-* RHEL (9.2, 9.3)
+* RHEL (9.2, 9.4, 9.5)
 
   ```bash
   yum install -y curl autoconf automake bison dos2unix flex fuse-devel glib2-devel libacl-devel libaio-devel libattr-devel libcurl-devel libibverbs-devel librdmacm-devel libtirpc-devel libuuid-devel libtool libxml2-devel make openssl-devel pkgconfig xz-devel  python3-devel python3-netifaces  readline-devel rpm-build sqlite-devel systemtap-sdt-devel tar git lvm2-devel python3-paste-deploy python3-simplejson python3-sphinx python3-webob python3-pyxattr userspace-rcu-devel rpcgen liburing-devel gperf gperftools-devel iproute
   ```
 
-* SLES 12 SP5
-
-  ```bash
-  zypper install -y curl autoconf automake bison cmake flex fuse-devel gcc-c++ git-core glib2-devel libacl-devel libaio-devel librdmacm1 libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 python3-xattr rdma-core-devel readline-devel openssl-devel zlib-devel which gawk dmraid popt-devel gperftools-devel gperf gperftools libtirpc-devel util-linux iproute util-linux-systemd keyutils-devel
-  ```
-
-* SLES 15 SP5
+* SLES 15 SP6
 
   ```bash
   zypper install -y curl autoconf automake bison cmake flex fuse-devel gcc-c++ git-core glib2-devel libacl-devel libaio-devel librdmacm1 libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 python3-xattr rdma-core-devel readline-devel openssl-devel zlib-devel which gawk dmraid popt-devel gperftools-devel gperf gperftools libtirpc-devel rpcgen liburing-devel util-linux hostname iproute util-linux-systemd keyutils-devel
@@ -88,50 +77,11 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ### Step 1.3: Build and install dependencies
 * #### Install GCC 11
-    * RHEL (7.8, 7.9)
-      ```bash
-      yum install -y devtoolset-11-gcc
-      scl enable devtoolset-11 bash
-      ```
-    * RHEL (8.8, 8.9)
+    * RHEL (8.8, 8.10)
       ```bash
       yum install -y gcc-toolset-11-gcc-c++
       scl enable gcc-toolset-11 bash
       ```
-
-    * SLES (12 SP5)
-      ```bash
-      zypper addrepo https://download.opensuse.org/repositories/devel:gcc/SLE-12/devel:gcc.repo
-      zypper refresh
-      zypper install -y gcc11
-      update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 50
-      gcc --version
-      ```
-
-* #### Install userspace-rcu (Only on RHEL 7.x and SLES 12 SP5)
-  ```bash
-  cd $SOURCE_ROOT
-  git clone git://git.liburcu.org/userspace-rcu.git
-  cd userspace-rcu/
-  git checkout v0.7.14
-  ./bootstrap
-  ./configure
-  make
-  make install
-  ldconfig
-  ```
-* #### Install openssl 1.1.1 (Only on RHEL 7.x and SLES 12 SP5)
-  ```
-  cd $SOURCE_ROOT
-  git clone https://github.com/openssl/openssl.git
-  cd openssl/
-  git checkout OpenSSL_1_1_1k
-  ./config --prefix=/usr
-  make
-  make install
-  ldconfig
-  openssl version -a
-  ```
 
 ### Step 1.4: Download, Configure and Build GlusterFS
 
@@ -142,12 +92,8 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   cd glusterfs
   git checkout v11.1
   curl -sSL $PATCH_URL/GFS_RH9.patch | git apply ##For RHEL 9.x
-  curl -sSL $PATCH_URL/GFS_RH7.patch | git apply ##For RHEL 7.x
-  curl -sSL $PATCH_URL/GFS_SL12.patch | git apply ##For SLES 12 SP5
   ./autogen.sh
   ./configure --enable-gnfs  ##For RHEL 8.x, 9.x and SLES 15.x
-  ./configure --enable-gnfs --enable-debug --disable-linux-io_uring --without-libtirpc  ##For RHEL 7.x
-  ./configure --enable-gnfs --disable-linux-io_uring  ##For SLES 12 SP5
   make 
   make install
   ```
@@ -156,25 +102,14 @@ _**Note**_ : _If `git clone` fails with SSL certificate issue, execute `git conf
 ## Step 2: Run the test cases (optional)
 
 ### 2.1) Install the testing dependencies
-* RHEL (7.8, 7.9)
-  ```bash
-  yum install -y acl attr bc bind-utils boost-devel docbook-style-xsl expat-devel gdb net-tools nfs-utils psmisc vim xfsprogs yajl redhat-rpm-config perl-Test-Harness popt-devel procps-ng pyxattr python3-pip
-  pip3 install prettytable
-
   ```
-* RHEL (8.8, 8.9, 9.2, 9.3)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
   ```
   yum install -y dbench perl-Test-Harness yajl net-tools psmisc nfs-utils xfsprogs attr procps-ng gdb python3
   pip3 install prettytable
   ```
 
-* SLES 12 SP5
-  ```bash
-  zypper install -y acl attr bc bind-utils gdb libxml2-tools net-tools nfs-utils psmisc vim xfsprogs python-PrettyTable libselinux-devel selinux-tools popt-devel sysvinit-tools libexpat-devel boost-devel
-  pip3 install prettytable
-  ```
-
-* SLES 15 SP5
+* SLES 15 SP6
   ```bash
   zypper install -y wget acl attr bc bind-utils gdb libxml2-tools net-tools-deprecated nfs-utils psmisc thin-provisioning-tools vim xfsprogs python3-PrettyTable libselinux-devel selinux-tools popt-devel libyajl2 libyajl-devel sysvinit-tools
   pip3 install prettytable
@@ -188,7 +123,7 @@ _**Note**_ : _If `git clone` fails with SSL certificate issue, execute `git conf
   ln -sf `which gstack` /usr/bin/pstack
   ```
 
-* Build DBENCH (For RHEL 7.x and SLES only)
+* Build DBENCH (For SLES only)
 
   ```bash
   cd $SOURCE_ROOT
@@ -201,30 +136,6 @@ _**Note**_ : _If `git clone` fails with SSL certificate issue, execute `git conf
   make install
   ```
   
-* Build thin-provisioning-tools (For RHEL 7.x and SLES 12 SP5 only)
-
-  ```bash
-  cd $SOURCE_ROOT
-  git clone https://github.com/jthornber/thin-provisioning-tools
-  cd thin-provisioning-tools
-  git checkout v0.7.6
-  autoreconf
-  ./configure
-  make
-  make install
-  ```
-
-* Build yajl (For SLES 12 SP5 only)
-
-  ```bash
-  cd $SOURCE_ROOT
-  git clone https://github.com/lloyd/yajl
-  cd yajl
-  git checkout 2.1.0
-  ./configure
-  make install
-  ```
-
 ### 2.2) Run tests
 
 * Apply patches 
@@ -297,7 +208,7 @@ glusterd
 Similar logs should be output in `/var/log/glusterfs/glusterd.log`:
 
 ```bash
-[2024-04-09 20:21:55.345905 +0000] I [MSGID: 100030] [glusterfsd.c:2872:main] 0-glusterd: Started running version [{arg=glusterd}, {version=11.1}, {cmdlinestr=glusterd}]
+[2024-12-26 08:46:42.033051 +0000] I [MSGID: 100030] [glusterfsd.c:2874:main] 0-glusterd: Started running version [{arg=glusterd}, {version=11.1}, {cmdlinestr=glusterd}]
 
 ```
 
