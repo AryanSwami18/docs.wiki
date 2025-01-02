@@ -3,7 +3,7 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.8, 8.10) have `10.23`
-* RHEL (9.2, 9.4, 9.5) have `13.16`
+* RHEL (9.2, 9.4, 9.5) have `13.18`
 * SLES 15 SP6 has `16.6`
 * Ubuntu 20.04 has `12.20`
 * Ubuntu 22.04 has `14.15`
