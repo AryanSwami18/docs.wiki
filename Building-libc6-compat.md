@@ -47,16 +47,6 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
         sudo apt-get update
         sudo apt-get install -y gcc g++ tar wget make cmake bzip2 zlib1g-dev g++-multilib
 
-* Ubuntu 23.10
-
-        sudo apt-get update
-        sudo apt-get install -y gcc-10 g++-10 tar wget make cmake bzip2 zlib1g-dev g++-10-multilib
-        sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-10 40
-        sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 40
-        sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 40
-        sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-10 40
-
-
 ## Step 3: Build and Install libc6-compat
 * Download source code
   ```
