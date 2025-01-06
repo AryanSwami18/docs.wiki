@@ -68,7 +68,7 @@ python -V
 cd $SOURCE_ROOT
 git clone -b v2.4.4 https://github.com/rethinkdb/rethinkdb
 cd rethinkdb
-./configure --allow-fetch
+./configure --allow-fetch --fetch protoc
 make -j4
 ```
 
