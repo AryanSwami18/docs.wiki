@@ -209,11 +209,9 @@ PACKAGE_BOOST=$NAME_BOOST-linux-s390x-$VERSION_BOOST-$BUILD_BOOST
 sudo ldconfig /usr/local/lib64 /usr/local/lib
 cd $SOURCE_ROOT
 TOOLSET=gcc
-URL=https://boostorg.jfrog.io/artifactory/main/release/$VERSION_BOOST/source/boost_1_82_0.tar.gz
+URL=https://github.com/boostorg/boost/releases/download/boost-$VERSION_BOOST/boost-$VERSION_BOOST.tar.gz
 curl -sSL $URL | tar xzf -
-cd boost_1_82_0
-sed -i 's/array\.hpp/array_wrapper.hpp/g' boost/numeric/ublas/matrix.hpp
-sed -i 's/array\.hpp/array_wrapper.hpp/g' boost/numeric/ublas/storage.hpp
+cd boost-1.82.0
 
 ./bootstrap.sh --with-libraries=context,chrono,date_time,filesystem,program_options,regex,system,thread --prefix=$(pwd)/_build --libdir=$(pwd)/_build/lib
 options=(toolset=$TOOLSET variant=release link=static runtime-link=shared threading=multi --without-python address-model=64 cflags=-fno-omit-frame-pointer cxxflags=-fno-omit-frame-pointer cxxflags=-fPIC cxxflags=-std=c++17)
@@ -608,7 +606,7 @@ PACKAGE_FOLLY=$NAME_FOLLY-linux-s390x-$VERSION_FOLLY-$BUILD_FOLLY
 JEMALLOC_BUILD=$SOURCE_ROOT/jemalloc/_build
 FMT_BUILD=$SOURCE_ROOT/fmt/_build
 GLOG_BUILD=$SOURCE_ROOT/glog/_build
-BOOST_BUILD=$SOURCE_ROOT/boost_1_82_0/_build
+BOOST_BUILD=$SOURCE_ROOT/boost-1.82.0/_build
 DOUBLE_CONVERSION_BUILD=$SOURCE_ROOT/double-conversion/_build
 LIBEVENT_BUILD=$SOURCE_ROOT/libevent/_build
 OPENSSL_BUILD=$SOURCE_ROOT/openssl-3.1.4/_build
