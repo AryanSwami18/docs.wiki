@@ -3,7 +3,7 @@
 Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `9.0.87`
-*    SLES 15 SP6 has `10.1.25`      
+*    SLES 15 SP6 has `10.1.33`      
 *    Ubuntu 20.04 has `9.0.31`
 *    Ubuntu 22.04 has `9.0.58`
 *    Ubuntu 24.04 has `10.1.16`
