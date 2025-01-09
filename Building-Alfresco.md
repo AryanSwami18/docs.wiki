@@ -1,11 +1,12 @@
 # Building Alfresco
 
-The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 23.3.0 container images on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 23.4.0 container images on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
 * Ubuntu 22.04
 
-Additionally, binaries are available to install from [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/23.3/Alfresco-Content-Services-Community-Edition/Documentation-Notice) if not using a containerized environment. To use these binaries, different Java flavors can be installed on mentioned distributions. Instructions for installing the binaries can be found [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/23.3/Alfresco-Content-Services-Community-Edition/Install/Install-with-zip).
+Additionally, binaries are available to install from [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/23.4/Alfresco-Content-Services-Community-Edition/Documentation-Notice) if not using a containerized environment. To use these binaries, different Java flavors can be installed on mentioned distributions. Instructions for installing the binaries can be found [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/23.4/Alfresco-Content-Services-Community-Edition/Install/Install-with-zip).
 
 _**General Notes:**_
 
@@ -14,7 +15,8 @@ _**General Notes:**_
 
 ### Prerequisites:
 
-* Docker packages for RHEL and Ubuntu can be installed by following the instructions [here](https://docs.docker.com/engine/install/#server).
+* Docker packages for RHEL, SLES and Ubuntu can be installed by following the instructions [here](https://docs.docker.com/engine/install/#server).
+
 
 ### 1. Build using script
 
@@ -23,7 +25,7 @@ If you want to build Alfresco using manual steps, go to STEP 2.
 Use the following commands to build Alfresco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Alfresco). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/23.3.0/build_alfresco.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/23.4.0/build_alfresco.sh
 
 # Build Alfresco
 bash build_alfresco.sh
@@ -33,23 +35,25 @@ bash build_alfresco.sh
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/23.3.0/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/23.4.0/patch"
   ```
 
   * RHEL (8.8, 8.10)
-
     ```bash
     sudo yum install -y git gcc gcc-c++ python3 make wget ant iptables-services procps-ng xz curl patch jq
     ```
 
-  * RHEL (9.2, 9.4)
-
+  * RHEL (9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y --allowerasing git gcc gcc-c++ python3 make wget ant iptables-services procps-ng xz curl patch jq
     ```
-
+    
+  * SLES 15 SP6
+    ```bash
+    sudo zypper install -y git gcc gcc-c++ python3 make wget ant iptables procps xz curl patch jq
+    ```
+    
   * Ubuntu 22.04
-
     ```bash
     sudo apt-get update
     sudo apt-get install -y git gcc g++ python3 make wget ant iptables procps xz-utils curl patch jq
@@ -57,24 +61,50 @@ bash build_alfresco.sh
 
 #### 2.1. Download and Install Java
 * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9).
-  * Download and install IBM Semeru Runtime (Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+  * Download and install IBM Semeru Runtime (Java 17 or Java 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-  * Download and install Eclipse Adoptium Temurin Runtime (Java 17) from [here](https://adoptium.net/temurin/releases/).
+  * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or Java 21) from [here](https://adoptium.net/temurin/releases/).
 * With OpenJDK Runtime
   * Install OpenJDK Runtime 17.
 
-```bash
-# For RHEL only
-sudo yum install -y java-17-openjdk-devel
-export JAVA_HOME=/usr/lib/jvm/java-17
-```
+  ```bash
+  # For RHEL only
+  sudo yum install -y java-17-openjdk-devel
+  export JAVA_HOME=/usr/lib/jvm/java-17
+  ```
+    
+  ```bash
+  # For SLES only
+  sudo zypper install -y java-17-openjdk  java-17-openjdk-devel
+  export JAVA_HOME=/usr/lib64/jvm/java-17-openjdk
+  ```
+  
+  ```bash
+  # For Ubuntu only
+  sudo apt-get install -y openjdk-17-jdk
+  export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-s390x
+  ```
 
-```bash
-# For Ubuntu only
-sudo apt-get install -y openjdk-17-jdk
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-s390x
-```
+  * Install OpenJDK Runtime 21.
+
+  ```bash
+  # For RHEL only
+  sudo yum install -y java-21-openjdk-devel
+  export JAVA_HOME=/usr/lib/jvm/java-21
+  ```
+    
+  ```bash
+  # For SLES only
+  sudo zypper install -y java-21-openjdk  java-21-openjdk-devel
+  export JAVA_HOME=/usr/lib64/jvm/java-21-openjdk
+  ```
+  
+  ```bash
+  # For Ubuntu only
+  sudo apt-get install -y openjdk-21-jdk
+  export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x
+  ```
 
 #### 2.2. Install Maven
 
@@ -86,7 +116,7 @@ export PATH=$SOURCE_ROOT/apache-maven-3.9.9/bin:$PATH
 ```
 
 ### 3. Build component docker images
-
+_*Note:*_ _Alfresco Component docker images have been built using Java 17 by default. Replace with jre21 for building these images using Java21 and set JAVA_MAJOR as 21._
 #### 3.1. Build alfresco-base-java image
 
 ```bash
@@ -142,11 +172,12 @@ docker build -t "alfresco/alfresco-base-tomcat:tomcat10-jre17-ubi8" . \
 #### 3.3. Build alfresco-community-repo
 
 ```bash
-export PACKAGE_VERSION="23.3.0"
-export COMMUNITY_REPO_VERSION="23.3.0.60"
+export PACKAGE_VERSION="23.4.0"
+export COMMUNITY_REPO_VERSION="23.4.0.67"
 cd $SOURCE_ROOT
 git clone --depth 1 -b "${COMMUNITY_REPO_VERSION}" https://github.com/Alfresco/alfresco-community-repo.git
 cd alfresco-community-repo
+
 sed -i "s/FROM.*/FROM alfresco\/alfresco-base-tomcat:tomcat10-jre17-ubi8/g" packaging/docker-alfresco/Dockerfile
 mvn clean install -DskipTests=true -Dversion.edition=Community -Pbuild-docker-images -Dimage.tag="${COMMUNITY_REPO_VERSION}"
 ```
@@ -154,7 +185,7 @@ mvn clean install -DskipTests=true -Dversion.edition=Community -Pbuild-docker-im
 #### 3.4. Build Alfresco share
 
 ```bash
-export COMMUNITY_SHARE_VERSION="23.3.0.86"
+export COMMUNITY_SHARE_VERSION="23.4.0.46"
 cd $SOURCE_ROOT
 git clone --depth 1 -b "${COMMUNITY_SHARE_VERSION}" https://github.com/Alfresco/alfresco-community-share.git
 cd alfresco-community-share
