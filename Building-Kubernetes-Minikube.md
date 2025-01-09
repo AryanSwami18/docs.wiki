@@ -11,7 +11,7 @@ _**General Notes:**_
     * Docker needs to be configured correctly with systemd for minikube to successfully start.
     * Information on configuring the docker systemd unit files to map to the binaries can be found [here](https://docs.docker.com/config/daemon/systemd/)
 
-## Step 1: Install Dependencies
+## 1. Install Dependencies
 
 * RHEL (8.8, 8.10)
 
@@ -19,13 +19,13 @@ _**General Notes:**_
      sudo yum install -y wget curl git make
      ```
 
-* RHEL (9.2, 9.4)
+* RHEL (9.2, 9.4, 9.5)
 
      ```bash
      sudo yum install -y --allowerasing wget curl git make
      ```
 
-* SLES (15 SP5, 15 SP6)
+* SLES (15 SP6)
 
      ```bash
      sudo zypper install -y wget curl git make
@@ -38,7 +38,7 @@ _**General Notes:**_
      sudo apt-get install -y wget curl git make
      ```
 
-## Step 2: Install Minikube and Kubectl
+## 2. Install Minikube and Kubectl
 
 ```bash
 cd $SOURCE_ROOT
@@ -47,7 +47,7 @@ curl -LO https://github.com/kubernetes/minikube/releases/download/v1.34.0/miniku
 curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
 ```
 
-## Step 3: Start Minikube
+## 3. Start Minikube
 
 ```bash
 sudo usermod -aG docker $USER && newgrp docker
@@ -109,9 +109,9 @@ kubectl proxy --address='0.0.0.0' --disable-filter=true &
 
 The dashboard can then be accessed via `http://<host_ip>:8001/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/`.
 
-## Step 4: Sample application deployment (optional)
+## 4. Sample application deployment (optional)
 
-### 4.1) Build `echoserver` image
+### 4.1. Build `echoserver` image
 
 ```bash
 cd $SOURCE_ROOT
@@ -122,7 +122,7 @@ docker tag k8s.gcr.io/e2e-test-images/echoserver:2.5-linux-s390x echoserver:2.5
 minikube image load echoserver:2.5
 ```
 
-### 4.2) Create a sample deployment
+### 4.2. Create a sample deployment
 
 ```bash
 kubectl create deployment hello-minikube --image=echoserver:2.5
@@ -135,7 +135,7 @@ It may take a moment, but your deployment will soon show up when you run:
 kubectl get services hello-minikube
 ```
 
-### 4.3) LoadBalancer deployments
+### 4.3. LoadBalancer deployments
 
 To access a LoadBalancer deployment, use the `minikube tunnel` command. Here is an example deployment:
 
