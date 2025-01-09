@@ -10,9 +10,9 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    Ubuntu 24.04 has `3.2`
 *    Ubuntu 24.10 has `3.3`
 
-The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.3.6 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.4.1 on Linux on IBM Z following distributions:
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-*    SLES (15 SP6)
+*    SLES 15 SP6
 *    Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 
@@ -29,7 +29,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.6/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.4.1/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar libyaml-devel
   ```
 
-* SLES (15 SP6)
+* SLES 15 SP6
 
   ```bash
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk libyaml-devel
@@ -63,12 +63,12 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   ```
 
 
-### 3. Download Ruby 3.3.6 source code
+### 3. Download Ruby 3.4.1 source code
 ```bash
 cd $SOURCE_ROOT
-wget http://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.6.tar.gz
-tar zxf ruby-3.3.6.tar.gz
-cd ruby-3.3.6
+wget http://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.1.tar.gz
+tar zxf ruby-3.4.1.tar.gz
+cd ruby-3.4.1
 ```
 
 ### 4. Configure and Build Ruby
