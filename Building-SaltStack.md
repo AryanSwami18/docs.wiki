@@ -1,21 +1,21 @@
 # Building SaltStack
 
 Below versions of SaltStack(Salt) are available in respective distributions at the time of creation of these build instructions:  
-*   RHEL (9.2, 9.3, 9.4) have `3005.4`
-*   SLES 15 SP5 has `3006.0`
+*   RHEL (9.2, 9.4, 9.5) have `3005.4`
+*   SLES 15 SP6 has `3006.0`
 *   Ubuntu 22.04 has `3004.1`
 
 The instructions provided below specify the steps to build [SaltStack(Salt)](https://docs.saltproject.io/en/latest/contents.html) v3007.1 on Linux on IBM Z for the following distributions:
-*   RHEL (8.8, 8.9, 8.10, 9.2, 9.3, 9.4)
-*   SLES (12 SP5, 15 SP5)
-*   Ubuntu (20.04, 22.04, 24.04)
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   SLES 15 SP6
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
            
 _**General notes:**_ 
 
 *   _When following the steps below please use a standard permission user unless otherwise specified._  
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build using script
+## 1. Build using script
 
 If you want to build Salt using manual steps, go to STEP 2.
 
@@ -30,45 +30,23 @@ bash build_salt.sh   [Provide -t for executing build with tests]
 
 If the build completes successfully, go to STEP 5 to configure salt. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-## Step 2: Install the dependencies
+## 2. Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SaltStack/3007.1/patch/"
 ```
 
-*   RHEL (8.8, 8.9, 8.10)
+*   RHEL (8.8, 8.10)
     ```
     sudo yum install -y procps-ng zeromq-devel cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man swig tar wget cmake bzip2-devel gdbm-devel libdb-devel libnsl2-devel libuuid-devel ncurses-devel openssl openssl-devel readline-devel sqlite-devel tk-devel xz xz-devel zlib-devel glibc-langpack-en diffutils bzip2-devel sqlite-devel
     ```
 
-*   RHEL (9.2, 9.3, 9.4)
+*   RHEL (9.2, 9.4, 9.5)
     ```
     sudo yum install -y procps-ng zeromq-devel cyrus-sasl-devel gcc gcc-c++ git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget cmake python3-devel python3-pip bzip2-devel sqlite-devel
     ```
-
-*   SLES 12 SP5
-    ```bash
-    sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel gdbm-devel libbz2-devel libdb-4_8-devel libffi48-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip bzip2 libbz2-devel 
-     ```
-     
-     *   Install Openssl
         
-        cd $SOURCE_ROOT
-        wget https://www.openssl.org/source/openssl-1.1.1q.tar.gz --no-check-certificate
-        tar -xzf openssl-1.1.1q.tar.gz
-        cd openssl-1.1.1q
-        ./config --prefix=/usr/local --openssldir=/usr/local
-        make
-        sudo make install
-        sudo ldconfig /usr/local/lib64
-
-        export PATH=/usr/local/bin:$PATH
-        export LDFLAGS="-L/usr/local/lib/ -L/usr/local/lib64/"
-        export LD_LIBRARY_PATH="/usr/local/lib/:/usr/local/lib64/"
-        export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
-        export CPPFLAGS="-I/usr/local/include/ -I/usr/local/include/openssl"
-        
-*   SLES 15 SP5
+*   SLES 15 SP6
     ```bash
     sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip bzip2 libbz2-devel
      ```
@@ -79,13 +57,13 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar libz-dev pkg-config apt-utils curl cmake libbz2-dev libsqlite3-dev 
     ```
     
-*   Ubuntu (22.04, 24.04)
+*   Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man tar wget libz-dev pkg-config apt-utils curl cmake libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev tk-dev uuid-dev xz-utils zlib1g-dev libbz2-dev libsqlite3-dev 
     ```
     
-### 2.1) Install Python and required dependencies
+### 2.1 Install Python and required dependencies
 * Install `Python 3.10.12` 
     ```
     cd $SOURCE_ROOT
@@ -128,7 +106,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     pip3 install pyzmq 'PyYAML<5.1' pycrypto msgpack-python jinja2 psutil futures==2.2.0 tornado python-dateutil genshi looseversion packaging distro  #For Ubuntu Only   
     ```
 
-## Step 3: Build and install
+## 3. Build and install
 ### Clone the repository and install SaltStack
 ```bash
 cd $SOURCE_ROOT
@@ -138,17 +116,16 @@ curl -sSL $PATCH_URL/salt.patch |  git apply -
 pip3 install -e .
 ```
 
-## Step 4: Test SaltStack (Optional)
+## 4. Test SaltStack (Optional)
   ```bash
   cd $SOURCE_ROOT/salt
   pip3 install nox
-  CFLAGS="-std=c99" python3 -m nox -e "test-3(coverage=False)" -- --core-tests --slow-tests        #Only for SLES 12.5
-  python3 -m nox -e "test-3(coverage=False)" -- --core-tests --slow-tests                          #On all other distros
+  python3 -m nox -e "test-3(coverage=False)" -- --core-tests --slow-tests                         
   ```
 
    _**Note**: *There are around 40 test failures observed on all distros on Intel and Z.*_
 
-## Step 5: Configure SaltStack to run self-contained version
+## 5. Configure SaltStack to run self-contained version
 *   Edit `$SOURCE_ROOT/salt/master` and `$SOURCE_ROOT/salt/minion`:
  ```bash
  currentuser="$(whoami)"
