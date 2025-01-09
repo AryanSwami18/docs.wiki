@@ -2,18 +2,17 @@
 
 Following versions of htop are available in respective distributions at the time of the creation of these build instructions:
 
-*    RHEL (8.6, 8.8, 8.9) have `3.2.1` available in the EPEL
-*    RHEL (9.0, 9.2, 9.3) have `3.2.2`
-*    SLES 12 SP5 has `2.0.2-9.1`
-*    SLES 15 SP5 has `3.2.2`
+*    RHEL (8.8, 8.10) have `3.2.1` available in the EPEL
+*    RHEL (9.2, 9.4, 9.5) have `3.3.0`
+*    SLES 15 SP6 has `3.2.2`
 *    Ubuntu 20.04 has `2.2.0`
 *    Ubuntu 22.04 has `3.0.5`
-*    Ubuntu 23.10 has `3.2.2`
+*    Ubuntu (24.04, 24.10) have `3.3.0`
 
 The instructions provided below specify the steps to build [htop](https://htop.dev/) v3.3.0 on Linux on IBM Z for following distributions:
-*    RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
-*    SLES (12 SP5, 15 SP5)
-*    Ubuntu (20.04, 22.04, 23.10)
+*    RHEL (8.8, 8.10)
+*    SLES 15 SP6
+*    Ubuntu (20.04, 22.04)
 
 _**General Notes:**_
 
@@ -21,7 +20,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Build using script
+## 1. Build using script
 
 If you want to build htop using manual steps, go to STEP 2.
 
@@ -35,59 +34,53 @@ bash build_htop.sh
 ```
 If the build completes successfully, go to STEP 3. In case of error, check logs for more details or go to STEP 2 to follow manual build steps.
 
-## Step 2. Build and Install
+## 2. Build and Install
 
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
 
-#### 2.1) Install dependencies
+#### 2.1. Install dependencies
 
 
-* RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+* RHEL (8.8, 8.10)
 
   ```sh
    sudo yum install -y ncurses-devel automake autoconf gcc git make
   ```
 
-* SLES 12 SP5
-
-  ```sh
-   sudo zypper install -y ncurses ncurses-devel-5.9-72.1 gcc make wget tar awk git autoconf libtool xz gzip
-  ```
-
-* SLES 15 SP5
+* SLES 15 SP6
 
   ```sh
    sudo zypper install -y ncurses ncurses-devel gcc make wget tar awk git autoconf libtool xz gzip
   ```
 
-* Ubuntu (20.04, 22.04, 23.10)
+* Ubuntu (20.04, 22.04)
 
   ```sh
    sudo apt-get install -y libncursesw5-dev autotools-dev autoconf build-essential git
   ```
 
 
-#### 2.2) Download and unpack the htop 3.3.0 source code
+#### 2.2. Download and unpack the htop 3.3.0 source code
 ```
     cd $SOURCE_ROOT
     git clone -b 3.3.0 https://github.com/htop-dev/htop.git
     cd htop
 ```
-#### 2.3) Configure and build htop-3.3.0
+#### 2.3. Configure and build htop-3.3.0
 ```
     ./autogen.sh
     ./configure
     make
 ```
 
-#### 2.4) Install htop
+#### 2.4. Install htop
 ```
     sudo make install
 ```
 
-## Step 3. Launch htop to monitor system
+## 3. Launch htop to monitor system
 ```
     htop
 ```
