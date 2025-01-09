@@ -3,13 +3,13 @@
 Below versions of Ruby Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL (8.8, 8.10) have `2.5.1`
-*   Ubuntu (20.04, 22.04, 24.04) have `2.5.1-1`
+*   Ubuntu (20.04, 22.04, 24.04, 24.10) have `2.5.1-1`
 
 The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.21.0 on Linux on IBM Z for following distributions:
 
-*   RHEL (8.8, 8.10, 9.2, 9.4)
-*   SLES (12 SP5, 15 SP5, 15 SP6)
-*   Ubuntu (20.04, 22.04, 24.04)
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   SLES 15 SP6
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_ 	
 * _When following the steps below please use a standard permission user unless otherwise specified._  
@@ -29,35 +29,29 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y make gcc redhat-rpm-config wget
     ```
 
-*   RHEL (9.2, 9.4)
+*   RHEL (9.2, 9.4, 9.5)
     ```
     sudo yum install -y make gcc ruby ruby-devel redhat-rpm-config
     ```
 
-*   SLES 12 SP5
-    ```
-    sudo zypper install -y make gcc 
-    ```
-
-*   SLES (15 SP5, 15 SP6)
+*   SLES 15 SP6
     ```
     sudo zypper install -y make gcc wget
     ```
 
-*   Ubuntu (20.04, 22.04, 24.04)
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```
     sudo apt-get update
     sudo apt-get install -y make gcc ruby ruby-dev
     ```
   
-### 1.2. Install ruby from script (RHEL 8.x, SLES 12.x, 15.x)  
+### 1.2. Install ruby from script (RHEL 8.x, SLES 15.6)  
     wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.5/build_ruby.sh
     bash build_ruby.sh -y  
 
 ### 1.3. Install the mongo gem
     
-    sudo gem install mongo -v 2.21.0                    # RHEL, SLES 15.x and Ubuntu
-    sudo env PATH=$PATH gem install mongo -v 2.21.0     # SLES 12.x        
+    sudo gem install mongo -v 2.21.0                    # RHEL, SLES 15.6 and Ubuntu       
     
 ## 2: Basic validation test
 
