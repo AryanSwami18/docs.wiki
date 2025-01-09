@@ -3,13 +3,13 @@
 Below versions of librdkafka are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL (8.8, 8.10) have `1.6.1-1.el8`
-*   RHEL (9.2, 9.4) have `1.6.1-102.el9`
+*   RHEL (9.2, 9.4, 9.5) have `1.6.1-102.el9`
 *   SLES 15 SP5 has `0.11.6-1.6.1`
 *   SLES 15 SP6 has `0.11.6-1.6.1`
 
 The instructions provided below specify the steps to build librdkafka version 2.6.1 on Linux on IBM Z for following distributions:
-*   RHEL (8.8, 8.10, 9.2, 9.4)
-*   SLES (15 SP5, 15 SP6)
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   SLES 15 SP6
 *   Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_ 	 
@@ -38,18 +38,18 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
  
-*   RHEL (8.8, 8.10, 9.2, 9.4)
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 	
     ```bash
     sudo yum install -y git openssl-devel cyrus-sasl-devel python3 gcc gcc-c++ zlib-devel binutils make
     sudo yum install -y wget tar perl #for rhel8.x
     ```
 
-*   SLES (15 SP5, 15 SP6)
+*   SLES 15 SP6
     
     ```bash
     sudo zypper install -y binutils gcc make libz1 zlib-devel git gcc-c++ openssl-devel
-    sudo zypper install -y wget tar #for sles15.5
+    sudo zypper install -y wget tar 
     ```
 
 *   Ubuntu (20.04, 22.04, 24.04, 24.10)
@@ -62,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
 
 * Install OpenSSL 3.1.4
 ```bash
-# only for rhel8.8, rhel8.10, sles15.5, ubuntu20.04
+# only for rhel8.8, rhel8.10, ubuntu20.04
 NAME_OSSL=openssl
 VERSION_OSSL=3.1.4
 
@@ -79,7 +79,7 @@ openssl version
 
 ### 1.3. Download, configure and install librdkafka
   ```bash 
-  # only for rhel8.8, rhel8.10, sles15.5, ubuntu20.04 
+  # only for rhel8.8, rhel8.10, ubuntu20.04 
   export CFLAGS="-I/usr/local/include"
   export LIBS="-L/usr/local/lib"
 
