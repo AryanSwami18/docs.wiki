@@ -1,7 +1,7 @@
 # Building SPIRE
-The instructions provided below specify the steps to build [SPIRE](https://spiffe.io/) version 1.11.0 on Linux on IBM Z for the following distributions:
-*   RHEL (8.8, 8.10, 9.2, 9.4)
-*   SLES (15 SP5, 15 SP6)
+The instructions provided below specify the steps to build [SPIRE](https://spiffe.io/) version 1.11.1 on Linux on IBM Z for the following distributions:
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   SLES 15 SP6
 *   Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
@@ -15,7 +15,7 @@ If you want to build SPIRE using manual steps, go to Step 2.
 Use the following commands to build SPIRE using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Spire). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.11.0/build_spire.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.11.1/build_spire.sh
 # Build SPIRE
 bash build_spire.sh   [Provide -t option for executing build with tests -y install-without-confirmation]
 ```
@@ -25,7 +25,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 ## 2. Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.11.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.11.1/patch"
 ```
 
 *   RHEL (8.8, 8.10)
@@ -33,12 +33,12 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo yum install -y curl wget git make gcc openssl-devel 
     ```
 
-*   RHEL (9.2, 9.4)
+*   RHEL (9.2, 9.4, 9.5)
     ```bash
     sudo yum install --allowerasing -y curl wget git make gcc openssl-deve 
     ```
     
-*   SLES (15 SP5, 15 SP6)
+*   SLES 15 SP6
     ```bash
     sudo zypper install -y curl wget git-core make gcc openssl-devel which tar gzip awk
     ```
@@ -52,7 +52,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 ## 3. Build and Install SPIRE
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.11.0 https://github.com/spiffe/spire.git
+git clone -b v1.11.1 https://github.com/spiffe/spire.git
 cd spire/
 curl -sSL $PATCH_URL/spire.patch | git apply - 
 make
