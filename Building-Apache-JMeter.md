@@ -3,7 +3,7 @@
 Below versions of [Apache JMeter](https://jmeter.apache.org/index.html) are available in respective distributions at the time of creation of these instructions:
 
 *    Ubuntu 20.04 has `2.13-4`
-*    Ubuntu (22.04, 23.10) has `2.13-5`
+*    Ubuntu (22.04, 24.04, 24.10) has `2.13-5`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,7 +29,7 @@ sudo ldconfig /usr/local/lib64
 
 #### 2. Install Java 
 
-*	RHEL (7.8, 7.9, 8.6, 8.8, 8.9, 9.0, 9.2, 9.3)
+*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -60,7 +60,7 @@ sudo ldconfig /usr/local/lib64
 		sudo yum install -y java-17-openjdk tar wget curl
 		```
 
-*	SLES (12 SP5, 15 SP5)
+*	SLES 15 SP6
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
@@ -87,12 +87,12 @@ sudo ldconfig /usr/local/lib64
 		sudo zypper install -y java-11-openjdk tar wget gzip curl
 		```
 
-	* With OpenJDK17 (Only for SLES 15 SP4 and SLES 15 SP5)
+	* With OpenJDK17 
 		```
 		sudo zypper install -y java-17-openjdk tar wget gzip curl
 		```
 
-*	Ubuntu (20.04, 22.04, 23.10)
+*	Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
