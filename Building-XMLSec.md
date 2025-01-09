@@ -3,8 +3,8 @@
 Below versions of XMLSec are available in respective distributions:
 
 *    RHEL (8.8, 8.10) have `1.2.25`
-*    RHEL (9.2, 9.4) have `1.2.29`
-*    SLES (15 SP5, 15 SP6) have `1.2.37`
+*    RHEL (9.2, 9.4, 9.5) have `1.2.29`
+*    SLES (15 SP6) have `1.2.37`
 *    Ubuntu 20.04 has `1.2.28`
 *    Ubuntu 22.04 has `1.2.33`
 *    Ubuntu 24.04 has `1.2.39`
@@ -12,8 +12,8 @@ Below versions of XMLSec are available in respective distributions:
 
 The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.6 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.8, 8.10, 9.2, 9.4)
-*    SLES (15 SP5, 15 SP6)
+*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*    SLES (15 SP6)
 *    Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
@@ -30,6 +30,7 @@ wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1
 bash build_xmlsec.sh   [Provide -t option for executing build with tests]
 ```
 In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
 ### Step 2: Build and Install XMLSec
 
 #### 2.1. Install dependencies
@@ -39,12 +40,12 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
     sudo yum install -y git make libtool libxslt-devel libtool-ltdl-devel diffutils openssl-devel wget tar texinfo gettext python2-devel 
     ```
     
-*   RHEL (9.2, 9.4)
+*   RHEL (9.2, 9.4, 9.5)
     ```shell
     sudo yum install -y git make libtool libxslt-devel libtool-ltdl-devel diffutils tar wget perl-CPAN
     ```
     
-*   SLES (15 SP5, 15 SP6)
+*   SLES (15 SP6)
     ```shell
     sudo zypper install -y git-core gcc make libtool libxslt-devel libopenssl-devel gawk
     ```
@@ -83,7 +84,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    xml2-config --version
    ```
    
-#### 2.4. Build and install OpenSSL from source(Only for RHEL 9.X, SLES 12 SP5 and Ubuntu 22.04)
+#### 2.4. Build and install OpenSSL from source(Only for RHEL 9.X and Ubuntu 22.04)
 
    Openssl 3.0 is available in repository for ubuntu 22.04 which is not supported by libtools
    ```shell
