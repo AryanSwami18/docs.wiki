@@ -26,7 +26,7 @@ Use the following commands to build Cassandra using the build [script](https://g
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.2/build_cassandra.sh
 
 # Build Cassandra
-bash build_cassandra.sh   [Provide -j for java to use [Temurin11, OpenJDK11], -t for executing build with tests]
+bash build_cassandra.sh   [Provide -j for java to use [OpenJDK11, Temurin11, OpenJDK17, Temurin17], -t for executing build with tests]
 
 ```
 
@@ -56,16 +56,21 @@ export SOURCE_ROOT=/<source_root>/
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
   ```
+#### 1.3. Install python (Only for RHEL, SLES and Ubuntu (24.04, 24.10))
+```shell
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.0/build_python3.sh
+bash build_python3.sh -y
+```
 
-#### 1.3. Install netty-tcnative
+#### 1.4. Install netty-tcnative
 
 ```shell
 cd $SOURCE_ROOT
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.2/patch/build_netty.sh
-bash build_netty.sh -y  # Provide -j for java to use [Temurin11, OpenJDK11]
+bash build_netty.sh -y  # Provide -j for java to use [OpenJDK11, Temurin11, OpenJDK17, Temurin17]
 ```
 
-#### 1.4. Install Java
+#### 1.5. Install Java
 
 - With Eclipse Adoptium Temurin Runtime
 
@@ -101,14 +106,14 @@ bash build_netty.sh -y  # Provide -j for java to use [Temurin11, OpenJDK11]
 
 _**Note:**_ Version `jdk-11.0.20.1+1` and `jdk-17.0.13+11` was used for Eclipse Adoptium Temurin Runtime while verifying these instructions.
 
-#### 1.5. Set JAVA_HOME
+#### 1.6. Set JAVA_HOME
 
 ```shell
 export JAVA_HOME=/<path to java>/
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-#### 1.6. Build netty
+#### 1.7. Build netty
 
 ```bash
 cd $SOURCE_ROOT
