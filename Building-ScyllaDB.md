@@ -120,7 +120,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   echo "export PATH=$PATH" >> $ENV_VARS
   cargo install cxxbridge-cmd --root $SOURCE_ROOT/cxxbridge
   sudo cp -r $SOURCE_ROOT/cxxbridge/. /usr/local
-  rustup target add wasm32-wasi
+  rustup target add wasm32-wasip1
   cargo install wasm-opt
 
   export PATH=$PATH:$HOME/.rustup/toolchains/stable-s390x-unknown-linux-gnu/lib/rustlib/s390x-unknown-linux-gnu/bin/gcc-ld
@@ -519,6 +519,7 @@ The following commands will clone the repository, initialize its submodules and 
   curl -sSL ${PATCH_URL}/scylla_rh8.diff | patch -p1 || echo "Error" #For RHEL 8.x ditriburions
   curl -sSL ${PATCH_URL}/scylla_rh9.diff | patch -p1 || echo "Error" #For RHEL 9.x ditriburions
   curl -sSL ${PATCH_URL}/scylla_ub.diff | patch -p1 || echo "Error" #For Ubuntu ditriburions
+  find . -type f -exec sed -i 's,wasm32-wasi,wasm32-wasip1,g' {} +
 ```
 
 #### 6.3) Configure and compile ScyllaDB
@@ -534,7 +535,7 @@ The following commands will build a release binary that is optimized for, and wi
   ./configure.py --mode="release" --target="${TARGET}" --debuginfo=1 \
     --cflags="${cflags}" --compiler="${CXX}" --c-compiler="${CC}"
 
-  ninja build -j 8
+  ninja build -j $(nproc)
 ```
 
 Increase the request capacity in /proc/sys/fs/aio-max-nr for setting up Async I/O (only on Ubuntu 20.04 and Ubuntu 22.04):
