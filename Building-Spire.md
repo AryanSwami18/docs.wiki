@@ -35,7 +35,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 *   RHEL (9.2, 9.4, 9.5)
     ```bash
-    sudo yum install --allowerasing -y curl wget git make gcc openssl-deve 
+    sudo yum install --allowerasing -y curl wget git make gcc openssl-devel 
     ```
     
 *   SLES 15 SP6
