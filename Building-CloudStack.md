@@ -1,10 +1,9 @@
 # Building Apache CloudStack
 
-## Building Apache CloudStack
 The instructions provided below specify the steps to build [Apache CloudStack](https://cloudstack.apache.org/) version 4.19.1.1 on Linux on IBM Z for the following distributions:
-- RHEL (8.8, 8.10, 9.2, 9.4)
-- SLES (15 SP5, 15 SP6)
-- Ubuntu (20.04, 22.04, 24.04)
+- RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+- SLES 15 SP6
+- Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -36,14 +35,14 @@ export PACKAGE_VERSION="4.19.1.1"
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CloudStack/${PACKAGE_VERSION}/patch"
 ```
 #### 2.1. Install Basic Dependencies
-- RHEL (8.8, 8.10, 9.2, 9.4)
+- RHEL
     ```
     sudo yum groupinstall -y "Development Tools"
     sudo yum install -y git python3 python3-pip java-11-openjdk-devel maven genisoimage mysql mysql-server createrepo \
     nfs-utils qemu-img ipmitool python3-devel python3-libvirt libvirt perl qemu-kvm \
     rng-tools dhcp-server httpd syslinux-tftpboot tftp-server libffi-devel ant curl chkconfig
     ```
-- SLES (15 SP5, 15 SP6)
+- SLES
     ```
     zypper -n install sudo wget git java-11-openjdk-devel ant ant-junit python3-libvirt-python libvirt selinux-tools dhcp-server qemu-img qemu-kvm dhcp \
         python3 python2 ipmitool python3-pip unzip cryptsetup ethtool ipset python3-setuptools mkisofs tftp mariadb mysql httpd qemu-tools timezone-java nfs-utils libffi-devel libopenssl-devel rpm-build python3-devel
@@ -55,8 +54,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
         ebtables vlan ipset python3-libvirt ethtool iptables cpu-checker libffi-dev
     ```
 
-#### 2.2. Install Python2
-- Ubuntu 24.04
+#### 2.2. Install Python2 (Ubuntu 24.x)
 ```
 curl -O https://www.python.org/ftp/python/${PYTHON2_VERSION}/Python-${PYTHON2_VERSION}.tgz
 sudo tar -xvf Python-${PYTHON2_VERSION}.tgz
@@ -78,7 +76,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash
 nvm install 12
 nvm use 12
 ```
-- SLES, Ubuntu (24.04)
+- SLES, Ubuntu 24.x
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash
 
@@ -91,38 +89,24 @@ nvm use 10
 #### 2.4. Install Java
 - RHEL
     ```
-    sudo yum -y install java-11-openjdk-devel
+    sudo yum -y install java-11-openjdk java-11-openjdk-devel
+    export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+    export PATH="${JAVA_HOME}/bin:${PATH}"
     ```
 - SLES
     ```
-    sudo zypper -y install java-11-openjdk-devel
+    sudo zypper -y install java-11-openjdk java-11-openjdk-devel
+    export JAVA_HOME=/usr/lib64/jvm/java-11-openjdk
+    export PATH="${JAVA_HOME}/bin:${PATH}"
     ```
 - Ubuntu
     ```
     sudo apt -y install openjdk-11-jdk
+    export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-s390x
+    export PATH="${JAVA_HOME}/bin:${PATH}"
     ```
 
-#### 2.5. Set JAVA_HOME and PATH
- - RHEL, Ubuntu (20.04, 22.04)
-    ```
-    export JAVA_HOME=<Path to Java>
-    export PATH=$JAVA_HOME/bin:$PATH
-    ```
-
-#### 2.6. Set Java Conf
- - RHEL, Ubuntu (20.04, 22.04)
-    ```
-    CONF_FILE="/etc/java/java.conf"
-    if grep -q "^JAVA_HOME=" "$CONF_FILE"; then
-        echo "JAVA_HOME entry already exists in $CONF_FILE"
-    else
-        echo "JAVA_HOME='$JAVA_HOME'" | sudo tee -a "$CONF_FILE" > /dev/null
-        echo "JAVA_HOME has been added to $CONF_FILE"
-    fi
-    ```
-_**Note:**_ Revert the JAVA_HOME in java.conf once installation is done
-
-#### 2.7. Install Maven
+#### 2.5. Install Maven
 - RHEL
     ```
     sudo yum -y install maven
@@ -157,7 +141,7 @@ _**Note:**_ Revert the JAVA_HOME in java.conf once installation is done
     javac -version
     ```
 
-#### 2.8. Build and Install libvirt-java
+#### 2.6. Build and Install libvirt-java
 - Clone libvirt-java
     ```
     mkdir -p /${SOURCE_ROOT}/.m2/repository/org/libvirt/libvirt/0.5.3/
@@ -249,19 +233,19 @@ replace_line_in_file() {
     ```
     - Host Machine
         ```
-        sudo rpm -i cloudstack-common-${PACKAGE_VERSION}-1.${ARCH}.rpm cloudstack-agent-${PACKAGE_VERSION}-1.${ARCH}.rpm
+        sudo rpm --nodeps -i cloudstack-common-${PACKAGE_VERSION}-1.${ARCH}.rpm cloudstack-agent-${PACKAGE_VERSION}-1.${ARCH}.rpm
         ```
     - Management Server
         ```
-        sudo rpm -i cloudstack-common-${PACKAGE_VERSION}-1.${ARCH}.rpm cloudstack-management-${PACKAGE_VERSION}-1.${ARCH}.rpm cloudstack-ui-${PACKAGE_VERSION}-1.${ARCH}.rpm cloudstack-usage-${PACKAGE_VERSION}-1.${ARCH}.rpm
+        sudo rpm --nodeps -i cloudstack-common-${PACKAGE_VERSION}-1.${ARCH}.rpm cloudstack-management-${PACKAGE_VERSION}-1.${ARCH}.rpm cloudstack-ui-${PACKAGE_VERSION}-1.${ARCH}.rpm cloudstack-usage-${PACKAGE_VERSION}-1.${ARCH}.rpm
         ```
 
 - Ubuntu 
     ```
     # Ubuntu-24.04
-    nvm exec 10 sudo -E dpkg-buildpackage
+    nvm exec 10 sudo -E dpkg-buildpackage -d
     # Ubuntu 20.04, 22.04
-    nvm exec 12 sudo -E dpkg-buildpackage
+    nvm exec 12 sudo -E dpkg-buildpackage -d
 
     cd $SOURCE_ROOT
     ```
@@ -271,7 +255,7 @@ replace_line_in_file() {
         ```
     - Management Server
         ```
-        sudo dpkg -i ./cloudstack-common_${PACKAGE_VERSION}_all.deb ./cloudstack-management_${PACKAGE_VERSION}_all.deb ./cloudstack-ui_${PACKAGE_VERSION}_all.deb ./cloudstack-integration-tests_${PACKAGE_VERSION}_all.deb ./cloudstack-marvin_${PACKAGE_VERSION}_all.deb ./cloudstack-usage_${PACKAGE_VERSION}_all.deb
+        sudo dpkg -i ./cloudstack-common_${PACKAGE_VERSION}_all.deb ./cloudstack-management_${PACKAGE_VERSION}_all.deb ./cloudstack-ui_${PACKAGE_VERSION}_all.deb ./cloudstack-usage_${PACKAGE_VERSION}_all.deb
         ```
 
 _**Note:**_ Apache CloudStack build is resource intensive and will take time to build
