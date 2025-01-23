@@ -3,26 +3,26 @@
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL (8.8, 8.10) have `1.14.1`
-*    RHEL (9.2, 9.4) have `1.20.1`
-*    SLES (15 SP5, 15 SP6) have `1.21.5`
+*    RHEL (9.2, 9.4, 9.5) have `1.20.1`
+*    SLES 15 SP6 has `1.21.5`
 *    Ubuntu (20.04, 22.04) have `1.18.0`
-*    Ubuntu (24.04) has `1.24.0`
+*    Ubuntu (24.04, 24.10) have `1.24.0`
 
 
 The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.26.2 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (12 SP5, 15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04, 24.04)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 
-## Step 1 : Build and Install NGINX
+## 1. Build and Install NGINX
 
-#### 1.1) Build using script
+#### 1.1. Build using script
 
    If you want to build nginx using manual steps, go to STEP 1.2.
 
@@ -37,31 +37,31 @@ _**General Notes:**_
 	
 If the build completes successfully, go to STEP 2. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
 
-#### 1.2)  Install dependencies
+#### 1.2. Install dependencies
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
   
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```source-shell
     sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel diffutils
     ```
 
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* SLES 15 SP6
 
     ```source-shell
     sudo zypper install -y pcre-devel curl wget tar xz gcc make zlib-devel diffutils gzip 
     ```
 	
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
     ```source-shell
     sudo apt-get update
     sudo apt-get install -y curl wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
     ``` 
 
-#### 1.3)  Download and unpack the NGINX 1.26.2 source package
+#### 1.3. Download and unpack the NGINX 1.26.2 source package
 
 ```source-shell
 cd $SOURCE_ROOT
@@ -70,7 +70,7 @@ tar xvf nginx-1.26.2.tar.gz
 cd nginx-1.26.2
 ```
 
-#### 1.4)  Build and Install NGINX
+#### 1.4. Build and Install NGINX
 
 ```source-shell
 ./configure
@@ -84,10 +84,10 @@ sudo cp /usr/local/nginx/sbin/nginx /usr/sbin/
 _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon user preferences and conventions, it may be necessary to either update PATH or create links to the executable files._
 
 
-## Step 2: Verification(Optional)
+## 2. Verification(Optional)
 ### Simple Proxy Test
 
-#### 2.1)  Prepare a test webpage `index.html` to serve in `/tmp/` folder.
+#### 2.1. Prepare a test webpage `index.html` to serve in `/tmp/` folder.
 
    For example, this simple HTML document provides a bare minimum of text:
 
@@ -104,7 +104,7 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
     </html>
 ```
 
-#### 2.2)  Create a file `nginx.conf` with following contents in `/tmp/` folder.
+#### 2.2. Create a file `nginx.conf` with following contents in `/tmp/` folder.
 
    This is a simple test of NGINX's proxy functionality, with NGINX serving as a proxy between an HTTP user and the webpage:
 
@@ -152,7 +152,7 @@ _**Note:** NGINX will be installed in /usr/local/nginx/sbin/; depending upon use
 
    Create a user and group named as `nobody` if not present.
 
-#### 2.3)  Run NGINX with the provided configuration.
+#### 2.3. Run NGINX with the provided configuration.
 
 ```source-shell
 nginx -c /tmp/nginx.conf
