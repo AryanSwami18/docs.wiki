@@ -1,9 +1,9 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 0.70.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (15 SP5, 15 SP6) 
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6 
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
@@ -32,7 +32,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.70.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.0.0/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -45,16 +45,16 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/0.70.0/patch
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.0.0/patch"
 ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
   ```bash
-  sudo yum install -y gcc git make python3 python3-pip tar wget
+  sudo yum install -y gcc git make python3 python3-pip tar wget xz
   ```
 
-* SLES (15 SP5, 15 SP6)
+* SLES 15 SP6
 
   ```bash
   sudo zypper refresh
@@ -103,11 +103,11 @@ docker build -t golang-wasmtime:1.23.1-bookworm -f ./golang-wasmtime.Dockerfile 
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone --depth 1 -b v0.70.0 https://github.com/open-policy-agent/opa.git
+git clone --depth 1 -b v1.0.0 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.diff | git apply -
 make ci-go-ci-build-linux   # For RHEL 9.x, Ubuntu (22.04, 24.04, 24.10)
-make ci-go-ci-build-linux-static  # For RHEL 8.x, SLES 15.x, Ubuntu 20.04 due to glibc dependency
+make ci-go-ci-build-linux-static  # For RHEL 8.x, SLES 15.6, Ubuntu 20.04 due to glibc dependency
 ```
 
 **Note:** In case of errors encountered while cloning the OPA repository, you might try increasing the POST buffer size:
@@ -120,7 +120,7 @@ git config --global https.postBuffer 1048576000
 ```bash
 cd $SOURCE_ROOT/opa
 make image-s390x  # For RHEL 9.x, Ubuntu (22.04, 24.04, 24.10)
-make image-s390x-static   # For RHEL 8.x, SLES 15.x, Ubuntu 20.04 due to glibc dependency
+make image-s390x-static   # For RHEL 8.x, SLES 15.6, Ubuntu 20.04 due to glibc dependency
 ```
 
 ### 5.3. Run OPA unit tests (Optional)
@@ -133,8 +133,8 @@ make test
 ## 6. Verify build is successful (Optional)
 ```bash
 cd $SOURCE_ROOT/opa
-./_release/0.70.0/opa_linux_s390x run  # For RHEL 9.x, Ubuntu (22.04, 24.04, 24.10)
-./_release/0.70.0/opa_linux_s390x_static run    # For RHEL 8.x, SLES 15.x, Ubuntu 20.04 due to glibc dependency
+./_release/1.0.0/opa_linux_s390x run  # For RHEL 9.x, Ubuntu (22.04, 24.04, 24.10)
+./_release/1.0.0/opa_linux_s390x_static run    # For RHEL 8.x, SLES 15.6, Ubuntu 20.04 due to glibc dependency
 ```
 
 Please refer to [Running OPA](https://www.openpolicyagent.org/docs/latest/#running-opa) for more information
