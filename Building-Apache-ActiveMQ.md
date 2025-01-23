@@ -14,7 +14,7 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v6.1.4) was verified at the time of creation of these instructions_
+_**Note:** Apache ActiveMQ(v6.1.5) was verified at the time of creation of these instructions_
 
 #### 1. Install Dependencies
 
@@ -56,7 +56,7 @@ _**Note:** Apache ActiveMQ(v6.1.4) was verified at the time of creation of these
     ```
 
 * With OpenJDK 21
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
@@ -118,7 +118,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO | Apache ActiveMQ 6.1.4 (localhost, ID:643e56380458-37425-1724138637219-0:1) started
+    INFO | Apache ActiveMQ 6.1.5 (localhost, ID:643e56380458-37425-1724138637219-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
