@@ -25,13 +25,13 @@ _**Note:** Apache ZooKeeper(v3.9.3) was verified at the time of creation of thes
 
 * With OpenJDK 8
 
-    * RHEL (8.8, 8.10, 9.2, 9.4)
+    * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
       ```bash
       sudo yum install -y java-1.8.0-openjdk
       ```
 
-    * SLES (15 SP5, 15 SP6)
+    * SLES 15 SP6
 
       ```bash
       sudo zypper install -y java-1_8_0-openjdk
@@ -46,13 +46,13 @@ _**Note:** Apache ZooKeeper(v3.9.3) was verified at the time of creation of thes
 
 * With OpenJDK 11
 
-    * RHEL (8.8, 8.10, 9.2, 9.4)
+    * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
       ```bash
       sudo yum install -y java-11-openjdk
       ```
 
-    * SLES (15 SP5, 15 SP6)
+    * SLES 15 SP6
 
       ```bash
       sudo zypper install -y java-11-openjdk-devel
