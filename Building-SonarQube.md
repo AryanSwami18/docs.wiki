@@ -1,6 +1,6 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 24.12.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 25.1.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES (15 SP6)
@@ -19,7 +19,7 @@ The instructions provided below specify the steps to run [SonarQube](https://doc
    Use the following commands to build sonarqube using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SonarQube). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/24.12.0/build_sonarqube.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/25.1.0/build_sonarqube.sh
 
    # Build sonarqube
    bash build_sonarqube.sh  [Provide -t option for executing build with tests, -j option to use Java from (Temurin_17, OpenJDK). If no -j specified, Temurin_17 will be installed]
@@ -85,7 +85,7 @@ SonarQube needs Elasticsearch and the package includes it. However, it does not 
 
 ```bash
 cd $SOURCE_ROOT
-PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/24.12.0/patch"
+PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SonarQube/25.1.0/patch"
 export LANG="en_US.UTF-8"
 export ES_JAVA_HOME=$JAVA_HOME
 
@@ -119,26 +119,26 @@ ls -l $elasticsearch
 ## 3. Download and extract SonarQube and sonar-scanner-cli
 ```bash
 cd $SOURCE_ROOT
-wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-24.12.0.100206.zip
-unzip -q sonarqube-24.12.0.100206.zip
+wget https://binaries.sonarsource.com/Distribution/sonarqube/sonarqube-25.1.0.102122.zip
+unzip -q sonarqube-25.1.0.102122.zip
 wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-6.2.0.4584-linux-x64.zip
 unzip -q sonar-scanner-cli-6.2.0.4584-linux-x64.zip
 ```
 
 ## 4. Replace elasticsearch in SonarQube package
 ```bash
-rm $SOURCE_ROOT/sonarqube-24.12.0.100206/bin/elasticsearch
-rm -rfd $SOURCE_ROOT/sonarqube-24.12.0.100206/elasticsearch/*
-tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-24.12.0.100206/elasticsearch --strip-components 1
-cp $SOURCE_ROOT/sonarqube-24.12.0.100206/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-24.12.0.100206/bin/
+rm $SOURCE_ROOT/sonarqube-25.1.0.102122/bin/elasticsearch
+rm -rfd $SOURCE_ROOT/sonarqube-25.1.0.102122/elasticsearch/*
+tar -xzf $elasticsearch -C $SOURCE_ROOT/sonarqube-25.1.0.102122/elasticsearch --strip-components 1
+cp $SOURCE_ROOT/sonarqube-25.1.0.102122/elasticsearch/bin/elasticsearch $SOURCE_ROOT/sonarqube-25.1.0.102122/bin/
 ```
 
 ## 5. Run SonarQube
 ```bash
 sudo groupadd sonarqube      # If group is not already created
 sudo usermod -aG sonarqube $(whoami)
-sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-24.12.0.100206
-export PATH=$PATH:$SOURCE_ROOT/sonarqube-24.12.0.100206/bin/linux-x86-64
+sudo chown $(whoami):sonarqube -R $SOURCE_ROOT/sonarqube-25.1.0.102122
+export PATH=$PATH:$SOURCE_ROOT/sonarqube-25.1.0.102122/bin/linux-x86-64
 export SONAR_JAVA_PATH=$JAVA_HOME/bin/java
 sonar.sh start
 echo 'use `sonar.sh stop` to stop sonarqube'
