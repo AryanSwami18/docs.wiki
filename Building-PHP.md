@@ -9,7 +9,7 @@ Below versions of PHP are available in respective distributions at the time of c
 - Ubuntu 22.04 has `2:8.1+92`
 - Ubuntu (24.04, 24.10) have `2:8.3+93`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.2 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.3 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 - SLES 15 SP6
@@ -27,7 +27,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.2/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.3/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -40,7 +40,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.4.2"
+PACKAGE_VERSION="8.4.3"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
@@ -219,7 +219,7 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.4.2 (cli) (built: Jan 14 2025 10:51:17) (NTS)
+PHP 8.4.3 (cli) (built: Jan 14 2025 10:51:17) (NTS)
 Copyright (c) The PHP Group
 Zend Engine v4.4.2, Copyright (c) Zend Technologies
 ```
