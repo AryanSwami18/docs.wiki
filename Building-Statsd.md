@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Statsd](https://www.npmjs.com/package/statsd) version 0.10.2 on Linux on IBM Z for the following distributions:
 
-*   RHEL (8.6, 8.8, 9.0, 9.2)
-*   SLES (15 SP4, 15 SP5)
-*   Ubuntu (20.04, 22.04, 23.04)
+*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   SLES (15 SP6)
+*   Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -32,17 +32,17 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
     
-* RHEL (8.6, 8.8, 9.0, 9.2)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
   ```bash
    sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python3 nmap procps
   ```
 
-* SLES (15 SP4, 15 SP5)
+* SLES (15 SP6)
   ```bash
     sudo zypper install -y git wget tar unzip hostname make gcc-c++ xz gzip python3 nmap procps
   ```
 
-* Ubuntu (20.04, 22.04, 23.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
   ```bash
    sudo apt-get update
    sudo apt-get install -y git wget tar unzip hostname python3 g++ make xz-utils
