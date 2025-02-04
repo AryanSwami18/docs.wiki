@@ -85,7 +85,7 @@ bash build_netty.sh -y  # Provide -j for java to use [Temurin11, OpenJDK11]
     ```
   - SLES
     ```bash
-    sudo zypper install -y java-11-openjdk
+    sudo zypper install -y java-11-openjdk-devel
     ```
   - Ubuntu
     ```bash
