@@ -2,7 +2,7 @@
 
 Below versions of [MongoDB Java Driver](https://mongodb.github.io/mongo-java-driver/) are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10 ) have `3.6.3`
+* Ubuntu (20.04, 22.04, 24.04, 24.10) have `3.6.3`
 
 _**General Notes:**_
 
@@ -67,7 +67,7 @@ _**Note:** MongoDB Java Driver (v5.3.1) was verified at the time of creation of 
     ```
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
-    sudo apt-get install -y openjdk-8-jre
+    sudo apt-get install -y openjdk-8-jdk
     ```
 
 * With OpenJDK 11
@@ -81,7 +81,7 @@ _**Note:** MongoDB Java Driver (v5.3.1) was verified at the time of creation of 
     ```
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
-    sudo apt-get install -y openjdk-11-jre
+    sudo apt-get install -y openjdk-11-jdk
     ```
 
 * With OpenJDK 17
@@ -95,7 +95,7 @@ _**Note:** MongoDB Java Driver (v5.3.1) was verified at the time of creation of 
     ```
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
-    sudo apt-get install -y openjdk-17-jre 
+    sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 21
@@ -109,7 +109,7 @@ _**Note:** MongoDB Java Driver (v5.3.1) was verified at the time of creation of 
     ```
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
-    sudo apt-get install -y openjdk-21-jre
+    sudo apt-get install -y openjdk-21-jdk
     ```
 _**Note:** Versions (v8.0.422.0, v11.0.21, v17.0.9 and v21.0.1.0) of IBM Semeru Runtime and (1.8.0_8u282b08, v11.0.21, v17.0.9, 21.0.2) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
 
@@ -229,7 +229,7 @@ Executing the test program should produce output similar to this (the Object Ids
 **Note:** If you are getting SLF4J warning, add [SLF4J](http://www.slf4j.org/download.html) to your classpath to see missing logs.
 ```bash
 #Set classpath
-export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:<Path to slf4j-api jar>:<Path to slf4j-simple jar>
+export CLASSPATH=<Path to mongodb-driver-sync jar>:<Path to mongodb-driver-core jar>:<Path to bson jar>:<Path to slf4j-api jar>:<Path to slf4j-simple jar>:.
 ```
 ## References:
 
