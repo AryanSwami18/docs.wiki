@@ -9,7 +9,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    Ubuntu 24.04 has `2.4.58`
 *    Ubuntu 24.10 has `2.4.62`
 
-The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.62 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.63 on Linux on IBM Z for following distributions:
 *	RHEL (8.8, 8.10)
 *	SLES 15 SP6
 *	Ubuntu (20.04, 22.04, 24.04)
@@ -25,7 +25,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.62/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.63/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ## 2. Build Apache HTTP Server
 #### 2.1. Install dependencies
-* RHEL (8.8, 8.10)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
   ```sh
   sudo yum install -y git openssl openssl-devel python2 gcc libtool autoconf make pcre pcre-devel libxml2 libxml2-devel expat-devel diffutils file which wget tar procps
   ```
@@ -50,7 +50,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo apt-get install -y git python openssl gcc autoconf make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar
   ```
   
-* Ubuntu (22.04, 24.04)
+* Ubuntu (22.04, 24.04, 24.10)
   ```sh
   sudo apt-get update
   sudo apt-get install -y git python3 openssl gcc autoconf2.69 make libtool-bin libpcre3-dev libxml2  libexpat1 libexpat1-dev wget tar
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.62
+git checkout 2.4.63
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone https://github.com/apache/apr.git
@@ -81,8 +81,8 @@ git checkout 1.6.3
 #### 2.3. Build and Install Apache HTTP Server
 ```sh
 cd $SOURCE_ROOT/httpd
-sudo alternatives --set python /usr/bin/python2 (For RHEL 8.x only)
-sudo ln -s /usr/bin/python3 /usr/bin/python (For SLES 15.x only)
+sudo alternatives --set python /usr/bin/python2 (For RHEL only)
+sudo ln -s /usr/bin/python3 /usr/bin/python (For SLES 15.6 only)
 ./buildconf
 ./configure --with-included-apr --prefix=<build-location>
 make
