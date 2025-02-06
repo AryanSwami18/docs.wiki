@@ -1,8 +1,8 @@
 # Building Cruise Control
 The instructions provided below specify the steps to build [Cruise Control](https://github.com/linkedin/cruise-control) 2.5.141 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (15 SP5, 15 SP6)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES (15 SP6)
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
@@ -39,12 +39,12 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y wget tar git curl gzip procps-ng
   ```
 
-* RHEL (9.2, 9.4)
+* RHEL (9.2, 9.4, 9.5)
   ```shell
   sudo yum install -y --allowerasing wget tar git curl gzip procps-ng
   ```
 
-* SLES (15 SP5, 15 SP6)
+* SLES (15 SP6)
   ```shell
   sudo zypper install -y wget tar git-core curl gzip gawk
   ```
