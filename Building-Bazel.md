@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.0.0 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.0.1 on Linux on IBM Z:
 
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.0.0/build_bazel.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.0.1/build_bazel.sh
 
   # Build Bazel
   bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -29,7 +29,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Set environment variable `SOURCE_ROOT`:
 ```shell
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.0.0/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.0.1/patch"
   sudo apt-get update
 ```
 
@@ -81,12 +81,12 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   java -version
 ```
 
-* Download Bazel 8.0.0 distribution archive:
+* Download Bazel 8.0.1 distribution archive:
 ```shell
   cd $SOURCE_ROOT
-  wget https://github.com/bazelbuild/bazel/releases/download/8.0.0/bazel-8.0.0-dist.zip
+  wget https://github.com/bazelbuild/bazel/releases/download/8.0.1/bazel-8.0.1-dist.zip
   mkdir -p dist/bazel && cd dist/bazel
-  unzip -q ../../bazel-8.0.0-dist.zip
+  unzip -q ../../bazel-8.0.1-dist.zip
   chmod -R +w .
 ```
 
@@ -101,10 +101,10 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 ```
 
-* Checkout the Bazel 8.0.0 source code and apply the patch:
+* Checkout the Bazel 8.0.1 source code and apply the patch:
 ```shell
   cd $SOURCE_ROOT
-  git clone --depth 1 -b 8.0.0 https://github.com/bazelbuild/bazel.git
+  git clone --depth 1 -b 8.0.1 https://github.com/bazelbuild/bazel.git
   cd bazel
   curl -sSLO $PATCH_URL/bazel.patch
   patch -p1 < bazel.patch
@@ -136,7 +136,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Build Bazel:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.0.0" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+  ${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.0.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
   mkdir output
   cp bazel-bin/src/bazel output/bazel
 ```
@@ -145,7 +145,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   cd $SOURCE_ROOT/bazel
   ./output/bazel --version
-  bazel 8.0.0
+  bazel 8.0.1
 ```
 
 ## 2. Execute Test Suite (Optional)
@@ -181,6 +181,7 @@ _**Notes:**_
 
   _4. Below test cases fail on both s390x and x86_64 on all distros:_
   ```
+  //src/java_tools/junitrunner/javatests/com/google/testing/junit/runner:deploy_jar_integration_test
   //src/test/java/com/google/devtools/build/lib/bazel/bzlmod:BzlmodTests   
   //src/test/shell/integration:sandboxing_test
   //src/test/shell/bazel:external_integration_test
