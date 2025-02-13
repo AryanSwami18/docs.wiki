@@ -1,10 +1,10 @@
 # Building Falco
 
-The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.39.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.39.2 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.8, 8.10, 9.2, 9.4)
-*    SLES (15 SP5, 15 SP6)
-*    Ubuntu (20.04, 22.04, 24.04)
+*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*    SLES 15 SP6
+*    Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 Falco supports all three kernel drivers starting with 0.34.x releases on s390x: Kernel module, eBPF probe and Modern eBPF probe. Please check [driver - kernel version support matrix](https://github.com/falcosecurity/libs#drivers-officially-supported-architectures) for detailed information. 
 
@@ -19,7 +19,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.39.0/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.39.2/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -36,21 +36,9 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) perl-IPC-Cmd perl-bignum perl-core clang llvm bpftool
     ```
     
-  * RHEL (9.2, 9.4)
+  * RHEL (9.2, 9.4, 9.5)
     ```bash
     sudo yum install --allowerasing -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl-IPC-Cmd perl-bignum perl-core perl-FindBin libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) go clang llvm bpftool
-    ```
-    
-  * SLES 15 SP5
-    ```bash
-    SLES_KERNEL_VERSION=$(uname -r | sed 's/-default//')
-    SLES_KERNEL_PKG_VERSION=$(sudo zypper se -s 'kernel-default-devel' | grep ${SLES_KERNEL_VERSION} | head -n 1 | cut -d "|" -f 4 - | tr -d '[:space:]')
-    
-    sudo zypper install -y gcc gcc-c++ gcc12-c++ git-core cmake patch which automake autoconf libtool libelf-devel gawk tar curl vim wget pkg-config glibc-devel-static go1.21 "kernel-default-devel=${SLES_KERNEL_PKG_VERSION}" kmod clang14 llvm14 bpftool
-    
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 50
-    export CC=$(which gcc)
-    export CXX=$(which g++)
     ```
     
   * SLES 15 SP6
@@ -92,7 +80,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
     ```
   
-  * Ubuntu 24.04
+  * Ubuntu (24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc gcc-12 g++-12 rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
@@ -118,18 +106,26 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     export CXX=$(which g++)
     go version
     ```
+  * Install bpftool (Only for Ubuntu 22.04)
+    ```sh
+    cd $SOURCE_ROOT
+    git clone --depth 1 --recurse-submodules https://github.com/libbpf/bpftool.git
+    cd bpftool && cd src
+    CLANG=Nope make -j8
+    sudo make install
+    ```
 
 ## Step 3: Download, configure and build Falco
 
 #### 3.1.  Download Falco
 
     cd $SOURCE_ROOT
-    git clone --depth 1 -b 0.39.0 https://github.com/falcosecurity/falco.git
+    git clone --depth 1 -b 0.39.2 https://github.com/falcosecurity/falco.git
     cd falco
     
 #### 3.2. Apply patch to turn off modern BPF support (Ubuntu 20.04)
     
-    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.39.0/patch/modern_bpf.patch | git apply -
+    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.39.2/patch/modern_bpf.patch | git apply -
 
 #### 3.3. Build Falco
 ```
@@ -140,15 +136,15 @@ cd $SOURCE_ROOT/falco/build
   ```sh
   CMAKE_TEST_FLAG="-DBUILD_FALCO_UNIT_TESTS=On"   # Only when unit tests are expected to be run after building Falco
   CMAKE_TEST_FLAG=""  # Only when unit tests are not needed
-  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On ${CMAKE_TEST_FLAG}"  # Only for RHEL 8.x, SLES 12 SP5 and Ubuntu 20.04
-  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On -DBUILD_BPF=On -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"   # Only for RHEL 9.x, SLES 15.x and Ubuntu (22.04, 24.04)
+  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On ${CMAKE_TEST_FLAG}"  # Only for RHEL 8.x and Ubuntu 20.04
+  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On -DBUILD_BPF=On -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"   # Only for RHEL 9.x, SLES 15.6 and Ubuntu (22.04, 24.04, 24.10)
   cmake $CMAKE_FLAGS ../
   ```
 
 * Build and Install
   ```sh
   cd $SOURCE_ROOT/falco/build
-  # Fix c-ares download link
+  # Fix c-ares download link (Only for RHEL, SLES 15.6, Ubuntu (20.04, 24.x))
   sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules/cares.cmake
   sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./c-ares-prefix/src/c-ares-stamp/c-ares-urlinfo.txt
   sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./c-ares-prefix/src/c-ares-stamp/download-c-ares.cmake
@@ -169,7 +165,7 @@ cd $SOURCE_ROOT/falco/build
   sudo insmod driver/falco.ko
   ```
 
-#### 3.5. Copy eBPF driver object file to the default location (Only on RHEL 9.x, SLES 15.x and Ubuntu (22.04, 24.04))
+#### 3.5. Copy eBPF driver object file to the default location (Only on RHEL 9.x, SLES 15.6 and Ubuntu (22.04, 24.04, 24.10))
   ```sh
   sudo mkdir /root/.falco
   sudo cp -f $SOURCE_ROOT/falco/build/driver/bpf/probe.o /root/.falco/falco-bpf.o
@@ -194,22 +190,23 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Tue Oct  8 10:19:03 2024: Falco version: 0.39.0 (s390x)
-  Tue Oct  8 10:19:03 2024: Falco initialized with configuration files:
-  Tue Oct  8 10:19:03 2024:    /etc/falco/falco.yaml | schema validation: ok
-  Tue Oct  8 10:19:03 2024: System info: Linux version 5.14.21-150500.55.68-default (geeko@buildhost) (gcc (SUSE Linux) 7.5.0, GNU ld (GNU Binutils; SUSE Linux Enterprise 15) 2.41.0.20230908-150100.7.46) #1 SMP Wed Jun 5 21:39:05 UTC 2024 (40e256a)
-  Tue Oct  8 10:19:03 2024: Loading rules from:
-  Tue Oct  8 10:19:03 2024:    /etc/falco/falco_rules.yaml | schema validation: ok
-  Tue Oct  8 10:19:03 2024:    /etc/falco/falco_rules.local.yaml | schema validation: none
-  Tue Oct  8 10:19:03 2024: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
-  Tue Oct  8 10:19:03 2024: Starting health webserver with threadiness 8, listening on 0.0.0.0:8765
-  Tue Oct  8 10:19:03 2024: Loaded event sources: syscall
-  Tue Oct  8 10:19:03 2024: Enabled event sources: syscall
-  Tue Oct  8 10:19:03 2024: Opening 'syscall' source with modern BPF probe.
-  Tue Oct  8 10:19:03 2024: One ring buffer every '2' CPUs.
+  Thu Feb  6 10:56:40 2025: Falco version: 0.39.2 (s390x)
+  Thu Feb  6 10:56:40 2025: Falco initialized with configuration files:
+  Thu Feb  6 10:56:40 2025:    /etc/falco/falco.yaml | schema validation: ok
+  Thu Feb  6 10:56:40 2025: System info: Linux version 6.11.0-14-generic (buildd@bos03-s390x-020) (s390x-linux-gnu-gcc-14  (Ubuntu 14.2.0-4ubuntu2) 14.2.0, GNU ld (GNU Binutils for Ubuntu) 2.43.1) #15-Ubuntu SMP Fri Jan 10 22:15:44 UTC 2025
+  Thu Feb  6 10:56:40 2025: Loading rules from:
+  Thu Feb  6 10:56:40 2025:    /etc/falco/falco_rules.yaml | schema validation: ok
+  Thu Feb  6 10:56:40 2025:    /etc/falco/falco_rules.local.yaml | schema validation: none
+  Thu Feb  6 10:56:40 2025: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+  Thu Feb  6 10:56:40 2025: Starting health webserver with threadiness 8, listening on 0.0.0.0:8765
+  Thu Feb  6 10:56:40 2025: Loaded event sources: syscall
+  Thu Feb  6 10:56:40 2025: Enabled event sources: syscall
+  Thu Feb  6 10:56:40 2025: Opening 'syscall' source with modern BPF probe.
+  Thu Feb  6 10:56:40 2025: One ring buffer every '2' CPUs.
+
   ```
 
-* Run Falco with eBPF probe driver (Only on RHEL 9.x, SLES 15.x and Ubuntu (22.04, 24.04))
+* Run Falco with eBPF probe driver (Only on RHEL 9.x, SLES 15.6 and Ubuntu (22.04, 24.04, 24.10))
 
     ```sh
     sudo FALCO_BPF_PROBE="" falco
@@ -217,19 +214,20 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Tue Oct  8 10:20:37 2024: Falco version: 0.39.0 (s390x)
-  Tue Oct  8 10:20:37 2024: Falco initialized with configuration files:
-  Tue Oct  8 10:20:37 2024:    /etc/falco/falco.yaml | schema validation: ok
-  Tue Oct  8 10:20:37 2024: System info: Linux version 5.14.21-150500.55.68-default (geeko@buildhost) (gcc (SUSE Linux) 7.5.0, GNU ld (GNU Binutils; SUSE Linux Enterprise 15) 2.41.0.20230908-150100.7.46) #1 SMP Wed Jun 5 21:39:05 UTC 2024 (40e256a)
-  Tue Oct  8 10:20:37 2024: Loading rules from:
-  Tue Oct  8 10:20:37 2024:    /etc/falco/falco_rules.yaml | schema validation: ok
-  Tue Oct  8 10:20:37 2024:    /etc/falco/falco_rules.local.yaml | schema validation: none
-  Tue Oct  8 10:20:37 2024: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
-  Tue Oct  8 10:20:37 2024: Starting health webserver with threadiness 8, listening on 0.0.0.0:8765
-  Tue Oct  8 10:20:37 2024: Loaded event sources: syscall
-  Tue Oct  8 10:20:37 2024: Enabled event sources: syscall
-  Tue Oct  8 10:20:37 2024: Opening 'syscall' source with modern BPF probe.
-  Tue Oct  8 10:20:37 2024: One ring buffer every '2' CPUs.
+  Thu Feb  6 11:00:41 2025: Falco version: 0.39.2 (s390x)
+  Thu Feb  6 11:00:41 2025: Falco initialized with configuration files:
+  Thu Feb  6 11:00:41 2025:    /etc/falco/falco.yaml | schema validation: ok
+  Thu Feb  6 11:00:41 2025: System info: Linux version 6.11.0-14-generic (buildd@bos03-s390x-020) (s390x-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2) 14.2.0, GNU ld (GNU Binutils for Ubuntu) 2.43.1) #15-Ubuntu SMP Fri Jan 10 22:15:44 UTC 2025
+  Thu Feb  6 11:00:41 2025: Loading rules from:
+  Thu Feb  6 11:00:41 2025:    /etc/falco/falco_rules.yaml | schema validation: ok
+  Thu Feb  6 11:00:41 2025:    /etc/falco/falco_rules.local.yaml | schema validation: none
+  Thu Feb  6 11:00:41 2025: The chosen syscall buffer dimension is: 8388608 bytes (8 MBs)
+  Thu Feb  6 11:00:41 2025: Starting health webserver with threadiness 8, listening on 0.0.0.0:8765
+  Thu Feb  6 11:00:41 2025: Loaded event sources: syscall
+  Thu Feb  6 11:00:41 2025: Enabled event sources: syscall
+  Thu Feb  6 11:00:41 2025: Opening 'syscall' source with modern BPF probe.
+  Thu Feb  6 11:00:41 2025: One ring buffer every '2' CPUs.
+
   ```
 
 ## Reference:
