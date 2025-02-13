@@ -5,7 +5,7 @@
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.25.1) was verified at the time of creation of these instructions_
+_**Note:** Neo4j (v5.26.0) was verified at the time of the creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -14,12 +14,12 @@ export SOURCE_ROOT=/<source_root>/
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j"
 ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
    ```
    sudo yum install -y git wget tar
    ```
 
-* SLES 15 (SP5, SP6)
+* SLES 15 SP6
    ```
    sudo zypper install -y git wget tar
    ```
@@ -41,15 +41,12 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
 
 ## 2. Install Java
 
-* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-  * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
-
 * With OpenJDK 17
-  * RHEL (8.8, 8.9, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 (SP5, SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
@@ -59,7 +56,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
     ```
 
 * With OpenJDK 21
-  * RHEL (8.8, 8.9, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
@@ -72,7 +69,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
     sudo apt-get install -y openjdk-21-jdk
     ```
 
- _**Note:** Versions (v17.0.13 and v21.0.5) of Adoptium Temurin Runtime were used at the time of creation of these instructions._
+ _**Note:** Versions (v17.0.14 and v21.0.6) of OpenJDK were used at the time of the creation of these instructions._
 
 ## 3. Set Environment variables
 
@@ -84,9 +81,10 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
 ## 4. Build Neo4j
    ```shell
    cd $SOURCE_ROOT
-   git clone -b 5.25.1 https://github.com/neo4j/neo4j.git
+   git clone -b 5.26.0 https://github.com/neo4j/neo4j.git
    cd neo4j
-   curl -sSL $PATCH_URL/neo4j-5.25.1.patch | git apply -
+   curl -sSL $PATCH_URL/neo4j-5.26.0.patch | git apply -
+   mvn spotless:apply
    mvn clean install -DskipTests
    ```
 
