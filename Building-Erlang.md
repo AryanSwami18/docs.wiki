@@ -10,7 +10,7 @@ Below versions of Erlang are available in respective distributions at the time o
 *   Ubuntu 24.04 has `25.3.2.8`
 *   Ubuntu 24.10 has `25.3.2.12`
 
-The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 27.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 27.2.1 on Linux on IBM Z for following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *   SLES (15 SP6)
 *   Ubuntu (20.04, 22.04, 24.04, 24.10)
@@ -28,7 +28,7 @@ If you want to build erlang using manual steps, go to STEP 1.2.
 Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/27.2/build_erlang.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/27.2.1/build_erlang.sh
 
 # Build erlang
 bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11, IBM_Semeru_17, IBM_Semeru_21, Eclipse_Adoptium_Temurin_17, Eclipse_Adoptium_Temurin_21, OpenJDK17, OpenJDK21 }]
@@ -125,15 +125,15 @@ export SOURCE_ROOT=/<source_root>/
   	export PATH=$JAVA_HOME/bin:$PATH
 	```
 
-_**Note:** At the time of creation of these build instructions, ErLang was verified with `IBM Semeru Runtime Open Edition (build jdk8u402-b06_openj9-0.43.0)`, `IBM Semeru Runtime Open Edition (build jdk-11.0.22_7_openj9-0.43.0)`,`IBM Semeru Runtime Open Edition (build jdk-17.0.10_7_openj9-0.43.0)`, `IBM Semeru Runtime Open Edition (build jdk-21.0.2_13_openj9-0.43.0)`, `Eclipse Adoptium Temurin Runtime (build jdk-11.0.22_7)`, `Eclipse Adoptium Temurin Runtime (build jdk-17.0.10_7)`, `Eclipse Adoptium Temurin Runtime (build jdk-21.0.2_13)`, `OpenJDK 8 (latest distro provided version)`, `OpenJDK 11 (latest distro provided version)`, `OpenJDK 17 (latest distro provided version)`, `OpenJDK 21 (latest distro provided version)`._
+_**Note:** At the time of creation of these build instructions, ErLang was verified with `IBM Semeru Runtime Open Edition (build jdk8u432-b06_openj9-0.48.0)`, `IBM Semeru Runtime Open Edition (build jdk-11.0.25_9_openj9-0.48.0)`,`IBM Semeru Runtime Open Edition (build jdk-17.0.13_11_openj9-0.48.0)`, `IBM Semeru Runtime Open Edition (build jdk-21.0.5_11_openj9-0.48.0)`, `Eclipse Adoptium Temurin Runtime (build jdk-11.0.26_4)`, `Eclipse Adoptium Temurin Runtime (build jdk-17.0.14_7)`, `Eclipse Adoptium Temurin Runtime (build jdk-21.0.6_7)`, `OpenJDK 8 (latest distro provided version)`, `OpenJDK 11 (latest distro provided version)`, `OpenJDK 17 (latest distro provided version)`, `OpenJDK 21 (latest distro provided version)`._
 
 #### 1.5. Download, configure and install Erlang
  
 ```
 cd $SOURCE_ROOT
-wget https://github.com/erlang/otp/releases/download/OTP-27.2/otp_src_27.2.tar.gz
-tar -xzf otp_src_27.2.tar.gz
-cd otp_src_27.2
+wget https://github.com/erlang/otp/releases/download/OTP-27.2.1/otp_src_27.2.1.tar.gz
+tar -xzf otp_src_27.2.1.tar.gz
+cd otp_src_27.2.1
 ./configure --prefix=/usr
 make
 sudo make install
@@ -146,9 +146,9 @@ erl --version
 ```
 You should see a shell shown below:
 ```
-Erlang/OTP 27 [erts-15.1.3] [source] [64-bit] [smp:4:4] [ds:4:4:10] [async-threads:1]
+Erlang/OTP 27 [erts-15.2.1] [source] [64-bit] [smp:16:16] [ds:16:16:10] [async-threads:1]
 
-Eshell V15.1.3 (press Ctrl+G to abort, type help(). for help)
+Eshell V15.2.1 (press Ctrl+G to abort, type help(). for help)
 1>
 ```
 _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch command is displayed, type `q` to exit.
@@ -157,12 +157,16 @@ _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch co
 #### 2.1. Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_27.2
+cd $SOURCE_ROOT/otp_src_27.2.1
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
 $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
 ```
+_**Note:**_ 
+
+- _`time_SUITE:local_to_univ_utc` is failing for Ubuntu 24.x, SLES 15 SP6 and RHEL 9.x on both intel and s390x systems._
+- _`ct_framework,init_per_suit` is failing for Ubuntu 24.10 on both intel and s390x systems._
 
 ## References:
 - [https://github.com/erlang/otp/wiki/Running-tests](https://github.com/erlang/otp/wiki/Running-tests)
