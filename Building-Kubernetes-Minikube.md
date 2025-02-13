@@ -1,6 +1,6 @@
 # Building Kubernetes Minikube
 
-[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.34.0 on Linux on IBM Z.
+[Kubernetes Minikube](https://github.com/kubernetes/minikube) binaries are available and the instructions provided below specify the steps to install the version 1.35.0 on Linux on IBM Z.
 
 _**General Notes:**_
 
@@ -31,7 +31,7 @@ _**General Notes:**_
      sudo zypper install -y wget curl git make
      ```
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (20.04, 22.04, 24.04, 24.10)
 
      ```bash
      sudo apt-get update
@@ -43,7 +43,7 @@ _**General Notes:**_
 ```bash
 cd $SOURCE_ROOT
 export KUBERNETES_VERSION=v1.23.16
-curl -LO https://github.com/kubernetes/minikube/releases/download/v1.34.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
+curl -LO https://github.com/kubernetes/minikube/releases/download/v1.35.0/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
 curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
 ```
 
