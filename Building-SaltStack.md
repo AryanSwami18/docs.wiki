@@ -57,11 +57,18 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar libz-dev pkg-config apt-utils curl cmake libbz2-dev libsqlite3-dev 
     ```
     
-*   Ubuntu (22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man tar libz-dev pkg-config apt-utils curl cmake libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev tk-dev uuid-dev xz-utils zlib1g-dev 
     ```
+
+*   Ubuntu 24.10
+    ```bash
+    sudo apt update
+    sudo apt install -y gcc-11 g++-11 python3-pip python3-lxml wget git python3-dev python3-venv python3-wheel build-essential libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make curl cmake libbz2-dev libdb-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev tk-dev uuid-dev xz-utils zlib1g-dev pkg-config apt-utils 
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 60 --slave /usr/bin/g++ g++ /usr/bin/g++-11
+    ```    
     
 ### 2.1 Install Python and required dependencies
 * Install `Python 3.10.12` 
@@ -82,6 +89,18 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     pip3 install M2Crypto
     ```
     
+* Install pyzmq (Sles only)
+    ```bash
+    wget https://github.com/zeromq/libzmq/releases/download/v4.3.4/zeromq-4.3.4.tar.gz
+    tar -xzf zeromq-4.3.4.tar.gz
+	cd zeromq-4.3.4
+    ./configure
+    make
+    sudo make install
+    sudo ldconfig
+    pip install pyzmq
+    ```
+
 * Install Rust
     ```bash
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
