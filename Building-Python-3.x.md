@@ -4,7 +4,7 @@ Below versions of Python are available in respective distributions at the time o
 * RHEL (8.8, 8.10) have `3.12.8`
 * RHEL (9.2, 9.4) have `3.12.5`
 * RHEL 9.5 have `3.9.19`
-* SLES 15 SP6 has `3.12.7`
+* SLES 15 SP6 has `3.12.9`
 * Ubuntu 20.04 has `3.9.5`
 * Ubuntu 22.04 has `3.10.6`
 * Ubuntu 24.04 has `3.12.3`
