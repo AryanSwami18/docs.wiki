@@ -4,7 +4,7 @@ Below versions of Grafana are available in respective distributions at the time 
 
 * RHEL (8.8, 8.10) have `9.2.10`
 * RHEL (9.2, 9.4, 9.5) have `10.2.6`
-* SLES 15 SP6 have `9.5.18`
+* SLES 15 SP6 have `10.4.13`
 
 The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 11.5.1 on Linux on IBM Z for following distributions:
 
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y python3-setuptools     # Only for Ubuntu 24.04 and Ubuntu 24.10
   ```
 
-* Install Go v1.23.1
+* Install Go v1.23.5
 
   Instructions for installing Go can be found [here](https://go.dev/dl/)
 
