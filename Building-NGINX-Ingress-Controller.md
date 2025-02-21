@@ -94,15 +94,23 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 	curl -sSL $PATCH_URL/nginx_ingress_code_patch.diff | git apply -
 	```
 
+* Build nginx image
+	
+	```bash
+	cd $GOPATH/src/k8s.io/ingress-nginx/images/nginx/
+	sudo make build
+	sudo docker tag gcr.io/k8s-staging-ingress-nginx/nginx:v1.1.0 nginx:v1.1.0
+	```
+
 * Build test-runner image
 	
 	```bash
 	cd $GOPATH/src/k8s.io/ingress-nginx/images/test-runner/
 	sudo make build
-	sudo docker tag local/e2e-test-runner:"v$(date +%Y%m%d)-f6456ea86" gcr.io/ingress-nginx/e2e-test-runner:v1.12.0
+	sudo docker tag local/e2e-test-runner:"v$(date +%Y%m%d)-8ee438427" gcr.io/ingress-nginx/e2e-test-runner:v1.12.0
 	```
 
-*	Build NGINX Ingress Controller image
+* Build NGINX Ingress Controller image
 
 	```bash
 	cd $GOPATH/src/k8s.io/ingress-nginx
