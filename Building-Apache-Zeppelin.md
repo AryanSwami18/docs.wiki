@@ -1,12 +1,12 @@
 # Building Apache Zeppelin
-​The instructions provided below specify the steps to build [Apache Zeppelin](https://github.com/apache/zeppelin) 0.11.2 on Linux on IBM Z for following distributions:
+​The instructions provided below specify the steps to build [Apache Zeppelin](https://github.com/apache/zeppelin) 0.12.0 on Linux on IBM Z for following distributions:
 
-* Ubuntu (20.04)
+* Ubuntu 20.04
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-* _Apache Zeppelin (v0.11.2) was verified at the time of creation of these instructions._
+* _Apache Zeppelin (v0.12.0) was verified at the time of creation of these instructions._
 
 [Apache Zeppelin](https://zeppelin.apache.org/) binaries are available and can be downloaded from [here](http://zeppelin.apache.org/download.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 ​
@@ -17,7 +17,7 @@ _**General Notes:**_
 ```shell
 export SOURCE_ROOT=/<source_root>/
 ```
-* Ubuntu (20.04)
+* Ubuntu 20.04
   ```shell
   sudo apt-get update
   sudo apt-get -y install wget tar
