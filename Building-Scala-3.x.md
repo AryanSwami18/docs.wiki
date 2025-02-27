@@ -1,14 +1,13 @@
 # Building Scala
 
-Below versions of Scala are available in respective distributions  at the time of creation of these build instructions:
+Below versions of Scala are available in respective distributions at the time of creation of these build instructions:
 
-*   Ubuntu 20.04 has `2.11.12-4`
-*   Ubuntu (22.04, 24.04, 24.10) have `2.11.12-5`
 *   RHEL (8.8, 8.10) have `2.10.6`
 *   SLES 15 SP6 has `2.10.7`
+*   Ubuntu 20.04 has `2.11.12-4`
+*   Ubuntu (22.04, 24.04, 24.10) have `2.11.12-5`
 
-
-The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.4 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.5 on Linux on IBM Z Systems for following distributions:
 
 *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *   SLES 15 SP6
@@ -85,7 +84,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
   * SLES 15 SP6
     ```bash
-    sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
+    sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
@@ -99,7 +98,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
   * SLES 15 SP6
     ```bash
-    sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
+    sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```    
   * Ubuntu (20.04, 22.04, 24.04, 24.10)
     ```bash
@@ -138,20 +137,20 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/lampepfl/dotty/releases/download/3.3.4/scala3-3.3.4.tar.gz
-tar -xvf scala3-3.3.4.tar.gz
-export PATH=$SOURCE_ROOT/scala3-3.3.4/bin:$PATH
+wget https://github.com/lampepfl/dotty/releases/download/3.3.5/scala3-3.3.5.tar.gz
+tar -xvf scala3-3.3.5.tar.gz
+export PATH=$SOURCE_ROOT/scala3-3.3.5/bin:$PATH
 ```  
 
-Check Scala version by using the following command
+Check Scala version by using the following commands
 
 ```shell
 scala -version
 scalac -version
 ```
 ```
-Scala code runner version 3.3.4 -- Copyright 2002-2024, LAMP/EPFL
-Scala compiler version 3.3.4 -- Copyright 2002-2024, LAMP/EPFL
+Scala code runner version 3.3.5 -- Copyright 2002-2025, LAMP/EPFL
+Scala compiler version 3.3.5 -- Copyright 2002-2025, LAMP/EPFL
 ```
 
 ## 2. Testing Scala Sample Program (Optional)
@@ -193,6 +192,6 @@ Hello, world!
 **Note:** For addition information on Getting Started with Scala, visit [here](https://docs.scala-lang.org/scala3/getting-started.html)
 
 
-## References    
+## References:    
 - http://www.scala-lang.org/
 - https://docs.scala-lang.org/scala3/book/taste-hello-world.html
