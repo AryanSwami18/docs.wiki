@@ -2,7 +2,7 @@
 
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.15.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.17.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
@@ -36,7 +36,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.15.2/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.17.0/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh  [Provide -t option for executing build with tests, Provide -j for java to use from [Temurin17, OpenJDK17, Temurin21, OpenJDK21], if not specified, the script will use default java as Temurin17]
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.15.2/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.17.0/patch"
 ```
   
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
@@ -174,6 +174,7 @@ export ZSTD_VERSION=1.5.5
 wget https://github.com/facebook/zstd/archive/refs/tags/v$ZSTD_VERSION.tar.gz
 tar -xzvf v$ZSTD_VERSION.tar.gz
 cd zstd-$ZSTD_VERSION
+make -j$(nproc) lib
 make DESTDIR=$(pwd)/_build install
 ```
 
@@ -181,7 +182,7 @@ make DESTDIR=$(pwd)/_build install
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v8.15.2 https://github.com/elastic/elasticsearch
+git clone -b v8.17.0 https://github.com/elastic/elasticsearch
 cd elasticsearch
 ```
 
@@ -252,8 +253,9 @@ _**Notes:**_
 * _On RHEL 9 with OpenJDK, some security tests will fail even with the LEGACY crypto policy._
 * _If there is an stack overflow error, increase the `-Xss` arg value in the above command._
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x, such as Machine Learning features._
+* Some `:x-pack:plugin:sql:test` tests may fail due to discripency between how PostgreSQL and Elasticsearch SQL handle the `TO_CHAR()` formatting for timestamps. These tests are flaky.
 * _The node.processors setting is now bounded by the number of available processors. Some X-Pack Test case may fail for this reason. To fix this, ensure the value of node.processors setting does not exceed the number of available processors._
-* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v8.15.2/TESTING.asciidoc)._
+* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v8.17.0/TESTING.asciidoc)._
 * _User can also create distributions as deb, rpm and docker using below commands._
 
 ```bash
@@ -267,7 +269,14 @@ _**Notes:**_
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.15.2-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-8.17.0-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+```
+* Only with OpenJDK21
+  ```bash
+  sudo mkdir -p /usr/share/elasticsearch/lib/platform/linux-s390x
+  sudo cp $CURDIR/zstd-$ZSTD_VERSION/lib/libzstd.so /usr/share/elasticsearch/lib/platform/linux-s390x/
+  ```
+```bash
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
 sudo /usr/sbin/groupadd elastic
@@ -283,7 +292,7 @@ sudo echo 'xpack.ml.enabled: false' >> /usr/share/elasticsearch/config/elasticse
 
 ```bash
 > elasticsearch --version
-Version: 8.15.2-SNAPSHOT, Build: tar/98adf7bf6bb69b66ab95b761c9e5aadb0bb059a3/2024-12-10T09:31:12.266253939Z, JVM: 21.0.3
+Version: 8.17.0-SNAPSHOT, Build: tar/2b6a7fed44faa321997703718f07ee0420804b41/2025-01-13T07:22:50.028826916Z, JVM: 17.0.13
 ```
 
 ### 11. Start Elasticsearch Server
@@ -296,23 +305,22 @@ export ELASTIC_PASSWORD=[PASSWORD]
 Use `curl --cacert /usr/share/elasticsearch/config/certs/http_ca.crt -u elastic:$ELASTIC_PASSWORD https://localhost:9200` when running Elasticsearch. The output should be similar to this:
 ```json
 {
-  "name" : "22105eb7d1a5",
+  "name" : "5992984d1d55",
   "cluster_name" : "elasticsearch",
-  "cluster_uuid" : "YudHgajfSZaYaop7zvUojQ",
+  "cluster_uuid" : "o8E74lx9QJmVisc-8tAToA",
   "version" : {
-    "number" : "8.15.2-SNAPSHOT",
+    "number" : "8.17.0-SNAPSHOT",
     "build_flavor" : "default",
     "build_type" : "tar",
-    "build_hash" : "98adf7bf6bb69b66ab95b761c9e5aadb0bb059a3",
-    "build_date" : "2024-12-10T09:31:12.266253939Z",
+    "build_hash" : "2b6a7fed44faa321997703718f07ee0420804b41",
+    "build_date" : "2025-01-22T05:33:12.972624088Z",
     "build_snapshot" : true,
-    "lucene_version" : "9.11.1",
+    "lucene_version" : "9.12.0",
     "minimum_wire_compatibility_version" : "7.17.0",
     "minimum_index_compatibility_version" : "7.0.0"
   },
   "tagline" : "You Know, for Search"
 }
-
 ```
 
 ### 12. Cleanup
