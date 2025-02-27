@@ -9,7 +9,7 @@ Below versions of PHP are available in respective distributions at the time of c
 - Ubuntu 22.04 has `2:8.1+92`
 - Ubuntu (24.04, 24.10) have `2:8.3+93`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.4 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 - SLES 15 SP6
@@ -27,7 +27,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.3/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.4/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -40,22 +40,28 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.4.3"
+PACKAGE_VERSION="8.4.4"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
 ### 2.1. Install the system dependencies
 
-- RHEL (8.8, 8.10)
+- RHEL 8.8
 
   ```bash
-  sudo yum install -y autoconf libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ binutils wget
+  sudo yum install -y autoconf libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ binutils wget glibc-langpack-en
+  ```
+
+- RHEL 8.10
+
+  ```bash
+  sudo yum install -y autoconf libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ binutils wget glibc-langpack-en
   ```
 
 - RHEL (9.2, 9.4, 9.5)
 
   ```bash
-  sudo yum install -y autoconf libtool openssl-devel libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils gcc gcc-g++ bzip2 binutils wget
+  sudo yum install -y autoconf libtool openssl-devel libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils gcc gcc-g++ bzip2 binutils wget glibc-gconv-extra
   ```
 
 - SLES 15 SP6
@@ -93,14 +99,19 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   ```
 
 - Set up Env variables for GCC (Only on RHEL 8.x)
+  - RHEL 8.8:
+    ```bash
+    source /opt/rh/gcc-toolset-12/enable
+    ```
 
-  ```bash
-  source /opt/rh/gcc-toolset-13/enable
-  ```
+  - RHEL 8.10:
+    ```bash
+    source /opt/rh/gcc-toolset-13/enable
+    ```
 
-### 2.3. Set up other Env variables:
+### 2.3. Set up other environment variables:
 
-- Set Environment (Only on SLES)
+- Only on SLES:
 
   ```bash
   export PREFIX=/usr/local
@@ -113,11 +124,17 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   export LD_RUN_PATH
   ```
 
-- Set Environment (Only on RHEL (8.x, 9.x) and Ubuntu)
+- Only on RHEL and Ubuntu:
 
   ```bash
   export PREFIX=/usr/local
   export PATH=$PREFIX/bin${PATH:+:$PATH}
+  ```
+
+- Only on RHEL:
+
+  ```bash
+  export LANG=en_US.UTF-8
   ```
 
 ## 3. Build PHP
@@ -148,7 +165,6 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ## 4. Run test cases (Optional)
 
 - Run tests (on all distros):
-
     ```bash
     cd "$SOURCE_ROOT/php-$PACKAGE_VERSION"
     rm ./ext/opcache/tests/log_verbosity_bug.phpt
@@ -219,9 +235,9 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.4.3 (cli) (built: Jan 14 2025 10:51:17) (NTS)
+PHP 8.4.4 (cli) (built: Feb 21 2025 15:29:48) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.4.2, Copyright (c) Zend Technologies
+Zend Engine v4.4.4, Copyright (c) Zend Technologies
 ```
 
 ### References:
