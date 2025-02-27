@@ -1,6 +1,6 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.0.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.1.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6 
@@ -32,7 +32,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.0.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.1.0/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -45,7 +45,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.0.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.1.0/patch"
 ```
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
@@ -70,17 +70,16 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ## 4. Install prerequisites
 
-### 4.1. Install Go 1.23.1
+### 4.1. Install Go 1.23.5
 
 ```bash
-GO_VERSION=1.23.1
+cd $SOURCE_ROOT
+GO_VERSION=1.23.5
 wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
 chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
-sudo rm -rf /usr/local/go /usr/bin/go
 sudo tar -C /usr/local -xzf go"${GO_VERSION}".linux-s390x.tar.gz
-sudo ln -sf /usr/local/go/bin/go /usr/bin/
-sudo ln -sf /usr/local/go/bin/gofmt /usr/bin/
 sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc  # Rhel and Sles only
+export PATH=$PATH:/usr/local/go/bin
 go version
 ```
 
@@ -92,10 +91,18 @@ mkdir golang-wasmtime && cd golang-wasmtime
 wget https://github.com/bytecodealliance/wasmtime/releases/download/v3.0.1/wasmtime-v3.0.1-s390x-linux-c-api.tar.xz
 tar xf wasmtime-v3.0.1-s390x-linux-c-api.tar.xz
 sudo cp wasmtime-v3.0.1-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
+```
 
-# Build toolchain image
-wget $PATCH_URL/golang-wasmtime.Dockerfile
-docker build -t golang-wasmtime:1.23.1-bookworm -f ./golang-wasmtime.Dockerfile .
+### 4.3. Install golangci-lint docker image
+
+```bash
+cd $SOURCE_ROOT
+export GOLANGCI_VERSION=v1.60.1
+git clone -b $GOLANGCI_VERSION https://github.com/golangci/golangci-lint.git
+cd golangci-lint/
+./install.sh $GOLANGCI_VERSION
+cd bin
+docker build -t golangci/golangci-lint:v1.60.1 -f ../build/buildx.Dockerfile .
 ```
 
 ## 5. Build OPA
@@ -103,11 +110,10 @@ docker build -t golang-wasmtime:1.23.1-bookworm -f ./golang-wasmtime.Dockerfile 
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone --depth 1 -b v1.0.0 https://github.com/open-policy-agent/opa.git
+git clone --depth 1 -b v1.1.0 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.diff | git apply -
-make ci-go-ci-build-linux   # For RHEL 9.x, Ubuntu (22.04, 24.04, 24.10)
-make ci-go-ci-build-linux-static  # For RHEL 8.x, SLES 15.6, Ubuntu 20.04 due to glibc dependency
+make build
 ```
 
 **Note:** In case of errors encountered while cloning the OPA repository, you might try increasing the POST buffer size:
@@ -119,22 +125,42 @@ git config --global https.postBuffer 1048576000
 ### 5.2. Build OPA Docker image
 ```bash
 cd $SOURCE_ROOT/opa
-make image-s390x  # For RHEL 9.x, Ubuntu (22.04, 24.04, 24.10)
-make image-s390x-static   # For RHEL 8.x, SLES 15.6, Ubuntu 20.04 due to glibc dependency
+make image-s390x  # For RHEL (8.x, 9.2, 9.4), SLES 15 SP6 and Ubuntu (20.04, 22.04)
+make image-s390x-static   # For RHEL 9.5 and Ubuntu (24.04, 24.10) due to glibc dependency
 ```
 
-### 5.3. Run OPA unit tests (Optional)
+**Note:** Docker image uses the built OPA binary which internally depends on glibc library. Hence its possible that you could get this error `/opa: /lib/s390x-linux-gnu/libm.so.6: version 'GLIBC_2.XX' not found (required by /opa)` as glibc installed on base image **gcr.io/distroless/cc** could be of a _lesser_ version that the environment in which the binary was built. If that is the case, you can use _**image-s390x-static**_ which disables cgo and wasm, removing such dependencies from docker image. This is the reason we have used _**image-s390x-static**_ for RHEL 9.5 and Ubuntu (24.04, 24.10).
+
+### 5.3. Run OPA tests (Optional)
+
+#### 5.3.1. Run unit tests
 ```bash
 cd $SOURCE_ROOT/opa
 make test
 ```
 
+#### 5.3.2. Run performance benchmarks
+```bash
+cd $SOURCE_ROOT/opa
+make perf
+```
+
+#### 5.3.3. Run static analysis checks
+```bash
+cd $SOURCE_ROOT/opa
+make check
+```
+
+#### 5.3.4. Run complete test suite
+```bash
+cd $SOURCE_ROOT/opa
+make
+```
 
 ## 6. Verify build is successful (Optional)
 ```bash
 cd $SOURCE_ROOT/opa
-./_release/1.0.0/opa_linux_s390x run  # For RHEL 9.x, Ubuntu (22.04, 24.04, 24.10)
-./_release/1.0.0/opa_linux_s390x_static run    # For RHEL 8.x, SLES 15.6, Ubuntu 20.04 due to glibc dependency
+./opa_linux_s390x run
 ```
 
 Please refer to [Running OPA](https://www.openpolicyagent.org/docs/latest/#running-opa) for more information
