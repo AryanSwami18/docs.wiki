@@ -2,9 +2,9 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES 15 SP6 has `2.0.69`
+*    SLES 15 SP6 has `2.0.70`
 
-The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.69 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.70 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *    Ubuntu (20.04, 22.04, 24.04, 24.10)
@@ -21,7 +21,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.69/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.70/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -112,7 +112,7 @@ _**Note:** At the time of creation of these build instructions, Elasticsearch wa
 #### 4. Download source code
 ```shell
  cd $SOURCE_ROOT
- git clone -b netty-tcnative-parent-2.0.69.Final https://github.com/netty/netty-tcnative.git
+ git clone -b netty-tcnative-parent-2.0.70.Final https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
 ```
 
