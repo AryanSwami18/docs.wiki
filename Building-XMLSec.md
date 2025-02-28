@@ -10,7 +10,7 @@ Below versions of XMLSec are available in respective distributions:
 *    Ubuntu 24.04 has `1.2.39`
 *    Ubuntu 24.10 has `1.2.41`
 
-The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.7 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *    SLES (15 SP6)
@@ -108,7 +108,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
    git clone https://github.com/lsh123/xmlsec.git
    cd xmlsec
-   git checkout xmlsec_1_3_6
+   git checkout xmlsec_1_3_7
    ```
 #### 2.6. Generate and then run the configuration
    ```
