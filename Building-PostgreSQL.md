@@ -3,4 +3,3 @@ The latest stable version of [PostgreSQL](http://www.postgresql.org/) is version
 * [[Building PostgreSQL 17.x]]
 * [[Building PostgreSQL 16.x]]
 * [[Building PostgreSQL 15.x]]
-* [[Building PostgreSQL 14.x]]
