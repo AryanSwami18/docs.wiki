@@ -3,13 +3,13 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.8, 8.10) has `10.23`
-* RHEL (9.2, 9.4, 9.5) has `13.18`
-* SLES 15 SP6 has `15.10`
+* RHEL (9.2, 9.4, 9.5) has `13.20`
+* SLES 15 SP6 has `15.12`
 * Ubuntu 20.04 has `12.22`
-* Ubuntu 22.04 have `14.15`
+* Ubuntu 22.04 has `14.15`
 * Ubuntu (24.04, 24.10) have `16.6`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 15.10 on Linux on IBM Z for
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 15.12 on Linux on IBM Z for
 * RHEL(8.8, 8.10, 9.2, 9.4, 9.5)
 * Ubuntu 24.10
 
@@ -26,7 +26,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/15.10/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/15.12/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh   [Provide -t option for executing build with tests]
@@ -67,14 +67,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v15.10/postgresql-15.10.tar.gz
-  tar xf postgresql-15.10.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v15.12/postgresql-15.12.tar.gz
+  tar xf postgresql-15.12.tar.gz
   ```
 
 #### 2.4. Build and Install PostgreSQL 
 
   ```
-  cd $SOURCE_ROOT/postgresql-15.10
+  cd $SOURCE_ROOT/postgresql-15.12
   ./configure
   make
   make check
