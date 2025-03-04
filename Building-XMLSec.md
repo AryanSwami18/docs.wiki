@@ -25,7 +25,7 @@ _**General Notes:**_
 If you want to build XMLSec using manual steps, go to Step 2.
 Use the following commands to build XMLSec using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/XMLSec). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.6/build_xmlsec.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.7/build_xmlsec.sh
 # Build XMLSec
 bash build_xmlsec.sh   [Provide -t option for executing build with tests]
 ```
