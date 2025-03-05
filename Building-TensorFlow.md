@@ -34,25 +34,21 @@ export NUMPY_VERSION="2.0.2"
   ```shell   
   PYTHON_V=3.9
   PY_VERSION=3.9.7
-  REQUIREMENTS_FILE=requirements_lock_3_9.txt
   ```
 * Only when choosing Python version 3.10
   ```shell
   PYTHON_V=3.10
   PY_VERSION=3.10.6
-  REQUIREMENTS_FILE=requirements_lock_3_10.txt
   ```
 * Only when choosing Python version 3.11
   ```shell
   PYTHON_V=3.11
   PY_VERSION=3.11.4
-  REQUIREMENTS_FILE=requirements_lock_3_11.txt
   ```
 * Only when choosing Python version 3.12
   ```shell
   PYTHON_V=3.12
   PY_VERSION=3.12.0
-  REQUIREMENTS_FILE=requirements_lock_3_12.txt
   ```
 ### 2.1.  Install Basic Dependencies
 
@@ -117,7 +113,7 @@ sudo update-alternatives --install /usr/local/bin/pip3 pip3 /usr/local/bin/pip${
 
 Install additional python packages
 ```shell
-pip3 install wheel==0.41.3 setuptools==70.0.0 numpy==$NUMPY_VERSION
+pip3 install wheel==0.41.3 setuptools==70.0.0 numpy==$NUMPY_VERSION ml-dtypes==0.4.1 h5py==3.11.0 scipy==1.13.1
 ```
 
 ### 2.5.  Build ICU data in big-endian format
@@ -152,6 +148,13 @@ gzip icu_conversion_data_big_endian.c
 split -a 3 -b 100000 icu_conversion_data_big_endian.c.gz icu_conversion_data_big_endian.c.gz.
 ```
 
+### 2.6.  Install grpcio
+    ```shell
+    cd $SOURCE_ROOT
+    export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
+    pip3 install grpcio==1.64.1
+    ```
+
 ## 3. Build and Install
 ### 3.1.  Build tensorflow_io_gcs_filesystem wheel
 
@@ -179,12 +182,6 @@ pip3 install ./tensorflow_io_gcs_filesystem-0.37.1-cp*-cp*-linux_s390x.whl
   curl -o tf_v2.18.0.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.18.0/patch/tf_v2.18.0.patch
   patch -p1 < tf_v2.18.0.patch
   rm -f tf_v2.18.0.patch
-  ```
-
-* Install requirements
-  ```shell
-  export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True
-  pip3 install -r $REQUIREMENTS_FILE
   ```
 
 * Copy the big-endian version of ICU data
