@@ -115,6 +115,7 @@ export SOURCE_ROOT=/<source_root>/
     git clone -b v2.7.11 https://github.com/influxdata/influxdb.git
     cd influxdb
     export NODE_OPTIONS=--max_old_space_size=4096
+    rustup toolchain install 1.68-s390x-unknown-linux-gnu
     make
     ```
 
