@@ -44,7 +44,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     ```
 - SLES
     ```
-    zypper -n install sudo wget git java-11-openjdk-devel ant ant-junit python3-libvirt-python libvirt selinux-tools dhcp-server qemu-img qemu-kvm dhcp \
+    sudo zypper -n install sudo wget git java-11-openjdk-devel ant ant-junit python3-libvirt-python libvirt selinux-tools dhcp-server qemu-img qemu-kvm dhcp \
         python3 python2 ipmitool python3-pip unzip cryptsetup ethtool ipset python3-setuptools mkisofs tftp mariadb mysql httpd qemu-tools timezone-java nfs-utils libffi-devel libopenssl-devel rpm-build python3-devel
     ```
 - Ubuntu 
@@ -222,6 +222,8 @@ replace_line_in_file() {
     replace_line_in_file debian/control "$search" "Depends: \${misc:Depends}, \${python3:Depends}, genisoimage, nfs-common, python3-netaddr"
     replace_line_in_file debian/control "Depends: \${misc:Depends}, python3-pip, python3-dev, libffi-dev" "Depends: \${misc:Depends}, libffi-dev"
     replace_line_in_file debian/rules "$(printf '\t')cd ui && npm install && npm run build && cd .." "$replacement_line"
+    # Ubuntu-24.10
+    sed -i '/mkdir -p $(DESTDIR)\/usr\/share\/$(PACKAGE)-marvin/s/$/ \&\& cp tools\/marvin\/dist\/marvin-\*.tar.gz tools\/marvin\/dist\/Marvin-\*.tar.gz/' debian/rules
     ```
 
 #### 3.3. Build and Install
@@ -242,7 +244,7 @@ replace_line_in_file() {
 
 - Ubuntu 
     ```
-    # Ubuntu-24.04
+    # Ubuntu-24.04, 24.10
     nvm exec 10 sudo -E dpkg-buildpackage -d
     # Ubuntu 20.04, 22.04
     nvm exec 12 sudo -E dpkg-buildpackage -d
@@ -322,7 +324,11 @@ _**Notes:**_
 * _For creating Guest Templates go through this [link](https://docs.cloudstack.apache.org/en/latest/adminguide/templates.html#creating-templates-overview)_
 ## 6. Cleanup
 ```
-rm -rf $SOURCE_ROOT/libvirt-java $SOURCE_ROOT/rpmbuild
+sudo rm -rf $SOURCE_ROOT/libvirt-java
+sudo rm -rf $SOURCE_ROOT/rpmbuild
+sudo rm -rf $SOURCE_ROOT/cloudstack/master.patch
+sudo rm -rf $SOURCE_ROOT/Python-${PYTHON2_VERSION}
+sudo rm -rf $SOURCE_ROOT/Python-${PYTHON2_VERSION}.tgz
 ```
 
 ## References:
