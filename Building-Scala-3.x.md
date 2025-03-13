@@ -105,7 +105,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-21-jdk
     ```    
 
-_**Note:** At the time of creation of these build instructions, Scala 3.3.4 was verified with_  
+_**Note:** At the time of creation of these build instructions, Scala 3.3.5 was verified with_  
                _`OpenJDK 1.8.0, 11.0.19, 17.0.7, 21.0.2`_  
                _`IBM Semeru Runtime Open Edition 1.8.0_372-b07, 11.0.19.0, 17.0.7.0 and 21.0.2`_  
                _`OpenJDK Runtime Environment (AdoptOpenJDK)(build 1.8.0_282-b08)`_  
