@@ -1,6 +1,6 @@
 # Building Kind
 
-The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.26.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.27.0 on Linux on IBM Z for the following distributions:
 *	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *	SLES 15 SP6
 *	Ubuntu (20.04, 22.04, 24.04, 24.10)
@@ -10,7 +10,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Kind(0.25.0) was verified with docker version 27.1.2 at the time of creation of these instructions._
+_**Note:** Kind(0.27.0) was verified with docker version 27.4.1 at the time of creation of these instructions._
 
 ## 1. Build environment set up
 
@@ -35,7 +35,7 @@ If you want to build Kind using manual steps, go to STEP 3.
 Use the following commands to build Kind using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kind). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.26.0/build_kind.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.27.0/build_kind.sh
 
 # Build Kind
 bash build_kind.sh   [Provide -t option for executing build with tests]
@@ -47,7 +47,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.26.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.27.0/patch"
 ```
 
 ### 3.1.  Install Basic Dependencies
@@ -117,7 +117,7 @@ sudo service docker start
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v0.26.0 https://github.com/kubernetes-sigs/kind.git
+git clone -b v0.27.0 https://github.com/kubernetes-sigs/kind.git
 cd $SOURCE_ROOT/kind
 curl -s $PATCH_URL/kind.patch | git apply --ignore-whitespace -
 ```
@@ -168,10 +168,9 @@ docker inspect ${REGISTRY}/kube-cross-s390x:v1.31.0-go1.23.4-bookworm.0 | grep A
 cd $SOURCE_ROOT
 git clone -b v1.31.0 https://github.com/kubernetes/kubernetes.git
 cd kubernetes
-sed -i 's,${KUBE_CROSS_IMAGE}:${KUBE_CROSS_VERSION},${REGISTRY}/kube-cross-s390x:v1.31.0-go1.23.4-bookworm.0,g' build/build-image/Dockerfile
 sed -i 's,v1.31.0-go1.22.5-bullseye.0,v1.31.0-go1.23.4-bookworm.0,g' build/build-image/cross/VERSION
 docker buildx use default
-kind build node-image
+KUBE_CROSS_IMAGE=${REGISTRY}/kube-cross-s390x kind build node-image
 docker images | grep node
 docker tag kindest/node:latest ${REGISTRY}/kindest/node:latest
 ```
@@ -197,7 +196,8 @@ You can now use your cluster with:
 
 kubectl cluster-info --context kind-kind
 
-Have a nice day! 👋
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+
 ```
 
 ## References:
