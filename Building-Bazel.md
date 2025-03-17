@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.0.1 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.1.1 on Linux on IBM Z:
 
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.0.1/build_bazel.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.1.1/build_bazel.sh
 
   # Build Bazel
   bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -29,7 +29,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Set environment variable `SOURCE_ROOT`:
 ```shell
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.0.1/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.1.1/patch"
   sudo apt-get update
 ```
 
@@ -41,10 +41,9 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Ubuntu (22.04, 24.04, 24.10)
 ```shell
   sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3
-  
   sudo ln -sf /usr/bin/python3 /usr/bin/python
 ```
-### 1.3. Build
+### 1.3. Build Bazel
 
 **_Note_**: _Netty and netty-tcnative jar are needed to fix test case failures related to remote execution. If remote execution functionality is not required then go to "Set JAVA_HOME to JDK21 required for building Bazel" step._
 
@@ -81,12 +80,12 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   java -version
 ```
 
-* Download Bazel 8.0.1 distribution archive:
+* Download Bazel 8.1.1 distribution archive:
 ```shell
   cd $SOURCE_ROOT
-  wget https://github.com/bazelbuild/bazel/releases/download/8.0.1/bazel-8.0.1-dist.zip
+  wget https://github.com/bazelbuild/bazel/releases/download/8.1.1/bazel-8.1.1-dist.zip
   mkdir -p dist/bazel && cd dist/bazel
-  unzip -q ../../bazel-8.0.1-dist.zip
+  unzip -q ../../bazel-8.1.1-dist.zip
   chmod -R +w .
 ```
 
@@ -101,10 +100,10 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
   env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 ```
 
-* Checkout the Bazel 8.0.1 source code and apply the patch:
+* Checkout the Bazel 8.1.1 source code and apply the patch:
 ```shell
   cd $SOURCE_ROOT
-  git clone --depth 1 -b 8.0.1 https://github.com/bazelbuild/bazel.git
+  git clone --depth 1 -b 8.1.1 https://github.com/bazelbuild/bazel.git
   cd bazel
   curl -sSLO $PATCH_URL/bazel.patch
   patch -p1 < bazel.patch
@@ -136,7 +135,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Build Bazel:
 ```shell
   cd $SOURCE_ROOT/bazel
-  ${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.0.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+  ${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.1.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
   mkdir output
   cp bazel-bin/src/bazel output/bazel
 ```
@@ -145,13 +144,16 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 ```shell
   cd $SOURCE_ROOT/bazel
   ./output/bazel --version
-  bazel 8.0.1
+  bazel 8.1.1
 ```
 
 ## 2. Execute Test Suite (Optional)
 
 * Run complete test suite:
 ```shell
+  export LC_ALL=C.UTF-8     #only for ubnutu-24.04
+  export LANG=en_US.UTF-8   #only for ubnutu-24.04
+
   cd $SOURCE_ROOT/bazel
   ./output/bazel --host_jvm_args=-Xmx2g test --enable_bzlmod --lockfile_mode=update -c opt --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures \
   -- //scripts/... //src/java_tools/... //src/test/... //src/tools/execlog/... //src/tools/singlejar/... //src/tools/workspacelog/... //third_party/ijar/... -//tools/android/... //tools/aquery_differ/... //tools/python/... \
