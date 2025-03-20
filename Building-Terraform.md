@@ -1,10 +1,10 @@
 # Building Terraform
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.10.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.11.1 on Linux on IBM Z for following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 - SLES 15 SP6
-- Ubuntu (20.04, 22.04, 24.04. 24.10)
+- Ubuntu (22.04, 24.04. 24.10)
 
 _**General Notes:**_
 
@@ -18,7 +18,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.10.5/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.11.1/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -30,7 +30,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.10.5/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.11.1/patch"
 ```
   
 - RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
@@ -45,7 +45,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo zypper install -y git-core wget tar gcc gzip zip unzip
   ```
 
-- Ubuntu (20.04, 22.04, 24.04, 24.10)
+- Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -74,7 +74,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export PATH=$GOPATH/bin:$PATH
   mkdir -p $GOPATH/src/github.com/hashicorp
   cd $GOPATH/src/github.com/hashicorp
-  git clone -b v1.10.5 https://github.com/hashicorp/terraform.git
+  git clone -b v1.11.1 https://github.com/hashicorp/terraform.git
   cd terraform
   go install .
 ```
