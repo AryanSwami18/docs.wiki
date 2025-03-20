@@ -29,6 +29,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ```shell
 export SOURCE_ROOT=/<source_root>/
 export NUMPY_VERSION="2.0.2"
+export SETUPTOOLS_USE_DISTUTILS=stdlib
 ```
 * Only when choosing Python version 3.9
   ```shell   
