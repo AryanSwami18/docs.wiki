@@ -5,9 +5,9 @@ Below versions of MariaDB Connector/ODBC are available in respective distributio
 * SLES 15 SP6 has `3.0.2-150600.17.2`
 * Ubuntu (22.04, 24.04, 24.10) have `3.1.15-3`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.2.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.2.5 on Linux on IBM Z for following distributions:
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-* SLES (15 SP6)
+* SLES 15 SP6
 * Ubuntu (20.04, 22.04, 24.04, 24.10)
 
 _**General Notes:**_
@@ -17,14 +17,14 @@ _**General Notes:**_
 
 ## Build and Install MariaDB Connector/ODBC
 
-## 1: Build using script
+## 1. Build using script
 
 If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.4/build_mariadb_connector_odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.5/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
 bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
@@ -36,7 +36,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.11.8`_
   ```
    export SOURCE_ROOT=/<source_root>/
-   export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.4/patch/"
+   export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.5/patch/"
   ```
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
@@ -45,7 +45,7 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
    sudo yum install -y mariadb mariadb-server mysql-devel git cmake gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en autoconf automake libtool libtool-ltdl-devel libiodbc-devel
    ```
 
-*  SLES (15 SP6) 
+*  SLES 15 SP6
    ```
    sudo rpm --import https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
    sudo zypper addrepo --gpgcheck --refresh https://archive.mariadb.org/mariadb-10.11.8/yum/sles15-s390x/ mariadb
@@ -58,7 +58,7 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev odbcinst git cmake gcc g++ libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
    ```
-## 3: Build and install unixODBC (RHEL and SLES)
+## 3. Build and install unixODBC (RHEL and SLES)
 * Download unixODBC source code
    ```shell
    cd $SOURCE_ROOT
@@ -71,11 +71,11 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
    sudo make install
    ```
 
-## 4: Build and install MariaDB Connector/ODBC
+## 4. Build and install MariaDB Connector/ODBC
 * Download MariaDB Connector/ODBC source code
    ```shell
    cd $SOURCE_ROOT
-   git clone -b 3.2.4 https://github.com/MariaDB/mariadb-connector-odbc.git
+   git clone -b 3.2.5 https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
    git submodule init
    git submodule update
@@ -96,7 +96,7 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
       sudo make install
       sudo cp /usr/local/lib/mariadb/libmaodbc.so /usr/local/lib
       ```
-## 5: Testing (Optional)
+## 5. Testing (Optional)
 ### 5.1. Start MariaDB server and configure for testing 
 * Start MariaDB server 
 
