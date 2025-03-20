@@ -2,16 +2,15 @@
 
 Below versions of PHP Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu 20.04 has `1.6.1`
 * Ubuntu 22.04 has `1.12.0`
 * Ubuntu (24.04, 24.10) have `1.15.0`
-* RHEL (9.2, 9.4) have `1.20.1`
+* RHEL (9.2, 9.4, 9.5) have `1.20.1`
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.20.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.21.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -26,7 +25,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.10)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
   ```bash
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig compat-openssl10 wget diffutils
@@ -35,20 +34,20 @@ export SOURCE_ROOT=/<source_root>/
 * SLES 15 SP6
 
   ```bash
-  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php7 php7-devel php7-json php7-openssl pkg-config which gawk
+  sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php8 php8-devel php8-pecl pkg-config which gawk
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config
   ```
 
-### 1.2. Build and Install PHP (Only for RHEL 8.x)
+### 1.2. Build and Install PHP (Only for RHEL 8.x, 9.x)
 ```
 cd $SOURCE_ROOT
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.3.9/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.4/build_php.sh
 bash build_php.sh -y
 wget --no-check-certificate https://pear.php.net/go-pear.phar
 php go-pear.phar
@@ -58,7 +57,7 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 ### 1.3. Install MongoDB PHP driver
 
   ```bash
-  sudo pecl install mongodb-1.20.1
+  sudo pecl install mongodb-1.21.0
   ```
 
   **Note:**
@@ -73,8 +72,8 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     please use this command to install MongoDB PHP driver:
     
     ```bash
-    wget --no-check-certificate https://pecl.php.net/get/mongodb-1.20.1.tgz
-    sudo pecl install --offline ./mongodb-1.20.1.tgz
+    wget --no-check-certificate https://pecl.php.net/get/mongodb-1.21.0.tgz
+    sudo pecl install --offline ./mongodb-1.21.0.tgz
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.27.0) of the libraries, if they aren't present.
 
