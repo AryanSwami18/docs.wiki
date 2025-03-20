@@ -8,7 +8,7 @@ Below versions of [Zabbix](https://www.zabbix.com/) server are available in resp
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 24.10 has `7.0.2`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.9 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 7.0.10 on Linux on IBM Z for following distributions:
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *    SLES (15 SP5, 15 SP6)
 *    Ubuntu (20.04, 22.04, 24.04, 24.10)
@@ -26,7 +26,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.9/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.10/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -160,7 +160,7 @@ sudo make install
 
 ```bash
 cd "$SOURCE_ROOT"
-PHP_VERSION="8.3.9"
+PHP_VERSION="8.4.4"
 PHP_URL="https://www.php.net/distributions/php-${PHP_VERSION}.tar.gz"
 wget -qO- $PHP_URL | tar xzf -
 cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
@@ -276,7 +276,7 @@ sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b 7.0.9 --depth 1 https://github.com/zabbix/zabbix.git
+    git clone -b 7.0.10 --depth 1 https://github.com/zabbix/zabbix.git
     cd zabbix
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
