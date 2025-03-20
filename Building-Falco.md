@@ -1,10 +1,10 @@
 # Building Falco
 
-The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.39.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.40.0 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *    SLES 15 SP6
-*    Ubuntu (20.04, 22.04, 24.04, 24.10)
+*    Ubuntu (22.04, 24.04, 24.10)
 
 Falco supports all three kernel drivers starting with 0.34.x releases on s390x: Kernel module, eBPF probe and Modern eBPF probe. Please check [driver - kernel version support matrix](https://github.com/falcosecurity/libs#drivers-officially-supported-architectures) for detailed information. 
 
@@ -19,7 +19,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.39.2/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.40.0/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -51,26 +51,6 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-9 50
     export CC=$(which gcc)
     export CXX=$(which g++)
-    ```
-
-  * Ubuntu 20.04
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod
-
-    #Install clang 14
-    cd $SOURCE_ROOT
-    sudo apt install -y lsb-release wget software-properties-common gnupg
-    wget https://apt.llvm.org/llvm.sh
-    sed -i 's,add-apt-repository "${REPO_NAME}",add-apt-repository "${REPO_NAME}" -y,g' llvm.sh
-    chmod +x llvm.sh
-    sudo ./llvm.sh 14
-    rm ./llvm.sh
-
-    export CC=clang-14
-    export CXX=clang++-14
-    sudo ln -sf /usr/bin/clang-14 /usr/bin/clang
-    sudo ln -sf /usr/bin/clang++-14 /usr/bin/clang++
     ```
 
   * Ubuntu 22.04
@@ -120,12 +100,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 #### 3.1.  Download Falco
 
     cd $SOURCE_ROOT
-    git clone --depth 1 -b 0.39.2 https://github.com/falcosecurity/falco.git
+    git clone --depth 1 -b 0.40.0 https://github.com/falcosecurity/falco.git
     cd falco
     
-#### 3.2. Apply patch to turn off modern BPF support (Ubuntu 20.04)
+#### 3.2. Apply patch to turn off modern BPF support RHEL 8.X
     
-    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.39.2/patch/modern_bpf.patch | git apply -
+    curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.40.0/patch/modern_bpf.patch | git apply -
 
 #### 3.3. Build Falco
 ```
@@ -136,7 +116,7 @@ cd $SOURCE_ROOT/falco/build
   ```sh
   CMAKE_TEST_FLAG="-DBUILD_FALCO_UNIT_TESTS=On"   # Only when unit tests are expected to be run after building Falco
   CMAKE_TEST_FLAG=""  # Only when unit tests are not needed
-  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On ${CMAKE_TEST_FLAG}"  # Only for RHEL 8.x and Ubuntu 20.04
+  CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On ${CMAKE_TEST_FLAG}"  # Only for RHEL 8.x
   CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=On -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=On -DBUILD_BPF=On -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"   # Only for RHEL 9.x, SLES 15.6 and Ubuntu (22.04, 24.04, 24.10)
   cmake $CMAKE_FLAGS ../
   ```
@@ -148,6 +128,8 @@ cd $SOURCE_ROOT/falco/build
   sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/cmake/modules/cares.cmake
   sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./c-ares-prefix/src/c-ares-stamp/c-ares-urlinfo.txt
   sed -i 's,c-ares.haxx.se/download/,github.com/c-ares/c-ares/releases/download/cares-1_19_1/,g' ./c-ares-prefix/src/c-ares-stamp/download-c-ares.cmake
+  make c-ares  # Only for RHEL 8.x, RHEL 9.x, SLES 15.6
+  ln -s $SOURCE_ROOT/falco/build/c-ares-prefix/src/c-ares/lib64 $SOURCE_ROOT/falco/build/c-ares-prefix/src/c-ares/lib # Only for RHEL 8.x, RHEL 9.x, SLES 15.6
   make -j$(nproc)
   make package            # build deb/rpm packages (optional and only on Ubuntu and RHEL)
   sudo make install
@@ -190,7 +172,7 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Thu Feb  6 10:56:40 2025: Falco version: 0.39.2 (s390x)
+  Thu Feb  6 10:56:40 2025: Falco version: 0.40.0 (s390x)
   Thu Feb  6 10:56:40 2025: Falco initialized with configuration files:
   Thu Feb  6 10:56:40 2025:    /etc/falco/falco.yaml | schema validation: ok
   Thu Feb  6 10:56:40 2025: System info: Linux version 6.11.0-14-generic (buildd@bos03-s390x-020) (s390x-linux-gnu-gcc-14  (Ubuntu 14.2.0-4ubuntu2) 14.2.0, GNU ld (GNU Binutils for Ubuntu) 2.43.1) #15-Ubuntu SMP Fri Jan 10 22:15:44 UTC 2025
@@ -214,7 +196,7 @@ cd $SOURCE_ROOT/falco/build
 
     Output similar to following will be seen
   ```
-  Thu Feb  6 11:00:41 2025: Falco version: 0.39.2 (s390x)
+  Thu Feb  6 11:00:41 2025: Falco version: 0.40.0 (s390x)
   Thu Feb  6 11:00:41 2025: Falco initialized with configuration files:
   Thu Feb  6 11:00:41 2025:    /etc/falco/falco.yaml | schema validation: ok
   Thu Feb  6 11:00:41 2025: System info: Linux version 6.11.0-14-generic (buildd@bos03-s390x-020) (s390x-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2) 14.2.0, GNU ld (GNU Binutils for Ubuntu) 2.43.1) #15-Ubuntu SMP Fri Jan 10 22:15:44 UTC 2025
