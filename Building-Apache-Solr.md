@@ -7,7 +7,7 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr (v9.8.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr (v9.8.1) was verified at the time of creation of these instructions_
 
 ### 1. Install Dependencies
 ```bash
@@ -79,7 +79,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-21-jdk
     ```
 
- _**Note:** At the time of creation of these build instructions, Apache Solr 9.8.0 was verified with Eclipse Adoptium Temurin Runtime version 11.0.24 (build 11.0.24+8), Eclipse Adoptium Temurin Runtime version 17.0.12 (build 17.0.12+7), Eclipse Adoptium Temurin Runtime version 21.0.4 (build 21.0.4+7), IBM Semeru Runtime version 11.0.24 (build 11.0.24+8), IBM Semeru Runtime version 17.0.9 (build 17.0.9+9) and IBM Semeru Runtime version 21.0.4 (build 21.0.4+7)._
+ _**Note:** At the time of creation of these build instructions, Apache Solr 9.8.1 was verified with Eclipse Adoptium Temurin Runtime version 11.0.24 (build 11.0.24+8), Eclipse Adoptium Temurin Runtime version 17.0.12 (build 17.0.12+7), Eclipse Adoptium Temurin Runtime version 21.0.4 (build 21.0.4+7), IBM Semeru Runtime version 11.0.24 (build 11.0.24+8), IBM Semeru Runtime version 17.0.9 (build 17.0.9+9) and IBM Semeru Runtime version 21.0.4 (build 21.0.4+7)._
 
 
 ### 3. Set Environment Variables
