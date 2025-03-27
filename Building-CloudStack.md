@@ -298,6 +298,8 @@ wget -q <s390x-based-image.iso>
 
 virt-install --name=<systemvm-template-name> --ram=2048 --vcpus=2 --disk path=<systemvm-image-name.img>,size=20 --os-type=linux --os-variant=<os-variant> --network bridge=<bridge-name> --console pty,target_type=serial --location <s390x-based-image.iso> --import
 ```
+_**Note:**_
+* Create user **cloud** during installation. SystemVM template build script requires it.
 #### 5.2. Copy Tools and SystemVM
 ```
 virsh console <systemvm-template-name>
