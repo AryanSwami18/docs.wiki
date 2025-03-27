@@ -1,7 +1,6 @@
 # Building Apache ActiveMQ
 
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
-*   Ubuntu 20.04 has `5.15.11`
 *   Ubuntu 22.04 has `5.16.1`
 *   Ubuntu (24.04, 24.10) have `5.17.6`
 
@@ -14,7 +13,7 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v6.1.5) was verified at the time of creation of these instructions_
+_**Note:** Apache ActiveMQ(v6.1.6) was verified at the time of creation of these instructions_
 
 #### 1. Install Dependencies
 
@@ -28,7 +27,7 @@ _**Note:** Apache ActiveMQ(v6.1.5) was verified at the time of creation of these
   sudo zypper install -y net-tools-deprecated wget tar gzip curl 
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
   ```shell
   sudo apt-get update
   sudo apt-get -y install curl wget tar net-tools
@@ -50,7 +49,7 @@ _**Note:** Apache ActiveMQ(v6.1.5) was verified at the time of creation of these
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
@@ -64,7 +63,7 @@ _**Note:** Apache ActiveMQ(v6.1.5) was verified at the time of creation of these
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
@@ -118,7 +117,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO | Apache ActiveMQ 6.1.5 (localhost, ID:643e56380458-37425-1724138637219-0:1) started
+    INFO | Apache ActiveMQ 6.1.6 (localhost, ID:643e56380458-37425-1724138637219-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
