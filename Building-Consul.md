@@ -2,15 +2,14 @@
 
 The following version of Consul are available in the respective distribution at the time of creation of these build instructions:
 
-* Ubuntu 20.04 has `1.5.2`
 * Ubuntu 22.04 has `1.8.7`
 
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.20.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.20.5 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
 ***General Notes:***
 
@@ -26,7 +25,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.20.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.20.5/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -54,7 +53,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo zypper install -y which curl gzip gcc git-core make wget awk unzip tar python3 python3-pip
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -71,11 +70,11 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
   ```
 
-* Install Go version `1.22.7`
+* Install Go version `1.23.6`
 
   ```bash
   cd $SOURCE_ROOT
-  export GO_VERSION="1.22.7"
+  export GO_VERSION="1.23.6"
   wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
   chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
   sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
@@ -92,7 +91,7 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone -b v1.20.2 https://github.com/hashicorp/consul.git
+git clone -b v1.20.5 https://github.com/hashicorp/consul.git
 cd consul
 make tools
 make dev
@@ -109,9 +108,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.20.2
-Revision 33e5727+CHANGES
-Build Date 2025-01-03T14:38:40Z
+Consul v1.20.5
+Revision 74efe41
+Build Date 2025-03-11T10:16:18Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -142,7 +141,7 @@ _**Notes:**_
   ```bash
   go test -v github.com/hashicorp/consul/agent -run TestHealthServiceNodes_NodeMetaFilter 
   ```
-## 3. Verification
+## 3. Verification (Optional)
 
 #### 3.1. Run Consul Agent
 
@@ -182,46 +181,46 @@ _**Notes:**_
 * You will get output similar to this:
 
   ```
-     {
-          "ID": "4dd4ff54-6164-2198-f2ca-46fff9f9d807",
-          "Node": "4b0ba9944e06",
-          "Address": "127.0.0.1",
-          "Datacenter": "dc1",
-          "TaggedAddresses": {
-              "lan": "127.0.0.1",
-              "lan_ipv4": "127.0.0.1",
-              "wan": "127.0.0.1",
-              "wan_ipv4": "127.0.0.1"
-          },
-          "NodeMeta": {
-              "consul-network-segment": "",
-              "consul-version": "1.20.2"
-          },
-          "ServiceKind": "",
-          "ServiceID": "web",
-          "ServiceName": "web",
-          "ServiceTags": [
-              "rails"
-          ],
-          "ServiceAddress": "",
-          "ServiceWeights": {
-              "Passing": 1,
-              "Warning": 1
-          },
-          "ServiceMeta": {},
-          "ServicePort": 80,
-          "ServiceSocketPath": "",
-          "ServiceEnableTagOverride": false,
-          "ServiceProxy": {
-              "Mode": "",
-              "MeshGateway": {},
-              "Expose": {}
-          },
-          "ServiceConnect": {},
-          "ServiceLocality": null,
-          "CreateIndex": 15,
-          "ModifyIndex": 15
-      }
+    {
+        "ID": "9936738d-a785-b97a-2ea6-d9f9a2de045f",
+        "Node": "4e55415acb1d",
+        "Address": "127.0.0.1",
+        "Datacenter": "dc1",
+        "TaggedAddresses": {
+            "lan": "127.0.0.1",
+            "lan_ipv4": "127.0.0.1",
+            "wan": "127.0.0.1",
+            "wan_ipv4": "127.0.0.1"
+        },
+        "NodeMeta": {
+            "consul-network-segment": "",
+            "consul-version": "1.20.5"
+        },
+        "ServiceKind": "",
+        "ServiceID": "web",
+        "ServiceName": "web",
+        "ServiceTags": [
+            "web_service"
+        ],
+        "ServiceAddress": "",
+        "ServiceWeights": {
+            "Passing": 1,
+            "Warning": 1
+        },
+        "ServiceMeta": {},
+        "ServicePort": 80,
+        "ServiceSocketPath": "",
+        "ServiceEnableTagOverride": false,
+        "ServiceProxy": {
+            "Mode": "",
+            "MeshGateway": {},
+            "Expose": {}
+        },
+        "ServiceConnect": {},
+        "ServiceLocality": null,
+        "CreateIndex": 15,
+        "ModifyIndex": 15
+    }
   ```
 
 **Note:** To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html).
