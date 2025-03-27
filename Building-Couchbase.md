@@ -1,10 +1,10 @@
 # Building Couchbase
 
-The instructions provided below specify the steps to build [Couchbase](https://www.couchbase.com/products/server) version 7.6.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Couchbase](https://www.couchbase.com/products/server) version 7.6.5 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* SLES (15 SP5, 15 SP6)
-* Ubuntu (20.04, 22.04)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
+* Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
 
@@ -19,7 +19,7 @@ If you want to build Couchbase using manual steps, go to STEP 2.
 Use the following commands to build Couchbase using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Couchbase). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/7.6.2/build_couchbase.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/7.6.5/build_couchbase.sh
 
 # Build couchbase
 bash build_couchbase.sh #[Provide -t option for executing build with tests]
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=<source root>
 source "/etc/os-release"
 export DISTRO=$ID$VERSION_ID
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/7.6.2/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/7.6.5/patch"
 export CACHE_DIRECTORY=~/.cbdepscache
 mkdir $SOURCE_ROOT/patch
 mkdir -p $CACHE_DIRECTORY
@@ -65,7 +65,7 @@ export PATH=/opt/rh/gcc-toolset-11/root/usr/bin:$PATH
 export LANG=en_US.UTF-8
 ```
 
-*   RHEL (9.2, 9.4)
+*   RHEL (9.2, 9.4, 9.5)
 ```bash
 sudo subscription-manager repos --enable codeready-builder-for-rhel-9-s390x-rpms
 sudo subscription-manager repos --enable rhel-9-for-s390x-appstream-rpms
@@ -80,7 +80,7 @@ sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 sudo ldconfig
 ```
 
-*   SLES 15 (SP5, SP6)
+*   SLES 15 SP6
 ```bash
 sudo zypper install -y asciidoc autoconf automake cmake curl flex \
     gcc gcc-c++ gcc10-c++ gcc10 git-core glib2 glib2-devel \
@@ -104,25 +104,7 @@ export CC=/usr/bin/gcc
 export CXX=/usr/bin/g++
 export LANG=en_US.UTF-8
 ```
-*   Ubuntu (20.04)
-```bash
-sudo apt-get update
-sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
-  autoconf automake autotools-dev binutils-dev bison ccache cmake curl flex \
-  git libssl-dev ncurses-dev ninja-build python3 locales locales-all libpsl-dev \
-  python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget \
-  g++-10 gcc-10 gcc-10-multilib g++-10-multilib libglib2.0-dev libtool
-
-sudo ln -sf /usr/bin/python3 /usr/bin/python
-export LANG=en_US.UTF-8
-export CC=gcc
-export CXX=g++
-
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 10
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 10
-```
-
-*   Ubuntu (22.04)
+*   Ubuntu 22.04
 ```bash
 sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
@@ -135,6 +117,27 @@ sudo ln -sf /usr/bin/python3 /usr/bin/python
 export LANG=en_US.UTF-8
 export CC=gcc
 export CXX=g++
+
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
+```
+
+*   Ubuntu 24.04
+```bash
+sudo apt-get update
+sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
+  autoconf automake autotools-dev binutils-dev bison ccache cmake curl flex bzip2 \
+  git libssl-dev ncurses-dev ninja-build python3 locales locales-all libpsl-dev \
+  python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget xz-utils \
+  g++-11 gcc-11 gcc-11-multilib g++-11-multilib libglib2.0-dev libtool tar unzip software-properties-common
+sudo add-apt-repository ppa:deadsnakes/ppa 
+sudo apt-get update
+sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y python3.11 python3.11-venv python3.11-dev
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1
+sudo ln -sf /usr/bin/python3 /usr/bin/python
+echo "export LANG=en_US.UTF-8" >> $PRESERVE_ENVARS
+echo "export CC=gcc" >> $PRESERVE_ENVARS
+echo "export CXX=g++" >> $PRESERVE_ENVARS
 
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
@@ -229,7 +232,7 @@ cp $PACKAGE_BOOST.* $CACHE_DIRECTORY
 ```bash
 NAME_CBPY=cbpy
 VERSION_CBPY=3.11.8
-BUILD_CBPY=2
+BUILD_CBPY=4
 PACKAGE_CBPY=$NAME_CBPY-linux-s390x-$VERSION_CBPY-$BUILD_CBPY
 cd $SOURCE_ROOT
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
@@ -253,16 +256,16 @@ echo $MD5_CBPY > $PACKAGE_CBPY.md5
 cp $PACKAGE_CBPY.* $CACHE_DIRECTORY
 ```
 
-* Packaging curl 8.6.0
+* Packaging curl 8.9.1
 ```bash
 NAME_CURL=curl
-VERSION_CURL=8.6.0
+VERSION_CURL=8.9.1
 BUILD_CURL=1
 PACKAGE_CURL=$NAME_CURL-linux-s390x-$VERSION_CURL-$BUILD_CURL
 
 cd $SOURCE_ROOT
 sudo ldconfig /usr/local/lib64 /usr/local/lib
-git clone -b curl-8_6_0 --depth 1 https://github.com/curl/curl.git
+git clone -b curl-8_9_1 --depth 1 https://github.com/curl/curl.git
 cd curl
 cmake -G "Unix Makefiles" .
 autoreconf -fi
@@ -720,11 +723,11 @@ cd $SOURCE_ROOT
 git clone -b v$VERSION_GRPC https://github.com/grpc/grpc
 cd grpc/
 git submodule update --init --recursive
-if [ $ID$VERSION_ID == "ubuntu22.04" ] || [ $ID$VERSION_ID == "rhel9.2" ] || [ $ID$VERSION_ID == "rhel9.4" ]; then
+if [ $ID$VERSION_ID == "ubuntu22.04" ] || [ $ID$VERSION_ID == "ubuntu24.04" ] || [ $ID$VERSION_ID == "rhel9."* ]; then
   sed -i '59i #undef SIGSTKSZ' third_party/abseil-cpp/absl/debugging/failure_signal_handler.cc
   sed -i '60i #define SIGSTKSZ 16384' third_party/abseil-cpp/absl/debugging/failure_signal_handler.cc
 fi
-if [ $ID$VERSION_ID == "rhel9.2" ] || [ $ID$VERSION_ID == "rhel9.4" ]; then
+if [ $ID$VERSION_ID == "rhel9."* ]; then
   sed -i '20i #include <limits>' third_party/abseil-cpp/absl/flags/usage_config.cc
 fi
 BUILD_DIR=$(pwd)/_build
@@ -917,11 +920,11 @@ cp $PACKAGE_LIBUV.* $CACHE_DIRECTORY
 ```
 
 
-* Packaging lz4 1.9.2
+* Packaging lz4 1.9.4
 ```bash
 NAME_LZ4=lz4
-VERSION_LZ4=1.9.2
-BUILD_LZ4=cb5
+VERSION_LZ4=1.9.4
+BUILD_LZ4=2
 PACKAGE_LZ4=$NAME_LZ4-linux-s390x-$VERSION_LZ4-$BUILD_LZ4
 
 cd $SOURCE_ROOT
@@ -1004,7 +1007,7 @@ cp $PACKAGE_PCRE.* $CACHE_DIRECTORY
 cd $SOURCE_ROOT
 NAME_PROM=prometheus
 VERSION_PROM=2.45.0
-BUILD_PROM=6
+BUILD_PROM=7
 PACKAGE_PROM=$NAME_PROM-linux-s390x-$VERSION_PROM-$BUILD_PROM
 cd $SOURCE_ROOT
 wget https://nodejs.org/dist/v20.15.0/node-v20.15.0-linux-s390x.tar.xz
@@ -1167,11 +1170,11 @@ echo $MD5_OPENBLAS >$PACKAGE_OPENBLAS.md5
 cp $PACKAGE_OPENBLAS.* $CACHE_DIRECTORY
 ```
 
-* Packaging faiss v1.7.4
+* Packaging faiss v1.8.0
 ```bash
 NAME_FAISS=faiss
-VERSION_FAISS=1.7.4
-BUILD_FAISS=17
+VERSION_FAISS=1.8.0
+BUILD_FAISS=4_generic
 PACKAGE_FAISS=$NAME_FAISS-linux-s390x-$VERSION_FAISS-$BUILD_FAISS
 
 cd $SOURCE_ROOT
@@ -1269,11 +1272,14 @@ cd v8
 wget $PATCH_URL/v8.diff -P $SOURCE_ROOT/patch
 git apply $SOURCE_ROOT/patch/v8.diff
 sed -i 's/-Wl,-z,relro/-Wl,-z,relro,-lstdc++/' ./build/config/compiler/BUILD.gn
-V8_ARGS='is_component_build=true target_cpu="s390x" v8_target_cpu="s390x" use_goma=false goma_dir="None" v8_enable_backtrace=true treat_warnings_as_errors=false is_clang=false use_custom_libcxx_for_host=false use_custom_libcxx=false v8_use_external_startup_data=false  use_sysroot=false use_gold=false linux_use_bundled_binutils=false    v8_enable_pointer_compression=false'
+sed -i 's/-mmark-bti-property//g' third_party/icu/BUILD.gn
+git cherry-pick de611e69ad51
+sed -ie 's/toolprefix = ".*"/toolprefix = ""/' build/toolchain/linux/BUILD.gn
+V8_ARGS='is_component_build=true target_cpu="s390x" v8_target_cpu="s390x" use_goma=false goma_dir="None" v8_enable_backtrace=true treat_warnings_as_errors=false is_clang=false use_custom_libcxx_for_host=false use_custom_libcxx=false v8_use_external_startup_data=false  use_sysroot=false use_gold=false linux_use_bundled_binutils=false v8_enable_pointer_compression=false fatal_linker_warnings=false'
 # build release
 gn gen out/s390x.release --args="$V8_ARGS is_debug=false"
 LD_LIBRARY_PATH=$SOURCE_ROOT/v8/out/s390x.release ninja -C $SOURCE_ROOT/v8/out/s390x.release -j$(nproc)
-gn gen out/s390x.debug --args="$V8_ARGS is_debug=true"
+gn gen out/s390x.debug --args="$V8_ARGS is_debug=true v8_optimized_debug=true symbol_level=1 v8_enable_slow_dchecks=true"
 LD_LIBRARY_PATH=$SOURCE_ROOT/v8/out/s390x.debug ninja -C $SOURCE_ROOT/v8/out/s390x.debug -j$(nproc)
 
 INSTALL_DIR=$(pwd)/_build
