@@ -1,6 +1,6 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.1.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.2.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6 
@@ -32,7 +32,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.1.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.2.0/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -45,7 +45,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.1.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.2.0/patch"
 ```
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
@@ -70,11 +70,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ## 4. Install prerequisites
 
-### 4.1. Install Go 1.23.5
+### 4.1. Install Go 1.24.0
 
 ```bash
 cd $SOURCE_ROOT
-GO_VERSION=1.23.5
+GO_VERSION=1.24.0
 wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
 chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go"${GO_VERSION}".linux-s390x.tar.gz
@@ -97,12 +97,12 @@ sudo cp wasmtime-v3.0.1-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
 
 ```bash
 cd $SOURCE_ROOT
-export GOLANGCI_VERSION=v1.60.1
+export GOLANGCI_VERSION=v1.64.5
 git clone -b $GOLANGCI_VERSION https://github.com/golangci/golangci-lint.git
 cd golangci-lint/
 ./install.sh $GOLANGCI_VERSION
 cd bin
-docker build -t golangci/golangci-lint:v1.60.1 -f ../build/buildx.Dockerfile .
+docker build -t golangci/golangci-lint:v1.64.5 -f ../build/buildx.Dockerfile .
 ```
 
 ## 5. Build OPA
@@ -110,7 +110,7 @@ docker build -t golangci/golangci-lint:v1.60.1 -f ../build/buildx.Dockerfile .
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone --depth 1 -b v1.1.0 https://github.com/open-policy-agent/opa.git
+git clone --depth 1 -b v1.2.0 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.diff | git apply -
 make build
