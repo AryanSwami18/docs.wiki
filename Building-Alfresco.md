@@ -1,6 +1,6 @@
 # Building Alfresco
 
-The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 23.4.0 container images on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 23.4.1 container images on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
@@ -25,7 +25,7 @@ If you want to build Alfresco using manual steps, go to STEP 2.
 Use the following commands to build Alfresco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Alfresco). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/23.4.0/build_alfresco.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/23.4.1/build_alfresco.sh
 
 # Build Alfresco
 bash build_alfresco.sh
@@ -35,7 +35,7 @@ bash build_alfresco.sh
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/23.4.0/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/23.4.1/patch"
   ```
 
   * RHEL (8.8, 8.10)
@@ -125,29 +125,34 @@ git clone https://github.com/Alfresco/alfresco-docker-base-java.git
 cd alfresco-docker-base-java
 ```
 
+* For IBM Semeru or Temurin JDKs only
 ```bash
-# For IBM Semeru or Temurin JDKs only
 git fetch --depth 1 origin "178324f2dd7f5b010cd93a17a414cd82d916d9b5"
 git checkout "178324f2dd7f5b010cd93a17a414cd82d916d9b5"
-sed -i "s#FROM.*#FROM registry.access.redhat.com/ubi8:8.8-1067.1698056881 AS ubi8#g" Dockerfile
+sed -i "s#FROM.*#FROM rockylinux:9 AS rockylinux9#g" Dockerfile
 sed -i "s#RUN export#RUN yum install -y glibc-langpack-en \&\& \\\\\n    yum clean all \&\& \\\\\n    export#" Dockerfile
 cp $SOURCE_ROOT/jre.tar.gz .
-docker build -t "alfresco/alfresco-base-java:jre17-ubi8" . \
+docker build -t "alfresco/alfresco-base-java:jre17-rockylinux9" . \
   --build-arg JAVA_PKG="jre.tar.gz" \
   --build-arg CREATED="$(date --iso-8601=seconds)" \
   --build-arg REVISION="$(git rev-parse --verify HEAD)" \
   --no-cache
 ```
-
+* For IBM Semeru or Temurin JDKs only
 ```bash
-# For OpenJDK JDKs only
-git fetch --depth 1 origin "a73707370d15987b62a8f82746a72219374deabb"
-git checkout "a73707370d15987b62a8f82746a72219374deabb"
-sed -i "s#FROM rockylinux:8.*#FROM registry.access.redhat.com/ubi8:8.8-1067.1698056881 AS ubi8#g" Dockerfile
-docker build -t "alfresco/alfresco-base-java:jre17-ubi8" . \
-     --build-arg DISTRIB_NAME=ubi --build-arg DISTRIB_MAJOR=8 \
-     --build-arg JAVA_MAJOR="17" --build-arg JDIST=jre \
-     --build-arg CREATED="$(date --iso-8601=seconds)" --build-arg REVISION="$(git rev-parse --verify HEAD)" --no-cache
+git fetch --depth 1 origin "23a182196c8e56aff4142a7db977a6faddb00bfb"
+git checkout "23a182196c8e56aff4142a7db977a6faddb00bfb"
+
+# Only if Building for Sles 15.6 Distribution
+docker pull rockylinux:9
+docker tag rockylinux:9 rockylinux:8.8
+
+# Execute the Build Command
+docker build -t "alfresco/alfresco-base-java:jre${jver}-rockylinux9" . \
+  --build-arg DISTRIB_NAME=rockylinux --build-arg DISTRIB_MAJOR=9 \
+  --build-arg JAVA_MAJOR="17" --build-arg JDIST=jre \
+  --build-arg CREATED="$(date --iso-8601=seconds)" \
+  --build-arg REVISION="$(git rev-parse --verify HEAD)" --no-cache
 ```
 
 #### 3.2. Build alfresco-base-tomcat image
@@ -156,29 +161,41 @@ docker build -t "alfresco/alfresco-base-java:jre17-ubi8" . \
 cd "$SOURCE_ROOT"
 git clone --depth 1 -b master https://github.com/Alfresco/alfresco-docker-base-tomcat 
 cd alfresco-docker-base-tomcat
-git fetch --depth 1 origin "3dcbc74d36fc3c14610ca8c31bf07a5be90639b2"
-git checkout "3dcbc74d36fc3c14610ca8c31bf07a5be90639b2"
-sed -i 's/quay.io\///g' Dockerfile
-docker build -t "alfresco/alfresco-base-tomcat:tomcat10-jre17-ubi8" . \
-  --build-arg DISTRIB_NAME=ubi --build-arg DISTRIB_MAJOR=8 \
-  --build-arg JAVA_MAJOR="17" --build-arg JDIST=jre --build-arg TOMCAT_MAJOR=10 \
-  --build-arg TOMCAT_VERSION="$(jq -r .tomcat_version tomcat10.json)" \
-  --build-arg TOMCAT_SHA512="$(jq -r .tomcat_sha512 tomcat10.json)" \
-  --build-arg TCNATIVE_VERSION="$(jq -r .tcnative_version tomcat10.json)" \
-  --build-arg TCNATIVE_SHA512="$(jq -r .tcnative_sha512 tomcat10.json)" \
-  --build-arg CREATED="$(date --iso-8601=seconds)" --build-arg REVISION="$(git rev-parse --verify HEAD)" --no-cache
+git fetch --depth 1 origin "4b5c48ba4e89acd45274dee518e39588d8fa0f5d"
+git checkout "4b5c48ba4e89acd45274dee518e39588d8fa0f5d"
+curl -sSL "${PATCH_URL}/base-tomcat.patch" | git apply -
+
+# Only if Building for Rhel Distributions
+sed -i '98s|^RUN |RUN rm -rf /var/cache/dnf/* \&\& |' Dockerfile
+sed -i '/^RUN if \[ "\$DISTRIB_MAJOR" -eq 8 \]; then \\/i RUN rm -rf /var/cache/dnf/* && dnf clean all' Dockerfile
+sed -i 's|dnf clean all \&\& \\|rm -rf /var/cache/dnf/* \&\& dnf clean all \&\& \\|' Dockerfile
+sed -i 's|dnf clean all; \\|rm -rf /var/cache/dnf/* \&\& dnf clean all; \\|' Dockerfile
+
+# Execute the Build Command
+DOCKER_BUILDKIT=0 docker build -t "alfresco/alfresco-base-tomcat:tomcat10-jre17-rockylinux9" . \
+    --build-arg DISTRIB_NAME=rockylinux --build-arg DISTRIB_MAJOR=9 \
+    --build-arg JAVA_MAJOR="17" --build-arg TOMCAT_MAJOR=10 \
+    --build-arg TOMCAT_VERSION="$(jq -r .tomcat_version tomcat10.json)" \
+    --build-arg TOMCAT_SHA512="$(jq -r .tomcat_sha512 tomcat10.json)" \
+    --build-arg TCNATIVE_VERSION="$(jq -r .tcnative_version tomcat10.json)" \
+    --build-arg TCNATIVE_SHA512="$(jq -r .tcnative_sha512 tomcat10.json)" \
+    --build-arg APR_VERSION="$(jq -r .apr_version tomcat10.json)" \
+    --build-arg APR_SHA256="$(jq -r .apr_sha256 tomcat10.json)" \
+    --build-arg CREATED="$(date --iso-8601=seconds)" \
+    --build-arg REVISION="$(git rev-parse --verify HEAD)" \
+    --no-cache
 ```
 
 #### 3.3. Build alfresco-community-repo
 
 ```bash
-export PACKAGE_VERSION="23.4.0"
-export COMMUNITY_REPO_VERSION="23.4.0.67"
+export PACKAGE_VERSION="23.4.1"
+export COMMUNITY_REPO_VERSION="23.4.1.1"
 cd $SOURCE_ROOT
 git clone --depth 1 -b "${COMMUNITY_REPO_VERSION}" https://github.com/Alfresco/alfresco-community-repo.git
 cd alfresco-community-repo
 
-sed -i "s/FROM.*/FROM alfresco\/alfresco-base-tomcat:tomcat10-jre17-ubi8/g" packaging/docker-alfresco/Dockerfile
+sed -i "s/FROM.*/FROM alfresco\/alfresco-base-tomcat:tomcat10-jre17-rockylinux9/g" packaging/docker-alfresco/Dockerfile
 mvn clean install -DskipTests=true -Dversion.edition=Community -Pbuild-docker-images -Dimage.tag="${COMMUNITY_REPO_VERSION}"
 ```
 
@@ -189,7 +206,7 @@ export COMMUNITY_SHARE_VERSION="23.4.0.46"
 cd $SOURCE_ROOT
 git clone --depth 1 -b "${COMMUNITY_SHARE_VERSION}" https://github.com/Alfresco/alfresco-community-share.git
 cd alfresco-community-share
-sed -i "s/FROM.*/FROM alfresco\/alfresco-base-tomcat:tomcat10-jre17-ubi8/g" packaging/docker/Dockerfile
+sed -i "s/FROM.*/FROM alfresco\/alfresco-base-tomcat:tomcat10-jre17-rockylinux9/g" packaging/docker/Dockerfile
 mvn clean install -DskipTests=true -Dmaven.javadoc.skip=true -Pbuild-docker-images -Dimage.tag="${COMMUNITY_SHARE_VERSION}" -Drepo.image.tag="${COMMUNITY_REPO_VERSION}"
 docker tag "alfresco/alfresco-share-base:${COMMUNITY_SHARE_VERSION}" "alfresco/alfresco-share:${PACKAGE_VERSION}"
 ```
@@ -206,18 +223,22 @@ mvn clean install -DskipTests=true -Pbuild-docker-images -Dmaven.javadoc.skip=tr
 #### 3.6. Build Alfresco Search Services
 
 ```bash
-export SEARCH_SERVICES_COMMIT="cb82521140ff8828814474b773bbb6aa50c11b25"
-export SEARCH_SERVICES_VERSION="2.0.11"
+export SEARCH_SERVICES_COMMIT="23787b7d3338aa3ac49ebaf4c646bffe1251b484"
+export SEARCH_SERVICES_VERSION="2.0.14"
 cd "$SOURCE_ROOT"
 git clone --depth 1 -b master https://github.com/Alfresco/SearchServices.git
 cd SearchServices/
 git fetch --depth 1 origin "${SEARCH_SERVICES_COMMIT}"
 git checkout "${SEARCH_SERVICES_COMMIT}"
-sed -i "s/FROM.*/FROM alfresco\/alfresco-base-java:jre17-ubi8/g" search-services/packaging/src/docker/Dockerfile
+sed -i "s/FROM.*/FROM alfresco\/alfresco-base-java:jre17-rockylinux9/g" search-services/packaging/src/docker/Dockerfile
 cd search-services/
 curl -sSL "${PATCH_URL}/search-restlet.patch" | git apply -
 mvn clean install -DskipTests=true
 cd packaging/target/docker-resources
+
+# Only if Building for Rhel Distributions
+sed -i '22i RUN rm -rf /var/cache/dnf/*' Dockerfile
+
 docker build -t alfresco/alfresco-search-services:${SEARCH_SERVICES_VERSION} .
 ```
 
@@ -231,33 +252,23 @@ git clone --depth 1 -b master https://github.com/Alfresco/alfresco-docker-active
 cd alfresco-docker-activemq/
 git fetch --depth 1 origin "${ACTIVEMQ_COMMIT}"
 git checkout "${ACTIVEMQ_COMMIT}"
-docker build -t "alfresco/alfresco-activemq:${ACTIVEMQ_VERSION}-jre17-ubi8" . --build-arg ACTIVEMQ_VERSION=${ACTIVEMQ_VERSION} --build-arg DISTRIB_NAME=ubi --build-arg DISTRIB_MAJOR=8 --build-arg JAVA_MAJOR="17" --build-arg JDIST=jre --no-cache
+DOCKER_BUILDKIT=0 docker build -t "alfresco/alfresco-activemq:${ACTIVEMQ_VERSION}-jre${jver}-rockylinux9" . --build-arg ACTIVEMQ_VERSION=${ACTIVEMQ_VERSION} --build-arg DISTRIB_NAME=rockylinux --build-arg DISTRIB_MAJOR=9 --build-arg JAVA_MAJOR="17" --build-arg JDIST=jre --no-cache
 ```
 
-#### 3.8. Build Alfresco alfresco-acs-nginx
+#### 3.8. Build Alfresco transform core
 
 ```bash
-export ACS_NGINX_VERSION="3.4.2"
-cd "$SOURCE_ROOT"
-git clone --depth 1 -b "${ACS_NGINX_VERSION}" https://github.com/Alfresco/acs-ingress.git
-cd acs-ingress
-docker build -t alfresco/alfresco-acs-nginx:${ACS_NGINX_VERSION} .
-```
-
-#### 3.9. Build Alfresco transform core
-
-```bash
-export TRANSFORM_CORE_VERSION="5.1.4"
+export TRANSFORM_CORE_VERSION="5.1.5"
 cd "$SOURCE_ROOT"
 git clone --depth 1 -b "${TRANSFORM_CORE_VERSION}" https://github.com/Alfresco/alfresco-transform-core.git
 cd alfresco-transform-core
-grep -RiIl 'jre17-rockylinux9@sha256:1f6cc5acfe73b3dc80b0f3850c23a171d13ae1693a09ba32d7f8e0c71800116a' | xargs sed -i "s/jre17-rockylinux9@sha256:1f6cc5acfe73b3dc80b0f3850c23a171d13ae1693a09ba32d7f8e0c71800116a/jre17-ubi8/g"
-grep -RiIl '5.18.3-jre17-rockylinux8' | xargs sed -i "s/5.18.3-jre17-rockylinux8/${ACTIVEMQ_VERSION}-jre17-ubi8/g"
+grep -RiIl 'jre17-rockylinux9@sha256' | xargs sed -i "s/jre17-rockylinux9@sha256.*/jre17-rockylinux9/g"
+grep -RiIl '5.18.3-jre17-rockylinux8' | xargs sed -i "s/5.18.3-jre17-rockylinux8/${ACTIVEMQ_VERSION}-jre17-rockylinux9/g"
 grep -RiIl '2.0.1.alfresco-2' | xargs sed -i 's/2.0.1.alfresco-2/2.0.0/g'
 mvn clean install -pl '!engines/aio,!engines/pdfrenderer,!engines/tika,!engines/imagemagick,!engines/libreoffice' -Plocal,docker-it-setup -DskipTests=true
 ```
 
-#### 3.10. Install qemu x86_64 emulator
+#### 3.9. Install qemu x86_64 emulator
 
 ```bash
 export QEMU_VERSION="v7.1.0"
@@ -272,10 +283,10 @@ docker build -t "qus:${QEMU_VERSION}" --build-arg "QEMU_TAG=${QEMU_VERSION}" .
 docker run --rm --privileged "qus:${QEMU_VERSION}"
 ```
 
-#### 3.11. Build Alfresco content app
+#### 3.10. Build Alfresco content app
 
 ```bash
-export CONTENT_APP_VERSION="5.0.1"
+export CONTENT_APP_VERSION="5.3.0"
 cd "$SOURCE_ROOT"
 git clone --depth 1 -b "${CONTENT_APP_VERSION}" https://github.com/Alfresco/alfresco-content-app.git
 cd alfresco-content-app/
@@ -285,6 +296,13 @@ docker run --rm -it --platform=linux/amd64 \
     sh -c "cd /src/alfresco-content-app && npm install && npm run build.release"
 sudo chown -R "$(id -u):$(id -g)" .
 docker build -t "alfresco/alfresco-content-app:${CONTENT_APP_VERSION}" . --build-arg PROJECT_NAME=content-ce
+```
+
+#### 3.11. Pull Traefik and Postgres Images
+
+```bash
+docker pull postgres:14.4
+docker pull traefik:3.1
 ```
 
 ### 4. Execute Test Suite (Optional)
@@ -298,43 +316,44 @@ mvn -B test -pl "repository,mmt" -am "-Dtest=AllUnitTestsSuite,AllMmtUnitTestSui
 cd "$SOURCE_ROOT/alfresco-transform-core"
 mvn -U -Dmaven.wagon.http.pool=false clean test -DadditionalOption=-Xdoclint:none -Dmaven.javadoc.skip=true -Dparent.core.deploy.skip=true -Dtransformer.base.deploy.skip=true -Plocal,docker-it-setup,misc,pdf-renderer,tika
 ```
+_*Note:*_ _The following test-case failures may be observed in alfresco-transform-core tests within the Misc module, on Rhel 8.x and SLES 15.6 distributions: `MiscTest.testNonAsciiRFC822ToText`, `MiscTest.testHTMLtoString`, `HtmlParserContentTransformerTest.testEncodingHandling`. These test-cases failures appear on intel as well._
 
 ### 5 Start Alfresco service
 
 #### 5.1. Get Alfresco docker compose file
 
 ```bash
-export ACS_DOCKER_COMPOSE_VERSION="v8.4.0"
+export ACS_DOCKER_COMPOSE_COMMIT="54f99daa658ba8822b845975ca56fd66336b49a8"
 cd "$SOURCE_ROOT"
 mkdir -p docker-compose-source
 cd docker-compose-source
-wget -O docker-compose.yml https://raw.githubusercontent.com/Alfresco/acs-deployment/${ACS_DOCKER_COMPOSE_VERSION}/docker-compose/community-docker-compose.yml
+wget -O docker-compose.yml https://raw.githubusercontent.com/Alfresco/acs-deployment/${ACS_DOCKER_COMPOSE_COMMIT}/docker-compose/community-compose.yaml
 ```
 
-_*Note:*_ _Some third party Alfresco transformers (imagemagick, libreoffice) are not available on s390x. Please follow the steps given below to remove code relevant to these transformers and enable the available transformers._
+_*Note:*_ _Some third party Alfresco transformers are not available on s390x. Please follow the steps given below to remove code relevant to these transformers and enable the available transformers._
 
 ```bash
-cat << EOF | sed -i '128r /dev/stdin' docker-compose.yml
-      DISABLE_CONTROL_CENTER: "true"
-EOF
-cat << EOF | sed -i '58r /dev/stdin' docker-compose.yml
-  transform-misc:
-    image: alfresco/alfresco-transform-misc:latest
-    mem_limit: 1536m
-    environment:
-      JAVA_OPTS: " -XX:MinRAMPercentage=50 -XX:MaxRAMPercentage=80"
-    ports:
-      - "8094:8090"
-EOF
-cat << EOF | sed -i '47r /dev/stdin' docker-compose.yml
-        -DlocalTransform.misc.url=http://transform-misc:8090/
-EOF
-sed -i '47d;51,59d;122,128d' docker-compose.yml
-sed -i "s#alfresco/alfresco-activemq:5.18-jre17-rockylinux8#alfresco/alfresco-activemq:${ACTIVEMQ_VERSION}-jre17-ubi8#" docker-compose.yml
-sed -i '/control-center/d' docker-compose.yml
+sed -i '58,75d' docker-compose.yml
+sed -i "/^  share:/i \\
+transform-misc:\\
+image: alfresco/alfresco-transform-misc:latest\\
+mem_limit: 1536m\\
+environment:\\
+  JAVA_OPTS: \" -XX:MinRAMPercentage=50 -XX:MaxRAMPercentage=80\"\\
+ports:\\
+  - \"8094:8090\"" docker-compose.yml
+sed -i "128s|alfresco/alfresco-activemq:5.18-jre17-rockylinux8|alfresco/alfresco-activemq:${ACTIVEMQ_VERSION}-jre${jver}-rockylinux9|" docker-compose.yml
+sed -i '155,170d' docker-compose.yml
+sed -i '50s/timeout: 3s/timeout: 5s/' docker-compose.yml
+```
+#### 5.2. Get the Base Configuration Template
+```bash
+mkdir -p commons
+cd commons
+wget https://raw.githubusercontent.com/Alfresco/acs-deployment/${ACS_DOCKER_COMPOSE_COMMIT}/docker-compose/commons/base.yaml
 ```
 
-#### 5.2. Start Alfresco
+#### 5.3. Start Alfresco
 
 The Docker Compose plugin is required to start the alfresco docker-compose.yml script. Please ensure the docker-compose-plugin package is installed based on your distro.
 
