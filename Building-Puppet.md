@@ -3,22 +3,21 @@
 Below versions of Puppet are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.8, 8.10) have `6.26.0`
-* RHEL (9.2, 9.4) have `7.27.0`
-* Ubuntu 20.04 has `5.5.10`
+* RHEL (9.2, 9.4, 9.5) have `7.27.0`
 * Ubuntu 22.04 has `5.5.22`
-* Ubuntu 24.04 has `8.4.0`
+* Ubuntu (24.04, 24.10) have `8.4.0`
 
 Open source Puppet is made up of `puppet-agent` and `puppetserver`.  Latest Puppet version, `8.9.0`, includes Puppet Server version `8.6.3` and Puppet Agent version `8.9.0`.  For details, see [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html).
 
 The instructions provided below specify the steps to build Puppet Server 8.6.3 on Linux on IBM Z for the following distributions
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* Ubuntu (20.04, 22.04, 24.04)
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
+* Ubuntu (22.04, 24.04, 24.10)
 
 The instructions provided in [Step 3](https://github.com/linux-on-ibm-z/docs/wiki/Building-Puppet#step-3-install-puppet-agent) specify the steps to build Puppet Agent 8.9.0 on Linux on IBM Z for the following distributions
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* Ubuntu (20.04, 22.04, 24.04)
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* SLES 15 SP6
+* Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
  * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -52,31 +51,24 @@ If the build completes successfully for agent installation, continue to STEP 3.4
 export SOURCE_ROOT=/<source_root>/
 ```
 
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y gcc-c++ tar unzip openssl-devel make git wget zip gzip gawk zlib-devel bison flex readline-devel gdbm-devel libyaml-devel libffi-devel
     ``` 
-    
-  * Ubuntu (20.04, 22.04, 24.04)
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y g++ tar git make wget locales locales-all unzip zip gzip gawk zlib1g zlib1g-dev openssl libssl-dev bison flex libdb-dev libgdbm-dev libreadline-dev libyaml-dev libffi-dev
-    ```
-    
-  * SLES 12 SP5
-    ```bash
-    sudo zypper install -y gcc7-c++ tar unzip libopenssl-devel make git wget zip gzip gawk zlib-devel bison flex readline-devel gdbm-devel libyaml-devel libffi-devel
-    sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-    sudo ln -sf /usr/bin/gcc /usr/bin/cc
-    ```
 
-  * SLES (15 SP5, 15 SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y gcc-c++ tar unzip libopenssl-devel make git wget zip gzip gawk zlib-devel bison flex readline-devel gdbm-devel libyaml-devel libffi-devel
     ```
 
+  * Ubuntu (22.04, 24.04, 24.10)
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y g++ tar git make wget locales locales-all unzip zip gzip gawk zlib1g zlib1g-dev openssl libssl-dev bison flex libdb-dev libgdbm-dev libreadline-dev libyaml-dev libffi-dev
+    ```
+
 #### 2.2. Install Java
-* RHEL (8.8, 8.10, 9.2, 9.4)
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
   * With Eclipse Adoptium Temurin Runtime
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
@@ -92,7 +84,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-* SLES (12 SP5, 15 SP5, 15 SP6)
+* SLES 15 SP6
   * With Eclipse Adoptium Temurin Runtime
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
@@ -104,11 +96,11 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y java-11-openjdk-devel
     ```
     
-  * With OpenJDK 17 (Only for SLES 15.x)
+  * With OpenJDK 17 (Only for SLES)
     ```bash
     sudo zypper install -y java-17-openjdk-devel
     ```
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (22.04, 24.04, 24.10)
   * With Eclipse Adoptium Temurin Runtime
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
@@ -143,15 +135,15 @@ wget https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.5.tar.gz
 tar -xzf ruby-3.3.5.tar.gz
 cd ruby-3.3.5
 ./configure && make 
-sudo make install                           # For Ubuntu
 sudo -E env PATH="$PATH" make install       # For RHEL 8.x, 9.x, SLES
+sudo make install                           # For Ubuntu
 ```
 
 #### 2.5. Install `bundler`
 
 ```bash
-sudo gem install bundler rake-compiler      # Ubuntu
 sudo -E env PATH="$PATH" gem install bundler rake-compiler  # For RHEL 8.x, 9.x, SLES
+sudo gem install bundler rake-compiler      # Ubuntu
 ```
 
 #### 2.6. Install `lein`
@@ -224,28 +216,22 @@ See https://puppet.com/docs/puppet/8/server/configuration.html for more informat
 
 #### 3.1. Install the following dependencies
 
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
     ```bash
     sudo yum install -y gcc-c++ tar make wget openssl-devel gzip gawk zlib-devel bison flex readline-devel gdbm-devel libyaml-devel libffi-devel
     ```
 
-  * Ubuntu (20.04, 22.04, 24.04)
+  * SLES 15 SP6
+    ```bash
+     sudo zypper install -y gcc-c++ tar make wget libopenssl-devel gzip gawk zlib-devel bison flex readline-devel gdbm-devel libyaml-devel libffi-devel
+    ```
+
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y g++ tar make wget gzip gawk zlib1g zlib1g-dev openssl libssl-dev bison flex libdb-dev libgdbm-dev libreadline-dev libyaml-dev libffi-dev
     ```
 
-  * SLES 12 SP5
-    ```bash
-    sudo zypper install -y gcc7-c++ tar libopenssl-devel make wget gzip gawk zlib-devel bison flex readline-devel gdbm-devel libyaml-devel libffi-devel
-    sudo ln -sf /usr/bin/gcc-7 /usr/bin/gcc
-     sudo ln -sf /usr/bin/gcc /usr/bin/cc 
-    ```
-
-  * SLES (15 SP5, 15 SP6)
-    ```bash
-     sudo zypper install -y gcc-c++ tar make wget libopenssl-devel gzip gawk zlib-devel bison flex readline-devel gdbm-devel libyaml-devel libffi-devel
-    ```
 
 #### 3.2. Download and install Ruby 
 
@@ -256,20 +242,20 @@ tar -xzf ruby-3.3.5.tar.gz
 cd ruby-3.3.5
 ./configure
 make     
-sudo make install                       # For Ubuntu
 sudo -E env PATH="$PATH" make install   # For RHEL 8.x, 9.x, SLES
+sudo make install                       # For Ubuntu
 ```
 
 #### 3.3. Install Puppet Agent
 
 ```bash
- # For Ubuntu
-sudo gem install bundler rake-compiler
-sudo gem install puppet -v 8.9.0 
-
  # For RHEL 8.x, 9.x, SLES
 sudo -E env PATH="$PATH" gem install bundler rake-compiler
 sudo -E env PATH="$PATH" gem install puppet -v 8.9.0
+
+ # For Ubuntu
+sudo gem install bundler rake-compiler
+sudo gem install puppet -v 8.9.0 
 ```
 
 #### 3.4. Configure Puppet Agent
