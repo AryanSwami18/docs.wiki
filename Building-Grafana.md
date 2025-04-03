@@ -4,29 +4,29 @@ Below versions of Grafana are available in respective distributions at the time 
 
 * RHEL (8.8, 8.10) have `9.2.10`
 * RHEL (9.2, 9.4, 9.5) have `10.2.6`
-* SLES 15 SP6 have `10.4.13`
+* SLES 15 SP6 have `10.5.18`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 11.5.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 11.5.2 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
-## _**General Note:**_
+### _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## Build and Install Grafana
 
-### Step 1: Build using script
+### Step 1. Build using script
 
    If you want to build Grafana using manual steps, go to STEP 2.
 
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.5.1/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.5.2/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -34,7 +34,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
 
 If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-### Step 2: Install the dependencies
+### Step 2. Install the dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y make gcc gcc-c++ wget tar git-core xz gzip curl patch python3
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y python3-setuptools     # Only for Ubuntu 24.04 and Ubuntu 24.10
   ```
 
-* Install Go v1.23.5
+* Install Go v1.24.1
 
   Instructions for installing Go can be found [here](https://go.dev/dl/)
 
@@ -74,14 +74,14 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc  # RHEL and SLES only
   ```
 
-### Step 3: Build Grafana
+### Step 3. Build Grafana
 
 * Download Grafana
 
   ```bash
   export GOPATH=$HOME/go
   cd $SOURCE_ROOT
-  git clone --depth=1 --single-branch -b v11.5.1 https://github.com/grafana/grafana.git
+  git clone --depth=1 --single-branch -b v11.5.2 https://github.com/grafana/grafana.git
   cd grafana
   ```
 
@@ -97,6 +97,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
+  export PACKAGE_VERSION="11.5.2"
   wget https://dl.grafana.com/oss/release/grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
   mkdir grafana-dist
   tar -x -C grafana-dist --strip-components=1 -f grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
@@ -112,7 +113,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo cp $SOURCE_ROOT/grafana/bin/linux-s390x/grafana-cli $SOURCE_ROOT/grafana-dist/bin/
   ```
 
-### Step 4: Start Grafana server
+### Step 4. Start Grafana server
 
 * Start Grafana server
 
@@ -127,7 +128,7 @@ _**Note:**_
 
 * Plugin `grafana-image-renderer` is not supported on s390x as it uses headless chromium browser which is not supported on s390x
 
-### Step 5: Testing (Optional)
+### Step 5. Testing (Optional)
 
 * Run backend tests
 
@@ -171,7 +172,7 @@ _**Note:**_
 * Some test cases may fail intermittently. They will pass on rerun
 * Testcase `DashboardDatasourceBehaviour` fails on both intel and s390x.
 
-## Reference
+## References:
 
 * <https://grafana.com/docs/grafana/latest/administration/configuration/>
 * <https://grafana.com/>
