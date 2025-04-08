@@ -323,7 +323,60 @@ Use `curl --cacert /usr/share/elasticsearch/config/certs/http_ca.crt -u elastic:
 }
 ```
 
-### 12. Cleanup
+### 12. Elasticsearch Docker Image
+The docker image of Elasticsearch is formed during the build process. 
+
+#### 12.1 Initial Setup
+* Check if the image is formed using the `docker images` command. The output should have the following repository name and tag:
+```bash
+REPOSITORY                                            TAG                   
+docker.elastic.co/elasticsearch/elasticsearch         8.17.0-SNAPSHOT
+```
+* temporarily increase the vm.max_map_count kernel parameter to 262144
+
+```bash
+sudo sysctl -w vm.max_map_count=262144
+```
+#### 12.2 Start a Container
+```bash
+docker run -d --name es_cont -p 9200:9200 docker.elastic.co/elasticsearch/elasticsearch:8.17.0-SNAPSHOT
+```
+#### 12.3 Environment Setup
+* Copy the CA certificate to your host machine from the container
+```bash
+docker cp es_cont:/usr/share/elasticsearch/config/certs/http_ca.crt .
+```
+* Extract the password from the container
+```bash
+docker exec -it es_cont bash -c 'echo "y" | elasticsearch-reset-password -u elastic 2>&1'
+
+# [PASSWORD] can be found in the output of the above command
+export ELASTIC_PASSWORD=[PASSWORD]
+```
+#### 12.4 Verify Elasticsearch Server
+
+Use `curl --cacert http_ca.crt -u elastic:$ELASTIC_PASSWORD https://localhost:9200` while running Elasticsearch. The output should be similar to this:
+
+```bash
+{
+  "name" : "b9dbad14698a",
+  "cluster_name" : "docker-cluster",
+  "cluster_uuid" : "r7WSR5iKQBm6BnJV9NqlSw",
+  "version" : {
+    "number" : "8.17.0-SNAPSHOT",
+    "build_flavor" : "default",
+    "build_type" : "docker",
+    "build_hash" : "2b6a7fed44faa321997703718f07ee0420804b41",
+    "build_date" : "2025-03-21T05:25:01.390379056Z",
+    "build_snapshot" : true,
+    "lucene_version" : "9.12.0",
+    "minimum_wire_compatibility_version" : "7.17.0",
+    "minimum_index_compatibility_version" : "7.0.0"
+  },
+  "tagline" : "You Know, for Search"
+}
+```
+### 13. Cleanup
 
 ```bash
 cd $SOURCE_ROOT
