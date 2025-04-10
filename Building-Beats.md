@@ -97,7 +97,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
   ```bash
   pip3 install wheel -v
-  pip3 install "cython<3.0.0" pyyaml==5.4.1 --no-build-isolation -v
+  pip3 install "cython<3.0.0" pyyaml==6.0.2 --no-build-isolation -v
   ```
 
 - Install `rustc`
