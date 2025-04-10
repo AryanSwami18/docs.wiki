@@ -5,15 +5,14 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   RHEL (8.8, 8.10) have `1.8.27`
 *   RHEL (9.2, 9.4, 9.5) have `2.4.22`
 *   SLES 15 SP6 has `2.8.11`
-*   Ubuntu 20.04 has `2.0.33`
 *   Ubuntu 22.04 has `2.4.24`
 *   Ubuntu 24.04 has `2.8.5`
 *   Ubuntu 24.10 has `2.9.10`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.1.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.1.6 on Linux on IBM Z for following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *   SLES 15 SP6
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +27,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.1.5/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.1.6/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -56,12 +55,6 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y awk gcc gcc-c++ gzip make tar wget xz zlib-devel libopenssl-devel lua54-devel pcre2-devel systemd-devel 
     ```
 
-*   Ubuntu 20.04
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y gcc g++ gzip make tar wget curl xz-utils zlib1g-dev libpcre2-dev libsystemd-dev libssl-dev
-    ```
-    
 *   Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get update
@@ -70,7 +63,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 1.3. Install additional dependencies
 
-* Lua 5.4.0 (RHEL 8.x, Ubuntu 20.04)
+* Lua 5.4.0 (RHEL 8.x)
     ```bash
     cd $SOURCE_ROOT
     wget --no-check-certificate https://www.lua.org/ftp/lua-5.4.0.tar.gz
@@ -81,17 +74,10 @@ export SOURCE_ROOT=/<source_root>/
     make linux "MYCFLAGS=-fPIC" "R=5.4"
     sudo make install
     sudo cp /usr/local/bin/lua* /usr/bin/
-    
-    # RHEL 8.x
     sudo cp src/liblua5.4.so /usr/lib64/ 
     sudo rm -f /usr/lib64/liblua.so   
     sudo ln -s /usr/lib64/liblua5.4.so /usr/lib64/liblua.so  
-  
-    # Ubuntu 20.04 
-    sudo cp src/liblua5.4.so /usr/lib/
-    sudo rm -f /usr/lib/liblua.so     
-    sudo ln -s /usr/lib/liblua5.4.so /usr/lib/liblua.so
-      
+
     lua -v   
     ```
   
@@ -111,9 +97,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.1/src/haproxy-3.1.5.tar.gz
-tar xzvf haproxy-3.1.5.tar.gz
-cd haproxy-3.1.5
+wget https://www.haproxy.org/download/3.1/src/haproxy-3.1.6.tar.gz
+tar xzvf haproxy-3.1.6.tar.gz
+cd haproxy-3.1.6
 ```
 
 ### 1.5. Build and Install HAProxy
@@ -131,10 +117,8 @@ haproxy -v
 
 You will get output similar to this:
 ```
-HAProxy version 3.1.5-076df02 2025/02/20 - https://haproxy.org/
-Status: stable branch - will stop receiving fixes around Q1 2026.
-Known bugs: http://www.haproxy.org/bugs/bugs-3.1.5.html
-Running on: Linux 6.8.0-48-generic #48-Ubuntu SMP Fri Sep 27 13:02:00 UTC 2024 s390x
+HAProxy version 3.1.6-d929ca2 2025/03/20 - https://haproxy.org/
+Known bugs: http://www.haproxy.org/bugs/bugs-3.1.6.html
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
@@ -158,12 +142,6 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo zypper install -y ninja socat python curl 
     ```
 
-*   Ubuntu 20.04
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y ninja-build socat curl python python3.8
-    ```
-    
 *   Ubuntu 22.04
     ```bash
     sudo apt-get update
@@ -179,7 +157,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 ### 2.2. Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-3.1.5
+cd haproxy-3.1.6
 
 scripts/build-vtest.sh
 
