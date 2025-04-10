@@ -1,16 +1,16 @@
 # Building HBase
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.2 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-* SLES (15 SP6)
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* SLES 15 SP6
+* Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## Step 1: Download and Install HBase
+## 1. Download and Install HBase
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
@@ -19,15 +19,15 @@ export SOURCE_ROOT=/<source_root>/
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 ```bash
-sudo yum install -y git wget tar make gcc ant hostname curl java-1.8.0-openjdk-devel
+sudo yum install -y git wget tar make gcc ant hostname curl
 ```
 
-* SLES (15 SP6)
+* SLES 15 SP6
 ```bash
-sudo zypper install -y git wget tar make gcc ant gawk gzip hostname curl java-1_8_0-openjdk-devel
+sudo zypper install -y git wget tar make gcc ant gawk gzip hostname curl
 ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 ```bash
 sudo apt update
 sudo apt-get install -y git wget tar make gcc libjffi-jni hostname curl
@@ -54,7 +54,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
       sudo yum install -y java-17-openjdk-devel
       ```
 
-    * SLES (15 SP6)
+    * SLES 15 SP6
        * Java 8
       ```bash
       sudo zypper install -y java-1_8_0-openjdk-devel
@@ -67,7 +67,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
       ```bash
       sudo zypper install -y java-17-openjdk-devel
       ```
-    * Ubuntu (20.04, 22.04, 24.04, 24.10)
+    * Ubuntu (22.04, 24.04, 24.10)
       * Java 8
       ```bash
       sudo apt-get install -y openjdk-8-jdk
@@ -93,24 +93,24 @@ cd jffi-jffi-1.2.23
 ant
 export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
-### 1.4) Download the HBase binary
+### 1.4. Download the HBase binary
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.6.1/hbase-2.6.1-bin.tar.gz
-tar zxf hbase-2.6.1-bin.tar.gz
-export PATH=$SOURCE_ROOT/hbase-2.6.1/bin:$PATH
+wget https://archive.apache.org/dist/hbase/2.6.2/hbase-2.6.2-bin.tar.gz
+tar zxf hbase-2.6.2-bin.tar.gz
+export PATH=$SOURCE_ROOT/hbase-2.6.2/bin:$PATH
 ```
 ### 1.5. Set the environment
 ```bash
  export JAVA_HOME=<path to Java installation directory>
  export PATH=$JAVA_HOME/bin:$PATH
 ```
-## Step 2: Verification (optional)
+## 2. Verification (optional)
 
 Use the following commands to run HBase server:
 
 ```bash
-cd hbase-2.6.1/bin
+cd hbase-2.6.2/bin
 start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
@@ -121,40 +121,41 @@ hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.6.1, r7ed50b4dd742269a78875fb32112215f831284ff, Wed Oct  9 10:33:23 UTC 2024
+Version 2.6.2, r6b3b36b429cf9a9d74110de79eb3b327b29ebf17, Fri Feb 14 14:39:16 UTC 2025
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
+Version 2.6.2, r6b3b36b429cf9a9d74110de79eb3b327b29ebf17, Fri Feb 14 14:39:16 UTC 2025
+Took 0.0035 seconds                                                                                                                                                                           
 hbase:001:0> create 'test', 'cf'
 Created table test
-Took 0.9315 seconds
+Took 3.1871 seconds                                                                                                                                                                           
 => Hbase::Table - test
 hbase:002:0> list 'test'
-TABLE
-test
+TABLE                                                                                                                                                                                         
+test                                                                                                                                                                                          
 1 row(s)
-Took 0.0197 seconds
+Took 0.2189 seconds                                                                                                                                                                           
 => ["test"]
 hbase:003:0> put 'test', 'row1', 'cf:a', 'value1'
-Took 0.0970 seconds
+Took 0.4500 seconds                                                                                                                                                                           
 hbase:004:0> put 'test', 'row2', 'cf:b', 'value2'
-Took 0.0035 seconds
+Took 0.0228 seconds                                                                                                                                                                           
 hbase:005:0> put 'test', 'row3', 'cf:c', 'value3'
-Took 0.0046 seconds
+Took 0.0250 seconds                                                                                                                                                                           
 hbase:006:0> scan 'test'
-ROW                         COLUMN+CELL
- row1                       column=cf:a, timestamp=2024-06-05T19:42:06.205, value=value1
- row2                       column=cf:b, timestamp=2024-06-05T19:42:09.890, value=value2
- row3                       column=cf:c, timestamp=2024-06-05T19:42:14.556, value=value3
+ROW                                              COLUMN+CELL                                                                                                                                  
+ row1                                            column=cf:a, timestamp=2025-04-08T10:56:58.540, value=value1                                                                                 
+ row2                                            column=cf:b, timestamp=2025-04-08T10:57:03.684, value=value2                                                                                 
+ row3                                            column=cf:c, timestamp=2025-04-08T10:57:09.491, value=value3                                                                                 
 3 row(s)
-Took 0.0195 seconds
+Took 0.1471 seconds                                                                                                                                                                           
 hbase:007:0> get 'test', 'row1'
-COLUMN                      CELL
- cf:a                       timestamp=2024-06-05T19:42:06.205, value=value1
+COLUMN                                           CELL                                                                                                                                         
+ cf:a                                            timestamp=2025-04-08T10:56:58.540, value=value1                                                                                              
 1 row(s)
-Took 0.0180 seconds
+Took 0.1627 seconds                                                                                                                                                                           
 hbase:008:0> exit
-
 ```
 If your session looks similar to the above, congrats, your standalone HBase server is operational!
 
