@@ -73,7 +73,7 @@ bash build_keystone.sh
 * SLES 15 SP6
 
   ```bash
-  sudo pip3 install bcrypt==4.0.1 keystone==26.0.0 python-openstackclient mysqlclient mod-wsgi uwsgi
+  sudo pip3 install cryptography==41.0.7 bcrypt==4.0.1 keystone==26.0.0 python-openstackclient mysqlclient mod-wsgi uwsgi
   ```
 * Ubuntu (22.04, 24.04, 24.10)
   
