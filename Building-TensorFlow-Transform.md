@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [TensorFlow Transform](https://www.tensorflow.org/tfx/guide/tft) version 1.16.0 on Linux on IBM Z for the following distributions:
 
-- Ubuntu (20.04, 22.04, 24.04)
+- Ubuntu (22.04, 24.04)
 
 ### _**General Notes:**_
 
@@ -34,13 +34,6 @@ export PYTHON_VERSION=<python_version>  #Choose Python version from {3.9, 3.10, 
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/TensorflowTransform/1.16.0/patch"
 ```
 
-- Ubuntu 20.04
-
-  ```shell
-  sudo apt-get update
-  sudo apt-get install -y build-essential cargo curl git libopenblas-dev libgeos-dev
-  ```
-
 - Ubuntu 22.04
 
   ```shell
@@ -68,18 +61,6 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```
 
 ### 1.4. Build and Install Apache Arrow 10.0.1
-
-- Build CMake 3.21.2 (only on Ubuntu 20.04)
-
-  ```bash
-  cd $SOURCE_ROOT
-  wget https://github.com/Kitware/CMake/releases/download/v3.21.2/cmake-3.21.2.tar.gz
-  tar -xzf cmake-3.21.2.tar.gz
-  cd cmake-3.21.2
-  ./bootstrap --prefix=/usr
-  make
-  sudo make install
-  ```
 
 - Download source code
 
