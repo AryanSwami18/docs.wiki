@@ -8,8 +8,9 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 *	Ubuntu 24.10 has `1.27.5`
 
 
-_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 1.30.2 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.0.0 on Linux on IBM Z for following distributions:_
 *	Ubuntu (22.04, 24.04, 24.10)
+*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 
 _**General Notes:**_
 
@@ -31,17 +32,23 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget curl
   ```
 
+* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  ```
+  sudo yum install -y cmake gcc openssl-devel cyrus-sasl-devel make pkg-config tar wget curl
+  ```
+  
 ### 1.2. Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/1.30.2.tar.gz
-tar -xzf 1.30.2.tar.gz
-cd mongo-c-driver-1.30.2
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.0.0.tar.gz
+tar -xzf 2.0.0.tar.gz
+cd mongo-c-driver-2.0.0
 mkdir cmake-build
 cd cmake-build
-cmake -D ENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF -D BUILD_VERSION="1.30.2" ..
+cmake -D BUILD_VERSION="2.0.0" ..
 make
 sudo make install
+sudo ldconfig
 ```
 
 ## 2. Basic validation test
@@ -73,8 +80,8 @@ The output should be similar to:
   Create a file named `test.c` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them.
   If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
   ```
-#include <bson.h>
-#include <mongoc.h>
+#include <bson/bson.h>
+#include <mongoc/mongoc.h>
 #include <stdio.h>
 
 const char* server="localhost";
@@ -83,68 +90,68 @@ const char* collection_name="mongodb_c_driver";
 
 int main (int argc, char *argv[])
 {
-    mongoc_client_t *client;
-    mongoc_collection_t *collection;
-    mongoc_cursor_t *cursor;
-    bson_error_t error;
-    bson_oid_t oid;
-    bson_t *doc, query;
-    const bson_t *gotdoc;
-    char *str;
-    int i;
-    char istr[2], server_addr[50];
+  mongoc_client_t *client;
+  mongoc_collection_t *collection;
+  mongoc_cursor_t *cursor;
+  bson_error_t error;
+  bson_oid_t oid;
+  bson_t *doc, query;
+  const bson_t *gotdoc;
+  char *str;
+  int i;
+  char istr[2], server_addr[50];
 
-    sprintf(server_addr, "mongodb://%s:27017/", server);
+  sprintf(server_addr, "mongodb://%s:27017/", server);
 
-    mongoc_init ();
+  mongoc_init ();
 
-    client = mongoc_client_new (server_addr);
+  client = mongoc_client_new (server_addr);
 
-    collection = mongoc_client_get_collection (client, test_db, collection_name);
+  collection = mongoc_client_get_collection (client, test_db, collection_name);
 
-    if (!mongoc_collection_drop (collection, &error)) {
-        printf ("%s\n", error.message);
-    }
+  if (!mongoc_collection_drop (collection, &error)) {
+      printf ("%s\n", error.message);
+  }
 
-    doc = bson_new ();
-    BSON_APPEND_UTF8 (doc, "company", "IBM");
-    BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
-    BSON_APPEND_UTF8 (doc, "language", "C");
-    BSON_APPEND_UTF8 (doc, "version", "1.30.2");
+  doc = bson_new ();
+  BSON_APPEND_UTF8 (doc, "company", "IBM");
+  BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
+  BSON_APPEND_UTF8 (doc, "language", "C");
+  BSON_APPEND_UTF8 (doc, "version", "2.0.0");
 
-    if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
-        printf ("%s\n", error.message);
-    }
-    bson_destroy (doc);
+  if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
+      printf ("%s\n", error.message);
+  }
+  bson_destroy (doc);
 
-    for ( i = 0; i < 3; i++) {
-        doc = bson_new ();
-        sprintf (istr, "%d", i);
-        BSON_APPEND_UTF8 (doc, "line", istr);
+  for ( i = 0; i < 3; i++) {
+      doc = bson_new ();
+      sprintf (istr, "%d", i);
+      BSON_APPEND_UTF8 (doc, "line", istr);
 
-        if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
-            printf ("%s\n", error.message);
-        }
-        bson_destroy (doc);
-    }
+      if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
+          printf ("%s\n", error.message);
+      }
+      bson_destroy (doc);
+  }
 
-    bson_init (&query);
+  bson_init (&query);
 
-    cursor = mongoc_collection_find_with_opts (collection, &query, NULL, NULL);
+  cursor = mongoc_collection_find_with_opts (collection, &query, NULL, NULL);
 
-    while (mongoc_cursor_next (cursor, &gotdoc)) {
-            str = bson_as_json (gotdoc, NULL);
-        fprintf (stdout, "%s\n", str);
-        bson_free (str);
-    }
+  while (mongoc_cursor_next (cursor, &gotdoc)) {
+          str = bson_as_legacy_extended_json (gotdoc, NULL);
+      fprintf (stdout, "%s\n", str);
+      bson_free (str);
+  }
 
-    bson_destroy (&query);
+  bson_destroy (&query);
 
-    mongoc_cursor_destroy (cursor);
-    mongoc_collection_destroy (collection);
-    mongoc_client_destroy (client);
+  mongoc_cursor_destroy (cursor);
+  mongoc_collection_destroy (collection);
+  mongoc_client_destroy (client);
 
-    return 0;
+  return 0;
 }
   ```
 
@@ -152,15 +159,15 @@ int main (int argc, char *argv[])
 
   Compile and run the test program by:
   ```
-  export LD_LIBRARY_PATH=/usr/local/lib64
-  export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
-  gcc -o test test.c $(pkg-config --libs --cflags libmongoc-1.0)
+  export LD_LIBRARY_PATH=/usr/local/lib64                   # For RHEL
+  export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig         # For RHEL
+  gcc test.c -o test $(pkg-config --cflags --libs mongoc2)
   ./test
   ```
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "1.30.2" }
+{ "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.0.0" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "0" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "1" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "2" }
