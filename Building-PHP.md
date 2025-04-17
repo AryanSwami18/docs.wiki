@@ -4,16 +4,15 @@ Below versions of PHP are available in respective distributions at the time of c
 
 - RHEL (8.8, 8.10) have `7.2.24`
 - RHEL (9.2, 9.4, 9.5) have `8.0.30`
-- SLES 15 SP6 has `8.2.24`
-- Ubuntu 20.04 has `2:7.4+75`
+- SLES 15 SP6 has `8.2.28`
 - Ubuntu 22.04 has `2:8.1+92`
 - Ubuntu (24.04, 24.10) have `2:8.3+93`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.5 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 - SLES 15 SP6
-- Ubuntu (20.04, 22.04, 24.04, 24.10)
+- Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -27,7 +26,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.4/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.5/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -40,7 +39,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.4.4"
+PACKAGE_VERSION="8.4.5"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
@@ -73,30 +72,14 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 
   ```
 
-- Ubuntu (20.04, 22.04, 24.04, 24.10)
+- Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline8 libreadline-dev libzip-dev nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc-10 g++-10 git curl tar gcc make bzip2 wget
   ```
 
-### 2.2. Set up GCC 10
-
-- Build GCC 10.3.0 and update alternative for cc (Only on Ubuntu 20.04)
-
-  ```bash
-  ver=10.3.0
-  cd "$SOURCE_ROOT"
-  url=https://ftp.gnu.org/gnu/gcc/gcc-$ver/gcc-$ver.tar.gz
-  curl -sSL $url | tar xzf - || error "gcc $ver"
-  cd gcc-$ver
-  ./contrib/download_prerequisites
-  mkdir build-gcc; cd build-gcc
-  ../configure --enable-languages=c,c++ --disable-multilib
-  make -j$(nproc)
-  sudo make install
-  sudo update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 40
-  ```
+### 2.2. Set up GCC 
 
 - Set up Env variables for GCC (Only on RHEL 8.x)
   - RHEL 8.8:
@@ -235,9 +218,9 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.4.4 (cli) (built: Feb 21 2025 15:29:48) (NTS)
-Copyright (c) The PHP Group
-Zend Engine v4.4.4, Copyright (c) Zend Technologies
+ PHP 8.4.5 (cli) (built: Mar 24 2025 09:36:50) (NTS)
+ Copyright (c) The PHP Group
+ Zend Engine v4.4.5, Copyright (c) Zend Technologies
 ```
 
 ### References:
