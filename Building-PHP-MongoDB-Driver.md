@@ -6,7 +6,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu (24.04, 24.10) have `1.15.0`
 * RHEL (9.2, 9.4, 9.5) have `1.20.1`
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 1.21.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 2.0.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
@@ -57,10 +57,10 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 ### 1.3. Install MongoDB PHP driver
 
   ```bash
-  sudo pecl install mongodb-1.21.0
+  sudo pecl install mongodb-2.0.0
   ```
 
-  **Note:**
+  _**Notes:**_
   * You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error.
   * If you encounter this error: `Connection to 'pecl.php.net:443' failed: Unable to find the socket transport "ssl"`,
     please run this command prior to running pecl:
@@ -72,10 +72,10 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     please use this command to install MongoDB PHP driver:
     
     ```bash
-    wget --no-check-certificate https://pecl.php.net/get/mongodb-1.21.0.tgz
-    sudo pecl install --offline ./mongodb-1.21.0.tgz
+    wget --no-check-certificate https://pecl.php.net/get/mongodb-2.0.0.tgz
+    sudo pecl install --offline ./mongodb-2.0.0.tgz
     ```
-  * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.27.0) of the libraries, if they aren't present.
+  * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.30.3) of the libraries, if they aren't present.
 
 ### 1.4. Enable PHP extension
 
@@ -83,7 +83,7 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 echo -e "\n; MongoDB PHP driver\nextension=mongodb.so" | sudo tee -a `php --ini | grep "Loaded Configuration" | sed -e "s|.*:\s*||"`
 ```
 
-## Step 2: Testing (Optional)
+## 2. Testing (Optional)
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB PHP Driver is working as expected, and can connect and query a MongoDB server.
 Instructions to install and start MongoDB and MongoDB Shell (`mongosh`) can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
@@ -238,6 +238,6 @@ object(stdClass)#9 (1) {
 
 ## References:
 
-- MongoDB PHP Driver Overview - [https://docs.mongodb.com/ecosystem/drivers/php/](https://docs.mongodb.com/ecosystem/drivers/php)
-- MongoDB PHP Driver Documentation - [https://secure.php.net/manual/en/set.mongodb.php](https://secure.php.net/manual/en/set.mongodb.php)
-- MongoDB PHP Driver GitHub - [https://github.com/mongodb/mongo-php-driver](https://github.com/mongodb/mongo-php-driver)
+- [https://docs.mongodb.com/ecosystem/drivers/php/](https://docs.mongodb.com/ecosystem/drivers/php)
+- [https://secure.php.net/manual/en/set.mongodb.php](https://secure.php.net/manual/en/set.mongodb.php)
+- [https://github.com/mongodb/mongo-php-driver](https://github.com/mongodb/mongo-php-driver)
