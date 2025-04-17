@@ -3,17 +3,16 @@
 Below versions of Python are available in respective distributions at the time of creation of these build instructions:
 * RHEL (8.8, 8.10) have `3.12.8`
 * RHEL (9.2, 9.4) have `3.12.5`
-* RHEL 9.5 have `3.9.19`
+* RHEL 9.5 has `3.9.19`
 * SLES 15 SP6 has `3.12.9`
-* Ubuntu 20.04 has `3.9.5`
 * Ubuntu 22.04 has `3.10.6`
 * Ubuntu 24.04 has `3.12.3`
 * Ubuntu 24.10 has `3.12.7`
 
-The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.13.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.13.3 on Linux on IBM Z for following distributions:
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-* SLES (15 SP6)
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* SLES 15 SP6
+* Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,7 +28,7 @@ _**General Notes:**_
    Use the following commands to build Python using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Python3). Please make sure you have wget installed.
 
    ```shell
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.13.2/build_python3.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.13.3/build_python3.sh
 
    # Build Python
    bash build_python3.sh  [Provide -t option for executing build with tests] 
@@ -52,7 +51,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev patch
@@ -61,25 +60,25 @@ export SOURCE_ROOT=/<source_root>/
 ### 1.3. Download source code
 ```bash
 cd $SOURCE_ROOT
-wget https://www.python.org/ftp/python/3.13.2/Python-3.13.2.tgz
-tar -xzf Python-3.13.2.tgz
+wget https://www.python.org/ftp/python/3.13.3/Python-3.13.3.tgz
+tar -xzf Python-3.13.3.tgz
 ```
 
 ### 1.4. Configure the build
 Skipping the prefix will result in installing Python in default location `/usr/local`.
 ```bash
-cd $SOURCE_ROOT/Python-3.13.2
+cd $SOURCE_ROOT/Python-3.13.3
 ./configure --prefix=<build-location>
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.13.2
+cd $SOURCE_ROOT/Python-3.13.3
 ./configure --prefix=/usr/local
 ```
 
 ### 1.5. Build the source and install the binaries
 ```bash
-cd $SOURCE_ROOT/Python-3.13.2
+cd $SOURCE_ROOT/Python-3.13.3
 make
 sudo make install
 ```
@@ -90,12 +89,12 @@ python3 -V
 ```
 The output should be:
 ```bash
-Python 3.13.2
+Python 3.13.3
 ```
 ## 2. Testing (Optional)
 ### 2.1. Run the functional verification test suites
 ```bash
-cd $SOURCE_ROOT/Python-3.13.2
+cd $SOURCE_ROOT/Python-3.13.3
 ```
 Run the test suites
 ```bash
@@ -104,12 +103,12 @@ make test
 
 ### 2.2. Make verbose test suite
 ```bash
-cd $SOURCE_ROOT/Python-3.13.2
+cd $SOURCE_ROOT/Python-3.13.3
 make test TESTOPTS="-v test_<suite_name>"
 ```
 For instance,
 ```bash
-cd $SOURCE_ROOT/Python-3.13.2
+cd $SOURCE_ROOT/Python-3.13.3
 make test TESTOPTS="-v test_pty"
 ```
 
@@ -118,6 +117,6 @@ _**Note:** Following python test case has been observed to fail intermittently. 
 * `test_pty` 
 
 ## References:
-- [Release notes for Python 3.13.2](https://www.python.org/downloads/release/python-3132/)
+- [Release notes for Python 3.13.3](https://www.python.org/downloads/release/python-3133/)
 - https://github.com/python/cpython#testing
 - https://www.python.org
