@@ -1,9 +1,9 @@
 # Building Cruise Control
-The instructions provided below specify the steps to build [Cruise Control](https://github.com/linkedin/cruise-control) 2.5.141 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Cruise Control](https://github.com/linkedin/cruise-control) 2.5.142 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-* SLES (15 SP6)
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* SLES 15 SP6
+* Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -20,7 +20,7 @@ If you want to build Cruise Control using manual steps, go to STEP 2.
 Use the following commands to build Cruise Control using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CruiseControl). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CruiseControl/2.5.141/build_cruise_control.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CruiseControl/2.5.142/build_cruise_control.sh
 
 # Build Cruise Control
 bash build_cruise_control.sh [Provide -j (Temurin11|Semeru11|OpenJDK11) option for building with specific java, Provide -t option for executing build with tests ]
@@ -44,12 +44,12 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y --allowerasing wget tar git curl gzip procps-ng
   ```
 
-* SLES (15 SP6)
+* SLES 15 SP6
   ```shell
   sudo zypper install -y wget tar git-core curl gzip gawk
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
   ```shell
   sudo apt-get update
   sudo apt-get install -y wget tar git curl gzip
@@ -70,11 +70,11 @@ _**Note:**_ _If you are building Apache Kafka from source, it is recommended to 
     ```bash
     sudo yum install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * SLES (15 SP5, 15 SP6)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -90,7 +90,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 #### 5. Download and build Cruise Control
 ```bash
 cd $SOURCE_ROOT
-git clone -b 2.5.141 https://github.com/linkedin/cruise-control.git
+git clone -b 2.5.142 https://github.com/linkedin/cruise-control.git
 cd cruise-control
 ./gradlew jar
 ```
@@ -112,7 +112,7 @@ _**Notes:**_
 
 #### 7. Verification
 
-Follow official quickstart guide given [here](https://github.com/linkedin/cruise-control/tree/2.5.141#quick-start) to verify the installation. The Cruise Control server requires connection to one or more Apache Kafka servers, Apache Kafka can be downloaded from [here](https://kafka.apache.org/downloads)
+Follow official quickstart guide given [here](https://github.com/linkedin/cruise-control/tree/2.5.142#quick-start) to verify the installation. The Cruise Control server requires connection to one or more Apache Kafka servers, Apache Kafka can be downloaded from [here](https://kafka.apache.org/downloads)
 
 _**Notes:**_
 * _The default capacity configuration file (`config/capacityJBOD.json`) assumes that at least two Kafka brokers should be present, so you might need to modify the Kafka server configuration accordingly. Please check the [wiki page](https://github.com/linkedin/cruise-control/wiki/Configurations) for more configuration options._
