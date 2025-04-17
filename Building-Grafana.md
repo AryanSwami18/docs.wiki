@@ -4,9 +4,9 @@ Below versions of Grafana are available in respective distributions at the time 
 
 * RHEL (8.8, 8.10) have `9.2.10`
 * RHEL (9.2, 9.4, 9.5) have `10.2.6`
-* SLES 15 SP6 have `10.5.18`
+* SLES 15 SP6 have `10.4.15`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 11.5.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 11.6.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.5.2/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.6.0/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y python3-setuptools     # Only for Ubuntu 24.04 and Ubuntu 24.10
   ```
 
-* Install Go v1.24.1
+* Install Go v1.23.7
 
   Instructions for installing Go can be found [here](https://go.dev/dl/)
 
@@ -81,7 +81,7 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   export GOPATH=$HOME/go
   cd $SOURCE_ROOT
-  git clone --depth=1 --single-branch -b v11.5.2 https://github.com/grafana/grafana.git
+  git clone --depth=1 --single-branch -b v11.6.0 https://github.com/grafana/grafana.git
   cd grafana
   ```
 
@@ -97,7 +97,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  export PACKAGE_VERSION="11.5.2"
+  export PACKAGE_VERSION="11.6.0"
   wget https://dl.grafana.com/oss/release/grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
   mkdir grafana-dist
   tar -x -C grafana-dist --strip-components=1 -f grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
@@ -140,7 +140,7 @@ _**Note:**_
 * Run frontend tests
 
   ```bash
-  export NODE_JS_VERSION="20.15.1"
+  export NODE_JS_VERSION="22.11.0"
   cd "$SOURCE_ROOT"
   wget https://nodejs.org/dist/v${NODE_JS_VERSION}/node-v${NODE_JS_VERSION}-linux-s390x.tar.xz
   chmod ugo+r node-v${NODE_JS_VERSION}-linux-s390x.tar.xz
@@ -149,7 +149,7 @@ _**Note:**_
 
   sudo chmod ugo+w -R /usr/local/node-v${NODE_JS_VERSION}-linux-s390x/
   npm install -g yarn
-  yarn set version 4.4.0
+  yarn set version 4.6.0
   yarn --version
 
   cd "$SOURCE_ROOT"/grafana
@@ -170,7 +170,6 @@ _**Note:**_
   ```
 
 * Some test cases may fail intermittently. They will pass on rerun
-* Testcase `DashboardDatasourceBehaviour` fails on both intel and s390x.
 
 ## References:
 
