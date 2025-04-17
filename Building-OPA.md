@@ -1,10 +1,10 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.2.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.3.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -32,7 +32,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.2.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.3.0/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -45,7 +45,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.2.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.3.0/patch"
 ```
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
@@ -61,7 +61,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo zypper install -y gcc git make python3 python3-pip tar wget awk hostname
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -110,7 +110,7 @@ docker build -t golangci/golangci-lint:v1.64.5 -f ../build/buildx.Dockerfile .
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone --depth 1 -b v1.2.0 https://github.com/open-policy-agent/opa.git
+git clone --depth 1 -b v1.3.0 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.diff | git apply -
 make build
@@ -125,7 +125,7 @@ git config --global https.postBuffer 1048576000
 ### 5.2. Build OPA Docker image
 ```bash
 cd $SOURCE_ROOT/opa
-make image-s390x  # For RHEL (8.x, 9.2, 9.4), SLES 15 SP6 and Ubuntu (20.04, 22.04)
+make image-s390x  # For RHEL (8.x, 9.2, 9.4), SLES 15 SP6 and Ubuntu 22.04
 make image-s390x-static   # For RHEL 9.5 and Ubuntu (24.04, 24.10) due to glibc dependency
 ```
 
@@ -164,7 +164,6 @@ cd $SOURCE_ROOT/opa
 ```
 
 Please refer to [Running OPA](https://www.openpolicyagent.org/docs/latest/#running-opa) for more information
-
 
 ## Reference:
 
