@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build [Apache CloudStack](https://cloudstack.apache.org/) version 4.19.1.1 on Linux on IBM Z for the following distributions:
 - RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 - SLES 15 SP6
-- Ubuntu (20.04, 22.04, 24.04, 24.10)
+- Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -67,7 +67,7 @@ sudo apt-get install -y python3-pip |& tee -a "$LOG_FILE"
 ```
 
 #### 2.3. Install Nodejs
-- RHEL , Ubuntu (20.04, 22.04)
+- RHEL , Ubuntu 22.04
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash
 
@@ -246,7 +246,7 @@ replace_line_in_file() {
     ```
     # Ubuntu-24.04, 24.10
     nvm exec 10 sudo -E dpkg-buildpackage -d
-    # Ubuntu 20.04, 22.04
+    # Ubuntu 22.04
     nvm exec 12 sudo -E dpkg-buildpackage -d
 
     cd $SOURCE_ROOT
