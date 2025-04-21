@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build [Apache Cassandra](ht
 
 - RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 - SLES 15 SP6
-- Ubuntu (20.04, 22.04, 24.04, 24.10)
+- Ubuntu (22.04, 24.04, 24.10)
 
 The binary for Apache Cassandra version 4.1.8 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
@@ -52,7 +52,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```shell
   sudo zypper install -y gzip curl git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python3-devel maven
   ```
-- Ubuntu (20.04, 22.04)
+- Ubuntu 22.04
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
   ```
