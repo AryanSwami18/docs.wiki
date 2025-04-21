@@ -7,7 +7,7 @@ Below versions of netty-tcnative are available in respective distributions at th
 The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.70 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-*    Ubuntu (20.04, 22.04, 24.04, 24.10)
+*    Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget golang curl libstdc++-static.s390x xz-devel gzip libcryptui-devel python3-devel patch
     ```
     
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget curl libtool-bin xz-utils gzip python3
@@ -74,7 +74,7 @@ sudo ldconfig /usr/local/lib64
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
 
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
@@ -85,7 +85,7 @@ sudo ldconfig /usr/local/lib64
     sudo yum install -y java-11-openjdk-devel
     ```
     
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -95,7 +95,7 @@ sudo ldconfig /usr/local/lib64
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel.s390x
     ``` 
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-8-jre openjdk-8-jdk
 
