@@ -4,7 +4,7 @@ The instructions specify the steps to build [Prow](https://github.com/kubernetes
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -58,7 +58,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo zypper install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf gawk rsync
   ```
 
-* Ubuntu (20.04, 22.04)
+* Ubuntu 22.04
   ```bash
   sudo apt-get update
   sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.8-dev gcc g++ python3-distutils libtool libtool-bin autoconf
