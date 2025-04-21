@@ -27,7 +27,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
