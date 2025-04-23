@@ -1,7 +1,6 @@
 # Building Graphite Carbon
 
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
-*	Ubuntu 20.04 has `1.1.4-2`
 *	Ubuntu (22.04, 24.04) have `1.1.7-1`
 *	Ubuntu 24.10 has `1.1.10-1`
 
@@ -9,7 +8,7 @@ The instructions provided below specify the steps to build and install [Carbon](
 
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *    SLES 15 SP6
-*    Ubuntu (20.04, 22.04, 24.04)
+*    Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 
@@ -36,7 +35,7 @@ _**General Notes:**_
      sudo ln -s /usr/bin/python3.11 /usr/bin/python
      ```
 
-*    Ubuntu (20.04, 22.04)
+*    Ubuntu 22.04
 
      ```
      sudo apt-get update
@@ -66,7 +65,7 @@ _**General Notes:**_
 ### 3. Install Carbon
 
 ```
-# For All Distros except RHEL 8.x
+# For Ubuntu and SLES Distros
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
 sudo pip3 install --upgrade pip   
 sudo pip3 install -U setuptools
@@ -83,6 +82,15 @@ sudo python3.9 -m pip install wheel
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.10
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.10
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.10
+
+# For RHEL 9.x
+export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
+sudo pip3 install --upgrade pip   
+sudo pip3 install -U setuptools
+sudo pip3 install wheel setuptools-scm tomli importlib-metadata pluggy hatchling twisted sqlparse 
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.10
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.10
+sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.10
 ```
 
 _**Note:**_  
