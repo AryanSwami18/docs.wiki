@@ -4,14 +4,13 @@ Below versions of Scala are available in respective distributions at the time of
 
 *   RHEL (8.8, 8.10) have `2.10.6`
 *   SLES 15 SP6 has `2.10.7`
-*   Ubuntu 20.04 has `2.11.12-4`
 *   Ubuntu (22.04, 24.04, 24.10) have `2.11.12-5`
 
 The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.5 on Linux on IBM Z Systems for following distributions:
 
 *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *   SLES 15 SP6
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_ 	
 
@@ -33,7 +32,7 @@ export SOURCE_ROOT=/<source_root>/
     
         sudo zypper install -y wget tar gzip curl gawk gcc make
 	
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
     
         sudo apt-get update
         sudo apt-get install -y tar wget curl gzip gcc make
@@ -58,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-8-jdk
     ```
@@ -72,7 +71,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -86,7 +85,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```    
@@ -100,7 +99,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```    
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```    
