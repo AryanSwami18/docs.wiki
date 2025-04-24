@@ -1,17 +1,28 @@
 # Building Minio
 
-The instructions provided below specify the steps to build [Minio](https://min.io/) version RELEASE.2024-12-18T13-15-44Z and Minio-Client (mc) version RELEASE.2024-11-21T17-21-54Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Minio](https://min.io/) version RELEASE.2025-04-08T15-41-24Z and Minio-Client (mc) version RELEASE.2025-04-08T15-39-49Z on Linux on IBM Z for the following distributions:
 
 *	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *	SLES 15 SP6
-*	Ubuntu (20.04, 22.04, 24.04, 24.10)
-
+*	Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-## 1. Install dependencies
+## 1. Build using script
+
+If you want to build Minio using manual steps, go to STEP 2.
+
+Use the following commands to build Minio using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/minio/2025-04-08T15-41-24Z/build_minio.sh). Please make sure you have `wget` installed.
+
+```bash
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/minio/2025-04-08T15-41-24Z/build_minio.sh
+# Build Minio
+bash build_minio.sh  [Provide -t option for executing build with tests]
+```
+
+## 2. Install dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
@@ -19,13 +30,12 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 ```bash
    sudo yum install -y git make wget tar gcc curl which diffutils jq
-```
-        
+```   
 * SLES 15 SP6
 ```bash
    sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
 ```
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 ```bash
    sudo apt-get update
    sudo apt-get install -y git make wget tar gcc curl jq
@@ -46,75 +56,72 @@ export SOURCE_ROOT=/<source_root>/
    export PATH=$PATH:$GOPATH/bin
 ```
 
+## 3. Download, build and configure Minio
 
-## 2. Download, build and configure Minio
-
-
-### 2.1. Download Minio code
+### 3.1. Download Minio code
    ```bash
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
       git clone -b RELEASE.2024-12-18T13-15-44Z https://github.com/minio/minio.git
-      cd minio/
    ```
-### 2.2. Build and Install Minio
+### 3.2. Build and Install Minio
    ```bash
       cd $GOPATH/src/github.com/minio/minio
       make
       make install
    ```   
-### 2.3. Run tests (Optional)
+### 3.3. Run tests (Optional)
    ```bash
       cd $GOPATH/src/github.com/minio/minio
       make test
    ```   
 
-_Note: Test case failure having `panic: test timed out after 10m0s` error, passes on rerun with increased timeout as below:._
+_**Notes:**_
 
+* _Test case failure having `panic: test timed out after 10m0s` error, passes on rerun with increased timeout as below:_
    ```bash
-      sed -i 's:go test -v:go test -timeout 15m -v:g' Makefile
+      sed -i 's:go test -v:go test -timeout 20m -v:g' Makefile
    ```   
+* _`TestIAMInternalIDPConcurrencyServerSuite` test case may fail. It passes on a rerun._
 
- 
-### 2.4. Start Minio Server  
-
+### 3.4. Start Minio Server  
    ```bash
       minio server $SOURCE_ROOT/data
    ```
 
-### 2.5. Access Minio on browser
+### 3.5. Access Minio on browser
 
 * Open ```http://<ip_address>:9000``` in your browser to access Web UI.  
 
+## 4. Download, build and configure Minio-Client (mc)
 
-## 3. Download, build and configure Minio-Client (mc)
-
-### 3.1. Download mc code
-
+### 4.1. Download mc code
    ```bash
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
       git clone -b RELEASE.2024-11-21T17-21-54Z https://github.com/minio/mc.git
-      cd mc/
    ```
 
-### 3.2. Build and Install mc
-
+### 4.2. Build and Install mc
    ```bash
       cd $GOPATH/src/github.com/minio/mc
       make
       make install
    ```   
 
-### 3.3. Run tests (Optional)
-
+### 4.3. Run tests (Optional)
    ```bash
+      # Start MinIO server in the background and store the PID
+      minio server data/ > minio.log 2>&1 &
+      MINIO_PID=$!
+      # Execute tests
       cd $GOPATH/src/github.com/minio/mc
       make test
+      # Kill the PID running the MinIO server after test execution
+      kill "$MINIO_PID"
    ```   
 
-### 3.4. Verification  
-
+### 4.4. Verification  
    ```bash
       cd $GOPATH/src/github.com/minio/mc
       ADM=minioadmin
