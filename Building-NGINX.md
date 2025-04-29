@@ -5,16 +5,16 @@ Below versions of NGINX are available in respective distributions at the time of
 *    RHEL (8.8, 8.10) have `1.14.1`
 *    RHEL (9.2, 9.4, 9.5) have `1.20.1`
 *    SLES 15 SP6 has `1.21.5`
-*    Ubuntu (20.04, 22.04) have `1.18.0`
+*    Ubuntu 22.04 have `1.18.0`
 *    Ubuntu 24.04 has `1.24.0`
 *    Ubuntu 24.10 has `1.26.0`
 
 
-The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.26.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.28.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -30,7 +30,7 @@ The instructions provided below specify the steps to build [NGINX](http://nginx.
    Use the following commands to build nginx using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.26.3/build_nginx.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.28.0/build_nginx.sh
 
    # Build nginx
    bash build_nginx.sh  
@@ -54,19 +54,19 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y pcre-devel curl wget tar xz gcc make zlib-devel diffutils gzip
   ```
 	
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
   ```source-shell
   sudo apt-get update
   sudo apt-get install -y curl wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
   ```
 
-### 1.3. Download and unpack the NGINX 1.26.3 source package
+### 1.3. Download and unpack the NGINX 1.28.0 source package
 
 ```source-shell
 cd $SOURCE_ROOT
-wget http://nginx.org/download/nginx-1.26.3.tar.gz
-tar xvf nginx-1.26.3.tar.gz
-cd nginx-1.26.3
+wget http://nginx.org/download/nginx-1.28.0.tar.gz
+tar xvf nginx-1.28.0.tar.gz
+cd nginx-1.28.0
 ```
 
 ### 1.4. Build and Install NGINX
@@ -182,12 +182,6 @@ Navigate a web browser to the address of the server running NGINX. The browser s
   sudo zypper install -y libedit-devel gd-devel libGeoIP-devel pcre2-devel libopenssl-devel libxml2-devel libxslt-devel ffmpeg perl-Cache-Memcached perl-CryptX perl-GD perl-IO-Socket-SSL perl-Test-Harness perl-Protocol-WebSocket perl-HTTP-Request-AsCGI perl-FCGI uwsgi uwsgi-python3
   ```
 
-* Ubuntu 20.04
-  ```source-shell
-  sudo apt-get update
-  sudo apt-get install -y libedit-dev libgd-dev libgeoip-dev libpcre2-dev libperl-dev libssl-dev libxml2-dev libxslt1-dev zlib1g-dev ffmpeg libcache-memcached-perl libcryptx-perl libgd-perl libio-socket-ssl-perl libtest-harness-perl libprotocol-websocket-perl libhttp-request-ascgi-perl uwsgi uwsgi-plugin-python3
-  ```
-
 * Ubuntu (22.04, 24.04, 24.10)
   ```source-shell
   sudo apt-get update
@@ -199,7 +193,7 @@ Navigate a web browser to the address of the server running NGINX. The browser s
 cd $SOURCE_ROOT
 git clone https://github.com/nginx/nginx-tests.git
 cd nginx-tests
-TEST_NGINX_BINARY=$SOURCE_ROOT/nginx-1.26.3/objs/nginx prove .
+TEST_NGINX_BINARY=$SOURCE_ROOT/nginx-1.28.0/objs/nginx prove .
 ```
 
 All tests should pass.
