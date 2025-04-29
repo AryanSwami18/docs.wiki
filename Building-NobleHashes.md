@@ -1,10 +1,10 @@
 # Building noble-hashes
 
-The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 1.7.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 1.8.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 
@@ -31,7 +31,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y nodejs20 npm20 tar xz wget curl git
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -51,7 +51,7 @@ npm show @noble/hashes version
 ```
 The output should be similar to:
 ```bash
-1.7.1
+1.8.0
 ```
 
 ## References
