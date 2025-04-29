@@ -8,7 +8,7 @@ Below versions of SaltStack(Salt) are available in respective distributions at t
 The instructions provided below specify the steps to build [SaltStack(Salt)](https://docs.saltproject.io/en/latest/contents.html) v3007.1 on Linux on IBM Z for the following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *   SLES 15 SP6
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
            
 _**General notes:**_ 
 
@@ -51,12 +51,6 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git python3-devel python3-pip libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip bzip2
     ```
 
-*   Ubuntu 20.04
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y wget g++ gcc git libffi-dev libsasl2-dev libssl-dev libxml2-dev libxslt1-dev libzmq3-dev make man python3-dev python3-pip tar libz-dev pkg-config apt-utils curl cmake libbz2-dev libsqlite3-dev
-    ```
-    
 *   Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get update
