@@ -65,11 +65,12 @@ _**General Notes:**_
 ### 3. Install Carbon
 
 ```
-# For Ubuntu and SLES Distros
+# For All Distros except RHEL 8.x
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
 sudo pip3 install --upgrade pip   
 sudo pip3 install -U setuptools
-sudo pip3 install wheel  # Only for RHEL and SLES 
+sudo pip3 install wheel  # Only for RHEL and SLES
+sudo pip3 install setuptools-scm tomli importlib-metadata pluggy hatchling twisted sqlparse urllib3
 sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.10
 sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.10
 sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.10
@@ -78,19 +79,10 @@ sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
 sudo python3.9 -m pip install --upgrade pip   
 sudo python3.9 -m pip install -U setuptools
-sudo python3.9 -m pip install wheel
+sudo python3.9 -m pip install wheel setuptools-scm tomli importlib-metadata pluggy hatchling twisted sqlparse urllib3
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.10
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.10
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.10
-
-# For RHEL 9.x
-export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
-sudo pip3 install --upgrade pip   
-sudo pip3 install -U setuptools
-sudo pip3 install wheel setuptools-scm tomli importlib-metadata pluggy hatchling twisted sqlparse 
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.10
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.10
-sudo pip3 install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.10
 ```
 
 _**Note:**_  
