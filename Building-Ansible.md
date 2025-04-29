@@ -8,7 +8,7 @@ Below versions of Ansible are available in respective distributions at the time 
 *  Ubuntu 22.04 has `2.10.8`
 *  Ubuntu (24.04, 24.10) have `9.2.0`
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 11.4.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 11.5.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 * SLES 15 SP6
@@ -19,7 +19,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v11.4.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v11.5.0) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -60,9 +60,9 @@ _**Note:** Ansible(v11.4.0) was verified at the time of creation of these instru
 pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and Ubuntu 24.x
 python3.12 -m pip install cryptography==3.3.2 			# For RHEL distros
 
-pip3 install ansible==11.4.0 					# For all distros except RHEL distros and Ubuntu 24.x
-python3.12 -m pip install ansible==11.4.0 --use-pep517 		# For RHEL distros
-pipx install --include-deps ansible==11.4.0			# For Ubuntu 24.x
+pip3 install ansible==11.5.0 					# For all distros except RHEL distros and Ubuntu 24.x
+python3.12 -m pip install ansible==11.5.0 --use-pep517 		# For RHEL distros
+pipx install --include-deps ansible==11.5.0			# For Ubuntu 24.x
 pipx ensurepath							# For Ubuntu 24.x
 source ~/.bashrc 						# For Ubuntu 24.x
 ```
