@@ -9,7 +9,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   Ubuntu 24.04 has `2.8.5`
 *   Ubuntu 24.10 has `2.9.10`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.1.6 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.1.7 on Linux on IBM Z for following distributions:
 *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *   SLES 15 SP6
 *   Ubuntu (22.04, 24.04, 24.10)
@@ -27,7 +27,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.1.6/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.1.7/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -97,9 +97,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.1/src/haproxy-3.1.6.tar.gz
-tar xzvf haproxy-3.1.6.tar.gz
-cd haproxy-3.1.6
+wget https://www.haproxy.org/download/3.1/src/haproxy-3.1.7.tar.gz
+tar xzvf haproxy-3.1.7.tar.gz
+cd haproxy-3.1.7
 ```
 
 ### 1.5. Build and Install HAProxy
@@ -117,8 +117,8 @@ haproxy -v
 
 You will get output similar to this:
 ```
-HAProxy version 3.1.6-d929ca2 2025/03/20 - https://haproxy.org/
-Known bugs: http://www.haproxy.org/bugs/bugs-3.1.6.html
+HAProxy version 3.1.7-d929ca2 2025/03/20 - https://haproxy.org/
+Known bugs: http://www.haproxy.org/bugs/bugs-3.1.7.html
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
@@ -157,7 +157,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 ### 2.2. Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-3.1.6
+cd haproxy-3.1.7
 
 scripts/build-vtest.sh
 
