@@ -23,7 +23,7 @@ export SOURCE_ROOT=/<source_root>/
 	sudo zypper install -y git tar wget gzip gawk lsof
     ```
 
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
     ```shell
 	sudo apt-get update
 	sudo apt-get install -y git tar wget lsof
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-11-openjdk
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -60,7 +60,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
@@ -74,7 +74,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
