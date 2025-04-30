@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.2.0 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.2.1 on Linux on IBM Z:
 
 * Ubuntu (22.04, 24.04, 24.10)
 
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.2.0/build_bazel.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.2.1/build_bazel.sh
 
 # Build Bazel
 bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -29,7 +29,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Set environment variable `SOURCE_ROOT`:
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.2.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.2.1/patch"
 sudo apt-get update
 source "/etc/os-release"
 DISTRO="$ID-$VERSION_ID"
@@ -75,12 +75,12 @@ cd netty
 mvn clean install -DskipTests
 ```
 
-* Download Bazel 8.2.0 distribution archive:
+* Download Bazel 8.2.1 distribution archive:
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/bazelbuild/bazel/releases/download/8.2.0/bazel-8.2.0-dist.zip
+wget https://github.com/bazelbuild/bazel/releases/download/8.2.1/bazel-8.2.1-dist.zip
 mkdir -p dist/bazel && cd dist/bazel
-unzip -q ../../bazel-8.2.0-dist.zip
+unzip -q ../../bazel-8.2.1-dist.zip
 chmod -R +w .
 ```
 
@@ -94,10 +94,10 @@ env EXTRA_BAZEL_ARGS="--java_runtime_version=21 \
     bash ./compile.sh
 ```
 
-* Checkout the Bazel 8.2.0 source code and apply the patch:
+* Checkout the Bazel 8.2.1 source code and apply the patch:
 ```shell
 cd $SOURCE_ROOT
-git clone --depth 1 -b 8.2.0 https://github.com/bazelbuild/bazel.git
+git clone --depth 1 -b 8.2.1 https://github.com/bazelbuild/bazel.git
 cd bazel
 curl -sSLO $PATCH_URL/bazel.patch
 patch -p1 < bazel.patch
@@ -129,7 +129,7 @@ cp $SOURCE_ROOT/netty-tcnative/openssl-classes/target/netty-tcnative-classes-2.0
 * Build Bazel:
 ```shell
 cd $SOURCE_ROOT/bazel
-${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.2.0" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.2.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
 mkdir output
 cp bazel-bin/src/bazel output/bazel
 ```
@@ -138,7 +138,7 @@ cp bazel-bin/src/bazel output/bazel
 ```shell
 cd $SOURCE_ROOT/bazel
 ./output/bazel --version
-bazel 8.2.0
+bazel 8.2.1
 ```
 
 ## 2. Execute Test Suite (Optional)
