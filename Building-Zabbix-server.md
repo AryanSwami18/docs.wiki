@@ -3,15 +3,14 @@
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `6.0.36`
-*   SLES 15 SP6 has `6.0.28`
-*   Ubuntu 20.04 has `4.0.17`
+*   SLES 15 SP6 has `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 24.10 has `7.0.2`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.10 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 7.0.12 on Linux on IBM Z for following distributions:
 *    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *    SLES (15 SP5, 15 SP6)
-*    Ubuntu (20.04, 22.04, 24.04, 24.10)
+*    Ubuntu (22.04, 24.04, 24.10)
 
 ### **_General Notes:_**
 
@@ -26,7 +25,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.10/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.12/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -95,26 +94,6 @@ sudo yum groupinstall -y 'Development Tools'
     export LC_CTYPE="en_US.UTF-8"
     ```
 
-* Ubuntu 20.04
-
-    ```bash
-    sudo apt-get update
-    sudo apt-get -y install wget curl perl vim make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev \
-        libsnmp-dev libcurl4 libcurl4-openssl-dev git apache2 apache2-dev mysql-server libevent-dev libpcre3-dev \ 
-        libpcre2-dev automake pkg-config libcmocka-dev libyaml-dev libyaml-libyaml-perl libpng-dev libpath-tiny-perl \ 
-        libipc-run3-perl build-essential locales language-pack-de autoconf libtool libssl-dev libjpeg-dev libxpm-dev \
-        libreadline8 libreadline-dev libzip-dev libxslt1-dev nginx openssl zlib1g-dev libfreetype6-dev \
-        libsqlite3-dev libonig-dev libpq-dev unixodbc-dev gcc-10 g++-10 tar bzip2
-        
-    #switch to GCC 10
-    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-10 40
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 40
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 40
-    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-10 40
-        
-    export PATH=${PREFIX}/bin${PATH:+:${PATH}}
-    ```
-
 * Ubuntu 22.04
 
     ```bash
@@ -148,7 +127,7 @@ export LANGUAGE='en_US.UTF-8'
 
 ```bash
 cd "$SOURCE_ROOT"
-git clone -b cmocka-1.1.5 https://gitlab.com/cmocka/cmocka.git
+git clone -b cmocka-1.1.7 https://gitlab.com/cmocka/cmocka.git
 cd cmocka
 mkdir -p build
 cd build
@@ -156,11 +135,11 @@ cmake -DCMAKE_INSTALL_PREFIX=/usr ..
 sudo make install
 ``` 
 
-### 2.4.  Build PHP-8.x (RHEL 8.x, Ubuntu-20.04)
+### 2.4.  Build PHP-8.x (RHEL 8.x)
 
 ```bash
 cd "$SOURCE_ROOT"
-PHP_VERSION="8.4.4"
+PHP_VERSION="8.4.6"
 PHP_URL="https://www.php.net/distributions/php-${PHP_VERSION}.tar.gz"
 wget -qO- $PHP_URL | tar xzf -
 cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
@@ -276,7 +255,7 @@ sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b 7.0.10 --depth 1 https://github.com/zabbix/zabbix.git
+    git clone -b 7.0.12 --depth 1 https://github.com/zabbix/zabbix.git
     cd zabbix
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
@@ -357,19 +336,11 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
 * Create database and grant privileges to `zabbix` user
 
-    * RHEL (8.x, 9.x), SLES, Ubuntu (22.04, 24.04, 24.10)
-       ```bash
-        sudo mysql -e "create user 'zabbix'@'localhost'"
-        sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
-        sudo mysql -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
-       ```
-
-    * Ubuntu 20.04
-        ```bash
-        sudo mysql -e "create user 'zabbix'@'localhost' identified with mysql_native_password"
-        sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
-        sudo mysql -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
-        ```
+    ```bash
+    sudo mysql -e "create user 'zabbix'@'localhost'"
+    sudo mysql -e "create database zabbix character set utf8 collate utf8_bin"
+    sudo mysql -e "grant all privileges on zabbix.* to 'zabbix'@'localhost'"
+    ```
 
  * Populate database with initial load
 
@@ -516,4 +487,3 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
 ## References:
 - https://www.zabbix.com/documentation/7.0/manual/installation
-- https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/
