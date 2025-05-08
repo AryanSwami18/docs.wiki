@@ -6,7 +6,7 @@ The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.co
 *	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
 *	SLES 15 SP6
 
-_**Note**: For Ubuntu (20.04, 22.04), please refer to this [link](https://rethinkdb.com/docs/install/ubuntu/) to install RethinkDB from the community RethinkDB repository._
+_**Note**: For Ubuntu 22.04, please refer to this [link](https://rethinkdb.com/docs/install/ubuntu/) to install RethinkDB from the community RethinkDB repository._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
