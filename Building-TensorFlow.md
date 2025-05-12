@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [TensorFlow](https://www.tensorflow.org/) version 2.18.0 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (22.04, 24.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -53,18 +53,7 @@ export SETUPTOOLS_USE_DISTUTILS=stdlib
   ```
 ### 2.1.  Install Basic Dependencies
 
-* Ubuntu 20.04
-  ```shell
-  sudo apt-get update
-  sudo apt-get install -y wget git unzip zip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran curl patchelf gcc-10 g++-10 libopenblas-dev libatlas-base-dev libapr1-dev
-
-  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 60
-  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 60
-  sudo ldconfig
-  ```
-
-* Ubuntu (22.04, 24.04)
-  ```shell
+ ```shell
   sudo apt-get update
   sudo apt-get install -y wget git unzip zip openjdk-11-jdk pkg-config libhdf5-dev libssl-dev libblas-dev liblapack-dev gfortran curl patchelf gcc g++ libopenblas-dev libatlas-base-dev libapr1-dev
   sudo ldconfig
