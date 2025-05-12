@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
 * SLES (15 SP6)
 
   ```bash
-  sudo zypper install -y openssl-devel git curl tar wget make gcc dos2unix perl patch pcre-devel gzip zlib-devel perl-App-cpanminus
+  sudo zypper install -y openssl-devel git curl tar wget make gcc dos2unix perl patch pcre-devel gzip zlib-devel perl-App-cpanminus gawk
   ```
   
 * Ubuntu (22.04, 24.04, 24.10)
