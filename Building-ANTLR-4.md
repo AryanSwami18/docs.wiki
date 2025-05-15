@@ -2,21 +2,20 @@
 
 Below are the versions of [ANTLR (ANother Tool for Language Recognition)](https://www.antlr.org) that are available in their respective distributions at the time of creation of these build instructions:
 
-* Ubuntu 20.04 has `4.7.2-2`
 * Ubuntu 22.04 has `4.7.2-5`
 * Ubuntu 24.04 has `4.9.2-2`
 * Ubuntu 24.10 has `4.9.2-2`
 
 The instructions provided below specify the steps to build ANTLR v4.13.2 on Linux on IBM Z for the following distributions:
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
 If only the Java runtime is required, then the pre-built jars for ANTLR v4.13.2 can be downloaded from [here](https://www.antlr.org/download.html).
 
 If you want to build AntLR4 using manual steps, go to STEP 1
 
-Use the following commands to build AntLR4 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/AntLR). Please make sure you have wget installed.
+Use the following commands to build AntLR4 using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/AntLR4). Please make sure you have wget installed.
 ```bash
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/AntLR/4.13.2/build_antlr4.sh
 
@@ -38,7 +37,7 @@ _**General Notes:**_
 
 ## 1: Install dependencies.
 
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   RHEL (8.10, 9.4, 9.5)
     ```bash
     sudo yum install -y wget tar which curl diffutils --allowerasing
     ```
@@ -48,7 +47,7 @@ _**General Notes:**_
     sudo zypper install -y wget gzip tar curl xz diffutils
     ```
 
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y wget tar curl diffutils
@@ -70,7 +69,7 @@ _**General Notes:**_
 
 *  With OpenJDK 11:
 
-    *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+    *   RHEL (8.10, 9.4, 9.5)
         ```bash
         sudo yum install -y java-11-openjdk-devel
         ```
@@ -80,14 +79,14 @@ _**General Notes:**_
         sudo zypper install -y java-11-openjdk java-11-openjdk-devel
         ```
         
-    *   Ubuntu (20.04, 22.04, 24.04, 24.10)
+    *   Ubuntu (22.04, 24.04, 24.10)
         ```bash
         sudo apt-get update
         sudo apt-get install -y openjdk-11-jre openjdk-11-jdk
         ```
 *  With OpenJDK 17:
 
-    *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+    *   RHEL (8.10, 9.4, 9.5)
         ```bash
         sudo yum install -y java-17-openjdk-devel 
         ```
@@ -97,14 +96,14 @@ _**General Notes:**_
         sudo zypper install -y java-17-openjdk java-17-openjdk-devel
         ```
         
-    *   Ubuntu (20.04, 22.04, 24.04, 24.10)
+    *   Ubuntu (22.04, 24.04, 24.10)
         ```bash
         sudo apt-get update
         sudo apt-get install -y openjdk-17-jre openjdk-17-jdk
         ```
 *  With OpenJDK 21:
 
-    *   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+    *   RHEL (8.10, 9.4, 9.5)
         ```bash
         sudo yum install -y java-21-openjdk-devel
         ```
@@ -114,7 +113,7 @@ _**General Notes:**_
         sudo zypper install -y java-21-openjdk java-21-openjdk-devel
         ```
         
-    *   Ubuntu (20.04, 22.04, 24.04, 24.10)
+    *   Ubuntu (22.04, 24.04, 24.10)
         ```bash
         sudo apt-get update
         sudo apt-get install -y openjdk-21-jre openjdk-21-jdk
@@ -166,13 +165,13 @@ diff -w <(grun Hello r -tree <<<"hello world") <(echo "(r hello world)")
 
 ### 4.1. Install the required packages
 
-* RHEL (8.8, 8.10)
+* RHEL 8.10
 ```bash
 sudo yum install -y unzip xz libuuid-devel curl wget git make diffutils gcc gcc-c++ python2 python38 cmake libarchive \
   clang
 ```
 
-* RHEL (9.2, 9.4, 9.5)
+* RHEL (9.4, 9.5)
 ```bash
 sudo yum install -y unzip xz libuuid-devel curl wget git make diffutils gcc gcc-c++ python3 cmake libarchive clang
 ```
@@ -188,13 +187,6 @@ sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-13 40
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 40
 sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 40
 sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-13 40
-```
-
-* Ubuntu 20.04
-```bash
-sudo apt-get update
-sudo apt-get install -y unzip xz-utils uuid-dev curl wget git make python python3.8 gcc g++ cmake clang pkg-config \
-  libssl-dev libcurl4-openssl-dev zlib1g-dev
 ```
 
 * Ubuntu 22.04
