@@ -1,9 +1,9 @@
 # Building Fluentd
 
 The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.18.0 on Linux on IBM Z for the following distributions:
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*	RHEL (8.10, 9.4, 9.5)
 *	SLES (15 SP6)
-*	Ubuntu (20.04, 22.04, 24.04, 24.10)
+*	Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,12 +33,12 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.10)
+* RHEL 8.10
 
   ```shell
   sudo yum install wget 
   ```
-* RHEL (9.2, 9.4, 9.5)
+* RHEL (9.4, 9.5)
 
   ```shell
   sudo yum install -y rpmdevtools zlib-devel zlib wget
@@ -50,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y gzip awk zlib-devel wget
   ```
   
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
   ```shell
   sudo apt update && sudo apt install -y zlib1g-dev wget
