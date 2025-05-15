@@ -6,8 +6,8 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 22.04 has `3.9.27-0`
 * Ubuntu (24.04, 24.10) have `3.12.1-1`
 
-The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 4.0.8 on Linux on IBM Z for the following distributions:
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 4.1.0 on Linux on IBM Z for the following distributions:
+*	RHEL (8.10, 9.4, 9.5)
 *	SLES 15 SP6
 *	Ubuntu (22.04, 24.04, 24.10)
 
@@ -24,7 +24,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/4.0.8/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/4.1.0/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh
@@ -38,33 +38,33 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```  
 
-* RHEL (8.8, 8.10)
+* RHEL 8.10
   ```
-  sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils
+  sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils p7zip p7zip-plugins
   sudo alternatives --set python /usr/bin/python3
   ```
-* RHEL (9.2, 9.4, 9.5)
+* RHEL (9.4, 9.5)
   ```
-  sudo yum install -y --allowerasing sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils
+  sudo yum install -y --allowerasing sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-1.8.0-openjdk java-1.8.0-openjdk-devel perl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils p7zip p7zip-plugins
   ```
   
 * SLES 15 SP6
   ```
-  sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel perl ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools libnghttp2-devel
+  sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel perl ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools libnghttp2-devel p7zip-full
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
 * Ubuntu (22.04, 24.04, 24.10)
   ```
   sudo apt-get update
-  sudo apt-get install -y locales openssl wget tar xz-utils make python3 xsltproc rsync git zip sed perl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk libxml2-utils
+  sudo apt-get install -y locales openssl wget tar xz-utils make python3 xsltproc rsync git zip sed perl gcc g++ libncurses-dev libncurses5-dev unixodbc unixodbc-dev libssl-dev openjdk-8-jdk libxml2-utils p7zip-full
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
-* Install Erlang 27.2
+* Install Erlang 27.3
 
   ```bash
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/refs/heads/master/Erlang/27.2/build_erlang.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/refs/heads/master/Erlang/27.3/build_erlang.sh
   
   # Build and install Erlang
   bash build_erlang.sh
@@ -81,7 +81,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.4. Install Elixir
   ```bash
   cd $SOURCE_ROOT
-  git clone --depth 1 -b v1.17.2 https://github.com/elixir-lang/elixir.git
+  git clone --depth 1 -b v1.18.3 https://github.com/elixir-lang/elixir.git
   cd elixir
   make
   sudo env PATH=$PATH make install
@@ -92,9 +92,9 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.5. Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.0.8/rabbitmq-server-4.0.8.tar.xz
-  tar -xf rabbitmq-server-4.0.8.tar.xz
-  cd rabbitmq-server-4.0.8
+  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.1.0/rabbitmq-server-4.1.0.tar.xz
+  tar -xf rabbitmq-server-4.1.0.tar.xz
+  cd rabbitmq-server-4.1.0
   make
   sudo env PATH=$PATH make install   # For RHEL and SLES
   sudo make install                  # For Ubuntu only
@@ -104,7 +104,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 ### 2.1. Running RabbitMQ from source(Optional)
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-4.0.8
+  cd $SOURCE_ROOT/rabbitmq-server-4.1.0
   sudo env PATH=$PATH make run-broker
   ```
 
@@ -118,10 +118,10 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-4.0.8
+    cd $SOURCE_ROOT/rabbitmq-server-4.1.0
     sudo ln -s $PWD/plugins deps/rabbit/plugins
-    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-4.0.8/deps/rabbit/
-    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-4.0.8/deps/rabbit/
+    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-4.1.0/deps/rabbit/
+    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-4.1.0/deps/rabbit/
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server
     ```  
