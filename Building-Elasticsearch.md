@@ -4,9 +4,9 @@ Below versions of Elasticsearch are available in respective distributions at the
 
 The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 8.17.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04)
+* Ubuntu 22.04
 
 ### Prerequisites:
 * Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. More information about Docker CE can be found [here](https://docs.docker.com/install/)
@@ -52,7 +52,7 @@ export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/8.17.0/patch"
 ```
   
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 
   ```bash
   sudo yum install -y curl git gzip tar wget patch make gcc gcc-c++
@@ -64,7 +64,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo zypper install -y curl git gzip tar wget patch make gcc gcc-c++ fontconfig dejavu-fonts
   ```
 
-* Ubuntu (20.04, 22.04)
+* Ubuntu 22.04
 
   ```bash
   sudo apt-get update
@@ -79,7 +79,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     * Download and install Eclipse Adoptium Temurin Runtime (Java 21) from [here](https://adoptium.net/temurin/releases/?version=21).
 
 * With OpenJDK 17
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.5)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
@@ -87,13 +87,13 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04)
+  * Ubuntu 22.04
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 21
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.5)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
@@ -101,7 +101,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     ```bash
     sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (20.04, 22.04)
+  * Ubuntu 22.04
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
