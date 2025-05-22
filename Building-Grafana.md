@@ -2,15 +2,15 @@
 
 Below versions of Grafana are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.8, 8.10) have `9.2.10`
-* RHEL (9.2, 9.4, 9.5) have `10.2.6`
+* RHEL 8.10 has `9.2.10`
+* RHEL (9.4, 9.5) have `10.2.6`
 * SLES 15 SP6 have `10.4.15`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 11.6.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 12.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
 
 ### _**General Notes:**_
 
@@ -19,14 +19,14 @@ The instructions provided below specify the steps to build [Grafana](https://gra
 
 ## Build and Install Grafana
 
-### Step 1. Build using script
+### 1. Build using script
 
    If you want to build Grafana using manual steps, go to STEP 2.
 
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/11.6.0/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/12.0.0/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -34,19 +34,19 @@ The instructions provided below specify the steps to build [Grafana](https://gra
 
 If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-### Step 2. Install the dependencies
+### 2. Install the dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.10)
+* RHEL 8.10
 
   ```bash
   sudo yum install -y make gcc gcc-c++ tar wget git git-core patch xz curl python3 procps
   ```
   
-* RHEL (9.2, 9.4, 9.5)
+* RHEL (9.4, 9.5)
 
   ```bash
   sudo yum install -y --allowerasing make gcc gcc-c++ tar wget git git-core patch xz curl python3 procps
@@ -58,15 +58,15 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y make gcc gcc-c++ wget tar git-core xz gzip curl patch python3
   ```
 
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y gcc g++ tar wget git make xz-utils patch curl python3
-  sudo apt-get install -y python3-setuptools     # Only for Ubuntu 24.04 and Ubuntu 24.10
+  sudo apt-get install -y python3-setuptools     # For Ubuntu 24.04 and above
   ```
 
-* Install Go v1.23.7
+* Install Go v1.24.2
 
   Instructions for installing Go can be found [here](https://go.dev/dl/)
 
@@ -74,15 +74,19 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc  # RHEL and SLES only
   ```
 
-### Step 3. Build Grafana
+### 3. Build Grafana
 
 * Download Grafana
 
   ```bash
   export GOPATH=$HOME/go
   cd $SOURCE_ROOT
-  git clone --depth=1 --single-branch -b v11.6.0 https://github.com/grafana/grafana.git
+  git clone -b v12.0.0 https://github.com/grafana/grafana.git
   cd grafana
+
+  # Adding a replace directive to enforce Go to use the specified version and not upgrade it.
+  sed -i "7i github.com/grafana/grafana/apps/dashboard => ../../../../apps/dashboard" pkg/storage/unified/resource/go.mod
+  sed -i "7i github.com/grafana/grafana/apps/dashboard => ../../../../apps/dashboard" pkg/storage/unified/apistore/go.mod
   ```
 
 * Build Grafana Backend
@@ -97,7 +101,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  export PACKAGE_VERSION="11.6.0"
+  export PACKAGE_VERSION="12.0.0"
   wget https://dl.grafana.com/oss/release/grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
   mkdir grafana-dist
   tar -x -C grafana-dist --strip-components=1 -f grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
@@ -113,7 +117,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo cp $SOURCE_ROOT/grafana/bin/linux-s390x/grafana-cli $SOURCE_ROOT/grafana-dist/bin/
   ```
 
-### Step 4. Start Grafana server
+### 4. Start Grafana server (Optional)
 
 * Start Grafana server
 
@@ -128,7 +132,7 @@ _**Note:**_
 
 * Plugin `grafana-image-renderer` is not supported on s390x as it uses headless chromium browser which is not supported on s390x
 
-### Step 5. Testing (Optional)
+### 5. Testing (Optional)
 
 * Run backend tests
 
