@@ -2,15 +2,15 @@
 
 Below versions of MongoDB C Driver are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `1.30.2`
+*	RHEL (8.10, 9.4, 9.5) have `1.30.2`
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 24.04 has `1.26.0`
 *	Ubuntu 24.10 has `1.27.5`
 
 
-_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.0.0 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.0.1 on Linux on IBM Z for following distributions:_
 *	Ubuntu (22.04, 24.04, 24.10)
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*	RHEL (8.10, 9.4, 9.5)
 
 _**General Notes:**_
 
@@ -32,7 +32,7 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget curl
   ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
   ```
   sudo yum install -y cmake gcc openssl-devel cyrus-sasl-devel make pkg-config tar wget curl
   ```
@@ -40,12 +40,12 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
 ### 1.2. Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.0.0.tar.gz
-tar -xzf 2.0.0.tar.gz
-cd mongo-c-driver-2.0.0
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.0.1.tar.gz
+tar -xzf 2.0.1.tar.gz
+cd mongo-c-driver-2.0.1
 mkdir cmake-build
 cd cmake-build
-cmake -D BUILD_VERSION="2.0.0" ..
+cmake -D BUILD_VERSION="2.0.1" ..
 make
 sudo make install
 sudo ldconfig
@@ -117,7 +117,7 @@ int main (int argc, char *argv[])
   BSON_APPEND_UTF8 (doc, "company", "IBM");
   BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
   BSON_APPEND_UTF8 (doc, "language", "C");
-  BSON_APPEND_UTF8 (doc, "version", "2.0.0");
+  BSON_APPEND_UTF8 (doc, "version", "2.0.1");
 
   if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
       printf ("%s\n", error.message);
@@ -167,7 +167,7 @@ int main (int argc, char *argv[])
 
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.0.0" }
+{ "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.0.1" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "0" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "1" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "2" }
