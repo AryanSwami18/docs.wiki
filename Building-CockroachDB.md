@@ -1,19 +1,19 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 24.1.6 on Linux on IBM Z for the following distributions:
-* RHEL (8.8, 8.10, 9.2, 9.4)
-* Ubuntu (20.04, 22.04, 24.04)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 24.3.10 on Linux on IBM Z for the following distributions:
+* RHEL (8.10, 9.4, 9.5)
+* Ubuntu (22.04, 24.04)
 
 ### _**Important Notes:**_
 * _You need to enable the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories on RHEL distros. This can be done by installing the `epel-release` package:_
   
-  * RHEL (8.8, 8.10)
+  * RHEL 8.10
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-8-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
   ```
   
-  * RHEL (9.2, 9.4)
+  * RHEL (9.4, 9.5)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
@@ -32,7 +32,7 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 1.2
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.1.6/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.3.10/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -43,27 +43,17 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.1.6/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.3.10/patch
 ```
 
-* RHEL (8.8, 8.10)
+* RHEL 8.10
     ```bash
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel keyutils-libs-devel bsdtar
     ```
 
-* RHEL 9.2
-    ```bash
-    sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 ghc-resolv zlib-devel diffutils libtool libarchive keyutils-libs-devel bsdtar
-    ```
-
-* RHEL 9.4
+* RHEL (9.4, 9.5)
     ```bash
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 zlib-devel diffutils libtool libarchive keyutils-libs-devel bsdtar
-    ```
-
-* Ubuntu 20.04
-    ```shell
-    sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 libresolv-wrapper libkeyutils-dev openjdk-21-jdk libarchive-tools
     ```
 
 * Ubuntu 22.04
@@ -91,24 +81,11 @@ make -j$(nproc)
 sudo make install
 ```
 
-### 1.4. Build and install CMake (Ubuntu 20.04)
+### 1.4. Build and install Go
 
 ```bash
 cd $SOURCE_ROOT
-wget https://github.com/Kitware/CMake/releases/download/v3.29.0/cmake-3.29.0.tar.gz
-tar -xzf cmake-3.29.0.tar.gz
-cd cmake-3.29.0
-./bootstrap
-make
-sudo make install
-cmake --version
-```
-
-### 1.5. Build and install Go
-
-```bash
-cd $SOURCE_ROOT
-GO_VERSION=1.22.5
+GO_VERSION=1.22.8
 mkdir go_bootstrap
 cd go_bootstrap
 wget https://go.dev/dl/go$GO_VERSION.linux-s390x.tar.gz
@@ -118,7 +95,7 @@ export GOROOT_BOOTSTRAP=$SOURCE_ROOT/go_bootstrap/go
 cd $SOURCE_ROOT
 git clone -b go$GO_VERSION https://go.googlesource.com/go goroot
 cd goroot
-wget -O go.patch https://raw.githubusercontent.com/cockroachdb/cockroach/v24.1.6/build/teamcity/internal/release/build-and-publish-patched-go/diff.patch
+wget -O go.patch https://raw.githubusercontent.com/cockroachdb/cockroach/v24.3.10/build/teamcity/internal/release/build-and-publish-patched-go/diff.patch
 git apply --reject --whitespace=fix go.patch
 cd src
 ./make.bash
@@ -127,7 +104,7 @@ export PATH="$SOURCE_ROOT/goroot/bin:$PATH"
 go version
 ```
 
-### 1.6. Build and Install Bazel
+### 1.5. Build and Install Bazel
 ```bash
 cd $SOURCE_ROOT
 git clone -b 7.6.1 https://github.com/bazelbuild/rules_java.git
@@ -152,7 +129,7 @@ export PATH=$PATH:$SOURCE_ROOT/bazel/output/
 bazel --version
 ```
 
-### 1.7. Build and Install resolv_wrapper (RHEL only)
+### 1.6. Build and Install resolv_wrapper (RHEL only)
 ```
 cd $SOURCE_ROOT
 wget https://ftp.samba.org/pub/cwrap/resolv_wrapper-1.1.8.tar.gz
@@ -164,7 +141,7 @@ make
 sudo make install
 ```
 
-### 1.8. Build and Install Bazel-lib
+### 1.7. Build and Install Bazel-lib
 ```
 cd $SOURCE_ROOT
 git clone -b v1.42.3 https://github.com/aspect-build/bazel-lib.git
@@ -177,13 +154,13 @@ bazel build @aspect_bazel_lib//tools/copy_directory
 bazel build @aspect_bazel_lib//tools/copy_to_directory
 ```
 
-### 1.9. Build and Install CockroachDB
+### 1.8. Build and Install CockroachDB
 
 *  Download source code
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b v24.1.6 --depth 1 https://github.com/cockroachdb/cockroach.git
+    git clone -b v24.3.10 --depth 1 https://github.com/cockroachdb/cockroach.git
     cd cockroach
     ```
 
@@ -276,12 +253,15 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v24.1.6-dev
+Build Tag:        v24.3.10-dev
 Build Time:
 Distribution:     CCL
 Platform:         linux s390x
-Go Version:       go1.22.5 X:nocoverageredesign
-C Compiler:       gcc 11.4.1 20231218 (Red Hat 11.4.1-3)
+Go Version:       go1.22.8 X:nocoverageredesign
+C Compiler:       gcc 10.5.0
+Build Commit ID:
+Build Type:
+Enabled Assertions: false
 ```
 
 Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-cluster.html) link to start a local cluster and CockroachDB SQL.
@@ -291,3 +271,4 @@ Please visit [this](https://www.cockroachlabs.com/docs/stable/start-a-local-clus
 - https://github.com/cockroachdb/cockroach
 - https://wiki.crdb.io/wiki/spaces/CRDB/pages/181338446/Getting+and+building+CockroachDB+from+source
 - https://cockroachlabs.atlassian.net/wiki/spaces/CRDB/pages/2221703221/Developing+with+Bazel
+
