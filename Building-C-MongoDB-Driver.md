@@ -6,10 +6,11 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 24.04 has `1.26.0`
 *	Ubuntu 24.10 has `1.27.5`
+* Ubuntu 25.04 has `1.30.2-1`
 
 
 _**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.0.1 on Linux on IBM Z for following distributions:_
-*	Ubuntu (22.04, 24.04, 24.10)
+*	Ubuntu (22.04, 24.04, 24.10, 25.04)
 *	RHEL (8.10, 9.4, 9.5)
 
 _**General Notes:**_
@@ -26,7 +27,7 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
   ```
   export SOURCE_ROOT=/<source_root>/
   ``` 
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
   ```
   sudo apt-get update
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget curl
