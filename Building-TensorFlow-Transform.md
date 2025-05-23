@@ -101,13 +101,13 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   pip3 install dist/*.whl
   ```
 
-### 1.5. Build and Install Apache Beam 2.60.0
+### 1.5. Build and Install Apache Beam 2.61.0
 
 - Build and install Apache Beam
 
   ```bash
   cd $SOURCE_ROOT
-  GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True pip3 install 'apache-beam[gcp]'==2.60.0
+  GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True pip3 install 'apache-beam[gcp]'==2.61.0
   ```
 
 ### 1.6. Build and Install tfx-bsl 1.16.1
