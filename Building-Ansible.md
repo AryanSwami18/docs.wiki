@@ -2,17 +2,18 @@
 
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
-*  RHEL (8.8, 8.10) have `9.2.0` 
-*  RHEL (9.2, 9.4, 9.5) have `7.7.0`
+*  RHEL 8.10 has `9.2.0` 
+*  RHEL (9.4, 9.5) have `7.7.0`
 *  SLES 15 SP6 has `9.4.0`
 *  Ubuntu 22.04 has `2.10.8`
 *  Ubuntu (24.04, 24.10) have `9.2.0`
+*  Ubuntu 25.04 has `11.2.0`
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 11.5.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 11.6.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -23,7 +24,7 @@ _**Note:** Ansible(v11.5.0) was verified at the time of creation of these instru
 
 ## 1. Install dependencies
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 
    ```shell
 	sudo yum install -y python3.12-devel python3.12-pip gcc openssl-devel wget
@@ -40,7 +41,7 @@ _**Note:** Ansible(v11.5.0) was verified at the time of creation of these instru
    sudo apt install -y wget
    ```
 
-* Ubuntu (24.04, 24.10)
+* Ubuntu (24.04, 24.10, 25.04)
    ```shell
    sudo apt-get update
    sudo apt install -y curl wget python3 python3-pip pipx pkg-config openssl libssl-dev
@@ -49,7 +50,7 @@ _**Note:** Ansible(v11.5.0) was verified at the time of creation of these instru
 * Install Python version `3.x` on Ubuntu 22.04
 
     * Instructions for building Python 3.x can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.x)
-* Install Rust on Ubuntu 24.x
+* Install Rust on Ubuntu (24.x and 25.x)
     ```shell
     cd $SOURCE_ROOT
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh /dev/stdin -y
@@ -57,14 +58,14 @@ _**Note:** Ansible(v11.5.0) was verified at the time of creation of these instru
     ```
 ## 2. Install Ansible
 ```shell
-pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and Ubuntu 24.x
+pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
 python3.12 -m pip install cryptography==3.3.2 			# For RHEL distros
 
-pip3 install ansible==11.5.0 					# For all distros except RHEL distros and Ubuntu 24.x
-python3.12 -m pip install ansible==11.5.0 --use-pep517 		# For RHEL distros
-pipx install --include-deps ansible==11.5.0			# For Ubuntu 24.x
-pipx ensurepath							# For Ubuntu 24.x
-source ~/.bashrc 						# For Ubuntu 24.x
+pip3 install ansible==11.6.0 					# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
+python3.12 -m pip install ansible==11.6.0 --use-pep517 		# For RHEL distros
+pipx install --include-deps ansible==11.6.0			# For Ubuntu (24.x and 25.x)
+pipx ensurepath							# For Ubuntu (24.x and 25.x)
+source ~/.bashrc 						# For Ubuntu (24.x and 25.x)
 ```
 _**Note:**_ In case of an error `sudo: pip3: command not found` on RHEL or SLES, run above command as `sudo -H env PATH=$PATH pip3 install ...` instead of `sudo pip3 install ...`.
 
