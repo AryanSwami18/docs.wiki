@@ -1,8 +1,8 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 8.17.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.0.1 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+- RHEL (8.10, 9.4, 9.5)
 - SLES 15 SP6
 - Ubuntu (22.04, 24.04)
 
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.17.4/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.0.1/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,16 +31,10 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/8.17.4/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.0.1/patch"
 ```
 
-- RHEL (8.8, 8.10)
-
-  ```bash
-  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
-  ```
-
-- RHEL (9.2, 9.4, 9.5)
+- RHEL (8.10, 9.4, 9.5)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
@@ -88,9 +82,8 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 - Install `pip` (for Ubuntu, RHEL 8.x, RHEL 9.x and SLES)
 
   ```bash
-  wget --no-check-certificate https://bootstrap.pypa.io/get-pip.py
-  python3 get-pip.py
-  rm get-pip.py
+  python3.11 -m ensurepip --upgrade
+  python3.11 -m pip install --upgrade pip
   ```
   
 - Install below dependencies
@@ -116,9 +109,9 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ```bash
 cd $SOURCE_ROOT
-wget --no-check-certificate https://go.dev/dl/go1.22.0.linux-s390x.tar.gz
-chmod ugo+r go1.22.0.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.22.0.linux-s390x.tar.gz
+wget --no-check-certificate https://go.dev/dl/go1.24.1.linux-s390x.tar.gz
+chmod ugo+r go1.24.1.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.24.1.linux-s390x.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
@@ -157,7 +150,7 @@ Please note that ACL cannot be enabled or modified from NFS client.
 
 ## 3. Build and Test Beats
 
-### 3.1. Download `Beats` Source and Apply the Patches
+### 3.1. Download `Beats` Source, Dependencies and Apply the Patch
 
 ```bash
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
@@ -165,23 +158,17 @@ export PYTHON_EXE=python3
 export PYTHON_ENV=/tmp/venv3
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v8.17.4 https://github.com/elastic/beats.git
+git clone -b v9.0.1 https://github.com/elastic/beats.git
 cd beats
 curl -sSL ${PATCH_URL}/metricbeat.patch | git apply
-cd $GOPATH/src/github.com/elastic
-git clone -b v0.6.0 https://github.com/elastic/ebpfevents.git
-cd ebpfevents
-curl -sSL ${PATCH_URL}/ebpfevents.patch | git apply - || error "ebpfevents patch"
-go install golang.org/x/tools/cmd/stringer@latest
-export PATH=$PATH:$(go env GOPATH)/bin
-go generate ./...
+
+# Only for RHEL 9.x
+sudo yum install -y redhat-rpm-config protobuf-compiler protobuf-devel --nobest
 ```
 
 ### 3.2. Compile, test and generate configuration files for `Beats`
 
 Currently Beats available for linux are: filebeat, packetbeat, metricbeat, heartbeat and auditbeat.
-
-_**Notes:**_ Not all distros listed above are supported by each Beat, see https://www.elastic.co/support/matrix.
 
 #### 3.2.1. To compile, test and generate configuration files for a particular Beat use the commands as shown below
 
@@ -254,8 +241,7 @@ _**Notes:**_
 
 - We are skipping integration-test as it uses dockerfiles and docker images specific to x86.
 - Below tests are failing on s390x and x86   
-  _`github.com/elastic/beats/v7/filebeat/input/journald`   
-  `github.com/elastic/beats/v7/metricbeat/module/system/service`_
+  _`github.com/elastic/beats/v7/filebeat/input/journald`_
 
 ## 4. To start individual Beats
 
