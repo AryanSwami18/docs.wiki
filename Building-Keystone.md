@@ -5,10 +5,11 @@ Below versions of Keystone are available in respective distributions at the time
 * Ubuntu 22.04 has `21.0.1`
 * Ubuntu 24.04 has `25.0.0`
 * Ubuntu 24.10 has `26.0.0`
+* Ubuntu 25.04 has `27.0.0`
 
 The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) latest version on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
 * Ubuntu (22.04, 24.04, 24.10)
 
@@ -17,7 +18,7 @@ _**General notes:**_
 * When following the steps below please use a standard permission user unless otherwise specified
 
 _**Note**:_ 
-* _Keystone(v26.0.0) was verified at the time of creation of these instructions_
+* _Keystone(v27.0.0) was verified at the time of creation of these instructions_
 
 ## 1. Build using script
 
@@ -26,7 +27,7 @@ If you want to build and install Keystone using manual steps, go to step 2.
 Use the following commands to build Keystone using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Keystone). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/26.0.0/build_keystone.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/27.0.0/build_keystone.sh
 
 # Run bash build_keystone.sh -h to see all available options
 bash build_keystone.sh
@@ -34,7 +35,7 @@ bash build_keystone.sh
 
 ## 2. Install the dependencies
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
   
   ```bash
   sudo yum install -y curl wget openssl-devel gcc make gcc-c++ httpd httpd-devel mariadb-server procps sqlite-devel perl mariadb-devel mariadb-server rust cargo
@@ -68,12 +69,12 @@ bash build_keystone.sh
   sudo yum remove -y python3-requests # For RHEL 9.x
   
   sudo -H pip3 install --upgrade pip
-  sudo pip3 install bcrypt==4.0.1 keystone==26.0.0 python-openstackclient mysqlclient
+  sudo pip3 install bcrypt==4.0.1 keystone==27.0.0 python-openstackclient mysqlclient
   ```
 * SLES 15 SP6
 
   ```bash
-  sudo pip3 install cryptography==41.0.7 bcrypt==4.0.1 keystone==26.0.0 python-openstackclient mysqlclient mod-wsgi uwsgi
+  sudo pip3 install cryptography==41.0.7 bcrypt==4.0.1 keystone==27.0.0 python-openstackclient mysqlclient mod-wsgi uwsgi
   ```
 * Ubuntu (22.04, 24.04, 24.10)
   
@@ -85,7 +86,7 @@ bash build_keystone.sh
   sudo apt remove -y python3-blinker
   
   sudo -H pip3 install $PIP_OPTIONS --upgrade --user pip
-  sudo pip3 install $PIP_OPTIONS bcrypt==4.0.1 keystone==26.0.0 python-openstackclient
+  sudo pip3 install $PIP_OPTIONS bcrypt==4.0.1 keystone==27.0.0 python-openstackclient
   ```
 
   _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
@@ -211,7 +212,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
     ```bash
     sudo mkdir -p /etc/httpd/sites-available
     sudo mkdir -p /etc/httpd/sites-enabled
-    sudo curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/26.0.0/conf/rhel-wsgi-keystone.conf
+    sudo curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/27.0.0/conf/rhel-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/httpd/sites-available/
     ```
     
@@ -220,7 +221,7 @@ Follow below instructions to enable wsgi to serve Keystone requests
     ```bash
     sudo mkdir -p /etc/apache2/sites-available
     sudo mkdir -p /etc/apache2/sites-enabled
-    sudo curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/26.0.0/conf/sles-wsgi-keystone.conf
+    sudo curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/27.0.0/conf/sles-wsgi-keystone.conf
     sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
     ```
 
