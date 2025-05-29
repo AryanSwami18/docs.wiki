@@ -2,10 +2,10 @@
 
 Below versions of Ruby Driver for MongoDB are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL 8.10 have `2.5.1`
+*   RHEL 8.10 has `2.5.1`
 *   Ubuntu (22.04, 24.04, 24.10, 25.04) have `2.5.1-1`
 
-The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.21.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [MongoDB Ruby Driver](http://docs.mongodb.org/ecosystem/drivers/ruby/) version 2.21.1 on Linux on IBM Z for following distributions:
 
 *   RHEL (8.10, 9.4, 9.5)
 *   SLES 15 SP6
@@ -16,14 +16,12 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
 
-## 1: Build and Install MongoDB Ruby Driver
+### 1. Build and Install MongoDB Ruby Driver
 
-### 1.1. Install the build dependencies
+#### 1.1. Install the build dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```   
-*   MongoDB Ruby driver requires Ruby version >= 2.6. Instructions to build the latest Ruby are available [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Ruby).
-
 *   RHEL 8.10
     ```
     sudo yum install -y make gcc redhat-rpm-config wget
@@ -45,20 +43,20 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y make gcc ruby ruby-dev
     ```
   
-### 1.2. Install ruby from script (RHEL 8.x, SLES 15.6)  
+#### 1.2. Install ruby from script (RHEL 8.x, SLES 15.6)  
     wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.3.5/build_ruby.sh
     bash build_ruby.sh -y  
 
-### 1.3. Install the mongo gem
+#### 1.3. Install the mongo gem
     
-    sudo gem install mongo -v 2.21.0                    # RHEL, SLES 15.6 and Ubuntu       
+    sudo gem install mongo -v 2.21.1                   # RHEL, SLES 15.6 and Ubuntu       
     
-## 2: Basic validation test
+### 2. Basic validation test
 
 The example code section given below is used to perform a basic test to ensure that the MongoDB Ruby Driver is working as expected, and can connect to, modify and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 
-### 2.1. Start MongoDB
+#### 2.1. Start MongoDB
 
 To run this test, MongoDB must be running on the default port, 27017.
 The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
@@ -69,7 +67,7 @@ mongod > /tmp/mongodb.log &
 mongosh --host localhost --port 27017
 ```
 
-### 2.2. The Test Code
+#### 2.2. The Test Code
 
 Create a file named `test.rb` with the content shown below.  
 If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
