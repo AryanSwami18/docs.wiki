@@ -17,7 +17,7 @@ If you want to build Minio using manual steps, go to STEP 2.
 Use the following commands to build Minio using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/minio/2025-04-08T15-41-24Z/build_minio.sh). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/minio/2025-04-08T15-41-24Z/build_minio.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/refs/heads/master/Minio/2025-04-08T15-41-24Z/build_minio.sh
 # Build Minio
 bash build_minio.sh  [Provide -t option for executing build with tests]
 ```
@@ -62,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
    ```bash
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
-      git clone -b RELEASE.2024-12-18T13-15-44Z https://github.com/minio/minio.git
+      git clone -b RELEASE.2025-04-08T15-41-24Z https://github.com/minio/minio.git
    ```
 ### 3.2. Build and Install Minio
    ```bash
@@ -99,7 +99,7 @@ _**Notes:**_
    ```bash
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
-      git clone -b RELEASE.2024-11-21T17-21-54Z https://github.com/minio/mc.git
+      git clone -b RELEASE.2025-04-08T15-39-49Z https://github.com/minio/mc.git
    ```
 
 ### 4.2. Build and Install mc
