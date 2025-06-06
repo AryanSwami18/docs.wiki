@@ -1,10 +1,10 @@
 ## Building MySQL 8.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `8.0.41`
+*   RHEL (8.10, 9.4, 9.5) have `8.0.41`
 *   Ubuntu (22.04, 24.04) have `8.0.42`
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.4.5 on Linux on IBM Z for the following distributions:
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   RHEL (8.10, 9.4, 9.5)
 *   SLES 15 SP6
 *   Ubuntu (22.04, 24.04)
 
@@ -29,13 +29,13 @@ export SOURCE_ROOT=/<source_root>/
 export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.4.5/patch
 ```
 ### 2.1. Install required dependencies
-*   RHEL (8.8, 8.10)
+*   RHEL 8.10
     ```bash
     sudo yum install -y curl wget bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar procps wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils gcc-toolset-12-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
     source /opt/rh/gcc-toolset-12/enable
     ```
-*   RHEL (9.2, 9.4, 9.5)
+*   RHEL (9.4, 9.5)
     ```bash
     sudo yum install -y --allowerasing curl
     sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils gcc-toolset-12-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
