@@ -2,15 +2,16 @@
 
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `4.5.0`
+* RHEL (8.10, 9.4, 9.5) have `4.5.0`
 * SLES 15 SP6 has `4.3.1`
 * Ubuntu 22.04 has `4.1.2`
 * Ubuntu 24.04 has `4.3.3`
 * Ubuntu 24.10 has `4.4.1`
+* Ubuntu 25.04 has `4.4.3`
 
 The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.5.0 on Linux on IBM Z for following distributions:
-*	SLES 15 SP6
-*	Ubuntu (22.04, 24.04, 24.10)
+* SLES 15 SP6
+*	Ubuntu (22.04, 24.04, 24.10, 25.04)
 
 ### **_General Notes:_**
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -43,7 +44,7 @@ export SOURCE_ROOT=/<source_root>/
       sudo zypper install -y curl libnghttp2-devel wget tar rpm-build help2man zlib-devel xz-devel libyui-ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl tk xorg-x11-devel perl-macros texinfo texlive-ae texlive-fancyvrb java-11-openjdk 
       ```
 
-  * Ubuntu (22.04, 24.04, 24.10)  
+  * Ubuntu (22.04, 24.04, 24.10, 25.04)  
 
       ```bash
       sudo apt-get update
@@ -76,7 +77,7 @@ export SOURCE_ROOT=/<source_root>/
     make check
     ```
 
-  * For Ubuntu (22.04, 24.04, 24.10)
+  * For Ubuntu (22.04, 24.04, 24.10, 25.04)
 
     ```
     cd $SOURCE_ROOT/build
