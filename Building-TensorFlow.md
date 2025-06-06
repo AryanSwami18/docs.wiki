@@ -103,7 +103,7 @@ sudo update-alternatives --install /usr/local/bin/pip3 pip3 /usr/local/bin/pip${
 
 Install additional python packages
 ```shell
-pip3 install wheel==0.41.3 setuptools==70.0.0 numpy==$NUMPY_VERSION ml-dtypes==0.4.1 h5py==3.11.0 scipy==1.13.1
+pip3 install wheel==0.41.3 setuptools==70.0.0 numpy==$NUMPY_VERSION ml-dtypes==0.4.1 h5py==3.13.0 scipy==1.13.1
 ```
 
 ### 2.5.  Build ICU data in big-endian format
