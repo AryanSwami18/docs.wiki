@@ -26,13 +26,13 @@ _**Note:** MongoDB Java Driver (v5.5.0) was verified at the time of creation of 
   sudo zypper install -y wget tar curl gawk
   ```
   
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y tar wget curl
   ```
   
-* Build libffi library (For AdoptOpenJDK8 hostpot on Ubuntu 24.04 and Ubuntu 24.10 only)
+* Build libffi library (For AdoptOpenJDK8 hostpot on Ubuntu - 24.x and above only)
   ```shell
   cd $SOURCE_ROOT/
   sudo apt-get install -y build-essential
@@ -54,7 +54,7 @@ _**Note:** MongoDB Java Driver (v5.5.0) was verified at the time of creation of 
 * With Eclipse Adoptium Temurin Runtime
   * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or Java 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
     
-* Download and install AdoptOpenJDK Hotspot (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz) only for Ubuntu 24.04 and 24.10.
+* Download and install AdoptOpenJDK Hotspot (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz) only for Ubuntu 24.x and above.
 
 * With OpenJDK 8
   * RHEL (8.10, 9.4, 9.5)
@@ -65,7 +65,7 @@ _**Note:** MongoDB Java Driver (v5.5.0) was verified at the time of creation of 
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel 
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10, 25.04)
     ```bash
     sudo apt-get install -y openjdk-8-jdk
     ```
@@ -79,7 +79,7 @@ _**Note:** MongoDB Java Driver (v5.5.0) was verified at the time of creation of 
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10, 25.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -93,7 +93,7 @@ _**Note:** MongoDB Java Driver (v5.5.0) was verified at the time of creation of 
     ```bash
     sudo zypper install -y java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10, 25.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
@@ -107,11 +107,11 @@ _**Note:** MongoDB Java Driver (v5.5.0) was verified at the time of creation of 
     ```bash
     sudo zypper install -y java-21-openjdk-devel 
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10, 25.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
-_**Note:** Versions (v8.0.422.0, v11.0.21, v17.0.9 and v21.0.1.0) of IBM Semeru Runtime and (1.8.0_8u282b08, v11.0.21, v17.0.9, 21.0.2) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
+_**Note:** Versions (v8.0.422.0, v11.0.21, v17.0.15 and v21.0.1.0) of IBM Semeru Runtime and (1.8.0_8u282b08, v11.0.21, v17.0.9, 21.0.2) of Adoptium Temurin Runtime were used at the time of creation of these instructions._
 
 ### 3. Set environment variables
 ```bash
