@@ -67,7 +67,7 @@ export SOURCE_ROOT=/<source_root>/
 ### 1.3. Install python (Only for RHEL, SLES and Ubuntu (24.04, 24.10, 25.04)
 ```shell
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.0/build_python3.sh
-sed -i 's/ubuntu-24.04/ubuntu-25.04/g' build_python3.sh
+sed -i 's/ubuntu-20.04/ubuntu-25.04/g' build_python3.sh # only for ubuntu-25.04
 bash build_python3.sh -y
 ```
 ### 1.4. Install maven (Only for RHEL 8.x)
