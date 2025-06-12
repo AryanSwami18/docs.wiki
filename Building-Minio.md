@@ -1,10 +1,10 @@
 # Building Minio
 
-The instructions provided below specify the steps to build [Minio](https://min.io/) version RELEASE.2025-04-08T15-41-24Z and Minio-Client (mc) version RELEASE.2025-04-08T15-39-49Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Minio](https://min.io/) version RELEASE.2025-05-24T17-08-30Z and Minio-Client (mc) version RELEASE.2025-05-21T01-59-54Z on Linux on IBM Z for the following distributions:
 
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*	RHEL (8.10, 9.4, 9.5)
 *	SLES 15 SP6
-*	Ubuntu (22.04, 24.04, 24.10)
+*	Ubuntu (22.04, 24.04, 24.10, 25.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ If you want to build Minio using manual steps, go to STEP 2.
 Use the following commands to build Minio using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/minio/2025-04-08T15-41-24Z/build_minio.sh). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/refs/heads/master/Minio/2025-04-08T15-41-24Z/build_minio.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/refs/heads/master/Minio/2025-05-24T17-08-30Z/build_minio.sh
 # Build Minio
 bash build_minio.sh  [Provide -t option for executing build with tests]
 ```
@@ -27,7 +27,7 @@ bash build_minio.sh  [Provide -t option for executing build with tests]
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 ```bash
    sudo yum install -y git make wget tar gcc curl which diffutils jq
 ```   
@@ -35,7 +35,7 @@ export SOURCE_ROOT=/<source_root>/
 ```bash
    sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
 ```
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
 ```bash
    sudo apt-get update
    sudo apt-get install -y git make wget tar gcc curl jq
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
 ```bash
    export GOPATH=$SOURCE_ROOT
    cd $GOPATH
-   GO_VERSION=1.23.4
+   GO_VERSION=1.24.2
    wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
    chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
    sudo rm -rf /usr/local/go /usr/bin/go
@@ -62,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
    ```bash
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
-      git clone -b RELEASE.2025-04-08T15-41-24Z https://github.com/minio/minio.git
+      git clone -b RELEASE.2025-05-24T17-08-30Z https://github.com/minio/minio.git
    ```
 ### 3.2. Build and Install Minio
    ```bash
@@ -99,7 +99,7 @@ _**Notes:**_
    ```bash
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
-      git clone -b RELEASE.2025-04-08T15-39-49Z https://github.com/minio/mc.git
+      git clone -b RELEASE.2025-05-21T01-59-54Z https://github.com/minio/mc.git
    ```
 
 ### 4.2. Build and Install mc
@@ -127,7 +127,7 @@ _**Notes:**_
       ADM=minioadmin
       minio server $SOURCE_ROOT/data &
       sleep 10
-      mc config host add myminio http://127.0.0.1:9000 ${ADM} ${ADM}
+      mc alias set myminio http://127.0.0.1:9000 ${ADM} ${ADM}
       mc admin info myminio
       mc admin service stop myminio
    ```
