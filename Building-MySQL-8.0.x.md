@@ -1,76 +1,95 @@
-## Building MySQL 8.0.x
+# Building MySQL 8.0.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `8.0.41`
-*   Ubuntu (20.04, 22.04, 24.04) have `8.0.41`
+*   RHEL (8.10, 9.4, 9.5) have `8.0.41`
+*   Ubuntu (22.04, 24.04) have `8.0.42`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.41 on Linux on IBM Z for the following distribution:
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.42 on Linux on IBM Z for the following distributions:
+*   RHEL (8.10, 9.4, 9.5)
 *   SLES 15 SP6
 
-_**General Notes:**_
+### _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
 *   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-## Build MySQL
+
 ## 1. Build using script
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.41/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.42/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
-If the build completes successfully, go to STEP 4. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
-## 2. Install the dependencies
+If the build completes successfully, go to STEP 5. In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
+
+## 2. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.41/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.42/patch
 ```
-### 2.1. Install the required dependencies 
-```
-sudo zypper install -y curl make cmake bison gcc14 gcc14-c++ git hostname ncurses-devel procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone
-sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-14 14
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 14
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 14
-sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 14
-sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-sudo ln -sf /usr/bin/cpp-14 /usr/bin/cpp
-```
-## 3. Product Build - MySQL
+
+### 2.1. Install the required dependencies
+*   RHEL 8.10
+    ```bash
+    sudo yum install -y curl wget bison bzip2 git hostname ncurses-devel openssl-devel pkgconfig tar procps zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils net-tools
+    source /opt/rh/gcc-toolset-12/enable
+    ```
+*   RHEL (9.4, 9.5)
+    ```bash
+    sudo yum install -y --allowerasing curl
+    sudo yum install -y wget bison bzip2-devel git xz-devel hostname ncurses-devel procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils
+
+    source /opt/rh/gcc-toolset-12/enable
+    ```
+*   SLES 15 SP6
+    ```bash
+    sudo zypper install -y curl make cmake bison gcc14 gcc14-c++ git hostname ncurses-devel procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-14 14
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 14
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 14
+    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 14
+    sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+    sudo ln -sf /usr/bin/cpp-14 /usr/bin/cpp
+    ```
+
+## 3. Build and Install
 ### 3.1. Download the MySQL source code
 ```shell
 cd $SOURCE_ROOT
-git clone -b mysql-8.0.41 https://github.com/mysql/mysql-server.git
+git clone -b mysql-8.0.42 https://github.com/mysql/mysql-server.git
 cd mysql-server
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
 curl -sSL "${PATCH_URL}/router-test.patch" | git apply -
 curl -sSL "${PATCH_URL}/ut0rnd.patch" | git apply -
 mkdir build
 cd build
-```  
+```
+
 ### 3.2. Configure, Build and Install MySQL
 ```
 cmake .. -DDOWNLOAD_BOOST=1 -DWITH_BOOST=. -DWITH_SSL=system
 make -j $(nproc)
 sudo make install
 ```
-**Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/8.0/en/source-configuration-options.html).
+_**Note:** For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/8.0/en/source-configuration-options.html)._
 
-### 3.3. Run unit tests (Optional)
+## 4. Test (Optional)
 * Use the below command to run the whole test suite:
-```
-cd $SOURCE_ROOT/mysql-server/build
-export LD_PRELOAD=$SOURCE_ROOT/mysql-server/build/library_output_directory/libprotobuf-lite.so.24.4.0:$LD_PRELOAD  # To fix routertest test failures
-make test
-```
+    ```
+    cd $SOURCE_ROOT/mysql-server/build
+    export LD_PRELOAD=$SOURCE_ROOT/mysql-server/build/library_output_directory/libprotobuf-lite.so.24.4.0:$LD_PRELOAD  # To fix routertest test failures
+    make test
+    ```
 * Use the below command to run an individual test case (for example `routertest_component_routing_splicer`):
-```
-ctest -VV -R routertest_component_routing_splicer
-```
-**Note:**    
-  * _Below test cases might fail if IPv6 is not enabled:_
-    * NdbGetInAddr-t
-    * _routertest_harness_net_ts_internet_
-    * _routertest_component_http_server_
-## 4. Post installation Setup and Testing (Optional)
+    ```
+    ctest -VV -R routertest_component_routing_splicer
+    ```
+_**Note:**_
+  * Below test cases might fail if IPv6 is not enabled:
+    * ```NdbGetInAddr-t```
+    * ```routertest_harness_net_ts_internet```
+    * ```routertest_component_http_server```
+
+## 5. Post installation Setup and Testing (Optional)
 Refer to this [guide](https://dev.mysql.com/doc/refman/8.0/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 ### References:
 - [https://dev.mysql.com/doc/refman/8.0/en/](https://dev.mysql.com/doc/refman/8.0/en/) - MySQL 8.0 Reference Manual  
