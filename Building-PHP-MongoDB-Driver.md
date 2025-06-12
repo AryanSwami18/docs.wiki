@@ -7,7 +7,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 25.04 has `1.21.0`
 * RHEL (9.4, 9.5) have `1.20.1`
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 2.0.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 2.1.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
@@ -38,7 +38,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php8 php8-devel php8-pecl pkg-config which gawk
   ```
 
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
 
   ```bash
   sudo apt-get update
@@ -58,7 +58,7 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 ### 1.3. Install MongoDB PHP driver
 
   ```bash
-  sudo pecl install mongodb-2.0.0
+  sudo pecl install mongodb-2.1.0
   ```
 
   _**Notes:**_
@@ -73,8 +73,8 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     please use this command to install MongoDB PHP driver:
     
     ```bash
-    wget --no-check-certificate https://pecl.php.net/get/mongodb-2.0.0.tgz
-    sudo pecl install --offline ./mongodb-2.0.0.tgz
+    wget --no-check-certificate https://pecl.php.net/get/mongodb-2.1.0.tgz
+    sudo pecl install --offline ./mongodb-2.1.0.tgz
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.30.3) of the libraries, if they aren't present.
 
