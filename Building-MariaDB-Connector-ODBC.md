@@ -1,14 +1,14 @@
 # Building MariaDB Connector/ODBC
 
 Below versions of MariaDB Connector/ODBC are available in respective distributions at the time of creation of these build instructions:
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `3.1.12`
+* RHEL (8.10, 9.4, 9.5) have `3.1.12`
 * SLES 15 SP6 has `3.0.2-150600.17.2`
-* Ubuntu (22.04, 24.04, 24.10) have `3.1.15-3`
+* Ubuntu (22.04, 24.04, 24.10, 25.04) have `3.1.15-3`
 
-The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.2.5 on Linux on IBM Z for following distributions:
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+The instructions provided below specify the steps to build [MariaDB Connector/ODBC](https://mariadb.com/kb/en/library/about-mariadb-connector-odbc/) version 3.2.6 on Linux on IBM Z for following distributions:
+* RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
 
 _**General Notes:**_
 * _When following the steps below, please use a standard permission user unless otherwise specified._
@@ -24,7 +24,7 @@ If you want to build MariaDB Connector/ODBC using manual steps, go to Step 2.
 Use the following commands to build MariaDB Connector ODBC using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MariaDB-Connector-ODBC). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.5/build_mariadb_connector_odbc.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.6/build_mariadb_connector_odbc.sh
 # Build MariaDB Connector/ODBC
 bash build_mariadb_connector_odbc.sh   [Provide -t option for executing build with tests]
 ```
@@ -36,10 +36,9 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At the time of creation of these build instructions, MariaDB Connector/ODBC was verified with `MariaDB 10.11.8`_
   ```
    export SOURCE_ROOT=/<source_root>/
-   export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MariaDB-Connector-ODBC/3.2.5/patch/"
   ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
    ```
    sudo yum groupinstall -y 'Development Tools'
    sudo yum install -y mariadb mariadb-server mysql-devel git cmake gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en autoconf automake libtool libtool-ltdl-devel libiodbc-devel
@@ -53,7 +52,7 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
    sudo zypper install -y git cmake MariaDB-server gcc gcc-c++ libopenssl-devel openssl glibc-locale tar curl libcurl-devel krb5-devel autoconf automake libtool awk
    ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
    ```
    sudo apt-get update
    sudo apt-get install -y mariadb-server unixodbc-dev odbcinst git cmake gcc g++ libssl-dev tar curl libcurl4-openssl-dev libkrb5-dev
@@ -62,9 +61,8 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
 * Download unixODBC source code
    ```shell
    cd $SOURCE_ROOT
-   git clone -b v2.3.9 https://github.com/lurcher/unixODBC.git
+   git clone -b 2.3.12 https://github.com/lurcher/unixODBC.git
    cd unixODBC
-   curl -sSL $PATCH_URL/iconv.diff | git apply --ignore-whitespace -
    autoreconf -fi
    ./configure
    make
@@ -75,7 +73,7 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
 * Download MariaDB Connector/ODBC source code
    ```shell
    cd $SOURCE_ROOT
-   git clone -b 3.2.5 https://github.com/MariaDB/mariadb-connector-odbc.git
+   git clone -b 3.2.6 https://github.com/MariaDB/mariadb-connector-odbc.git
    cd mariadb-connector-odbc
    git submodule init
    git submodule update
@@ -121,12 +119,7 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
 
 * Update root plugin and create test database (Ubuntu Only)
 
-   * Ubuntu 20.04
-       ```shell
-       sudo mysql -u root -e "USE mysql; UPDATE user SET plugin='mysql_native_password' WHERE User='root'; FLUSH PRIVILEGES;"
-       sudo env PATH=$PATH mysql -u root -e "CREATE DATABASE IF NOT EXISTS test;"
-       ```
-   * Ubuntu (22.04, 24.04, 24.10)
+   * Ubuntu (22.04, 24.04, 24.10, 25.04)
       ```shell
       sudo env PATH=$PATH mysql -u root -e "ALTER USER 'root'@'localhost' IDENTIFIED VIA mysql_native_password USING PASSWORD('');"
       sudo env PATH=$PATH mysql -u root -e 'CREATE DATABASE IF NOT EXISTS test;'
