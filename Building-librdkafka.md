@@ -2,12 +2,12 @@
 
 Below versions of librdkafka are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.8, 8.10) have `1.6.1-1.el8`
-*   RHEL (9.2, 9.4, 9.5) have `1.6.1-102.el9`
+*   RHEL 8.10 has `1.6.1-1.el8`
+*   RHEL (9.4, 9.5) have `1.6.1-102.el9`
 *   SLES 15 SP6 has `0.11.6-1.6.1`
 
-The instructions provided below specify the steps to build librdkafka version 2.10.0 on Linux on IBM Z for following distributions:
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+The instructions provided below specify the steps to build librdkafka version 2.10.1 on Linux on IBM Z for following distributions:
+*   RHEL (8.10, 9.4, 9.5)
 *   SLES 15 SP6
 *   Ubuntu (22.04, 24.04, 24.10)
 
@@ -24,7 +24,7 @@ If you want to build librdkafka using manual steps, go to STEP 1.2.
 Use the following commands to build librdkafka using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/librdkafka). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.10.0/build_librdkafka.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.10.1/build_librdkafka.sh
 
 # Build librdkafka
 bash build_librdkafka.sh   [Provide -t option for executing build with tests]
@@ -85,7 +85,7 @@ openssl version
 *   Download source
 	```bash
 	cd $SOURCE_ROOT
-	git clone -b v2.10.0 https://github.com/confluentinc/librdkafka.git
+	git clone -b v2.10.1 https://github.com/confluentinc/librdkafka.git
 	cd librdkafka/
 	```
 
