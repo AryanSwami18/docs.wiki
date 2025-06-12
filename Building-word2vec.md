@@ -1,9 +1,9 @@
 # Building word2vec
 
 The instructions provided below specify the steps to build [word2vec](https://code.google.com/archive/p/word2vec/) version 0.1c on Linux on IBM Z for following distributions:
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*	RHEL (8.10, 9.4, 9.5)
 *	SLES 15 SP6
-*	Ubuntu (20.04, 22.04, 24.04, 24.10)
+*	Ubuntu (22.04, 24.04)
 
 _**General notes:**_ 
       
@@ -15,7 +15,7 @@ _**General notes:**_
 
 ## 1. Install standard utilities, packages and platform specific dependencies
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 
    ```shell
     sudo yum install -y gcc make wget tar unzip
@@ -27,7 +27,7 @@ _**General notes:**_
     sudo zypper install -y gcc make wget tar unzip
    ```
    
-* Ubuntu (20.04, 22.04, 24.04, 24.10)   
+* Ubuntu (22.04, 24.04)   
     
    ```shell
     sudo apt-get update
