@@ -2,18 +2,17 @@
 
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.8, 8.10) have `1.8.14`
-* RHEL (9.2, 9.4, 9.5) have `1.9.1`
+* RHEL 8.10 has `1.8.14`
+* RHEL (9.4, 9.5) have `1.9.1`
 * SLES 15 SP6 has `1.8.14`
-* Ubuntu 20.04 has `1.8.17`
 * Ubuntu 22.04 has `1.9.1`
-* Ubuntu (24.04, 24.10) have `1.9.8`
+* Ubuntu (24.04, 24.10, 25.04) have `1.9.8`
 
-The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.13.2 on Linux on IBM Z for
+The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.14.0 on Linux on IBM Z for
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
 
 _**General Notes:**_
 
@@ -30,7 +29,7 @@ _**General Notes:**_
    Use the following commands to build doxygen using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Doxygen/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.13.2/build_doxygen.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.14.0/build_doxygen.sh
 
    # Build doxygen
    bash build_doxygen.sh [Provide -t option for executing build with tests]
@@ -42,7 +41,7 @@ In case of error, check `logs` for more details or go to STEP 1.2 to follow manu
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.2, 9.4, 9.5)
     ```sh
     sudo yum install -y git flex bison wget unzip gcc gcc-c++ python3 make qt5-devel texlive diffutils openssl-devel cmake
     ```
@@ -51,14 +50,8 @@ export SOURCE_ROOT=/<source_root>/
     ```sh
     sudo zypper install -y git flex bison wget tar unzip gcc gcc-c++ libxml2-devel glibc-locale texlive-bibtex-bin  make libqt5-qtbase-devel cmake openssl-devel
     ```
-
-  * Ubuntu 20.04
-    ```sh
-    sudo apt-get update
-    sudo apt-get install -y git flex bison wget unzip python qt5-default build-essential libxml2-utils cmake texlive-full texlive-latex-extra
-    ```
     
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 24.10, 25.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git flex bison wget unzip python-is-python3 qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools build-essential libxml2-utils cmake texlive-latex-extra texlive-full
@@ -67,7 +60,7 @@ export SOURCE_ROOT=/<source_root>/
 ### 1.3. Download source code
   ```sh
   cd $SOURCE_ROOT
-  git clone -b Release_1_13_2 https://github.com/doxygen/doxygen.git
+  git clone -b Release_1_14_0 https://github.com/doxygen/doxygen.git
   cd doxygen
   ```
 
@@ -86,10 +79,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * Download manual and install
   ```sh
-  wget https://github.com/doxygen/doxygen/releases/download/Release_1_13_2/doxygen_manual-1.13.2.pdf.zip
-  unzip doxygen_manual-1.13.2.pdf.zip
+  wget https://github.com/doxygen/doxygen/releases/download/Release_1_14_0/doxygen_manual-1.14.0.pdf.zip
+  unzip doxygen_manual-1.14.0.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.13.2.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.14.0.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
