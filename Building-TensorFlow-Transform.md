@@ -129,6 +129,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   git apply ../tfx-bsl.diff
 
   sudo touch /usr/local/include/immintrin.h
+  sed -i "175s/.*/      'protobuf==4.25.6;python_version>=\"3.11\"',/" setup.py  #Required only for Python 3.11
   sed -i "179s/.*/            default=\'>=2.16,<2.19\',/" setup.py
   export BAZEL_HTTP_TIMEOUT=300
   python3 setup.py bdist_wheel
@@ -154,6 +155,7 @@ It is also possible to build and install TensorFlow Transform manually. This ste
 
   ```shell
   cd $SOURCE_ROOT/transform
+  sed -i "49s/.*/      'protobuf==4.25.6;python_version>=\"3.11\"',/" setup.py  #Required only for Python 3.11
   sed -i "55s/.*/            default=\'>=2.16,<2.19\',/" setup.py
   python3 setup.py install --user
   ```
