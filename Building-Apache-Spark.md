@@ -3,9 +3,9 @@
 
 The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 3.5.4 in Standalone Mode on Linux on IBM Z for the following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5, 9.6)
 * SLES 15 SP6
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
 Limitation: Hive does not currently fully support big-endian systems. The use of this component should be avoided.
 
@@ -38,14 +38,14 @@ If the build completes successfully, go to STEP 5. In case of error, check logs 
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.10)
+* RHEL 8.10
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
   sudo yum install -y wget tar git libtool autoconf make curl python3 procps-ng
   ```
   
-* RHEL (9.2, 9.4, 9.5)
+* RHEL (9.4, 9.5, 9.6)
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y wget tar git libtool autoconf curl gcc make gcc-c++ zip unzip gzip gawk python3 procps
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10)
 
   ```bash
   sudo apt-get update
@@ -80,7 +80,7 @@ export SOURCE_ROOT=/<source_root>/
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
 
   * With OpenJDK 11
-    * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+    * RHEL (8.10, 9.4, 9.5, 9.6)
     ```bash
     sudo yum install -y java-11-openjdk java-11-openjdk-devel
     ```
@@ -88,13 +88,13 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-    * Ubuntu (20.04, 22.04, 24.04, 24.10)
+    * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-11-jdk
     ```
 
   * With OpenJDK 17
-    * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+    * RHEL (8.10, 9.4, 9.5, 9.6)
     ```bash
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
@@ -102,7 +102,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
-    * Ubuntu (20.04, 22.04, 24.04, 24.10)
+    * Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-17-jdk 
     ```
