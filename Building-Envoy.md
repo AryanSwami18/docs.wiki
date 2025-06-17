@@ -167,7 +167,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 *   Download Envoy and Apply Patches
     ```bash
     cd "$SOURCE_ROOT"/
-    git clone --depth 1 -b 1.34.0 https://github.com/envoyproxy/envoy.git
+    git clone --depth 1 -b v1.34.0 https://github.com/envoyproxy/envoy.git
     cd envoy
 
     ./bazel/setup_clang.sh "/usr" ### For RHEL and SLES only
