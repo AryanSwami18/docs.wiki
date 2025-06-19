@@ -1,7 +1,7 @@
 # Building Kind
 
 The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.29.0 on Linux on IBM Z for the following distributions:
-*	RHEL (8.10, 9.2, 9.4, 9.5, 9.6)
+*	RHEL (8.10, 9.4, 9.5, 9.6)
 *	SLES 15 SP6
 *	Ubuntu (22.04, 24.04, 24.10, 25.04)
 
@@ -52,7 +52,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ### 3.1.  Install Basic Dependencies
 
-* RHEL (8.10, 9.2, 9.4, 9.5, 9.6)
+* RHEL (8.10, 9.4, 9.5, 9.6)
 
   ```bash
   sudo yum remove -y podman buildah
