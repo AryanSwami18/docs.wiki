@@ -1,16 +1,16 @@
 # Building Kind
 
-The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.27.0 on Linux on IBM Z for the following distributions:
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.29.0 on Linux on IBM Z for the following distributions:
+*	RHEL (8.10, 9.2, 9.4, 9.5, 9.6)
 *	SLES 15 SP6
-*	Ubuntu (20.04, 22.04, 24.04, 24.10)
+*	Ubuntu (22.04, 24.04, 24.10, 25.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Kind(0.27.0) was verified with docker version 27.4.1 at the time of creation of these instructions._
+_**Note:** Kind(0.29.0) was verified with docker version 27.4.1 at the time of creation of these instructions._
 
 ## 1. Build environment set up
 
@@ -35,7 +35,7 @@ If you want to build Kind using manual steps, go to STEP 3.
 Use the following commands to build Kind using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kind). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.27.0/build_kind.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.29.0/build_kind.sh
 
 # Build Kind
 bash build_kind.sh   [Provide -t option for executing build with tests]
@@ -47,12 +47,12 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.27.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.29.0/patch"
 ```
 
 ### 3.1.  Install Basic Dependencies
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.2, 9.4, 9.5, 9.6)
 
   ```bash
   sudo yum remove -y podman buildah
@@ -69,7 +69,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export CC=gcc
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 24.10, 25.04)
 
   ```bash
   sudo apt-get update
@@ -84,27 +84,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo apt-get update
   sudo apt-get install -y patch git curl make tar gcc wget make docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin clang
   ```
-
-### 3.2. Install Go 1.23.4
-
-```bash
-cd $SOURCE_ROOT
-export GO_VERSION="1.23.4"
-wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
-chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
-sudo ln -sf /usr/local/go/bin/go /usr/bin/
-sudo ln -sf /usr/local/go/bin/gofmt /usr/bin/
-sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc # (Only on RHEL and SLES)
-go version
-```
-### 3.3. Export Go path
-
-```bash
-mkdir $SOURCE_ROOT/go
-export GOPATH=$SOURCE_ROOT/go
-```
-
+  
 ## 4. Build Kind binary and images
 
 ### 4.1. Start docker service
@@ -117,7 +97,7 @@ sudo service docker start
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v0.27.0 https://github.com/kubernetes-sigs/kind.git
+git clone -b v0.29.0 https://github.com/kubernetes-sigs/kind.git
 cd $SOURCE_ROOT/kind
 curl -s $PATCH_URL/kind.patch | git apply --ignore-whitespace -
 ```
@@ -152,23 +132,23 @@ make integration
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v0.17.10 https://github.com/kubernetes/release.git
+git clone -b v0.18.0 https://github.com/kubernetes/release.git
 cd release
 curl -s $PATCH_URL/release.patch | git apply --ignore-whitespace -
 export REGISTRY=<registry-url>
 docker buildx inspect
 cd images/build/cross/
 TARGETPLATFORM=s390x make container
-docker inspect ${REGISTRY}/kube-cross-s390x:v1.31.0-go1.23.4-bookworm.0 | grep Arch
+docker inspect ${REGISTRY}/kube-cross-s390x:v1.33.1-go1.24.2-bookworm.0 | grep Arch
 ```
 
 ### 6.2. Build Node image
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.31.0 https://github.com/kubernetes/kubernetes.git
+git clone -b v1.33.1 https://github.com/kubernetes/kubernetes.git
 cd kubernetes
-sed -i 's,v1.31.0-go1.22.5-bullseye.0,v1.31.0-go1.23.4-bookworm.0,g' build/build-image/cross/VERSION
+sed -i 's,v1.33.0-go1.24.2-bullseye.0,v1.33.0-go1.24.2-bookworm.0,g' build/build-image/cross/VERSION
 docker buildx use default
 KUBE_CROSS_IMAGE=${REGISTRY}/kube-cross-s390x kind build node-image
 docker images | grep node
