@@ -2,14 +2,14 @@
 
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.10, 9.4, 9.5) have `4.5.0`
+* RHEL (8.10, 9.4, 9.5, 9.6, 10.0) have `4.5.1`
 * SLES 15 SP6 has `4.3.1`
 * Ubuntu 22.04 has `4.1.2`
 * Ubuntu 24.04 has `4.3.3`
 * Ubuntu 24.10 has `4.4.1`
 * Ubuntu 25.04 has `4.4.3`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.5.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.5.1 on Linux on IBM Z for following distributions:
 * SLES 15 SP6
 *	Ubuntu (22.04, 24.04, 24.10, 25.04)
 
@@ -22,10 +22,10 @@ The instructions provided below specify the steps to build [R](https://cran.r-pr
 
 If you want to build R using manual steps, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.0/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.1/build_r.sh).  Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.0/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.1/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -t option for executing build along with tests] 
@@ -55,9 +55,9 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  curl -sSL https://cran.r-project.org/src/base/R-4/R-4.5.0.tar.gz | tar xzf -
+  curl -sSL https://cran.r-project.org/src/base/R-4/R-4.5.1.tar.gz | tar xzf -
   mkdir build && cd build
-  ../R-4.5.0/configure --with-x=no --with-pcre1 --disable-java
+  ../R-4.5.1/configure --with-x=no --with-pcre1 --disable-java
   make -j$(nproc)
   sudo make install
   ```
