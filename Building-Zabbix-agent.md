@@ -2,13 +2,13 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `6.0.36`
+*   RHEL (8.10, 9.4, 9.5, 9.6) have `7.0.11`
 *   SLES 15 SP6 has `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 24.10 has `7.0.2`
 
-The instructions provided below specify the steps to build Zabbix agent version 7.0.12 on Linux on IBM Z for following distributions:
-*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+The instructions provided below specify the steps to build Zabbix agent version 7.0.13 on Linux on IBM Z for following distributions:
+*    RHEL (8.10, 9.4, 9.5, 9.6)
 *    SLES 15 SP6
 *    Ubuntu (22.04, 24.04, 24.10)
 
@@ -37,7 +37,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5, 9.6)
   
   ```
   sudo yum install -y tar wget make gcc pcre-devel
@@ -62,14 +62,14 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
 
     ```
     cd $SOURCE_ROOT
-    wget https://cdn.zabbix.com/zabbix/sources/stable/7.0/zabbix-7.0.12.tar.gz
-    tar -xzf zabbix-7.0.12.tar.gz
+    wget https://cdn.zabbix.com/zabbix/sources/stable/7.0/zabbix-7.0.13.tar.gz
+    tar -xzf zabbix-7.0.13.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```
-    cd $SOURCE_ROOT/zabbix-7.0.12
+    cd $SOURCE_ROOT/zabbix-7.0.13
     export CFLAGS="-std=gnu99"
     ./configure --enable-agent
     make

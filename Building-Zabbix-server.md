@@ -2,14 +2,14 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5) have `6.0.36`
+*   RHEL (8.10, 9.4, 9.5, 9.6) have `6.0.36`
 *   SLES 15 SP6 has `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 24.10 has `7.0.2`
 
 The instructions provided below specify the steps to build Zabbix server version 7.0.12 on Linux on IBM Z for following distributions:
-*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-*    SLES (15 SP5, 15 SP6)
+*    RHEL (8.10, 9.4, 9.5, 9.6)
+*    SLES (15 SP6)
 *    Ubuntu (22.04, 24.04, 24.10)
 
 ### **_General Notes:_**
@@ -62,14 +62,14 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo mv MariaDB.repo /etc/yum.repos.d/
     
     sudo yum install -y autoconf libtool cmake openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline  \
-    libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel \
-    gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils  initscripts httpd tar wget curl vim pcre \
-    pcre-devel pcre2-devel make net-snmp net-snmp-devel httpd-devel git libxml2-devel libjpeg-devel libpng-devel freetype \ 
-    freetype-devel openldap openldap-devel libevent-devel libyaml-devel perl-IPC-Run3 bzip2-devel curl-devel enchant-devel \
-    gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel libXpm-devel libxslt-devel recode-devel readline-devel \
-    gdbm-devel php-fpm libdb-devel automake patch pkgconfig perl-YAML-LibYAML perl-Path-Tiny ncurses-devel boost-devel check-devel \
-    perl-Test-Simple perl-Time-HiRes  pam-devel hostname unixODBC-devel bison aspell MariaDB-server MariaDB-client mysql-devel    
-sudo yum groupinstall -y 'Development Tools'
+      libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel \
+      gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils  initscripts httpd tar wget curl vim pcre \
+      pcre-devel pcre2-devel make net-snmp net-snmp-devel httpd-devel git libxml2-devel libjpeg-devel libpng-devel freetype \ 
+      freetype-devel openldap openldap-devel libevent-devel libyaml-devel perl-IPC-Run3 bzip2-devel curl-devel enchant-devel \
+      gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel libXpm-devel libxslt-devel recode-devel readline-devel \
+      gdbm-devel php-fpm libdb-devel automake patch pkgconfig perl-YAML-LibYAML perl-Path-Tiny ncurses-devel boost-devel check-devel \
+      perl-Test-Simple perl-Time-HiRes  pam-devel hostname unixODBC-devel bison aspell MariaDB-server MariaDB-client mysql-devel    
+    sudo yum groupinstall -y 'Development Tools'
     ```
 
 * RHEL (9.2, 9.4)
@@ -255,7 +255,7 @@ sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b 7.0.12 --depth 1 https://github.com/zabbix/zabbix.git
+    git clone -b 7.0.13 --depth 1 https://github.com/zabbix/zabbix.git
     cd zabbix
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
