@@ -4,7 +4,7 @@ Below versions of Grafana are available in respective distributions at the time 
 
 * RHEL 8.10 has `9.2.10`
 * RHEL (9.4, 9.5) have `10.2.6`
-* SLES 15 SP6 have `10.4.15`
+* SLES 15 SP6 has `11.5.5`
 
 The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 12.0.0 on Linux on IBM Z for following distributions:
 
