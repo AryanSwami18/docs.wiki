@@ -6,19 +6,19 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.8.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm (v2.8.1) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-* RHEL (8.8, 8.10)
+* RHEL (8.10)
   ```bash
   sudo yum install -y hostname curl which procps tar wget python3 diffutils
   sudo ln /usr/bin/python3 /usr/bin/python
   ```
 
-* RHEL (9.2, 9.4, 9.5)
+* RHEL (9.4, 9.5, 9.6, 10.0)
   ```bash
   sudo yum install -y curl which procps tar wget python3
   ```
@@ -29,7 +29,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln -sf /usr/bin/python3.11 /usr/bin/python3
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 25.04)
   ```bash
   sudo apt update
   sudo apt-get install -y curl tar wget python3 gnupg2
@@ -37,7 +37,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ## 2. Install Java
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.2, 9.4, 9.5, 9.6, 10.0)
 
    * With Eclipse Temurin
       * Download and install Eclipse Temurin JDK (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
       * Download and install IBM Semeru Runtime (Java 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
 
-   * With OpenJDK17 
+   * With OpenJDK17 (Except for RHEL 10.0)
       ```bash
       sudo yum install -y java-17-openjdk-devel
       ```
@@ -73,13 +73,13 @@ export SOURCE_ROOT=/<source_root>/
       sudo zypper install -y java-21-openjdk-devel
       ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 25.04)
 
    * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 17 or 21) on all above mentioned distribution (except Ubuntu 25.04) from [here](https://adoptium.net/temurin/releases/).
 
    * With IBM Semeru Runtime
-      * Download and install IBM Semeru Runtime (Java 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
+      * Download and install IBM Semeru Runtime (Java 17 or 21) on all above mentioned distribution (except Ubuntu 25.04) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK17
       ```bash
@@ -158,4 +158,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.8.0/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.8.1/DEVELOPER.md
