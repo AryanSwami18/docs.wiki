@@ -121,7 +121,7 @@ nvm use 10
     ```
 - SLES
     ```
-    wget https://dlcdn.apache.org/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.tar.gz
+    wget https://archive.apache.org/dist/maven/maven-3/3.8.8/binaries/apache-maven-3.8.8-bin.tar.gz
     tar -xvzf apache-maven-3.8.8-bin.tar.gz
     sudo mv apache-maven-3.8.8 /opt/maven
     echo -e "\nexport M2_HOME=/opt/maven\nexport MAVEN_HOME=/opt/maven\nexport PATH=\$PATH:\$M2_HOME/bin" | sudo tee -a /etc/environment > /dev/null
