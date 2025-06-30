@@ -16,7 +16,7 @@ export SOURCE_ROOT=/<source_root>/
 
 * RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
 
-  * With OpenJDK 17:
+  * With OpenJDK 17 (Except for RHEL 10.0):
     ```
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
