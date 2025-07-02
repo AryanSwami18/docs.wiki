@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Couchbase](https://www.couchbase.com/products/server) version 7.6.5 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5)
 * SLES 15 SP6
 * Ubuntu (22.04, 24.04)
 
@@ -42,7 +42,7 @@ mkdir -p $CACHE_DIRECTORY
 
 ### 2.1. Install the system dependencies
 
-*   RHEL (8.8, 8.10)
+*   RHEL (8.10)
 ```bash
 sudo subscription-manager repos --enable codeready-builder-for-rhel-8-s390x-rpms
 sudo subscription-manager repos --enable rhel-8-for-s390x-appstream-rpms
@@ -65,7 +65,7 @@ export PATH=/opt/rh/gcc-toolset-11/root/usr/bin:$PATH
 export LANG=en_US.UTF-8
 ```
 
-*   RHEL (9.2, 9.4, 9.5)
+*   RHEL (9.4, 9.5)
 ```bash
 sudo subscription-manager repos --enable codeready-builder-for-rhel-9-s390x-rpms
 sudo subscription-manager repos --enable rhel-9-for-s390x-appstream-rpms
@@ -404,7 +404,7 @@ PACKAGE_SNAPPY=$NAME_SNAPPY-linux-s390x-$VERSION_SNAPPY-$BUILD_SNAPPY
 cd $SOURCE_ROOT
 git clone -b $VERSION_SNAPPY --depth 1 https://github.com/google/snappy.git
 cd snappy
-wget --no-check-certificate https://raw.githubusercontent.com/couchbase/tlm/7.6.2/deps/packages/snappy/snappy.patch
+wget https://raw.githubusercontent.com/couchbase/tlm/7.6.5/deps/packages/snappy/snappy.patch
 git apply snappy.patch
 cmake -D CMAKE_INSTALL_PREFIX=$(pwd)/_build \
     -D SNAPPY_BUILD_TESTS=OFF \
@@ -1099,7 +1099,7 @@ cd $SOURCE_ROOT
 FMT_BUILD_DIR=$SOURCE_ROOT/fmt/_build
 git clone -b $VERSION_SPDLOG --depth 1 https://github.com/gabime/spdlog.git
 cd spdlog
-wget https://raw.githubusercontent.com/couchbase/tlm/7.6.2/deps/packages/spdlog/custom_level_names.patch
+wget https://raw.githubusercontent.com/couchbase/tlm/7.6.5/deps/packages/spdlog/custom_level_names.patch
 git apply custom_level_names.patch
 mkdir build && cd build
 cmake  \
@@ -1383,10 +1383,10 @@ sudo mv repo /usr/bin
   export OPENSSL_CONF=$SOURCE_ROOT/openssl-3.1.4/_build/etc/openssl
   ```
 
-* Download the ssh tool (only for ubuntu22.04, rhel9.2, sles15.6 to avoid openssl mismatch error)
+* Download the ssh tool (only for ubuntu22.04, sles15.6 to avoid openssl mismatch error)
 
   ```bash
-  wget --no-check-certificate https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-9.4p1.tar.gz
+  wget https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-9.4p1.tar.gz
   tar -xzf openssh-9.4p1.tar.gz
   cd openssh-9.4p1
   ./configure --prefix=/usr/local --with-ssl-dir=$OPENSSL_ROOT_DIR
@@ -1407,7 +1407,7 @@ sudo mv repo /usr/bin
   git config --global user.name  "your_name"
   ```
 
-  Clone the Couchbase 7.6.2 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
+  Clone the Couchbase 7.6.5 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
 
   ```bash
   export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt #for ubuntu
@@ -1415,7 +1415,7 @@ sudo mv repo /usr/bin
   export SSL_CERT_FILE=/etc/ssl/ca-bundle.pem #for sles
   mkdir -p $SOURCE_ROOT/couchbase
   cd $SOURCE_ROOT/couchbase
-  repo init -u https://github.com/couchbase/manifest -m released/couchbase-server/7.6.2.xml
+  repo init -u https://github.com/couchbase/manifest -m released/couchbase-server/7.6.5.xml
   repo sync
 
   sudo git config --system --add safe.directory '*'
@@ -1489,8 +1489,8 @@ cluster_tests
 sudo $SOURCE_ROOT/couchbase/install/bin/couchbase-server --start
 ```
 
-You can view the Couchbase UI at `http://<hostname>:8091`. Follow [this](https://docs.couchbase.com/tutorials/getting-started-ce/setup-cluster/tutorial_en.html) tutorial to get started with couchbase. Please note that you can not load sample buckets because the cbimport tool is not supported on s390x. Check [this](https://github.com/couchbase/tlm/tree/7.6.2#cbbackupmgr-cbimport-and-cbexport) link for more details.
+You can view the Couchbase UI at `http://<hostname>:8091`. Follow [this](https://docs.couchbase.com/tutorials/getting-started-ce/setup-cluster/tutorial_en.html) tutorial to get started with couchbase. Please note that you can not load sample buckets because the cbimport tool is not supported on s390x. Check [this](https://github.com/couchbase/tlm/tree/7.6.5#cbbackupmgr-cbimport-and-cbexport) link for more details.
 
 ## References:
 - http://www.couchbase.com/nosql-databases/couchbase-server
-- https://github.com/couchbase/tlm/blob/7.6.2/README.markdown
+- https://github.com/couchbase/tlm/blob/7.6.5/README.markdown
