@@ -29,7 +29,6 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ```shell
 export SOURCE_ROOT=/<source_root>/
 export NUMPY_VERSION="2.0.2"
-export SETUPTOOLS_USE_DISTUTILS=stdlib
 ```
 * Only when choosing Python version 3.9
   ```shell   
@@ -103,7 +102,9 @@ sudo update-alternatives --install /usr/local/bin/pip3 pip3 /usr/local/bin/pip${
 
 Install additional python packages
 ```shell
-pip3 install wheel==0.41.3 setuptools==70.0.0 numpy==$NUMPY_VERSION ml-dtypes==0.4.1 h5py==3.13.0 scipy==1.13.1
+pip3 install wheel==0.41.3 setuptools==70.0.0
+pip3 install numpy==$NUMPY_VERSION h5py==3.13.0 scipy==1.13.1
+SETUPTOOLS_USE_DISTUTILS=local pip3 install ml-dtypes==0.4.1
 ```
 
 ### 2.5.  Build ICU data in big-endian format
