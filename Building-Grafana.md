@@ -10,7 +10,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
 
 * RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* Ubuntu (22.04, 24.04, 25.04)
 
 ### _**General Notes:**_
 
@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y make gcc gcc-c++ wget tar git-core xz gzip curl patch python3
   ```
 
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* Ubuntu (22.04, 24.04, 25.04)
 
   ```bash
   sudo apt-get update
