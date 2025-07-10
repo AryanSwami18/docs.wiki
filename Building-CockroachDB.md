@@ -1,7 +1,7 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 24.3.10 on Linux on IBM Z for the following distributions:
-* RHEL (8.10, 9.4, 9.5)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 24.3.14 on Linux on IBM Z for the following distributions:
+* RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
 * Ubuntu (22.04, 24.04)
 
 ### _**Important Notes:**_
@@ -13,10 +13,16 @@ The instructions provided below specify the steps to build [CockroachDB](https:/
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
   ```
   
-  * RHEL (9.4, 9.5)
+  * RHEL (9.4, 9.5, 9.6)
   ```bash 
   sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
   sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
+  ```
+
+  * RHEL (10.0)
+  ```bash 
+  sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms
+  sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
   ```
 
 ### _**General Notes:**_
@@ -32,7 +38,7 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 1.2
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.3.10/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.3.14/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -43,7 +49,7 @@ If the build completes successfully, go to STEP 3. In case of error, check logs 
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.3.10/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/24.3.14/patch
 ```
 
 * RHEL 8.10
@@ -51,7 +57,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel keyutils-libs-devel bsdtar
     ```
 
-* RHEL (9.4, 9.5)
+* RHEL (9.4, 9.5, 9.6, 10.0)
     ```bash
     sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 zlib-devel diffutils libtool libarchive keyutils-libs-devel bsdtar
     ```
@@ -95,7 +101,7 @@ export GOROOT_BOOTSTRAP=$SOURCE_ROOT/go_bootstrap/go
 cd $SOURCE_ROOT
 git clone -b go$GO_VERSION https://go.googlesource.com/go goroot
 cd goroot
-wget -O go.patch https://raw.githubusercontent.com/cockroachdb/cockroach/v24.3.10/build/teamcity/internal/release/build-and-publish-patched-go/diff.patch
+wget -O go.patch https://raw.githubusercontent.com/cockroachdb/cockroach/v24.3.14/build/teamcity/internal/release/build-and-publish-patched-go/diff.patch
 git apply --reject --whitespace=fix go.patch
 cd src
 ./make.bash
@@ -123,6 +129,7 @@ curl -sSLO https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel
 sed -i '368,$d' bazel.patch
 sed -i "s#RULES_JAVA_ROOT_PATH#$SOURCE_ROOT#g" bazel.patch
 patch -p1 < bazel.patch || error "Patch bazel"
+export JAVA_HOME=/usr/lib/jvm/java-21-openjdk && export PATH=$JAVA_HOME/bin:$PATH #only on rhel 10.0 and rhel 9.6
 env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
 
 export PATH=$PATH:$SOURCE_ROOT/bazel/output/
@@ -160,7 +167,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b v24.3.10 --depth 1 https://github.com/cockroachdb/cockroach.git
+    git clone -b v24.3.14 --depth 1 https://github.com/cockroachdb/cockroach.git
     cd cockroach
     ```
 
@@ -193,6 +200,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
     echo "test --test_tmpdir=$SOURCE_ROOT/cockroach/tmp" >> .bazelrc.user
     ./dev doctor
     ./dev build
+    sed -i '/#include/ a #include <cstdint>' /home/test/cockroach/c-deps/geos/include/geos/shape/fractal/HilbertEncoder.h  #only on rhel 10.0
     bazel build c-deps:libgeos --config force_build_cdeps
     sudo cp cockroach /usr/local/bin
     sudo mkdir -p /usr/local/lib/cockroach
@@ -253,12 +261,12 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v24.3.10-dev
+Build Tag:        v24.3.14-dev
 Build Time:
 Distribution:     CCL
 Platform:         linux s390x
 Go Version:       go1.22.8 X:nocoverageredesign
-C Compiler:       gcc 10.5.0
+C Compiler:       gcc 11.4.0
 Build Commit ID:
 Build Type:
 Enabled Assertions: false
