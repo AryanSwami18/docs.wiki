@@ -3,13 +3,12 @@
 Below version of InfluxDB is available in respective distributions at the time of creation of these build instructions:
 
 *   SLES 15 SP6 has `1.11.1`
-*   Ubuntu 20.04 has `1.6.4`
 *   Ubuntu (22.04, 24.04, 24.10) have `1.6.7`
 
 The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 2.7.11 on Linux on IBM Z for the following distributions:
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   RHEL (8.10, 9.4, 9.5)
 *   SLES (15 SP6)
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -36,13 +35,13 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (8.8, 8.10)
+*   RHEL 8.10
     ```bash
     sudo yum install -y clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
     ```
 
-*   RHEL (9.2, 9.4, 9.5)
+*   RHEL (9.4, 9.5)
     ```bash
     sudo yum install -y --allowerasing clang git gcc gcc-c++ wget protobuf protobuf-devel tar curl patch pkg-config make nodejs python3
     sudo ln -sf /usr/bin/python3 /usr/bin/python
@@ -53,7 +52,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo zypper install -y git gcc gcc-c++ wget which protobuf-devel tar gzip curl patch pkg-config nodejs20 make clang7   
     ```
 
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 24.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y clang git gcc g++ wget bzr protobuf-compiler libprotobuf-dev curl pkg-config make nodejs
