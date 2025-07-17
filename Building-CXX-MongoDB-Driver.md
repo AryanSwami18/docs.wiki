@@ -2,13 +2,13 @@
 
 Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (22.04, 24.04, 24.10, 25.04) has `1.1.3`
+* Ubuntu (22.04, 24.04, 25.04) has `1.1.3`
 
-The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) 4.1.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) 4.1.1 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_ 
  
@@ -16,14 +16,14 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-## 1. Build and Install CXX MongoDB Driver 4.1.0
+## 1. Build and Install CXX MongoDB Driver
 
 ### 1.1. Install dependencies	
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
 
-* RHEL (8.10, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel git tar wget curl diffutils cmake python3 libarchive libzstd-devel
   ```
@@ -33,7 +33,7 @@ _**General Notes:**_
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ make libopenssl-devel pkg-config snappy-devel git tar wget curl gzip libzstd-devel
   ```
   
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* Ubuntu (22.04, 24.04, 25.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc g++ libsasl2-dev libssl-dev libsnappy-dev make pkg-config git tar wget curl python3 libzstd-dev
@@ -57,7 +57,7 @@ _**General Notes:**_
   cd $SOURCE_ROOT
   git clone https://github.com/mongodb/mongo-cxx-driver.git
   cd mongo-cxx-driver
-  git checkout r4.1.0
+  git checkout r4.1.1
   cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
   sudo cmake --build .
