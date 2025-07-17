@@ -2,8 +2,7 @@
 
 Below versions of [Apache JMeter](https://jmeter.apache.org/index.html) are available in respective distributions at the time of creation of these instructions:
 
-*    Ubuntu 20.04 has `2.13-4`
-*    Ubuntu (22.04, 24.04, 24.10) has `2.13-5`
+*    Ubuntu (22.04, 24.04, 25.04) has `2.13-5`
 
 #### _General Notes:_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -29,19 +28,19 @@ sudo ldconfig /usr/local/lib64
 
 #### 2. Install Java 
 
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*	RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
 		sudo yum install -y tar wget curl fontconfig
 		```
-		* Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+		* Download and install IBM Semeru Runtime (Java 8, 11, 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 		```
 		sudo yum install -y tar wget curl fontconfig
 		```
-		* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+		* Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases?version=21&mode=filter&os=any&arch=any).
 
 		* Download and install Eclipse Adoptium Temurin Runtime (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz).
 
@@ -55,10 +54,15 @@ sudo ldconfig /usr/local/lib64
 		sudo yum install -y java-11-openjdk tar wget curl
 		```
 
-	* With OpenJDK17 (Only for RHEL 8.x, 9.x)
+	* With OpenJDK17
 		```
 		sudo yum install -y java-17-openjdk tar wget curl
 		```
+
+	* With OpenJDK21
+		```
+		sudo yum install -y java-21-openjdk tar wget curl
+		```	
 
 *	SLES 15 SP6
 
@@ -66,14 +70,14 @@ sudo ldconfig /usr/local/lib64
 		```
 		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
 		```
-		* Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+		* Download and install IBM Semeru Runtime (Java 8, 11, 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 
 	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 		```
 		sudo zypper install -y curl tar wget dejavu-fonts gawk fontconfig gzip
 		```
-		* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+		* Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17 or 21) from [here](https://adoptium.net/temurin/releases?version=21&mode=filter&os=any&arch=any).
 
 		* Download and install Eclipse Adoptium Temurin Runtime (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz).
 
@@ -92,21 +96,26 @@ sudo ldconfig /usr/local/lib64
 		sudo zypper install -y java-17-openjdk tar wget gzip curl
 		```
 
-*	Ubuntu (20.04, 22.04, 24.04, 24.10)
+	* With OpenJDK21 
+		```
+		sudo zypper install -y java-21-openjdk tar wget gzip curl
+		```	
+
+*	Ubuntu (22.04, 24.04, 25.04)
 
 	* With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
 		```
 		 sudo apt-get update
 		 sudo apt-get install -y tar wget libfontconfig1
 		```
-		* Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+		* Download and install IBM Semeru Runtime (Java 8, 11, 17 or 21) on all above mentioned distribution (except ub25.04) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 	* With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
 		```
 		 sudo apt-get update
 		 sudo apt-get install -y tar wget libfontconfig1
 		```
-		* Download and install Eclipse Adoptium Temurin Runtime (11 or 17) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
+		* Download and install Eclipse Adoptium Temurin Runtime (11, 17 or 21) from [here](https://adoptium.net/temurin/releases?version=21&mode=filter&os=any&arch=any).
 
 		* Download and install Eclipse Adoptium Temurin Runtime (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz).
 
@@ -126,7 +135,13 @@ sudo ldconfig /usr/local/lib64
 
 		```
 
-_**Note:** At the time of creation of these build instructions, versions (jdk8u372-b07\_openj9-0.38.0) (build jdk11.0.19+7) (build jdk-17.0.7+7) of Semeru runtime and versions (jdk8u282-b08) (build jdk-11.0.19+7) (build jdk-17.0.7+7) of Temurin runtime were used._
+	* With OpenJDK21
+		```
+		sudo apt-get install -y openjdk-21-jdk openjdk-21-jdk-headless
+
+		```	
+
+_**Note:** At the time of creation of these build instructions, versions (jdk8u372-b07\_openj9-0.38.0) (build jdk11.0.19+7) (build jdk-17.0.7+7) of Semeru runtime and versions (jdk8u282-b08) (build jdk-11.0.19+7) (build jdk-17.0.7+7) (build jdk-21.0.7_6) of Temurin runtime were used._
 
 #### 3. Set environment variables   
 
