@@ -1,8 +1,8 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.0.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.0.3 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.5)
+- RHEL (8.10, 9.4, 9.5, 9.6)
 - SLES 15 SP6
 - Ubuntu (22.04, 24.04)
 
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.0.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.0.3/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,10 +31,10 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.0.1/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.0.3/patch"
 ```
 
-- RHEL (8.10, 9.4, 9.5)
+- RHEL (8.10, 9.4, 9.5, 9.6)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
@@ -158,7 +158,7 @@ export PYTHON_EXE=python3
 export PYTHON_ENV=/tmp/venv3
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v9.0.1 https://github.com/elastic/beats.git
+git clone -b v9.0.3 https://github.com/elastic/beats.git
 cd beats
 curl -sSL ${PATCH_URL}/metricbeat.patch | git apply
 
@@ -187,7 +187,6 @@ make system-tests
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/auditbeat
-go mod edit -replace=github.com/elastic/ebpfevents@v0.6.0=$GOPATH/src/github.com/elastic/ebpfevents
 go mod tidy
 make build
 make update
