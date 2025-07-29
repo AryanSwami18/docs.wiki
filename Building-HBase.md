@@ -1,9 +1,9 @@
 # Building HBase
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.3 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 
@@ -17,30 +17,29 @@ export SOURCE_ROOT=/<source_root>/
 ```
 ### 1.1. Install prerequisites
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.6, 10.0)
 ```bash
-sudo yum install -y git wget tar make gcc ant hostname curl
+sudo yum install -y git wget tar make gcc hostname curl
 ```
 
 * SLES 15 SP6
 ```bash
-sudo zypper install -y git wget tar make gcc ant gawk gzip hostname curl
+sudo zypper install -y git wget tar make gcc gawk gzip hostname curl
 ```
 
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 25.04)
 ```bash
 sudo apt update
-sudo apt-get install -y git wget tar make gcc libjffi-jni hostname curl
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
+sudo apt-get install -y git wget tar make gcc hostname curl
 ```
 
 ### 1.2. Install JDK
 
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-  * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
+  * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) on all above mentioned distribution (except ub25.04) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK
-    * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+    * RHEL (8.10, 9.4, 9.6)
       * Java 8
       ```bash
       sudo yum install -y java-1.8.0-openjdk-devel
@@ -67,7 +66,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
       ```bash
       sudo zypper install -y java-17-openjdk-devel
       ```
-    * Ubuntu (22.04, 24.04, 24.10)
+    * Ubuntu (22.04, 24.04, 25.04)
       * Java 8
       ```bash
       sudo apt-get install -y openjdk-8-jdk
@@ -81,26 +80,14 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib/s390x-linux-gnu/jni/
       sudo  apt-get -y install openjdk-17-jdk
       ```
 
-### 1.3. Build libjffi (Only on RHEL and SLES)
-
-_**Note:** HBase needs a native library (libjffi-1.2.so: java foreign language interface). Build with java 8!_
-
+### 1.3. Download the HBase binary
 ```bash
 cd $SOURCE_ROOT
-wget https://github.com/jnr/jffi/archive/jffi-1.2.23.tar.gz
-tar -xzvf jffi-1.2.23.tar.gz
-cd jffi-jffi-1.2.23
-ant
-export LD_LIBRARY_PATH=${SOURCE_ROOT}/jffi-jffi-1.2.23/build/jni/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
+wget https://archive.apache.org/dist/hbase/2.6.3/hbase-2.6.3-bin.tar.gz
+tar zxf hbase-2.6.3-bin.tar.gz
+export PATH=$SOURCE_ROOT/hbase-2.6.3/bin:$PATH
 ```
-### 1.4. Download the HBase binary
-```bash
-cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.6.2/hbase-2.6.2-bin.tar.gz
-tar zxf hbase-2.6.2-bin.tar.gz
-export PATH=$SOURCE_ROOT/hbase-2.6.2/bin:$PATH
-```
-### 1.5. Set the environment
+### 1.4. Set the environment
 ```bash
  export JAVA_HOME=<path to Java installation directory>
  export PATH=$JAVA_HOME/bin:$PATH
@@ -110,7 +97,7 @@ export PATH=$SOURCE_ROOT/hbase-2.6.2/bin:$PATH
 Use the following commands to run HBase server:
 
 ```bash
-cd hbase-2.6.2/bin
+cd hbase-2.6.3/bin
 start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
@@ -121,12 +108,12 @@ hbase shell
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.6.2, r6b3b36b429cf9a9d74110de79eb3b327b29ebf17, Fri Feb 14 14:39:16 UTC 2025
+Version 2.6.3, r01ac2f51f3bb4cee623ea7dced75bfccbb6b562e, Thu Jul 10 14:49:16 UTC 2025
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
-Version 2.6.2, r6b3b36b429cf9a9d74110de79eb3b327b29ebf17, Fri Feb 14 14:39:16 UTC 2025
-Took 0.0035 seconds                                                                                                                                                                           
+Version 2.6.3, r01ac2f51f3bb4cee623ea7dced75bfccbb6b562e, Thu Jul 10 14:49:16 UTC 2025
+Took 0.0010 seconds                                                                                                                                                                           
 hbase:001:0> create 'test', 'cf'
 Created table test
 Took 3.1871 seconds                                                                                                                                                                           
