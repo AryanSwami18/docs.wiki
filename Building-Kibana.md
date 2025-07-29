@@ -1,8 +1,8 @@
 # Building Kibana
 
-The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 8.17.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 9.0.2 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.5, 9.6)
 * SLES 15 SP6
 * Ubuntu (22.04, 24.04)
 
@@ -18,7 +18,7 @@ If you want to build Kibana using manual steps, go to STEP 2.
 Use the following commands to build Kibana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kibana). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.17.3/build_kibana.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/9.0.2/build_kibana.sh
 
 # Build Kibana
 bash build_kibana.sh
@@ -30,12 +30,12 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/8.17.3/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kibana/9.0.2/patch"
 ```
 
 ### 2.1. Install Basic Dependencies
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.5, 9.6)
 
   ```bash
   sudo yum install -y --allowerasing curl git gcc-c++ gzip make python3 java-11-openjdk-devel unzip zip tar wget patch xz pkg-config expat-devel glib2-devel meson ninja-build brotli gobject-introspection-devel coreutils ed expect file gnupg2 iproute iproute-devel iputils less openssl-devel python3-devel python3-pip python3-requests python3-setuptools python3-six python3-wheel python3-pyyaml zlib-devel
@@ -122,7 +122,7 @@ npm install -g yarn
 
   ```bash
   cd $SOURCE_ROOT
-  git clone --depth 1 -b v8.17.3 https://github.com/elastic/kibana.git
+  git clone --depth 1 -b v9.0.2 https://github.com/elastic/kibana.git
   cd kibana
   ```
 
@@ -166,34 +166,11 @@ npm install -g yarn
   wget $PATCH_URL/integrationtest.sh
   bash integrationtest.sh
   ```
-  
-* Functional tests
-
-  ```bash
-  export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
-  sudo ldconfig
-
-  cd $SOURCE_ROOT/kibana
-  wget $PATCH_URL/functionaltest.sh
-  bash functionaltest.sh
-  ```
 
 _**Notes:**_
 
 * _The following test case failures can be ignored as they are seen on x86 also:_
 
-  `packages/kbn-es/src/utils/docker.test.ts`</br>
-  `packages/kbn-es/src/utils/wait_until_cluster_ready.test.ts`</br>
-  `packages/kbn-alerts-grouping/src/components/alerts_grouping.test.tsx`</br>
-  `packages/kbn-alerts-ui-shared/src/common/hooks/use_update_rule.test.tsx`</br>
-  `packages/kbn-alerts-ui-shared/src/common/hooks/use_create_rule.test.tsx`</br>
-  `packages/kbn-alerts-ui-shared/src/common/hooks/use_get_alerts_group_aggregations_query.test.tsx`</br>
-  `packages/kbn-unified-data-table/src/components/data_table.test.tsx`</br>
-  `packages/shared-ux/chrome/navigation/__jest__/build_nav_tree.test.tsx`</br>
-  `src/dev/build/tasks/nodejs/extract_node_builds_task.test.ts`</br>
-  `src/plugins/links/public/components/dashboard_link/dashboard_link_component.test.tsx`</br>
-  `src/plugins/links/public/components/external_link/external_link_component.test.tsx`</br>
-  `src/plugins/vis_types/vega/public/vega_visualization.test.tsx`</br>
   `node_modules/@elastic/ecs/jest.config.js`</br>
   `node_modules/@elastic/ems-client/jest.config.js`</br>
   `node_modules/@elastic/node-crypto/jest.config.js`</br>
@@ -214,7 +191,7 @@ _**Notes:**_
   `DISABLE_BOOTSTRAP_VALIDATION=true`</br>
   `BROWSERSLIST_IGNORE_OLD_DATA=true`</br>
   
-* _Some integration/functional tests fail as they download and start Intel specific ElasticSearch binary_
+* _Some integration tests fail as they download and start Intel specific ElasticSearch binary_
 
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x_
 
@@ -247,10 +224,10 @@ Open your browser and go to `https://<HOST_IP>:5601` to make sure the Kibana ins
 
 _**Note:**_
 
-* _When Kibana is run for the first time, it generates a unique link in your terminal which can be used to enroll your Kibana instance with Elasticsearch. See [here](https://www.elastic.co/guide/en/kibana/8.17/start-stop.html) for more information on starting Kibana._
+* _When Kibana is run for the first time, it generates a unique link in your terminal which can be used to enroll your Kibana instance with Elasticsearch. See [here](https://www.elastic.co/docs/deploy-manage/maintenance/start-stop-services/start-stop-kibana) for more information on starting Kibana._
 * _In order to access Kibana server through web browser, you might need to change `server.host` field in `$KIBANA_HOME/config/kibana.yml` to `0.0.0.0`. See [here](https://discuss.elastic.co/t/how-to-access-kibana-from-remote-machines/98487/10) for more information._
-* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/guide/en/kibana/8.17/settings.html)._
+* _For more information regarding configuring Kibana, please visit [here](https://www.elastic.co/docs/reference/kibana/configuration-reference/general-settings)._
 
-## References
+## References:
 
 - https://www.elastic.co/products/kibana
