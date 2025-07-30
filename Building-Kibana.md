@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to install [Kibana](https://www.elastic.co/products/kibana) 9.0.2 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.5, 9.6)
+* RHEL (8.10, 9.4, 9.6)
 * SLES 15 SP6
 * Ubuntu (22.04, 24.04)
 
@@ -35,7 +35,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ### 2.1. Install Basic Dependencies
 
-* RHEL (8.10, 9.5, 9.6)
+* RHEL (8.10, 9.4, 9.6)
 
   ```bash
   sudo yum install -y --allowerasing curl git gcc-c++ gzip make python3 java-11-openjdk-devel unzip zip tar wget patch xz pkg-config expat-devel glib2-devel meson ninja-build brotli gobject-introspection-devel coreutils ed expect file gnupg2 iproute iproute-devel iputils less openssl-devel python3-devel python3-pip python3-requests python3-setuptools python3-six python3-wheel python3-pyyaml zlib-devel
@@ -202,7 +202,7 @@ _**Notes:**_
 ```bash
 cd $SOURCE_ROOT/kibana
 sudo mkdir /usr/share/kibana/
-sudo tar -xzf target/kibana-8.17.3-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
+sudo tar -xzf target/kibana-9.0.2-linux-s390x.tar.gz -C /usr/share/kibana --strip-components 1
 sudo ln -sf /usr/share/kibana/bin/* /usr/bin/
 
 sudo groupadd [username]
