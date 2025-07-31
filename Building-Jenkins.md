@@ -1,17 +1,17 @@
 # Building Jenkins
-The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.504.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.516.1 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
+* RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.504.3)._
+* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.516.1)._
 
-_**Note:** Jenkins(v2.504.2) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.516.1) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/).
 
@@ -22,7 +22,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   sudo yum install -y tar wget curl fontconfig
   ```
 
-* RHEL (9.4, 9.5, 9.6, 10.0)
+* RHEL (9.4, 9.6, 10.0)
   ```shell
   sudo yum install -y --allowerasing tar wget curl fontconfig
   ```
@@ -32,7 +32,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   sudo zypper install -y tar wget curl dejavu-fonts gawk fontconfig gzip  
   ```
 
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* Ubuntu (22.04, 24.04, 25.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y tar wget curl libfontconfig1
@@ -47,7 +47,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or Java 21) on all above mentioned distribution (except ub25.04) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.5, 9.6)
+  * RHEL (8.10, 9.4, 9.6)
     ```bash
     sudo yum install -y java-17-openjdk  
     ```
@@ -55,17 +55,17 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-17-jre
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
+  * RHEL (8.10, 9.4, 9.6, 10.0)
     ```bash
     sudo yum install -y java-21-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
