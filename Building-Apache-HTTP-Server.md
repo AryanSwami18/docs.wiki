@@ -9,7 +9,7 @@ Below versions of Apache HTTP Server are available in respective distributions a
 *    Ubuntu 24.04 has `2.4.58`
 *    Ubuntu 25.04 has `2.4.63`
 
-The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.64 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Apache HTTP Server](https://httpd.apache.org/) version 2.4.65 on Linux on IBM Z for following distributions:
 *	RHEL (8.10, 9.4, 9.6, 10.0)
 *	SLES 15 SP6
 *	Ubuntu (22.04, 24.04, 25.04)
@@ -25,7 +25,7 @@ If you want to build Apache http server using manual steps, go to STEP 2.
 Use the following commands to build Apache http server using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheHttpServer). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.64/build_apachehttpserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheHttpServer/2.4.65/build_apachehttpserver.sh
 
 # Build Apache HTTP Server
 bash build_apachehttpserver.sh
@@ -64,7 +64,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 git clone https://github.com/apache/httpd.git 
 cd $SOURCE_ROOT/httpd
-git checkout 2.4.64
+git checkout 2.4.65
 
 cd $SOURCE_ROOT/httpd/srclib
 git clone https://github.com/apache/apr.git
