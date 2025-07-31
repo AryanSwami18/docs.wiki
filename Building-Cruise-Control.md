@@ -1,9 +1,9 @@
 # Building Cruise Control
-The instructions provided below specify the steps to build [Cruise Control](https://github.com/linkedin/cruise-control) 2.5.142 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Cruise Control](https://github.com/linkedin/cruise-control) 2.5.143 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 
@@ -34,12 +34,12 @@ If the build completes successfully, go to STEP 6 for test execution. In case of
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.10)
+* RHEL (8.10)
   ```shell
   sudo yum install -y wget tar git curl gzip procps-ng
   ```
 
-* RHEL (9.2, 9.4, 9.5)
+* RHEL (9.2, 9.4, 9.6)
   ```shell
   sudo yum install -y --allowerasing wget tar git curl gzip procps-ng
   ```
@@ -49,7 +49,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y wget tar git-core curl gzip gawk
   ```
 
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 25.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y wget tar git curl gzip
@@ -60,13 +60,13 @@ _**Note:**_ _If you are building Apache Kafka from source, it is recommended to 
 #### 3. Install Java
 
 * With IBM Semeru Runtime
-    * Download and install IBM Semeru Runtime (Java 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+    * Download and install IBM Semeru Runtime (Java 11) on all above mentioned distribution (except ub25.04) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 * With Eclipse Adoptium Temurin Runtime
   * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (8.8, 8.10, 9.2, 9.4)
+  * RHEL (8.10, 9.2, 9.4, 9.6)
     ```bash
     sudo yum install -y java-11-openjdk java-11-openjdk-devel
     ```
@@ -74,7 +74,7 @@ _**Note:**_ _If you are building Apache Kafka from source, it is recommended to 
     ```bash
     sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -90,7 +90,7 @@ export PATH=$JAVA_HOME/bin:$PATH
 #### 5. Download and build Cruise Control
 ```bash
 cd $SOURCE_ROOT
-git clone -b 2.5.142 https://github.com/linkedin/cruise-control.git
+git clone -b 2.5.143 https://github.com/linkedin/cruise-control.git
 cd cruise-control
 ./gradlew jar
 ```
@@ -112,7 +112,7 @@ _**Notes:**_
 
 #### 7. Verification
 
-Follow official quickstart guide given [here](https://github.com/linkedin/cruise-control/tree/2.5.142#quick-start) to verify the installation. The Cruise Control server requires connection to one or more Apache Kafka servers, Apache Kafka can be downloaded from [here](https://kafka.apache.org/downloads)
+Follow official quickstart guide given [here](https://github.com/linkedin/cruise-control/tree/2.5.143#quick-start) to verify the installation. The Cruise Control server requires connection to one or more Apache Kafka servers, Apache Kafka can be downloaded from [here](https://kafka.apache.org/downloads)
 
 _**Notes:**_
 * _The default capacity configuration file (`config/capacityJBOD.json`) assumes that at least two Kafka brokers should be present, so you might need to modify the Kafka server configuration accordingly. Please check the [wiki page](https://github.com/linkedin/cruise-control/wiki/Configurations) for more configuration options._
