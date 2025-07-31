@@ -1,12 +1,12 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.8 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.9 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+- RHEL (8.10, 9.4, 9.6)
 - SLES 15 SP6
-- Ubuntu (22.04, 24.04, 24.10)
+- Ubuntu (22.04, 24.04, 25.04)
 
-The binary for Apache Cassandra version 4.1.8 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
+The binary for Apache Cassandra version 4.1.9 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
 
 _**General Notes:**_
@@ -23,7 +23,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.8/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.9/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -j for java to use [Temurin11, OpenJDK11], -t for executing build with tests]
@@ -36,15 +36,15 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.8/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.9/patch"
 ```
 
-- RHEL (8.8, 8.10)
+- RHEL 8.10
 
   ```shell
   sudo yum install -y curl git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel unzip python39-devel procps gawk maven
   ```
-- RHEL (9.2, 9.4, 9.5)
+- RHEL (9.4, 9.6)
   ```shell
   sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
   ```
@@ -56,14 +56,14 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
   ```
-- Ubuntu (24.04, 24.10)
+- Ubuntu (24.04, 25.04)
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip maven 
   
   # Dependecies for installing python3.11
   sudo apt-get install -y gcc libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev tk-dev uuid-dev xz-utils zlib1g-dev
   ```  
-#### 1.3. Install Python (Only for Ubuntu 24.x)
+#### 1.3. Install Python (Only for Ubuntu (24.x, 25.04))
 ```shell
   wget https://www.python.org/ftp/python/3.11.4/Python-3.11.4.tgz
   tar -xzf Python-3.11.4.tgz
@@ -102,7 +102,7 @@ bash build_netty.sh -y  # Provide -j for java to use [Temurin11, OpenJDK11]
     sudo apt-get install -y openjdk-11-jdk
     ```
 
-_**Note:**_ Version `jdk-11.0.22+7`  was used for Eclipse Adoptium Temurin Runtime while verifying these instructions.
+_**Note:**_ Version `jdk-11.0.27+6`  was used for Eclipse Adoptium Temurin Runtime while verifying these instructions.
 
 #### 1.6. Set JAVA_HOME
 
@@ -162,7 +162,7 @@ sudo ldconfig /usr/local/lib64
 
 ```bash
 cd $SOURCE_ROOT/
-git clone -b cassandra-4.1.8 https://github.com/apache/cassandra.git
+git clone -b cassandra-4.1.9 https://github.com/apache/cassandra.git
 cd cassandra
 curl -sSL ${PATCH_URL}$/cassandra.patch | git apply
 # Use JVM default for stack size
@@ -196,10 +196,9 @@ ant test
 
 2: In case `AuditLoggerTest` test fails , delete file `./audit/metadata.cq4t` and re-run the test.
 
-3: Several timeout tests and related failures can be addressed by re-running tests after changing the `timeout` and `key_cache_size_in_mb` value as follows:
+3: Several timeout tests and related failures can be addressed by re-running tests after changing the `timeout` value as follows:
 
 ```bash
-echo "key_cache_size_in_mb: 12" >> "${SOURCE_ROOT}/cassandra/test/conf/cassandra.yaml"
 sed -i '/name="test.timeout"/ s/value.*/value="900000" \/>/' "${SOURCE_ROOT}/cassandra/build.xml"
 ```
 
@@ -231,7 +230,7 @@ Start an interactive client as follows in another session after the server is re
 
     cqlsh
     Connected to Test Cluster at 127.0.0.1:9042
-    [cqlsh 6.1.0 | Cassandra 4.1.8-SNAPSHOT | CQL spec 3.4.6 | Native protocol v5]
+    [cqlsh 6.1.0 | Cassandra 4.1.9-SNAPSHOT | CQL spec 3.4.6 | Native protocol v5]
     Use HELP for help.
     cqlsh>
 
@@ -267,8 +266,8 @@ cqlsh> SELECT * FROM store.shopping_cart;
 
  userid | item_count | last_update_timestamp
 --------+------------+---------------------------------
-   1234 |          5 | 2025-02-26 14:57:54.987000+0000
-   9876 |          2 | 2025-02-26 14:57:48.794000+0000
+   1234 |          5 | 2025-07-26 11:40:27.452000+0000
+   9876 |          2 | 2025-07-26 11:40:28.189000+0000
 
 (2 rows)
 cqlsh>
