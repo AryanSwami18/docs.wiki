@@ -200,7 +200,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
     echo "test --test_tmpdir=$SOURCE_ROOT/cockroach/tmp" >> .bazelrc.user
     ./dev doctor
     ./dev build
-    sed -i '/#include/ a #include <cstdint>' /home/test/cockroach/c-deps/geos/include/geos/shape/fractal/HilbertEncoder.h  #only on rhel 10.0
+    sed -i '/#include/ a #include <cstdint>' $SOURCE_ROOT/cockroach/c-deps/geos/include/geos/shape/fractal/HilbertEncoder.h  #only on rhel 10.0
     bazel build c-deps:libgeos --config force_build_cdeps
     sudo cp cockroach /usr/local/bin
     sudo mkdir -p /usr/local/lib/cockroach
