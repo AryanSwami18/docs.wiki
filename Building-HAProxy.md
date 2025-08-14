@@ -3,15 +3,15 @@
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL 8.10 have `1.8.27`
-*   RHEL (9.4, 9.5, 9.6) have `2.4.22`
+*   RHEL (9.4, 9.6) have `2.4.22`
 *   RHEL 10.0 has `3.0.5`
 *   SLES 15 SP6 has `2.8.11`
 *   Ubuntu 22.04 has `2.4.24`
 *   Ubuntu 24.04 has `2.8.5`
 *   Ubuntu 25.04 has `3.0.8`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.2.1 on Linux on IBM Z for following distributions:
-*   RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.2.3 on Linux on IBM Z for following distributions:
+*   RHEL (8.10, 9.4, 9.6, 10.0)
 *   SLES 15 SP6
 *   Ubuntu (22.04, 24.04, 25.04)
 
@@ -28,7 +28,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.2.1/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.2.3/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc gcc-c++ gzip make tar wget xz zlib-devel pcre2 pcre2-devel systemd-devel openssl-devel diffutils
     ```
     
-*   RHEL (9.4, 9.5, 9.6)
+*   RHEL (9.4, 9.6)
     ```bash
     sudo yum install -y gcc gcc-c++ gzip make tar wget xz zlib-devel lua-devel pcre2 pcre2-devel systemd-devel compat-openssl11 openssl-devel diffutils perl
     ```
@@ -103,15 +103,15 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.2/src/haproxy-3.2.1.tar.gz
-tar xzvf haproxy-3.2.1.tar.gz
-cd haproxy-3.2.1
+wget https://www.haproxy.org/download/3.2/src/haproxy-3.2.3.tar.gz
+tar xzvf haproxy-3.2.3.tar.gz
+cd haproxy-3.2.3
 ```
 
 ### 1.5. Build and Install HAProxy
 
 ```bash
-make all TARGET=linux-glibc USE_ZLIB=1 USE_PCRE2=1 USE_PCRE2_JIT=1 USE_LUA=1 USE_OPENSSL=1 USE_SYSTEMD=1
+make all TARGET=linux-glibc USE_ZLIB=1 USE_PCRE2=1 USE_PCRE2_JIT=1 USE_LUA=1 USE_OPENSSL=1 
 sudo make install
 sudo ln -sf /usr/local/sbin/haproxy /usr/sbin/
 ```
@@ -123,8 +123,9 @@ haproxy -v
 
 You will get output similar to this:
 ```
-HAProxy version 3.2.1-e134140 2025/05/28 - https://haproxy.org/
-Known bugs: http://www.haproxy.org/bugs/bugs-3.2.1.html
+HAProxy version 3.2.3-1844da7 2025/07/09 - https://haproxy.org/
+Status: long-term supported branch - will stop receiving fixes around Q2 2030.
+Known bugs: http://www.haproxy.org/bugs/bugs-3.2.3.html
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
@@ -138,7 +139,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo yum install -y socat curl python2 python38
     ```
 
-*   RHEL (9.4, 9.5, 9.6, 10.0)
+*   RHEL (9.4, 9.6, 10.0)
     ```bash
     sudo yum install -y --allowerasing socat curl python3
     ```
@@ -163,7 +164,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 ### 2.2. Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-3.2.1
+cd haproxy-3.2.3
 
 scripts/build-vtest.sh
 
@@ -174,7 +175,7 @@ make -j$(nproc) all \
       TARGET=linux-glibc \
       CC=gcc \
       DEBUG="-DDEBUG_STRICT -DDEBUG_MEMORY_POOLS -DDEBUG_POOL_INTEGRITY" \
-      USE_ZLIB=1 USE_PCRE2=1 USE_PCRE2_JIT=1 USE_LUA=1 USE_OPENSSL=1 USE_SYSTEMD=1 USE_WURFL=1 WURFL_INC=addons/wurfl/dummy WURFL_LIB=addons/wurfl/dummy USE_DEVICEATLAS=1 DEVICEATLAS_SRC=addons/deviceatlas/dummy USE_PROMEX=1 USE_51DEGREES=1 51DEGREES_SRC=addons/51degrees/dummy/pattern \
+      USE_ZLIB=1 USE_PCRE2=1 USE_PCRE2_JIT=1 USE_LUA=1 USE_OPENSSL=1 USE_WURFL=1 WURFL_INC=addons/wurfl/dummy WURFL_LIB=addons/wurfl/dummy USE_DEVICEATLAS=1 DEVICEATLAS_SRC=addons/deviceatlas/dummy USE_PROMEX=1 USE_51DEGREES=1 51DEGREES_SRC=addons/51degrees/dummy/pattern \
       ADDLIB="-Wl,-rpath,/usr/local/lib/ -Wl,-rpath,$HOME/opt/lib/"
       
 sudo make install
