@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Falco](https://falco.org/) version 0.41.2 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.10, 9.4, 9.5, 9.6)
+*    RHEL (8.10, 9.4, 9.6)
 *    SLES 15 SP6
 *    Ubuntu (22.04, 24.04, 25.04)
 
@@ -36,7 +36,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     sudo yum install -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) perl-IPC-Cmd perl-bignum perl-core clang llvm bpftool
     ```
     
-  * RHEL (9.4, 9.5, 9.6)
+  * RHEL (9.4, 9.6)
     ```bash
     sudo yum install --allowerasing -y gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl-IPC-Cmd perl-bignum perl-core perl-FindBin libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) go clang llvm bpftool
     ```
