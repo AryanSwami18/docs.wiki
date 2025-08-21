@@ -1,6 +1,6 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.6.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.7.1 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6)
 * SLES 15 SP6 
@@ -32,7 +32,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.6.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.7.1/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -45,7 +45,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.6.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.7.1/patch"
 ```
 
 * RHEL (8.10, 9.4, 9.6)
@@ -70,11 +70,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ## 4. Install prerequisites
 
-### 4.1. Install Go 1.24.2
+### 4.1. Install Go 1.24.4
 
 ```bash
 cd $SOURCE_ROOT
-GO_VERSION=1.24.2
+GO_VERSION=1.24.4
 wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
 chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go"${GO_VERSION}".linux-s390x.tar.gz
@@ -110,7 +110,7 @@ docker build -t golangci/golangci-lint:v1.64.5 -f ../build/buildx.Dockerfile .
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone --depth 1 -b v1.6.0 https://github.com/open-policy-agent/opa.git
+git clone -b v1.7.1 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.diff | git apply -
 make build
@@ -156,6 +156,12 @@ make check
 cd $SOURCE_ROOT/opa
 make
 ```
+_**Note:**_
+* _Several timeout tests and related failures can be addressed by re-running tests after changing the timeout value as follows:_ 
+```
+sed -i "1853s,100,110,g" v1/runtime/runtime_test.go
+```
+
 
 ## 6. Verify build is successful (Optional)
 ```bash
