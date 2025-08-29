@@ -4,15 +4,15 @@ Below versions of Ansible are available in respective distributions at the time 
 
 *  RHEL 8.10 has `9.2.0` 
 *  RHEL (9.4, 9.6) have `7.7.0`
-*  SLES 15 SP6 has `9.4.0`
+*  SLES (15 SP6, 15 SP7) have `9.4.0`
 *  Ubuntu 22.04 has `2.10.8`
 *  Ubuntu 24.04 has `9.2.0`
 *  Ubuntu 25.04 has `11.2.0`
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 11.8.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 11.9.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
 * Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
@@ -20,7 +20,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v11.8.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v11.9.0) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -33,6 +33,11 @@ _**Note:** Ansible(v11.8.0) was verified at the time of creation of these instru
 * SLES 15 SP6
    ```shell
    sudo zypper install -y python312-devel python312-pip gcc openssl-devel wget
+   ```
+
+* SLES 15 SP7
+   ```shell
+   sudo zypper install -y python313-devel python313-pip gcc openssl-devel wget
    ```
    
 * Ubuntu 22.04
@@ -61,9 +66,10 @@ _**Note:** Ansible(v11.8.0) was verified at the time of creation of these instru
 pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
 python3.12 -m pip install cryptography==3.3.2 			# For RHEL 8.x and 9.x distros
 python3.12 -m pip install cryptography				# For RHEL 10.x
-pip3 install ansible==11.8.0 					# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
-python3.12 -m pip install ansible==11.8.0 --use-pep517 		# For RHEL distros
-pipx install --include-deps ansible==11.8.0			# For Ubuntu (24.x and 25.x)
+
+pip3 install ansible==11.9.0 					# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
+python3.12 -m pip install ansible==11.9.0 --use-pep517 		# For RHEL distros
+pipx install --include-deps ansible==11.9.0			# For Ubuntu (24.x and 25.x)
 pipx ensurepath							# For Ubuntu (24.x and 25.x)
 source ~/.bashrc 						# For Ubuntu (24.x and 25.x)
 ```
