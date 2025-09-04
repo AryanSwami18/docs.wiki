@@ -2,12 +2,12 @@
 
 Below versions of Carbon are available in respective distributions at the time of creation of these build instructions:
 *	Ubuntu (22.04, 24.04) have `1.1.7-1`
-*	Ubuntu 24.10 has `1.1.10-1`
+*	Ubuntu 25.04 has `1.1.10-2`
 
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.10 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-*    SLES 15 SP6
+*    RHEL (8.10, 9.4, 9.6, 10.0)
+*    SLES 15 (SP6, SP7)
 *    Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
@@ -17,18 +17,24 @@ _**General Notes:**_
 
 ### 1. Install dependencies
 
-*    RHEL (8.8, 8.10)
+*    RHEL (8.10)
      ```
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel python39 python3-pip python39-devel
      ```
 
-*    RHEL (9.2, 9.4, 9.5)
+*    RHEL (9.4, 9.6)
 
      ```
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel python3 python3-pip python3-devel
      ```
 
-*    SLES 15 SP6
+*    RHEL (10.0)
+
+     ```
+     sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel perl-core
+     ```     
+
+*    SLES 15 (SP6, SP7)
 
      ```
      sudo zypper install -y python311-devel python311-pip gcc curl libffi-devel python3-xml
@@ -49,15 +55,14 @@ _**General Notes:**_
      ```
      sudo apt-get update
      sudo apt-get install -y gcc curl wget pipx pkg-config openssl libssl-dev
-
      ```
 
-     
-### 2. Build Python 3.10.x ( Only for Ubuntu 24.04 )
+### 2. Build Python 3.10.x ( Only for Ubuntu 24.04 and RHEL 10.0)
 
      ```
      wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.10.0/build_python3.sh
-     sed -i 's/20.04/24.04/g' build_python3.sh
+     sed -i 's/20.04/24.04/g' build_python3.sh  # Only for Ubuntu 24.04
+     sed -i 's/8.2/10.0/g' build_python3.sh     # Only for RHEL 10.0
      bash build_python3.sh -y
      python3 -V
      ```
