@@ -1,10 +1,10 @@
 # Building noble-hashes
 
-The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 1.8.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 2.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 
@@ -19,7 +19,7 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.6, 10.0)
 
   ```bash
   sudo yum install -y --allowerasing tar xz wget curl git nodejs npm
@@ -31,7 +31,13 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y nodejs20 npm20 tar xz wget curl git
   ```
 
-* Ubuntu (22.04, 24.04, 24.10)
+* SLES 15 SP7
+
+  ```bash
+  sudo zypper install -y nodejs20 npm22 tar xz wget curl git
+  ```
+
+* Ubuntu (22.04, 24.04, 25.04)
 
   ```bash
   sudo apt-get update
