@@ -16,7 +16,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 1.1.  Install Basic Dependencies
 
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6, 10.0)
       ```shell
       sudo yum install -y tar gzip wget
       ```
@@ -24,7 +24,7 @@ export SOURCE_ROOT=/<source_root>/
       ```shell
       sudo zypper install -y tar gzip wget
       ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.04)
       ```shell
       sudo apt-get update
       sudo apt-get -y install tar gzip wget
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
   * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 17
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6, 10.0)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
@@ -47,13 +47,13 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 21
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6, 10.0)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
@@ -61,7 +61,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```    
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```    
