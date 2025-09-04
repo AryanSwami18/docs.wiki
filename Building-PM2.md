@@ -1,20 +1,20 @@
 # Building PM2
 
 The instructions provided below specify the steps to build [PM2](https://pm2.keymetrics.io/) latest version on Linux on IBM Z for following distributions:
-* RHEL (8.10, 9.4, 9.5)
-* SLES (15 SP6)
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* RHEL (8.10, 9.4)
+* SLES (15 SP6, 15.7)
+* Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** PM2(v6.0.8) was verified at the time of creation of these instructions_
+_**Note:** PM2(v6.0.10) was verified at the time of creation of these instructions_
 
 ### 1. Install PM2
 #### 1.1. Install dependencies
 
-* RHEL (8.10, 9.4, 9.5)
+* RHEL (8.10, 9.4)
 ```bash
   sudo yum install -y wget tar xz
 ```
@@ -24,7 +24,12 @@ _**Note:** PM2(v6.0.8) was verified at the time of creation of these instruction
   sudo zypper install -y wget tar xz npm20
 ```
 
-* Ubuntu(22.04, 24.04, 24.10, 25.04)
+* SLES 15 SP7
+```bash
+  sudo zypper install -y wget tar xz npm22
+```
+
+* Ubuntu(22.04, 24.04, 25.04)
 
 ```bash
   sudo apt-get update
@@ -44,8 +49,8 @@ _**Note:** PM2(v6.0.8) was verified at the time of creation of these instruction
 
 #### 1.2. Install PM2
 ```bash
-  npm install pm2 -g           # For RHEL(8.x, 9.x) and Ubuntu(22.04, 24.04, 24.10, 25.04)
-  sudo npm install pm2 -g      # For SLES(15 SP6)
+  npm install pm2 -g           # For RHEL(8.x, 9.x) and Ubuntu(22.04, 24.04, 25.04)
+  sudo npm install pm2 -g      # For SLES(15 SP6, 15 SP7)
 ```
 
 ### 2. Verification(Optional)
