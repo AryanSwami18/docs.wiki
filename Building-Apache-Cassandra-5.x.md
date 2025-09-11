@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 5.0.4 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.5)
+- RHEL (8.10, 9.4)
 - SLES 15 SP6
-- Ubuntu (22.04, 24.04, 24.10, 25.04)
+- Ubuntu (22.04, 24.04, 25.04)
 
 The binary for Apache Cassandra version 5.0.4 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y gcc-toolset-11 gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-libatomic-devel gcc-toolset-11-libstdc++-devel
   ```
 
-- RHEL (9.4, 9.5)
+- RHEL 9.4
   ```shell
   sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
   ```
@@ -62,11 +62,11 @@ export SOURCE_ROOT=/<source_root>/
   export CC=/usr/bin/gcc
   export CXX=/usr/bin/g++
   ```
-- Ubuntu (22.04, 24.04, 24.10, 25.04)
+- Ubuntu (22.04, 24.04, 25.04)
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
   ```
-### 1.3. Install python (Only for RHEL, SLES and Ubuntu (24.04, 24.10, 25.04)
+### 1.3. Install python (Only for RHEL, SLES and Ubuntu (24.04, 25.04)
 ```shell
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.0/build_python3.sh
 sed -i 's/ubuntu-20.04/ubuntu-25.04/g' build_python3.sh # only for ubuntu-25.04
@@ -168,7 +168,8 @@ cd netty
 sed -i 's/2.0.71/2.0.70/g' pom.xml
 mvn install -DskipTests -Dmaven.javadoc.skip=true -Dos.detected.classifier=linux-s390_64-fedora #only for RHEL
 mvn install -DskipTests -Dmaven.javadoc.skip=true -Dos.detected.classifier=linux-s390_64-suse #only for sles
-mvn install -DskipTests -Dmaven.javadoc.skip=true -Dshow.os.detection=true #only for ubuntu
+mvn install -DskipTests -Dmaven.javadoc.skip=true -Dshow.os.detection=true #only for ubuntu (22.04, 24.04)
+mvn install -Pfast -DskipTests -Dmaven.javadoc.skip=true -Dmaven.resolver.transport=native #only for ubuntu 25.04
 ```
 
 ### 1.10. Install Ant (Only for RHEL 8.x and SLES 15.x)
