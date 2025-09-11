@@ -1,7 +1,7 @@
 ## Building MySQL 8.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 *   RHEL (8.10, 9.4, 9.6) have `8.0.41`
-*   Ubuntu (22.04, 24.04) have `8.0.42`
+*   Ubuntu (22.04, 24.04) have `8.0.43`
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.4.6 on Linux on IBM Z for the following distributions:
 *   RHEL (8.10, 9.4, 9.6)
