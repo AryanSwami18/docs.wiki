@@ -2,9 +2,9 @@
 
 The instructions specify the steps to build [Calico](https://www.tigera.io/project-calico/) version v3.29.3 on Linux on IBM Z for following distributions:
 
-- RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+- RHEL (8.10, 9.4)
 - SLES (15 SP6)
-- Ubuntu (22.04, 24.04, 24.10)
+- Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
 
@@ -56,7 +56,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ### 3.1.  Install Basic Dependencies
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4)
 
   ```bash
   sudo yum remove -y podman buildah
@@ -73,7 +73,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export CC=gcc
   ```
 
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -91,11 +91,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ## 4. Install prerequisites
 
-### 4.1. Install Go 1.23.5
+### 4.1. Install Go 1.24.2
 
 ```bash
 cd $SOURCE_ROOT
-export GO_VERSION="1.23.5"
+export GO_VERSION="1.24.2"
 wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
 chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
