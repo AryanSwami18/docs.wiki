@@ -2,9 +2,9 @@
 
 The instructions specify the steps to build [Prow](https://github.com/kubernetes/test-infra) on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4)
 * SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 
@@ -47,7 +47,7 @@ export SOURCE_ROOT=/<source_root>/
 source $SOURCE_ROOT/setenv.sh    #Source environment file
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Prow/patch/"
 ```
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4)
   ```bash
   sudo yum install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf curl-devel expat-devel gettext-devel openssl-devel zlib-devel perl-CPAN perl-devel
   ```
@@ -64,7 +64,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.8-dev gcc g++ python3-distutils libtool libtool-bin autoconf
   ```
 
-* Ubuntu (24.04, 24.10)
+* Ubuntu 24.04
 
   ```bash
   sudo apt-get update
