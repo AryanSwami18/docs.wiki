@@ -12,7 +12,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 
 The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.2.3 on Linux on IBM Z for following distributions:
 *   RHEL (8.10, 9.4, 9.6, 10.0)
-*   SLES 15 SP6
+*   SLES (15 SP6, 15 SP7)
 *   Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
@@ -28,7 +28,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.2.3/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.2.4/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -56,7 +56,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y gcc gcc-c++ gzip make tar wget xz zlib-devel lua-devel pcre2 pcre2-devel systemd-devel openssl-devel diffutils perl
     ```
     
-*   SLES 15 SP6
+*   SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y awk gcc gcc-c++ gzip make tar wget xz zlib-devel libopenssl-devel lua54-devel pcre2-devel systemd-devel 
     ```
@@ -103,9 +103,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.2/src/haproxy-3.2.3.tar.gz
-tar xzvf haproxy-3.2.3.tar.gz
-cd haproxy-3.2.3
+wget https://www.haproxy.org/download/3.2/src/haproxy-3.2.4.tar.gz
+tar xzvf haproxy-3.2.4.tar.gz
+cd haproxy-3.2.4
 ```
 
 ### 1.5. Build and Install HAProxy
@@ -125,7 +125,7 @@ You will get output similar to this:
 ```
 HAProxy version 3.2.3-1844da7 2025/07/09 - https://haproxy.org/
 Status: long-term supported branch - will stop receiving fixes around Q2 2030.
-Known bugs: http://www.haproxy.org/bugs/bugs-3.2.3.html
+Known bugs: http://www.haproxy.org/bugs/bugs-3.2.4.html
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH`._
@@ -144,7 +144,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo yum install -y --allowerasing socat curl python3
     ```
 
-*   SLES 15 SP6
+*   SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y ninja socat python curl 
     ```
