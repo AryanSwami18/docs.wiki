@@ -2,7 +2,7 @@
 
 Below versions of MongoDB C Driver are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.10, 9.4) have `1.30.5`
+*	RHEL (8.10, 9.4, 9.6, 10.0) have `1.30.5`
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 24.04 has `1.26.0`
 *	Ubuntu 25.04 has `1.30.2-1`
@@ -10,18 +10,14 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 
 _**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.1.0 on Linux on IBM Z for following distributions:_
 *	Ubuntu (22.04, 24.04,  25.04)
-*	RHEL (8.10, 9.4)
+*	RHEL (8.10, 9.4, 9.6, 10.0)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
-
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-
 MongoDB C Driver can be installed with Package Manager as mentioned [here](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/ref/packages/#package-installation-reference)
-
 ## 1. Install MongoDB C Driver
-
 ### 1.1. Install dependencies
   ```
   export SOURCE_ROOT=/<source_root>/
@@ -32,11 +28,11 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget curl
   ```
 
-* RHEL (8.10, 9.4)
+* RHEL (8.10, 9.4, 9.6, 10.0)
   ```
   sudo yum install -y cmake gcc openssl-devel cyrus-sasl-devel make pkg-config tar wget curl
   ```
-  
+
 ### 1.2. Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
@@ -50,17 +46,12 @@ make
 sudo make install
 sudo ldconfig
 ```
-
 ## 2. Basic validation test
-
 The example code given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected, and can connect to, modify and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
-
 ### 2.1. Start MongoDB
-
   To run this validation test, MongoDB must be running on the default port, 27017.
   The following commands are an example of how to start a MongoDB server and then connect to it with the client shell.
-
   Issue the following command to start mongod and to check if it is up, connect to it with the MongoDB shell.
   ```shell
   mongosh --host <hostname or IP address> --port 27017
@@ -74,20 +65,16 @@ The output should be similar to:
   ...
   test>
   ```
-
 ### 2.2. The Test Code
-
   Create a file named `test.c` with the content shown below. This code connects to a MongoDB server, inserts some documents and then queries the database to read them back and display them.
   If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.
   ```
 #include <bson/bson.h>
 #include <mongoc/mongoc.h>
 #include <stdio.h>
-
 const char* server="localhost";
 const char* test_db="ibm_test_db";
 const char* collection_name="mongodb_c_driver";
-
 int main (int argc, char *argv[])
 {
   mongoc_client_t *client;
@@ -100,63 +87,46 @@ int main (int argc, char *argv[])
   char *str;
   int i;
   char istr[2], server_addr[50];
-
   sprintf(server_addr, "mongodb://%s:27017/", server);
-
   mongoc_init ();
-
   client = mongoc_client_new (server_addr);
-
   collection = mongoc_client_get_collection (client, test_db, collection_name);
-
   if (!mongoc_collection_drop (collection, &error)) {
       printf ("%s\n", error.message);
   }
-
   doc = bson_new ();
   BSON_APPEND_UTF8 (doc, "company", "IBM");
   BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
   BSON_APPEND_UTF8 (doc, "language", "C");
   BSON_APPEND_UTF8 (doc, "version", "2.1.0");
-
   if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
       printf ("%s\n", error.message);
   }
   bson_destroy (doc);
-
   for ( i = 0; i < 3; i++) {
       doc = bson_new ();
       sprintf (istr, "%d", i);
       BSON_APPEND_UTF8 (doc, "line", istr);
-
       if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
           printf ("%s\n", error.message);
       }
       bson_destroy (doc);
   }
-
   bson_init (&query);
-
   cursor = mongoc_collection_find_with_opts (collection, &query, NULL, NULL);
-
   while (mongoc_cursor_next (cursor, &gotdoc)) {
           str = bson_as_legacy_extended_json (gotdoc, NULL);
       fprintf (stdout, "%s\n", str);
       bson_free (str);
   }
-
   bson_destroy (&query);
-
   mongoc_cursor_destroy (cursor);
   mongoc_collection_destroy (collection);
   mongoc_client_destroy (client);
-
   return 0;
 }
   ```
-
 ### 2.3. Execute
-
   Compile and run the test program by:
   ```
   export LD_LIBRARY_PATH=/usr/local/lib64                   # For RHEL
@@ -164,18 +134,14 @@ int main (int argc, char *argv[])
   gcc test.c -o test $(pkg-config --cflags --libs mongoc2)
   ./test
   ```
-
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.0.2" }
+{ "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.1.0" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "0" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "1" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "2" }
-
   ```
-
   _**Note:**_ More examples can be found [here](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/tutorial/#starting-mongodb) on the official mongoc tutorial page.
-
 ## References:
 * [MongoDB C Driver](http://mongoc.org/)
 * [MongoDB C Driver Installation](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/)
