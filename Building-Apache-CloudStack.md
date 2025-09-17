@@ -38,7 +38,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 - RHEL
     ```
     sudo yum groupinstall -y "Development Tools"
-    sudo yum install -y git python3 python3-pip java-11-openjdk-devel maven genisoimage mysql mysql-server createrepo \
+    sudo yum install -y --nobest git python3 python3-pip java-11-openjdk-devel maven genisoimage mysql mysql-server createrepo \
     nfs-utils qemu-img ipmitool python3-devel python3-libvirt libvirt perl qemu-kvm \
     rng-tools dhcp-server httpd syslinux-tftpboot tftp-server libffi-devel ant curl chkconfig
     ```
