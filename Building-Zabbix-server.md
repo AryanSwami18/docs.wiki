@@ -2,15 +2,15 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.10, 9.4, 9.5, 9.6) have `6.0.36`
+*   RHEL (8.10, 9.4, 9.6) have `6.0.41`
 *   SLES 15 SP6 has `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
-*   Ubuntu 24.10 has `7.0.2`
+*   Ubuntu 25.04 has `7.0.10`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.12 on Linux on IBM Z for following distributions:
-*    RHEL (8.10, 9.4, 9.5, 9.6)
+The instructions provided below specify the steps to build Zabbix server version 7.0.16 on Linux on IBM Z for following distributions:
+*    RHEL (8.10, 9.4, 9.6)
 *    SLES (15 SP6)
-*    Ubuntu (22.04, 24.04, 24.10)
+*    Ubuntu (22.04, 24.04, 25.04)
 
 ### **_General Notes:_**
 
@@ -25,7 +25,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.12/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.16/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -41,7 +41,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
 ### 2.1. Install Basic Dependencies
 
-* RHEL (8.8, 8.10)
+* RHEL (8.10)
 
     ```bash
     sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
@@ -72,7 +72,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo yum groupinstall -y 'Development Tools'
     ```
 
-* RHEL (9.2, 9.4)
+* RHEL (9.4, 9.6)
 
     ```bash
     sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd mysql-libs git \
@@ -104,13 +104,23 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
 
-* Ubuntu (24.04, 24.10)
+* Ubuntu (24.04)
 
     ```bash
     sudo apt-get update
     sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales libmariadbd-dev libxml2-dev libsnmp-dev \
         libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.3-xml php8.3-gd php-bcmath \
         php-mbstring php8.3-ldap libevent-dev libpcre3-dev libpcre2-dev automake pkg-config libcmocka-dev unixodbc-dev \
+        libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
+    ```
+* Ubuntu (25.04)
+
+    ```bash
+    sudo apt-get update
+    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales default-libmysqlclient-dev \
+        libxml2-dev libsnmp-dev \
+        libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.4-xml php8.4-gd php-bcmath \
+        php-mbstring php8.4-ldap libevent-dev libpcre3-dev libpcre2-dev automake pkg-config libcmocka-dev unixodbc-dev \
         libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
     
@@ -255,7 +265,7 @@ sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b 7.0.13 --depth 1 https://github.com/zabbix/zabbix.git
+    git clone -b 7.0.16 --depth 1 https://github.com/zabbix/zabbix.git
     cd zabbix
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
@@ -386,7 +396,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.1/apache2/php.ini
         ```
 
-* Ubuntu (24.04, 24.10)
+* Ubuntu (24.04)
 
     * `/etc/php/8.3/apache2/php.ini`
 
@@ -395,6 +405,16 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
         sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/8.3/apache2/php.ini
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.3/apache2/php.ini
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.3/apache2/php.ini
+        ```
+* Ubuntu (25.04)
+
+    * `/etc/php/8.4/apache2/php.ini`
+
+        ```bash
+        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/8.4/apache2/php.ini
+        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/8.4/apache2/php.ini
+        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.4/apache2/php.ini
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.4/apache2/php.ini
         ```
 
 ## 7. Start Zabbix server                
@@ -487,3 +507,4 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
 ## References:
 - https://www.zabbix.com/documentation/7.0/manual/installation
+- https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/
