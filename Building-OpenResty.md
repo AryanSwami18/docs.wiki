@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [OpenResty](https://openresty.org/en/)  1.27.1.2 on Linux on IBM Z for the following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4)
 * SLES (15 SP6)
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
   
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4)
 
   ```bash
   sudo yum install -y openssl-devel curl tar wget make gcc dos2unix perl patch pcre-devel zlib-devel perl-App-cpanminus git
@@ -46,7 +46,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y openssl-devel git curl tar wget make gcc dos2unix perl patch pcre-devel gzip zlib-devel perl-App-cpanminus gawk
   ```
   
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04)
 
   ```bash
   sudo apt-get update
