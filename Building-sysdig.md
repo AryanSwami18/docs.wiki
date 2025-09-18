@@ -2,11 +2,12 @@
 
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 22.04 has `0.27.1`
-* Ubuntu (24.04, 24.10) have `0.36.0`
+* Ubuntu 24.04 has `0.36.0`
+* Ubuntu 25.04 has `0.38.1`
 
 The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.40.1 on Linux on IBM Z for following distributions:
-*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-*    Ubuntu (22.04, 24.04, 24.10)
+*    RHEL (8.10, 9.4, 9.6)
+*    Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -31,12 +32,12 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 export SOURCE_ROOT=/<source_root>/
 ```
 
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6)
     ```sh
     sudo yum install -y wget tar patch gcc gcc-c++ git bpftool clang cmake pkg-config elfutils-libelf-devel kernel-devel-$(uname -r) kmod llvm perl
     ```
 
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y git g++ linux-headers-generic cmake libelf-dev pkg-config kmod g++-11 clang llvm wget zlib1g patch wget
@@ -68,7 +69,7 @@ export SOURCE_ROOT=/<source_root>/
     cd $SOURCE_ROOT
     git clone --recurse-submodules https://github.com/libbpf/bpftool.git
     cd bpftool && cd src
-    make              #For Ubuntu 22.04, 24.04
+    make
     sudo make install
     ```   
 
@@ -83,23 +84,33 @@ mkdir build
 ## 4. Configure, build and install Sysdig
 ### 4.1. Configure
 
-  * RHEL (8.8, 8.10)
+  * RHEL 8.10
     ```sh
     cd $SOURCE_ROOT/sysdig/build
     cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DBUILD_SYSDIG_MODERN_BPF=OFF -DSYSDIG_VERSION=0.40.1 ..
     sed -i '92s/-DCARES_SHARED=/-DCARES_SHARED= -DCMAKE_INSTALL_LIBDIR=lib/' CMakeFiles/c-ares.dir/build.make
     ```
 
-  * RHEL (9.2, 9.4, 9.5) 
+  * RHEL (9.4, 9.6) 
     ```sh
     cd $SOURCE_ROOT/sysdig/build
+    
+    #For RHEL 9.6 only
+    sed -i 's,8.0.0+driver,8.1.0+driver,g' $SOURCE_ROOT/sysdig/cmake/modules/driver.cmake 
+    sed -i 's,f35990d6a1087a908fe94e1390027b9580d4636032c0f2b80bf945219474fd6b,182e6787bf86249a846a3baeb4dcd31578b76d4a13efa16ce3f44d66b18a77a6,g' $SOURCE_ROOT/sysdig/cmake/modules/driver.cmake
+    
     cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.40.1 ..
     sed -i '92s/-DCARES_SHARED=/-DCARES_SHARED= -DCMAKE_INSTALL_LIBDIR=lib/' CMakeFiles/c-ares.dir/build.make 
     ```
 
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```sh
     cd $SOURCE_ROOT/sysdig/build
+    
+    #For Ubuntu 25.04 only
+    sed -i 's,8.0.0+driver,8.1.0+driver,g' $SOURCE_ROOT/sysdig/cmake/modules/driver.cmake
+    sed -i 's,f35990d6a1087a908fe94e1390027b9580d4636032c0f2b80bf945219474fd6b,182e6787bf86249a846a3baeb4dcd31578b76d4a13efa16ce3f44d66b18a77a6,g' $SOURCE_ROOT/sysdig/cmake/modules/driver.cmake
+       
     cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.40.1 ..
     ```
 
