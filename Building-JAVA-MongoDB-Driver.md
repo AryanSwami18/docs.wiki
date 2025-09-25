@@ -2,7 +2,7 @@
 
 Below versions of [MongoDB Java Driver](https://mongodb.github.io/mongo-java-driver/) are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (22.04, 24.04, 24.10, 25.04) have `3.6.3`
+* Ubuntu (22.04, 24.04, 25.04) have `3.6.3`
 
 _**General Notes:**_
 
@@ -12,21 +12,21 @@ _**General Notes:**_
 
 MongoDB Java Driver Jars are available and can be downloaded from [here](https://repo1.maven.org/maven2/org/mongodb/mongodb-driver-sync/). Refer to instructions [here](https://docs.mongodb.com/drivers/java/sync/current/) for installation and usage of this driver. To use these Jars, Java needs to be installed on mentioned distributions.
 
-_**Note:** MongoDB Java Driver (v5.5.1) was verified at the time of creation of these instructions._
+_**Note:** MongoDB Java Driver (v5.6.0) was verified at the time of creation of these instructions._
 
 ### 1.  Install Dependencies
 
-* RHEL (8.10, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.6, 10.0)
   ```shell
   sudo yum install -y tar wget curl
   ```
 
-* SLES 15 SP6
+* SLES 15 (SP6, SP7)
   ```shell
   sudo zypper install -y wget tar curl gawk
   ```
   
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* Ubuntu (22.04, 24.04, 25.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y tar wget curl
@@ -45,6 +45,7 @@ _**Note:** MongoDB Java Driver (v5.5.1) was verified at the time of creation of 
   sudo ldconfig
   sudo ldconfig /usr/local/lib64
   ```
+
   
 ### 2. Install Java
 
@@ -57,57 +58,57 @@ _**Note:** MongoDB Java Driver (v5.5.1) was verified at the time of creation of 
 * Download and install AdoptOpenJDK Hotspot (Java 8) from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz) only for Ubuntu 24.x and above.
 
 * With OpenJDK 8
-  * RHEL (8.10, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6)
     ```bash
     sudo yum install -y java-1.8.0-openjdk java-1.8.0-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES 15 (SP6, SP7)
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel 
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-8-jdk
     ```
 
 * With OpenJDK 11
-  * RHEL (8.10, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6)
     ```bash
     sudo yum install -y java-11-openjdk
     ```
-  * SLES 15 SP6
+  * SLES 15 (SP6, SP7)
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6)
     ```bash
     sudo yum install -y java-17-openjdk 
     ```
-  * SLES 15 SP6
+  * SLES 15 (SP6, SP7)
     ```bash
     sudo zypper install -y java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6, 10.0)
     ```bash
     sudo yum install -y java-21-openjdk
     ```
-  * SLES 15 SP6 
+  * SLES 15 (SP6, SP7) 
     ```bash
     sudo zypper install -y java-21-openjdk-devel 
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
@@ -183,7 +184,7 @@ public class test {
         collection.drop();
 
         Document doc = new Document("company", "IBM")
-            .append("MongoDB Driver", new Document("language", "Java").append("version", "5.5.1"));
+            .append("MongoDB Driver", new Document("language", "Java").append("version", "5.6.0"));
         collection.insertOne(doc);
 
         List<Document> documents = new ArrayList<Document>();
@@ -220,7 +221,7 @@ Executing the test program should produce output similar to this (the Object Ids
 
 ```json
 [main] INFO org.mongodb.driver.connection - Opened connection [connectionId{localValue:3, serverValue:592}] to localhost:27017
-{"_id": {"$oid": "62191b78059ab161569b1b3b"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "5.5.1"}}
+{"_id": {"$oid": "62191b78059ab161569b1b3b"}, "company": "IBM", "MongoDB Driver": {"language": "Java", "version": "5.6.0"}}
 {"_id": {"$oid": "62191b78059ab161569b1b3c"}, "line": 0}
 {"_id": {"$oid": "62191b78059ab161569b1b3d"}, "line": 1}
 {"_id": {"$oid": "62191b78059ab161569b1b3e"}, "line": 2}
