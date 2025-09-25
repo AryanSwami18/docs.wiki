@@ -6,7 +6,7 @@
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Starting with version 4.0.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads).  To use these binaries, different Java flavors can be installed on mentioned distributions.
+Starting with version 4.1.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads).  To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 ## 1. Install Dependencies
 
@@ -20,7 +20,7 @@ export SOURCE_ROOT=/<source_root>/
       ```shell
       sudo yum install -y tar gzip wget
       ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
       ```shell
       sudo zypper install -y tar gzip wget
       ```
@@ -39,11 +39,11 @@ export SOURCE_ROOT=/<source_root>/
   * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.6, 10.0)
+  * RHEL (8.10, 9.4, 9.6)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
@@ -57,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```    
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo apt-get install -y openjdk-21-jdk
     ```    
 
- _**Note:** Versions v17.0.14, v21.0.6 of IBM Semeru Runtime and v17.0.14, v21.0.6 of Adoptium Temurin Runtime were used at the time of creation of these instructions._
+ _**Note:** Versions v17.0.16, v21.0.8 of IBM Semeru Runtime and v17.0.16, v21.0.8 of Adoptium Temurin Runtime were used at the time of creation of these instructions._
 
 ### 1.3. Set Environment Variables
 
