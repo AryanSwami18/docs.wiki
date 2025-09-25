@@ -1,11 +1,12 @@
 # Building MySQL 8.0.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.10, 9.4, 9.6) have `8.0.41`
+*   RHEL 8.10 has `8.0.41`
+*   RHEL (9.4, 9.6) have `8.0.43`
 *   Ubuntu (22.04, 24.04) have `8.0.43`
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.43 on Linux on IBM Z for the following distributions:
-*   RHEL (8.10, 9.4, 9.6)
-*   SLES (15 SP6)
+*   RHEL 8.10
+*   SLES 15 SP6
 
 ### _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -33,14 +34,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y curl wget bison bzip2 git hostname ncurses-devel openssl-devel pkgconfig tar procps zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils net-tools
     source /opt/rh/gcc-toolset-12/enable
     ```
-*   RHEL (9.4, 9.6)
-    ```bash
-    sudo yum install -y --allowerasing curl
-    sudo yum install -y wget bison bzip2-devel git xz-devel hostname ncurses-devel procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils
-
-    source /opt/rh/gcc-toolset-12/enable
-    ```
-*   SLES (15 SP6)
+*   SLES 15 SP6
     ```bash
     sudo zypper install -y curl make cmake bison gcc14 gcc14-c++ git hostname ncurses-devel procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-14 14
