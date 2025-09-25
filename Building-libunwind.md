@@ -3,12 +3,13 @@
 Below versions of Libunwind are available in respective distributions at the time creation of these build instructions:
 
 * RHEL (9.4, 9.6) have `1.6.2`
-* SLES 15 SP6 has `1.5.0`
+* RHEL 10.0 has `1.8.0`
+* SLES 15 (SP6, SP7) have `1.5.0`
 
-The instructions provided below specify the steps to build [libunwind](http://www.nongnu.org/libunwind/) v1.8.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [libunwind](http://www.nongnu.org/libunwind/) v1.8.3 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6)
-* SLES 15 SP6
+* RHEL (8.10, 9.4, 9.6, 10.0)
+* SLES 15 (SP6, SP7)
 * Ubuntu (22.04, 24.04, 25.04)
 
 General Notes:
@@ -19,37 +20,38 @@ General Notes:
 ## 1. Build and Install
 
 ### 1.1. Install dependencies
-
-* RHEL (8.10, 9.4, 9.6)
-
 ```bash
-sudo yum install automake gcc git make libtool gcc-c++
+export SOURCE_ROOT=/<source_root>/
 ```
 
-* SLES 15 SP6
-
-```bash
-sudo zypper install automake gcc git make texinfo libtool pkg-config gcc-c++
-```
-
-* Ubuntu (22.04, 24.04, 25.04)
-
-```bash
-sudo apt-get update
-sudo apt-get install automake gcc g++ git make texinfo libtool libltdl-dev pkg-config
-```
+ * RHEL (8.10, 9.4, 9.6, 10.0)
+   ```bash
+   sudo yum install -y automake gcc git make libtool gcc-c++
+   ```
+ 
+ * SLES 15 (SP6, SP7)
+   ```bash
+   sudo zypper install -y automake gcc git make texinfo libtool pkg-config gcc-c++
+   ```
+ 
+ * Ubuntu (22.04, 24.04, 25.04)
+   ```bash
+   sudo apt-get update
+   sudo apt-get install -y automake gcc g++ git make texinfo libtool libltdl-dev pkg-config
+   ```
 ### 1.2. Build and install Libunwind
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.8.2 https://github.com/libunwind/libunwind
+git clone -b v1.8.3 https://github.com/libunwind/libunwind
 cd libunwind
 perl -pi -e 's/#if defined\(SYS_mmap\) && !defined\(__i386__\)/#if defined(SYS_mmap) && !defined(__i386__) && !defined(__s390x__)/ if $. == 229' include/libunwind_i.h
-sed -i '52s/.*/unw_word_t _UPT_ptrauth_insn_mask (unw_addr_space_t as, void *arg)/' src/ptrace/_UPT_ptrauth_insn_mask.c #Only for RHEL 8.10 and SLES 15 SP6
-export CFLAGS="-std=gnu99" #Only for ubuntu 24.04 and ubuntu 25.04
-export CFLAGS="-g -O0" #Only for ubuntu 22.04
+sed -i '52s/.*/unw_word_t _UPT_ptrauth_insn_mask (unw_addr_space_t as, void *arg)/' src/ptrace/_UPT_ptrauth_insn_mask.c #RHEL 8.10 and SLES 15.X
+export CFLAGS="-std=gnu99" #Ubuntu 24.04 and Ubuntu 25.04
+export CFLAGS="-g -O0" #Ubuntu 22.04 and RHEL 10.0
 autoreconf -i
-./configure
+./configure --disable-setjmp #RHEL 10.0
+./configure #All except RHEL 10.0
 make
 sudo make install
 ```
@@ -62,7 +64,7 @@ cd $SOURCE_ROOT/libunwind/tests
 make perf
 ```
 
-_**Note:** The test-ptrace test case is failing on SLE 15.6, and the run-ptrace-misc test case is failing on RHEL 8.10. Both failures are attributed to kernel limitations and imperfect implementation of the upstream kernal ptrace system call._
+_**Note:** The test-ptrace test case is failing on SLE 15.X, and the run-ptrace-misc test case is failing on RHEL 8.10. Both failures are attributed to kernel limitations and imperfect implementation of the upstream kernal ptrace system call._
 
 ## References:
 
