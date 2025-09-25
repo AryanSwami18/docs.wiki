@@ -5,12 +5,12 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   RHEL 8.10 have `1.8.27`
 *   RHEL (9.4, 9.6) have `2.4.22`
 *   RHEL 10.0 has `3.0.5`
-*   SLES 15 SP6 has `2.8.11`
+*   SLES (15 SP6, 15 SP7) has `2.8.11`
 *   Ubuntu 22.04 has `2.4.24`
 *   Ubuntu 24.04 has `2.8.5`
 *   Ubuntu 25.04 has `3.0.8`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.2.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.2.4 on Linux on IBM Z for following distributions:
 *   RHEL (8.10, 9.4, 9.6, 10.0)
 *   SLES (15 SP6, 15 SP7)
 *   Ubuntu (22.04, 24.04, 25.04)
@@ -123,7 +123,7 @@ haproxy -v
 
 You will get output similar to this:
 ```
-HAProxy version 3.2.3-1844da7 2025/07/09 - https://haproxy.org/
+HAProxy version 3.2.4-1844da7 2025/07/09 - https://haproxy.org/
 Status: long-term supported branch - will stop receiving fixes around Q2 2030.
 Known bugs: http://www.haproxy.org/bugs/bugs-3.2.4.html
 ```
@@ -164,7 +164,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 ### 2.2. Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-3.2.3
+cd haproxy-3.2.4
 
 scripts/build-vtest.sh
 
