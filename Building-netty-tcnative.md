@@ -2,12 +2,11 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES 15 SP6 has `2.0.70`
+*    SLES (15 SP6, 15 SP7) have `2.0.73`
 
-The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.72 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.73 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.10, 9.4, 9.6)
-*    SLES 15 SP6
 *    Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
@@ -22,7 +21,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.72/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.73/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -39,18 +38,13 @@ export SOURCE_ROOT=/<source_root>/
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget golang curl libstdc++-static.s390x xz-devel gzip libcryptui-devel python3-devel patch
     ```
-
-* SLES 15 SP6
-    ```shell
-    sudo zypper install -y gawk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip maven go curl xz python3
-    ```
     
 * Ubuntu (22.04, 24.04, 25.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget curl libtool-bin xz-utils gzip python3
     ```
-#### 2.1 Build `libffi` library (For AdoptOpenJDK8 hostpot on Ubuntu, Sles and Rhel 9.x)
+#### 2.1 Build `libffi` library (For AdoptOpenJDK8 hostpot on Ubuntu and Rhel 9.x)
 
 ```shell
 cd $SOURCE_ROOT/
@@ -66,7 +60,7 @@ sudo ldconfig /usr/local/lib64
 #### 2.2 Install Java
 
 * With IBM Semeru Runtime
-    * Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads) (only for Ubuntu 22.04, 24.04, Rhel and Sles).
+    * Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads) (only for Ubuntu 22.04, 24.04 and Rhel).
 		
 * With Eclipse Adoptium Temurin Runtime
 	* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
@@ -80,11 +74,6 @@ sudo ldconfig /usr/local/lib64
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
 
-  * SLES 15 SP6
-    ```bash
-    sudo zypper install -y java-17-openjdk-devel
-    ```
-
   * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
@@ -94,11 +83,6 @@ sudo ldconfig /usr/local/lib64
   * RHEL (8.10, 9.4, 9.6)
     ```bash
     sudo yum install -y java-11-openjdk-devel
-    ```
-
-  * SLES 15 SP6
-    ```bash
-    sudo zypper install -y java-11-openjdk-devel
     ```
  
   * Ubuntu (22.04, 24.04, 25.04)
@@ -111,10 +95,7 @@ sudo ldconfig /usr/local/lib64
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel.s390x
     ```
-  * SLES 15 SP6
-    ```bash
-    sudo zypper install -y java-1_8_0-openjdk-devel
-    ```
+ 
   * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-8-jre openjdk-8-jdk
@@ -132,7 +113,7 @@ _**Note:** At the time of creation of these build instructions, netty-tcnative w
 #### 4. Download source code
 ```shell
  cd $SOURCE_ROOT
- git clone -b netty-tcnative-parent-2.0.72.Final https://github.com/netty/netty-tcnative.git
+ git clone -b netty-tcnative-parent-2.0.73.Final https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
 ```
 
@@ -140,18 +121,8 @@ _**Note:** At the time of creation of these build instructions, netty-tcnative w
 ```shell
  cd $SOURCE_ROOT/netty-tcnative
  #Replace boringssl source code link to the one supported on s390x.
- sed -i '96,96 s/main/patch-s390x-Sep2024/g' pom.xml
- sed -i '100,100 s/cccf8525db8a57153d3cb3e22efed2db4b71a8ab/d40d43c5e00d8adfbaa88d5cf521d52f0549464c/g' pom.xml
- sed -i '87,87 s/boringssl.googlesource.com/github.com\/linux-on-ibm-z/g' boringssl-static/pom.xml
- sed -i '91,91 s/{boringsslHome}/{boringsslHome}\/ssl;${boringsslHome}\/crypto/g' boringssl-static/pom.xml
- sed -i '95,95 s/{boringsslHome}/{boringsslHome}\/ssl -L${boringsslHome}\/crypto/g' boringssl-static/pom.xml
- sed -i '124,124 s/{boringsslBuildDir}/{boringsslBuildDir}\/ssl;${boringsslBuildDir}\/crypto;${boringsslBuildDir}\/decrepit/g' boringssl-static/pom.xml
- sed -i '125,125 s/ssl.lib;crypto.lib/ssl.lib;crypto.lib;decrepit.lib/g' boringssl-static/pom.xml
- sed -i '379,379 s/{boringsslBuildDir}/{boringsslBuildDir}\/ssl -L${boringsslBuildDir}\/crypto -L${boringsslBuildDir}\/decrepit -ldecrepit/g' boringssl-static/pom.xml
- sed -i '582,582 s/{boringsslHome}/{boringsslHome}\/ssl -L${boringsslHome}\/crypto/g' boringssl-static/pom.xml
- sed -i '705,705 s/{boringsslHome}/{boringsslHome}\/ssl;${boringsslHome}\/crypto/g' boringssl-static/pom.xml
- sed -i '1017,1017 s/{boringsslHome}/{boringsslHome}\/ssl -L${boringsslHome}\/crypto/g' boringssl-static/pom.xml
- sed -i '1467,1467 s/{boringsslHome}/{boringsslHome}\/ssl -L${boringsslHome}\/crypto/g' boringssl-static/pom.xml
+ wget -O boringssl-compat.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.73/patch/boringssl-compat.patch
+ patch -p1 < $SOURCE_ROOT/boringssl-compat.patch
 ```
 
  * Build netty-tcnative
