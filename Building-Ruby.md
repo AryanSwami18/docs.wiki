@@ -5,14 +5,14 @@ Below versions of Ruby are available in respective distributions at the time of 
 *    RHEL 8.10 has `2.5.9`
 *    RHEL (9.4, 9.6) have `3.0.7`
 *    RHEL 10.0 has `3.3.8`
-*    SLES 15 SP6 has `2.5.1-21`
+*    SLES (15 SP6, 15 SP7) have `2.5.1-21`
 *    Ubuntu 22.04 has `3.0`
 *    Ubuntu 24.04 has `3.2.3`
 *    Ubuntu 25.04 has `3.3.7`
 
 The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 3.4.6 on Linux on IBM Z following distributions:
 *    RHEL (8.10, 9.4, 9.6, 10.0)
-*    SLES 15 SP6
+*    SLES 15 SP6, 15 SP7)
 *    Ubuntu (22.04, 24.04, 25.04)
 
 
@@ -49,7 +49,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
   sudo yum install -y bison flex openssl-devel readline-devel gdbm-devel gcc make wget tar libyaml-devel
   ```
 
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
 
   ```bash
   sudo zypper install -y bison flex libopenssl-devel readline-devel gdbm-devel gcc make wget tar gzip gawk libyaml-devel
@@ -102,4 +102,3 @@ gem env
 - https://github.com/ruby/ruby  
 - http://www.ruby-lang.org  
 - http://www.ruby-lang.org/en/downloads  
-- http://en.wikipedia.org/wikiRubyGems
