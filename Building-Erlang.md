@@ -4,14 +4,14 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *   RHEL 8.10 has `22.0.7`
 *   RHEL(9.4, 9.6) have `26.2.5`
-*   SLES 15 SP6 has `23.3.4.19`
+*   SLES (15 SP6, 15 SP7) have `23.3.4.19`
 *   Ubuntu 22.04 has `24.2.1`
 *   Ubuntu 24.04 has `25.3.2.8`
 *   Ubuntu 25.04 has `27.3`
 
 The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 28.0.4 on Linux on IBM Z for following distributions:
 *   RHEL (8.10, 9.4, 9.6, 10.0)
-*   SLES 15 SP6
+*   SLES (15 SP6, 15 SP7)
 *   Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
@@ -43,7 +43,7 @@ export SOURCE_ROOT=/<source_root>/
 
         sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
 	
-*   SLES 15 SP6
+*   SLES (15 SP6, 15 SP7)
     
         sudo zypper install -y wget tar make gcc gcc-c++ ncurses-devel unixODBC-devel autoconf flex gawk libopenssl-1_1-devel libxml2-devel gzip libxslt-tools
 	
@@ -64,7 +64,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel 
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel
     ```
@@ -78,7 +78,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-11-openjdk-devel 
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
@@ -92,7 +92,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
@@ -106,7 +106,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```    
@@ -164,7 +164,7 @@ $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
 ```
 _**Note:**_ 
 
-- _`time_SUITE:local_to_univ_utc` is failing for Ubuntu 24.x, SLES 15 SP6 and RHEL 9.x on both intel and s390x systems._
+- _`time_SUITE:local_to_univ_utc` is failing for Ubuntu 24.x, SLES 15 and RHEL 9.x on both intel and s390x systems._
 
 ## References:
 - [https://github.com/erlang/otp/wiki/Running-tests](https://github.com/erlang/otp/wiki/Running-tests)
