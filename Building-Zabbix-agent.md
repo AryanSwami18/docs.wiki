@@ -7,7 +7,7 @@ Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respe
 *   Ubuntu 22.04 has `5.0.17`
 *   Ubuntu 25.04 has `7.0.10`
 
-The instructions provided below specify the steps to build Zabbix agent version 7.0.16 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix agent version 7.0.18 on Linux on IBM Z for following distributions:
 *    RHEL (8.10, 9.4, 9.6)
 *    SLES 15 SP6
 *    Ubuntu (22.04, 24.04, 25.04)
@@ -25,7 +25,7 @@ If you want to build Zabbix agent using manual steps, go to STEP 2.
 Use the following commands to build Zabbix agent using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.16/build_zabbixagent.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.18/build_zabbixagent.sh
 
 # Build zabbix agent
 bash build_zabbixagent.sh
@@ -62,14 +62,14 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
 
     ```
     cd $SOURCE_ROOT
-    wget https://cdn.zabbix.com/zabbix/sources/stable/7.0/zabbix-7.0.16.tar.gz
-    tar -xzf zabbix-7.0.16.tar.gz
+    wget https://cdn.zabbix.com/zabbix/sources/stable/7.0/zabbix-7.0.18.tar.gz
+    tar -xzf zabbix-7.0.18.tar.gz
     ```
 
  * Install Zabbix agent
 
     ```
-    cd $SOURCE_ROOT/zabbix-7.0.16
+    cd $SOURCE_ROOT/zabbix-7.0.18
     export CFLAGS="-std=gnu99"
     ./configure --enable-agent
     make
