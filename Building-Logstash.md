@@ -1,5 +1,5 @@
 # Building Logstash
-The instructions provided below specify the steps to build [Logstash](https://www.elastic.co/products/logstash) 9.1.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Logstash](https://www.elastic.co/products/logstash) 9.1.4 on Linux on IBM Z for following distributions:
 * RHEL (8.10, 9.4, 9.6)
 * SLES (15 SP6, 15 SP7)
 * Ubuntu (22.04, 24.04)
@@ -12,7 +12,7 @@ The instructions provided below specify the steps to build [Logstash](https://ww
 If you want to build Logstash using manual steps, go to STEP 2.
 Use the following commands to build Logstash using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Logstash). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/9.1.2/build_logstash.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Logstash/9.1.4/build_logstash.sh
 # Build Logstash
 bash build_logstash.sh [Provide -j (Temurin17|Temurin21|OpenJDK17|OpenJDK21) option for building with specific java]
 ```
@@ -81,9 +81,9 @@ export PATH=$LS_JAVA_HOME/bin:$PATH
 ## 5. Download and Install Logstash
  ```bash
 cd $SOURCE_ROOT
-wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-9.1.2-linux-aarch64.tar.gz
+wget https://artifacts.elastic.co/downloads/logstash/logstash-oss-9.1.4-linux-aarch64.tar.gz
 sudo mkdir /usr/share/logstash
-sudo tar -xzf logstash-oss-9.1.2-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
+sudo tar -xzf logstash-oss-9.1.4-linux-aarch64.tar.gz -C /usr/share/logstash --strip-components 1
 sudo ln -sf /usr/share/logstash/bin/* /usr/bin
 sudo groupadd elastic
 sudo chown "$(whoami)":elastic -R /usr/share/logstash/
