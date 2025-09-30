@@ -1,9 +1,9 @@
 # Building Minio
 
-The instructions provided below specify the steps to build [Minio](https://min.io/) version RELEASE.2025-07-18T21-56-31Z and Minio-Client (mc) version RELEASE.2025-07-16T15-35-03Z on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Minio](https://min.io/) version RELEASE.2025-09-07T16-13-09Z and Minio-Client (mc) version RELEASE.2025-08-13T08-35-41Z on Linux on IBM Z for the following distributions:
 
 *	RHEL (8.10, 9.4, 9.6, 10.0)
-*	SLES 15 SP6
+*	SLES (15 SP6, 15 SP7)
 *	Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_   
@@ -17,7 +17,7 @@ If you want to build Minio using manual steps, go to STEP 2.
 Use the following commands to build Minio using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Minio). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/refs/heads/master/Minio/2025-07-18T21-56-31Z/build_minio.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/refs/heads/master/Minio/2025-09-07T16-13-09Z/build_minio.sh
 # Build Minio
 bash build_minio.sh  [Provide -t option for executing build with tests]
 ```
@@ -31,7 +31,7 @@ export SOURCE_ROOT=/<source_root>/
 ```bash
    sudo yum install -y git make wget tar gcc curl which diffutils jq
 ```   
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
 ```bash
    sudo zypper install -y git make wget tar gcc which curl gawk m4 jq
 ```
@@ -62,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
    ```bash
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
-      git clone -b RELEASE.2025-07-18T21-56-31Z https://github.com/minio/minio.git
+      git clone -b RELEASE.2025-09-07T16-13-09Z https://github.com/minio/minio.git
    ```
 ### 3.2. Build and Install Minio
    ```bash
@@ -73,6 +73,8 @@ export SOURCE_ROOT=/<source_root>/
 ### 3.3. Run tests (Optional)
    ```bash
       cd $GOPATH/src/github.com/minio/minio
+      go install mvdan.cc/gofumpt@latest
+      gofumpt -w .&&go generate ./...
       make test
    ```   
 
@@ -99,7 +101,7 @@ _**Notes:**_
    ```bash
       mkdir -p $GOPATH/src/github.com/minio
       cd $GOPATH/src/github.com/minio
-      git clone -b RELEASE.2025-07-16T15-35-03Z https://github.com/minio/mc.git
+      git clone -b RELEASE.2025-08-13T08-35-41Z https://github.com/minio/mc.git
    ```
 
 ### 4.2. Build and Install mc
@@ -116,6 +118,7 @@ _**Notes:**_
       MINIO_PID=$!
       # Execute tests
       cd $GOPATH/src/github.com/minio/mc
+      gofumpt -w .&&go generate ./...
       make test
       # Kill the PID running the MinIO server after test execution
       kill "$MINIO_PID"
