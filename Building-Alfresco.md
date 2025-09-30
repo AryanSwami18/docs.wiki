@@ -1,12 +1,12 @@
 # Building Alfresco
 
-The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 25.1.0 container images on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Alfresco](https://www.alfresco.com/) version 25.2.0 container images on Linux on IBM Z for following distributions:
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-* SLES 15 SP6
-* Ubuntu 22.04
+* RHEL (8.10, 9.4, 9.6)
+* SLES (15 SP6, 15 SP7)
+* Ubuntu 24.04
 
-Additionally, binaries are available to install from [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/25.1/Alfresco-Content-Services-Community-Edition/Documentation-Notice) if not using a containerized environment. To use these binaries, different Java flavors can be installed on mentioned distributions. Instructions for installing the binaries can be found [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/25.1/Alfresco-Content-Services-Community-Edition/Install/Install-with-zip).
+Additionally, binaries are available to install from [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/25.2/Alfresco-Content-Services-Community-Edition/Documentation-Notice) if not using a containerized environment. To use these binaries, different Java flavors can be installed on mentioned distributions. Instructions for installing the binaries can be found [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/25.2/Alfresco-Content-Services-Community-Edition/Install/Install-with-zip).
 
 _**General Notes:**_
 
@@ -25,7 +25,7 @@ If you want to build Alfresco using manual steps, go to STEP 2.
 Use the following commands to build Alfresco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Alfresco). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/25.1.0/build_alfresco.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/25.2.0/build_alfresco.sh
 
 # Build Alfresco
 bash build_alfresco.sh
@@ -35,25 +35,25 @@ bash build_alfresco.sh
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/25.1.0/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Alfresco/25.2.0/patch"
   ```
 
-  * RHEL (8.8, 8.10)
+  * RHEL 8.10
     ```bash
     sudo yum install -y git gcc gcc-c++ python3 make wget ant iptables-services procps-ng xz curl patch jq
     ```
 
-  * RHEL (9.2, 9.4, 9.5)
+  * RHEL (9.4, 9.6)
     ```bash
     sudo yum install -y --allowerasing git gcc gcc-c++ python3 make wget ant iptables-services procps-ng xz curl patch jq
     ```
     
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y git gcc gcc-c++ python3 make wget ant iptables procps xz curl patch jq
     ```
     
-  * Ubuntu 22.04
+  * Ubuntu 24.04
     ```bash
     sudo apt-get update
     sudo apt-get install -y git gcc g++ python3 make wget ant iptables procps xz-utils curl patch jq
@@ -143,7 +143,7 @@ docker build -t "alfresco/alfresco-base-java:jre17-rockylinux9" . \
 git fetch --depth 1 origin "23a182196c8e56aff4142a7db977a6faddb00bfb"
 git checkout "23a182196c8e56aff4142a7db977a6faddb00bfb"
 
-# Only if Building for Sles 15.6 Distribution
+# Only if Building for Sles 15.x Distribution
 docker pull rockylinux:9
 docker tag rockylinux:9 rockylinux:8.8
 
@@ -189,8 +189,8 @@ DOCKER_BUILDKIT=0 docker build -t "alfresco/alfresco-base-tomcat:tomcat10-jre17-
 #### 3.3. Build alfresco-community-repo
 
 ```bash
-export PACKAGE_VERSION="25.1.0"
-export COMMUNITY_REPO_VERSION="25.1.0.71"
+export PACKAGE_VERSION="25.2.0"
+export COMMUNITY_REPO_VERSION="25.2.0.64"
 cd $SOURCE_ROOT
 git clone --depth 1 -b "${COMMUNITY_REPO_VERSION}" https://github.com/Alfresco/alfresco-community-repo.git
 cd alfresco-community-repo
@@ -202,7 +202,7 @@ mvn clean install -DskipTests=true -Dversion.edition=Community -Pbuild-docker-im
 #### 3.4. Build Alfresco share
 
 ```bash
-export COMMUNITY_SHARE_VERSION="25.1.0.56"
+export COMMUNITY_SHARE_VERSION="25.2.0.46"
 cd $SOURCE_ROOT
 git clone --depth 1 -b "${COMMUNITY_SHARE_VERSION}" https://github.com/Alfresco/alfresco-community-share.git
 cd alfresco-community-share
