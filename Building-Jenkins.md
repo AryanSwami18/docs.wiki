@@ -1,17 +1,17 @@
 # Building Jenkins
-The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.516.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.516.3 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
 * Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.516.2)._
+* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.516.3)._
 
-_**Note:** Jenkins(v2.516.2) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.516.3) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/).
 
@@ -27,7 +27,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   sudo yum install -y --allowerasing tar wget curl fontconfig
   ```
 
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
   ```shell
   sudo zypper install -y tar wget curl dejavu-fonts gawk fontconfig gzip  
   ```
@@ -51,7 +51,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo yum install -y java-17-openjdk  
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
@@ -69,7 +69,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y java-21-openjdk 
     ```
