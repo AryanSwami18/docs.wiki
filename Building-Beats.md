@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.0.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.1.2 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.5, 9.6)
-- SLES 15 SP6
+- RHEL (8.10, 9.4, 9.6)
+- SLES (15 SP6, 15 SP7)
 - Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.0.3/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.1.2/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,16 +31,16 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.0.3/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.1.2/patch"
 ```
 
-- RHEL (8.10, 9.4, 9.5, 9.6)
+- RHEL (8.10, 9.4, 9.6)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel
   ```
 
-- SLES 15 SP6
+- SLES (15 SP6, 15 SP7)
 
   ```bash
   sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk xz-devel timezone
@@ -109,9 +109,9 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ```bash
 cd $SOURCE_ROOT
-wget --no-check-certificate https://go.dev/dl/go1.24.1.linux-s390x.tar.gz
-chmod ugo+r go1.24.1.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.24.1.linux-s390x.tar.gz
+wget --no-check-certificate https://go.dev/dl/go1.24.5.linux-s390x.tar.gz
+chmod ugo+r go1.24.5.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.24.5.linux-s390x.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
@@ -158,7 +158,7 @@ export PYTHON_EXE=python3
 export PYTHON_ENV=/tmp/venv3
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v9.0.3 https://github.com/elastic/beats.git
+git clone -b v9.1.2 https://github.com/elastic/beats.git
 cd beats
 curl -sSL ${PATCH_URL}/metricbeat.patch | git apply
 
@@ -188,7 +188,7 @@ make system-tests
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/auditbeat
 go mod tidy
-make build
+make
 make update
 make fmt
 cd $GOPATH/src/github.com/elastic
@@ -270,7 +270,7 @@ sudo ./<beat_name> -e -c <beat_name>.yml -d "publish"
 or disable strict permission and ownership check from commandline
 
 ```bash
- sudo ./<beat_name> -strict.perms=false -e -c <beat_name>.yml -d "publish"
+ sudo ./<beat_name> --strict.perms=false -e -c <beat_name>.yml -d "publish"
 ```
 
 ## References:
