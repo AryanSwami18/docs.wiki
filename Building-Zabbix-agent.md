@@ -2,15 +2,14 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.10, 9.4, 9.6) have `7.0.11`
+*   RHEL (8.10, 9.4, 9.6) have `7.0.18`
 *   SLES 15 SP6 has `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
-*   Ubuntu 25.04 has `7.0.10`
 
 The instructions provided below specify the steps to build Zabbix agent version 7.0.18 on Linux on IBM Z for following distributions:
 *    RHEL (8.10, 9.4, 9.6)
 *    SLES 15 SP6
-*    Ubuntu (22.04, 24.04, 25.04)
+*    Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
 
@@ -49,7 +48,7 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
   sudo zypper install -y tar wget make gcc awk pcre-devel
   ```    
 
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04)
 
   ```
   sudo apt-get update

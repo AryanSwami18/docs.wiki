@@ -2,15 +2,14 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.10, 9.4, 9.6) have `6.0.41`
+*   RHEL (8.10, 9.4, 9.6) have `7.0.18`
 *   SLES 15 SP6 has `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
-*   Ubuntu 25.04 has `7.0.10`
 
 The instructions provided below specify the steps to build Zabbix server version 7.0.18 on Linux on IBM Z for following distributions:
 *    RHEL (8.10, 9.4, 9.6)
 *    SLES (15 SP6)
-*    Ubuntu (22.04, 24.04, 25.04)
+*    Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
 
@@ -113,17 +112,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         php-mbstring php8.3-ldap libevent-dev libpcre3-dev libpcre2-dev automake pkg-config libcmocka-dev unixodbc-dev \
         libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
-* Ubuntu (25.04)
 
-    ```bash
-    sudo apt-get update
-    sudo apt-get -y install wget curl vim gcc make pkg-config snmp snmptrapd ceph locales default-libmysqlclient-dev \
-        libxml2-dev libsnmp-dev \
-        libcurl4 libcurl4-openssl-dev git apache2 php php-mysql libapache2-mod-php mysql-server php8.4-xml php8.4-gd php-bcmath \
-        php-mbstring php8.4-ldap libevent-dev libpcre3-dev libpcre2-dev automake pkg-config libcmocka-dev unixodbc-dev \
-        libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
-    ```
-    
 ### 2.2. Set locale (Ubuntu Only)
 
 ```bash
@@ -406,17 +395,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
         sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.3/apache2/php.ini
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.3/apache2/php.ini
         ```
-* Ubuntu (25.04)
-
-    * `/etc/php/8.4/apache2/php.ini`
-
-        ```bash
-        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php/8.4/apache2/php.ini
-        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php/8.4/apache2/php.ini
-        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php/8.4/apache2/php.ini
-        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php/8.4/apache2/php.ini
-        ```
-
+        
 ## 7. Start Zabbix server                
 * Please edit `/usr/local/etc/zabbix_server.conf` and add the appropriate location depending on where the mysql or mariadb installation creates the socket.
     ``` bash
