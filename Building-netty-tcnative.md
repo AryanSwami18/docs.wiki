@@ -122,7 +122,7 @@ _**Note:** At the time of creation of these build instructions, netty-tcnative w
  cd $SOURCE_ROOT/netty-tcnative
  #Replace boringssl source code link to the one supported on s390x.
  wget -O boringssl-compat.patch https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.73/patch/boringssl-compat.patch
- patch -p1 < $SOURCE_ROOT/boringssl-compat.patch
+ patch -p1 < $SOURCE_ROOT/netty-tcnative/boringssl-compat.patch
 ```
 
  * Build netty-tcnative
