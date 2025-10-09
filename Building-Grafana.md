@@ -4,12 +4,12 @@ Below versions of Grafana are available in respective distributions at the time 
 
 * RHEL 8.10 has `9.2.10`
 * RHEL (9.4, 9.6, 10.0) have `10.2.6`
-* SLES 15 SP6 has `11.5.5`
+* SLES (15 SP6, 15 SP7) have `11.5.5`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 12.1.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 12.2.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
 * Ubuntu (22.04, 24.04, 25.04)
 
 ### _**General Notes:**_
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/12.1.0/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/12.2.0/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -52,7 +52,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y --allowerasing make gcc gcc-c++ tar wget git git-core patch xz curl python3 procps
   ```
 
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
 
   ```bash
   sudo zypper install -y make gcc gcc-c++ wget tar git-core xz gzip curl patch python3
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y python3-setuptools     # For Ubuntu 24.04 and above
   ```
 
-* Install Go v1.24.4
+* Install Go v1.24.6
 
   Instructions for installing Go can be found [here](https://go.dev/dl/)
 
@@ -81,7 +81,7 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   export GOPATH=$HOME/go
   cd $SOURCE_ROOT
-  git clone -b v12.1.0 https://github.com/grafana/grafana.git
+  git clone -b v12.2.0 https://github.com/grafana/grafana.git
   cd grafana
   ```
 
@@ -97,7 +97,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  export PACKAGE_VERSION="12.1.0"
+  export PACKAGE_VERSION="12.2.0"
   wget https://dl.grafana.com/oss/release/grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
   mkdir grafana-dist
   tar -x -C grafana-dist --strip-components=1 -f grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
@@ -149,7 +149,7 @@ _**Note:**_
 
   sudo chmod ugo+w -R /usr/local/node-v${NODE_JS_VERSION}-linux-s390x/
   npm install -g yarn
-  yarn set version 4.6.0
+  yarn set version 4.9.2
   yarn --version
 
   cd "$SOURCE_ROOT"/grafana
