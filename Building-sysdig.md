@@ -40,7 +40,7 @@ export SOURCE_ROOT=/<source_root>/
   * Ubuntu (22.04, 24.04, 25.04)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y git g++ linux-headers-generic cmake libelf-dev pkg-config kmod g++-11 clang llvm wget zlib1g patch wget
+    sudo apt-get install -y git g++ linux-headers-generic cmake libelf-dev pkg-config kmod g++-11 clang llvm wget zlib1g patch wget libssl-dev
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
     ```
