@@ -21,7 +21,7 @@ _**Note:** Apache ZooKeeper(v3.9.4) was verified at the time of creation of thes
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/temurin/releases/).
 
 * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-    * Download and install IBM Semeru Runtimes (Java 8 or 11) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/)
+    * Download and install IBM Semeru Runtimes (Java 8 or 11) on all above mentioned distribution (except ub25.04) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/)
 
 * With OpenJDK 8
 
