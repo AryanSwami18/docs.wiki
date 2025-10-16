@@ -2,13 +2,13 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.10, 9.4, 9.6) have `7.0.18`
-*   SLES 15 SP6 has `6.0.33`
+*   RHEL (8.10, 9.4, 9.6, 10.0) have `7.0.18`
+*   SLES (15 SP6, 15 SP7) have `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.18 on Linux on IBM Z for following distributions:
-*    RHEL (8.10, 9.4, 9.6)
-*    SLES (15 SP6)
+The instructions provided below specify the steps to build Zabbix server version 7.0.19 on Linux on IBM Z for following distributions:
+*    RHEL (8.10, 9.4, 9.6, 10.0)
+*    SLES (15 SP6, 15 SP7)
 *    Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
@@ -24,7 +24,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.18/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.19/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -81,8 +81,17 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo yum groupinstall -y 'Development Tools'
     ```
 
+* RHEL 10.0
 
-* SLES 15 SP6
+    ```bash
+    sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd git \
+        php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel unixODBC-devel \
+         pcre2-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
+        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny mariadb mariadb-server mysql8.4-devel mysql8.4-libs perl-Time-HiRes
+    sudo yum groupinstall -y 'Development Tools'
+    ```
+    
+* SLES (15 SP6, 15 SP7)
 
     ```bash
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel net-tools git apache2 apache2-devel mariadb \
@@ -103,7 +112,7 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
         libyaml-dev libyaml-libyaml-perl libpath-tiny-perl libipc-run3-perl build-essential
     ```
 
-* Ubuntu (24.04)
+* Ubuntu 24.04
 
     ```bash
     sudo apt-get update
@@ -254,7 +263,7 @@ sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b 7.0.18 --depth 1 https://github.com/zabbix/zabbix.git
+    git clone -b 7.0.19 --depth 1 https://github.com/zabbix/zabbix.git
     cd zabbix
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
@@ -315,13 +324,13 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
       ```bash
       sudo service httpd start
-      sudo service mariadb start        # (RHEL 8.x, 9.x)
+      sudo service mariadb start        # (RHEL 8.x, 9.x, 10.x)
       ```
 
     * SLES
       ```bash
       sudo service apache2 restart
-      sudo service mariadb restart      # (SLES 15 SP6)
+      sudo service mariadb restart      # (SLES 15.x)
       ```
 
     * Ubuntu
@@ -353,7 +362,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
 ## 6. Change php.ini file
 
- * RHEL (9.x)
+ * RHEL (9.x, 10.x)
 
     * `/etc/php.ini`
 
@@ -364,7 +373,7 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
         sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php.ini
         ```
 
- *  SLES 15 SP6
+ *  SLES (15 SP6, 15 SP7)
 
     * `/etc/php8/apache2/php.ini`
 
@@ -486,4 +495,3 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
 ## References:
 - https://www.zabbix.com/documentation/7.0/manual/installation
-- https://bestmonitoringtools.com/how-to-install-zabbix-server-on-centos-or-rhel/
