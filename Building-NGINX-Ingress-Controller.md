@@ -1,9 +1,9 @@
 # Building NGINX Ingress Controller
 
-The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 1.13.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [NGINX Ingress Controller](https://github.com/kubernetes/ingress-nginx) version 1.13.3 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.10, 9.4, 9.6)
-*    SLES 15 SP6
+*    SLES (15 SP6, 15 SP7)
 *    Ubuntu (22.04, 24.04, 25.04)
 
 #### Prerequisites:
@@ -26,7 +26,7 @@ If you want to build NGINX Ingress Controller using manual steps, go to STEP 2.
 Use the following commands to build NGINX Ingress Controller using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX-ingress-controller). Please make sure you have `wget` and `docker` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/1.13.1/build_nginx-ingress-controller.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/1.13.3/build_nginx-ingress-controller.sh
 
 # Build nginx-ingress-controller
 bash build_nginx-ingress-controller.sh   [Provide -t option for executing build with tests]
@@ -38,14 +38,14 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/1.13.1/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX-ingress-controller/1.13.3/patch
   ```
 *	RHEL (8.10, 9.4, 9.6)
 	 ```bash
 	 sudo yum install -y --allowerasing curl git make wget
 	 ```
 
-*	SLES 15 SP6
+*	SLES (15 SP6, 15 SP7)
 	 ```bash
 	 sudo zypper install -y curl git make which wget
 	 ```
@@ -72,8 +72,8 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 
 	```bash
 	export GOPATH=$(go env GOPATH)
-	export NGINX_VERSION="2.2.1"
-	export TESTRUNNER_VERSION="2.2.1"
+	export NGINX_VERSION="2.2.3"
+	export TESTRUNNER_VERSION="2.2.3"
 	export I_N_BUILDER_CONFIG="$GOPATH/src/k8s.io/ingress-nginx/buildx-config.toml"
 	```
 
@@ -82,7 +82,7 @@ If the build completes successfully, go to STEP 5 for test execution. In case of
 	cd $SOURCE_ROOT
 	mkdir -p $GOPATH/src/k8s.io/
 	cd $GOPATH/src/k8s.io/
-	git clone -b controller-v1.13.1 https://github.com/kubernetes/ingress-nginx.git
+	git clone -b controller-v1.13.3 https://github.com/kubernetes/ingress-nginx.git
 	cd ingress-nginx/
 	```
 
@@ -104,9 +104,9 @@ EOF
 
 * Start the local docker registry
 
-```bash
-docker run -d -p 5000:5000 --restart always --name registry registry:2
-```
+	```bash
+    docker run -d -p 5000:5000 --restart always --name registry registry:2
+	```
 
 * Build nginx image
 	
@@ -131,8 +131,8 @@ docker run -d -p 5000:5000 --restart always --name registry registry:2
 
 	After executing the above steps, these docker images should have been created:
 	```bash
-	us-central1-docker.pkg.dev/k8s-staging-images/ingress-nginx/controller:v1.13.1
-	localhost:5000/e2e-test-runner:v2.2.1
+	us-central1-docker.pkg.dev/k8s-staging-images/ingress-nginx/controller:v1.13.3
+	localhost:5000/e2e-test-runner:v2.2.3
 	```
 
 ### 5. Testing (Optional)
