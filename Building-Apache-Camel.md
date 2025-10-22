@@ -18,11 +18,11 @@ export SOURCE_ROOT=/<source_root>/
 
   * With OpenJDK 17 (Except for RHEL 10.0):
     ```
-    sudo yum install -y java-17-openjdk
+    sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
   * With OpenJDK 21:
     ```
-    sudo yum install -y java-21-openjdk
+    sudo yum install -y java-21-openjdk java-21-openjdk-devel
     ```
   * With IBM Semeru Runtime:
     ```shell
@@ -41,11 +41,11 @@ export SOURCE_ROOT=/<source_root>/
 
   * With OpenJDK 17:
     ```
-    sudo zypper install -y --auto-agree-with-licenses java-17-openjdk
+    sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
   * With OpenJDK21:
     ```
-    sudo zypper install -y --auto-agree-with-licenses java-21-openjdk
+    sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
   * With IBM Semeru Runtime:
     ```shell
