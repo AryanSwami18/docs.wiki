@@ -2,19 +2,20 @@
 
 Below versions of XMLSec are available in respective distributions:
 
-*    RHEL (8.8, 8.10) have `1.2.25`
-*    RHEL (9.2, 9.4, 9.5) have `1.2.29`
-*    SLES (15 SP6) have `1.2.37`
-*    Ubuntu 20.04 has `1.2.28`
+*    RHEL 8.10 has `1.2.25`
+*    RHEL (9.4, 9.6) have `1.2.29`
+*    RHEL 10.0 has `1.2.39`
+*    SLES (15 SP6, 15 SP7) have `1.2.37`
 *    Ubuntu 22.04 has `1.2.33`
 *    Ubuntu 24.04 has `1.2.39`
-*    Ubuntu 24.10 has `1.2.41`
+*    Ubuntu 25.04 has `1.2.41`
 
-The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.7 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-*    SLES (15 SP6)
-*    Ubuntu (20.04, 22.04, 24.04, 24.10)
+The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.8 on Linux on IBM Z for following distributions:
+
+*    RHEL (8.10, 9.4, 9.6, 10.0)
+*    SLES (15 SP6, 15 SP7)
+*    Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 
@@ -25,7 +26,7 @@ _**General Notes:**_
 If you want to build XMLSec using manual steps, go to Step 2.
 Use the following commands to build XMLSec using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/XMLSec). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.7/build_xmlsec.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.8/build_xmlsec.sh
 # Build XMLSec
 bash build_xmlsec.sh   [Provide -t option for executing build with tests]
 ```
@@ -35,22 +36,22 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 #### 2.1. Install dependencies
 
-*   RHEL (8.8, 8.10)
+*   RHEL (8.10)
     ```shell
     sudo yum install -y git make libtool libxslt-devel libtool-ltdl-devel diffutils openssl-devel wget tar texinfo gettext python2-devel 
     ```
     
-*   RHEL (9.2, 9.4, 9.5)
+*   RHEL (9.4, 9.6, 10.0)
     ```shell
     sudo yum install -y git make libtool libxslt-devel libtool-ltdl-devel diffutils tar wget perl-CPAN
     ```
     
-*   SLES (15 SP6)
+*   SLES (15 SP6, 15 SP7)
     ```shell
     sudo zypper install -y git-core gcc make libtool libxslt-devel libopenssl-devel gawk
     ```
 
-*  Ubuntu (20.04, 22.04, 24.04, 24.10)
+*  Ubuntu (22.04, 24.04, 25.04)
    ```shell
    sudo apt-get update
    sudo apt-get install -y git make libtool libxslt1-dev autoconf libssl-dev libtool-bin pkg-config libxmlsec1-openssl
@@ -84,7 +85,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    xml2-config --version
    ```
    
-#### 2.4. Build and install OpenSSL from source(Only for RHEL 9.X and Ubuntu 22.04)
+#### 2.4. Build and install OpenSSL from source(Only for RHEL 9.X, RHEL 10.X and Ubuntu 22.04)
 
    Openssl 3.0 is available in repository for ubuntu 22.04 which is not supported by libtools
    ```shell
@@ -108,7 +109,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
    git clone https://github.com/lsh123/xmlsec.git
    cd xmlsec
-   git checkout xmlsec_1_3_7
+   git checkout xmlsec_1_3_8
    ```
 #### 2.6. Generate and then run the configuration
    ```
@@ -118,6 +119,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    
 #### 2.7. Build and (_optionally_) test
    ```shell
+   sed -i '697s/xmlSecOpenSSLKeyValueRsaCheckKeyType(pKey)/xmlSecOpenSSLKeyValueRsaCheckKeyType(ctx->pKey)/' src/openssl/kt_rsa.c
    make
    make check
    ```
