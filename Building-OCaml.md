@@ -8,8 +8,9 @@ Below versions of OCaml are available in respective distributions at the time of
 *    SLES 15 (SP6, SP7) have `4.14.2`
 *    Ubuntu 22.04 has `4.13.1`
 *    Ubuntu 24.04 has `4.14.1`
+*    Ubuntu 25.04 has `5.3.0`   
 
-The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.3.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [OCaml](http://ocaml.org) v5.4.0 on Linux on IBM Z for following distributions:
 *    RHEL (8.10, 9.4, 9.6, 10.0)
 *    SLES 15 (SP6, SP7)
 *    Ubuntu (22.04, 24.04, 25.04)
@@ -49,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
 ### 2.1. Download the OCaml source and navigate into the top-level directory:
   ```shell
   cd $SOURCE_ROOT
-  git clone -b 5.3.0 https://github.com/ocaml/ocaml.git
+  git clone -b 5.4.0 https://github.com/ocaml/ocaml.git
   cd ocaml
   ```
 
@@ -63,25 +64,26 @@ export SOURCE_ROOT=/<source_root>/
   make
   ```
 
-### 2.4. Run the test suits (Optional):
+### 2.4. Install the OCaml system:
+  ```shell
+  sudo make install
+  ```
+
+## 3. Run the test suites (Optional):
   ```shell
   make tests
   ```
 
-### 2.5. Install the OCaml system:
-  ```shell
-  sudo make install
-  ```
-### 2.6. Validate installation (Optional):
+## 4. Validate installation (Optional):
   ```shell
   ocaml --version
   ```
   The output should be:
   ```shell
-  The OCaml toplevel, version 5.3.0
+  The OCaml toplevel, version 5.4.0
   ```
   
 ## References: 
  - http://ocaml.org  
  - http://caml.inria.fr/ocaml/release.en.html  
- - https://v2.ocaml.org/releases/5.3/notes/INSTALL.adoc
+ - https://v2.ocaml.org/releases/5.4/notes/INSTALL.adoc
