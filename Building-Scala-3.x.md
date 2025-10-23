@@ -4,14 +4,14 @@ Below versions of Scala are available in respective distributions at the time of
 
 *   RHEL 8.10 has `2.10.6`
 *   SLES 15 SP6 has `2.10.7`
-*   Ubuntu (22.04, 24.04, 24.10) have `2.11.12-5`
+*   Ubuntu (22.04, 24.04) have `2.11.12-5`
 *   Ubuntu 25.04 have `2.11.12-6`
 
-The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.6 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.7 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (8.10, 9.4, 9.5)
+*   RHEL (8.10, 9.4, 9.5, 9.6)
 *   SLES 15 SP6
-*   Ubuntu (22.04, 24.04, 24.10, 25.04)
+*   Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_ 	
 
@@ -25,7 +25,7 @@ _**General Notes:**_
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (8.10, 9.4, 9.5)
+*   RHEL (8.10, 9.4, 9.5, 9.6)
 
         sudo yum install -y tar wget curl diffutils gcc make
  	
@@ -33,7 +33,7 @@ export SOURCE_ROOT=/<source_root>/
     
         sudo zypper install -y wget tar gzip curl gawk gcc make
 	
-*   Ubuntu (22.04, 24.04, 24.10, 25.04)
+*   Ubuntu (22.04, 24.04, 25.04)
     
         sudo apt-get update
         sudo apt-get install -y tar wget curl gzip gcc make
@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-8-jdk
     ```
@@ -72,7 +72,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -86,7 +86,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```    
@@ -100,12 +100,12 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```    
-  * Ubuntu (22.04, 24.04, 24.10, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```    
 
-_**Note:** At the time of creation of these build instructions, Scala 3.3.6 was verified with_
+_**Note:** At the time of creation of these build instructions, Scala 3.3.7 was verified with_
                _`OpenJDK 1.8.0, 11.0.27, 17.0.15, 21.0.7`_
                _`IBM Semeru Runtime Open Edition 1.8.0_452-b09, 11.0.27+6, 17.0.15+6 and 21.0.7+6-LTS`_
                _`OpenJDK Runtime Environment (AdoptOpenJDK)(build 1.8.0_282-b08)`_
@@ -137,9 +137,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/scala/scala3/releases/download/3.3.6/scala3-3.3.6.tar.gz
-tar -xvf scala3-3.3.6.tar.gz
-export PATH=$SOURCE_ROOT/scala3-3.3.6/bin:$PATH
+wget https://github.com/scala/scala3/releases/download/3.3.7/scala3-3.3.7.tar.gz
+tar -xvf scala3-3.3.7.tar.gz
+export PATH=$SOURCE_ROOT/scala3-3.3.7/bin:$PATH
 ```  
 
 Check Scala version by using the following commands
@@ -149,8 +149,8 @@ scala -version
 scalac -version
 ```
 ```
-Scala code runner version 3.3.6 -- Copyright 2002-2025, LAMP/EPFL
-Scala compiler version 3.3.6 -- Copyright 2002-2025, LAMP/EPFL
+Scala code runner version 3.3.7 -- Copyright 2002-2025, LAMP/EPFL
+Scala compiler version 3.3.7 -- Copyright 2002-2025, LAMP/EPFL
 ```
 
 ## 2. Testing Scala Sample Program (Optional)
