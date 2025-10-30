@@ -4,7 +4,7 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 *   Ubuntu 22.04 has `5.16.1`
 *   Ubuntu (24.04, 25.04) have `5.17.6`
 
-### **_General Notes:_**
+_**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
@@ -13,16 +13,16 @@ Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available 
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache ActiveMQ(v6.1.7) was verified at the time of creation of these instructions_
+_**Note:**_ _Apache ActiveMQ(v6.1.8) was verified at the time of creation of these instructions_
 
-#### 1. Install Dependencies
+## 1. Install Dependencies
 
-* RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
+* RHEL (8.8, 8.10, 9.4, 9.6, 10.0)
   ```shell
   sudo yum install -y wget tar net-tools curl procps
   ```
 
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
   ```shell
   sudo zypper install -y net-tools-deprecated wget tar gzip curl 
   ```
@@ -32,20 +32,20 @@ _**Note:** Apache ActiveMQ(v6.1.7) was verified at the time of creation of these
   sudo apt-get update
   sudo apt-get -y install curl wget tar net-tools
   ``` 
-#### 2. Install Java
+## 2. Install Java
 
 * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9).
-  * Download and install IBM Semeru Runtime (Java 17 or 21) on all above mentioned distribution (except Ubuntu 25.04) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+  * Download and install IBM Semeru Runtime (Java 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-  * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) on all above mentioned distribution (except Ubuntu 25.04) from [here](https://adoptium.net/temurin/releases/).
+  * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.5, 9.6)
+  * RHEL (8.8, 8.10, 9.4, 9.6)
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
@@ -55,11 +55,11 @@ _**Note:** Apache ActiveMQ(v6.1.7) was verified at the time of creation of these
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.5, 9.6, 10.0)
+  * RHEL (8.8, 8.10, 9.4, 9.6, 10.0)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES (15 SP6, 15 SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
@@ -72,7 +72,7 @@ _**Note:** Apache ActiveMQ(v6.1.7) was verified at the time of creation of these
 
  _**Note:** Versions (v17.0.12 and v21.0.4) of IBM Semeru Runtime and (v17.0.12 and v21.0.4) of Adoptium Temurin Runtime were used at the time of creation of these instructions._
 
-#### 3. Set JAVA_HOME
+## 3. Set JAVA_HOME
 
 *   Set JAVA_HOME and PATH
 
@@ -81,7 +81,7 @@ _**Note:** Apache ActiveMQ(v6.1.7) was verified at the time of creation of these
   	export PATH=$JAVA_HOME/bin:$PATH
 	```
 
-#### 4. Start ActiveMQ
+## 4. Start ActiveMQ
 
 To start the process, extract binary tarball to /<source_root>/ and follow steps given below
 ```bash
@@ -92,7 +92,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 ./activemq start  # Run ActiveMQ as a daemon process
 ```
 
-#### 5. Test the Installation
+## 5. Test the Installation
 * Using the administrative interface
     ```
     Open the administrative interface
@@ -117,7 +117,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO | Apache ActiveMQ 6.1.7 (localhost, ID:643e56380458-37425-1724138637219-0:1) started
+    INFO  | Apache ActiveMQ 6.1.8 (localhost, ID:722a20499e23-41683-1761661661425-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
