@@ -5,7 +5,7 @@ Below version of InfluxDB is available in respective distributions at the time o
 *   SLES 15 SP6 has `1.11.1`
 *   Ubuntu (22.04, 24.04, 25.04) have `1.6.7`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 3.3.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 3.4.0 on Linux on IBM Z for the following distributions:
 *   RHEL (8.10, 9.4, 9.6, 10.0)
 *   SLES (15 SP6, 15 SP7)
 *   Ubuntu (22.04, 24.04, 25.04)
@@ -23,7 +23,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.3.0/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.4.0/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -33,7 +33,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 #### 2. Install dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.3.0/patch
+PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.4.0/patch
 ```
 
 *   RHEL 8.10
@@ -81,14 +81,14 @@ PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Influx
     cd $SOURCE_ROOT
     git clone https://github.com/apache/arrow-rs.git
     cd arrow-rs
-    git checkout eae176c21b1ef915227294e8a8a201b6f266031a
+    git checkout 55.2.0
     curl -sSL ${PATCH_URL}/arrow.patch | patch -p1 || error "arrow.patch"
     ```
 
 *   Build and install InfluxDB
     ```bash
     cd $SOURCE_ROOT
-    git clone --depth 1 -b v3.3.0 https://github.com/influxdata/influxdb.git
+    git clone --depth 1 -b v3.4.0 https://github.com/influxdata/influxdb.git
     cd influxdb
     curl -sSL ${PATCH_URL}/influxdb.patch | patch -p1 || error "influxdb.patch"
     sed -i "s|SOURCE_ROOT|$SOURCE_ROOT|g" Cargo.toml
@@ -102,7 +102,7 @@ PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Influx
     ```
     Output should be similar to:
     ```bash
-    influxdb3 3.3.0, revision 02d7ee1e6fec5b62debbe862881562e451624de6
+    influxdb3 3.4.0, revision 9e26dadce59a3e453b80e8d2a9342da5bde3210a
     ```
 
 *   Start the InfluxDB service
@@ -110,12 +110,12 @@ PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Influx
     influxdb3 serve --object-store file --data-dir ~/.influxdb3 --node-id my-node-1
     ```
 
-#### 4: Test (optional)
+#### 4. Test (optional)
 ```bash
 cd $SOURCE_ROOT/influxdb
 cargo nextest run --workspace --nocapture --no-fail-fast
 ```
 
 #### References:
-- https://github.com/influxdata/influxdb/blob/v3.3.0/CONTRIBUTING.md#building-from-source
+- https://github.com/influxdata/influxdb/blob/v3.4.0/CONTRIBUTING.md#building-from-source
 - https://docs.influxdata.com/influxdb3/core/get-started/
