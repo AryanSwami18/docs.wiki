@@ -6,7 +6,7 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 22.04 has `6.1.4.1`
   * Ubuntu (24.04, 25.04) have `6.1.7.3`
   
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 8.0.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 8.1.1 on Linux on IBM Z for following distributions:
 * RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES 15 (SP6, SP7)
 * Ubuntu (22.04, 24.04, 25.04)
@@ -42,8 +42,7 @@ _**General Notes:**_
 
 #### 1.2. Build Ruby 3.4.5 (For RHEL, SLES, Ubuntu 22.04, Ubuntu 25.04)
  ```
- wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.4.5/build_ruby.sh
- sed -i 's/"sles-15.6"/"sles-15.6" | "sles-15.7"/g' build_ruby.sh      #for sles-15.7
+ wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.4.7/build_ruby.sh
  bash build_ruby.sh -y
  ```
 
@@ -54,16 +53,14 @@ _**General Notes:**_
        
 #### 1.4. Install Ruby on Rails via gem
 
-    gem install rake                           # For Ubuntu
-
-    gem install rails -v 8.0.3                 # For All except SLES 15.x
-    gem install rails -v 8.0.3 -- --use-system-libraries	#For SLES 15.x
+    gem install rails -v 8.1.1                 # For All except SLES 15.x
+    gem install rails -v 8.1.1 -- --use-system-libraries	#For SLES 15.x
 
 #### 1.5. Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 8.0.3
+       Rails 8.1.1
 
 ### 2. Verification (Optional)
 
@@ -91,7 +88,7 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '8.0.3'" >> Gemfile
+	echo "gem 'rails', '8.1.1'" >> Gemfile
 	bundle install
 	bundle exec rails new . --force --skip-bundle
 	bundle install
