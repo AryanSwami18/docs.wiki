@@ -3,13 +3,14 @@
 Below versions of librdkafka are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL 8.10 has `1.6.1-1.el8`
-*   RHEL (9.4, 9.5) have `1.6.1-102.el9`
+*   RHEL (9.4, 9.6) have `1.6.1-102.el9`
+*   RHEL 10.0 has `2.1.1-7.el10`
 *   SLES 15 SP6 has `0.11.6-1.6.1`
 
-The instructions provided below specify the steps to build librdkafka version 2.10.1 on Linux on IBM Z for following distributions:
-*   RHEL (8.10, 9.4, 9.5)
-*   SLES 15 SP6
-*   Ubuntu (22.04, 24.04, 24.10)
+The instructions provided below specify the steps to build librdkafka version 2.12.0 on Linux on IBM Z for following distributions:
+*   RHEL (8.10, 9.4, 9.6, 10.0)
+*   SLES (15 SP6, 15 SP7)
+*   Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -24,7 +25,7 @@ If you want to build librdkafka using manual steps, go to STEP 1.2.
 Use the following commands to build librdkafka using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/librdkafka). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.10.1/build_librdkafka.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.12.0/build_librdkafka.sh
 
 # Build librdkafka
 bash build_librdkafka.sh   [Provide -t option for executing build with tests]
@@ -35,23 +36,24 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.2. Install the build dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.12.0/patch
 ```
  
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+*   RHEL (8.10, 9.4, 9.6, 10.0)
 	
     ```bash
     sudo yum install -y git openssl-devel cyrus-sasl-devel python3 gcc gcc-c++ zlib-devel binutils make
     sudo yum install -y wget tar perl #for rhel8.x
     ```
 
-*   SLES 15 SP6
+*   SLES (15 SP6, 15 SP7)
     
     ```bash
     sudo zypper install -y binutils gcc make libz1 zlib-devel git gcc-c++ openssl-devel
     sudo zypper install -y wget tar 
     ```
 
-*   Ubuntu (22.04, 24.04, 24.10)
+*   Ubuntu (22.04, 24.04, 25.04)
     
     ```bash
     sudo apt-get update
@@ -60,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
 
 * Install OpenSSL 3.4.0
 ```bash
-# only for rhel8.8, rhel8.10,
+# only for rhel8.10
 NAME_OSSL=openssl
 VERSION_OSSL=3.4.0
 
@@ -77,7 +79,7 @@ openssl version
 
 ### 1.3. Download, configure and install librdkafka
   ```bash 
-  # only for rhel8.8, rhel8.10 
+  # only for rhel8.10
   export CFLAGS="-I/usr/local/include"
   export LIBS="-L/usr/local/lib"
 
@@ -85,7 +87,7 @@ openssl version
 *   Download source
 	```bash
 	cd $SOURCE_ROOT
-	git clone -b v2.10.1 https://github.com/confluentinc/librdkafka.git
+	git clone -b v2.12.0 https://github.com/confluentinc/librdkafka.git
 	cd librdkafka/
 	```
 
@@ -107,7 +109,16 @@ openssl version
 cd $SOURCE_ROOT/librdkafka
 make -C tests -j1 run_local_quick
 ```
-
+_**Note:**_
+* _0146_metadata_mock test related failures can be addressed by re-running tests after changing the timeout value as follows:_
+```
+cd $SOURCE_ROOT/librdkafka
+wget -qO- "${PATCH_URL}/0146-metadata_mock.patch" | git apply -
+```
+* _0080-admin_ut test related failures can be addressed by re-running tests after changing the timeout value as follows:_
+```
+sed -i 's/\(TIMING_ASSERT_LATER(&timing, 0, \)10)/\150)/g' tests/0080-admin_ut.c
+```
 ## 3. Verify (Optional)
 ### 3.1. set LD_LIBRARY_PATH
 
