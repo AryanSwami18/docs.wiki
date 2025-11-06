@@ -5,13 +5,13 @@ Below versions of PHP are available in respective distributions at the time of c
 - RHEL 8.10 has `7.2.24`
 - RHEL (9.4, 9.6) have `8.0.30`
 - RHEL 10.0 has `8.3.19`
-- SLES 15 SP6 has `8.2.28`
+- SLES 15 SP6 has `8.2.29`
 - SLES 15 SP7 has `8.3.23`
 - Ubuntu 22.04 has `8.1.2`
-- Ubuntu 24.04 has `2:8.3+93`
+- Ubuntu 24.04 has `8.3.6`
 - Ubuntu 25.04 has `8.4.5`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.13 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.14 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.10, 9.4, 9.6, 10.0)
 - SLES (15 SP6, 15 SP7)
@@ -29,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.13/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.14/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.4.13"
+PACKAGE_VERSION="8.4.14"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
@@ -162,7 +162,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
     ```
 
 - _Following Test Cases will fail on s390x:_
-  - Tests `stream_isatty`: Pass on re-run.
+  - Tests `Zend/tests/new_oom.phpt`: Pass on re-run.
 
 - _Following Test Cases will fail on both s390x and intel:_
 
@@ -184,7 +184,6 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
     ext/phar/tests/test_signaturealgos.phpt
     ext/phar/tests/zip/phar_setsignaturealgo2.phpt
     ext/openssl/tests/ecc_custom_params.phpt
-    ext/openssl/tests/openssl_x509_verify.phpt
     ext/openssl/tests/session_meta_capture.phpt
     ext/openssl/tests/stream_crypto_flags_001.phpt
     ext/openssl/tests/stream_crypto_flags_002.phpt
@@ -195,6 +194,11 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
     ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
     ext/openssl/tests/tlsv1.0_wrapper.phpt
     ext/openssl/tests/tlsv1.1_wrapper.phpt
+    ```
+
+  - RHEL 10.x:
+    ```
+    ext/curl/tests/curl_basic_028.phpt
     ```
 
   _**Note:**_
@@ -225,9 +229,9 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.4.13 (cli) (built: Oct 14 2025 21:25:50) (NTS)
+PHP 8.4.14 (cli) (built: Oct 29 2025 21:25:50) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.4.13, Copyright (c) Zend Technologies
+Zend Engine v4.4.14, Copyright (c) Zend Technologies
 ```
 
 ### References:
