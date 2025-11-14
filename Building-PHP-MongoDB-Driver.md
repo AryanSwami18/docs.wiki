@@ -4,14 +4,15 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * Ubuntu 22.04 has `1.12.0`
 * Ubuntu 24.04 has `1.15.0`
 * Ubuntu 25.04 has `1.21.0`
+* Ubuntu 25.10 has `2.1.0`
 * RHEL (9.4, 9.6) have `1.20.1`
 * RHEL 10.0 has `1.21.0`
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 2.1.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 2.1.4 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES (15 SP6, 15 SP7)
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.04, 25.10)
 
 _**General Notes:**_
 
@@ -23,18 +24,30 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.10, 9.4, 9.6)
+* RHEL (8.10)
 
   ```bash
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig compat-openssl10 wget diffutils
   ```  
-  
+
+* RHEL (9.4, 9.6)
+
+  ```bash
+  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig wget diffutils
+  ```  
+
+* RHEL (10.0)
+
+  ```bash
+  sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig wget diffutils php php-devel php-pear
+  ```  
+      
 * SLES (15 SP6, 15 SP7)
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php8 php8-devel php8-pecl pkg-config which gawk
   ```
 
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.04, 25.10)
 
   ```bash
   sudo apt-get update
@@ -52,7 +65,7 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 	
 ### 1.3. Install MongoDB PHP driver
   ```bash
-  sudo pecl install mongodb-2.1.2
+  sudo pecl install mongodb-2.1.4
   ```
   _**Notes:**_
   * You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error.
@@ -65,12 +78,13 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     please use this command to install MongoDB PHP driver:
     
     ```bash
-    wget --no-check-certificate https://pecl.php.net/get/mongodb-2.1.2.tgz
-    sudo pecl install --offline ./mongodb-2.1.2.tgz
+    wget --no-check-certificate https://pecl.php.net/get/mongodb-2.1.4.tgz
+    sudo pecl install --offline ./mongodb-2.1.4.tgz
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.30.3) of the libraries, if they aren't present.
 ### 1.4. Enable PHP extension
 ```bash
+sudo cp /usr/local/lib/php.ini-development /usr/local/lib/php.ini (only on Rhel 8.x and 9.x)
 echo -e "\n; MongoDB PHP driver\nextension=mongodb.so" | sudo tee -a `php --ini | grep "Loaded Configuration" | sed -e "s|.*:\s*||"`
 ```
 ## 2. Testing (Optional)
