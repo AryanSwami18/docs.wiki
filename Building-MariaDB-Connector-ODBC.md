@@ -46,6 +46,7 @@ _**Note:** MariaDB ODBC connector requires minimum MariaDB version 10.2.7. At th
 
 * RHEL 10.0
    ```
+   sudo dnf update openssl-libs openssl openssl-fips-provider openssl-fips-provider-so
    sudo yum groupinstall -y 'Development Tools'
    sudo yum install -y mariadb mariadb-server mysql8.4-devel.s390x git cmake gcc gcc-c++ libarchive openssl-devel openssl tar curl libcurl-devel krb5-devel make glibc-langpack-en autoconf automake libtool libtool-ltdl-devel libiodbc-devel
    ```
