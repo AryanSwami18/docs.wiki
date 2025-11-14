@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Couchbase](https://www.couchbase.com/products/server) version 7.6.5 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.5)
+* RHEL (8.10, 9.4)
 * SLES 15 SP6
 * Ubuntu (22.04, 24.04)
 
@@ -65,7 +65,7 @@ export PATH=/opt/rh/gcc-toolset-11/root/usr/bin:$PATH
 export LANG=en_US.UTF-8
 ```
 
-*   RHEL (9.4, 9.5)
+*   RHEL 9.4
 ```bash
 sudo subscription-manager repos --enable codeready-builder-for-rhel-9-s390x-rpms
 sudo subscription-manager repos --enable rhel-9-for-s390x-appstream-rpms
