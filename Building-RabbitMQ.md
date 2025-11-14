@@ -2,14 +2,14 @@
 
 Below versions of RabbitMQ is available in respective distributions at the time of creation of these build instructions:
 
-* SLES 15 SP6 has `3.8.11`
+* SLES (15 SP6, 15 SP7) have `3.8.11`
 * Ubuntu 22.04 has `3.9.27-0`
 * Ubuntu 24.04 has `3.12.1-1`
 * Ubuntu 25.04 has `4.0.5-2`
 
-The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 4.1.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 4.2.0 on Linux on IBM Z for the following distributions:
 *	RHEL (8.10, 9.4, 9.6, 10.0)
-*	SLES 15 SP6
+*	SLES (15 SP6, 15 SP7)
 *	Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_  
@@ -25,7 +25,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/4.1.4/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/4.2.0/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh
@@ -53,7 +53,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   sudo yum install -y --allowerasing sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-21-openjdk java-21-openjdk-devel perl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils p7zip p7zip-plugins3
   ```
   
-* SLES 15 SP6
+* SLES (15 SP6, 15 SP7)
   ```
   sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml java-1_8_0-openjdk  java-1_8_0-openjdk-devel perl ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools libnghttp2-devel p7zip-full
   sudo ln -sf /usr/bin/python3 /usr/bin/python
@@ -98,9 +98,9 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.5. Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.1.4/rabbitmq-server-4.1.4.tar.xz
-  tar -xf rabbitmq-server-4.1.4.tar.xz
-  cd rabbitmq-server-4.1.4
+  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.2.0/rabbitmq-server-4.2.0.tar.xz
+  tar -xf rabbitmq-server-4.2.0.tar.xz
+  cd rabbitmq-server-4.2.0
   make
   sudo env PATH=$PATH make install   # For RHEL and SLES
   sudo make install                  # For Ubuntu only
@@ -110,7 +110,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 ### 2.1. Running RabbitMQ from source(Optional)
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-4.1.4
+  cd $SOURCE_ROOT/rabbitmq-server-4.2.0
   sudo env PATH=$PATH make run-broker
   ```
 
@@ -124,10 +124,10 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-4.1.4
+    cd $SOURCE_ROOT/rabbitmq-server-4.2.0
     sudo ln -s $PWD/plugins deps/rabbit/plugins
-    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-4.1.4/deps/rabbit/
-    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-4.1.4/deps/rabbit/
+    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-4.2.0/deps/rabbit/
+    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-4.2.0/deps/rabbit/
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server
     ```  
