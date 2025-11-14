@@ -5,7 +5,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.21.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.22.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES (15 SP6, 15 SP7)
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.21.5/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.22.0/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -44,8 +44,6 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng tar python3 python3-pip
   ```
-  _**Note:**_
-   _Add the '--allowerasing' option **if** any dependency conflicts are faced for RHEL 9.2._
 
 * SLES (15 SP6, 15 SP7)
 
@@ -70,11 +68,11 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
   ```
 
-* Install Go version `1.25.0`
+* Install Go version `1.25.3`
 
   ```bash
   cd $SOURCE_ROOT
-  export GO_VERSION="1.25.0"
+  export GO_VERSION="1.25.3"
   wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
   chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
   sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
@@ -91,7 +89,7 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone -b v1.21.5 https://github.com/hashicorp/consul.git
+git clone -b v1.22.0 https://github.com/hashicorp/consul.git
 cd consul
 make tools
 make dev
@@ -108,9 +106,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.21.5
-Revision 24bf2b6+CHANGES
-Build Date 2025-07-19T11:00:00Z
+Consul v1.22.0
+Revision 7926532+CHANGES
+Build Date 2025-10-27T07:52:41Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -182,8 +180,8 @@ _**Notes:**_
 
   ```
     {
-        "ID": "8cb11a3f-eced-3139-db76-d963ba792c58",
-        "Node": "45c468a7d1c5",
+        "ID": "ce11705b-834c-faaf-9d77-968971844c41",
+        "Node": "c7b035e97587",
         "Address": "127.0.0.1",
         "Datacenter": "dc1",
         "TaggedAddresses": {
@@ -194,7 +192,7 @@ _**Notes:**_
         },
         "NodeMeta": {
             "consul-network-segment": "",
-            "consul-version": "1.21.5"
+            "consul-version": "1.22.0"
         },
         "ServiceKind": "",
         "ServiceID": "web",
@@ -209,6 +207,7 @@ _**Notes:**_
         },
         "ServiceMeta": {},
         "ServicePort": 80,
+        "ServicePorts": null,
         "ServiceSocketPath": "",
         "ServiceEnableTagOverride": false,
         "ServiceProxy": {
@@ -218,8 +217,8 @@ _**Notes:**_
         },
         "ServiceConnect": {},
         "ServiceLocality": null,
-        "CreateIndex": 17,
-        "ModifyIndex": 17
+        "CreateIndex": 18,
+        "ModifyIndex": 18
     }
   ```
 
