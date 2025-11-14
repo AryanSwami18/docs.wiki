@@ -6,7 +6,7 @@ Below versions of Grafana are available in respective distributions at the time 
 * RHEL (9.4, 9.6, 10.0) have `10.2.6`
 * SLES (15 SP6, 15 SP7) have `11.5.5`
 
-The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 12.2.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Grafana](https://grafana.com/) 12.2.1 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES (15 SP6, 15 SP7)
@@ -26,7 +26,7 @@ The instructions provided below specify the steps to build [Grafana](https://gra
    Use the following commands to build Grafana using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Grafana). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/12.2.0/build_grafana.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Grafana/12.2.1/build_grafana.sh
 
    # Build Grafana
    bash build_grafana.sh   [Provide -t option for executing build with tests]
@@ -66,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y python3-setuptools     # For Ubuntu 24.04 and above
   ```
 
-* Install Go v1.24.6
+* Install Go v1.25.3
 
   Instructions for installing Go can be found [here](https://go.dev/dl/)
 
@@ -81,7 +81,7 @@ export SOURCE_ROOT=/<source_root>/
   ```bash
   export GOPATH=$HOME/go
   cd $SOURCE_ROOT
-  git clone -b v12.2.0 https://github.com/grafana/grafana.git
+  git clone -b v12.2.1 https://github.com/grafana/grafana.git
   cd grafana
   ```
 
@@ -97,7 +97,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  export PACKAGE_VERSION="12.2.0"
+  export PACKAGE_VERSION="12.2.1"
   wget https://dl.grafana.com/oss/release/grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
   mkdir grafana-dist
   tar -x -C grafana-dist --strip-components=1 -f grafana-${PACKAGE_VERSION}.linux-amd64.tar.gz
