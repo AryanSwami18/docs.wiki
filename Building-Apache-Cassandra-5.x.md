@@ -1,12 +1,12 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 5.0.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 5.0.5 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4)
+- RHEL (8.10, 9.4, 9.6)
 - SLES 15 SP6
 - Ubuntu (22.04, 24.04, 25.04)
 
-The binary for Apache Cassandra version 5.0.4 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
+The binary for Apache Cassandra version 5.0.5 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
 
 _**General Notes:**_
@@ -23,7 +23,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.4/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.5/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -j for java to use [OpenJDK11, Temurin11, OpenJDK17, Temurin17], -t for executing build with tests]
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y gcc-toolset-11 gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-libatomic-devel gcc-toolset-11-libstdc++-devel
   ```
 
-- RHEL 9.4
+- RHEL (9.4, 9.6)
   ```shell
   sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
   ```
@@ -70,6 +70,7 @@ export SOURCE_ROOT=/<source_root>/
 ```shell
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.0/build_python3.sh
 sed -i 's/ubuntu-20.04/ubuntu-25.04/g' build_python3.sh # only for ubuntu-25.04
+sed -i 's/rhel-9.5/rhel-9.6/g' build_python3.sh # only for rhel-9.6
 bash build_python3.sh -y
 ```
 ### 1.4. Install maven (Only for RHEL 8.x)
@@ -84,7 +85,7 @@ export MAVEN_OPTS="-Xmx2048m -Xss8m"
 
 ```shell
 cd $SOURCE_ROOT
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.4/patch/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.5/patch/build_netty.sh
 bash build_netty.sh -y  # Provide -j for java to use [OpenJDK11, Temurin11, OpenJDK17, Temurin17]
 ```
 
@@ -202,9 +203,9 @@ sudo ldconfig /usr/local/lib64
 
 ```bash
 cd $SOURCE_ROOT/
-git clone -b cassandra-5.0.4 https://github.com/apache/cassandra.git
+git clone -b cassandra-5.0.5 https://github.com/apache/cassandra.git
 cd cassandra
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.4/patch/cassandra.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.5/patch/cassandra.patch | git apply
 ```
 
 ### 1.13. Build
@@ -306,8 +307,8 @@ cqlsh> SELECT * FROM store.shopping_cart;
 
  userid | item_count | last_update_timestamp
 --------+------------+---------------------------------
-   1234 |          5 | 2025-05-16 12:57:54.777000+0000
-   9876 |          2 | 2025-05-16 12:57:48.894000+0000
+   1234 |          5 | 2025-11-05 10:36:46.975000+0000
+   9876 |          2 | 2025-11-05 10:36:41.150000+0000
 
 (2 rows)
 cqlsh>
