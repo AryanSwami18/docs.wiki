@@ -141,7 +141,6 @@ export REGISTRY=<registry-url>
 docker buildx inspect
 cd images/build/cross/
 TARGETPLATFORM=s390x make container
-docker inspect ${REGISTRY}/kube-cross-s390x:v1.33.1-go1.24.2-bookworm.0 | grep Arch
 ```
 
 ### 6.2. Build Node image
@@ -153,20 +152,19 @@ cd kubernetes
 sed -i 's,v1.33.0-go1.24.2-bullseye.0,v1.33.0-go1.24.2-bookworm.0,g' build/build-image/cross/VERSION
 docker buildx use default
 KUBE_CROSS_IMAGE=${REGISTRY}/kube-cross-s390x kind build node-image
-docker images | grep node
 docker tag kindest/node:latest ${REGISTRY}/kindest/node:latest
 ```
 
-### 6.3. Load Kind images
+### 6.3. Create K8s cluster
+
+```bash
+kind create cluster --image=<node image>
+```
+### 6.4. Load Kind images
 
 ```bash
 kind load docker-image kindest/kindnetd:v20250512-df8de77b
 kind load docker-image kindest/local-path-provisioner:v20250214-acbabc1a
-```
-### 6.4. Create K8s cluster
-
-```bash
-kind create cluster --image=<node image>
 ```
 
 Following example shows logs for a successful cluster creation:
