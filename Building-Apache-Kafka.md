@@ -6,7 +6,7 @@
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Starting with version 4.1.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads).  To use these binaries, different Java flavors can be installed on mentioned distributions.
+Starting with version 4.1.1, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads).  To use these binaries, different Java flavors can be installed on mentioned distributions.
 
 ## 1. Install Dependencies
 
@@ -20,11 +20,11 @@ export SOURCE_ROOT=/<source_root>/
       ```shell
       sudo yum install -y tar gzip wget
       ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES 15 SP6
       ```shell
       sudo zypper install -y tar gzip wget
       ```
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04, 25.10)
       ```shell
       sudo apt-get update
       sudo apt-get -y install tar gzip wget
@@ -43,11 +43,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
@@ -57,11 +57,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES 15 SP6
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```    
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```    
