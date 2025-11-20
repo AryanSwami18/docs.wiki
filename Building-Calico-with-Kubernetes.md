@@ -2,9 +2,9 @@
 
 [Calico](https://www.tigera.io/project-calico/) enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
-- RHEL (8.8, 8.10, 9.2, 9.4. 9.5)
+- RHEL (8.10, 9.4. 9.6)
 - SLES (15 SP6)
-- Ubuntu (22.04, 24.04, 24.10)
+- Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
 
@@ -24,32 +24,36 @@ Once you have all necessary components built on Z systems, you can
 
 - Configure and run your Kubernetes following [here](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
 
-- Install Calico as per [instructions](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart#install-calico); ensure `tigera-opeartor.yaml` and `custom-resources.yaml` have correct values reflecting the operational cluster:
+- Install Calico as per [instructions](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart#install-calico); ensure `tigera-operator.yaml` and `custom-resources.yaml` have correct values reflecting the operational cluster:
 
 ```
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.3/manifests/tigera-operator.yaml
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.29.3/manifests/custom-resources.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.0/manifests/tigera-operator.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.0/manifests/custom-resources.yaml
 ```
 
 - Following `pods` are expected following a successful deployment:
 
 ```
-NAMESPACE          NAME                                           READY   STATUS    RESTARTS   AGE
-calico-apiserver   calico-apiserver-5d6d9cbbdf-br5sr              1/1     Running   0          50m
-calico-apiserver   calico-apiserver-5d6d9cbbdf-jw4sb              1/1     Running   0          50m
-calico-system      calico-kube-controllers-86b95bfcd6-cdr9n       1/1     Running   0          2m2s
-calico-system      calico-node-6t6zp                              1/1     Running   0          60s
-calico-system      calico-typha-68dfc6dcd9-9w5wk                  1/1     Running   0          2m2s
-calico-system      csi-node-driver-fptl6                          2/2     Running   0          2m2s
-kube-system        coredns-76f75df574-hz62d                       1/1     Running   0          50m
-kube-system        coredns-76f75df574-qhf7b                       1/1     Running   0          50m
-kube-system        etcd-c3879v1.fyre.ibm.com                      1/1     Running   0          49m
-kube-system        kube-apiserver-c3879v1.fyre.ibm.com            1/1     Running   0          49m
-kube-system        kube-controller-manager-c3879v1.fyre.ibm.com   1/1     Running   0          49m
-kube-system        kube-proxy-qfh5z                               1/1     Running   0          49m
-kube-system        kube-scheduler-c3879v1.fyre.ibm.com            1/1     Running   0          49m
-tigera-operator    tigera-operator-56b74f76df-2v4g5               1/1     Running   0          49m
+NAMESPACE         NAME                                                        READY   STATUS             RESTARTS   AGE
+calico-system     calico-apiserver-67ff69f567-dxz94                           1/1     Running            0          2m2s
+calico-system     calico-apiserver-67ff69f567-khq4v                           1/1     Running            0          2m2s
+calico-system     calico-kube-controllers-6647c7f76f-nkgqg                    1/1     Running            0          117s
+calico-system     calico-node-4ncqs                                           1/1     Running            0          117s
+calico-system     calico-typha-6c4dbf9858-54c6s                               1/1     Running            0          118s
+calico-system     csi-node-driver-rcrnc                                       2/2     Running            0          117s
+calico-system     goldmane-5cfbfbffd6-5b8zq                                   1/1     Running            0          2m3s
+calico-system     whisker-9c87768db-8tb4n                                     1/2     ImagePullBackOff   0          105s
+kube-system       coredns-674b8bbfcf-69rwv                                    1/1     Running            0          5m10s
+kube-system       coredns-674b8bbfcf-vplfk                                    1/1     Running            0          5m10s
+kube-system       etcd-calico-k8s-rhel94-z1.fyre.ibm.com                      1/1     Running            0          5m17s
+kube-system       kube-apiserver-calico-k8s-rhel94-z1.fyre.ibm.com            1/1     Running            0          5m13s
+kube-system       kube-controller-manager-calico-k8s-rhel94-z1.fyre.ibm.com   1/1     Running            0          5m13s
+kube-system       kube-proxy-9hmkh                                            1/1     Running            0          5m10s
+kube-system       kube-scheduler-calico-k8s-rhel94-z1.fyre.ibm.com            1/1     Running            0          5m13s
+tigera-operator   tigera-operator-75f6548d76-9kz4t                            1/1     Running            0          2m32s
 ```
+
+_**Note:** [Calico Whisker](https://docs.tigera.io/calico/latest/observability/view-flow-logs#calico-whisker) is in tech preview and s390x is not currently supported._
 
 ## 3. (Optional) Install Calico for policy and [flannel](https://docs.tigera.io/calico/latest/getting-started/kubernetes/flannel/) (aka Canal) for networking
 
@@ -58,7 +62,7 @@ tigera-operator    tigera-operator-56b74f76df-2v4g5               1/1     Runnin
 - Download and install [flannel](https://docs.tigera.io/calico/latest/getting-started/kubernetes/flannel/install-for-flannel) networking manifest for the Kubernetes API datastore
 
 ```
-curl https://raw.githubusercontent.com/projectcalico/calico/v3.29.3/manifests/canal.yaml -O
+curl https://raw.githubusercontent.com/projectcalico/calico/v3.31.0/manifests/canal.yaml -O
 kubectl apply -f canal.yaml
 ```
 
