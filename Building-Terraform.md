@@ -1,10 +1,10 @@
 # Building Terraform
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.13.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.14.0 on Linux on IBM Z for following distributions:
 
 - RHEL (8.10, 9.4, 9.6,10.0)
 - SLES 15 (SP6, SP7)
-- Ubuntu (22.04, 24.04, 25.04)
+- Ubuntu (22.04, 24.04, 25.04, 25.10)
 
 _**General Notes:**_
 
@@ -18,7 +18,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.13.4/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.14.0/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -30,7 +30,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.13.4/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.14.0/patch"
 ```
   
 - RHEL (8.10, 9.4, 9.6, 10.0)
@@ -46,7 +46,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo zypper install -y git-core wget tar gcc gzip zip unzip
   ```
 
-- Ubuntu (22.04, 24.04, 25.04)
+- Ubuntu (22.04, 24.04, 25.04, 25.10)
 
   ```bash
   sudo apt-get update
@@ -75,7 +75,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export PATH=$GOPATH/bin:$PATH
   mkdir -p $GOPATH/src/github.com/hashicorp
   cd $GOPATH/src/github.com/hashicorp
-  git clone -b v1.13.4 https://github.com/hashicorp/terraform.git
+  git clone -b v1.14.0 https://github.com/hashicorp/terraform.git
   cd terraform
   go install .
 ```
@@ -154,7 +154,7 @@ go test -race ./internal/terraform ./internal/command ./internal/states
 
   BIN_PATH="${PROVIDER_PLUGIN_LOCAL_MIRROR_PATH}/example.com/awesomecorp/happycloud/1.2.0/linux_s390x"
   mkdir -p $BIN_PATH
-  mv $GOPATH/src/github.com/hashicorp/terraform/internal/command/e2etest/testdata/local-only-provider/terraform.d/plugins/example.com/awesomecorp/happycloud/1.2.0/os_arch/terraform-provider-happycloud_v1.2.0 $BIN_PATH/
+  cp $GOPATH/src/github.com/hashicorp/terraform/internal/command/e2etest/testdata/local-only-provider/terraform.d/plugins/example.com/awesomecorp/happycloud/1.2.0/os_arch/terraform-provider-happycloud_v1.2.0 $BIN_PATH/
   ```
 * Change CLI configurations temporarily to use locally built provider plugins
   ```bash
