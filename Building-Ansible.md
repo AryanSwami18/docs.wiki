@@ -9,7 +9,7 @@ Below versions of Ansible are available in respective distributions at the time 
 *  Ubuntu 24.04 has `9.2.0`
 *  Ubuntu (25.04, 25.10) have `11.2.0`
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 12.2.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 13.0.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES (15 SP6, 15 SP7)
@@ -20,7 +20,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v12.2.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v13.0.0) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -67,9 +67,9 @@ pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and U
 python3.12 -m pip install cryptography==3.3.2 			# For RHEL 8.x and 9.x distros
 python3.12 -m pip install cryptography				# For RHEL 10.x
 
-pip3 install ansible==12.2.0 					# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
-python3.12 -m pip install ansible==12.2.0 --use-pep517 		# For RHEL distros
-pipx install --include-deps ansible==12.2.0			# For Ubuntu (24.x and 25.x)
+pip3 install ansible==13.0.0 					# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
+python3.12 -m pip install ansible==13.0.0 --use-pep517 		# For RHEL distros
+pipx install --include-deps ansible==13.0.0			# For Ubuntu (24.x and 25.x)
 pipx ensurepath							# For Ubuntu (24.x and 25.x)
 source ~/.bashrc 						# For Ubuntu (24.x and 25.x)
 ```
