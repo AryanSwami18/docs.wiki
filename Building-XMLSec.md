@@ -11,7 +11,7 @@ Below versions of XMLSec are available in respective distributions:
 *    Ubuntu 25.04 has `1.2.41`
 
 
-The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.8 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [XMLSec](https://www.aleksey.com/xmlsec/) 1.3.9 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.10, 9.4, 9.6, 10.0)
 *    SLES (15 SP6, 15 SP7)
@@ -26,7 +26,7 @@ _**General Notes:**_
 If you want to build XMLSec using manual steps, go to Step 2.
 Use the following commands to build XMLSec using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/XMLSec). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.8/build_xmlsec.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/XMLSec/1.3.9/build_xmlsec.sh
 # Build XMLSec
 bash build_xmlsec.sh   [Provide -t option for executing build with tests]
 ```
@@ -119,7 +119,6 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
    
 #### 2.7. Build and (_optionally_) test
    ```shell
-   sed -i '697s/xmlSecOpenSSLKeyValueRsaCheckKeyType(pKey)/xmlSecOpenSSLKeyValueRsaCheckKeyType(ctx->pKey)/' src/openssl/kt_rsa.c
    make
    make check
    ```
