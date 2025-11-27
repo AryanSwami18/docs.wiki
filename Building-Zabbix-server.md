@@ -6,7 +6,7 @@ Below versions of [Zabbix](https://www.zabbix.com/) server are available in resp
 *   SLES (15 SP6, 15 SP7) have `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.19 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 7.0.21 on Linux on IBM Z for following distributions:
 *    RHEL (8.10, 9.4, 9.6, 10.0)
 *    SLES (15 SP6, 15 SP7)
 *    Ubuntu (22.04, 24.04)
@@ -24,7 +24,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.19/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.21/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -263,7 +263,7 @@ sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b 7.0.19 --depth 1 https://github.com/zabbix/zabbix.git
+    git clone -b 7.0.21 --depth 1 https://github.com/zabbix/zabbix.git
     cd zabbix
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
