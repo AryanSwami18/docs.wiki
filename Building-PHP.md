@@ -5,16 +5,15 @@ Below versions of PHP are available in respective distributions at the time of c
 - RHEL 8.10 has `7.2.24`
 - RHEL (9.4, 9.6) have `8.0.30`
 - RHEL 10.0 has `8.3.19`
-- SLES 15 SP6 has `8.2.29`
 - SLES 15 SP7 has `8.3.23`
 - Ubuntu 22.04 has `8.1.2`
 - Ubuntu 24.04 has `8.3.6`
 - Ubuntu 25.04 has `8.4.5`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.4.14 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.5.0 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.10, 9.4, 9.6, 10.0)
-- SLES (15 SP6, 15 SP7)
+- SLES (15 SP7)
 - Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
@@ -29,7 +28,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.4.14/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.5.0/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,7 +41,7 @@ If the build completes successfully, go to Step 6. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.4.14"
+PACKAGE_VERSION="8.5.0"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
@@ -67,15 +66,6 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   sudo yum swap libcurl-minimal libcurl --allowerasing
   ```
   
-- SLES 15 SP6
-
-  ```bash
-  sudo zypper install -y autoconf curl libtool openssl-devel libxml2 libxml2-devel readline readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc13 gcc13-c++ libzip5 postgresql16 nginx postgresql16-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
-  export CC=/usr/bin/gcc-13
-  export CXX=/usr/bin/g++-13
-
-  ```
-
 - SLES 15 SP7
 
   ```bash
@@ -165,12 +155,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   - Tests `Zend/tests/new_oom.phpt`: Pass on re-run.
 
 - _Following Test Cases will fail on both s390x and intel:_
-
-  - SLES 15 SP6:
-    ```
-    ext/dom/tests/DOMNode_isEqualNode.phpt
-    ```
-
+  
   - RHEL 8.x, SLES 15 SP7:
     ```
     ext/openssl/tests/ecc_custom_params.phpt
@@ -229,7 +214,7 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.4.14 (cli) (built: Oct 29 2025 21:25:50) (NTS)
+PHP 8.5.0 (cli) (built: Oct 29 2025 21:25:50) (NTS)
 Copyright (c) The PHP Group
 Zend Engine v4.4.14, Copyright (c) Zend Technologies
 ```
