@@ -8,7 +8,7 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 *	Ubuntu 25.04 has `1.30.2-1`
 
 
-_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.1.2 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.2.0 on Linux on IBM Z for following distributions:_
 *	Ubuntu (22.04, 24.04,  25.04)
 *	RHEL (8.10, 9.4, 9.6, 10.0)
 
@@ -36,12 +36,12 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
 ### 1.2. Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.1.2.tar.gz
-tar -xzf 2.1.2.tar.gz
-cd mongo-c-driver-2.1.2
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.2.0.tar.gz
+tar -xzf 2.2.0.tar.gz
+cd mongo-c-driver-2.2.0
 mkdir cmake-build
 cd cmake-build
-cmake -D BUILD_VERSION="2.1.2" ..
+cmake -D BUILD_VERSION="2.2.0" ..
 make
 sudo make install
 sudo ldconfig
@@ -98,7 +98,7 @@ int main (int argc, char *argv[])
   BSON_APPEND_UTF8 (doc, "company", "IBM");
   BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
   BSON_APPEND_UTF8 (doc, "language", "C");
-  BSON_APPEND_UTF8 (doc, "version", "2.1.2");
+  BSON_APPEND_UTF8 (doc, "version", "2.2.0");
   if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
       printf ("%s\n", error.message);
   }
@@ -136,7 +136,7 @@ int main (int argc, char *argv[])
   ```
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.1.2" }
+{ "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.2.0" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "0" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "1" }
 { "_id" : { "$oid" : "67dbf69e7e979b1ee502adf3" }, "line" : "2" }
