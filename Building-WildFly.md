@@ -7,7 +7,7 @@ _**General Notes:**_
 
 [WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly (v38.0.0.Final) was verified at the time of creation of these instructions
+_**Note:**_ WildFly (v38.0.1.Final) was verified at the time of creation of these instructions
 ## 1. Install Java
 
 ```bash
@@ -25,7 +25,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-17-openjdk  
     ```
-  * SLES 15 (SP6, SP7)
+  * SLES 15 SP7
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
@@ -39,7 +39,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-21-openjdk
     ```
-  * SLES 15 (SP6, SP7)
+  * SLES 15 SP7
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
