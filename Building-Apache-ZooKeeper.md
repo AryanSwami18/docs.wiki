@@ -65,6 +65,48 @@ _**Note:** Apache ZooKeeper(v3.9.4) was verified at the time of creation of thes
       sudo apt-get install -y openjdk-11-jdk
       ```
 
+* With OpenJDK 17
+
+    * RHEL (8.10, 9.4, 9.6)
+
+      ```bash
+      sudo yum install -y java-17-openjdk
+      ```
+
+    * SLES 15 (SP6,SP7)
+
+      ```bash
+      sudo zypper install -y java-17-openjdk-devel
+      ```
+
+    * Ubuntu (22.04, 24.04, 25.04)
+
+      ```bash
+      sudo apt-get update
+      sudo apt-get install -y openjdk-17-jdk
+      ```
+
+* With OpenJDK 21
+
+    * RHEL (8.10, 9.4, 9.6, 10.0)
+
+      ```bash
+      sudo yum install -y java-21-openjdk
+      ```
+
+    * SLES 15 (SP6,SP7)
+
+      ```bash
+      sudo zypper install -y java-21-openjdk-devel
+      ```
+
+    * Ubuntu (22.04, 24.04, 25.04)
+
+      ```bash
+      sudo apt-get update
+      sudo apt-get install -y openjdk-21-jdk
+      ```
+
 ## 2. Set Environment Variables
 
 ```bash
