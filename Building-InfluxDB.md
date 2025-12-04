@@ -2,120 +2,119 @@
 
 Below version of InfluxDB is available in respective distributions at the time of creation of these build instructions:
 
-*   SLES 15 SP6 has `1.11.1`
-*   Ubuntu (22.04, 24.04, 25.04) have `1.6.7`
+* Ubuntu (22.04, 24.04, 25.04, 25.10) have `1.6.7`
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 3.4.0 on Linux on IBM Z for the following distributions:
-*   RHEL (8.10, 9.4, 9.6, 10.0)
-*   SLES (15 SP6, 15 SP7)
-*   Ubuntu (22.04, 24.04, 25.04)
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 3.6.0 on Linux on IBM Z for the following distributions:
+* RHEL (8.10, 9.4, 9.6, 10.0)
+* SLES 15 SP7
+* Ubuntu (22.04, 24.04, 25.04, 25.10)
 
-_**General Notes:**_
-*   _When following the steps below please use a standard permission user unless otherwise specified._
-*   _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+### **_General Notes:_**
+* _When following the steps below please use a standard permission user unless otherwise specified._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-### Build and Install InfluxDB
-
-#### 1. Build using script
+## 1. Build using script
 
 If you want to build InfluxDB using manual steps, go to Step 2.
 
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.4.0/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.6.0/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
 
 In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
-#### 2. Install dependencies
+## 2. Install dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.4.0/patch
+PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.6.0/patch
+```
+### 2.1. Install Basic Dependencies
+* RHEL 8.10
+  ```bash
+  sudo yum install -y clang git wget curl patch pkg-config python3.12 python3.12-devel unzip
+  sudo yum install -y gcc-toolset-11 gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-libatomic-devel gcc-toolset-11-libstdc++-devel
+  source /opt/rh/gcc-toolset-11/enable
+  ```
+
+* RHEL (9.4, 9.6, 10.0)
+  ```bash
+  sudo yum install -y clang git wget protobuf protobuf-devel curl patch pkg-config python3 python3-devel
+  ```
+
+* SLES 15 SP7
+  ```bash
+  sudo zypper install -y git wget which protobuf-devel curl patch pkg-config clang gawk make python311 python311-devel && \
+  sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 60
+  ```
+
+* Ubuntu (22.04, 24.04, 25.04, 25.10)
+  ```bash
+  sudo apt-get update
+  sudo apt-get install -y  build-essential pkg-config libssl-dev clang curl git protobuf-compiler python3 python3-dev python3-pip python3-venv libprotobuf-dev
+  ```
+
+### 2.2. Install Protobuf (RHEL 8.x only)
+```bash
+cd $SOURCE_ROOT
+wget https://github.com/protocolbuffers/protobuf/releases/download/v32.0/protoc-32.0-linux-s390_64.zip
+sudo unzip -q protoc-32.0-linux-s390_64.zip -d /usr/local/
+rm protoc-32.0-linux-s390_64.zip
 ```
 
-*   RHEL 8.10
-    ```bash
-    sudo yum install -y clang git wget curl patch pkg-config python3.12 python3.12-devel unzip
-    ```
+### 2.2. Install Rust
+```bash
+cd $SOURCE_ROOT
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+source $HOME/.cargo/env
+cargo install cargo-nextest --locked # If you need to run InfluxDB test suite
+```
 
-*   RHEL (9.4, 9.6, 10.0)
-    ```bash
-    sudo yum install -y clang git wget protobuf protobuf-devel curl patch pkg-config python3 python3-devel
-    ```
+## 3. Build and Install
 
-*   SLES (15 SP6, 15 SP7)
-    ```bash
-    sudo zypper install -y git wget which protobuf-devel curl patch pkg-config clang gawk make python311 python311-devel && \
-    sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 60
-    ```
+### 3.1 Setup Arrow-rs
+```bash
+cd $SOURCE_ROOT
+git clone https://github.com/apache/arrow-rs.git
+cd arrow-rs
+git checkout 55.2.0
+curl -sSL ${PATCH_URL}/arrow.patch | patch -p1 || error "arrow.patch"
+```
 
-*   Ubuntu (22.04, 24.04, 25.04)
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y  build-essential pkg-config libssl-dev clang curl git protobuf-compiler python3 python3-dev python3-pip python3-venv libprotobuf-dev
-    ```
+### 3.2 Build and install InfluxDB
+```bash
+cd $SOURCE_ROOT
+git clone --depth 1 -b v3.6.0 https://github.com/influxdata/influxdb.git
+cd influxdb
+curl -sSL ${PATCH_URL}/influxdb.patch | patch -p1 || error "influxdb.patch"
+sed -i "s|SOURCE_ROOT|$SOURCE_ROOT|g" Cargo.toml
+cargo build --profile release
+sudo cp ./target/release/influxdb3 /usr/bin
+```
 
-*   Install Protobuf (RHEL 8.x only)
-    ```bash
-    cd $SOURCE_ROOT
-    wget https://github.com/protocolbuffers/protobuf/releases/download/v32.0/protoc-32.0-linux-s390_64.zip
-	sudo unzip -q protoc-32.0-linux-s390_64.zip -d /usr/local/
-	rm protoc-32.0-linux-s390_64.zip
-    ```
+### 3.3 Verify the version of InfluxDB
+```bash
+influxdb3 --version
+```
+Output should be similar to:
+```bash
+influxdb3 3.6.0, revision 7e07b134f4e91b2bbf492b22be99b2bb748a6172
+```
 
-*   Install Rust
-    ```bash
-    cd $SOURCE_ROOT
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-    source $HOME/.cargo/env
-    cargo install cargo-nextest --locked # If you need to run InfluxDB test suite
-    ```
+### 3.4 Start the InfluxDB service
+```bash
+influxdb3 serve --object-store file --data-dir ~/.influxdb3 --node-id my-node-1
+```
 
-#### 3. Build and Install InfluxDB
-
-*   Setup Arrow-rs
-    ```bash
-    cd $SOURCE_ROOT
-    git clone https://github.com/apache/arrow-rs.git
-    cd arrow-rs
-    git checkout 55.2.0
-    curl -sSL ${PATCH_URL}/arrow.patch | patch -p1 || error "arrow.patch"
-    ```
-
-*   Build and install InfluxDB
-    ```bash
-    cd $SOURCE_ROOT
-    git clone --depth 1 -b v3.4.0 https://github.com/influxdata/influxdb.git
-    cd influxdb
-    curl -sSL ${PATCH_URL}/influxdb.patch | patch -p1 || error "influxdb.patch"
-    sed -i "s|SOURCE_ROOT|$SOURCE_ROOT|g" Cargo.toml
-    cargo build --profile release
-    sudo cp ./target/release/influxdb3 /usr/bin
-    ```
-
-*   Verify the version of InfluxDB
-    ```bash
-    influxdb3 --version
-    ```
-    Output should be similar to:
-    ```bash
-    influxdb3 3.4.0, revision 9e26dadce59a3e453b80e8d2a9342da5bde3210a
-    ```
-
-*   Start the InfluxDB service
-    ```bash
-    influxdb3 serve --object-store file --data-dir ~/.influxdb3 --node-id my-node-1
-    ```
-
-#### 4. Test (optional)
+## 4. Test (optional)
 ```bash
 cd $SOURCE_ROOT/influxdb
 cargo nextest run --workspace --nocapture --no-fail-fast
 ```
 
-#### References:
-- https://github.com/influxdata/influxdb/blob/v3.4.0/CONTRIBUTING.md#building-from-source
+## References:
+- https://github.com/influxdata/influxdb/blob/v3.6.0/CONTRIBUTING.md#building-from-source
 - https://docs.influxdata.com/influxdb3/core/get-started/
