@@ -62,7 +62,7 @@ export SOURCE_ROOT=/<source_root>/
   
     ```bash
     cd $SOURCE_ROOT
-    wget https://storage.googleapis.com/golang/go1.24.2.linux-s390x.tar.gz
+    wget https://go.dev/dl/go1.24.2.linux-s390x.tar.gz
     tar -xzf go1.24.2.linux-s390x.tar.gz
     export PATH=$SOURCE_ROOT/go/bin:$PATH
     export GOROOT=$SOURCE_ROOT/go
