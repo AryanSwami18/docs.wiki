@@ -58,7 +58,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```bash
   cd $SOURCE_ROOT
   export GO_VERSION="1.25.0"
-  wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
+  wget -q https://go.dev/dl/go"$GO_VERSION".linux-s390x.tar.gz
   chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
   sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
   sudo ln -sf /usr/local/go/bin/go /usr/bin/
