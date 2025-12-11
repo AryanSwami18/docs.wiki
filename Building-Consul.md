@@ -5,11 +5,11 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.22.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.22.1 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES (15 SP6, 15 SP7)
-* Ubuntu (22.04, 24.04, 25.04)
+* SLES 15 SP7
+* Ubuntu (22.04, 24.04, 25.04, 25.10)
 
 ***General Notes:***
 
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.22.0/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.22.1/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -45,13 +45,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo yum install -y curl gcc git make wget diffutils procps-ng tar python3 python3-pip
   ```
 
-* SLES (15 SP6, 15 SP7)
+* SLES 15 SP7
 
   ```bash
   sudo zypper install -y which curl gzip gcc git-core make wget awk unzip tar python3 python3-pip
   ```
 
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.04, 25.10)
 
   ```bash
   sudo apt-get update
@@ -68,12 +68,12 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
   ```
 
-* Install Go version `1.25.3`
+* Install Go version `1.25.4`
 
   ```bash
   cd $SOURCE_ROOT
-  export GO_VERSION="1.25.3"
-  wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
+  export GO_VERSION="1.25.4"
+  wget -q https://go.dev/dl/go"$GO_VERSION".linux-s390x.tar.gz
   chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
   sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
   sudo ln -sf /usr/local/go/bin/go /usr/bin/
@@ -89,7 +89,7 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone -b v1.22.0 https://github.com/hashicorp/consul.git
+git clone -b v1.22.1 https://github.com/hashicorp/consul.git
 cd consul
 make tools
 make dev
@@ -106,9 +106,9 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.22.0
+Consul v1.22.1
 Revision 7926532+CHANGES
-Build Date 2025-10-27T07:52:41Z
+Build Date 2025-12-02T12:05:00Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -192,7 +192,7 @@ _**Notes:**_
         },
         "NodeMeta": {
             "consul-network-segment": "",
-            "consul-version": "1.22.0"
+            "consul-version": "1.22.1"
         },
         "ServiceKind": "",
         "ServiceID": "web",
