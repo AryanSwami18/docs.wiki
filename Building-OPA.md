@@ -1,9 +1,9 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.9.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.11.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6)
-* SLES (15 SP6, 15 SP7) 
+* SLES (15 SP7) 
 * Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
@@ -32,7 +32,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.9.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.11.0/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -45,7 +45,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.9.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.11.0/patch"
 ```
 
 * RHEL (8.10, 9.4, 9.6)
@@ -54,7 +54,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo yum install -y gcc git make python3 python3-pip tar wget xz
   ```
 
-* SLES (15 SP6, 15 SP7) 
+* SLES (15 SP7) 
 
   ```bash
   sudo zypper refresh
@@ -70,12 +70,12 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ## 4. Install prerequisites
 
-### 4.1. Install Go 1.25.1
+### 4.1. Install Go 1.25.4
 
 ```bash
 cd $SOURCE_ROOT
-GO_VERSION=1.25.1
-wget -q https://storage.googleapis.com/golang/go"${GO_VERSION}".linux-s390x.tar.gz
+GO_VERSION=1.25.4
+wget -q https://go.dev/dl/go"${GO_VERSION}".linux-s390x.tar.gz
 chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go"${GO_VERSION}".linux-s390x.tar.gz
 sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc  # Rhel and Sles only
@@ -88,9 +88,9 @@ go version
 ```bash
 cd $SOURCE_ROOT
 mkdir golang-wasmtime && cd golang-wasmtime
-wget https://github.com/bytecodealliance/wasmtime/releases/download/v3.0.1/wasmtime-v3.0.1-s390x-linux-c-api.tar.xz
-tar xf wasmtime-v3.0.1-s390x-linux-c-api.tar.xz
-sudo cp wasmtime-v3.0.1-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
+wget -q https://github.com/bytecodealliance/wasmtime/releases/download/v39.0.1/wasmtime-v39.0.1-s390x-linux-c-api.tar.xz
+tar xf wasmtime-v39.0.1-s390x-linux-c-api.tar.xz
+sudo cp wasmtime-v39.0.1-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
 ```
 
 ### 4.3. Install golangci-lint docker image
@@ -110,7 +110,7 @@ docker build -t golangci/golangci-lint:v1.64.5 -f ../build/buildx.Dockerfile .
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.9.0 https://github.com/open-policy-agent/opa.git
+git clone -b v1.11.0 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.diff | git apply -
 make build
