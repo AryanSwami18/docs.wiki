@@ -168,7 +168,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   cd "$SOURCE_ROOT"
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh /dev/stdin -y
   export PATH="$HOME/.cargo/bin:$PATH"
-  cargo install cxxbridge-cmd
+  cargo install cxxbridge-cmd --version 1.0.188
   cargo install wasm-opt
   rustup target add wasm32-wasip1
 
