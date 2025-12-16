@@ -6,30 +6,30 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.8.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm (v2.8.3) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-* RHEL (8.8, 8.10)
+* RHEL 8.10
   ```bash
   sudo yum install -y hostname curl which procps tar wget python3 diffutils
   sudo ln /usr/bin/python3 /usr/bin/python
   ```
 
-* RHEL (9.2, 9.4, 9.5)
+* RHEL (9.4, 9.6, 10.0)
   ```bash
   sudo yum install -y curl which procps tar wget python3
   ```
 
-* SLES (15 SP6)
+* SLES 15 SP7
   ```bash
-  sudo zypper install -y curl which tar wget python311
+  sudo zypper install -y curl which tar wget python311 procps
   sudo ln -sf /usr/bin/python3.11 /usr/bin/python3
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04, 25.04, 25.10)
   ```bash
   sudo apt update
   sudo apt-get install -y curl tar wget python3 gnupg2
@@ -37,32 +37,34 @@ export SOURCE_ROOT=/<source_root>/
 
 ## 2. Install Java
 
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.4, 9.6, 10.0)
 
    * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 17, 21 or 25) from [here](https://adoptium.net/temurin/releases/).
    
    * With IBM Semeru Runtime
-      * Download and install IBM Semeru Runtime (Java 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
+      * Download and install IBM Semeru Runtime (Java 17, 21 or 25) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
-
-   * With OpenJDK17 
+   * With OpenJDK17 ( Only RHEL 8.x and 9.x )
       ```bash
       sudo yum install -y java-17-openjdk-devel
-      ```
-    
+      ```    
    * With OpenJDK21 
       ```bash
       sudo yum install -y java-21-openjdk-devel
       ```
+   * With OpenJDK25
+      ```bash
+      sudo yum install -y java-25-openjdk-devel
+      ```
 
-* SLES (15 SP6)
+* SLES 15 SP7
 
    * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 17, 21 or 25) from [here](https://adoptium.net/temurin/releases/).
 
    * With IBM Semeru Runtime
-      * Download and install IBM Semeru Runtime (Java 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
+      * Download and install IBM Semeru Runtime (Java 17, 21 or 25) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK17
       ```bash
@@ -72,26 +74,29 @@ export SOURCE_ROOT=/<source_root>/
       ```bash
       sudo zypper install -y java-21-openjdk-devel
       ```
+* Ubuntu (22.04, 24.04, 25.04, 25.10)
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+   * With Eclipse Temurin 
+      * Download and install Eclipse Temurin JDK (Java 17, 21 or 25)  on all above mentioned distribution (except Ubuntu  25.04, 25.10) from  [here](https://adoptium.net/temurin/releases/).
 
-   * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
-
-   * With IBM Semeru Runtime
-      * Download and install IBM Semeru Runtime (Java 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
+   * With IBM Semeru Runtime 
+      * Download and install IBM Semeru Runtime (Java 17, 21 or 25) on all above mentioned distribution (except Ubuntu  25.04, 25.10) from  [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
    * With OpenJDK17
       ```bash
       sudo apt-get update
       sudo apt-get install -y openjdk-17-jdk
       ```
-
    * With OpenJDK21
       ```bash
       sudo apt-get update
       sudo apt-get install -y openjdk-21-jdk
-      ```   
+      ```
+   * With OpenJDK25
+      ```bash
+      sudo apt-get update
+      sudo apt-get install -y openjdk-25-jdk
+      ```  
 
 ## 3. Set environment variables
 ```bash
@@ -158,4 +163,4 @@ export PATH=$JAVA_HOME/bin:$PATH
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.8.0/DEVELOPER.md
+- https://github.com/apache/storm/blob/v2.8.3/DEVELOPER.md
