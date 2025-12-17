@@ -73,7 +73,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ## 4. Install prerequisites
 
-### 4.1. Install Go 1.19.5
+### 4.1. Install Go 1.22.7
 ```bash
 cd $SOURCE_ROOT
 export GO_VERSION="1.22.7"
