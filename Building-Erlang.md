@@ -4,15 +4,15 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *   RHEL 8.10 has `22.0.7`
 *   RHEL(9.4, 9.6) have `26.2.5`
-*   SLES (15 SP6, 15 SP7) have `23.3.4.19`
+*   SLES 15 SP7 has `23.3.4.19`
 *   Ubuntu 22.04 has `24.2.1`
 *   Ubuntu 24.04 has `25.3.2.8`
-*   Ubuntu (25.04, 25.10) have `27.3`
+*   Ubuntu 25.10 has `27.3`
 
-The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 28.1.1 on Linux on IBM Z for following distributions:
-*   RHEL (8.10, 9.4, 9.6, 10.0)
-*   SLES (15 SP6, 15 SP7)
-*   Ubuntu (22.04, 24.04, 25.04, 25.10)
+The instructions provided below specify the steps to build [Erlang](https://www.erlang.org/) version 28.3 on Linux on IBM Z for following distributions:
+*   RHEL (8.10, 9.4, 9.6, 10.0, 10.1)
+*   SLES 15 SP7
+*   Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -27,7 +27,7 @@ If you want to build erlang using manual steps, go to STEP 1.2.
 Use the following commands to build erlang using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Erlang). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/28.1.1/build_erlang.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/28.3/build_erlang.sh
 
 # Build erlang
 bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11, IBM_Semeru_17, IBM_Semeru_21, Eclipse_Adoptium_Temurin_17, Eclipse_Adoptium_Temurin_21, OpenJDK17, OpenJDK21 }]
@@ -39,15 +39,15 @@ If the build completes successfully, go to STEP 1.6. In case of error, check `lo
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (8.10, 9.4, 9.6, 10.0)
+*   RHEL (8.10, 9.4, 9.6, 10.0, 10.1)
 
         sudo yum install -y autoconf flex gawk gcc gcc-c++ gzip libxml2-devel libxslt ncurses-devel openssl-devel make tar unixODBC-devel wget
 	
-*   SLES (15 SP6, 15 SP7)
+*   SLES 15 SP7
     
         sudo zypper install -y wget tar make gcc gcc-c++ ncurses-devel unixODBC-devel autoconf flex gawk libopenssl-1_1-devel libxml2-devel gzip libxslt-tools
 	
-*   Ubuntu (22.04, 24.04, 25.04, 25.10)
+*   Ubuntu (22.04, 24.04, 25.10)
     
         sudo apt-get update
         sudo apt-get install -y  curl autoconf fop flex gawk gcc g++ gzip libncurses-dev libssl-dev libxml2-utils make tar unixodbc-dev wget xsltproc pkg-config
@@ -64,11 +64,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel 
     ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES 15 SP7
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-8-jdk
     ```
@@ -78,11 +78,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-11-openjdk-devel 
     ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES 15 SP7
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -92,25 +92,25 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES 15 SP7
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```    
     
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.6, 10.0)
+  * RHEL (8.10, 9.4, 9.6, 10.0, 10.1)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES 15 SP7
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```    
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```    
@@ -124,15 +124,15 @@ export SOURCE_ROOT=/<source_root>/
   	export PATH=$JAVA_HOME/bin:$PATH
 	```
 
-_**Note:** At the time of creation of these build instructions, ErLang was verified with `IBM Semeru Runtime Open Edition (build jdk8u452-b09_openj9-0.51.0)`, `IBM Semeru Runtime Open Edition (build jdk-11.0.27_6_openj9-0.51.0)`,`IBM Semeru Runtime Open Edition (build jdk-17.0.15_6_openj9-0.51.0)`, `IBM Semeru Runtime Open Edition (build jdk-21.0.7_6_openj9-0.51.0)`, `Eclipse Adoptium Temurin Runtime (build jdk-11.0.27_6)`, `Eclipse Adoptium Temurin Runtime (build jdk-17.0.15_6)`, `Eclipse Adoptium Temurin Runtime (build jdk-21.0.7_6)`, `OpenJDK 8 (latest distro provided version)`, `OpenJDK 11 (latest distro provided version)`, `OpenJDK 17 (latest distro provided version)`, `OpenJDK 21 (latest distro provided version)`._
+_**Note:** At the time of creation of these build instructions, ErLang was verified with `IBM Semeru Runtime Open Edition (build jdk8u472-b08_openj9-0.56.0)`, `IBM Semeru Runtime Open Edition (build jdk-11.0.29_7_openj9-0.56.0)`,`IBM Semeru Runtime Open Edition (build jdk-17.0.17_10_openj9-0.56.0)`, `IBM Semeru Runtime Open Edition (build jdk-21.0.9_10_openj9-0.56.0)`, `Eclipse Adoptium Temurin Runtime (build jdk-11.0.29_7)`, `Eclipse Adoptium Temurin Runtime (build jdk-17.0.17_10)`, `Eclipse Adoptium Temurin Runtime (build jdk-21.0.9_10)`, `OpenJDK 8 (latest distro provided version)`, `OpenJDK 11 (latest distro provided version)`, `OpenJDK 17 (latest distro provided version)`, `OpenJDK 21 (latest distro provided version)`._
 
 ### 1.5. Download, configure and install Erlang
  
 ```
 cd $SOURCE_ROOT
-wget https://github.com/erlang/otp/releases/download/OTP-28.1.1/otp_src_28.1.1.tar.gz
-tar -xzf otp_src_28.1.1.tar.gz
-cd otp_src_28.1.1
+wget https://github.com/erlang/otp/releases/download/OTP-28.3/otp_src_28.3.tar.gz
+tar -xzf otp_src_28.3.tar.gz
+cd otp_src_28.3
 ./configure --prefix=/usr
 make
 sudo make install
@@ -145,9 +145,9 @@ erl --version
 ```
 You should see a shell shown below:
 ```
-Erlang/OTP 28 [erts-16.1.1] [source] [64-bit] [smp:16:16] [ds:16:16:10] [async-threads:1]
+Erlang/OTP 28 [erts-16.2] [source] [64-bit] [smp:16:16] [ds:16:16:10] [async-threads:1]
 
-Eshell V16.1.1 (press Ctrl+G to abort, type help(). for help)
+Eshell V16.2 (press Ctrl+G to abort, type help(). for help)
 1>
 ```
 _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch command is displayed, type `q` to exit.
@@ -156,7 +156,7 @@ _**Note:**_ To exit from the shell type `<CTRL>+G`, and then once User switch co
 ### 2.1. Run the smoke tests
 
 ```
-cd $SOURCE_ROOT/otp_src_28.1.1
+cd $SOURCE_ROOT/otp_src_28.3
 export ERL_TOP=`pwd`
 make release_tests
 cd release/tests/test_server
