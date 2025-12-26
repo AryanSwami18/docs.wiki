@@ -3,36 +3,31 @@
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
 *  RHEL 8.10 has `9.2.0` 
-*  RHEL (9.4, 9.6) have `7.7.0`
-*  SLES (15 SP6, 15 SP7) have `9.4.0`
+*  RHEL (9.4, 9.6, 9.7) have `7.7.0`
+*  SLES 15 SP7 has `9.4.0`
 *  Ubuntu 22.04 has `2.10.8`
 *  Ubuntu 24.04 has `9.2.0`
-*  Ubuntu (25.04, 25.10) have `11.2.0`
+*  Ubuntu 25.10 has `11.2.0`
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 13.0.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 13.1.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES (15 SP6, 15 SP7)
-* Ubuntu (22.04, 24.04, 25.04, 25.10)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* SLES 15 SP7
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v13.0.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v13.1.0) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 
-* RHEL (8.10, 9.4, 9.6, 10.0)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 
    ```shell
 	sudo yum install -y python3.12-devel python3.12-pip gcc openssl-devel wget
-   ```
-   
-* SLES 15 SP6
-   ```shell
-   sudo zypper install -y python312-devel python312-pip gcc openssl-devel wget
    ```
 
 * SLES 15 SP7
@@ -46,7 +41,7 @@ _**Note:** Ansible(v13.0.0) was verified at the time of creation of these instru
    sudo apt install -y wget
    ```
 
-* Ubuntu (24.04, 25.04, 25.10)
+* Ubuntu (24.04, 25.10)
    ```shell
    sudo apt-get update
    sudo apt install -y curl wget python3 python3-pip pipx pkg-config openssl libssl-dev
@@ -67,9 +62,9 @@ pip3 install cryptography==3.3.2 				# For all distros except RHEL distros and U
 python3.12 -m pip install cryptography==3.3.2 			# For RHEL 8.x and 9.x distros
 python3.12 -m pip install cryptography				# For RHEL 10.x
 
-pip3 install ansible==13.0.0 					# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
-python3.12 -m pip install ansible==13.0.0 --use-pep517 		# For RHEL distros
-pipx install --include-deps ansible==13.0.0			# For Ubuntu (24.x and 25.x)
+pip3 install ansible==13.1.0 					# For all distros except RHEL distros and Ubuntu (24.x and 25.x)
+python3.12 -m pip install ansible==13.1.0 --use-pep517 		# For RHEL distros
+pipx install --include-deps ansible==13.1.0			# For Ubuntu (24.x and 25.x)
 pipx ensurepath							# For Ubuntu (24.x and 25.x)
 source ~/.bashrc 						# For Ubuntu (24.x and 25.x)
 ```
