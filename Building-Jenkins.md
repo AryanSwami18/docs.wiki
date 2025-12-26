@@ -2,7 +2,7 @@
 The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.528.3 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES (15 SP6, 15 SP7)
+* SLES (15 SP7)
 * Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
@@ -27,7 +27,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   sudo yum install -y --allowerasing tar wget curl fontconfig
   ```
 
-* SLES (15 SP6, 15 SP7)
+* SLES (15 SP7)
   ```shell
   sudo zypper install -y tar wget curl dejavu-fonts gawk fontconfig gzip  
   ```
@@ -51,7 +51,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo yum install -y java-17-openjdk  
     ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES (15 SP7)
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
@@ -69,7 +69,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
-  * SLES (15 SP6, 15 SP7)
+  * SLES (15 SP7)
     ```bash
     sudo zypper install -y java-21-openjdk 
     ```
