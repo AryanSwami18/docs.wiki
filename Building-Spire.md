@@ -1,8 +1,8 @@
 # Building SPIRE
-The instructions provided below specify the steps to build [SPIRE](https://spiffe.io/) version 1.13.3 on Linux on IBM Z for the following distributions:
-*   RHEL (8.10, 9.4, 9.6, 10.0)
-*   SLES 15 (SP6, SP7)
-*   Ubuntu (22.04, 24.04, 25.04, 25.10)
+The instructions provided below specify the steps to build [SPIRE](https://spiffe.io/) version 1.14.0 on Linux on IBM Z for the following distributions:
+*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+*   SLES (15.7, 16.0)
+*   Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +25,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 ## 2. Install Dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.13.3/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Spire/1.14.0/patch"
 ```
 
 *   RHEL 8.10
@@ -33,17 +33,17 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo yum install -y curl wget git make gcc openssl-devel 
     ```
 
-*   RHEL (9.4, 9.6, 10.0)
+*   RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install --allowerasing -y curl wget git make gcc openssl-devel
     ```
     
-*   SLES 15 (SP6, SP7)
+*   SLES (15.7, 16.0)
     ```bash
     sudo zypper install -y curl wget git-core make gcc openssl-devel which tar gzip awk
     ```
 
-*   Ubuntu (22.04, 24.04, 25.04, 25.10)
+*   Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y curl wget git make gcc libssl-dev
@@ -52,7 +52,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 ## 3. Build and Install SPIRE
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.13.3 https://github.com/spiffe/spire.git
+git clone -b v1.14.0 https://github.com/spiffe/spire.git
 cd spire/
 curl -sSL $PATCH_URL/spire.patch | git apply - 
 make
