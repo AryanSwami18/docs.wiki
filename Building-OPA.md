@@ -1,10 +1,10 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.11.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.12.1 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6)
-* SLES (15 SP7) 
-* Ubuntu (22.04, 24.04, 25.04)
+* RHEL (8.10, 9.4, 9.6, 9.7)
+* SLES (15 SP7, 16.0) 
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 
@@ -32,7 +32,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.11.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.12.1/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -45,23 +45,23 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.11.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.12.1/patch"
 ```
 
-* RHEL (8.10, 9.4, 9.6)
+* RHEL (8.10, 9.4, 9.6, 9.7)
 
   ```bash
   sudo yum install -y gcc git make python3 python3-pip tar wget xz
   ```
 
-* SLES (15 SP7) 
+* SLES (15 SP7, 16.0) 
 
   ```bash
   sudo zypper refresh
   sudo zypper install -y gcc git make python3 python3-pip tar wget awk hostname
   ```
 
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.10)
 
   ```bash
   sudo apt-get update
@@ -70,11 +70,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ## 4. Install prerequisites
 
-### 4.1. Install Go 1.25.4
+### 4.1. Install Go 1.25.5
 
 ```bash
 cd $SOURCE_ROOT
-GO_VERSION=1.25.4
+GO_VERSION=1.25.5
 wget -q https://go.dev/dl/go"${GO_VERSION}".linux-s390x.tar.gz
 chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go"${GO_VERSION}".linux-s390x.tar.gz
@@ -110,7 +110,7 @@ docker build -t golangci/golangci-lint:v1.64.5 -f ../build/buildx.Dockerfile .
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.11.0 https://github.com/open-policy-agent/opa.git
+git clone -b v1.12.1 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.diff | git apply -
 make build
@@ -126,10 +126,10 @@ git config --global https.postBuffer 1048576000
 ```bash
 cd $SOURCE_ROOT/opa
 make image-s390x  # For RHEL, SLES and Ubuntu 22.04
-make image-s390x-static   # For Ubuntu (24.04, 25.04) due to glibc dependency
+make image-s390x-static   # For Ubuntu (24.04, 25.10) due to glibc dependency
 ```
 
-**Note:** Docker image uses the built OPA binary which internally depends on glibc library. Hence its possible that you could get this error `/opa: /lib/s390x-linux-gnu/libm.so.6: version 'GLIBC_2.XX' not found (required by /opa)` as glibc installed on base image **gcr.io/distroless/cc** could be of a _lesser_ version that the environment in which the binary was built. If that is the case, you can use _**image-s390x-static**_ which disables cgo and wasm, removing such dependencies from docker image. This is the reason we have used _**image-s390x-static**_ for Ubuntu (24.04, 25.04).
+**Note:** Docker image uses the built OPA binary which internally depends on glibc library. Hence its possible that you could get this error `/opa: /lib/s390x-linux-gnu/libm.so.6: version 'GLIBC_2.XX' not found (required by /opa)` as glibc installed on base image **gcr.io/distroless/cc** could be of a _lesser_ version that the environment in which the binary was built. If that is the case, you can use _**image-s390x-static**_ which disables cgo and wasm, removing such dependencies from docker image. This is the reason we have used _**image-s390x-static**_ for Ubuntu (24.04, 25.10).
 
 ### 5.3. Run OPA tests (Optional)
 
