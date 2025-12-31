@@ -1,4 +1,4 @@
-Python versions 3.13.9 and 3.14.2 have been ported to Linux on z Systems, and the following articles explain how to obtain and build the code:
+Python versions 3.13.11 and 3.14.2 have been ported to Linux on z Systems, and the following articles explain how to obtain and build the code:
 
 - [[Building Python 3.13.x]]
 - [[Building Python 3.14.x]]
