@@ -6,7 +6,7 @@ Below versions of MySQL are available in respective distributions at the time cr
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.4.7 on Linux on IBM Z for the following distributions:
 *   RHEL (8.10, 9.4, 9.6, 10.0)
 *   SLES 15 SP7
-*   Ubuntu (22.04, 24.04, 25.04, 25.10)
+*   Ubuntu (22.04, 24.04)
 
 ### _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -64,7 +64,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 python2 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip tzdata
     sudo apt-get install -y libprotoc-dev libprotobuf-c-dev libprotobuf-dev protobuf-c-compiler protobuf-compiler
     ```
-*   Ubuntu (24.04, 25.04, 25.10)
+*   Ubuntu 24.04
     ```bash
     sudo apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip zlib1g-dev
