@@ -33,9 +33,9 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
 * Install Maven
    ```shell
    cd $SOURCE_ROOT
-   wget https://archive.apache.org/dist/maven/maven-3/3.9.9/binaries/apache-maven-3.9.9-bin.tar.gz
-   tar -zxf apache-maven-3.9.9-bin.tar.gz
-   export PATH=$SOURCE_ROOT/apache-maven-3.9.9/bin:$PATH
+   wget https://archive.apache.org/dist/maven/maven-3/3.9.12/binaries/apache-maven-3.9.12-bin.tar.gz
+   tar -zxf apache-maven-3.9.12-bin.tar.gz
+   export PATH=$SOURCE_ROOT/apache-maven-3.9.12/bin:$PATH
    export MAVEN_OPTS="-Xmx2048m -Xss8m"
    ```
 
