@@ -3,16 +3,18 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 8.10 has `10.23`
-* RHEL (9.4, 9.6) have `13.22`
-* RHEL 10.0 has `16.10`
-* SLES (15 SP6, 15 SP7) have `16.10`
+* RHEL (9.4, 9.6, 9.7) have `13.22`
+* RHEL (10.0, 10.1) have `16.10`
+* SLES 15 SP7 has`16.11`
+* SLES 16.0 has `17.6`
 * Ubuntu 22.04 has `14.18`
-* Ubuntu 24.04 has `16.9`
-* Ubuntu 25.04 has `17.5`
+* Ubuntu 24.04 has `16.11`
+* Ubuntu 25.10 has `17.5`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 16.10 on Linux on IBM Z for
-* RHEL (8.10, 9.4, 9.6)
-* Ubuntu (22.04, 24.04, 25.04)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 16.11 on Linux on IBM Z for
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* SLES 16.0
+* Ubuntu (22.04, 25.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/16.10/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/16.11/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh   [Provide -t option for executing build with tests]
@@ -39,12 +41,16 @@ If the build completes successfully, follow the notes at the end of the script a
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (8.10, 9.4, 9.6)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl libicu-devel
   ```
-   
-* Ubuntu (22.04, 24.04, 25.04) 
+* SLES 16.0
+  ```
+  sudo zypper --non-interactive refresh
+  sudo zypper --non-interactive install -y gawk glibc-locale diffutils libicu coreutils util-linux bison flex wget gcc gcc-c++ make git tar zlib-devel readline-devel patch curl
+  ```   
+* Ubuntu (22.04, 25.10) 
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
@@ -55,7 +61,11 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
   sudo useradd postgres -m -U
   sudo passwd postgres
+
+  # Create symlink only if it does not already exist
+  sudo ln -s /usr/sbin/useradd /usr/bin/userad
   ```
+
  
   _**Note:** Please note that `/usr/sbin` is available in `PATH` environment variable._
 
@@ -63,14 +73,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v16.10/postgresql-16.10.tar.gz
-  tar xf postgresql-16.10.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v16.11/postgresql-16.11.tar.gz
+  tar xf postgresql-16.11.tar.gz
   ```
 
 #### 2.4. Build and Install PostgreSQL 
 
   ```
-  cd $SOURCE_ROOT/postgresql-16.10
+  cd $SOURCE_ROOT/postgresql-16.11
   ./configure --without-icu
   make
   make check
