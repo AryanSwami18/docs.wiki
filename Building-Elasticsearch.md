@@ -2,10 +2,10 @@
 
 Below versions of Elasticsearch are available in respective distributions at the time of creation of these build instructions.
 
-The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 9.1.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Elasticsearch](https://www.elastic.co/products/elasticsearch) 9.2.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6)
-* SLES (15 SP6, 15 SP7)
+* SLES (15 SP7)
 * Ubuntu (22.04, 24.04)
 
 ### Prerequisites:
@@ -34,7 +34,7 @@ If you want to build Elasticsearch using manual steps, go to STEP 2.
 Use the following commands to build Elasticsearch using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Elasticsearch). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/9.1.3/build_elasticsearch.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/9.2.0/build_elasticsearch.sh
 
 # Build Elasticsearch
 bash build_elasticsearch.sh  [Provide -t option for executing build with tests]
@@ -47,7 +47,7 @@ If the build completes successfully, go to STEP 9. In case of error, check `logs
 ```bash
 export SOURCE_ROOT=/<source_root>/
 export GRADLE_USER_HOME=$SOURCE_ROOT/.gradle
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/9.1.3/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Elasticsearch/9.2.0/patch"
 ```
   
 * RHEL (8.10, 9.4, 9.6)
@@ -56,7 +56,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo yum install -y curl git gzip tar wget patch make gcc gcc-c++
   ```
 
-* SLES (15 SP6, 15 SP7)
+* SLES (15 SP7)
 
   ```bash
   sudo zypper install -y curl git gzip tar wget patch make gcc gcc-c++ fontconfig dejavu-fonts
@@ -75,27 +75,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 * With Eclipse Adoptium Temurin Runtime (for building Elasticsearch, runtime and test)
     * Download and install Eclipse Adoptium Temurin Runtime (Java 21) from [here](https://adoptium.net/temurin/releases/?version=21).
 
-* With OpenJDK 21 (for runtime and test)
-  * RHEL (8.10, 9.4, 9.6)
-    ```bash
-    sudo yum install -y java-21-openjdk-devel
-    ```
-  * SLES (15 SP6, 15 SP7)
-    ```bash
-    sudo zypper install -y java-21-openjdk java-21-openjdk-devel
-    ```
-  * Ubuntu (22.04, 24.04)
-    ```bash
-    sudo apt-get install -y openjdk-21-jdk
-    ```
-
-If running tests with OpenJDK, create a symbolic link to the java home directory to work around a gradle problem where gradle does not recognize the distro provided OpenJDK
-```bash
-sudo mkdir -p /opt/java/
-sudo ln -s <Path to JDK> /opt/java/jdk
-```
-
-_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with Eclipse Adoptium Temurin Runtime (Java 21 build 21.0.7+6), OpenJDK 21._
+_**Note:** At the time of creation of these build instructions, Elasticsearch was verified with Eclipse Adoptium Temurin Runtime (Java 21 build 21.0.9+10)_
 
 
 ## 4. Set the environment variables
@@ -165,7 +145,7 @@ make DESTDIR=$(pwd)/_build install
 
 ```bash
 cd $SOURCE_ROOT
-git clone --depth=1 -b v9.1.3 https://github.com/elastic/elasticsearch
+git clone --depth=1 -b v9.2.0 https://github.com/elastic/elasticsearch
 cd elasticsearch
 ```
 
@@ -232,7 +212,8 @@ export ES9_OPTS="-x :libs:entitlement:bridge:compileMain23Java -x :libs:entitlem
   mkdir -p "minio"
   cd "minio"
   wget "https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/1297255f6d0b235c23b5eae2644fdd65584199a6/Minio/Dockerfile"
-  docker build --build-arg RELEASE="RELEASE.2025-06-13T11-33-47Z" --build-arg MC_RELEASE="RELEASE.2025-05-21T01-59-54Z" -t  minio/minio:RELEASE.2025-06-13T11-33-47Z --platform=linux/s390x .
+  sed -i 's|COPY --from=build /go/bin/curl\* /usr/bin/|COPY --from=build /usr/bin/curl* /usr/bin/|' Dockerfile
+  docker build --build-arg TARGETARCH=s390x --build-arg RELEASE="RELEASE.2025-09-07T16-13-09Z" --build-arg MC_RELEASE="RELEASE.2025-08-13T08-35-41Z" -t  minio/minio:RELEASE.2025-09-07T16-13-09Z --platform=linux/s390x .
   ```
 
 * Run test
@@ -241,19 +222,17 @@ export ES9_OPTS="-x :libs:entitlement:bridge:compileMain23Java -x :libs:entitlem
   export JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF8"
   export JAVA_HOME=/<Path to JDK>/ # Temurin 21
   export RUNTIME_JAVA_HOME=/<Path to JDK>/ # Only with Temurin 21
-  export RUNTIME_JAVA_HOME=/opt/java/jdk   # Only with OpenJDK 21
   ./gradlew --continue test internalClusterTest -Dtests.haltonfailure=false -Dtests.jvm.argline="-Xss2m" $ES9_OPTS
   ```
 
 _**Notes:**_
 
 * _Environment Variables needed for rerunning tests have been added to $HOME/setenv.sh. To set the Environment Variables needed to rerun tests, please run: source $HOME/setenv.sh_
-* _On RHEL 8 and SLES with OpenJDK, you may need to change the system crypto policy with a command like: 'sudo update-crypto-policies --set LEGACY' in order for all security tests to pass._
-* _On RHEL 9 with OpenJDK, some security tests will fail even with the LEGACY crypto policy._
 * _If there is an stack overflow error, increase the `-Xss` arg value in the above command._
 * _Some X-Pack test cases will fail as X-Pack plugins are not supported on s390x, such as Machine Learning features._
+* _Benchmarks tests (benchmarks:test) fails on s390x due to Java Vector API SIMD width limitations; this is a known hardware/JVM constraint, not an Elasticsearch defect.
 * _The node.processors setting is now bounded by the number of available processors. Some X-Pack Test case may fail for this reason. To fix this, ensure the value of node.processors setting does not exceed the number of available processors._
-* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v9.1.3/TESTING.asciidoc)._
+* _For more information regarding Elasticsearch testing, please refer to their testing [documentation](https://github.com/elastic/elasticsearch/blob/v9.2.0/TESTING.asciidoc)._
 * _User can also create distributions as deb, rpm and docker using below commands._
   ```bash
   ./gradlew :distribution:packages:s390x-deb:assemble $ES9_OPTS
@@ -266,7 +245,7 @@ _**Notes:**_
 ```bash
 cd $SOURCE_ROOT/elasticsearch
 sudo mkdir /usr/share/elasticsearch
-sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-9.1.3-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
+sudo tar -xzf distribution/archives/linux-s390x-tar/build/distributions/elasticsearch-9.2.0-SNAPSHOT-linux-s390x.tar.gz -C /usr/share/elasticsearch --strip-components 1
 
 sudo ln -sf /usr/share/elasticsearch/bin/* /usr/bin/
 
@@ -283,7 +262,7 @@ sudo chown [username]:elastic -R /usr/share/elasticsearch/
 
 ```bash
 > elasticsearch --version
-Version: 9.1.3-SNAPSHOT, Build: tar/0c781091a2f57de895a73a1391ff8426c0153c8d/2025-09-09T14:47:11.356153087Z, JVM: 21.0.8
+Version: 9.2.0-SNAPSHOT, Build: tar/25d88452371273dd27356c98598287b669a03eae/2025-11-05T09:34:25.361309315Z, JVM: 21.0.9
 ```
 
 ## 11. Start Elasticsearch Server
@@ -298,15 +277,15 @@ Use `curl --cacert /usr/share/elasticsearch/config/certs/http_ca.crt -u elastic:
 {
   "name" : "[HOSTNAME]",
   "cluster_name" : "elasticsearch",
-  "cluster_uuid" : "OKeHg0lYTmGAKjsSaJprig",
+  "cluster_uuid" : "t2dS98wlQtWc-fUcgYD6_Q",
   "version" : {
-    "number" : "9.1.3-SNAPSHOT",
+    "number" : "9.2.0-SNAPSHOT",
     "build_flavor" : "default",
     "build_type" : "tar",
-    "build_hash" : "0c781091a2f57de895a73a1391ff8426c0153c8d",
-    "build_date" : "2025-09-09T14:47:11.356153087Z",
+    "build_hash" : "25d88452371273dd27356c98598287b669a03eae",
+    "build_date" : "2025-11-05T09:34:25.361309315Z",
     "build_snapshot" : true,
-    "lucene_version" : "10.2.2",
+    "lucene_version" : "10.3.1",
     "minimum_wire_compatibility_version" : "8.19.0",
     "minimum_index_compatibility_version" : "8.0.0"
   },
@@ -323,7 +302,7 @@ The docker image of Elasticsearch is formed during the build process.
 * Check if the image is formed using the `docker images` command. The output should have the following repository name and tag:
   ```bash
   REPOSITORY                                            TAG                   
-  docker.elastic.co/elasticsearch/elasticsearch         9.1.3-SNAPSHOT
+  docker.elastic.co/elasticsearch/elasticsearch         9.2.0-SNAPSHOT
   ```
 * temporarily increase the vm.max_map_count kernel parameter to 262144
 
@@ -357,17 +336,17 @@ Use `curl --cacert http_ca.crt -u elastic:$ELASTIC_PASSWORD https://localhost:92
 
 ```json
 {
-  "name" : "47da06145b5b",
+  "name" : "8be2daf1836e",
   "cluster_name" : "docker-cluster",
-  "cluster_uuid" : "YeC1HlgJQia259pKQjMFGw",
+  "cluster_uuid" : "uEQDr2zuQ4K4zXaN6Gv4lQ",
   "version" : {
-    "number" : "9.1.3-SNAPSHOT",
+    "number" : "9.2.0-SNAPSHOT",
     "build_flavor" : "default",
     "build_type" : "docker",
-    "build_hash" : "0c781091a2f57de895a73a1391ff8426c0153c8d",
-    "build_date" : "2025-09-09T14:47:11.356153087Z",
+    "build_hash" : "25d88452371273dd27356c98598287b669a03eae",
+    "build_date" : "2025-11-05T09:34:25.361309315Z",
     "build_snapshot" : true,
-    "lucene_version" : "10.2.2",
+    "lucene_version" : "10.3.1",
     "minimum_wire_compatibility_version" : "8.19.0",
     "minimum_index_compatibility_version" : "8.0.0"
   },
