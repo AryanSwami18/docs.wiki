@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [BoringSSL](https://github.com/google/boringssl) on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6)
-* SLES (15 SP6)
-* Ubuntu (22.04, 24.04, 25.04)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* SLES (15 SP7, 16)
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
   * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -39,31 +39,36 @@ export SOURCE_ROOT=/<source_root>/
     source /opt/rh/gcc-toolset-12/enable
     ```
 
-* RHEL (9.4, 9.6)
+* RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y wget tar make gcc gcc-c++ bzip2 zlib zlib-devel git xz diffutils cmake ninja-build libarchive-devel.s390x
     sudo yum install -y --allowerasing curl
     ```
 
-* SLES 15 SP6
+* SLES 15 SP7
     ```bash
-    sudo zypper install -y wget git tar gzip cmake ninja zlib-devel gcc13 gcc13-c++ curl
-    export CC=/usr/bin/gcc-13
-    export CXX=/usr/bin/g++-13
-    ```   
+    sudo zypper install -y wget git tar gzip cmake ninja zlib-devel gcc14 gcc14-c++ curl
+    export CC=/usr/bin/gcc-14
+    export CXX=/usr/bin/g++-14
+    ```
 
-* Ubuntu (22.04, 24.04, 25.04)
+* SLES 16
+    ```bash
+    sudo zypper install -y wget git tar gzip cmake ninja zlib-devel gcc gcc-c++ curl
+    ```
+
+* Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get update
     sudo apt-get install -y wget tar make gcc g++ cmake ninja-build git curl
     ```
 
-* Install Go - v1.24.2
+* Install Go - v1.24.6
   
     ```bash
     cd $SOURCE_ROOT
-    wget https://go.dev/dl/go1.24.2.linux-s390x.tar.gz
-    tar -xzf go1.24.2.linux-s390x.tar.gz
+    wget https://go.dev/dl/go1.24.6.linux-s390x.tar.gz
+    tar -xzf go1.24.6.linux-s390x.tar.gz
     export PATH=$SOURCE_ROOT/go/bin:$PATH
     export GOROOT=$SOURCE_ROOT/go
     export GOPATH=$SOURCE_ROOT/go/bin
@@ -74,7 +79,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd $SOURCE_ROOT
-git clone --depth=1 -b "patch-s390x-Sep2024" https://github.com/linux-on-ibm-z/boringssl
+git clone --depth=1 -b "0.20250514.0-s390x" https://github.com/linux-on-ibm-z/boringssl
 cd boringssl
 ```
 
