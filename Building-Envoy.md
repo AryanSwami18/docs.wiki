@@ -1,9 +1,9 @@
 # Building Envoy
 
-The instructions provided below specify the steps to build [Envoy](https://www.envoyproxy.io/) version 1.34.0 on Linux on IBM Z for the following distributions:
-*   RHEL (8.10, 9.4, 9.5, 9.6)
-*   SLES 15 SP6
-*   Ubuntu (22.04, 24.04, 24.10, 25.04)
+The instructions provided below specify the steps to build [Envoy](https://www.envoyproxy.io/) version 1.36.3 on Linux on IBM Z for the following distributions:
+*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+*   SLES (15 SP7, 16)
+*   Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,7 +18,7 @@ If you want to build Envoy using manual steps, go to Step 2.
 Use the following commands to build Envoy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Envoy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.34.0/build_envoy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.36.3/build_envoy.sh
 
 # Build Envoy
 bash build_envoy.sh   [Provide -t option for executing build with tests]
@@ -30,14 +30,14 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.34.0/patch/"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.36.3/patch/"
 ```
 
 #### 2.1. Install Basic Dependencies
 
-*   RHEL (8.10, 9.4, 9.5, 9.6)
+*   RHEL (8.10, 9.4, 9.6, 9.7)
     ```bash
-    sudo yum install -y wget curl zip unzip patch clang-14.0.6 llvm-devel-14.0.6 gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-libstdc++-devel gcc-toolset-12-binutils-devel gcc-toolset-12-binutils-gold gcc-toolset-12-annobin-plugin-gcc gcc-toolset-12-libatomic-devel pkgconf-pkg-config openssl-devel java-21-openjdk-devel python3.11
+    sudo yum install -y wget curl zip unzip patch gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-libstdc++-devel gcc-toolset-12-binutils-devel gcc-toolset-12-annobin-plugin-gcc gcc-toolset-12-libatomic-devel pkgconf-pkg-config openssl-devel java-21-openjdk-devel python3.11 file
 
     # set gcc 12 as default
     source /opt/rh/gcc-toolset-12/enable
@@ -50,12 +50,32 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     _**Note:**_
     _Add the '--allowerasing' option to the yum command above if any dependency conflicts are encountered for RHEL 9.*._
 
-*   SLES 15 SP6
+*   RHEL (10.0, 10.1)
     ```bash
-    sudo zypper addrepo --priority 199 http://download.opensuse.org/distribution/leap/15.6/repo/oss/ oss
-    sudo zypper --gpg-auto-import-keys refresh -r oss
+    sudo yum install -y --allowerasing wget curl zip unzip patch gcc gcc-c++ libatomic libstdc++-devel pkgconf-pkg-config openssl-devel java-21-openjdk-devel python3 file diffutils
 
-    sudo zypper install -y awk autoconf curl libtool patch pkg-config wget git gcc12-c++ gcc-c++ clang14 llvm14-devel binutils-gold gzip make cmake python311 java-21-openjdk-devel unzip zip tar xz libopenssl-devel
+    # set JAVA_HOME location
+    export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+    export PATH=$JAVA_HOME/bin:$PATH
+    ```
+
+*   SLES 15 SP7
+    ```bash
+    sudo zypper install -y awk autoconf curl libtool patch pkg-config wget git gcc-c++ gzip make cmake python311 java-21-openjdk-devel unzip zip tar xz libopenssl-devel zlib-devel which
+
+    # set JAVA_HOME location
+    export JAVA_HOME=/usr/lib64/jvm/java-21-openjdk
+    export PATH=$JAVA_HOME/bin:$PATH
+    ```
+
+*   SLES 16
+    ```bash
+    sudo zypper install -y awk autoconf curl libtool patch pkg-config wget git gcc13-c++ gzip make cmake python3 java-21-openjdk-devel unzip zip tar xz libopenssl-devel zlib-devel which
+
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-13 12
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 12
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 12
+    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-13 12
 
     # set JAVA_HOME location
     export JAVA_HOME=/usr/lib64/jvm/java-21-openjdk
@@ -65,7 +85,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 *   Ubuntu 22.04
     ```bash  
     sudo apt-get update
-    sudo apt-get install -y autoconf curl git libtool patch python3-pip unzip virtualenv pkg-config locales libssl-dev build-essential openjdk-21-jdk-headless python2 python2-dev python3 python3-dev zip
+    sudo apt-get install -y autoconf curl wget git libtool patch python3-pip unzip virtualenv pkg-config locales libssl-dev build-essential openjdk-21-jdk-headless python2 python2-dev python3 python3-dev zip
 
     # Install GCC 12 from repo
     sudo apt-get install -y gcc-12 g++-12
@@ -82,31 +102,148 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 *   Ubuntu (24.04, 24.10, 25.04)
     ```bash
     sudo apt-get update
-    sudo apt-get install -y autoconf curl wget git libtool patch python3-pip virtualenv pkg-config locales clang-14 gcc g++ libstdc++-12-dev openssl libssl-dev build-essential openjdk-21-jdk-headless python3 zip unzip binutils-gold
+    sudo apt-get install -y autoconf curl wget git libtool patch python3-pip virtualenv pkg-config locales gcc g++ openssl libssl-dev build-essential openjdk-21-jdk-headless python3 zip unzip
 
     export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x
     export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-#### 2.2. Install Bazel 7.6.0
+*   Ubuntu 25.10
+    ```bash
+    sudo apt-get update
+    sudo apt-get install -y autoconf curl wget git libtool patch python3-pip virtualenv pkg-config locales openssl libssl-dev build-essential openjdk-21-jdk-headless python3 zip unzip | tee -a "${LOG_FILE}"
+
+    sudo apt-get install -y gcc-13 g++-13
+    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-13 12
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 12
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 12
+    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-13 12
+  
+    export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x
+    export PATH=$JAVA_HOME/bin:$PATH
+    ```
+
+#### 2.2. Build and Install Clang
+
+##### 2.2.1 Install Dependencies
+
+*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+
+```bash
+    sudo dnf install -y "https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm" # Only for RHEL 8.*
+    sudo dnf install -y "https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm" # Only for RHEL 9.*
+    sudo dnf install -y "https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm" # Only for RHEL 10.*
+    sudo yum install -y --allowerasing gcc-c++ curl git cmake ninja-build chrpath elfutils-libelf-devel libffi-devel patchutils xz xz-libs python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
+```
+
+*   SLES 15 SP7
+
+```bash
+    sudo zypper install -y gcc-c++ curl git cmake ninja chrpath libelf-devel libffi-devel patchutils xz xz-devel python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
+```
+
+*   SLES 16
+
+```bash
+    sudo zypper install -y gcc13-c++ curl git cmake ninja chrpath libelf-devel libffi-devel patchutils xz xz-devel python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
+    # Make sure clang stage 2 uses the correct gcc runtime
+    sudo ln -s "/usr/include/c++/13" "/usr/include/c++/99"
+    sudo ln -s "/usr/lib64/gcc/s390x-suse-linux/13" "/usr/lib64/gcc/s390x-suse-linux/99"
+```
+
+*   Ubuntu (22.04, 24.04)
+
+```bash
+    sudo apt-get update
+    sudo apt-get install -y g++ curl git cmake ninja-build chrpath libelf-dev libffi-dev patchutils xz-utils python3 libedit-dev libncurses-dev binutils-dev libxml2-dev libjsoncpp-dev pkg-config procps zlib1g-dev libzstd-dev libpfm4-dev
+```
+
+*   Ubuntu 25.10
+
+```bash
+    sudo apt-get update
+    sudo apt-get install -y g++-13 curl git cmake ninja-build chrpath libelf-dev libffi-dev patchutils xz-utils python3 libedit-dev libncurses-dev binutils-dev libxml2-dev libjsoncpp-dev pkg-config procps zlib1g-dev libzstd-dev libpfm4-dev
+    # Make sure clang stage 2 uses the correct gcc runtime
+    sudo ln -s "/usr/include/s390x-linux-gnu/c++/13" "/usr/include/s390x-linux-gnu/c++/99"
+    sudo ln -s "/usr/include/c++/13" "/usr/include/c++/99"
+    sudo ln -s "/usr/lib/gcc/s390x-linux-gnu/13" "/usr/lib/gcc/s390x-linux-gnu/99"
+```
+
+##### 2.2.2 Configure Build
+
+```bash
+    mkdir -p "$SOURCE_ROOT/clang-build"
+    cd "$SOURCE_ROOT/clang-build"
+    cat << 'EOF' > Release-s390x.cmake
+set_instrument_and_final_stage_var(LLVM_TARGETS_TO_BUILD "Native" STRING)
+
+set(COMPILER_RT_USE_BUILTINS_LIBRARY OFF CACHE BOOL "")
+set_instrument_and_final_stage_var(COMPILER_RT_USE_BUILTINS_LIBRARY "OFF" BOOL)
+set(COMPILER_RT_BUILD_BUILTINS OFF CACHE BOOL "")
+set_instrument_and_final_stage_var(COMPILER_RT_BUILD_BUILTINS "OFF" BOOL)
+set(LIBCXX_USE_COMPILER_RT OFF CACHE BOOL "")
+set_instrument_and_final_stage_var(LIBCXX_USE_COMPILER_RT "OFF" BOOL)
+set(LIBCXXABI_USE_COMPILER_RT OFF CACHE BOOL "")
+set_instrument_and_final_stage_var(LIBCXXABI_USE_COMPILER_RT "OFF" BOOL)
+set(LIBCXXABI_USE_LLVM_UNWINDER OFF CACHE BOOL "")
+set_instrument_and_final_stage_var(LIBCXXABI_USE_LLVM_UNWINDER "OFF" BOOL)
+set(LLVM_BUILD_DOCS OFF CACHE BOOL "")
+set_instrument_and_final_stage_var(LLVM_BUILD_DOCS "OFF" BOOL)
+set(LLVM_TEMPORARILY_ALLOW_OLD_TOOLCHAIN ON CACHE BOOL "")
+set_instrument_and_final_stage_var(LLVM_TEMPORARILY_ALLOW_OLD_TOOLCHAIN "ON" BOOL)
+set(LLVM_ENABLE_CURL OFF CACHE BOOL "")
+set_instrument_and_final_stage_var(LLVM_ENABLE_CURL "OFF" BOOL)
+
+set_instrument_and_final_stage_var(PACKAGE_VENDOR "LoZ Open Source Ecosystem (https://www.ibm.com/community/z/usergroups/opensource)" STRING)
+
+if(LLVM_RELEASE_CLANG_SYSTEMZ_DEFAULT_ARCH)
+  set(CLANG_SYSTEMZ_DEFAULT_ARCH "${LLVM_RELEASE_CLANG_SYSTEMZ_DEFAULT_ARCH}" CACHE STRING "")
+  set_instrument_and_final_stage_var(CLANG_SYSTEMZ_DEFAULT_ARCH "${LLVM_RELEASE_CLANG_SYSTEMZ_DEFAULT_ARCH}" STRING)
+endif()
+EOF
+
+    git clone -b "llvmorg-18.1.8" --depth=1 https://github.com/llvm/llvm-project.git
+    cd llvm-project
+    curl -sSL https://github.com/llvm/llvm-project/commit/a356e6ccada87d6bfc4513fba4b1a682305e094a.patch | git apply -
+    curl -sSL https://github.com/llvm/llvm-project/commit/ddaa5b3bfb2980f79c6f277608ad33a6efe8d554.patch | git apply -
+    curl -sSL $PATCH_URL/clang-ubuntu-2510.patch | git apply - # Only for Ubuntu 25.10
+```
+
+##### 2.2.3 Build Clang
+
+```bash
+    cd "$SOURCE_ROOT/clang-build"
+    mkdir build
+
+    env CC="gcc" CXX="g++" \
+      cmake -G "Ninja" -B build -S llvm-project/llvm \
+        -DLLVM_RELEASE_ENABLE_LTO="OFF" \
+        -DLLVM_PARALLEL_LINK_JOBS=4 \
+        -DBOOTSTRAP_LLVM_PARALLEL_LINK_JOBS=4 \
+        -DLLVM_RELEASE_ENABLE_RUNTIMES="compiler-rt;libcxx;libcxxabi" \
+        -DLLVM_RELEASE_ENABLE_PROJECTS="clang;lld;clang-tools-extra" \
+        -DLLVM_RELEASE_CLANG_SYSTEMZ_DEFAULT_ARCH="zEC12" \ # Only for SLES 15 SP7
+        -DLLVM_RELEASE_CLANG_SYSTEMZ_DEFAULT_ARCH="z14" \ # Only for RHEL (9.*, 10.*) and SLES 16
+        -DLLVM_RELEASE_CLANG_SYSTEMZ_DEFAULT_ARCH="z13" \ # For all other distros
+        -C llvm-project/clang/cmake/caches/Release.cmake \
+        -C Release-s390x.cmake
+
+    ninja -C build stage2-package
+
+    cd "$SOURCE_ROOT"
+    tar xf "${SOURCE_ROOT}/clang-build/build/tools/clang/stage2-bins/LLVM-18.1.8-Linux.tar.gz"
+    rm -rf "${SOURCE_ROOT}/clang-build"
+```
+
+#### 2.3. Install Bazel 7.7.1
 
     cd $SOURCE_ROOT
     mkdir bazel && cd bazel
-    wget https://github.com/bazelbuild/bazel/releases/download/7.6.0/bazel-7.6.0-dist.zip
-    unzip -q bazel-7.6.0-dist.zip
+    wget https://github.com/bazelbuild/bazel/releases/download/7.7.1/bazel-7.7.1-dist.zip
+    unzip -q bazel-7.7.1-dist.zip
     chmod -R +w .
-    env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" bash ./compile.sh
+    env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" BAZEL_DEV_VERSION_OVERRIDE="7.7.1" bash ./compile.sh
     sudo cp output/bazel /usr/local/bin/
-
-#### 2.3. Install Clang (Only for Ubuntu 22.04)
-```bash
-    cd "$SOURCE_ROOT"
-    sudo apt-get update
-    sudo apt-get install -y lsb-release wget software-properties-common gnupg
-    wget https://apt.llvm.org/llvm.sh
-    chmod +x llvm.sh
-    sudo ./llvm.sh 14
-```
 
 #### 2.4. Install Rust
 ```bash
@@ -115,26 +252,18 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     export PATH="$HOME/.cargo/bin:$PATH"
 ```
 
-#### 2.5. Install Go 1.24.2
+#### 2.5. Install Go 1.24.6
 ```bash
     cd "$SOURCE_ROOT"
-    wget -q https://golang.org/dl/go1.24.2.linux-s390x.tar.gz
-    chmod ugo+r go1.24.2.linux-s390x.tar.gz
+    wget -q https://golang.org/dl/go1.24.6.linux-s390x.tar.gz
+    chmod ugo+r go1.24.6.linux-s390x.tar.gz
     sudo rm -rf /usr/local/go
-    sudo tar -C /usr/local -xzf go1.24.2.linux-s390x.tar.gz
+    sudo tar -C /usr/local -xzf go1.24.6.linux-s390x.tar.gz
     export PATH=/usr/local/go/bin:$PATH
     go version
 ```
 
-#### 2.6. Setup GCC libstdc++ 12 for use with Clang (Only for Ubuntu 24.04, 24.10 and 25.04)
-
-```bash
-    sudo ln -s "/usr/include/s390x-linux-gnu/c++/12" "/usr/include/s390x-linux-gnu/c++/99"
-    sudo ln -s "/usr/include/c++/12" "/usr/include/c++/99"
-    sudo ln -s "/usr/lib/gcc/s390x-linux-gnu/12" "/usr/lib/gcc/s390x-linux-gnu/99"
-```
-
-#### 2.7. Build and install cargo-bazel from rules_rust
+#### 2.6. Build and install cargo-bazel from rules_rust
 
 ```bash
     cd "$SOURCE_ROOT"
@@ -144,45 +273,25 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     cp target/release/cargo-bazel "$SOURCE_ROOT"/
 ```
 
-#### 2.8. Build and install buf binaries for rules_buf
-
-```bash
-    cd "$SOURCE_ROOT"
-    BUF_DIR="${SOURCE_ROOT}/rules_buf/local"
-    mkdir -p "$BUF_DIR"
-    git clone -b "v$BUF_VERSION" --depth 1 https://github.com/bufbuild/buf.git
-    cd buf
-    GOBIN="$BUF_DIR" go install "github.com/bufbuild/buf/cmd/buf@v${BUF_VERSION}"
-    mv "$BUF_DIR/buf" "$BUF_DIR/buf-Linux-s390x"
-    GOBIN="$BUF_DIR" go install "github.com/bufbuild/buf/cmd/protoc-gen-buf-breaking@v${BUF_VERSION}"
-    mv "$BUF_DIR/protoc-gen-buf-breaking" "$BUF_DIR/protoc-gen-buf-breaking-Linux-s390x"
-    GOBIN="$BUF_DIR" go install "github.com/bufbuild/buf/cmd/protoc-gen-buf-lint@v${BUF_VERSION}"
-    mv "$BUF_DIR/protoc-gen-buf-lint" "$BUF_DIR/protoc-gen-buf-lint-Linux-s390x"
-    cd "$BUF_DIR"
-    sha256sum buf-Linux-s390x protoc-gen-buf-breaking-Linux-s390x protoc-gen-buf-lint-Linux-s390x > sha256.txt
-```
-
 ### 3. Build and Install Envoy
 
 *   Download Envoy and Apply Patches
     ```bash
     cd "$SOURCE_ROOT"/
-    git clone --depth 1 -b v1.34.0 https://github.com/envoyproxy/envoy.git
+    git clone --depth 1 -b v1.36.3 https://github.com/envoyproxy/envoy.git
     cd envoy
 
-    ./bazel/setup_clang.sh "/usr" ### For RHEL and SLES only
-    ./bazel/setup_clang.sh "/usr/lib/llvm-14" ### For Ubuntu only
+    ./bazel/setup_clang.sh "${SOURCE_ROOT}/LLVM-18.1.8-Linux"
 
     # Set the location of the s390x cargo-bazel binary required by rules_rust
     echo "build --repo_env=CARGO_BAZEL_GENERATOR_URL=file:${SOURCE_ROOT}/cargo-bazel" >> "${SOURCE_ROOT}/envoy/user.bazelrc"
-    # Set the location of the s390x buf binaries required by rules_buf
-    echo "build --repo_env=BUFBUILD_BUF_TOOLCHAIN_URL=file:${SOURCE_ROOT}/rules_buf" >> "${SOURCE_ROOT}/envoy/user.bazelrc"
     # Disable heap checking because it slows down the tests and causes timeouts
     echo "build --test_env=HEAPCHECK=" >> "${SOURCE_ROOT}/envoy/user.bazelrc"
     echo "test --test_env=HEAPCHECK=" >> "${SOURCE_ROOT}/envoy/user.bazelrc"
 
     # Apply patches to allow envoy to build
     curl -sSL $PATCH_URL/envoy-build.patch | git apply -
+    curl -sSL $PATCH_URL/envoy-gurl-backport.patch | git apply -
   
     # Apply patches for failing tests
     curl -sSL $PATCH_URL/envoy-test.patch | git apply -
@@ -194,8 +303,9 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     curl -sSL $PATCH_URL/rules_foreign_cc-s390x.patch > $SOURCE_ROOT/envoy/bazel/rules_foreign_cc-s390x.patch
     curl -sSL https://github.com/iii-i/moonjit/commit/dee73f516f0da49e930dcfa1dd61720dcb69b7dd.patch > $SOURCE_ROOT/envoy/bazel/foreign_cc/luajit-s390x.patch
     curl -sSL https://github.com/iii-i/moonjit/commit/035f133798adb856391928600f7cb6b4f81578ab.patch >> $SOURCE_ROOT/envoy/bazel/foreign_cc/luajit-s390x.patch
+    curl -sSL https://github.com/openresty/luajit2/commit/e598aeb7426dbc069f90ba70db9bce43cd573b0e.patch >> $SOURCE_ROOT/envoy/bazel/foreign_cc/luajit-s390x.patch
+    curl -sSL $PATCH_URL/highway-s390x.patch > $SOURCE_ROOT/envoy/bazel/highway-s390x.patch
     curl -sSL $PATCH_URL/luajit-as.patch > $SOURCE_ROOT/envoy/bazel/foreign_cc/luajit-as.patch
-    curl -sSL $PATCH_URL/rules_buf-s390x.patch > $SOURCE_ROOT/envoy/api/bazel/rules_buf-s390x.patch
     curl -sSL $PATCH_URL/grpc-s390x.patch > $SOURCE_ROOT/envoy/bazel/grpc-s390x.patch
     ```
 
@@ -212,7 +322,7 @@ The binary will be generated in `$SOURCE_ROOT/envoy/bazel-bin/source/exe/envoy-s
     ```
     Output should be similar to:
     ```bash
-    bazel-bin/source/exe/envoy-static  version: d7809ba2b07fd869d49bfb122b27f6a7977b4d94/1.34.0/Modified/RELEASE/BoringSSL
+    bazel-bin/source/exe/envoy-static  version: ddabe691e1aaa74b848d0782dab9dbea3b280319/1.36.3/Modified/RELEASE/BoringSSL
     ```
 
 ### 4. Test (optional)
@@ -228,11 +338,13 @@ _**Notes:**_
 
 *   Below mentioned test failures are observed on all distros on Intel and s390x:
 
-    *   ```//test/extensions/filters/listener/original_dst:original_dst_integration_test```: To fix the test, follow [official doc](https://github.com/envoyproxy/envoy/blob/v1.34.0/configs/original-dst-cluster/README.md) to set up the original_dst filter for a quick manual test.
+    *   ```//test/extensions/filters/listener/original_dst:original_dst_integration_test```: To fix the test, follow [official doc](https://github.com/envoyproxy/envoy/blob/v1.36.3/configs/original-dst-cluster/README.md) to set up the original_dst filter for a quick manual test.
         To run this test after applying this fix, the following command can be used.
         ```bash
         bazel test //test/extensions/filters/listener/original_dst:original_dst_integration_test -c opt --config=clang
         ```
+
+    *   ```//test/common/quic/platform:quic_platform_test```: This test fails because the expected function is inlined and does not appear in the logs as expected by the test.
 
 *   Below mentioned test failure is observed on all RHEL and SLES distros on Intel and s390x:
 
@@ -245,4 +357,4 @@ _**Notes:**_
         ```
 
 ### References:
-- https://github.com/envoyproxy/envoy/blob/v1.34.0/bazel/README.md
+- https://github.com/envoyproxy/envoy/blob/v1.36.3/bazel/README.md
