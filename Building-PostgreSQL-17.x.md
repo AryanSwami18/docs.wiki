@@ -5,16 +5,16 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * RHEL 8.10 has `10.23`
 * RHEL (9.4, 9.6, 9.7) have `13.22`
 * RHEL (10.0, 10.1) have `16.10`
-* SLES 15 SP7 has`18.1`
+* SLES 15 SP7 has `17.7`
 * SLES 16.0 has `17.6`
-* Ubuntu 22.04 has `14.18`
+* Ubuntu 22.04 has `14.20`
 * Ubuntu 24.04 has `16.11`
-* Ubuntu 25.10 has `17.5`
+* Ubuntu 25.10 has `17.7`
 
 The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 17.7 on Linux on IBM Z for
 * RHEL(8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
-* SLES (15 SP7, 16.0)
-* Ubuntu (22.04, 24.04, 25.10)
+* SLES 16.0
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -49,11 +49,11 @@ If the build completes successfully, follow the notes at the end of the script a
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl libicu-devel perl-FindBin perl-File-Compare
   ```
-* SLES (15 SP7, 16.0)
+* SLES  16.0
   ```
   sudo zypper --non-interactive install -y gawk glibc-locale libicu diffutils coreutils util-linux bison flex wget gcc gcc-c++ make git tar zlib-devel readline-devel patch curl
   ```
-* Ubuntu (22.04, 24.04, 25.10) 
+* Ubuntu (22.04, 24.04) 
   ```
   sudo apt-get update
   sudo apt-get install -y bison flex wget build-essential git gcc tar make zlib1g-dev libreadline-dev patch curl
