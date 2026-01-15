@@ -1,8 +1,8 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 25.2.8 on Linux on IBM Z for the following distributions:
-* RHEL (8.10, 9.4, 9.6, 10.0)
-* Ubuntu (22.04, 24.04, 25.04, 25.10)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 25.4.2 on Linux on IBM Z for the following distributions:
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* Ubuntu (22.04, 24.04, 25.10)
 
 ### _**Important Notes:**_
 * _You need to enable the [EPEL](https://docs.fedoraproject.org/en-US/epel/) repositories on RHEL distros. This can be done by installing the `epel-release` package:_
@@ -13,13 +13,13 @@ The instructions provided below specify the steps to build [CockroachDB](https:/
     sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
     ```
   
-  * RHEL (9.4, 9.6)
+  * RHEL (9.4, 9.6, 9.7)
     ```bash
     sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
     sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
     ```
 
-  * RHEL (10.0)
+  * RHEL (10.0, 10.1)
     ```bash
     sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms
     sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
@@ -36,7 +36,7 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 2.
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/25.2.8/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/25.4.2/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -47,7 +47,7 @@ If the build completes successfully, go to STEP 5. In case of error, check logs 
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/25.2.8/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/25.4.2/patch
 ```
 ### 2.1.  Install Basic Dependencies
 
@@ -56,7 +56,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel keyutils-libs-devel bsdtar
   ```
 
-* RHEL (9.4, 9.6, 10.0)
+* RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
   ```bash
   sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 zlib-devel diffutils libtool libarchive keyutils-libs-devel bsdtar
   ```
@@ -66,7 +66,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev openjdk-21-jdk libarchive-tools
   ```
     
-* Ubuntu (24.04, 25.04, 25.10)
+* Ubuntu (24.04)
   ```shell
   sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev openjdk-21-jdk bzip2 libarchive-tools
   ```
@@ -77,7 +77,19 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   export CC=gcc-14
   export CXX=g++-14
   ```
-### 2.2. Build and Install Bazel
+
+### 2.2. Change TzData EST timezone on RHEL and ubuntu 25.10  
+```
+cd $SOURCE_ROOT   
+cat > pure_est.txt <<EOF
+# Zone  NAME            STDOFF  RULES   FORMAT
+Zone    PureEST         -5:00   -       EST
+EOF
+zic -b fat -d . pure_est.txt
+sudo cp ./PureEST /usr/share/zoneinfo/EST
+```
+
+### 2.3. Build and Install Bazel
 ```bash
 cd $SOURCE_ROOT
 git clone -b 7.6.1 https://github.com/bazelbuild/rules_java.git
@@ -102,7 +114,7 @@ patch -p1 < bazel.patch || error "Patch bazel"
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk && export PATH=$JAVA_HOME/bin:$PATH
 ```
 ```bash
-# only on Ubuntu 25.04
+# only on Ubuntu 25.10
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x && export PATH=$JAVA_HOME/bin:$PATH
 ```
 ```bash
@@ -112,7 +124,7 @@ export PATH=$PATH:$SOURCE_ROOT/bazel/output/
 bazel --version
 ```
 
-### 2.3. Build and Install resolv_wrapper (RHEL only)
+### 2.4. Build and Install resolv_wrapper (RHEL only)
 ```
 cd $SOURCE_ROOT
 wget https://ftp.samba.org/pub/cwrap/resolv_wrapper-1.1.8.tar.gz
@@ -124,7 +136,7 @@ make
 sudo make install
 ```
 
-### 2.4. Build and Install Bazel-lib
+### 2.5. Build and Install Bazel-lib
 ```
 cd $SOURCE_ROOT
 git clone -b v1.42.3 https://github.com/aspect-build/bazel-lib.git
@@ -143,7 +155,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b v25.2.8 --depth 1 https://github.com/cockroachdb/cockroach.git
+    git clone -b v25.4.2 --depth 1 https://github.com/cockroachdb/cockroach.git
     cd cockroach
     ```
 
@@ -175,7 +187,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
     ./dev build
     ```
     ```bash
-    # only on RHEL 10.0, Ubuntu 24.04 and Ubuntu 25.04
+    # only on RHEL 10.0, Ubuntu 24.04 and Ubuntu 25.10
     sed -i '/#include/ a #include <cstdint>' $SOURCE_ROOT/cockroach/c-deps/geos/include/geos/shape/fractal/HilbertEncoder.h
     ```
     ```bash
@@ -194,39 +206,6 @@ cd $SOURCE_ROOT/cockroach
 ./dev test -v -- --test_timeout=3600
 ```
 
-These are currently known test failures on s390x:
-
-Many tests check for exact floating point values however due to optimizations on the s390x platform that cause small differences, tests in these packages will fail.
-
-   * `pkg/ccl/logictestccl (TestTenantLogic_geospatial, TestReadCommittedLogic_geospatial, TestRepeatableReadLogic_geospatial)`
-   * `pkg/geo/geomfn`
-   * `pkg/sql/logictest (TestLogic_geospatial)`
-   * `pkg/sql/opt/exec/execbuilder (TestExecBuild_geospatial)`
-   * `pkg/sql/sem/eval`
-   * `pkg/sql/sem/eval_test`
-   * `pkg/util/metric`
-
-Tests in these packages fail because of platform dependent filenames in the stack traces.
-
-   * `pkg/util/log/logcrash`
-
-Tests in this package fail due to platform dependent hash function values.
-
-   * `pkg/sql/colflow`
-
-These specific tests in the `pkg/sql` package fail because the binary encoding of the sql plan is platform dependent but the plan is correct and is decoded correctly.
-
-   * `pkg/sql/opt/exec/execbuilder/tests/5node`
-       * `TestExecBuild_dist_vectorize`
-       * `TestExecBuild_explain_analyze_plans`
-       * `TestLogic_distsql_stats`
-   * `pkg/sql/logictest/tests/5node`
-       * `TestLogic_distsql_stats`  
-       
-Test related to upgrade will fail because it downloads CockroachDB binary tar which is not available to s390x.
-   * `//pkg/sql/logictest/tests/cockroach-go-testserver-upgrade-to-master:cockroach-go-testserver-upgrade-to-master_test` 
-   * `//pkg/ccl/logictestccl/tests/cockroach-go-testserver-upgrade-to-master:cockroach-go-testserver-upgrade-to-master_test`
-
 _**Note:**_
 * _Some test cases might experience time out problem. They should pass after increasing the timeout and running the test again. And remaining test cases will pass on re-run._
 
@@ -239,11 +218,11 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v25.2.8-dev
+Build Tag:        v25.4.2-dev
 Build Time:
 Distribution:     CCL
 Platform:         linux s390x
-Go Version:       go1.23.7 X:nocoverageredesign
+Go Version:       go1.25.4 X:nocoverageredesign
 C Compiler:       gcc 13.3.0
 Build Commit ID:
 Build Type:
