@@ -4,15 +4,14 @@ Below versions of Ruby are available in respective distributions at the time of 
 
 *    RHEL 8.10 has `2.5.9`
 *    RHEL (9.4, 9.6, 9.7) have `3.0.7`
-*    RHEL 10.0 has `3.3.8`
-*    RHEL 10.1 has `3.3.10`
+*    RHEL (10.0, 10.1) have `3.3.10`
 *    SLES 15 SP7 has `2.5.1-21`
-*    SLES 16.0 has `3.4.3`
+*    SLES 16.0 has `3.4-160000.2.2`
 *    Ubuntu 22.04 has `3.0`
-*    Ubuntu 24.04 has `3.2.3`
-*    Ubuntu 25.10 has `3.3.8`
+*    Ubuntu 24.04 has `3.2`
+*    Ubuntu 25.10 has `3.3`
 
-The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 4.0.0 on Linux on IBM Z following distributions:
+The instructions provided below specify the steps to build [Ruby](https://www.ruby-lang.org/en/) version 4.0.1 on Linux on IBM Z following distributions:
 *    RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 *    SLES (15 SP7, 16.0)
 *    Ubuntu (22.04, 24.04, 25.10)
@@ -31,7 +30,7 @@ If you want to build Ruby using manual steps, go to STEP 2.
 Use the following commands to build Ruby using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Ruby). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/4.0.0/build_ruby.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/4.0.1/build_ruby.sh
 
 # Build Ruby
 bash build_ruby.sh   [Provide -t option for executing build with tests]
@@ -68,9 +67,9 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 ### 3. Download Ruby source code
 ```bash
 cd $SOURCE_ROOT
-wget http://cache.ruby-lang.org/pub/ruby/3.4/ruby-4.0.0.tar.gz
-tar zxf ruby-4.0.0.tar.gz
-cd ruby-4.0.0
+wget http://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.1.tar.gz
+tar zxf ruby-4.0.1.tar.gz
+cd ruby-4.0.1
 ```
 
 ### 4. Configure and Build Ruby
