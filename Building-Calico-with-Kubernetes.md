@@ -2,9 +2,9 @@
 
 [Calico](https://www.tigera.io/project-calico/) enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
-- RHEL (8.10, 9.4. 9.6)
-- SLES (15 SP6)
-- Ubuntu (22.04, 24.04)
+- RHEL (8.10, 9.4, 9.6, 9.7)
+- SLES (15 SP7)
+- Ubuntu (22.04, 24.04, 25.10)
 
 ### **_General Notes:_**
 
@@ -27,8 +27,8 @@ Once you have all necessary components built on Z systems, you can
 - Install Calico as per [instructions](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart#install-calico); ensure `tigera-operator.yaml` and `custom-resources.yaml` have correct values reflecting the operational cluster:
 
 ```
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.0/manifests/tigera-operator.yaml
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.0/manifests/custom-resources.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.3/manifests/tigera-operator.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.3/manifests/custom-resources.yaml
 ```
 
 - Following `pods` are expected following a successful deployment:
@@ -62,7 +62,7 @@ _**Note:** [Calico Whisker](https://docs.tigera.io/calico/latest/observability/v
 - Download and install [flannel](https://docs.tigera.io/calico/latest/getting-started/kubernetes/flannel/install-for-flannel) networking manifest for the Kubernetes API datastore
 
 ```
-curl https://raw.githubusercontent.com/projectcalico/calico/v3.31.0/manifests/canal.yaml -O
+curl https://raw.githubusercontent.com/projectcalico/calico/v3.31.3/manifests/canal.yaml -O
 kubectl apply -f canal.yaml
 ```
 
