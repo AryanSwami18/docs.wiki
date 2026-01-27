@@ -3,7 +3,6 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 
 * Ubuntu 22.04 has `1.12.0`
 * Ubuntu 24.04 has `1.15.0`
-* Ubuntu 25.04 has `1.21.0`
 * Ubuntu 25.10 has `2.1.0`
 * RHEL (9.4, 9.6) have `1.20.1`
 * RHEL 10.0 has `1.21.0`
@@ -11,8 +10,8 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 2.1.4 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES (15 SP6, 15 SP7)
-* Ubuntu (22.04, 24.04, 25.04, 25.10)
+* SLES (15 SP7)
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 
@@ -42,16 +41,17 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y cyrus-sasl-devel gcc make openssl-devel pkgconfig wget diffutils php php-devel php-pear
   ```  
       
-* SLES (15 SP6, 15 SP7)
+* SLES (15 SP7)
   ```bash
   sudo zypper install -y cyrus-sasl-devel gcc libopenssl-devel make php8 php8-devel php8-pecl pkg-config which gawk
   ```
 
-* Ubuntu (22.04, 24.04, 25.04, 25.10)
+* Ubuntu (22.04, 24.04, 25.10)
 
   ```bash
   sudo apt-get update
   sudo apt-get install -y libsasl2-dev libssl-dev php php-dev pkg-config
+  sudo apt-get install php-pear make #only for Ubuntu 25.10
   ```
 ### 1.2. Build and Install PHP (Only for RHEL 8.x, 9.x)
 ```
