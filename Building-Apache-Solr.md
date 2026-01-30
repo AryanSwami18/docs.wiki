@@ -7,7 +7,7 @@
 
 Apache Solr binaries are available and can be downloaded from [here](https://solr.apache.org/downloads.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Solr (v9.10.0) was verified at the time of creation of these instructions_
+_**Note:** Apache Solr (v9.10.1) was verified at the time of creation of these instructions_
 
 ### 1. Install Dependencies
 ```bash
@@ -18,12 +18,12 @@ export SOURCE_ROOT=/<source_root>/
 	sudo yum install -y git tar wget lsof procps-ng
     ```
 
-*   SLES 15 (SP6, SP7)
+*   SLES 15 (SP7)
     ```shell
 	sudo zypper install -y git tar wget gzip gawk lsof procps
     ```
 
-*   Ubuntu (22.04, 24.04, 25.04, 25.10)
+*   Ubuntu (22.04, 24.04, 25.10)
     ```shell
 	sudo apt-get update
 	sudo apt-get install -y git tar wget lsof
@@ -42,11 +42,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-11-openjdk
     ```
-  * SLES 15 (SP6, SP7)
+  * SLES 15 (SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-11-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
@@ -56,11 +56,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 (SP6, SP7)
+  * SLES 15 (SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
@@ -70,11 +70,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 (SP6, SP7)
+  * SLES 15 (SP7)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
@@ -84,7 +84,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-25-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-25-jdk
     ```
