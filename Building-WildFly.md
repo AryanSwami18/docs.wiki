@@ -7,7 +7,7 @@ _**General Notes:**_
 
 [WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly (v38.0.1.Final) was verified at the time of creation of these instructions
+_**Note:**_ WildFly (v39.0.0.Final) was verified at the time of creation of these instructions
 ## 1. Install Java
 
 ```bash
@@ -15,39 +15,39 @@ export SOURCE_ROOT=/<source_root>/
 ```
 
 * With IBM Semeru Runtime
-  * Download and install IBM Semeru Runtime (Java 17 or 21) on all above mentioned distribution (except ub25.04) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+  * Download and install IBM Semeru Runtime (Java 17 or 21) on all above mentioned distribution from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 * With Eclipse Adoptium Temurin Runtime
   * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.6)
+  * RHEL (8.10, 9.4, 9.6, 9.7)
     ```bash
     sudo yum install -y java-17-openjdk  
     ```
-  * SLES 15 SP7
+  * SLES (15 SP7, 16) 
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-17-jre
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.6, 10.0)
+  * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-21-openjdk
     ```
-  * SLES 15 SP7
+  * SLES (15 SP6, 16)
     ```bash
-    sudo zypper install -y java-17-openjdk
+    sudo zypper install -y java-21-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
-_**Note:** Versions (v17.0.16+8 and v21.0.8+9) of IBM Semeru Runtime and (v17.0.16+8 and v21.0.8+9) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
+_**Note:** Versions (v17.0.17+10 and v21.0.9+10) of IBM Semeru Runtime and (v17.0.17+10 and v21.0.9+10) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
 
 ## 2. Set environment variables
 ```bash
