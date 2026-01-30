@@ -5,7 +5,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.22.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.22.3 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 10.0)
 * SLES 15 SP7
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.22.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.22.3/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -89,7 +89,7 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone -b v1.22.2 https://github.com/hashicorp/consul.git
+git clone -b v1.22.3 https://github.com/hashicorp/consul.git
 cd consul
 make tools
 make dev
@@ -106,7 +106,7 @@ consul -v
 You will get a similar output to this:
 
 ```bash
-Consul v1.22.2
+Consul v1.22.3
 Revision 7926532+CHANGES
 Build Date 2025-12-02T12:05:00Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
@@ -192,7 +192,7 @@ _**Notes:**_
         },
         "NodeMeta": {
             "consul-network-segment": "",
-            "consul-version": "1.22.2"
+            "consul-version": "1.22.3"
         },
         "ServiceKind": "",
         "ServiceID": "web",
