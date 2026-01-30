@@ -1,8 +1,8 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.4.2 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.5.1 on Linux on IBM Z:
 
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.10)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.4.2/build_bazel.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.5.1/build_bazel.sh
 
 # Build Bazel
 bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -29,7 +29,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Set environment variable `SOURCE_ROOT`:
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.4.2/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.5.1/patch"
 sudo apt-get update
 source "/etc/os-release"
 DISTRO="$ID-$VERSION_ID"
@@ -39,16 +39,14 @@ DISTRO="$ID-$VERSION_ID"
 ```shell
 sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3 gcc-11 g++-11
 sudo ln -sf /usr/bin/python3 /usr/bin/python
-sudo ln -sf /usr/bin/python3 /usr/bin/python
 sudo ln -sf /usr/bin/gcc-11 /usr/bin/gcc
 sudo ln -sf /usr/bin/g++-11 /usr/bin/g++
 sudo ln -sf /usr/bin/gcov-11 /usr/bin/gcov
 ```
 
-* Ubuntu (24.04, 25.04)
+* Ubuntu (24.04, 25.10)
 ```shell
-sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed file git gnupg iproute2 iputils-ping mkisofs less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3 gcc-13 g++-13 cmake
-sudo ln -sf /usr/bin/python3 /usr/bin/python
+sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed file git iproute2 iputils-ping mkisofs less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3 gcc-13 g++-13 cmake
 sudo ln -sf /usr/bin/python3 /usr/bin/python
 sudo ln -sf /usr/bin/gcc-13 /usr/bin/gcc
 sudo ln -sf /usr/bin/g++-13 /usr/bin/g++
@@ -63,7 +61,7 @@ sudo ln -sf /usr/bin/gcov-13 /usr/bin/gcov
 ```shell
 cd $SOURCE_ROOT
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.61/build_netty.sh
-if [[ $DISTRO =~ ^ubuntu-(24|25)\.04$ ]]; then
+if [[ $DISTRO =~ ^ubuntu-(24\.04|25\.10)$ ]]; then
 	sed -i "s/ubuntu-22.04/$DISTRO/g" build_netty.sh
         cd $SOURCE_ROOT
 fi
@@ -86,12 +84,12 @@ cd netty
 mvn clean install -DskipTests
 ```
 
-* Download Bazel 8.4.2 distribution archive:
+* Download Bazel 8.5.1 distribution archive:
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/bazelbuild/bazel/releases/download/8.4.2/bazel-8.4.2-dist.zip
+wget https://github.com/bazelbuild/bazel/releases/download/8.5.1/bazel-8.5.1-dist.zip
 mkdir -p dist/bazel && cd dist/bazel
-unzip -q ../../bazel-8.4.2-dist.zip
+unzip -q ../../bazel-8.5.1-dist.zip
 chmod -R +w .
 ```
 
@@ -105,10 +103,10 @@ env EXTRA_BAZEL_ARGS="--java_runtime_version=21 \
     bash ./compile.sh
 ```
 
-* Checkout the Bazel 8.4.2 source code and apply the patch:
+* Checkout the Bazel 8.5.1 source code and apply the patch:
 ```shell
 cd $SOURCE_ROOT
-git clone --depth 1 -b 8.4.2 https://github.com/bazelbuild/bazel.git
+git clone --depth 1 -b 8.5.1 https://github.com/bazelbuild/bazel.git
 cd bazel
 curl -sSLO $PATCH_URL/bazel.patch
 patch -p1 < bazel.patch
@@ -140,7 +138,7 @@ cp $SOURCE_ROOT/netty-tcnative/openssl-classes/target/netty-tcnative-classes-2.0
 * Build Bazel:
 ```shell
 cd $SOURCE_ROOT/bazel
-${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.4.2" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.5.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
 mkdir output
 cp bazel-bin/src/bazel output/bazel
 ```
@@ -149,7 +147,7 @@ cp bazel-bin/src/bazel output/bazel
 ```shell
 cd $SOURCE_ROOT/bazel
 ./output/bazel --version
-bazel 8.4.2
+bazel 8.5.1
 ```
 
 ## 2. Execute Test Suite (Optional)
@@ -177,41 +175,35 @@ cd $SOURCE_ROOT/bazel
 _**Notes:**_
 
   _1. Some tests have been excluded in the `bazel test` command above:_
-  * `//src/test/py/bazel:mod_command_test` fails as buildozer binary does not have support for s390x.
+  * `//src/test/py/bazel:mod_command_test` fails as buildozer binary does not have support for s390x in 7.2.1 version.
   * `//src/test/shell/bazel:command_profiler_test` fails as async-profiler does not have support for s390x.
 
   _2. The following test would be skipped, since prebuilt `ijar` and `singlejar` binaries haven't been released for s390x:_
   * `//src/test/shell/bazel:bazel_java_test_defaults_prebuilt`
   
-  _3. The following test would fail unless ipv6 is enabled on the system:_
-  * `//src/test/java/com/google/devtools/build/lib/bazel/bzlmod:BzlmodTests`
+_3. The following test would fail unless IPv6 is enabled on the system:_
 
-  _4. Below test cases fail on both s390x and x86_64 on all distros:_
-  ```
-//src/test/java/com/google/devtools/build/lib/bazel/bzlmod:BzlmodTests
-//src/test/java/com/google/devtools/build/lib/vfs:VfsTests 
-//src/test/shell/bazel:bazel_determinism_test
-//src/test/shell/bazel:bazel_cc_code_coverage_test
-//src/test/shell/bazel:bazel_java_test_jdk21_toolchain_head
-```
+* `//src/test/java/com/google/devtools/build/lib/bazel/bzlmod:BzlmodTests`
 
-_5. Below tests are flaky on both s390x and x86_64 across all distros:_
-```
-//src/test/shell/integration:test_test
-//src/test/shell/integration:aspect_test
-//src/test/shell/integration:sandboxing_test
-//src/test/shell/integration:bazel_hardened_sandboxed_worker_test
-//src/test/java/com/google/devtools/build/lib/sandbox:SpawnRunnerTests
-```
+_4. Below test case fail on both s390x and x86_64 on all distros:_
 
-_6. Below 4 tests fail only on Ubuntu 25.04 on both intel and s390x:_
+* `//src/test/java/com/google/devtools/build/lib/vfs:VfsTests`
+
+_5. Below 8 tests fail on Ubuntu 25.10 on both intel and s390x:_
 ```
 //src/main/starlark/tests/builtins_bzl:cc_builtin_tests
-//src/test/java/com/google/devtools/build/lib/skyframe/rewinding:RewindingTest
+//src/test/shell:shell_utils_symlinks_test
+//src/test/shell:shell_utils_test
+//src/test/shell/bazel:bazel_coverage_cc_head_test_gcc
+//src/test/shell/bazel:bazel_coverage_cc_released_test_gcc
 //src/test/shell/bazel:path_mapping_test
-//src/test/py/bazel:mod_command_test
+//src/test/java/com/google/devtools/build/lib/skyframe/rewinding:RewindingTest
+//src/test/shell/bazel:bazel_cc_code_coverage_test
   ```
-
+  _6. Below 1 test case fail on ubuntu 24.04 on both intel and s390x:_ 
+```
+//src/test/shell/bazel:bazel_cc_code_coverage_test
+```
   _7. More information on running Bazel in a low memory environment:_
   * [https://bazel.build/advanced/performance/memory](https://bazel.build/advanced/performance/memory)
 
