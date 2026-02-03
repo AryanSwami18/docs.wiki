@@ -6,7 +6,6 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   RHEL (9.4, 9.6, 9.7) have `2.4.22`
 *   RHEL (10.0, 10.1) have `3.0.5`
 *   SLES 15 SP7 has `2.8.11`
-*   SLES 16 has `2.8.11`
 *   Ubuntu 22.04 has `2.4.24`
 *   Ubuntu 24.04 has `2.8.5`
 *   Ubuntu 25.10 has `3.0.8`
@@ -179,7 +178,7 @@ cd $SOURCE_ROOT
 cd haproxy-3.3.1
 
 # Add patch for correcting pointer types of different size on s390x
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.1/patch/aes_gcm.patch
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.1/patch/aes_gcm.patch -o aes_gcm.patch
 patch -p0 < aes_gcm.patch
 scripts/build-vtest.sh
 
