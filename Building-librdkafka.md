@@ -51,6 +51,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     ```bash
 	sudo zypper install -y binutils gcc gcc-c++ make git libz1 zlib-devel openssl-devel coreutils diffutils findutils util-linux
     sudo zypper install -y wget tar 
+    sudo ln -s /usr/bin/install /bin/install
     ```
 
 *   Ubuntu (22.04, 24.04, 25.10)
