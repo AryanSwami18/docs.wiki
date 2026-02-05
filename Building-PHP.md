@@ -4,17 +4,17 @@ Below versions of PHP are available in respective distributions at the time of c
 
 - RHEL 8.10 has `7.2.24`
 - RHEL (9.4, 9.6, 9.7) have `8.0.30`
-- RHEL (10.0, 10.1) have `8.3.19`
-- SLES 15 SP7 has `8.3.23`
+- RHEL (10.0, 10.1) have `8.3.26`
+- SLES 15 SP7 has `8.3.29`
 - SLES 16 has `8.4.10`
 - Ubuntu 22.04 has `8.1.2`
 - Ubuntu 24.04 has `8.3.6`
 - Ubuntu 25.10 has `8.4.11`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.5.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.5.2 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
-- SLES (15 SP7, 16)
+- SLES (15 SP7, 16.0)
 - Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
@@ -29,20 +29,20 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.5.1/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.5.2/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build completes successfully, go to Step 6. In case of error, check `logs` for more details or go to Step 2 to follow manual build steps.
+If the build completes successfully, PHP is installed. Proceed to Step 6 to verify installation. In case of error, check `logs` for more details or go to Step 2 to follow manual build steps.
 
 ## 2. Install prerequisites
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.5.1"
+PACKAGE_VERSION="8.5.2"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
@@ -51,45 +51,41 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 - RHEL 8.10
 
   ```bash
-  sudo yum install -y autoconf libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git curl tar make binutils gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ binutils wget glibc-langpack-en
+  sudo yum install -y autoconf curl libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ bzip2 wget glibc-langpack-en
   ```
 
-- RHEL (9.4, 9.6, 9.7)
+- RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
 
   ```bash
-  sudo yum install -y autoconf libtool openssl-devel libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils gcc gcc-g++ bzip2 binutils wget glibc-gconv-extra
+  sudo yum install -y autoconf libtool openssl-devel libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils bzip2 gcc gcc-c++ wget glibc-gconv-extra glibc-locale-source
   ```
-  
+
 - RHEL (10.0, 10.1)
 
   ```bash
-  sudo yum install -y autoconf libtool openssl-devel libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils gcc gcc-g++ bzip2 binutils wget glibc-gconv-extra
   sudo yum swap libcurl-minimal libcurl --allowerasing
   ```
 
-- SLES 15 SP7
+- SLES (15 SP7, 16.0)
 
   ```bash
-  sudo zypper install -y autoconf curl libtool libxml2-devel readline-devel libcurl4 libcurl-devel libreadline7 openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc13 gcc-c++ libzip5 postgresql17 nginx postgresql17-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
+  sudo zypper install -y autoconf curl libtool libxml2-devel readline-devel libcurl4 libcurl-devel openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc13 gcc-c++ libzip5 postgresql17 nginx postgresql17-server-devel bzip2 make gzip gawk gmp-devel mpfr-devel mpc-devel wget
   export CC=/usr/bin/gcc-13
   export CXX=/usr/bin/g++
   
   ```
 
-- SLES 16
+- SLES (15 SP7)
 
   ```bash
-  sudo zypper install -y autoconf curl libtool libxml2-devel readline-devel libcurl4 libcurl-devel openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc13 gcc-c++ libzip5 postgresql17 nginx postgresql17-server-devel make gzip gawk gmp-devel mpfr-devel mpc-devel bzip2 wget
-  export CC=/usr/bin/gcc-13
-  export CXX=/usr/bin/g++
-  
+  sudo zypper install -y libreadline7
   ```
 
 - Ubuntu (22.04, 24.04, 25.10)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline8 libreadline-dev libzip-dev nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc-10 g++-10 git curl tar gcc make bzip2 wget
+  sudo apt-get install -y locales language-pack-de autoconf build-essential curl libtool libssl-dev libcurl4-openssl-dev libxml2-dev libreadline8 libreadline-dev libzip-dev nginx openssl pkg-config zlib1g-dev libsqlite3-dev libonig-dev libpq-dev gcc g++ git tar gcc make bzip2 wget
   ```
 
 ### 2.2. Set up GCC 
@@ -106,6 +102,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   ```bash
   export PREFIX=/usr/local
   export PATH=$PREFIX/bin${PATH:+:$PATH}
+  [ -f /usr/bin/pg_config ] || sudo ln -s /usr/lib/postgresql17/bin/pg_config /usr/bin/pg_config
   PKG_CONFIG_PATH=$PREFIX/lib/pkgconfig:$PREFIX/lib64/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
   export PKG_CONFIG_PATH
   LD_LIBRARY_PATH=$PREFIX/lib:$PREFIX/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
@@ -124,7 +121,9 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 - Only on RHEL:
 
   ```bash
+  sudo localedef -i en_US -f UTF-8 en_US.UTF-8
   export LANG=en_US.UTF-8
+  export LC_ALL=en_US.UTF-8
   ```
 
 ## 3. Build PHP
@@ -157,29 +156,22 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 - Run tests (on all distros):
     ```bash
     cd "$SOURCE_ROOT/php-$PACKAGE_VERSION"
-    rm ./ext/opcache/tests/log_verbosity_bug.phpt
-    make TEST_PHP_ARGS=-j$(nproc) test
+    rm -f ./ext/opcache/tests/log_verbosity_bug.phpt
+    export TEST_PHP_ARGS="-d memory_limit=2G"
+    make TEST_PHP_ARGS="$TEST_PHP_ARGS" test
     ```
-
-- _Following Test Cases will fail on s390x:_
-  - Tests `Zend/tests/new_oom.phpt`: Pass on re-run.
 
 - _Following Test Cases will fail on both s390x and intel:_
 
 
-  - RHEL 8.x, SLES:
+  - RHEL (8.x, 9.x, 10.x), SLES (15 SP7, 16.0):
     ```
     ext/openssl/tests/ecc_custom_params.phpt
     ```
 
   - RHEL 9.x, 10.x:  
     ```
-    ext/phar/tests/phar_setsignaturealgo2.phpt
-    ext/phar/tests/tar/phar_setsignaturealgo2.phpt    
-    ext/phar/tests/tar/tar_openssl_hash.phpt
-    ext/phar/tests/test_signaturealgos.phpt
-    ext/phar/tests/zip/phar_setsignaturealgo2.phpt
-    ext/openssl/tests/ecc_custom_params.phpt
+    ext/openssl/tests/gh16433.phpt
     ext/openssl/tests/session_meta_capture.phpt
     ext/openssl/tests/stream_crypto_flags_001.phpt
     ext/openssl/tests/stream_crypto_flags_002.phpt
@@ -190,11 +182,11 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
     ext/openssl/tests/tls_wrapper_with_tls_v1.3.phpt
     ext/openssl/tests/tlsv1.0_wrapper.phpt
     ext/openssl/tests/tlsv1.1_wrapper.phpt
-    ```
-
-  - RHEL 10.x:
-    ```
-    ext/curl/tests/curl_basic_028.phpt
+    ext/phar/tests/phar_setsignaturealgo2.phpt
+    ext/phar/tests/tar/phar_setsignaturealgo2.phpt
+    ext/phar/tests/test_signaturealgos.phpt
+    ext/phar/tests/tar/tar_openssl_hash.phpt
+    ext/phar/tests/zip/phar_setsignaturealgo2.phpt
     ```
 
   _**Note:**_
@@ -225,10 +217,10 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.5.1 (cli) (built: Jan  7 2026 06:35:07) (NTS)
+PHP 8.5.2 (cli) (built: Jan 27 2026 08:45:25) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.5.1, Copyright (c) Zend Technologies
-with Zend OPcache v8.5.1, Copyright (c), by Zend Technologies
+Zend Engine v4.5.2, Copyright (c) Zend Technologies
+with Zend OPcache v8.5.2, Copyright (c), by Zend Technologies
 ```
 
 ### References:
