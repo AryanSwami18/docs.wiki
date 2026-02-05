@@ -4,21 +4,20 @@ Below versions of Keystone are available in respective distributions at the time
 
 * Ubuntu 22.04 has `21.0.1`
 * Ubuntu 24.04 has `25.0.0`
-* Ubuntu 24.10 has `26.0.0`
-* Ubuntu 25.04 has `27.0.0`
+* Ubuntu 25.10 has `28.0.0`
 
 The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) latest version on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.5)
-* SLES 15 SP6
-* Ubuntu (22.04, 24.04, 24.10)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* SLES (15 SP7, 16.0)
+* Ubuntu (22.04, 24.04)
 
 _**General notes:**_
 
 * When following the steps below please use a standard permission user unless otherwise specified
 
 _**Note**:_ 
-* _Keystone(v27.0.0) was verified at the time of creation of these instructions_
+* _Keystone(v28.0.0) was verified at the time of creation of these instructions_
 
 ## 1. Build using script
 
@@ -27,7 +26,7 @@ If you want to build and install Keystone using manual steps, go to step 2.
 Use the following commands to build Keystone using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Keystone). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/27.0.0/build_keystone.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/28.0.0/build_keystone.sh
 
 # Run bash build_keystone.sh -h to see all available options
 bash build_keystone.sh
@@ -35,255 +34,268 @@ bash build_keystone.sh
 
 ## 2. Install the dependencies
 
-* RHEL (8.10, 9.4, 9.5)
+```bash
+export PACKAGE_NAME="keystone"
+export PACKAGE_VERSION="28.0.0"
+export ADMIN_PASS="${ADMIN_PASS:-changeme}"
+export REGION="RegionOne"
+export DB_URL="sqlite:////var/lib/keystone/keystone.db"
+export PUBLIC_PORT=5000
+export UWSGI_SOCK="/run/keystone/keystone-wsgi.sock"
+export SOURCE_ROOT="$(pwd)"
+```
+
+* RHEL
   
   ```bash
-  sudo yum install -y curl wget openssl-devel gcc make gcc-c++ httpd httpd-devel mariadb-server procps sqlite-devel perl mariadb-devel mariadb-server rust cargo
-  export PATH=/usr/local/bin:$PATH
-
-  # For RHEL 8.x
-  sudo yum install -y python39-devel python39-mod_wsgi python39-pip
-
-  # For RHEL 9.x
-  sudo yum install -y python3-devel python3-mod_wsgi python3-pip
+  sudo sudo dnf install -y python3.12 python3.12-pip python3.12-devel gcc gcc-c++ make httpd rust cargo openssl-devel libffi-devel sqlite
   ```
 
-* SLES 15 SP6
+* SLES
 
   ```bash
-  sudo zypper install -y lsof libopenssl-devel gcc make python312-devel python312-pip gawk apache2 apache2-devel mariadb libmariadb-devel gcc-c++ cargo curl wget
+  sudo zypper -n in python313 python313-devel python313-pip gcc gcc-c++ make cmake git wget gawk apache2 libopenssl-devel libffi-devel rust cargo
   ```
 
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu
 
    ```bash
-  sudo apt-get update
-  sudo apt-get install -y python3-pip mysql-server libmysqlclient-dev libapache2-mod-wsgi-py3 apache2 apache2-dev wget curl uwsgi-plugin-python3 rustc cargo librust-openssl-dev python3-mysqldb
+  	sudo apt update && sudo apt-get install -y python3-pip python3-dev apache2 apache2-dev wget curl rustc cargo librust-openssl-dev
+    sudo apt-get remove -y --ignore-missing python3-bcrypt
    ```
   
 ## 3. Install additional python packages
 
-* RHEL (8.x, 9.x)
+* RHEL
 
   ```bash
-  sudo yum remove -y python3-requests # For RHEL 9.x
-  
-  sudo -H pip3 install --upgrade pip
-  sudo pip3 install bcrypt==4.0.1 keystone==27.0.0 python-openstackclient mysqlclient
+  python3.12 -m pip install -U pip setuptools wheel
+  python3.12 -m pip install keystone==28.0.0 uwsgi python-openstackclient
   ```
-* SLES 15 SP6
+* SLES
 
   ```bash
-  sudo pip3 install cryptography==41.0.7 bcrypt==4.0.1 keystone==27.0.0 python-openstackclient mysqlclient mod-wsgi uwsgi
+  python3.13 -m pip install -U pip setuptools wheel
+  python3.13 -m pip install keystone==28.0.0 uwsgi python-openstackclient
   ```
-* Ubuntu (22.04, 24.04, 24.10)
+* Ubuntu
   
   ```bash
-  PIP_OPTIONS="--break-system-packages" # For Ubuntu 24.04+
+  sudo -H python3 -m pip install --upgrade pip
 
-  #For Ubuntu 24.10
-  sudo apt install -y python3-setuptools
-  sudo apt remove -y python3-blinker
-  
-  sudo -H pip3 install $PIP_OPTIONS --upgrade --user pip
-  sudo pip3 install $PIP_OPTIONS bcrypt==4.0.1 keystone==27.0.0 python-openstackclient
+  PIP_FLAGS=""
+  if python3 -m pip install --help | grep -q "break-system-packages"; then
+      PIP_FLAGS="--break-system-packages"
+  fi
+
+  sudo python3 -m pip install $PIP_FLAGS bcrypt==4.0.1 keystone==28.0.0 python-openstackclient uwsgi
   ```
 
-  _**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error._
+## 4. Configure Libexpat (For SLES)
 
-## 4. Configure and start MariaDB server
-
-* Initialize MariaDB server (For RHEL and SLES) 
+* Clone, Build and Install 
 
     ```bash
-    sudo /usr/bin/mysql_install_db --user=mysql
-    ```
+    mkdir -p /usr/local/src
+    cd /usr/local/src
+	git clone https://github.com/libexpat/libexpat.git
+	cd libexpat/expat
+	rm -rf build
+	mkdir build
+	cd build
+	cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local -DEXPAT_BUILD_TESTS=OFF -DEXPAT_BUILD_EXAMPLES=OFF
+	make -j"$(nproc)"
+	make install
+	echo "/usr/local/lib64" >/etc/ld.so.conf.d/00-local-expat.conf
+	ldconfig
+	echo "/usr/local/lib64/libexpat.so.1" >/etc/ld.so.preload
+   ```
   
-* Start MariaDB service
 
-  ```bash
-  sudo /usr/bin/mysqld_safe --user=mysql &       # For RHEL 8.x, SLES 15 SP6
-  sudo mysqld_safe &                             # For RHEL 9.x, Ubuntu
-  ```
 
-## 5. Create user and grant privileges on Keystone database
+## 5. Create user and grant privileges
 
-_**Note**_:
-
-* `<KEYSTONE_HOST_IP>`- IP of your machine where you are installing Keystone Service
-* `<DB_HOST>` - IP or HostName of machine,where the MariaDB service is running e.g. 127.0.0.1
-* `<KEYSTONE_DBPASS>` -  database password for Keystone
-* `<PASSWORD>` - database password for root user
-
-Follow below instruction to create Keystone database and grant required privileges:
-
-* Create database, grant privileges to "keystone" user
-
-  ```bash
-  sudo mysql -e "CREATE DATABASE keystone"
-  sudo mysql -e "CREATE USER 'keystone'@'localhost' IDENTIFIED BY '<KEYSTONE_DBPASS>'"
-  sudo mysql -e "CREATE USER 'keystone'@'%' IDENTIFIED BY '<KEYSTONE_DBPASS>'"
-  sudo mysql -e "GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'%'"
-  sudo mysql -e "GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'localhost'"
-  ```
-
-## 6. Configure Keystone
 
 ```bash
-sudo mkdir -p /etc/keystone/
-cd /etc/keystone/
-sudo wget -O keystone.conf https://docs.openstack.org/keystone/2024.2/_static/keystone.conf.sample
-export OS_KEYSTONE_CONFIG_DIR=/etc/keystone
-```
+if ! getent group keystone >/dev/null; then
+  groupadd --system keystone
+fi
 
-* Edit `keystone.conf` file
+if ! id keystone &>/dev/null; then
+	useradd --system --gid keystone --home /var/lib/keystone --shell /sbin/nologin keystone
+fi
 
-  ```bash
-  sudo sed -i "s|#connection = <None>|connection = mysql://keystone:<KEYSTONE_DBPASS>@localhost/keystone|g" /etc/keystone/keystone.conf
-  sudo sed -i "s|#provider = fernet|provider = fernet|g" /etc/keystone/keystone.conf
-  ```
+mkdir -p /etc/keystone /var/lib/keystone /var/log/keystone /run/keystone
 
-* Populate Keystone database
+if id keystone &>/dev/null; then
+	chown -R keystone:keystone /etc/keystone /var/lib/keystone /var/log/keystone /run/keystone
+fi
+ ```
 
-  ```bash
-  sudo keystone-manage db_sync
-  ```
-
-## 7. Initialize fernet key repository
+## 6. Configure Keystone and Initialize fernet key repository
 
 ```bash
-sudo groupadd keystone
-sudo useradd -m -g keystone keystone
-sudo mkdir -p /etc/keystone/fernet-keys
-sudo chown -R keystone:keystone fernet-keys
-sudo keystone-manage fernet_setup --keystone-user keystone --keystone-group keystone
-sudo keystone-manage credential_setup --keystone-user keystone --keystone-group keystone
-```
+cat >/etc/keystone/keystone.conf <<EOF
+[DEFAULT]
+log_dir = /var/log/keystone
+[database]
+connection = ${DB_URL}
+[token]
+provider = fernet
+EOF
 
-## 8. Bootstrap the Identity service
+chown keystone:keystone /etc/keystone/keystone.conf
+chmod 640 /etc/keystone/keystone.conf
 
-```bash
-sudo keystone-manage bootstrap \
---bootstrap-password ADMIN_PASS \
---bootstrap-admin-url http://<KEYSTONE_HOST_IP>:35357/v3/ \
---bootstrap-internal-url http://<KEYSTONE_HOST_IP>:5000/v3/ \
---bootstrap-public-url http://<KEYSTONE_HOST_IP>:5000/v3/ \
---bootstrap-region-id RegionOne
-```
+if [[ "${DB_URL}" == sqlite:* ]]; then
+  touch /var/lib/keystone/keystone.db
+	chown keystone:keystone /var/lib/keystone/keystone.db
+	chmod 600 /var/lib/keystone/keystone.db
+fi
 
-_**Note:** You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` or `connection` error for above steps._
+keystone-manage db_sync
+keystone-manage fernet_setup --keystone-user keystone --keystone-group keystone
+keystone-manage credential_setup --keystone-user keystone --keystone-group keystone
+
+cat >/etc/keystone/keystone-uwsgi.ini <<EOF
+[uwsgi]
+module = keystone.wsgi.api:application
+uid = keystone
+gid = keystone
+chdir = /var/lib/keystone
+env = OSLO_CONFIG_DIR=/etc/keystone
+env = OSLO_CONFIG_FILE=/etc/keystone/keystone.conf
+socket = ${UWSGI_SOCK}
+chmod-socket = 666
+vacuum = true
+master = true
+processes = 4
+threads = 2
+enable-threads = true
+logto = /var/log/keystone/uwsgi.log
+EOF
+  ```
 
 
-## 9. Start Keystone service
+## 7. Start Keystone service
 
-Follow below instructions to enable wsgi to serve Keystone requests
+Follow below instructions to configure Keystone
 
-* ### Edit httpd.conf
+ ### 7.1. Edit httpd.conf
   
-  * RHEL (8.x, 9.x)
-    * Add below content at end of **/etc/httpd/conf/httpd.conf** file:
+  * RHEL
 
-      ```apache
-      ServerName <KEYSTONE_HOST_IP>
-      Include /etc/httpd/sites-enabled/
-      LoadModule wsgi_module /usr/local/lib64/python3.9/site-packages/mod_wsgi/server/mod_wsgi-py39.cpython-39-s390x-linux-gnu.so
-      ```    
+    ```bash
+    cat >/etc/httpd/conf.d/uwsgi-keystone.conf <<EOF
+    Listen ${PUBLIC_PORT}
+    <VirtualHost *:${PUBLIC_PORT}>
+    ProxyPass / unix:${UWSGI_SOCK}|uwsgi://localhost/
+    </VirtualHost>
+    EOF
+    ```    
   
-  * SLES 15 SP6
-    * Add below content at end of **/etc/apache2/httpd.conf** file:
+  * SLES 
 
-      ```apache
-      ServerName <KEYSTONE_HOST_IP>
-      Include /etc/apache2/sites-enabled/
-      LoadModule wsgi_module /usr/local/lib64/python3.12/site-packages/mod_wsgi/server/mod_wsgi-py312.cpython-312-s390x-linux-gnu.so
-      ```
+      ```bash
+    mkdir -p /etc/apache2/vhosts.d
+	APACHE_CONF=/etc/apache2/httpd.conf
+	grep -q '^ServerName' "$APACHE_CONF" || echo "ServerName localhost" >>"$APACHE_CONF"
+	for m in proxy proxy_http proxy_uwsgi; do
+		grep -q "${m}_module" "$APACHE_CONF" ||
+			echo "LoadModule ${m}_module /usr/lib64/apache2/mod_${m}.so" >>"$APACHE_CONF"
+	done
+	cat >/etc/apache2/vhosts.d/keystone.conf <<EOF
+    Listen ${PUBLIC_PORT}
+    <VirtualHost *:${PUBLIC_PORT}>
+    ServerName localhost
+    ProxyPreserveHost On
+    ProxyRequests Off
+    ProxyPass / unix:${UWSGI_SOCK}|uwsgi://localhost/
+    ErrorLog /var/log/keystone/apache_error.log
+    CustomLog /var/log/keystone/apache_access.log combined
+    </VirtualHost>
+    EOF
+  * Ubuntu 
 
-      _**Note**_: Comment out the below line in **/etc/apache2/httpd.conf** file if it exist:
-
-      ```apache
-      Include /etc/apache2/sysconfig.d/include.conf
-      ```
-
-
-* ### Add wsgi-keystone.conf
-
-  * RHEL (8.x, 9.x)
-
-    ```bash
-    sudo mkdir -p /etc/httpd/sites-available
-    sudo mkdir -p /etc/httpd/sites-enabled
-    sudo curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/27.0.0/conf/rhel-wsgi-keystone.conf
-    sudo mv wsgi-keystone.conf /etc/httpd/sites-available/
-    ```
-    
-  * SLES 15 SP6
-
-    ```bash
-    sudo mkdir -p /etc/apache2/sites-available
-    sudo mkdir -p /etc/apache2/sites-enabled
-    sudo curl -SL -o wsgi-keystone.conf https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/27.0.0/conf/sles-wsgi-keystone.conf
-    sudo mv wsgi-keystone.conf /etc/apache2/sites-available/
-    ```
-
-* ### Enable the Identity service virtual host
-
-  * RHEL (8.x, 9.x)
-
-    ```bash
-    sudo ln -s /etc/httpd/sites-available/wsgi-keystone.conf /etc/httpd/sites-enabled
+      ```bash
+      a2enmod proxy proxy_http proxy_uwsgi headers >/dev/null
+      cat >/etc/apache2/sites-available/keystone.conf <<EOF
+      Listen ${PUBLIC_PORT}
+      <VirtualHost *:${PUBLIC_PORT}>
+      ProxyPass / unix:${UWSGI_SOCK}|uwsgi://localhost/
+      </VirtualHost>
+      EOF
+	  a2ensite keystone >/dev/null
+    EOF
     ```
 
-  * SLES 15 SP6
 
-    ```bash
-    sudo ln -s /etc/apache2/sites-available/wsgi-keystone.conf /etc/apache2/sites-enabled
-    ```
-
-* ### Start keystone service
+ ### 7.2. Start keystone service
 
   * RHEL 
 
     ```bash
-    sudo /usr/sbin/httpd
+    killall -9 uwsgi httpd 2>/dev/null || true
+    nohup uwsgi --ini /etc/keystone/keystone-uwsgi.ini >/var/log/keystone/uwsgi.nohup.log 2>&1 &
+    
+    for i in {1..10}; do
+        [ -S "${UWSGI_SOCK}" ] && break
+        log "Waiting for uWSGI socket..."
+        sleep 1
+    done
+
+    nohup /usr/sbin/httpd -DFOREGROUND >/var/log/httpd/httpd.nohup.log 2>&1 &
     ```
 
-  * Ubuntu and SLES
+  * SLES
 
     ```bash
-    sudo uwsgi --http-socket 127.0.0.1:5000 --plugin /usr/lib/uwsgi/plugins/python3_plugin.so --wsgi-file $(which keystone-wsgi-public) &
+    pkill -9 uwsgi httpd 2>/dev/null || true
+    uwsgi --ini /etc/keystone/keystone-uwsgi.ini &
+    httpd -DFOREGROUND &
     ```
 
-_**Note**_:
+  * Ubuntu 
 
-* Comment ulimit section if required, in file `/usr/sbin/apache2ctl` and restart apache
+    ```bash
+    pkill -9 uwsgi apache2 2>/dev/null || true
+    uwsgi --ini /etc/keystone/keystone-uwsgi.ini &
+    apache2ctl -DFOREGROUND &    
+    ```
 
-## 10. Verify Keystone installation
+## 8. Bootstrap the Identity service
+
+```bash
+keystone-manage bootstrap \
+	--bootstrap-password "${ADMIN_PASS}" \
+	--bootstrap-admin-url "http://localhost:${PUBLIC_PORT}/v3/" \
+	--bootstrap-internal-url "http://localhost:${PUBLIC_PORT}/v3/" \
+	--bootstrap-public-url "http://localhost:${PUBLIC_PORT}/v3/" \
+	--bootstrap-region-id "${REGION}"
+```
+
+
+## 9. Verify Keystone installation
 
 * Set variables
   
   ```bash
+  export OS_AUTH_URL=http://localhost:5000/v3
+  export OS_IDENTITY_API_VERSION=3
   export OS_USERNAME=admin
-  export OS_PASSWORD=ADMIN_PASS
+  export OS_PASSWORD="${ADMIN_PASS}"
   export OS_PROJECT_NAME=admin
   export OS_USER_DOMAIN_NAME=Default
   export OS_PROJECT_DOMAIN_NAME=Default
-  export OS_AUTH_URL=http://<KEYSTONE_HOST_IP>:5000/v3
-  export OS_IDENTITY_API_VERSION=3
   ```
-
-* Create symlinks for RHEL (8.x, 9.x)
-  
-   ```bash
-   sudo ln -s /usr/local/bin/keystone-wsgi-admin /bin/
-   sudo ln -s /usr/local/bin/keystone-wsgi-public /bin/
-   ```
   
 * Run any Keystone command and check if it succeeds. For example
   
    ```bash
-   openstack service list
-   openstack token issue
+  openstack service list
+  openstack token issue
    ```
 
 ### References:
 - https://docs.openstack.org/keystone/latest/
+
