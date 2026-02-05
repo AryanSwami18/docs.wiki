@@ -7,7 +7,7 @@
 
 Apache Geode binaries are available and can be downloaded from [here](https://geode.apache.org/releases/). To use these binaries, Java needs to be installed on mentioned distributions.
 
-_**Note:** Apache Geode(v1.15.2) was verified at the time of creation of these instructions_
+_**Note:** Apache Geode(v2.0.0) was verified at the time of creation of these instructions_
 
 ## 1. Install Prerequisites
 
@@ -15,23 +15,23 @@ _**Note:** Apache Geode(v1.15.2) was verified at the time of creation of these i
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.10. 9.4, 9.6)
+* RHEL (8.10. 9.4, 9.6, 9.7, 10.0)
 
   ```bash
-  sudo yum install -y wget unzip tar java-1.8.0-openjdk-devel
+  sudo yum install -y wget unzip tar java-17-openjdk-devel
   ```
 
-* SLES (15 SP6, 15 SP7)
+* SLES (15 SP7, 16.0)
 
   ```bash
-  sudo zypper install -y wget unzip which tar gzip java-1_8_0-openjdk-devel
+  sudo zypper install -y wget unzip which tar gzip java-17-openjdk-devel
   ```
 
-* Ubuntu (22.04, 24.04, 25.04, 25.10)
+* Ubuntu (22.04, 24.04, 25.10)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y wget unzip tar openjdk-8-jdk
+  sudo apt-get install -y wget unzip tar openjdk-17-jdk
   ```
 
 ## 2. Set Environment Variables
@@ -78,10 +78,10 @@ Write a client application using gradle in different terminal.
   ```bash
   export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT
-  wget https://services.gradle.org/distributions/gradle-6.8.3-bin.zip
-  unzip -q gradle-6.8.3-bin.zip
+  wget https://services.gradle.org/distributions/gradle-7.3.3-bin.zip
+  unzip -q gradle-7.3.3-bin.zip
   export JAVA_HOME=<path to java>
-  export PATH=$JAVA_HOME/bin:$PATH:$SOURCE_ROOT/gradle-6.8.3/bin
+  export PATH=$JAVA_HOME/bin:$PATH:$SOURCE_ROOT/gradle-7.3.3/bin
   ```
 
 * Create `$SOURCE_ROOT/build.gradle` file with following contents
@@ -89,16 +89,23 @@ Write a client application using gradle in different terminal.
   ```gradle
   apply plugin: 'java'
   apply plugin: 'application'
-
-  mainClassName = 'HelloWorld'
-
-  repositories { mavenCentral() }
-  dependencies {
-    compile 'org.apache.geode:geode-core:1.15.2'
-    implementation 'org.apache.logging.log4j:log4j-api:2.23.1'
-    implementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.23.1'
-    implementation 'org.apache.logging.log4j:log4j-core:2.23.1'
+  application {
+    mainClass = 'HelloWorld'
   }
+  repositories { 
+      mavenCentral()  
+  }
+  dependencies {
+      implementation 'org.apache.geode:geode-core:1.15.2'    
+      implementation 'org.apache.logging.log4j:log4j-api:2.23.1'
+      implementation 'org.apache.logging.log4j:log4j-slf4j-impl:2.23.1'
+      implementation 'org.apache.logging.log4j:log4j-core:2.23.1'
+  }
+  ```
+* Create `$SOURCE_ROOT/settings.gradle` file with following contents
+
+  ```gradle
+    "rootProject.name = 'geode-project'"
   ```
 
 * Create directory `$SOURCE_ROOT/src/main/java` and create a file at `$SOURCE_ROOT/src/main/java/HelloWorld.java` with following contents 
@@ -149,4 +156,4 @@ Write a client application using gradle in different terminal.
 
 ## References:
 - https://geode.apache.org
-- https://github.com/apache/geode/blob/rel/v1.15.2/README.md
+- https://github.com/apache/geode/blob/rel/v2.0.0/README.md
