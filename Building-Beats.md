@@ -1,9 +1,9 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.2.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.2.4 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.6)
-- SLES (15 SP7)
+- RHEL (8.10, 9.4, 9.6, 9.7)
+- SLES 15 SP7
 - Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.2.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.2.4/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,16 +31,16 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.2.1/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.2.4/patch"
 ```
 
-- RHEL (8.10, 9.4, 9.6)
+- RHEL (8.10, 9.4, 9.6, 9.7)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel iproute
   ```
 
-- SLES (15 SP7)
+- SLES 15 SP7
 
   ```bash
   sudo zypper install -y git curl gawk make wget tar gcc gcc-c++ libpcap libpcap-devel acl patch libsystemd0 systemd-devel libjpeg62-devel openssl libopenssl-devel zlib-devel gzip gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libnsl-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk xz-devel timezone iproute2
@@ -109,9 +109,9 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ```bash
 cd $SOURCE_ROOT
-wget --no-check-certificate https://go.dev/dl/go1.24.7.linux-s390x.tar.gz
-chmod ugo+r go1.24.7.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.24.7.linux-s390x.tar.gz
+wget --no-check-certificate https://go.dev/dl/go1.24.11.linux-s390x.tar.gz
+chmod ugo+r go1.24.11.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.24.11.linux-s390x.tar.gz
 export PATH=$PATH:/usr/local/go/bin
 sudo ln /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc     # For RHEL & SLES
 go version
@@ -143,7 +143,7 @@ touch test && ls -la test && rm test
 If you get an error like `setfacl: Operation not supported`. ACL might be disabled on your filesystem. To enable ACL refer the below links:
 
 <https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/system_administrators_guide/ch-access_control_lists> (RHEL)  
-<https://documentation.suse.com/sles/12-SP5/html/SLES-all/cha-security-acls.html> (SLES)
+<https://documentation.suse.com/sles/15-SP7/html/SLES-all/cha-security-acls.html> (SLES)
 <https://help.ubuntu.com/community/FilePermissionsACLs> (Ubuntu) 
 
 Please note that ACL cannot be enabled or modified from NFS client.
@@ -158,7 +158,7 @@ export PYTHON_EXE=python3
 export PYTHON_ENV=/tmp/venv3
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v9.2.1 https://github.com/elastic/beats.git
+git clone -b v9.2.4 https://github.com/elastic/beats.git
 
 # Only for RHEL 9.x
 sudo yum install -y redhat-rpm-config protobuf-compiler protobuf-devel --nobest
@@ -277,4 +277,4 @@ or disable strict permission and ownership check from commandline
 ## References:
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/libbeat/8.17/beats-reference.html>
+- <https://www.elastic.co/guide/en/beats/libbeat/8.19/beats-reference.html>
