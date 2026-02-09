@@ -46,7 +46,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 *   Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get update
-    sudo apt-get install -y curl wget git make gcc libssl-dev
+    sudo apt-get install -y curl wget git make gcc libssl-dev libc6-dev
     ```
     
 ## 3. Build and Install SPIRE
