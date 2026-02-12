@@ -3,12 +3,12 @@
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
 *    Ubuntu 22.04 have `0.38.7`
-*    SLES 15 SP7 have `0.52.1`
+*    SLES 15 SP7 have `0.56.2`
 
-The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.53.0 on Linux on IBM Z for the following distributions:
-* RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES 15 SP7
-* Ubuntu (22.04, 24.04, 25.04)
+The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.56.2 on Linux on IBM Z for the following distributions:
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* SLES (15 SP7, 16.0)
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -22,7 +22,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.53.0/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.56.2/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
@@ -33,23 +33,23 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 ### 2. Install the dependencies
   ```
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.53.0/patch"
+  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.56.2/patch"
   ```
 
-  * RHEL (8.10, 9.4, 9.6, 10.0)
+  * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
     ```sh
     sudo yum install -y wget curl git gcc patch make
     ```
 
-  * SLES 15 SP7
+  * SLES (15 SP7, 16.0)
     ```sh
     sudo zypper install -y git wget tar curl gcc patch make 
     ```
     
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y wget git curl patch make gcc
+    sudo apt-get install -y wget git curl patch make gcc libc6-dev
     
     ```
 
@@ -75,7 +75,7 @@ mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
 git clone https://github.com/google/cadvisor.git
 cd $GOPATH/src/github.com/google/cadvisor/
-git checkout v0.53.0
+git checkout v0.56.2
 ```
 
 ### 5. Build cAdvisor
