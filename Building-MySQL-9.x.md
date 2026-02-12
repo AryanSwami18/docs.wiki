@@ -1,11 +1,11 @@
 # Building MySQL 9.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.10, 9.4, 9.6) have `8.0.43`
-*   Ubuntu 22.04, 24.04 has `8.0.43`
+*   RHEL (8.10, 9.4, 9.6, 9.7) have `8.0.44`
+*   Ubuntu 22.04, 24.04 has `8.0.45`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 9.5.0 on Linux on IBM Z for the following distributions:
-*   RHEL (8.10, 9.4, 9.6, 10.0)
-*   SLES 15 SP6
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 9.6.0 on Linux on IBM Z for the following distributions:
+*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+*   SLES 15 SP7
 *   Ubuntu (22.04, 24.04)
 
 ### _**General Notes:**_
@@ -16,7 +16,7 @@ The instructions provided below specify the steps to build [MySQL](https://dev.m
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.5.0/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.6.0/build_mysql.sh
 
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
@@ -26,7 +26,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ### 2. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.5.0/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.6.0/patch
 ```
 #### 2.1. Install required dependencies 
 *   RHEL 8.10
@@ -36,7 +36,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y xz python2 python2-pyyaml     # For Duktape
     source /opt/rh/gcc-toolset-14/enable
     ```
-*   RHEL (9.4, 9.6)
+*   RHEL (9.4, 9.6, 9.7)
     ```bash
     sudo yum install -y --allowerasing curl
     sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-14-gcc gcc-toolset-14-gcc-c++ gcc-toolset-14-binutils gcc-toolset-14-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
@@ -44,14 +44,14 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
     source /opt/rh/gcc-toolset-14/enable
     ```
-* RHEL 10.0
+* RHEL (10.0, 10.1)
   ```bash 
     sudo yum install -y --allowerasing curl
     sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic 
     sudo yum install -y protobuf-c-compiler protobuf-compiler protobuf-lite protobuf-c-devel protobuf-devel protobuf-lite-devel 
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect 
     ```
-* SLES 15 SP6
+* SLES 15 SP7
     ```bash
     sudo zypper install -y curl make cmake bison gcc14 gcc14-c++ git-core hostname ncurses-devel openssl procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone |& tee -a "$LOG_FILE"
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-14 14
@@ -78,7 +78,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo apt-get install -y libprotoc-dev libprotobuf-c-dev libprotobuf-dev protobuf-c-compiler protobuf-compiler
     ```
 #### 2.2. Install additional dependencies
-* Build Python 2.7.18 (Only on RHEL 9.x,RHEL 10.0, SLES 15.6, Ubuntu 24.04)    
+* Build Python 2.7.18 (Only on RHEL 9.x,RHEL 10.0, RHEL 10.1, SLES 15.7, Ubuntu 24.04)    
   ```bash
   cd $SOURCE_ROOT
   wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
@@ -114,7 +114,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 #### 3.1. Download MySQL source code
 ```bash
 cd $SOURCE_ROOT
-git clone -b mysql-9.5.0 --depth 1 https://github.com/mysql/mysql-server.git
+git clone -b mysql-9.6.0 --depth 1 https://github.com/mysql/mysql-server.git
 cd mysql-server
 curl -sSL "${PATCH_URL}/mt-asm.patch" | git apply -
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
@@ -180,8 +180,8 @@ _**Note:**_
     * _routertest_component_http_server_
 
 ### 4. Post installation setup and testing (Optional)
-Refer to this [guide](https://dev.mysql.com/doc/refman/9.5/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
+Refer to this [guide](https://dev.mysql.com/doc/refman/9.6/en/postinstallation.html) for the Postinstallation Setup and Testing overview.
 
 ## References:
-- <https://dev.mysql.com/doc/refman/9.5/en/> - MySQL 9.5 Reference Manual  
-- <https://dev.mysql.com/doc/refman/9.5/en/source-installation.html> - Installing MySQL from Source
+- <https://dev.mysql.com/doc/refman/9.6/en/> - MySQL 9.6 Reference Manual
+- <https://dev.mysql.com/doc/refman/9.6/en/source-installation.html> - Installing MySQL from Source
