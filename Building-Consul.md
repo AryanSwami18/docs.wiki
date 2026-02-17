@@ -55,7 +55,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y curl gcc git make wget unzip
+  sudo apt-get install -y curl gcc git make wget unzip  tar libc6-dev
   ```
 
 * Add symlink to gcc(Only for SLES and RHEL distros)
