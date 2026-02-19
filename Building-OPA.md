@@ -65,7 +65,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y gcc git make python3 python3-pip tar wget
+  sudo apt-get install -y build-essential git python3 python3-pip tar wget
   ```
 
 ## 4. Install prerequisites
