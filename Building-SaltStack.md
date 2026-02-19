@@ -73,7 +73,8 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     
 * Install M2Crypto (RHEL only)
     ```
-    pip3 install M2Crypto
+    pip3 install M2Crypto==0.42.0 #only for RHEL 8.10
+    pip3 install M2Crypto #for other RHEL distribuions
     ```
     
 * Install pyzmq (Sles only)
