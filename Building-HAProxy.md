@@ -180,6 +180,8 @@ cd haproxy-3.3.1
 # Add patch for correcting pointer types of different size on s390x
 curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.1/patch/aes_gcm.patch -o aes_gcm.patch
 patch -p0 < aes_gcm.patch
+
+sed -i "s,main,refs/tags/last,g" scripts/build-vtest.sh
 scripts/build-vtest.sh
 
 make -C addons/wurfl/dummy
