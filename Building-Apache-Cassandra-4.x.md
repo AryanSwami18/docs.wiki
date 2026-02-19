@@ -1,12 +1,12 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.9 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.10 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.6)
-- SLES 15 SP6
-- Ubuntu (22.04, 24.04, 25.04)
+- RHEL (8.10, 9.4, 9.6, 9.7)
+- SLES 15 SP7
+- Ubuntu (22.04, 24.04, 25.10)
 
-The binary for Apache Cassandra version 4.1.9 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
+The binary for Apache Cassandra version 4.1.10 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
 
 _**General Notes:**_
@@ -23,7 +23,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.9/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.10/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -j for java to use [Temurin11, OpenJDK11], -t for executing build with tests]
@@ -36,7 +36,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.9/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.10/patch"
 ```
 
 - RHEL 8.10
@@ -44,26 +44,26 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```shell
   sudo yum install -y curl git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel unzip python39-devel procps gawk maven
   ```
-- RHEL (9.4, 9.6)
+- RHEL (9.4, 9.6, 9.7)
   ```shell
   sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
   ```
-- SLES 15 SP6
+- SLES 15 SP7
   ```shell
-  sudo zypper install -y gzip curl git which make wget tar zip unzip gcc-c++ patch libtool automake autoconf ccache xorg-x11-proto-devel xorg-x11-devel alsa-devel cups-devel libstdc++6-locale glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo python3-devel maven
+  sudo zypper install -y gzip curl git which make wget tar zip unzip cmake gcc-c++ patch procps libtool automake autoconf ccache libX11-devel libXext-devel libXrender-devel libXt-devel alsa-devel cups-devel glibc-locale-base libstdc++-devel texinfo python3-devel maven
   ```
 - Ubuntu 22.04
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
   ```
-- Ubuntu (24.04, 25.04)
+- Ubuntu (24.04, 25.10)
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip maven 
   
   # Dependecies for installing python3.11
   sudo apt-get install -y gcc libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev tk-dev uuid-dev xz-utils zlib1g-dev
   ```  
-#### 1.3. Install Python (Only for Ubuntu (24.x, 25.04))
+#### 1.3. Install Python (Only for Ubuntu (24.x, 25.10))
 ```shell
   wget https://www.python.org/ftp/python/3.11.4/Python-3.11.4.tgz
   tar -xzf Python-3.11.4.tgz
@@ -162,7 +162,7 @@ sudo ldconfig /usr/local/lib64
 
 ```bash
 cd $SOURCE_ROOT/
-git clone -b cassandra-4.1.9 https://github.com/apache/cassandra.git
+git clone -b cassandra-4.1.10 https://github.com/apache/cassandra.git
 cd cassandra
 curl -sSL ${PATCH_URL}$/cassandra.patch | git apply
 # Use JVM default for stack size
@@ -205,13 +205,13 @@ sed -i '/name="test.timeout"/ s/value.*/value="900000" \/>/' "${SOURCE_ROOT}/cas
 4: To run individual test, use following command:
 
 ```bash
-ant test -Dtest.name=xxx
+ant test -Duse_jdk11=true -Dtest.name=xxx
 ```
 
 For example, if org.apache.cassandra.io.sstable.IndexSummaryManagerTest fails, you can execute the individual test by:
 
 ```bash
-ant test -Dtest.name=IndexSummaryManagerTest
+ant test -Duse_jdk11=true -Dtest.name=IndexSummaryManagerTest
 ```
 
 ### 3. Start Cassandra Server (Optional)
@@ -230,7 +230,7 @@ Start an interactive client as follows in another session after the server is re
 
     cqlsh
     Connected to Test Cluster at 127.0.0.1:9042
-    [cqlsh 6.1.0 | Cassandra 4.1.9-SNAPSHOT | CQL spec 3.4.6 | Native protocol v5]
+    [cqlsh 6.1.0 | Cassandra 4.1.10-SNAPSHOT | CQL spec 3.4.6 | Native protocol v5]
     Use HELP for help.
     cqlsh>
 
