@@ -159,6 +159,8 @@ export PYTHON_ENV=/tmp/venv3
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
 git clone -b v9.2.4 https://github.com/elastic/beats.git
+cd beats
+curl -sSL ${PATCH_URL}/beats.patch | git apply - || error "beats patch"
 
 # Only for RHEL 9.x
 sudo yum install -y redhat-rpm-config protobuf-compiler protobuf-devel --nobest
