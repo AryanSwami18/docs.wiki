@@ -107,7 +107,8 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
   ```bash
   cd $SOURCE_ROOT
-  GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True pip3 install 'apache-beam[gcp]'==2.61.0
+  echo "setuptools==80.10.1" > constraints.txt
+  GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=True PIP_CONSTRAINT=constraints.txt pip3 install 'apache-beam[gcp]'==2.61.0
   ```
 
 ### 1.6. Build and Install tfx-bsl 1.16.1
@@ -133,7 +134,8 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sed -i "179s/.*/            default=\'>=2.16,<2.19\',/" setup.py
   export BAZEL_HTTP_TIMEOUT=300
   python3 setup.py bdist_wheel
-  pip3 install dist/*.whl
+  echo "setuptools==59.2.0" > constraints.txt
+  PIP_CONSTRAINT=constraints.txt PIP_BUILD_CONSTRAINT=constraints.txt pip3 install dist/*.whl
   ```
 
 ### 1.7. Install TensorFlow Transform 
