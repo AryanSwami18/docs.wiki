@@ -1,16 +1,16 @@
 # Building Kind
 
-The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.30.0 on Linux on IBM Z for the following distributions:
-*	RHEL (8.10, 9.4, 9.6)
-*	SLES (15 SP6, 15 SP7)
-*	Ubuntu (22.04, 24.04, 25.04)
+The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.31.0 on Linux on IBM Z for the following distributions:
+*	RHEL (8.10, 9.4, 9.6, 9.7)
+*	SLES (15 SP7)
+*	Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Kind(0.30.0) was verified with docker version 28.5.1 at the time of creation of these instructions._
+_**Note:** Kind(0.31.0) was verified with docker version 29.2.1 at the time of creation of these instructions._
 
 ## 1. Build environment set up
 
@@ -35,7 +35,7 @@ If you want to build Kind using manual steps, go to STEP 3.
 Use the following commands to build Kind using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kind). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.30.0/build_kind.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.31.0/build_kind.sh
 
 # Build Kind
 bash build_kind.sh   [Provide -t option for executing build with tests]
@@ -47,12 +47,12 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.30.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.31.0/patch"
 ```
 
 ### 3.1.  Install Basic Dependencies
 
-* RHEL (8.10, 9.4, 9.6)
+* RHEL (8.10, 9.4, 9.6, 9.7)
 
   ```bash
   sudo yum remove -y podman buildah
@@ -62,14 +62,14 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export CC=gcc
   ```
 
-* SLES (15 SP6, 15 SP7)
+* SLES 15 SP7
 
   ```bash
   sudo zypper install -y curl git make wget tar gcc glibc-devel-static make which patch docker containerd docker-buildx
   export CC=gcc
   ```
 
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.10)
 
   ```bash
   sudo apt-get update
@@ -97,7 +97,7 @@ sudo service docker start
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v0.30.0 https://github.com/kubernetes-sigs/kind.git
+git clone -b v0.31.0 https://github.com/kubernetes-sigs/kind.git
 cd $SOURCE_ROOT/kind
 curl -s $PATCH_URL/kind.patch | git apply --ignore-whitespace -
 ```
@@ -114,9 +114,9 @@ export PATH=${SOURCE_ROOT}/kind/bin:$PATH
 
 ```bash
 cd $SOURCE_ROOT/kind
-make -C images/base quick
-make -C images/kindnetd TAG=v20250512-df8de77b quick
-make -C images/local-path-provisioner TAG=v20250214-acbabc1a quick
+make -C images/base quick REGISTRY=kindest
+make -C images/kindnetd REGISTRY=kindest TAG=v20251212-v0.29.0-alpha-105-g20ccfc88 quick
+make -C images/local-path-provisioner REGISTRY=kindest TAG=v20251212-v0.29.0-alpha-105-g20ccfc88 quick
 ```
 
 ## 5. Testing (Optional)
@@ -134,7 +134,7 @@ make integration
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v0.18.0 https://github.com/kubernetes/release.git
+git clone -b v0.19.0 https://github.com/kubernetes/release.git
 cd release
 curl -s $PATCH_URL/release.patch | git apply --ignore-whitespace -
 export REGISTRY=<registry-url>
@@ -147,9 +147,9 @@ TARGETPLATFORM=s390x make container
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.33.1 https://github.com/kubernetes/kubernetes.git
+git clone -b v1.35.1 https://github.com/kubernetes/kubernetes.git
 cd kubernetes
-sed -i 's,v1.33.0-go1.24.2-bullseye.0,v1.33.0-go1.24.2-bookworm.0,g' build/build-image/cross/VERSION
+sed -i 's,v1.35.0-go1.25.6-bullseye.0,v1.35.0-go1.25.6-bookworm.0,g' build/build-image/cross/VERSION
 docker buildx use default
 KUBE_CROSS_IMAGE=${REGISTRY}/kube-cross-s390x kind build node-image
 docker tag kindest/node:latest ${REGISTRY}/kindest/node:latest
@@ -163,8 +163,8 @@ kind create cluster --image=<node image>
 ### 6.4. Load Kind images
 
 ```bash
-kind load docker-image kindest/kindnetd:v20250512-df8de77b
-kind load docker-image kindest/local-path-provisioner:v20250214-acbabc1a
+kind load docker-image kindest/kindnetd:v20251212-v0.29.0-alpha-105-g20ccfc88
+kind load docker-image kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88
 ```
 
 Following example shows logs for a successful cluster creation:
@@ -182,23 +182,23 @@ You can now use your cluster with:
 
 kubectl cluster-info --context kind-kind
 
-Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
-
+Thanks for using kind! 😊
 ```
 
 Following pods are expected after successful cluster creation:
 
 ```bash
 NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE
-kube-system          coredns-674b8bbfcf-slflx                     1/1     Running   0          20m
-kube-system          coredns-674b8bbfcf-zcpwt                     1/1     Running   0          20m
-kube-system          etcd-kind-control-plane                      1/1     Running   0          21m
-kube-system          kindnet-c8p5v                                1/1     Running   0          20m
-kube-system          kube-apiserver-kind-control-plane            1/1     Running   0          21m
-kube-system          kube-controller-manager-kind-control-plane   1/1     Running   0          21m
-kube-system          kube-proxy-bznr9                             1/1     Running   0          20m
-kube-system          kube-scheduler-kind-control-plane            1/1     Running   0          21m
-local-path-storage   local-path-provisioner-7dc846544d-kxlzm      1/1     Running   0          20m
+kube-system          coredns-7d764666f9-6rs8x                     1/1     Running   0          24s
+kube-system          coredns-7d764666f9-v4c9c                     1/1     Running   0          24s
+kube-system          etcd-kind-control-plane                      1/1     Running   0          32s
+kube-system          kindnet-rmzv8                                1/1     Running   0          24s
+kube-system          kube-apiserver-kind-control-plane            1/1     Running   0          32s
+kube-system          kube-controller-manager-kind-control-plane   1/1     Running   0          32s
+kube-system          kube-proxy-qkthw                             1/1     Running   0          24s
+kube-system          kube-scheduler-kind-control-plane            1/1     Running   0          32s
+local-path-storage   local-path-provisioner-67b8995b4b-hlcqf      1/1     Running   0          24s
+
 ```
 ## References:
 
