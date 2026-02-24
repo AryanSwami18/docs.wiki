@@ -3,7 +3,6 @@
 Below versions of Libunwind are available in respective distributions at the time creation of these build instructions:
 
 * RHEL (9.4, 9.6) have `1.6.2`
-* RHEL 10.0 has `1.8.0`
 * SLES 15 (SP6, SP7) have `1.5.0`
 
 The instructions provided below specify the steps to build [libunwind](http://www.nongnu.org/libunwind/) v1.8.3 on Linux on IBM Z for following distributions:
