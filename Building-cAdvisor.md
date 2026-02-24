@@ -2,8 +2,9 @@
 
 Below versions of cAdvisor are available in respective distributions at the time of creation of these build instructions:
 
-*    Ubuntu 22.04 have `0.38.7`
-*    SLES 15 SP7 have `0.56.2`
+*    Ubuntu 22.04 has `0.38.7`
+*    SLES 15 SP7 has `0.52.1`
+*    SLES 16.0 has `0.49.1`
 
 The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.56.2 on Linux on IBM Z for the following distributions:
 * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
