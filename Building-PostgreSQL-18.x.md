@@ -11,9 +11,10 @@ Below versions of PostgreSQL are available in respective distributions at the ti
 * Ubuntu 24.04 has `16.11`
 * Ubuntu 25.10 has `17.7`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 18.1 on Linux on IBM Z for
-* RHEL(8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 18.2 on Linux on IBM Z for
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 * Ubuntu (22.04, 24.04, 25.10)
+* SLES (15 SP7, 16)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -26,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/18.1/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/18.2/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh   [Provide -t option for executing build with tests]
@@ -71,14 +72,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v18.1/postgresql-18.1.tar.gz
-  tar xf postgresql-18.1.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v18.2/postgresql-18.2.tar.gz
+  tar xf postgresql-18.2.tar.gz
   ```
 
 #### 2.4. Build and Install PostgreSQL 
 
   ```
-  cd $SOURCE_ROOT/postgresql-18.1
+  cd $SOURCE_ROOT/postgresql-18.2
   ./configure --without-icu
   make
   make check
