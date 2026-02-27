@@ -1,6 +1,6 @@
 # Building Fluentd
 
-The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.19.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.19.2 on Linux on IBM Z for the following distributions:
 *	RHEL (8.10, 9.4, 9.6, 10.0)
 *	SLES (15 SP6)
 *	Ubuntu (22.04, 24.04, 25.04)
@@ -19,7 +19,7 @@ _**General Notes:**_
    Use the following commands to build fluentd using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Fluentd/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.19.1/build_fluentd.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Fluentd/1.19.2/build_fluentd.sh
 
    # Build fluentd
    bash build_fluentd.sh
@@ -76,17 +76,17 @@ Fluentd is a gem based product, so the rubygem install process will automaticall
 * RHEL
 
   ```shell
-  gem install fluentd -v 1.19.1
+  gem install fluentd -v 1.19.2
   ```
 
 * SLES and Ubuntu
 
   ```shell
-  sudo gem install fluentd -v 1.19.1
+  sudo gem install fluentd -v 1.19.2
   ```
 Once complete it should report that a number of gems including fluentd are installed. Verify the installed version with `gem list fluentd`
 
-_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.19.1`._
+_**Note:** In case of error `gem command not found` on SLES, run above command as `sudo env PATH=$PATH gem install fluentd -v 1.19.2`._
 
 ## 2. Testing (Optional)
 #### 2.1. Quick test of the fluentd installation
