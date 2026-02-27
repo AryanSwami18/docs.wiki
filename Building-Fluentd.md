@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.19.2 on Linux on IBM Z for the following distributions:
 *	RHEL (8.10, 9.4, 9.6, 10.0)
 *	SLES (15 SP7)
-*	Ubuntu (22.04, 24.04, 25.04)
+*	Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -50,7 +50,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y gzip awk zlib-devel wget
   ```
   
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04)
 
   ```shell
   sudo apt update && sudo apt install -y zlib1g-dev wget
