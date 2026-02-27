@@ -22,7 +22,7 @@ _**Note:**_ _Apache ActiveMQ(v6.2.1) was verified at the time of creation of the
   sudo yum install -y wget tar net-tools curl procps
   ```
 
-* SLES (15 SP7)
+* SLES (15 SP7, 16)
   ```shell
   sudo zypper install -y net-tools-deprecated wget tar gzip curl 
   ```
@@ -45,7 +45,7 @@ _**Note:**_ _Apache ActiveMQ(v6.2.1) was verified at the time of creation of the
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES (15 SP7)
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
@@ -59,7 +59,7 @@ _**Note:**_ _Apache ActiveMQ(v6.2.1) was verified at the time of creation of the
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES (15 SP7)
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
