@@ -1376,13 +1376,6 @@ sudo mv repo /usr/bin
 
 ### 3.2. Setup Couchbase source
 
-  ```bash
-  export PATH=$SOURCE_ROOT/openssl-3.1.4/_build/bin:$PATH
-  export LD_LIBRARY_PATH=$SOURCE_ROOT/openssl-3.1.4/_build/lib:$LD_LIBRARY_PATH
-  export OPENSSL_ROOT_DIR=$SOURCE_ROOT/openssl-3.1.4/_build
-  export OPENSSL_CONF=$SOURCE_ROOT/openssl-3.1.4/_build/etc/openssl
-  ```
-
 * Download the ssh tool (only for ubuntu22.04, sles15.6 to avoid openssl mismatch error)
 
   ```bash
@@ -1410,6 +1403,7 @@ sudo mv repo /usr/bin
   Clone the Couchbase 7.6.5 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
 
   ```bash
+  unset LD_LIBRARY_PATH
   export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt #for ubuntu
   export SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt #for rhel
   export SSL_CERT_FILE=/etc/ssl/ca-bundle.pem #for sles
@@ -1420,9 +1414,15 @@ sudo mv repo /usr/bin
 
   sudo git config --system --add safe.directory '*'
   ```
-
+* Set PATH
+  ```bash
+  export PATH=$SOURCE_ROOT/openssl-3.1.4/_build/bin:$PATH
+  export LD_LIBRARY_PATH=$SOURCE_ROOT/openssl-3.1.4/_build/lib:$LD_LIBRARY_PATH
+  export OPENSSL_ROOT_DIR=$SOURCE_ROOT/openssl-3.1.4/_build
+  export OPENSSL_CONF=$SOURCE_ROOT/openssl-3.1.4/_build/etc/openssl
+  ```
+  
 * Patch Files
-
 
   ```bash
   cd $SOURCE_ROOT/couchbase/tlm
