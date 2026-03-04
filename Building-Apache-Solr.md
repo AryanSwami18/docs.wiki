@@ -13,12 +13,12 @@ _**Note:** Apache Solr (v9.10.1) was verified at the time of creation of these i
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (8.10, 9.4, 9.6, 10.0)
+*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
     ```shell
 	sudo yum install -y git tar wget lsof procps-ng
     ```
 
-*   SLES 15 (SP7)
+*   SLES (15 SP7, 16)
     ```shell
 	sudo zypper install -y git tar wget gzip gawk lsof procps
     ```
@@ -38,11 +38,11 @@ export SOURCE_ROOT=/<source_root>/
   * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17, Java 21, Java 25) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 11
-  * RHEL (8.10, 9.4, 9.6)
+  * RHEL (8.10, 9.4, 9.6, 9.7)
     ```bash
     sudo yum install -y java-11-openjdk
     ```
-  * SLES 15 (SP7)
+  * SLES 15 SP7
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-11-openjdk
     ```
@@ -52,11 +52,11 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.6)
+  * RHEL (8.10, 9.4, 9.6, 9.7)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 (SP7)
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
@@ -66,11 +66,11 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.6, 10.0)
+  * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 (SP7)
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
@@ -80,9 +80,13 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 * With OpenJDK 25
-  * RHEL (8.10, 9.4, 9.6, 10.0)
+  * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-25-openjdk-devel
+    ```
+  * SLES 16
+    ```bash
+    sudo zypper install -y --auto-agree-with-licenses java-25-openjdk java-25-openjdk-devel
     ```
   * Ubuntu (22.04, 24.04, 25.10)
     ```bash
