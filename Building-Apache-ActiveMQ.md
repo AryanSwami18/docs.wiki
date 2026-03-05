@@ -2,7 +2,7 @@
 
 Below versions of [Apache ActiveMQ](https://activemq.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 *   Ubuntu 22.04 has `5.16.1`
-*   Ubuntu (24.04, 25.04, 25.10) have `5.17.6`
+*   Ubuntu (24.04, 25.10) have `5.17.6`
 
 _**General Notes:**_
 
@@ -22,9 +22,14 @@ _**Note:**_ _Apache ActiveMQ(v6.2.1) was verified at the time of creation of the
   sudo yum install -y wget tar net-tools curl procps
   ```
 
-* SLES (15 SP7, 16)
+* SLES (15 SP7)
   ```shell
   sudo zypper install -y net-tools-deprecated wget tar gzip curl 
+  ```
+
+* SLES (16)
+  ```shell
+  sudo zypper install -y iproute2 wget tar gzip curl 
   ```
 
 * Ubuntu (22.04, 24.04, 25.10)
@@ -69,7 +74,7 @@ _**Note:**_ _Apache ActiveMQ(v6.2.1) was verified at the time of creation of the
     ```
   
 * With OpenJDK 25
-  * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-25-openjdk-devel
     ```
@@ -133,6 +138,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
     ```
     netstat -nl | grep 61616
+    ss -tulnp | grep 61616 #only for sles 16
     ```
 
 * Get more ActiveMQ status
