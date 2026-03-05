@@ -8,7 +8,7 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 *	Ubuntu 25.10 has `1.30.4-1`
 
 
-_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.2.2 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.2.3 on Linux on IBM Z for following distributions:_
 *	Ubuntu (22.04, 24.04, 25.10)
 *	RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 
@@ -36,12 +36,12 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
 ### 1.2. Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.2.2.tar.gz
-tar -xzf 2.2.2.tar.gz
-cd mongo-c-driver-2.2.2
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.2.3.tar.gz
+tar -xzf 2.2.3.tar.gz
+cd mongo-c-driver-2.2.3
 mkdir cmake-build
 cd cmake-build
-cmake -D BUILD_VERSION="2.2.2" ..
+cmake -D BUILD_VERSION="2.2.3" ..
 make
 sudo make install
 sudo ldconfig
@@ -136,7 +136,7 @@ int main (int argc, char *argv[])
   ```
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "6985c15ad0a035a1150e11c2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.2.2" }
+{ "_id" : { "$oid" : "6985c15ad0a035a1150e11c2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.2.3" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c3" }, "line" : "0" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c4" }, "line" : "1" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c5" }, "line" : "2" }
