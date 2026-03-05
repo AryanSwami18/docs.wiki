@@ -5,11 +5,11 @@ Below versions of librdkafka are available in respective distributions at the ti
 *   RHEL 8.10 has `1.6.1-1.el8`
 *   RHEL (9.4, 9.6, 9.7) have `1.6.1-102.el9`
 *   RHEL (10.0, 10.1) have `2.1.1-7.el10`
-*   SLES (15 SP7, 16.0) have `0.11.6`
+*   SLES (15 SP7, 16) have `0.11.6`
 
-The instructions provided below specify the steps to build librdkafka version 2.13.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build librdkafka version 2.13.2 on Linux on IBM Z for following distributions:
 *   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
-*   SLES (15 SP7, 16.0)
+*   SLES (15 SP7, 16)
 *   Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_ 	 
@@ -25,7 +25,7 @@ If you want to build librdkafka using manual steps, go to STEP 1.2.
 Use the following commands to build librdkafka using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/librdkafka). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.13.0/build_librdkafka.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.13.2/build_librdkafka.sh
 
 # Build librdkafka
 bash build_librdkafka.sh   [Provide -t option for executing build with tests]
@@ -36,7 +36,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.2. Install the build dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.13.0/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.13.2/patch
 ```
  
 *   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
@@ -46,7 +46,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo yum install -y wget tar perl #for rhel8.x
     ```
 
-*   SLES (15 SP7, 16.0)
+*   SLES (15 SP7, 16)
     
     ```bash
 	sudo zypper install -y binutils gcc gcc-c++ make git libz1 zlib-devel openssl-devel coreutils diffutils findutils util-linux
@@ -88,7 +88,7 @@ openssl version
 *   Download source
 	```bash
 	cd $SOURCE_ROOT
-	git clone -b v2.13.0 https://github.com/confluentinc/librdkafka.git
+	git clone -b v2.13.2 https://github.com/confluentinc/librdkafka.git
 	cd librdkafka/
 	```
 
@@ -114,7 +114,7 @@ _**Note:**_
 * _0146_metadata_mock test related failures can be addressed by re-running tests after changing the timeout value as follows:_
 ```
 cd $SOURCE_ROOT/librdkafka
-wget -qO- "${PATCH_URL}/0146-metadata_mock.patch" | git apply -
+curl -sSL ${PATCH_URL}/0146-metadata_mock.patch | git apply -
 ```
 * _0080-admin_ut test related failures can be addressed by re-running tests after changing the timeout value as follows:_
 ```
