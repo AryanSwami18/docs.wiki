@@ -3,10 +3,11 @@
 Below version of InfluxDB is available in respective distributions at the time of creation of these build instructions:
 
 * Ubuntu (22.04, 24.04, 25.10) have `1.6.7`
+* SLES 16 has 1.11.6
 
-The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 3.8.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [InfluxDB](https://www.influxdata.com/products/influxdb/) version 3.8.3 on Linux on IBM Z for the following distributions:
 * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
-* SLES 15 SP7, SLES 16
+* SLES (15 SP7, 16)
 * Ubuntu (22.04, 24.04, 25.10)
 
 ### **_General Notes:_**
@@ -20,7 +21,7 @@ If you want to build InfluxDB using manual steps, go to Step 2.
 Use the following commands to build InfluxDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/InfluxDB). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.8.0/build_influxdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/3.8.3/build_influxdb.sh
 # Build InfluxDB
 bash build_influxdb.sh   [Provide -t option for executing build with tests]
 ```
@@ -30,13 +31,13 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 ## 2. Install dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PACKAGE_VERSION="3.8.0"
+export PACKAGE_VERSION="3.8.3"
 PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/InfluxDB/$PACKAGE_VERSION/patch
 ```
 ### 2.1. Install Basic Dependencies
 * RHEL 8.10
   ```bash
-  sudo yum install -y clang git wget curl patch pkg-config python3.12 python3.12-devel unzip
+  sudo yum install -y clang git wget curl patch pkg-config python3.12 python3.12-devel python3.12-pip unzip
   sudo yum install -y gcc-toolset-11 gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-libatomic-devel gcc-toolset-11-libstdc++-devel
   source /opt/rh/gcc-toolset-11/enable
   ```
@@ -48,13 +49,13 @@ PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Influx
 
 * SLES 15 SP7, SLES 16
   ```bash
-  sudo zypper install -y git wget which protobuf-devel curl patch pkg-config clang gawk make
+  sudo zypper install -y git wget which protobuf-devel curl patch pkg-config clang gawk make gcc
 
   # Only for SLES 16
-  python3 python3-devel
+  python3 python3-devel python3-pip
 
   # Only for SLES 15 SP7
-  python311 python311-devel
+  python311 python311-devel python311-pip
   sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 60
   ```
 
@@ -108,10 +109,10 @@ influxdb3 --version
 ```
 Output should be similar to:
 ```bash
-influxdb3 3.8.0, revision 5276213d5babe4441466a1117d0037909b26d1c7
+influxdb3 3.8.3, revision 73f689bb31d5ca13c4f950fefb40d5f6e6163019
 ```
 
-### 3.4 Start the InfluxDB service
+### 3.4 Start the InfluxDB service (optional)
 ```bash
 influxdb3 serve --object-store file --data-dir ~/.influxdb3 --node-id my-node-1
 ```
@@ -121,10 +122,6 @@ influxdb3 serve --object-store file --data-dir ~/.influxdb3 --node-id my-node-1
 cd $SOURCE_ROOT/influxdb
 cargo nextest run --workspace --nocapture --no-fail-fast
 ```
-_*Note:*_ 
-* Failing test-cases will pass when they are re-run individually. Eg: `cargo nextest run  --workspace  --nocapture  -- deleter::tests::test_delete_database`
-* `tests::test_influxql_time_filter_double_group_by` is a known test-case failure.
-
 ## References:
-- https://github.com/influxdata/influxdb/blob/v3.8.0/CONTRIBUTING.md#building-from-source
+- https://github.com/influxdata/influxdb/blob/v3.8.3/CONTRIBUTING.md#building-from-source
 - https://docs.influxdata.com/influxdb3/core/get-started/
