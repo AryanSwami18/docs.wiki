@@ -1,9 +1,9 @@
 # Building Fluentd
 
 The instructions provided below specify the steps to build [Fluentd](https://www.fluentd.org/) 1.19.2 on Linux on IBM Z for the following distributions:
-*	RHEL (8.10, 9.4, 9.6, 10.0)
-*	SLES (15 SP7)
-*	Ubuntu (22.04, 24.04)
+*	RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+*	SLES (15 SP7, 16)
+*	Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -38,19 +38,19 @@ export SOURCE_ROOT=/<source_root>/
   ```shell
   sudo yum install wget 
   ```
-* RHEL (9.4, 9.6, 10.0)
+* RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
 
   ```shell
   sudo yum install -y rpmdevtools zlib-devel zlib wget
   ```
   
-* SLES 15 SP7
+* SLES (15 SP7, 16)
 
   ```shell
   sudo zypper install -y gzip awk zlib-devel wget
   ```
   
-* Ubuntu (22.04, 24.04)
+* Ubuntu (22.04, 24.04, 25.10)
 
   ```shell
   sudo apt update && sudo apt install -y zlib1g-dev wget
@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
   
 * Build Ruby
   ```shell
-  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.4.5/build_ruby.sh
+  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/4.0.1/build_ruby.sh
   bash build_ruby.sh -y
   ```
 
