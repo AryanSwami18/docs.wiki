@@ -2,11 +2,12 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0) have `7.0.22`
+*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1) have `7.0.22`
 *   SLES 15 SP7 has `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.22 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build Zabbix server version 7.0.23 on Linux on IBM Z for following distributions:
+*    RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 *    SLES 15 SP7
 *    Ubuntu (22.04, 24.04)
 
@@ -23,7 +24,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.22/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.23/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -39,6 +40,62 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 
 ### 2.1. Install Basic Dependencies
 
+* RHEL (8.10)
+
+    ```bash
+    sudo subscription-manager repos --enable=codeready-builder-for-rhel-8-s390x-rpms
+    export LC_CTYPE="en_US.UTF-8"
+    cat > MariaDB.repo <<'EOF'
+    # MariaDB 10.11 RedHatEnterpriseLinux repository list - created 2023-07-14 14:59 UTC
+    # https://mariadb.org/download/
+    [mariadb]
+    name = MariaDB
+    # rpm.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
+    baseurl = https://rpm.mariadb.org/10.11/rhel/$releasever/$basearch
+    # baseurl = https://mirror.its.dal.ca/mariadb/yum/10.11/rhel/$releasever/$basearch
+    module_hotfixes = 1
+    gpgkey = https://rpm.mariadb.org/RPM-GPG-KEY-MariaDB
+    # gpgkey = https://mirror.its.dal.ca/mariadb/yum/RPM-GPG-KEY-MariaDB
+    gpgcheck = 1
+    EOF
+    sudo mv MariaDB.repo /etc/yum.repos.d/
+    
+    sudo yum install -y autoconf libtool cmake openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline  \
+      libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel \
+      gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils  initscripts httpd tar wget curl vim pcre \
+      pcre-devel pcre2-devel make net-snmp net-snmp-devel httpd-devel git libxml2-devel libjpeg-devel libpng-devel freetype \ 
+      freetype-devel openldap openldap-devel libevent-devel libyaml-devel perl-IPC-Run3 bzip2-devel curl-devel enchant-devel \
+      gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel libXpm-devel libxslt-devel recode-devel readline-devel \
+      gdbm-devel php-fpm libdb-devel automake patch pkgconfig perl-YAML-LibYAML perl-Path-Tiny ncurses-devel boost-devel check-devel \
+      perl-Test-Simple perl-Time-HiRes  pam-devel hostname unixODBC-devel bison aspell MariaDB-server MariaDB-client mysql-devel    
+    sudo yum groupinstall -y 'Development Tools'
+    ```
+
+* RHEL (9.4, 9.6, 9.7)
+
+    ```bash
+    sudo yum install -y yum-utils |& tee -a "$LOG_FILE"
+    sudo yum-config-manager --enable codeready-builder-for-rhel-9-s390x-rpms |& tee -a "$LOG_FILE"
+    sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd mysql-libs git \
+        php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel unixODBC-devel \
+        pcre-devel pcre2-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
+        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny mariadb mariadb-server mysql-devel perl-Time-HiRes
+    sudo yum groupinstall -y 'Development Tools'
+    ```
+
+* RHEL (10.0, 10.1)
+
+    ```bash
+    sudo yum install -y yum-utils |& tee -a "$LOG_FILE"
+    sudo yum-config-manager --enable codeready-builder-for-rhel-10-s390x-rpms |& tee -a "$LOG_FILE"
+    sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm |& tee -a "$LOG_FILE"
+    sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd git \
+        php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel unixODBC-devel \
+         pcre2-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
+        libpath_utils-devel perl-IPC-Run3 perl-Path-Tiny mariadb mariadb-server mysql8.4-devel mysql8.4-libs perl-Time-HiRes --allowerasing --nobest --skip-broken
+    sudo yum groupinstall -y 'Development Tools'
+    ```
+    
 * SLES 15 SP7
 
     ```bash
@@ -79,7 +136,7 @@ export LANG='en_US.UTF-8'
 export LANGUAGE='en_US.UTF-8'
 ```
 
-### 2.3.  Build and install cmocka (SLES 15.x)
+### 2.3.  Build and install cmocka (RHEL 8.x, SLES 15.x)
 
 ```bash
 cd "$SOURCE_ROOT"
@@ -91,7 +148,66 @@ cmake -DCMAKE_INSTALL_PREFIX=/usr ..
 sudo make install
 ``` 
 
+### 2.4.  Build PHP-8.x (RHEL 8.x)
+
+```bash
+cd "$SOURCE_ROOT"
+PHP_VERSION="8.4.6"
+PHP_URL="https://www.php.net/distributions/php-${PHP_VERSION}.tar.gz"
+wget -qO- $PHP_URL | tar xzf -
+cd "$SOURCE_ROOT/php-${PACKAGE_VERSION}"
+
+./configure --prefix=${PREFIX} --enable-zts \
+--without-pcre-jit --without-pear \
+--with-pdo-mysql=mysqlnd --with-mysqli=mysqlnd \
+--with-readline --with-gettext \
+--with-apxs2=/usr/bin/apxs \
+--enable-gd --with-jpeg \
+--with-freetype --with-xpm --with-openssl \
+--with-xsl --with-gmp --with-zip \
+--with-mhash --enable-intl \
+--enable-fpm --enable-exif --enable-xmlreader \
+--enable-sockets --enable-ctype --enable-sysvsem \
+--enable-sysvshm --enable-sysvmsg \
+--enable-shmop --enable-pcntl --enable-mbstring \
+--enable-soap --enable-bcmath --enable-calendar \
+--enable-ftp --enable-zend-test=shared \
+--with-curl=/usr --with-zlib --with-zlib-dir=/usr/local
+
+make -j$(nproc)
+sudo make install
+
+sudo install -m644 php.ini-production ${PREFIX}/lib/php.ini
+sudo sed -i "s@php/includes\"@&\ninclude_path = \".:/usr/local/lib/php\"@" /usr/local/lib/php.ini
+sudo sed -i "s/;mysqli.allow_local_infile = On/mysqli.allow_local_infile = On/" /usr/local/lib/php.ini
+sudo sed -i "s/;opcache.enable=1/opcache.enable=1/" /usr/local/lib/php.ini
+sudo sed -i "s/;opcache.enable_cli=0/opcache.enable_cli=1/" /usr/local/lib/php.ini
+sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /usr/local/lib/php.ini
+sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /usr/local/lib/php.ini
+sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /usr/local/lib/php.ini
+sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /usr/local/lib/php.ini
+```
+
 ## 3. Enable PHP support by modifying Apache configuration file
+
+* RHEL
+
+    * `/etc/httpd/conf/httpd.conf`  
+
+       ```bash
+       cd /etc/httpd/conf/
+       sudo chmod 766 httpd.conf
+
+       cat <<EOF >> httpd.conf
+        ServerName localhost
+        AddType application/x-httpd-php .php
+        <Directory />
+            DirectoryIndex index.php
+        </Directory>
+       EOF
+
+       sudo chmod 644 httpd.conf
+      ```
 
 * SLES
 
@@ -136,7 +252,7 @@ sudo make install
 
  * Create a `zabbix` user required to start Zabbix server daemon
 
-    * SLES
+    * RHEL, SLES
       ```bash
       sudo groupadd --system zabbix
       sudo useradd --system -g zabbix -d /usr/lib/zabbix -s /sbin/nologin -c "Zabbix Monitoring System" zabbix
@@ -152,7 +268,7 @@ sudo make install
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b 7.0.22 --depth 1 https://github.com/zabbix/zabbix.git
+    git clone -b 7.0.23 --depth 1 https://github.com/zabbix/zabbix.git
     cd zabbix
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
@@ -178,6 +294,15 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
 *  Install Zabbix web interface
 
+    * RHEL
+
+        ```bash
+        cd $SOURCE_ROOT/zabbix/ui/
+        sudo mkdir -p /var/www/html/zabbix
+        sudo cp -rf * /var/www/html/zabbix/
+        sudo chown -R apache:apache /var/www/html/zabbix/conf
+        ```
+
     * SLES
 
         ```bash
@@ -199,6 +324,13 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 ## 5. Prerequisites to start Zabbix server
 
 * Start `httpd` and `mysql or mariadb` servers
+
+    * RHEL
+
+      ```bash
+      sudo service httpd start
+      sudo service mariadb start        # (RHEL 8.x, 9.x, 10.x)
+      ```
 
     * SLES
       ```bash
@@ -235,7 +367,18 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
 ## 6. Change php.ini file
 
- *  SLES (15 SP7)
+ * RHEL (9.x, 10.x)
+
+    * `/etc/php.ini`
+
+        ```bash
+        sudo sed -i 's/max_execution_time = 30/max_execution_time = 300/g' /etc/php.ini
+        sudo sed -i 's/max_input_time = 60/max_input_time = 300/g' /etc/php.ini
+        sudo sed -i 's/post_max_size = 8M/post_max_size = 16M/g' /etc/php.ini
+        sudo sed -i 's/;date.timezone =/date.timezone = Asia\/Kolkata/g' /etc/php.ini
+        ```
+
+ *  SLES 15 SP7
 
     * `/etc/php8/apache2/php.ini`
 
@@ -275,6 +418,14 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 
 * Restart http service and start Zabbix server
 
+    * RHEL
+
+       ```bash
+       sudo service httpd restart
+       sudo service php-fpm restart
+       zabbix_server
+       ```     
+
     * SLES
         ```bash
         sudo service apache2 restart
@@ -299,6 +450,44 @@ _**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might
 * Follow the prompts to finish configuration. Please take note of the following caveats.
     
     *  Change `Database host` from `localhost` to `127.0.0.1` if you get the error "Error connecting to database: No such file or directory".
+    
+    *  On RHEL, the firewall may be configured to not allow connections in. If you cannot connect to the site please change the firewall to allow those connections:
+          ```bash
+          sudo firewall-cmd --add-service={http,https} --permanent
+          sudo firewall-cmd --add-port={10051/tcp,10050/tcp} --permanent
+          sudo firewall-cmd --reload
+          ```
+    
+    *  On RHEL, SELinux may get in the way of completing the web installation:
+       
+       * If the web installation is getting access denied on the database please run the following commands:
+       
+          ```bash
+          sudo setsebool -P httpd_can_connect_zabbix 1
+          sudo setsebool -P zabbix_can_network 1
+          sudo setsebool -P httpd_can_network_connect_db 1
+          ```
+      
+       * If the web installation cannot create the config file try disabling SELinux temporarily:
+       
+          ```bash
+          sudo su
+          # disable SELinux
+          setenforce 0 && sed -i 's/^SELINUX=.*/SELINUX=permissive/g' /etc/selinux/config
+          exit
+          ```
+      
+          At this point, you should go back to the web installation, it should now be able to create the configuration file. Once that's done please follow these steps:
+      
+          ```bash
+          sudo su
+          # re-enable SELinux
+          setenforce 1 && sed -i 's/^SELINUX=.*/SELINUX=enforcing/g' /etc/selinux/config
+          exit
+          # create a policy with exceptions for the things zabbix needed and apply it
+          sudo grep "denied.*zabbix" /var/log/audit/audit.log | audit2allow -M zabbix_policy
+          sudo semodule -i zabbix_policy.pp
+          ```
     
     *  If you get an error 'DBType not set' after setup, click retry to reload config file. To avoid the error, wait 5 seconds before clicking 'finish' at the end.
     
