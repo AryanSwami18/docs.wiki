@@ -5,7 +5,7 @@
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.26.20) was verified at the time of the creation of these instructions_
+_**Note:** Neo4j (v5.26.21) was verified at the time of the creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -19,12 +19,12 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
    sudo yum install -y git wget tar
    ```
 
-* SLES 15 SP7
+* SLES (15 SP7, 16)
    ```
    sudo zypper install -y git wget tar
    ```
 
-* Ubuntu (22.04, 24.04)
+* Ubuntu (22.04, 24.04, 25.10)
    ```
    sudo apt-get update
    sudo apt install -y git wget tar
@@ -46,11 +46,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 SP7
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
@@ -60,11 +60,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 SP7
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
@@ -81,7 +81,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
 ## 4. Build Neo4j
    ```shell
    cd $SOURCE_ROOT
-   git clone -b 5.26.20 https://github.com/neo4j/neo4j.git
+   git clone -b 5.26.21 https://github.com/neo4j/neo4j.git
    cd neo4j
    curl -sSL $PATCH_URL/neo4j.patch | git apply -
    mvn spotless:apply
