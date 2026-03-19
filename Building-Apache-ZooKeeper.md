@@ -4,7 +4,7 @@ Below versions of Apache ZooKeeper are available in respective distributions at 
 
 * Ubuntu (22.04) has `3.4.13`
 * Ubuntu (24.04) has `3.9.1`
-* Ubuntu (25.04) has `3.9.3`
+* Ubuntu (25.10) has `3.9.3`
 
 ## _General Notes:_
 
@@ -21,23 +21,23 @@ _**Note:** Apache ZooKeeper(v3.9.4) was verified at the time of creation of thes
     * Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/temurin/releases/).
 
 * With IBM Semeru Runtime (previously known as AdoptOpenJDK openj9)
-    * Download and install IBM Semeru Runtimes (Java 8 or 11) on all above mentioned distribution (except ub25.04) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/)
+    * Download and install IBM Semeru Runtimes (Java 8 or 11) on all above mentioned distribution (except ub25.10) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/)
 
 * With OpenJDK 8
 
-    * RHEL (8.10, 9.4, 9.6)
+    * RHEL (8.10, 9.4, 9.6, 9.7)
 
       ```bash
       sudo yum install -y java-1.8.0-openjdk
       ```
 
-    * SLES 15 (SP6, SP7)
+    * SLES (15 SP7)
 
       ```bash
       sudo zypper install -y java-1_8_0-openjdk
       ```
 
-    * Ubuntu (22.04, 24.04, 25.04)
+    * Ubuntu (22.04, 24.04)
 
       ```bash
       sudo apt-get update
@@ -46,19 +46,19 @@ _**Note:** Apache ZooKeeper(v3.9.4) was verified at the time of creation of thes
 
 * With OpenJDK 11
 
-    * RHEL (8.10, 9.4, 9.6)
+    * RHEL (8.10, 9.4, 9.6, 9.7)
 
       ```bash
       sudo yum install -y java-11-openjdk
       ```
 
-    * SLES 15 (SP6,SP7)
+    * SLES (15 SP7)
 
       ```bash
       sudo zypper install -y java-11-openjdk-devel
       ```
 
-    * Ubuntu (22.04, 24.04, 25.04)
+    * Ubuntu (22.04, 24.04, 25.10)
 
       ```bash
       sudo apt-get update
@@ -67,19 +67,19 @@ _**Note:** Apache ZooKeeper(v3.9.4) was verified at the time of creation of thes
 
 * With OpenJDK 17
 
-    * RHEL (8.10, 9.4, 9.6)
+    * RHEL (8.10, 9.4, 9.6, 9.7)
 
       ```bash
       sudo yum install -y java-17-openjdk
       ```
 
-    * SLES 15 (SP6,SP7)
+    * SLES (15 SP7, 16)
 
       ```bash
       sudo zypper install -y java-17-openjdk-devel
       ```
 
-    * Ubuntu (22.04, 24.04, 25.04)
+    * Ubuntu (22.04, 24.04, 25.10)
 
       ```bash
       sudo apt-get update
@@ -88,19 +88,19 @@ _**Note:** Apache ZooKeeper(v3.9.4) was verified at the time of creation of thes
 
 * With OpenJDK 21
 
-    * RHEL (8.10, 9.4, 9.6, 10.0)
+    * RHEL (8.10, 9.4, 9.6, 10.0, 10.1)
 
       ```bash
       sudo yum install -y java-21-openjdk
       ```
 
-    * SLES 15 (SP6,SP7)
+    * SLES (15 SP7, 16)
 
       ```bash
       sudo zypper install -y java-21-openjdk-devel
       ```
 
-    * Ubuntu (22.04, 24.04, 25.04)
+    * Ubuntu (22.04, 24.04, 25.10)
 
       ```bash
       sudo apt-get update
