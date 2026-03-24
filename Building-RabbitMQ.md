@@ -111,7 +111,8 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   cd rabbitmq-server-4.2.3
   make
   sudo env PATH=$PATH make install   # For RHEL and SLES
-  sudo make install                  # For Ubuntu only
+  sudo make install                  # For Ubuntu 22.04, 24.04
+  sudo make install USE_SYMLINKS_IN_ESCRIPTS_DIR=1   # For Ubuntu 25.10
   ```
 
 ## 2. Start RabbitMQ server(Optional)
