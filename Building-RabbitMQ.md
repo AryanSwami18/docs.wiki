@@ -9,7 +9,7 @@ Below versions of RabbitMQ is available in respective distributions at the time 
 * Ubuntu 25.10 has `4.0.5-8`
 
 
-The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 4.2.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [RabbitMQ](https://rabbitmq.com/) version 4.2.5 on Linux on IBM Z for the following distributions:
 *	RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 *	SLES (15 SP7, 16)
 *	Ubuntu (22.04, 24.04, 25.10)
@@ -27,7 +27,7 @@ If you want to build RabbitMQ using manual steps, go to STEP 1.2.
 Use the following commands to build RabbitMQ using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/RabbitMQ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/4.2.3/build_rabbitmq.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/RabbitMQ/4.2.5/build_rabbitmq.sh
 
 # Build RabbitMQ
 bash build_rabbitmq.sh
@@ -106,9 +106,9 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.5. Download the source and build RabbitMQ Server
   ```bash
   cd $SOURCE_ROOT
-  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.2.3/rabbitmq-server-4.2.3.tar.xz
-  tar -xf rabbitmq-server-4.2.3.tar.xz
-  cd rabbitmq-server-4.2.3
+  wget https://github.com/rabbitmq/rabbitmq-server/releases/download/v4.2.5/rabbitmq-server-4.2.5.tar.xz
+  tar -xf rabbitmq-server-4.2.5.tar.xz
+  cd rabbitmq-server-4.2.5
   make
   sudo env PATH=$PATH make install   # For RHEL and SLES
   sudo make install                  # For Ubuntu 22.04, 24.04
@@ -119,7 +119,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 ### 2.1. Running RabbitMQ from source
   ```bash
-  cd $SOURCE_ROOT/rabbitmq-server-4.2.3
+  cd $SOURCE_ROOT/rabbitmq-server-4.2.5
   sudo env PATH=$PATH make run-broker
   ```
 
@@ -133,10 +133,10 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
   * Enable RabbitMQ management plugin and start RabbitMQ server
     ```bash
-    cd $SOURCE_ROOT/rabbitmq-server-4.2.3
+    cd $SOURCE_ROOT/rabbitmq-server-4.2.5
     sudo ln -s $PWD/plugins deps/rabbit/plugins
-    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-4.2.3/deps/rabbit/
-    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-4.2.3/deps/rabbit/
+    sudo mkdir -p ${SOURCE_ROOT}/rabbitmq-server-4.2.5/deps/rabbit/
+    cp -r escript/ ${SOURCE_ROOT}/rabbitmq-server-4.2.5/deps/rabbit/
     sudo deps/rabbit/scripts/rabbitmq-plugins enable rabbitmq_management
     sudo deps/rabbit/scripts/rabbitmq-server
     ```  
