@@ -17,43 +17,43 @@ _**Note:** Apache Ignite(v2.17.0) was verified at the time of creation of these 
   * Download and install Eclipse Adoptium Temurin Runtime (Java 11, Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 11
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6, 9.7)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES 15 SP7
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-11-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
 
 * With OpenJDK 17
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6, 9.7)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 21
-  * RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+  * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 24.10)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
