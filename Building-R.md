@@ -2,16 +2,15 @@
 
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.10, 9.4, 9.6, 10.0) have `4.5.2`
-* SLES 15 (SP6, SP7) have `4.3.1`
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1) have `4.5.3`
+* SLES (15 SP7, 16) have `4.3.1`
 * Ubuntu 22.04 has `4.1.2`
 * Ubuntu 24.04 has `4.3.3`
-* Ubuntu 25.04 has `4.4.3`
 * Ubuntu 25.10 has `4.5.1`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.5.2 on Linux on IBM Z for following distributions:
-* SLES 15 (SP6, SP7)
-*	Ubuntu (22.04, 24.04, 25.04, 25.10)
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.5.3 on Linux on IBM Z for following distributions:
+* SLES (15 SP7, 16)
+*	Ubuntu (22.04, 24.04, 25.10)
 
 ### **_General Notes:_**
 * _When following the steps low please use a standard permission user unless otherwise specified._
@@ -22,10 +21,10 @@ The instructions provided below specify the steps to build [R](https://cran.r-pr
 
 If you want to build R using manual steps, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.2/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.3/build_r.sh).  Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.2/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.3/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -t option for executing build along with tests] 
@@ -38,26 +37,30 @@ If the build completes successfully, go to step 4.2. In case of error, check `lo
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
-  * SLES 15 (SP6, SP7)
+  * SLES (15 SP7, 16)
 
       ```bash
-      sudo zypper install -y curl libnghttp2-devel wget tar rpm-build help2man zlib-devel xz-devel libyui-ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl tk xorg-x11-devel perl-macros texinfo texlive-ae texlive-fancyvrb java-11-openjdk 
+      # For Sles 15 SP7
+      sudo zypper install -y curl libnghttp2-devel wget tar rpm-build help2man zlib-devel xz-devel libyui-ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg-devel libpng-devel libtiff-devel readline-devel fdupes texlive-helvetic texlive-metafont texlive-psnfss texlive-times xdg-utils pango-devel tcl tk xorg-x11-devel perl-macros texinfo texlive-ae texlive-fancyvrb java-11-openjdk
+
+      # For Sles 16
+      sudo zypper install -y curl libnghttp2-devel wget tar rpm-build help2man zlib-devel xz-devel libyui-ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg8-devel libpng16-devel libtiff-devel readline-devel fdupes texlive-helvetic java-21-openjdk texlive-metafont texlive-psnfss texlive-times texlive-ae texlive-fancyvrb xdg-utils pango-devel tcl tk libX11-devel texinfo
       ```
 
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)  
+  * Ubuntu (22.04, 24.04, 25.10)  
 
       ```bash
       sudo apt-get update
-      sudo apt-get install -y wget tar gcc g++ ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales openjdk-11-jdk
+      sudo apt-get install -y wget tar gcc g++ libc6-dev ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales openjdk-11-jdk
       ```
 
 ## 3. Build and Install 
 
   ```bash
   cd $SOURCE_ROOT
-  curl -sSL https://cran.r-project.org/src/base/R-4/R-4.5.2.tar.gz | tar xzf -
+  curl -sSL https://cran.r-project.org/src/base/R-4/R-4.5.3.tar.gz | tar xzf -
   mkdir build && cd build
-  ../R-4.5.2/configure --with-x=no --with-pcre1 --disable-java
+  ../R-4.5.3/configure --with-x=no --with-pcre1 --disable-java
   make -j$(nproc)
   sudo make install
   ```
@@ -68,7 +71,7 @@ export SOURCE_ROOT=/<source_root>/
 
 ### 4.1. Execute test cases
 
-  * For SLES 15 (SP6, SP7)
+  * For SLES (15 SP7, 16) 
 
     ```
     cd $SOURCE_ROOT/build
@@ -77,7 +80,7 @@ export SOURCE_ROOT=/<source_root>/
     make check
     ```
 
-  * For Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * For Ubuntu (22.04, 24.04, 25.10)
 
     ```
     cd $SOURCE_ROOT/build
