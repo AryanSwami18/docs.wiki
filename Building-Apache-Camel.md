@@ -6,7 +6,7 @@
 
 [Apache Camel](https://camel.apache.org/) binary releases are available [here](https://camel.apache.org/releases/). To use these binaries, different Java flavours can be installed on the mentioned distributions.
 
-_**Note:** Apache Camel (v4.14.4) was verified at the time of creation of these instructions_
+_**Note:** Apache Camel (v4.18.0) was verified at the time of creation of these instructions_
 
 ## 1. Install Java
 
@@ -18,11 +18,11 @@ export SOURCE_ROOT=/<source_root>/
 
   * With OpenJDK 17 (Except for RHEL 10.0 and 10.1):
     ```
-    sudo yum install -y java-17-openjdk java-17-openjdk-devel
+    sudo yum install -y java-17-openjdk-devel
     ```
   * With OpenJDK 21:
     ```
-    sudo yum install -y java-21-openjdk java-21-openjdk-devel
+    sudo yum install -y java-21-openjdk-devel
     ```
   * With IBM Semeru Runtime:
     ```shell
@@ -41,11 +41,11 @@ export SOURCE_ROOT=/<source_root>/
 
   * With OpenJDK 17:
     ```
-    sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
+    sudo zypper install -y java-17-openjdk-devel
     ```
   * With OpenJDK21:
     ```
-    sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
+    sudo zypper install -y java-21-openjdk-devel
     ```
   * With IBM Semeru Runtime:
     ```shell
@@ -93,14 +93,14 @@ _**Note:**_ Eclipse Adoptium Temurin Runtime Version `jdk-17.0.17+10`, `jdk-21.0
   ```
 
 ## 3. Use Camel jars
-To use the Camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-4.14.4/). There are also few [examples](https://github.com/apache/camel-examples/blob/main/README.adoc) available for reference.
+To use the Camel binary in your Apache Maven pom.xml, import the Camel Bill of Materials (BOM) and then include the camel-core and any other components needed as mentioned [here](https://camel.apache.org/releases/release-4.18.0/). There are also few [examples](https://github.com/apache/camel-examples/blob/main/README.adoc) available for reference.
 
-_Note:_ Apache Component references provides various references that offers services for messaging, sending data, notifications and various other services that can not only resolve easy messaging and transferring data but also provide securing of data. However few components such as Deep Java Library and Kudu are not supported on s390x. Java Flight Recorder, GraalVM Polyglot are not available in IBM Semeru Runtime (OpenJ9).  Components using Hadoop (e.g. HDFS) will fail with Semeru and [fix](https://github.com/apache/hadoop/pull/4537) will be available in next Hadoop release (a [workaround](https://github.com/eclipse-openj9/openj9/issues/14950#issuecomment-1105797810) is available for current Hadoop release).
+Note: Apache Component references provides various references that offers services for messaging, sending data, notifications and various other services that can not only resolve easy messaging and transferring data but also provide securing of data. However few components such as Deep Java Library and Kudu are not supported on s390x. Java Flight Recorder, GraalVM Polyglot are not available in IBM Semeru Runtime (OpenJ9).
 
-If you want to build Camel from source, refer official [documentation](https://camel.apache.org/camel-core/contributing/). In this documentation `mvn clean install` runs all the unit tests. Few components tests requires Docker images which are currently not available for s390x and will fail.
+If you want to build Camel from source, refer official [documentation](https://camel.apache.org/camel-core/contributing/). In this documentation `mvn clean install` runs all the unit tests.
 
 ## References:
 - https://camel.apache.org/
-- https://camel.apache.org/components/4.14.x/
+- https://camel.apache.org/components/4.18.x/
 - https://camel.apache.org/docs/
-- https://camel.apache.org/releases/release-4.14.4/
+- https://camel.apache.org/releases/release-4.18.0/
