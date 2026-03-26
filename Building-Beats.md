@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.2.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.3.1 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.10, 9.4, 9.6, 9.7)
 - SLES 15 SP7
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.2.4/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.3.1/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,7 +31,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.2.4/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.3.1/patch"
 ```
 
 - RHEL (8.10, 9.4, 9.6, 9.7)
@@ -63,34 +63,10 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   wget -q https://www.python.org/ftp/python/3.11.4/Python-3.11.4.tgz
   tar -xzf Python-3.11.4.tgz
   cd Python-3.11.4
-  ./configure --prefix=/usr/local --exec-prefix=/usr/local
-  make
+  ./configure --prefix=/opt/python3.11 --enable-optimizations --with-lto
+  make -j$(nproc)
   sudo make install
-  export PATH=/usr/local/bin:$PATH
-  ```
-
-  Set the newly installed Python as default.
-
-  ```bash
-  sudo update-alternatives --install /usr/bin/python python /usr/local/bin/python3.11 10 # except for RHEL 8.x 
-  sudo update-alternatives --install /usr/local/bin/python3 python3 /usr/bin/python3.11 10 # for RHEL 9.x
-  sudo update-alternatives --install /usr/bin/python3 python3 /usr/local/bin/python3.11 10 # except for RHEL 9.x
-  sudo update-alternatives --display python3
-  python3 -V
-  ```
-
-- Install `pip` (for Ubuntu, RHEL 8.x, RHEL 9.x and SLES)
-
-  ```bash
-  python3.11 -m ensurepip --upgrade
-  python3.11 -m pip install --upgrade pip
-  ```
-  
-- Install below dependencies
-
-  ```bash
-  pip3 install wheel -v
-  pip3 install "cython<3.0.0" pyyaml==6.0.2 --no-build-isolation -v
+  export PATH=/opt/python3.11/bin:$PATH
   ```
 
 - Install `rustc`
@@ -100,8 +76,6 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   wget --no-check-certificate -O rustup-init.sh https://sh.rustup.rs
   bash rustup-init.sh -y
   export PATH=$PATH:$HOME/.cargo/bin
-  rustup toolchain install 1.76.0
-  rustup default 1.76.0
   ```
 
 
@@ -154,16 +128,10 @@ Please note that ACL cannot be enabled or modified from NFS client.
 
 ```bash
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
-export PYTHON_EXE=python3
-export PYTHON_ENV=/tmp/venv3
+export PYTHON_EXE=python3.11
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v9.2.4 https://github.com/elastic/beats.git
-cd beats
-curl -sSL ${PATCH_URL}/beats.patch | git apply - || error "beats patch"
-
-# Only for RHEL 9.x
-sudo yum install -y redhat-rpm-config protobuf-compiler protobuf-devel --nobest
+git clone -b v9.3.1 https://github.com/elastic/beats.git
 ```
 
 ### 3.2. Compile, test and generate configuration files for `Beats`
@@ -181,6 +149,7 @@ make update
 make fmt
 make unit
 make system-tests
+cp -r build/kibana .      # For filebeat and packetbeat only
 ```
 
 - For `auditbeat`
@@ -200,9 +169,9 @@ go generate ./...
 cd $GOPATH/src/github.com/elastic/beats/auditbeat
 go mod edit -replace=github.com/elastic/tk-btf@v0.2.0=$GOPATH/src/github.com/elastic/tk-btf
 go mod tidy
-
+make unit
 make test
-
+cp -r build/kibana .
 ```
 
 - For `metricbeat`
@@ -213,30 +182,20 @@ go install github.com/magefile/mage@latest
 mage build
 mage update
 mage fmt
-mage test
-```
-
-- Adding to `/usr/bin`
-
-```bash
-sudo cp "./<beat_name>" /usr/bin/
+mage unitTest
+cp -r build/kibana .
 ```
 
 For example, for `Packetbeat`:
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/packetbeat
-make packetbeat
+make
 make update
 make fmt
 make unit
 make system-tests
-```
-
-- Adding `Packetbeat` to `/usr/bin`
-
-```bash
-sudo cp "./packetbeat" /usr/bin/
+cp -r build/kibana .
 ```
 
 _**Notes:**_
@@ -251,32 +210,19 @@ To run a Beat use the command as shown below.
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/<beat_name>
-sudo ./<beat_name> -e -c <beat_name>.yml -d "publish"
+sudo ./<beat_name> setup -e --strict.perms=false
+sudo ./<beat_name> -e -d "publish" --strict.perms=false
 ```
 
 For example, for `Packetbeat`:
 
 ```bash
 cd $GOPATH/src/github.com/elastic/beats/packetbeat
-sudo ./packetbeat -e -c packetbeat.yml -d "publish"
-```
-
-_**Notes:**_
-
-If you get an error like `CRIT Exiting: error loading config file: config file ("<beat_name>.yml") must be owned by the beat user (uid=0) or root`,either change the owner of the yml file to root user
-
-```bash
-sudo chown root <beat_name>.yml
-sudo ./<beat_name> -e -c <beat_name>.yml -d "publish"
-```
-
-or disable strict permission and ownership check from commandline
-
-```bash
- sudo ./<beat_name> --strict.perms=false -e -c <beat_name>.yml -d "publish"
+sudo ./packetbeat setup -e --strict.perms=false
+sudo ./packetbeat -e -d "publish" --strict.perms=false
 ```
 
 ## References:
 
 - <https://www.elastic.co/guide/en/beats/devguide/current/beats-contributing.html>
-- <https://www.elastic.co/guide/en/beats/libbeat/8.19/beats-reference.html>
+- <https://www.elastic.co/docs/reference/beats>
