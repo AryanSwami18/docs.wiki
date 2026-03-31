@@ -3,11 +3,11 @@
 Below versions of Sysdig are available in respective distributions at the time of creation of these build instructions:
 * Ubuntu 22.04 has `0.27.1`
 * Ubuntu 24.04 has `0.36.0`
-* Ubuntu 25.04 has `0.38.1`
 
-The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.40.1 on Linux on IBM Z for following distributions:
-*    RHEL (8.10, 9.4, 9.6)
-*    Ubuntu (22.04, 24.04, 25.04)
+The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.41.4 on Linux on IBM Z for following distributions:
+*    RHEL (8.10, 9.4, 9.6, 9.7, 10.0)
+*    SLES 15 SP7
+*    Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -20,7 +20,7 @@ If you want to build Sysdig using manual steps, go to step 2.
 Use the following commands to build Sysdig using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Sysdig). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.40.1/build_sysdig.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.41.4/build_sysdig.sh
 
 # Run bash build_sysdig.sh 
 bash build_sysdig.sh  [Provide -t option for executing build with tests] 
@@ -30,23 +30,41 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
 ## 2. Install dependencies
 ```sh
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.41.4/patch/"
 ```
 
-  * RHEL (8.10, 9.4, 9.6)
+### 2.1.  Install Basic Dependencies
+  * RHEL (8.10, 9.4, 9.6, 9.7)
     ```sh
-    sudo yum install -y wget tar patch gcc gcc-c++ git bpftool clang cmake pkg-config elfutils-libelf-devel kernel-devel-$(uname -r) kmod llvm perl
+    sudo yum install -y wget tar patch gcc gcc-c++ git bpftool clang pkg-config elfutils-libelf-devel kernel-devel kmod llvm perl libstdc++-static
     ```
 
-  * Ubuntu (22.04, 24.04, 25.04)
+  * RHEL (10.0)
+    ```sh
+    sudo yum install -y wget tar patch gcc gcc-c++ git bpftool clang cmake pkg-config elfutils-libelf-devel kernel-devel kmod llvm perl libstdc++-static
+    ```
+
+  * SLES 15 SP7
+    ```sh
+    udo zypper refresh GCC_Compilers
+    sudo zypper install -y curl wget tar patch git gcc gcc-c++ gcc14 gcc14-c++ zlib-devel libelf-devel pkg-config kmod openssl-devel kernel-default-devel cmake llvm clang bpftool
+
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 70
+    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-7 70
+    sudo update-alternatives --set gcc /usr/bin/gcc-7
+    sudo update-alternatives --set g++ /usr/bin/g++-7
+    ```
+
+  * Ubuntu (22.04, 24.04)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y git g++ linux-headers-generic cmake libelf-dev pkg-config kmod g++-11 clang llvm wget zlib1g patch wget libssl-dev
+    sudo apt-get install curl wget tar patch git g++ gcc g++-11 zlib1g clang llvm linux-headers-generic cmake libelf-dev pkg-config kmod libssl-dev
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
     ```
 
   * Create link for kernel build if does not exist: 
-    ##### For Rhel
+    ##### For RHEL
     ```
     sudo mkdir -p /lib/modules/$(uname -r)
     version=$(sudo yum info kernel-devel | grep Version | awk 'NR==1{print $3}')
@@ -64,69 +82,107 @@ export SOURCE_ROOT=/<source_root>/
         sudo ln -s /usr/src/$version /lib/modules/$(uname -r)/build
     fi
     ```
-  * Install bpftool (For Ubuntu only)
-    ```sh
-    cd $SOURCE_ROOT
-    git clone --recurse-submodules https://github.com/libbpf/bpftool.git
-    cd bpftool && cd src
-    make
-    sudo make install
-    ```   
-
-## 3. Download source code
+### 2.2.  Install bpftool (For Ubuntu only)
 ```sh
 cd $SOURCE_ROOT
-git clone -b 0.40.1 https://github.com/draios/sysdig.git
+git clone --recurse-submodules https://github.com/libbpf/bpftool.git
+cd bpftool && cd src
+make
+sudo make install
+```
+
+### 2.3.  Install CMake from source (For RHEL 8.10, RHEL 9.x and Ubuntu 22.04 only)
+```sh
+cd $SOURCE_ROOT
+wget -q https://cmake.org/files/v3.28/cmake-3.28.3.tar.gz
+tar -xf cmake-3.28.3.tar.gz
+cd cmake-3.28.3
+./bootstrap
+make -j"$(nproc)"
+sudo make install
+hash -r
+cmake --version
+```
+
+### 2.4.  Build container plugin
+```sh
+GO_VERSION="1.25.0"
+PLUGINS_VERSION="0.6.0"
+
+# Install GO
+cd $SOURCE_ROOT
+wget -q https://go.dev/dl/go"${GO_VERSION}".linux-s390x.tar.gz
+chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
+sudo ln -sf /usr/local/go/bin/go /usr/bin/
+sudo ln -sf /usr/local/go/bin/gofmt /usr/bin/
+export GOPATH=$SOURCE_ROOT
+export PATH=$GOPATH/bin:$PATH
+export CC=$(which gcc)
+export CXX=$(which g++)
+go version
+
+cd $SOURCE_ROOT
+git clone --depth 1 -b plugins/container/v${PLUGINS_VERSION} https://github.com/falcosecurity/plugins.git
+cd plugins/plugins/container
+
+# For SLES 15 SP7 only
+make CC=/usr/bin/gcc-14 CXX=/usr/bin/g++-14 libcontainer.so
+
+# For all other distros
+make libcontainer.so
+
+tar zcf $SOURCE_ROOT/container-${PLUGINS_VERSION}-linux-s390x.tar.gz libcontainer.so
+```
+
+## 3. Build and Install
+### 3.1.  Download source code and patch
+```sh
+cd $SOURCE_ROOT
+git clone -b 0.41.4 https://github.com/draios/sysdig.git
 cd sysdig
+
+wget -O $SOURCE_ROOT/container_plugin_cmake.patch $PATCH_URL/container_plugin_cmake.patch
+sed -i "s#SOURCE_ROOT_PATH#$SOURCE_ROOT#g" $SOURCE_ROOT/container_plugin_cmake.patch
+git apply $SOURCE_ROOT/container_plugin_cmake.patch
+
 mkdir build
 ```
 
-## 4. Configure, build and install Sysdig
-### 4.1. Configure
+### 3.2. Configure
 
   * RHEL 8.10
     ```sh
     cd $SOURCE_ROOT/sysdig/build
-    cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DBUILD_SYSDIG_MODERN_BPF=OFF -DSYSDIG_VERSION=0.40.1 ..
-    sed -i '92s/-DCARES_SHARED=/-DCARES_SHARED= -DCMAKE_INSTALL_LIBDIR=lib/' CMakeFiles/c-ares.dir/build.make
+    cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DBUILD_SYSDIG_MODERN_BPF=OFF -DSYSDIG_VERSION=0.41.4 ..
     ```
 
-  * RHEL (9.4, 9.6) 
+  * RHEL (9.4, 9.6, 9.7, 10.0)
     ```sh
     cd $SOURCE_ROOT/sysdig/build
-    
-    sed -i 's,8.0.0+driver,8.1.0+driver,g' $SOURCE_ROOT/sysdig/cmake/modules/driver.cmake 
-    sed -i 's,f35990d6a1087a908fe94e1390027b9580d4636032c0f2b80bf945219474fd6b,182e6787bf86249a846a3baeb4dcd31578b76d4a13efa16ce3f44d66b18a77a6,g' $SOURCE_ROOT/sysdig/cmake/modules/driver.cmake
-    
-    cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.40.1 ..
-    sed -i '92s/-DCARES_SHARED=/-DCARES_SHARED= -DCMAKE_INSTALL_LIBDIR=lib/' CMakeFiles/c-ares.dir/build.make 
+    cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.41.4 ..
     ```
 
-  * Ubuntu (22.04, 24.04, 25.04)
+  * SLES 15 SP7
     ```sh
     cd $SOURCE_ROOT/sysdig/build
-    
-    #For Ubuntu 25.04 only
-    sed -i 's,8.0.0+driver,8.1.0+driver,g' $SOURCE_ROOT/sysdig/cmake/modules/driver.cmake
-    sed -i 's,f35990d6a1087a908fe94e1390027b9580d4636032c0f2b80bf945219474fd6b,182e6787bf86249a846a3baeb4dcd31578b76d4a13efa16ce3f44d66b18a77a6,g' $SOURCE_ROOT/sysdig/cmake/modules/driver.cmake
-       
-    cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.40.1 ..
+    cmake -DCMAKE_C_COMPILER=/usr/bin/gcc-14 -DCMAKE_CXX_COMPILER=/usr/bin/g++-14 -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.41.4 ..
     ```
 
-### 4.2. Build Sysdig
+  * Ubuntu (22.04, 24.04)
+    ```sh
+    cd $SOURCE_ROOT/sysdig/build
+
+    cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.41.4 ..
+    ```
+
+### 3.3. Build Sysdig
 ```sh
 cd $SOURCE_ROOT/sysdig/build
 make
 sudo make install
 ```
-## 5. Testing (Optional) 
-* Some test cases may fail due to big-endian architecture of s390x. Apply patch -
-```sh
-cd $SOURCE_ROOT/sysdig/build/
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Sysdig/0.40.1/patch/sysdig.patch
-patch -p1 < sysdig.patch
-rm -f sysdig.patch
-```
+## 4. Testing (Optional)
 
 * To run the whole unit test suite
 ```sh
@@ -153,7 +209,7 @@ sudo insmod scap.ko
     ```
   The output should be:
      ```sh
-    sysdig version 0.40.1
+    sysdig version 0.41.4
     ```
 
 * Validate sysdig and csysdig binaries
