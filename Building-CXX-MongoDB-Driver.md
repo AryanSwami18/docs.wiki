@@ -2,13 +2,13 @@
 
 Below versions of CXX MongoDB Driver are available in respective distributions at the time of creation of these build instructions:
 
-* Ubuntu (22.04, 24.04, 25.04) has `1.1.3`
+* Ubuntu (22.04, 24.04) has `1.1.3`
 
-The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) 4.1.4 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) 4.2.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES (15 SP6, 15.7)
-* Ubuntu (22.04, 24.04, 25.04)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* SLES (15 SP7, 16)
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_ 
  
@@ -16,24 +16,35 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._  
 
-## 1. Build and Install CXX MongoDB Driver
+## 1. Build and Install CXX MongoDB Driver 4.2.0
 
 ### 1.1. Install dependencies	
   ```
   export SOURCE_ROOT=/<source_root>/
   ```   
 
-* RHEL (8.10, 9.4, 9.6, 10.0)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel git tar wget curl diffutils cmake python3 libarchive libzstd-devel
   ```
   
-* SLES (15 SP6, 15 SP7) 
+* SLES 15 SP7 
+  ```shell
+  sudo zypper install -y cmake cyrus-sasl-devel gcc14 gcc14-c++ make libopenssl-devel pkg-config snappy-devel git tar wget curl gzip libzstd-devel
+  sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-14 14
+  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 14
+  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 14
+  sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 14
+  sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
+  sudo ln -sf /usr/bin/cpp-14 /usr/bin/cpp
+  ```
+
+* SLES 16
   ```shell
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ make libopenssl-devel pkg-config snappy-devel git tar wget curl gzip libzstd-devel
   ```
   
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.10)
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc g++ libsasl2-dev libssl-dev libsnappy-dev make pkg-config git tar wget curl python3 libzstd-dev
@@ -57,7 +68,7 @@ _**General Notes:**_
   cd $SOURCE_ROOT
   git clone https://github.com/mongodb/mongo-cxx-driver.git
   cd mongo-cxx-driver
-  git checkout r4.1.4
+  git checkout r4.2.0
   cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
   sudo cmake --build .
