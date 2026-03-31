@@ -8,7 +8,7 @@ Below versions of Ansible are available in respective distributions at the time 
 *  Ubuntu 22.04 has `10.7.0`
 *  Ubuntu (24.04, 25.10) have `13.3.0`
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 13.4.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 13.5.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16)
@@ -19,7 +19,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v13.4.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v13.5.0) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -70,9 +70,9 @@ export SOURCE_ROOT=/<source_root>/
 ## 2. Install Ansible
 
    ```shell
-      pip3 install ansible==13.4.0                    # For all distros except RHEL distros and Ubuntu (24.x and 25.x)
-      python3.12 -m pip install ansible==13.4.0       # For RHEL distros
-      pipx install --include-deps ansible==13.4.0     # For Ubuntu (24.x and 25.x)
+      pip3 install ansible==13.5.0                    # For all distros except RHEL distros and Ubuntu (24.x and 25.x)
+      python3.12 -m pip install ansible==13.5.0       # For RHEL distros
+      pipx install --include-deps ansible==13.5.0     # For Ubuntu (24.x and 25.x)
       pipx ensurepath                                 # For Ubuntu (24.x and 25.x)
       export PATH=$HOME/.local/bin:$PATH
    ```
