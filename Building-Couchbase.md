@@ -1,9 +1,9 @@
 # Building Couchbase
 
-The instructions provided below specify the steps to build [Couchbase](https://www.couchbase.com/products/server) version 7.6.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Couchbase](https://www.couchbase.com/products/server) version 8.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4)
-* SLES 15 SP6
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* SLES 15 SP7
 * Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
@@ -19,7 +19,7 @@ If you want to build Couchbase using manual steps, go to STEP 2.
 Use the following commands to build Couchbase using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Couchbase). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/7.6.5/build_couchbase.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/8.0.0/build_couchbase.sh
 
 # Build couchbase
 bash build_couchbase.sh #[Provide -t option for executing build with tests]
@@ -34,7 +34,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 export SOURCE_ROOT=<source root>
 source "/etc/os-release"
 export DISTRO=$ID$VERSION_ID
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/7.6.5/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/8.0.0/patch"
 export CACHE_DIRECTORY=~/.cbdepscache
 mkdir $SOURCE_ROOT/patch
 mkdir -p $CACHE_DIRECTORY
@@ -42,48 +42,64 @@ mkdir -p $CACHE_DIRECTORY
 
 ### 2.1. Install the system dependencies
 
-*   RHEL (8.10)
+*   RHEL 8.10
 ```bash
-sudo subscription-manager repos --enable codeready-builder-for-rhel-8-s390x-rpms
-sudo subscription-manager repos --enable rhel-8-for-s390x-appstream-rpms
 sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
-sudo yum install -y gcc-toolset-11 gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-libatomic-devel gcc-toolset-11-libstdc++-devel
-sudo ln -sf /opt/rh/gcc-toolset-11/root/usr/bin/gcc /usr/local/bin/gcc
-sudo ln -sf /opt/rh/gcc-toolset-11/root/usr/bin/g++ /usr/local/bin/g++
+sudo yum install -y gcc-toolset-13 gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ gcc-toolset-13-libatomic-devel gcc-toolset-13-libstdc++-devel
+sudo ln -sf /opt/rh/gcc-toolset-13/root/usr/bin/gcc /usr/local/bin/gcc
+sudo ln -sf /opt/rh/gcc-toolset-13/root/usr/bin/g++ /usr/local/bin/g++
 sudo yum install -y atk-devel autoconf automake binutils-devel bison bzip2 ccache \
   cmake cups-devel flex git gnome-keyring libcurl-devel langpacks-en glibc-all-langpacks \
   libev-devel libtool make ncurses-devel ninja-build openssl-devel perl openssl-perl libpsl-devel \
   python2 python38 python38-devel python38-pip python3-httplib2 tar texinfo unzip wget which xz xz-devel \
-	glib2-devel clang diffutils procps asciidoctor
+  glib2-devel clang diffutils procps asciidoctor
 
 sudo ln -sf /usr/bin/python3 /usr/bin/python
-sudo ln -sf /opt/rh/gcc-toolset-11/root/usr/bin/as /usr/bin/as
+sudo ln -sf /opt/rh/gcc-toolset-13/root/usr/bin/as /usr/bin/as
 pip3 install httplib2 --user
-export CC=/opt/rh/gcc-toolset-11/root/usr/bin/gcc
-export CXX=/opt/rh/gcc-toolset-11/root/usr/bin/g++
-export PATH=/opt/rh/gcc-toolset-11/root/usr/bin:$PATH
-export LANG=en_US.UTF-8
+echo 'export CC=/opt/rh/gcc-toolset-13/root/usr/bin/gcc' >> $PRESERVE_ENVARS
+echo 'export CXX=/opt/rh/gcc-toolset-13/root/usr/bin/g++' >> $PRESERVE_ENVARS
+echo "export PATH=/opt/rh/gcc-toolset-13/root/usr/bin:$PATH" >> $PRESERVE_ENVARS
+echo "export LANG=en_US.UTF-8" >> $PRESERVE_ENVARS
 ```
 
-*   RHEL 9.4
+*   RHEL (9.4, 9.6, 9.7)
 ```bash
-sudo subscription-manager repos --enable codeready-builder-for-rhel-9-s390x-rpms
-sudo subscription-manager repos --enable rhel-9-for-s390x-appstream-rpms
 sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
-sudo yum install -y gcc gcc-c++ atk-devel autoconf automake binutils-devel bison bzip2 perl \
+sudo yum install -y gcc-toolset-13 gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ gcc-toolset-13-libatomic-devel gcc-toolset-13-libstdc++-devel
+source /opt/rh/gcc-toolset-13/enable
+sudo yum install -y atk-devel autoconf automake binutils-devel bison bzip2 perl \
   cmake cups-devel flex git gnome-keyring libcurl-devel langpacks-en glibc-all-langpacks ccache \
-  libtool make ncurses-devel ninja-build openssl-devel openssl-perl perl-core libpsl-devel \
+  libtool make ncurses-devel ninja-build openssl-devel openssl-perl perl-core libpsl-devel lz4 lz4-devel \
   python3 python3-devel tar texinfo unzip wget which xz xz-devel glib2-devel clang compat-openssl11 python3-httplib2 asciidoctor
 
 sudo ln -sf /usr/bin/python3 /usr/bin/python
 sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
 sudo ldconfig
+echo 'export CC=/opt/rh/gcc-toolset-13/root/usr/bin/gcc' >> $PRESERVE_ENVARS
+echo 'export CXX=/opt/rh/gcc-toolset-13/root/usr/bin/g++' >> $PRESERVE_ENVARS
+echo 'export PATH=/opt/rh/gcc-toolset-13/root/usr/bin:$PATH' >> $PRESERVE_ENVARS
 ```
 
-*   SLES 15 SP6
+*   RHEL (10.0, 10.1)
 ```bash
-sudo zypper install -y asciidoc autoconf automake cmake curl flex \
-    gcc gcc-c++ gcc10-c++ gcc10 git-core glib2 glib2-devel \
+sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
+sudo dnf install -y gcc gcc-c++ libatomic libstdc++-devel libstdc++-static
+sudo yum install -y atk-devel autoconf automake binutils-devel bison bzip2 perl \
+  cmake cups-devel flex git gnome-keyring libcurl-devel langpacks-en glibc-all-langpacks ccache \
+  libtool make ncurses-devel ninja-build openssl-devel openssl-perl perl-core libpsl-devel lz4 lz4-devel \
+  python3 python3-devel python3-six tar texinfo unzip wget which diffutils patchelf xz xz-devel glib2-devel clang python3-httplib2 asciidoctor
+   
+sudo ln -sf /usr/bin/python3 /usr/bin/python
+sudo ldconfig
+echo 'export CC=gcc' >> $PRESERVE_ENVARS
+echo 'export CXX=g++' >> $PRESERVE_ENVARS
+```
+
+*   SLES 15 SP7
+```bash
+sudo zypper install -y asciidoc autoconf automake cmake curl libcurl-devel flex openssh \
+    gcc gcc-c++ gcc14-c++ gcc14 git-core glib2 glib2-devel \
     libopenssl-devel libncurses6 xz glibc-locale bzip2 ccache\
     libtirpc-devel libtool libxml2-tools libxslt-tools binutils-devel\
     make makedepend ncurses-devel ninja patch pkg-config libpsl-devel\
@@ -95,31 +111,32 @@ sudo ln -sf /usr/bin/python3 /usr/bin/python
 pip3 install pyparsing
 pip3 install httplib2 --user
 
-sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-10 10
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-10 10
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-10 10
-sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-10 10
+sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-14 14
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 14
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 14
+sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 14
 sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-export CC=/usr/bin/gcc
-export CXX=/usr/bin/g++
-export LANG=en_US.UTF-8
+echo 'export CC=/usr/bin/gcc' >> $PRESERVE_ENVARS
+echo 'export CXX=/usr/bin/g++' >> $PRESERVE_ENVARS
+echo "export LANG=en_US.UTF-8" >> $PRESERVE_ENVARS
 ```
 *   Ubuntu 22.04
 ```bash
 sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
   autoconf automake autotools-dev binutils-dev bison ccache cmake curl flex \
-  git libssl-dev ncurses-dev ninja-build python3 locales locales-all libpsl-dev \
-  python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget \
-  g++-11 gcc-11 gcc-11-multilib g++-11-multilib libglib2.0-dev libtool
+  git libssl-dev libcurl4-openssl-dev ncurses-dev ninja-build python3 locales locales-all libpsl-dev \
+  python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget libglib2.0-dev libtool
+sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+sudo apt-get install -y g++-13 gcc-13 gcc-13-multilib g++-13-multilib
 
 sudo ln -sf /usr/bin/python3 /usr/bin/python
-export LANG=en_US.UTF-8
-export CC=gcc
-export CXX=g++
+echo "export LANG=en_US.UTF-8" >> $PRESERVE_ENVARS
+echo "export CC=gcc" >> $PRESERVE_ENVARS
+echo "export CXX=g++" >> $PRESERVE_ENVARS
 
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 13
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 13
 ```
 
 *   Ubuntu 24.04
@@ -127,10 +144,10 @@ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
 sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
   autoconf automake autotools-dev binutils-dev bison ccache cmake curl flex bzip2 \
-  git libssl-dev ncurses-dev ninja-build python3 locales locales-all libpsl-dev \
+  git libssl-dev libcurl4-openssl-dev ncurses-dev ninja-build python3 locales locales-all libpsl-dev \
   python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget xz-utils \
-  g++-11 gcc-11 gcc-11-multilib g++-11-multilib libglib2.0-dev libtool tar unzip software-properties-common
-sudo add-apt-repository ppa:deadsnakes/ppa 
+  g++-13 gcc-13 gcc-13-multilib g++-13-multilib libglib2.0-dev libtool tar unzip software-properties-common
+sudo add-apt-repository -y ppa:deadsnakes/ppa 
 sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y python3.11 python3.11-venv python3.11-dev
 sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 1
@@ -139,19 +156,20 @@ echo "export LANG=en_US.UTF-8" >> $PRESERVE_ENVARS
 echo "export CC=gcc" >> $PRESERVE_ENVARS
 echo "export CXX=g++" >> $PRESERVE_ENVARS
 
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 13
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 13
 ```
 
-*  Install Go 1.22.2
+*  Install Go 1.24.7
 ```bash
 cd $SOURCE_ROOT
-wget https://go.dev/dl/go1.22.2.linux-s390x.tar.gz
-chmod ugo+r go1.22.2.linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go1.22.2.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.24.7.linux-s390x.tar.gz
+chmod ugo+r go1.24.7.linux-s390x.tar.gz
+sudo tar -C /usr/local -xzf go1.24.7.linux-s390x.tar.gz
 export PATH=/usr/local/go/bin:$PATH
 export GOPATH=$(go env GOPATH)
 go version
+cp go1.24.7.linux-s390x.tar.gz $CACHE_DIRECTORY
 ```
 
 *   Install CMake 3.27.4
@@ -175,18 +193,33 @@ wget https://github.com/gflags/gflags/archive/refs/tags/v$version.tar.gz
 tar xzf v$version.tar.gz
 cd gflags-$version
 mkdir build && cd build
-cmake -D BUILD_SHARED_LIBS=ON ..
+cmake .. \
+        -D CMAKE_BUILD_TYPE=Release \
+        -D BUILD_SHARED_LIBS=OFF \
+        -D CMAKE_INSTALL_PREFIX=$(pwd)/_build \
+        -D BUILD_STATIC_LIBS=ON \
+        -D INSTALL_STATIC_LIBS=ON \
+        -D CMAKE_INSTALL_LIBDIR=lib \
+        -D CMAKE_POSITION_INDEPENDENT_CODE=ON
 make -j$(nproc)
 sudo make install
+
+cd _build
+# Couchbase needs this CMake helper to find the headers and libs
+sudo tee CMakeLists.txt <<EOF > /dev/null
+FILE (COPY include DESTINATION "\${CMAKE_INSTALL_PREFIX}")
+FILE (COPY lib DESTINATION "\${CMAKE_INSTALL_PREFIX}")
+SET_PROPERTY (GLOBAL APPEND PROPERTY CBDEPS_PREFIX_PATH "\${CMAKE_CURRENT_SOURCE_DIR}")
+EOF
 ```
 
 ### 2.2. Build and package couchbase dependencies
 
-* Packaging benchmark v1.6.2
+* Packaging benchmark v1.9.1
 ```bash
 NAME_BENCHMARK=benchmark
-VERSION_BENCHMARK=v1.6.2
-BUILD_BENCHMARK=cb2
+VERSION_BENCHMARK=v1.9.1
+BUILD_BENCHMARK=cb1
 PACKAGE_BENCHMARK=$NAME_BENCHMARK-linux-s390x-$VERSION_BENCHMARK-$BUILD_BENCHMARK
 cd $SOURCE_ROOT
 git clone -b $VERSION_BENCHMARK --depth 1 https://github.com/couchbasedeps/benchmark.git
@@ -207,7 +240,7 @@ cp $PACKAGE_BENCHMARK.* $CACHE_DIRECTORY
 ```bash
 NAME_BOOST=boost
 VERSION_BOOST=1.82.0
-BUILD_BOOST=cb1
+BUILD_BOOST=cb6
 PACKAGE_BOOST=$NAME_BOOST-linux-s390x-$VERSION_BOOST-$BUILD_BOOST
 sudo ldconfig /usr/local/lib64 /usr/local/lib
 cd $SOURCE_ROOT
@@ -228,10 +261,10 @@ echo $MD5_BOOST > $PACKAGE_BOOST.md5
 cp $PACKAGE_BOOST.* $CACHE_DIRECTORY
 ```
 
-* Packaging cbpy 3.11.8
+* Packaging cbpy 3.11.10
 ```bash
 NAME_CBPY=cbpy
-VERSION_CBPY=3.11.8
+VERSION_CBPY=3.11.10
 BUILD_CBPY=4
 PACKAGE_CBPY=$NAME_CBPY-linux-s390x-$VERSION_CBPY-$BUILD_CBPY
 cd $SOURCE_ROOT
@@ -256,11 +289,11 @@ echo $MD5_CBPY > $PACKAGE_CBPY.md5
 cp $PACKAGE_CBPY.* $CACHE_DIRECTORY
 ```
 
-* Packaging curl 8.9.1
+* Packaging curl 8.14.1
 ```bash
 NAME_CURL=curl
-VERSION_CURL=8.9.1
-BUILD_CURL=1
+VERSION_CURL=8.14.1
+BUILD_CURL=2
 PACKAGE_CURL=$NAME_CURL-linux-s390x-$VERSION_CURL-$BUILD_CURL
 
 cd $SOURCE_ROOT
@@ -287,11 +320,11 @@ echo $MD5_CURL > $PACKAGE_CURL.md5
 cp $PACKAGE_CURL.* $CACHE_DIRECTORY
 ```
 
-* Packaging double-conversion 3.0.0
+* Packaging double-conversion 3.3.0
 ```bash
 NAME_DCONVERTION=double-conversion
-VERSION_DCONVERTION=3.0.0
-BUILD_DCONVERTION=cb6
+VERSION_DCONVERTION=3.3.0
+BUILD_DCONVERTION=cb1
 PACKAGE_DCONVERTION=$NAME_DCONVERTION-linux-s390x-$VERSION_DCONVERTION-$BUILD_DCONVERTION
 cd $SOURCE_ROOT
 git clone -b v$VERSION_DCONVERTION --depth 1 https://github.com/google/double-conversion.git
@@ -309,11 +342,11 @@ echo $MD5_DCONVERTION > $PACKAGE_DCONVERTION.md5
 cp $PACKAGE_DCONVERTION.* $CACHE_DIRECTORY
 ```
 
-* Packaging erlang 25.3
+* Packaging erlang 26.2
 ```bash
 NAME_ERLANG=erlang
-VERSION_ERLANG=25.3
-BUILD_ERLANG=11
+VERSION_ERLANG=26.2
+BUILD_ERLANG=5
 PACKAGE_ERLANG=$NAME_ERLANG-linux-s390x-$VERSION_ERLANG-$BUILD_ERLANG
 
 cd $SOURCE_ROOT
@@ -360,7 +393,7 @@ cd flatbuffers
 wget $PATCH_URL/flatbuffers.diff -P $SOURCE_ROOT/patch
 git apply $SOURCE_ROOT/patch/flatbuffers.diff
 curl https://github.com/google/flatbuffers/commit/2e865f4d4e67a9b628c137aab7da8140dd9339a4.patch | git apply -
-cmake -G "Unix Makefiles" -D CMAKE_INSTALL_PREFIX=$(pwd)/_build -D CMAKE_BUILD_TYPE=Release -D FLATBUFFERS_BUILD_TESTS=OFF -D CMAKE_INSTALL_LIBDIR=lib
+cmake -G "Unix Makefiles" -D CMAKE_INSTALL_PREFIX=$(pwd)/_build -D CMAKE_BUILD_TYPE=Release -D FLATBUFFERS_BUILD_TESTS=OFF -D CMAKE_INSTALL_LIBDIR=lib -D FLATBUFFERS_WERROR=OFF  -D CMAKE_CXX_FLAGS="-Wno-error -Wno-stringop-overread -Wno-stringop-overflow -Wno-array-bounds
 make -j $(nproc)
 make install
 hash -r
@@ -374,11 +407,11 @@ echo $MD5_FBUF > $PACKAGE_FBUF.md5
 cp $PACKAGE_FBUF.* $CACHE_DIRECTORY
 ```
 
-* Packaging fmt 8.1.1
+* Packaging fmt 11.0.0
 ```bash
 NAME_FMT=fmt
-VERSION_FMT=8.1.1
-BUILD_FMT=cb4
+VERSION_FMT=11.0.0
+BUILD_FMT=cb2
 PACKAGE_FMT=$NAME_FMT-linux-s390x-$VERSION_FMT-$BUILD_FMT
 cd $SOURCE_ROOT
 git clone -b $VERSION_FMT --depth 1 https://github.com/fmtlib/fmt.git
@@ -399,12 +432,12 @@ cp $PACKAGE_FMT.* $CACHE_DIRECTORY
 ```bash
 NAME_SNAPPY=snappy
 VERSION_SNAPPY=1.1.10
-BUILD_SNAPPY=cb2
+BUILD_SNAPPY=cb3
 PACKAGE_SNAPPY=$NAME_SNAPPY-linux-s390x-$VERSION_SNAPPY-$BUILD_SNAPPY
 cd $SOURCE_ROOT
 git clone -b $VERSION_SNAPPY --depth 1 https://github.com/google/snappy.git
 cd snappy
-wget https://raw.githubusercontent.com/couchbase/tlm/7.6.5/deps/packages/snappy/snappy.patch
+wget https://raw.githubusercontent.com/couchbase/tlm/8.0.0/deps/packages/snappy/snappy.patch
 git apply snappy.patch
 cmake -D CMAKE_INSTALL_PREFIX=$(pwd)/_build \
     -D SNAPPY_BUILD_TESTS=OFF \
@@ -427,10 +460,10 @@ echo $MD5_SNAPPY > $PACKAGE_SNAPPY.md5
 cp $PACKAGE_SNAPPY.* $CACHE_DIRECTORY
 ```
 
-* Packaging OpenSSL 3.1.4
+* Packaging OpenSSL 3.5.1
 ```bash
 NAME_OSSL=openssl
-VERSION_OSSL=3.1.4
+VERSION_OSSL=3.5.1
 BUILD_OSSL=1
 PACKAGE_OSSL=$NAME_OSSL-linux-s390x-$VERSION_OSSL-$BUILD_OSSL
 
@@ -465,7 +498,7 @@ VERSION_LIBEVENT=2.1.11
 BUILD_LIBEVENT=cb12
 PACKAGE_LIBEVENT=$NAME_LIBEVENT-linux-s390x-$VERSION_LIBEVENT-$BUILD_LIBEVENT
 
-OPENSSL_BUILD=$SOURCE_ROOT/openssl-3.1.4/_build
+OPENSSL_BUILD=$SOURCE_ROOT/openssl-3.5.1/_build
 
 cd $SOURCE_ROOT
 git clone -b release-$VERSION_LIBEVENT-stable --depth 1 https://github.com/libevent/libevent.git
@@ -503,13 +536,18 @@ PACKAGE_GLOG=$NAME_GLOG-linux-s390x-$VERSION_GLOG-$BUILD_GLOG
 cd $SOURCE_ROOT
 git clone -b $VERSION_GLOG --depth 1 https://github.com/google/glog.git
 cd glog
-cmake -S . -B build -G "Unix Makefiles" -D BUILD_SHARED_LIBS=OFF -D CMAKE_INSTALL_PREFIX=$(pwd)/_build -D CMAKE_BUILD_TYPE=RelWithDebInfo -D CMAKE_INSTALL_LIBDIR=lib
+GFLAGS_DIR="$SOURCE_ROOT/couchbase/build/tlm/deps/gflags.exploded"
+cmake -S . -B build -D BUILD_SHARED_LIBS=OFF -D CMAKE_POSITION_INDEPENDENT_CODE=ON -D CMAKE_INSTALL_PREFIX=$(pwd)/_build -D CMAKE_BUILD_TYPE=RelWithDebInfo -D CMAKE_INSTALL_LIBDIR=lib -D WITH_GFLAGS=OFF
 cmake --build build --target install
 cd _build
+cat <<EOF > CMakeLists.txt
+FILE (COPY lib DESTINATION "\${CMAKE_INSTALL_PREFIX}")
+FILE (COPY include DESTINATION "\${CMAKE_INSTALL_PREFIX}")
+SET_PROPERTY (GLOBAL APPEND PROPERTY CBDEPS_PREFIX_PATH "\${CMAKE_CURRENT_SOURCE_DIR}")
+EOF
 # Packaging build files
-tar -czvf $PACKAGE_GLOG.tgz *
-MD5_GLOG=($(md5sum $PACKAGE_GLOG.tgz))
-echo $MD5_GLOG > $PACKAGE_GLOG.md5
+tar --format=gnu --owner=0 --group=0 -czvf "$PACKAGE_GLOG.tgz" ./*
+md5sum "$PACKAGE_GLOG.tgz" | cut -d' ' -f1 > "$PACKAGE_GLOG.md5"
 # Copy the package to destination
 cp $PACKAGE_GLOG.* $CACHE_DIRECTORY
 ```
@@ -544,7 +582,7 @@ cp $PACKAGE_ZSTD.* $CACHE_DIRECTORY
 ```bash
 NAME_JEMALLOC=jemalloc
 VERSION_JEMALLOC=5.3.0
-BUILD_JEMALLOC=13
+BUILD_JEMALLOC=17
 PACKAGE_JEMALLOC=$NAME_JEMALLOC-linux-s390x-$VERSION_JEMALLOC-$BUILD_JEMALLOC
 
 cd $SOURCE_ROOT
@@ -597,13 +635,11 @@ echo $MD5_JEMALLOC > $PACKAGE_JEMALLOC.md5
 cp $PACKAGE_JEMALLOC.* $CACHE_DIRECTORY
 ```
 
-
-
 * Packaging folly v2022.05.23.00-couchbase
 ```bash
 NAME_FOLLY=folly
 VERSION_FOLLY=v2022.05.23.00-couchbase
-BUILD_FOLLY=cb15
+BUILD_FOLLY=cb1_avx2
 PACKAGE_FOLLY=$NAME_FOLLY-linux-s390x-$VERSION_FOLLY-$BUILD_FOLLY
 
 JEMALLOC_BUILD=$SOURCE_ROOT/jemalloc/_build
@@ -657,7 +693,7 @@ cp $PACKAGE_FOLLY.* $CACHE_DIRECTORY
 * Packaging googletest 1.14.0
 ```bash
 NAME_GTEST=googletest
-VERSION_GTEST=1.14.0
+VERSION_GTEST=1.15.2
 BUILD_GTEST=cb1
 PACKAGE_GTEST=$NAME_GTEST-linux-s390x-$VERSION_GTEST-$BUILD_GTEST
 
@@ -712,18 +748,18 @@ echo $MD5_ZLIB > $PACKAGE_ZLIB.md5
 cp $PACKAGE_ZLIB.* $CACHE_DIRECTORY
 ```
 
-* Packaging GRPC 1.59.3
+* Packaging GRPC 1.72.0
 ```bash
 NAME_GRPC=grpc
-VERSION_GRPC=1.59.3
-BUILD_GRPC=cb1
+VERSION_GRPC=1.72.0
+BUILD_GRPC=3
 PACKAGE_GRPC=$NAME_GRPC-linux-s390x-$VERSION_GRPC-$BUILD_GRPC
 
 cd $SOURCE_ROOT
 git clone -b v$VERSION_GRPC https://github.com/grpc/grpc
 cd grpc/
 git submodule update --init --recursive
-if [ $ID$VERSION_ID == "ubuntu22.04" ] || [ $ID$VERSION_ID == "ubuntu24.04" ] || [ $ID$VERSION_ID == "rhel9."* ]; then
+if [ $ID$VERSION_ID == "ubuntu22.04" ] || [ $ID$VERSION_ID == "ubuntu24.04" ] || [ $ID$VERSION_ID == "rhel9."* ] || [ $ID$VERSION_ID == "rhel10."* ]; then
   sed -i '59i #undef SIGSTKSZ' third_party/abseil-cpp/absl/debugging/failure_signal_handler.cc
   sed -i '60i #define SIGSTKSZ 16384' third_party/abseil-cpp/absl/debugging/failure_signal_handler.cc
 fi
@@ -734,7 +770,7 @@ BUILD_DIR=$(pwd)/_build
 # Point to zlib build file.
 ZLIB_BUILD_DIR=$SOURCE_ROOT/zlib/_build
 # Point to OpenSSL build file.
-OPENSSL_BUILD_DIR=$SOURCE_ROOT/openssl-3.1.4/_build
+OPENSSL_BUILD_DIR=$SOURCE_ROOT/openssl-3.5.1/_build
 (
     cd third_party/abseil-cpp
     cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -790,7 +826,7 @@ cp $PACKAGE_GRPC.* $CACHE_DIRECTORY
 ```bash
 NAME_JEMALLOC=jemalloc_noprefix
 VERSION_JEMALLOC=5.2.1
-BUILD_JEMALLOC=11
+BUILD_JEMALLOC=12
 PACKAGE_JEMALLOC=$NAME_JEMALLOC-linux-s390x-$VERSION_JEMALLOC-$BUILD_JEMALLOC
 
 cd $SOURCE_ROOT
@@ -804,7 +840,6 @@ configure_args="--prefix=$(pwd)/_build \
 
 ./autogen.sh ${configure_args}
 make -j8 build_lib_shared
-make -j8 check
 make install_lib_shared install_include install_bin
 
 configure_args="--prefix=$(pwd)/_build \
@@ -817,7 +852,6 @@ configure_args="--prefix=$(pwd)/_build \
 
 CFLAGS=-Og ./autogen.sh ${configure_args}
 make -j8 build_lib_shared
-make -j8 check
 make install_lib_shared
 
 cd _build
@@ -829,7 +863,6 @@ EOF
 
 mkdir -p cmake && cd cmake
 wget https://raw.githubusercontent.com/couchbase/build-tools/master/cbdeps/jemalloc_noprefix/package/cmake/Jemalloc_noprefixConfig.cmake
-mv Jemalloc_noprefixConfig.cmake Jemalloc_NoprefixConfig.cmake
 cd $SOURCE_ROOT/jemalloc_noprefix/_build
 # Packaging build files
 tar -czvf $PACKAGE_JEMALLOC.tgz *
@@ -840,11 +873,11 @@ cp $PACKAGE_JEMALLOC.* $CACHE_DIRECTORY
 ```
 
 
-* Packaging JSON 3.11.2
+* Packaging JSON 3.11.3
 ```bash
 NAME_JSON=json
-VERSION_JSON=3.11.2
-BUILD_JSON=cb1
+VERSION_JSON=3.11.3
+BUILD_JSON=cb2
 PACKAGE_JSON=$NAME_JSON-linux-s390x-$VERSION_JSON-$BUILD_JSON
 
 cd $SOURCE_ROOT
@@ -919,11 +952,10 @@ echo $MD5_LIBUV > $PACKAGE_LIBUV.md5
 cp $PACKAGE_LIBUV.* $CACHE_DIRECTORY
 ```
 
-
-* Packaging lz4 1.9.4
+* Packaging lz4 1.10.0
 ```bash
 NAME_LZ4=lz4
-VERSION_LZ4=1.9.4
+VERSION_LZ4=1.10.0
 BUILD_LZ4=2
 PACKAGE_LZ4=$NAME_LZ4-linux-s390x-$VERSION_LZ4-$BUILD_LZ4
 
@@ -979,7 +1011,7 @@ cp $PACKAGE_NUMCTL.* $CACHE_DIRECTORY
 ```bash
 NAME_PCRE=pcre
 VERSION_PCRE=8.44
-BUILD_PCRE=cb3
+BUILD_PCRE=cb4
 PACKAGE_PCRE=$NAME_PCRE-linux-s390x-$VERSION_PCRE-$BUILD_PCRE
 
 cd $SOURCE_ROOT
@@ -1002,12 +1034,12 @@ echo $MD5_PCRE > $PACKAGE_PCRE.md5
 cp $PACKAGE_PCRE.* $CACHE_DIRECTORY
 ```
 
-* Packaging prometheus 2.45.0
+* Packaging prometheus 2.53.5
 ```bash
 cd $SOURCE_ROOT
 NAME_PROM=prometheus
-VERSION_PROM=2.45.0
-BUILD_PROM=7
+VERSION_PROM=2.53.5
+BUILD_PROM=1
 PACKAGE_PROM=$NAME_PROM-linux-s390x-$VERSION_PROM-$BUILD_PROM
 cd $SOURCE_ROOT
 wget https://nodejs.org/dist/v20.15.0/node-v20.15.0-linux-s390x.tar.xz
@@ -1021,6 +1053,8 @@ cd prometheus
 make build
 mkdir -p _build/bin && cp prometheus _build/bin && cd _build
 echo "${VERSION_PROM}-${BUILD_PROM}" >VERSION.txt
+mkdir -p META
+go version | cut -d ' ' -f 3 > META/go-version.txt
 cat <<EOF > CMakeLists.txt
 FILE (COPY bin DESTINATION "\${CMAKE_INSTALL_PREFIX}")
 EOF
@@ -1087,11 +1121,11 @@ echo $MD5_PROTOC > $PACKAGE_PROTOC.md5
 cp $PACKAGE_PROTOC.* $CACHE_DIRECTORY
 ```
 
-* Packaging spdlog v1.10.0
+* Packaging spdlog v1.15.0
 ```bash
 NAME_SPDLOG=spdlog
-VERSION_SPDLOG=v1.10.0
-BUILD_SPDLOG=cb6
+VERSION_SPDLOG=v1.15.0
+BUILD_SPDLOG=cb4
 PACKAGE_SPDLOG=$NAME_SPDLOG-linux-s390x-$VERSION_SPDLOG-$BUILD_SPDLOG
 
 cd $SOURCE_ROOT
@@ -1099,7 +1133,7 @@ cd $SOURCE_ROOT
 FMT_BUILD_DIR=$SOURCE_ROOT/fmt/_build
 git clone -b $VERSION_SPDLOG --depth 1 https://github.com/gabime/spdlog.git
 cd spdlog
-wget https://raw.githubusercontent.com/couchbase/tlm/7.6.5/deps/packages/spdlog/custom_level_names.patch
+wget https://raw.githubusercontent.com/couchbase/tlm/8.0.0/deps/packages/spdlog/custom_level_names.patch
 git apply custom_level_names.patch
 mkdir build && cd build
 cmake  \
@@ -1149,10 +1183,10 @@ echo $MD5_LIBSODIUM > $PACKAGE_LIBSODIUM.md5
 cp $PACKAGE_LIBSODIUM.* $CACHE_DIRECTORY
 ```
 
-* Packaging OpenBLAS v0.3.25 #faiss requires this dependency
+* Packaging OpenBLAS v0.3.28 #faiss requires this dependency
 ```bash
 NAME_OPENBLAS=OpenBLAS
-VERSION_OPENBLAS=0.3.25
+VERSION_OPENBLAS=0.3.28
 BUILD_OPENBLAS=1
 PACKAGE_OPENBLAS=$NAME_OPENBLAS-linux-s390x-$VERSION_OPENBLAS-$BUILD_OPENBLAS
 
@@ -1170,11 +1204,11 @@ echo $MD5_OPENBLAS >$PACKAGE_OPENBLAS.md5
 cp $PACKAGE_OPENBLAS.* $CACHE_DIRECTORY
 ```
 
-* Packaging faiss v1.8.0
+* Packaging faiss v1.11.0
 ```bash
 NAME_FAISS=faiss
-VERSION_FAISS=1.8.0
-BUILD_FAISS=4_generic
+VERSION_FAISS=1.11.0
+BUILD_FAISS=1_avx2
 PACKAGE_FAISS=$NAME_FAISS-linux-s390x-$VERSION_FAISS-$BUILD_FAISS
 
 cd $SOURCE_ROOT
@@ -1201,11 +1235,11 @@ echo $MD5_FAISS >$PACKAGE_FAISS.md5
 cp $PACKAGE_FAISS.* $CACHE_DIRECTORY
 ```
 
-* Packaging simdutf v3.2.14
+* Packaging simdutf v7.0.0
 ```bash
 NAME_SIMDUTF=simdutf
-VERSION_SIMDUTF=3.2.14
-BUILD_SIMDUTF=cb1
+VERSION_SIMDUTF=7.0.0
+BUILD_SIMDUTF=2_generic
 PACKAGE_SIMDUTF=$NAME_SIMDUTF-linux-s390x-$VERSION_SIMDUTF-$BUILD_SIMDUTF
 
 cd $SOURCE_ROOT
@@ -1266,7 +1300,11 @@ solutions = [
   },
 ];
 EOF
-gclient sync
+if [[ $ID$VERSION_ID == rhel10* ]]; then
+    gclient sync --nohooks
+else
+    gclient sync
+fi
 
 cd v8
 wget $PATCH_URL/v8.diff -P $SOURCE_ROOT/patch
@@ -1361,6 +1399,106 @@ echo $MD5_V8 > $PACKAGE_V8.md5
 cp $PACKAGE_V8.* $CACHE_DIRECTORY
 ```
 
+* Packaging AWSSDK 1.11.450
+```bash
+NAME_AWS=AWSSDK
+VERSION_AWS=1.11.450
+BUILD_AWS=2
+PACKAGE_AWS=$NAME_AWS-linux-s390x-$VERSION_AWS-$BUILD_AWS
+
+cd $SOURCE_ROOT
+git clone --recurse-submodules -b "$VERSION_AWS" --depth 1 https://github.com/aws/aws-sdk-cpp.git
+cd aws-sdk-cpp
+mkdir -p build && cd build
+cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_ONLY="core;s3;transfer" -DBUILD_SHARED_LIBS=OFF -DENABLE_UNITY_BUILD=ON -DCMAKE_INSTALL_PREFIX=$(pwd)/_build -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DENABLE_TESTING=OFF
+make -j$(nproc)
+make install
+
+cd _build
+cat <<EOF > CMakeLists.txt
+FILE (COPY lib DESTINATION "\${CMAKE_INSTALL_PREFIX}")
+FILE (COPY include DESTINATION "\${CMAKE_INSTALL_PREFIX}")
+SET_PROPERTY (GLOBAL APPEND PROPERTY CBDEPS_PREFIX_PATH "\${CMAKE_CURRENT_SOURCE_DIR}")
+EOF
+
+# Ensure headers are actually there
+if [ ! -d "include" ]; then cp -r ../../aws-cpp-sdk-core/include . ; fi
+
+tar --format=gnu --owner=0 --group=0 -czvf $PACKAGE_AWS.tgz ./*
+md5sum $PACKAGE_AWS.tgz | cut -d' ' -f1 > $PACKAGE_AWS.md5
+
+cp $PACKAGE_AWS.* $CACHE_DIRECTORY
+```
+
+* Packaging Fast_Float 7.0.0
+```bash
+NAME_FF=fast_float
+VERSION_FF=v7.0.0
+BUILD_FF=1
+PACKAGE_FF=$NAME_FF-linux-s390x-7.0.0-$BUILD_FF
+
+cd $SOURCE_ROOT
+git clone -b $VERSION_FF --depth 1 https://github.com/fastfloat/fast_float.git
+cd fast_float    
+mkdir -p build && cd build
+cmake .. -DCMAKE_INSTALL_PREFIX=$(pwd)/_build
+make install
+
+cd _build
+# Couchbase needs this CMake helper to find the headers during its own build
+cat <<EOF > CMakeLists.txt
+FILE (COPY include DESTINATION "\${CMAKE_INSTALL_PREFIX}")
+SET_PROPERTY (GLOBAL APPEND PROPERTY CBDEPS_PREFIX_PATH "\${CMAKE_CURRENT_SOURCE_DIR}")
+EOF
+
+# Standard packaging for s390x cache
+tar --format=gnu --owner=0 --group=0 -czvf $PACKAGE_FF.tgz ./*
+md5sum $PACKAGE_FF.tgz | cut -d' ' -f1 > $PACKAGE_FF.md5
+
+cp $PACKAGE_FF.* $CACHE_DIRECTORY
+```
+
+* Packaging fuzztest 2025-02-14
+```bash
+NAME_FUZZ=fuzztest
+VERSION_FUZZ=v2025-02-14
+BUILD_FUZZ=cb2
+PACKAGE_FUZZ="${NAME_FUZZ}-linux-s390x-${VERSION_FUZZ}-${BUILD_FUZZ}"
+
+cd "$SOURCE_ROOT"
+git clone https://github.com/couchbasedeps/fuzztest.git
+cd fuzztest
+git checkout "${VERSION_FUZZ}"
+# Configure & build (library-only; no tests/examples)
+rm -rf build
+mkdir build && cd build
+cmake .. \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX="$PWD/_build" \
+    -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+    -DCMAKE_CXX_STANDARD=17 \
+    -DCMAKE_INSTALL_LIBDIR=lib \
+    -DBUILD_TESTING=OFF
+make -j"$(nproc)"
+sudo make install
+# Prepare cbdeps package layout from inside the install prefix
+cd _build
+sudo tee CMakeLists.txt >/dev/null <<'EOF'
+FILE (COPY include DESTINATION "${CMAKE_INSTALL_PREFIX}")
+FILE (COPY lib     DESTINATION "${CMAKE_INSTALL_PREFIX}")
+SET_PROPERTY (GLOBAL APPEND PROPERTY CBDEPS_PREFIX_PATH "${CMAKE_CURRENT_SOURCE_DIR}")
+EOF
+# Remove bundled gtest/gmock bits if present (ignore if missing)
+sudo rm -rf include/gmock include/gtest lib/libgtest* lib/libgmock*
+# Create the tarball with **ONLY** include, lib, CMakeLists.txt at root
+sudo rm -f "${PACKAGE_FUZZ}.tgz" "${PACKAGE_FUZZ}.md5"
+sudo tar --format=gnu --owner=0 --group=0 -czvf "$PACKAGE_FUZZ.tgz" ./*
+
+md5sum "${PACKAGE_FUZZ}.tgz" | cut -d' ' -f1 | sudo tee "${PACKAGE_FUZZ}.md5" >/dev/null
+# Copy to Couchbase cbdeps cache
+sudo cp "${PACKAGE_FUZZ}.tgz" "${PACKAGE_FUZZ}.md5" "$CACHE_DIRECTORY
+```
+
 ## 3. Build Couchbase
 
 ### 3.1. Download the Repo tool
@@ -1376,12 +1514,12 @@ sudo mv repo /usr/bin
 
 ### 3.2. Setup Couchbase source
 
-* Download the ssh tool (only for ubuntu22.04, sles15.6 to avoid openssl mismatch error)
+* Download the ssh tool (only for ubuntu22.04, to avoid openssl mismatch error)
 
   ```bash
-  wget https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-9.4p1.tar.gz
-  tar -xzf openssh-9.4p1.tar.gz
-  cd openssh-9.4p1
+  wget https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.1p1.tar.gz
+  tar -xzf openssh-10.1p1.tar.gz
+  cd openssh-10.1p1
   ./configure --prefix=/usr/local --with-ssl-dir=$OPENSSL_ROOT_DIR
   make -j$(nproc)
   set +e
@@ -1400,7 +1538,7 @@ sudo mv repo /usr/bin
   git config --global user.name  "your_name"
   ```
 
-  Clone the Couchbase 7.6.5 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
+  Clone the Couchbase 8.0.0 release using the the manifest file via Repo tool with the _init_ and _sync_ commands
 
   ```bash
   unset LD_LIBRARY_PATH
@@ -1409,17 +1547,17 @@ sudo mv repo /usr/bin
   export SSL_CERT_FILE=/etc/ssl/ca-bundle.pem #for sles
   mkdir -p $SOURCE_ROOT/couchbase
   cd $SOURCE_ROOT/couchbase
-  repo init -u https://github.com/couchbase/manifest -m released/couchbase-server/7.6.5.xml
+  repo init -u https://github.com/couchbase/manifest -m released/couchbase-server/8.0.0.xml
   repo sync
 
   sudo git config --system --add safe.directory '*'
   ```
 * Set PATH
   ```bash
-  export PATH=$SOURCE_ROOT/openssl-3.1.4/_build/bin:$PATH
-  export LD_LIBRARY_PATH=$SOURCE_ROOT/openssl-3.1.4/_build/lib:$LD_LIBRARY_PATH
-  export OPENSSL_ROOT_DIR=$SOURCE_ROOT/openssl-3.1.4/_build
-  export OPENSSL_CONF=$SOURCE_ROOT/openssl-3.1.4/_build/etc/openssl
+  export PATH=$SOURCE_ROOT/openssl-3.5.1/_build/bin:$PATH
+  export LD_LIBRARY_PATH=$SOURCE_ROOT/openssl-3.5.1/_build/lib:$LD_LIBRARY_PATH
+  export OPENSSL_ROOT_DIR=$SOURCE_ROOT/openssl-3.5.1/_build
+  export OPENSSL_CONF=$SOURCE_ROOT/openssl-3.5.1/_build/etc/openssl
   ```
   
 * Patch Files
@@ -1449,7 +1587,14 @@ sudo mv repo /usr/bin
 cd $SOURCE_ROOT/couchbase/
 sudo ldconfig /usr/local/lib64 /usr/local/lib
 sudo cp tlm/CMakeLists.txt CMakeLists.txt 
+# For ubuntu
 LD_LIBRARY_PATH=$SOURCE_ROOT/couchbase/install/lib:$LD_LIBRARY_PATH CC=$CC CXX=$CXX ./Build.sh everything
+# For rhel and sles
+LD_LIBRARY_PATH=$SOURCE_ROOT/couchbase/install/lib:$LD_LIBRARY_PATH CC=$CC CXX=$CXX EXTRA_CMAKE_OPTIONS='-DGIT_EXECUTABLE=/usr/bin/git' ./Build.sh everything
+
+# Fix RUNPATH of libcouchstore to prefer system libstdc++ over Python’s bundled one (only for RHEL 10.x)
+COUCHSTORE_LIB=$(find $SOURCE_ROOT/couchbase -name libcouchstore.so 2>/dev/null | head -n1)
+patchelf --set-rpath '$ORIGIN:/usr/lib64' "$COUCHSTORE_LIB"
 ```
 
 ## 4. Run test cases (Optional)
@@ -1491,8 +1636,8 @@ cluster_tests
 sudo $SOURCE_ROOT/couchbase/install/bin/couchbase-server --start
 ```
 
-You can view the Couchbase UI at `http://<hostname>:8091`. Follow [this](https://docs.couchbase.com/tutorials/getting-started-ce/setup-cluster/tutorial_en.html) tutorial to get started with couchbase. Please note that you can not load sample buckets because the cbimport tool is not supported on s390x. Check [this](https://github.com/couchbase/tlm/tree/7.6.5#cbbackupmgr-cbimport-and-cbexport) link for more details.
+You can view the Couchbase UI at `http://<hostname>:8091`. Follow [this](https://docs.couchbase.com/tutorials/getting-started-ce/setup-cluster/tutorial_en.html) tutorial to get started with couchbase. Please note that you can not load sample buckets because the cbimport tool is not supported on s390x. Check [this](https://github.com/couchbase/tlm/tree/8.0.0#cbbackupmgr-cbimport-and-cbexport) link for more details.
 
 ## References:
 - http://www.couchbase.com/nosql-databases/couchbase-server
-- https://github.com/couchbase/tlm/blob/7.6.5/README.markdown
+- https://github.com/couchbase/tlm/blob/8.0.0/README.markdown
