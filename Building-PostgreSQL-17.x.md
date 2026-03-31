@@ -3,15 +3,15 @@
 Below versions of PostgreSQL are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 8.10 has `10.23`
-* RHEL (9.4, 9.6, 9.7) have `13.22`
-* RHEL (10.0, 10.1) have `16.10`
-* SLES 15 SP7 has `17.7`
+* RHEL (9.4, 9.6, 9.7) have `13.23`
+* RHEL (10.0, 10.1) have `16.13`
+* SLES 15 SP7 has `17.5`
 * SLES 16.0 has `17.6`
-* Ubuntu 22.04 has `14.20`
-* Ubuntu 24.04 has `16.11`
-* Ubuntu 25.10 has `17.7`
+* Ubuntu 22.04 has `14.22`
+* Ubuntu 24.04 has `16.13`
+* Ubuntu 25.10 has `17.9`
 
-The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 17.8 on Linux on IBM Z for
+The instructions provided below specify the steps to build [PostgreSQL](https://www.postgresql.org/) version 17.9 on Linux on IBM Z for
 * RHEL(8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16.0)
 * Ubuntu (22.04, 24.04, 25.10)
@@ -27,7 +27,7 @@ If you want to build postgreSQL using manual steps, go to STEP 2.
 Use the following commands to build postgreSQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PostgreSQL ). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/17.8/build_postgresql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PostgreSQL/17.9/build_postgresql.sh
 
 # Build PostgreSQL
 bash build_postgresql.sh   [Provide -t option for executing build with tests]
@@ -75,14 +75,14 @@ If the build completes successfully, follow the notes at the end of the script a
 
   ```
   cd $SOURCE_ROOT
-  wget https://ftp.postgresql.org/pub/source/v17.8/postgresql-17.8.tar.gz
-  tar xf postgresql-17.8.tar.gz
+  wget https://ftp.postgresql.org/pub/source/v17.9/postgresql-17.9.tar.gz
+  tar xf postgresql-17.9.tar.gz
   ```
 
 #### 2.4. Build and Install PostgreSQL 
 
   ```
-  cd $SOURCE_ROOT/postgresql-17.8
+  cd $SOURCE_ROOT/postgresql-17.9
   ./configure --without-icu
   make
   make check
