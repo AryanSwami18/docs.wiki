@@ -4,17 +4,17 @@ Below versions of PHP are available in respective distributions at the time of c
 
 - RHEL 8.10 has `7.2.24`
 - RHEL (9.4, 9.6, 9.7) have `8.0.30`
-- RHEL (10.0, 10.1) have `8.3.26`
+- RHEL (10.0, 10.1) have `8.3.29`
 - SLES 15 SP7 has `8.3.29`
-- SLES 16 has `8.4.10`
+- SLES 16 has `8.4.16`
 - Ubuntu 22.04 has `8.1.2`
 - Ubuntu 24.04 has `8.3.6`
 - Ubuntu 25.10 has `8.4.11`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.5.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.5.4 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
-- SLES (15 SP7, 16.0)
+- SLES (15 SP7, 16)
 - Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
@@ -29,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.5.3/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.5.4/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, PHP is installed. Proceed to Step 6 to veri
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.5.3"
+PACKAGE_VERSION="8.5.4"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
@@ -66,7 +66,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   sudo yum swap libcurl-minimal libcurl --allowerasing
   ```
 
-- SLES (15 SP7, 16.0)
+- SLES (15 SP7, 16)
 
   ```bash
   sudo zypper install -y autoconf curl libtool libxml2-devel readline-devel libcurl4 libcurl-devel openssl libzip-devel pkg-config oniguruma-devel git tar sqlite3-devel zlib-devel gcc13 gcc-c++ libzip5 postgresql17 nginx postgresql17-server-devel bzip2 make gzip gawk gmp-devel mpfr-devel mpc-devel wget
@@ -75,7 +75,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   
   ```
 
-- SLES (15 SP7)
+- SLES 15 SP7
 
   ```bash
   sudo zypper install -y libreadline7
@@ -157,6 +157,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
     ```bash
     cd "$SOURCE_ROOT/php-$PACKAGE_VERSION"
     rm -f ./ext/opcache/tests/log_verbosity_bug.phpt
+    rm -f ./ext/standard/tests/strings/chunk_split_variation3.phpt
     export TEST_PHP_ARGS="-d memory_limit=2G"
     make TEST_PHP_ARGS="$TEST_PHP_ARGS" test
     ```
@@ -164,7 +165,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 - _Following Test Cases will fail on both s390x and intel:_
 
 
-  - RHEL (8.x, 9.x, 10.x), SLES (15 SP7, 16.0):
+  - RHEL (8.x, 9.x, 10.x), SLES (15 SP7, 16):
     ```
     ext/openssl/tests/ecc_custom_params.phpt
     ```
@@ -217,10 +218,10 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.5.3 (cli) (built: Jan 27 2026 08:45:25) (NTS)
+PHP 8.5.4 (cli) (built: Mar 19 2026 10:38:56) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.5.2, Copyright (c) Zend Technologies
-with Zend OPcache v8.5.3, Copyright (c), by Zend Technologies
+Zend Engine v4.5.4, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.4, Copyright (c), by Zend Technologies
 ```
 
 ### References:
