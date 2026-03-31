@@ -1,11 +1,11 @@
 
 # Building Apache Spark
 
-The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 3.5.4 in Standalone Mode on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 4.0.1 in Standalone Mode on Linux on IBM Z for the following distributions:
 
-* RHEL (8.10, 9.4, 9.6)
-* SLES 15 SP6
-* Ubuntu (22.04, 24.04)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* SLES (15 SP7, 16.0)
+* Ubuntu (22.04, 24.04, 25.10)
 
 Limitation: Hive does not currently fully support big-endian systems. The use of this component should be avoided.
 
@@ -22,7 +22,7 @@ If you want to build Spark using manual steps, go to STEP 2.
 Use the following commands to build Spark using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheSpark). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.5.4/build_spark.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/4.0.1/build_spark.sh
 
 # Build Spark
 bash build_spark.sh   [Provide -h option to print help menu]
@@ -45,14 +45,14 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y wget tar git libtool autoconf make curl python3 procps-ng
   ```
   
-* RHEL (9.4, 9.6)
+* RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
   sudo yum install -y --allowerasing rpmdevtools wget tar git libtool autoconf make curl python3 flex gcc redhat-rpm-config rpm-build pkgconfig gettext automake gdb bison gcc-c++ binutils procps-ng
   ```
 
-* SLES 15 SP6
+* SLES (15 SP7, 16.0)
 
   ```bash
   sudo zypper install -y wget tar git libtool autoconf curl gcc make gcc-c++ zip unzip gzip gawk python3 procps
@@ -71,43 +71,43 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd "${SOURCE_ROOT}"
-  curl -SL -o jdk8.tar.gz "https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk8u432-b06_openj9-0.48.0/ibm-semeru-open-jdk_s390x_linux_8u432b06_openj9-0.48.0.tar.gz"
+  curl -SL -o jdk8.tar.gz "https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk8u472-b08_openj9-0.56.0/ibm-semeru-open-jdk_s390x_linux_8u472b08_openj9-0.56.0.tar.gz"
   sudo mkdir -p /opt/openjdk/8/
   sudo tar -zxf jdk8.tar.gz -C /opt/openjdk/8/ --strip-components 1
   ```
 
   * With Eclipse Adoptium Temurin Runtime (previously known as AdoptOpenJDK hotspot)
-    * Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
-
-  * With OpenJDK 11
-    * RHEL (8.10, 9.4, 9.6)
-    ```bash
-    sudo yum install -y java-11-openjdk java-11-openjdk-devel
-    ```
-    * SLES 15 SP6
-    ```bash
-    sudo zypper install -y java-11-openjdk java-11-openjdk-devel
-    ```
-    * Ubuntu (22.04, 24.04)
-    ```bash
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-11-jdk
-    ```
+    * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
   * With OpenJDK 17
-    * RHEL (8.10, 9.4, 9.6)
+    * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
-    * SLES 15 SP6
+    * SLES (15 SP7, 16.0)
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
     * Ubuntu (22.04, 24.04)
     ```bash
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-17-jdk 
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-17-jdk
     ```
 
-  _**Note:** At the time of creation of these build instructions, Apache Spark version 3.5.4 was verified with OpenJDK 11,17 (latest distro provided version) and Eclipse Adoptium Temurin Runtime (`build 11.0.25+9, 17.0.13+11`) on all above distributions._
+  * With OpenJDK 21
+    * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+    ```bash
+    sudo yum install -y java-21-openjdk java-21-openjdk-devel
+    ```
+    * SLES (15 SP7, 16.0)
+    ```bash
+    sudo zypper install -y java-21-openjdk java-21-openjdk-devel
+    ```
+    * Ubuntu (22.04, 24.04)
+    ```bash
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y openjdk-21-jdk 
+    ```
+
+  _**Note:** At the time of creation of these build instructions, Apache Spark version 4.0.1 was verified with OpenJDK 17,21 (latest distro provided version) and Eclipse Adoptium Temurin Runtime (`build 17.0.13+11, 21.0.9+10`) on all above distributions._
 
 ### 2.3. Set JAVA_HOME and PATH
 
@@ -178,9 +178,9 @@ export SOURCE_ROOT=/<source_root>/
 
 ```bash
 cd "${SOURCE_ROOT}"
-git clone -b "0.27" --single-branch https://github.com/airlift/aircompressor.git
+git clone -b "2.0.2" --single-branch https://github.com/airlift/aircompressor.git
 cd aircompressor
-curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.5.4/patch/aircompressor.diff" | git apply -
+curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/4.0.1/patch/aircompressor.diff" | git apply -
 PATH="${SOURCE_ROOT}/apache-maven-3.8.8/bin:${PATH}" mvn install -B -V -DskipTests -Dair.check.skip-all
 ```
 
@@ -196,16 +196,15 @@ export LANG="C.UTF-8"
 
 ```bash
 cd "${SOURCE_ROOT}"
-git clone -b v3.5.4 --depth 1 https://github.com/apache/spark.git
+git clone -b v4.0.1 --depth 1 https://github.com/apache/spark.git
 ```
 
 ### 3.2. Apply Patches to Fix Known Issues
 
 ```bash
     cd "${SOURCE_ROOT}/spark"
-    curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.5.4/patch/spark.diff" | git apply -
-    curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/3.5.4/patch/disabledTests.diff" | git apply -
-    curl -sSL https://patch-diff.githubusercontent.com/raw/apache/spark/pull/49606.patch | git apply -
+    curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/4.0.1/patch/spark.diff" | git apply -
+    curl -sSL "https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheSpark/4.0.1/patch/disabledTests.diff" | git apply -
 ```
 
 ### 3.3. Build Spark
@@ -239,14 +238,14 @@ To run an individual scala test:
 
   ```bash
   cd "${SOURCE_ROOT}/spark"
-  build/mvn -pl :spark-connect_2.12 -Dtest=none -Dsuites="org.apache.spark.sql.connect.execution.ReattachableExecuteSuite @reattach after connection expired" test
+  build/mvn -pl :spark-connect_2.13 -Dtest=none -Dsuites="org.apache.spark.sql.connect.execution.ReattachableExecuteSuite @reattach after connection expired" test
   ```
 
 To run an individual java test:
 
   ```bash
   cd "${SOURCE_ROOT}/spark"
-  build/mvn -pl :spark-streaming_2.12 -Dtest="org.apache.spark.streaming.JavaMapWithStateSuite#testBasicFunction" -DwildcardSuites=none test
+  build/mvn -pl :spark-streaming_2.13 -Dtest="org.apache.spark.streaming.JavaMapWithStateSuite#testBasicFunction" -DwildcardSuites=none test
   ```
 
 _**Note:** Some tests have been disabled because they load native-endian files that were generated on a little-endian system._
@@ -261,6 +260,8 @@ java.security.cert.CertPathValidatorException: Algorithm constraints check faile
 
 set the `crypto-policy` to `LEGACY` with the command `update-crypto-policy --set LEGACY` and rerun the test.
 
+If test `SPARK-47788: Ensure hash function for streaming stateful ops is compatibilityacross Spark versions` fails, then generate the golden file and re-run the test as shown [here](https://github.com/apache/spark/blob/v4.0.1/sql/core/src/test/scala/org/apache/spark/sql/streaming/StreamingQueryHashPartitionVerifySuite.scala#L34C1-L46C4) 
+
 ## 5. Start Apache Spark Shell
 
 ```bash
@@ -270,7 +271,7 @@ cd "${SOURCE_ROOT}/spark"
 
 ## References
 
-* <https://spark.apache.org/docs/3.5.4/building-spark.html>
-* <https://spark.apache.org/docs/3.5.4/spark-standalone.html>
+* <https://spark.apache.org/docs/4.0.1/building-spark.html>
+* <https://spark.apache.org/docs/4.0.1/spark-standalone.html>
 * <https://spark.apache.org/developer-tools.html#individual-tests>
 * https://spark.apache.org/docs/latest/quick-start.html
