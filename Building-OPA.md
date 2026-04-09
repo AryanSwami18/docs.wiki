@@ -2,7 +2,7 @@
 
 The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.15.1 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 9.7)
+* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 * Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
