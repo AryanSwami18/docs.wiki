@@ -5,7 +5,7 @@ Below versions of SaltStack(Salt) are available in respective distributions at t
 *   SLES 16.0 has `3006.0`
 *   Ubuntu 22.04 has `3004.1`
 
-The instructions provided below specify the steps to build [SaltStack(Salt)](https://docs.saltproject.io/en/latest/contents.html) v3007.11 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [SaltStack(Salt)](https://docs.saltproject.io/en/latest/contents.html) v3007.13 on Linux on IBM Z for the following distributions:
 *   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 *   SLES (SP7, 16.0)
 *   Ubuntu (22.04, 24.04, 25.10)
@@ -22,7 +22,7 @@ If you want to build Salt using manual steps, go to STEP 2.
 Use the following commands to build Salt using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/SaltStack). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SaltStack/3007.11/build_salt.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SaltStack/3007.13/build_salt.sh
 
 # Build Salt
 bash build_salt.sh   [Provide -t for executing build with tests]
@@ -33,7 +33,7 @@ If the build completes successfully, go to STEP 5 to configure salt. In case of 
 ## 2. Install the dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SaltStack/3007.11/patch/"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/SaltStack/3007.13/patch/"
 ```
 
 *   RHEL (8.10)
@@ -117,11 +117,10 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 ### Clone the repository and install SaltStack
 ```bash
 cd $SOURCE_ROOT
-git clone --depth 1 -b v3007.11 https://github.com/saltstack/salt.git
+git clone --depth 1 -b v3007.13 https://github.com/saltstack/salt.git
 cd salt
 curl -sSL $PATCH_URL/salt.patch |  git apply -
 sed -i 's/PKCS1v15-SHA1/PKCS1v15-SHA224/g' tests/conftest.py tests/pytests/conftest.py
-sed -i 's/install_command.extend(\["setuptools", "pip", "wheel"\])/install_command.extend(["setuptools==65.5.0", "pip", "wheel"])/' noxfile.py
 sed -i '/^lxml==/c\lxml==5.2.1' requirements/static/ci/py3.10/linux.txt
 pip3 install -e .
 ```
@@ -130,7 +129,7 @@ pip3 install -e .
   ```bash
   cd $SOURCE_ROOT/salt
   pip3 install nox
-  python3 -m nox -e "test-3(coverage=False)" -- --core-tests --slow-tests -o "asyncio_mode=auto" --prev-version=3007.10                         
+  python3 -m nox -e "test-3(coverage=False)" -- --core-tests -o "asyncio_mode=auto"                   
   ```
 
    _**Note**: *There are around 30 test failures observed on all distros on Intel and Z.*_
