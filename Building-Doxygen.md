@@ -45,22 +45,22 @@ export SOURCE_ROOT=/<source_root>/
 ```
   * RHEL (8.10)
     ```sh
-    sudo yum install -y gcc gcc-c++ python3 cmake bison qt5-devel diffutils unzip texlive
+    sudo yum install -y wget git gcc gcc-c++ python3 cmake bison qt5-devel diffutils unzip texlive
     ```
 
   * RHEL (9.4, 9.6, 9.7)
     ```sh
-    sudo yum install -y gcc gcc-c++ python3 flex cmake bison qt5-devel diffutils unzip texlive
+    sudo yum install -y wget git gcc gcc-c++ python3 flex cmake bison qt5-devel diffutils unzip texlive
     ```
 
   * RHEL (10.0, 10.1)
     ```sh
-    sudo yum install -y gcc gcc-c++ flex cmake bison qt5-qtbase-devel qt5-qtsvg-devel diffutils unzip texlive
+    sudo yum install -y wget git gcc gcc-c++ flex cmake bison qt5-qtbase-devel qt5-qtsvg-devel diffutils unzip texlive
     ```
 
   * SLES (15 SP7, 16)
     ```sh
-    sudo zypper install -y gcc gcc-c++ flex cmake bison libqt5-qtsvg-devel libqt5-qtbase-devel libxml2-devel unzip texlive-bibtex-bin
+    sudo zypper install -y wget git gcc gcc-c++ flex cmake bison libqt5-qtsvg-devel libqt5-qtbase-devel libxml2-devel unzip texlive-bibtex-bin
 
     # only on SLES 15 SP7
     sudo zypper install -y gcc14 gcc14-c++
@@ -73,7 +73,7 @@ export SOURCE_ROOT=/<source_root>/
   * Ubuntu (22.04, 24.04, 25.10)
     ```sh
     sudo apt-get update
-    sudo apt-get install -y unzip cmake flex bison build-essential libqt5svg5-dev qtbase5-dev libxml2-utils texlive-bibtex-extra
+    sudo apt-get install -y wget git unzip cmake flex bison build-essential libqt5svg5-dev qtbase5-dev libxml2-utils texlive-bibtex-extra
     ```
 
 ### 1.3. Install flex (Only on RHEL 8.10)
