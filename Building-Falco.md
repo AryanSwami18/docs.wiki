@@ -18,7 +18,7 @@ If you want to build Falco using manual steps, go to step 2.
 Use the following commands to build Falco using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Falco). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.42.1/build_falco.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Falco/0.43.0/build_falco.sh
 
 # Run bash build_falco.sh -h to see all available options
 bash build_falco.sh
@@ -48,15 +48,15 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git cmake build-essential pkg-config autoconf wget curl patch libssl-dev libelf-dev gcc rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
+    sudo apt-get install -y git cmake libssl-dev build-essential pkg-config autoconf wget curl patch libssl-dev libelf-dev gcc rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
     ```
   
   * Ubuntu 24.04
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git cmake libssl-dev build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc gcc-15 g++-15 rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
+    sudo apt-get install -y git cmake libssl-dev build-essential pkg-config autoconf wget curl patch libtool libelf-dev gcc gcc-13 g++-13 rpm linux-headers-$(uname -r) linux-tools-$(uname -r) kmod clang llvm
     
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-15 100 --slave /usr/bin/g++ g++ /usr/bin/g++-15
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100 --slave /usr/bin/g++ g++ /usr/bin/g++-13
     export CC=$(which gcc)
     export CXX=$(which g++)
     ```
@@ -82,7 +82,6 @@ chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
 sudo ln -sf /usr/local/go/bin/go /usr/bin/
 sudo ln -sf /usr/local/go/bin/gofmt /usr/bin/
-sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc # (Only on RHEL)
 export GOPATH=$SOURCE_ROOT
 export PATH=$GOPATH/bin:$PATH
 export CC=$(which gcc)
@@ -130,7 +129,7 @@ cd falco
 
 * To turn off modern BPF support (only for RHEL 8.X)
   ```bash
-  curl -sSL $PATCH_URL/modern_bpf.patch | git apply -
+  curl -sSL ${PATCH_URL}/modern_bpf.patch | patch -p1 --forward || echo "Error: modern_bpf patch failed."
   ```
 
 ### 3.3. Configure
@@ -150,7 +149,7 @@ cd falco
   ```bash
   CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=ON -DBUILD_BPF=OFF ${CMAKE_TEST_FLAG}"
   ```
-* For all distros except RHEL 8.x
+* For Ubuntu and RHEL 9.x
   ```bash
   CMAKE_FLAGS="-DFALCO_ETC_DIR=/etc/falco -DUSE_BUNDLED_DEPS=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_DRIVER=ON -DBUILD_BPF=ON -DBUILD_FALCO_MODERN_BPF=ON ${CMAKE_TEST_FLAG}"
   ```
@@ -164,7 +163,6 @@ cd falco
 cd $SOURCE_ROOT/falco/build
 sed -i 's/!found/found/g' falcosecurity-libs-repo/falcosecurity-libs-prefix/src/falcosecurity-libs/userspace/libscap/engine/modern_bpf/scap_modern_bpf.c # Only for Ubuntu
 make -j$(nproc)
-make package            # build deb/rpm packages (optional and only on Ubuntu and RHEL)
 sudo make install
 ```
 
