@@ -132,12 +132,14 @@ make integration
 
 ### 6.1. Build cross image
 
+_**Note:**_ _REGISTRY is set to local by default for local builds; replace `local` with your preferred registry if you want to push images to a specific registry._
+
 ```bash
 cd $SOURCE_ROOT
 git clone -b v0.19.0 https://github.com/kubernetes/release.git
 cd release
 curl -s $PATCH_URL/release.patch | git apply --ignore-whitespace -
-export REGISTRY=<registry-url>
+export REGISTRY=local
 docker buildx inspect
 cd images/build/cross/
 TARGETPLATFORM=s390x make container
@@ -158,7 +160,7 @@ docker tag kindest/node:latest ${REGISTRY}/kindest/node:latest
 ### 6.3. Create K8s cluster
 
 ```bash
-kind create cluster --image=<node image>
+kind create cluster --image=${REGISTRY}/kindest/node:latest
 ```
 ### 6.4. Load Kind images
 
