@@ -176,7 +176,7 @@ split -a 3 -b 100000 icu_conversion_data_big_endian.c.gz icu_conversion_data_big
 
 ### 3.5. Build TensorFlow wheel
   ```shell
-   bazel build //tensorflow/tools/pip_package:wheel --repo_env=USE_PYWRAP_RULES=1 --repo_env=WHEEL_NAME=tensorflow_cpu --repo_env=HERMETIC_PYTHON_VERSION=$PYTHON_V
+   bazel build //tensorflow/tools/pip_package:wheel --repo_env=USE_PYWRAP_RULES=1 --repo_env=WHEEL_NAME=tensorflow_cpu --repo_env=HERMETIC_PYTHON_VERSION=$PYTHON_V --repo_env=ML_WHEEL_TYPE=release
   ```
 
 _**Notes:**_
@@ -208,7 +208,7 @@ Run TensorFlow from command Line and check the installed version
 ```shell
 $ cd $SOURCE_ROOT
 $ python -c "import tensorflow as tf; print(tf.__version__)"
-2.20.0-dev0+selfbuilt
+2.20.0
 
 $ python
 >>> import tensorflow as tf
