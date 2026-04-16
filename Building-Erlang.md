@@ -29,7 +29,7 @@ Use the following commands to build erlang using the build [script](https://gith
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Erlang/28.4.1/build_erlang.sh
 
 # Build erlang
-bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11, IBM_Semeru_17, IBM_Semeru_21, Eclipse_Adoptium_Temurin_17, Eclipse_Adoptium_Temurin_21, OpenJDK17, OpenJDK21 }]
+bash build_erlang.sh   #[Provide -t option for executing build with tests and -j to specify java to be used from { IBM_Semeru_8, IBM_Semeru_11, Eclipse_Adoptium_Temurin_11, OpenJDK11, IBM_Semeru_17, IBM_Semeru_21, IBM_Semeru_25, Eclipse_Adoptium_Temurin_17, Eclipse_Adoptium_Temurin_21, Eclipse_Adoptium_Temurin_25, OpenJDK17, OpenJDK21, OpenJDK25 }]
 ```
 
 If the build completes successfully, go to STEP 1.6. In case of error, check `logs` for more details or go to STEP 1.2 to follow manual build steps.
@@ -116,7 +116,7 @@ export SOURCE_ROOT=/<source_root>/
     ```    
 
 * With OpenJDK 25
-  * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-25-openjdk-devel
     ```
