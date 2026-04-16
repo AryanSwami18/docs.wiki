@@ -4,8 +4,8 @@ Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in r
 
 *    RHEL (8.10, 9.4, 9.6, 9.7) have `9.0.87`
 *    RHEL (10.0, 10.1) have `10.1.36`
-*    SLES 15 SP7 has `10.1.44`
-*    SLES 16 has `9.0.108`
+*    SLES 15 SP7 has `10.1.52`
+*    SLES 16 has `10.1.44`
 *    Ubuntu 22.04 has `9.0.58`
 *    Ubuntu 24.04 has `10.1.16`
 *    Ubuntu 25.10 has `10.1.40`
@@ -16,7 +16,7 @@ Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in r
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v11.0.20) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat(v11.0.21) was verified at the time of creation of these instructions_
 
 ## 1. Install Java
 ```
@@ -103,7 +103,7 @@ _**Note:** Apache Tomcat(v11.0.20) was verified at the time of creation of these
         * Download and install Eclipse Adoptium Temurin Runtime (Java 17, Java 21 or Java 25) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 
 
-_**Note:** At the time of creation of these build instructions, Apache Tomcat 11.0.20 was verified with `OpenJDK 17 (build 17.0.18+8), OpenJDK 21 (build 21.0.10+7) and OpenJDK 25 (build 25.0.2+10)`,  `Temurin-17 (build 17.0.18+8), Temurin-21 (build 21.0.10+7), Temurin-25 (build 25.0.2+10)` and `IBM Semeru Runtime Open Edition 17 (build 17.0.18+8), IBM Semeru Runtime Open Edition 21 (build 21.0.10+7) and IBM Semeru Runtime Open Edition 25 (build 25.0.2+10)`._
+_**Note:** At the time of creation of these build instructions, Apache Tomcat 11.0.21 was verified with `OpenJDK 17 (build 17.0.18+8), OpenJDK 21 (build 21.0.10+7) and OpenJDK 25 (build 25.0.2+10)`,  `Temurin-17 (build 17.0.18+8), Temurin-21 (build 21.0.10+7), Temurin-25 (build 25.0.2+10)` and `IBM Semeru Runtime Open Edition 17 (build 17.0.18+8), IBM Semeru Runtime Open Edition 21 (build 21.0.10+7) and IBM Semeru Runtime Open Edition 25 (build 25.0.2+10)`._
 
 ## 2. Set environment variables
 
