@@ -2,15 +2,15 @@
 
 Below versions of MongoDB C Driver are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1) have `1.30.6`
+*	RHEL (8.10, 9.6, 9.7, 10.0, 10.1) have `1.30.6`
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 24.04 has `1.26.0`
 *	Ubuntu 25.10 has `1.30.4-1`
 
 
-_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.2.3 on Linux on IBM Z for following distributions:_
+_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.2.4 on Linux on IBM Z for following distributions:_
 *	Ubuntu (22.04, 24.04, 25.10)
-*	RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+*	RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 
 _**General Notes:**_
 
@@ -28,20 +28,20 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget curl
   ```
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
   ```
-  sudo yum install -y cmake gcc openssl-devel cyrus-sasl-devel make pkg-config tar wget curl
+  sudo yum install -y cmake gcc openssl-devel cyrus-sasl-devel make pkg-config tar wget curl diffutils
   ```
 
 ### 1.2. Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.2.3.tar.gz
-tar -xzf 2.2.3.tar.gz
-cd mongo-c-driver-2.2.3
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.2.4.tar.gz
+tar -xzf 2.2.4.tar.gz
+cd mongo-c-driver-2.2.4
 mkdir cmake-build
 cd cmake-build
-cmake -D BUILD_VERSION="2.2.3" ..
+cmake -D BUILD_VERSION="2.2.4" ..
 make
 sudo make install
 sudo ldconfig
@@ -98,7 +98,7 @@ int main (int argc, char *argv[])
   BSON_APPEND_UTF8 (doc, "company", "IBM");
   BSON_APPEND_UTF8 (doc, "project", "MongoDB Driver");
   BSON_APPEND_UTF8 (doc, "language", "C");
-  BSON_APPEND_UTF8 (doc, "version", "2.1.0");
+  BSON_APPEND_UTF8 (doc, "version", "2.2.4");
   if (!mongoc_collection_insert (collection, MONGOC_INSERT_NONE, doc, NULL, &error)) {
       printf ("%s\n", error.message);
   }
@@ -136,7 +136,7 @@ int main (int argc, char *argv[])
   ```
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "6985c15ad0a035a1150e11c2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.2.3" }
+{ "_id" : { "$oid" : "6985c15ad0a035a1150e11c2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.2.4" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c3" }, "line" : "0" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c4" }, "line" : "1" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c5" }, "line" : "2" }
@@ -144,4 +144,4 @@ int main (int argc, char *argv[])
   _**Note:**_ More examples can be found [here](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/tutorial/#starting-mongodb) on the official mongoc tutorial page.
 ## References:
 * [MongoDB C Driver](http://mongoc.org/)
-* [MongoDB C Driver Installation](https://www.mongodb.com/docs/languages/c/c-driver/current/libmongoc/)
+* [MongoDB C Driver Installation](https://www.mongodb.com/docs/languages/c/c-driver/current/)
