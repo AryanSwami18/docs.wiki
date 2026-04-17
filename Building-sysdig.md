@@ -46,7 +46,6 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
   * SLES 15 SP7
     ```sh
-    udo zypper refresh GCC_Compilers
     sudo zypper install -y curl wget tar patch git gcc gcc-c++ gcc14 gcc14-c++ zlib-devel libelf-devel pkg-config kmod openssl-devel kernel-default-devel cmake llvm clang bpftool
 
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-7 70
