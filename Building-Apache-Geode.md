@@ -83,11 +83,13 @@ Write a client application using gradle in different terminal.
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
+  export GRADLE_VERSION="9.4.1" # only for rhel-10.x
+  export GRADLE_VERSION="7.3.3" # except for rhel-10.x
   cd $SOURCE_ROOT
-  wget https://services.gradle.org/distributions/gradle-7.3.3-bin.zip
-  unzip -q gradle-7.3.3-bin.zip
+  wget https://services.gradle.org/distributions/gradle-$GRADLE_VERSION-bin.zip
+  unzip -q gradle-$GRADLE_VERSION-bin.zip
   export JAVA_HOME=<path to java>
-  export PATH=$JAVA_HOME/bin:$PATH:$SOURCE_ROOT/gradle-7.3.3/bin
+  export PATH=$JAVA_HOME/bin:$PATH:$SOURCE_ROOT/gradle-$GRADLE_VERSION/bin
   ```
 
 * Create `$SOURCE_ROOT/build.gradle` file with following contents
