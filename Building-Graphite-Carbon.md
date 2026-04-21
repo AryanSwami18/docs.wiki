@@ -7,7 +7,7 @@ Below versions of Carbon are available in respective distributions at the time o
 The instructions provided below specify the steps to build and install [Carbon](https://github.com/graphite-project/carbon) version 1.1.10 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.10, 9.4, 9.6, 10.0)
-*    SLES 15 (SP6, SP7)
+*    SLES 15 SP7
 *    Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
@@ -34,11 +34,10 @@ _**General Notes:**_
      sudo yum install -y libffi-devel wget gcc curl make tar bzip2-devel openssl-devel perl-core
      ```     
 
-*    SLES 15 (SP6, SP7)
+*    SLES 15 SP7
 
      ```
-     sudo zypper install -y python311-devel python311-pip gcc curl libffi-devel python3-xml
-     sudo ln -s /usr/bin/python3.11 /usr/bin/python
+     sudo zypper install -y python311-devel python311-pip gcc curl libffi-devel python3-xml python3-pip python3-devel
      ```
 
 *    Ubuntu 22.04
@@ -70,7 +69,7 @@ _**General Notes:**_
 ### 3. Install Carbon
 
 ```
-# For All Distros except RHEL 8.x
+# For All Distros except RHEL 8.x and SLES 15-SP7
 export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
 sudo pip3 install --upgrade pip   
 sudo pip3 install -U setuptools
@@ -88,6 +87,16 @@ sudo python3.9 -m pip install wheel setuptools-scm tomli importlib-metadata plug
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.10
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.10
 sudo python3.9 -m pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.10
+
+# For SLES 15-SP7
+export PYTHONPATH="/opt/graphite/lib/:/opt/graphite/webapp/"
+sudo python3 -m pip install --upgrade pip
+sudo python3 -m pip install -U setuptools
+sudo python3 -m pip install wheel setuptools-scm tomli importlib-metadata pluggy hatchling twisted sqlparse urllib3
+sudo python3 -m pip install --no-binary=:all: https://github.com/graphite-project/whisper/tarball/1.1.10
+sudo python3 -m pip install --no-binary=:all: https://github.com/graphite-project/carbon/tarball/1.1.10
+sudo python3 -m pip install --no-binary=:all: https://github.com/graphite-project/graphite-web/tarball/1.1.10
+
 ```
 
 _**Note:**_  
