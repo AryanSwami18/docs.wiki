@@ -2,17 +2,18 @@
 
 Following versions of htop are available in respective distributions at the time of the creation of these build instructions:
 
-*    RHEL 8.10 have `3.2.1` available in the EPEL
-*    RHEL (9.4, 9.5) have `3.3.0`
-*    SLES 15 SP6 has `3.2.2`
+*    RHEL 8.10 has `3.2.1` available in the EPEL
+*    RHEL (9.6, 9.7, 10.0, 10.1) have `3.3.0`
+*    SLES 15 SP7 has `3.3.0`
+*    SLES 16 has `3.4.1`
 *    Ubuntu 22.04 has `3.0.5`
-*    Ubuntu (24.04, 24.10) have `3.3.0`
-*    Ubuntu 25.04 have `3.4.0`
+*    Ubuntu 24.04 has `3.3.0`
+*    Ubuntu 25.10 has `3.4.1`
 
-The instructions provided below specify the steps to build [htop](https://htop.dev/) v3.4.1 on Linux on IBM Z for following distributions:
-*    RHEL (8.10, 9.4, 9.5)
-*    SLES 15 SP6
-*    Ubuntu (22.04, 24.04, 24.10, 25.04)
+The instructions provided below specify the steps to build [htop](https://htop.dev/) v3.5.0 on Linux on IBM Z for following distributions:
+*    RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+*    SLES (15 SP7, 16)
+*    Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 
@@ -27,7 +28,7 @@ If you want to build htop using manual steps, go to STEP 2.
 Use the following commands to build htop using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Htop). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Htop/3.4.1/build_htop.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Htop/3.5.0/build_htop.sh
 
 # Build htop
 bash build_htop.sh
@@ -43,19 +44,19 @@ export SOURCE_ROOT=/<source_root>/
 #### 2.1. Install dependencies
 
 
-* RHEL (8.10, 9.4, 9.5)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 
   ```sh
    sudo yum install -y ncurses-devel automake autoconf gcc git make
   ```
 
-* SLES 15 SP6
+* SLES (15 SP7, 16)
 
   ```sh
    sudo zypper install -y ncurses ncurses-devel gcc make wget tar awk git autoconf libtool xz gzip
   ```
 
-* Ubuntu (22.04, 24.04, 24.10, 25.04)
+* Ubuntu (22.04, 24.04, 25.10)
 
   ```sh
    sudo apt-get install -y libncursesw5-dev autotools-dev autoconf build-essential git
@@ -65,7 +66,7 @@ export SOURCE_ROOT=/<source_root>/
 #### 2.2. Download and unpack the htop source code
 ```
     cd $SOURCE_ROOT
-    git clone -b 3.4.1 https://github.com/htop-dev/htop.git
+    git clone -b 3.5.0 https://github.com/htop-dev/htop.git
     cd htop
 ```
 #### 2.3. Configure and build htop
