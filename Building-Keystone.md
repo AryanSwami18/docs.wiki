@@ -10,14 +10,14 @@ The instructions provided below specify the steps to build [Keystone](https://do
 
 * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16.0)
-* Ubuntu (22.04, 24.04)
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General notes:**_
 
 * When following the steps below please use a standard permission user unless otherwise specified
 
 _**Note**:_ 
-* _Keystone(v28.0.0) was verified at the time of creation of these instructions_
+* _Keystone(v29.0.0) was verified at the time of creation of these instructions_
 
 ## 1. Build using script
 
@@ -26,7 +26,7 @@ If you want to build and install Keystone using manual steps, go to step 2.
 Use the following commands to build Keystone using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Keystone). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/28.0.0/build_keystone.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/29.0.0/build_keystone.sh
 
 # Run bash build_keystone.sh -h to see all available options
 bash build_keystone.sh
@@ -36,7 +36,7 @@ bash build_keystone.sh
 
 ```bash
 export PACKAGE_NAME="keystone"
-export PACKAGE_VERSION="28.0.0"
+export PACKAGE_VERSION="29.0.0"
 export SOURCE_ROOT="$(pwd)"
 export PATH="$HOME/.local/bin:$PATH"
 ```
@@ -89,20 +89,33 @@ export PATH="$HOME/.local/bin:$PATH"
 
   ```bash
   python3.12 -m pip install -U pip setuptools wheel
-  python3.12 -m pip install keystone==28.0.0 uwsgi python-openstackclient
+  python3.12 -m pip install keystone==${PACKAGE_VERSION} uwsgi python-openstackclient
   ```
 * SLES
 
   ```bash
   python3.13 -m pip install -U pip setuptools wheel
-  python3.13 -m pip install keystone==28.0.0 uwsgi python-openstackclient
+  python3.13 -m pip install keystone==${PACKAGE_VERSION} uwsgi python-openstackclient
   ```
 * Ubuntu
   
   ```bash
-  export PIP_BREAK_SYSTEM_PACKAGES=1
-  python3 -m pip install -U pip setuptools wheel
-  python3 -m pip install bcrypt==4.0.1 keystone==${PACKAGE_VERSION} python-openstackclient uwsgi
+  sudo mkdir -p /opt/openstack
+  sudo chown -R "$(whoami):$(id -gn)" /opt/openstack
+
+  #Activate the python env
+  python3 -m venv /opt/openstack/venv
+
+  source /opt/openstack/venv/bin/activate
+
+  pip install -U pip setuptools wheel
+  pip install bcrypt==4.0.1 keystone==${PACKAGE_VERSION} python-openstackclient uwsgi
+
+  deactivate
+
+  echo "export PATH=/opt/openstack/venv/bin:\$PATH" | sudo tee /etc/profile.d/openstack-venv.sh >/dev/null
+
+  export PATH="/opt/openstack/venv/bin:$PATH"
   ```
 
 ## 5. Verify Keystone installation
