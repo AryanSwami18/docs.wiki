@@ -3,14 +3,15 @@
 Following versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.10, 9.4, 9.6) have `6.0`
-* SLES 15 SP6 has `9.3`
+* SLES 15 SP7 has `9.3`
 * Ubuntu 22.04 has `10.1`
 * Ubuntu 24.04 has `11.1`
 
-The instructions provided below specify the steps to build or install [GlusterFS](https://www.gluster.org) 11.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build or install [GlusterFS](https://www.gluster.org) 11.2 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6)
-* SLES 15 SP6
+* RHEL (8.10, 9.6, 9.7)
+* SLES 15 SP7
+* Ubuntu (22.04, 24.04)
 
 _**Note**: For Ubuntu (22.04, 24.04), please refer to this [link](https://docs.gluster.org/en/latest/Install-Guide/Install/) to install GlusterFS from the community GlusterFS PPA (`ppa:gluster/glusterfs-11`)._
 
@@ -28,7 +29,7 @@ If you want to build GlusterFS using manual steps, go to Step 1.2.
 Use the following commands to build GlusterFS using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/GlusterFS). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/11.1/build_glusterfs.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/11.2/build_glusterfs.sh
 # Build GlusterFS
 bash build_glusterfs.sh    [Provide -h option to check usage,  -t for executing build with tests]
 ```
@@ -42,7 +43,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   export SOURCE_ROOT=/<source_root>/
   export PREFIX=/usr/local
-  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/11.1/patch
+  export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/GlusterFS/11.2/patch
   
   PATH=${PREFIX}/bin:${PREFIX}/sbin${PATH:+:${PATH}}
   export PATH
@@ -62,13 +63,13 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   yum install -y curl autoconf automake bison dos2unix flex fuse-devel glib2-devel libacl-devel libaio-devel libattr-devel libcurl-devel libibverbs-devel librdmacm-devel libtirpc-devel libuuid-devel libtool libxml2-devel make openssl-devel pkgconfig xz-devel  python3-devel python3-netifaces  readline-devel rpm-build sqlite-devel systemtap-sdt-devel tar git lvm2-devel python3-paste-deploy python3-simplejson python3-sphinx python3-webob python3-pyxattr userspace-rcu-devel rpcgen liburing-devel gperf gperftools-devel
   ```
 
-* RHEL (9.4, 9.6)
+* RHEL (9.6, 9.7)
 
   ```bash
   yum install -y curl autoconf automake bison dos2unix flex fuse-devel glib2-devel libacl-devel libaio-devel libattr-devel libcurl-devel libibverbs-devel librdmacm-devel libtirpc-devel libuuid-devel libtool libxml2-devel make openssl-devel pkgconfig xz-devel  python3-devel python3-netifaces  readline-devel rpm-build sqlite-devel systemtap-sdt-devel tar git lvm2-devel python3-paste-deploy python3-simplejson python3-sphinx python3-webob python3-pyxattr userspace-rcu-devel rpcgen liburing-devel gperf gperftools-devel iproute
   ```
 
-* SLES 15 SP6
+* SLES 15 SP7
 
   ```bash
   zypper install -y curl autoconf automake bison cmake flex fuse-devel gcc-c++ git-core glib2-devel libacl-devel libaio-devel librdmacm1 libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 python3-xattr rdma-core-devel readline-devel openssl-devel zlib-devel which gawk dmraid popt-devel gperftools-devel gperf gperftools libtirpc-devel rpcgen liburing-devel util-linux hostname iproute util-linux-systemd keyutils-devel
@@ -89,10 +90,14 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   cd $SOURCE_ROOT
   git clone https://github.com/gluster/glusterfs
   cd glusterfs
-  git checkout v11.1
-  curl -sSL $PATCH_URL/GFS_RH9.patch | git apply ##For RHEL 9.x
+  git checkout v11.2
+  curl -sSL $PATCH_URL/UB22RHEL9.patch | git apply ##For RHEL 9.x and Ubuntu 22.04
+  curl -sSL $PATCH_URL/UB24.patch | git apply ##For Ubuntu 24.04
+  curl -sSL $PATCH_URL/RHEL8.patch | git apply ##For RHEL 8.10
+  curl -sSL $PATCH_URL/SLES.patch | git apply ##For SLES 15-sp7
   ./autogen.sh
-  ./configure --enable-gnfs  ##For RHEL 8.x, 9.x and SLES 15.x
+  ./configure CFLAGS="-DUSE_URCU_QSBR" --enable-debug --enable-gnfs --without-tcmalloc  ## for Ub22.04 and Ub24.04
+  ./configure --enable-debug --enable-gnfs --without-tcmalloc  ##For RHEL 8.x, 9.x and SLES 15.x
   make 
   make install
   ```
@@ -102,13 +107,13 @@ _**Note**_ : _If `git clone` fails with SSL certificate issue, execute `git conf
 
 ### 2.1. Install the testing dependencies
 
-* RHEL (8.10, 9.4, 9.6)
+* RHEL (8.10, 9.6, 9.7)
   ```
   yum install -y dbench perl-Test-Harness yajl net-tools psmisc nfs-utils xfsprogs attr procps-ng gdb python3
   pip3 install prettytable
   ```
-
-* SLES 15 SP6
+  
+* SLES 15 SP7
   ```
   zypper install -y wget acl attr bc bind-utils gdb libxml2-tools net-tools-deprecated nfs-utils psmisc thin-provisioning-tools vim xfsprogs python3-PrettyTable libselinux-devel selinux-tools popt-devel libyajl2 libyajl-devel sysvinit-tools 
   pip3 install prettytable
@@ -139,20 +144,10 @@ _**Note**_ : _If `git clone` fails with SSL certificate issue, execute `git conf
 
 * Apply patches 
 
-  The following patch fixes the test case `./tests/00-geo-rep/00-georep-verify-non-root-setup.t` (For RHEL 8.x and SLES only) 
+  The following patch fixes the test case `./tests/00-geo-rep/00-georep-verify-non-root-setup.t` (For RHEL 8.x, RHEL 9.x) 
   ```
-  cd $SOURCE_ROOT/glusterfs
-  curl -sSL $PATCH_URL/test.patch | git apply 
-  
   ## For RHEL 8.x
-  ln -s /usr/local/lib/libgfchangelog.so.0 /lib64/libgfchangelog.so
-  ldconfig /usr/local/lib
-  ldconfig /usr/local/lib64
-  ```
-  
-  The following patch fixes the test case `./tests/00-geo-rep/00-georep-verify-non-root-setup.t` (For RHEL 9.x) 
-  ```
-  cd $SOURCE_ROOT/glusterfs
+  ssh-keygen -t rsa -b 4096
   ln -s /usr/local/lib/libgfchangelog.so.0 /lib64/libgfchangelog.so
   ldconfig /usr/local/lib
   ldconfig /usr/local/lib64
@@ -173,95 +168,66 @@ _**Note:**_
 
 * The following test cases fail on s390x and x86_64 both:
 
-   * For RHEL
-    
-     * `./tests/basic/afr/split-brain-favorite-child-policy-client-side-healing.t`
-     * `./tests/basic/afr/client-side-heal.t`
+   * For RHEL 8.10
+     * `./tests/basic/posix/shared-statfs.t`
+        
+   * For RHEL 9.6 and RHEL 9.7
      * `./tests/basic/afr/ta-read.t`
-     * `./tests/features/mandatory-lock-forced.t`
-     * `./tests/00-geo-rep/00-georep-verify-non-root-setup.t`
-     * `./tests/00-geo-rep/00-georep-verify-setup.t`
-     * `./tests/00-geo-rep/01-georep-glusterd-tests.t`
-     * `./tests/00-geo-rep/bug-1600145.t`
-     * `./tests/00-geo-rep/georep-basic-dr-rsync-arbiter.t`
-     * `./tests/00-geo-rep/georep-basic-dr-rsync.t`
-     * `./tests/00-geo-rep/georep-basic-dr-tarssh-arbiter.t`
-     * `./tests/00-geo-rep/georep-basic-dr-tarssh.t`
-     * `./tests/00-geo-rep/georep-basic-rsync-ec.t`
-     * `./tests/00-geo-rep/georep-basic-tarssh-ec.t`
-     * `./tests/00-geo-rep/georep-config-upgrade.t`
-     * `./tests/00-geo-rep/georep-stderr-hang.t`
-   
-   * For SLES
-     
-     * `./tests/basic/afr/arbiter-statfs.t`
-     * `./tests/basic/op_errnos.t`
-     * `./tests/basic/open-fd-snap-delete.t`
-     * `./tests/basic/uss.t`
-     * `./tests/basic/volume-snapshot-clone.t`
-     * `./tests/basic/volume-snapshot-xml.t`
-     * `./tests/basic/volume-snapshot.t`
-     * `./tests/bugs/changelog/bug-1225542.t`
-     * `./tests/bugs/cli/bug-1353156-get-state-cli-validations.t`
      * `./tests/bugs/distribute/bug-1099890.t`
-     * `./tests/bugs/gfapi/bug-1447266/bug-1447266.t`
-     * `./tests/bugs/glusterd/brick-order-check-add-brick.t`
-     * `./tests/bugs/glusterd/bug-1091935-brick-order-check-from-cli-to-glusterd.t`
-     * `./tests/bugs/glusterd/bug-1595320.t`
-     * `./tests/bugs/glusterd/bug-948729/bug-948729-force.t`
-     * `./tests/bugs/glusterd/bug-948729/bug-948729-mode-script.t`
-     * `./tests/bugs/glusterd/bug-948729/bug-948729.t`
-     * `./tests/bugs/glusterd/df-results-post-replace-brick-operations.t`
-     * `./tests/bugs/glusterd/snapshot-operations.t`
-     * `./tests/bugs/posix/bug-1651445.t`
-     * `./tests/bugs/replicate/bug-1586020-mark-dirty-for-entry-txn-on-quorum-failure.t`
-     * `./tests/bugs/replicate/bug-1728770-pass-xattrs.t`
-     * `./tests/bugs/replicate/issue-1254-prioritize-enospc.t`
-     * `./tests/bugs/snapshot/bug-1045333.t`
-     * `./tests/bugs/snapshot/bug-1049834.t`
-     * `./tests/bugs/snapshot/bug-1087203.t`
+     * `./tests/features/mandatory-lock-forced.t` 
+   
+   * For SLES 15SP7
+      * `./tests/00-geo-rep/00-georep-verify-non-root-setup.t`
+     * `./tests/basic/afr/ta-read.t`
+     * `./tests/bugs/distribute/bug-1099890.t`
+     * `./tests/features/mandatory-lock-forced.t`
+
+   * For Ubuntu 22.04 and Ubuntu 24.04
+     * `./tests/basic/ec/gfapi-ec-open-truncate.t`
+     * `./tests/basic/volume-snap-scheduler.t`
+     * `./tests/basic/volume-snapshot-clone-zfs.t`
+     * `./tests/basic/volume-snapshot-xml-zfs.t`
+     * `./tests/basic/volume-snapshot-zfs.t`
+     * `./tests/bugs/rpc/bug-954057.t`
+     * `./tests/bugs/snapshot/bug-1049834-zfs.t`
+     * `./tests/bugs/snapshot/bug-1087203-zfs.t`
+     * `./tests/bugs/snapshot/bug-1090042-zfs.t`
+     * `./tests/bugs/snapshot/bug-1109770-zfs.t`
+     * `./tests/bugs/snapshot/bug-1109889-zfs.t`
+     * `./tests/bugs/snapshot/bug-1112613-zfs.t`
+     * `./tests/bugs/snapshot/bug-1113975-zfs.t`
+     * `./tests/bugs/snapshot/bug-1155042-dont-display-deactivated-snapshots-zfs.t`
+     * `./tests/bugs/snapshot/bug-1157991-zfs.t`
+     * `./tests/bugs/snapshot/bug-1162462-zfs.t`
+     * `./tests/bugs/snapshot/bug-1162498-zfs.t`
+     * `./tests/bugs/snapshot/bug-1166197-zfs.t`
+     * `./tests/bugs/snapshot/bug-1168875-zfs.t`
+     * `./tests/bugs/snapshot/bug-1202436-calculate-quota-cksum-during-snap-restore-zfs.t`
+     * `./tests/bugs/snapshot/bug-1205592-zfs.t`
+     * `./tests/bugs/snapshot/bug-1227646-zfs.t`
+     * `./tests/bugs/snapshot/bug-1232430-zfs.t`
+     * `./tests/bugs/snapshot/bug-1250387-zfs.t`
+     * `./tests/bugs/snapshot/bug-1275616-zfs.t`
+     * `./tests/bugs/snapshot/bug-1279327-zfs.t`
+     * `./tests/bugs/snapshot/bug-1399598-uss-with-ssl-zfs.t`
+     * `./tests/bugs/snapshot/bug-1512451-snapshot-creation-failed-after-brick-reset-zfs.t`
+     * `./tests/bugs/snapshot/bug-1597662-zfs.t`
+     * `./tests/bugs/snapshot/bug-1618004-fix-memory-corruption-in-snap-import-zfs.t`
+    
+   * For Ubuntu 22.04
+     * `./tests/basic/posix/shared-statfs.t`
+     * `./tests/bugs/glusterfs-server/bug-887145.t`
+     * `./tests/bugs/snapshot/bug-1045333-zfs.t`
      * `./tests/bugs/snapshot/bug-1109770.t`
      * `./tests/bugs/snapshot/bug-1109889.t`
-     * `./tests/bugs/snapshot/bug-1112613.t`
-     * `./tests/bugs/snapshot/bug-1113975.t`
-     * `./tests/bugs/snapshot/bug-1155042-dont-display-deactivated-snapshots.t`
-     * `./tests/bugs/snapshot/bug-1157991.t`
-     * `./tests/bugs/snapshot/bug-1162462.t`
-     * `./tests/bugs/snapshot/bug-1162498.t`
-     * `./tests/bugs/snapshot/bug-1166197.t`
-     * `./tests/bugs/snapshot/bug-1168875.t`
-     * `./tests/bugs/snapshot/bug-1202436-calculate-quota-cksum-during-snap-restore.t`
-     * `./tests/bugs/snapshot/bug-1227646.t`
-     * `./tests/bugs/snapshot/bug-1232430.t`
-     * `./tests/bugs/snapshot/bug-1250387.t`
-     * `./tests/bugs/snapshot/bug-1275616.t`
-     * `./tests/bugs/snapshot/bug-1279327.t`
-     * `./tests/bugs/snapshot/bug-1322772-real-path-fix-for-snapshot.t`
-     * `./tests/bugs/snapshot/bug-1399598-uss-with-ssl.t`
-     * `./tests/bugs/snapshot/bug-1512451-snapshot-creation-failed-after-brick-reset.t`
-     * `./tests/bugs/snapshot/bug-1597662.t`
-     * `./tests/bugs/snapshot/bug-1618004-fix-memory-corruption-in-snap-import.t`
+     * `./tests/bugs/snapshot/bug-1316437.t`
+     * `./tests/bugs/snapshot/bug-1316437-zfs.t`
 
-* The following test cases are passing on master branch:
-
-  * For RHEL
-    
-    * `./tests/bugs/glusterd/bug-1699339.t`
-
-  * For SLES
-    
-     * `./tests/basic/afr/client-side-heal.t`
-     * `./tests/basic/afr/split-brain-favorite-child-policy-client-side-healing.t`
+   * For Ubuntu 24.04
      * `./tests/basic/afr/ta-read.t`
-     * `./tests/basic/distribute/file-create.t`
-     * `./tests/basic/posix/shared-statfs.t`
-     * `./tests/basic/posix/zero-fill-enospace.t`
-     * `./tests/bugs/fuse/bug-858488-min-free-disk.t`
-     * `./tests/bugs/glusterd/brick-mux-validation-in-cluster.t`
-     * `./tests/bugs/glusterd/bug-1699339.t`
-     * `./tests/bugs/replicate/bug-1561129-enospc.t`
+     * `./tests/bugs/distribute/bug-1099890.t`
      * `./tests/features/mandatory-lock-forced.t`
-     * `./tests/features/weighted-rebalance.t`
+   
 
 ## 3. Run the GlusterFS Daemon (Optional)
 
@@ -271,7 +237,7 @@ glusterd
 Similar logs should be output in `/var/log/glusterfs/glusterd.log`:
 
 ```bash
-[2025-10-03 08:18:46.343505 +0000] I [MSGID: 100030] [glusterfsd.c:2874:main] 0-glusterd: Started running version [{arg=glusterd}, {version=11.1}, {cmdlinestr=glusterd}]
+[2025-10-03 08:18:46.343505 +0000] I [MSGID: 100030] [glusterfsd.c:2874:main] 0-glusterd: Started running version [{arg=glusterd}, {version=11.2}, {cmdlinestr=glusterd}]
 
 ```
 
