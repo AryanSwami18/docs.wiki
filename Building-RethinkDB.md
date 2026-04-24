@@ -3,8 +3,10 @@
 
 The instructions specify the steps to build [RethinkDB](https://www.rethinkdb.com/) version v2.4.4 on Linux on IBM Z for following distributions:
 
-*	RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-*	SLES 15 SP6
+*	RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+*	SLES (15 SP7, 16)
+
+*	Ubuntu 24.04
 
 _**Note**: For Ubuntu 22.04, please refer to this [link](https://rethinkdb.com/docs/install/ubuntu/) to install RethinkDB from the community RethinkDB repository._
 
@@ -34,24 +36,39 @@ export SOURCE_ROOT=/<source_root>/
 ```
 #### 2.1. Install the Dependencies
 
-  * RHEL (8.8, 8.10)
+  * RHEL (8.10)
 
   ```bash
 sudo yum install -y python2-devel python2 openssl-devel libcurl-devel jemalloc-devel wget tar unzip bzip2 m4 git-core boost gcc-c++ ncurses-devel curl which patch make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler xz
 sudo ln -s /usr/bin/python2 /usr/bin/python
   ```
 
-  * RHEL (9.2, 9.4, 9.5)
+  * RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
 ```bash
 sudo yum install -y openssl-devel libcurl-devel jemalloc-devel wget tar unzip bzip2 m4 git-core boost gcc-c++ ncurses-devel curl which patch make ncurses zlib-devel zlib procps protobuf-devel protobuf-compiler xz	
 ```
 
-* SLES 15 SP6
+* SLES 15 SP7
 ```bash
 sudo zypper install -y gcc gcc-c++ make libopenssl-devel zlib-devel wget tar patch unzip autoconf automake m4 libtool libicu-devel protobuf-devel libprotobuf-c-devel boost-devel termcap curl libcurl-devel git bzip2 awk gzip xz readline-devel libncurses5 ncurses-devel netcfg libbz2-devel glibc-locale	
 ```
 
-#### 2.2. Build and Install Python 2.7.18 (for RHEL 9.x and SLES 15 SP6 only)
+* SLES 16
+
+```bash
+sudo zypper install -y gcc13 gcc13-c++ make libopenssl-devel zlib-devel wget tar patch unzip autoconf automake m4 libtool libicu-devel protobuf-devel protobuf-c-devel boost-devel curl libcurl-devel git bzip2 gawk gzip xz readline-devel libncurses5 ncurses-devel netcfg libbz2-devel glibc-locale which
+sudo ln -sf $(which gcc-13) /usr/local/bin/gcc
+sudo ln -sf $(which g++-13) /usr/local/bin/g++
+sudo ln -sf $(which gcc-ar-13) /usr/local/bin/gcc-ar
+```
+
+* Ubuntu 24.04
+```bash
+sudo apt update
+sudo apt install -y gcc g++ protobuf-compiler libjemalloc-dev libncurses-dev libboost-dev curl openssl make xz-utils bzip2 libssl-dev m4
+```
+
+#### 2.2. Build and Install Python 2.7.18 (Not applicable for RHEL 8.x)
 ```
 wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
 tar -xvf Python-2.7.18.tar.xz
