@@ -13,11 +13,11 @@ _**General Notes:**_
 
 Apache ActiveMQ binaries are available and can be downloaded from [here](http://archive.apache.org/dist/activemq). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ _Apache ActiveMQ(v6.2.4) was verified at the time of creation of these instructions_
+_**Note:**_ _Apache ActiveMQ(v6.2.5) was verified at the time of creation of these instructions_
 
 ## 1. Install Dependencies
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
   ```shell
   sudo yum install -y wget tar net-tools curl procps
   ```
@@ -46,7 +46,7 @@ _**Note:**_ _Apache ActiveMQ(v6.2.4) was verified at the time of creation of the
   * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21 or 25) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
@@ -60,7 +60,7 @@ _**Note:**_ _Apache ActiveMQ(v6.2.4) was verified at the time of creation of the
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
@@ -74,7 +74,7 @@ _**Note:**_ _Apache ActiveMQ(v6.2.4) was verified at the time of creation of the
     ```
   
 * With OpenJDK 25
-  * RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-25-openjdk-devel
     ```
@@ -132,7 +132,7 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
   * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
   (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
     ```
-    INFO  | Apache ActiveMQ 6.2.4 (localhost, ID:55ec29744b28-46765-1776422241289-0:1) started
+    INFO  | Apache ActiveMQ 6.2.5 (localhost, ID:55ec29744b28-46765-1776422241289-0:1) started
     ```
 * Listen port
     * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
