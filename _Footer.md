@@ -1,1 +1,1 @@
-The information provided in this article is accurate at the time of writing, but on-going development in the open-source projects involved may make the information incorrect or obsolete. Please open issue or contact us on [IBM Z Community](https://www.ibm.com/community/z/usergroups/opensource) if you have any questions or feedback.
+The information provided in this article is accurate at the time of writing, but on-going development in the open-source projects involved may make the information incorrect or obsolete. Please open issue if you have any questions or feedback.
