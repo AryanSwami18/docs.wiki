@@ -1,10 +1,10 @@
 # Building noble-hashes
 
-The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 2.0.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) 2.2.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES (15 SP6, 15 SP7)
-* Ubuntu (22.04, 24.04, 25.04)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* SLES 15 SP7
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 
@@ -19,25 +19,20 @@ _**General Notes:**_
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.10, 9.4, 9.6, 10.0)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 
   ```bash
+  sudo yum module enable nodejs:20 # Only for RHEL 8.10
   sudo yum install -y --allowerasing tar xz wget curl git nodejs npm
-  ```
-
-* SLES (15 SP6, 15 SP7)
-
-  ```bash
-  sudo zypper install -y nodejs20 npm20 tar xz wget curl git
   ```
 
 * SLES 15 SP7
 
   ```bash
-  sudo zypper install -y nodejs20 npm22 tar xz wget curl git
+  sudo zypper install -y nodejs22 npm22 tar xz wget curl git
   ```
 
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.10)
 
   ```bash
   sudo apt-get update
@@ -53,11 +48,11 @@ sudo npm install @noble/hashes
 ### 3. Verification(Optional)
 
 ```bash
-npm show @noble/hashes version
+sudo npm show @noble/hashes version
 ```
 The output should be similar to:
 ```bash
-2.0.1
+2.2.0
 ```
 
 ## References
