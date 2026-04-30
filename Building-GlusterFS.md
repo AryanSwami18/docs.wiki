@@ -2,7 +2,7 @@
 
 Following versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.10, 9.4, 9.6) have `6.0`
+* RHEL (8.10, 9.6, 9.7) have `6.0`
 * SLES 15 SP7 has `9.3`
 * Ubuntu 22.04 has `10.1`
 * Ubuntu 24.04 has `11.1`
