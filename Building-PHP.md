@@ -3,7 +3,7 @@
 Below versions of PHP are available in respective distributions at the time of creation of these build instructions:
 
 - RHEL 8.10 has `7.2.24`
-- RHEL (9.4, 9.6, 9.7) have `8.0.30`
+- RHEL (9.6, 9.7) have `8.0.30`
 - RHEL (10.0, 10.1) have `8.3.29`
 - SLES 15 SP7 has `8.3.29`
 - SLES 16 has `8.4.16`
@@ -11,9 +11,9 @@ Below versions of PHP are available in respective distributions at the time of c
 - Ubuntu 24.04 has `8.3.6`
 - Ubuntu 25.10 has `8.4.11`
 
-The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.5.4 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [PHP](https://www.php.net/) v8.5.5 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+- RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 - SLES (15 SP7, 16)
 - Ubuntu (22.04, 24.04, 25.10)
 
@@ -29,7 +29,7 @@ If you want to build PHP using manual steps, go to STEP 2.
 Use the following commands to build PHP using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/PHP). Please make sure you have wget installed.
 
 ```
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.5.4/build_php.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.5.5/build_php.sh
 
 # Build PHP
 bash build_php.sh   [Provide -t option for executing build with tests]
@@ -42,7 +42,7 @@ If the build completes successfully, PHP is installed. Proceed to Step 6 to veri
 ```bash
 export SOURCE_ROOT=/<source_root>/
 PACKAGE_NAME="PHP"
-PACKAGE_VERSION="8.5.4"
+PACKAGE_VERSION="8.5.5"
 PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
 ```
 
@@ -54,7 +54,7 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   sudo yum install -y autoconf curl libtool openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ bzip2 wget glibc-langpack-en
   ```
 
-- RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
+- RHEL (9.6, 9.7, 10.0, 10.1)
 
   ```bash
   sudo yum install -y autoconf libtool openssl-devel libcurl-devel libxml2 libxml2-devel readline readline-devel libzip-devel libzip nginx openssl pkgconf zlib-devel sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel git tar make binutils bzip2 gcc gcc-c++ wget glibc-gconv-extra glibc-locale-source
@@ -218,10 +218,10 @@ sudo cp php.ini-development $PREFIX/lib/
 The output should be similar to:
 
 ```bash
-PHP 8.5.4 (cli) (built: Mar 19 2026 10:38:56) (NTS)
+PHP 8.5.5 (cli) (built: Apr 22 2026 13:20:59) (NTS)
 Copyright (c) The PHP Group
-Zend Engine v4.5.4, Copyright (c) Zend Technologies
-    with Zend OPcache v8.5.4, Copyright (c), by Zend Technologies
+Zend Engine v4.5.5, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.5, Copyright (c), by Zend Technologies
 ```
 
 ### References:
