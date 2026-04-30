@@ -21,7 +21,7 @@ Use the following commands to build Apache CloudStack using the build [script](h
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CloudStack/4.22.0.0/build_cloudstack.sh
 
 # Build Apache CloudStack
-bash build_cloudsatck.sh [The script will use the distro provided Python version, i.e., Python 3.6.8 on RHEL 8.10, Python 3.10 on RHEL 9.x and install python 3.10 for RHEL 10.0]
+bash build_cloudstack.sh [The script will use the distro provided Python version, i.e., Python 3.6.8 on RHEL 8.10, Python 3.10 on RHEL 9.x and install python 3.10 for RHEL 10.0]
 ```
 In case of error, check `logs` for more details or go to STEP 2 to follow manual build steps.
 
@@ -106,7 +106,7 @@ nvm use 10
 
 NVM_BIN=$(nvm which current | xargs dirname)
 sudo ln -sf "$NVM_BIN/node" /usr/local/bin/node
-sudo ln -sf "$NVM_BIN/npm" /usr/local/bin/np
+sudo ln -sf "$NVM_BIN/npm" /usr/local/bin/npm
 ```
 
 #### 2.4. Install Java
@@ -241,9 +241,6 @@ replace_line_in_file() {
     replace_line_in_file debian/control "$search" "Depends: \${misc:Depends}, \${python3:Depends}, genisoimage, nfs-common, python3-netaddr"
     replace_line_in_file debian/control "Depends: \${misc:Depends}, python3-pip, python3-dev, libffi-dev" "Depends: \${misc:Depends}, libffi-dev"
     replace_line_in_file debian/rules "$(printf '\t')cd ui && npm install && npm run build && cd .." "$replacement_line"
-
-    # Ubuntu-24.10
-    sed -i '/mkdir -p $(DESTDIR)\/usr\/share\/$(PACKAGE)-marvin/s/$/ \&\& cp tools\/marvin\/dist\/marvin-\*.tar.gz tools\/marvin\/dist\/Marvin-\*.tar.gz/' debian/rules
     ```
 
 #### 3.3. Build and Install
