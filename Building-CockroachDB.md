@@ -1,7 +1,7 @@
 # Building CockroachDB
 
-The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 25.4.5 on Linux on IBM Z for the following distributions:
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [CockroachDB](https://www.cockroachlabs.com/) version 25.4.8 on Linux on IBM Z for the following distributions:
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * Ubuntu (22.04, 24.04, 25.10)
 
 ### _**Important Notes:**_
@@ -13,7 +13,7 @@ The instructions provided below specify the steps to build [CockroachDB](https:/
     sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm
     ```
   
-  * RHEL (9.4, 9.6, 9.7)
+  * RHEL (9.6, 9.7)
     ```bash
     sudo subscription-manager repos --enable codeready-builder-for-rhel-9-$(arch)-rpms
     sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
@@ -36,7 +36,7 @@ If you'd like to build CockroachDB using the manual steps, please go to STEP 2.
 Use the following commands to build CockroachDB using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/CockroachDB). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/25.4.5/build_crdb.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/25.4.8/build_crdb.sh
 
 # Build CockroachDB
 bash build_crdb.sh   [Provide -t option for executing build with tests]
@@ -47,7 +47,7 @@ If the build completes successfully, go to STEP 5. In case of error, check logs 
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/25.4.5/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/CockroachDB/25.4.8/patch
 ```
 ### 2.1.  Install Basic Dependencies
 
@@ -56,7 +56,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 zlib-devel diffutils libtool libarchive openssl-devel keyutils-libs-devel bsdtar
   ```
 
-* RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (9.6, 9.7, 10.0, 10.1)
   ```bash
   sudo yum install -y gcc-c++ git ncurses-devel make cmake automake bison patch wget tar xz zip unzip java-21-openjdk-devel python3 zlib-devel diffutils libtool libarchive keyutils-libs-devel bsdtar
   ```
@@ -66,7 +66,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
   sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev openjdk-21-jdk libarchive-tools
   ```
     
-* Ubuntu (24.04)
+* Ubuntu 24.04
   ```shell
   sudo apt-get update && sudo apt-get -y install zip unzip autoconf automake wget make libssl-dev libncurses5-dev bison xz-utils patch g++ curl git python3 cmake netbase libresolv-wrapper libkeyutils-dev openjdk-21-jdk bzip2 libarchive-tools
   ```
@@ -114,7 +114,7 @@ patch -p1 < bazel.patch || error "Patch bazel"
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk && export PATH=$JAVA_HOME/bin:$PATH
 ```
 ```bash
-# only on Ubuntu 25.10
+# only on Ubuntu
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x && export PATH=$JAVA_HOME/bin:$PATH
 ```
 ```bash
@@ -155,7 +155,7 @@ bazel build @aspect_bazel_lib//tools/copy_to_directory
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b v25.4.5 --depth 1 https://github.com/cockroachdb/cockroach.git
+    git clone -b v25.4.8 --depth 1 https://github.com/cockroachdb/cockroach.git
     cd cockroach
     ```
 
@@ -218,12 +218,12 @@ cockroach version
 _Output should look like:_
 
 ```bash
-Build Tag:        v25.4.5-dev
+Build Tag:        v25.4.8-dev
 Build Time:       
 Distribution:     CCL
 Platform:         linux s390x
 Go Version:       go1.23.12 X:nocoverageredesign
-C Compiler:       gcc 11.5.0 20240719 (Red Hat 11.5.0-11)
+C Compiler:       gcc 8.5.0 20210514 (Red Hat 8.5.0-28)
 Build Commit ID:  
 Build Type:       
 Enabled Assertions: false
