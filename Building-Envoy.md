@@ -99,7 +99,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-*   Ubuntu (24.04, 24.10, 25.04)
+*   Ubuntu 24.04
     ```bash
     sudo apt-get update
     sudo apt-get install -y autoconf curl wget git libtool patch python3-pip virtualenv pkg-config locales gcc g++ openssl libssl-dev build-essential openjdk-21-jdk-headless python3 zip unzip
