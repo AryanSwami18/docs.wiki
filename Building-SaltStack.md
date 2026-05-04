@@ -46,7 +46,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo yum install -y procps-ng zeromq-devel cyrus-sasl-devel gcc gcc-c++ rust cargo git libffi-devel libtool libxml2-devel libxslt-devel make man openssl-devel swig tar wget cmake python3-devel python3-pip bzip2-devel sqlite-devel
     ```
         
-*   SLES (SP7, 16.0)
+*   SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y curl cyrus-sasl-devel gawk gcc gcc-c++ git openssh-clients systemd python3-devel python3-pip libopenssl-devel libxml2-devel libxslt-devel make man tar wget cmake libnghttp2-devel gdbm-devel libbz2-devel libdb-4_8-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite3-devel tk-devel xz-devel zlib-devel gzip bzip2 cargo
     ```
@@ -110,7 +110,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 * Install Python packages-
     ```bash
     python3 -m pip install setuptools wheel && python3 -m pip wheel cassandra-driver==3.28.0 websocket-client==0.40.0 --no-build-isolation
-	pip3 install pyzmq PyYAML cryptography msgpack jinja2 psutil tornado python-dateutil genshi looseversion packaging distro  
+	pip3 install pyzmq PyYAML cryptography==46.0.7 msgpack jinja2 psutil tornado python-dateutil genshi looseversion packaging distro  
     ```
 
 ## 3. Build and install
