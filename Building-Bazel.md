@@ -1,6 +1,6 @@
 # Building Bazel
 
-Following instructions specify the steps to build [Bazel](http://bazel.io/) version 8.5.1 on Linux on IBM Z:
+Following instructions specify the steps to build [Bazel](http://bazel.io/) version 9.0.1 on Linux on IBM Z:
 
 * Ubuntu (22.04, 24.04, 25.10)
 
@@ -17,7 +17,7 @@ Following instructions specify the steps to build [Bazel](http://bazel.io/) vers
    Use the following commands to build Bazel using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Bazel). Please make sure you have wget installed.
 
 ```shell
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.5.1/build_bazel.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/9.0.1/build_bazel.sh
 
 # Build Bazel
 bash build_bazel.sh   [Provide -t option for executing build with tests]
@@ -29,7 +29,7 @@ In case of any errors, check `logs` for more details or go to STEP 1.2 to follow
 * Set environment variable `SOURCE_ROOT`:
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/8.5.1/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Bazel/9.0.1/patch"
 sudo apt-get update
 source "/etc/os-release"
 DISTRO="$ID-$VERSION_ID"
@@ -37,7 +37,7 @@ DISTRO="$ID-$VERSION_ID"
 
 * Ubuntu 22.04
 ```shell
-sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3 gcc-11 g++-11
+sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed expect file git gnupg2 iproute2 iputils-ping mkisofs lcov less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3 gcc-11 g++-11 openjdk-21-source openjdk-25-jdk clang clang-tools-14
 sudo ln -sf /usr/bin/python3 /usr/bin/python
 sudo ln -sf /usr/bin/gcc-11 /usr/bin/gcc
 sudo ln -sf /usr/bin/g++-11 /usr/bin/g++
@@ -46,7 +46,7 @@ sudo ln -sf /usr/bin/gcov-11 /usr/bin/gcov
 
 * Ubuntu (24.04, 25.10)
 ```shell
-sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed file git iproute2 iputils-ping mkisofs less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3 gcc-13 g++-13 cmake
+sudo apt-get install -y --no-install-recommends bind9-host build-essential coreutils curl dnsutils ed file git iproute2 iputils-ping mkisofs less libssl-dev lsb-release netcat-openbsd openjdk-21-jdk-headless zip zlib1g-dev unzip wget python3 gcc-13 g++-13 cmake openjdk-21-source openjdk-25-jdk clang clang-tools-18
 sudo ln -sf /usr/bin/python3 /usr/bin/python
 sudo ln -sf /usr/bin/gcc-13 /usr/bin/gcc
 sudo ln -sf /usr/bin/g++-13 /usr/bin/g++
@@ -84,33 +84,33 @@ cd netty
 mvn clean install -DskipTests
 ```
 
-* Download Bazel 8.5.1 distribution archive:
+* Download Bazel 9.0.1 distribution archive:
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/bazelbuild/bazel/releases/download/8.5.1/bazel-8.5.1-dist.zip
+wget https://github.com/bazelbuild/bazel/releases/download/9.0.1/bazel-9.0.1-dist.zip
 mkdir -p dist/bazel && cd dist/bazel
-unzip -q ../../bazel-8.5.1-dist.zip
+unzip -q ../../bazel-9.0.1-dist.zip
 chmod -R +w .
+curl -sSL "${PATCH_URL}/protobuf.patch" | git apply --ignore-whitespace -
 ```
 
 * Build the bootstrap bazel:
 ```shell
 cd ${SOURCE_ROOT}/dist/bazel
-env EXTRA_BAZEL_ARGS="--java_runtime_version=21 \
-    --java_language_version=21 \
-    --tool_java_runtime_version=21 \
-    --tool_java_language_version=21" \
-    bash ./compile.sh
+bash ./compile.sh
 ```
 
-* Checkout the Bazel 8.5.1 source code and apply the patch:
+* Checkout the Bazel 9.0.1 source code and apply the patch:
 ```shell
 cd $SOURCE_ROOT
-git clone --depth 1 -b 8.5.1 https://github.com/bazelbuild/bazel.git
+git clone --depth 1 -b 9.0.1 https://github.com/bazelbuild/bazel.git
 cd bazel
 curl -sSLO $PATCH_URL/bazel.patch
 patch -p1 < bazel.patch
 rm -f bazel.patch
+curl -sSL "${PATCH_URL}/protobuf.patch" | git apply --ignore-whitespace -
+cd third_party
+wget "${PATCH_URL}/rules_fuzzing.patch"
 ```
 
 * Copy the netty and netty-tcnative jar into the respective bazel directory:
@@ -138,7 +138,7 @@ cp $SOURCE_ROOT/netty-tcnative/openssl-classes/target/netty-tcnative-classes-2.0
 * Build Bazel:
 ```shell
 cd $SOURCE_ROOT/bazel
-${SOURCE_ROOT}/dist/bazel/output/bazel build --enable_bzlmod --lockfile_mode=update -c opt --stamp --embed_label "8.5.1" //src:bazel //src:bazel_jdk_minimal //src:test_repos //src/main/java/...
+${SOURCE_ROOT}/dist/bazel/output/bazel build --java_runtime_version=additionaljdk --tool_java_runtime_version=additionaljdk --stamp --embed_label "9.0.1" //src:bazel
 mkdir output
 cp bazel-bin/src/bazel output/bazel
 ```
@@ -147,7 +147,7 @@ cp bazel-bin/src/bazel output/bazel
 ```shell
 cd $SOURCE_ROOT/bazel
 ./output/bazel --version
-bazel 8.5.1
+bazel 9.0.1
 ```
 
 ## 2. Execute Test Suite (Optional)
@@ -158,62 +158,49 @@ export LC_ALL=C.UTF-8     #only for ubuntu-24.04
 export LANG=en_US.UTF-8   #only for ubuntu-24.04
 
 cd $SOURCE_ROOT/bazel
-./output/bazel --host_jvm_args=-Xmx2g test --enable_bzlmod --lockfile_mode=update -c opt --build_tests_only --flaky_test_attempts=1 --test_timeout=3600 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures \
--- //scripts/... //src/java_tools/... //src/main/starlark/tests/builtins_bzl/... //src/test/... //src/tools/execlog/... //src/tools/one_version/... //src/tools/singlejar/... //src/tools/workspacelog/... //third_party/ijar/... //tools/aquery_differ/... //tools/python/... //tools/bash/... \
--//src/test/shell/bazel:bazel_android_tools_test
+./output/bazel --host_jvm_args=-Xmx2g test --lockfile_mode=update -c opt --build_tests_only --flaky_test_attempts=1 --test_timeout=3600 --show_progress_rate_limit=5 --terminal_columns=143 --show_timestamps --verbose_failures --java_runtime_version=additionaljdk --tool_java_runtime_version=additionaljdk \
+-- //scripts/... //src/java_tools/... //src/main/starlark/tests/builtins_bzl/... //src/test/... //src/tools/execlog/... //src/tools/one_version/... //src/tools/singlejar/... //src/tools/workspacelog/... //third_party/ijar/... //tools/aquery_differ/... //tools/python/...
 ```
 * Run individual test:
 ```shell
 cd $SOURCE_ROOT/bazel
-./output/bazel test --enable_bzlmod --lockfile_mode=update -c opt --cache_test_results=no --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --show_timestamps --verbose_failures -- //<module_name>:<testcase_name>
+./output/bazel test --lockfile_mode=update -c opt --cache_test_results=no --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --show_timestamps --verbose_failures -- //<module_name>:<testcase_name>
 ```
   For example:
 ```shell
 cd $SOURCE_ROOT/bazel
-./output/bazel test --enable_bzlmod --lockfile_mode=update -c opt --cache_test_results=no --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --show_timestamps --verbose_failures -- //src/test/cpp/util:md5_test
+./output/bazel test --lockfile_mode=update -c opt --cache_test_results=no --build_tests_only --flaky_test_attempts=3 --test_timeout=3600 --show_progress_rate_limit=5 --show_timestamps --verbose_failures -- //src/test/cpp/util:md5_test
 ```
 _**Notes:**_
 
-  _1. Some tests have been excluded in the `bazel test` command above:_
-  * `//src/test/py/bazel:mod_command_test` fails as buildozer binary does not have support for s390x in 7.2.1 version.
-  * `//src/test/shell/bazel:command_profiler_test` fails as async-profiler does not have support for s390x.
+_1. Following test fails as async-profiler does not have support for s390x:_
+* `//src/test/shell/bazel:command_profiler_test`
 
-  _2. The following test would be skipped, since prebuilt `ijar` and `singlejar` binaries haven't been released for s390x:_
-  * `//src/test/shell/bazel:bazel_java_test_defaults_prebuilt`
+_2. The following test would be skipped, since prebuilt `ijar` and `singlejar` binaries haven't been released for s390x:_
+* `//src/test/shell/bazel:bazel_java_test_defaults_prebuilt`
   
 _3. The following test would fail unless IPv6 is enabled on the system:_
-
 * `//src/test/java/com/google/devtools/build/lib/bazel/bzlmod:BzlmodTests`
 
-_4. Below test case fail on both s390x and x86_64 on all distros:_
+_4. We are investigating following test failures on s390x:_
+```
+//src/test/shell/bazel:path_mapping_test
+//src/test/shell/bazel:starlark_repository_test
+//src/test/shell/integration:bazel_java_test
+  ```
 
-* `//src/test/java/com/google/devtools/build/lib/vfs:VfsTests`
-
-_5. Below 8 tests fail on Ubuntu 25.10 on both intel and s390x:_
+_5. Below tests fail on Ubuntu 25.10 on both intel and s390x:_
 ```
 //src/main/starlark/tests/builtins_bzl:cc_builtin_tests
 //src/test/shell:shell_utils_symlinks_test
 //src/test/shell:shell_utils_test
 //src/test/shell/bazel:bazel_coverage_cc_head_test_gcc
 //src/test/shell/bazel:bazel_coverage_cc_released_test_gcc
-//src/test/shell/bazel:path_mapping_test
 //src/test/java/com/google/devtools/build/lib/skyframe/rewinding:RewindingTest
-//src/test/shell/bazel:bazel_cc_code_coverage_test
   ```
-  _6. Below 1 test case fail on ubuntu 24.04 on both intel and s390x:_ 
-```
-//src/test/shell/bazel:bazel_cc_code_coverage_test
-```
-  _7. More information on running Bazel in a low memory environment:_
-  * [https://bazel.build/advanced/performance/memory](https://bazel.build/advanced/performance/memory)
 
-## 3. Use the new module-focused external dependencies management system in Bazel (Optional)
-
-The new module-focused `MODULE.bazel` system can be enabled by the flag `--enable_bzlmod`, for example:
-```shell
-cd $SOURCE_ROOT/bazel
-./output/bazel build --enable_bzlmod //src:bazel_nojdk
-```
+_6. More information on running Bazel in a low memory environment:_
+* [https://bazel.build/advanced/performance/memory](https://bazel.build/advanced/performance/memory)
 
 ## References:
    - https://bazel.build/
