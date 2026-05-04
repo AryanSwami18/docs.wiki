@@ -3,7 +3,7 @@
 Below versions of NGINX are available in respective distributions at the time of creation of these build instructions:
 
 *    RHEL 8.10 has `1.14.1`
-*    RHEL (9.4, 9.6, 9.7) have `1.20.1`
+*    RHEL (9.6, 9.7) have `1.20.1`
 *    RHEL (10.0,10.1) have `1.26.3`
 *    SLES 15 SP7 has `1.21.5`
 *    SLES 16 has `1.27.2`
@@ -12,9 +12,9 @@ Below versions of NGINX are available in respective distributions at the time of
 *    Ubuntu 25.10 has `1.28.0`
 
 
-The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.28.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.30.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16.0)
 * Ubuntu (22.04, 24.04, 25.10)
 
@@ -32,7 +32,7 @@ The instructions provided below specify the steps to build [NGINX](http://nginx.
    Use the following commands to build nginx using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.28.1/build_nginx.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.30.0/build_nginx.sh
 
    # Build nginx
    bash build_nginx.sh  
@@ -44,42 +44,46 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.30.0/patch"
 ```
-  
-* RHEL (8.10, 9.4, 9.6, 9.7)
+
+* RHEL (8.10, 9.6, 9.7)
   ```source-shell
-  sudo yum install -y pcre-devel wget tar xz gcc make zlib-devel diffutils
+  sudo yum install -y git pcre-devel wget tar xz gcc make zlib-devel diffutils
   ```
 
 * RHEL (10.0,10.1)
   ```source-shell
-  sudo yum install -y pcre2-devel wget tar xz gcc make zlib-devel diffutils
+  sudo yum install -y git patch curl pcre2-devel wget tar xz gcc make zlib-devel diffutils
   ```
 
 * SLES (15 SP7, 16.0)
   ```source-shell
-  sudo zypper install -y pcre-devel curl wget tar xz gcc make zlib-devel diffutils gzip
+  sudo zypper install -y git pcre-devel curl wget tar xz gcc make zlib-devel diffutils gzip
   ```
 	
 * Ubuntu (22.04, 24.04, 25.10)
   ```source-shell
   sudo apt-get update
-  sudo apt-get install -y curl wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
+  sudo apt-get install -y git curl wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
   ```
 
-### 1.3. Download and unpack the NGINX 1.28.1 source package
+### 1.3. Download and unpack the NGINX 1.30.0 source package
 
 ```source-shell
 cd $SOURCE_ROOT
-wget http://nginx.org/download/nginx-1.28.1.tar.gz
-tar xvf nginx-1.28.1.tar.gz
-cd nginx-1.28.1
+wget http://nginx.org/download/nginx-1.30.0.tar.gz
+tar xvf nginx-1.30.0.tar.gz
+cd nginx-1.30.0
 ```
 
 ### 1.4. Build and Install NGINX
 
 * Build NGINX
   ```source-shell
+  #For RHEL 10.x only
+  curl -fsSL "${PATCH_URL}/nginx.patch" | git apply -
+
   ./configure
   make
   sudo make install
@@ -179,7 +183,7 @@ Navigate a web browser to the address of the server running NGINX. The browser s
   sudo yum install -y libedit-devel gd-devel pcre2-devel perl perl-devel openssl-devel libxml2-devel libxslt-devel perl-Cache-Memcached perl-CryptX perl-GD perl-IO-Socket-SSL perl-Test-Harness perl-HTTP-Request-AsCGI perl-FCGI uwsgi uwsgi-plugin-python3
   ```
 
-* RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (9.6, 9.7, 10.0, 10.1)
   ```source-shell
   sudo yum install -y libedit-devel gd-devel pcre2-devel perl perl-devel openssl-devel libxml2-devel libxslt-devel perl-Cache-Memcached perl-CryptX perl-GD perl-IO-Socket-SSL perl-Test-Harness perl-HTTP-Request-AsCGI perl-FCGI uwsgi uwsgi-plugin-python3 ffmpeg-free
   ```
@@ -202,10 +206,10 @@ Navigate a web browser to the address of the server running NGINX. The browser s
 
 * Note: For SLES 16.0, install `perl-HTTP-Request-AsCGI` manually using below commands.
 ```
-curl -LO "https://download.opensuse.org/repositories/openSUSE:/Factory/standard/noarch/perl-HTTP-Request-AsCGI-1.200.0-1.2.noarch.rpm"
-sudo zypper --no-gpg-checks --non-interactive install --force-resolution ./perl-HTTP-Request-AsCGI-1.200.0-1.2.noarch.rpm
+curl -LO "https://download.opensuse.org/tumbleweed/repo/oss/noarch/perl-HTTP-Request-AsCGI-1.200.0-1.3.noarch.rpm"
+sudo zypper --no-gpg-checks --non-interactive install --force-resolution ./perl-HTTP-Request-AsCGI-1.200.0-1.3.noarch.rpm
 perl -MHTTP::Request::AsCGI -e 'print "Module loaded successfully on Perl $^V\n"'
-rm -rf perl-HTTP-Request-AsCGI-1.200.0-1.2.noarch.rpm
+rm -rf perl-HTTP-Request-AsCGI-1.200.0-1.3.noarch.rpm
 ```
 
 ### 3.2. Run the complete testsuite
@@ -213,7 +217,7 @@ rm -rf perl-HTTP-Request-AsCGI-1.200.0-1.2.noarch.rpm
 cd $SOURCE_ROOT
 git clone https://github.com/nginx/nginx-tests.git
 cd nginx-tests
-TEST_NGINX_BINARY=$SOURCE_ROOT/nginx-1.28.1/objs/nginx prove .
+TEST_NGINX_BINARY=$SOURCE_ROOT/nginx-1.30.0/objs/nginx prove .
 ```
 
 All tests should pass.
