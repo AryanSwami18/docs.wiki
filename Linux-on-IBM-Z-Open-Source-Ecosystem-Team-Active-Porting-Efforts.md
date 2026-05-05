@@ -6,6 +6,7 @@ Here are the current porting efforts undertaken by the Linux on IBM Z open sourc
 |---------|-----------|--------|--------|
 | [Cilium](https://cilium.io) | [cilium](https://github.com/cilium/cilium) | 🟡 In Progress | On track |
 | [ClickHouse](https://clickhouse.com) | [clickhouse](https://github.com/clickhouse/clickhouse) | 🟡 In Progress | On track |
+| [osquery](https://osquery.io/) | [osquery](https://github.com/osquery/osquery) | 🟡 In Progress | On track |
 
 <br>
 
