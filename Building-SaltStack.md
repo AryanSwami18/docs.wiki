@@ -7,7 +7,7 @@ Below versions of SaltStack(Salt) are available in respective distributions at t
 
 The instructions provided below specify the steps to build [SaltStack(Salt)](https://docs.saltproject.io/en/latest/contents.html) v3007.13 on Linux on IBM Z for the following distributions:
 *   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
-*   SLES (SP7, 16.0)
+*   SLES (15 SP7, 16)
 *   Ubuntu (22.04, 24.04, 25.10)
            
 _**General notes:**_ 
