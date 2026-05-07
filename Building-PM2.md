@@ -1,25 +1,25 @@
 # Building PM2
 
 The instructions provided below specify the steps to build [PM2](https://pm2.keymetrics.io/) latest version on Linux on IBM Z for following distributions:
-* RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES (15 SP7)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* SLES (15 SP7, 16)
 * Ubuntu (22.04, 24.04, 25.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory /<source_root>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** PM2(v6.0.14) was verified at the time of creation of these instructions_
+_**Note:** PM2(v7.0.1) was verified at the time of creation of these instructions_
 
 ### 1. Install PM2
 #### 1.1. Install dependencies
 
-* RHEL (8.10, 9.4, 9.6, 10.0)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 ```bash
   sudo yum install -y wget tar xz
 ```
 
-* SLES (15 SP7)
+* SLES (15 SP7, 16)
 ```bash
   sudo zypper install -y wget tar xz npm22
 ```
