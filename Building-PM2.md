@@ -3,7 +3,7 @@
 The instructions provided below specify the steps to build [PM2](https://pm2.keymetrics.io/) latest version on Linux on IBM Z for following distributions:
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16)
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -23,7 +23,7 @@ _**Note:** PM2(v7.0.1) was verified at the time of creation of these instruction
 ```bash
   sudo zypper install -y wget tar xz npm22
 ```
-* Ubuntu(22.04, 24.04, 25.04)
+* Ubuntu(22.04, 24.04, 25.10)
 
 ```bash
   sudo apt-get update
