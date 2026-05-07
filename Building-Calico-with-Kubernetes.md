@@ -2,7 +2,7 @@
 
 [Calico](https://www.tigera.io/project-calico/) enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
-- RHEL (8.10, 9.4, 9.6, 9.7)
+- RHEL (8.10, 9.6, 9.7, 10.0)
 - SLES (15 SP7)
 - Ubuntu (22.04, 24.04, 25.10)
 
@@ -23,12 +23,13 @@ Instructions for building the basic Calico components, which includes `calico/ct
 Once you have all necessary components built on Z systems, you can
 
 - Configure and run your Kubernetes following [here](https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/)
-
+- Import the locally built `calico/node` image into the containerd k8s.io namespace:
+`docker save calico/node:latest-s390x | ctr -n k8s.io images import -`
 - Install Calico as per [instructions](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart#install-calico); ensure `tigera-operator.yaml` and `custom-resources.yaml` have correct values reflecting the operational cluster:
 
 ```
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.3/manifests/tigera-operator.yaml
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.3/manifests/custom-resources.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.4/manifests/tigera-operator.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.4/manifests/custom-resources.yaml
 ```
 
 - Following `pods` are expected following a successful deployment:
@@ -62,7 +63,7 @@ _**Note:** [Calico Whisker](https://docs.tigera.io/calico/latest/observability/v
 - Download and install [flannel](https://docs.tigera.io/calico/latest/getting-started/kubernetes/flannel/install-for-flannel) networking manifest for the Kubernetes API datastore
 
 ```
-curl https://raw.githubusercontent.com/projectcalico/calico/v3.31.3/manifests/canal.yaml -O
+curl https://raw.githubusercontent.com/projectcalico/calico/v3.31.4/manifests/canal.yaml -O
 kubectl apply -f canal.yaml
 ```
 
