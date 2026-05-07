@@ -14,7 +14,7 @@ _**Note:** Apache Ignite(v2.18.0) was verified at the time of creation of these 
   * Download and install IBM Semeru Runtime (Java 11, Java 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 * With OpenJDK 11
-  * RHEL (8.10, 9.4, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
@@ -28,7 +28,7 @@ _**Note:** Apache Ignite(v2.18.0) was verified at the time of creation of these 
     ```
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
