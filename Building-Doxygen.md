@@ -3,16 +3,16 @@
 Below versions of Doxygen are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL 8.10 has `1.8.14`
-* RHEL (9.4, 9.6, 9.7) have `1.9.1`
+* RHEL (9.6, 9.7) have `1.9.1`
 * RHEL (10.0, 10.1) have `1.13.2`
 * SLES 15 SP7 has `1.8.14`
 * SLES 16 has `1.14.0`
 * Ubuntu 22.04 has `1.9.1`
 * Ubuntu (24.04, 25.10) have `1.9.8`
 
-The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.16.1 on Linux on IBM Z for
+The instructions provided below specify the steps to build [Doxygen](https://doxygen.nl/) version 1.17.0 on Linux on IBM Z for
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16)
 * Ubuntu (22.04, 24.04, 25.10)
 
@@ -31,7 +31,7 @@ _**General Notes:**_
    Use the following commands to build doxygen using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Doxygen/). Please make sure you have wget installed.
 
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.16.1/build_doxygen.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Doxygen/1.17.0/build_doxygen.sh
 
    # Build doxygen
    bash build_doxygen.sh [Provide -t option for executing build with tests]
@@ -48,7 +48,7 @@ export SOURCE_ROOT=/<source_root>/
     sudo yum install -y wget git gcc gcc-c++ python3 cmake bison qt5-devel diffutils unzip texlive
     ```
 
-  * RHEL (9.4, 9.6, 9.7)
+  * RHEL (9.6, 9.7)
     ```sh
     sudo yum install -y wget git gcc gcc-c++ python3 flex cmake bison qt5-devel diffutils unzip texlive
     ```
@@ -89,7 +89,7 @@ export SOURCE_ROOT=/<source_root>/
 ### 1.4. Download source code
   ```sh
   cd $SOURCE_ROOT
-  git clone -b Release_1_16_1 https://github.com/doxygen/doxygen.git
+  git clone -b Release_1_17_0 https://github.com/doxygen/doxygen.git
   ```
 
 ### 1.5. Create a build directory
@@ -107,10 +107,10 @@ export SOURCE_ROOT=/<source_root>/
 
 * Download manual and install
   ```sh
-  wget https://github.com/doxygen/doxygen/releases/download/Release_1_16_1/doxygen_manual-1.16.1.pdf.zip
-  unzip doxygen_manual-1.16.1.pdf.zip
+  wget https://github.com/doxygen/doxygen/releases/download/Release_1_17_0/doxygen_manual-1.17.0.pdf.zip
+  unzip doxygen_manual-1.17.0.pdf.zip
   mkdir -p latex
-  mv doxygen_manual-1.16.1.pdf latex/doxygen_manual.pdf
+  mv doxygen_manual-1.17.0.pdf latex/doxygen_manual.pdf
   sudo make install
   ```
 
