@@ -3,14 +3,13 @@
 Following versions of GlusterFS are available in respective distributions at the time of creation of these build instructions:
 
 * RHEL (8.10, 9.6, 9.7) have `6.0`
-* SLES 15 SP7 has `9.3`
+* SLES 15 SP7 has `11.2`
 * Ubuntu 22.04 has `10.1`
 * Ubuntu 24.04 has `11.1`
 
 The instructions provided below specify the steps to build or install [GlusterFS](https://www.gluster.org) 11.2 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7)
-* SLES 15 SP7
 * Ubuntu (22.04, 24.04)
 
 _**Note**: For Ubuntu (22.04, 24.04), please refer to this [link](https://docs.gluster.org/en/latest/Install-Guide/Install/) to install GlusterFS from the community GlusterFS PPA (`ppa:gluster/glusterfs-11`)._
@@ -67,13 +66,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
   ```bash
   yum install -y curl autoconf automake bison dos2unix flex fuse-devel glib2-devel libacl-devel libaio-devel libattr-devel libcurl-devel libibverbs-devel librdmacm-devel libtirpc-devel libuuid-devel libtool libxml2-devel make openssl-devel pkgconfig xz-devel  python3-devel python3-netifaces  readline-devel rpm-build sqlite-devel systemtap-sdt-devel tar git lvm2-devel python3-paste-deploy python3-simplejson python3-sphinx python3-webob python3-pyxattr userspace-rcu-devel rpcgen liburing-devel gperf gperftools-devel iproute
-  ```
-
-* SLES 15 SP7
-
-  ```bash
-  zypper install -y curl autoconf automake bison cmake flex fuse-devel gcc-c++ git-core glib2-devel libacl-devel libaio-devel librdmacm1 libtool liburcu-devel libuuid-devel libxml2-devel lvm2 make pkg-config python3 python3-xattr rdma-core-devel readline-devel openssl-devel zlib-devel which gawk dmraid popt-devel gperftools-devel gperf gperftools libtirpc-devel rpcgen liburing-devel util-linux hostname iproute util-linux-systemd keyutils-devel
-  ```   
+  ```  
 
 ### 1.3. Build and install dependencies
 * #### Install GCC 11
@@ -94,10 +87,9 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   curl -sSL $PATCH_URL/UB22RHEL9.patch | git apply ##For RHEL 9.x and Ubuntu 22.04
   curl -sSL $PATCH_URL/UB24.patch | git apply ##For Ubuntu 24.04
   curl -sSL $PATCH_URL/RHEL8.patch | git apply ##For RHEL 8.10
-  curl -sSL $PATCH_URL/SLES.patch | git apply ##For SLES 15-sp7
   ./autogen.sh
   ./configure CFLAGS="-DUSE_URCU_QSBR" --enable-debug --enable-gnfs --without-tcmalloc  ## for Ub22.04 and Ub24.04
-  ./configure --enable-debug --enable-gnfs --without-tcmalloc  ##For RHEL 8.x, 9.x and SLES 15.x
+  ./configure --enable-debug --enable-gnfs --without-tcmalloc  ##For RHEL 8.x, 9.x
   make 
   make install
   ```
@@ -112,34 +104,7 @@ _**Note**_ : _If `git clone` fails with SSL certificate issue, execute `git conf
   yum install -y dbench perl-Test-Harness yajl net-tools psmisc nfs-utils xfsprogs attr procps-ng gdb python3
   pip3 install prettytable
   ```
-  
-* SLES 15 SP7
-  ```
-  zypper install -y wget acl attr bc bind-utils gdb libxml2-tools net-tools-deprecated nfs-utils psmisc thin-provisioning-tools vim xfsprogs python3-PrettyTable libselinux-devel selinux-tools popt-devel libyajl2 libyajl-devel sysvinit-tools 
-  pip3 install prettytable
-  wget https://ftp.lysator.liu.se/pub/opensuse/ports/aarch64/distribution/leap/15.4/repo/oss/s390x/yajl-2.1.0-2.12.s390x.rpm
-  rpm -ivh yajl-2.1.0-2.12.s390x.rpm
-  ```
 
-* Link pstack command (For SLES only)
-    
-  ```bash
-  ln -sf `which gstack` /usr/bin/pstack
-  ```
-
-* Build DBENCH (For SLES only)
-
-  ```bash
-  cd $SOURCE_ROOT
-  git clone https://github.com/sahlberg/dbench
-  cd dbench
-  git checkout caa52d347171f96eef5f8c2d6ab04a9152eaf113
-  ./autogen.sh
-  ./configure --datadir=/usr/local/share/doc/loadfiles/
-  make
-  make install
-  ```
-  
 ### 2.2. Run tests
 
 * Apply patches 
@@ -151,12 +116,6 @@ _**Note**_ : _If `git clone` fails with SSL certificate issue, execute `git conf
   ln -s /usr/local/lib/libgfchangelog.so.0 /lib64/libgfchangelog.so
   ldconfig /usr/local/lib
   ldconfig /usr/local/lib64
-  ```
-  
-  The following patch fixes the test cases `./tests/bugs/shard/bug-1468483.t` and `./tests/bugs/shard/bug-1251824.t` (For SLES only)
-  ```
-  cd $SOURCE_ROOT/glusterfs
-  curl -sSL $PATCH_URL/test-sles.patch | git apply 
   ```
 * Run the test cases:
 
@@ -175,12 +134,6 @@ _**Note:**_
      * `./tests/basic/afr/ta-read.t`
      * `./tests/bugs/distribute/bug-1099890.t`
      * `./tests/features/mandatory-lock-forced.t` 
-   
-   * For SLES 15SP7
-      * `./tests/00-geo-rep/00-georep-verify-non-root-setup.t`
-     * `./tests/basic/afr/ta-read.t`
-     * `./tests/bugs/distribute/bug-1099890.t`
-     * `./tests/features/mandatory-lock-forced.t`
 
    * For Ubuntu 22.04 and Ubuntu 24.04
      * `./tests/basic/ec/gfapi-ec-open-truncate.t`
