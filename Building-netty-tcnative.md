@@ -2,11 +2,11 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES 15 SP7 have `2.0.74`
+*    SLES 15 SP7 have `2.0.75`
 
-The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.75 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.77 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+*    RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 *    SLES (15 SP7, 16)
 *    Ubuntu (22.04, 24.04, 25.10)
 
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.75/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.77/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -33,10 +33,10 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 ### 2. Install dependencies
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.75/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.77/patch"
 ```
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget golang curl libstdc++-static.s390x xz-devel gzip python3-devel patch
     ```
@@ -76,7 +76,7 @@ sudo ldconfig /usr/local/lib64
 ) .
   
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
@@ -92,7 +92,7 @@ sudo ldconfig /usr/local/lib64
     ```
 
 * With OpenJDK 11
-  * RHEL (8.10, 9.4, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
@@ -108,7 +108,7 @@ sudo ldconfig /usr/local/lib64
     ```
     
 * With OpenJDK 8
-  * RHEL (8.10, 9.4, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel.s390x
     ```
@@ -135,7 +135,7 @@ _**Note:** At the time of creation of these build instructions, netty-tcnative w
 ### 4. Download source code
 ```shell
  cd $SOURCE_ROOT
- git clone -b netty-tcnative-parent-2.0.75.Final https://github.com/netty/netty-tcnative.git
+ git clone -b netty-tcnative-parent-2.0.77.Final https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
 ```
 
