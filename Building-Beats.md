@@ -1,8 +1,8 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.3.1 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.3.3 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.6, 9.7)
+- RHEL (8.10, 9.6, 9.7)
 - SLES 15 SP7
 - Ubuntu (22.04, 24.04)
 
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.3.1/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.3.3/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,10 +31,10 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.3.1/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.3.3/patch"
 ```
 
-- RHEL (8.10, 9.4, 9.6, 9.7)
+- RHEL (8.10, 9.6, 9.7)
 
   ```bash
   sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel iproute
@@ -131,7 +131,7 @@ export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
 export PYTHON_EXE=python3.11
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v9.3.1 https://github.com/elastic/beats.git
+git clone -b v9.3.3 https://github.com/elastic/beats.git
 ```
 
 ### 3.2. Compile, test and generate configuration files for `Beats`
