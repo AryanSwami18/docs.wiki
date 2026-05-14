@@ -1,6 +1,6 @@
 # Building Terraform
 
-The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.14.9 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Terraform](https://www.terraform.io/) 1.15.1 on Linux on IBM Z for following distributions:
 
 - RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 - SLES (15 SP7, 16)
@@ -18,7 +18,7 @@ If you want to build terraform using manual steps, go to STEP 2.
 Use the following commands to build terraform using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Terraform). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.14.9/build_terraform.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.15.1/build_terraform.sh
 
 # Build terraform
 bash build_terraform.sh  [Provide -t option for executing build with tests]
@@ -30,7 +30,7 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.14.9/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Terraform/1.15.1/patch"
 ```
   
 - RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
@@ -74,7 +74,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export PATH=$GOPATH/bin:$PATH
   mkdir -p $GOPATH/src/github.com/hashicorp
   cd $GOPATH/src/github.com/hashicorp
-  git clone -b v1.14.9 https://github.com/hashicorp/terraform.git
+  git clone -b v1.15.1 https://github.com/hashicorp/terraform.git
   cd terraform
   go install .
 ```
@@ -91,19 +91,19 @@ The `terraform` binary will be created in folder `$GOPATH/bin/`
 
 ## 4. Execute Test Cases(Optional)
 
-#### 4.1. Run unit tests
+### 4.1. Run unit tests
 ```bash
 cd $GOPATH/src/github.com/hashicorp/terraform
 go test -v ./...
 ```
 
-#### 4.2. Run race tests
+### 4.2. Run race tests
 ```bash
 cd $GOPATH/src/github.com/hashicorp/terraform
 go test -race ./internal/terraform ./internal/command ./internal/states
 ```
 
-#### 4.3. Run end-to-end tests
+### 4.3. Run end-to-end tests
 
 * Download and build necessary terraform provider plugins locally
   ```bash
