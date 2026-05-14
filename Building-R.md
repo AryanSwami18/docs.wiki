@@ -2,13 +2,16 @@
 
 Below versions of R are available in respective distributions at the time of creation of these build instructions:
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1) have `4.5.3`
-* SLES (15 SP7, 16) have `4.3.1`
+* RHEL 8.10 has `4.5.3`
+* RHEL (9.6, 9.7, 10.0, 10.1) have `4.6.0`
+* SLES 15 SP7 has `4.3.1`
+* SLES 16 has `4.4.1`
 * Ubuntu 22.04 has `4.1.2`
 * Ubuntu 24.04 has `4.3.3`
 * Ubuntu 25.10 has `4.5.1`
 
-The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.5.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [R](https://cran.r-project.org/) version 4.6.0 on Linux on IBM Z for following distributions:
+* RHEL 8.10
 * SLES (15 SP7, 16)
 *	Ubuntu (22.04, 24.04, 25.10)
 
@@ -21,10 +24,10 @@ The instructions provided below specify the steps to build [R](https://cran.r-pr
 
 If you want to build R using manual steps, go to step 2.
 
-Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.3/build_r.sh).  Please make sure you have wget installed.
+Use the following commands to build R using the build [script](https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.6.0/build_r.sh).  Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.5.3/build_r.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/R/4.6.0/build_r.sh
 
 # Build R
 bash build_r.sh  [Provide -t option for executing build along with tests] 
@@ -37,6 +40,12 @@ If the build completes successfully, go to step 4.2. In case of error, check `lo
 ```bash
 export SOURCE_ROOT=/<source_root>/
 ```
+  * RHEL 8.10
+
+      ```bash
+      sudo yum install -y wget curl tar gzip bzip2 xz make gcc gcc-c++ gcc-gfortran zlib-devel bzip2-devel xz-devel pcre2-devel readline-devel libcurl-devel openssl-devel libicu-devel cairo-devel pango-devel fontconfig-devel freetype-devel libjpeg-turbo-devel libpng-devel libtiff-devel libX11-devel libXt-devel libXext-devel tcl-devel tk-devel texinfo help2man diffutils patch which java-11-openjdk-devel texlive
+      ```
+
   * SLES (15 SP7, 16)
 
       ```bash
@@ -47,20 +56,20 @@ export SOURCE_ROOT=/<source_root>/
       sudo zypper install -y curl libnghttp2-devel wget tar rpm-build help2man zlib-devel xz-devel libyui-ncurses-devel make cairo-devel gcc-c++ gcc-fortran libcurl-devel libjpeg8-devel libpng16-devel libtiff-devel readline-devel fdupes texlive-helvetic java-21-openjdk texlive-metafont texlive-psnfss texlive-times texlive-ae texlive-fancyvrb xdg-utils pango-devel tcl tk libX11-devel texinfo
       ```
 
-  * Ubuntu (22.04, 24.04, 25.10)  
+  * Ubuntu (22.04, 24.04, 25.10)
 
       ```bash
       sudo apt-get update
-      sudo apt-get install -y wget tar gcc g++ libc6-dev ratfor gfortran libx11-dev make r-base libcurl4-openssl-dev locales openjdk-11-jdk
+      sudo apt-get install -y wget curl tar gcc g++ libc6-dev ratfor gfortran libx11-dev make r-base bzip2 file texinfo libreadline-dev libncurses-dev libtinfo-dev zlib1g-dev libbz2-dev liblzma-dev libpcre2-dev libcurl4-openssl-dev locales openjdk-11-jdk
       ```
 
 ## 3. Build and Install 
 
   ```bash
   cd $SOURCE_ROOT
-  curl -sSL https://cran.r-project.org/src/base/R-4/R-4.5.3.tar.gz | tar xzf -
+  curl -sSL https://cran.r-project.org/src/base/R-4/R-4.6.0.tar.gz | tar xzf -
   mkdir build && cd build
-  ../R-4.5.3/configure --with-x=no --with-pcre1 --disable-java
+  ../R-4.6.0/configure --with-x=no --with-pcre1 --disable-java
   make -j$(nproc)
   sudo make install
   ```
@@ -70,6 +79,15 @@ export SOURCE_ROOT=/<source_root>/
 ## 4. Test (optional)
 
 ### 4.1. Execute test cases
+
+  * For RHEL 8.10
+
+    ```
+    cd $SOURCE_ROOT/build
+    sudo yum install -y texlive
+    export LANG="en_US.UTF-8"
+    make check
+    ```
 
   * For SLES (15 SP7, 16) 
 
