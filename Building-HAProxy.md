@@ -3,15 +3,15 @@
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL 8.10 has `1.8.27`
-*   RHEL (9.4, 9.6, 9.7) have `2.8.14`
+*   RHEL (9.6, 9.7) have `2.8.14`
 *   RHEL (10.0, 10.1) have `3.0.5`
 *   SLES 15 SP7 has `2.8.11`
 *   Ubuntu 22.04 has `2.4.30`
 *   Ubuntu 24.04 has `2.8.16`
 *   Ubuntu 25.10 has `3.0.12`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.3.6 on Linux on IBM Z for following distributions:
-*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.3.10 on Linux on IBM Z for following distributions:
+*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 *   SLES (15 SP7, 16)
 *   Ubuntu (22.04, 24.04, 25.10)
 
@@ -28,7 +28,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.6/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.10/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -39,10 +39,10 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.2. Install the build dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.6/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.10/patch
 ```
 
-*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y gcc gcc-c++ gzip make tar wget xz zlib-devel lua-devel patch pcre2 pcre2-devel systemd-devel openssl-devel diffutils perl
     ```
@@ -99,10 +99,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.3/src/haproxy-3.3.6.tar.gz
-tar xzvf haproxy-3.3.6.tar.gz
-cd haproxy-3.3.6
-curl -fsSL ${PATCH_URL}/haproxy.patch | patch -p1
+wget https://www.haproxy.org/download/3.3/src/haproxy-3.3.10.tar.gz
+tar xzvf haproxy-3.3.10.tar.gz
+cd haproxy-3.3.10
 ```
 
 ### 1.5. Build and Install HAProxy
@@ -120,10 +119,10 @@ haproxy -v
 
 You will get output similar to this:
 ```
-HAProxy version 3.3.6-1c05c79a5 2026/03/19 - https://haproxy.org/
+HAProxy version 3.3.10-0a72d7f9f 2026/05/11 - https://haproxy.org/
 Status: stable branch - will stop receiving fixes around Q1 2027.
-Known bugs: http://www.haproxy.org/bugs/bugs-3.3.6.html
-Running on: Linux 6.8.0-106-generic #106-Ubuntu SMP Fri Mar  6 06:57:14 UTC 2026 s390x
+Known bugs: http://www.haproxy.org/bugs/bugs-3.3.10.html
+Running on: Linux 6.8.0-94-generic #96-Ubuntu SMP Fri Jan  9 20:22:35 UTC 2026 s390x
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH` like export PATH=$PATH:/usr/local/sbin._
@@ -137,7 +136,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo yum install -y socat curl python2 python38
     ```
 
-*   RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
+*   RHEL ( 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y --allowerasing socat curl python3
     ```
@@ -162,7 +161,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 ### 2.2. Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-3.3.6
+cd haproxy-3.3.10
 
 # Add patch for correcting pointer types of different size on s390x
 curl -fsSL ${PATCH_URL}/aes_gcm.patch -o aes_gcm.patch
