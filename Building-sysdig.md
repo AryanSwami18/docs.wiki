@@ -5,7 +5,7 @@ Below versions of Sysdig are available in respective distributions at the time o
 * Ubuntu 24.04 has `0.36.0`
 
 The instructions provided below specify the steps to build [Sysdig](https://sysdig.com/) version 0.41.4 on Linux on IBM Z for following distributions:
-*    RHEL (8.10, 9.4, 9.6, 9.7, 10.0)
+*    RHEL (8.10, 9.6, 9.7, 10.0)
 *    SLES 15 SP7
 *    Ubuntu (22.04, 24.04)
 
@@ -34,7 +34,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 ```
 
 ### 2.1.  Install Basic Dependencies
-  * RHEL (8.10, 9.4, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7)
     ```sh
     sudo yum install -y wget tar patch gcc gcc-c++ git bpftool clang pkg-config elfutils-libelf-devel kernel-devel kmod llvm perl libstdc++-static
     ```
@@ -156,7 +156,7 @@ mkdir build
     cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DBUILD_SYSDIG_MODERN_BPF=OFF -DSYSDIG_VERSION=0.41.4 ..
     ```
 
-  * RHEL (9.4, 9.6, 9.7, 10.0)
+  * RHEL (9.6, 9.7, 10.0)
     ```sh
     cd $SOURCE_ROOT/sysdig/build
     cmake -DCREATE_TEST_TARGETS=ON -DUSE_BUNDLED_DEPS=ON -DSYSDIG_VERSION=0.41.4 ..
@@ -190,7 +190,7 @@ make run-unit-test-libsinsp
 ```
 All the test cases should pass.
 
-## 6. Insert Sysdig driver module
+## 5. Insert Sysdig driver module
 ```sh
 #Unload any existing module
 sudo rmmod scap || true
@@ -200,7 +200,7 @@ cd $SOURCE_ROOT/sysdig/build/driver/
 sudo insmod scap.ko
 ```
 
-## 7. Validate installation (optional)
+## 6. Validate installation (optional)
 
 * Validate Sysdig's version
     ```sh
