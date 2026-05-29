@@ -1,12 +1,12 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 5.0.6 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 5.0.8 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.6, 9.7)
-- SLES 15 SP7
-- Ubuntu (22.04, 24.04)
+- RHEL (8.10, 9.6, 9.7)
+- SLES (15 SP7, 16)
+- Ubuntu (22.04, 24.04, 25.10)
 
-The binary for Apache Cassandra version 5.0.6 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
+The binary for Apache Cassandra version 5.0.8 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
 
 _**General Notes:**_
@@ -23,7 +23,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.6/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.8/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -j for java to use [OpenJDK11, Temurin11, OpenJDK17, Temurin17], -t for executing build with tests]
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y gcc-toolset-11 gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-libatomic-devel gcc-toolset-11-libstdc++-devel
   ```
 
-- RHEL (9.4, 9.6, 9.7)
+- RHEL (9.6, 9.7)
   ```shell
   sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
   ```
@@ -57,16 +57,35 @@ export SOURCE_ROOT=/<source_root>/
     export CC=/usr/bin/gcc
     export CXX=/usr/bin/g++
   ```
-- Ubuntu (22.04, 24.04)
+- SLES 16
+  ```shell
+  sudo zypper install -y gzip curl git which make wget tar zip unzip patch libtool automake autoconf ccache xorg-x11-util-devel alsa-devel cups-devel glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo maven cmake go clang-tools libtirpc-devel|& tee -a "$LOG_FILE"
+    sudo zypper install -y gcc13 gcc13-c++
+    sudo ln -sf /usr/bin/gcc-13 /usr/bin/gcc
+    sudo ln -sf /usr/bin/g++-13 /usr/bin/g++
+    export CC=/usr/bin/gcc
+    export CXX=/usr/bin/g++
+  ```
+- Ubuntu (22.04, 24.04, 25.10)
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
+
+  # Only for Ubuntu 25.10
+  sudo apt-get install -y gcc-14 g++-14
+  sudo ln -sf /usr/bin/gcc-14 /usr/bin/gcc
+  sudo ln -sf /usr/bin/g++-14 /usr/bin/g++
+  export CC=/usr/bin/gcc
+  export CXX=/usr/bin/g++
   ```
-### 1.3. Install python (Only for RHEL, SLES and Ubuntu 24.04
+### 1.3. Install python (Only for RHEL, SLES and Ubuntu 24.04)
 ```shell
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.0/build_python3.sh
 sed -i 's/rhel-9.5/rhel-9.6/g' build_python3.sh # only for rhel-9.6
-sed -i 's/sles-15.4/sles-15.7/g' build_python3.sh  # only for sles-15.7
 sed -i 's/rhel-9.5/rhel-9.7/g' build_python3.sh # only for rhel-9.7
+sed -i 's/sles-15.4/sles-15.7/g' build_python3.sh  # only for sles-15.7
+sed -i 's/sles-15\.6/sles-16.0/g' build_python3.sh # only for sles-16.0
+sed -i "s/libnsl-devel/libtirpc-devel/g" build_python3.sh # only for sles-16.0
+sed -i 's/"ubuntu-24\.10"/"ubuntu-25.10"/g' build_python3.sh # only for ubuntu-25.10
 bash build_python3.sh -y
 ```
 ### 1.4. Install maven (Only for RHEL 8.x)
@@ -81,7 +100,7 @@ export MAVEN_OPTS="-Xmx2048m -Xss8m"
 
 ```shell
 cd $SOURCE_ROOT
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.6/patch/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.8/patch/build_netty.sh
 bash build_netty.sh -y  # Provide -j for java to use [OpenJDK11, Temurin11, OpenJDK17, Temurin17]
 ```
 
@@ -96,7 +115,7 @@ bash build_netty.sh -y  # Provide -j for java to use [OpenJDK11, Temurin11, Open
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  - SLES
+  - SLES 15 SP7
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
@@ -119,7 +138,9 @@ bash build_netty.sh -y  # Provide -j for java to use [OpenJDK11, Temurin11, Open
     sudo apt-get install -y openjdk-17-jdk
     ```
 
-_**Note:**_ Version `jdk-11.0.20.1+1` and `jdk-17.0.13+11` was used for Eclipse Adoptium Temurin Runtime while verifying these instructions.
+_**Note:**_ 
+* Version `jdk-11.0.20.1+1` and `jdk-17.0.13+11` was used for Eclipse Adoptium Temurin Runtime while verifying these instructions.
+* SLES 16 does not support OpenJDK 11.
 
 ### 1.7. Set JAVA_HOME
 
@@ -140,24 +161,32 @@ cd aws-lc
 mkdir build
 cd build
 
-# Only for RHEL and Ubuntu
-cmake -DCMAKE_BUILD_TYPE=Release \
-  -DTARGET_ARCH=s390x \
-  -DCMAKE_C_FLAGS="-Wno-string-compare" \
- ..
-
-# Only for sles-15.7 
-cmake -DCMAKE_BUILD_TYPE=Release \
+# Only for older SLES 15 SP7
+cmake .. \
+  -DCMAKE_BUILD_TYPE=Release \
   -DTARGET_ARCH=s390x \
   -DBUILD_TESTING=OFF \
   -DAWSLC_ENABLE_TESTING=OFF \
-  ..
+  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,noexecstack"
+
+# Ubuntu 25.10 and SLES 16
+cmake .. \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DTARGET_ARCH=s390x \
+  -DCMAKE_C_FLAGS="-Wno-string-compare" \
+  -DCMAKE_CXX_FLAGS="-Wno-stringop-overflow -Wno-array-bounds" \
+  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,noexecstack"
+
+# For other distributions (RHEL, older Ubuntu versions)
+cmake .. \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DTARGET_ARCH=s390x \
+  -DCMAKE_C_FLAGS="-Wno-string-compare"
 
 make -j"$(nproc)"
 cd $SOURCE_ROOT/amazon-corretto-crypto-provider
 ./gradlew build -Pclassifier=linux-s390x -x test
 
-# Only for RHEL and Ubuntu
 mvn install:install-file \
 -Dfile=build/lib/AmazonCorrettoCryptoProvider.jar \
 -DgroupId=software.amazon.cryptools \
@@ -165,17 +194,6 @@ mvn install:install-file \
 -Dversion=2.4.1 \
 -Dclassifier=linux-s390_64 \
 -Dpackaging=jar
-
-# Only for sles-15.7
-mv $SOURCE_ROOT/amazon-corretto-crypto-provider/build/lib/AmazonCorrettoCryptoProvider.jar    $SOURCE_ROOT/amazon-corretto-crypto-provider/build/lib/AmazonCorrettoCryptoProvider-2.4.1-linux-s390_64.jar
-mvn -N install:install-file \
--Dfile=build/lib/AmazonCorrettoCryptoProvider-2.4.1-linux-s390_64.jar \
--DgroupId=software.amazon.cryptools \
--DartifactId=AmazonCorrettoCryptoProvider \
--Dversion=2.4.1 \
--Dclassifier=linux-s390_64 \
--Dpackaging=jar \
--DgeneratePom=true
 
 export CLASSPATH=$CLASSPATH:$CURDIR/amazon-corretto-crypto-provider/build/lib/AmazonCorrettoCryptoProvider.jar
 ```
@@ -188,6 +206,7 @@ git clone -b netty-4.1.119.Final https://github.com/netty/netty.git
 cd netty
 sed -i 's/2.0.71/2.0.70/g' pom.xml
 mvn install -DskipTests -Dmaven.javadoc.skip=true -Dos.detected.classifier=linux-s390_64-fedora #only for RHEL
+/usr/share/maven/bin/mvn install -DskipTests -Dmaven.javadoc.skip=true -Dos.detected.classifier=linux-s390_64-suse #only for sles-16.0
 mvn install -DskipTests -Dmaven.javadoc.skip=true -Dos.detected.classifier=linux-s390_64-suse #only for sles
 mvn install -DskipTests -Dmaven.javadoc.skip=true -Dshow.os.detection=true #only for ubuntu (22.04, 24.04)
 ```
@@ -214,6 +233,11 @@ export LD_LIBRARY_PATH=$SOURCE_ROOT/netty-tcnative/boringssl-static/target/nativ
 Create the necessary links
 
 ```bash
+# For SLES 16
+sudo /usr/sbin/ldconfig
+sudo /usr/sbin/ldconfig /usr/local/lib64
+
+# For other distributions
 sudo ldconfig
 sudo ldconfig /usr/local/lib64
 ```
@@ -222,9 +246,9 @@ sudo ldconfig /usr/local/lib64
 
 ```bash
 cd $SOURCE_ROOT/
-git clone -b cassandra-5.0.6 https://github.com/apache/cassandra.git
+git clone -b cassandra-5.0.8 https://github.com/apache/cassandra.git
 cd cassandra
-curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.6/patch/cassandra.patch | git apply
+curl -sSL https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/5.0.8/patch/cassandra.patch | git apply
 ```
 
 ### 1.13. Build
@@ -253,15 +277,15 @@ ant test
 
 2: In case `AuditLoggerTest` test fails , delete file `./audit/metadata.cq4t` and re-run the test.
 
-3: Several timeout tests and related failures can be addressed by re-running tests after changing the `timeout` value as follows:
-
-4:  In case `ViewPKTest` test fails add the `TIMESTAMP` as follows:
+3:  In case `ViewPKTest` test fails add the `TIMESTAMP` as follows:
 
 ```bash
 sed -i '468s/?)/?) USING TIMESTAMP 1000/' test/unit/org/apache/cassandra/cql3/ViewPKTest.java
 sed -i '473s/SET/USING TIMESTAMP 2000 SET/' test/unit/org/apache/cassandra/cql3/ViewPKTest.java
 sed -i '/name="test.timeout"/ s/value.*/value="900000" \/>/' "${SOURCE_ROOT}/cassandra/build.xml"
 ```
+
+4: `CompactionTaskTest` and `ProxyHandlerConnectionsTest` are observed to be flaky. They will pass on a couple of individual re-runs.
 
 5: To run individual test, use following command:
 
@@ -291,7 +315,7 @@ Start an interactive client as follows in another session after the server is re
 
     cqlsh
     Connected to Test Cluster at 127.0.0.1:9042
-    [cqlsh 6.2.0 | Cassandra 5.0.6-SNAPSHOT | CQL spec 3.4.7 | Native protocol v5]
+    [cqlsh 6.2.0 | Cassandra 5.0.8-SNAPSHOT | CQL spec 3.4.7 | Native protocol v5]
     Use HELP for help.
 
 Type in the following commands:
