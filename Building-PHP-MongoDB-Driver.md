@@ -7,7 +7,7 @@ Below versions of PHP Driver for MongoDB are available in respective distributio
 * RHEL (9.6, 9.7) have `1.20.1`
 * RHEL (10.0, 10.1) have `1.21.0`
 
-The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 2.3.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [PHP Driver for MongoDB](https://www.mongodb.com/docs/drivers/php/) version 2.3.3 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16.0)
@@ -65,7 +65,7 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 	
 ### 1.3. Install MongoDB PHP driver
   ```bash
-  sudo pecl install mongodb-2.3.1
+  sudo pecl install mongodb-2.3.3
   ```
   _**Notes:**_
   * You may also use `sudo env PATH=$PATH <command>` if any command fails with `command not found` error.
@@ -78,8 +78,8 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     please use this command to install MongoDB PHP driver:
     
     ```bash
-    wget --no-check-certificate https://pecl.php.net/get/mongodb-2.3.1.tgz
-    sudo pecl install --offline ./mongodb-2.3.1.tgz
+    wget --no-check-certificate https://pecl.php.net/get/mongodb-2.3.3.tgz
+    sudo pecl install --offline ./mongodb-2.3.3.tgz
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.30.3) of the libraries, if they aren't present.
 ### 1.4. Enable PHP extension
