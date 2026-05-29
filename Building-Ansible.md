@@ -3,14 +3,14 @@
 Below versions of Ansible are available in respective distributions at the time of creation of these build instructions:
 
 *  RHEL 8.10 has `9.2.0` 
-*  RHEL (9.4, 9.6, 9.7) have `7.7.0`
+*  RHEL (9.6, 9.7) have `7.7.0`
 *  SLES 16 has `11.3.0`
 *  Ubuntu 22.04 has `10.7.0`
 *  Ubuntu (24.04, 25.10) have `13.3.0`
 
-The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 13.6.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Ansible](http://www.ansible.com/) version 13.7.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16)
 * Ubuntu (22.04, 24.04, 25.10)
 
@@ -19,7 +19,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Ansible(v13.6.0) was verified at the time of creation of these instructions_
+_**Note:** Ansible(v13.7.0) was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -27,7 +27,7 @@ _**Note:** Ansible(v13.6.0) was verified at the time of creation of these instru
 export SOURCE_ROOT=/<source_root>/
 ```
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 
    ```shell
    sudo yum install -y python3.12-devel python3.12-pip gcc openssl-devel wget
@@ -70,11 +70,11 @@ export SOURCE_ROOT=/<source_root>/
 ## 2. Install Ansible
 
    ```shell
-      pip3 install ansible==13.6.0                       # For all distros except RHEL distros and Ubuntu (24.x and 25.x)
-      python3.12 -m pip install ansible==13.6.0          # For RHEL distros
+      pip3 install ansible==13.7.0                       # For all distros except RHEL distros and Ubuntu (24.x and 25.x)
+      python3.12 -m pip install ansible==13.7.0          # For RHEL distros
       python3.12 -m pip install "cryptography<47" && \
-      python3.12 -m pip install ansible==13.6.0          # For RHEL 8.x
-      pipx install --include-deps ansible==13.6.0        # For Ubuntu (24.x and 25.x)
+      python3.12 -m pip install ansible==13.7.0          # For RHEL 8.x
+      pipx install --include-deps ansible==13.7.0        # For Ubuntu (24.x and 25.x)
       pipx ensurepath                                    # For Ubuntu (24.x and 25.x)
       export PATH=$HOME/.local/bin:$PATH
    ```
