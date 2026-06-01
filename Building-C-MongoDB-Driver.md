@@ -2,7 +2,8 @@
 
 Below versions of MongoDB C Driver are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.10, 9.6, 9.7, 10.0, 10.1) have `1.30.6`
+*	RHEL (8.10, 9.6, 9.7) have `1.30.8`
+*	RHEL (10.0, 10.1) have `2.3.0`
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 24.04 has `1.26.0`
 *	Ubuntu 25.10 has `1.30.4-1`
@@ -10,7 +11,7 @@ Below versions of MongoDB C Driver are available in respective distributions at 
 
 _**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.3.0 on Linux on IBM Z for following distributions:_
 *	Ubuntu (22.04, 24.04, 25.10)
-*	RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+*	RHEL (8.10, 9.6, 9.7)
 
 _**General Notes:**_
 
@@ -28,7 +29,7 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget curl
   ```
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7)
   ```
   sudo yum install -y cmake gcc openssl-devel cyrus-sasl-devel make pkg-config tar wget curl diffutils
   ```
