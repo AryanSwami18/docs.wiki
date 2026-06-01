@@ -15,10 +15,10 @@ export SOURCE_ROOT=/<source_root>/
 ```
 
 * With IBM Semeru Runtime
-  * Download and install IBM Semeru Runtime (Java 17 or 21) on all above mentioned distribution from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+  * Download and install IBM Semeru Runtime (Java 17, 21 or 25) on all above mentioned distribution from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
 * With Eclipse Adoptium Temurin Runtime
-  * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
+  * Download and install Eclipse Adoptium Temurin Runtime (Java 17, 21 or 25) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 17
   * RHEL (8.10, 9.6, 9.7)
