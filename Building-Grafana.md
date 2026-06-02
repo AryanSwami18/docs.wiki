@@ -67,7 +67,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt-get install -y python3-setuptools     # For Ubuntu 24.04 and above
   ```
 
-* Install Go v1.25.8
+* Install Go v1.25.9
 
   Instructions for installing Go can be found [here](https://go.dev/dl/)
 
