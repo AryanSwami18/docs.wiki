@@ -80,9 +80,9 @@ go version
 ```bash
 cd $SOURCE_ROOT
 mkdir golang-wasmtime && cd golang-wasmtime
-wget -q https://github.com/bytecodealliance/wasmtime/releases/download/v39.0.1/wasmtime-v39.0.1-s390x-linux-c-api.tar.xz
-tar xf wasmtime-v39.0.1-s390x-linux-c-api.tar.xz
-sudo cp wasmtime-v39.0.1-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
+wget https://github.com/bytecodealliance/wasmtime/releases/download/v43.0.2/wasmtime-v43.0.2-s390x-linux-c-api.tar.xz
+tar xf wasmtime-v43.0.2-s390x-linux-c-api.tar.xz
+sudo cp wasmtime-v43.0.2-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
 ```
 
 ## 5. Build OPA
@@ -92,7 +92,7 @@ sudo cp wasmtime-v39.0.1-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
 cd $SOURCE_ROOT
 git clone -b v1.16.2 https://github.com/open-policy-agent/opa.git
 cd opa
-curl -sSL $PATCH_URL/opa.diff | git apply -
+curl -sSL $PATCH_URL/opa.patch | git apply -
 make build
 ```
 
