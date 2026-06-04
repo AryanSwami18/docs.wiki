@@ -73,7 +73,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
   ```bash
   cd $SOURCE_ROOT
-  wget --no-check-certificate -O rustup-init.sh https://sh.rustup.rs
+  wget -O rustup-init.sh https://sh.rustup.rs
   bash rustup-init.sh -y
   export PATH=$PATH:$HOME/.cargo/bin
   ```
@@ -83,7 +83,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ```bash
 cd $SOURCE_ROOT
-wget --no-check-certificate https://go.dev/dl/go1.24.11.linux-s390x.tar.gz
+wget https://go.dev/dl/go1.24.11.linux-s390x.tar.gz
 chmod ugo+r go1.24.11.linux-s390x.tar.gz
 sudo tar -C /usr/local -xzf go1.24.11.linux-s390x.tar.gz
 export PATH=$PATH:/usr/local/go/bin
