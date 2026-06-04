@@ -68,7 +68,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 * Lua 5.4.0 (RHEL 8.x)
     ```bash
     cd $SOURCE_ROOT
-    wget --no-check-certificate https://www.lua.org/ftp/lua-5.4.0.tar.gz
+    wget https://www.lua.org/ftp/lua-5.4.0.tar.gz
     tar zxf lua-5.4.0.tar.gz
     cd lua-5.4.0
     sed -i '61 i \\t$(CC) -shared -ldl -Wl,-soname,liblua$R.so -o liblua$R.so $? -lm $(MYLDFLAGS)\n' src/Makefile
@@ -86,7 +86,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 * OpenSSL 1.1.1w (RHEL 9.x, 10.x)
     ```bash
     cd $SOURCE_ROOT
-    wget --no-check-certificate https://www.openssl.org/source/openssl-1.1.1w.tar.gz
+    wget https://www.openssl.org/source/openssl-1.1.1w.tar.gz
     tar -xzf openssl-1.1.1w.tar.gz
     cd openssl-1.1.1w
     ./config --prefix=/usr --openssldir=/usr
