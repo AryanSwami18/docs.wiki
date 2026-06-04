@@ -82,7 +82,7 @@ sudo PATH=$PATH make install
 ### 5. Download the source code
 ```bash
 cd $SOURCE_ROOT/openresty
-wget --no-check-certificate https://openresty.org/download/openresty-1.29.2.5.tar.gz
+wget https://openresty.org/download/openresty-1.29.2.5.tar.gz
 tar xvf openresty-1.29.2.5.tar.gz
 ```
 
