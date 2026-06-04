@@ -139,7 +139,7 @@ export GOPATH=$SOURCE_ROOT/go
 
 ```bash
 cd $SOURCE_ROOT
-wget -q --no-check-certificate https://github.com/etcd-io/etcd/releases/download/v3.5.6/etcd-v3.5.6-linux-s390x.tar.gz
+wget -q https://github.com/etcd-io/etcd/releases/download/v3.5.6/etcd-v3.5.6-linux-s390x.tar.gz
 tar xvf etcd-v3.5.6-linux-s390x.tar.gz
 sudo cp -f etcd-v3.5.6-linux-s390x/etcd /usr/local/bin
 ```
@@ -268,7 +268,7 @@ Check the output and confirm that `calico/node` is successfully started.
 
   ```bash
   cd $SOURCE_ROOT
-  wget --no-check-certificate $PATCH_URL/Dockerfile
+  wget $PATCH_URL/Dockerfile
   docker build -t rancher/kubectl:1.33.3 .
   ```
 
