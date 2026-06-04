@@ -58,7 +58,7 @@ export SOURCE_ROOT=/<source_root>/
 cd $SOURCE_ROOT
 wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/PHP/8.5.2/build_php.sh
 bash build_php.sh -y
-wget --no-check-certificate https://pear.php.net/go-pear.phar
+wget https://pear.php.net/go-pear.phar
 php go-pear.phar
 export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
 ``` 
@@ -73,13 +73,6 @@ export PATH=/usr/local/lib:$SOURCE_ROOT/pear/bin:$PATH
     please run this command prior to running pecl:
     ```bash
     sudo sed -i 's|$PHP -C -n -q |$PHP -C -q |' `which pecl`
-    ```
-  * If you encounter this error: `Cannot download "pecl/mongodb"``(Connection to ssl://pecl.php.net:443 failed)`,
-    please use this command to install MongoDB PHP driver:
-    
-    ```bash
-    wget --no-check-certificate https://pecl.php.net/get/mongodb-2.3.3.tgz
-    sudo pecl install --offline ./mongodb-2.3.3.tgz
     ```
   * The MongoDB PHP driver requires libbson and libmongoc, so it will use bundled versions (1.30.3) of the libraries, if they aren't present.
 ### 1.4. Enable PHP extension
