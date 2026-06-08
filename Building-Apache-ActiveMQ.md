@@ -108,48 +108,8 @@ cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
 ```
 
 ## 5. Test the Installation
-* Using the administrative interface
-    ```
-    Open the administrative interface
-    URL: http://<HOST_NAME>:8161/admin
-    Login: admin
-    Password: admin
-    ```
-    * Navigate to "Queues"
-    * Add a queue name and click create
-    * Send test message by clicking on "Send to"
 
-    _**Note:** If the administrative interface is not accessible when the activemq process is up, you can have the following change and restart the activemq process_
-    ```shell
-    sed -i "s/127.0.0.1/0.0.0.0/" $SOURCE_ROOT/<apache-activemq_binary_folder>/conf/jetty.xml
-    cd $SOURCE_ROOT/<apache-activemq_binary_folder>/bin
-    ./activemq stop
-    ./activemq console # Run ActiveMQ as a foreground process or
-    ./activemq start # Run ActiveMQ as a daemon process
-    ```
-
-* Logfile and console output
-  * If ActiveMQ is up and running without problems, the Unix command shell will display information similar to the following log line:
-  (see stdout output or ` $SOURCE_ROOT/apache-activemq_binary_folder/data/activemq.log`)
-    ```
-    INFO  | Apache ActiveMQ 6.2.5 (localhost, ID:55ec29744b28-46765-1776422241289-0:1) started
-    ```
-* Listen port
-    * ActiveMQ's default port is 61616. From another window, run netstat command and search for port 61616.
-    ```
-    netstat -nl | grep 61616
-    ss -tulnp | grep 61616 #only for sles 16
-    ```
-
-* Get more ActiveMQ status
-    ```
-    ./activemq bstat
-    ```
-
-* Stopping ActiveMQ
-    ```
-    ./activemq stop
-    ```
+Steps to test Apache ActiveMQ installation can be found on their offical website [here](https://activemq.apache.org/components/classic/documentation/getting-started#:~:text=a%20separate%20process.-,Testing%20the%20Installation,-Using%20the%20administrative).
 
 ## References:
 - http://activemq.apache.org/getting-started.html
