@@ -34,12 +34,17 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 ```
 
 ### 2.1.  Install Basic Dependencies
-  * RHEL (8.10, 9.6, 9.7)
+  * RHEL 8.10
     ```sh
     sudo yum install -y wget tar patch gcc gcc-c++ git bpftool clang pkg-config elfutils-libelf-devel kernel-devel kmod llvm perl libstdc++-static
     ```
-
-  * RHEL (10.0)
+    
+  * RHEL (9.6, 9.7)
+    ```sh
+    sudo yum install -y wget tar patch gcc gcc-c++ git clang-19.1.7 llvm-19.1.7 pkg-config elfutils-libelf-devel kernel-devel kmod perl libstdc++-static
+    ```
+    
+  * RHEL 10.0
     ```sh
     sudo yum install -y wget tar patch gcc gcc-c++ git bpftool clang cmake pkg-config elfutils-libelf-devel kernel-devel kmod llvm perl libstdc++-static
     ```
@@ -61,27 +66,8 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
     ```
-
-  * Create link for kernel build if does not exist: 
-    ##### For RHEL
-    ```
-    sudo mkdir -p /lib/modules/$(uname -r)
-    version=$(sudo yum info kernel-devel | grep Version | awk 'NR==1{print $3}')
-    release=$(sudo yum info kernel-devel | grep Release | awk 'NR==1{print $3}')
-    echo $version-$release.s390x
-    if [ ! -e "/lib/modules/$(uname -r)/build" ]; then
-        sudo ln -s "/usr/src/kernels/$version-$release.s390x" "/lib/modules/$(uname -r)/build"
-    fi
-    ```
-    ##### For Ubuntu
-    ```
-    sudo mkdir -p /lib/modules/$(uname -r)
-    version=$(ls /usr/src/ | grep generic | tail -1)
-    if [ ! -e "/lib/modules/$(uname -r)/build" ]; then
-        sudo ln -s /usr/src/$version /lib/modules/$(uname -r)/build
-    fi
-    ```
-### 2.2.  Install bpftool (For Ubuntu only)
+    
+### 2.2.  Install bpftool (For Ubuntu and RHEL 9.x)
 ```sh
 cd $SOURCE_ROOT
 git clone --recurse-submodules https://github.com/libbpf/bpftool.git
