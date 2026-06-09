@@ -13,19 +13,19 @@ _**General Notes:**_
 
 ## 1. Install Dependencies
 
-* RHEL (8.10)
+* RHEL 8.10
 
      ```bash
      sudo yum install -y wget curl git make
      ```
 
-* RHEL (9.4, 9.6, 10.0)
+* RHEL (9.6, 9.7, 10.0, 10.1)
 
      ```bash
-     sudo yum install -y --allowerasing wget curl git make
+     sudo yum install -y wget curl git make
      ```
 
-* SLES (15 SP7)
+* SLES (15 SP7, 16)
 
      ```bash
      sudo zypper install -y wget curl git make
@@ -42,35 +42,14 @@ _**General Notes:**_
 
 ```bash
 cd $SOURCE_ROOT
-export KUBERNETES_VERSION=v1.23.16
+export KUBERNETES_VERSION=v1.34.8
 curl -LO https://github.com/kubernetes/minikube/releases/download/v1.38.1/minikube-linux-s390x && sudo install minikube-linux-s390x /usr/bin/minikube && rm -rf minikube-linux-s390x
-curl -LO https://storage.googleapis.com/kubernetes-release/release/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl && sudo cp kubectl /usr/bin/ && rm -rf kubectl
+curl -LO https://dl.k8s.io/$KUBERNETES_VERSION/bin/linux/s390x/kubectl && chmod +x kubectl &&  sudo cp kubectl /usr/bin/ && rm -rf kubectl
 ```
 
-## 3. Start Minikube
+## 3. Start Minikube (Optional)
 
 ```bash
-sudo usermod -aG docker $USER && newgrp docker
-minikube start --driver=docker --kubernetes-version=$KUBERNETES_VERSION
-```
-
-_**Note:**_
-
-If minikube fails to start with the following:
-
-```log
-Unfortunately, an error has occurred:
-                timed out waiting for the condition
-
-        This error is likely caused by:
-                - The kubelet is not running
-                - The kubelet is unhealthy due to a misconfiguration of the node in some way (required cgroups disabled)
-```
-
-This is due to an SELinux permission issue, which can be temporarily disabled to start minikube then re-enabled via:
-
-```bash
-sudo setenforce 0
 minikube start --driver=docker --kubernetes-version=$KUBERNETES_VERSION
 ```
 
@@ -100,62 +79,6 @@ For additional insight into your cluster state, minikube bundles the Kubernetes 
 ```bash
 minikube dashboard --url=true &
 ```
-
-If accessing the dashboard remotely, a local proxy server needs to be started:
-
-```bash
-kubectl proxy --address='0.0.0.0' --disable-filter=true &
-```
-
-The dashboard can then be accessed via `http://<host_ip>:8001/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/`.
-
-## 4. Sample application deployment (optional)
-
-### 4.1. Build `echoserver` image
-
-```bash
-cd $SOURCE_ROOT
-git clone --depth 1 --single-branch --branch v1.24.0 https://github.com/kubernetes/kubernetes.git
-cd kubernetes/test/images/
-make all WHAT=echoserver
-docker tag k8s.gcr.io/e2e-test-images/echoserver:2.5-linux-s390x echoserver:2.5
-minikube image load echoserver:2.5
-```
-
-### 4.2. Create a sample deployment
-
-```bash
-kubectl create deployment hello-minikube --image=echoserver:2.5
-kubectl expose deployment hello-minikube --type=NodePort --port=8080
-```
-
-It may take a moment, but your deployment will soon show up when you run:
-
-```bash
-kubectl get services hello-minikube
-```
-
-### 4.3. LoadBalancer deployments
-
-To access a LoadBalancer deployment, use the `minikube tunnel` command. Here is an example deployment:
-
-```bash
-kubectl create deployment balanced --image=echoserver:2.5
-kubectl expose deployment balanced --type=LoadBalancer --port=8080
-```
-
-In another window, start the tunnel to create a routable IP for the ‘balanced’ deployment:
-
-```bash
-minikube tunnel
-```
-
-To access this service, run the following command:
-
-```bash
-kubectl get services balanced
-```
-
 ## References
 
 * [Minikube GitHub Repo](https://github.com/kubernetes/minikube.git)
