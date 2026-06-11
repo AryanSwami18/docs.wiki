@@ -1,6 +1,6 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.16.2 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.17.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * Ubuntu (22.04, 24.04, 25.10)
@@ -12,17 +12,7 @@ _**General Notes:**_
 
 ## 1. Build environment set up
 Ensure that [Docker-CE](https://docs.docker.com/engine/install/) is installed.
-
 Ensure the current user belongs to group `docker`.
-
-Use the below command to add group `docker` if it does not exist:
-  ```bash
-  sudo groupadd docker
-  ```
-Use the below command to add current user to group `docker` if it has not been done:
-  ```bash
-  sudo usermod -aG docker $USER && newgrp docker
-  ```
 
 ## 2. Build using script
 
@@ -31,7 +21,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.16.2/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.17.0/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -44,7 +34,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.16.2/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.17.0/patch"
 ```
 
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
@@ -90,22 +80,16 @@ sudo cp wasmtime-v43.0.2-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.16.2 https://github.com/open-policy-agent/opa.git
+git clone -b v1.17.0 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.patch | git apply -
 make build
 ```
 
-**Note:** In case of errors encountered while cloning the OPA repository, you might try increasing the POST buffer size:
-```bash
-git config --global http.postBuffer 1048576000
-git config --global https.postBuffer 1048576000
-```
-
 ### 5.2. Build OPA Docker image
 ```bash
 cd $SOURCE_ROOT/opa
-make image-s390x  # For RHEL and Ubuntu
+make image-s390x 
 ```
 
 ### 5.3. Run OPA tests (Optional)
@@ -123,7 +107,7 @@ sed -i "1855s,100,110,g" v1/runtime/runtime_test.go
 ```
 
 
-## 6. Verify build is successful (Optional)
+## 6. Verify (Optional)
 ```bash
 cd $SOURCE_ROOT/opa
 ./opa_linux_s390x run
