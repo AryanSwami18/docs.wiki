@@ -193,25 +193,9 @@ _**Note:** With the IBM Semeru Runtime you may see an OutOfMemory error in the t
 #### 2.10. Firewall configuration
 
 The Puppet server runs on TCP port 8140. This port needs to be open on your server firewall (and any intervening firewalls and network devices), and your agent must be able to route and connect to the server.
+#### 2.11. Verify (Optional)
 
-#### 2.11. Run Puppet Server
-
-Start puppet server using the development configuration file.
-
-```bash
-cd $SOURCE_ROOT/puppetserver
-lein run -c dev/puppetserver.conf
-```
-The output should contain logs similar to:
-```bash
-INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'master', version 8.6.3
-INFO  [async-dispatch-2] [p.t.s.s.status-service] Registering status callback function for service 'server', version 8.6.3
-```
-
-See https://puppet.com/docs/puppet/8/server/configuration.html for more information about configuration options.
-
-**_Note:_** *You can set the autosign option to `true` (`puppet config set autosign true`) to allow the server to sign incoming certificates for testing purposes. This option should not be set to `true` in production environments. See https://puppet.com/docs/puppet/8/configuration.html#autosign for more details.*
-
+Steps to verify the Puppet Server installation can be found in the official Puppet documentation [here](https://help.puppet.com/core/8/Content/PuppetCore/server/puppet_server.htm).
 ## Step 3: Install Puppet Agent
 
 #### 3.1. Install the following dependencies
@@ -288,6 +272,5 @@ puppet agent -t
 
 ## References:
 
-- [https://puppetlabs.com/](https://puppetlabs.com)
 - [Run Puppet Server from source](https://www.puppet.com/docs/puppet/8/server/dev_running_from_source.html)
 - [Puppet packages and versions](https://puppet.com/docs/puppet/latest/about_agent.html)
