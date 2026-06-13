@@ -2,12 +2,11 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) agent are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1) have `7.0.23`
+*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1) have `7.0.25`
 *   SLES 15 SP7 has `6.0.33`
 *   Ubuntu 22.04 has `5.0.17`
 
 The instructions provided below specify the steps to build Zabbix agent version 7.0.25 on Linux on IBM Z for following distributions:
-*    RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 *    SLES 15 SP7
 *    Ubuntu (22.04, 24.04)
 
@@ -29,19 +28,12 @@ wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7
 # Build zabbix agent
 bash build_zabbixagent.sh
 ```
-If the build completes successfully, Zabbix agent is started. In case of error, check `Note` at the end of this recipe or `logs` for more details or go to STEP 2 to follow manual build steps.
 
 ## 2. Install dependencies
 
   ```bash
   export SOURCE_ROOT=/<source_root>/
   ```
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
-  
-  ```
-  sudo yum install -y tar wget make gcc pcre2-devel
-  ```
-  
 * SLES 15 SP7
 
   ```
@@ -76,31 +68,8 @@ If the build completes successfully, Zabbix agent is started. In case of error, 
     ```
 
 
-## 4. Post installation steps
-
-* Create a `zabbix` user required to start Zabbix agent daemon
-
-    ```
-     sudo groupadd zabbix
-     sudo useradd -g zabbix zabbix
-    ```
-
-* Edit Zabbix agent configuration file `/usr/local/etc/zabbix_agentd.conf`
-
-* Add Zabbix server IP address beside `Server=` and enter the hostnames as configured on the server beside `Hostname=`
-
-* Start Zabbix agent  
-    ```
-    export PATH=$PATH:/usr/local/sbin/:/usr/local/bin/
-    zabbix_agentd
-    ```
-_**Note:**_  If you get an error " cannot open "/tmp/zabbix_agentd.log" ", change file permissions of Zabbix agent log file using the command `sudo chmod 766 /tmp/zabbix_agentd.log` and start Zabbix agent again.
-
-* Verify the installed Zabbix agent version with the following command:
-
-    ```
-    zabbix_get -s <host_ip> -k "agent.version"
-    ```
+## 4. Start Zabbix agent (Optional)
+Follow the official guide given [here](https://www.zabbix.com/documentation/7.0/en/manual/concepts/agent) to verify the installation.
 
 ## References:
 - https://www.zabbix.com/documentation/7.0/manual/installation
