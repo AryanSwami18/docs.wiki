@@ -2,7 +2,7 @@
 
 The instructions provided below specify the steps to build [Couchbase](https://www.couchbase.com/products/server) version 8.0.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES 15 SP7
 * Ubuntu (22.04, 24.04)
 
@@ -63,7 +63,7 @@ echo "export PATH=/opt/rh/gcc-toolset-13/root/usr/bin:$PATH" >> $PRESERVE_ENVARS
 echo "export LANG=en_US.UTF-8" >> $PRESERVE_ENVARS
 ```
 
-*   RHEL (9.4, 9.6, 9.7)
+*   RHEL (9.6, 9.7)
 ```bash
 sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 sudo yum install -y gcc-toolset-13 gcc-toolset-13-gcc gcc-toolset-13-gcc-c++ gcc-toolset-13-libatomic-devel gcc-toolset-13-libstdc++-devel
@@ -1165,9 +1165,9 @@ BUILD_LIBSODIUM=5
 PACKAGE_LIBSODIUM=$NAME_LIBSODIUM-linux-s390x-$VERSION_LIBSODIUM-$BUILD_LIBSODIUM
 
 cd $SOURCE_ROOT
-git clone -b $VERSION_LIBSODIUM --depth 1 https://github.com/jedisct1/libsodium.git
-cd libsodium
-./autogen.sh
+wget https://download.libsodium.org/libsodium/releases/old/libsodium-${VERSION_LIBSODIUM}.tar.gz
+tar -xzf libsodium-${VERSION_LIBSODIUM}.tar.gz
+cd libsodium-${VERSION_LIBSODIUM}
 ./configure --prefix=$(pwd)/_build --libdir=$(pwd)/_build/lib
 make -j$(nproc)
 make install
@@ -1621,12 +1621,9 @@ ep_testsuite_basic.full_eviction.comp_active
 memcached_testapp.ep.TransportProtocols/AuditTest
 memcached_testapp.ep-full_eviction.TransportProtocols/AuditTest
 cluster_tests
+couchdb-couch_set_view
 ```
 * _`ep-engine_ep_unit_tests.BloomFilterTest` failed as there were less false positives on s390x than the expected number on x86_64._
-
-* _If you install couchbase in a non default path, `ns_test` would fail._
-
-* _The `couchdb-couch_set_view` test suites are failing on both x86_64 and s390x architectures with the same error message. This problem is caused by a specific commit - https://github.com/couchbase/couchdb/commit/4658499c2d639384a7264971e32d852cb770e71a. For additional details, please refer to the corresponding JIRA issue: - https://issues.couchbase.com/browse/MB-57682._
 
 ## 5. Start the server
 
