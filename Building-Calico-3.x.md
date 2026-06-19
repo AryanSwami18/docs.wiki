@@ -13,25 +13,13 @@ The instructions specify the steps to build [Calico](https://www.tigera.io/proje
 - _`<host_run_etcd_ip>` and `<host-ip>` will be referred to the IP address of the host where etcd service is run._
 - _Please note that in case if any calico module build gets failed, make sure to run `make clean` before rerunning the build command._
 
-## 1. Build environment set up
+### Prerequisites
 
-- Ensure the current user belongs to group `docker`:
+* Docker packages can be installed by following the instructions [here](https://docs.docker.com/engine/install/#server).
 
-Use the below command to add group `docker` if it does not exist:
+## 1. Build using script
 
-```bash
-sudo groupadd docker
-```
-
-Use the below command to add current user to group `docker` if it has not been done:
-
-```bash
-sudo usermod -aG docker $USER && newgrp docker
-```
-
-## 2. Build using script
-
-If you want to build Calico using manual steps, go to STEP 3.
+If you want to build Calico using manual steps, go to STEP 2.
 
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget installed.
 
@@ -42,46 +30,35 @@ wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.31
 bash build_calico.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build and tests complete successfully, go to STEP 7. In case of error, check logs at `<source_root>/logs/` for more details or go to STEP 3 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 6. In case of error, check logs at `<source_root>/logs/` for more details or go to STEP 2 to follow manual build steps.
 
-In case build is successful but tests fail, run the following command to set Calico environment and go to STEP 6.4.
-
-
-## 3. Install Dependencies
+## 2. Install Dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.31.4/patch"
 ```
 
-### 3.1.  Install Basic Dependencies
+### 2.1.  Install Basic Dependencies
 
 * RHEL (8.10, 9.6, 9.7)
 
   ```bash
-  sudo yum remove -y podman buildah
-  sudo yum install -y yum-utils
-  sudo yum-config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
-  sudo yum install -y curl git wget tar gcc glibc.s390x docker-ce docker-ce-cli containerd.io make which patch iproute-devel
+  sudo yum install -y yum-utils curl git wget tar gcc glibc.s390x make which patch iproute-devel
   export CC=gcc
   ```
 
 * RHEL 10.0
 
   ```bash
-  sudo rm -f /etc/yum.repos.d/docker*.repo
-  sudo dnf clean all
-  sudo dnf remove -y podman buildah
-  sudo dnf install -y dnf-plugins-core
-  sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
-  sudo dnf install -y --allowerasing curl git wget tar gcc glibc.s390x docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin make which patch iproute-devel 2>&1 | tee -a "$LOG_FILE"
+  sudo dnf install -y curl git wget tar gcc glibc.s390x make which patch iproute-devel 
   export CC=gcc
   ```
 
 * SLES (15 SP7)
 
   ```bash
-  sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch docker containerd docker-buildx iproute2
+  sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch iproute2
   export CC=gcc
   ```
 
@@ -89,53 +66,39 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y ca-certificates curl gnupg iproute2
-  
-  if [[ $DISTRO == "ubuntu-24.04" ]]; then 
-      sudo apt-get install -y software-properties-common
-      sudo add-apt-repository -y universe
-      sudo apt-get update
-  fi
-      
-  sudo install -m 0755 -d /etc/apt/keyrings
-  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-  sudo chmod a+r /etc/apt/keyrings/docker.gpg
-  echo \
-      "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
-  "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" |
-     sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
-  sudo apt-get update
-  sudo apt-get install -y patch git curl tar gcc wget make docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  sudo apt-get install -y ca-certificates curl gnupg iproute2 patch git curl tar gcc wget make 
 
   if [[ $DISTRO == "ubuntu-24.04" ]]; then
-      sudo apt-get install -y libclang1-18 2>&1 | tee -a "$LOG_FILE"
+      sudo apt-get install -y libclang1-18 
   else
-      sudo apt-get install -y clang 2>&1 | tee -a "$LOG_FILE"
+      sudo apt-get install -y clang 
   fi 
   ```
 
-## 4. Install prerequisites
+## 3. Install prerequisites
 
-### 4.1. Install Go 1.24.11
+### 3.1. Install Go 1.24.13
 
 ```bash
 cd $SOURCE_ROOT
 export GO_VERSION="1.24.13"
+export INSTALL_DIR="${SOURCE_ROOT}/${GO_VERSION}"
+export GOROOT=${INSTALL_DIR}
+sudo mkdir -p "${INSTALL_DIR}"
 wget -q  https://go.dev/dl/go"$GO_VERSION".linux-s390x.tar.gz
 chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
-sudo ln -sf /usr/local/go/bin/go /usr/bin/
-sudo ln -sf /usr/local/go/bin/gofmt /usr/bin/
-sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc # (Only on RHEL and SLES)
+sudo tar -C "${INSTALL_DIR}" --strip-components=1 -xzf go"$GO_VERSION".linux-s390x.tar.gz
+export PATH="$GOROOT/bin:$PATH"
+sudo update-alternatives --install /usr/bin/s390x-linux-gnu-gcc s390x-linux-gnu-gcc /usr/bin/gcc 100 # (Only on RHEL and SLES)
 go version
 ```
-### 4.2. Export Go path
+### 3.2. Export Go path
 ```bash
 mkdir $SOURCE_ROOT/go
 export GOPATH=$SOURCE_ROOT/go
 ```
 
-### 4.3. Download ETCD v3.5.6 binary
+### 3.3. Download ETCD v3.5.6 binary
 
 ```bash
 cd $SOURCE_ROOT
@@ -144,21 +107,16 @@ tar xvf etcd-v3.5.6-linux-s390x.tar.gz
 sudo cp -f etcd-v3.5.6-linux-s390x/etcd /usr/local/bin
 ```
 
-## 5. Build required components and images
+## 4. Build required components and images
 
-### 5.1. Start docker service
-
-```bash
-sudo service docker start
-```
-### 5.2. Get calico/go-build
+### 4.1. Get calico/go-build
 
 ```bash
-GOBUILD_VERSION="1.24.13-llvm18.1.8-k8s1.32.13"
+GOBUILD_VERSION="1.24.13-llvm18.1.8-k8s1.33.8"
 docker pull calico/go-build:${GOBUILD_VERSION}
 ```
 
-### 5.3. Download Calico source code and apply patches
+### 4.2. Download Calico source code and apply patches
 
 ```bash
 git clone -b v3.31.4 --depth 1 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
@@ -166,7 +124,7 @@ cd $GOPATH/src/github.com/projectcalico/calico
 curl -s $PATCH_URL/calico.patch | git apply --ignore-whitespace -
 ```
 
-### 5.4. Build Calico images and binaries
+### 4.3. Build Calico images and binaries
 
 ```bash
 cd $GOPATH/src/github.com/projectcalico/calico
@@ -179,7 +137,7 @@ ARCH=s390x make -C api build
 ARCH=s390x make bin/helm
 ```
 
-### 5.5. Apply docker tags
+### 4.4. Apply docker tags
 
 Apply docker tags to label images with the version.
 
@@ -243,9 +201,10 @@ csi                                             latest-s390x
 calico/pod2daemon-flexvol                       latest-s390x
 quay.io/calico/pod2daemon-flexvol               v3.31.4
 pod2daemon-flexvol                              latest-s390x
-calico/go-build                                 1.24.13-llvm18.1.8-k8s1.32.8
+calico/go-build                                 1.24.13-llvm18.1.8-k8s1.33.8
+```
 
-### 5.6. Test Calico node
+### 4.5. Test Calico node
 
 - First start `etcd` in background that is required for running `calico/node`
 
@@ -262,9 +221,9 @@ calico/go-build                                 1.24.13-llvm18.1.8-k8s1.32.8
 
 Check the output and confirm that `calico/node` is successfully started.
 
-## 6. Calico testcases (Optional)
+## 5. Calico testcases (Optional)
 
-### 6.1. Build rancher/kubectl:1.33.3
+### 5.1. Build rancher/kubectl:1.33.3
 
   ```bash
   cd $SOURCE_ROOT
@@ -272,7 +231,7 @@ Check the output and confirm that `calico/node` is successfully started.
   docker build -t rancher/kubectl:1.33.3 .
   ```
 
-### 6.2. Build calico/dind
+### 5.2. Build calico/dind
 
 - Clone the `projectcalico/dind` github repository
 
@@ -287,7 +246,7 @@ Check the output and confirm that `calico/node` is successfully started.
   docker build -t calico/dind -f Dockerfile-s390x .
   ```
 
-### 6.3. Copy ETCD artifact
+### 5.3. Copy ETCD artifact
 
 ```bash
 cd $GOPATH/src/github.com/projectcalico/calico/node
@@ -295,7 +254,7 @@ mkdir -p calico_test/pkg
 cp $SOURCE_ROOT/etcd-v3.5.6-linux-s390x.tar.gz calico_test/pkg
 ```
 
-### 6.4. Execute Calico Tests
+### 5.4. Execute Calico Tests
 
 _**Note:**_ While running below command for running tests, make sure `etcd` and `calico-node` are not running already. Kill `etcd` process and stop `calico-node` container using following commands:
 
@@ -353,7 +312,7 @@ cd $GOPATH/src/github.com/projectcalico/calico/libcalico-go
 ARCH=s390x make ut
 ```
 
-### 6.5. Verify test results
+### 5.5. Verify test results
 
 Test results for individual components can be found in their respective repository under `report` folder.
 
@@ -389,7 +348,7 @@ _**Note:**_
 - Some intermittent test failures in `Cni-plugin` and `Felix` components are observed in `tests/calico_cni_k8s_test.go` and `proxy/health_check_nodeport_test.go` respectively which can be addressed by re-running the testcase.
 - Increase `open files` `ulimit` setting if test fails with `too many open files` error.
 
-## 7. Calico Integration
+## 6. Calico Integration
 
 Please refer to [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes) for more information.
 
