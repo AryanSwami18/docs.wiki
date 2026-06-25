@@ -1,6 +1,6 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.17.0 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.17.1 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * Ubuntu (22.04, 24.04, 25.10)
@@ -21,7 +21,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.17.0/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.17.1/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -34,7 +34,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.17.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.17.1/patch"
 ```
 
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
@@ -80,7 +80,7 @@ sudo cp wasmtime-v43.0.2-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.17.0 https://github.com/open-policy-agent/opa.git
+git clone -b v1.17.1 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.patch | git apply -
 make build
