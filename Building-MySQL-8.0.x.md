@@ -1,9 +1,9 @@
 # Building MySQL 8.0.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.10, 9.4, 9.6, 9.7) have `8.0.44`
-*   Ubuntu (22.04, 24.04) have `8.0.44`
+*   RHEL (8.10, 9.6, 9.7) have `8.0.46`
+*   Ubuntu (22.04, 24.04) have `8.0.46`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.44 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.0.46 on Linux on IBM Z for the following distributions:
 *   SLES 15 SP7
 
 ### _**General Notes:**_
@@ -14,7 +14,7 @@ The instructions provided below specify the steps to build [MySQL](https://dev.m
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.44/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.46/build_mysql.sh
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
 ```
@@ -23,7 +23,7 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
 ## 2. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.44/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.0.46/patch
 ```
 
 ### 2.1. Install the required dependencies
@@ -42,7 +42,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 ### 3.1. Download the MySQL source code
 ```shell
 cd $SOURCE_ROOT
-git clone -b mysql-8.0.44 https://github.com/mysql/mysql-server.git
+git clone -b mysql-8.0.46 https://github.com/mysql/mysql-server.git
 cd mysql-server
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
 curl -sSL "${PATCH_URL}/router-test.patch" | git apply -
