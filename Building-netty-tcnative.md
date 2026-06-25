@@ -4,7 +4,7 @@
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
 *    SLES 15 SP7 have `2.0.75`
 
-The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) v2.0.77 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) version 2.0.79 on Linux on IBM Z for following distributions:
 
 *    RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 *    SLES (15 SP7, 16)
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.77/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.79/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -33,7 +33,7 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 ### 2. Install dependencies
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.77/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.79/patch"
 ```
 
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
@@ -135,7 +135,7 @@ _**Note:** At the time of creation of these build instructions, netty-tcnative w
 ### 4. Download source code
 ```shell
  cd $SOURCE_ROOT
- git clone -b netty-tcnative-parent-2.0.77.Final https://github.com/netty/netty-tcnative.git
+ git clone -b netty-tcnative-parent-2.0.79.Final https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
 ```
 
@@ -160,3 +160,4 @@ export LD_LIBRARY_PATH=$SOURCE_ROOT/netty-tcnative/openssl-dynamic/target/native
 ### References:
 - http://netty.io/wiki/forked-tomcat-native.html
 - https://github.com/netty/netty-tcnative
+
