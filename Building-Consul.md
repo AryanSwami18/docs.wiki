@@ -5,9 +5,9 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) v1.22.7 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) version 2.0.1 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16)
 * Ubuntu (22.04, 24.04, 25.10)
 
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/1.22.7/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/2.0.1/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -39,7 +39,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 
   ```bash
   sudo yum install -y curl gcc git make wget diffutils procps-ng tar python3 python3-pip
@@ -58,27 +58,24 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   sudo apt-get install -y curl gcc git make wget unzip  tar libc6-dev
   ```
 
-* Add symlink to gcc(Only for SLES and RHEL distros)
-  ```bash
-  sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-  ```
-
 * Add user binary path(Only for SLES)
   ```bash
   export PATH="${SOURCE_ROOT}/.local/bin:${PATH}"
   ```
 
-* Install Go version `1.25.9`
+* Install Go version `1.26.4`
 
   ```bash
   cd $SOURCE_ROOT
-  export GO_VERSION="1.25.9"
-  wget -q https://go.dev/dl/go"$GO_VERSION".linux-s390x.tar.gz
+  export GO_VERSION="1.26.4"
+  export INSTALL_DIR="${SOURCE_ROOT}/${GO_VERSION}"
+  export GOROOT=${INSTALL_DIR}
+  sudo mkdir -p "${INSTALL_DIR}"
+  wget -q  https://go.dev/dl/go"$GO_VERSION".linux-s390x.tar.gz
   chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
-  sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
-  sudo ln -sf /usr/local/go/bin/go /usr/bin/
-  sudo ln -sf /usr/local/go/bin/gofmt /usr/bin/
-  sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc # (Only on RHEL and SLES)
+  sudo tar -C "${INSTALL_DIR}" --strip-components=1 -xzf go"$GO_VERSION".linux-s390x.tar.gz
+  export PATH="$GOROOT/bin:$PATH"
+  sudo update-alternatives --install /usr/bin/s390x-linux-gnu-gcc s390x-linux-gnu-gcc /usr/bin/gcc 100 # (Only on RHEL and SLES)
   go version
   ```
 
@@ -89,12 +86,11 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone -b v1.22.7 https://github.com/hashicorp/consul.git
+git clone -b v2.0.1 https://github.com/hashicorp/consul.git
 cd consul
 make tools
 make dev
-
-sudo ln -sf $GOPATH/bin/consul /usr/bin/consul
+export PATH="$GOPATH/bin/:$PATH"
 ```
 
 #### 1.4. Verifying the installation
@@ -107,9 +103,9 @@ You will get a similar output to this:
 
 ```bash
 
-Consul v1.22.7
-Revision c18bcb9+CHANGES
-Build Date 2026-04-22T11:26:40Z
+Consul v2.0.1
+Revision 16a4c49
+Build Date 2026-06-19T03:47:10Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -141,89 +137,7 @@ _**Notes:**_
   go test -v github.com/hashicorp/consul/agent -run TestHealthServiceNodes_NodeMetaFilter 
   ```
 ## 3. Verification (Optional)
-
-#### 3.1. Run Consul Agent
-
-* Start the Consul agent in development mode
-
-  ```bash
-  nohup consul agent -dev &
-  ```
-
-* Check the members of the Consul cluster
-
-  ```bash
-  consul members
-  ```
-
-#### 3.2. Defining and querying the service through Consul
-
-* Define a service named "web" running on port 80. Additionally, we'll give it a tag we can use as an additional way to query the service:
-
-  ```bash
-  sudo mkdir /etc/consul.d
-  echo '{"service": {"name": "web", "tags": ["web_service"], "port": 80}}' | sudo tee /etc/consul.d/web.json
-  ```
-
-* Restart the agent, providing the configuration directory
-
-  ```bash
-  nohup consul agent -dev -config-dir=/etc/consul.d &
-  ```
-
-* Use HTTP API to query services
-
-  ```bash
-  curl http://localhost:8500/v1/catalog/service/web
-  ```
-
-* You will get output similar to this:
-
-  ```
-    {
-        "ID": "ce11705b-834c-faaf-9d77-968971844c41",
-        "Node": "c7b035e97587",
-        "Address": "127.0.0.1",
-        "Datacenter": "dc1",
-        "TaggedAddresses": {
-            "lan": "127.0.0.1",
-            "lan_ipv4": "127.0.0.1",
-            "wan": "127.0.0.1",
-            "wan_ipv4": "127.0.0.1"
-        },
-        "NodeMeta": {
-            "consul-network-segment": "",
-            "consul-version": "1.22.6"
-        },
-        "ServiceKind": "",
-        "ServiceID": "web",
-        "ServiceName": "web",
-        "ServiceTags": [
-            "web_service"
-        ],
-        "ServiceAddress": "",
-        "ServiceWeights": {
-            "Passing": 1,
-            "Warning": 1
-        },
-        "ServiceMeta": {},
-        "ServicePort": 80,
-        "ServicePorts": null,
-        "ServiceSocketPath": "",
-        "ServiceEnableTagOverride": false,
-        "ServiceProxy": {
-            "Mode": "",
-            "MeshGateway": {},
-            "Expose": {}
-        },
-        "ServiceConnect": {},
-        "ServiceLocality": null,
-        "CreateIndex": 18,
-        "ModifyIndex": 18
-    }
-  ```
-
-**Note:** To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html).
+To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html).[Start Consul server](https://developer.hashicorp.com/consul/tutorials/get-started-vms/virtual-machine-gs-deploy#start-consul-server)
 
 ## References:
 
