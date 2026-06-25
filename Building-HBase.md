@@ -1,5 +1,5 @@
 # Building HBase
-The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HBase](https://hbase.apache.org/) version 2.6.6 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16)
@@ -83,9 +83,9 @@ sudo apt-get install -y git wget tar make gcc hostname curl
 ### 1.3. Download the HBase binary
 ```bash
 cd $SOURCE_ROOT
-wget https://archive.apache.org/dist/hbase/2.6.5/hbase-2.6.5-bin.tar.gz
-tar zxf hbase-2.6.5-bin.tar.gz
-export PATH=$SOURCE_ROOT/hbase-2.6.5/bin:$PATH
+wget https://archive.apache.org/dist/hbase/2.6.6/hbase-2.6.6-bin.tar.gz
+tar zxf hbase-2.6.6-bin.tar.gz
+export PATH=$SOURCE_ROOT/hbase-2.6.6/bin:$PATH
 ```
 ### 1.4. Set the environment
 ```bash
@@ -97,7 +97,7 @@ export PATH=$SOURCE_ROOT/hbase-2.6.5/bin:$PATH
 Use the following commands to run HBase server:
 
 ```bash
-cd hbase-2.6.5/bin
+cd hbase-2.6.6/bin
 ./start-hbase.sh
 ```
 The HBase Web UI could be accessed from `http://<IP or domain name of the host>:16010` after HBase server is successfully started.
@@ -108,11 +108,11 @@ Then use the following command to run `hbase shell`:
 ```
 The output should contain logs similar to:
 ```bash
-Version 2.6.5, r0255064e5ed1b34c55a5392cd65829fac7a7ab1f, Sun Mar 15 15:40:55 PDT 2026
+Version 2.6.6, r0255064e5ed1b34c55a5392cd65829fac7a7ab1f, Sun Mar 15 15:40:55 PDT 2026
 ```
 In `hbase shell` console, type in the following commands:
 ```bash
-2.6.5, r0255064e5ed1b34c55a5392cd65829fac7a7ab1f, Sun Mar 15 15:40:55 PDT 2026
+2.6.6, r0255064e5ed1b34c55a5392cd65829fac7a7ab1f, Sun Mar 15 15:40:55 PDT 2026
 Took 0.0004 seconds                                                                                  
 hbase:001:0> create 'test', 'cf'
 Created table test
