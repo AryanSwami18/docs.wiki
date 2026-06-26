@@ -3,15 +3,14 @@
 Below versions of Scala are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL 8.10 has `2.10.6`
-*   SLES 15 SP6 has `2.10.7`
-*   Ubuntu (22.04, 24.04) have `2.11.12-5`
-*   Ubuntu 25.04 have `2.11.12-6`
+*   SLES (15 SP7, 16) have `2.10.7`
+*   Ubuntu (22.04, 24.04, 25.10) have `2.11.12-5`
 
-The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.7 on Linux on IBM Z Systems for following distributions:
+The instructions provided below specify the steps to build [Scala](https://www.scala-lang.org/) version 3.3.8 on Linux on IBM Z Systems for following distributions:
 
-*   RHEL (8.10, 9.4, 9.5, 9.6)
-*   SLES 15 SP6
-*   Ubuntu (22.04, 24.04, 25.04)
+*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+*   SLES (15 SP7, 16)
+*   Ubuntu (22.04, 24.04, 25.10)
 
 _**General Notes:**_ 	
 
@@ -25,15 +24,15 @@ _**General Notes:**_
 ```
 export SOURCE_ROOT=/<source_root>/
 ```
-*   RHEL (8.10, 9.4, 9.5, 9.6)
+*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 
         sudo yum install -y tar wget curl diffutils gcc make
  	
-*   SLES 15 SP6
+*   SLES (15 SP7, 16)
     
         sudo zypper install -y wget tar gzip curl gawk gcc make
 	
-*   Ubuntu (22.04, 24.04, 25.04)
+*   Ubuntu (22.04, 24.04, 25.10)
     
         sudo apt-get update
         sudo apt-get install -y tar wget curl gzip gcc make
@@ -41,75 +40,74 @@ export SOURCE_ROOT=/<source_root>/
 
 
 #### 1.2. Install java
-*   With IBM Semeru Runtime (except Ubuntu 25.04)
-	* Download and install IBM Semeru Runtime (Java 8 or 11 or 17 or 21) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
+*   With IBM Semeru Runtime (except Ubuntu 25.10)
+	* Download and install IBM Semeru Runtime (Java 17 or 21 or 25) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 
-*   With Eclipse Adoptium Temurin Runtime (except Ubuntu 25.04)
-	* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17 or 21) from [here](https://adoptium.net/temurin/releases/?variant=openjdk11&jvmVariant=hotspot&os=linux&arch=s390x&package=jdk).
+*   With Eclipse Adoptium Temurin Runtime (except Ubuntu 25.10)
+	* Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21 or 25) from [here](https://adoptium.net/temurin/releases/?variant=openjdk11&jvmVariant=hotspot&os=linux&arch=s390x&package=jdk).
 
  * Download and install AdoptOpenJDK8 from [here](https://github.com/AdoptOpenJDK/openjdk8-binaries/releases/download/jdk8u282-b08/OpenJDK8U-jdk_s390x_linux_hotspot_8u282b08.tar.gz)
 
 * With OpenJDK 8
-  * RHEL (8.10, 9.4, 9.5)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel 
     ```
-  * SLES 15 SP6
+  * SLES (15 SP7)
     ```bash
     sudo zypper install -y java-1_8_0-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-8-jdk
     ```
 
 * With OpenJDK 11
-  * RHEL (8.10, 9.4, 9.5)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-11-openjdk-devel 
     ```
-  * SLES 15 SP6
+  * SLES (15 SP7)
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
     
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.5)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES 15 SP6
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```    
     
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.5)
+  * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 SP6
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```    
-  * Ubuntu (22.04, 24.04, 25.04)
+  * Ubuntu (22.04, 24.04, 25.10)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```    
 
-_**Note:** At the time of creation of these build instructions, Scala 3.3.7 was verified with_
-               _`OpenJDK 1.8.0, 11.0.27, 17.0.15, 21.0.7`_
-               _`IBM Semeru Runtime Open Edition 1.8.0_452-b09, 11.0.27+6, 17.0.15+6 and 21.0.7+6-LTS`_
-               _`OpenJDK Runtime Environment (AdoptOpenJDK)(build 1.8.0_282-b08)`_
-               _`Eclipse Adoptium Temurin-11.0.27+6, 17.0.15+6, 21.0.7+6-LTS`_
+_**Note:** At the time of creation of these build instructions, Scala 3.3.8 was verified with_
+               _`OpenJDK 17.0.15, 21.0.7, 25.0.3+9`_
+               _`IBM Semeru Runtime Open Edition 17.0.19+10, 21.0.11+10-LTS`_
+               _`Eclipse Adoptium Temurin-17.0.19+10, 21.0.10+11-LTS`_
           
          
 #### 1.3. Build `libffi` library (For AdoptOpenJDK8 on Ubuntu, SLES and RHEL 9.x)
@@ -137,9 +135,9 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/scala/scala3/releases/download/3.3.7/scala3-3.3.7.tar.gz
-tar -xvf scala3-3.3.7.tar.gz
-export PATH=$SOURCE_ROOT/scala3-3.3.7/bin:$PATH
+wget https://github.com/scala/scala3/releases/download/3.3.8/scala3-3.3.8.tar.gz
+tar -xvf scala3-3.3.8.tar.gz
+export PATH=$SOURCE_ROOT/scala3-3.3.8/bin:$PATH
 ```  
 
 Check Scala version by using the following commands
@@ -149,46 +147,10 @@ scala -version
 scalac -version
 ```
 ```
-Scala code runner version 3.3.7 -- Copyright 2002-2025, LAMP/EPFL
-Scala compiler version 3.3.7 -- Copyright 2002-2025, LAMP/EPFL
+Scala code runner version 3.3.8 -- Copyright 2002-2026, LAMP/EPFL
+Scala compiler version 3.3.8 -- Copyright 2002-2026, LAMP/EPFL
 ```
 
-## 2. Testing Scala Sample Program (Optional)
-    
-#### 2.1. Create a test program
-
-Create a test file called `Hello.scala` using below command:
-
-```shell
-echo '@main def hello = println("Hello, world!")' > Hello.scala
-```
-
-#### 2.2. Compile the test program
-
-```shell
-scalac Hello.scala
-```
-_**Note:** This will create several files:_
-```bash
-Hello$package$.class
-Hello$package.class
-Hello$package.tasty
-Hello.scala
-hello.class
-hello.tasty
-```
-    
-#### 2.3. Execute the test program
-
-```shell
-scala hello
-```
-
-The output of the above test program should be:
-
-```shell
-Hello, world!
-```
 **Note:** For addition information on Getting Started with Scala, visit [here](https://docs.scala-lang.org/scala3/getting-started.html)
 
 
