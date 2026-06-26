@@ -84,6 +84,6 @@ export SOURCE_ROOT=/<source_root>/
   ```
   
 ## References: 
- - http://ocaml.org  
- - http://caml.inria.fr/ocaml/release.en.html  
- - https://v2.ocaml.org/releases/5.4/notes/INSTALL.adoc
+ - https://github.com/ocaml/ocaml
+ - https://github.com/ocaml/ocaml/blob/5.5.0/INSTALL.adoc
+
