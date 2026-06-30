@@ -4,11 +4,11 @@ Below versions of CXX MongoDB Driver are available in respective distributions a
 
 * Ubuntu (22.04, 24.04) have `1.1.3`
 
-The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) version 4.3.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [CXX MongoDB Driver](https://www.mongodb.com/docs/languages/cpp/) version 4.4.0 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16)
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_ 
  
@@ -23,7 +23,7 @@ _**General Notes:**_
   export SOURCE_ROOT=/<source_root>/
   ```   
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
   ```shell
   sudo yum install -y cyrus-sasl-devel gcc-c++ make openssl-devel pkgconfig snappy-devel git tar wget curl diffutils cmake python3 libarchive libzstd-devel
   ```
@@ -44,7 +44,7 @@ _**General Notes:**_
   sudo zypper install -y cmake cyrus-sasl-devel gcc-c++ make libopenssl-devel pkg-config snappy-devel git tar wget curl gzip libzstd-devel
   ```
   
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y cmake gcc g++ libsasl2-dev libssl-dev libsnappy-dev make pkg-config git tar wget curl python3 libzstd-dev
@@ -53,7 +53,7 @@ _**General Notes:**_
 ### 1.2. Build and Install MongoDB C Driver
   ```shell
   cd $SOURCE_ROOT
-  git clone -b 1.25.0 https://github.com/mongodb/mongo-c-driver.git
+  git clone -b 2.3.1 https://github.com/mongodb/mongo-c-driver.git
   cd mongo-c-driver
   mkdir cmake-build
   cd cmake-build
@@ -65,7 +65,7 @@ _**General Notes:**_
 ### 1.3. Build and Install MongoDB CXX Driver
   ```shell
   cd $SOURCE_ROOT
-  git clone -b r4.3.1 https://github.com/mongodb/mongo-cxx-driver.git
+  git clone -b r4.4.0 https://github.com/mongodb/mongo-cxx-driver.git
   cd mongo-cxx-driver
   cd build
   cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local ..
@@ -75,63 +75,8 @@ _**General Notes:**_
   ```
     	
 ## 2. Basic validation test (Optional)
-The example code given below is used to perform a basic test to ensure that the CXX MongoDB Driver is working as expected, and can connect to, modify and query a MongoDB server.  
-Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/). To run this validation test, MongoDB must be running on the default port, 27017. 
- 
-### 2.1. The Test Code
 
-Save the following source file with the filename `test.cpp` in any directory:  
-If you are connecting to a remote server then you need to substitute the `localhost` with the hostname or IP address of the MongoDB server.  
-```shell
-#include <iostream>
-
-#include <bsoncxx/builder/stream/document.hpp>
-#include <bsoncxx/json.hpp>
-
-#include <mongocxx/client.hpp>
-#include <mongocxx/instance.hpp>
-
-int main(int, char**) {
-    mongocxx::instance inst{};
-    mongocxx::client conn{mongocxx::uri("mongodb://localhost:27017")};
-
-    bsoncxx::builder::stream::document document{};
-
-    auto collection = conn["testdb"]["testcollection"];
-    document << "hello" << "world";
-    collection.drop();
-    collection.insert_one(document.view());
-    auto cursor = collection.find({});
-
-    for (auto&& doc : cursor) {
-        std::cout << bsoncxx::to_json(doc) << std::endl;
-    }
-}
-```
-
-### 2.2. Compile and execute the test
-
-  Set environment variables:
-  ``` 
-  # For RHEL and SLES
-  export LD_LIBRARY_PATH=/usr/local/lib64
-  export PKG_CONFIG_PATH=/usr/local/lib64/pkgconfig
-     
-  # For Ubuntu
-  export LD_LIBRARY_PATH=/usr/local/lib
-  export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
-  ```
-
-  Compile and run the test program:
-  ```shell
-  c++ --std=c++11 test.cpp -o test $(pkg-config --cflags --libs libmongocxx)
-  ./test
-  ```
-
-  The output should be similar to this (Object ID will vary):
-  ```shell
-  { "_id" : { "$oid" : "63490e2590d3dbb48c0410c1" }, "hello" : "world" }
-  ```
+Please refer to [Get started with the C++ Driver](https://www.mongodb.com/docs/languages/cpp/cpp-driver/current/get-started/#get-started-with-the-c-driver) for basic validation test.
 
 ## References:
 - [Installing the mongocxx driver](https://www.mongodb.com/developer/products/mongodb/getting-started-mongodb-cpp/)
