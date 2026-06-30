@@ -5,7 +5,7 @@
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j (v5.26.26) was verified at the time of the creation of these instructions_
+_**Note:** Neo4j version 5.26.27 was verified at the time of the creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -42,7 +42,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
 ## 2. Install Java
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (8.10, 9.6, 9.7)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
@@ -69,7 +69,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
     sudo apt-get install -y openjdk-21-jdk
     ```
 
- _**Note:** Versions (v17.0.17 and v21.0.9) of OpenJDK were used at the time of the creation of these instructions._
+ _**Note:** Versions (v17.0.19 and v21.0.11) of OpenJDK were used at the time of the creation of these instructions._
 
 ## 3. Set Environment variables
 
@@ -81,7 +81,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
 ## 4. Build Neo4j
    ```shell
    cd $SOURCE_ROOT
-   git clone -b 5.26.26 https://github.com/neo4j/neo4j.git
+   git clone -b 5.26.27 https://github.com/neo4j/neo4j.git
    cd neo4j
    curl -sSL $PATCH_URL/neo4j.patch | git apply -
    mvn spotless:apply
@@ -111,14 +111,7 @@ tar zxf $SOURCE_ROOT/neo4j/packaging/standalone/target/<Neo4j_tarball> -C $NEO4J
 wget https://repo1.maven.org/maven2/org/neo4j/client/neo4j-browser/5.24.0/neo4j-browser-5.24.0.jar -P $NEO4J_HOME/lib
 ```
 
-To start the server, follow steps given below.
-
-   ```shell
-   cd $NEO4J_HOME
-   bin/neo4j start
-   bin/neo4j status
-   bin/neo4j stop
-   ```
+Please refer to [Neo4j docs](https://neo4j.com/docs/operations-manual/5/installation/linux/tarball/) for starting the server.
 
 ## References:
 - https://neo4j.com/
