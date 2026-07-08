@@ -12,7 +12,7 @@ The instructions provided below specify the steps to build or install [GlusterFS
 * RHEL (8.10, 9.6, 9.7)
 * Ubuntu (22.04, 24.04)
 
-_**Note**: For Ubuntu (22.04, 24.04), please refer to this [link](https://docs.gluster.org/en/latest/Install-Guide/Install/) to install GlusterFS from the community GlusterFS PPA (`ppa:gluster/glusterfs-11`)._
+_**Note**: For Ubuntu (22.04, 24.04), please refer to this [link](https://docs.gluster.org/en/latest/Install-Guide/Install/) to install GlusterFS 11.1 from the community GlusterFS PPA (`ppa:gluster/glusterfs-11`)._
 
 ## _**General Notes:**_
 
@@ -67,6 +67,12 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
   ```bash
   yum install -y curl autoconf automake bison dos2unix flex fuse-devel glib2-devel libacl-devel libaio-devel libattr-devel libcurl-devel libibverbs-devel librdmacm-devel libtirpc-devel libuuid-devel libtool libxml2-devel make openssl-devel pkgconfig xz-devel  python3-devel python3-netifaces  readline-devel rpm-build sqlite-devel systemtap-sdt-devel tar git lvm2-devel python3-paste-deploy python3-simplejson python3-sphinx python3-webob python3-pyxattr userspace-rcu-devel rpcgen liburing-devel gperf gperftools-devel iproute
   ```  
+
+* Ubuntu (22.04, 24.04)
+
+  ```bash
+  apt-get update && apt-get install -y gcc g++ git make automake autoconf libtool flex bison pkg-config libssl-dev libxml2-dev python3-dev libaio-dev libibverbs-dev librdmacm-dev libreadline-dev liblvm2-dev libglib2.0-dev liburcu-dev libcmocka-dev libsqlite3-dev libacl1-dev liburing-dev google-perftools libgoogle-perftools-dev libtirpc-dev
+  ```
 
 ### 1.3. Build and install dependencies
 * #### Install GCC 11
