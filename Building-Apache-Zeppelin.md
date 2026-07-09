@@ -1,14 +1,14 @@
 # Building Apache Zeppelin
-​The instructions provided below specify the steps to build [Apache Zeppelin](https://github.com/apache/zeppelin) 0.12.0 on Linux on IBM Z for following distributions:
+​The instructions provided below specify the steps to build [Apache Zeppelin](https://github.com/apache/zeppelin) 0.12.1 on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 10.0)
-* SLES 15 SP7
-* Ubuntu (22.04, 24.04, 25.04, 25.10)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+* SLES (15 SP7, 16)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-* _Apache Zeppelin (v0.12.0) was verified at the time of creation of these instructions._
+* _Apache Zeppelin (v0.12.1) was verified at the time of creation of these instructions._
 
 [Apache Zeppelin](https://zeppelin.apache.org/) binaries are available and can be downloaded from [here](http://zeppelin.apache.org/download.html). To use these binaries, different Java flavors can be installed on mentioned distributions.
 ​
@@ -17,20 +17,20 @@ _**General Notes:**_
 ```shell
 export SOURCE_ROOT=/<source_root>/
 ```
-* RHEL (8.10, 9.4, 9.6, 10.0)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
   ```shell
-  sudo yum install -y install wget tar
+  sudo yum install -y install wget tar curl net-tools
   ``` 
 
-* SLES 15 SP7
+* SLES (15 SP7, 16)
   ```shell
-  sudo zypper install -y install wget tar
+  sudo zypper install -y install wget tar curl iproute2 gawk hostname
   ```
 
-* Ubuntu (22.04, 24.04, 25.04, 25.10)
+* Ubuntu (22.04, 24.04)
   ```shell
   sudo apt-get update
-  sudo apt-get -y install wget tar
+  sudo apt-get -y install wget tar curl net-tools
   ``` 
 
 ## 2. Install Java
@@ -42,48 +42,48 @@ export SOURCE_ROOT=/<source_root>/
   * Download and install Eclipse Adoptium Temurin Runtime (Java 11, 17, 21) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 * With OpenJDK 11
-  * RHEL (8.10, 9.4, 9.6)
+  * RHEL (8.10, 9.6, 9.7, 9.8)
     ```bash
     sudo yum install -y java-11-openjdk-devel 
     ```
   * SLES 15 SP7
     ```bash
-    sudo zypper install -y --auto-agree-with-licenses java-11-openjdk java-11-openjdk-devel
+    sudo zypper install -y java-11-openjdk java-11-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.4, 9.6)
+  * RHEL (8.10, 9.6, 9.7, 9.8)
     ```bash
     sudo yum install -y java-17-openjdk-devel 
     ```
-  * SLES 15 SP7
+  * SLES (15 SP7, 16)
     ```bash
-    sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
+    sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.4, 9.6, 10.0)
+  * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES 15 SP7
+  * SLES (15 SP7, 16)
     ```bash
-    sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
+    sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
     
-_**Note:** Versions (v11.0.29+7), (17.0.17+10), (21.0.9+10) of IBM Semeru Runtime and (v11.0.29+7), (17.0.17+10), (21.0.9+10) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
+_**Note:** Versions (11.0.31.0), (17.0.19.0), (21.0.11.0) of IBM Semeru Runtime and (11.0.31+11), (17.0.19+10), (21.0.11+10) of Adoptium Temurin Runtime were used at the time of creation of these instructions_
 
 ## 3. Set Environment Variables
 
@@ -94,17 +94,8 @@ export PATH=$JAVA_HOME/bin:$PATH
 
 ## 4. Start Apache Zeppelin  
 
-Extract Apache Zeppelin binary tar to $SOURCE_ROOT and follow steps given below.
-```bash
-cd $SOURCE_ROOT/<Apache Zeppelin_binary_folder>/
-bin/zeppelin-daemon.sh start      # Start the server
-bin/zeppelin-daemon.sh status     # Check status of server
-bin/zeppelin-daemon.sh stop       # Stop the server
-```
+Extract Apache Zeppelin binary tar to $SOURCE_ROOT and follow the official guide given [here](https://zeppelin.apache.org/docs/0.12.1/quickstart/install.html) 
 
- Open ```http://<ip_address>:8080/``` in your browser to access Web UI.  
-  
-_**Note:** In order to access Zeppelin UI through web browser, you might need to change `ZEPPELIN_ADDR` to `0.0.0.0` by `export ZEPPELIN_ADDR="0.0.0.0"`._
-​
 ## References
 - https://zeppelin.apache.org/
+
