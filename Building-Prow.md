@@ -3,7 +3,6 @@
 The instructions specify the steps to build [Prow](https://github.com/kubernetes/test-infra) on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
-* SLES (15 SP7, 16)
 * Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
@@ -39,12 +38,6 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```bash
   sudo yum install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf curl-devel expat-devel gettext-devel openssl-devel zlib-devel perl-CPAN perl-devel bison flex mailcap
   ```
-  
-* SLES (15 SP7, 16)
-  ```bash
-  sudo zypper refresh
-  sudo zypper install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf gawk rsync
-  ```
 
 * Ubuntu 22.04
   ```bash
@@ -69,7 +62,7 @@ wget -q https://go.dev/dl/go"${GO_VERSION}".linux-s390x.tar.gz
 chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
 sudo mkdir -p /usr/local/go-${GO_VERSION}
 sudo tar -C /usr/local/go-${GO_VERSION} --strip-components=1 -xzf go${GO_VERSION}.linux-s390x.tar.gz
-sudo update-alternatives --install /usr/bin/s390x-linux-gnu-gcc s390x-linux-gnu-gcc /usr/bin/gcc 100 # (Only on RHEL and SLES)
+sudo update-alternatives --install /usr/bin/s390x-linux-gnu-gcc s390x-linux-gnu-gcc /usr/bin/gcc 100 # (Only on RHEL)
 export GOROOT="/usr/local/go-${GO_VERSION}"
 export PATH="$GOROOT/bin:$PATH"
 go version
