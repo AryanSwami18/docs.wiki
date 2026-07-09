@@ -1,10 +1,10 @@
 # Building OpenResty
 
-The instructions provided below specify the steps to build [OpenResty](https://openresty.org/en/)  1.29.2.5 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [OpenResty](https://openresty.org/en/)  1.31.1.1 on Linux on IBM Z for the following distributions:
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16)
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 
@@ -21,7 +21,7 @@ If you want to build OpenResty using manual steps, go to Step 2.
 Use the following commands to build OpenResty using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OpenResty). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.29.2.5/build_openresty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OpenResty/1.31.1.1/build_openresty.sh
 # Build OpenResty
 bash build_openresty.sh   [Provide -t option for executing build with tests]
 ```
@@ -34,13 +34,13 @@ If the build completes successfully, go to STEP 8. In case of error, check `logs
 export SOURCE_ROOT=/<source_root>/
 ```
   
-* RHEL (8.10, 9.6, 9.7)
+* RHEL (8.10, 9.6, 9.7, 9.8)
 
   ```bash
   sudo yum install -y openssl-devel curl tar wget make gcc dos2unix perl patch pcre-devel zlib-devel perl-App-cpanminus git iproute
   ```
   
-* RHEL (10.0, 10.1)
+* RHEL (10.0, 10.1, 10.2)
 
   ```bash
   sudo yum install -y openssl-devel openssl procps-ng curl tar wget make gcc dos2unix perl patch pcre2-devel zlib-devel perl-App-cpanminus git iproute
@@ -52,7 +52,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo zypper install -y binutils coreutils curl diffutils dos2unix findutils gawk gcc git gzip iproute2 make openssl openssl-devel procps patch pcre-devel perl perl-App-cpanminus tar wget which zlib-devel
   ```
   
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -63,7 +63,7 @@ export SOURCE_ROOT=/<source_root>/
 ### 3. Clone OpenResty repository
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.29.2.5 https://github.com/openresty/openresty.git
+git clone -b v1.31.1.1 https://github.com/openresty/openresty.git
 ```
 ### 4. Install PCRE2-JIT
 ```bash
@@ -82,13 +82,13 @@ sudo PATH=$PATH make install
 ### 5. Download the source code
 ```bash
 cd $SOURCE_ROOT/openresty
-wget https://openresty.org/download/openresty-1.29.2.5.tar.gz
-tar xvf openresty-1.29.2.5.tar.gz
+wget https://openresty.org/download/openresty-1.31.1.1.tar.gz
+tar xvf openresty-1.31.1.1.tar.gz
 ```
 
 ### 6. Build and Install OpenResty
 ```bash
-cd $SOURCE_ROOT/openresty/openresty-1.29.2.5
+cd $SOURCE_ROOT/openresty/openresty-1.31.1.1
 export PATH=$PATH:/sbin  # Only on SLES
 ./configure --prefix=/usr/local/openresty \
                 --with-pcre-jit \
@@ -116,10 +116,10 @@ sudo cpanm --notest Test::Nginx IPC::Run3
 ```bash
 cd $SOURCE_ROOT/openresty
 find . -type f -exec sed -i 's/LuaJIT-2\.1-[0-9]\+/LuaJIT-2.1-20260415/g' {} +
-find . -type f -exec sed -i 's/nginx-1\.[0-9]\+\.[0-9]\+/nginx-1.29.2/g' {} +
-find . -type f -exec sed -i 's/ngx_lua-[0-9\.A-Za-z]\+/ngx_lua-0.10.31rc2/g' {} +
-find . -type f -exec sed -i 's/ngx_stream_lua-[0-9\.A-Za-z]\+/ngx_stream_lua-0.0.19rc3/g' {} +
-find . -type f -exec sed -i 's/lua-resty-core-[0-9\.A-Za-z]\+/lua-resty-core-0.1.34rc2/g' {} +
+find . -type f -exec sed -i 's/nginx-1\.[0-9]\+\.[0-9]\+/nginx-1.31.1/g' {} +
+find . -type f -exec sed -i 's/ngx_lua-[0-9\.A-Za-z]\+/ngx_lua-0.10.31rc5/g' {} +
+find . -type f -exec sed -i 's/ngx_stream_lua-[0-9\.A-Za-z]\+/ngx_stream_lua-0.0.19rc4/g' {} +
+find . -type f -exec sed -i 's/lua-resty-core-[0-9\.A-Za-z]\+/lua-resty-core-0.1.34rc3/g' {} +
 ```
 
 #### 7.3. Run test cases
