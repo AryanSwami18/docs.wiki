@@ -1,15 +1,14 @@
 # Building pgvector
 
 Below versions of pgvector are available in respective distributions at the time of creation of these build instructions:
-* RHEL (10.0, 10.1) have `0.6.2`
+* RHEL (10.0, 10.1, 10.2) have `0.6.2`
 * SLES 15 SP7 has `0.8.0`
 * Ubuntu 24.04 has `0.6.0`
-* Ubuntu 25.10 has`0.8.0`
 
-The instructions provided below specify the steps to build [pgvector](https://github.com/pgvector/pgvector) 0.8.3 on Linux on IBM Z for following distributions:
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [pgvector](https://github.com/pgvector/pgvector) 0.8.4 on Linux on IBM Z for following distributions:
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16)
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
 ### _**General Notes:**_
 
@@ -23,7 +22,7 @@ The instructions provided below specify the steps to build [pgvector](https://gi
    Use the following commands to build pgvector using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/pgvector). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/pgvector/0.8.3/build_pgvector.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/pgvector/0.8.4/build_pgvector.sh
 
    # Build pgvector
    bash build_pgvector.sh   [Provide -t option for executing build with tests]
@@ -45,7 +44,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y make gcc gcc-c++ git git perl-IPC-Run diffutils perl-Test-Harness perl-core redhat-rpm-config
   ```
   
-* RHEL (9.6, 9.7, 10.0, 10.1)
+* RHEL (9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 
   ```bash
   sudo yum install -y postgresql postgresql-server postgresql-server-devel postgresql-contrib make gcc gcc-c++ git git perl-IPC-Run diffutils perl-Test-Harness perl-core redhat-rpm-config bzip2 readline-devel zlib-devel wget
@@ -69,11 +68,6 @@ export SOURCE_ROOT=/<source_root>/
   sudo apt update && sudo apt install -y postgresql-16 postgresql-server-dev-16 make gcc g++ git build-essential libipc-run-perl
   ```
   
-* Ubuntu 25.10
-
-  ```bash
-  sudo apt update && sudo apt install -y postgresql-17 postgresql-server-dev-17 make gcc g++ git build-essential libipc-run-perl
-  ```
 
 ### 2.2.  Install POSTGRESQL (Only for RHEL 8.10)
 
@@ -90,7 +84,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  git clone -b v0.8.3 https://github.com/pgvector/pgvector.git
+  git clone -b v0.8.4 https://github.com/pgvector/pgvector.git
   cd pgvector
   ```
 
@@ -123,7 +117,7 @@ export SOURCE_ROOT=/<source_root>/
   cd $SOURCE_ROOT/pgvector
   make prove_installcheck   
   
-  #for RHEL 9.x, 10.x and sles(15 SP7, 16)
+  #for RHEL (9.x, 10.x) and SLES (15 SP7, 16)
   cd $SOURCE_ROOT
   wget https://ftp.postgresql.org/pub/source/v17.8/postgresql-17.8.tar.bz2
   tar -xf postgresql-17.8.tar.bz2
@@ -135,3 +129,4 @@ export SOURCE_ROOT=/<source_root>/
 ## References:
 
 * <https://github.com/pgvector/pgvector>
+* <https://github.com/pgvector/pgvector#getting-started>
