@@ -6,10 +6,10 @@ Below versions of cAdvisor are available in respective distributions at the time
 *    SLES 15 SP7 has `0.52.1`
 *    SLES 16.0 has `0.49.1`
 
-The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.57.0 on Linux on IBM Z for the following distributions:
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [cAdvisor](https://github.com/google/cadvisor) version 0.60.3 on Linux on IBM Z for the following distributions:
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16.0)
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -23,7 +23,7 @@ If you want to build cAdvisor using manual steps, go to STEP 2.
 Use the following commands to build cAdvisor using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/cAdvisor). Please make sure you have wget installed.
     
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.57.0/build_cadvisor.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.60.3/build_cadvisor.sh
 
 # Build cAdvisor
 bash build_cadvisor.sh   [Provide -t option for executing build with tests]
@@ -34,10 +34,9 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 ### 2. Install the dependencies
   ```
   export SOURCE_ROOT=/<source_root>/
-  export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/cAdvisor/0.57.0/patch"
   ```
 
-  * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```sh
     sudo yum install -y wget curl git gcc patch make
     ```
@@ -47,18 +46,18 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
     sudo zypper install -y git wget tar curl gcc patch make 
     ```
     
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```sh
     sudo apt-get update
     sudo apt-get install -y wget git curl patch make gcc libc6-dev
     
     ```
 
-  * Install Go v1.24.0
+  * Install Go v1.25.11
     ```sh
     cd $SOURCE_ROOT
-    wget https://go.dev/dl/go1.24.0.linux-s390x.tar.gz
-    tar -xzf go1.24.0.linux-s390x.tar.gz
+    wget https://go.dev/dl/go1.25.11.linux-s390x.tar.gz
+    tar -xzf go1.25.11.linux-s390x.tar.gz
     sudo rm -rf /usr/local/go /usr/bin/go
     sudo ln -sf $SOURCE_ROOT/go/bin/go /usr/bin/ 
     sudo ln -sf $SOURCE_ROOT/go/bin/gofmt /usr/bin/
@@ -67,16 +66,17 @@ If the build completes successfully, go to STEP 7. In case of error, check `logs
 ### 3. Set environment variables
 ```sh
 export GOPATH=$SOURCE_ROOT/go
-export PATH=$PATH:$GOPATH/bin
+
+# verify go version
+go version
 ```
 
 ### 4. Clone the source code
 ```sh
 mkdir -p $GOPATH/src/github.com/google
 cd $GOPATH/src/github.com/google
-git clone https://github.com/google/cadvisor.git
+git clone -b v0.60.3 https://github.com/google/cadvisor.git
 cd $GOPATH/src/github.com/google/cadvisor/
-git checkout v0.57.0
 ```
 
 ### 5. Build cAdvisor
@@ -88,7 +88,6 @@ sudo cp $GOPATH/src/github.com/google/cadvisor/_output/cadvisor /usr/bin/
 
 ### 6. Run unit tests (Optional)  
 ```sh
-curl -sSL "${PATCH_URL}/test.patch" | git apply -
 make test
 ```
      
