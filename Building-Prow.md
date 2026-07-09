@@ -2,8 +2,8 @@
 
 The instructions specify the steps to build [Prow](https://github.com/kubernetes/test-infra) on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.4)
-* SLES 15 SP6
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+* SLES (15 SP7, 16)
 * Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
@@ -12,18 +12,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ## 1. Build environment set up
-Ensure that [Docker-CE](https://docs.docker.com/engine/install/) is installed.
-
-Ensure the current user belongs to group `docker`.
-
-Use the below command to add group `docker` if it does not exist:
-  ```bash
-  sudo groupadd docker
-  ```
-Use the below command to add current user to group `docker` if it has not been done:
-  ```bash
-  sudo usermod -aG docker $USER && newgrp docker
-  ```
+Ensure that [Docker-CE](https://docs.docker.com/engine/install/) is installed. Ensure the current user belongs to group `docker`.
 
 ## 2. Build using script
 
@@ -44,15 +33,14 @@ If the build and tests complete successfully, go to STEP 7. In case of error, ch
 ## 3. Install the system dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-source $SOURCE_ROOT/setenv.sh    #Source environment file
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Prow/patch/"
 ```
-* RHEL (8.10, 9.4)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
   ```bash
-  sudo yum install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf curl-devel expat-devel gettext-devel openssl-devel zlib-devel perl-CPAN perl-devel
+  sudo yum install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf curl-devel expat-devel gettext-devel openssl-devel zlib-devel perl-CPAN perl-devel bison flex mailcap
   ```
   
-* SLES 15 SP6
+* SLES (15 SP7, 16)
   ```bash
   sudo zypper refresh
   sudo zypper install -y zip tar unzip git vim wget make curl python3-devel gcc gcc-c++ libtool autoconf gawk rsync
@@ -61,14 +49,14 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 * Ubuntu 22.04
   ```bash
   sudo apt-get update
-  sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.8-dev gcc g++ python3-distutils libtool libtool-bin autoconf
+  sudo apt-get install -y zip tar unzip git vim wget make curl python2.7-dev python3.8-dev gcc g++ python3-distutils libtool libtool-bin autoconf bison flex rsync
   ```
 
 * Ubuntu 24.04
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y zip tar unzip git vim wget make curl python3-dev gcc g++ python3-distutils-extra libtool libtool-bin autoconf
+  sudo apt-get install -y zip tar unzip git vim wget make curl python3-dev gcc g++ python3-distutils-extra libtool libtool-bin autoconf bison flex rsync
   ```
 
 ## 4. Install prerequisites
@@ -77,24 +65,17 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 ```bash
 cd $SOURCE_ROOT
 export GO_VERSION="1.22.7"
-wget -q https://storage.googleapis.com/golang/go"$GO_VERSION".linux-s390x.tar.gz
-chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
-sudo tar -C /usr/local -xzf go"$GO_VERSION".linux-s390x.tar.gz
-sudo ln -sf /usr/local/go/bin/go /usr/bin/
-sudo ln -sf /usr/local/go/bin/gofmt /usr/bin/
-sudo ln -sf /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc # (Only on RHEL and SLES)
+wget -q https://go.dev/dl/go"${GO_VERSION}".linux-s390x.tar.gz
+chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
+sudo mkdir -p /usr/local/go-${GO_VERSION}
+sudo tar -C /usr/local/go-${GO_VERSION} --strip-components=1 -xzf go${GO_VERSION}.linux-s390x.tar.gz
+sudo update-alternatives --install /usr/bin/s390x-linux-gnu-gcc s390x-linux-gnu-gcc /usr/bin/gcc 100 # (Only on RHEL and SLES)
+export GOROOT="/usr/local/go-${GO_VERSION}"
+export PATH="$GOROOT/bin:$PATH"
 go version
-export GOPATH=$SOURCE_ROOT
-export PATH=$GOPATH/bin:$PATH
 ```
 
-### 4.2. Create 's390x-linux-gnu-gcc' if not present
-
-```bash
-sudo ln -s /usr/bin/gcc /usr/bin/s390x-linux-gnu-gcc
-```
-
-### 4.3. Build and install jq
+### 4.2. Build and install jq
 
 ```bash
 cd $SOURCE_ROOT
@@ -126,8 +107,7 @@ sudo make install
   cp /usr/local/bin/jq _bin/jq-1.5/jq-linux64
   make test
   ```
-  _Note_: If Python tests fails with error `version 'GLIBC_2.XX' not found`, its due to GLIBC version mismatch between the libc.so.6 library on host and libc.so.6 library present in Python container (Image: python:3.9-slim-bullseye) and can be ignored. 
-  
+_Note_: If Python tests fails with error `version 'GLIBC_2.XX' not found`, its due to GLIBC version mismatch between the libc.so.6 library on host and libc.so.6 library present in Python container (Image: python:3.9-slim-bullseye) and can be ignored. 
 
 ## 6. Run ProwJobs locally as pods in a Kind cluster (Optional)
 
