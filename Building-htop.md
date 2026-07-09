@@ -3,17 +3,16 @@
 Following versions of htop are available in respective distributions at the time of the creation of these build instructions:
 
 *    RHEL 8.10 has `3.2.1` available in the EPEL
-*    RHEL (9.6, 9.7, 10.0, 10.1) have `3.3.0`
+*    RHEL (9.6, 9.7, 9.8, 10.0, 10.1, 10.2) have `3.3.0`
 *    SLES 15 SP7 has `3.3.0`
-*    SLES 16 has `3.4.1`
+*    SLES 16 has `3.5.1`
 *    Ubuntu 22.04 has `3.0.5`
 *    Ubuntu 24.04 has `3.3.0`
-*    Ubuntu 25.10 has `3.4.1`
 
 The instructions provided below specify the steps to build [htop](https://htop.dev/) v3.5.1 on Linux on IBM Z for following distributions:
-*    RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
-*    SLES (15 SP7, 16)
-*    Ubuntu (22.04, 24.04, 25.10)
+*    RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+*    SLES 15 SP7
+*    Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 
@@ -44,19 +43,19 @@ export SOURCE_ROOT=/<source_root>/
 #### 2.1. Install dependencies
 
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 
   ```sh
    sudo yum install -y ncurses-devel automake autoconf gcc git make
   ```
 
-* SLES (15 SP7, 16)
+* SLES 15 SP7
 
   ```sh
    sudo zypper install -y ncurses ncurses-devel gcc make wget tar awk git autoconf libtool xz gzip
   ```
 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
   ```sh
    sudo apt-get install -y libncursesw5-dev autotools-dev autoconf build-essential git
