@@ -2,13 +2,13 @@
 # Building netty-tcnative
 
 Below versions of netty-tcnative are available in respective distributions at the time of creation of these build instructions:
-*    SLES 15 SP7 have `2.0.75`
+*    SLES 15 SP7 have `2.0.79`
 
-The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) version 2.0.79 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [netty-tcnative](https://netty.io/wiki/forked-tomcat-native.html) version 2.0.80 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+*    RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *    SLES (15 SP7, 16)
-*    Ubuntu (22.04, 24.04, 25.10)
+*    Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -22,7 +22,7 @@ If you want to build netty-tcnative using manual steps, go to STEP 2.
 Use the following commands to build netty-tcnative using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/netty-tcnative). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.79/build_netty.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.80/build_netty.sh
 
 # Build netty-tcnative
 bash build_netty.sh [Provide -h to see a list of supported Java JDK variant]
@@ -33,10 +33,10 @@ If the build completes successfully, go to STEP 6. In case of error, check `logs
 ### 2. Install dependencies
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.79/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/netty-tcnative/2.0.80/patch"
 ```
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```shell
     sudo yum install -y ninja-build cmake perl gcc gcc-c++ libarchive openssl-devel apr-devel autoconf automake libtool make tar git wget golang curl libstdc++-static.s390x xz-devel gzip python3-devel patch
     ```
@@ -46,7 +46,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo zypper install -y gawk ninja cmake perl libopenssl-devel apr-devel autoconf automake libtool make tar git wget gcc gcc-c++ gzip maven go curl xz python3 patch
     ```
 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
     ```shell
     sudo apt-get update
     sudo apt-get install -y ninja-build cmake perl golang libssl-dev libapr1-dev autoconf automake libtool make tar git wget curl libtool-bin xz-utils gzip python3
@@ -67,7 +67,7 @@ sudo ldconfig /usr/local/lib64
 #### 2.2 Install Java
 
 * With IBM Semeru Runtime
-    * Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads) (only for Ubuntu 22.04, 24.04, 25.10, RHEL and SLES).
+    * Download and install IBM Semeru Runtime (Java 8, 11 or 17) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads).
 		
 * With Eclipse Adoptium Temurin Runtime
 	* Download and install Eclipse Adoptium Temurin Runtime (Java 11 or 17) from [here](https://adoptium.net/temurin/releases/).
@@ -76,7 +76,7 @@ sudo ldconfig /usr/local/lib64
 ) .
   
 * With OpenJDK 17
-  * RHEL (8.10, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7, 9.8)
     ```bash
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
@@ -86,13 +86,13 @@ sudo ldconfig /usr/local/lib64
     sudo zypper install -y java-17-openjdk-devel
     ```
 
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 11
-  * RHEL (8.10, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7, 9.8)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
@@ -102,13 +102,13 @@ sudo ldconfig /usr/local/lib64
     sudo zypper install -y java-11-openjdk-devel
     ```
  
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-11-jdk
     ```
     
 * With OpenJDK 8
-  * RHEL (8.10, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7, 9.8)
     ```bash
     sudo yum install -y java-1.8.0-openjdk-devel.s390x
     ```
@@ -118,7 +118,7 @@ sudo ldconfig /usr/local/lib64
     sudo zypper install -y java-1_8_0-openjdk-devel
     ```
  
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-8-jre openjdk-8-jdk
 
@@ -130,12 +130,12 @@ sudo ldconfig /usr/local/lib64
  export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-_**Note:** At the time of creation of these build instructions, netty-tcnative was verified with Eclipse Adoptium Temurin Runtime (Java 11 build 11.0.30_7, Java 17 build 17.0.18_8), OpenJDK Runtime Environment (AdoptOpenJDK Java 8)(build 1.8.0_8u292b10), OpenJDK 8, 11 and 17._
+_**Note:** At the time of creation of these build instructions, netty-tcnative was verified with Eclipse Adoptium Temurin Runtime (Java 11 build 11.0.31_11, Java 17 build 17.0.19_10), OpenJDK Runtime Environment (AdoptOpenJDK Java 8)(build 1.8.0_8u292b10), OpenJDK 8, 11 and 17._
 
 ### 4. Download source code
 ```shell
  cd $SOURCE_ROOT
- git clone -b netty-tcnative-parent-2.0.79.Final https://github.com/netty/netty-tcnative.git
+ git clone -b netty-tcnative-parent-2.0.80.Final https://github.com/netty/netty-tcnative.git
  cd netty-tcnative
 ```
 
