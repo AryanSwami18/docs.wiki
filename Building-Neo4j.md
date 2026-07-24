@@ -5,7 +5,7 @@
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Neo4j version 5.26.27 was verified at the time of the creation of these instructions_
+_**Note:** Neo4j version 5.26.28 was verified at the time of the creation of these instructions_
 
 ## 1. Install dependencies
 
@@ -14,7 +14,7 @@ export SOURCE_ROOT=/<source_root>/
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-examples/master/Neo4j"
 ```
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
    ```
    sudo yum install -y git wget tar
    ```
@@ -24,7 +24,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
    sudo zypper install -y git wget tar
    ```
 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
    ```
    sudo apt-get update
    sudo apt install -y git wget tar
@@ -42,7 +42,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
 ## 2. Install Java
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7, 9.8)
     ```bash
     sudo yum install -y java-17-openjdk-devel
     ```
@@ -50,13 +50,13 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
@@ -64,7 +64,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
     ```bash
     sudo zypper install -y --auto-agree-with-licenses java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
@@ -81,7 +81,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/dockerfile-ex
 ## 4. Build Neo4j
    ```shell
    cd $SOURCE_ROOT
-   git clone -b 5.26.27 https://github.com/neo4j/neo4j.git
+   git clone -b 5.26.28 https://github.com/neo4j/neo4j.git
    cd neo4j
    curl -sSL $PATCH_URL/neo4j.patch | git apply -
    mvn spotless:apply
@@ -100,7 +100,7 @@ _**Note:** Test failures are observed in neo4j/community/community-it/bolt-it mo
 * `Neo4j - Community Bolt Integration Tests`
 
 
-## 6. Start server
+## 6. Start server (Optional)
 
 Extract binary tarball to `$SOURCE_ROOT`:
 ```shell
