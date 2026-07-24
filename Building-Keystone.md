@@ -4,20 +4,19 @@ Below versions of Keystone are available in respective distributions at the time
 
 * Ubuntu 22.04 has `21.0.1`
 * Ubuntu 24.04 has `25.0.0`
-* Ubuntu 25.10 has `28.0.0`
 
 The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) latest version on Linux on IBM Z for following distributions:
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
-* SLES (15 SP7, 16.0)
-* Ubuntu (22.04, 24.04, 25.10)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+* SLES (15 SP7, 16)
+* Ubuntu (22.04, 24.04)
 
 _**General notes:**_
 
 * When following the steps below please use a standard permission user unless otherwise specified
 
 _**Note**:_ 
-* _Keystone(v29.0.1) was verified at the time of creation of these instructions_
+* _Keystone(v29.0.2) was verified at the time of creation of these instructions_
 
 ## 1. Build using script
 
@@ -26,7 +25,7 @@ If you want to build and install Keystone using manual steps, go to step 2.
 Use the following commands to build Keystone using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Keystone). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/29.0.1/build_keystone.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Keystone/29.0.2/build_keystone.sh
 
 # Run bash build_keystone.sh -h to see all available options
 bash build_keystone.sh
@@ -36,7 +35,7 @@ bash build_keystone.sh
 
 ```bash
 export PACKAGE_NAME="keystone"
-export PACKAGE_VERSION="29.0.1"
+export PACKAGE_VERSION="29.0.2"
 export SOURCE_ROOT="$(pwd)"
 export PATH="$HOME/.local/bin:$PATH"
 ```
