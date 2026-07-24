@@ -2,9 +2,9 @@
 
 The instructions provided below specify the steps to build [Statsd](https://www.npmjs.com/package/statsd) version 0.10.2 on Linux on IBM Z for the following distributions:
 
-*   RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
-*   SLES (15 SP6)
-*   Ubuntu (20.04, 22.04, 24.04, 24.10)
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+*   SLES (15 SP7, 16)
+*   Ubuntu (22.04, 24.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
@@ -32,17 +32,17 @@ If the build completes successfully, go to STEP 5. In case of error, check `logs
   export SOURCE_ROOT=/<source_root>/
   ```
     
-* RHEL (8.8, 8.10, 9.2, 9.4, 9.5)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
   ```bash
    sudo yum install -y git wget tar unzip hostname make gcc-c++ xz gzip python3 nmap procps
   ```
 
-* SLES (15 SP6)
+* SLES (15 SP7, 16)
   ```bash
     sudo zypper install -y git wget tar unzip hostname make gcc-c++ xz gzip python3 nmap procps
   ```
 
-* Ubuntu (20.04, 22.04, 24.04, 24.10)
+* Ubuntu (22.04, 24.04)
   ```bash
    sudo apt-get update
    sudo apt-get install -y git wget tar unzip hostname python3 g++ make xz-utils
@@ -82,21 +82,8 @@ _**Note:**_ User can run `npm audit fix` command to automatically install compat
   cd $SOURCE_ROOT/statsd/
   ./run_tests.js
   ```
+_**Note:**_ For starting the statsd daemon, usage instructions and examples, refer to the official [StatsD Manual installation](https://github.com/statsd/statsd#manual-installation) and [StatsD Usage Guide](https://github.com/statsd/statsd#usage).
 
-#### Step 5: Run Statsd daemon
-  ```bash
-     cd $SOURCE_ROOT/statsd
-     node stats.js /path/to/config
-  ```
-  
-#### Step 6: Usage
-  ```bash
-     Make sure that you have netcat installed before executing the below command
-     The basic line protocol expects metrics to be sent in the format:
-     <metricname>:<value>|<type>
-     e.g. echo "foo:1|c" | nc -u -w2 127.0.0.1 8125
-  ```
-	
-  
+
 #### References: 
 * https://github.com/etsy/statsd
