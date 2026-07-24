@@ -2,13 +2,13 @@
 
 Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in respective distributions at the time of creation of these build instructions:
 
-*    RHEL (8.10, 9.6, 9.7) have `9.0.87`
-*    RHEL (10.0, 10.1) have `10.1.36`
-*    SLES 15 SP7 has `10.1.52`
+*    RHEL (8.10) has `9.0.87`
+*    RHEL (9.6, 9.7, 9.8) have `9.0.117`
+*    RHEL (10.0, 10.1, 10.2) have `10.1.49`
+*    SLES 15 SP7 has `10.1.56`
 *    SLES 16 has `10.1.44`
 *    Ubuntu 22.04 has `9.0.58`
 *    Ubuntu 24.04 has `10.1.16`
-*    Ubuntu 25.10 has `10.1.40`
 
 #### _General Notes:_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -16,14 +16,14 @@ Below versions of [Apache Tomcat](https://tomcat.apache.org/) are available in r
 
 Apache Tomcat binaries are available and can be downloaded from [here](http://tomcat.apache.org/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:** Apache Tomcat(v11.0.23) was verified at the time of creation of these instructions_
+_**Note:** Apache Tomcat version 11.0.24 was verified at the time of creation of these instructions_
 
 ## 1. Install Java
 ```
    export SOURCE_ROOT=/<source_root>/
 ```
 
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 
     *   With OpenJDK17: (Except for RHEL 10.0 and 10.1)
         ```shell
@@ -74,7 +74,7 @@ _**Note:** Apache Tomcat(v11.0.23) was verified at the time of creation of these
         * Download and install Eclipse Adoptium Temurin Runtime (Java 17, Java 21 or Java 25) from [here](https://adoptium.net/releases.html?variant=openjdk17&jvmVariant=hotspot).
 
 
-*   Ubuntu (22.04, 24.04, 25.10)
+*   Ubuntu (22.04, 24.04)
 
     *   With OpenJDK17:
         ```shell
