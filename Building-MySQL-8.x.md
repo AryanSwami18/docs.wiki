@@ -1,10 +1,10 @@
 ## Building MySQL 8.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.10, 9.4, 9.6, 9.7) have `8.4.8`
+*   RHEL (8.10, 9.6, 9.7, 9.8) have `8.4.8`
 *   Ubuntu (22.04, 24.04) have `8.0.46`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.4.9 on Linux on IBM Z for the following distributions:
-*   RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 8.4.10 on Linux on IBM Z for the following distributions:
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *   Ubuntu (22.04, 24.04)
 
 ### _**General Notes:**_
@@ -15,7 +15,7 @@ The instructions provided below specify the steps to build [MySQL](https://dev.m
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.4.9/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.4.10/build_mysql.sh
 
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
@@ -25,7 +25,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ## 2. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.4.9/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/8.4.10/patch
 ```
 ### 2.1. Install required dependencies
 *   RHEL 8.10
@@ -34,13 +34,13 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
     source /opt/rh/gcc-toolset-12/enable
     ```
-*   RHEL (9.4, 9.6, 9.7)
+*   RHEL (9.6, 9.7, 9.8)
     ```bash
     sudo yum install -y curl wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-binutils gcc-toolset-12-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
     source /opt/rh/gcc-toolset-12/enable
     ```
-*   RHEL (10.0, 10.1)
+*   RHEL (10.0, 10.1, 10.2)
     ```bash 
     sudo yum install -y curl wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
@@ -62,7 +62,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 ### 3.1. Download MySQL source code
 ```bash
 cd $SOURCE_ROOT
-git clone -b mysql-8.4.9 --depth 1 https://github.com/mysql/mysql-server.git
+git clone -b mysql-8.4.10 --depth 1 https://github.com/mysql/mysql-server.git
 cd mysql-server
 curl -sSL "${PATCH_URL}/mt-asm.patch" | git apply -
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
@@ -103,19 +103,13 @@ _**Note:**_ For more MySQL source configuration options, please visit their offi
 ### 3.4. Run integration tests (Optional)
 * Use the below commands to run the integration test suite:
   ```bash
-  # Temporarily change permissions of install dirs that tests write to.
-  sudo chmod -f 777 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
-  mkdir -p $SOURCE_ROOT/mysql-test/var/tmp
   cd /usr/local/mysql/mysql-test/
   # Skip the main.file_contents test because the docs dir path hardcoded in the test is broken when mysql is installed under /usr
   ./mysql-test-run.pl --vardir=${SOURCE_ROOT}/mysql-test/var --tmpdir=${SOURCE_ROOT}/mysql-test/var/tmp --suite=main --force --skip-test=file_contents
-  sudo chmod -f 755 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
   ```
 * Use the below commands to run an individual test case (for example `main.slow_log`):
   ```bash
-  sudo chmod -f 777 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
   ./mysql-test-run.pl --vardir=${SOURCE_ROOT}/mysql-test/var --tmpdir=${SOURCE_ROOT}/mysql-test/var/tmp --suite=main main.slow_log
-  sudo chmod -f 755 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
   ```
 _**Notes:**_
   * _Below test cases might fail if IPv6 is not enabled:_
