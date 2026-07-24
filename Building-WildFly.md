@@ -7,7 +7,7 @@ _**General Notes:**_
 
 [WildFly](https://www.wildfly.org/) binaries are available and can be downloaded from [here](https://wildfly.org/downloads/). To use these binaries, different Java flavors can be installed on mentioned distributions.
 
-_**Note:**_ WildFly (v40.0.1.Final) was verified at the time of creation of these instructions
+_**Note:**_ WildFly version 41.0.0.Final was verified at the time of creation of these instructions
 ## 1. Install Java
 
 ```bash
@@ -21,7 +21,7 @@ export SOURCE_ROOT=/<source_root>/
   * Download and install Eclipse Adoptium Temurin Runtime (Java 17, 21 or 25) from [here](https://adoptium.net/temurin/releases/).
 
 * With OpenJDK 17
-  * RHEL (8.10, 9.6, 9.7)
+  * RHEL (8.10, 9.6, 9.7, 9.8)
     ```bash
     sudo yum install -y java-17-openjdk  
     ```
@@ -29,13 +29,13 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-17-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-17-jre
     ```
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
     sudo yum install -y java-21-openjdk
     ```
@@ -43,13 +43,13 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-21-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
 
 * With OpenJDK 25
-  * RHEL (9.6, 9.7, 10.0, 10.1)
+  * RHEL (9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
     sudo yum install -y java-25-openjdk
     ```
@@ -57,7 +57,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-25-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-25-jdk
     ```
