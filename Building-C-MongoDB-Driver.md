@@ -2,16 +2,14 @@
 
 Below versions of MongoDB C Driver are available in respective distributions at the time creation of these build instructions:
 
-*	RHEL (8.10, 9.6, 9.7) have `1.30.8`
-*	RHEL (10.0, 10.1) have `2.3.0`
+*	RHEL (8.10, 9.6, 9.7, 9.8) have `1.30.8`
+*	RHEL (10.0, 10.1, 10.2) have `2.3.1`
 *	Ubuntu 22.04 has `1.21.0`
 *	Ubuntu 24.04 has `1.26.0`
-*	Ubuntu 25.10 has `1.30.4-1`
 
-
-_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.3.1 on Linux on IBM Z for following distributions:_
-*	Ubuntu (22.04, 24.04, 25.10)
-*	RHEL (8.10, 9.6, 9.7)
+_**Note:** The instructions provided below specify the steps to build [MongoDB C Driver](https://mongoc.org/) version 2.3.3 on Linux on IBM Z for following distributions:_
+*	Ubuntu (22.04, 24.04)
+*	RHEL (8.10, 9.6, 9.7, 9.8)
 
 _**General Notes:**_
 
@@ -23,13 +21,13 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
   ```
   export SOURCE_ROOT=/<source_root>/
   ``` 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
   ```
   sudo apt-get update
   sudo apt-get install -y cmake gcc libsasl2-dev libssl-dev make pkg-config tar wget curl
   ```
 
-* RHEL (8.10, 9.6, 9.7)
+* RHEL (8.10, 9.6, 9.7, 9.8)
   ```
   sudo yum install -y cmake gcc openssl-devel cyrus-sasl-devel make pkg-config tar wget curl diffutils
   ```
@@ -37,18 +35,18 @@ MongoDB C Driver can be installed with Package Manager as mentioned [here](https
 ### 1.2. Configure, build and install the MongoDB C Driver
 ```shell
 cd $SOURCE_ROOT
-wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.3.1.tar.gz
-tar -xzf 2.3.1.tar.gz
-cd mongo-c-driver-2.3.1
+wget https://github.com/mongodb/mongo-c-driver/archive/refs/tags/2.3.3.tar.gz
+tar -xzf 2.3.3.tar.gz
+cd mongo-c-driver-2.3.3
 mkdir cmake-build
 cd cmake-build
-cmake -D BUILD_VERSION="2.3.1" ..
+cmake -D BUILD_VERSION="2.3.3" ..
 make
 sudo make install
 sudo ldconfig
 ```
-## 2. Basic validation test
-The example code given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected, and can connect to, modify and query a MongoDB server.
+## 2. Basic validation test (Optional)
+The example code given below is used to perform a basic test to ensure that the MongoDB C Driver is working as expected and can connect to, modify, and query a MongoDB server.
 Instructions to install MongoDB can be found on their official website [here](https://docs.mongodb.com/manual/installation/).
 ### 2.1. Start MongoDB
   To run this validation test, MongoDB must be running on the default port, 27017.
@@ -137,7 +135,7 @@ int main (int argc, char *argv[])
   ```
   The output should be similar to this (Object ID will vary):
   ```shell
-{ "_id" : { "$oid" : "6985c15ad0a035a1150e11c2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.3.1" }
+{ "_id" : { "$oid" : "6985c15ad0a035a1150e11c2" }, "company" : "IBM", "project" : "MongoDB Driver", "language" : "C", "version" : "2.3.3" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c3" }, "line" : "0" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c4" }, "line" : "1" }
 { "_id" : { "$oid" : "6985c15ad0a035a1150e11c5" }, "line" : "2" }
