@@ -2,8 +2,8 @@
 
 The instructions provided below specify the steps to build [osquery](https://github.com/osquery/osquery) version 5.23.0 on Linux on IBM Z for the following distributions:
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
-* Ubuntu (22.04, 24.04, 25.10)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -39,7 +39,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ### 3.1 Install Basic Dependencies
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 
     ```bash
     sudo yum install -y git python3 python3-pip python3-setuptools python3-psutil python3-six python3-wheel python3-devel \
@@ -47,7 +47,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     patch texinfo gawk wget xz bzip2 cmake pkgconfig ca-certificates file perl rpm binutils
     ```
 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
     ```bash
     sudo apt-get update
@@ -58,7 +58,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ### 3.2. Install required Python packages
 
-* For Ubuntu 24.04 and 25.10:
+* For Ubuntu 24.04:
 
     ```bash
     python3 -m pip install --user --break-system-packages timeout_decorator thrift==0.11.0 osquery pexpect==3.3 docker
@@ -147,6 +147,12 @@ git submodule update --init --recursive
     curl -sSL ${PATCH_URL}/linux_test_case_rhel.patch | git apply -
     ```
 
+* RHEL 10.2 only:
+
+    ```bash
+    sed -i '/"appldata",/a\                           "crypto",' tests/integration/tables/system_controls.cpp
+    ```
+
 ### 5.3. Build osquery
 
 Create the build directory and compile osquery:
@@ -167,7 +173,15 @@ cd $SOURCE_ROOT/osquery/build
 ctest --output-on-failure -j1
 ```
 
-**Note:** The test case `tools_tests_testfschangestable` requires Docker to be installed and running.
+### 6.2. To run individual tests
+
+```bash
+cd $SOURCE_ROOT/osquery/build
+ctest --output-on-failure -R tools_tests_testfschangestable
+```
+
+**Note:** 
+- The test case `tools_tests_testfschangestable` requires Docker to be installed and running.
 
 ## 7. Verification (Optional)
 
