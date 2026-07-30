@@ -1,9 +1,9 @@
 # Building Kong
 
-The instructions provided below specify the steps to build [Kong](https://developer.konghq.com/gateway/install/) version 3.9.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Kong](https://developer.konghq.com/gateway/install/) version 3.9.3 on Linux on IBM Z for following distributions:
 
-*    RHEL (8.10, 9.4, 9.6)
-*    Ubuntu (22.04, 24.04, 25.04)
+*    RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+*    Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 
@@ -20,7 +20,7 @@ _**Note:**_ _Use a [Personal Access Token](https://docs.github.com/en/authentica
 ```bash
 export GITHUB_TOKEN=<token>
 
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kong/3.9.1/build_kong.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kong/3.9.3/build_kong.sh
 
 # Build Kong
 bash build_kong.sh [Provide -t option for executing build with tests]
@@ -31,18 +31,18 @@ If the build completes successfully, go to STEP 6. In case of error, check logs 
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kong/3.9.1/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kong/3.9.3/patch
 
 export GITHUB_TOKEN=<token> 
 ```
 
 
-* RHEL (8.10, 9.4, 9.6)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
   ```
   sudo yum install -y automake gcc gcc-c++ git libyaml-devel cmake make patch perl perl-IPC-Cmd protobuf-devel unzip java-21-openjdk-devel valgrind valgrind-devel zlib-devel zip
   ```
 
-* Ubuntu (22.04, 24.04, 25.04)
+* Ubuntu (22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -122,9 +122,17 @@ EOF
 ### 4.1. Build Kong from source
 ```bash
 cd $SOURCE_ROOT
-git clone -b 3.9.1 https://github.com/Kong/kong.git
+git clone -b 3.9.3 https://github.com/Kong/kong.git
 cd kong
 curl -sSL ${PATCH_URL}/kong.diff | git apply - || echo "Error: patch failed."
+
+# Increase Bazel fetch timeouts to avoid git submodule fetch failures in Docker
+    cat >> .bazelrc <<'EOF'
+startup --host_jvm_args=-Dsun.net.client.defaultConnectTimeout=120000
+startup --host_jvm_args=-Dsun.net.client.defaultReadTimeout=120000
+common --http_timeout_scaling=5.0
+EOF
+
 make build-venv
 make build-kong
 ```
