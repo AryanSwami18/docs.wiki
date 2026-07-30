@@ -1,8 +1,8 @@
 # Building Apache CloudStack
 
 The instructions provided below specify the steps to build [Apache CloudStack](https://cloudstack.apache.org/) version 4.22.0.0 on Linux on IBM Z for the following distributions:
-- RHEL (8.10, 9.4, 9.6, 10.0)
-- SLES 15 SP6
+- RHEL (8.10, 9.6, 9.7, 10.0)
+- SLES 15 SP7
 - Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
@@ -38,13 +38,13 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 - RHEL
     ```
     sudo yum groupinstall -y "Development Tools"
-    sudo yum install -y --nobest git python3 python3-pip java-17-openjdk-devel maven genisoimage createrepo nfs-utils qemu-img ipmitool python3-devel python3-libvirt libvirt perl qemu-kvm rng-tools httpd syslinux-tftpboot tftp-server libffi-devel ant curl chkconfig openssl-devel bzip2-devel zlib-devel nodejs npm
+    sudo yum install -y git wget python3 python3-pip java-17-openjdk-devel maven genisoimage createrepo nfs-utils qemu-img ipmitool python3-devel python3-libvirt libvirt perl qemu-kvm rng-tools httpd syslinux-tftpboot tftp-server libffi-devel ant curl chkconfig openssl-devel bzip2-devel zlib-devel nodejs npm
 
     # only for rhel 10.0
-    sudo yum install -y --nobest mariadb mariadb-server jna rpm-build rpmdevtools
+    sudo yum install -y mariadb mariadb-server jna rpm-build rpmdevtools
 
     # only for rhel 8.x and 9.x
-    sudo yum install -y --nobest mysql mysql-server dhcp-server
+    sudo yum install -y mysql mysql-server dhcp-server
     ```
 - SLES
     ```
@@ -52,7 +52,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     ```
 - Ubuntu 
     ```
-   sudo apt-get install -y dpkg-dev debhelper openjdk-17-jdk genisoimage build-essential python3 python3-setuptools python3-mysql.connector maven ant libjna-java nodejs npm mysql-client augeas-tools mysql-client qemu-utils rng-tools python3-dnspython qemu-kvm libvirt-daemon-system ebtables vlan ipset python3-libvirt ethtool iptables cpu-checker libffi-dev jq
+   sudo apt-get install -y curl wget git dpkg-dev debhelper openjdk-17-jdk genisoimage build-essential python3 python3-setuptools python3-mysql.connector maven ant libjna-java nodejs npm mysql-client augeas-tools mysql-client qemu-utils rng-tools python3-dnspython qemu-kvm libvirt-daemon-system ebtables vlan ipset python3-libvirt ethtool iptables cpu-checker libffi-dev jq
     ```
 
 #### 2.2. Install Required Python Version
@@ -62,10 +62,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     sudo tar -xvf Python-${PYTHON2_VERSION}.tgz
     cd Python-${PYTHON2_VERSION} || exit
     sudo bash configure && sudo make && sudo make install
-    cd ..
-    sudo rm /usr/local/bin/python
-    sudo ln -s /usr/bin/python3 /usr/local/bin/python
-    sudo apt-get install -y python3-pip |& tee -a "$LOG_FILE"
+    sudo apt-get install -y python-is-python3 python3-pip |& tee -a "$LOG_FILE"
     ```
 - RHEL 10.x
     ```
@@ -88,12 +85,8 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 # Install and use Node.js version 14
 nvm install 14
-nvm use 14
-
-NVM_BIN=$(nvm which current | xargs dirname)
-sudo ln -sf "$NVM_BIN/node" /usr/bin/node
-sudo ln -sf "$NVM_BIN/npm" /usr/bin/npm
-export PATH="$HOME/.nvm/versions/node/v14.*/bin:$PATH"
+nvm alias default 14
+nvm use default
 ```
 - RHEL 8.10, Ubuntu, SLES
 ```
@@ -103,10 +96,6 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.4/install.sh | bash
 # Install and use Node.js version 10
 nvm install 10
 nvm use 10
-
-NVM_BIN=$(nvm which current | xargs dirname)
-sudo ln -sf "$NVM_BIN/node" /usr/local/bin/node
-sudo ln -sf "$NVM_BIN/npm" /usr/local/bin/npm
 ```
 
 #### 2.4. Install Java
@@ -198,49 +187,26 @@ cd $SOURCE_ROOT
 git clone -b $PACKAGE_VERSION https://github.com/apache/cloudstack.git
 cd cloudstack
 curl -sSL $PATCH_URL/master.patch | git apply -
+
 ```
 #### 3.2 Modify Build Config
 
-```
-replace_line_in_file() {
-    if [[ ! -f "$1" ]]; then
-        echo "Error: File '$1' not found!"
-        return 1
-    fi
-
-    sed -i.bak "/$2/c\\$3" "$1"
-    if [[ $? -eq 0 ]]; then
-        echo "Line replaced successfully in $1."
-        rm -f "$1.bak"
-    else
-        echo "Error: Failed to replace the line in $1."
-    fi
-}
-```
 - RHEL, SLES
 
     ```
-    replacement_line='cd ui && sudo rm -rf /${SOURCE_ROOT}/cloudstack/dist/rpmbuild/BUILD/cloudstack-${PACKAGE_VERSION}/ui/node_modules && npm install --force && NODE_OPTIONS="--max-old-space-size=4096" npm run build && cd ..'
-    search_line='${SOURCE_ROOT}/cloudstack/packaging/centos8/cloud.spec'
-
-    replace_line_in_file centos8/cloud.spec "$search_line" "$replacement_line"
-    ```
-- SLES
-    ```
-    replace_line_in_file '${SOURCE_ROOT}/cloudstack/packaging/centos8/cloud.spec' "BuildRequires: nodejs" "#BuildRequires: nodejs"
+    sed -i '/cd ui && npm install && npm run build && cd ../c\
+    cd ui && sudo rm -rf ${SOURCE_ROOT}/cloudstack/dist/rpmbuild/BUILD/cloudstack-${PACKAGE_VERSION}/ui/node_modules && npm install --force &&     NODE_OPTIONS="--max-old-space-size=4096" npm run build && cd ..' \
+    packaging/centos8/cloud.spec
     ```
 
 - Ubuntu
 
     ```
-    replacement_line="$(printf '\t')cd ui && npm install --force && NODE_OPTIONS=\"--max-old-space-size=4096\" npm run build && cd .."
-    search="Depends: \${misc:Depends}, \${python3:Depends}, genisoimage, nfs-common, python3-pip, python3-distutils \| python3-distutils-extra, python3-netaddr, uuid-runtime"
-
-    replace_line_in_file debian/control " nodejs (>= 12), lsb-release, dh-systemd | debhelper (>= 13)" " lsb-release, dh-systemd | debhelper (>= 13)"
-    replace_line_in_file debian/control " python (>= 2.7) | python2 (>= 2.7), python3 (>= 3), python-setuptools, python3-setuptools," " python3 (>= 3), python3-setuptools,"
-    replace_line_in_file debian/control "$search" "Depends: \${misc:Depends}, \${python3:Depends}, genisoimage, nfs-common, python3-netaddr"
-    replace_line_in_file debian/control "Depends: \${misc:Depends}, python3-pip, python3-dev, libffi-dev" "Depends: \${misc:Depends}, libffi-dev"
-    replace_line_in_file debian/rules "$(printf '\t')cd ui && npm install && npm run build && cd .." "$replacement_line"
+    sed -i 's# nodejs (>= 12), lsb-release, dh-systemd | debhelper (>= 13)# lsb-release, dh-systemd | debhelper (>= 13)#' debian/control
+    sed -i 's# python (>= 2.7) | python2 (>= 2.7), python3 (>= 3), python-setuptools, python3-setuptools,# python3 (>= 3), python3-setuptools,#' debian/control
+    sed -i 's#Depends: ${misc:Depends}, ${python3:Depends}, genisoimage, nfs-common, python3-pip, python3-distutils | python3-distutils-extra, python3-netaddr, uuid-runtime#Depends: ${misc:Depends}, ${python3:Depends}, genisoimage, nfs-common, python3-netaddr#' debian/control
+    sed -i 's#Depends: ${misc:Depends}, python3-pip, python3-dev, libffi-dev#Depends: ${misc:Depends}, libffi-dev#' debian/control
+    sed -i 's#^\tcd ui && npm install && npm run build && cd \.\.#\tcd ui \&\& npm install --force \&\& NODE_OPTIONS="--max-old-space-size=4096" npm run build \&\& cd ..#' debian/rules
     ```
 
 #### 3.3. Build and Install
@@ -343,13 +309,13 @@ _**Notes:**_
 CloudStack Simulator is an all in one CloudStack Build including the simulator that mimic Hypervisor.
 
 #### 6.1. Environment setup
-- The build environment must have Docker installed, and the Docker service must be running. Docker packages are provided for RHEL, SLES and Ubuntu in their respective repositories. More information about Docker CE can be found [here](https://docs.docker.com/install/).
+- The build environment must have Docker installed, and the Docker service must be running. Docker packages are provided for RHEL and Ubuntu in their respective repositories. More information about Docker CE can be found [here](https://docs.docker.com/install/).
 
 #### 6.2. Clone Source Code and Apply Patches
 - Follow steps 3.1 and 3.2, and then apply the dockerfile patch:
 ```bash
 cd ${SOURCE_ROOT}/cloudstack/tools/docker
-xcurl -sSL $PATCH_URL/cloudstack_simulator.patch | git apply -
+curl -sSL $PATCH_URL/cloudstack_simulator.patch | git apply -
 ```
 
 #### 6.3. Build Image and create a container
@@ -361,18 +327,6 @@ docker build -f Dockerfile -t cloudstack/simulator ../..
 docker run --name simulator -p 8080:5050 -d cloudstack/simulator
 ```
 _**Note:**_  For detailed instructions on using and managing this CloudStack Simulator setup, refer [here](https://github.com/apache/cloudstack/tree/main/tools/docker#docker-files-for-apache-cloudstack).
-
-## 7. Cleanup
-```
-sudo rm -rf $SOURCE_ROOT/libvirt-java
-sudo rm -rf $SOURCE_ROOT/rpmbuild
-sudo rm -rf $SOURCE_ROOT/cloudstack/master.patch
-sudo rm -rf $SOURCE_ROOT/temurin17.tar.gz
-sudo rm -rf $SOURCE_ROOT/Python-${PYTHON2_VERSION}
-sudo rm -rf $SOURCE_ROOT/Python-${PYTHON2_VERSION}.tgz
-sudo rm -rf $SOURCE_ROOT/Python-${PYTHON3_VERSION}
-sudo rm -rf $SOURCE_ROOT/Python-${PYTHON3_VERSION}.tgz
-```
 
 ## References:
 - https://cloudstack.apache.org/
