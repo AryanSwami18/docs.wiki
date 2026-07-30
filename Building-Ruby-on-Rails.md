@@ -7,10 +7,10 @@ Below versions of Ruby on Rails are available in respective distributions at the
   * Ubuntu 24.04 has `6.1.7.3`
   * Ubuntu 25.10 has `7.2.2.1`
   
-The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 8.1.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Rails](https://rubyonrails.org/) version 8.1.3.1 on Linux on IBM Z for following distributions:
 * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
 * SLES 15 SP7, SLES 16
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_   
 * _When following the steps below please use a standard permission user unless otherwise specified._     
@@ -35,7 +35,7 @@ _**General Notes:**_
        sudo zypper install -y wget gcc zlib-devel gawk make patch tar gzip shared-mime-info sqlite-devel gcc-c++ libxslt-devel npm22 curl
        ```
     
-   * Ubuntu (22.04, 24.04, 25.10)
+   * Ubuntu (22.04, 24.04)
        ```
        sudo apt-get update
        sudo apt-get install -y wget ruby ruby-dev curl patch make gcc zlib1g-dev build-essential libsqlite3-dev npm tzdata pkg-config ruby-nokogiri git libyaml-dev
@@ -44,7 +44,7 @@ _**General Notes:**_
        sudo apt-get install -y libxml2-dev libxslt1-dev
        ```
 
-#### 1.2. Build Ruby 3.4.5 (For RHEL, SLES, Ubuntu 22.04, Ubuntu 25.10)
+#### 1.2. Build Ruby (For RHEL, SLES, Ubuntu 22.04)
  ```
  wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Ruby/3.4.7/build_ruby.sh
  bash build_ruby.sh -y
@@ -57,14 +57,14 @@ _**General Notes:**_
        
 #### 1.4. Install Ruby on Rails via gem
 
-    gem install rails -v 8.1.3                 # For All except SLES 15.x
-    gem install rails -v 8.1.3 -- --use-system-libraries	#For SLES 15.x
+    gem install rails -v 8.1.3.1                 # For All except SLES 15.x
+    gem install rails -v 8.1.3.1 -- --use-system-libraries	#For SLES 15.x
 
 #### 1.5. Ruby on Rails is now installed. Verify version with command `rails -v`
 
    * (Output)
 
-       Rails 8.1.3
+       Rails 8.1.3.1
 
 ### 2. Verification (Optional)
 
@@ -90,7 +90,7 @@ _**General Notes:**_
 	mkdir myapp
 	cd myapp
 	echo "source 'https://rubygems.org'" > Gemfile
-	echo "gem 'rails', '8.1.3'" >> Gemfile
+	echo "gem 'rails', '8.1.3.1'" >> Gemfile
 	bundle install
 	bundle exec rails new . --force --skip-bundle
 
