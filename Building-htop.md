@@ -9,7 +9,7 @@ Following versions of htop are available in respective distributions at the time
 *    Ubuntu 22.04 has `3.0.5`
 *    Ubuntu 24.04 has `3.3.0`
 
-The instructions provided below specify the steps to build [htop](https://htop.dev/) v3.5.1 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [htop](https://htop.dev/) v3.5.2 on Linux on IBM Z for following distributions:
 *    RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *    SLES 15 SP7
 *    Ubuntu (22.04, 24.04)
@@ -27,7 +27,7 @@ If you want to build htop using manual steps, go to STEP 2.
 Use the following commands to build htop using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Htop). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Htop/3.5.1/build_htop.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Htop/3.5.2/build_htop.sh
 
 # Build htop
 bash build_htop.sh
@@ -65,7 +65,7 @@ export SOURCE_ROOT=/<source_root>/
 #### 2.2. Download and unpack the htop source code
 ```
     cd $SOURCE_ROOT
-    git clone -b 3.5.1 https://github.com/htop-dev/htop.git
+    git clone -b 3.5.2 https://github.com/htop-dev/htop.git
     cd htop
 ```
 #### 2.3. Configure and build htop
