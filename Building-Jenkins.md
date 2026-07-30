@@ -1,17 +1,17 @@
 # Building Jenkins
-The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.555.3 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.568.1 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16)
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.555.3)._
+* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.568.1)._
 
-_**Note:** Jenkins(v2.555.3) was verified at the time of creation of these instructions_
+_**Note:** Jenkins(v2.568.1) was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/).
 
@@ -37,7 +37,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   sudo zypper install -y tar wget curl lsof which gawk fontconfig dejavu-fonts
   ```
 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
   ```shell
   sudo apt-get update
   sudo apt-get install -y tar wget curl lsof coreutils fontconfig
@@ -57,7 +57,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo yum install -y java-21-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jre
     ```
@@ -70,7 +70,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     ```bash
     sudo yum install -y java-25-openjdk
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-25-jre
     ```
