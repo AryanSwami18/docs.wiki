@@ -1,12 +1,12 @@
 # Building Apache Cassandra
 
-The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.10 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Apache Cassandra](http://cassandra.apache.org/) version 4.1.11 on Linux on IBM Z for the following distributions:
 
-- RHEL (8.10, 9.4, 9.6, 9.7)
-- SLES 15 SP7
-- Ubuntu (22.04, 24.04, 25.10)
+- RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+- SLES (15 SP7, 16)
+- Ubuntu (22.04, 24.04)
 
-The binary for Apache Cassandra version 4.1.10 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
+The binary for Apache Cassandra version 4.1.11 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
 
 _**General Notes:**_
@@ -23,7 +23,7 @@ If you want to build Cassandra using manual steps, go to STEP 1.2.
 Use the following commands to build Cassandra using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/ApacheCassandra). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.10/build_cassandra.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.11/build_cassandra.sh
 
 # Build Cassandra
 bash build_cassandra.sh   [Provide -j for java to use [Temurin11, OpenJDK11], -t for executing build with tests]
@@ -36,7 +36,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
 
 ```shell
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.10/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/ApacheCassandra/4.1.11/patch"
 ```
 
 - RHEL 8.10
@@ -44,11 +44,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```shell
   sudo yum install -y curl git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel unzip python39-devel procps gawk maven
   ```
-- RHEL (9.4, 9.6, 9.7)
+- RHEL (9.6, 9.7, 10.0, 10.1)
   ```shell
   sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
   ```
-- SLES 15 SP7
+- SLES (15 SP7, 16)
   ```shell
   sudo zypper install -y gzip curl git which make wget tar zip unzip cmake gcc-c++ patch procps libtool automake autoconf ccache libX11-devel libXext-devel libXrender-devel libXt-devel alsa-devel cups-devel glibc-locale-base libstdc++-devel texinfo python3-devel maven
   ```
@@ -56,14 +56,14 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
   ```
-- Ubuntu (24.04, 25.10)
+- Ubuntu 24.04
   ```shell
   sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip maven 
   
   # Dependecies for installing python3.11
   sudo apt-get install -y gcc libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev tk-dev uuid-dev xz-utils zlib1g-dev
   ```  
-#### 1.3. Install Python (Only for Ubuntu (24.x, 25.10))
+#### 1.3. Install Python (Only for Ubuntu 24.x)
 ```shell
   wget https://www.python.org/ftp/python/3.11.4/Python-3.11.4.tgz
   tar -xzf Python-3.11.4.tgz
@@ -89,11 +89,11 @@ bash build_netty.sh -y  # Provide -j for java to use [Temurin11, OpenJDK11]
   - Download and install Eclipse Adoptium Temurin Runtime (Java 11) from [here](https://adoptium.net/releases.html?variant=openjdk11&jvmVariant=hotspot).
 
 - With OpenJDK 11
-  - RHEL
+  - RHEL (8.x and 9.x)
     ```bash
     sudo yum install -y java-11-openjdk-devel
     ```
-  - SLES
+  - SLES 15 SP7
     ```bash
     sudo zypper install -y java-11-openjdk-devel
     ```
@@ -162,7 +162,7 @@ sudo ldconfig /usr/local/lib64
 
 ```bash
 cd $SOURCE_ROOT/
-git clone -b cassandra-4.1.10 https://github.com/apache/cassandra.git
+git clone -b cassandra-4.1.11 https://github.com/apache/cassandra.git
 cd cassandra
 curl -sSL ${PATCH_URL}$/cassandra.patch | git apply
 # Use JVM default for stack size
@@ -216,64 +216,10 @@ ant test -Duse_jdk11=true -Dtest.name=IndexSummaryManagerTest
 
 ### 3. Start Cassandra Server (Optional)
 
-```bash
-cassandra -f
-```
+For instructions to start Cassandra and verify the server using `cqlsh`, refer to the official Apache Cassandra documentation:
 
-_**Note:** In case of an error `no permission to create directory /usr/local/cassandra/bin/../data/data`, modify the ownership as follows:_
-
-```bash
-   sudo chown -R "$USER" "/usr/local/cassandra"
-```
-
-Start an interactive client as follows in another session after the server is ready
-
-    cqlsh
-    Connected to Test Cluster at 127.0.0.1:9042
-    [cqlsh 6.1.0 | Cassandra 4.1.10-SNAPSHOT | CQL spec 3.4.6 | Native protocol v5]
-    Use HELP for help.
-    cqlsh>
-
-Type in the following commands:
-```
-cqlsh> SELECT cluster_name, listen_address FROM system.local;
-
- cluster_name | listen_address
---------------+----------------
- Test Cluster |      127.0.0.1
-
-(1 rows)
-
-cqlsh> -- Create a keyspace
-cqlsh> CREATE KEYSPACE IF NOT EXISTS store WITH REPLICATION = { 'class' : 'SimpleStrategy', 'replication_factor' : '1' };
-
-cqlsh> -- Create a table
-cqlsh> CREATE TABLE IF NOT EXISTS store.shopping_cart (
-     userid text PRIMARY KEY,
-     item_count int,
-     last_update_timestamp timestamp
-     );
-
-cqlsh> -- Insert some data
-cqlsh> INSERT INTO store.shopping_cart
-     (userid, item_count, last_update_timestamp)
-     VALUES ('9876', 2, toTimeStamp(now()));
-cqlsh> INSERT INTO store.shopping_cart
-     (userid, item_count, last_update_timestamp)
-     VALUES ('1234', 5, toTimeStamp(now()));
-
-cqlsh> SELECT * FROM store.shopping_cart;
-
- userid | item_count | last_update_timestamp
---------+------------+---------------------------------
-   1234 |          5 | 2025-07-26 11:40:27.452000+0000
-   9876 |          2 | 2025-07-26 11:40:28.189000+0000
-
-(2 rows)
-cqlsh>
-```
-
-If your session looks similar to what's above, your single node cluster is operational!
+- cqlsh: the CQL shell - https://cassandra.apache.org/doc/4.1/cassandra/tools/cqlsh.html
+- Apache Cassandra Quickstart - https://cassandra.apache.org/doc/4.1/cassandra/getting_started/quickstart.html
 
 ## References:
 
