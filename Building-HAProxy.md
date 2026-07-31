@@ -3,17 +3,16 @@
 Below versions of HAProxy are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL 8.10 has `1.8.27`
-*   RHEL (9.6, 9.7) have `2.8.14`
-*   RHEL (10.0, 10.1) have `3.0.5`
+*   RHEL (9.6, 9.7, 9.8) have `2.8.14`
+*   RHEL (10.0, 10.1, 10.2) have `3.0.5`
 *   SLES 15 SP7 has `2.8.11`
 *   Ubuntu 22.04 has `2.4.30`
 *   Ubuntu 24.04 has `2.8.16`
-*   Ubuntu 25.10 has `3.0.12`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.3.10 on Linux on IBM Z for following distributions:
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.4.0 on Linux on IBM Z for following distributions:
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *   SLES (15 SP7, 16)
-*   Ubuntu (22.04, 24.04, 25.10)
+*   Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -28,7 +27,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.10/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.4.0/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -39,10 +38,10 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.2. Install the build dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.3.10/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.4.0/patch
 ```
 
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
     sudo yum install -y gcc gcc-c++ gzip make tar wget xz zlib-devel lua-devel patch pcre2 pcre2-devel systemd-devel openssl-devel diffutils perl
     ```
@@ -54,10 +53,10 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 
 *   SLES 16
     ```bash
-    sudo zypper install -y awk diffutils gcc gcc-c++ gzip make tar wget xz libopenssl-devel lua54-devel patch pcre2-devel systemd-devel 
+    sudo zypper install -y awk diffutils gcc gcc-c++ gzip make tar wget xz zlib-devel libopenssl-devel lua54-devel patch pcre2-devel systemd-devel 
     ```
     
-*   Ubuntu (22.04, 24.04, 25.10)
+*   Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc g++ gzip make tar wget curl xz-utils zlib1g-dev liblua5.4-dev patch libpcre2-dev libsystemd-dev libssl-dev
@@ -99,9 +98,9 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.3/src/haproxy-3.3.10.tar.gz
-tar xzvf haproxy-3.3.10.tar.gz
-cd haproxy-3.3.10
+wget https://www.haproxy.org/download/3.4/src/haproxy-3.4.0.tar.gz
+tar xzvf haproxy-3.4.0.tar.gz
+cd haproxy-3.4.0
 ```
 
 ### 1.5. Build and Install HAProxy
@@ -119,10 +118,10 @@ haproxy -v
 
 You will get output similar to this:
 ```
-HAProxy version 3.3.10-0a72d7f9f 2026/05/11 - https://haproxy.org/
+HAProxy version 3.4.0-0a72d7f9f 2026/05/11 - https://haproxy.org/
 Status: stable branch - will stop receiving fixes around Q1 2027.
-Known bugs: http://www.haproxy.org/bugs/bugs-3.3.10.html
-Running on: Linux 6.8.0-94-generic #96-Ubuntu SMP Fri Jan  9 20:22:35 UTC 2026 s390x
+Known bugs: http://www.haproxy.org/bugs/bugs-3.4.0.html
+Running on: Linux 6.8.0-124-generic #124-Ubuntu SMP Tue May 26 12:01:41 UTC 2026 s390x
 ```
 
 _**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH` like export PATH=$PATH:/usr/local/sbin._
@@ -136,7 +135,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo yum install -y socat curl python2 python38
     ```
 
-*   RHEL ( 9.6, 9.7, 10.0, 10.1)
+*   RHEL ( 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
     sudo yum install -y --allowerasing socat curl python3
     ```
@@ -152,7 +151,7 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo apt-get install -y ninja-build socat curl python2 python3
     ```
     
-*   Ubuntu (24.04, 25.10)
+*   Ubuntu 24.04
     ```bash
     sudo apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tzdata ninja-build socat curl python3
@@ -161,12 +160,15 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
 ### 2.2. Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-3.3.10
+cd haproxy-3.4.0
 
 # Add patch for correcting pointer types of different size on s390x
 curl -fsSL ${PATCH_URL}/aes_gcm.patch -o aes_gcm.patch
 patch -p0 < aes_gcm.patch
 
+# Add JWE/JWT patch for correcting OpenSSL length handling on s390x
+curl -fsSL ${PATCH_URL}/jwe_s390x.patch -o jwe_s390x.patch
+patch -p0 < jwe_s390x.patch
 scripts/build-vtest.sh
 
 make -C addons/wurfl/dummy
@@ -181,88 +183,19 @@ make -j$(nproc) all \
       
 sudo make install
 
-ulimit -n 65536    
+ulimit -n 65536
+export VTEST_TIMEOUT="${VTEST_TIMEOUT:-60}"
 make reg-tests VTEST_PROGRAM=../vtest/vtest REGTESTS_TYPES=default,bug,devel
 ```
 
 ## 3. Testing - Simple Round-Robin Load Balancing Test (optional)
 
-_Adapted from [Servers for Hackers](https://serversforhackers.com/load-balancing-with-haproxy)._
+_Adapted from [Servers for Hackers](https://serversforhackers.com/load-balancing-with-haproxy)._ 
 
-### 3.1. Prepare a simple set of servers serving the same webpage
+For basic HAProxy round-robin load balancing configuration and validation, refer to the official HAProxy configuration tutorials:
 
-For example, this simple `server.js` script will serve a small text page, including the serving address and port, on the machine's ports 9000-9002:
-```js
-var http = require('http');
-
-function serve(ip, port){
-    http.createServer(function (req, res){
-        res.writeHead(200, {'Content-Type': 'text/plain'});
-        res.write(JSON.stringify(req.headers));
-        res.end("\nThere's no place like "+ip+":"+port+"\n");
-    }).listen(port, ip);
-    console.log('Server running at http://'+ip+':'+port+'/');
-}
-
-// Create three servers for
-// the load balancer, listening on any
-// network on the following three ports
-serve('0.0.0.0', 9000);
-serve('0.0.0.0', 9001);
-serve('0.0.0.0', 9002);
-```
-_**Note:** You can download the latest Node.js binaries from [here](https://nodejs.org/en/download/). For RHEL 8.x, RHEL 9.x,RHEL 10.x, SLES and Ubuntu, you may also install Node.js in their own respective repo._
-
-### 3.2. Create a config file `haproxy.cfg` to serve as the configuration file for this test
-
-This is a simple round-robin configuration using three servers:
-
-```config
-global
-    daemon
-    maxconn 256
-
-defaults
-    mode http
-    timeout connect 5000ms
-    timeout client 50000ms
-    timeout server 50000ms
-
-frontend http-in
-    bind *:80
-    default_backend nodes
-
-backend nodes
-    mode http
-    balance roundrobin
-    option forwardfor
-    http-request set-header X-Forwarded-Port %[dst_port]
-    option httpchk HEAD / HTTP/1.1
-    http-check send meth HEAD ver HTTP/1.1 hdr Host localhost
-    server s1 127.0.0.1:9000 maxconn 32
-    server s2 127.0.0.1:9001 maxconn 32
-    server s3 127.0.0.1:9002 maxconn 32
-
-listen admin
-    bind *:8080
-    stats enable
-```
-_**Note:** This assumes that `server.js` from Step 3.1 is being run on the same machine, serving three almost-identical webpages on ports 9000-9002. If this is not the case, replace the server declarations for s1-s3 accordingly._
-
-### 3.3. Run HAProxy and the Node server
-
-```bash
-haproxy -f haproxy.cfg
-```
-_**Note:** This will normally need to be done as root, or HAProxy will not have authority to access one or more ports, such as 80 and 8080._
-
-```bash
-node server.js
-```
-
-### 3.4. Navigate to the URL address of the server running HAProxy
-
-The browser displays the webpage from the list of servers in `haproxy.cfg`. If the browser is refreshed, it should cycle through the provided servers `server.js` in a round-robin fashion.
+* Backends and load balancing - https://www.haproxy.com/documentation/haproxy-configuration-tutorials/proxying-essentials/configuration-basics/backends/
+* Statistics dashboard - https://www.haproxy.com/documentation/haproxy-configuration-tutorials/alerts-and-monitoring/statistics/
 
 ## References:
 - [HAProxy.org](http://www.haproxy.org/)
