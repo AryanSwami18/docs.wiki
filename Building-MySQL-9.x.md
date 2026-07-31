@@ -1,10 +1,10 @@
 # Building MySQL 9.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
-*   RHEL (8.10, 9.6, 9.7) have `8.0.46`
+*   RHEL (8.10, 9.6, 9.7, 9.8) have `8.0.46`
 *   Ubuntu 22.04, 24.04 has `8.0.46`
 
-The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 9.7.0 on Linux on IBM Z for the following distributions:
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 9.7.1 on Linux on IBM Z for the following distributions:
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *   SLES 15 SP7
 *   Ubuntu (22.04, 24.04)
 
@@ -16,7 +16,7 @@ The instructions provided below specify the steps to build [MySQL](https://dev.m
 If you want to build MySQL using manual steps, go to Step 2.
 Use the following commands to build MySQL using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/MySQL). Please make sure you have wget installed.
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.7.0/build_mysql.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.7.1/build_mysql.sh
 
 # Build MySQL
 bash build_mysql.sh   [Provide -t option for executing build with tests]
@@ -26,30 +26,35 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 ### 2. Install dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.7.0/patch
+export MYSQL_INSTALL="${SOURCE_ROOT}/mysql-install"
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/MySQL/9.7.1/patch
 ```
 #### 2.1. Install required dependencies 
 *   RHEL 8.10
     ```bash 
-    sudo yum install -y curl wget bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar procps wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive net-tools gcc-toolset-14-gcc gcc-toolset-14-gcc-c++ gcc-toolset-14-binutils gcc-toolset-14-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
+    sudo yum install -y curl libcurl-devel wget bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar procps wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive net-tools gcc-toolset-14-gcc gcc-toolset-14-gcc-c++ gcc-toolset-14-binutils gcc-toolset-14-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
-    sudo yum install -y xz python2 python2-pyyaml     # For Duktape
+    sudo yum install -y xz python2 python2-pyyaml
     source /opt/rh/gcc-toolset-14/enable
     ```
-*   RHEL (9.6, 9.7)
+*   RHEL (9.6, 9.7, 9.8)
     ```bash
-    sudo yum install -y --allowerasing curl
+    sudo yum install -y curl libcurl-devel
     sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools gcc-toolset-14-gcc gcc-toolset-14-gcc-c++ gcc-toolset-14-binutils gcc-toolset-14-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
     sudo yum install -y protobuf-c-compiler protobuf-compiler protobuf-lite protobuf-c-devel protobuf-devel protobuf-lite-devel
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
     source /opt/rh/gcc-toolset-14/enable
     ```
-* RHEL (10.0, 10.1)
+* RHEL (10.0, 10.1, 10.2)
   ```bash 
-    sudo yum install -y --allowerasing curl
+    sudo yum install -y curl libcurl-devel
     sudo yum install -y wget bison bzip2 bzip2-devel gcc gcc-c++ git xz xz-devel hostname ncurses ncurses-devel openssl procps openssl-devel pkgconfig tar wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive tk-devel gdb gdbm-devel sqlite-devel readline-devel libdb-devel libffi-devel libuuid-devel libnsl2-devel net-tools cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic 
     sudo yum install -y protobuf-c-compiler protobuf-compiler protobuf-lite protobuf-c-devel protobuf-devel protobuf-lite-devel 
-    sudo PERL_MM_USE_DEFAULT=1 cpan Expect 
+    sudo dnf install -y perl-Expect perl-IO-Tty || \
+    sudo env PERL_MM_USE_DEFAULT=1 cpan -T Expect
+
+    perl -MExpect -e 'print "Expect version: $Expect::VERSION\n"'
+    perl -MIO::Pty -e 'print "IO::Pty module is available\n"'
     ```
 * SLES 15 SP7
     ```bash
@@ -64,7 +69,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 *   Ubuntu 22.04
     ```bash
     sudo apt-get update
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 python2 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 python2 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip libcurl4-openssl-dev
     sudo apt-get install -y libprotoc-dev libprotobuf-c-dev libprotobuf-dev protobuf-c-compiler protobuf-compiler
     curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py 
     sudo python2 get-pip.py
@@ -74,7 +79,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 *   Ubuntu 24.04
     ```bash
     sudo apt-get update
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip zlib1g-dev
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip zlib1g-dev libcurl4-openssl-dev
     sudo apt-get install -y libprotoc-dev libprotobuf-c-dev libprotobuf-dev protobuf-c-compiler protobuf-compiler
     ```
 #### 2.2. Install additional dependencies
@@ -114,31 +119,53 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 #### 3.1. Download MySQL source code
 ```bash
 cd $SOURCE_ROOT
-git clone -b mysql-9.7.0 --depth 1 https://github.com/mysql/mysql-server.git
-cd mysql-server
+git clone -b mysql-9.7.1 --depth 1 https://github.com/mysql/mysql-server.git
+cd "$SOURCE_ROOT/mysql-server"
 curl -sSL "${PATCH_URL}/mt-asm.patch" | git apply -
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
 curl -sSL "${PATCH_URL}/router-test.patch" | git apply -
 curl -sSL "${PATCH_URL}/ut0rnd.patch" | git apply -
 curl -sSL "${PATCH_URL}/type_vector.patch" | git apply -
-# Copy Duktape files
-rm $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.7.0/src/*
-cp $SOURCE_ROOT/duktape-2.7.0/src-duktape/* $SOURCE_ROOT/mysql-server/extra/duktape/duktape-2.7.0/src/
+curl -sSL "${PATCH_URL}/loaddata-special" | git apply -
+curl -sSL "${PATCH_URL}/gunit-test.patch" | git apply -
+
+rm -rf build "$MYSQL_INSTALL"
+mkdir -p build "$MYSQL_INSTALL"
+
 mkdir build
 cd build
 ```  
 #### 3.2. Configure, build and install MySQL
 ```bash
 # For RHEL 8.x, SLES 15 Only
-cmake .. -DWITH_SSL=system
+cd "$SOURCE_ROOT/mysql-server/build"
+
+cmake .. \
+  -DWITH_SSL=system \
+  -DCMAKE_INSTALL_PREFIX="$MYSQL_INSTALL"
 
 # For RHEL 9.x, Ubuntu Only
-cmake .. -DWITH_SSL=system -DWITH_PROTOBUF=system
+cd "$SOURCE_ROOT/mysql-server/build"
 
+cmake .. \
+  -DWITH_SSL=system \
+  -DWITH_PROTOBUF=system \
+  -DCMAKE_INSTALL_PREFIX="$MYSQL_INSTALL"
+
+# For RHEL 10.x
+make -j2
 # For all distros
 make -j $(nproc)
-sudo make install
+
+make install
+
+# Verify the installation
+test -x "$MYSQL_INSTALL/bin/mysqld"
+"$MYSQL_INSTALL/bin/mysqld" --version
+
+test -x "$MYSQL_INSTALL/mysql-test/mysql-test-run.pl"
 ```
+_**Note:**_ Do not use `sudo make install` for this build-and-test workflow. Installing as the current user under `$MYSQL_INSTALL` ensures that the same user owns the binaries, plugins, and test files.
 _**Note:**_ For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/9.0/en/source-configuration-options.html).
 
 #### 3.3. Run unit tests (Optional)
@@ -147,7 +174,7 @@ _**Note:**_ For more MySQL source configuration options, please visit their offi
   cd $SOURCE_ROOT/mysql-server/build
 
   # For RHEL 8.x, SLES 15 Only
-  export LD_PRELOAD=$SOURCE_ROOT/mysql-server/build/library_output_directory/libprotobuf-lite.so.24.4.0:$LD_PRELOAD   # To fix routertest test failures
+  export LD_PRELOAD="$SOURCE_ROOT/mysql-server/build/library_output_directory/libprotobuf-lite.so.24.4.0${LD_PRELOAD:+:${LD_PRELOAD}}"   # To fix routertest test failures
 
   # For all distros
   make test
@@ -159,19 +186,32 @@ _**Note:**_ For more MySQL source configuration options, please visit their offi
 #### 3.4. Run integration tests (Optional)
 * Use the below commands to run the integration test suite:
   ```bash
-  # Temporarily change permissions of install dirs that tests write to.
-  sudo chmod -f 777 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
+  rm -rf "$SOURCE_ROOT/mysql-test/var"
   mkdir -p $SOURCE_ROOT/mysql-test/var/tmp
-  cd /usr/local/mysql/mysql-test/
+  cd "$MYSQL_INSTALL/mysql-test"
   # Skip the main.file_contents test because the docs dir path hardcoded in the test is broken when mysql is installed under /usr
-  ./mysql-test-run.pl --vardir=${SOURCE_ROOT}/mysql-test/var --tmpdir=${SOURCE_ROOT}/mysql-test/var/tmp --suite=main --force --skip-test=file_contents
-  sudo chmod -f 755 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
+  ./mysql-test-run.pl \
+    --vardir="$SOURCE_ROOT/mysql-test/var" \
+    --tmpdir="$SOURCE_ROOT/mysql-test/var/tmp" \
+    --suite=main \
+    --force \
+    --skip-test=file_contents \
+    --testcase-timeout=3600 \
+    --suite-timeout=600
   ```
 * Use the below commands to run an individual test case (for example `main.slow_log`):
   ```bash
-  sudo chmod -f 777 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
-  ./mysql-test-run.pl --vardir=${SOURCE_ROOT}/mysql-test/var --tmpdir=${SOURCE_ROOT}/mysql-test/var/tmp --suite=main main.slow_log
-  sudo chmod -f 755 /usr/local/mysql/bin /usr/local/mysql/lib/plugin
+  rm -rf "$SOURCE_ROOT/mysql-test/slow-log-var"
+  mkdir -p "$SOURCE_ROOT/mysql-test/slow-log-var/tmp"
+
+  cd "$MYSQL_INSTALL/mysql-test"
+
+  ./mysql-test-run.pl main.slow_log \
+    --vardir="$SOURCE_ROOT/mysql-test/slow-log-var" \
+    --tmpdir="$SOURCE_ROOT/mysql-test/slow-log-var/tmp" \
+    --retry=0 \
+    --testcase-timeout=3600
+  ```
   ```
 _**Note:**_
   * _Below test cases might fail if IPv6 is not enabled:_
