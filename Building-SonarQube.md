@@ -65,7 +65,7 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
     ```bash
     sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
