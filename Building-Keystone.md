@@ -5,7 +5,7 @@ Below versions of Keystone are available in respective distributions at the time
 * Ubuntu 22.04 has `21.0.1`
 * Ubuntu 24.04 has `25.0.0`
 
-The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) latest version on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Keystone](https://docs.openstack.org/keystone/latest/) version 29.0.2 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16)
@@ -14,9 +14,6 @@ The instructions provided below specify the steps to build [Keystone](https://do
 _**General notes:**_
 
 * When following the steps below please use a standard permission user unless otherwise specified
-
-_**Note**:_ 
-* _Keystone(v29.0.2) was verified at the time of creation of these instructions_
 
 ## 1. Build using script
 
@@ -117,7 +114,7 @@ export PATH="$HOME/.local/bin:$PATH"
   export PATH="/opt/openstack/venv/bin:$PATH"
   ```
 
-## 5. Verify Keystone installation
+## 5. Verify Keystone installation(Optional)
 
   
   ```bash
@@ -128,3 +125,4 @@ export PATH="$HOME/.local/bin:$PATH"
 ### References:
 - https://docs.openstack.org/keystone/latest/
 - https://docs.openstack.org/developer/keystone/installing.html
+
