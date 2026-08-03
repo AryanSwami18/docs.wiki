@@ -1,7 +1,7 @@
 # Building MySQL 9.x
 Below versions of MySQL are available in respective distributions at the time creation of these build instructions:
 *   RHEL (8.10, 9.6, 9.7, 9.8) have `8.0.46`
-*   Ubuntu 22.04, 24.04 has `8.0.46`
+*   Ubuntu (22.04, 24.04) has `8.0.46`
 
 The instructions provided below specify the steps to build [MySQL](https://dev.mysql.com/) version 9.7.1 on Linux on IBM Z for the following distributions:
 *   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
@@ -34,7 +34,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     ```bash 
     sudo yum install -y curl libcurl-devel wget bison bzip2 gcc gcc-c++ git hostname ncurses-devel openssl openssl-devel pkgconfig tar procps wget zlib-devel doxygen cmake diffutils rpcgen make libtirpc-devel libarchive net-tools gcc-toolset-14-gcc gcc-toolset-14-gcc-c++ gcc-toolset-14-binutils gcc-toolset-14-annobin-plugin-gcc cpan perl-JSON perl-Memoize psmisc zip mecab-ipadic
     sudo PERL_MM_USE_DEFAULT=1 cpan Expect
-    sudo yum install -y xz python2 python2-pyyaml
+    sudo yum install -y xz 
     source /opt/rh/gcc-toolset-14/enable
     ```
 *   RHEL (9.6, 9.7, 9.8)
@@ -58,7 +58,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     ```
 * SLES 15 SP7
     ```bash
-    sudo zypper install -y curl make cmake bison gcc14 gcc14-c++ git-core hostname ncurses-devel openssl procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone |& tee -a "$LOG_FILE"
+    sudo zypper install -y curl make cmake bison gcc14 gcc14-c++ git-core hostname ncurses-devel openssl procps openssl-devel pkg-config gawk doxygen libtirpc-devel rpcgen tar wget net-tools-deprecated xz timezone gzip unzip perl-JSON perl-Expect
     sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-14 14
     sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 14
     sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 14
@@ -69,12 +69,8 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 *   Ubuntu 22.04
     ```bash
     sudo apt-get update
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 python2 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip libcurl4-openssl-dev
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip libcurl4-openssl-dev
     sudo apt-get install -y libprotoc-dev libprotobuf-c-dev libprotobuf-dev protobuf-c-compiler protobuf-compiler
-    curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py 
-    sudo python2 get-pip.py
-    python2 -m pip install --upgrade pip setuptools --force-reinstall
-    python2 -m pip install PyYAML==3.13
     ```
 *   Ubuntu 24.04
     ```bash
@@ -82,39 +78,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl dpkg-dev wget tar bison cmake gcc g++ git hostname libncurses-dev libssl-dev make openssl pkg-config gawk procps doxygen python-is-python3 net-tools libtirpc-dev libarchive-tools xz-utils libjson-perl libexpect-perl mecab-ipadic-utf8 psmisc zip zlib1g-dev libcurl4-openssl-dev
     sudo apt-get install -y libprotoc-dev libprotobuf-c-dev libprotobuf-dev protobuf-c-compiler protobuf-compiler
     ```
-#### 2.2. Install additional dependencies
-* Build Python 2.7.18 (Only on RHEL 9.x, RHEL 10.x, SLES 15.7, Ubuntu 24.04)    
-  ```bash
-  cd $SOURCE_ROOT
-  wget https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tar.xz
-  tar -xvf Python-2.7.18.tar.xz
-  cd $SOURCE_ROOT/Python-2.7.18
-  ./configure --prefix=/usr/local --exec-prefix=/usr/local
-  make
-  sudo make install
-  sudo ln -sf /usr/local/bin/python /usr/bin/python2
-  python2 -V
-  # Install pip
-  curl https://bootstrap.pypa.io/pip/2.7/get-pip.py --output get-pip.py 
-  sudo python2 get-pip.py
-  # Install PyYAML for Duktape
-  python2 -m pip install --upgrade pip setuptools --force-reinstall
-  python2 -m pip install PyYAML==3.13
-  ```
 
-* Build Duktape 
-  ```bash
-  cd $SOURCE_ROOT
-  wget https://duktape.org/duktape-2.7.0.tar.xz
-  tar xfJ duktape-2.7.0.tar.xz
-  cd duktape-2.7.0
-  # Add s390x related code changes
-  sed -i '/\/* Durango (Xbox One)/i \/* s390x *\/\n#if defined(__s390x__)\n#define DUK_F_S390X \n#endif' src/duk_config.h
-  sed -i '/#elif defined(DUK_F_SPARC32)/i #elif defined(DUK_F_S390X)\n\/* --- s390x --- *\/\n#define DUK_USE_ARCH_STRING "s390x"\n#define DUK_USE_BYTEORDER 3\n#undef DUK_USE_PACKED_TVAL\n#define DUK_F_PACKED_TVAL_PROVIDED'  src/duk_config.h 
-  sed -i 's/duk_memcpy_unsafe((void \*) p, (const void \*) ins, (size_t) (ins_end - ins));/duk_memcpy_unsafe((void *) p, (const void *) ins, (size_t) (ins_end - ins) * 4);/' src-input/duk_api_bytecode.c 
-  sed -i 's/p += (size_t) (ins_end - ins);/p += (size_t) (ins_end - ins) * 4;/' src-input/duk_api_bytecode.c
-  python2 tools/configure.py --output-directory src-duktape
-  ```
 ### 3. Build, install and test
 #### 3.1. Download MySQL source code
 ```bash
@@ -125,8 +89,8 @@ curl -sSL "${PATCH_URL}/mt-asm.patch" | git apply -
 curl -sSL "${PATCH_URL}/NdbHW.patch" | git apply -
 curl -sSL "${PATCH_URL}/router-test.patch" | git apply -
 curl -sSL "${PATCH_URL}/ut0rnd.patch" | git apply -
-curl -sSL "${PATCH_URL}/type_vector.patch" | git apply -
-curl -sSL "${PATCH_URL}/loaddata-special" | git apply -
+curl -sSL "${PATCH_URL}/type-vector.patch" | git apply -
+curl -sSL "${PATCH_URL}/loaddata.patch" | git apply -
 curl -sSL "${PATCH_URL}/gunit-test.patch" | git apply -
 
 rm -rf build "$MYSQL_INSTALL"
@@ -137,7 +101,7 @@ cd build
 ```  
 #### 3.2. Configure, build and install MySQL
 ```bash
-# For RHEL 8.x, SLES 15 Only
+# For RHEL 8.x, RHEL 10.x and SLES 15 SP7 Only
 cd "$SOURCE_ROOT/mysql-server/build"
 
 cmake .. \
@@ -166,14 +130,14 @@ test -x "$MYSQL_INSTALL/bin/mysqld"
 test -x "$MYSQL_INSTALL/mysql-test/mysql-test-run.pl"
 ```
 _**Note:**_ Do not use `sudo make install` for this build-and-test workflow. Installing as the current user under `$MYSQL_INSTALL` ensures that the same user owns the binaries, plugins, and test files.
-_**Note:**_ For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/9.0/en/source-configuration-options.html).
+_**Note:**_ For more MySQL source configuration options, please visit their official [guide](https://dev.mysql.com/doc/refman/9.7/en/source-configuration-options.html).
 
 #### 3.3. Run unit tests (Optional)
 * Use the below commands to run the unit test suite:
   ```bash
   cd $SOURCE_ROOT/mysql-server/build
 
-  # For RHEL 8.x, SLES 15 Only
+  # For RHEL 8.x, RHEL 10.x and SLES 15 SP7 Only
   export LD_PRELOAD="$SOURCE_ROOT/mysql-server/build/library_output_directory/libprotobuf-lite.so.24.4.0${LD_PRELOAD:+:${LD_PRELOAD}}"   # To fix routertest test failures
 
   # For all distros
@@ -187,17 +151,17 @@ _**Note:**_ For more MySQL source configuration options, please visit their offi
 * Use the below commands to run the integration test suite:
   ```bash
   rm -rf "$SOURCE_ROOT/mysql-test/var"
-  mkdir -p $SOURCE_ROOT/mysql-test/var/tmp
+  mkdir -p "$SOURCE_ROOT/mysql-test/var/tmp"
   cd "$MYSQL_INSTALL/mysql-test"
-  # Skip the main.file_contents test because the docs dir path hardcoded in the test is broken when mysql is installed under /usr
+  # Skip main.file_contents because it validates the standard MySQL
+  # installation layout, which does not match the custom
+  # CMAKE_INSTALL_PREFIX used by this build.
   ./mysql-test-run.pl \
     --vardir="$SOURCE_ROOT/mysql-test/var" \
     --tmpdir="$SOURCE_ROOT/mysql-test/var/tmp" \
     --suite=main \
     --force \
-    --skip-test=file_contents \
-    --testcase-timeout=3600 \
-    --suite-timeout=600
+    --skip-test=file_contents 
   ```
 * Use the below commands to run an individual test case (for example `main.slow_log`):
   ```bash
@@ -209,9 +173,7 @@ _**Note:**_ For more MySQL source configuration options, please visit their offi
   ./mysql-test-run.pl main.slow_log \
     --vardir="$SOURCE_ROOT/mysql-test/slow-log-var" \
     --tmpdir="$SOURCE_ROOT/mysql-test/slow-log-var/tmp" \
-    --retry=0 \
-    --testcase-timeout=3600
-  ```
+    --retry=0
   ```
 _**Note:**_
   * _Below test cases might fail if IPv6 is not enabled:_
