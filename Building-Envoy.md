@@ -371,7 +371,7 @@ The binary will be generated in `$SOURCE_ROOT/envoy/bazel-bin/source/exe/envoy-s
 
 *   Run Tests
     ```bash
-    bazel test //test/... -c opt --config=clang --keep_going --test_output=errors
+    bazel test //test/... -c opt --config=clang --test_output=errors
     ```
 
 _**Notes:**_
