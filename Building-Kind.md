@@ -1,9 +1,9 @@
 # Building Kind
 
 The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.31.0 on Linux on IBM Z for the following distributions:
-*	RHEL (8.10, 9.4, 9.6, 9.7)
+*	RHEL (8.10, 9.6, 9.7)
 *	SLES (15 SP7)
-*	Ubuntu (22.04, 24.04, 25.10)
+*	Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -52,10 +52,9 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ### 3.1.  Install Basic Dependencies
 
-* RHEL (8.10, 9.4, 9.6, 9.7)
+* RHEL (8.10, 9.6, 9.7)
 
   ```bash
-  sudo yum remove -y podman buildah
   sudo yum install -y yum-utils
   sudo yum-config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
   sudo yum install -y curl git make wget tar gcc glibc.s390x docker-ce docker-ce-cli containerd.io make which patch
@@ -69,7 +68,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   export CC=gcc
   ```
 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
   ```bash
   sudo apt-get update
@@ -169,41 +168,12 @@ kind load docker-image kindest/kindnetd:v20251212-v0.29.0-alpha-105-g20ccfc88
 kind load docker-image kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88
 ```
 
-Following example shows logs for a successful cluster creation:
+_**Note:**_ All pods should be up and running
 
-```bash
-Creating cluster "kind" ...
- ✓ Ensuring node image (kindest/node:latest) 🖼
- ✓ Preparing nodes 📦
- ✓ Writing configuration 📜
- ✓ Starting control-plane 🕹️
- ✓ Installing CNI 🔌
- ✓ Installing StorageClass 💾
-Set kubectl context to "kind-kind"
-You can now use your cluster with:
-
-kubectl cluster-info --context kind-kind
-
-Thanks for using kind! 😊
-```
-
-Following pods are expected after successful cluster creation:
-
-```bash
-NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE
-kube-system          coredns-7d764666f9-6rs8x                     1/1     Running   0          24s
-kube-system          coredns-7d764666f9-v4c9c                     1/1     Running   0          24s
-kube-system          etcd-kind-control-plane                      1/1     Running   0          32s
-kube-system          kindnet-rmzv8                                1/1     Running   0          24s
-kube-system          kube-apiserver-kind-control-plane            1/1     Running   0          32s
-kube-system          kube-controller-manager-kind-control-plane   1/1     Running   0          32s
-kube-system          kube-proxy-qkthw                             1/1     Running   0          24s
-kube-system          kube-scheduler-kind-control-plane            1/1     Running   0          32s
-local-path-storage   local-path-provisioner-67b8995b4b-hlcqf      1/1     Running   0          24s
-
-```
 ## References:
 
 - https://github.com/kubernetes-sigs/kind
 - https://github.com/kubernetes/release
 - https://github.com/kubernetes/kubernetes
+
+
