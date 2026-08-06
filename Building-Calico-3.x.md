@@ -1,16 +1,15 @@
 # Building Calico
 
-The instructions specify the steps to build [Calico](https://www.tigera.io/project-calico/) version v3.31.4 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [Calico](https://www.tigera.io/project-calico/) version v3.32.1 on Linux on IBM Z for following distributions:
 
-- RHEL (8.10, 9.6, 9.7, 10.0)
-- SLES (15 SP7)
-- Ubuntu (22.04, 24.04, 25.10)
+- RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+- SLES 15 SP7
+- Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
 
 - _When following the steps below please use a standard permission user unless otherwise specified._
 - _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-- _`<host_run_etcd_ip>` and `<host-ip>` will be referred to the IP address of the host where etcd service is run._
 - _Please note that in case if any calico module build gets failed, make sure to run `make clean` before rerunning the build command._
 
 ### Prerequisites
@@ -24,7 +23,7 @@ If you want to build Calico using manual steps, go to STEP 2.
 Use the following commands to build Calico using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Calico). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.31.4/build_calico.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.32.1/build_calico.sh
 
 # Build Calico
 bash build_calico.sh   [Provide -t option for executing build with tests]
@@ -35,281 +34,236 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 ## 2. Install Dependencies
 
 ```bash
+source "/etc/os-release"
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.31.4/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Calico/3.32.1/patch"
+export DISTRO="$ID-$VERSION_ID"
 ```
 
 ### 2.1.  Install Basic Dependencies
 
-* RHEL (8.10, 9.6, 9.7)
+* RHEL (8.10, 9.6, 9.7, 9.8)
 
   ```bash
-  sudo yum install -y yum-utils curl git wget tar gcc glibc.s390x make which patch iproute-devel
+  sudo yum install -y --allowerasing yum-utils curl git wget tar gcc glibc.s390x make which patch iproute-devel
   export CC=gcc
   ```
 
-* RHEL 10.0
+* RHEL (10.0, 10.1, 10.2)
 
   ```bash
-  sudo dnf install -y curl git wget tar gcc glibc.s390x make which patch iproute-devel 
+  sudo dnf install -y --allowerasing curl git wget tar gcc glibc.s390x make which patch iproute-devel
   export CC=gcc
   ```
 
-* SLES (15 SP7)
+* SLES 15 SP7
 
   ```bash
   sudo zypper install -y curl git wget tar gcc glibc-devel-static make which patch iproute2
   export CC=gcc
   ```
 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y ca-certificates curl gnupg iproute2 patch git curl tar gcc wget make 
+  sudo apt-get install -y ca-certificates curl gnupg iproute2 patch git curl tar gcc wget make
 
   if [[ $DISTRO == "ubuntu-24.04" ]]; then
-      sudo apt-get install -y libclang1-18 
+      sudo apt-get install -y libclang1-18
   else
-      sudo apt-get install -y clang 
-  fi 
+      sudo apt-get install -y clang
+  fi
   ```
 
 ## 3. Install prerequisites
 
-### 3.1. Install Go 1.24.13
+### 3.1. Install Curl (Only for RHEL 8.10)
+
+  ```bash
+  sudo yum install -y libpsl-devel openssl-devel
+  git clone -b curl-8_6_0 --depth 1 https://github.com/curl/curl.git
+  cd curl
+  autoreconf -fi
+  ./configure --prefix=/usr/local --with-openssl
+  make -j$(nproc)
+  sudo make install
+  export PATH=/usr/local/bin/curl:$PATH
+  ```
+
+### 3.2. Install Go 1.25.11
 
 ```bash
 cd $SOURCE_ROOT
-export GO_VERSION="1.24.13"
+export GO_VERSION="1.25.11"
 export INSTALL_DIR="${SOURCE_ROOT}/${GO_VERSION}"
 export GOROOT=${INSTALL_DIR}
 sudo mkdir -p "${INSTALL_DIR}"
-wget -q  https://go.dev/dl/go"$GO_VERSION".linux-s390x.tar.gz
+wget -q https://go.dev/dl/go"$GO_VERSION".linux-s390x.tar.gz
 chmod ugo+r go"$GO_VERSION".linux-s390x.tar.gz
 sudo tar -C "${INSTALL_DIR}" --strip-components=1 -xzf go"$GO_VERSION".linux-s390x.tar.gz
 export PATH="$GOROOT/bin:$PATH"
 sudo update-alternatives --install /usr/bin/s390x-linux-gnu-gcc s390x-linux-gnu-gcc /usr/bin/gcc 100 # (Only on RHEL and SLES)
 go version
 ```
-### 3.2. Export Go path
+
+### 3.3. Export Go path
 ```bash
 mkdir $SOURCE_ROOT/go
 export GOPATH=$SOURCE_ROOT/go
 ```
 
-### 3.3. Download ETCD v3.5.6 binary
-
-```bash
-cd $SOURCE_ROOT
-wget -q https://github.com/etcd-io/etcd/releases/download/v3.5.6/etcd-v3.5.6-linux-s390x.tar.gz
-tar xvf etcd-v3.5.6-linux-s390x.tar.gz
-sudo cp -f etcd-v3.5.6-linux-s390x/etcd /usr/local/bin
-```
-
 ## 4. Build required components and images
 
-### 4.1. Get calico/go-build
+### 4.1. Download Calico source code and apply patches
 
 ```bash
-GOBUILD_VERSION="1.24.13-llvm18.1.8-k8s1.33.8"
-docker pull calico/go-build:${GOBUILD_VERSION}
-```
-
-### 4.2. Download Calico source code and apply patches
-
-```bash
-git clone -b v3.31.4 --depth 1 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
+git clone -b v3.32.1 https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
 cd $GOPATH/src/github.com/projectcalico/calico
 curl -s $PATCH_URL/calico.patch | git apply --ignore-whitespace -
+curl -s $PATCH_URL/cgroup.patch | git apply --ignore-whitespace - #for RHEL 8.10
 ```
 
-### 4.3. Build Calico images and binaries
-
-```bash
-cd $GOPATH/src/github.com/projectcalico/calico
-export SKIP_FIX_CHANGED=true # (Only on Ubuntu 25.10 and Ubuntu 24.04)
-ARCH=s390x SKIP_PROTOBUF=true make image
-ARCH=s390x make -C goldmane image
-ARCH=s390x make -C whisker-backend image
-ARCH=s390x make -C felix image
-ARCH=s390x make -C api build
-ARCH=s390x make bin/helm
-```
-
-### 4.4. Apply docker tags
-
-Apply docker tags to label images with the version.
-
-```bash
-docker tag calico/node:latest-s390x quay.io/calico/node:v3.31.4
-docker tag calico/typha:latest-s390x quay.io/calico/typha:v3.31.4
-docker tag calico/ctl:latest-s390x quay.io/calico/ctl:v3.31.4
-docker tag calico/cni:latest-s390x quay.io/calico/cni:v3.31.4
-docker tag calico/apiserver:latest-s390x quay.io/calico/apiserver:v3.31.4
-docker tag calico/pod2daemon-flexvol:latest-s390x quay.io/calico/pod2daemon-flexvol:v3.31.4
-docker tag calico/node-driver-registrar:latest-s390x quay.io/calico/node-driver-registrar:v3.31.4
-docker tag calico/csi:latest-s390x quay.io/calico/csi:v3.31.4
-docker tag calico/kube-controllers:latest-s390x quay.io/calico/kube-controllers:v3.31.4
-docker tag calico/dikastes:latest-s390x quay.io/calico/dikastes:v3.31.4
-docker tag calico/flannel-migration-controller:latest-s390x quay.io/calico/flannel-migration-controller:v3.31.4
-docker tag calico/goldmane:latest-s390x quay.io/calico/goldmane:v3.31.4
-docker tag calico/whisker-backend:latest-s390x quay.io/calico/whisker-backend:v3.31.4
-```
-
-Verify that following docker images with respective tags are created:
-
-```txt
-REPOSITORY                                      TAG
-calico/felix-test                               latest-s390x
-calico/whisker-backend                          latest-s390x
-whisker-backend                                 latest-s390x
-quay.io/calico/whisker-backend                  v3.31.4
-calico/goldmane                                 latest-s390x
-goldmane                                        latest-s390x
-quay.io/calico/goldmane                         v3.31.4
-calico/node                                     latest-s390x
-quay.io/calico/node                             v3.31.4
-node                                            latest-s390x
-calico/typha                                    latest-s390x
-quay.io/calico/typha                            v3.31.4
-typha                                           latest-s390x
-calico/dikastes                                 latest-s390x
-quay.io/calico/dikastes                         v3.31.4
-dikastes                                        latest-s390x
-calico/flannel-migration-controller             latest-s390x
-quay.io/calico/flannel-migration-controller     v3.31.4
-flannel-migration-controller                    latest-s390x
-calico/kube-controllers                         latest-s390x
-quay.io/calico/kube-controllers                 v3.31.4
-kube-controllers                                latest-s390x
-calico/apiserver                                latest-s390x
-quay.io/calico/apiserver                        v3.31.4
-apiserver                                       latest-s390x
-calico/cni                                      latest-s390x
-quay.io/calico/cni                              v3.31.4
-cni                                             latest-s390x
-calico/ctl                                      latest-s390x
-quay.io/calico/ctl                              v3.31.4
-ctl                                             latest-s390x
-calico/node-driver-registrar                    latest-s390x
-quay.io/calico/node-driver-registrar            v3.31.4
-node-driver-registrar                           latest-s390x
-calico/csi                                      latest-s390x
-quay.io/calico/csi                              v3.31.4
-csi                                             latest-s390x
-calico/pod2daemon-flexvol                       latest-s390x
-quay.io/calico/pod2daemon-flexvol               v3.31.4
-pod2daemon-flexvol                              latest-s390x
-calico/go-build                                 1.24.13-llvm18.1.8-k8s1.33.8
-```
-
-### 4.5. Test Calico node
-
-- First start `etcd` in background that is required for running `calico/node`
-
-  ```bash
-  etcd --listen-client-urls=http://127.0.0.1:2379 --advertise-client-urls=http://127.0.0.1:2379 &
-  ```
-
-- Start `calico/node`
-
-  ```bash
-  cd $GOPATH/src/github.com/projectcalico/calico/calicoctl
-  sudo ETCD_ENDPOINTS=http://127.0.0.1:2379 bin/calicoctl-linux-s390x node run --node-image=calico/node:latest-s390x
-  ```
-
-Check the output and confirm that `calico/node` is successfully started.
-
-## 5. Calico testcases (Optional)
-
-### 5.1. Build rancher/kubectl:1.33.3
-
-  ```bash
-  cd $SOURCE_ROOT
-  wget $PATCH_URL/Dockerfile
-  docker build -t rancher/kubectl:1.33.3 .
-  ```
-
-### 5.2. Build calico/dind
-
-- Clone the `projectcalico/dind` github repository
-
-  ```bash
-  git clone https://github.com/projectcalico/dind $GOPATH/src/github.com/projectcalico/dind
-  cd $GOPATH/src/github.com/projectcalico/dind
-  ```
-
-- Build the dind image
-
-  ```bash
-  docker build -t calico/dind -f Dockerfile-s390x .
-  ```
-
-### 5.3. Copy ETCD artifact
+### 4.2. Build Calico node and felix images
 
 ```bash
 cd $GOPATH/src/github.com/projectcalico/calico/node
-mkdir -p calico_test/pkg
-cp $SOURCE_ROOT/etcd-v3.5.6-linux-s390x.tar.gz calico_test/pkg
+ARCH=s390x make image
+
+cd $GOPATH/src/github.com/projectcalico/calico
+ARCH=s390x make -C felix image
+```
+
+### 4.3. Apply docker tag
+
+Apply docker tag to label the node image with the version.
+
+```bash
+docker tag calico/node:latest-s390x quay.io/calico/node:v3.32.1
+```
+
+### 4.4. Verify Calico node image
+
+Confirm that the `calico/node` image was built and tagged successfully:
+
+```bash
+docker images | grep calico/node
+```
+
+## 5. Calico testcases (Optional)
+
+### 5.1. Build docker:25 image for s390x
+
+```bash
+cd $SOURCE_ROOT
+git clone https://github.com/docker-library/docker.git
+cd docker && git checkout ad85990
+git apply --ignore-whitespace $PATCH_URL/docker.patch
+cd 25/cli/
+docker build -t docker-s390x:25-23 .
+```
+
+### 5.2. Build Kind and kindest/node image
+
+```bash
+cd $SOURCE_ROOT
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.31.0/build_kind.sh
+
+# Apply distro-specific adjustments to the Kind build script
+if [[ $DISTRO == "ubuntu-24.04" ]]; then
+    sed -i '204s/clang/libclang1-18/' build_kind.sh
+elif [[ $DISTRO == "rhel-9.8" ]]; then
+    sed -i '172s/9.7/9.8/' build_kind.sh
+elif [[ $DISTRO == "rhel-10."* ]]; then
+    sed -i '172s/9.7/$VERSION_ID/' build_kind.sh
+fi
+
+# SLES only
+if [[ $DISTRO == "sles-15.7" ]]; then
+    export GOFLAGS="-buildvcs=false"
+fi
+
+bash build_kind.sh -y
+cd $SOURCE_ROOT/kind/bin/
+chmod +x ./kind
+sudo cp ./kind /usr/local/bin/kind
+kind --version
+```
+
+Build the cross image:
+
+```bash
+cd $SOURCE_ROOT
+git clone -b v0.19.0 --depth 1 https://github.com/kubernetes/release.git
+cd release
+curl -s https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.31.0/patch/release.patch | git apply --ignore-whitespace -
+export REGISTRY=local
+docker buildx inspect
+cd images/build/cross/
+TARGETPLATFORM=s390x make container
+```
+
+Build the kindest/node images:
+
+```bash
+cd $SOURCE_ROOT
+git clone -b v1.35.1 --depth 1 https://github.com/kubernetes/kubernetes.git
+cd kubernetes
+sed -i 's,v1.35.0-go1.25.6-bullseye.0,v1.35.0-go1.25.6-bookworm.0,g' build/build-image/cross/VERSION
+docker buildx use default
+KUBE_CROSS_IMAGE=${REGISTRY}/kube-cross-s390x kind build node-image --image kindest/node:v1.35.0
+KUBE_CROSS_IMAGE=${REGISTRY}/kube-cross-s390x kind build node-image --image kindest/node:v1.35.1
+docker tag kindest/node:v1.35.0 ${REGISTRY}/kindest/node:v1.35.0
+docker tag kindest/node:v1.35.1 ${REGISTRY}/kindest/node:v1.35.1
+```
+
+### 5.3. Pull etcd image
+
+```bash
+docker pull quay.io/coreos/etcd:v3.5.24-s390x
 ```
 
 ### 5.4. Execute Calico Tests
 
-_**Note:**_ While running below command for running tests, make sure `etcd` and `calico-node` are not running already. Kill `etcd` process and stop `calico-node` container using following commands:
-
-```bash
-sudo pkill etcd
-docker rm -f calico-node
-```
-
-Execute test cases for Calico components
+Execute test cases for Calico components:
 
 ```bash
 cd $GOPATH/src/github.com/projectcalico/calico/node
-ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x make test_image
-docker tag calico/test:latest-s390x calico/test:latest
-ARCH=s390x CALICOCTL_VER=latest CNI_VER=latest-s390x make st
+ARCH=s390x make test_image
+ARCH=s390x make test
 
 cd $GOPATH/src/github.com/projectcalico/calico/felix
-ARCH=s390x make ut
+ARCH=s390x GINKGO_ARGS="--repeat=3" make ut
 
 cd $GOPATH/src/github.com/projectcalico/calico/kube-controllers
-ARCH=s390x make fv
+ARCH=s390x GINKGO_ARGS="--ginkgo.flake-attempts=3" make test
 
-sudo mkdir -p /etc/systemd/system/docker.service.d
-sudo tee /etc/systemd/system/docker.service.d/override.conf >/dev/null <<EOF
-[Service]
-Environment="DOCKER_MIN_API_VERSION=1.24"
-EOF
-sudo systemctl daemon-reload
-sudo systemctl restart docker
 cd $GOPATH/src/github.com/projectcalico/calico/calicoctl
 ARCH=s390x make test
 
 cd $GOPATH/src/github.com/projectcalico/calico/cni-plugin
-ARCH=s390x make ut
+ARCH=s390x make test
 
 cd $GOPATH/src/github.com/projectcalico/calico/confd
-ARCH=s390x make ut
+ARCH=s390x GINKGO_ARGS="--ginkgo.flake-attempts=3" make ut
 
 cd $GOPATH/src/github.com/projectcalico/calico/app-policy
-ARCH=s390x make ut
+ARCH=s390x GINKGO_ARGS="--ginkgo.flake-attempts=3" make ut
 
 cd $GOPATH/src/github.com/projectcalico/calico/apiserver
-ARCH=s390x make test
+ARCH=s390x GINKGO_ARGS="--ginkgo.flake-attempts=3" make test
 
 cd $GOPATH/src/github.com/projectcalico/calico/api
-ARCH=s390x make test
+ARCH=s390x GINKGO_ARGS="--ginkgo.flake-attempts=3" make test
 
 cd $GOPATH/src/github.com/projectcalico/calico/typha
-ARCH=s390x make ut
+ARCH=s390x GINKGO_ARGS="--ginkgo.flake-attempts=3" make ut
 
 cd $GOPATH/src/github.com/projectcalico/calico/pod2daemon
-ARCH=s390x make test
+ARCH=s390x GINKGO_ARGS="--ginkgo.flake-attempts=3" make test
 
 cd $GOPATH/src/github.com/projectcalico/calico/libcalico-go
-ARCH=s390x make ut
+ARCH=s390x GINKGO_ARGS="--ginkgo.flake-attempts=3" make ut
 ```
 
 ### 5.5. Verify test results
@@ -341,11 +295,11 @@ make[1]: Leaving directory '/home/test/go/src/github.com/projectcalico/calico/no
 
 _**Note:**_
 
-- `statusrep/status_file_reporter_test.go` of `Felix` component fails for both `s390x` and `x86` on some distros.
-- Many of `tests.st.bgp.test_*` and `nose.suite` tests of `Node` component fails for both `s390x` and `x86` on `RHEL 9.x and Ubuntu 22.04`. There are because of cgroup not being mounted.
-- There are intermittent test failures in `Node` component. To run a subset of failed tests, you can refer [here](https://github.com/projectcalico/calico/tree/master/node#how-can-i-run-a-subset-of-the-tests) for more information.
-- Some intermittent test failures in `Typha` component are observed in `fv-tests/server_test.go` which can be addressed by re-running the testcase and/or using `systemd` `Cgroup Driver` for Docker.
-- Some intermittent test failures in `Cni-plugin` and `Felix` components are observed in `tests/calico_cni_k8s_test.go` and `proxy/health_check_nodeport_test.go` respectively which can be addressed by re-running the testcase.
+- Intermittent test failures may be observed across components (`Node`, `Felix`, `Typha`, `Kube-controllers`, `Libcalico-go`). Each run may produce different failures, but all pass on rerun.
+- If a previous test run failed, stale containers (etcd, apiserver, felix, control-plane etc.) may be still running and cause subsequent component tests to fail. Before rerunning, clean them first:
+  ```bash
+  docker ps -a --format '{{.Names}}' | grep -E 'etcd|apiserver|felix|control' | xargs -r docker rm -f
+  ```
 - Increase `open files` `ulimit` setting if test fails with `too many open files` error.
 
 ## 6. Calico Integration

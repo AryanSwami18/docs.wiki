@@ -2,9 +2,9 @@
 
 [Calico](https://www.tigera.io/project-calico/) enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
-- RHEL (8.10, 9.6, 9.7, 10.0)
-- SLES (15 SP7)
-- Ubuntu (22.04, 24.04, 25.10)
+- RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+- SLES 15 SP7
+- Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
 
@@ -12,11 +12,11 @@
 
 - _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-- _Following build instructions were tested using Kubernetes version 1.31_
+- _Following build instructions were tested using Kubernetes version 1.35_
 
 ## 1. Build Calico basic components
 
-Instructions for building the basic Calico components, which includes `calico/ctl` , `calico/node` and `calico/kube-controllers` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-3.x).
+Instructions for building the basic Calico components, which includes `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-3.x).
 
 ## 2. Install Calico in Kubernetes environment
 
@@ -28,30 +28,30 @@ Once you have all necessary components built on Z systems, you can
 - Install Calico as per [instructions](https://docs.tigera.io/calico/latest/getting-started/kubernetes/quickstart#install-calico); ensure `tigera-operator.yaml` and `custom-resources.yaml` have correct values reflecting the operational cluster:
 
 ```
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.4/manifests/tigera-operator.yaml
-kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.31.4/manifests/custom-resources.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.32.1/manifests/tigera-operator.yaml
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.32.1/manifests/custom-resources.yaml
 ```
 
 - Following `pods` are expected following a successful deployment:
 
 ```
-NAMESPACE         NAME                                                        READY   STATUS             RESTARTS   AGE
-calico-system     calico-apiserver-67ff69f567-dxz94                           1/1     Running            0          2m2s
-calico-system     calico-apiserver-67ff69f567-khq4v                           1/1     Running            0          2m2s
-calico-system     calico-kube-controllers-6647c7f76f-nkgqg                    1/1     Running            0          117s
-calico-system     calico-node-4ncqs                                           1/1     Running            0          117s
-calico-system     calico-typha-6c4dbf9858-54c6s                               1/1     Running            0          118s
-calico-system     csi-node-driver-rcrnc                                       2/2     Running            0          117s
-calico-system     goldmane-5cfbfbffd6-5b8zq                                   1/1     Running            0          2m3s
-calico-system     whisker-9c87768db-8tb4n                                     1/2     ImagePullBackOff   0          105s
-kube-system       coredns-674b8bbfcf-69rwv                                    1/1     Running            0          5m10s
-kube-system       coredns-674b8bbfcf-vplfk                                    1/1     Running            0          5m10s
-kube-system       etcd-calico-k8s-rhel94-z1.fyre.ibm.com                      1/1     Running            0          5m17s
-kube-system       kube-apiserver-calico-k8s-rhel94-z1.fyre.ibm.com            1/1     Running            0          5m13s
-kube-system       kube-controller-manager-calico-k8s-rhel94-z1.fyre.ibm.com   1/1     Running            0          5m13s
-kube-system       kube-proxy-9hmkh                                            1/1     Running            0          5m10s
-kube-system       kube-scheduler-calico-k8s-rhel94-z1.fyre.ibm.com            1/1     Running            0          5m13s
-tigera-operator   tigera-operator-75f6548d76-9kz4t                            1/1     Running            0          2m32s
+NAMESPACE         NAME                                            READY   STATUS         RESTARTS   AGE
+calico-system     calico-apiserver-c559b9cd8-j4xbr                1/1     Running        0          2m8s
+calico-system     calico-apiserver-c559b9cd8-xrpkh                1/1     Running        0          2m8s
+calico-system     calico-kube-controllers-6b7c66849b-25fp9        1/1     Running        0          2m8s
+calico-system     calico-node-vwpx4                               1/1     Running        0          2m8s
+calico-system     calico-typha-7d45cff587-xzj8t                   1/1     Running        0          2m8s
+calico-system     csi-node-driver-jk6f9                           2/2     Running        0          2m8s
+calico-system     goldmane-646fd87bdd-9vw7t                       1/1     Running        0          2m8s
+calico-system     whisker-cfc8868b8-l7qmq                         1/2     ErrImagePull   0          112s
+kube-system       coredns-7d764666f9-bdzl8                        1/1     Running        0          3m4s
+kube-system       coredns-7d764666f9-mqv89                        1/1     Running        0          3m4s
+kube-system       etcd-c95592v1.fyre.ibm.com                      1/1     Running        0          3m11s
+kube-system       kube-apiserver-c95592v1.fyre.ibm.com            1/1     Running        0          3m11s
+kube-system       kube-controller-manager-c95592v1.fyre.ibm.com   1/1     Running        0          3m11s
+kube-system       kube-proxy-6rp59                                1/1     Running        0          3m5s
+kube-system       kube-scheduler-c95592v1.fyre.ibm.com            1/1     Running        0          3m11s
+tigera-operator   tigera-operator-7fc95779c7-8wb46                1/1     Running        0          2m21s
 ```
 
 _**Note:** [Calico Whisker](https://docs.tigera.io/calico/latest/observability/view-flow-logs#calico-whisker) is in tech preview and s390x is not currently supported._
@@ -63,23 +63,23 @@ _**Note:** [Calico Whisker](https://docs.tigera.io/calico/latest/observability/v
 - Download and install [flannel](https://docs.tigera.io/calico/latest/getting-started/kubernetes/flannel/install-for-flannel) networking manifest for the Kubernetes API datastore
 
 ```
-curl https://raw.githubusercontent.com/projectcalico/calico/v3.31.4/manifests/canal.yaml -O
+curl https://raw.githubusercontent.com/projectcalico/calico/v3.32.1/manifests/canal.yaml -O
 kubectl apply -f canal.yaml
 ```
 
 - Following `pods` are expected upon successful deployment:
 
 ```
-NAMESPACE     NAME                                                      READY   STATUS    RESTARTS   AGE
-kube-system   calico-kube-controllers-cc5755cd7-jz4pw                   1/1     Running   0          19s
-kube-system   canal-dt75q                                               2/2     Running   0          19s
-kube-system   coredns-7c65d6cfc9-9gwb5                                  1/1     Running   0          26s
-kube-system   coredns-7c65d6cfc9-m762v                                  1/1     Running   0          26s
-kube-system   etcd-calico-k8s-rh95-z1.fyre.ibm.com                      1/1     Running   0          30s
-kube-system   kube-apiserver-calico-k8s-rh95-z1.fyre.ibm.com            1/1     Running   0          30s
-kube-system   kube-controller-manager-calico-k8s-rh95-z1.fyre.ibm.com   1/1     Running   0          30s
-kube-system   kube-proxy-pqgfg                                          1/1     Running   0          26s
-kube-system   kube-scheduler-calico-k8s-rh95-z1.fyre.ibm.com            1/1     Running   0          32s
+NAMESPACE     NAME                                            READY   STATUS    RESTARTS   AGE
+kube-system   calico-kube-controllers-687fc57cb8-v8h4n        1/1     Running   0          92s
+kube-system   canal-qlff9                                     2/2     Running   0          92s
+kube-system   coredns-7d764666f9-dsw66                        1/1     Running   0          118s
+kube-system   coredns-7d764666f9-fqqrj                        1/1     Running   0          118s
+kube-system   etcd-c95592v1.fyre.ibm.com                      1/1     Running   1          2m5s
+kube-system   kube-apiserver-c95592v1.fyre.ibm.com            1/1     Running   1          2m5s
+kube-system   kube-controller-manager-c95592v1.fyre.ibm.com   1/1     Running   0          2m5s
+kube-system   kube-proxy-zmf7c                                1/1     Running   0          118s
+kube-system   kube-scheduler-c95592v1.fyre.ibm.com            1/1     Running   1          2m5s
 ```
 
 ## References:
