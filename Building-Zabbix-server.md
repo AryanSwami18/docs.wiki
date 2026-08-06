@@ -2,13 +2,15 @@
 
 Below versions of [Zabbix](https://www.zabbix.com/) server are available in respective distributions at the time of creation of these build instructions:
 
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1) have `7.0.26`
+*   RHEL 8.10 has `7.0.26`
+*   RHEL (9.6, 9.7, 9.8, 10.0, 10.1, 10.2) have `7.0.28`
 *   SLES 15 SP7 has `6.0.33`
+*   SLES 16 has `6.0.36`
 *   Ubuntu 22.04 has `5.0.17`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.27 on Linux on IBM Z for following distributions:
-*    RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
-*    SLES 15 SP7
+The instructions provided below specify the steps to build Zabbix server version 7.0.29 on Linux on IBM Z for following distributions:
+*    RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+*    SLES (15 SP7, 16)
 *    Ubuntu (22.04, 24.04)
 
 ### **_General Notes:_**
@@ -24,7 +26,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.27/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.29/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -46,7 +48,7 @@ bash build_zabbixserver.sh
     sudo yum install -y autoconf libtool cmake openssl-devel libcurl libcurl-devel libxml2 libxml2-devel readline  \
       libzip-devel libzip nginx openssl pkgconf zlib-devel bzip2 sqlite-libs sqlite-devel oniguruma oniguruma-devel libpq-devel \
       gcc-toolset-10-gcc gcc-toolset-10-gcc-c++ binutils  initscripts httpd tar wget curl vim pcre \
-      pcre-devel pcre2-devel make net-snmp net-snmp-devel httpd-devel git libxml2-devel libjpeg-devel libpng-devel freetype \ 
+      pcre-devel pcre2-devel make net-snmp net-snmp-devel httpd-devel git libxml2-devel libjpeg-devel libpng-devel freetype \
       freetype-devel openldap openldap-devel libevent-devel libyaml-devel perl-IPC-Run3 bzip2-devel curl-devel enchant-devel \
       gmp-devel krb5-devel postgresql-devel aspell-devel cyrus-sasl-devel libXpm-devel libxslt-devel recode-devel readline-devel \
       gdbm-devel php-fpm libdb-devel automake patch pkgconfig perl-YAML-LibYAML perl-Path-Tiny ncurses-devel boost-devel check-devel \
@@ -54,12 +56,13 @@ bash build_zabbixserver.sh
     sudo yum groupinstall -y 'Development Tools'
     ```
 
-* RHEL (9.6, 9.7)
+* RHEL (9.6, 9.7, 9.8)
 
     Install epel from [here](https://www.redhat.com/en/blog/install-epel-linux)
 
     ```bash
     sudo yum install -y yum-utils
+    sudo yum-config-manager --enable codeready-builder-for-rhel-9-s390x-rpms
     sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd mysql-libs git \
         php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel unixODBC-devel \
         pcre-devel pcre2-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
@@ -67,12 +70,14 @@ bash build_zabbixserver.sh
     sudo yum groupinstall -y 'Development Tools'
     ```
 
-* RHEL (10.0, 10.1)
+* RHEL (10.0, 10.1, 10.2)
 
     Install epel from [here](https://www.redhat.com/en/blog/install-epel-linux)
   
     ```bash
     sudo yum install -y yum-utils
+    sudo yum-config-manager --enable codeready-builder-for-rhel-10-s390x-rpms
+    sudo dnf install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
     sudo dnf install -y initscripts httpd tar wget curl vim gcc make net-snmp net-snmp-devel php-mysqlnd git \
         php libcurl-devel libxml2-devel php-xml php-gd php-bcmath php-mbstring php-ldap php-json libevent-devel unixODBC-devel \
          pcre2-devel policycoreutils-python-utils automake pkgconfig libcmocka-devel libyaml-devel perl-YAML-LibYAML \
@@ -85,9 +90,20 @@ bash build_zabbixserver.sh
     ```bash
     sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel net-tools git apache2 apache2-devel mariadb \
         libmariadbd-devel apache2-mod_php8 php8 php8-mysql php8-xmlreader php8-xmlwriter php8-gd php8-bcmath php8-mbstring \
-        php8-ctype php8-sockets php8-gettext libcurl-devel libxml2-2 libxml2-devel openldap2-devel php8-ldap unixODBC-devel \ 
+        php8-ctype php8-sockets php8-gettext libcurl-devel libxml2-2 libxml2-devel openldap2-devel php8-ldap unixODBC-devel \
         libevent-devel pcre-devel pcre2-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3 \
         glibc-locale
+    export LC_CTYPE="en_US.UTF-8"
+    ```
+
+* SLES 16
+
+    ```bash
+    sudo zypper install -y wget tar curl vim gcc make net-snmp net-snmp-devel net-tools git apache2 apache2-devel mariadb \
+        libmariadbd-devel apache2-mod_php8 php8 php8-mysql php8-xmlreader php8-xmlwriter php8-gd php8-bcmath php8-mbstring \
+        php8-ctype php8-sockets php8-gettext libcurl-devel libxml2-2 libxml2-devel openldap2_6-devel php8-ldap unixODBC-devel \
+        libevent-devel pcre-devel pcre2-devel awk gzip automake cmake libyaml-devel perl-YAML-LibYAML perl-Path-Tiny perl-IPC-Run3 \
+        glibc-locale glibc-gconv-modules-extra
     export LC_CTYPE="en_US.UTF-8"
     ```
 
@@ -120,7 +136,7 @@ export LANG='en_US.UTF-8'
 export LANGUAGE='en_US.UTF-8'
 ```
 
-### 2.3.  Build and install cmocka (RHEL 8.x, SLES 15.x)
+### 2.3.  Build and install cmocka (RHEL 8.x, SLES 15.x and SLES 16.x)
 
 ```bash
 cd "$SOURCE_ROOT"
@@ -152,8 +168,8 @@ sudo make install
 
     ```bash
     cd $SOURCE_ROOT
-    git clone -b 7.0.27 --depth 1 https://github.com/zabbix/zabbix.git
-    cd zabbix
+    git clone --branch 7.0.29 --depth 1 https://github.com/zabbix/zabbix.git zabbix-7.0.29
+    cd zabbix-7.0.29
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
     ```
@@ -161,7 +177,7 @@ sudo make install
  * Build and install Zabbix server
 
     ```bash
-    cd $SOURCE_ROOT/zabbix
+    cd $SOURCE_ROOT/zabbix-7.0.29
     ./configure --enable-server --enable-agent --enable-proxy --with-mysql --with-unixodbc --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2 --with-libpcre2
     make -j$(nproc)
     make dbschema -j$(nproc)
@@ -170,12 +186,13 @@ sudo make install
 
  * Run Tests (optional)
     ```bash
-    cd $SOURCE_ROOT/zabbix
-    make tests
+    cd $SOURCE_ROOT/zabbix-7.0.29
+    TZ=Europe/Riga make tests
     ```
-_**Note:** Following Test Case `zbx_mock_test_entry` for `macro_functions` might fail since these tests are written for Europe/Riga time zone. Run the following command to make the test case pass - `TZ=Europe/Riga tests/tests_run.pl --suite macro_functions`._
 
-## 4.Start Zabbix server (Optional)
+_**Note:** The test suite must be executed using the `Europe/Riga` time zone because some `macro_functions` test cases depend on this time zone. On SLES 16, install `glibc-gconv-modules-extra` to provide the SHIFT_JIS conversion module required by the `convert_to_utf8` test suite._
+
+## 4. Start Zabbix server (Optional)
 Follow the official guide given [here](https://www.zabbix.com/documentation/7.0/en/manual/concepts/server) to verify the installation.
 
 ## References:
