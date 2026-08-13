@@ -227,7 +227,7 @@ curl -sSL $PATCH_URL/master.patch | git apply -
 
 - Ubuntu 
     ```
-    nvm exec 10 sudo -E dpkg-buildpackage -d
+    nvm exec 10 sudo env "PATH=$PATH" dpkg-buildpackage -d
     cd $SOURCE_ROOT
     ```
     - Host Machine
