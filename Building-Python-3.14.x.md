@@ -8,12 +8,11 @@ Below versions of Python are available in respective distributions at the time o
 * SLES 16.0 has `3.13.11`
 * Ubuntu 22.04 has `3.10.6`
 * Ubuntu 24.04 has `3.12.3`
-* Ubuntu 25.10 has `3.13.7`
 
 The instructions provided below specify the steps to build [Python](https://www.python.org/) version 3.14.7 on Linux on IBM Z for following distributions:
 * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16.0)
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -52,7 +51,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
 
-*   Ubuntu (22.04, 24.04, 25.10)
+*   Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get update
     sudo apt-get install -y gcc g++ libbz2-dev libdb-dev libffi-dev libgdbm-dev liblzma-dev libncurses-dev libreadline-dev libsqlite3-dev libssl-dev make tar tk-dev uuid-dev wget xz-utils zlib1g-dev patch
