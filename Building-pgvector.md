@@ -5,7 +5,7 @@ Below versions of pgvector are available in respective distributions at the time
 * SLES (15 SP7, 16) have `0.8.2`
 * Ubuntu 24.04 has `0.6.0`
 
-The instructions provided below specify the steps to build [pgvector](https://github.com/pgvector/pgvector) version 0.8.5 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [pgvector](https://github.com/pgvector/pgvector) version 0.8.6 on Linux on IBM Z for following distributions:
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16)
 * Ubuntu (22.04, 24.04)
@@ -22,7 +22,7 @@ The instructions provided below specify the steps to build [pgvector](https://gi
    Use the following commands to build pgvector using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/pgvector). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/pgvector/0.8.5/build_pgvector.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/pgvector/0.8.6/build_pgvector.sh
 
    # Build pgvector
    bash build_pgvector.sh   [Provide -t option for executing build with tests]
@@ -41,7 +41,7 @@ export SOURCE_ROOT=/<source_root>/
 * RHEL 8.10
 
   ```bash
-  sudo yum install -y make gcc gcc-c++ git git perl-IPC-Run diffutils perl-Test-Harness perl-core redhat-rpm-config
+  sudo yum install -y wget make gcc gcc-c++ git git perl-IPC-Run diffutils perl-Test-Harness perl-core redhat-rpm-config bzip2
   ```
   
 * RHEL (9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
@@ -84,7 +84,7 @@ export SOURCE_ROOT=/<source_root>/
 
   ```bash
   cd $SOURCE_ROOT
-  git clone -b v0.8.5 https://github.com/pgvector/pgvector.git
+  git clone -b v0.8.6 https://github.com/pgvector/pgvector.git
   cd pgvector
   ```
 
