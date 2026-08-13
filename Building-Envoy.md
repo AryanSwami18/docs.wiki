@@ -1,9 +1,9 @@
 # Building Envoy
 
-The instructions provided below specify the steps to build [Envoy](https://www.envoyproxy.io/) version 1.37.1 on Linux on IBM Z for the following distributions:
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build [Envoy](https://www.envoyproxy.io/) version 1.39.0 on Linux on IBM Z for the following distributions:
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *   SLES (15 SP7, 16)
-*   Ubuntu (22.04, 24.04, 25.10)
+*   Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -18,7 +18,7 @@ If you want to build Envoy using manual steps, go to Step 2.
 Use the following commands to build Envoy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Envoy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.37.1/build_envoy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.39.0/build_envoy.sh
 
 # Build Envoy
 bash build_envoy.sh   [Provide -t option for executing build with tests]
@@ -30,14 +30,14 @@ In case of error, check `logs` for more details or go to STEP 2 to follow manual
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.37.1/patch/"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Envoy/1.39.0/patch/"
 ```
 
 #### 2.1. Install Basic Dependencies
 
-*   RHEL (8.10, 9.6, 9.7)
+*   RHEL (8.10, 9.6, 9.7, 9.8)
     ```bash
-    sudo yum install -y wget curl zip unzip patch gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-libstdc++-devel gcc-toolset-12-binutils-devel gcc-toolset-12-annobin-plugin-gcc gcc-toolset-12-libatomic-devel pkgconf-pkg-config openssl-devel java-21-openjdk-devel python3.11 file
+    sudo yum install -y wget git curl zip unzip patch gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gcc-toolset-12-libstdc++-devel gcc-toolset-12-binutils-devel gcc-toolset-12-annobin-plugin-gcc gcc-toolset-12-libatomic-devel pkgconf-pkg-config openssl-devel java-21-openjdk-devel python3.11 file
 
     # set gcc 12 as default
     source /opt/rh/gcc-toolset-12/enable
@@ -47,9 +47,9 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-*   RHEL (10.0, 10.1)
+*   RHEL (10.0, 10.1, 10.2)
     ```bash
-    sudo yum install -y wget curl zip unzip patch gcc gcc-c++ libatomic libstdc++-devel pkgconf-pkg-config openssl-devel java-21-openjdk-devel python3 file diffutils
+    sudo yum install -y wget git curl zip unzip patch gcc gcc-c++ libatomic libstdc++-devel pkgconf-pkg-config openssl-devel java-21-openjdk-devel python3 file diffutils
 
     # set JAVA_HOME location
     export JAVA_HOME=/usr/lib/jvm/java-21-openjdk
@@ -82,7 +82,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 *   Ubuntu 22.04
     ```bash  
     sudo apt-get update
-    sudo apt-get install -y autoconf curl wget git libtool patch python3-pip unzip virtualenv pkg-config locales libssl-dev build-essential openjdk-21-jdk-headless python2 python2-dev python3 python3-dev zip
+    sudo apt-get install -y autoconf curl wget git libtool patch python3-pip unzip virtualenv pkg-config locales libssl-dev build-essential openjdk-21-jdk-headless python3 python3-dev zip
 
     # Install GCC 12 from repo
     sudo apt-get install -y gcc-12 g++-12
@@ -105,44 +105,29 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
     export PATH=$JAVA_HOME/bin:$PATH
     ```
 
-*   Ubuntu 25.10
-    ```bash
-    sudo apt-get update
-    sudo apt-get install -y autoconf curl wget git libtool patch python3-pip virtualenv pkg-config locales openssl libssl-dev build-essential openjdk-21-jdk-headless python3 zip unzip | tee -a "${LOG_FILE}"
-
-    sudo apt-get install -y gcc-13 g++-13
-    sudo update-alternatives --install /usr/bin/cc cc /usr/bin/gcc-13 12
-    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 12
-    sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-13 12
-    sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-13 12
-  
-    export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-s390x
-    export PATH=$JAVA_HOME/bin:$PATH
-    ```
-
 #### 2.2. Build and Install Clang
 
 ##### 2.2.1 Install Dependencies
 
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 
 ```bash
 sudo dnf install -y "https://dl.fedoraproject.org/pub/epel/epel-release-latest-8.noarch.rpm" # Only for RHEL 8.*
 sudo dnf install -y "https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm" # Only for RHEL 9.*
 sudo dnf install -y "https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm" # Only for RHEL 10.*
-sudo yum install -y gcc-c++ curl git cmake ninja-build chrpath elfutils-libelf-devel libffi-devel patchutils xz xz-libs python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
+sudo yum install -y cmake ninja-build chrpath elfutils-libelf-devel libffi-devel patchutils xz xz-libs python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
 ```
 
 *   SLES 15 SP7
 
 ```bash
-sudo zypper install -y gcc-c++ curl git cmake ninja chrpath libelf-devel libffi-devel patchutils xz xz-devel python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
+sudo zypper install -y cmake ninja chrpath libelf-devel libffi-devel patchutils xz xz-devel python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
 ```
 
 *   SLES 16
 
 ```bash
-sudo zypper install -y gcc13-c++ curl git cmake ninja chrpath libelf-devel libffi-devel patchutils xz xz-devel python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
+sudo zypper install -y cmake ninja chrpath libelf-devel libffi-devel patchutils xz xz-devel python3 libedit-devel ncurses-devel binutils-devel libxml2-devel jsoncpp-devel pkg-config procps zlib-devel libzstd-devel libpfm-devel
 ```
 
 **Note:** GCC 13 is required for SLES 16 because GCC 15 (the default) cannot compile LLVM/Clang 18.1.8 stage 2. The build configuration will automatically use GCC 13 via CMake BOOTSTRAP flags.
@@ -151,17 +136,8 @@ sudo zypper install -y gcc13-c++ curl git cmake ninja chrpath libelf-devel libff
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y g++ curl git cmake ninja-build chrpath libelf-dev libffi-dev patchutils xz-utils python3 libedit-dev libncurses-dev binutils-dev libxml2-dev libjsoncpp-dev pkg-config procps zlib1g-dev libzstd-dev libpfm4-dev
+sudo apt-get install -y cmake ninja-build chrpath libelf-dev libffi-dev patchutils xz-utils python3 libedit-dev libncurses-dev binutils-dev libxml2-dev libjsoncpp-dev pkg-config procps zlib1g-dev libzstd-dev libpfm4-dev
 ```
-
-*   Ubuntu 25.10
-
-```bash
-sudo apt-get update
-sudo apt-get install -y g++-13 curl git cmake ninja-build chrpath libelf-dev libffi-dev patchutils xz-utils python3 libedit-dev libncurses-dev binutils-dev libxml2-dev libjsoncpp-dev pkg-config procps zlib1g-dev libzstd-dev libpfm4-dev
-```
-
-**Note:** GCC 13 is required for Ubuntu 25.10 because GCC 15 (the default) cannot compile LLVM/Clang 18.1.8 stage 2. The build configuration will automatically use GCC 13 via CMake BOOTSTRAP flags.
 
 ##### 2.2.2 Configure Build
 
@@ -188,7 +164,7 @@ set_instrument_and_final_stage_var(LLVM_TEMPORARILY_ALLOW_OLD_TOOLCHAIN "ON" BOO
 set(LLVM_ENABLE_CURL OFF CACHE BOOL "")
 set_instrument_and_final_stage_var(LLVM_ENABLE_CURL "OFF" BOOL)
 
-set_instrument_and_final_stage_var(PACKAGE_VENDOR "LoZ Open Source Ecosystem (https://www.ibm.com/community/z/usergroups/opensource)" STRING)
+set_instrument_and_final_stage_var(PACKAGE_VENDOR "LoZ Open Source Ecosystem (https://www.ibm.com/community/z/open-source)" STRING)
 
 if(LLVM_RELEASE_CLANG_SYSTEMZ_DEFAULT_ARCH)
   set(CLANG_SYSTEMZ_DEFAULT_ARCH "${LLVM_RELEASE_CLANG_SYSTEMZ_DEFAULT_ARCH}" CACHE STRING "")
@@ -200,12 +176,11 @@ git clone -b "llvmorg-18.1.8" --depth=1 https://github.com/llvm/llvm-project.git
 cd llvm-project
 curl -sSL https://github.com/llvm/llvm-project/commit/a356e6ccada87d6bfc4513fba4b1a682305e094a.patch | git apply -
 curl -sSL https://github.com/llvm/llvm-project/commit/ddaa5b3bfb2980f79c6f277608ad33a6efe8d554.patch | git apply -
-curl -sSL $PATCH_URL/clang-ubuntu-2510.patch | git apply - # Only for Ubuntu 25.10
 ```
 
 ##### 2.2.3 Build Clang
 
- The Stage 2 Clang build must use GCC 13 on SLES 16 and Ubuntu 25.10. The commands below select the appropriate host compiler and pass its GCC installation directory to the bootstrap build. For all other supported distributions, the system GCC/G++ toolchain is used.
+ The Stage 2 Clang build must use GCC 13 on SLES 16. The commands below select the appropriate host compiler and pass its GCC installation directory to the bootstrap build. For all other supported distributions, the system GCC/G++ toolchain is used.
 
 ```bash
 cd "$SOURCE_ROOT/clang-build"
@@ -225,22 +200,17 @@ case "$DISTRO" in
     ;;
 esac
 
-# Use GCC 13 for the Stage 2 build on SLES 16 and Ubuntu 25.10.
 host_cc="gcc"
 host_cxx="g++"
 gcc_install_dir=""
 cmake_extra_args=()
 
+# Use GCC 13 for the Stage 2 build on SLES 16.
 case "$DISTRO" in
   sles-16.*)
     host_cc="gcc-13"
     host_cxx="g++-13"
     gcc_install_dir="/usr/lib64/gcc/s390x-suse-linux/13"
-    ;;
-  ubuntu-25.10)
-    host_cc="gcc-13"
-    host_cxx="g++-13"
-    gcc_install_dir="/usr/lib/gcc/s390x-linux-gnu/13"
     ;;
 esac
 
@@ -257,7 +227,7 @@ if [[ -n "$gcc_install_dir" ]]; then
   )
 fi
 
-env CC="gcc" CXX="g++" \
+env CC="$host_cc" CXX="$host_cxx" \
   cmake -G "Ninja" -B build -S llvm-project/llvm \
     -DLLVM_RELEASE_ENABLE_LTO="OFF" \
     -DLLVM_PARALLEL_LINK_JOBS=4 \
@@ -276,15 +246,16 @@ tar xf "${SOURCE_ROOT}/clang-build/build/tools/clang/stage2-bins/LLVM-18.1.8-Lin
 rm -rf "${SOURCE_ROOT}/clang-build"
 ```
 
-#### 2.3. Install Bazel 7.7.1
-
+#### 2.3. Install Bazel 8.7.0
+```bash
 cd $SOURCE_ROOT
 mkdir bazel && cd bazel
-wget https://github.com/bazelbuild/bazel/releases/download/7.7.1/bazel-7.7.1-dist.zip
-unzip -q bazel-7.7.1-dist.zip
+wget https://github.com/bazelbuild/bazel/releases/download/8.7.0/bazel-8.7.0-dist.zip
+unzip -q bazel-8.7.0-dist.zip
 chmod -R +w .
-env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" BAZEL_DEV_VERSION_OVERRIDE="7.7.1"bash ./compile.sh
+env EXTRA_BAZEL_ARGS="--tool_java_runtime_version=local_jdk" BAZEL_DEV_VERSION_OVERRIDE="8.7.0"bash ./compile.sh
 sudo cp output/bazel /usr/local/bin/
+```
 
 #### 2.4. Install Rust
 ```bash
@@ -293,14 +264,15 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh /dev/stdin -y
 export PATH="$HOME/.cargo/bin:$PATH"
 ```
 
-#### 2.5. Install Go 1.24.6
+#### 2.5. Install Go 1.25.0
 ```bash
 cd "$SOURCE_ROOT"
-wget -q https://golang.org/dl/go1.24.6.linux-s390x.tar.gz
-chmod ugo+r go1.24.6.linux-s390x.tar.gz
-sudo rm -rf /usr/local/go
-sudo tar -C /usr/local -xzf go1.24.6.linux-s390x.tar.gz
-export PATH=/usr/local/go/bin:$PATH
+wget -q https://golang.org/dl/go1.25.0.linux-s390x.tar.gz
+chmod ugo+r go1.25.0.linux-s390x.tar.gz
+sudo mkdir -p /usr/local/go-1.25.0
+sudo tar -C /usr/local/go-1.25.0 --strip-components=1 -xzf go1.25.0.linux-s390x.tar.gz
+export GOROOT="/usr/local/go-1.25.0"
+export PATH="$GOROOT/bin:$PATH"
 go version
 ```
 
@@ -308,7 +280,7 @@ go version
 
 ```bash
 cd "$SOURCE_ROOT"
-git clone -b 0.68.1 --depth 1 https://github.com/bazelbuild/rules_rust.git
+git clone -b 0.69.0 --depth 1 https://github.com/bazelbuild/rules_rust.git
 cd rules_rust/crate_universe/
 cargo build --release --locked --bin cargo-bazel
 cp target/release/cargo-bazel "$SOURCE_ROOT"/
@@ -319,12 +291,13 @@ cp target/release/cargo-bazel "$SOURCE_ROOT"/
 *   Download Envoy and Apply Patches
     ```bash
     cd "$SOURCE_ROOT"/
-    git clone --depth 1 -b v1.37.1 https://github.com/envoyproxy/envoy.git
+    git clone --depth 1 -b v1.39.0 https://github.com/envoyproxy/envoy.git
     cd envoy
 
     # Set the location of the s390x cargo-bazel binary required by rules_rust
     echo "build --repo_env=CARGO_BAZEL_GENERATOR_URL=file:${SOURCE_ROOT}/cargo-bazel" >> "${SOURCE_ROOT}/envoy/user.bazelrc"
-    # Disable heap checking because it slows down the tests and causes timeouts
+    # Disable heap checking, as it significantly increases runtime and may cause test timeouts.
+    # To re-enable heap checking, refer to: https://github.com/envoyproxy/envoy/tree/v1.39.0/bazel#testing-envoy-with-bazel
     echo "build --test_env=HEAPCHECK=" >> "${SOURCE_ROOT}/envoy/user.bazelrc"
     echo "test --test_env=HEAPCHECK=" >> "${SOURCE_ROOT}/envoy/user.bazelrc"
     # Ensure LLVM toolchain is available for all operations
@@ -347,6 +320,7 @@ cp target/release/cargo-bazel "$SOURCE_ROOT"/
     curl -sSL $PATCH_URL/grpc-s390x.patch > $SOURCE_ROOT/envoy/bazel/grpc-s390x.patch
     curl -sSL $PATCH_URL/toolchains_llvm-s390x.patch > $SOURCE_ROOT/envoy/bazel/toolchains_llvm-s390x.patch
     curl -sSL $PATCH_URL/protobuf-s390x.patch > $SOURCE_ROOT/envoy/bazel/protobuf-s390x.patch
+    curl -sSL $PATCH_URL/v8-s390x.patch > $SOURCE_ROOT/envoy/bazel/v8-s390x.patch
     ```
 
 *   Build Envoy
@@ -362,7 +336,7 @@ The binary will be generated in `$SOURCE_ROOT/envoy/bazel-bin/source/exe/envoy-s
     ```
     Output should be similar to:
     ```bash
-    bazel-bin/source/exe/envoy-static  version: 5ef4e4cea57f63e7e2970b9c1ad696278db927d6/1.37.1/Modified/RELEASE/BoringSSL
+    $SOURCE_ROOT/envoy/bazel-bin/source/exe/envoy-static  version: 8eea3285d6bdb89f8ea34632cfe7ce1608a8f374/1.39.0/Modified/RELEASE/BoringSSL
     ```
 
 ### 4. Test (optional)
@@ -371,16 +345,17 @@ The binary will be generated in `$SOURCE_ROOT/envoy/bazel-bin/source/exe/envoy-s
 
 *   Run Tests
     ```bash
-    bazel test //test/... -c opt --config=clang --test_output=errors
+    bazel test //test/... -c opt --config=clang --keep_going --test_output=errors
     ```
-
-_**Notes:**_
-
-*   Some tests are flaky and may fail randomly. Individual tests can be re-run with a command like:
+*   Some tests are flaky and will pass after rerun. Individual tests can be re-run with a command like:
 
         ```bash
         bazel test <bazel test target> -c opt --config=clang
         ```
+_**Notes:**_
+
+*   _Use ```--keep_going``` to allow Bazel to continue building and executing remaining Envoy targets/tests despite the non-critical base_pip3_aioquic and base_pip3_uvloop wheel build failures. These failures are confined to optional Python tooling and do not impact Envoy runtime or C++ test coverage._
+
 
 ### References:
-- https://github.com/envoyproxy/envoy/blob/v1.37.1/bazel/README.md
+- https://github.com/envoyproxy/envoy/blob/v1.39.0/bazel/README.md
