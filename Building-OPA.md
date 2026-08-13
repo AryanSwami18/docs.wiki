@@ -1,6 +1,6 @@
 # Building OPA
 
-The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.18.2 on Linux on IBM Z for following distributions:
+The instructions specify the steps to build [OPA](https://www.openpolicyagent.org/) version 1.19.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * Ubuntu (22.04, 24.04)
@@ -21,7 +21,7 @@ If you want to build OPA using manual steps, go to STEP 3.
 Use the following commands to build OPA using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/OPA). Please make sure you have `wget` installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.18.2/build_opa.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.19.0/build_opa.sh
 
 # Build OPA
 bash build_opa.sh   [Provide -t option for executing build with tests]
@@ -34,7 +34,7 @@ If the build and tests complete successfully, go to STEP 6. In case of error, ch
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.18.2/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/OPA/1.19.0/patch"
 ```
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
@@ -52,10 +52,10 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ## 4. Install prerequisites
 
-### 4.1. Install Go 1.26.4
+### 4.1. Install Go 1.26.5
 
 ```bash
-GO_VERSION=1.26.4
+GO_VERSION=1.26.5
 cd $SOURCE_ROOT
 wget -q https://go.dev/dl/go"${GO_VERSION}".linux-s390x.tar.gz
 chmod ugo+r go"${GO_VERSION}".linux-s390x.tar.gz
@@ -67,22 +67,12 @@ export PATH="$GOROOT/bin:$PATH"
 go version
 ```
 
-### 4.2. Install `wasmtime` library
-
-```bash
-cd $SOURCE_ROOT
-mkdir golang-wasmtime && cd golang-wasmtime
-wget https://github.com/bytecodealliance/wasmtime/releases/download/v44.0.0/wasmtime-v44.0.0-s390x-linux-c-api.tar.xz
-tar xf wasmtime-v44.0.0-s390x-linux-c-api.tar.xz
-sudo cp wasmtime-v44.0.0-s390x-linux-c-api/lib/libwasmtime.a /usr/lib
-```
-
 ## 5. Build OPA
 
 ### 5.1. Build OPA from source
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.18.2 https://github.com/open-policy-agent/opa.git
+git clone -b v1.19.0 https://github.com/open-policy-agent/opa.git
 cd opa
 curl -sSL $PATCH_URL/opa.patch | git apply -
 make build
@@ -101,13 +91,6 @@ make image-s390x
 cd $SOURCE_ROOT/opa
 make test
 ```
-
-_**Note:**_
-* _Several timeout tests and related failures can be addressed by re-running tests after changing the timeout value as follows:_ 
-```
-sed -i "1855s,100,110,g" v1/runtime/runtime_test.go
-```
-
 
 ## 6. Verify (Optional)
 ```bash
