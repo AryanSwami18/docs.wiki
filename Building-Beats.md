@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.4.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.5.0 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.10, 9.6, 9.7, 9.8)
 - SLES 15 SP7
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.4.3/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.5.0/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,7 +31,7 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.4.3/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.5.0/patch"
 ```
 
 - RHEL (8.10, 9.6, 9.7, 9.8)
@@ -83,11 +83,11 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ```bash
 cd $SOURCE_ROOT
-wget -q https://go.dev/dl/go1.24.11.linux-s390x.tar.gz
-chmod ugo+r go1.24.11.linux-s390x.tar.gz
-sudo mkdir -p /usr/local/go-1.24.11
-sudo tar -C /usr/local/go-1.24.11 --strip-components=1 -xzf go1.24.11.linux-s390x.tar.gz
-export GOROOT=/usr/local/go-1.24.11
+wget -q https://go.dev/dl/go1.26.5.linux-s390x.tar.gz
+chmod ugo+r go1.26.5.linux-s390x.tar.gz
+sudo mkdir -p /usr/local/go-1.26.5
+sudo tar -C /usr/local/go-1.26.5 --strip-components=1 -xzf go1.26.5.linux-s390x.tar.gz
+export GOROOT=/usr/local/go-1.26.5
 export PATH=$GOROOT/bin:$PATH
 sudo update-alternatives --install /usr/bin/s390x-linux-gnu-gcc s390x-linux-gnu-gcc /usr/bin/gcc 10   # For RHEL & SLES
 go version
@@ -133,7 +133,7 @@ export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
 export PYTHON_EXE=python3.11
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v9.4.3 https://github.com/elastic/beats.git
+git clone -b v9.5.0 https://github.com/elastic/beats.git
 ```
 
 ### 3.2. Compile, test and generate configuration files for `Beats`
