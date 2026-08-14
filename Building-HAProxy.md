@@ -43,7 +43,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
 
 *   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
-    sudo yum install -y gcc gcc-c++ gzip make tar wget xz zlib-devel lua-devel patch pcre2 pcre2-devel systemd-devel openssl-devel diffutils perl
+    sudo yum install -y gcc gcc-c++ git gzip make tar wget xz zlib-devel lua-devel patch pcre2 pcre2-devel systemd-devel openssl-devel diffutils perl
     ```
     
 *   SLES 15 SP7
@@ -82,17 +82,7 @@ export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master
     lua -v   
     ```
 
-* OpenSSL 1.1.1w (RHEL 9.x, 10.x)
-    ```bash
-    cd $SOURCE_ROOT
-    wget https://www.openssl.org/source/openssl-1.1.1w.tar.gz
-    tar -xzf openssl-1.1.1w.tar.gz
-    cd openssl-1.1.1w
-    ./config --prefix=/usr --openssldir=/usr
-    make
-    sudo make install
-    ```
-
+_**Note:** All supported RHEL distributions use the distro-provided OpenSSL installed through the `openssl-devel` package._
 
 ### 1.4. Download HAProxy source package
 
@@ -124,8 +114,6 @@ Known bugs: http://www.haproxy.org/bugs/bugs-3.4.0.html
 Running on: Linux 6.8.0-124-generic #124-Ubuntu SMP Tue May 26 12:01:41 UTC 2026 s390x
 ```
 
-_**Note:** If you encounter `bash: haproxy: command not found` error, please make sure `/usr/local/sbin` is in the system's `$PATH` like export PATH=$PATH:/usr/local/sbin._
-
 ## 2. Testing - Regression Tests (optional)
 
 ### 2.1. Install distro packages needed for running the tests.
@@ -135,9 +123,14 @@ _**Note:** If you encounter `bash: haproxy: command not found` error, please mak
     sudo yum install -y socat curl python2 python38
     ```
 
-*   RHEL ( 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+*   RHEL (9.6, 9.7, 10.0, 10.1)
     ```bash
-    sudo yum install -y --allowerasing socat curl python3
+    sudo yum install -y socat curl python3
+    ```
+
+*   RHEL (9.8, 10.2)
+    ```bash
+    sudo yum install -y socat curl python3 crypto-policies-scripts
     ```
 
 *   SLES (15 SP7, 16)
@@ -182,20 +175,29 @@ make -j$(nproc) all \
       ADDLIB="-Wl,-rpath,/usr/local/lib/ -Wl,-rpath,$HOME/opt/lib/"
       
 sudo make install
+```
 
+* For RHEL (9.8, 10.2)
+```bash
+ORIGINAL_CRYPTO_POLICY="$(update-crypto-policies --show)"
+sudo update-crypto-policies --set LEGACY
+
+ulimit -n 65536
+export VTEST_TIMEOUT="${VTEST_TIMEOUT:-60}"
+
+make reg-tests VTEST_PROGRAM=../vtest/vtest REGTESTS_TYPES=default,bug,devel
+TEST_RC=$?
+
+sudo update-crypto-policies --set "$ORIGINAL_CRYPTO_POLICY"
+test "$TEST_RC" -eq 0
+```
+
+* For other supported distributions
+```bash
 ulimit -n 65536
 export VTEST_TIMEOUT="${VTEST_TIMEOUT:-60}"
 make reg-tests VTEST_PROGRAM=../vtest/vtest REGTESTS_TYPES=default,bug,devel
 ```
-
-## 3. Testing - Simple Round-Robin Load Balancing Test (optional)
-
-_Adapted from [Servers for Hackers](https://serversforhackers.com/load-balancing-with-haproxy)._ 
-
-For basic HAProxy round-robin load balancing configuration and validation, refer to the official HAProxy configuration tutorials:
-
-* Backends and load balancing - https://www.haproxy.com/documentation/haproxy-configuration-tutorials/proxying-essentials/configuration-basics/backends/
-* Statistics dashboard - https://www.haproxy.com/documentation/haproxy-configuration-tutorials/alerts-and-monitoring/statistics/
 
 ## References:
 - [HAProxy.org](http://www.haproxy.org/)
