@@ -1,8 +1,8 @@
 # Building Kind
 
-The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) 0.31.0 on Linux on IBM Z for the following distributions:
-*	RHEL (8.10, 9.6, 9.7)
-*	SLES (15 SP7)
+The instructions provided below specify the steps to build [Kind](https://kind.sigs.k8s.io/) version 0.32.0 on Linux on IBM Z for the following distributions:
+*	RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+*	SLES (15 SP7, 16)
 *	Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
@@ -10,61 +10,45 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-_**Note:** Kind(0.31.0) was verified with docker version 29.2.1 at the time of creation of these instructions._
+## Prerequisites
 
-## 1. Build environment set up
+* Docker packages can be installed by following the instructions [here](https://docs.docker.com/engine/install/#server).
 
-- Ensure the current user belongs to group `docker`:
+## 1. Build using script
 
-Use the below command to add group `docker` if it does not exist:
-
-```bash
-sudo groupadd docker
-```
-
-Use the below command to add current user to group `docker` if it has not been done:
-
-```bash
-sudo usermod -aG docker $USER && newgrp docker
-```
-
-## 2. Build using script
-
-If you want to build Kind using manual steps, go to STEP 3.
+If you want to build Kind using manual steps, go to STEP 2.
 
 Use the following commands to build Kind using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Kind). Please make sure you have wget installed.
 
 ```bash
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.31.0/build_kind.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.32.0/build_kind.sh
 
 # Build Kind
 bash build_kind.sh   [Provide -t option for executing build with tests]
 ```
 
-If the build and tests complete successfully, go to STEP 6. In case of error, check logs at `<source_root>/logs/` for more details or go to STEP 3 to follow manual build steps.
+If the build and tests complete successfully, go to STEP 5. In case of error, check logs at `<source_root>/logs/` for more details or go to STEP 2 to follow manual build steps.
 
-## 3. Install Dependencies
+## 2. Install Dependencies
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.31.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Kind/0.32.0/patch"
 ```
 
-### 3.1.  Install Basic Dependencies
+### 2.1.  Install Basic Dependencies
 
-* RHEL (8.10, 9.6, 9.7)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 
   ```bash
-  sudo yum install -y yum-utils
-  sudo yum-config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
-  sudo yum install -y curl git make wget tar gcc glibc.s390x docker-ce docker-ce-cli containerd.io make which patch
+  sudo yum install -y curl git wget make tar gcc glibc.s390x make which patch iproute-devel
   export CC=gcc
   ```
 
-* SLES 15 SP7
+* SLES (15 SP7, 16)
 
   ```bash
-  sudo zypper install -y curl git make wget tar gcc glibc-devel-static make which patch docker containerd docker-buildx
+  sudo zypper install -y curl git make wget tar gcc glibc-devel-static make which patch iproute2
   export CC=gcc
   ```
 
@@ -72,53 +56,50 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
   ```bash
   sudo apt-get update
-  sudo apt-get install -y ca-certificates curl gnupg
-  sudo install -m 0755 -d /etc/apt/keyrings
-  curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-  sudo chmod a+r /etc/apt/keyrings/docker.gpg
-  echo \
-      "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
-  "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" |
-     sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
-  sudo apt-get update
-  sudo apt-get install -y patch git curl make tar gcc wget make docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin clang
+  sudo apt-get install -y ca-certificates patch git make curl tar gcc wget iproute2
+  export CC=gcc
   ```
   
-## 4. Build Kind binary and images
+## 3. Build Kind binary and images
 
-### 4.1. Start docker service
-
-```bash
-sudo service docker start
-```
-
-### 4.2. Download Kind source code and apply patches
+### 3.1. Download Kind source code
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v0.31.0 https://github.com/kubernetes-sigs/kind.git
-cd $SOURCE_ROOT/kind
-curl -s $PATCH_URL/kind.patch | git apply --ignore-whitespace -
+if [ -d "$SOURCE_ROOT/kind" ]; then
+  sudo rm -rf "$SOURCE_ROOT/kind"
+fi
+git clone -b v0.32.0 https://github.com/kubernetes-sigs/kind.git
 ```
 
-### 4.3. Build Kind binaries
+### 3.2. Apply patch and build Kind binaries
 
 ```bash
 cd $SOURCE_ROOT/kind
+curl -sSL $PATCH_URL/kind.patch | git apply --ignore-whitespace -
+# RHEL 8.10 only: allow cgroup v1 and pre-create the kubelet kubepods cgroup path.
+if . /etc/os-release && [ "$ID" = "rhel" ] && [ "$VERSION_ID" = "8.10" ]; then
+  sed -i '/failSwapOn: false/a failCgroupV1: false' pkg/cluster/internal/kubeadm/config.go
+  cat >> images/base/files/etc/systemd/system/kubelet.service.d/11-kind.conf <<'EOF_RHEL810_CGROUP_FIX'
+ExecStartPre=/bin/sh -euc "if [ ! -f /sys/fs/cgroup/cgroup.controllers ]; then mkdir -p /sys/fs/cgroup/systemd/kubelet /sys/fs/cgroup/systemd/kubelet.slice/kubelet-kubepods.slice; fi"
+EOF_RHEL810_CGROUP_FIX
+fi
 make build
 export PATH=${SOURCE_ROOT}/kind/bin:$PATH
+kind version
 ```
 
-### 4.4. Build Kind images
+### 3.3. Build Kind images
 
 ```bash
 cd $SOURCE_ROOT/kind
-make -C images/base quick REGISTRY=kindest
-make -C images/kindnetd REGISTRY=kindest TAG=v20251212-v0.29.0-alpha-105-g20ccfc88 quick
-make -C images/local-path-provisioner REGISTRY=kindest TAG=v20251212-v0.29.0-alpha-105-g20ccfc88 quick
+make -C images/base quick REGISTRY=kindest TAG=v20260601-995e8fa5
+make -C images/kindnetd REGISTRY=kindest TAG=v20260528-9350166c quick
+make -C images/local-path-provisioner REGISTRY=kindest TAG=v20260521-9fb22683 quick
+make -C images/local-path-helper REGISTRY=kindest TAG=v20260131-7181c60a quick
 ```
 
-## 5. Testing (Optional)
+## 4. Testing (Optional)
 
 ```bash
 cd $SOURCE_ROOT/kind
@@ -127,9 +108,9 @@ make unit
 make integration
 ```
 
-## 6. Verification
+## 5. Verification
 
-### 6.1. Build cross image
+### 5.1. Build cross image
 
 _**Note:**_ _REGISTRY is set to local by default for local builds; replace `local` with your preferred registry if you want to push images to a specific registry._
 
@@ -144,36 +125,64 @@ cd images/build/cross/
 TARGETPLATFORM=s390x make container
 ```
 
-### 6.2. Build Node image
+### 5.2. Build Node image
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b v1.35.1 https://github.com/kubernetes/kubernetes.git
+git clone -b v1.36.1 https://github.com/kubernetes/kubernetes.git
 cd kubernetes
-sed -i 's,v1.35.0-go1.25.6-bullseye.0,v1.35.0-go1.25.6-bookworm.0,g' build/build-image/cross/VERSION
+sed -i 's,v1.36.0-go1.26.2-bullseye.0,v1.36.0-go1.26.2-trixie.0,g' build/build-image/cross/VERSION
 docker buildx use default
 KUBE_CROSS_IMAGE=${REGISTRY}/kube-cross-s390x kind build node-image
 docker tag kindest/node:latest ${REGISTRY}/kindest/node:latest
 ```
 
-### 6.3. Create K8s cluster
+### 5.3. Create K8s cluster
 
 ```bash
 kind create cluster --image=${REGISTRY}/kindest/node:latest
 ```
-### 6.4. Load Kind images
+### 5.4. Load Kind images
 
 ```bash
-kind load docker-image kindest/kindnetd:v20251212-v0.29.0-alpha-105-g20ccfc88
-kind load docker-image kindest/local-path-provisioner:v20251212-v0.29.0-alpha-105-g20ccfc88
+kind load docker-image kindest/kindnetd:v20260528-9350166c
+kind load docker-image kindest/local-path-provisioner:v20260521-9fb22683
+kind load docker-image kindest/local-path-helper:v20260131-7181c60a
+```
+Following example shows logs for a successful cluster creation:
+
+```bash
+Creating cluster "kind" ...
+ ✓ Ensuring node image (local/kindest/node:latest) 🖼
+ ✓ Preparing nodes 📦
+ ✓ Writing configuration 📜
+ ✓ Starting control-plane 🕹️
+ ✓ Installing CNI 🔌
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-kind"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-kind
+
+Thanks for using kind! 😊
 ```
 
-_**Note:**_ All pods should be up and running
+Following pods are expected after successful cluster creation:
 
+```bash
+NAMESPACE            NAME                                         READY   STATUS    RESTARTS   AGE
+kube-system          coredns-589f44dc88-9ks8z                     1/1     Running   0          5m12s
+kube-system          coredns-589f44dc88-wq2ww                     1/1     Running   0          5m12s
+kube-system          etcd-kind-control-plane                      1/1     Running   0          5m20s
+kube-system          kindnet-75gxw                                1/1     Running   0          5m12s
+kube-system          kube-apiserver-kind-control-plane            1/1     Running   0          5m19s
+kube-system          kube-controller-manager-kind-control-plane   1/1     Running   0          5m17s
+kube-system          kube-proxy-zn67v                             1/1     Running   0          5m12s
+kube-system          kube-scheduler-kind-control-plane            1/1     Running   0          5m21s
+local-path-storage   local-path-provisioner-855c7b7774-mg4qv      1/1     Running   0          5m12s
+```
 ## References:
 
 - https://github.com/kubernetes-sigs/kind
 - https://github.com/kubernetes/release
 - https://github.com/kubernetes/kubernetes
-
-
