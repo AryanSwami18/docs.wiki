@@ -36,6 +36,7 @@ source "/etc/os-release"
 export DISTRO=$ID$VERSION_ID
 export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Couchbase/8.0.0/patch"
 export CACHE_DIRECTORY=~/.cbdepscache
+export PRESERVE_ENVARS=~/.bash_profile
 mkdir $SOURCE_ROOT/patch
 mkdir -p $CACHE_DIRECTORY
 ```
@@ -126,7 +127,7 @@ sudo apt-get update
 sudo DEBIAN_FRONTEND=noninteractive TZ=America/Toronto apt-get install -y \
   autoconf automake autotools-dev binutils-dev bison ccache cmake curl flex \
   git libssl-dev libcurl4-openssl-dev ncurses-dev ninja-build python3 locales locales-all libpsl-dev \
-  python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget libglib2.0-dev libtool
+  python3-httplib2 python3-six pkg-config re2c texinfo tzdata unzip wget libglib2.0-dev libtool software-properties-common
 sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
 sudo apt-get install -y g++-13 gcc-13 gcc-13-multilib g++-13-multilib
 
@@ -189,6 +190,10 @@ hash -r
 ```bash
 cd $SOURCE_ROOT
 version=2.2.2
+NAME_GFLAGS=gflags
+BUILD_GFLAGS=1
+PACKAGE_GFLAGS=$NAME_GFLAGS-linux-s390x-$version-$BUILD_GFLAGS
+
 wget https://github.com/gflags/gflags/archive/refs/tags/v$version.tar.gz
 tar xzf v$version.tar.gz
 cd gflags-$version
@@ -211,6 +216,11 @@ FILE (COPY include DESTINATION "\${CMAKE_INSTALL_PREFIX}")
 FILE (COPY lib DESTINATION "\${CMAKE_INSTALL_PREFIX}")
 SET_PROPERTY (GLOBAL APPEND PROPERTY CBDEPS_PREFIX_PATH "\${CMAKE_CURRENT_SOURCE_DIR}")
 EOF
+
+cd $SOURCE_ROOT/gflags-$version/build/_build
+sudo tar --format=gnu --owner=0 --group=0 -czvf "$PACKAGE_GFLAGS.tgz" ./*
+sudo md5sum "$PACKAGE_GFLAGS.tgz" | cut -d' ' -f1 | sudo tee "$PACKAGE_GFLAGS.md5" > /dev/null
+sudo cp "$PACKAGE_GFLAGS.tgz" "$PACKAGE_GFLAGS.md5" "$CACHE_DIRECTORY"
 ```
 
 ### 2.2. Build and package couchbase dependencies
@@ -265,7 +275,7 @@ cp $PACKAGE_BOOST.* $CACHE_DIRECTORY
 ```bash
 NAME_CBPY=cbpy
 VERSION_CBPY=3.11.10
-BUILD_CBPY=4
+BUILD_CBPY=3
 PACKAGE_CBPY=$NAME_CBPY-linux-s390x-$VERSION_CBPY-$BUILD_CBPY
 cd $SOURCE_ROOT
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
@@ -393,7 +403,7 @@ cd flatbuffers
 wget $PATCH_URL/flatbuffers.diff -P $SOURCE_ROOT/patch
 git apply $SOURCE_ROOT/patch/flatbuffers.diff
 curl https://github.com/google/flatbuffers/commit/2e865f4d4e67a9b628c137aab7da8140dd9339a4.patch | git apply -
-cmake -G "Unix Makefiles" -D CMAKE_INSTALL_PREFIX=$(pwd)/_build -D CMAKE_BUILD_TYPE=Release -D FLATBUFFERS_BUILD_TESTS=OFF -D CMAKE_INSTALL_LIBDIR=lib -D FLATBUFFERS_WERROR=OFF  -D CMAKE_CXX_FLAGS="-Wno-error -Wno-stringop-overread -Wno-stringop-overflow -Wno-array-bounds
+cmake -G "Unix Makefiles" -D CMAKE_INSTALL_PREFIX=$(pwd)/_build -D CMAKE_BUILD_TYPE=Release -D FLATBUFFERS_BUILD_TESTS=OFF -D CMAKE_INSTALL_LIBDIR=lib -D FLATBUFFERS_WERROR=OFF  -D CMAKE_CXX_FLAGS="-Wno-error -Wno-stringop-overread -Wno-stringop-overflow -Wno-array-bounds"
 make -j $(nproc)
 make install
 hash -r
@@ -1496,7 +1506,7 @@ sudo tar --format=gnu --owner=0 --group=0 -czvf "$PACKAGE_FUZZ.tgz" ./*
 
 md5sum "${PACKAGE_FUZZ}.tgz" | cut -d' ' -f1 | sudo tee "${PACKAGE_FUZZ}.md5" >/dev/null
 # Copy to Couchbase cbdeps cache
-sudo cp "${PACKAGE_FUZZ}.tgz" "${PACKAGE_FUZZ}.md5" "$CACHE_DIRECTORY
+sudo cp "${PACKAGE_FUZZ}.tgz" "${PACKAGE_FUZZ}.md5" "$CACHE_DIRECTORY"
 ```
 
 ## 3. Build Couchbase
@@ -1548,8 +1558,12 @@ sudo mv repo /usr/bin
   mkdir -p $SOURCE_ROOT/couchbase
   cd $SOURCE_ROOT/couchbase
   repo init -u https://github.com/couchbase/manifest -m released/couchbase-server/8.0.0.xml
+  sed -i '47s|.*|<!-- & -->|' $SOURCE_ROOT/couchbase/.repo/manifests/released/couchbase-server/8.0.0.xml      //disable XDCR
+  sed -i '81s|.*|<!-- & -->|' $SOURCE_ROOT/couchbase/.repo/manifests/released/couchbase-server/8.0.0.xml      //disable XDCR
   repo sync
-
+  ```
+  **_Note:_** _XDCR is disabled because the `goxdcr` repository is private, as XDCR is not included in CE. For more information, please refer the [Community Edition License Agreement](https://www.couchbase.com/community-license-agreement/)_
+  ```
   sudo git config --system --add safe.directory '*'
   ```
 * Set PATH
@@ -1586,6 +1600,8 @@ sudo mv repo /usr/bin
 ```bash
 cd $SOURCE_ROOT/couchbase/
 sudo ldconfig /usr/local/lib64 /usr/local/lib
+sed -i '519s/^/#/' $SOURCE_ROOT/couchbase/tlm/CMakeLists.txt      //disable XDCR
+sed -i '520s/^/#/' $SOURCE_ROOT/couchbase/tlm/CMakeLists.txt      //disable XDCR
 sudo cp tlm/CMakeLists.txt CMakeLists.txt 
 # For ubuntu
 LD_LIBRARY_PATH=$SOURCE_ROOT/couchbase/install/lib:$LD_LIBRARY_PATH CC=$CC CXX=$CXX ./Build.sh everything
@@ -1622,6 +1638,11 @@ memcached_testapp.ep.TransportProtocols/AuditTest
 memcached_testapp.ep-full_eviction.TransportProtocols/AuditTest
 cluster_tests
 couchdb-couch_set_view
+couchdb-couch_view_parser
+couchdb-couch_dcp
+couchdb-mapreduce
+couchdb-etap
+functional_test
 ```
 * _`ep-engine_ep_unit_tests.BloomFilterTest` failed as there were less false positives on s390x than the expected number on x86_64._
 
