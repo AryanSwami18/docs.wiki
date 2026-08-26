@@ -40,12 +40,7 @@ In case of error, check logs for more details or go to Step 2 to follow manual b
     source /opt/rh/gcc-toolset-13/enable
     ```
 
-  * RHEL 9.6
-    ```bash
-    sudo yum install -y openssl-devel libstdc++-static libstdc++-devel c-ares-devel gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl-IPC-Cmd perl-bignum perl-core perl-FindBin libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) bpftool clang
-    ```
-
-  * RHEL 9.8
+  * RHEL (9.6, 9.8)
     ```bash
     sudo yum install -y openssl-devel libstdc++-static libstdc++-devel c-ares-devel gcc gcc-c++ git make cmake autoconf automake pkg-config patch perl-IPC-Cmd perl-bignum perl-core perl-FindBin libtool elfutils-libelf-devel diffutils which createrepo libarchive wget curl rpm-build kmod kernel-devel-$(uname -r) bpftool
     sudo yum install -y https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
