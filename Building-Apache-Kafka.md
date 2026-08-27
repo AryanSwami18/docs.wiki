@@ -6,7 +6,9 @@
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-Starting with version 4.3.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads).  To use these binaries, different Java flavors can be installed on mentioned distributions.
+Starting with version 3.2.0, Apache Kafka binaries include native support for s390x and can be downloaded from [here](https://kafka.apache.org/downloads).  To use these binaries, different Java flavors can be installed on mentioned distributions.
+
+_**Note**: Apache Kafka (4.3.1) was verified at the time of creation of these instructions_
 
 ## 1. Install Dependencies
 
@@ -24,7 +26,7 @@ export SOURCE_ROOT=/<source_root>/
       ```shell
       sudo zypper install -y tar gzip wget
       ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
       ```shell
       sudo apt-get update
       sudo apt-get -y install tar gzip wget
@@ -47,7 +49,7 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo zypper install -y java-17-openjdk java-17-openjdk-devel
     ```
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-17-jdk
     ```
@@ -57,11 +59,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES (15 SP6, 16)
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y java-21-openjdk java-21-openjdk-devel
     ```    
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-21-jdk
     ```
@@ -71,11 +73,11 @@ export SOURCE_ROOT=/<source_root>/
     ```bash
     sudo yum install -y java-25-openjdk-devel
     ```
-  * SLES (15 SP6, 16)
+  * SLES (15 SP7, 16)
     ```bash
     sudo zypper install -y java-25-openjdk java-25-openjdk-devel
     ```    
-  * Ubuntu (22.04, 24.04, 25.10)
+  * Ubuntu (22.04, 24.04)
     ```bash
     sudo apt-get install -y openjdk-25-jdk
     ```    
