@@ -1,6 +1,6 @@
 # Building Beats
 
-The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) 9.5.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [Beats](https://www.elastic.co/products/beats) version 9.5.2 on Linux on IBM Z for the following distributions:
 
 - RHEL (8.10, 9.6, 9.7, 9.8)
 - SLES 15 SP7
@@ -19,7 +19,7 @@ If you want to build Beats using manual steps, go to STEP 2.
 Use the following commands to build Beats using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Beats). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.5.0/build_beats.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.5.2/build_beats.sh
 
 # Build Beats
 bash build_beats.sh   [Provide -t option for executing build with tests]
@@ -31,13 +31,13 @@ If the build completes successfully, go to STEP 4. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.5.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Beats/9.5.2/patch"
 ```
 
 - RHEL (8.10, 9.6, 9.7, 9.8)
 
   ```bash
-  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python3.11 python3.11-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel iproute
+  sudo yum install -y git curl make wget tar gcc gcc-c++ libpcap-devel openssl openssl-devel which acl zlib-devel patch systemd-devel libjpeg-devel python39 python39-devel bzip2-devel gdbm-devel libdb-devel libffi-devel libuuid-devel ncurses-devel readline-devel sqlite-devel tk-devel xz xz-devel iproute
   ```
 
 - SLES 15 SP7
@@ -55,18 +55,18 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
 ### 2.1. Install and configure Python
 
-- Install `Python 3.11.4`
+- Install `Python 3.9.13`
 
-  Python >= 3.7 is required for running tests. Install `Python 3.11.4` using the following script:
+  Python >= 3.7 is required for running tests. Install `Python 3.9.13` using the following script:
 
   ```
-  wget -q https://www.python.org/ftp/python/3.11.4/Python-3.11.4.tgz
-  tar -xzf Python-3.11.4.tgz
-  cd Python-3.11.4
-  ./configure --prefix=/opt/python3.11 --enable-optimizations --with-lto
+  wget -q https://www.python.org/ftp/python/3.9.13/Python-3.9.13.tgz
+  tar -xzf Python-3.9.13.tgz
+  cd Python-3.9.13
+  ./configure --prefix=/opt/python3.9 --enable-optimizations --with-lto
   make -j$(nproc)
   sudo make install
-  export PATH=/opt/python3.11/bin:$PATH
+  export PATH=/opt/python3.9/bin:$PATH
   ```
 
 - Install `rustc`
@@ -130,10 +130,10 @@ Please note that ACL cannot be enabled or modified from NFS client.
 
 ```bash
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=true
-export PYTHON_EXE=python3.11
+export PYTHON_EXE=python3.9
 mkdir -p $GOPATH/src/github.com/elastic
 cd $GOPATH/src/github.com/elastic
-git clone -b v9.5.0 https://github.com/elastic/beats.git
+git clone -b v9.5.2 https://github.com/elastic/beats.git
 ```
 
 ### 3.2. Compile, test and generate configuration files for `Beats`
