@@ -1,6 +1,6 @@
 # Building osquery
 
-The instructions provided below specify the steps to build [osquery](https://github.com/osquery/osquery) version 5.23.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [osquery](https://github.com/osquery/osquery) version 5.23.1 on Linux on IBM Z for the following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * Ubuntu (22.04, 24.04)
@@ -10,7 +10,7 @@ _**General Notes:**_
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 * _Docker is required for building the osquery-toolchain._
 
-Note: osquery (5.23.0) was verified with docker version 29.4.1 at the time of creation of these instructions.
+Note: osquery (5.23.1) was verified with docker version 29.4.1 at the time of creation of these instructions.
 
 ## 1. Build using script
 
@@ -19,7 +19,7 @@ If you want to build osquery using manual steps, go to STEP 2.
 Use the following commands to build osquery using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/osquery). Please make sure `wget` is installed.
 
 ```shell
-wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/osquery/5.23.0/build_osquery.sh
+wget https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/osquery/5.23.1/build_osquery.sh
 
 # Build osquery
 bash build_osquery.sh [Provide -t option for executing build with tests]
@@ -32,7 +32,7 @@ If the build and tests complete successfully, go to STEP 7. In case of error, ch
 ```bash
 export SOURCE_ROOT=/<source_root>/
 export TOOLCHAIN_BUILD=$SOURCE_ROOT/toolchain-build
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/osquery/5.23.0/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/osquery/5.23.1/patch"
 ```
 
 ## 3. Install Dependencies
@@ -51,7 +51,7 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 
     ```bash
     sudo apt-get update
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y git python3 python3-pip python3-setuptools python3-psutil \
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y git python3 python3-pip python3-venv python3-setuptools python3-psutil \
     python3-six python3-wheel g++ gcc automake autoconf gettext bison flex unzip help2man libtool-bin libncurses-dev \
     make ninja-build patch texinfo gawk wget xz-utils bzip2 cmake pkg-config ca-certificates file perl rpm binutils curl
     ```
@@ -61,7 +61,10 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
 * For Ubuntu 24.04:
 
     ```bash
-    python3 -m pip install --user --break-system-packages timeout_decorator thrift==0.11.0 osquery pexpect==3.3 docker
+	python3 -m venv $SOURCE_ROOT/osquery-venv
+	source $SOURCE_ROOT/osquery-venv/bin/activate
+
+	python3 -m pip install psutil timeout_decorator thrift==0.11.0 osquery pexpect==3.3 docker
     ```
 
 * For RHEL and Ubuntu 22.04:
@@ -105,6 +108,7 @@ cd $SOURCE_ROOT
 docker cp osquery-toolchain-build:/home/test/toolchain-build/final/osquery-toolchain-1.3.0.tar.xz .
 mkdir -p $TOOLCHAIN_BUILD
 tar -xJvf osquery-toolchain-1.3.0.tar.xz -C $TOOLCHAIN_BUILD
+docker rm -f osquery-toolchain-build
 ```
 
 ### 4.3. Verification of osquery-toolchain
@@ -122,7 +126,7 @@ The output should display the clang version information from the toolchain.
 
 ```bash
 cd $SOURCE_ROOT
-git clone -b 5.23.0 https://github.com/osquery/osquery.git
+git clone -b 5.23.1 https://github.com/osquery/osquery.git
 cd osquery
 git submodule update --init --recursive
 ```
@@ -194,7 +198,7 @@ cd $SOURCE_ROOT/osquery/build
 
 Expected output:
 ```bash
-osqueryi version 5.23.0
+osqueryi version 5.23.1
 ```
 
 ### 7.2. Start osquery interactive shell
