@@ -1,17 +1,12 @@
 # Building Jenkins
-The instructions provided below specify the steps to build [Jenkins](https://github.com/jenkinsci/jenkins) 2.568.1 on Linux on IBM Z for following distributions:
-
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
-* SLES (15 SP7, 16)
-* Ubuntu (22.04, 24.04)
 
 _**General Notes:**_
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.568.1)._
+* _Latest installers for Ubuntu and RHEL are available [here](https://www.jenkins.io/doc/book/installing/linux/). Also .deb and .rpm available through [release page](https://github.com/jenkinsci/jenkins/releases/tag/jenkins-2.568.2)._
 
-_**Note:** Jenkins(v2.568.1) was verified at the time of creation of these instructions_
+_**Note:** Jenkins version 2.568.2 was verified at the time of creation of these instructions_
 
 Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/download/).
 
@@ -22,12 +17,12 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
   sudo yum install -y tar wget curl lsof which fontconfig
   ```
 
-* RHEL (9.6, 9.7)
+* RHEL (9.6, 9.7, 9.8)
   ```shell
   sudo yum install -y --allowerasing tar wget curl lsof which fontconfig
   ```
 
-* RHEL (10.0, 10.1)
+* RHEL (10.0, 10.1, 10.2)
   ```shell
   sudo yum install -y tar wget curl lsof which fontconfig
   ```
@@ -53,7 +48,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
 
 
 * With OpenJDK 21
-  * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+  * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
     sudo yum install -y java-21-openjdk
     ```
@@ -66,7 +61,7 @@ Download binary(.war) for Jenkins latest version from [here](https://jenkins.io/
     sudo zypper install -y java-21-openjdk
     
 * With OpenJDK 25
-  * RHEL (9.6, 9.7, 10.0, 10.1)
+  * RHEL (9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
     ```bash
     sudo yum install -y java-25-openjdk
     ```
@@ -86,12 +81,11 @@ export JAVA_HOME=<path to Java installation directory>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-### 4. Start Jenkins server
+### 4. Start Jenkins server (Optional)
 ```bash
 java -jar jenkins.war
 ```
-
-**_Note:_** _Open http://<ip_address>:8080 in your browser to access Web UI. Make sure firewall isn't blocking this port._
+For more details, refer to the official Jenkins documentation [here](https://www.jenkins.io/doc/book/installing/war-file/#run-the-war-file).
 
 ### References:
 - https://github.com/jenkinsci/jenkins.git
