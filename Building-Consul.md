@@ -5,7 +5,7 @@ The following version of Consul are available in the respective distribution at 
 * Ubuntu 22.04 has `1.8.7`
 
 
-The instructions provided below specify the steps to build [Consul](https://www.consul.io/) version 2.0.2 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [Consul](https://www.consul.io/) version 2.0.3 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16)
@@ -25,7 +25,7 @@ The instructions provided below specify the steps to build [Consul](https://www.
    Use the following commands to build consul using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/Consul). Please make sure you have wget installed.
 
    ```bash
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/2.0.2/build_consul.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Consul/2.0.3/build_consul.sh
 
    # Build consul
    bash build_consul.sh   [Provide -t option for executing build with tests]
@@ -86,7 +86,7 @@ export GOPATH=$SOURCE_ROOT
 mkdir -p $GOPATH/src/github.com/hashicorp
 cd $GOPATH/src/github.com/hashicorp
 
-git clone -b v2.0.2 https://github.com/hashicorp/consul.git
+git clone -b v2.0.3 https://github.com/hashicorp/consul.git
 cd consul
 make tools
 make dev
@@ -103,9 +103,9 @@ You will get a similar output to this:
 
 ```bash
 
-Consul v2.0.2
-Revision 16a4c49
-Build Date 2026-06-19T03:47:10Z
+Consul v2.0.3
+Revision d0f2be936d
+Build Date 2026-08-07T14:52:33Z
 Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
 ```
 
@@ -137,7 +137,7 @@ _**Notes:**_
   go test -v github.com/hashicorp/consul/agent -run TestHealthServiceNodes_NodeMetaFilter 
   ```
 ## 3. Verification (Optional)
-To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html).[Start Consul server](https://developer.hashicorp.com/consul/tutorials/get-started-vms/virtual-machine-gs-deploy#start-consul-server)
+To start a Consul cluster,  please refer to Getting Started guide [here](https://www.consul.io/intro/getting-started/join.html). [Start Consul server](https://developer.hashicorp.com/consul/tutorials/get-started-vms/virtual-machine-gs-deploy#start-consul-server)
 
 ## References:
 
