@@ -81,7 +81,7 @@ export DISTRO="$ID-$VERSION_ID"
 ### 3.1. Install Curl (Only for RHEL 8.10)
 
   ```bash
-  sudo yum install -y libpsl-devel openssl-devel
+  sudo yum install -y libpsl-devel openssl-devel autoconf automake libtool
   git clone -b curl-8_6_0 --depth 1 https://github.com/curl/curl.git
   cd curl
   autoreconf -fi
