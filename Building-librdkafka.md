@@ -3,14 +3,14 @@
 Below versions of librdkafka are available in respective distributions at the time of creation of these build instructions:
 
 *   RHEL 8.10 has `1.6.1-1.el8`
-*   RHEL (9.6, 9.7) have `1.6.1-102.el9`
-*   RHEL (10.0, 10.1) have `2.1.1-7.el10`
+*   RHEL (9.6, 9.7, 9.8) have `1.6.1-102.el9`
+*   RHEL (10.0, 10.1, 10.2) have `2.1.1-7.el10`
 *   SLES (15 SP7, 16) have `0.11.6`
 
-The instructions provided below specify the steps to build librdkafka version 2.14.2 on Linux on IBM Z for following distributions:
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+The instructions provided below specify the steps to build librdkafka version 2.15.0 on Linux on IBM Z for following distributions:
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *   SLES (15 SP7, 16)
-*   Ubuntu (22.04, 24.04, 25.10)
+*   Ubuntu (22.04, 24.04)
 
 _**General Notes:**_ 	 
 *   _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +25,7 @@ If you want to build librdkafka using manual steps, go to STEP 1.2.
 Use the following commands to build librdkafka using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/librdkafka). Please make sure you have wget installed.
 
 ```
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.14.2/build_librdkafka.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.15.0/build_librdkafka.sh
 
 # Build librdkafka
 bash build_librdkafka.sh   [Provide -t option for executing build with tests]
@@ -36,29 +36,29 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.2. Install the build dependencies
 ```
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.14.2/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/librdkafka/2.15.0/patch
 ```
  
-*   RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+*   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 	
     ```bash
-    sudo yum install -y git openssl-devel cyrus-sasl-devel python3 gcc gcc-c++ zlib-devel binutils make
+    sudo yum install -y git openssl-devel cyrus-sasl-devel python3 gcc gcc-c++ zlib-devel binutils make diffutils patch
     sudo yum install -y wget tar perl #for rhel8.x
     ```
 
 *   SLES (15 SP7, 16)
     
     ```bash
-	sudo zypper install -y binutils gcc gcc-c++ make git libz1 zlib-devel openssl-devel coreutils diffutils findutils util-linux
+	sudo zypper install -y binutils gcc gcc-c++ make git libz1 zlib-devel openssl-devel coreutils diffutils findutils util-linux python3 which gawk
     sudo zypper install -y wget tar 
     sudo ln -s /usr/bin/install /bin/install
     ```
 
-*   Ubuntu (22.04, 24.04, 25.10)
+*   Ubuntu (22.04, 24.04)
     
     ```bash
     sudo apt-get update
-    sudo apt-get install -y git build-essential make zlib1g-dev libpthread-stubs0-dev libssl-dev libsasl2-dev libzstd-dev libcurl4-openssl-dev
+    sudo apt-get install -y git build-essential make zlib1g-dev libpthread-stubs0-dev libssl-dev libsasl2-dev libzstd-dev libcurl4-openssl-dev python3
     ```
 
 * Install OpenSSL 3.4.0
@@ -88,7 +88,7 @@ openssl version
 *   Download source
 	```bash
 	cd $SOURCE_ROOT
-	git clone -b v2.14.2 https://github.com/confluentinc/librdkafka.git
+	git clone -b v2.15.0 https://github.com/confluentinc/librdkafka.git
 	cd librdkafka/
 	```
 
