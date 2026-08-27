@@ -6,7 +6,7 @@
 
 Apache Storm binaries are available and can be downloaded from [here](https://storm.apache.org/downloads.html).
 
-_**Note:** Apache Storm (v2.8.8) was verified at the time of creation of these instructions_
+_**Note:** Apache Storm version 3.0.0 was verified at the time of creation of these instructions_
 
 ## 1. Install dependencies
 ```
@@ -18,18 +18,18 @@ export SOURCE_ROOT=/<source_root>/
   sudo ln /usr/bin/python3 /usr/bin/python
   ```
 
-* RHEL (9.6, 9.7, 10.0, 10.1)
+* RHEL (9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
   ```bash
   sudo yum install -y curl which procps tar wget python3
   ```
 
-* SLES (15 SP7, 16 SP0)
+* SLES (15 SP7, 16.0)
   ```bash
   sudo zypper install -y curl which tar wget python311 procps
   sudo ln -sf /usr/bin/python3.11 /usr/bin/python3
   ```
 
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
   ```bash
   sudo apt update
   sudo apt-get install -y curl tar wget python3 gnupg2
@@ -37,61 +37,39 @@ export SOURCE_ROOT=/<source_root>/
 
 ## 2. Install Java
 
-* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 
    * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17, 21 or 25) from [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 25) from [here](https://adoptium.net/temurin/releases/).
    
    * With IBM Semeru Runtime
-      * Download and install IBM Semeru Runtime (Java 17, 21 or 25) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
+      * Download and install IBM Semeru Runtime (Java 25) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
-   * With OpenJDK17 ( Only RHEL 8.x and 9.x )
-      ```bash
-      sudo yum install -y java-17-openjdk-devel
-      ```    
-   * With OpenJDK21 
-      ```bash
-      sudo yum install -y java-21-openjdk-devel
-      ```
    * With OpenJDK25
       ```bash
       sudo yum install -y java-25-openjdk-devel
       ```
 
-* SLES (15 SP7, 16 SP0)
+* SLES (15 SP7, 16.0)
 
    * With Eclipse Temurin
-      * Download and install Eclipse Temurin JDK (Java 17, 21 or 25) from [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 25) from [here](https://adoptium.net/temurin/releases/).
 
    * With IBM Semeru Runtime
-      * Download and install IBM Semeru Runtime (Java 17, 21 or 25) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
+      * Download and install IBM Semeru Runtime (Java 25) from [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
-   * With OpenJDK17
+   * With OpenJDK25
       ```bash
-      sudo zypper install -y java-17-openjdk-devel
+      sudo zypper install -y java-25-openjdk-devel
       ```
-   * With OpenJDK21
-      ```bash
-      sudo zypper install -y java-21-openjdk-devel
-      ```
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
    * With Eclipse Temurin 
-      * Download and install Eclipse Temurin JDK (Java 17, 21 or 25)  on all above mentioned distribution (except Ubuntu  25.10) from  [here](https://adoptium.net/temurin/releases/).
+      * Download and install Eclipse Temurin JDK (Java 25) from  [here](https://adoptium.net/temurin/releases/).
 
    * With IBM Semeru Runtime 
-      * Download and install IBM Semeru Runtime (Java 17, 21 or 25) on all above mentioned distribution (except Ubuntu  25.10) from  [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
+      * Download and install IBM Semeru Runtime (Java 25)  from  [here](https://developer.ibm.com/languages/java/semeru-runtimes/downloads/).
 
-   * With OpenJDK17
-      ```bash
-      sudo apt-get update
-      sudo apt-get install -y openjdk-17-jdk
-      ```
-   * With OpenJDK21
-      ```bash
-      sudo apt-get update
-      sudo apt-get install -y openjdk-21-jdk
-      ```
    * With OpenJDK25
       ```bash
       sudo apt-get update
@@ -104,63 +82,8 @@ export JAVA_HOME=<path to java>
 export PATH=$JAVA_HOME/bin:$PATH
 ```
 
-## 4. Set up a Storm cluster
-
-*   Run Apache Zookeeper
-
-    Apache ZooKeeper binaries are available and can be downloaded from [here](https://zookeeper.apache.org/releases.html).
-
-    To start the server, extract binary tar to $SOURCE_ROOT and follow steps given below.
-
-	```bash
-	cd $SOURCE_ROOT/<apache_zookeeper_binary_folder>/
-	mv conf/zoo_sample.cfg conf/zoo.cfg
-
-	bin/zkServer.sh start
-	bin/zkCli.sh
-	```
-	_**Note:**_
-	* _If encountering error message 'Starting zookeeper ... FAILED TO START', please check whether 'ps' command is enabled in bash._
-	* _User can rename existing sample config file or create their own zoo.cfg._
-
-
-*  Run Apache Storm
-
-   Extract binary tar to $SOURCE_ROOT and follow steps given below.
-   ```bash
-   cd $SOURCE_ROOT/<apache_storm_folder>/
-   mkdir data
-   ```
-   *   Append below lines to  ` $SOURCE_ROOT/<apache_storm_folder>/conf/storm.yaml`.
-		```diff
-		 @@ -105,3 +105,13 @@
-		 #        class: "org.apache.storm.metrics2.filters.RegexFilter"
-		 #        expression: ".*my_component.*emitted.*"
-
-		+storm.zookeeper.servers:
-		+ - "localhost"
-		+storm.local.dir: "$SOURCE_ROOT/<apache_storm_folder>/data"
-		+ui.port: <port_no>
-		+nimbus.seeds: ["localhost"]
-		+supervisor.slots.ports:
-		+ - 6700
-		+ - 6701
-		+ - 6702
-		+ - 6703
-		```
-		_**Note:**_
-		_The port is configured by ui.port. Please provide <port_no> of your choice. It is set to 8080 by default._
-	
-   *   Run the Storm daemons.
-	   ```bash
-		cd $SOURCE_ROOT/<apache_storm_folder>/
-		nohup bin/storm nimbus &
-		nohup bin/storm supervisor &
-		nohup bin/storm ui &
-		```
-		_**Note:**_
-		_The UI can be accessed by navigating your web browser to http://<ip_address>:{ui port}._
+Note: Please refer to [Storm docs](https://storm.apache.org/releases/current/Tutorial.html) for starting the server.
 	
 ## References:
 - http://storm.apache.org/releases/current/index.html
-- https://github.com/apache/storm/blob/v2.8.8/DEVELOPER.md
+- https://github.com/apache/storm/blob/v3.0.0/DEVELOPER.md
