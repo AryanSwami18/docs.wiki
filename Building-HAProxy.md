@@ -9,7 +9,7 @@ Below versions of HAProxy are available in respective distributions at the time 
 *   Ubuntu 22.04 has `2.4.30`
 *   Ubuntu 24.04 has `2.8.16`
 
-The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.4.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to build [HAProxy](https://www.haproxy.org/) version 3.4.3 on Linux on IBM Z for following distributions:
 *   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *   SLES (15 SP7, 16)
 *   Ubuntu (22.04, 24.04)
@@ -27,7 +27,7 @@ If you want to build haproxy using manual steps, go to STEP 1.2
 Use the following commands to build HAProxy using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/HAProxy). Please make sure you have wget installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.4.0/build_haproxy.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.4.3/build_haproxy.sh
 
 # Build HAProxy
 bash build_haproxy.sh [Provide -t option for executing build with tests]
@@ -38,7 +38,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 ### 1.2. Install the build dependencies
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.4.0/patch
+export PATCH_URL=https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/HAProxy/3.4.3/patch
 ```
 
 *   RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
@@ -88,9 +88,9 @@ _**Note:** All supported RHEL distributions use the distro-provided OpenSSL inst
 
 ```bash
 cd $SOURCE_ROOT
-wget https://www.haproxy.org/download/3.4/src/haproxy-3.4.0.tar.gz
-tar xzvf haproxy-3.4.0.tar.gz
-cd haproxy-3.4.0
+wget https://www.haproxy.org/download/3.4/src/haproxy-3.4.3.tar.gz
+tar xzvf haproxy-3.4.3.tar.gz
+cd haproxy-3.4.3
 ```
 
 ### 1.5. Build and Install HAProxy
@@ -104,14 +104,6 @@ _**Note:** For more advanced build options, please visit the installation [docum
 
 ```bash
 haproxy -v
-```
-
-You will get output similar to this:
-```
-HAProxy version 3.4.0-0a72d7f9f 2026/05/11 - https://haproxy.org/
-Status: stable branch - will stop receiving fixes around Q1 2027.
-Known bugs: http://www.haproxy.org/bugs/bugs-3.4.0.html
-Running on: Linux 6.8.0-124-generic #124-Ubuntu SMP Tue May 26 12:01:41 UTC 2026 s390x
 ```
 
 ## 2. Testing - Regression Tests (optional)
@@ -147,13 +139,13 @@ Running on: Linux 6.8.0-124-generic #124-Ubuntu SMP Tue May 26 12:01:41 UTC 2026
 *   Ubuntu 24.04
     ```bash
     sudo apt-get update
-    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tzdata ninja-build socat curl python3
+    sudo apt-get install -y tzdata ninja-build socat curl python3
     ```
 
 ### 2.2. Run regression tests.
 ```bash
 cd $SOURCE_ROOT
-cd haproxy-3.4.0
+cd haproxy-3.4.3
 
 # Add patch for correcting pointer types of different size on s390x
 curl -fsSL ${PATCH_URL}/aes_gcm.patch -o aes_gcm.patch
