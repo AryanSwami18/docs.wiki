@@ -1,6 +1,6 @@
 # Building noble-hashes
 
-The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) version 2.3.0 on Linux on IBM Z for following distributions:
+The instructions provided below specify the steps to install [noble-hashes](https://github.com/paulmillr/noble-hashes) version 2.4.0 on Linux on IBM Z for following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7,16)
@@ -52,7 +52,7 @@ sudo npm show @noble/hashes version
 ```
 The output should be similar to:
 ```bash
-2.3.0
+2.4.0
 ```
 
 ## References
