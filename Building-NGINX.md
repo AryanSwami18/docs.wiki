@@ -11,7 +11,7 @@ Below versions of NGINX are available in respective distributions at the time of
 *    Ubuntu 24.04 has `1.24.0`
 
 
-The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.31.3 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to build [NGINX](http://nginx.org/) version 1.30.4 on Linux on IBM Z for the following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16.0)
@@ -29,7 +29,7 @@ The instructions provided below specify the steps to build [NGINX](http://nginx.
    Use the following commands to build nginx using the build [script](https://github.com/linux-on-ibm-z/scripts/tree/master/NGINX). Please make sure you have wget installed.
     
    ```
-   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.31.3/build_nginx.sh
+   wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.30.4/build_nginx.sh
 
    # Build nginx
    bash build_nginx.sh  
@@ -41,7 +41,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 ```bash
 export SOURCE_ROOT=/<source_root>/
-export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.31.3/patch"
+export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/NGINX/1.30.4/patch"
 ```
 
 * RHEL (8.10, 9.6, 9.7, 9.8)
@@ -65,13 +65,13 @@ export PATCH_URL="https://raw.githubusercontent.com/linux-on-ibm-z/scripts/maste
   sudo apt-get install -y git curl wget tar gcc make libpcre3-dev openssl libssl-dev zlib1g zlib1g-dev
   ```
 
-### 1.3. Download and unpack the NGINX 1.31.3 source package
+### 1.3. Download and unpack the NGINX 1.30.4 source package
 
 ```source-shell
 cd $SOURCE_ROOT
-wget http://nginx.org/download/nginx-1.31.3.tar.gz
-tar xvf nginx-1.31.3.tar.gz
-cd nginx-1.31.3
+wget http://nginx.org/download/nginx-1.30.4.tar.gz
+tar xvf nginx-1.30.4.tar.gz
+cd nginx-1.30.4
 ```
 
 ### 1.4. Build and Install NGINX
@@ -127,7 +127,7 @@ cd nginx-1.31.3
 cd $SOURCE_ROOT
 git clone https://github.com/nginx/nginx-tests.git
 cd nginx-tests
-TEST_NGINX_BINARY=$SOURCE_ROOT/nginx-1.31.3/objs/nginx prove .
+TEST_NGINX_BINARY=$SOURCE_ROOT/nginx-1.30.4/objs/nginx prove .
 ```
 
 All tests should pass.
