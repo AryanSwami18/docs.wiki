@@ -8,7 +8,9 @@ Below versions of [Zabbix](https://www.zabbix.com/) server are available in resp
 *   SLES 16 has `6.0.36`
 *   Ubuntu 22.04 has `5.0.17`
 
-The instructions provided below specify the steps to build Zabbix server version 7.0.29 on Linux on IBM Z for following distributions:
+**Note:** Ubuntu 24.04 does not provide a `zabbix-server` package in its default repositories at the time of creation of these build instructions.
+
+The instructions provided below specify the steps to build Zabbix server version 7.0.30 on Linux on IBM Z for following distributions:
 *    RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 *    SLES (15 SP7, 16)
 *    Ubuntu (22.04, 24.04)
@@ -26,7 +28,7 @@ If you want to build Zabbix server using manual steps, go to STEP 2.
 Use the following commands to build Zabbix server using the [build script](https://github.com/linux-on-ibm-z/scripts/tree/master/Zabbix). Please make sure you have `wget` installed.
 
 ```bash
-wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.29/build_zabbixserver.sh
+wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Zabbix/7.0.30/build_zabbixserver.sh
 
 # Build Zabbix server
 bash build_zabbixserver.sh
@@ -168,8 +170,8 @@ sudo make install
 
     ```bash
     cd $SOURCE_ROOT
-    git clone --branch 7.0.29 --depth 1 https://github.com/zabbix/zabbix.git zabbix-7.0.29
-    cd zabbix-7.0.29
+    git clone --branch 7.0.30 --depth 1 https://github.com/zabbix/zabbix.git zabbix-7.0.30
+    cd zabbix-7.0.30
     export CFLAGS="-std=gnu99"
     ./bootstrap.sh tests
     ```
@@ -177,7 +179,7 @@ sudo make install
  * Build and install Zabbix server
 
     ```bash
-    cd $SOURCE_ROOT/zabbix-7.0.29
+    cd $SOURCE_ROOT/zabbix-7.0.30
     ./configure --enable-server --enable-agent --enable-proxy --with-mysql --with-unixodbc --enable-ipv6 --with-net-snmp --with-libcurl --with-libxml2 --with-libpcre2
     make -j$(nproc)
     make dbschema -j$(nproc)
@@ -186,7 +188,7 @@ sudo make install
 
  * Run Tests (optional)
     ```bash
-    cd $SOURCE_ROOT/zabbix-7.0.29
+    cd $SOURCE_ROOT/zabbix-7.0.30
     TZ=Europe/Riga make tests
     ```
 
