@@ -52,7 +52,7 @@ export PATH="$HOME/.local/bin:$PATH"
 * Ubuntu
 
    ```bash
-  sudo apt update && sudo apt-get install -y python3-pip python3-dev wget curl rustc cargo librust-openssl-dev
+  sudo apt update && sudo apt-get install -y python3-pip python3-dev python3-venv wget curl rustc cargo librust-openssl-dev
   sudo apt-get remove -y --ignore-missing python3-bcrypt
   ```
 
@@ -125,4 +125,3 @@ export PATH="$HOME/.local/bin:$PATH"
 ### References:
 - https://docs.openstack.org/keystone/latest/
 - https://docs.openstack.org/developer/keystone/installing.html
-
