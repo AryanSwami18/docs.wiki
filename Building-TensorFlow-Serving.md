@@ -2,7 +2,7 @@
 
 The instructions provided here specify the steps to build [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) version 2.18.0 on Linux on IBM Z for the following distributions:
 
-* Ubuntu (20.04, 22.04, 24.04)
+* Ubuntu (22.04, 24.04)
 
 ### _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -37,7 +37,7 @@ sudo apt-get install -y wget automake libtool
 ```shell
 cd $SOURCE_ROOT
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Tensorflow/2.18.0/build_tensorflow.sh
-bash build_tensorflow.sh -y
+bash build_tensorflow.sh [Provide -t option for executing build with tests, -p option for choosing the Python version from {3.9, 3.10, 3.11, 3.12, 3.13}, if not specified, the script will use the system python version]
 ```
 
 ## 3. Build and Install
@@ -89,31 +89,7 @@ TensorFlow Library: 2.18.0
 pip3 install tensorflow-serving-api==2.18.0
 ```
 
-## 4. Verify TensorFlow Serving (Optional)
-Run TensorFlow Serving from command Line
-
-```bash
-tensorflow_model_server --rest_api_port=8501 --model_name=<model_name> --model_base_path=<model_path> &
-```
-
-_For example:_
-```bash
-export TESTDATA="$SOURCE_ROOT/serving/tensorflow_serving/servables/tensorflow/testdata"
-# Start TensorFlow Serving model server and open the REST API port
-tensorflow_model_server --rest_api_port=8501 --model_name=half_plus_two --model_base_path=$TESTDATA/saved_model_half_plus_two_cpu &
-# Query the model using the predict API
-curl -d '{"instances": [1.0, 2.0, 5.0]}' -X POST http://localhost:8501/v1/models/half_plus_two:predict
-```
-
-Output should look like:
-```
-{
-    "predictions": [2.5, 3.0, 4.5
-    ]
-}
-```
-
-## 5. Execute Test Suite (Optional)
+## 4. Execute Test Suite (Optional)
 
 Run complete testsuite
 
