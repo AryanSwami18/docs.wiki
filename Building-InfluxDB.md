@@ -184,7 +184,7 @@ cargo run --bin=compile --features="all-arch" --release -- \
 ### 3.3 Build and install InfluxDB
 ```bash
 cd $SOURCE_ROOT
-git clone --depth 1 -b 3.10.0 https://github.com/influxdata/influxdb.git
+git clone --depth 1 -b v3.10.0 https://github.com/influxdata/influxdb.git
 cd influxdb
 curl -sSL ${PATCH_URL}/influxdb.patch | git apply || error "influxdb.patch"
 sed -i "s|SOURCE_ROOT|$SOURCE_ROOT|g" Cargo.toml
