@@ -3,9 +3,9 @@
 
 The instructions provided below specify the steps to build [Apache Spark](https://spark.apache.org/) version 4.0.1 in Standalone Mode on Linux on IBM Z for the following distributions:
 
-* RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
 * SLES (15 SP7, 16.0)
-* Ubuntu (22.04, 24.04, 25.10)
+* Ubuntu (22.04, 24.04)
 
 Limitation: Hive does not currently fully support big-endian systems. The use of this component should be avoided.
 
@@ -45,7 +45,7 @@ export SOURCE_ROOT=/<source_root>/
   sudo yum install -y wget tar git libtool autoconf make curl python3 procps-ng
   ```
   
-* RHEL (9.4, 9.6, 9.7, 10.0, 10.1)
+* RHEL (9.6, 9.7, 10.0, 10.1)
 
   ```bash
   sudo yum groupinstall -y 'Development Tools'
@@ -80,7 +80,7 @@ export SOURCE_ROOT=/<source_root>/
     * Download and install Eclipse Adoptium Temurin Runtime (Java 17 or 21) from [here](https://adoptium.net/temurin/releases/).
 
   * With OpenJDK 17
-    * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+    * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-17-openjdk java-17-openjdk-devel
     ```
@@ -94,7 +94,7 @@ export SOURCE_ROOT=/<source_root>/
     ```
 
   * With OpenJDK 21
-    * RHEL (8.10, 9.4, 9.6, 9.7, 10.0, 10.1)
+    * RHEL (8.10, 9.6, 9.7, 10.0, 10.1)
     ```bash
     sudo yum install -y java-21-openjdk java-21-openjdk-devel
     ```
