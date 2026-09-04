@@ -51,7 +51,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   ```
 * RHEL (10.0, 10.1, 10.2)
   ```
-  sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-21-openjdk java-21-openjdk-devel perl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils p7zip p7zip-plugins3
+  sudo yum install -y sed glibc-common gcc gcc-c++ gzip findutils zip unzip libxslt xmlto patch subversion ca-certificates xz xz-devel git wget tar make curl java-21-openjdk java-21-openjdk-devel perl openssl-devel ncurses-devel ncurses unixODBC unixODBC-devel glibc-locale-source glibc-langpack-en python3 rsync hostname diffutils p7zip p7zip-plugins
   ```
   
 * SLES 15 SP7
@@ -62,7 +62,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
 
 * SLES 16
   ```
-  sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml perl ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools libnghttp2-devel p7zip-full
+  sudo zypper install -y rsync make tar wget gcc gcc-c++ glibc-locale glibc-i18ndata sed curl zip unzip libxslt xsltproc patch subversion procps git-core python3-devel python3-xml java-21-openjdk java-21-openjdk-devel perl ncurses-devel unixODBC unixODBC-devel xz gzip gawk net-tools libnghttp2-devel p7zip-full
   sudo ln -sf /usr/bin/python3 /usr/bin/python
   ```
 
@@ -80,7 +80,7 @@ If the build completes successfully, go to STEP 2. In case of error, check `logs
   
   # Build and install Erlang
   bash build_erlang.sh
-  bash build_erlang.sh -j OpenJDK21            #for SLES 16 and RHEL 10.0, 10.1
+  bash build_erlang.sh -j OpenJDK21            #for RHEL (10.0, 10.1, 10.2)
   ```
 
 ### 1.3. Set environment variables
