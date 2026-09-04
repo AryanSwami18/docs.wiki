@@ -39,9 +39,13 @@ If the build completes successfully, follow the notes at the end of the script a
   export SOURCE_ROOT=/<source_root>/
   ```
 
-* RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+* RHEL 8.10
   ```
   sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl libicu-devel
+  ```
+* RHEL (9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
+  ```
+  sudo yum install -y git wget gcc gcc-c++ tar make readline-devel zlib-devel bison flex glibc-langpack-en procps-ng diffutils patch curl libicu-devel perl-FindBin perl-File-Compare
   ```
 * SLES (15 SP7, 16.0)
   ```
