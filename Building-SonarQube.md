@@ -1,6 +1,6 @@
 # Building SonarQube
 
-The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) 26.7.0 on Linux on IBM Z for the following distributions:
+The instructions provided below specify the steps to run [SonarQube](https://docs.sonarsource.com/sonarqube/latest/) version 26.7.0 on Linux on IBM Z for the following distributions:
 
 * RHEL (8.10, 9.6, 9.7, 9.8, 10.0, 10.1, 10.2)
 * SLES (15 SP7, 16)
@@ -61,9 +61,9 @@ If the build completes successfully, go to STEP 3. In case of error, check `logs
     ```bash
     sudo yum install -y java-21-openjdk-devel
     ```
-  * SLES (15 SP7, 16 SP0)
+  * SLES (15 SP7, 16)
     ```bash
-    sudo zypper install -y java-21-openjdk java-21-openjdk-devel
+    sudo zypper install -y java-21-openjdk-devel
     ```
   * Ubuntu (22.04, 24.04)
     ```bash
