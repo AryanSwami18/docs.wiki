@@ -124,14 +124,6 @@ PHP_URL="https://www.php.net/distributions/php-$PACKAGE_VERSION.tar.gz"
   export PATH=$PREFIX/bin${PATH:+:$PATH}
   ```
 
-- Only on RHEL:
-
-  ```bash
-  sudo localedef -i en_US -f UTF-8 en_US.UTF-8
-  export LANG=en_US.UTF-8
-  export LC_ALL=en_US.UTF-8
-  ```
-
 ## 3. Build PHP
 
 - Get the source code
