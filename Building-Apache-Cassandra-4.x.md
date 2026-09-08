@@ -131,7 +131,7 @@ curl -sSL ${PATCH_URL}$/bytes.patch | git apply
 mvn install -DskipTests -Dmaven.javadoc.skip=true
 ```
 
-#### 1.9. Install Ant (Only for RHEL 8.x and SLES 15.x)
+#### 1.9. Install Ant (Only for RHEL 8.x and SLES)
 
 ```bash
 cd $SOURCE_ROOT

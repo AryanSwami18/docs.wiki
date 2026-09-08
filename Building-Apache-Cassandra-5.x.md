@@ -4,7 +4,7 @@ The instructions provided below specify the steps to build [Apache Cassandra](ht
 
 - RHEL (8.10, 9.6, 9.7)
 - SLES (15 SP7, 16)
-- Ubuntu (22.04, 24.04, 25.10)
+- Ubuntu (22.04, 24.04)
 
 The binary for Apache Cassandra version 5.0.8 can be downloaded from [here](http://cassandra.apache.org/download/). Binary works for basic operations however it might not work for some functionality like auditlogging as it uses chronicle packages which needs s390x support.
 Please note that starting of server as mentioned in Step 3 below is the only verification performed on the binary.
@@ -41,13 +41,13 @@ export SOURCE_ROOT=/<source_root>/
 - RHEL 8.10
 
   ```shell
-  sudo yum install -y curl git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel unzip procps gawk maven
+  sudo yum install -y curl git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel unzip procps gawk maven cmake golang
   sudo yum install -y gcc-toolset-11 gcc-toolset-11-gcc gcc-toolset-11-gcc-c++ gcc-toolset-11-libatomic-devel gcc-toolset-11-libstdc++-devel
   ```
 
 - RHEL (9.6, 9.7)
   ```shell
-  sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ tar wget patch words libXt-devel libX11-devel texinfo unzip python3-devel maven procps gawk
+  sudo yum install -y curl ant junit ant-junit git which gcc-c++ make automake autoconf libtool libstdc++ libstdc++-static.s390x tar wget patch words libXt-devel libX11-devel texinfo unzip maven procps gawk cmake golang
   ```
 - SLES 15 SP7
   ```shell
@@ -59,33 +59,25 @@ export SOURCE_ROOT=/<source_root>/
   ```
 - SLES 16
   ```shell
-  sudo zypper install -y gzip curl git which make wget tar zip unzip patch libtool automake autoconf ccache xorg-x11-util-devel alsa-devel cups-devel glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo maven cmake go clang-tools libtirpc-devel|& tee -a "$LOG_FILE"
+  sudo zypper install -y gzip curl git which make wget tar zip unzip patch libtool automake autoconf ccache xorg-x11-util-devel alsa-devel cups-devel glibc-locale libstdc++-devel libXt-devel libX11-devel texinfo maven cmake go clang-tools libtirpc-devel
     sudo zypper install -y gcc13 gcc13-c++
     sudo ln -sf /usr/bin/gcc-13 /usr/bin/gcc
     sudo ln -sf /usr/bin/g++-13 /usr/bin/g++
     export CC=/usr/bin/gcc
     export CXX=/usr/bin/g++
   ```
-- Ubuntu (22.04, 24.04, 25.10)
+- Ubuntu 22.04
   ```shell
-  sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven
-
-  # Only for Ubuntu 25.10
-  sudo apt-get install -y gcc-14 g++-14
-  sudo ln -sf /usr/bin/gcc-14 /usr/bin/gcc
-  sudo ln -sf /usr/bin/g++-14 /usr/bin/g++
-  export CC=/usr/bin/gcc
-  export CXX=/usr/bin/g++
+  sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip python3-dev maven cmake golang
   ```
-### 1.3. Install python (Only for RHEL, SLES and Ubuntu 24.04)
+
+- Ubuntu 24.04
+  ```shell
+  sudo apt-get install -y curl ant ant-optional junit git tar g++ make automake autoconf libtool wget patch libx11-dev libxt-dev pkg-config texinfo locales-all unzip maven cmake golang
+  ```
+### 1.3. Install python (Except Ubuntu 22.04)
 ```shell
 wget -q https://raw.githubusercontent.com/linux-on-ibm-z/scripts/master/Python3/3.11.0/build_python3.sh
-sed -i 's/rhel-9.5/rhel-9.6/g' build_python3.sh # only for rhel-9.6
-sed -i 's/rhel-9.5/rhel-9.7/g' build_python3.sh # only for rhel-9.7
-sed -i 's/sles-15.4/sles-15.7/g' build_python3.sh  # only for sles-15.7
-sed -i 's/sles-15\.6/sles-16.0/g' build_python3.sh # only for sles-16.0
-sed -i "s/libnsl-devel/libtirpc-devel/g" build_python3.sh # only for sles-16.0
-sed -i 's/"ubuntu-24\.10"/"ubuntu-25.10"/g' build_python3.sh # only for ubuntu-25.10
 bash build_python3.sh -y
 ```
 ### 1.4. Install maven (Only for RHEL 8.x)
@@ -139,7 +131,7 @@ bash build_netty.sh -y  # Provide -j for java to use [OpenJDK11, Temurin11, Open
     ```
 
 _**Note:**_ 
-* Version `jdk-11.0.20.1+1` and `jdk-17.0.13+11` was used for Eclipse Adoptium Temurin Runtime while verifying these instructions.
+* Version `jdk-11.0.22+7` and `jdk-17.0.13+11` was used for Eclipse Adoptium Temurin Runtime while verifying these instructions.
 * SLES 16 does not support OpenJDK 11.
 
 ### 1.7. Set JAVA_HOME
@@ -169,7 +161,7 @@ cmake .. \
   -DAWSLC_ENABLE_TESTING=OFF \
   -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,noexecstack"
 
-# Ubuntu 25.10 and SLES 16
+# Only for SLES 16
 cmake .. \
   -DCMAKE_BUILD_TYPE=Release \
   -DTARGET_ARCH=s390x \
@@ -211,7 +203,7 @@ mvn install -DskipTests -Dmaven.javadoc.skip=true -Dos.detected.classifier=linux
 mvn install -DskipTests -Dmaven.javadoc.skip=true -Dshow.os.detection=true #only for ubuntu (22.04, 24.04)
 ```
 
-### 1.10. Install Ant (Only for RHEL 8.x and SLES 15.x)
+### 1.10. Install Ant (Only for RHEL 8.x and SLES)
 
 ```bash
 cd $SOURCE_ROOT
