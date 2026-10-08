@@ -6,7 +6,7 @@ The instructions provided below specify the steps to build [Alfresco](https://ww
 * SLES (15 SP7)
 * Ubuntu 24.04
 
-Additionally, binaries are available to install from  [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/25.3/Alfresco-Content-Services-Community-Edition/Documentation-Notice) if not using an containerized environment. To use these binaries, different Java flavors can be installed on mentioned distributions. Instructions for installing the binaries can be found [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/25.3/Alfresco-Content-Services-Community-Edition/Install/Install-with-zip).
+Additionally, binaries are available to install from  [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/25.3/Alfresco-Content-Services-Community-Edition/Documentation-Notice) if not using a containerized environment. To use these binaries, different Java flavors can be installed on mentioned distributions. Instructions for installing the binaries can be found [here](https://support.hyland.com/r/Alfresco/Alfresco-Content-Services-Community-Edition/25.3/Alfresco-Content-Services-Community-Edition/Install/Install-with-zip).
 
 _**General Notes:**_
 
